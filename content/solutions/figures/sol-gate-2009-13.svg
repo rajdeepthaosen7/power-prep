@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 145">
+<path d="M80 29 h18 a16 16 0 0 1 0 32 h-18 z" fill="#2f6bff" fill-opacity=".12" stroke="#2f6bff" stroke-width="2"/>
+<circle cx="118.0" cy="45.0" r="4.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<polyline points="30.0,45.0 62.0,45.0 62.0,37.0 80.0,37.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="62.0,45.0 62.0,53.0 80.0,53.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="122.0,45.0 170.0,45.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="20.0" y="45.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<text x="180.0" y="45.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">NOT A</text>
+<path d="M80 89 h18 a16 16 0 0 1 0 32 h-18 z" fill="#2f6bff" fill-opacity=".12" stroke="#2f6bff" stroke-width="2"/>
+<circle cx="118.0" cy="105.0" r="4.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<polyline points="30.0,97.0 80.0,97.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="30.0,113.0 80.0,113.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="122.0,105.0 150.0,105.0 150.0,97.0 170.0,97.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="150.0,105.0 150.0,113.0 170.0,113.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M170 89 h18 a16 16 0 0 1 0 32 h-18 z" fill="#2f6bff" fill-opacity=".12" stroke="#2f6bff" stroke-width="2"/>
+<circle cx="208.0" cy="105.0" r="4.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<polyline points="212.0,105.0 250.0,105.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="20.0" y="97.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<text x="20.0" y="113.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<text x="258.0" y="105.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">A AND B</text>
+</svg>

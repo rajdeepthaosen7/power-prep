@@ -20814,17 +20814,45 @@ Only the resistor has $v \propto i$. This is Ohm''s law.
 ![Figure](fig:q-gate2026-23)
 
 Which one of the following options correctly identifies all the linear elements in the circuit?
-', '**Idea used:** linear ⇔ obeys superposition (additivity + homogeneity) (see *Kinds of circuit elements*).
+', '**Answer: (B) R, L, and C only.**
 
-- **R:** $v = Ri$, a straight line through the origin ⇒ linear.
-- **L:** $v = L\,di/dt$. Differentiation is a linear operation (the derivative of a sum is the sum of derivatives, and of $k\,i$ is $k\,di/dt$) ⇒ linear.
-- **C:** $i = C\,dv/dt$ ⇒ linear for the same reason.
-- **D (diode):** conducts one way only; its v–i curve is not a straight line ⇒ **non-linear**.
-- **$V_{DC}$:** an independent source is the input (excitation) of the circuit, not one of its linear elements; its v–i graph $v = V_{DC}$ does not pass through the origin.
+### The idea
+A **linear** element is fair in two ways:
 
-So the linear elements are R, L and C.
+1. Double the cause, and the effect doubles.
+2. Two causes together give the sum of their two effects.
 
-**Answer: (B) R, L, and C only.**
+If both are true, we may use superposition, Laplace and all the usual tools. If not, we may not.
+
+![v = 5i doubles exactly (linear); v = 5i + 2 misses the origin and v = i² is a curve (not linear)](fig:sol-gate-2026-23)
+
+```formula
+Linear: the rule between $v$ and $i$ has only a constant times $v$, $i$ or their derivatives. No squares, no added constant, no "only if".
+```
+
+### This question, step by step
+
+| Element | Its rule | Fair? |
+|---|---|---|
+| **R** | $v = Ri$ | yes, a straight line through zero |
+| **L** | $v = L\dfrac{di}{dt}$ | yes: double $i$, and its rate doubles too |
+| **C** | $i = C\dfrac{dv}{dt}$ | yes, same reason |
+| D (diode) | conducts only one way | **no** |
+| $V_{DC}$ | $v$ = fixed, whatever $i$ is | **no** |
+
+So R, L and C. Option **(B)**.
+
+**About L and C:** many think that only a resistor is linear, because the coil''s voltage and current waves have different shapes. But linear is about **adding and scaling**, not about shape. The rate of change of a sum is the sum of the rates.
+
+**About the diode:** turn the current around. A resistor gives the opposite voltage. A diode simply stops. So it is not fair.
+
+### Why not the others
+- **(A)** forgets L and C. This is the main trap.
+- **(C)** and **(D)** include the diode, the clearest non-linear part of all.
+
+```remember
+R, L, C (with constant values) and the dependent sources that are "constant × something" are linear. Diode, transistor, iron core in saturation: non-linear.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2026-23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A circuit with ideal elements is shown. Which one of the following options correctly identifies all the linear elements in the circuit?'), stem_md = 'A circuit with ideal elements is shown.
@@ -20832,17 +20860,45 @@ So the linear elements are R, L and C.
 ![Figure](fig:q-gate2026-23)
 
 Which one of the following options correctly identifies all the linear elements in the circuit?
-', solution_md = '**Idea used:** linear ⇔ obeys superposition (additivity + homogeneity) (see *Kinds of circuit elements*).
+', solution_md = '**Answer: (B) R, L, and C only.**
 
-- **R:** $v = Ri$, a straight line through the origin ⇒ linear.
-- **L:** $v = L\,di/dt$. Differentiation is a linear operation (the derivative of a sum is the sum of derivatives, and of $k\,i$ is $k\,di/dt$) ⇒ linear.
-- **C:** $i = C\,dv/dt$ ⇒ linear for the same reason.
-- **D (diode):** conducts one way only; its v–i curve is not a straight line ⇒ **non-linear**.
-- **$V_{DC}$:** an independent source is the input (excitation) of the circuit, not one of its linear elements; its v–i graph $v = V_{DC}$ does not pass through the origin.
+### The idea
+A **linear** element is fair in two ways:
 
-So the linear elements are R, L and C.
+1. Double the cause, and the effect doubles.
+2. Two causes together give the sum of their two effects.
 
-**Answer: (B) R, L, and C only.**
+If both are true, we may use superposition, Laplace and all the usual tools. If not, we may not.
+
+![v = 5i doubles exactly (linear); v = 5i + 2 misses the origin and v = i² is a curve (not linear)](fig:sol-gate-2026-23)
+
+```formula
+Linear: the rule between $v$ and $i$ has only a constant times $v$, $i$ or their derivatives. No squares, no added constant, no "only if".
+```
+
+### This question, step by step
+
+| Element | Its rule | Fair? |
+|---|---|---|
+| **R** | $v = Ri$ | yes, a straight line through zero |
+| **L** | $v = L\dfrac{di}{dt}$ | yes: double $i$, and its rate doubles too |
+| **C** | $i = C\dfrac{dv}{dt}$ | yes, same reason |
+| D (diode) | conducts only one way | **no** |
+| $V_{DC}$ | $v$ = fixed, whatever $i$ is | **no** |
+
+So R, L and C. Option **(B)**.
+
+**About L and C:** many think that only a resistor is linear, because the coil''s voltage and current waves have different shapes. But linear is about **adding and scaling**, not about shape. The rate of change of a sum is the sum of the rates.
+
+**About the diode:** turn the current around. A resistor gives the opposite voltage. A diode simply stops. So it is not fair.
+
+### Why not the others
+- **(A)** forgets L and C. This is the main trap.
+- **(C)** and **(D)** include the diode, the clearest non-linear part of all.
+
+```remember
+R, L, C (with constant values) and the dependent sources that are "constant × something" are linear. Diode, transistor, iron core in saturation: non-linear.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2026-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '23', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20855,6 +20911,44 @@ So the linear elements are R, L and C.
   DELETE FROM question_mcq_option WHERE question_id = qid;
   INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2026-23', '<svg width="379" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-22.6 -128.47888446931108 329.336 133.0788844693111"><circle cx="0" cy="-46.8" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><polygon points="40.5,-102.6 53.1,-93.6 40.5,-84.6 " style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-0.0 L 0,-28.8 L 0,-28.8 M 0,-64.8 L 0,-64.8 L 0,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.6000000000000028,-37.800000000000004 L -3.6,-37.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.1963281457745923e-15,-52.2 L 0,-59.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.6000000000000036,-55.800000000000004 L -3.6,-55.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 5.731347020009614e-15,-93.60000000000001 L 40.5,-93.6 M 53.1,-102.6 L 53.1,-84.6 M 53.1,-93.6 L 93.6,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-93.60000000000001 L 122.4,-93.6 L 125.4,-102.6 L 131.4,-84.6 L 137.4,-102.6 L 143.4,-84.6 L 149.4,-102.6 L 155.4,-84.6 L 158.4,-93.6 L 187.2,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 187.20000000000002,-93.60000000000001 L 216,-93.6 L 216.033,-95.063 L 216.134,-96.564 L 216.304,-98.072 L 216.542,-99.555 L 216.846,-100.982 L 217.214,-102.322 L 217.64,-103.547 L 218.12,-104.633 L 218.645,-105.554 L 219.208,-106.293 L 219.8,-106.834 L 220.412,-107.165 L 221.034,-107.279 L 221.657,-107.174 L 222.269,-106.852 L 222.863,-106.32 L 223.427,-105.589 L 223.954,-104.675 L 224.435,-103.596 L 224.864,-102.376 L 225.234,-101.04 L 225.541,-99.616 L 225.782,-98.135 L 225.955,-96.627 L 226.059,-95.125 L 226.094,-93.66 L 226.065,-92.263 L 225.974,-90.963 L 225.826,-89.788 L 225.628,-88.762 L 225.388,-87.908 L 225.112,-87.243 L 224.811,-86.781 L 224.493,-86.532 L 224.169,-86.501 L 223.849,-86.689 L 223.542,-87.092 L 223.258,-87.701 L 223.006,-88.504 L 222.795,-89.483 L 222.633,-90.619 L 222.525,-91.886 L 222.478,-93.259 L 222.495,-94.708 L 222.58,-96.203 L 222.733,-97.712 L 222.955,-99.204 L 223.244,-100.647 L 223.597,-102.01 L 224.01,-103.266 L 224.477,-104.387 L 224.991,-105.349 L 225.546,-106.134 L 226.132,-106.723 L 226.74,-107.105 L 227.361,-107.271 L 227.984,-107.219 L 228.6,-106.949 L 229.199,-106.466 L 229.771,-105.781 L 230.308,-104.909 L 230.801,-103.868 L 231.243,-102.68 L 231.627,-101.369 L 231.95,-99.964 L 232.207,-98.493 L 232.396,-96.989 L 232.516,-95.483 L 232.568,-94.006 L 232.554,-92.59 L 232.477,-91.264 L 232.343,-90.057 L 232.156,-88.993 L 231.925,-88.096 L 231.657,-87.384 L 231.361,-86.873 L 231.046,-86.572 L 230.723,-86.489 L 230.401,-86.624 L 230.09,-86.976 L 229.8,-87.537 L 229.54,-88.295 L 229.318,-89.234 L 229.144,-90.334 L 229.022,-91.572 L 228.96,-92.922 L 228.962,-94.355 L 229.03,-95.842 L 229.167,-97.351 L 229.372,-98.85 L 229.645,-100.307 L 229.983,-101.692 L 230.382,-102.976 L 230.837,-104.132 L 231.341,-105.134 L 231.886,-105.963 L 232.466,-106.6 L 233.07,-107.033 L 233.688,-107.252 L 234.312,-107.252 L 234.93,-107.033 L 235.534,-106.6 L 236.114,-105.963 L 236.659,-105.134 L 237.163,-104.132 L 237.618,-102.976 L 238.017,-101.692 L 238.355,-100.307 L 238.628,-98.85 L 238.833,-97.351 L 238.97,-95.842 L 239.038,-94.355 L 239.04,-92.922 L 238.978,-91.572 L 238.856,-90.334 L 238.682,-89.234 L 238.46,-88.295 L 238.2,-87.537 L 237.91,-86.976 L 237.599,-86.624 L 237.277,-86.489 L 236.954,-86.572 L 236.639,-86.873 L 236.343,-87.384 L 236.075,-88.096 L 235.844,-88.993 L 235.657,-90.057 L 235.523,-91.264 L 235.446,-92.59 L 235.432,-94.006 L 235.484,-95.483 L 235.604,-96.989 L 235.793,-98.493 L 236.05,-99.964 L 236.373,-101.369 L 236.757,-102.68 L 237.199,-103.868 L 237.692,-104.909 L 238.229,-105.781 L 238.801,-106.466 L 239.4,-106.949 L 240.016,-107.219 L 240.639,-107.271 L 241.26,-107.105 L 241.868,-106.723 L 242.454,-106.134 L 243.009,-105.349 L 243.523,-104.387 L 243.99,-103.266 L 244.403,-102.01 L 244.756,-100.647 L 245.045,-99.204 L 245.267,-97.712 L 245.42,-96.203 L 245.505,-94.708 L 245.522,-93.259 L 245.475,-91.886 L 245.367,-90.619 L 245.205,-89.483 L 244.994,-88.504 L 244.742,-87.701 L 244.458,-87.092 L 244.151,-86.689 L 243.831,-86.501 L 243.507,-86.532 L 243.189,-86.781 L 242.888,-87.243 L 242.612,-87.908 L 242.372,-88.762 L 242.174,-89.788 L 242.026,-90.963 L 241.935,-92.263 L 241.906,-93.66 L 241.941,-95.125 L 242.045,-96.627 L 242.218,-98.135 L 242.459,-99.616 L 242.766,-101.04 L 243.136,-102.376 L 243.565,-103.596 L 244.046,-104.675 L 244.573,-105.589 L 245.137,-106.32 L 245.731,-106.852 L 246.343,-107.174 L 246.966,-107.279 L 247.588,-107.165 L 248.2,-106.834 L 248.792,-106.293 L 249.355,-105.554 L 249.88,-104.633 L 250.36,-103.547 L 250.786,-102.322 L 251.154,-100.982 L 251.458,-99.555 L 251.696,-98.072 L 251.866,-96.564 L 251.967,-95.063 L 252,-93.6 L 280.8,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 280.8,-93.6000000000001 L 280.8,-50.04 M 289.8,-50.04 L 271.8,-50.04 M 289.8,-43.56 L 271.8,-43.56 M 280.8,-43.56 L 280.8,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 280.8,-1.1191048088221578e-13 L 140.4,-0 L 0,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="21.6" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="21.6" dy="13">VDC</tspan></text><text x="46.80000000000001" y="-119.2" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="46.80000000000001" dy="13">D</tspan></text><text x="140.4" y="-119.2" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="140.4" dy="13">R</tspan></text><text x="234.0" y="-123.87888446931109" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="234.0" dy="13">L</tspan></text><text x="293.40000000000003" y="-59.800000000000104" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="293.40000000000003" dy="13">C</tspan></text></svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2026-23', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 255">
+<line x1="50.0" y1="170.0" x2="220.0" y2="170.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="222.0,170.0 216.0,167.0 216.0,173.0" fill="currentColor"/>
+<line x1="50.0" y1="170.0" x2="50.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,30.0 47.0,36.0 53.0,36.0" fill="currentColor"/>
+<text x="220.0" y="200.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">i</text>
+<text x="56.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">v</text>
+<polyline points="50.0,170.0 51.3,169.1 52.6,168.2 53.8,167.3 55.1,166.4 56.4,165.6 57.7,164.7 58.9,163.8 60.2,162.9 61.5,162.0 62.8,161.1 64.1,160.2 65.3,159.3 66.6,158.4 67.9,157.5 69.2,156.7 70.4,155.8 71.7,154.9 73.0,154.0 74.3,153.1 75.6,152.2 76.8,151.3 78.1,150.4 79.4,149.5 80.7,148.6 81.9,147.8 83.2,146.9 84.5,146.0 85.8,145.1 87.1,144.2 88.3,143.3 89.6,142.4 90.9,141.5 92.2,140.6 93.4,139.7 94.7,138.9 96.0,138.0 97.3,137.1 98.6,136.2 99.8,135.3 101.1,134.4 102.4,133.5 103.7,132.6 104.9,131.7 106.2,130.8 107.5,130.0 108.8,129.1 110.1,128.2 111.3,127.3 112.6,126.4 113.9,125.5 115.2,124.6 116.4,123.7 117.7,122.8 119.0,121.9 120.3,121.1 121.6,120.2 122.8,119.3 124.1,118.4 125.4,117.5 126.7,116.6 127.9,115.7 129.2,114.8 130.5,113.9 131.8,113.0 133.1,112.2 134.3,111.3 135.6,110.4 136.9,109.5 138.2,108.6 139.4,107.7 140.7,106.8 142.0,105.9 143.3,105.0 144.6,104.1 145.8,103.3 147.1,102.4 148.4,101.5 149.7,100.6 150.9,99.7 152.2,98.8 153.5,97.9 154.8,97.0 156.1,96.1 157.3,95.3 158.6,94.4 159.9,93.5 161.2,92.6 162.4,91.7 163.7,90.8 165.0,89.9 166.3,89.0 167.6,88.1 168.8,87.2 170.1,86.4 171.4,85.5 172.7,84.6 173.9,83.7 175.2,82.8 176.5,81.9 177.8,81.0 179.1,80.1 180.3,79.2 181.6,78.3 182.9,77.5 184.2,76.6 185.4,75.7 186.7,74.8 188.0,73.9 189.3,73.0 190.6,72.1 191.8,71.2 193.1,70.3 194.4,69.4 195.7,68.6 196.9,67.7 198.2,66.8 199.5,65.9 200.8,65.0 202.1,64.1 203.3,63.2" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="130.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">v = 5i</text>
+<text x="130.0" y="200.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">LINEAR</text>
+<text x="130.0" y="220.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">i = 1 -&gt; v = 5</text>
+<text x="130.0" y="234.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">i = 2 -&gt; v = 10  (double)</text>
+<line x1="275.0" y1="170.0" x2="445.0" y2="170.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="447.0,170.0 441.0,167.0 441.0,173.0" fill="currentColor"/>
+<line x1="275.0" y1="170.0" x2="275.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="275.0,30.0 272.0,36.0 278.0,36.0" fill="currentColor"/>
+<text x="445.0" y="200.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">i</text>
+<text x="281.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">v</text>
+<polyline points="275.0,151.4 276.3,150.5 277.6,149.6 278.8,148.8 280.1,147.9 281.4,147.0 282.7,146.1 283.9,145.2 285.2,144.3 286.5,143.4 287.8,142.5 289.1,141.6 290.3,140.8 291.6,139.9 292.9,139.0 294.2,138.1 295.4,137.2 296.7,136.3 298.0,135.4 299.3,134.5 300.6,133.6 301.8,132.7 303.1,131.9 304.4,131.0 305.7,130.1 306.9,129.2 308.2,128.3 309.5,127.4 310.8,126.5 312.1,125.6 313.3,124.7 314.6,123.8 315.9,123.0 317.2,122.1 318.4,121.2 319.7,120.3 321.0,119.4 322.3,118.5 323.6,117.6 324.8,116.7 326.1,115.8 327.4,114.9 328.7,114.1 329.9,113.2 331.2,112.3 332.5,111.4 333.8,110.5 335.1,109.6 336.3,108.7 337.6,107.8 338.9,106.9 340.2,106.0 341.4,105.2 342.7,104.3 344.0,103.4 345.3,102.5 346.6,101.6 347.8,100.7 349.1,99.8 350.4,98.9 351.7,98.0 352.9,97.1 354.2,96.3 355.5,95.4 356.8,94.5 358.1,93.6 359.3,92.7 360.6,91.8 361.9,90.9 363.2,90.0 364.4,89.1 365.7,88.2 367.0,87.4 368.3,86.5 369.6,85.6 370.8,84.7 372.1,83.8 373.4,82.9 374.7,82.0 375.9,81.1 377.2,80.2 378.5,79.3 379.8,78.5 381.1,77.6 382.3,76.7 383.6,75.8 384.9,74.9 386.2,74.0 387.4,73.1 388.7,72.2 390.0,71.3 391.3,70.4 392.6,69.6 393.8,68.7 395.1,67.8 396.4,66.9 397.7,66.0 398.9,65.1 400.2,64.2 401.5,63.3 402.8,62.4 404.1,61.6 405.3,60.7 406.6,59.8 407.9,58.9 409.2,58.0 410.4,57.1 411.7,56.2 413.0,55.3 414.3,54.4 415.6,53.5 416.8,52.7 418.1,51.8 419.4,50.9 420.7,50.0 421.9,49.1 423.2,48.2 424.5,47.3 425.8,46.4 427.1,45.5 428.3,44.6" fill="none" stroke="#d9822b" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="355.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="600">v = 5i + 2</text>
+<text x="355.0" y="200.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">NOT linear</text>
+<text x="355.0" y="220.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">i = 1 -&gt; v = 7</text>
+<text x="355.0" y="234.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">i = 2 -&gt; v = 12, not 14</text>
+<circle cx="275.0" cy="151.4" r="4" fill="#e5484d"/>
+<text x="283.0" y="159.4" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">misses the origin</text>
+<line x1="500.0" y1="170.0" x2="670.0" y2="170.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="672.0,170.0 666.0,167.0 666.0,173.0" fill="currentColor"/>
+<line x1="500.0" y1="170.0" x2="500.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="500.0,30.0 497.0,36.0 503.0,36.0" fill="currentColor"/>
+<text x="670.0" y="200.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">i</text>
+<text x="506.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">v</text>
+<polyline points="500.0,170.0 501.3,170.0 502.6,170.0 503.9,169.9 505.2,169.9 506.5,169.8 507.8,169.7 509.1,169.6 510.4,169.4 511.8,169.3 513.1,169.1 514.4,168.9 515.7,168.7 517.0,168.5 518.3,168.3 519.6,168.0 520.9,167.7 522.2,167.4 523.5,167.1 524.8,166.8 526.1,166.4 527.4,166.1 528.7,165.7 530.0,165.3 531.3,164.9 532.6,164.4 533.9,164.0 535.2,163.5 536.6,163.0 537.9,162.5 539.2,162.0 540.5,161.4 541.8,160.9 543.1,160.3 544.4,159.7 545.7,159.1 547.0,158.5 548.3,157.8 549.6,157.1 550.9,156.5 552.2,155.8 553.5,155.0 554.8,154.3 556.1,153.5 557.4,152.8 558.8,152.0 560.1,151.2 561.4,150.3 562.7,149.5 564.0,148.6 565.3,147.7 566.6,146.8 567.9,145.9 569.2,145.0 570.5,144.0 571.8,143.1 573.1,142.1 574.4,141.1 575.7,140.1 577.0,139.0 578.3,137.9 579.6,136.9 580.9,135.8 582.2,134.7 583.6,133.5 584.9,132.4 586.2,131.2 587.5,130.0 588.8,128.8 590.1,127.6 591.4,126.4 592.7,125.1 594.0,123.8 595.3,122.6 596.6,121.2 597.9,119.9 599.2,118.6 600.5,117.2 601.8,115.8 603.1,114.4 604.4,113.0 605.8,111.6 607.1,110.1 608.4,108.7 609.7,107.2 611.0,105.7 612.3,104.2 613.6,102.6 614.9,101.1 616.2,99.5 617.5,97.9 618.8,96.3 620.1,94.6 621.4,93.0 622.7,91.3 624.0,89.7 625.3,88.0 626.6,86.2 627.9,84.5 629.2,82.7 630.6,81.0 631.9,79.2 633.2,77.4 634.5,75.5 635.8,73.7 637.1,71.8 638.4,70.0 639.7,68.1 641.0,66.2 642.3,64.2 643.6,62.3 644.9,60.3 646.2,58.3 647.5,56.3 648.8,54.3 650.1,52.3 651.4,50.2 652.8,48.1 654.1,46.0 655.4,43.9 656.7,41.8" fill="none" stroke="#8e4ec6" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="580.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">v = i²</text>
+<text x="580.0" y="200.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">NOT linear</text>
+<text x="580.0" y="220.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">curve: doubling i</text>
+<text x="580.0" y="234.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">makes v four times</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec1-kinds-of-elements');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
@@ -20870,33 +20964,77 @@ So the linear elements are R, L and C.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A nullator is defined as a circuit element where the voltage across the device and the current through the device are both zero. A series combination of a...', 'A nullator is defined as a circuit element where the voltage across the device and the current through the device are both zero. A series combination of a nullator and a resistor of value, R, will behave as a
-', '**Idea used:** an element is one v–i rule, and series elements carry the same current (see *Kinds of circuit elements → An element is a rule*).
+', '**Answer: (B) nullator.**
 
-1. The nullator''s rule: $v_N = 0$ **and** $i_N = 0$.
-2. In series, the resistor carries the same current: $i = i_N = 0$.
-3. The resistor''s voltage: $v_R = R\times0 = 0$.
-4. Total voltage across the combination: $v = v_N + v_R = 0 + 0 = 0$. Total current: $i = 0$.
+### The idea
+A circuit element is nothing but a **rule** for its voltage and current. A resistor says $v = Ri$. A short circuit says $v = 0$, with any current. An open circuit says $i = 0$, with any voltage.
 
-The combination has $v = 0$ and $i = 0$ at the same time, which is exactly the definition of a nullator.
+A **nullator** is a strange element. It says **both**: $v = 0$ **and** $i = 0$. It exists only on paper. The two inputs of an ideal op-amp behave like one: no voltage between them, and no current into them.
 
-Why not the others? An **open circuit** has $i = 0$ but allows any voltage; here the voltage is also forced to 0. A **short circuit** has $v = 0$ but allows any current; here the current is also forced to 0.
+```formula
+In series the **current** is the same in every element, and the voltages add.
+```
 
-**Answer: (B) nullator.**
+### This question, step by step
+1. The nullator and $R$ are in series, so they have the same current. The nullator allows only $i = 0$.
+2. So the resistor also has $i = 0$. Its voltage is $R \times 0 = 0$.
+3. The total voltage is $v = 0 + 0 = 0$.
+4. The pair as a whole has $v = 0$ and $i = 0$. That is exactly the rule of a **nullator**. Option **(B)**.
+
+The value of $R$ does not matter. With no current it drops nothing.
+
+### Why not the others
+
+| Option | Its rule | Why it fails |
+|---|---|---|
+| (A) resistor $R$ | $v = Ri$, any current | here the current must be zero |
+| (C) open circuit | $i = 0$, **any** voltage | here the voltage must also be zero |
+| (D) short circuit | $v = 0$, **any** current | here the current must also be zero |
+
+(C) is the main trap. People see "no current" and stop. But an open circuit can have 230 V across it. This pair cannot.
+
+**What about parallel?** Then both have the same voltage, 0. So the resistor''s current is $\dfrac{0}{R} = 0$, and the pair is again a nullator.
+
+```remember
+Write the rule for $v$ and the rule for $i$ of the whole pair, then see which element has the same two rules.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2025-19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A nullator is defined as a circuit element where the voltage across the device and the current through the device are both zero. A series combination of a...'), stem_md = 'A nullator is defined as a circuit element where the voltage across the device and the current through the device are both zero. A series combination of a nullator and a resistor of value, R, will behave as a
-', solution_md = '**Idea used:** an element is one v–i rule, and series elements carry the same current (see *Kinds of circuit elements → An element is a rule*).
+', solution_md = '**Answer: (B) nullator.**
 
-1. The nullator''s rule: $v_N = 0$ **and** $i_N = 0$.
-2. In series, the resistor carries the same current: $i = i_N = 0$.
-3. The resistor''s voltage: $v_R = R\times0 = 0$.
-4. Total voltage across the combination: $v = v_N + v_R = 0 + 0 = 0$. Total current: $i = 0$.
+### The idea
+A circuit element is nothing but a **rule** for its voltage and current. A resistor says $v = Ri$. A short circuit says $v = 0$, with any current. An open circuit says $i = 0$, with any voltage.
 
-The combination has $v = 0$ and $i = 0$ at the same time, which is exactly the definition of a nullator.
+A **nullator** is a strange element. It says **both**: $v = 0$ **and** $i = 0$. It exists only on paper. The two inputs of an ideal op-amp behave like one: no voltage between them, and no current into them.
 
-Why not the others? An **open circuit** has $i = 0$ but allows any voltage; here the voltage is also forced to 0. A **short circuit** has $v = 0$ but allows any current; here the current is also forced to 0.
+```formula
+In series the **current** is the same in every element, and the voltages add.
+```
 
-**Answer: (B) nullator.**
+### This question, step by step
+1. The nullator and $R$ are in series, so they have the same current. The nullator allows only $i = 0$.
+2. So the resistor also has $i = 0$. Its voltage is $R \times 0 = 0$.
+3. The total voltage is $v = 0 + 0 = 0$.
+4. The pair as a whole has $v = 0$ and $i = 0$. That is exactly the rule of a **nullator**. Option **(B)**.
+
+The value of $R$ does not matter. With no current it drops nothing.
+
+### Why not the others
+
+| Option | Its rule | Why it fails |
+|---|---|---|
+| (A) resistor $R$ | $v = Ri$, any current | here the current must be zero |
+| (C) open circuit | $i = 0$, **any** voltage | here the voltage must also be zero |
+| (D) short circuit | $v = 0$, **any** current | here the current must also be zero |
+
+(C) is the main trap. People see "no current" and stop. But an open circuit can have 230 V across it. This pair cannot.
+
+**What about parallel?** Then both have the same voltage, 0. So the resistor''s current is $\dfrac{0}{R} = 0$, and the pair is again a nullator.
+
+```remember
+Write the rule for $v$ and the rule for $i$ of the whole pair, then see which element has the same two rules.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21521,19 +21659,35 @@ Trap: using the rectangle $100\ \text{mA}\times2\ \text{ms}$ gives 200 mV, which
 ![Figure](fig:q-gate2008-76)
 
 **Q.76** The charge stored in the capacitor at t = 5 µs, will be
-', '**Idea used:** charge = area under the current–time graph (see *Charge, current and voltage* and *The capacitor*).
+', '**Answer: (C) 13 nC.**
 
-Read the graph: the current rises from 0 to 4 mA in 0–2 µs, then falls in a straight line to 0 at 8 µs.
+### The idea
+**Current** is charge flowing per second. So charge = current × time. If the current changes, cut the time into thin strips and add them: the charge is the **area under the current graph**. It is like finding the water in a bucket from the flow of the tap.
 
-1. **0 to 2 µs** (triangle): $\tfrac12\times2\ \mu\text{s}\times4\ \text{mA} = 4$ nC.
-2. **2 to 5 µs:** the falling line drops 4 mA in 6 µs, i.e. $\tfrac23$ mA per µs. At 5 µs (3 µs after the peak) the current is $4 - 3\times\tfrac23 = 2$ mA. The area is a trapezium: $\dfrac{4 + 2}{2}\times3 = 9$ nC.
-3. Total charge at 5 µs $= 4 + 9 = 13$ nC.
+![The current rises to 4 mA at 2 µs and falls to zero at 8 µs; the area up to 5 µs is 4 + 9 = 13 nC](fig:sol-gate-2008-76)
 
-(The capacitor value 0.3 nF is not needed for the charge; it is used in the linked Q.77, where the capacitor voltage $13/0.3 = 43.3$ V is the starting point of an LC transient, Chapter 5.)
+```formula
+$$Q = \int i\,dt = \text{area under the } i\text{-}t \text{ graph}$$
+mA × µs = nC (milli × micro = nano).
+```
 
-**Without a calculator:** Count squares on the grid: each square is 1 µs × 1 mA = 1 nC. The triangle up to 2 µs is 4 squares; the trapezium from 2 to 5 µs is $\frac{4+2}{2}\times3 = 9$ squares. Total 13.
+### This question, step by step
+1. **From 0 to 2 µs:** a triangle, height 4 mA. Area $= \frac12 \times 2 \times 4 = 4$ nC.
+2. **Current at 5 µs:** the line falls from 4 mA at 2 µs to 0 at 8 µs. That is 4 mA in 6 µs. In 3 µs, half of the way, it has fallen by 2 mA. So $i = 2$ mA.
+3. **From 2 to 5 µs:** a shape with two parallel sides, 4 and 2 (trapezium). Area = average height × width $= \dfrac{4 + 2}{2} \times 3 = 9$ nC.
+4. Total: $4 + 9 = 13$ nC. Option **(C)**.
 
-**Answer: (C) 13 nC.**
+The capacitor started empty, so all of this charge is stored in it. The 0.3 nF is **not** needed here. The next question (Q77) uses it for the voltage: $\dfrac{13\text{ nC}}{0.3\text{ nF}} = 43.3$ V.
+
+### Why not the others
+- **(D) 16 nC** is the area of the **whole** triangle, up to 8 µs: $\frac12 \times 8 \times 4$. The question stops at 5 µs.
+- **(B) 10 nC** and **(A) 8 nC** come from wrong readings, such as taking 2 mA for the whole second part ($4 + 6 = 10$).
+
+**Quick check:** the area left from 5 to 8 µs is $\frac12 \times 3 \times 2 = 3$. And $16 - 3 = 13$ ✓
+
+```remember
+Area under current = charge. Area under power = energy. Area under voltage of a coil = flux linkage.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2008-76', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Statement for Linked Answer Questions 76 and 77: The current $i(t)$ sketched in the figure flows through an initially uncharged 0.3 nF capacitor. Q.76 The...'), stem_md = '**Statement for Linked Answer Questions 76 and 77:** The current $i(t)$ sketched in the figure flows through an initially uncharged 0.3 nF capacitor.
@@ -21541,19 +21695,35 @@ Read the graph: the current rises from 0 to 4 mA in 0–2 µs, then falls in a s
 ![Figure](fig:q-gate2008-76)
 
 **Q.76** The charge stored in the capacitor at t = 5 µs, will be
-', solution_md = '**Idea used:** charge = area under the current–time graph (see *Charge, current and voltage* and *The capacitor*).
+', solution_md = '**Answer: (C) 13 nC.**
 
-Read the graph: the current rises from 0 to 4 mA in 0–2 µs, then falls in a straight line to 0 at 8 µs.
+### The idea
+**Current** is charge flowing per second. So charge = current × time. If the current changes, cut the time into thin strips and add them: the charge is the **area under the current graph**. It is like finding the water in a bucket from the flow of the tap.
 
-1. **0 to 2 µs** (triangle): $\tfrac12\times2\ \mu\text{s}\times4\ \text{mA} = 4$ nC.
-2. **2 to 5 µs:** the falling line drops 4 mA in 6 µs, i.e. $\tfrac23$ mA per µs. At 5 µs (3 µs after the peak) the current is $4 - 3\times\tfrac23 = 2$ mA. The area is a trapezium: $\dfrac{4 + 2}{2}\times3 = 9$ nC.
-3. Total charge at 5 µs $= 4 + 9 = 13$ nC.
+![The current rises to 4 mA at 2 µs and falls to zero at 8 µs; the area up to 5 µs is 4 + 9 = 13 nC](fig:sol-gate-2008-76)
 
-(The capacitor value 0.3 nF is not needed for the charge; it is used in the linked Q.77, where the capacitor voltage $13/0.3 = 43.3$ V is the starting point of an LC transient, Chapter 5.)
+```formula
+$$Q = \int i\,dt = \text{area under the } i\text{-}t \text{ graph}$$
+mA × µs = nC (milli × micro = nano).
+```
 
-**Without a calculator:** Count squares on the grid: each square is 1 µs × 1 mA = 1 nC. The triangle up to 2 µs is 4 squares; the trapezium from 2 to 5 µs is $\frac{4+2}{2}\times3 = 9$ squares. Total 13.
+### This question, step by step
+1. **From 0 to 2 µs:** a triangle, height 4 mA. Area $= \frac12 \times 2 \times 4 = 4$ nC.
+2. **Current at 5 µs:** the line falls from 4 mA at 2 µs to 0 at 8 µs. That is 4 mA in 6 µs. In 3 µs, half of the way, it has fallen by 2 mA. So $i = 2$ mA.
+3. **From 2 to 5 µs:** a shape with two parallel sides, 4 and 2 (trapezium). Area = average height × width $= \dfrac{4 + 2}{2} \times 3 = 9$ nC.
+4. Total: $4 + 9 = 13$ nC. Option **(C)**.
 
-**Answer: (C) 13 nC.**
+The capacitor started empty, so all of this charge is stored in it. The 0.3 nF is **not** needed here. The next question (Q77) uses it for the voltage: $\dfrac{13\text{ nC}}{0.3\text{ nF}} = 43.3$ V.
+
+### Why not the others
+- **(D) 16 nC** is the area of the **whole** triangle, up to 8 µs: $\frac12 \times 8 \times 4$. The question stops at 5 µs.
+- **(B) 10 nC** and **(A) 8 nC** come from wrong readings, such as taking 2 mA for the whole second part ($4 + 6 = 10$).
+
+**Quick check:** the area left from 5 to 8 µs is $\frac12 \times 3 \times 2 = 3$. And $16 - 3 = 13$ ✓
+
+```remember
+Area under current = charge. Area under power = energy. Area under voltage of a coil = flux linkage.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2008-76', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '76', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21620,6 +21790,26 @@ Read the graph: the current rises from 0 to 4 mA in 0–2 µs, then falls in a s
 <polyline points="40.0,164.0 90.9,75.5 243.4,164.0 268.8,164.0" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2008-76', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 215">
+<line x1="45.0" y1="160.0" x2="365.0" y2="160.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="367.0,160.0 361.0,157.0 361.0,163.0" fill="currentColor"/>
+<line x1="45.0" y1="160.0" x2="45.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="45.0,15.0 42.0,21.0 48.0,21.0" fill="currentColor"/>
+<text x="365.0" y="190.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t (µs)</text>
+<text x="51.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">i (mA)</text>
+<polygon points="45.0,160.0 113.9,42.6 113.9,160.0" stroke="none" stroke-width="0" fill="#2f6bff" fill-opacity="0.22"/>
+<polygon points="113.9,160.0 113.9,42.6 217.2,101.3 217.2,160.0" stroke="none" stroke-width="0" fill="#1f9d55" fill-opacity="0.22"/>
+<polyline points="45.0,160.0 113.9,42.6 320.6,160.0" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="217.2,160.0 217.2,101.3" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<text x="93.2" y="127.7" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">4 nC</text>
+<text x="162.1" y="118.9" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">9 nC</text>
+<line x1="113.9" y1="157.0" x2="113.9" y2="163.0" stroke="currentColor" stroke-width="1.2"/><text x="113.9" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="217.2" y1="157.0" x2="217.2" y2="163.0" stroke="#e5484d" stroke-width="1.2"/><text x="217.2" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">5</text>
+<line x1="320.6" y1="157.0" x2="320.6" y2="163.0" stroke="currentColor" stroke-width="1.2"/><text x="320.6" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">8</text>
+<text x="223.2" y="93.3" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">2 mA</text>
+<text x="139.9" y="36.7" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4 mA</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec1-capacitor');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
@@ -21959,47 +22149,77 @@ Trap: option (A) uses 2.8 V but a wrong charge; options with 7 V add the voltage
     VALUES (subj, tid, 'NUMERICAL', 'For the circuit shown in Figure, the capacitance measured between terminals B and Y will be', 'For the circuit shown in Figure, the capacitance measured between terminals B and Y will be
 
 ![Figure](fig:q-gate1999-cap-by)
-', '**Idea used:** capacitors in parallel add; in series combine like resistors in parallel (see *The capacitor → Capacitors in parallel and in series*).
+', '**Answer: (C) $\dfrac{C_S + 3C_C}{2}$.**
 
-**Read the figure carefully.** Point R is joined by a wire to the bottom line, which is earthed. So R and ground are the **same node** (call it G). The capacitors are:
-- B–G: $C_C$ (B to R) and $C_S$ (B to ground) ⇒ in parallel: $C_C + C_S$
-- Y–G: $C_C$ (Y to R) and $C_S$ (Y to ground) ⇒ in parallel: $C_C + C_S$
-- B–Y directly: $C_C$
+### The idea
+This is a picture of a 3-core cable. Each core has a capacitance $C_S$ to the earthed sheath, and each pair of cores has a capacitance $C_C$ between them. One core, R, is joined to the sheath.
 
-**Between B and Y** there are two paths:
-1. Direct: $C_C$.
-2. Through G: $(C_C + C_S)$ in series with $(C_C + C_S)$ $= \dfrac{C_C + C_S}{2}$.
+First **redraw**. A wire makes its two ends the same point. So R and the ground are one node. Call it G.
 
-These two paths are in parallel: $C_{BY} = C_C + \dfrac{C_C + C_S}{2} = \dfrac{3C_C + C_S}{2}$.
+![R is tied to ground, so only three nodes are left: B, Y and G](fig:sol-gate-1999-capacitance-by)
 
-(This is the classic three-core cable: $C_C$ = core-to-core, $C_S$ = core-to-sheath capacitance. You will see it again in Power Systems.)
+### The two rules
+```formula
+$$\text{Side by side (parallel): } C = C_1 + C_2, \qquad \text{in a row (series): } C = \frac{C_1C_2}{C_1 + C_2}$$
+```
 
-**Without a calculator:** No numbers at all: only symbols. Write the two paths and add.
+Side by side, the plates get bigger, so capacitances add. In a row, the gaps get longer, so the result is smaller. Two **equal** ones in a row give **half**.
 
-**Answer: (C) $(C_S + 3C_C)/2$.**
+### This question, step by step
+1. **Between B and G:** $C_C$ (it went from B to R, and R is G) and $C_S$. Side by side: $C_C + C_S$.
+2. **Between Y and G:** the same, $C_C + C_S$.
+3. **Between B and Y directly:** $C_C$.
+4. Now go from B to Y. Road 1 is direct: $C_C$. Road 2 goes B → G → Y: two equal ones in a row, so half: $\dfrac{C_C + C_S}{2}$.
+5. The two roads are side by side, so add: $C_C + \dfrac{C_C + C_S}{2} = \dfrac{2C_C + C_C + C_S}{2} = \dfrac{3C_C + C_S}{2}$. Option **(C)**.
+
+### Why not the others
+- **(A) $C_C + \dfrac{C_S}{2}$** forgets the two $C_C$ that go to core R. They matter, because R is part of the road through G.
+- **(D) $3C_C + 2C_S$** adds everything as if all were side by side.
+- **(B)** has the two letters mixed up.
+
+**Check with easy numbers:** $C_C = C_S = 1$. Then $1 + \dfrac{2}{2} = 2$. Option (C): $\dfrac{1 + 3}{2} = 2$ ✓. (A) gives 1.5, (B) 1.5, (D) 5.
+
+```remember
+Name the nodes first. Everything joined by a plain wire is one node. Then the picture becomes a simple triangle.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'TWO_SOURCES', 'gate-1999-capacitance-by', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For the circuit shown in Figure, the capacitance measured between terminals B and Y will be'), stem_md = 'For the circuit shown in Figure, the capacitance measured between terminals B and Y will be
 
 ![Figure](fig:q-gate1999-cap-by)
-', solution_md = '**Idea used:** capacitors in parallel add; in series combine like resistors in parallel (see *The capacitor → Capacitors in parallel and in series*).
+', solution_md = '**Answer: (C) $\dfrac{C_S + 3C_C}{2}$.**
 
-**Read the figure carefully.** Point R is joined by a wire to the bottom line, which is earthed. So R and ground are the **same node** (call it G). The capacitors are:
-- B–G: $C_C$ (B to R) and $C_S$ (B to ground) ⇒ in parallel: $C_C + C_S$
-- Y–G: $C_C$ (Y to R) and $C_S$ (Y to ground) ⇒ in parallel: $C_C + C_S$
-- B–Y directly: $C_C$
+### The idea
+This is a picture of a 3-core cable. Each core has a capacitance $C_S$ to the earthed sheath, and each pair of cores has a capacitance $C_C$ between them. One core, R, is joined to the sheath.
 
-**Between B and Y** there are two paths:
-1. Direct: $C_C$.
-2. Through G: $(C_C + C_S)$ in series with $(C_C + C_S)$ $= \dfrac{C_C + C_S}{2}$.
+First **redraw**. A wire makes its two ends the same point. So R and the ground are one node. Call it G.
 
-These two paths are in parallel: $C_{BY} = C_C + \dfrac{C_C + C_S}{2} = \dfrac{3C_C + C_S}{2}$.
+![R is tied to ground, so only three nodes are left: B, Y and G](fig:sol-gate-1999-capacitance-by)
 
-(This is the classic three-core cable: $C_C$ = core-to-core, $C_S$ = core-to-sheath capacitance. You will see it again in Power Systems.)
+### The two rules
+```formula
+$$\text{Side by side (parallel): } C = C_1 + C_2, \qquad \text{in a row (series): } C = \frac{C_1C_2}{C_1 + C_2}$$
+```
 
-**Without a calculator:** No numbers at all: only symbols. Write the two paths and add.
+Side by side, the plates get bigger, so capacitances add. In a row, the gaps get longer, so the result is smaller. Two **equal** ones in a row give **half**.
 
-**Answer: (C) $(C_S + 3C_C)/2$.**
+### This question, step by step
+1. **Between B and G:** $C_C$ (it went from B to R, and R is G) and $C_S$. Side by side: $C_C + C_S$.
+2. **Between Y and G:** the same, $C_C + C_S$.
+3. **Between B and Y directly:** $C_C$.
+4. Now go from B to Y. Road 1 is direct: $C_C$. Road 2 goes B → G → Y: two equal ones in a row, so half: $\dfrac{C_C + C_S}{2}$.
+5. The two roads are side by side, so add: $C_C + \dfrac{C_C + C_S}{2} = \dfrac{2C_C + C_C + C_S}{2} = \dfrac{3C_C + C_S}{2}$. Option **(C)**.
+
+### Why not the others
+- **(A) $C_C + \dfrac{C_S}{2}$** forgets the two $C_C$ that go to core R. They matter, because R is part of the road through G.
+- **(D) $3C_C + 2C_S$** adds everything as if all were side by side.
+- **(B)** has the two letters mixed up.
+
+**Check with easy numbers:** $C_C = C_S = 1$. Then $1 + \dfrac{2}{2} = 2$. Option (C): $\dfrac{1 + 3}{2} = 2$ ✓. (A) gives 1.5, (B) 1.5, (D) 5.
+
+```remember
+Name the nodes first. Everything joined by a plain wire is one node. Then the picture becomes a simple triangle.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'TWO_SOURCES', content_key = 'gate-1999-capacitance-by', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1999'), '1.13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22012,6 +22232,23 @@ These two paths are in parallel: $C_{BY} = C_C + \dfrac{C_C + C_S}{2} = \dfrac{3
   DELETE FROM question_mcq_option WHERE question_id = qid;
   INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate1999-cap-by', '<svg width="260" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-19.636 -123.66612651596733 225.836 259.3061265159673"><path d="M 0.0,-0.0 L 27.18,-47.077 M 19.386,-51.577 L 34.974,-42.577 M 22.626,-57.189 L 38.214,-48.189 M 30.42,-52.689 L 57.6,-99.766" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 57.60000000000002,-99.76612651596733 L 84.78,-52.689 M 92.574,-57.189 L 76.986,-48.189 M 95.814,-51.577 L 80.226,-42.577 M 88.02,-47.077 L 115.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-0.0 L 54.36,-0 M 54.36,-9 L 54.36,9 M 60.84,-9 L 60.84,9 M 60.84,-0 L 115.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 115.20000000000005,-0.0 L 144,-0 L 172.8,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-0.0 L -0,39.96 M 9,39.96 L -9,39.96 M 9,46.44 L -9,46.44 M -0,46.44 L -0,86.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 115.20000000000005,-0.0 L 115.2,39.96 M 124.2,39.96 L 106.2,39.96 M 124.2,46.44 L 106.2,46.44 M 115.2,46.44 L 115.2,86.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -1.5871422516949692e-14,86.39999999999998 L 57.6,86.4 L 115.2,86.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 115.20000000000002,86.39999999999998 L 158.4,86.4 L 201.6,86.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 57.60000000000002,-99.76612651596733 L 129.6,-99.766 L 201.6,-99.766" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 201.60000000000002,-99.76612651596733 L 201.6,-6.683 L 201.6,86.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 57.6,86.39999999999998 L 57.6,97.2 L 57.6,108" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 57.6,107.99999999999999 L 57.6,122.4 L 48.6,122.4 L 66.6,122.4 M 51.3,126.72 L 63.9,126.72 M 55.8,131.04 L 59.4,131.04" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="17.888079912316083" y="-69.18306325798366" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="17.888079912316083" dy="13">Cc</tspan></text><text x="97.31192008768394" y="-69.18306325798366" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="97.31192008768394" dy="13">Cc</tspan></text><text x="57.60000000000002" y="-0.40000000000000036" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="57.60000000000002" dy="13">Cc</tspan></text><text x="12.59999999999999" y="30.19999999999999" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="12.59999999999999" dy="13">Cs</tspan></text><text x="102.60000000000004" y="30.19999999999999" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="102.60000000000004" dy="13">Cs</tspan></text><circle cx="0" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="-6.3" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-6.3" dy="13">B</tspan></text><circle cx="57.6" cy="-99.766" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="57.60000000000002" y="-119.06612651596733" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="57.60000000000002" dy="13">R</tspan></text><circle cx="115.2" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="115.20000000000005" y="-19.3" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="115.20000000000005" dy="13">Y</tspan></text><circle cx="172.8" cy="-0" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /></svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-1999-capacitance-by', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 215">
+<circle cx="70.0" cy="40.0" r="5" fill="currentColor"/>
+<circle cx="330.0" cy="40.0" r="5" fill="currentColor"/>
+<circle cx="200.0" cy="180.0" r="5" fill="currentColor"/>
+<text x="50.0" y="40.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">B</text>
+<text x="350.0" y="40.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Y</text>
+<text x="200.0" y="202.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">G (ground and R)</text>
+<line x1="70.0" y1="40.0" x2="192.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="195.0" y1="28.0" x2="195.0" y2="52.0" stroke="#e5484d" stroke-width="2"/><line x1="205.0" y1="28.0" x2="205.0" y2="52.0" stroke="#e5484d" stroke-width="2"/>
+<line x1="208.0" y1="40.0" x2="330.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="200.0" y="18.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">C_C</text>
+<line x1="70.0" y1="40.0" x2="200.0" y2="180.0" stroke="#2f6bff" stroke-width="2.2"/>
+<line x1="330.0" y1="40.0" x2="200.0" y2="180.0" stroke="#2f6bff" stroke-width="2.2"/>
+<text x="112.0" y="122.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">C_C + C_S</text>
+<text x="290.0" y="122.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">C_C + C_S</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec1-capacitor');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
@@ -22081,31 +22318,75 @@ So $i(t) = q\,\delta(t)$: an impulse. (Option C would be correct only if there w
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'An ideal voltage source will charge an ideal capacitor', 'An ideal voltage source will charge an ideal capacitor
-', '**Idea used:** an ideal voltage source has zero internal resistance, and an ideal capacitor has no resistance either, so the charging time constant $RC$ is zero (see *The capacitor → The capacitor voltage cannot jump* and *Independent sources → The ideal voltage source*).
+', '**Answer: (D) instantaneously.**
 
-1. Charging through a resistance $R$ is exponential with time constant $\tau = RC$ (Chapter 5).
-2. Here nothing in the loop has resistance: $R = 0$ ⇒ $\tau = 0$.
-3. KVL forces the capacitor voltage to equal the source voltage at the very instant of connection. The capacitor is charged at once, by an impulse of current.
+### The idea
+Filling a bucket takes time because the pipe is narrow. If the pipe had no resistance at all, the bucket would be full in no time.
 
-So the capacitor charges **at once**. Options (A) and (B) need resistance in the loop.
+A capacitor is charged through whatever resistance $R$ is in the loop. The time it needs is set by the **time constant**:
 
-**Defect in this question:** options (C) "immediately" and (D) "instantaneously" mean the same thing. APSC''s provisional answer key gives **(D)**, so mark (D) in the exam.
+```formula
+$$\tau = RC, \qquad v_C = V\left(1 - e^{-t/RC}\right)$$
+```
 
-**Answer: (D) instantaneously.**
+![The smaller the resistance, the steeper the rise; with R = 0 the voltage jumps at once](fig:sol-apgcl-2023-2)
+
+### This question, step by step
+1. An **ideal voltage source** has no internal resistance.
+2. An **ideal capacitor** has none either.
+3. So $R = 0$ and $\tau = 0 \times C = 0$. There is no waiting time.
+4. Another way to see it: the source forces its voltage $V$ on the capacitor at the very moment of joining. So $v_C = V$ at once. The charge $CV$ comes in one infinitely strong, infinitely short pulse of current (an **impulse**).
+
+Option **(D)**.
+
+In real life there is always some resistance in the wires, so it takes a very short time, not zero.
+
+### Why not the others
+- **(B) exponentially** is the usual answer when there **is** a resistance. The word "ideal" twice in the question tells us that there is none. This is the main trap.
+- **(A) in infinite time:** an exponential never quite reaches the end, so people pick this. Again, it needs a resistance.
+- **(C) immediately** means nearly the same as (D) in daily English. The official key takes the exact word **instantaneously**: at that very instant, in zero time. The same words stood in GATE 1997.
+
+```remember
+Ideal source + ideal capacitor: at once, with an impulse of current. With $R$: exponential, full after about $5RC$.
+```
+
+**Asked before (APSC):** APGCL 2023 Q2. The same question came in GATE 1997.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'An ideal voltage source will charge an ideal capacitor'), stem_md = 'An ideal voltage source will charge an ideal capacitor
-', solution_md = '**Idea used:** an ideal voltage source has zero internal resistance, and an ideal capacitor has no resistance either, so the charging time constant $RC$ is zero (see *The capacitor → The capacitor voltage cannot jump* and *Independent sources → The ideal voltage source*).
+', solution_md = '**Answer: (D) instantaneously.**
 
-1. Charging through a resistance $R$ is exponential with time constant $\tau = RC$ (Chapter 5).
-2. Here nothing in the loop has resistance: $R = 0$ ⇒ $\tau = 0$.
-3. KVL forces the capacitor voltage to equal the source voltage at the very instant of connection. The capacitor is charged at once, by an impulse of current.
+### The idea
+Filling a bucket takes time because the pipe is narrow. If the pipe had no resistance at all, the bucket would be full in no time.
 
-So the capacitor charges **at once**. Options (A) and (B) need resistance in the loop.
+A capacitor is charged through whatever resistance $R$ is in the loop. The time it needs is set by the **time constant**:
 
-**Defect in this question:** options (C) "immediately" and (D) "instantaneously" mean the same thing. APSC''s provisional answer key gives **(D)**, so mark (D) in the exam.
+```formula
+$$\tau = RC, \qquad v_C = V\left(1 - e^{-t/RC}\right)$$
+```
 
-**Answer: (D) instantaneously.**
+![The smaller the resistance, the steeper the rise; with R = 0 the voltage jumps at once](fig:sol-apgcl-2023-2)
+
+### This question, step by step
+1. An **ideal voltage source** has no internal resistance.
+2. An **ideal capacitor** has none either.
+3. So $R = 0$ and $\tau = 0 \times C = 0$. There is no waiting time.
+4. Another way to see it: the source forces its voltage $V$ on the capacitor at the very moment of joining. So $v_C = V$ at once. The charge $CV$ comes in one infinitely strong, infinitely short pulse of current (an **impulse**).
+
+Option **(D)**.
+
+In real life there is always some resistance in the wires, so it takes a very short time, not zero.
+
+### Why not the others
+- **(B) exponentially** is the usual answer when there **is** a resistance. The word "ideal" twice in the question tells us that there is none. This is the main trap.
+- **(A) in infinite time:** an exponential never quite reaches the end, so people pick this. Again, it needs a resistance.
+- **(C) immediately** means nearly the same as (D) in daily English. The official key takes the exact word **instantaneously**: at that very instant, in zero time. The same words stood in GATE 1997.
+
+```remember
+Ideal source + ideal capacitor: at once, with an impulse of current. With $R$: exponential, full after about $5RC$.
+```
+
+**Asked before (APSC):** APGCL 2023 Q2. The same question came in GATE 1997.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '2', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22117,6 +22398,21 @@ So the capacitor charges **at once**. Options (A) and (B) need resistance in the
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'immediately', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'instantaneously', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apgcl-2023-2', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 195">
+<line x1="45.0" y1="145.0" x2="355.0" y2="145.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="357.0,145.0 351.0,142.0 351.0,148.0" fill="currentColor"/>
+<line x1="45.0" y1="145.0" x2="45.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="45.0,15.0 42.0,21.0 48.0,21.0" fill="currentColor"/>
+<text x="355.0" y="175.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t</text>
+<text x="51.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">v_C</text>
+<polyline points="45.0,145.0 46.9,142.8 48.8,140.6 50.6,138.5 52.5,136.5 54.4,134.4 56.2,132.5 58.1,130.5 60.0,128.6 61.9,126.8 63.8,125.0 65.6,123.2 67.5,121.5 69.4,119.8 71.2,118.2 73.1,116.5 75.0,115.0 76.9,113.4 78.8,111.9 80.6,110.4 82.5,109.0 84.4,107.6 86.2,106.2 88.1,104.8 90.0,103.5 91.9,102.2 93.8,101.0 95.6,99.7 97.5,98.5 99.4,97.3 101.2,96.2 103.1,95.1 105.0,94.0 106.9,92.9 108.8,91.8 110.6,90.8 112.5,89.8 114.4,88.8 116.2,87.8 118.1,86.9 120.0,85.9 121.9,85.0 123.8,84.2 125.6,83.3 127.5,82.5 129.4,81.6 131.2,80.8 133.1,80.0 135.0,79.3 136.9,78.5 138.8,77.8 140.6,77.0 142.5,76.3 144.4,75.6 146.2,75.0 148.1,74.3 150.0,73.7 151.9,73.0 153.8,72.4 155.6,71.8 157.5,71.2 159.4,70.6 161.2,70.1 163.1,69.5 165.0,69.0 166.9,68.4 168.8,67.9 170.6,67.4 172.5,66.9 174.4,66.4 176.2,66.0 178.1,65.5 180.0,65.0 181.9,64.6 183.8,64.2 185.6,63.7 187.5,63.3 189.4,62.9 191.2,62.5 193.1,62.1 195.0,61.8 196.9,61.4 198.8,61.0 200.6,60.7 202.5,60.3 204.4,60.0 206.2,59.7 208.1,59.3 210.0,59.0 211.9,58.7 213.8,58.4 215.6,58.1 217.5,57.8 219.4,57.5 221.2,57.3 223.1,57.0 225.0,56.7 226.9,56.5 228.8,56.2 230.6,56.0 232.5,55.7 234.4,55.5 236.2,55.3 238.1,55.0 240.0,54.8 241.9,54.6 243.8,54.4 245.6,54.2 247.5,54.0 249.4,53.8 251.2,53.6 253.1,53.4 255.0,53.2 256.9,53.0 258.8,52.9 260.6,52.7 262.5,52.5 264.4,52.3 266.2,52.2 268.1,52.0 270.0,51.9 271.9,51.7 273.8,51.6 275.6,51.4 277.5,51.3 279.4,51.1 281.2,51.0 283.1,50.9 285.0,50.7 286.9,50.6 288.8,50.5 290.6,50.4 292.5,50.3 294.4,50.1 296.2,50.0 298.1,49.9 300.0,49.8 301.9,49.7 303.8,49.6 305.6,49.5 307.5,49.4 309.4,49.3 311.2,49.2 313.1,49.1 315.0,49.0 316.9,48.9 318.8,48.8 320.6,48.8 322.5,48.7 324.4,48.6 326.2,48.5 328.1,48.4 330.0,48.4 331.9,48.3 333.8,48.2 335.6,48.1 337.5,48.1 339.4,48.0 341.2,47.9 343.1,47.9 345.0,47.8" fill="none" stroke="#8a8f98" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="45.0,145.0 46.9,138.3 48.8,132.0 50.6,126.2 52.5,120.7 54.4,115.7 56.2,110.9 58.1,106.5 60.0,102.4 61.9,98.5 63.8,94.9 65.6,91.6 67.5,88.5 69.4,85.5 71.2,82.8 73.1,80.3 75.0,77.9 76.9,75.7 78.8,73.7 80.6,71.7 82.5,69.9 84.4,68.3 86.2,66.7 88.1,65.2 90.0,63.9 91.9,62.6 93.8,61.4 95.6,60.3 97.5,59.3 99.4,58.3 101.2,57.5 103.1,56.6 105.0,55.8 106.9,55.1 108.8,54.4 110.6,53.8 112.5,53.2 114.4,52.7 116.2,52.1 118.1,51.7 120.0,51.2 121.9,50.8 123.8,50.4 125.6,50.0 127.5,49.7 129.4,49.4 131.2,49.1 133.1,48.8 135.0,48.6 136.9,48.3 138.8,48.1 140.6,47.9 142.5,47.7 144.4,47.5 146.2,47.4 148.1,47.2 150.0,47.0 151.9,46.9 153.8,46.8 155.6,46.7 157.5,46.6 159.4,46.4 161.2,46.3 163.1,46.3 165.0,46.2 166.9,46.1 168.8,46.0 170.6,46.0 172.5,45.9 174.4,45.8 176.2,45.8 178.1,45.7 180.0,45.7 181.9,45.6 183.8,45.6 185.6,45.5 187.5,45.5 189.4,45.5 191.2,45.4 193.1,45.4 195.0,45.4 196.9,45.4 198.8,45.3 200.6,45.3 202.5,45.3 204.4,45.3 206.2,45.3 208.1,45.2 210.0,45.2 211.9,45.2 213.8,45.2 215.6,45.2 217.5,45.2 219.4,45.2 221.2,45.1 223.1,45.1 225.0,45.1 226.9,45.1 228.8,45.1 230.6,45.1 232.5,45.1 234.4,45.1 236.2,45.1 238.1,45.1 240.0,45.1 241.9,45.1 243.8,45.1 245.6,45.1 247.5,45.1 249.4,45.1 251.2,45.0 253.1,45.0 255.0,45.0 256.9,45.0 258.8,45.0 260.6,45.0 262.5,45.0 264.4,45.0 266.2,45.0 268.1,45.0 270.0,45.0 271.9,45.0 273.8,45.0 275.6,45.0 277.5,45.0 279.4,45.0 281.2,45.0 283.1,45.0 285.0,45.0 286.9,45.0 288.8,45.0 290.6,45.0 292.5,45.0 294.4,45.0 296.2,45.0 298.1,45.0 300.0,45.0 301.9,45.0 303.8,45.0 305.6,45.0 307.5,45.0 309.4,45.0 311.2,45.0 313.1,45.0 315.0,45.0 316.9,45.0 318.8,45.0 320.6,45.0 322.5,45.0 324.4,45.0 326.2,45.0 328.1,45.0 330.0,45.0 331.9,45.0 333.8,45.0 335.6,45.0 337.5,45.0 339.4,45.0 341.2,45.0 343.1,45.0 345.0,45.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="45.0,145.0 45.0,45.0 345.0,45.0" fill="none" stroke="#e5484d" stroke-width="3" stroke-linejoin="round"/>
+<text x="135.0" y="33.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">R = 0: jumps at once</text>
+<text x="114.0" y="65.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">small R</text>
+<text x="159.0" y="85.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">large R</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec1-capacitor');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
@@ -22134,35 +22430,83 @@ So the capacitor charges **at once**. Options (A) and (B) need resistance in the
     VALUES (subj, tid, 'NUMERICAL', 'In the figure shown, all elements used are ideal. For time t < 0, S₁ remained closed and S₂ open. At t = 0, S₁ is opened and S₂ is closed. If the voltage...', 'In the figure shown, all elements used are ideal. For time t < 0, S₁ remained closed and S₂ open. At t = 0, S₁ is opened and S₂ is closed. If the voltage $V_{c2}$ across the capacitor C₂ at t = 0 is zero, the voltage across the capacitor combination at t = 0⁺ will be
 
 ![Figure](fig:q-gate2009-22)
-', '**Idea used:** charge sharing: total charge is conserved, $V = \dfrac{C_1V_1 + C_2V_2}{C_1 + C_2}$ (see *The capacitor → Charge sharing between two capacitors*).
+', '**Answer: (A) 1 V.**
 
-1. For $t < 0$, S₁ is closed: C₁ (1 F) sits across the 3 V source, so $V_{C1} = 3$ V and $Q_1 = 1\times3 = 3$ C. C₂ (2 F) is uncharged.
-2. At $t = 0$, S₁ opens (the source is cut off) and S₂ closes: C₁ and C₂ are now in parallel, isolated from the source.
-3. No charge can leave this pair, so total charge stays 3 C. Total capacitance $= 1 + 2 = 3$ F.
-4. $V = \dfrac{3}{3} = 1$ V, reached instantly (ideal elements, impulse current).
+### The idea
+Two water tanks stand side by side. One has water, the other is empty. Open the pipe between them. The water flows until both have the **same level**. No water is lost, but the level becomes lower.
 
-(Energy check: before $\tfrac12\times1\times9 = 4.5$ J, after $\tfrac12\times3\times1 = 1.5$ J. 3 J is lost in the switching. Charge is conserved, energy is not.)
+Capacitors do the same. The charge is the water, the voltage is the level and the capacitance is the width of the tank.
 
-**Without a calculator:** $Q = 1 \times 3 = 3$ C shared over $1 + 2 = 3$ F ⇒ 1 V.
+![Before: one charged and one empty capacitor. After closing the switch both are at the same voltage; the charge is kept](fig:sol-gate-2009-22)
 
-**Answer: (A) 1 V.**
+```formula
+$$\text{Total charge before} = \text{total charge after}$$
+$$V = \frac{C_1V_1 + C_2V_2}{C_1 + C_2}$$
+```
+
+*(The picture shows other values. The rule is the same.)*
+
+### This question, step by step
+1. **Before** ($t < 0$): S₁ is closed, so $C_1 = 1$ F is across the 3 V source. Its charge is $1 \times 3 = 3$ C.
+2. $C_2 = 2$ F is empty: 0 V, 0 C.
+3. **At $t = 0$:** S₁ opens, so the source is cut off. No charge can come or go. S₂ closes, so the two capacitors stand side by side.
+4. Total charge 3 C, total capacitance $1 + 2 = 3$ F.
+5. $V = \dfrac{3}{3} = 1$ V. Option **(A)**.
+
+### But a capacitor''s voltage cannot jump?
+Right, as long as the current is finite. Here the parts are ideal and there is no resistance at all. The current is an infinitely tall, infinitely short pulse (an impulse). So the voltage does jump.
+
+**Energy:** before $\frac12 \times 1 \times 9 = 4.5$ J, after $\frac12 \times 3 \times 1 = 1.5$ J. The missing 3 J is lost in the spark and in the wires. Charge is kept, energy is **not**.
+
+### Why not the others
+- **(D) 3 V** says nothing happens. Then 6 C more would have to come from nowhere.
+- **(C) 1.5 V** is the plain average. It would be right for two **equal** capacitors.
+- **(B) 2 V** gives the wrong weight: $\dfrac{2}{3}$ in place of $\dfrac{1}{3}$ of 3 V.
+
+```remember
+Charge sharing: keep the charge, not the energy. The bigger empty capacitor pulls the voltage down more.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2009-22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the figure shown, all elements used are ideal. For time t < 0, S₁ remained closed and S₂ open. At t = 0, S₁ is opened and S₂ is closed. If the voltage...'), stem_md = 'In the figure shown, all elements used are ideal. For time t < 0, S₁ remained closed and S₂ open. At t = 0, S₁ is opened and S₂ is closed. If the voltage $V_{c2}$ across the capacitor C₂ at t = 0 is zero, the voltage across the capacitor combination at t = 0⁺ will be
 
 ![Figure](fig:q-gate2009-22)
-', solution_md = '**Idea used:** charge sharing: total charge is conserved, $V = \dfrac{C_1V_1 + C_2V_2}{C_1 + C_2}$ (see *The capacitor → Charge sharing between two capacitors*).
+', solution_md = '**Answer: (A) 1 V.**
 
-1. For $t < 0$, S₁ is closed: C₁ (1 F) sits across the 3 V source, so $V_{C1} = 3$ V and $Q_1 = 1\times3 = 3$ C. C₂ (2 F) is uncharged.
-2. At $t = 0$, S₁ opens (the source is cut off) and S₂ closes: C₁ and C₂ are now in parallel, isolated from the source.
-3. No charge can leave this pair, so total charge stays 3 C. Total capacitance $= 1 + 2 = 3$ F.
-4. $V = \dfrac{3}{3} = 1$ V, reached instantly (ideal elements, impulse current).
+### The idea
+Two water tanks stand side by side. One has water, the other is empty. Open the pipe between them. The water flows until both have the **same level**. No water is lost, but the level becomes lower.
 
-(Energy check: before $\tfrac12\times1\times9 = 4.5$ J, after $\tfrac12\times3\times1 = 1.5$ J. 3 J is lost in the switching. Charge is conserved, energy is not.)
+Capacitors do the same. The charge is the water, the voltage is the level and the capacitance is the width of the tank.
 
-**Without a calculator:** $Q = 1 \times 3 = 3$ C shared over $1 + 2 = 3$ F ⇒ 1 V.
+![Before: one charged and one empty capacitor. After closing the switch both are at the same voltage; the charge is kept](fig:sol-gate-2009-22)
 
-**Answer: (A) 1 V.**
+```formula
+$$\text{Total charge before} = \text{total charge after}$$
+$$V = \frac{C_1V_1 + C_2V_2}{C_1 + C_2}$$
+```
+
+*(The picture shows other values. The rule is the same.)*
+
+### This question, step by step
+1. **Before** ($t < 0$): S₁ is closed, so $C_1 = 1$ F is across the 3 V source. Its charge is $1 \times 3 = 3$ C.
+2. $C_2 = 2$ F is empty: 0 V, 0 C.
+3. **At $t = 0$:** S₁ opens, so the source is cut off. No charge can come or go. S₂ closes, so the two capacitors stand side by side.
+4. Total charge 3 C, total capacitance $1 + 2 = 3$ F.
+5. $V = \dfrac{3}{3} = 1$ V. Option **(A)**.
+
+### But a capacitor''s voltage cannot jump?
+Right, as long as the current is finite. Here the parts are ideal and there is no resistance at all. The current is an infinitely tall, infinitely short pulse (an impulse). So the voltage does jump.
+
+**Energy:** before $\frac12 \times 1 \times 9 = 4.5$ J, after $\frac12 \times 3 \times 1 = 1.5$ J. The missing 3 J is lost in the spark and in the wires. Charge is kept, energy is **not**.
+
+### Why not the others
+- **(D) 3 V** says nothing happens. Then 6 C more would have to come from nowhere.
+- **(C) 1.5 V** is the plain average. It would be right for two **equal** capacitors.
+- **(B) 2 V** gives the wrong weight: $\dfrac{2}{3}$ in place of $\dfrac{1}{3}$ of 3 V.
+
+```remember
+Charge sharing: keep the charge, not the energy. The bigger empty capacitor pulls the voltage down more.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2009-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '22', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22175,6 +22519,35 @@ So the capacitor charges **at once**. Options (A) and (B) need resistance in the
   DELETE FROM question_mcq_option WHERE question_id = qid;
   INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2009-22', '<svg width="300" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-18.1 -135.6490947633379 260.564 140.24909476333792"><path d="M 47.51 -109.05 a 9 13.5 0 0 1 4.63 13.43" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 41.369 -112.403 L 48.807 -111.419 L 46.219 -106.679 Z" style="stroke:currentColor;fill:currentColor;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 141.11 -114.45 a 9 13.5 0 0 1 4.63 13.43" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 144.921 -94.072 L 143.057 -101.339 L 148.42 -100.709 Z" style="stroke:currentColor;fill:currentColor;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 0.0,-0.0 L 0,-36.675 M 0,-56.925 L 0,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 13.500000000000004,-56.925000000000004 L -13.5,-56.925" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 6.750000000000003,-50.175000000000004 L -6.75,-50.175" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 13.500000000000002,-43.425000000000004 L -13.5,-43.425" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 6.750000000000002,-36.675000000000004 L -6.75,-36.675" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 5.731347020009614e-15,-93.60000000000001 L 28.8,-93.6 M 37.44,-97.2 L 57.6,-109.8 M 64.8,-93.6 L 93.6,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-93.60000000000001 L 93.6,-50.04 M 102.6,-50.04 L 84.6,-50.04 M 102.6,-43.56 L 84.6,-43.56 M 93.6,-43.56 L 93.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.6,-1.5987211554602254e-14 L 46.8,-0 L 0,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-93.60000000000001 L 122.4,-93.6 M 131.04,-97.2 L 151.2,-109.8 M 158.4,-93.6 L 187.2,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 187.20000000000002,-93.60000000000001 L 187.2,-50.04 M 196.2,-50.04 L 178.2,-50.04 M 196.2,-43.56 L 178.2,-43.56 M 187.2,-43.56 L 187.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 187.2,-1.5987211554602254e-14 L 140.4,-0 L 93.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="17.1" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="17.1" dy="13">3 V</tspan></text><circle cx="33.12" cy="-93.6" r="4.32" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="60.48" cy="-93.6" r="4.32" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><text x="46.80000000000001" y="-126.4" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="46.80000000000001" dy="13">S₁</tspan></text><text x="106.19999999999999" y="-59.80000000000001" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="106.19999999999999" dy="13">C₁  1 F</tspan></text><circle cx="126.72" cy="-93.6" r="4.32" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="154.08" cy="-93.6" r="4.32" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><text x="140.4" y="-131.0490947633379" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="140.4" dy="13">S₂</tspan></text><text x="199.79999999999998" y="-59.80000000000001" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="199.79999999999998" dy="13">C₂  2 F</tspan></text></svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2009-22', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 275">
+<text x="160.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Before: switch open</text>
+<polyline points="70.0,60.0 140.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="140.0" y1="60.0" x2="176.0" y2="42.0" stroke="currentColor" stroke-width="1.8"/>
+<circle cx="140.0" cy="60.0" r="3" fill="currentColor"/><circle cx="180.0" cy="60.0" r="3" fill="currentColor"/>
+<polyline points="180.0,60.0 250.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="70.0,60.0 70.0,104.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="70.0,116.0 70.0,160.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="250.0,60.0 250.0,104.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="250.0,116.0 250.0,160.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="70.0,160.0 250.0,160.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="48.0" y1="104.0" x2="92.0" y2="104.0" stroke="currentColor" stroke-width="2.6"/><line x1="48.0" y1="116.0" x2="92.0" y2="116.0" stroke="currentColor" stroke-width="2.6"/><line x1="228.0" y1="104.0" x2="272.0" y2="104.0" stroke="currentColor" stroke-width="2.6"/><line x1="228.0" y1="116.0" x2="272.0" y2="116.0" stroke="currentColor" stroke-width="2.6"/>
+<text x="42.0" y="110.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">4 µF</text><text x="278.0" y="110.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">1 µF</text>
+<text x="160.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">4 µF at 50 V: Q = 200 µC</text>
+<text x="160.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">1 µF at 0 V: Q = 0</text>
+<text x="160.0" y="220.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">energy = ½·4µ·2500 = 5 mJ</text>
+<text x="510.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">After: switch closed</text>
+<polyline points="420.0,60.0 490.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="490.0,60.0 530.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="490.0" cy="60.0" r="3" fill="currentColor"/><circle cx="530.0" cy="60.0" r="3" fill="currentColor"/>
+<polyline points="530.0,60.0 600.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="420.0,60.0 420.0,104.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="420.0,116.0 420.0,160.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="600.0,60.0 600.0,104.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="600.0,116.0 600.0,160.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="420.0,160.0 600.0,160.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="398.0" y1="104.0" x2="442.0" y2="104.0" stroke="currentColor" stroke-width="2.6"/><line x1="398.0" y1="116.0" x2="442.0" y2="116.0" stroke="currentColor" stroke-width="2.6"/><line x1="578.0" y1="104.0" x2="622.0" y2="104.0" stroke="currentColor" stroke-width="2.6"/><line x1="578.0" y1="116.0" x2="622.0" y2="116.0" stroke="currentColor" stroke-width="2.6"/>
+<text x="392.0" y="110.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">4 µF</text><text x="628.0" y="110.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">1 µF</text>
+<text x="510.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">same total Q = 200 µC on 5 µF</text>
+<text x="510.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">common V = 200/5 = 40 V</text>
+<text x="510.0" y="220.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">energy = ½·5µ·1600 = 4 mJ</text>
+<line x1="318.0" y1="110.0" x2="341.0" y2="110.0" stroke="#8a8f98" stroke-width="2"/><polygon points="350.0,110.0 341.0,114.0 341.0,106.0" fill="#8a8f98"/>
+<text x="345.0" y="260.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Charge is kept (it has nowhere to go); 1 mJ of energy is lost on the way.</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec1-capacitor');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
@@ -22290,41 +22663,73 @@ Of this, $\tfrac12CV^2 = 50$ J is stored in the capacitor and 50 J is lost as he
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'When a periodic triangular voltage of peak amplitude 1 V and frequency 0.5 Hz is applied to a parallel combination of 1 Ω resistance and 1 F capacitance,...', 'When a periodic triangular voltage of peak amplitude 1 V and frequency 0.5 Hz is applied to a parallel combination of 1 Ω resistance and 1 F capacitance, the current through the voltage source has wave-form
-', '**Idea used:** in parallel, the source current is the sum of the branch currents: $i = \dfrac{v}{R} + C\dfrac{dv}{dt}$ (see *The capacitor → Two useful circuit cases*).
+', '**Answer: (D) the wave that jumps up, rises along a slope, jumps down and falls along a slope.**
 
-1. Frequency 0.5 Hz ⇒ period 2 s. The voltage goes from –1 V to +1 V in 1 s and back in 1 s, so its slope is ±2 V/s.
-2. **Resistor current** $v/R = v$: a triangle of ±1 A, the same shape as $v$.
-3. **Capacitor current** $C\,dv/dt = \pm2$ A: a square wave, +2 A while $v$ rises, –2 A while $v$ falls.
-4. **Total:** while $v$ is rising, $i = +2\ \text{A} + (\text{a rising line})$: a **high level with a top that slopes upward**. While $v$ is falling, $i = -2\ \text{A} + (\text{a falling line})$: a **low level whose segment slopes downward**. At every turning point of $v$ the square part jumps.
+### The idea
+In a parallel circuit both parts get the **same voltage**, and the source gives the **sum** of the two currents. So find each current alone, then add the pictures.
 
-So the waveform is a square wave with sloping segments: the upper segments slope **up** and the lower segments slope **down**.
-- (A) is a pure square wave: it forgets the resistor current.
-- (B) is a sawtooth: wrong shape.
-- (C) has the slopes the wrong way (upper parts falling).
-- (D) matches.
+- A **resistor** copies the voltage: $i_R = \dfrac{v}{R}$.
+- A **capacitor** looks at the **slope** of the voltage: $i_C = C\dfrac{dv}{dt}$. A steady climb gives a constant current.
 
-**Without a calculator:** No arithmetic needed: decide the shape (square from C, triangle from R) and the direction of the slopes.
+![A triangle voltage: the resistor current is a triangle, the capacitor current is a square wave, and their sum jumps and slopes](fig:sol-gate-1999-rc-triangular)
 
-**Answer: (D).**
+```formula
+$$i = \frac{v}{R} + C\,\frac{dv}{dt}$$
+```
+
+### This question, step by step
+1. Frequency 0.5 Hz means one full cycle takes 2 s. The voltage climbs from −1 V to +1 V in 1 s, then falls back in 1 s.
+2. **Slope:** 2 V in 1 s, so $+2$ V/s when climbing and $-2$ V/s when falling.
+3. **Resistor current:** the same triangle, between −1 A and +1 A.
+4. **Capacitor current:** $1 \times (\pm2) = \pm2$ A, a square wave.
+5. **Sum while climbing:** $2 + (\text{from } -1 \text{ to } +1)$, so it goes from 1 A to 3 A along a slope.
+6. **Sum while falling:** $-2 + (\text{from } +1 \text{ to } -1)$, so it goes from −1 A to −3 A.
+7. At each corner of the triangle it jumps by 4 A. This is picture **(D)**.
+
+### Why not the others
+Look for two marks: **jumps** (from the capacitor) and **sloping tops that move away from zero** (from the resistor).
+- A plain triangle has no jumps. It would be the resistor alone.
+- A plain square wave has flat tops. It would be the capacitor alone.
+- Tops that slope the other way would mean that the resistor current is subtracted.
+
+```remember
+Capacitor: slope of $v$. Inductor: slope of $i$. Triangle in → square out. In parallel add currents, in series add voltages.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'TWO_SOURCES', 'gate-1999-rc-triangular', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'When a periodic triangular voltage of peak amplitude 1 V and frequency 0.5 Hz is applied to a parallel combination of 1 Ω resistance and 1 F capacitance,...'), stem_md = 'When a periodic triangular voltage of peak amplitude 1 V and frequency 0.5 Hz is applied to a parallel combination of 1 Ω resistance and 1 F capacitance, the current through the voltage source has wave-form
-', solution_md = '**Idea used:** in parallel, the source current is the sum of the branch currents: $i = \dfrac{v}{R} + C\dfrac{dv}{dt}$ (see *The capacitor → Two useful circuit cases*).
+', solution_md = '**Answer: (D) the wave that jumps up, rises along a slope, jumps down and falls along a slope.**
 
-1. Frequency 0.5 Hz ⇒ period 2 s. The voltage goes from –1 V to +1 V in 1 s and back in 1 s, so its slope is ±2 V/s.
-2. **Resistor current** $v/R = v$: a triangle of ±1 A, the same shape as $v$.
-3. **Capacitor current** $C\,dv/dt = \pm2$ A: a square wave, +2 A while $v$ rises, –2 A while $v$ falls.
-4. **Total:** while $v$ is rising, $i = +2\ \text{A} + (\text{a rising line})$: a **high level with a top that slopes upward**. While $v$ is falling, $i = -2\ \text{A} + (\text{a falling line})$: a **low level whose segment slopes downward**. At every turning point of $v$ the square part jumps.
+### The idea
+In a parallel circuit both parts get the **same voltage**, and the source gives the **sum** of the two currents. So find each current alone, then add the pictures.
 
-So the waveform is a square wave with sloping segments: the upper segments slope **up** and the lower segments slope **down**.
-- (A) is a pure square wave: it forgets the resistor current.
-- (B) is a sawtooth: wrong shape.
-- (C) has the slopes the wrong way (upper parts falling).
-- (D) matches.
+- A **resistor** copies the voltage: $i_R = \dfrac{v}{R}$.
+- A **capacitor** looks at the **slope** of the voltage: $i_C = C\dfrac{dv}{dt}$. A steady climb gives a constant current.
 
-**Without a calculator:** No arithmetic needed: decide the shape (square from C, triangle from R) and the direction of the slopes.
+![A triangle voltage: the resistor current is a triangle, the capacitor current is a square wave, and their sum jumps and slopes](fig:sol-gate-1999-rc-triangular)
 
-**Answer: (D).**
+```formula
+$$i = \frac{v}{R} + C\,\frac{dv}{dt}$$
+```
+
+### This question, step by step
+1. Frequency 0.5 Hz means one full cycle takes 2 s. The voltage climbs from −1 V to +1 V in 1 s, then falls back in 1 s.
+2. **Slope:** 2 V in 1 s, so $+2$ V/s when climbing and $-2$ V/s when falling.
+3. **Resistor current:** the same triangle, between −1 A and +1 A.
+4. **Capacitor current:** $1 \times (\pm2) = \pm2$ A, a square wave.
+5. **Sum while climbing:** $2 + (\text{from } -1 \text{ to } +1)$, so it goes from 1 A to 3 A along a slope.
+6. **Sum while falling:** $-2 + (\text{from } +1 \text{ to } -1)$, so it goes from −1 A to −3 A.
+7. At each corner of the triangle it jumps by 4 A. This is picture **(D)**.
+
+### Why not the others
+Look for two marks: **jumps** (from the capacitor) and **sloping tops that move away from zero** (from the resistor).
+- A plain triangle has no jumps. It would be the resistor alone.
+- A plain square wave has flat tops. It would be the capacitor alone.
+- Tops that slope the other way would mean that the resistor current is subtracted.
+
+```remember
+Capacitor: slope of $v$. Inductor: slope of $i$. Triangle in → square out. In parallel add currents, in series add voltages.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'TWO_SOURCES', content_key = 'gate-1999-rc-triangular', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1999'), '2.4', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22335,6 +22740,18 @@ So the waveform is a square wave with sloping segments: the upper segments slope
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '![Option C](fig:q-gate1999-rc-c)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '![Option D](fig:q-gate1999-rc-d)', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-1999-rc-triangular', '<svg xmlns="http://www.w3.org/2000/svg" width="410" viewBox="0 0 410 235">
+<line x1="80.0" y1="40.0" x2="390.0" y2="40.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="70.0" y="40.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">v and i_R</text>
+<polyline points="80.0,49.0 155.0,31.0 155.0,31.0 230.0,49.0 230.0,49.0 305.0,31.0 305.0,31.0 380.0,49.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="80.0" y1="115.0" x2="390.0" y2="115.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="70.0" y="115.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">i_C</text>
+<polyline points="80.0,97.0 155.0,97.0 155.0,133.0 230.0,133.0 230.0,97.0 305.0,97.0 305.0,133.0 380.0,133.0" fill="none" stroke="#1f9d55" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="80.0" y1="190.0" x2="390.0" y2="190.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="70.0" y="190.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">sum</text>
+<polyline points="80.0,181.0 155.0,163.0 155.0,199.0 230.0,217.0 230.0,181.0 305.0,163.0 305.0,199.0 380.0,217.0" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate1999-rc-a', '<svg xmlns="http://www.w3.org/2000/svg" width="260" viewBox="0 0 260 120">
 <line x1="44.6" y1="56.0" x2="245.5" y2="56.0" stroke="currentColor" stroke-width="1.2"/>
 <polygon points="247.5,56.0 241.5,53.0 241.5,59.0" fill="currentColor"/>
@@ -22344,7 +22761,7 @@ So the waveform is a square wave with sloping segments: the upper segments slope
 <text x="50.6" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">i</text>
 <polyline points="44.6,34.9 90.1,34.9 90.2,77.1 135.7,77.1 135.8,34.9 181.3,34.9 181.4,77.1 226.9,77.1" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
 </svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate1999-rc-b', '<svg xmlns="http://www.w3.org/2000/svg" width="260" viewBox="0 0 260 120">
 <line x1="44.6" y1="56.0" x2="245.5" y2="56.0" stroke="currentColor" stroke-width="1.2"/>
 <polygon points="247.5,56.0 241.5,53.0 241.5,59.0" fill="currentColor"/>
@@ -22354,7 +22771,7 @@ So the waveform is a square wave with sloping segments: the upper segments slope
 <text x="50.6" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">i</text>
 <polyline points="44.6,77.1 90.2,34.9 90.2,77.1 135.8,34.9 135.8,77.1 181.3,34.9 181.3,77.1 226.9,34.9" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
 </svg>
-', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 3) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate1999-rc-c', '<svg xmlns="http://www.w3.org/2000/svg" width="260" viewBox="0 0 260 120">
 <line x1="44.6" y1="56.0" x2="245.5" y2="56.0" stroke="currentColor" stroke-width="1.2"/>
 <polygon points="247.5,56.0 241.5,53.0 241.5,59.0" fill="currentColor"/>
@@ -22364,7 +22781,7 @@ So the waveform is a square wave with sloping segments: the upper segments slope
 <text x="50.6" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">i</text>
 <polyline points="44.6,24.4 90.1,45.4 90.2,87.6 135.7,66.6 135.8,24.4 181.3,45.4 181.4,87.6 226.9,66.6" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
 </svg>
-', 3) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 4) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate1999-rc-d', '<svg xmlns="http://www.w3.org/2000/svg" width="260" viewBox="0 0 260 120">
 <line x1="44.6" y1="56.0" x2="245.5" y2="56.0" stroke="currentColor" stroke-width="1.2"/>
 <polygon points="247.5,56.0 241.5,53.0 241.5,59.0" fill="currentColor"/>
@@ -22374,7 +22791,7 @@ So the waveform is a square wave with sloping segments: the upper segments slope
 <text x="50.6" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">i</text>
 <polyline points="44.6,45.4 90.1,24.4 90.2,66.6 135.7,87.6 135.8,45.4 181.3,24.4 181.4,66.6 226.9,87.6" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
 </svg>
-', 4) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 5) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec1-capacitor');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
@@ -22722,39 +23139,81 @@ Why not (A)? A constant voltage $V$ across an ideal inductor gives $di/dt = V/L$
     VALUES (subj, tid, 'NUMERICAL', 'Fig. shows the waveform of the current passing through an inductor of resistance 1 Ω and inductance 2 H. The energy absorbed by the inductor in the first...', 'Fig. shows the waveform of the current passing through an inductor of resistance 1 Ω and inductance 2 H. The energy absorbed by the inductor in the first four seconds is
 
 ![Figure](fig:q-gate2003-ind-energy)
-', '**Idea used:** a real coil = R in series with L. Energy absorbed = heat in R + energy stored in L (see *The inductor → Energy taken by a real coil*).
+', '**Answer: (C) 132 J.**
 
-The current rises linearly from 0 to 6 A in 2 s ($i = 3t$), then stays at 6 A up to 4 s.
+### The idea
+A real coil is two things in one: a **resistance** (its wire) and an **inductance** (its magnetic field). Energy goes into both, but they treat it differently.
 
-1. **Stored in L at 4 s:** $\tfrac12Li^2 = \tfrac12\times2\times6^2 = 36$ J.
-2. **Heat in R, 0–2 s:** $\int_0^2 (3t)^2\times1\,dt = 9\cdot\dfrac{t^3}{3}\Big|_0^2 = 3\times8 = 24$ J.
-3. **Heat in R, 2–4 s:** $6^2\times1\times2 = 72$ J.
-4. **Total absorbed** $= 36 + 24 + 72 = 132$ J.
+- The resistance turns it into **heat**. It is lost for ever.
+- The inductance **stores** it in the magnetic field. It can be given back later.
 
-Traps: 144 J is $36\times4$ (heat at 6 A for the full 4 s, forgetting the ramp and the stored energy). 168 J adds the stored energy to that wrong heat.
+"Energy absorbed by the coil" means both together.
 
-**Without a calculator:** Learn this shortcut: for a current that ramps linearly from 0 to $I$ in time $T$, the heat in $R$ is $\dfrac{I^2RT}{3}$. Here $\frac{36 \times 1 \times 2}{3} = 24$ J. Then $36 + 24 + 72 = 132$.
+![The current rises to 6 A in 2 s and stays there](fig:sol-gate-2003-inductor-energy)
 
-**Answer: (C) 132 J.**
+```formula
+$$W = \underbrace{\int i^2R\,dt}_{\text{heat}} + \underbrace{\frac12LI^2}_{\text{stored}}$$
+The stored part depends only on the **final** current.
+```
+
+### This question, step by step
+The current is $i = 3t$ from 0 to 2 s, and then 6 A up to 4 s.
+
+1. **Stored at 4 s:** $\frac12 \times 2 \times 6^2 = 36$ J.
+2. **Heat, 2 s to 4 s:** the current is steady. $6^2 \times 1 \times 2 = 72$ J.
+3. **Heat, 0 to 2 s:** the current is a ramp. The mean square of a ramp is one third of the peak square: $\dfrac{36}{3} = 12$. Heat $= 12 \times 1 \times 2 = 24$ J.
+4. Total: $36 + 72 + 24 = 132$ J. Option **(C)**.
+
+### Why not the others
+- **(D) 168 J** counts the stored 36 J twice ($132 + 36$).
+- **(A) 144 J** is $36 \times 1 \times 4$: heat only, as if the current were 6 A all the time.
+- **(B) 98 J** is close to the heat alone ($72 + 24 = 96$). The stored energy was forgotten.
+
+**Sense check:** heat alone is 96 J, so the answer must be more than 96.
+
+```remember
+Ramp: mean square = peak²/3. Steady: peak². Stored energy: look only at the last value of the current.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'TWO_SOURCES', 'gate-2003-inductor-energy', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Fig. shows the waveform of the current passing through an inductor of resistance 1 Ω and inductance 2 H. The energy absorbed by the inductor in the first...'), stem_md = 'Fig. shows the waveform of the current passing through an inductor of resistance 1 Ω and inductance 2 H. The energy absorbed by the inductor in the first four seconds is
 
 ![Figure](fig:q-gate2003-ind-energy)
-', solution_md = '**Idea used:** a real coil = R in series with L. Energy absorbed = heat in R + energy stored in L (see *The inductor → Energy taken by a real coil*).
+', solution_md = '**Answer: (C) 132 J.**
 
-The current rises linearly from 0 to 6 A in 2 s ($i = 3t$), then stays at 6 A up to 4 s.
+### The idea
+A real coil is two things in one: a **resistance** (its wire) and an **inductance** (its magnetic field). Energy goes into both, but they treat it differently.
 
-1. **Stored in L at 4 s:** $\tfrac12Li^2 = \tfrac12\times2\times6^2 = 36$ J.
-2. **Heat in R, 0–2 s:** $\int_0^2 (3t)^2\times1\,dt = 9\cdot\dfrac{t^3}{3}\Big|_0^2 = 3\times8 = 24$ J.
-3. **Heat in R, 2–4 s:** $6^2\times1\times2 = 72$ J.
-4. **Total absorbed** $= 36 + 24 + 72 = 132$ J.
+- The resistance turns it into **heat**. It is lost for ever.
+- The inductance **stores** it in the magnetic field. It can be given back later.
 
-Traps: 144 J is $36\times4$ (heat at 6 A for the full 4 s, forgetting the ramp and the stored energy). 168 J adds the stored energy to that wrong heat.
+"Energy absorbed by the coil" means both together.
 
-**Without a calculator:** Learn this shortcut: for a current that ramps linearly from 0 to $I$ in time $T$, the heat in $R$ is $\dfrac{I^2RT}{3}$. Here $\frac{36 \times 1 \times 2}{3} = 24$ J. Then $36 + 24 + 72 = 132$.
+![The current rises to 6 A in 2 s and stays there](fig:sol-gate-2003-inductor-energy)
 
-**Answer: (C) 132 J.**
+```formula
+$$W = \underbrace{\int i^2R\,dt}_{\text{heat}} + \underbrace{\frac12LI^2}_{\text{stored}}$$
+The stored part depends only on the **final** current.
+```
+
+### This question, step by step
+The current is $i = 3t$ from 0 to 2 s, and then 6 A up to 4 s.
+
+1. **Stored at 4 s:** $\frac12 \times 2 \times 6^2 = 36$ J.
+2. **Heat, 2 s to 4 s:** the current is steady. $6^2 \times 1 \times 2 = 72$ J.
+3. **Heat, 0 to 2 s:** the current is a ramp. The mean square of a ramp is one third of the peak square: $\dfrac{36}{3} = 12$. Heat $= 12 \times 1 \times 2 = 24$ J.
+4. Total: $36 + 72 + 24 = 132$ J. Option **(C)**.
+
+### Why not the others
+- **(D) 168 J** counts the stored 36 J twice ($132 + 36$).
+- **(A) 144 J** is $36 \times 1 \times 4$: heat only, as if the current were 6 A all the time.
+- **(B) 98 J** is close to the heat alone ($72 + 24 = 96$). The stored energy was forgotten.
+
+**Sense check:** heat alone is 96 J, so the answer must be more than 96.
+
+```remember
+Ramp: mean square = peak²/3. Steady: peak². Stored energy: look only at the last value of the current.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'TWO_SOURCES', content_key = 'gate-2003-inductor-energy', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '1', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22783,6 +23242,24 @@ Traps: 144 J is $36\times4$ (heat at 6 A for the full 4 s, forgetting the ramp a
 <polyline points="40.0,124.0 124.6,39.2 243.0,39.2" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2003-inductor-energy', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 205">
+<line x1="45.0" y1="150.0" x2="365.0" y2="150.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="367.0,150.0 361.0,147.0 361.0,153.0" fill="currentColor"/>
+<line x1="45.0" y1="150.0" x2="45.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="45.0,15.0 42.0,21.0 48.0,21.0" fill="currentColor"/>
+<text x="365.0" y="180.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t (s)</text>
+<text x="51.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">i (A)</text>
+<polygon points="45.0,150.0 179.8,42.9 179.8,150.0" stroke="none" stroke-width="0" fill="#d9822b" fill-opacity="0.2"/>
+<polygon points="179.8,150.0 179.8,42.9 314.6,42.9 314.6,150.0" stroke="none" stroke-width="0" fill="#e5484d" fill-opacity="0.16"/>
+<polyline points="45.0,150.0 179.8,42.9 314.6,42.9" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="136.0" y="121.4" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">24 J</text>
+<text x="247.2" y="96.4" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">heat 72 J</text>
+<text x="317.9" y="42.9" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">stored 36 J</text>
+<line x1="179.8" y1="147.0" x2="179.8" y2="153.0" stroke="currentColor" stroke-width="1.2"/><text x="179.8" y="165.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="314.6" y1="147.0" x2="314.6" y2="153.0" stroke="currentColor" stroke-width="1.2"/><text x="314.6" y="165.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<text x="39.0" y="42.9" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">6</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec1-inductor');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
@@ -22798,35 +23275,79 @@ Traps: 144 J is $36\times4$ (heat at 6 A for the full 4 s, forgetting the ramp a
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A coil has a resistance of 10 Ω and an inductance of 15 H. The voltage across the terminals of the coil at the instant when the current is 10 A and...', 'A coil has a resistance of 10 Ω and an inductance of 15 H. The voltage across the terminals of the coil at the instant when the current is 10 A and increasing at a rate 5 A/sec is
-', '**Idea used:** a real coil: $v = Ri + L\,\dfrac{di}{dt}$ (see *The inductor → A real coil*).
+', '**Answer: (C) 175 V.**
 
-- Resistive part: $Ri = 10\times10 = 100$ V.
-- Inductive part: $L\,\dfrac{di}{dt} = 15\times5 = 75$ V.
-- Total: $v = 100 + 75 = 175$ V.
+### The idea
+A coil of wire does two jobs at the same time.
 
-Traps: 100 V forgets the inductance; 75 V forgets the resistance. Both parts act together at the same instant.
+- Its wire has **resistance**. It needs a voltage $Ri$ to push the current through. This depends on **how much** current flows.
+- Its magnetic field has **inertia**, like a heavy trolley. It needs an extra voltage $L\dfrac{di}{dt}$ only when the current is **changing**. This depends on **how fast** it changes.
 
-**Without a calculator:** $10 \times 10 = 100$, $15 \times 5 = 75$, total 175.
+The two are in series, so the voltages add.
 
-**Asked before:** the same question (same coil, same rate of rise) was asked in UPSC ESE Electronics & Telecom 2019, with slightly different options.
+![A real coil drawn as R in series with an ideal L](fig:sol-apdcl-2023-46)
 
-**Answer: (C) 175 V.**
+```formula
+$$v = Ri + L\frac{di}{dt}$$
+```
+
+Think of pushing the trolley: one part of your push fights friction (depends on speed), the other part speeds it up.
+
+### This question, step by step
+1. Resistance part: $10 \times 10 = 100$ V.
+2. Inductance part: $15 \times 5 = 75$ V. The current is **increasing**, so this part is plus.
+3. Total: $100 + 75 = 175$ V. Option **(C)**.
+
+### Why not the others
+- **(A) 100 V** is the resistance part alone. It would be right for a steady current.
+- **(B) 150 V** is $15 \times 10$: the inductance was multiplied by the current, not by its rate of change.
+- **(D) 200 V** does not come from any correct step.
+
+If the current were **falling** at 5 A/s, the answer would be $100 - 75 = 25$ V. The coil would help the source.
+
+```remember
+$R$ goes with the current, $L$ goes with its rate of change. In dc steady state $di/dt = 0$, so a coil is just a wire with resistance.
+```
+
+**Asked before (APSC):** APDCL 2023 Q46.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-46', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A coil has a resistance of 10 Ω and an inductance of 15 H. The voltage across the terminals of the coil at the instant when the current is 10 A and...'), stem_md = 'A coil has a resistance of 10 Ω and an inductance of 15 H. The voltage across the terminals of the coil at the instant when the current is 10 A and increasing at a rate 5 A/sec is
-', solution_md = '**Idea used:** a real coil: $v = Ri + L\,\dfrac{di}{dt}$ (see *The inductor → A real coil*).
+', solution_md = '**Answer: (C) 175 V.**
 
-- Resistive part: $Ri = 10\times10 = 100$ V.
-- Inductive part: $L\,\dfrac{di}{dt} = 15\times5 = 75$ V.
-- Total: $v = 100 + 75 = 175$ V.
+### The idea
+A coil of wire does two jobs at the same time.
 
-Traps: 100 V forgets the inductance; 75 V forgets the resistance. Both parts act together at the same instant.
+- Its wire has **resistance**. It needs a voltage $Ri$ to push the current through. This depends on **how much** current flows.
+- Its magnetic field has **inertia**, like a heavy trolley. It needs an extra voltage $L\dfrac{di}{dt}$ only when the current is **changing**. This depends on **how fast** it changes.
 
-**Without a calculator:** $10 \times 10 = 100$, $15 \times 5 = 75$, total 175.
+The two are in series, so the voltages add.
 
-**Asked before:** the same question (same coil, same rate of rise) was asked in UPSC ESE Electronics & Telecom 2019, with slightly different options.
+![A real coil drawn as R in series with an ideal L](fig:sol-apdcl-2023-46)
 
-**Answer: (C) 175 V.**
+```formula
+$$v = Ri + L\frac{di}{dt}$$
+```
+
+Think of pushing the trolley: one part of your push fights friction (depends on speed), the other part speeds it up.
+
+### This question, step by step
+1. Resistance part: $10 \times 10 = 100$ V.
+2. Inductance part: $15 \times 5 = 75$ V. The current is **increasing**, so this part is plus.
+3. Total: $100 + 75 = 175$ V. Option **(C)**.
+
+### Why not the others
+- **(A) 100 V** is the resistance part alone. It would be right for a steady current.
+- **(B) 150 V** is $15 \times 10$: the inductance was multiplied by the current, not by its rate of change.
+- **(D) 200 V** does not come from any correct step.
+
+If the current were **falling** at 5 A/s, the answer would be $100 - 75 = 25$ V. The coil would help the source.
+
+```remember
+$R$ goes with the current, $L$ goes with its rate of change. In dc steady state $di/dt = 0$, so a coil is just a wire with resistance.
+```
+
+**Asked before (APSC):** APDCL 2023 Q46.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '46', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22837,6 +23358,22 @@ Traps: 100 V forgets the inductance; 75 V forgets the resistance. Both parts act
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '175 V', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '200 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apdcl-2023-46', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 198">
+<text x="345.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A real coil = its wire resistance R in series with an ideal L</text>
+<polyline points="60.0,90.0 150.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="150.0,90.0 158.3,96.0 166.7,84.0 175.0,96.0 183.3,84.0 191.7,96.0 200.0,84.0 208.3,96.0 216.7,84.0 225.0,96.0 233.3,84.0 241.7,96.0 250.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="250.0,90.0 330.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M 330.0 90.0 a 12.0 12.0 0 0 1 24.0 0 a 12.0 12.0 0 0 1 24.0 0 a 12.0 12.0 0 0 1 24.0 0 a 12.0 12.0 0 0 1 24.0 0 a 12.0 12.0 0 0 1 24.0 0 " stroke="currentColor" stroke-width="1.6" fill="none"/><polyline points="450.0,90.0 560.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="60.0" cy="90.0" r="4" fill="currentColor"/><circle cx="560.0" cy="90.0" r="4" fill="currentColor"/>
+<rect x="130.0" y="52.0" width="345.0" height="76.0" rx="0" stroke="#8a8f98" stroke-width="1.2" fill="none" stroke-dasharray="6 4"/>
+<text x="300.0" y="42.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">one real coil</text>
+<polygon points="100.5,90.0 89.5,85.0 89.5,95.0" fill="#e5484d"/>
+<text x="95.0" y="76.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">i</text>
+<text x="200.0" y="68.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R</text><text x="390.0" y="68.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">L</text>
+<text x="150.0" y="116.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+</text><text x="250.0" y="116.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text><text x="330.0" y="116.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+</text><text x="450.0" y="116.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="200.0" y="116.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">R i</text><text x="390.0" y="116.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">L di/dt</text>
+<text x="60.0" y="130.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="700">+</text><text x="560.0" y="130.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="700">−</text>
+<text x="310.0" y="160.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">v = R i + L di/dt</text>
+<text x="310.0" y="182.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the R part makes heat i²R; the L part stores ½ L i²</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec1-inductor');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
@@ -22854,33 +23391,75 @@ Traps: 100 V forgets the inductance; 75 V forgets the resistance. Both parts act
     VALUES (subj, tid, 'NUMERICAL', 'A current shown in Fig. 4 passes through a pure inductance of 3 mH. The instantaneous power in watt during 0 < t < 2 ms is', 'A current shown in Fig. 4 passes through a pure inductance of 3 mH. The instantaneous power in watt during 0 < t < 2 ms is
 
 ![Fig. 4](fig:q-aegcl2023-83)
-', '**Idea used:** $v = L\,di/dt$ and $p = vi$ (see *The inductor → Power and energy in an inductor*).
+', '**Answer: (B) 75000 t.**
 
-1. From 0 to 2 ms the current rises linearly from 0 to 10 A: $i = \dfrac{10}{2\times10^{-3}}\,t = 5000\,t$ A.
-2. $v = L\,\dfrac{di}{dt} = 3\times10^{-3}\times5000 = 15$ V (constant during this interval).
-3. $p = vi = 15\times5000\,t = 75\,000\,t$ W.
+### The idea
+A pure inductor does not make heat. It **stores** energy in its magnetic field. While the current grows, energy flows in. The power at each moment is voltage × current. So we need both.
 
-The power grows with time because the current grows while the voltage stays constant: the inductor is storing energy. (Check: energy at 2 ms $= \tfrac12\times3\times10^{-3}\times10^2 = 0.15$ J, and $\int_0^{0.002}75000\,t\,dt = 37500\times4\times10^{-6} = 0.15$ J ✔.)
+- The current is read from the graph.
+- The voltage of an inductor depends on how **fast** the current changes: $v = L\dfrac{di}{dt}$.
 
-**Without a calculator:** Slope $= 10$ A in 2 ms $= 5000$ A/s. $v = 3\ \text{mH} \times 5000 = 15$ V. Then $15 \times 5000 = 75000$. All options have the form $k\,t$, so only the number matters.
+![The current rises in a straight line, so the voltage is constant and the power rises in a straight line](fig:sol-aegcl-2023-83)
 
-**Answer: (B) 75000 t.**
+```formula
+$$p = v\,i = L\,\frac{di}{dt}\times i$$
+```
+
+### This question, step by step
+1. From 0 to 2 ms the current rises in a straight line from 0 to 10 A. Slope $= \dfrac{10}{0.002} = 5000$ A/s.
+2. So $i = 5000\,t$.
+3. $v = 0.003 \times 5000 = 15$ V. It is constant, because the slope is constant.
+4. $p = 15 \times 5000\,t = 75000\,t$ watt. Option **(B)**.
+
+**Check with energy:** at 2 ms the power is $75000 \times 0.002 = 150$ W. The power graph is a triangle, so the energy is $\frac12 \times 0.002 \times 150 = 0.15$ J. And $\frac12LI^2 = \frac12 \times 0.003 \times 100 = 0.15$ J ✓
+
+### Why not the others
+- **(C) 5000 t** is the current itself. The voltage was forgotten.
+- **(A) 25000 t** and **(D) 10000 t** would need a voltage of 5 V or 2 V.
+- A common slip is to leave out "milli" in ms or mH. Then the zeros do not match any option.
+
+```remember
+Straight-line current in an inductor: constant voltage, power rises in a straight line. Falling current: the voltage and the power become negative, and the energy comes back.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q83.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'aegcl-2023-83', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A current shown in Fig. 4 passes through a pure inductance of 3 mH. The instantaneous power in watt during 0 < t < 2 ms is'), stem_md = 'A current shown in Fig. 4 passes through a pure inductance of 3 mH. The instantaneous power in watt during 0 < t < 2 ms is
 
 ![Fig. 4](fig:q-aegcl2023-83)
-', solution_md = '**Idea used:** $v = L\,di/dt$ and $p = vi$ (see *The inductor → Power and energy in an inductor*).
+', solution_md = '**Answer: (B) 75000 t.**
 
-1. From 0 to 2 ms the current rises linearly from 0 to 10 A: $i = \dfrac{10}{2\times10^{-3}}\,t = 5000\,t$ A.
-2. $v = L\,\dfrac{di}{dt} = 3\times10^{-3}\times5000 = 15$ V (constant during this interval).
-3. $p = vi = 15\times5000\,t = 75\,000\,t$ W.
+### The idea
+A pure inductor does not make heat. It **stores** energy in its magnetic field. While the current grows, energy flows in. The power at each moment is voltage × current. So we need both.
 
-The power grows with time because the current grows while the voltage stays constant: the inductor is storing energy. (Check: energy at 2 ms $= \tfrac12\times3\times10^{-3}\times10^2 = 0.15$ J, and $\int_0^{0.002}75000\,t\,dt = 37500\times4\times10^{-6} = 0.15$ J ✔.)
+- The current is read from the graph.
+- The voltage of an inductor depends on how **fast** the current changes: $v = L\dfrac{di}{dt}$.
 
-**Without a calculator:** Slope $= 10$ A in 2 ms $= 5000$ A/s. $v = 3\ \text{mH} \times 5000 = 15$ V. Then $15 \times 5000 = 75000$. All options have the form $k\,t$, so only the number matters.
+![The current rises in a straight line, so the voltage is constant and the power rises in a straight line](fig:sol-aegcl-2023-83)
 
-**Answer: (B) 75000 t.**
+```formula
+$$p = v\,i = L\,\frac{di}{dt}\times i$$
+```
+
+### This question, step by step
+1. From 0 to 2 ms the current rises in a straight line from 0 to 10 A. Slope $= \dfrac{10}{0.002} = 5000$ A/s.
+2. So $i = 5000\,t$.
+3. $v = 0.003 \times 5000 = 15$ V. It is constant, because the slope is constant.
+4. $p = 15 \times 5000\,t = 75000\,t$ watt. Option **(B)**.
+
+**Check with energy:** at 2 ms the power is $75000 \times 0.002 = 150$ W. The power graph is a triangle, so the energy is $\frac12 \times 0.002 \times 150 = 0.15$ J. And $\frac12LI^2 = \frac12 \times 0.003 \times 100 = 0.15$ J ✓
+
+### Why not the others
+- **(C) 5000 t** is the current itself. The voltage was forgotten.
+- **(A) 25000 t** and **(D) 10000 t** would need a voltage of 5 V or 2 V.
+- A common slip is to leave out "milli" in ms or mH. Then the zeros do not match any option.
+
+```remember
+Straight-line current in an inductor: constant voltage, power rises in a straight line. Falling current: the voltage and the power become negative, and the energy comes back.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q83.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-83', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '83', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22911,6 +23490,22 @@ The power grows with time because the current grows while the voltage stays cons
 <polyline points="40.0,124.0 96.9,39.2 153.7,39.2 210.6,124.0 233.3,124.0" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aegcl-2023-83', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 205">
+<line x1="45.0" y1="150.0" x2="365.0" y2="150.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="367.0,150.0 361.0,147.0 361.0,153.0" fill="currentColor"/>
+<line x1="45.0" y1="150.0" x2="45.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="45.0,15.0 42.0,21.0 48.0,21.0" fill="currentColor"/>
+<text x="365.0" y="180.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t (ms)</text>
+<polyline points="45.0,150.0 303.3,45.8" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="45.0,92.7 303.3,92.7" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="45.0,150.0 303.3,64.6" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="305.9" y="45.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">i: up to 10 A</text>
+<text x="305.9" y="92.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">v = 15 V</text>
+<text x="305.9" y="66.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">p: up to 150 W</text>
+<line x1="174.2" y1="147.0" x2="174.2" y2="153.0" stroke="currentColor" stroke-width="1.2"/><text x="174.2" y="165.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="303.3" y1="147.0" x2="303.3" y2="153.0" stroke="currentColor" stroke-width="1.2"/><text x="303.3" y="165.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec1-inductor');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
@@ -23476,37 +24071,73 @@ Check the other options: a short gives $V = 0$ ⇒ $P = 0$; an open gives $I = 0
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'When a resistor R is connected to a current source, it consumes a power of 18 W. When the same R is connected to a voltage source having the same magnitude...', 'When a resistor R is connected to a current source, it consumes a power of 18 W. When the same R is connected to a voltage source having the same magnitude as the current source, the power absorbed by R is 4.5 W. The magnitude of the current source and the value of R are
-', '**Idea used:** an ideal current source forces its current ⇒ $P = I^2R$; an ideal voltage source forces its voltage ⇒ $P = V^2/R$ (see *Independent sources* and *The resistor → Power in a resistor*).
+', '**Answer: (B) 3 A and 2 Ω.**
 
-Let the magnitude be $x$ (so the current source is $x$ A and the voltage source is $x$ V).
+### The idea
+A source decides one thing and the resistor decides the rest.
 
-1. With the current source: $x^2R = 18$.
-2. With the voltage source: $\dfrac{x^2}{R} = 4.5$.
-3. Divide (1) by (2): $R^2 = \dfrac{18}{4.5} = 4$ ⇒ $R = 2$ Ω.
-4. Then $x^2 = 18/2 = 9$ ⇒ $x = 3$.
+- A **current source** pushes its current through any resistor. Power is $P = I^2R$. A bigger $R$ takes **more** power.
+- A **voltage source** holds its voltage on any resistor. Power is $P = \dfrac{V^2}{R}$. A bigger $R$ takes **less** power.
 
-Check: $3^2\times2 = 18$ W ✔, $3^2/2 = 4.5$ W ✔.
+"The same magnitude" means the same number: $x$ amperes in one case, $x$ volts in the other.
 
-**Without a calculator:** Test the options: (B) gives $3^2\times2 = 18$ W ✔ and $3^2 \div 2 = 4.5$ W ✔. One check settles it.
+```formula
+$$P_1 = x^2R, \qquad P_2 = \frac{x^2}{R}$$
+Divide: $\dfrac{P_1}{P_2} = R^2$. Multiply: $P_1P_2 = x^4$.
+```
 
-**Answer: (B) 3 A and 2 Ω.**
+### This question, step by step
+1. $x^2R = 18$.
+2. $\dfrac{x^2}{R} = 4.5$.
+3. Divide the first by the second: $R^2 = \dfrac{18}{4.5} = 4$, so $R = 2$ Ω.
+4. Put it back: $x^2 = \dfrac{18}{2} = 9$, so $x = 3$. The current source is 3 A. Option **(B)**.
+
+**Check:** $3^2 \times 2 = 18$ W ✓ and $\dfrac{3^2}{2} = 4.5$ W ✓
+
+### A faster way: test the options
+The current source case gives **more** power (18 > 4.5), so $R$ must be more than 1 Ω. (A) and (D) are out at once. For (C), $1^2 \times 18 = 18$ ✓ but $\dfrac{1}{18} \ne 4.5$ ✗. Only (B) is left.
+
+### Why not the others
+All four options give $I^2R = 18$: (A) $18 \times 1$, (B) $9 \times 2$, (C) $1 \times 18$, (D) $36 \times 0.5$. So the first condition alone tells nothing. The trap is to stop there and tick the first one that fits.
+
+```remember
+When options all pass the first test, use the second condition. Ratio of the two powers = $R^2$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'TWO_SOURCES', 'gate-1999-r-sources', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'When a resistor R is connected to a current source, it consumes a power of 18 W. When the same R is connected to a voltage source having the same magnitude...'), stem_md = 'When a resistor R is connected to a current source, it consumes a power of 18 W. When the same R is connected to a voltage source having the same magnitude as the current source, the power absorbed by R is 4.5 W. The magnitude of the current source and the value of R are
-', solution_md = '**Idea used:** an ideal current source forces its current ⇒ $P = I^2R$; an ideal voltage source forces its voltage ⇒ $P = V^2/R$ (see *Independent sources* and *The resistor → Power in a resistor*).
+', solution_md = '**Answer: (B) 3 A and 2 Ω.**
 
-Let the magnitude be $x$ (so the current source is $x$ A and the voltage source is $x$ V).
+### The idea
+A source decides one thing and the resistor decides the rest.
 
-1. With the current source: $x^2R = 18$.
-2. With the voltage source: $\dfrac{x^2}{R} = 4.5$.
-3. Divide (1) by (2): $R^2 = \dfrac{18}{4.5} = 4$ ⇒ $R = 2$ Ω.
-4. Then $x^2 = 18/2 = 9$ ⇒ $x = 3$.
+- A **current source** pushes its current through any resistor. Power is $P = I^2R$. A bigger $R$ takes **more** power.
+- A **voltage source** holds its voltage on any resistor. Power is $P = \dfrac{V^2}{R}$. A bigger $R$ takes **less** power.
 
-Check: $3^2\times2 = 18$ W ✔, $3^2/2 = 4.5$ W ✔.
+"The same magnitude" means the same number: $x$ amperes in one case, $x$ volts in the other.
 
-**Without a calculator:** Test the options: (B) gives $3^2\times2 = 18$ W ✔ and $3^2 \div 2 = 4.5$ W ✔. One check settles it.
+```formula
+$$P_1 = x^2R, \qquad P_2 = \frac{x^2}{R}$$
+Divide: $\dfrac{P_1}{P_2} = R^2$. Multiply: $P_1P_2 = x^4$.
+```
 
-**Answer: (B) 3 A and 2 Ω.**
+### This question, step by step
+1. $x^2R = 18$.
+2. $\dfrac{x^2}{R} = 4.5$.
+3. Divide the first by the second: $R^2 = \dfrac{18}{4.5} = 4$, so $R = 2$ Ω.
+4. Put it back: $x^2 = \dfrac{18}{2} = 9$, so $x = 3$. The current source is 3 A. Option **(B)**.
+
+**Check:** $3^2 \times 2 = 18$ W ✓ and $\dfrac{3^2}{2} = 4.5$ W ✓
+
+### A faster way: test the options
+The current source case gives **more** power (18 > 4.5), so $R$ must be more than 1 Ω. (A) and (D) are out at once. For (C), $1^2 \times 18 = 18$ ✓ but $\dfrac{1}{18} \ne 4.5$ ✗. Only (B) is left.
+
+### Why not the others
+All four options give $I^2R = 18$: (A) $18 \times 1$, (B) $9 \times 2$, (C) $1 \times 18$, (D) $36 \times 0.5$. So the first condition alone tells nothing. The trap is to stop there and tick the first one that fits.
+
+```remember
+When options all pass the first test, use the second condition. Ratio of the two powers = $R^2$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'TWO_SOURCES', content_key = 'gate-1999-r-sources', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1999'), '2.20', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23534,41 +24165,67 @@ Check: $3^2\times2 = 18$ W ✔, $3^2/2 = 4.5$ W ✔.
     VALUES (subj, tid, 'THEORY', 'The I–V characteristics of the element between the nodes X and Y is best depicted by', 'The I–V characteristics of the element between the nodes X and Y is best depicted by
 
 ![Figure](fig:q-gate2025-18)
-', '**Idea used:** write the v–i rule of the combination with KCL, then sketch it (see *Independent sources → The v–i graph of a source with a resistor*).
+', '**Answer: (B) the straight line that cuts the current axis at 1 A and rises.**
 
-1. $I_{XY}$ enters at X and leaves at Y. Inside, it splits into two parallel branches between X and Y.
-2. The current source carries exactly 1 A from X to Y (its arrow points down, from X towards Y).
-3. The 1 kΩ resistor carries $\dfrac{V_{XY}}{1000}$ from X to Y.
-4. KCL at X: $I_{XY} = 1 + \dfrac{V_{XY}}{1000}$ (A).
+### The idea
+An I-V graph is the identity card of an element. For each voltage it shows the current. To draw it for a combination, write one equation for the current and look at two things: where it **cuts the axis** and its **slope**.
 
-This is a straight line that cuts the $I$-axis at **1 A** when $V_{XY} = 0$ and **rises** with slope $1/1000$ A/V.
+```formula
+Parallel parts: the same voltage, and the currents add.
+$$I_{XY} = I_\text{source} + \frac{V_{XY}}{R}$$
+```
 
-- (A) is flat: that would be the current source alone (no resistor).
-- (C) passes through the origin: that would be the resistor alone.
-- (D) falls: wrong slope sign.
-- (B) starts at 1 A and rises ✔.
+### This question, step by step
+1. Between X and Y there are two roads side by side: a current source of 1 A (arrow from X to Y) and a resistor of 1 kΩ.
+2. The source always carries 1 A from X to Y, whatever the voltage is.
+3. The resistor carries $\dfrac{V_{XY}}{1000}$ from X to Y.
+4. Total: $I_{XY} = 1 + \dfrac{V_{XY}}{1000}$ ampere.
+5. At $V_{XY} = 0$ the current is **1 A**. As the voltage grows, the current grows: slope $\dfrac{1}{1000}$ A per volt, upward.
+6. So: a straight line, cutting the current axis at $+1$ A, rising to the right. That is graph **(B)**.
 
-**Answer: (B).**
+![I = 1 + V/1000: a rising line that cuts the current axis at 1 A and the voltage axis at −1000 V](fig:sol-gate-2025-18)
+
+### Why not the others
+- **A flat line at 1 A** is the current source alone. The resistor was forgotten.
+- **A line through the origin** is the resistor alone.
+- **A falling line** is the picture of a **source seen from its load**, where the current is counted **out** of the plus terminal. Here $I_{XY}$ goes **into** X. This is the main trap: always look at the arrow.
+
+```remember
+Put $V = 0$ and read the current. Then ask: does more voltage give more current in the arrow''s direction? These two answers pick the graph.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2025-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The I–V characteristics of the element between the nodes X and Y is best depicted by'), stem_md = 'The I–V characteristics of the element between the nodes X and Y is best depicted by
 
 ![Figure](fig:q-gate2025-18)
-', solution_md = '**Idea used:** write the v–i rule of the combination with KCL, then sketch it (see *Independent sources → The v–i graph of a source with a resistor*).
+', solution_md = '**Answer: (B) the straight line that cuts the current axis at 1 A and rises.**
 
-1. $I_{XY}$ enters at X and leaves at Y. Inside, it splits into two parallel branches between X and Y.
-2. The current source carries exactly 1 A from X to Y (its arrow points down, from X towards Y).
-3. The 1 kΩ resistor carries $\dfrac{V_{XY}}{1000}$ from X to Y.
-4. KCL at X: $I_{XY} = 1 + \dfrac{V_{XY}}{1000}$ (A).
+### The idea
+An I-V graph is the identity card of an element. For each voltage it shows the current. To draw it for a combination, write one equation for the current and look at two things: where it **cuts the axis** and its **slope**.
 
-This is a straight line that cuts the $I$-axis at **1 A** when $V_{XY} = 0$ and **rises** with slope $1/1000$ A/V.
+```formula
+Parallel parts: the same voltage, and the currents add.
+$$I_{XY} = I_\text{source} + \frac{V_{XY}}{R}$$
+```
 
-- (A) is flat: that would be the current source alone (no resistor).
-- (C) passes through the origin: that would be the resistor alone.
-- (D) falls: wrong slope sign.
-- (B) starts at 1 A and rises ✔.
+### This question, step by step
+1. Between X and Y there are two roads side by side: a current source of 1 A (arrow from X to Y) and a resistor of 1 kΩ.
+2. The source always carries 1 A from X to Y, whatever the voltage is.
+3. The resistor carries $\dfrac{V_{XY}}{1000}$ from X to Y.
+4. Total: $I_{XY} = 1 + \dfrac{V_{XY}}{1000}$ ampere.
+5. At $V_{XY} = 0$ the current is **1 A**. As the voltage grows, the current grows: slope $\dfrac{1}{1000}$ A per volt, upward.
+6. So: a straight line, cutting the current axis at $+1$ A, rising to the right. That is graph **(B)**.
 
-**Answer: (B).**
+![I = 1 + V/1000: a rising line that cuts the current axis at 1 A and the voltage axis at −1000 V](fig:sol-gate-2025-18)
+
+### Why not the others
+- **A flat line at 1 A** is the current source alone. The resistor was forgotten.
+- **A line through the origin** is the resistor alone.
+- **A falling line** is the picture of a **source seen from its load**, where the current is counted **out** of the plus terminal. Here $I_{XY}$ goes **into** X. This is the main trap: always look at the arrow.
+
+```remember
+Put $V = 0$ and read the current. Then ask: does more voltage give more current in the arrow''s direction? These two answers pick the graph.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23581,6 +24238,22 @@ This is a straight line that cuts the $I$-axis at **1 A** when $V_{XY} = 0$ and 
   DELETE FROM question_mcq_option WHERE question_id = qid;
   INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2025-18', '<svg width="203" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-88.432 -26.200000000000003 176.67799999999997 217.3"><circle cx="-43.2" cy="90" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 0.0,-0.0 L -0,21.6 L -0,43.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -10.799999999999997,-14.4 L -10.8,46.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -10.8 55.6 L -14.4 46.8 L -7.2 46.8 Z" style="stroke:currentColor;fill:currentColor;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M -7.935711258474847e-15,43.199999999999996 L -21.6,43.2 L -43.2,43.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -43.2,43.19999999999999 L -43.2,72 L -43.2,72 M -43.2,108 L -43.2,108 L -43.2,136.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -43.20000000000002,81.0 L -43.2,90" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -43.2 97 L -45.9 90 L -40.5 90 Z" style="stroke:currentColor;fill:currentColor;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M -7.935711258474847e-15,43.199999999999996 L 21.6,43.2 L 43.2,43.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 43.19999999999999,43.199999999999996 L 43.2,72 L 52.2,75 L 34.2,81 L 52.2,87 L 34.2,93 L 52.2,99 L 34.2,105 L 43.2,108 L 43.2,136.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 43.199999999999974,136.79999999999998 L -0,136.8 L -43.2,136.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -2.398081733190338e-14,136.79999999999998 L -0,136.98 L -0,137.16" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -7.935711258474847e-15,136.79999999999998 L -0,158.4 L -0,180" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="-2.9686549070747832e-15" y="8.599999999999998" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="-2.9686549070747832e-15" dy="13">IXY</tspan></text><text x="-64.80000000000001" y="77.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-64.80000000000001" dy="13">1 A</tspan></text><text x="55.799999999999976" y="77.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="55.799999999999976" dy="13">1 kΩ</tspan></text><circle cx="0" cy="-0" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><text x="-6.3" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-6.3" dy="13">X</tspan></text><circle cx="-0" cy="180" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><text x="-6.300000000000016" y="167.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-6.300000000000016" dy="13">Y</tspan></text></svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2025-18', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 200">
+<line x1="223.9" y1="130.0" x2="360.0" y2="130.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="362.0,130.0 356.0,127.0 356.0,133.0" fill="currentColor"/>
+<line x1="223.9" y1="150.0" x2="223.9" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="223.9,15.0 220.9,21.0 226.9,21.0" fill="currentColor"/>
+<text x="360.0" y="160.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">V_XY (V)</text>
+<text x="229.9" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">I_XY (A)</text>
+<polyline points="60.0,145.0 350.0,30.0" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="223.9" cy="80.0" r="4.5" fill="#e5484d"/>
+<circle cx="97.8" cy="130.0" r="4.5" fill="#e5484d"/>
+<text x="215.9" y="72.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">1 A</text>
+<text x="97.8" y="116.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">−1000 V</text>
+<text x="284.5" y="70.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">rises: more voltage,</text>
+<text x="284.5" y="86.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">more current</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2025-18-a', '<svg xmlns="http://www.w3.org/2000/svg" width="250" viewBox="0 0 250 120">
 <line x1="40.0" y1="94.0" x2="222.5" y2="94.0" stroke="currentColor" stroke-width="1.2"/>
 <polygon points="224.5,94.0 218.5,91.0 218.5,97.0" fill="currentColor"/>
@@ -23593,7 +24266,7 @@ This is a straight line that cuts the $I$-axis at **1 A** when $V_{XY} = 0$ and 
 <text x="34.0" y="66.9" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1 A</text>
 <polyline points="40.0,66.9 198.0,66.9" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
 </svg>
-', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 3) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2025-18-b', '<svg xmlns="http://www.w3.org/2000/svg" width="250" viewBox="0 0 250 120">
 <line x1="40.0" y1="94.0" x2="222.5" y2="94.0" stroke="currentColor" stroke-width="1.2"/>
 <polygon points="224.5,94.0 218.5,91.0 218.5,97.0" fill="currentColor"/>
@@ -23606,7 +24279,7 @@ This is a straight line that cuts the $I$-axis at **1 A** when $V_{XY} = 0$ and 
 <text x="34.0" y="66.9" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1 A</text>
 <polyline points="40.0,66.9 198.0,34.3" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
 </svg>
-', 3) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 4) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2025-18-c', '<svg xmlns="http://www.w3.org/2000/svg" width="250" viewBox="0 0 250 120">
 <line x1="40.0" y1="94.0" x2="222.5" y2="94.0" stroke="currentColor" stroke-width="1.2"/>
 <polygon points="224.5,94.0 218.5,91.0 218.5,97.0" fill="currentColor"/>
@@ -23619,7 +24292,7 @@ This is a straight line that cuts the $I$-axis at **1 A** when $V_{XY} = 0$ and 
 <text x="34.0" y="66.9" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1 A</text>
 <polyline points="40.0,94.0 176.9,23.4" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
 </svg>
-', 4) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 5) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2025-18-d', '<svg xmlns="http://www.w3.org/2000/svg" width="250" viewBox="0 0 250 120">
 <line x1="40.0" y1="94.0" x2="222.5" y2="94.0" stroke="currentColor" stroke-width="1.2"/>
 <polygon points="224.5,94.0 218.5,91.0 218.5,97.0" fill="currentColor"/>
@@ -23632,7 +24305,7 @@ This is a straight line that cuts the $I$-axis at **1 A** when $V_{XY} = 0$ and 
 <text x="34.0" y="66.9" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1 A</text>
 <polyline points="40.0,66.9 198.0,85.9" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
 </svg>
-', 5) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 6) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec1-independent-sources');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
@@ -23718,39 +24391,83 @@ So: $k_1 = 1$, $k_4 = -\tfrac13$, and $k_2$, $k_3$ can be anything.
     VALUES (subj, tid, 'NUMERICAL', 'In the circuit shown below, the voltage and current sources are ideal. The voltage ($V{out}$) across the current source, in volts, is', 'In the circuit shown below, the voltage and current sources are ideal. The voltage ($V_{out}$) across the current source, in volts, is
 
 ![Figure](fig:q-gate2016-s2-23)
-', '**Idea used:** the current source fixes the loop current; the voltage across a current source is found by KVL (see *KCL and KVL: a first look → Using the laws with ideal sources*).
+', '**Answer: (D) 20 V.**
 
-1. All three elements are in one loop, so the loop current is the current source''s 5 A. It flows **up** through the current source, **left** along the top through the 2 Ω resistor, and **down** through the 10 V source.
-2. Voltage across 2 Ω $= 5\times2 = 10$ V. Current flows right to left through it, so its **right end is 10 V higher** than its left end.
-3. Take the bottom wire as 0 V. The left top node is at +10 V (the voltage source).
-4. The right top node is at $10 + 10 = 20$ V. This node is the + terminal of $V_{out}$.
+### The idea
+Each ideal source is stubborn about **one** thing.
 
-So $V_{out} = 20$ V. (Power check: the current source delivers $20\times5 = 100$ W; the resistor takes $5^2\times2 = 50$ W; the 10 V source, with current entering its + terminal, takes $10\times5 = 50$ W. $100 = 50 + 50$ ✔.)
+- An ideal **voltage** source fixes its voltage. Its current is decided by the rest.
+- An ideal **current** source fixes its current. Its **voltage** is decided by the rest. It can be any value, also zero or negative.
 
-This question was repeated word for word in **APGCL 2023 (Q8)**.
+So we must not guess the voltage of a current source. We walk round the loop and add up (Kirchhoff''s voltage law).
 
-**Without a calculator:** $10 + 5 \times 2 = 20$ V.
+![One loop: 5 A flows through 2 Ω and into the plus side of the 10 V source, so the current source has 20 V across it](fig:sol-gate-2016-s2-23)
 
-**Answer: (D) 20.**
+```formula
+KVL: walk round a loop and come back. The rises and the falls cancel.
+Through a resistor **with** the current: the voltage falls by $IR$.
+```
+
+### This question, step by step
+1. All parts are in one loop, so the same 5 A flows everywhere.
+2. The current comes out at the top of the current source, goes left through 2 Ω, then down through the 10 V source.
+3. Take the bottom wire as 0 V. The top left point is at $+10$ V (the voltage source).
+4. The current flows from right to left through 2 Ω, so the **right** end is higher, by $5 \times 2 = 10$ V.
+5. The top right point is at $10 + 10 = 20$ V. This is $V_{out}$. Option **(D)**.
+
+**Power check:** the current source gives $20 \times 5 = 100$ W. The resistor takes $5^2 \times 2 = 50$ W and the 10 V source takes $10 \times 5 = 50$ W. Total 100 W ✓. (The voltage source is being charged here, like a battery.)
+
+### Why not the others
+- **(A) 0** comes from thinking "a current source has no voltage", or from $10 - 10$ with a wrong sign.
+- **(C) 10** is only the voltage source or only the resistor.
+- **(B) 5** mixes up amperes and volts.
+
+```remember
+Current source: current known, voltage unknown. Find it by a walk round the loop, and check with power.
+```
+
+**Asked before (APSC):** APGCL 2023 Q8. The same question came in GATE 2016.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2016-s2-23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown below, the voltage and current sources are ideal. The voltage ($V{out}$) across the current source, in volts, is'), stem_md = 'In the circuit shown below, the voltage and current sources are ideal. The voltage ($V_{out}$) across the current source, in volts, is
 
 ![Figure](fig:q-gate2016-s2-23)
-', solution_md = '**Idea used:** the current source fixes the loop current; the voltage across a current source is found by KVL (see *KCL and KVL: a first look → Using the laws with ideal sources*).
+', solution_md = '**Answer: (D) 20 V.**
 
-1. All three elements are in one loop, so the loop current is the current source''s 5 A. It flows **up** through the current source, **left** along the top through the 2 Ω resistor, and **down** through the 10 V source.
-2. Voltage across 2 Ω $= 5\times2 = 10$ V. Current flows right to left through it, so its **right end is 10 V higher** than its left end.
-3. Take the bottom wire as 0 V. The left top node is at +10 V (the voltage source).
-4. The right top node is at $10 + 10 = 20$ V. This node is the + terminal of $V_{out}$.
+### The idea
+Each ideal source is stubborn about **one** thing.
 
-So $V_{out} = 20$ V. (Power check: the current source delivers $20\times5 = 100$ W; the resistor takes $5^2\times2 = 50$ W; the 10 V source, with current entering its + terminal, takes $10\times5 = 50$ W. $100 = 50 + 50$ ✔.)
+- An ideal **voltage** source fixes its voltage. Its current is decided by the rest.
+- An ideal **current** source fixes its current. Its **voltage** is decided by the rest. It can be any value, also zero or negative.
 
-This question was repeated word for word in **APGCL 2023 (Q8)**.
+So we must not guess the voltage of a current source. We walk round the loop and add up (Kirchhoff''s voltage law).
 
-**Without a calculator:** $10 + 5 \times 2 = 20$ V.
+![One loop: 5 A flows through 2 Ω and into the plus side of the 10 V source, so the current source has 20 V across it](fig:sol-gate-2016-s2-23)
 
-**Answer: (D) 20.**
+```formula
+KVL: walk round a loop and come back. The rises and the falls cancel.
+Through a resistor **with** the current: the voltage falls by $IR$.
+```
+
+### This question, step by step
+1. All parts are in one loop, so the same 5 A flows everywhere.
+2. The current comes out at the top of the current source, goes left through 2 Ω, then down through the 10 V source.
+3. Take the bottom wire as 0 V. The top left point is at $+10$ V (the voltage source).
+4. The current flows from right to left through 2 Ω, so the **right** end is higher, by $5 \times 2 = 10$ V.
+5. The top right point is at $10 + 10 = 20$ V. This is $V_{out}$. Option **(D)**.
+
+**Power check:** the current source gives $20 \times 5 = 100$ W. The resistor takes $5^2 \times 2 = 50$ W and the 10 V source takes $10 \times 5 = 50$ W. Total 100 W ✓. (The voltage source is being charged here, like a battery.)
+
+### Why not the others
+- **(A) 0** comes from thinking "a current source has no voltage", or from $10 - 10$ with a wrong sign.
+- **(C) 10** is only the voltage source or only the resistor.
+- **(B) 5** mixes up amperes and volts.
+
+```remember
+Current source: current known, voltage unknown. Find it by a walk round the loop, and check with power.
+```
+
+**Asked before (APSC):** APGCL 2023 Q8. The same question came in GATE 2016.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2016-s2-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q23', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23764,6 +24481,28 @@ This question was repeated word for word in **APGCL 2023 (Q8)**.
   DELETE FROM question_mcq_option WHERE question_id = qid;
   INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2016-s2-23', '<svg width="313" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-52.641999999999996 -123.80000000000001 272.57 128.4"><circle cx="0" cy="-46.8" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="115.2" cy="-46.8" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 0.0,-0.0 L 0,-28.8 L 0,-28.8 M 0,-64.8 L 0,-64.8 L 0,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.6000000000000028,-37.800000000000004 L -3.6,-37.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.1963281457745923e-15,-52.2 L 0,-59.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.6000000000000036,-55.800000000000004 L -3.6,-55.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 5.731347020009614e-15,-93.60000000000001 L 39.6,-93.6 L 42.6,-102.6 L 48.6,-84.6 L 54.6,-102.6 L 60.6,-84.6 L 66.6,-102.6 L 72.6,-84.6 L 75.6,-93.6 L 115.2,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 115.2,-93.60000000000001 L 115.2,-64.8 L 115.2,-64.8 M 115.2,-28.8 L 115.2,-28.8 L 115.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 115.2,-46.800000000000004 L 115.2,-37.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 115.2 -53.8 L 117.9 -46.8 L 112.5 -46.8 Z" style="stroke:currentColor;fill:currentColor;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 115.19999999999999,-0.0 L 57.6,-0 L 0,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 115.2,-93.60000000000001 L 158.4,-93.6 L 201.6,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 201.59999999999997,-0.0 L 158.4,-0 L 115.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="-21.599999999999994" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-21.599999999999994" dy="13">10 V</tspan></text><text x="57.60000000000001" y="-119.2" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="57.60000000000001" dy="13">2 Ω</tspan></text><text x="93.60000000000001" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="93.60000000000001" dy="13">5 A</tspan></text><text x="201.6" y="-83.2" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="201.6" dy="13">+</tspan></text><text x="201.6" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="201.6" dy="13">Vout</tspan></text><text x="201.6" y="-36.4" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="201.6" dy="13">−</tspan></text></svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2016-s2-23', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 215">
+<polyline points="80.0,83.0 80.0,40.0 170.0,40.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="170.0,40.0 175.8,46.0 181.7,34.0 187.5,46.0 193.3,34.0 199.2,46.0 205.0,34.0 210.8,46.0 216.7,34.0 222.5,46.0 228.3,34.0 234.2,46.0 240.0,40.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="240.0,40.0 320.0,40.0 320.0,93.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="80.0" cy="100.0" r="17.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="80.0" y="92.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">+</text>
+<text x="80.0" y="108.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">−</text>
+<text x="48.0" y="100.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10 V</text>
+<polyline points="80.0,117.0 80.0,175.0 320.0,175.0 320.0,127.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="320.0" cy="110.0" r="17.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="320.0" y1="120.0" x2="320.0" y2="109.0" stroke="currentColor" stroke-width="2"/><polygon points="320.0,100.0 324.1,109.0 315.9,109.0" fill="currentColor"/>
+<text x="350.0" y="110.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5 A</text>
+<line x1="300.0" y1="58.0" x2="271.0" y2="58.0" stroke="#e5484d" stroke-width="2"/><polygon points="262.0,58.0 271.0,54.0 271.0,62.0" fill="#e5484d"/>
+<text x="280.0" y="74.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">5 A</text>
+<text x="205.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">2 Ω: 10 V</text>
+<text x="88.0" y="24.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">10 V</text>
+<text x="330.0" y="24.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">20 V</text>
+<circle cx="80.0" cy="40.0" r="4" fill="#1f9d55"/>
+<circle cx="320.0" cy="40.0" r="4" fill="#1f9d55"/>
+<text x="200.0" y="193.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">0 V</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec1-kcl-kvl-first-look');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
@@ -23781,33 +24520,77 @@ This question was repeated word for word in **APGCL 2023 (Q8)**.
     VALUES (subj, tid, 'NUMERICAL', 'Assuming ideal elements in the circuit shown below, the voltage $v{ab}$ will be', 'Assuming ideal elements in the circuit shown below, the voltage $v_{ab}$ will be
 
 ![Figure](fig:q-gate2008-23)
-', '**Idea used:** the current source fixes the loop current; then walk from a to b with KVL (see *KCL and KVL: a first look*).
+', '**Answer: (A) −3 V.**
 
-1. Single loop ⇒ loop current $= 1$ A (set by the current source). It flows up through the current source (from b to a), right through the 2 Ω resistor, down through the 5 V source, and back along the bottom to b.
-2. Walk from **a** to **b** along the right-hand path:
-   - Through the 2 Ω resistor in the direction of the current: a drop of $1\times2 = 2$ V. So $v_a - v_{\text{right top}} = 2$ V.
-   - Through the 5 V source from its top (–) to its bottom (+): the bottom is 5 V higher, so $v_{\text{right top}} - v_b = -5$ V.
-3. Add: $v_{ab} = v_a - v_b = 2 + (-5) = -3$ V.
+### The idea
+$v_{ab}$ means: how much higher is point **a** than point **b**? To find it, walk from a to b along any road and write down every fall and every rise.
 
-**Without a calculator:** $2 - 5 = -3$ V.
+```formula
+$$v_{ab} = v_a - v_b = \text{sum of the falls on the way from a to b}$$
+A rise counts as a negative fall.
+```
 
-**Answer: (A) −3 V.**
+- Through a resistor in the direction of the current: a **fall** of $IR$.
+- Through a source from − to +: a **rise**.
+
+![The current of 1 A goes from a through 2 Ω, then through the 5 V source from its − side to its + side, to b](fig:sol-gate-2008-23)
+
+### This question, step by step
+1. There is one loop, with a 1 A current source between b and a. So 1 A flows everywhere. It leaves a, goes through 2 Ω, then down through the 5 V source to b.
+2. **From a through 2 Ω:** a fall of $1 \times 2 = 2$ V.
+3. **Through the 5 V source:** we enter at its − side (top) and leave at its + side (bottom). That is a rise of 5 V, so a fall of $-5$ V.
+4. $v_{ab} = 2 - 5 = -3$ V. Option **(A)**.
+
+The minus sign means that a is 3 V **lower** than b. It is not an error.
+
+**Power check:** the 5 V source gives $5 \times 1 = 5$ W. The resistor takes $1^2 \times 2 = 2$ W. The other 3 W goes into the current source: $3 \times 1 = 3$ W ✓. So here the current source **takes** power. That is allowed.
+
+### Why not the others
+- **(C) +3 V** has the size right but the walk was made from b to a, or the sign was "corrected" by feeling. This is the main trap.
+- **(D) 5 V** forgets the resistor.
+- **(B) 0 V** assumes that a current source has no voltage across it.
+
+```remember
+Do not fear a negative answer. Walk from the first letter to the second and add the falls.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2008-23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Assuming ideal elements in the circuit shown below, the voltage $v{ab}$ will be'), stem_md = 'Assuming ideal elements in the circuit shown below, the voltage $v_{ab}$ will be
 
 ![Figure](fig:q-gate2008-23)
-', solution_md = '**Idea used:** the current source fixes the loop current; then walk from a to b with KVL (see *KCL and KVL: a first look*).
+', solution_md = '**Answer: (A) −3 V.**
 
-1. Single loop ⇒ loop current $= 1$ A (set by the current source). It flows up through the current source (from b to a), right through the 2 Ω resistor, down through the 5 V source, and back along the bottom to b.
-2. Walk from **a** to **b** along the right-hand path:
-   - Through the 2 Ω resistor in the direction of the current: a drop of $1\times2 = 2$ V. So $v_a - v_{\text{right top}} = 2$ V.
-   - Through the 5 V source from its top (–) to its bottom (+): the bottom is 5 V higher, so $v_{\text{right top}} - v_b = -5$ V.
-3. Add: $v_{ab} = v_a - v_b = 2 + (-5) = -3$ V.
+### The idea
+$v_{ab}$ means: how much higher is point **a** than point **b**? To find it, walk from a to b along any road and write down every fall and every rise.
 
-**Without a calculator:** $2 - 5 = -3$ V.
+```formula
+$$v_{ab} = v_a - v_b = \text{sum of the falls on the way from a to b}$$
+A rise counts as a negative fall.
+```
 
-**Answer: (A) −3 V.**
+- Through a resistor in the direction of the current: a **fall** of $IR$.
+- Through a source from − to +: a **rise**.
+
+![The current of 1 A goes from a through 2 Ω, then through the 5 V source from its − side to its + side, to b](fig:sol-gate-2008-23)
+
+### This question, step by step
+1. There is one loop, with a 1 A current source between b and a. So 1 A flows everywhere. It leaves a, goes through 2 Ω, then down through the 5 V source to b.
+2. **From a through 2 Ω:** a fall of $1 \times 2 = 2$ V.
+3. **Through the 5 V source:** we enter at its − side (top) and leave at its + side (bottom). That is a rise of 5 V, so a fall of $-5$ V.
+4. $v_{ab} = 2 - 5 = -3$ V. Option **(A)**.
+
+The minus sign means that a is 3 V **lower** than b. It is not an error.
+
+**Power check:** the 5 V source gives $5 \times 1 = 5$ W. The resistor takes $1^2 \times 2 = 2$ W. The other 3 W goes into the current source: $3 \times 1 = 3$ W ✓. So here the current source **takes** power. That is allowed.
+
+### Why not the others
+- **(C) +3 V** has the size right but the walk was made from b to a, or the sign was "corrected" by feeling. This is the main trap.
+- **(D) 5 V** forgets the resistor.
+- **(B) 0 V** assumes that a current source has no voltage across it.
+
+```remember
+Do not fear a negative answer. Walk from the first letter to the second and add the falls.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2008-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '23', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23820,6 +24603,29 @@ This question was repeated word for word in **APGCL 2023 (Q8)**.
   DELETE FROM question_mcq_option WHERE question_id = qid;
   INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2008-23', '<svg width="270" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-45.23199999999999 -123.80000000000001 234.46399999999997 134.9"><circle cx="0" cy="-46.8" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="144" cy="-46.8" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 0.0,-0.0 L 0,-28.8 L 0,-28.8 M 0,-64.8 L 0,-64.8 L 0,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 2.3145824503884976e-15,-37.800000000000004 L 0,-46.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0 -53.8 L 2.7 -46.8 L -2.7 -46.8 Z" style="stroke:currentColor;fill:currentColor;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 5.731347020009614e-15,-93.60000000000001 L 54,-93.6 L 57,-102.6 L 63,-84.6 L 69,-102.6 L 75,-84.6 L 81,-102.6 L 87,-84.6 L 90,-93.6 L 144,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 144.0,-93.60000000000001 L 144,-64.8 L 144,-64.8 M 144,-28.8 L 144,-28.8 L 144,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 140.4,-55.800000000000004 L 147.6,-55.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 143.99999999999997,-41.4 L 144,-34.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 140.4,-37.800000000000004 L 147.6,-37.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 143.99999999999997,-0.0 L 72,-0 L 0,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="-21.599999999999994" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-21.599999999999994" dy="13">1 A</tspan></text><text x="72.0" y="-119.2" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="72.0" dy="13">2 Ω</tspan></text><text x="165.6" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="165.6" dy="13">5 V</tspan></text><text x="39.599999999999994" y="-83.2" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="39.599999999999994" dy="13">+</tspan></text><text x="39.599999999999994" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="39.599999999999994" dy="13">vab</tspan></text><text x="39.59999999999999" y="-36.4" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="39.59999999999999" dy="13">−</tspan></text><text x="90.0" y="-23.799999999999997" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="90.0" dy="13">← i</tspan></text><circle cx="0" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="-6.3" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-6.3" dy="13">b</tspan></text><circle cx="0" cy="-93.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="-6.299999999999994" y="-106.60000000000001" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-6.299999999999994" dy="13">a</tspan></text></svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2008-23', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 215">
+<polyline points="80.0,93.0 80.0,40.0 170.0,40.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="170.0,40.0 175.8,46.0 181.7,34.0 187.5,46.0 193.3,34.0 199.2,46.0 205.0,34.0 210.8,46.0 216.7,34.0 222.5,46.0 228.3,34.0 234.2,46.0 240.0,40.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="240.0,40.0 320.0,40.0 320.0,93.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="80.0" cy="110.0" r="17.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="80.0" y1="120.0" x2="80.0" y2="109.0" stroke="currentColor" stroke-width="2"/><polygon points="80.0,100.0 84.0,109.0 76.0,109.0" fill="currentColor"/>
+<text x="48.0" y="110.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1 A</text>
+<polyline points="80.0,127.0 80.0,175.0 320.0,175.0 320.0,127.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="320.0" cy="110.0" r="17.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="320.0" y="102.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">−</text>
+<text x="320.0" y="118.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">+</text>
+<text x="352.0" y="110.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5 V</text>
+<text x="62.0" y="38.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">a</text>
+<text x="62.0" y="178.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">b</text>
+<circle cx="80.0" cy="40.0" r="4" fill="#e5484d"/>
+<circle cx="80.0" cy="175.0" r="4" fill="#e5484d"/>
+<text x="205.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">2 Ω</text>
+<line x1="180.0" y1="62.0" x2="221.0" y2="62.0" stroke="currentColor" stroke-width="1.8"/><polygon points="230.0,62.0 221.0,66.0 221.0,58.0" fill="currentColor"/>
+<text x="205.0" y="80.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">falls 2 V</text>
+<text x="296.0" y="110.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">rises 5 V</text>
+<text x="200.0" y="200.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">from a to b: 2 − 5 = −3 V</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec1-kcl-kvl-first-look');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
@@ -24517,29 +25323,73 @@ The analysis found the same stem in GATE EE 1998 (2 marks); we could not see tha
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The maximum value of mutual inductance of two inductively coupled coils with self-inductances $L1 = 49$ mH and $L2 = 64$ mH is', 'The maximum value of mutual inductance of two inductively coupled coils with self-inductances $L_1 = 49$ mH and $L_2 = 64$ mH is
-', '**Idea used:** $M = k\sqrt{L_1L_2}$ with $0 \le k \le 1$ — see *Mutual inductance → How strong is the coupling?*.
+', '**Answer: (A) 56 mH.**
 
-1. $M$ is largest when the coupling is perfect, $k = 1$.
-2. $M_{max} = \sqrt{L_1L_2} = \sqrt{49\times64} = 7\times8 = 56$ mH.
+### The idea
+Put two coils near each other. The flux made by coil 1 also passes, in part, through coil 2. If the current in coil 1 changes, a voltage appears in coil 2. The **mutual inductance** $M$ tells how strong this link is.
 
-Traps: the sum $49 + 64 = 113$ (B), the difference $64 - 49 = 15$ (C) and the product $49\times64 = 3136$ (D, forgetting the square root) are all wrong.
+How much of the flux is shared? That is the **coupling coefficient** $k$. It lies between 0 (coils far apart) and 1 (all the flux is shared, as on a good iron core).
 
-**Without a calculator:** take the roots one by one: $\sqrt{49} = 7$, $\sqrt{64} = 8$, so $7\times8 = 56$.
+![Coils far apart share no flux; coils side by side share part of it; coils on one iron core share almost all](fig:sol-aegcl-2023-84)
 
-**Answer: (A) 56 mH.**
+```formula
+$$M = k\sqrt{L_1L_2}, \qquad 0 \le k \le 1$$
+```
+
+**Why the square root?** $L_1$ goes with $N_1^2$ and $L_2$ with $N_2^2$. But $M$ needs the turns of both coils once: $N_1N_2$. And $N_1N_2 = \sqrt{N_1^2 \times N_2^2}$.
+
+### This question, step by step
+1. $M$ is largest when $k = 1$ (perfect coupling).
+2. $M_\text{max} = \sqrt{49 \times 64}$.
+3. Take the roots one by one: $\sqrt{49} = 7$ and $\sqrt{64} = 8$.
+4. $7 \times 8 = 56$ mH. Option **(A)**.
+
+**Sense check:** the result must lie **between** the two values, 49 and 64. Only 56 does. This alone gives the answer.
+
+### Why not the others
+- **(D) 3136 mH** is $49 \times 64$. The square root was forgotten.
+- **(B) 113 mH** is the sum. **(C) 15 mH** is the difference.
+
+```remember
+$M_\text{max}$ = geometric mean $\sqrt{L_1L_2}$. In series: helping $L_1 + L_2 + 2M$, opposing $L_1 + L_2 - 2M$. Here opposing with $k = 1$ gives $113 - 112 = 1$ mH, just above zero, as it must be.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q84.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-84', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The maximum value of mutual inductance of two inductively coupled coils with self-inductances $L1 = 49$ mH and $L2 = 64$ mH is'), stem_md = 'The maximum value of mutual inductance of two inductively coupled coils with self-inductances $L_1 = 49$ mH and $L_2 = 64$ mH is
-', solution_md = '**Idea used:** $M = k\sqrt{L_1L_2}$ with $0 \le k \le 1$ — see *Mutual inductance → How strong is the coupling?*.
+', solution_md = '**Answer: (A) 56 mH.**
 
-1. $M$ is largest when the coupling is perfect, $k = 1$.
-2. $M_{max} = \sqrt{L_1L_2} = \sqrt{49\times64} = 7\times8 = 56$ mH.
+### The idea
+Put two coils near each other. The flux made by coil 1 also passes, in part, through coil 2. If the current in coil 1 changes, a voltage appears in coil 2. The **mutual inductance** $M$ tells how strong this link is.
 
-Traps: the sum $49 + 64 = 113$ (B), the difference $64 - 49 = 15$ (C) and the product $49\times64 = 3136$ (D, forgetting the square root) are all wrong.
+How much of the flux is shared? That is the **coupling coefficient** $k$. It lies between 0 (coils far apart) and 1 (all the flux is shared, as on a good iron core).
 
-**Without a calculator:** take the roots one by one: $\sqrt{49} = 7$, $\sqrt{64} = 8$, so $7\times8 = 56$.
+![Coils far apart share no flux; coils side by side share part of it; coils on one iron core share almost all](fig:sol-aegcl-2023-84)
 
-**Answer: (A) 56 mH.**
+```formula
+$$M = k\sqrt{L_1L_2}, \qquad 0 \le k \le 1$$
+```
+
+**Why the square root?** $L_1$ goes with $N_1^2$ and $L_2$ with $N_2^2$. But $M$ needs the turns of both coils once: $N_1N_2$. And $N_1N_2 = \sqrt{N_1^2 \times N_2^2}$.
+
+### This question, step by step
+1. $M$ is largest when $k = 1$ (perfect coupling).
+2. $M_\text{max} = \sqrt{49 \times 64}$.
+3. Take the roots one by one: $\sqrt{49} = 7$ and $\sqrt{64} = 8$.
+4. $7 \times 8 = 56$ mH. Option **(A)**.
+
+**Sense check:** the result must lie **between** the two values, 49 and 64. Only 56 does. This alone gives the answer.
+
+### Why not the others
+- **(D) 3136 mH** is $49 \times 64$. The square root was forgotten.
+- **(B) 113 mH** is the sum. **(C) 15 mH** is the difference.
+
+```remember
+$M_\text{max}$ = geometric mean $\sqrt{L_1L_2}$. In series: helping $L_1 + L_2 + 2M$, opposing $L_1 + L_2 - 2M$. Here opposing with $k = 1$ gives $113 - 112 = 1$ mH, just above zero, as it must be.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q84.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-84', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '84', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24550,6 +25400,52 @@ Traps: the sum $49 + 64 = 113$ (B), the difference $64 - 49 = 15$ (C) and the pr
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '15 mH', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '3136 mH', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aegcl-2023-84', '<svg xmlns="http://www.w3.org/2000/svg" width="780" viewBox="0 0 780 285">
+<text x="390.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">How much flux is shared decides k</text>
+<ellipse cx="40" cy="110" rx="5" ry="18" stroke="#d9822b" stroke-width="2.2" fill="none"/>
+<ellipse cx="192" cy="110" rx="5" ry="18" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<ellipse cx="54" cy="110" rx="5" ry="18" stroke="#d9822b" stroke-width="2.2" fill="none"/>
+<ellipse cx="206" cy="110" rx="5" ry="18" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<ellipse cx="68" cy="110" rx="5" ry="18" stroke="#d9822b" stroke-width="2.2" fill="none"/>
+<ellipse cx="220" cy="110" rx="5" ry="18" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<ellipse cx="82" cy="110" rx="5" ry="18" stroke="#d9822b" stroke-width="2.2" fill="none"/>
+<ellipse cx="234" cy="110" rx="5" ry="18" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<ellipse cx="61" cy="84" rx="46" ry="26" stroke="#8a8f98" stroke-width="1.4" fill="none" stroke-dasharray="3 3"/>
+<ellipse cx="61" cy="136" rx="46" ry="26" stroke="#8a8f98" stroke-width="1.4" fill="none" stroke-dasharray="3 3"/>
+<ellipse cx="61" cy="70" rx="46" ry="40" stroke="#8a8f98" stroke-width="1.4" fill="none" stroke-dasharray="3 3"/>
+<ellipse cx="61" cy="150" rx="46" ry="40" stroke="#8a8f98" stroke-width="1.4" fill="none" stroke-dasharray="3 3"/>
+<text x="125.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">far apart: no flux shared</text>
+<text x="125.0" y="230.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">k ≈ 0, M ≈ 0</text>
+<ellipse cx="300" cy="110" rx="5" ry="18" stroke="#d9822b" stroke-width="2.2" fill="none"/>
+<ellipse cx="372" cy="110" rx="5" ry="18" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<ellipse cx="314" cy="110" rx="5" ry="18" stroke="#d9822b" stroke-width="2.2" fill="none"/>
+<ellipse cx="386" cy="110" rx="5" ry="18" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<ellipse cx="328" cy="110" rx="5" ry="18" stroke="#d9822b" stroke-width="2.2" fill="none"/>
+<ellipse cx="400" cy="110" rx="5" ry="18" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<ellipse cx="342" cy="110" rx="5" ry="18" stroke="#d9822b" stroke-width="2.2" fill="none"/>
+<ellipse cx="414" cy="110" rx="5" ry="18" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<ellipse cx="321" cy="84" rx="40" ry="26" stroke="#8a8f98" stroke-width="1.4" fill="none" stroke-dasharray="3 3"/>
+<ellipse cx="357" cy="70" rx="88" ry="40" stroke="#1f9d55" stroke-width="1.4" fill="none" stroke-dasharray="5 4"/>
+<ellipse cx="321" cy="136" rx="40" ry="26" stroke="#8a8f98" stroke-width="1.4" fill="none" stroke-dasharray="3 3"/>
+<ellipse cx="357" cy="150" rx="88" ry="40" stroke="#1f9d55" stroke-width="1.4" fill="none" stroke-dasharray="5 4"/>
+<text x="360.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">side by side: part shared</text>
+<text x="360.0" y="230.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="700">0 &lt; k &lt; 1</text>
+<rect x="540.0" y="60.0" width="200.0" height="100.0" rx="0" stroke="#8a8f98" stroke-width="8" fill="none"/>
+<ellipse cx="543" cy="80" rx="18" ry="5" stroke="#d9822b" stroke-width="2.2" fill="none"/>
+<ellipse cx="737" cy="80" rx="18" ry="5" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<ellipse cx="543" cy="94" rx="18" ry="5" stroke="#d9822b" stroke-width="2.2" fill="none"/>
+<ellipse cx="737" cy="94" rx="18" ry="5" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<ellipse cx="543" cy="108" rx="18" ry="5" stroke="#d9822b" stroke-width="2.2" fill="none"/>
+<ellipse cx="737" cy="108" rx="18" ry="5" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<ellipse cx="543" cy="122" rx="18" ry="5" stroke="#d9822b" stroke-width="2.2" fill="none"/>
+<ellipse cx="737" cy="122" rx="18" ry="5" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<rect x="556" y="76" width="168" height="68" stroke="#1f9d55" stroke-width="1.4" fill="none" stroke-dasharray="5 4"/>
+<text x="640.0" y="115.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">iron core</text>
+<text x="640.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one iron core: almost all shared</text>
+<text x="640.0" y="230.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">k close to 1</text>
+<text x="390.0" y="266.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">green dashed = flux that links both coils;  grey dotted = leakage (links one coil only)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec1-mutual-inductance');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
@@ -30778,21 +31674,61 @@ In general, multiplying every resistance in a network by $k$ multiplies every eq
     VALUES (subj, tid, 'NUMERICAL', 'The current through the 2 kΩ resistance in the circuit shown is', 'The current through the 2 kΩ resistance in the circuit shown is
 
 ![Figure](fig:q-gate2009-7)
-', '**Idea used:** balanced bridge — see *Bridges and symmetry*.
+', '**Answer: (A) 0 mA.**
 
-The four arms are all 1 kΩ, so $1\times1 = 1\times1$: the bridge is balanced. C and D are at the same potential, and the middle 2 kΩ carries **no current**, whatever its value.
+### The idea
+Water flows in a pipe only if one end is higher than the other. Current is the same: it flows only if there is a **difference of voltage** between the two ends.
 
-**Answer: (A) 0 mA.**
+In a **bridge** two paths go side by side from the top to the bottom of the source. A cross resistor joins their middle points. If both middle points stand at the same voltage, nothing flows across, whatever the cross resistor is.
+
+![Both middle points sit at half of the supply voltage, so nothing flows through the 2 kΩ](fig:sol-gate-2009-7)
+
+```formula
+Balance: $\dfrac{R_1}{R_2} = \dfrac{R_3}{R_4}$ (upper ÷ lower on the left = upper ÷ lower on the right), or cross products equal.
+```
+
+### This question, step by step
+1. All four arms are 1 kΩ.
+2. Left path: 1 kΩ and 1 kΩ. The middle point has **half** of the voltage.
+3. Right path: the same. The middle point has also half.
+4. Difference: 0. The 2 kΩ carries **0 mA**. Option **(A)**.
+
+### Why not the others
+- **(B), (C), (D)** come from long mesh equations with a slip, or from thinking that every resistor must carry some current. This is the trap: the examiner gives a circuit that looks like much work, and the answer needs none.
+
+```remember
+Before you write equations, check the bridge: do the cross products match? If yes, **take the cross resistor out** (or replace it by a wire, both are allowed) and the circuit becomes simple.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2009-7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The current through the 2 kΩ resistance in the circuit shown is'), stem_md = 'The current through the 2 kΩ resistance in the circuit shown is
 
 ![Figure](fig:q-gate2009-7)
-', solution_md = '**Idea used:** balanced bridge — see *Bridges and symmetry*.
+', solution_md = '**Answer: (A) 0 mA.**
 
-The four arms are all 1 kΩ, so $1\times1 = 1\times1$: the bridge is balanced. C and D are at the same potential, and the middle 2 kΩ carries **no current**, whatever its value.
+### The idea
+Water flows in a pipe only if one end is higher than the other. Current is the same: it flows only if there is a **difference of voltage** between the two ends.
 
-**Answer: (A) 0 mA.**
+In a **bridge** two paths go side by side from the top to the bottom of the source. A cross resistor joins their middle points. If both middle points stand at the same voltage, nothing flows across, whatever the cross resistor is.
+
+![Both middle points sit at half of the supply voltage, so nothing flows through the 2 kΩ](fig:sol-gate-2009-7)
+
+```formula
+Balance: $\dfrac{R_1}{R_2} = \dfrac{R_3}{R_4}$ (upper ÷ lower on the left = upper ÷ lower on the right), or cross products equal.
+```
+
+### This question, step by step
+1. All four arms are 1 kΩ.
+2. Left path: 1 kΩ and 1 kΩ. The middle point has **half** of the voltage.
+3. Right path: the same. The middle point has also half.
+4. Difference: 0. The 2 kΩ carries **0 mA**. Option **(A)**.
+
+### Why not the others
+- **(B), (C), (D)** come from long mesh equations with a slip, or from thinking that every resistor must carry some current. This is the trap: the examiner gives a circuit that looks like much work, and the answer needs none.
+
+```remember
+Before you write equations, check the bridge: do the cross products match? If yes, **take the cross resistor out** (or replace it by a wire, both are allowed) and the circuit becomes simple.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2009-7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '7', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -30805,6 +31741,27 @@ The four arms are all 1 kΩ, so $1\times1 = 1\times1$: the bridge is balanced. C
   DELETE FROM question_mcq_option WHERE question_id = qid;
   INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2009-7', '<svg width="309" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-40.60000000000002 -124.7 268.4 291.3"><circle cx="93.6" cy="144" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 0.0,-0.0 L 34.072,-34.072 L 29.829,-42.557 L 46.8,-34.072 L 38.315,-51.043 L 55.285,-42.557 L 46.8,-59.528 L 63.771,-51.043 L 59.528,-59.528 L 93.6,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-93.60000000000001 L 127.672,-59.528 L 136.157,-63.771 L 127.672,-46.8 L 144.643,-55.285 L 136.157,-38.315 L 153.128,-46.8 L 144.643,-29.829 L 153.128,-34.072 L 187.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-0.0 L 34.072,34.072 L 42.557,29.829 L 34.072,46.8 L 51.043,38.315 L 42.557,55.285 L 59.528,46.8 L 51.043,63.771 L 59.528,59.528 L 93.6,93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,93.60000000000001 L 127.672,59.528 L 123.429,51.043 L 140.4,59.528 L 131.915,42.557 L 148.885,51.043 L 140.4,34.072 L 157.371,42.557 L 153.128,34.072 L 187.2,0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-93.60000000000001 L 93.6,-18 L 102.6,-15 L 84.6,-9 L 102.6,-3 L 84.6,3 L 102.6,9 L 84.6,15 L 93.6,18 L 93.6,93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-0.0 L -18,-0 L -36,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -36.0,-4.408728476930472e-15 L -36,72 L -36,144" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -36.00000000000002,144.0 L 75.6,144 L 75.6,144 M 111.6,144 L 111.6,144 L 223.2,144" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 84.6,147.6 L 84.6,140.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 99.0,144.0 L 106.2,144" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 102.6,147.6 L 102.6,140.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 223.20000000000002,144.0 L 223.2,72 L 223.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 223.20000000000002,-0.0 L 205.2,-0 L 187.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="37.8904545570495" y="-68.70954544295049" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="37.8904545570495" dy="13">1 kΩ</tspan></text><text x="149.30954544295048" y="-68.70954544295051" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="149.30954544295048" dy="13">1 kΩ</tspan></text><text x="37.8904545570495" y="42.70954544295049" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="37.8904545570495" dy="13">1 kΩ</tspan></text><text x="149.30954544295048" y="42.70954544295051" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="149.30954544295048" dy="13">1 kΩ</tspan></text><text x="106.2" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="106.2" dy="13">2 kΩ</tspan></text><text x="93.6" y="109.39999999999999" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="93.6" dy="13">6 V</tspan></text><circle cx="0" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="-13.5" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-13.5" dy="13">A</tspan></text><circle cx="93.6" cy="-93.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="93.60000000000001" y="-120.10000000000001" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="93.60000000000001" dy="13">C</tspan></text><circle cx="187.2" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="200.70000000000002" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="200.70000000000002" dy="13">B</tspan></text><circle cx="93.6" cy="93.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="93.60000000000001" y="94.10000000000001" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="93.60000000000001" dy="13">D</tspan></text></svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2009-7', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 185">
+<line x1="210.0" y1="18.0" x2="120.0" y2="90.0" stroke="currentColor" stroke-width="2.4"/>
+<text x="150.0" y="44.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">1k</text>
+<line x1="210.0" y1="18.0" x2="300.0" y2="90.0" stroke="currentColor" stroke-width="2.4"/>
+<text x="272.0" y="44.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">1k</text>
+<line x1="120.0" y1="90.0" x2="210.0" y2="162.0" stroke="currentColor" stroke-width="2.4"/>
+<text x="150.0" y="138.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">1k</text>
+<line x1="300.0" y1="90.0" x2="210.0" y2="162.0" stroke="currentColor" stroke-width="2.4"/>
+<text x="272.0" y="138.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">1k</text>
+<line x1="120.0" y1="90.0" x2="300.0" y2="90.0" stroke="#e5484d" stroke-width="2.2" stroke-dasharray="6 4"/>
+<text x="210.0" y="76.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">2k: no current</text>
+<circle cx="120.0" cy="90.0" r="6" fill="#2f6bff"/>
+<circle cx="300.0" cy="90.0" r="6" fill="#2f6bff"/>
+<text x="108.0" y="90.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">half of V</text>
+<text x="312.0" y="90.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">half of V</text>
+<circle cx="210.0" cy="18.0" r="4" fill="currentColor"/>
+<circle cx="210.0" cy="162.0" r="4" fill="currentColor"/>
+<text x="226.0" y="14.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor">V</text>
+<text x="226.0" y="168.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor">0</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec2-bridges-symmetry');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
@@ -33788,23 +34745,67 @@ The real input is 10 V (twice), so the last shunt carries 2 A.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The graph of a network has 8 nodes and 5 independent loops. The number of branches of the graph is', 'The graph of a network has 8 nodes and 5 independent loops. The number of branches of the graph is
-', '**Idea:** Independent loops $L = B - N + 1$.
+', '**Answer: (B) 12.**
 
-**Steps:** $5 = B - 8 + 1$ → **B = 12**.
+### The idea
+Think of 8 villages. To connect them all with the fewest roads, you need **7**. The first road joins two villages, and each new road brings in one more. This network without any round trip is called a **tree**.
 
-**Trap:** $B = L + N = 13$ forgets the "−1".
+Now build one extra road. At once there is **one** round trip (a loop). Another extra road: one more loop. So each extra road makes exactly one independent loop.
 
-**Also remember:** twigs $= N - 1 = 7$; links $= 5$; total 12 ✓.
+![8 villages joined by 7 roads (a tree); each extra road closes one loop](fig:sol-gate-2018-7)
+
+```formula
+Branches = tree roads + extra roads
+$$B = (N - 1) + L$$
+```
+
+### This question, step by step
+1. Tree: $N - 1 = 8 - 1 = 7$.
+2. Loops: 5, so 5 extra roads.
+3. $B = 7 + 5 = 12$. Option **(B)**.
+
+### Why not the others
+- **(C) 13** is $8 + 5$. The "−1" was forgotten. This is the main trap.
+- **(A) 11** takes off two.
+- **(D) 14** adds one instead of taking it off.
+
+**Check with a tiny circuit:** a triangle has 3 nodes, 3 branches, 1 loop: $3 = (3 - 1) + 1$ ✓
+
+```remember
+Tree branches (twigs) $= N - 1$ = number of node equations. Extra branches (links) $= L$ = number of loop equations. Together they give all $B$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2018-7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The graph of a network has 8 nodes and 5 independent loops. The number of branches of the graph is'), stem_md = 'The graph of a network has 8 nodes and 5 independent loops. The number of branches of the graph is
-', solution_md = '**Idea:** Independent loops $L = B - N + 1$.
+', solution_md = '**Answer: (B) 12.**
 
-**Steps:** $5 = B - 8 + 1$ → **B = 12**.
+### The idea
+Think of 8 villages. To connect them all with the fewest roads, you need **7**. The first road joins two villages, and each new road brings in one more. This network without any round trip is called a **tree**.
 
-**Trap:** $B = L + N = 13$ forgets the "−1".
+Now build one extra road. At once there is **one** round trip (a loop). Another extra road: one more loop. So each extra road makes exactly one independent loop.
 
-**Also remember:** twigs $= N - 1 = 7$; links $= 5$; total 12 ✓.
+![8 villages joined by 7 roads (a tree); each extra road closes one loop](fig:sol-gate-2018-7)
+
+```formula
+Branches = tree roads + extra roads
+$$B = (N - 1) + L$$
+```
+
+### This question, step by step
+1. Tree: $N - 1 = 8 - 1 = 7$.
+2. Loops: 5, so 5 extra roads.
+3. $B = 7 + 5 = 12$. Option **(B)**.
+
+### Why not the others
+- **(C) 13** is $8 + 5$. The "−1" was forgotten. This is the main trap.
+- **(A) 11** takes off two.
+- **(D) 14** adds one instead of taking it off.
+
+**Check with a tiny circuit:** a triangle has 3 nodes, 3 branches, 1 loop: $3 = (3 - 1) + 1$ ✓
+
+```remember
+Tree branches (twigs) $= N - 1$ = number of node equations. Extra branches (links) $= L$ = number of loop equations. Together they give all $B$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2018-7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '7', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33815,6 +34816,31 @@ The real input is 10 V (twice), so the last shunt carries 2 A.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '13', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '14', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2018-7', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 175">
+<line x1="60.0" y1="45.0" x2="130.0" y2="25.0" stroke="#1f9d55" stroke-width="3"/>
+<line x1="130.0" y1="25.0" x2="205.0" y2="50.0" stroke="#1f9d55" stroke-width="3"/>
+<line x1="205.0" y1="50.0" x2="285.0" y2="28.0" stroke="#1f9d55" stroke-width="3"/>
+<line x1="285.0" y1="28.0" x2="355.0" y2="55.0" stroke="#1f9d55" stroke-width="3"/>
+<line x1="60.0" y1="45.0" x2="90.0" y2="115.0" stroke="#1f9d55" stroke-width="3"/>
+<line x1="90.0" y1="115.0" x2="185.0" y2="125.0" stroke="#1f9d55" stroke-width="3"/>
+<line x1="185.0" y1="125.0" x2="290.0" y2="115.0" stroke="#1f9d55" stroke-width="3"/>
+<line x1="130.0" y1="25.0" x2="90.0" y2="115.0" stroke="#e5484d" stroke-width="1.8" stroke-dasharray="6 4"/>
+<line x1="205.0" y1="50.0" x2="185.0" y2="125.0" stroke="#e5484d" stroke-width="1.8" stroke-dasharray="6 4"/>
+<line x1="285.0" y1="28.0" x2="290.0" y2="115.0" stroke="#e5484d" stroke-width="1.8" stroke-dasharray="6 4"/>
+<line x1="355.0" y1="55.0" x2="290.0" y2="115.0" stroke="#e5484d" stroke-width="1.8" stroke-dasharray="6 4"/>
+<line x1="205.0" y1="50.0" x2="90.0" y2="115.0" stroke="#e5484d" stroke-width="1.8" stroke-dasharray="6 4"/>
+<circle cx="60.0" cy="45.0" r="6" fill="#2f6bff"/>
+<circle cx="130.0" cy="25.0" r="6" fill="#2f6bff"/>
+<circle cx="205.0" cy="50.0" r="6" fill="#2f6bff"/>
+<circle cx="285.0" cy="28.0" r="6" fill="#2f6bff"/>
+<circle cx="355.0" cy="55.0" r="6" fill="#2f6bff"/>
+<circle cx="90.0" cy="115.0" r="6" fill="#2f6bff"/>
+<circle cx="185.0" cy="125.0" r="6" fill="#2f6bff"/>
+<circle cx="290.0" cy="115.0" r="6" fill="#2f6bff"/>
+<text x="110.0" y="158.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">7 tree branches</text>
+<text x="300.0" y="158.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">5 extra = 5 loops</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec3-graph');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
@@ -35008,23 +36034,73 @@ $+j$ is an inductor, $-j$ is a capacitor, the real part is a resistor. The volta
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A source $vs(t) = V\cos100\pi t$ has an internal impedance of $(4 + j3)\ \Omega$. If a purely resistive load connected to this source has to extract the...', 'A source $v_s(t) = V\cos100\pi t$ has an internal impedance of $(4 + j3)\ \Omega$. If a purely resistive load connected to this source has to extract the maximum power out of the source, its value in Ω should be
-', '**Idea:** For a purely resistive load, $R_L = |Z_s|$.
+', '**Answer: (C) 5.**
 
-**Steps:** $|4 + j3| = $ **5 Ω**.
+### The idea
+A source has its own internal impedance. With a small load, much current flows but the load gets little voltage. With a big load it is the other way round. In between there is one best value.
 
-**Trap:** 4 Ω takes only the real part.
+If we could choose any load, we would cancel the source''s reactance $+j3$ with a $-j3$. But here only a **pure resistance** is allowed. The $j3$ stays in the circuit and limits the current all the time.
 
-**Also remember:** if the load can be complex, use the conjugate $4 - j3$.
+![Power in a resistive load fed from Zs = 4 + j3: the curve peaks at RL = 5 ohm](fig:sol-gate-2013-7)
+
+### Where the formula comes from
+1. Current squared: $\dfrac{V^2}{(R_s + R_L)^2 + X_s^2}$. Power is that times $R_L$.
+2. Divide top and bottom by $R_L$. The bottom has the changing part $\dfrac{R_s^2 + X_s^2}{R_L} + R_L$.
+3. Such a sum is smallest when its two parts are equal: $R_L^2 = R_s^2 + X_s^2$.
+
+```formula
+$$R_L = \sqrt{R_s^2 + X_s^2} = |Z_s| \quad\text{(only a resistance is allowed)}$$
+```
+
+### This question, step by step
+1. $R_s = 4$, $X_s = 3$.
+2. $R_L = \sqrt{16 + 9} = \sqrt{25} = 5$ Ω. Option **(C)**.
+
+The 3-4-5 triangle: no calculator needed.
+
+### Why not the others
+- **(B) 4 Ω** is only the real part. That rule is for a source **without** reactance, or for a load that may also have $-j3$. This is the main trap.
+- **(A) 3 Ω** is the reactance.
+- **(D) 7 Ω** is $4 + 3$. A resistance and a reactance do not add like that.
+
+```remember
+Load free: $4 - j3$. Load only a resistor: $|4 + j3| = 5$. Underline the words "purely resistive".
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A source $vs(t) = V\cos100\pi t$ has an internal impedance of $(4 + j3)\ \Omega$. If a purely resistive load connected to this source has to extract the...'), stem_md = 'A source $v_s(t) = V\cos100\pi t$ has an internal impedance of $(4 + j3)\ \Omega$. If a purely resistive load connected to this source has to extract the maximum power out of the source, its value in Ω should be
-', solution_md = '**Idea:** For a purely resistive load, $R_L = |Z_s|$.
+', solution_md = '**Answer: (C) 5.**
 
-**Steps:** $|4 + j3| = $ **5 Ω**.
+### The idea
+A source has its own internal impedance. With a small load, much current flows but the load gets little voltage. With a big load it is the other way round. In between there is one best value.
 
-**Trap:** 4 Ω takes only the real part.
+If we could choose any load, we would cancel the source''s reactance $+j3$ with a $-j3$. But here only a **pure resistance** is allowed. The $j3$ stays in the circuit and limits the current all the time.
 
-**Also remember:** if the load can be complex, use the conjugate $4 - j3$.
+![Power in a resistive load fed from Zs = 4 + j3: the curve peaks at RL = 5 ohm](fig:sol-gate-2013-7)
+
+### Where the formula comes from
+1. Current squared: $\dfrac{V^2}{(R_s + R_L)^2 + X_s^2}$. Power is that times $R_L$.
+2. Divide top and bottom by $R_L$. The bottom has the changing part $\dfrac{R_s^2 + X_s^2}{R_L} + R_L$.
+3. Such a sum is smallest when its two parts are equal: $R_L^2 = R_s^2 + X_s^2$.
+
+```formula
+$$R_L = \sqrt{R_s^2 + X_s^2} = |Z_s| \quad\text{(only a resistance is allowed)}$$
+```
+
+### This question, step by step
+1. $R_s = 4$, $X_s = 3$.
+2. $R_L = \sqrt{16 + 9} = \sqrt{25} = 5$ Ω. Option **(C)**.
+
+The 3-4-5 triangle: no calculator needed.
+
+### Why not the others
+- **(B) 4 Ω** is only the real part. That rule is for a source **without** reactance, or for a load that may also have $-j3$. This is the main trap.
+- **(A) 3 Ω** is the reactance.
+- **(D) 7 Ω** is $4 + 3$. A resistance and a reactance do not add like that.
+
+```remember
+Load free: $4 - j3$. Load only a resistor: $|4 + j3| = 5$. Underline the words "purely resistive".
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '7', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -35035,6 +36111,31 @@ $+j$ is an inductor, $-j$ is a capacitor, the real part is a resistor. The volta
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '5', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '7', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2013-7', '<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 275">
+<line x1="80.0" y1="225.0" x2="490.0" y2="225.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="492.0,225.0 486.0,222.0 486.0,228.0" fill="currentColor"/>
+<line x1="80.0" y1="225.0" x2="80.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="80.0,15.0 77.0,21.0 83.0,21.0" fill="currentColor"/>
+<text x="490.0" y="255.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">RL (Ω)</text>
+<text x="86.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">P / V² (per volt²)</text>
+<polyline points="80.0,225.0 81.9,216.4 83.9,208.1 85.8,200.3 87.8,192.9 89.7,185.8 91.6,179.1 93.6,172.7 95.5,166.6 97.4,160.9 99.4,155.4 101.3,150.2 103.2,145.2 105.2,140.5 107.1,136.1 109.1,131.8 111.0,127.8 112.9,124.0 114.9,120.4 116.8,117.0 118.8,113.7 120.7,110.7 122.6,107.7 124.6,105.0 126.5,102.4 128.4,99.9 130.4,97.6 132.3,95.4 134.2,93.3 136.2,91.3 138.1,89.4 140.1,87.7 142.0,86.0 143.9,84.5 145.9,83.0 147.8,81.6 149.8,80.3 151.7,79.1 153.6,78.0 155.6,76.9 157.5,75.9 159.4,75.0 161.4,74.1 163.3,73.3 165.2,72.5 167.2,71.9 169.1,71.2 171.1,70.6 173.0,70.1 174.9,69.6 176.9,69.1 178.8,68.7 180.8,68.3 182.7,68.0 184.6,67.7 186.6,67.4 188.5,67.2 190.4,66.9 192.4,66.8 194.3,66.6 196.2,66.5 198.2,66.4 200.1,66.3 202.1,66.3 204.0,66.3 205.9,66.3 207.9,66.3 209.8,66.3 211.8,66.4 213.7,66.5 215.6,66.6 217.6,66.7 219.5,66.8 221.4,66.9 223.4,67.1 225.3,67.3 227.2,67.4 229.2,67.6 231.1,67.8 233.1,68.1 235.0,68.3 236.9,68.5 238.9,68.8 240.8,69.0 242.8,69.3 244.7,69.6 246.6,69.9 248.6,70.1 250.5,70.4 252.4,70.7 254.4,71.1 256.3,71.4 258.2,71.7 260.2,72.0 262.1,72.3 264.1,72.7 266.0,73.0 267.9,73.4 269.9,73.7 271.8,74.1 273.8,74.4 275.7,74.8 277.6,75.2 279.6,75.5 281.5,75.9 283.4,76.3 285.4,76.6 287.3,77.0 289.2,77.4 291.2,77.8 293.1,78.2 295.1,78.5 297.0,78.9 298.9,79.3 300.9,79.7 302.8,80.1 304.8,80.5 306.7,80.9 308.6,81.3 310.6,81.7 312.5,82.1 314.4,82.5 316.4,82.8 318.3,83.2 320.2,83.6 322.2,84.0 324.1,84.4 326.1,84.8 328.0,85.2 329.9,85.6 331.9,86.0 333.8,86.4 335.8,86.8 337.7,87.2 339.6,87.6 341.6,88.0 343.5,88.4 345.4,88.8 347.4,89.2 349.3,89.5 351.2,89.9 353.2,90.3 355.1,90.7 357.1,91.1 359.0,91.5 360.9,91.9 362.9,92.3 364.8,92.6 366.8,93.0 368.7,93.4 370.6,93.8 372.6,94.2 374.5,94.6 376.4,94.9 378.4,95.3 380.3,95.7 382.2,96.1 384.2,96.4 386.1,96.8 388.1,97.2 390.0,97.5 391.9,97.9 393.9,98.3 395.8,98.6 397.8,99.0 399.7,99.4 401.6,99.7 403.6,100.1 405.5,100.5 407.4,100.8 409.4,101.2 411.3,101.5 413.2,101.9 415.2,102.2 417.1,102.6 419.1,102.9 421.0,103.3 422.9,103.6 424.9,104.0 426.8,104.3 428.8,104.7 430.7,105.0 432.6,105.3 434.6,105.7 436.5,106.0 438.4,106.4 440.4,106.7 442.3,107.0 444.2,107.4 446.2,107.7 448.1,108.0 450.1,108.3 452.0,108.7 453.9,109.0 455.9,109.3 457.8,109.6 459.8,110.0 461.7,110.3 463.6,110.6 465.6,110.9 467.5,111.2" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="80.0" y1="46.4" x2="467.5" y2="46.4" stroke="#1f9d55" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="467.5" y="36.4" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">conjugate load 4 − j3: 0.0625</text>
+<line x1="205.0" y1="225.0" x2="205.0" y2="66.3" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 3"/>
+<circle cx="205.0" cy="66.3" r="4.5" fill="#2f6bff"/>
+<text x="230.0" y="130.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">peak at RL = |Zs| = 5 Ω</text>
+<text x="230.0" y="150.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">P = 0.0556 V²</text>
+<line x1="180.0" y1="225.0" x2="180.0" y2="68.4" stroke="#e5484d" stroke-width="1.2" stroke-dasharray="4 3"/>
+<circle cx="180.0" cy="68.4" r="4" fill="#e5484d"/>
+<text x="174.0" y="167.9" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#e5484d">RL = 4 Ω (real part):</text>
+<text x="174.0" y="185.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#e5484d">P = 0.0548 V²</text>
+<text x="180.0" y="239.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<text x="205.0" y="239.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5</text>
+<text x="330.0" y="239.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10</text>
+<text x="455.0" y="239.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">15</text>
+<text x="280.0" y="262.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">source Zs = 4 + j3; the load may only be a resistor</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec4-max-power');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
@@ -35050,23 +36151,85 @@ $+j$ is an inductor, $-j$ is a capacitor, the real part is a resistor. The volta
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A non-ideal voltage source $Vs$ has an internal impedance of $Zs$. If a purely resistive load is to be chosen that maximizes the power transferred to the...', 'A non-ideal voltage source $V_s$ has an internal impedance of $Z_s$. If a purely resistive load is to be chosen that maximizes the power transferred to the load, its value must be
-', '**Idea:** With only $R_L$ free, set $dP/dR_L = 0$.
+', '**Answer: (C) magnitude of $Z_s$.**
 
-**Steps:** Result: $R_L = |Z_s|$: **magnitude of $Z_s$**.
+### The idea
+A real source has an internal impedance $Z_s = R_s + jX_s$. We want the load to take as much power as possible. There are two pulls in opposite directions:
 
-**Trap:** The conjugate needs a reactive load, which is not allowed here.
+- A **small** load lets a big current flow, but has little voltage.
+- A **large** load gets a big voltage, but little current.
 
-**Also remember:** efficiency at maximum power (DC) is 50 %.
+Somewhere in between, the power is highest.
+
+![Power in a resistive load fed from Zs = 4 + j3: the curve peaks at RL = 5 ohm, the magnitude of Zs](fig:sol-gate-2014-s3-24)
+
+### Two different cases
+**Case 1: we may choose any load, also with a reactance.** Then we first cancel the source''s reactance with an opposite one, and then match the resistances. The best load is the **conjugate**: $Z_L = R_s - jX_s$.
+
+**Case 2: the load must be a pure resistance.** Now we cannot cancel $X_s$. It stays in the way.
+
+### Where the result comes from (case 2)
+1. Current: $I = \dfrac{V}{\sqrt{(R_s + R_L)^2 + X_s^2}}$. Power: $P = I^2R_L = \dfrac{V^2R_L}{(R_s + R_L)^2 + X_s^2}$.
+2. Divide top and bottom by $R_L$. The bottom becomes $\dfrac{R_s^2 + X_s^2}{R_L} + R_L + 2R_s$.
+3. The power is largest when the bottom is smallest. A sum "$\dfrac{k}{R_L} + R_L$" is smallest when both parts are equal: $R_L^2 = R_s^2 + X_s^2$.
+
+```formula
+$$R_L = \sqrt{R_s^2 + X_s^2} = |Z_s|$$
+```
+
+Option **(C)**. Example: $Z_s = 4 + j3$ gives $R_L = 5$ Ω.
+
+### Why not the others
+- **(D) complex conjugate** is the famous answer for case 1. But the question says "**purely resistive** load". This is the trap.
+- **(B) real part** would be right only if $X_s = 0$ (dc).
+- **(A) 0** gives the biggest current but no voltage, so no power.
+
+```remember
+Any load: $Z_L = Z_s^*$. Only a resistance: $R_L = |Z_s|$. DC: $R_L = R_s$, and the efficiency is then 50%.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q87. The same question came in GATE 2014.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2014-s3-24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A non-ideal voltage source $Vs$ has an internal impedance of $Zs$. If a purely resistive load is to be chosen that maximizes the power transferred to the...'), stem_md = 'A non-ideal voltage source $V_s$ has an internal impedance of $Z_s$. If a purely resistive load is to be chosen that maximizes the power transferred to the load, its value must be
-', solution_md = '**Idea:** With only $R_L$ free, set $dP/dR_L = 0$.
+', solution_md = '**Answer: (C) magnitude of $Z_s$.**
 
-**Steps:** Result: $R_L = |Z_s|$: **magnitude of $Z_s$**.
+### The idea
+A real source has an internal impedance $Z_s = R_s + jX_s$. We want the load to take as much power as possible. There are two pulls in opposite directions:
 
-**Trap:** The conjugate needs a reactive load, which is not allowed here.
+- A **small** load lets a big current flow, but has little voltage.
+- A **large** load gets a big voltage, but little current.
 
-**Also remember:** efficiency at maximum power (DC) is 50 %.
+Somewhere in between, the power is highest.
+
+![Power in a resistive load fed from Zs = 4 + j3: the curve peaks at RL = 5 ohm, the magnitude of Zs](fig:sol-gate-2014-s3-24)
+
+### Two different cases
+**Case 1: we may choose any load, also with a reactance.** Then we first cancel the source''s reactance with an opposite one, and then match the resistances. The best load is the **conjugate**: $Z_L = R_s - jX_s$.
+
+**Case 2: the load must be a pure resistance.** Now we cannot cancel $X_s$. It stays in the way.
+
+### Where the result comes from (case 2)
+1. Current: $I = \dfrac{V}{\sqrt{(R_s + R_L)^2 + X_s^2}}$. Power: $P = I^2R_L = \dfrac{V^2R_L}{(R_s + R_L)^2 + X_s^2}$.
+2. Divide top and bottom by $R_L$. The bottom becomes $\dfrac{R_s^2 + X_s^2}{R_L} + R_L + 2R_s$.
+3. The power is largest when the bottom is smallest. A sum "$\dfrac{k}{R_L} + R_L$" is smallest when both parts are equal: $R_L^2 = R_s^2 + X_s^2$.
+
+```formula
+$$R_L = \sqrt{R_s^2 + X_s^2} = |Z_s|$$
+```
+
+Option **(C)**. Example: $Z_s = 4 + j3$ gives $R_L = 5$ Ω.
+
+### Why not the others
+- **(D) complex conjugate** is the famous answer for case 1. But the question says "**purely resistive** load". This is the trap.
+- **(B) real part** would be right only if $X_s = 0$ (dc).
+- **(A) 0** gives the biggest current but no voltage, so no power.
+
+```remember
+Any load: $Z_L = Z_s^*$. Only a resistance: $R_L = |Z_s|$. DC: $R_L = R_s$, and the efficiency is then 50%.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q87. The same question came in GATE 2014.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s3-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -35078,6 +36241,31 @@ $+j$ is an inductor, $-j$ is a capacitor, the real part is a resistor. The volta
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'magnitude of $Z_s$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'complex conjugate of $Z_s$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2014-s3-24', '<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 275">
+<line x1="80.0" y1="225.0" x2="490.0" y2="225.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="492.0,225.0 486.0,222.0 486.0,228.0" fill="currentColor"/>
+<line x1="80.0" y1="225.0" x2="80.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="80.0,15.0 77.0,21.0 83.0,21.0" fill="currentColor"/>
+<text x="490.0" y="255.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">RL (Ω)</text>
+<text x="86.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">P / V² (per volt²)</text>
+<polyline points="80.0,225.0 81.9,216.4 83.9,208.1 85.8,200.3 87.8,192.9 89.7,185.8 91.6,179.1 93.6,172.7 95.5,166.6 97.4,160.9 99.4,155.4 101.3,150.2 103.2,145.2 105.2,140.5 107.1,136.1 109.1,131.8 111.0,127.8 112.9,124.0 114.9,120.4 116.8,117.0 118.8,113.7 120.7,110.7 122.6,107.7 124.6,105.0 126.5,102.4 128.4,99.9 130.4,97.6 132.3,95.4 134.2,93.3 136.2,91.3 138.1,89.4 140.1,87.7 142.0,86.0 143.9,84.5 145.9,83.0 147.8,81.6 149.8,80.3 151.7,79.1 153.6,78.0 155.6,76.9 157.5,75.9 159.4,75.0 161.4,74.1 163.3,73.3 165.2,72.5 167.2,71.9 169.1,71.2 171.1,70.6 173.0,70.1 174.9,69.6 176.9,69.1 178.8,68.7 180.8,68.3 182.7,68.0 184.6,67.7 186.6,67.4 188.5,67.2 190.4,66.9 192.4,66.8 194.3,66.6 196.2,66.5 198.2,66.4 200.1,66.3 202.1,66.3 204.0,66.3 205.9,66.3 207.9,66.3 209.8,66.3 211.8,66.4 213.7,66.5 215.6,66.6 217.6,66.7 219.5,66.8 221.4,66.9 223.4,67.1 225.3,67.3 227.2,67.4 229.2,67.6 231.1,67.8 233.1,68.1 235.0,68.3 236.9,68.5 238.9,68.8 240.8,69.0 242.8,69.3 244.7,69.6 246.6,69.9 248.6,70.1 250.5,70.4 252.4,70.7 254.4,71.1 256.3,71.4 258.2,71.7 260.2,72.0 262.1,72.3 264.1,72.7 266.0,73.0 267.9,73.4 269.9,73.7 271.8,74.1 273.8,74.4 275.7,74.8 277.6,75.2 279.6,75.5 281.5,75.9 283.4,76.3 285.4,76.6 287.3,77.0 289.2,77.4 291.2,77.8 293.1,78.2 295.1,78.5 297.0,78.9 298.9,79.3 300.9,79.7 302.8,80.1 304.8,80.5 306.7,80.9 308.6,81.3 310.6,81.7 312.5,82.1 314.4,82.5 316.4,82.8 318.3,83.2 320.2,83.6 322.2,84.0 324.1,84.4 326.1,84.8 328.0,85.2 329.9,85.6 331.9,86.0 333.8,86.4 335.8,86.8 337.7,87.2 339.6,87.6 341.6,88.0 343.5,88.4 345.4,88.8 347.4,89.2 349.3,89.5 351.2,89.9 353.2,90.3 355.1,90.7 357.1,91.1 359.0,91.5 360.9,91.9 362.9,92.3 364.8,92.6 366.8,93.0 368.7,93.4 370.6,93.8 372.6,94.2 374.5,94.6 376.4,94.9 378.4,95.3 380.3,95.7 382.2,96.1 384.2,96.4 386.1,96.8 388.1,97.2 390.0,97.5 391.9,97.9 393.9,98.3 395.8,98.6 397.8,99.0 399.7,99.4 401.6,99.7 403.6,100.1 405.5,100.5 407.4,100.8 409.4,101.2 411.3,101.5 413.2,101.9 415.2,102.2 417.1,102.6 419.1,102.9 421.0,103.3 422.9,103.6 424.9,104.0 426.8,104.3 428.8,104.7 430.7,105.0 432.6,105.3 434.6,105.7 436.5,106.0 438.4,106.4 440.4,106.7 442.3,107.0 444.2,107.4 446.2,107.7 448.1,108.0 450.1,108.3 452.0,108.7 453.9,109.0 455.9,109.3 457.8,109.6 459.8,110.0 461.7,110.3 463.6,110.6 465.6,110.9 467.5,111.2" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="80.0" y1="46.4" x2="467.5" y2="46.4" stroke="#1f9d55" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="467.5" y="36.4" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">conjugate load 4 − j3: 0.0625</text>
+<line x1="205.0" y1="225.0" x2="205.0" y2="66.3" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 3"/>
+<circle cx="205.0" cy="66.3" r="4.5" fill="#2f6bff"/>
+<text x="230.0" y="130.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">peak at RL = |Zs| = 5 Ω</text>
+<text x="230.0" y="150.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">P = 0.0556 V²</text>
+<line x1="180.0" y1="225.0" x2="180.0" y2="68.4" stroke="#e5484d" stroke-width="1.2" stroke-dasharray="4 3"/>
+<circle cx="180.0" cy="68.4" r="4" fill="#e5484d"/>
+<text x="174.0" y="167.9" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#e5484d">RL = 4 Ω (real part):</text>
+<text x="174.0" y="185.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#e5484d">P = 0.0548 V²</text>
+<text x="180.0" y="239.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<text x="205.0" y="239.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5</text>
+<text x="330.0" y="239.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10</text>
+<text x="455.0" y="239.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">15</text>
+<text x="280.0" y="262.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">source Zs = 4 + j3; the load may only be a resistor</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec4-max-power');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
@@ -36092,23 +37280,75 @@ In words: a 100 Ω resistor is connected between node 1 and node 2. A 1 kΩ and 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 5 V source with a 1 Ω series resistor feeds, through a switch, a 1 µF capacitor that is in parallel with a 4 Ω resistor. The switch has been closed for a...', 'A 5 V source with a 1 Ω series resistor feeds, through a switch, a 1 µF capacitor that is in parallel with a 4 Ω resistor. The switch has been closed for a long time. It is opened at $t = 0$. At $t = 0^+$, the current through the 1 µF capacitor is
-', '**Idea:** Before opening, the capacitor is open (DC steady state); its voltage cannot jump.
+', '**Answer: (B) 1 A.**
 
-**Steps:** Before: divider $v_C = 5\times\dfrac{4}{1 + 4} = 4$ V. After opening, C discharges through the 4 Ω: $i = 4/4 = $ **1 A** (flowing out of the capacitor).
+### The idea
+A capacitor''s voltage cannot jump, because that would need a sudden change of stored charge. It is like the water level in a tank. But its **current** can jump, like the flow when you open a tap.
 
-**Trap:** 0 A is the current **before** opening; 1.25 A ignores the 1 Ω.
+So the work has two parts: find the voltage **before** the switch moves, then keep this voltage and look at the **new** circuit.
 
-**Also remember:** a capacitor''s current can jump; its voltage cannot.
+![Before: the capacitor holds 4 V. After: it discharges through 4 Ω](fig:sol-gate-2010-5)
+
+```formula
+$$v_C(0^+) = v_C(0^-)$$
+After a long time in dc, a capacitor is an open circuit (full, no current).
+```
+
+### This question, step by step
+**Before (switch closed for long):**
+1. The capacitor takes no current. So the 1 Ω and 4 Ω are a simple divider on 5 V.
+2. $v_C = 5 \times \dfrac{4}{1 + 4} = 4$ V.
+
+**Just after (switch open):**
+3. The source is cut off. The capacitor is left alone with the 4 Ω.
+4. It still has 4 V. So it pushes $\dfrac{4}{4} = 1$ A through the resistor. Option **(B)**.
+
+Then the current fades with $\tau = RC = 4 \times 1\,\mu\text{s} = 4$ μs.
+
+### Why not the others
+- **(A) 0 A** is the capacitor current **before** the switch opened. This is the main trap.
+- **(C) 1.25 A** is $\dfrac{5}{4}$: it forgets the 1 Ω, so it takes $v_C = 5$ V.
+- **(D) 5 A** is $\dfrac{5}{1}$, as if the capacitor were empty and the source still joined.
+
+```remember
+Before: capacitor = open, inductor = wire. At $0^+$: capacitor = a battery with its old voltage, inductor = a current source with its old current.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 5 V source with a 1 Ω series resistor feeds, through a switch, a 1 µF capacitor that is in parallel with a 4 Ω resistor. The switch has been closed for a...'), stem_md = 'A 5 V source with a 1 Ω series resistor feeds, through a switch, a 1 µF capacitor that is in parallel with a 4 Ω resistor. The switch has been closed for a long time. It is opened at $t = 0$. At $t = 0^+$, the current through the 1 µF capacitor is
-', solution_md = '**Idea:** Before opening, the capacitor is open (DC steady state); its voltage cannot jump.
+', solution_md = '**Answer: (B) 1 A.**
 
-**Steps:** Before: divider $v_C = 5\times\dfrac{4}{1 + 4} = 4$ V. After opening, C discharges through the 4 Ω: $i = 4/4 = $ **1 A** (flowing out of the capacitor).
+### The idea
+A capacitor''s voltage cannot jump, because that would need a sudden change of stored charge. It is like the water level in a tank. But its **current** can jump, like the flow when you open a tap.
 
-**Trap:** 0 A is the current **before** opening; 1.25 A ignores the 1 Ω.
+So the work has two parts: find the voltage **before** the switch moves, then keep this voltage and look at the **new** circuit.
 
-**Also remember:** a capacitor''s current can jump; its voltage cannot.
+![Before: the capacitor holds 4 V. After: it discharges through 4 Ω](fig:sol-gate-2010-5)
+
+```formula
+$$v_C(0^+) = v_C(0^-)$$
+After a long time in dc, a capacitor is an open circuit (full, no current).
+```
+
+### This question, step by step
+**Before (switch closed for long):**
+1. The capacitor takes no current. So the 1 Ω and 4 Ω are a simple divider on 5 V.
+2. $v_C = 5 \times \dfrac{4}{1 + 4} = 4$ V.
+
+**Just after (switch open):**
+3. The source is cut off. The capacitor is left alone with the 4 Ω.
+4. It still has 4 V. So it pushes $\dfrac{4}{4} = 1$ A through the resistor. Option **(B)**.
+
+Then the current fades with $\tau = RC = 4 \times 1\,\mu\text{s} = 4$ μs.
+
+### Why not the others
+- **(A) 0 A** is the capacitor current **before** the switch opened. This is the main trap.
+- **(C) 1.25 A** is $\dfrac{5}{4}$: it forgets the 1 Ω, so it takes $v_C = 5$ V.
+- **(D) 5 A** is $\dfrac{5}{1}$, as if the capacitor were empty and the source still joined.
+
+```remember
+Before: capacitor = open, inductor = wire. At $0^+$: capacitor = a battery with its old voltage, inductor = a current source with its old current.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -36119,6 +37359,37 @@ In words: a 100 Ω resistor is connected between node 1 and node 2. A 1 kΩ and 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1.25 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '5 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2010-5', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 190">
+<text x="105.0" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">before</text>
+<polyline points="30.0,78.0 30.0,35.0 60.0,35.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="60.0,35.0 63.8,41.0 67.5,29.0 71.2,41.0 75.0,29.0 78.8,41.0 82.5,29.0 86.2,41.0 90.0,29.0 93.8,41.0 97.5,29.0 101.2,41.0 105.0,35.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="105.0,35.0 185.0,35.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="30.0" cy="95.0" r="17.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="30.0" y="87.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">+</text>
+<text x="30.0" y="103.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">−</text>
+<text x="82.0" y="52.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1 Ω</text>
+<polyline points="30.0,112.0 30.0,155.0 185.0,155.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="130.0,35.0 130.0,88.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="118.0" y1="88.0" x2="142.0" y2="88.0" stroke="#2f6bff" stroke-width="2"/><line x1="118.0" y1="98.0" x2="142.0" y2="98.0" stroke="#2f6bff" stroke-width="2"/>
+<polyline points="130.0,98.0 130.0,155.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="185.0,35.0 185.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="185.0,60.0 191.0,65.4 179.0,70.8 191.0,76.2 179.0,81.7 191.0,87.1 179.0,92.5 191.0,97.9 179.0,103.3 191.0,108.8 179.0,114.2 191.0,119.6 185.0,125.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="185.0,125.0 185.0,155.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="112.0" y="93.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">4 V</text>
+<text x="200.0" y="92.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">4 Ω</text>
+<text x="16.0" y="72.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5 V</text>
+<text x="340.0" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">just after</text>
+<polyline points="290.0,88.0 290.0,35.0 380.0,35.0 380.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="278.0" y1="88.0" x2="302.0" y2="88.0" stroke="#2f6bff" stroke-width="2"/><line x1="278.0" y1="98.0" x2="302.0" y2="98.0" stroke="#2f6bff" stroke-width="2"/>
+<polyline points="290.0,98.0 290.0,155.0 380.0,155.0 380.0,125.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="380.0,60.0 386.0,65.4 374.0,70.8 386.0,76.2 374.0,81.7 386.0,87.1 374.0,92.5 386.0,97.9 374.0,103.3 386.0,108.8 374.0,114.2 386.0,119.6 380.0,125.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="272.0" y="93.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">4 V</text>
+<text x="395.0" y="92.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">4 Ω</text>
+<line x1="310.0" y1="26.0" x2="351.0" y2="26.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="360.0,26.0 351.0,30.1 351.0,21.9" fill="#e5484d"/>
+<text x="335.0" y="52.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">1 A</text>
+<text x="220.0" y="180.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec5-initial-final');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
@@ -38378,23 +39649,75 @@ Before comparing angles: same function, positive peaks. Then $P = \tfrac12V_mI_m
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A single-phase load is supplied by a single-phase voltage source. If the current flowing from the load to the source is $10\angle-150^\circ$ A and if the...', 'A single-phase load is supplied by a single-phase voltage source. If the current flowing from the load to the source is $10\angle-150^\circ$ A and if the voltage at the load terminals is $100\angle60^\circ$ V, then the
-', '**Idea:** Use the current **into** the load: $S = VI^*$.
+', '**Answer: (B) The load absorbs real power and absorbs reactive power.**
 
-**Steps:** Into the load: $10\angle(-150 + 180) = 10\angle30^\circ$. $S = 100\angle60\times10\angle-30 = 1000\angle30^\circ$ → $P > 0$, $Q > 0$: **absorbs both**.
+### The idea
+To say who gives and who takes, we need the current that goes **into** the load at its plus terminal. Then complex power $S = VI^*$ is the power **taken** by the load.
 
-**Trap:** Using the given current direction without reversing it.
+- Real part $P > 0$: the load takes real power (heat, motion).
+- Imaginary part $Q > 0$: the load takes reactive power (it is inductive).
 
-**Also remember:** absorbed $Q > 0$ means an inductive load.
+The star means: change the sign of the current''s angle. We need it because power depends on the **difference** of the two angles.
+
+```formula
+$$S = VI^* = |V||I|\angle(\theta_v - \theta_i) = P + jQ$$
+$I$ must be the current going **into** the load.
+```
+
+![V at 60° and the current into the load at 30°: the current is 30° behind](fig:sol-gate-2013-8)
+
+### This question, step by step
+1. **Read the direction.** The given current, $10\angle-150°$, flows from the load **to the source**. It is the wrong way round for us.
+2. Turn it: reversing a current adds 180°. $-150° + 180° = 30°$. So the current into the load is $10\angle30°$ A.
+3. $S = 100 \times 10\angle(60° - 30°) = 1000\angle30°$ VA.
+4. $P = 1000\cos30° = 866$ W, positive: **absorbs real power**.
+5. $Q = 1000\sin30° = 500$ VAr, positive: **absorbs reactive power**. Option **(B)**.
+
+### Why not the others
+- **(C)** is what you get if you miss the words "from the load to the source". Then $S = 1000\angle210°$, and both parts are negative. This is the main trap.
+- **(A)** and **(D)** need one plus and one minus sign.
+
+**In five seconds:** the voltage is at 60° and the load current at 30°. The current lags, so it is an ordinary R-L load. Such a load takes both.
+
+```remember
+First put the arrow of the current into the load. Lagging current = takes $Q$. Leading current = gives $Q$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A single-phase load is supplied by a single-phase voltage source. If the current flowing from the load to the source is $10\angle-150^\circ$ A and if the...'), stem_md = 'A single-phase load is supplied by a single-phase voltage source. If the current flowing from the load to the source is $10\angle-150^\circ$ A and if the voltage at the load terminals is $100\angle60^\circ$ V, then the
-', solution_md = '**Idea:** Use the current **into** the load: $S = VI^*$.
+', solution_md = '**Answer: (B) The load absorbs real power and absorbs reactive power.**
 
-**Steps:** Into the load: $10\angle(-150 + 180) = 10\angle30^\circ$. $S = 100\angle60\times10\angle-30 = 1000\angle30^\circ$ → $P > 0$, $Q > 0$: **absorbs both**.
+### The idea
+To say who gives and who takes, we need the current that goes **into** the load at its plus terminal. Then complex power $S = VI^*$ is the power **taken** by the load.
 
-**Trap:** Using the given current direction without reversing it.
+- Real part $P > 0$: the load takes real power (heat, motion).
+- Imaginary part $Q > 0$: the load takes reactive power (it is inductive).
 
-**Also remember:** absorbed $Q > 0$ means an inductive load.
+The star means: change the sign of the current''s angle. We need it because power depends on the **difference** of the two angles.
+
+```formula
+$$S = VI^* = |V||I|\angle(\theta_v - \theta_i) = P + jQ$$
+$I$ must be the current going **into** the load.
+```
+
+![V at 60° and the current into the load at 30°: the current is 30° behind](fig:sol-gate-2013-8)
+
+### This question, step by step
+1. **Read the direction.** The given current, $10\angle-150°$, flows from the load **to the source**. It is the wrong way round for us.
+2. Turn it: reversing a current adds 180°. $-150° + 180° = 30°$. So the current into the load is $10\angle30°$ A.
+3. $S = 100 \times 10\angle(60° - 30°) = 1000\angle30°$ VA.
+4. $P = 1000\cos30° = 866$ W, positive: **absorbs real power**.
+5. $Q = 1000\sin30° = 500$ VAr, positive: **absorbs reactive power**. Option **(B)**.
+
+### Why not the others
+- **(C)** is what you get if you miss the words "from the load to the source". Then $S = 1000\angle210°$, and both parts are negative. This is the main trap.
+- **(A)** and **(D)** need one plus and one minus sign.
+
+**In five seconds:** the voltage is at 60° and the load current at 30°. The current lags, so it is an ordinary R-L load. Such a load takes both.
+
+```remember
+First put the arrow of the current into the load. Lagging current = takes $Q$. Leading current = gives $Q$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '8', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -38405,6 +39728,19 @@ Before comparing angles: same function, positive peaks. Then $P = \tfrac12V_mI_m
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'load delivers real power and delivers reactive power', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'load delivers real power and absorbs reactive power', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2013-8', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 200">
+<line x1="40.0" y1="160.0" x2="300.0" y2="160.0" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="4 3"/>
+<line x1="60.0" y1="160.0" x2="130.5" y2="37.9" stroke="#2f6bff" stroke-width="2.6"/><polygon points="135.0,30.1 134.0,39.9 127.0,35.9" fill="#2f6bff"/>
+<text x="143.0" y="30.1" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">V at 60°</text>
+<line x1="60.0" y1="160.0" x2="156.1" y2="104.5" stroke="#e5484d" stroke-width="2.6"/><polygon points="163.9,100.0 158.2,108.0 154.1,101.0" fill="#e5484d"/>
+<text x="171.9" y="100.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">I into the load at 30°</text>
+<polyline points="105.0,134.0 104.7,133.4 104.3,132.8 104.0,132.3 103.6,131.7 103.2,131.1 102.9,130.5 102.5,130.0 102.1,129.4 101.7,128.9 101.3,128.3 100.8,127.8 100.4,127.3 100.0,126.7 99.5,126.2 99.1,125.7 98.6,125.2 98.2,124.7 97.7,124.2 97.2,123.7 96.8,123.2 96.3,122.8 95.8,122.3 95.3,121.8 94.8,121.4 94.3,120.9 93.8,120.5 93.3,120.0 92.7,119.6 92.2,119.2 91.7,118.7 91.1,118.3 90.6,117.9 90.0,117.5 89.5,117.1 88.9,116.8 88.3,116.4 87.7,116.0 87.2,115.7 86.6,115.3 86.0,115.0" fill="none" stroke="#8e4ec6" stroke-width="2" stroke-linejoin="round"/>
+<text x="112.3" y="107.7" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">30°</text>
+<line x1="60.0" y1="160.0" x2="26.2" y2="179.5" stroke="#8a8f98" stroke-width="1.8" stroke-dasharray="6 4"/><polygon points="18.4,184.0 24.2,176.0 28.3,183.0" fill="#8a8f98"/>
+<text x="20.0" y="192.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">given</text>
+<text x="230.0" y="185.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">current behind voltage: an R-L load</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec8-power');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
@@ -39655,23 +40991,69 @@ T-network: the **middle leg** is the transfer impedance. Open end → no current
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The line A to neutral voltage is $10\angle15^\circ$ V for a balanced three phase star-connected load with phase sequence ABC. The voltage of line B with...', 'The line A to neutral voltage is $10\angle15^\circ$ V for a balanced three phase star-connected load with phase sequence ABC. The voltage of line B with respect to line C is given by
-', '**Idea:** $V_{AB} = \sqrt3V_{AN}\angle+30^\circ$; $V_{BC}$ lags $V_{AB}$ by 120°.
+', '**Answer: (C) $10\sqrt3\angle-75°$ V.**
 
-**Steps:** $V_{AB} = 10\sqrt3\angle45^\circ$. $V_{BC} = 10\sqrt3\angle(45 - 120) = $ **$10\sqrt3\angle-75^\circ$**.
+### The idea
+In a star connection each phase voltage is measured from a line to the middle point (neutral). A **line voltage** is measured between two lines, so it is a **difference** of two phase voltages. Subtracting two arrows that are 120° apart gives a longer arrow, turned by 30°.
 
-**Trap:** Forgetting $\sqrt3$ or the 30° shift.
+![V_AB = V_AN − V_BN: it is √3 times as long and 30 degrees ahead of V_AN](fig:sol-gate-2014-s3-6)
 
-**Also remember:** for ACB sequence, line voltages lag phase voltages by 30°.
+```formula
+$$V_{AB} = \sqrt3\,V_{AN}\angle{+30°} \quad\text{(sequence ABC)}$$
+And $V_{AB}, V_{BC}, V_{CA}$ follow each other by 120°.
+```
+
+"Voltage of line B with respect to line C" is $V_{BC}$: first letter minus second letter, $V_B - V_C$.
+
+### This question, step by step
+1. $V_{AN} = 10\angle15°$.
+2. $V_{AB} = 10\sqrt3\angle(15° + 30°) = 10\sqrt3\angle45°$.
+3. $V_{BC}$ comes 120° **after** $V_{AB}$: $45° - 120° = -75°$.
+4. $V_{BC} = 10\sqrt3\angle-75°$ V. Option **(C)**.
+
+**A quick picture check:** $V_{BC}$ is always at right angles to $V_{AN}$, 90° behind it. $15° - 90° = -75°$ ✓. This is the fastest way.
+
+### Why not the others
+- **(A) $\angle105°$** is exactly opposite: $-75° + 180°$. It is $V_{CB}$, with the letters turned round. This is the main trap.
+- **(B)** has no $\sqrt3$. It is not a line voltage at all.
+- **(D)** is $10\sqrt3\angle-90°$, which would be right for $V_{AN}$ at 0°. The 15° was forgotten.
+
+```remember
+Sequence ABC: $V_{BC}$ is 90° behind $V_{AN}$ and $\sqrt3$ times as big. For sequence ACB it is 90° **ahead**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s3-6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The line A to neutral voltage is $10\angle15^\circ$ V for a balanced three phase star-connected load with phase sequence ABC. The voltage of line B with...'), stem_md = 'The line A to neutral voltage is $10\angle15^\circ$ V for a balanced three phase star-connected load with phase sequence ABC. The voltage of line B with respect to line C is given by
-', solution_md = '**Idea:** $V_{AB} = \sqrt3V_{AN}\angle+30^\circ$; $V_{BC}$ lags $V_{AB}$ by 120°.
+', solution_md = '**Answer: (C) $10\sqrt3\angle-75°$ V.**
 
-**Steps:** $V_{AB} = 10\sqrt3\angle45^\circ$. $V_{BC} = 10\sqrt3\angle(45 - 120) = $ **$10\sqrt3\angle-75^\circ$**.
+### The idea
+In a star connection each phase voltage is measured from a line to the middle point (neutral). A **line voltage** is measured between two lines, so it is a **difference** of two phase voltages. Subtracting two arrows that are 120° apart gives a longer arrow, turned by 30°.
 
-**Trap:** Forgetting $\sqrt3$ or the 30° shift.
+![V_AB = V_AN − V_BN: it is √3 times as long and 30 degrees ahead of V_AN](fig:sol-gate-2014-s3-6)
 
-**Also remember:** for ACB sequence, line voltages lag phase voltages by 30°.
+```formula
+$$V_{AB} = \sqrt3\,V_{AN}\angle{+30°} \quad\text{(sequence ABC)}$$
+And $V_{AB}, V_{BC}, V_{CA}$ follow each other by 120°.
+```
+
+"Voltage of line B with respect to line C" is $V_{BC}$: first letter minus second letter, $V_B - V_C$.
+
+### This question, step by step
+1. $V_{AN} = 10\angle15°$.
+2. $V_{AB} = 10\sqrt3\angle(15° + 30°) = 10\sqrt3\angle45°$.
+3. $V_{BC}$ comes 120° **after** $V_{AB}$: $45° - 120° = -75°$.
+4. $V_{BC} = 10\sqrt3\angle-75°$ V. Option **(C)**.
+
+**A quick picture check:** $V_{BC}$ is always at right angles to $V_{AN}$, 90° behind it. $15° - 90° = -75°$ ✓. This is the fastest way.
+
+### Why not the others
+- **(A) $\angle105°$** is exactly opposite: $-75° + 180°$. It is $V_{CB}$, with the letters turned round. This is the main trap.
+- **(B)** has no $\sqrt3$. It is not a line voltage at all.
+- **(D)** is $10\sqrt3\angle-90°$, which would be right for $V_{AN}$ at 0°. The 15° was forgotten.
+
+```remember
+Sequence ABC: $V_{BC}$ is 90° behind $V_{AN}$ and $\sqrt3$ times as big. For sequence ACB it is 90° **ahead**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s3-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q6', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -39682,6 +41064,34 @@ T-network: the **middle leg** is the transfer impedance. Open end → no current
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$10\sqrt3\angle-75^\circ$ V', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$-10\sqrt3\angle90^\circ$ V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2014-s3-6', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 350">
+<line x1="170.0" y1="190.0" x2="109.5" y2="85.2" stroke="#2f6bff" stroke-width="1.6"/><polygon points="105.0,77.4 113.0,83.2 106.0,87.2" fill="#2f6bff"/>
+<text x="86.1" y="67.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V<tspan font-size="9" dy="4">CN</tspan></text>
+<line x1="170.0" y1="190.0" x2="291.0" y2="190.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="300.0,190.0 291.0,194.1 291.0,185.9" fill="#e5484d"/>
+<text x="285.1" y="206.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic">V<tspan font-size="9" dy="4">AN</tspan></text>
+<line x1="170.0" y1="190.0" x2="109.5" y2="294.8" stroke="#d9822b" stroke-width="2.4"/><polygon points="105.0,302.6 106.0,292.8 113.0,296.8" fill="#d9822b"/>
+<text x="75.2" y="310.6" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-style="italic">V<tspan font-size="9" dy="4">BN</tspan></text>
+<line x1="170.0" y1="190.0" x2="230.5" y2="85.2" stroke="#d9822b" stroke-width="1.8" stroke-dasharray="6 4"/><polygon points="235.0,77.4 234.0,87.2 227.0,83.2" fill="#d9822b"/>
+<text x="214.5" y="65.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-style="italic">−V<tspan font-size="9" dy="4">BN</tspan></text>
+<line x1="300.0" y1="190.0" x2="360.5" y2="85.2" stroke="#d9822b" stroke-width="1.6" stroke-dasharray="6 4"/><polygon points="365.0,77.4 364.0,87.2 357.0,83.2" fill="#d9822b"/>
+<line x1="170.0" y1="190.0" x2="357.2" y2="81.9" stroke="#1f9d55" stroke-width="3.0"/><polygon points="365.0,77.4 359.2,85.4 355.2,78.4" fill="#1f9d55"/>
+<text x="373.0" y="73.4" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-style="italic" font-weight="bold">V<tspan font-size="10" dy="4">AB</tspan></text>
+<path d="M 225.0 190.0 A 55.0 55.0 0 0 0 217.6 162.5" stroke="#8e4ec6" stroke-width="1.6" fill="none"/>
+<text x="232.0" y="176.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">30°</text>
+<path d="M 199.4 173.0 A 34.0 34.0 0 0 0 187.0 160.6" stroke="#8a8f98" stroke-width="1.4" fill="none"/>
+<text x="196.0" y="150.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">30°</text>
+<text x="170.0" y="204.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">N</text>
+<text x="410.0" y="50.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">V<tspan font-size="9" dy="4">AB</tspan><tspan dy="-4"> = V</tspan><tspan font-size="9" dy="4">AN</tspan><tspan dy="-4"> − V</tspan><tspan font-size="9" dy="4">BN</tspan></text>
+<text x="410.0" y="76.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">= V<tspan font-size="9" dy="4">AN</tspan><tspan dy="-4"> + (−V</tspan><tspan font-size="9" dy="4">BN</tspan><tspan dy="-4">)</tspan></text>
+<text x="410.0" y="102.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">two arrows, each of length V<tspan font-size="9" dy="4">ph</tspan><tspan dy="-4">,</tspan></text>
+<text x="410.0" y="128.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">60° apart</text>
+<text x="410.0" y="154.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">the diagonal cuts the 60° in half:</text>
+<text x="410.0" y="180.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">it is 30° from each</text>
+<text x="410.0" y="206.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">its length = 2 V<tspan font-size="9" dy="4">ph</tspan><tspan dy="-4"> cos 30°</tspan></text>
+<text x="410.0" y="232.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">= √3 V<tspan font-size="9" dy="4">ph</tspan></text>
+<text x="330.0" y="335.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">sequence ABC: every line voltage is √3 times a phase voltage and 30° ahead of it</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec11-balanced');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';

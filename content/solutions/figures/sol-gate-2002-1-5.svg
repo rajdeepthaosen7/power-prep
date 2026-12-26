@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 175">
+<circle cx="200.0" cy="88.0" r="66.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="175.0" cy="70.0" r="5" fill="#e5484d"/>
+<line x1="175.0" y1="70.0" x2="166.9" y2="62.6" stroke="#e5484d" stroke-width="2"/><polygon points="160.3,56.5 169.6,59.6 164.2,65.6" fill="#e5484d"/>
+<circle cx="222.0" cy="74.0" r="5" fill="#e5484d"/>
+<line x1="222.0" y1="74.0" x2="231.1" y2="67.8" stroke="#e5484d" stroke-width="2"/><polygon points="238.5,62.7 233.4,71.1 228.8,64.4" fill="#e5484d"/>
+<circle cx="205.0" cy="112.0" r="5" fill="#e5484d"/>
+<line x1="205.0" y1="112.0" x2="206.9" y2="122.8" stroke="#e5484d" stroke-width="2"/><polygon points="208.4,131.7 202.9,123.5 210.9,122.2" fill="#e5484d"/>
+<circle cx="178.0" cy="105.0" r="5" fill="#e5484d"/>
+<line x1="178.0" y1="105.0" x2="168.1" y2="109.7" stroke="#e5484d" stroke-width="2"/><polygon points="159.9,113.5 166.3,106.0 169.8,113.4" fill="#e5484d"/>
+<line x1="264.7" y1="114.8" x2="280.4" y2="121.3" stroke="#1f9d55" stroke-width="2.6"/><polygon points="288.7,124.7 278.8,125.0 281.9,117.6" fill="#1f9d55"/>
+<line x1="226.8" y1="152.7" x2="233.3" y2="168.4" stroke="#1f9d55" stroke-width="2.6"/><polygon points="236.7,176.7 229.6,169.9 237.0,166.8" fill="#1f9d55"/>
+<line x1="173.2" y1="152.7" x2="166.7" y2="168.4" stroke="#1f9d55" stroke-width="2.6"/><polygon points="163.3,176.7 163.0,166.8 170.4,169.9" fill="#1f9d55"/>
+<line x1="135.3" y1="114.8" x2="119.6" y2="121.3" stroke="#1f9d55" stroke-width="2.6"/><polygon points="111.3,124.7 118.1,117.6 121.2,125.0" fill="#1f9d55"/>
+<line x1="135.3" y1="61.2" x2="119.6" y2="54.7" stroke="#1f9d55" stroke-width="2.6"/><polygon points="111.3,51.3 121.2,51.0 118.1,58.4" fill="#1f9d55"/>
+<line x1="173.2" y1="23.3" x2="166.7" y2="7.6" stroke="#1f9d55" stroke-width="2.6"/><polygon points="163.3,-0.7 170.4,6.1 163.0,9.2" fill="#1f9d55"/>
+<line x1="226.8" y1="23.3" x2="233.3" y2="7.6" stroke="#1f9d55" stroke-width="2.6"/><polygon points="236.7,-0.7 237.0,9.2 229.6,6.1" fill="#1f9d55"/>
+<line x1="264.7" y1="61.2" x2="280.4" y2="54.7" stroke="#1f9d55" stroke-width="2.6"/><polygon points="288.7,51.3 281.9,58.4 278.8,51.0" fill="#1f9d55"/>
+<text x="305.0" y="60.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">out: the flux</text>
+<text x="100.0" y="88.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">taps inside</text>
+</svg>

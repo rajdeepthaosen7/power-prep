@@ -2596,15 +2596,71 @@ A = 1010, C = 1100, F = 1111. The others are one step away: B is A + 1, D is C +
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The complete set of only those Logic Gates designated as Universal Gates is', 'The complete set of only those Logic Gates designated as Universal Gates is
-', '**Idea used:** see *Logic gates → Universal gates*. XOR and XNOR cannot make every function on their own.
+', '**Answer: (C) NOR and NAND Gates.**
 
-**Answer: (C).** *(Our solution; GATE 2009 key not in the dump.)*
+### The idea
+A gate is **universal** if you can build every logic circuit from this one kind alone. Like a single type of brick with which you can build any house.
+
+What is needed for "everything"? AND, OR and NOT. The hardest is **NOT**: can the gate turn a signal over?
+
+![NAND as NOT, and two NANDs as AND: from one kind of gate everything can be made](fig:sol-gate-2009-13)
+
+**NAND:**
+- Join both inputs: $\overline{A\cdot A} = \bar A$. That is NOT ✓
+- NAND + NOT = AND ✓
+- With NOTs at the inputs it becomes OR (De Morgan) ✓
+
+**NOR:** the same way ✓
+
+```formula
+Universal = NAND, NOR. Nothing else among the basic gates.
+```
+
+Option **(C)**.
+
+### Why not the others
+- **(A) NOT, OR, AND**: together they can build everything, but **none alone** can. AND and OR cannot turn a signal over. This is the main trap.
+- **(B)** and **(D)** add XNOR or XOR. With XOR you can make a NOT ($A \oplus 1 = \bar A$). But you can never make an AND from XORs alone. They only count whether the number of ones is odd or even.
+
+**Why it matters:** a factory that makes only NAND gates can build any chip. NAND is also the fastest and smallest in CMOS.
+
+```remember
+How many NANDs? NOT 1, AND 2, OR 3, XOR 4. With NOR: NOT 1, OR 2, AND 3.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2009-13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The complete set of only those Logic Gates designated as Universal Gates is'), stem_md = 'The complete set of only those Logic Gates designated as Universal Gates is
-', solution_md = '**Idea used:** see *Logic gates → Universal gates*. XOR and XNOR cannot make every function on their own.
+', solution_md = '**Answer: (C) NOR and NAND Gates.**
 
-**Answer: (C).** *(Our solution; GATE 2009 key not in the dump.)*
+### The idea
+A gate is **universal** if you can build every logic circuit from this one kind alone. Like a single type of brick with which you can build any house.
+
+What is needed for "everything"? AND, OR and NOT. The hardest is **NOT**: can the gate turn a signal over?
+
+![NAND as NOT, and two NANDs as AND: from one kind of gate everything can be made](fig:sol-gate-2009-13)
+
+**NAND:**
+- Join both inputs: $\overline{A\cdot A} = \bar A$. That is NOT ✓
+- NAND + NOT = AND ✓
+- With NOTs at the inputs it becomes OR (De Morgan) ✓
+
+**NOR:** the same way ✓
+
+```formula
+Universal = NAND, NOR. Nothing else among the basic gates.
+```
+
+Option **(C)**.
+
+### Why not the others
+- **(A) NOT, OR, AND**: together they can build everything, but **none alone** can. AND and OR cannot turn a signal over. This is the main trap.
+- **(B)** and **(D)** add XNOR or XOR. With XOR you can make a NOT ($A \oplus 1 = \bar A$). But you can never make an AND from XORs alone. They only count whether the number of ones is odd or even.
+
+**Why it matters:** a factory that makes only NAND gates can build any chip. NAND is also the fastest and smallest in CMOS.
+
+```remember
+How many NANDs? NOT 1, AND 2, OR 3, XOR 4. With NOR: NOT 1, OR 2, AND 3.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2009-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -2615,6 +2671,28 @@ A = 1010, C = 1100, F = 1111. The others are one step away: B is A + 1, D is C +
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'NOR and NAND Gates', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'XOR, NOR and NAND Gates', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2009-13', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 145">
+<path d="M80 29 h18 a16 16 0 0 1 0 32 h-18 z" fill="#2f6bff" fill-opacity=".12" stroke="#2f6bff" stroke-width="2"/>
+<circle cx="118.0" cy="45.0" r="4.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<polyline points="30.0,45.0 62.0,45.0 62.0,37.0 80.0,37.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="62.0,45.0 62.0,53.0 80.0,53.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="122.0,45.0 170.0,45.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="20.0" y="45.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<text x="180.0" y="45.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">NOT A</text>
+<path d="M80 89 h18 a16 16 0 0 1 0 32 h-18 z" fill="#2f6bff" fill-opacity=".12" stroke="#2f6bff" stroke-width="2"/>
+<circle cx="118.0" cy="105.0" r="4.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<polyline points="30.0,97.0 80.0,97.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="30.0,113.0 80.0,113.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="122.0,105.0 150.0,105.0 150.0,97.0 170.0,97.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="150.0,105.0 150.0,113.0 170.0,113.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M170 89 h18 a16 16 0 0 1 0 32 h-18 z" fill="#2f6bff" fill-opacity=".12" stroke="#2f6bff" stroke-width="2"/>
+<circle cx="208.0" cy="105.0" r="4.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<polyline points="212.0,105.0 250.0,105.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="20.0" y="97.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<text x="20.0" y="113.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<text x="258.0" y="105.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">A AND B</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad1-logic-gates');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -2630,15 +2708,81 @@ A = 1010, C = 1100, F = 1111. The others are one step away: B is A + 1, D is C +
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A bulb in a staircase has two switches, one switch being at the ground floor and the other one at the first floor. The bulb can be turned ON and also can be...', 'A bulb in a staircase has two switches, one switch being at the ground floor and the other one at the first floor. The bulb can be turned ON and also can be turned OFF by any one of the switches irrespective of the state of the other switch. The logic of switching of the bulb resembles
-', '**Idea used:** changing either input changes the output: XOR (see *Logic gates → The basic gates*).
+', '**Answer: (C) an XOR gate.**
 
-**Answer: (C).** *(Our solution; GATE 2013 key not in the dump.)*
+### The idea
+Think of the staircase lamp at home. You switch it on below, climb up, and switch it off above. **Every** click, at either end, turns the lamp over: on → off, off → on.
+
+Which logic rule has this property? Let us write down what happens. Say 0 = switch down, 1 = switch up, and the lamp is off when both are down.
+
+| Below | Above | Lamp |
+|---|---|---|
+| 0 | 0 | off (0) |
+| 1 | 0 | **on (1)** |
+| 1 | 1 | off (0) |
+| 0 | 1 | **on (1)** |
+
+Go down the table: from row to row only **one** switch moves, and the lamp changes every time ✓.
+
+![Two two-way switches with two wires between them: the lamp lights only when the path is complete](fig:sol-gate-2013-16)
+
+```formula
+Lamp on when the two are **different** → EX-OR: $Y = A\bar B + \bar AB$
+```
+
+Option **(C)**.
+
+### Why not the others
+- **(A) AND:** the lamp would light only with both switches up. With one switch down, the other could do nothing.
+- **(B) OR:** with one switch up, the other could never turn the lamp off.
+- **(D) NAND:** is like AND turned over, with the same weakness.
+
+In all these gates there is a state in which one switch is **powerless**. The question says that this must never happen.
+
+```remember
+"Any switch can change it, whatever the other is" → EX-OR (or EX-NOR). If the lamp is on with both switches down, it is EX-NOR.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q43. The same question came in GATE 2013.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A bulb in a staircase has two switches, one switch being at the ground floor and the other one at the first floor. The bulb can be turned ON and also can be...'), stem_md = 'A bulb in a staircase has two switches, one switch being at the ground floor and the other one at the first floor. The bulb can be turned ON and also can be turned OFF by any one of the switches irrespective of the state of the other switch. The logic of switching of the bulb resembles
-', solution_md = '**Idea used:** changing either input changes the output: XOR (see *Logic gates → The basic gates*).
+', solution_md = '**Answer: (C) an XOR gate.**
 
-**Answer: (C).** *(Our solution; GATE 2013 key not in the dump.)*
+### The idea
+Think of the staircase lamp at home. You switch it on below, climb up, and switch it off above. **Every** click, at either end, turns the lamp over: on → off, off → on.
+
+Which logic rule has this property? Let us write down what happens. Say 0 = switch down, 1 = switch up, and the lamp is off when both are down.
+
+| Below | Above | Lamp |
+|---|---|---|
+| 0 | 0 | off (0) |
+| 1 | 0 | **on (1)** |
+| 1 | 1 | off (0) |
+| 0 | 1 | **on (1)** |
+
+Go down the table: from row to row only **one** switch moves, and the lamp changes every time ✓.
+
+![Two two-way switches with two wires between them: the lamp lights only when the path is complete](fig:sol-gate-2013-16)
+
+```formula
+Lamp on when the two are **different** → EX-OR: $Y = A\bar B + \bar AB$
+```
+
+Option **(C)**.
+
+### Why not the others
+- **(A) AND:** the lamp would light only with both switches up. With one switch down, the other could do nothing.
+- **(B) OR:** with one switch up, the other could never turn the lamp off.
+- **(D) NAND:** is like AND turned over, with the same weakness.
+
+In all these gates there is a state in which one switch is **powerless**. The question says that this must never happen.
+
+```remember
+"Any switch can change it, whatever the other is" → EX-OR (or EX-NOR). If the lamp is on with both switches down, it is EX-NOR.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q43. The same question came in GATE 2013.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '16', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -2650,6 +2794,28 @@ A = 1010, C = 1100, F = 1111. The others are one step away: B is A + 1, D is C +
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'an XOR gate', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'a NAND gate', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2013-16', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 150">
+<polyline points="20.0,75.0 80.0,75.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="80.0" cy="75.0" r="4" fill="currentColor"/>
+<line x1="80.0" y1="75.0" x2="118.0" y2="42.0" stroke="#2f6bff" stroke-width="3"/>
+<circle cx="122.0" cy="40.0" r="4" fill="currentColor"/>
+<circle cx="122.0" cy="110.0" r="4" fill="currentColor"/>
+<polyline points="122.0,40.0 250.0,40.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="122.0,110.0 250.0,110.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="250.0" cy="40.0" r="4" fill="currentColor"/>
+<circle cx="250.0" cy="110.0" r="4" fill="currentColor"/>
+<line x1="292.0" y1="75.0" x2="254.0" y2="108.0" stroke="#e5484d" stroke-width="3"/>
+<circle cx="292.0" cy="75.0" r="4" fill="currentColor"/>
+<polyline points="292.0,75.0 340.0,75.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="356.0" cy="75.0" r="16.0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.18"/>
+<text x="356.0" y="75.0" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">×</text>
+<polyline points="372.0,75.0 410.0,75.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="80.0" y="100.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">below</text>
+<text x="300.0" y="100.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">above</text>
+<text x="356.0" y="106.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">off</text>
+<text x="215.0" y="138.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">move either one: the path closes and the lamp lights</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad1-logic-gates');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -2938,21 +3104,67 @@ Y is an even-parity bit.
     VALUES (subj, tid, 'THEORY', 'In the logic circuit shown in the figure, Y is given by', 'In the logic circuit shown in the figure, Y is given by
 
 ![One NAND gate gets A and B, another gets C and D, and a third NAND gate combines their outputs to give Y.](fig:q-gate2018-14)
-', '**Idea used:** NAND–NAND = AND–OR (see *Logic gates → Universal gates*).
+', '**Answer: (D) Y = AB + CD.**
 
-$Y = \overline{\overline{AB}\cdot\overline{CD}} = AB + CD$ by De Morgan.
+### The idea
+Three NAND gates: two in front, one behind. A NAND behind two NANDs is a very common picture. The inversions meet and **cancel**.
 
-**Answer: (D).** *(Official GATE 2018 key.)*
+![The two bubbles in the middle cancel: NAND-NAND is the same as AND-OR](fig:sol-gate-2018-14)
+
+### Step by step
+1. Upper front gate: $\overline{AB}$.
+2. Lower front gate: $\overline{CD}$.
+3. Last gate: $Y = \overline{\overline{AB}\cdot\overline{CD}}$.
+4. **De Morgan:** break the long bar, and the dot becomes a plus: $Y = \overline{\overline{AB}} + \overline{\overline{CD}}$.
+5. Two bars over each other cancel: $Y = AB + CD$. Option **(D)**.
+
+```formula
+$$\overline{X\cdot Z} = \bar X + \bar Z \qquad\text{(De Morgan: break the bar, change the sign)}$$
+```
+
+**In words:** the last NAND gives 1 as soon as **one** of its inputs is 0. The upper input is 0 only when A and B are both 1. The lower one only when C and D are both 1. So: Y = 1 if (A and B) or (C and D) ✓
+
+### Why not the others
+- **(A) ABCD** forgets the change of sign. This is the main trap. Test: $A = B = 1$, $C = D = 0$: the circuit gives 1, but ABCD = 0.
+- **(B) (A + B)(C + D)** is what three **NOR** gates would give.
+- **(C)** would give 1 already with only A = 1. The circuit gives 0.
+
+```remember
+NAND-NAND = AND-OR (sum of products). NOR-NOR = OR-AND (product of sums).
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2018-14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the logic circuit shown in the figure, Y is given by'), stem_md = 'In the logic circuit shown in the figure, Y is given by
 
 ![One NAND gate gets A and B, another gets C and D, and a third NAND gate combines their outputs to give Y.](fig:q-gate2018-14)
-', solution_md = '**Idea used:** NAND–NAND = AND–OR (see *Logic gates → Universal gates*).
+', solution_md = '**Answer: (D) Y = AB + CD.**
 
-$Y = \overline{\overline{AB}\cdot\overline{CD}} = AB + CD$ by De Morgan.
+### The idea
+Three NAND gates: two in front, one behind. A NAND behind two NANDs is a very common picture. The inversions meet and **cancel**.
 
-**Answer: (D).** *(Official GATE 2018 key.)*
+![The two bubbles in the middle cancel: NAND-NAND is the same as AND-OR](fig:sol-gate-2018-14)
+
+### Step by step
+1. Upper front gate: $\overline{AB}$.
+2. Lower front gate: $\overline{CD}$.
+3. Last gate: $Y = \overline{\overline{AB}\cdot\overline{CD}}$.
+4. **De Morgan:** break the long bar, and the dot becomes a plus: $Y = \overline{\overline{AB}} + \overline{\overline{CD}}$.
+5. Two bars over each other cancel: $Y = AB + CD$. Option **(D)**.
+
+```formula
+$$\overline{X\cdot Z} = \bar X + \bar Z \qquad\text{(De Morgan: break the bar, change the sign)}$$
+```
+
+**In words:** the last NAND gives 1 as soon as **one** of its inputs is 0. The upper input is 0 only when A and B are both 1. The lower one only when C and D are both 1. So: Y = 1 if (A and B) or (C and D) ✓
+
+### Why not the others
+- **(A) ABCD** forgets the change of sign. This is the main trap. Test: $A = B = 1$, $C = D = 0$: the circuit gives 1, but ABCD = 0.
+- **(B) (A + B)(C + D)** is what three **NOR** gates would give.
+- **(C)** would give 1 already with only A = 1. The circuit gives 0.
+
+```remember
+NAND-NAND = AND-OR (sum of products). NOR-NOR = OR-AND (product of sums).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2018-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -2988,6 +3200,29 @@ $Y = \overline{\overline{AB}\cdot\overline{CD}} = AB + CD$ by De Morgan.
 <text x="252.0" y="80.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Y</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2018-14', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 150">
+<path d="M90 24 h18 a16 16 0 0 1 0 32 h-18 z" fill="#2f6bff" fill-opacity=".12" stroke="#2f6bff" stroke-width="2"/>
+<circle cx="128.0" cy="40.0" r="4.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<path d="M90 94 h18 a16 16 0 0 1 0 32 h-18 z" fill="#2f6bff" fill-opacity=".12" stroke="#2f6bff" stroke-width="2"/>
+<circle cx="128.0" cy="110.0" r="4.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<polyline points="40.0,32.0 90.0,32.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="40.0,48.0 90.0,48.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="40.0,102.0 90.0,102.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="40.0,118.0 90.0,118.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="30.0" y="32.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<text x="30.0" y="48.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<text x="30.0" y="102.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">C</text>
+<text x="30.0" y="118.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">D</text>
+<polyline points="132.0,40.0 190.0,40.0 190.0,67.0 230.0,67.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="132.0,110.0 190.0,110.0 190.0,83.0 230.0,83.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M230 59 h18 a16 16 0 0 1 0 32 h-18 z" fill="#e5484d" fill-opacity=".12" stroke="#e5484d" stroke-width="2"/>
+<circle cx="268.0" cy="75.0" r="4.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<polyline points="272.0,75.0 310.0,75.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="320.0" y="75.0" font-size="16" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">AB + CD</text>
+<text x="142.0" y="24.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">NOT(AB)</text>
+<text x="142.0" y="128.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">NOT(CD)</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad1-logic-gates');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -3003,15 +3238,89 @@ $Y = \overline{\overline{AB}\cdot\overline{CD}} = AB + CD$ by De Morgan.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The output of a logic gate is "1" when all its inputs are at logic "0". The gate is either', 'The output of a logic gate is "1" when all its inputs are at logic "0". The gate is either
-', '**Idea used:** see *Logic gates → The basic gates*. With all inputs 0: NAND, NOR and EX-NOR give 1; EX-OR and AND give 0. Only (D) has both gates right.
+', '**Answer: (D) a NOR or an EX-NOR gate.**
 
-**Answer: (D).** *(Our solution; GATE 2001 key not in the dump.)*
+### The idea
+A logic gate gives 1 or 0 by a simple rule about its inputs. Put the rule in words:
+
+- **AND**: 1 only if **all** are 1.
+- **OR**: 1 if **at least one** is 1.
+- **EX-OR**: 1 if the two inputs are **different**.
+
+Put an **N** in front and the answer is turned over. So:
+
+- **NAND**: 0 only if all are 1, else 1.
+- **NOR**: 1 only if **no** input is 1.
+- **EX-NOR**: 1 if the two are the **same**.
+
+![What each gate gives when all inputs are 0](fig:sol-gate-2001-1-20)
+
+### This question, step by step
+All inputs are 0. Ask each gate:
+
+| Gate | Output for all 0 |
+|---|---|
+| AND | 0 |
+| OR | 0 |
+| **NAND** | **1** |
+| **NOR** | **1** |
+| EX-OR | 0 (they are the same) |
+| **EX-NOR** | **1** (they are the same) |
+
+Three gates give 1: NAND, NOR, EX-NOR. We need an option in which **both** gates are from this list. Only **(D)**.
+
+### Why not the others
+- **(A)** and **(B)** each have a right gate (NAND, NOR), but also EX-OR, which gives 0. This is the trap: people see one right gate and stop.
+- **(C)** has AND, which gives 0.
+
+```remember
+All inputs 0: every gate with **N** in its name gives 1. All inputs 1: AND, OR and EX-NOR give 1 (for two inputs).
+```
+
+**Asked before (APSC):** JE PHE 2025 Q90. The same question came in GATE 2001.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2001-1-20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The output of a logic gate is "1" when all its inputs are at logic "0". The gate is either'), stem_md = 'The output of a logic gate is "1" when all its inputs are at logic "0". The gate is either
-', solution_md = '**Idea used:** see *Logic gates → The basic gates*. With all inputs 0: NAND, NOR and EX-NOR give 1; EX-OR and AND give 0. Only (D) has both gates right.
+', solution_md = '**Answer: (D) a NOR or an EX-NOR gate.**
 
-**Answer: (D).** *(Our solution; GATE 2001 key not in the dump.)*
+### The idea
+A logic gate gives 1 or 0 by a simple rule about its inputs. Put the rule in words:
+
+- **AND**: 1 only if **all** are 1.
+- **OR**: 1 if **at least one** is 1.
+- **EX-OR**: 1 if the two inputs are **different**.
+
+Put an **N** in front and the answer is turned over. So:
+
+- **NAND**: 0 only if all are 1, else 1.
+- **NOR**: 1 only if **no** input is 1.
+- **EX-NOR**: 1 if the two are the **same**.
+
+![What each gate gives when all inputs are 0](fig:sol-gate-2001-1-20)
+
+### This question, step by step
+All inputs are 0. Ask each gate:
+
+| Gate | Output for all 0 |
+|---|---|
+| AND | 0 |
+| OR | 0 |
+| **NAND** | **1** |
+| **NOR** | **1** |
+| EX-OR | 0 (they are the same) |
+| **EX-NOR** | **1** (they are the same) |
+
+Three gates give 1: NAND, NOR, EX-NOR. We need an option in which **both** gates are from this list. Only **(D)**.
+
+### Why not the others
+- **(A)** and **(B)** each have a right gate (NAND, NOR), but also EX-OR, which gives 0. This is the trap: people see one right gate and stop.
+- **(C)** has AND, which gives 0.
+
+```remember
+All inputs 0: every gate with **N** in its name gives 1. All inputs 1: AND, OR and EX-NOR give 1 (for two inputs).
+```
+
+**Asked before (APSC):** JE PHE 2025 Q90. The same question came in GATE 2001.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2001-1-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '1.20', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3023,6 +3332,34 @@ $Y = \overline{\overline{AB}\cdot\overline{CD}} = AB + CD$ by De Morgan.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'an AND or an EX-NOR gate', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'a NOR or an EX-NOR gate', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2001-1-20', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 130">
+<rect x="10.0" y="40.0" width="60.0" height="40.0" rx="6" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.15"/>
+<text x="40.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">AND</text>
+<text x="40.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0  0</text>
+<text x="40.0" y="102.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">0</text>
+<rect x="80.0" y="40.0" width="60.0" height="40.0" rx="6" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.15"/>
+<text x="110.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">OR</text>
+<text x="110.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0  0</text>
+<text x="110.0" y="102.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">0</text>
+<rect x="150.0" y="40.0" width="60.0" height="40.0" rx="6" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="180.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">NAND</text>
+<text x="180.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0  0</text>
+<text x="180.0" y="102.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">1</text>
+<rect x="220.0" y="40.0" width="60.0" height="40.0" rx="6" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="250.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">NOR</text>
+<text x="250.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0  0</text>
+<text x="250.0" y="102.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">1</text>
+<rect x="290.0" y="40.0" width="60.0" height="40.0" rx="6" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.15"/>
+<text x="320.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">EX-OR</text>
+<text x="320.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0  0</text>
+<text x="320.0" y="102.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">0</text>
+<rect x="360.0" y="40.0" width="60.0" height="40.0" rx="6" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="390.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">EX-NOR</text>
+<text x="390.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0  0</text>
+<text x="390.0" y="102.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">1</text>
+<text x="215.0" y="122.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad1-logic-gates');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -3149,19 +3486,71 @@ $\text{OUT} = \bar x\bar y\bar z\,(x\bar y + \bar yz) = 0$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The Boolean expression $AB + A\bar C + BC$ simplifies to', 'The Boolean expression $AB + A\bar C + BC$ simplifies to
-', '**Idea used:** consensus theorem (see *Boolean algebra → Laws of Boolean algebra*, Worked example 1, which is this expression).
+', '**Answer: (A) $BC + A\bar C$.**
 
-$AB$ is the consensus of $A\bar C$ and $BC$, so it is redundant.
+### The idea
+A logic expression is a list of cases in which the lamp is on. Here the lamp is on when "A and B", or "A and not C", or "B and C". If one of the cases is already covered by the others, we can drop it. Fewer terms mean fewer gates.
 
-**Answer: (A).** *(Our solution; GATE 2017 key not in the dump.)*
+Look at the term $AB$. Either C is 1 or C is 0; there is no third way.
+- If $C = 1$: $B = 1$ and $C = 1$, so the term $BC$ is already on.
+- If $C = 0$: $A = 1$ and $\bar C = 1$, so the term $A\bar C$ is already on.
+
+So whenever $AB$ is 1, another term is 1 too. $AB$ adds nothing.
+
+```formula
+$$XC + Y\bar C + XY = XC + Y\bar C$$
+**Consensus theorem:** the term made of the two partners ($XY$) can be dropped.
+```
+
+### This question, step by step (by algebra)
+1. Multiply $AB$ by $(C + \bar C)$, which is 1: $AB = ABC + AB\bar C$.
+2. The expression becomes $ABC + AB\bar C + A\bar C + BC$.
+3. $ABC + BC = BC(A + 1) = BC$.
+4. $AB\bar C + A\bar C = A\bar C(B + 1) = A\bar C$.
+5. Result: $BC + A\bar C$. Option **(A)**.
+
+### Why not the others (test with one case)
+- **(C) $AB + A\bar C$:** take $A = 0, B = 1, C = 1$. The original gives 1 (from $BC$). (C) gives 0. Wrong.
+- **(D) $AB + BC$:** take $A = 1, B = 0, C = 0$. The original gives 1 (from $A\bar C$). (D) gives 0. Wrong.
+- **(B)** contains $B$ alone. Take $A = 0, B = 1, C = 0$: the original gives 0, (B) gives 1. Wrong.
+
+```remember
+Find the letter that appears both plain and with a bar (here $C$). Its two partners form the extra term ($A$ and $B$ → $AB$). Drop it.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2017_1-13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The Boolean expression $AB + A\bar C + BC$ simplifies to'), stem_md = 'The Boolean expression $AB + A\bar C + BC$ simplifies to
-', solution_md = '**Idea used:** consensus theorem (see *Boolean algebra → Laws of Boolean algebra*, Worked example 1, which is this expression).
+', solution_md = '**Answer: (A) $BC + A\bar C$.**
 
-$AB$ is the consensus of $A\bar C$ and $BC$, so it is redundant.
+### The idea
+A logic expression is a list of cases in which the lamp is on. Here the lamp is on when "A and B", or "A and not C", or "B and C". If one of the cases is already covered by the others, we can drop it. Fewer terms mean fewer gates.
 
-**Answer: (A).** *(Our solution; GATE 2017 key not in the dump.)*
+Look at the term $AB$. Either C is 1 or C is 0; there is no third way.
+- If $C = 1$: $B = 1$ and $C = 1$, so the term $BC$ is already on.
+- If $C = 0$: $A = 1$ and $\bar C = 1$, so the term $A\bar C$ is already on.
+
+So whenever $AB$ is 1, another term is 1 too. $AB$ adds nothing.
+
+```formula
+$$XC + Y\bar C + XY = XC + Y\bar C$$
+**Consensus theorem:** the term made of the two partners ($XY$) can be dropped.
+```
+
+### This question, step by step (by algebra)
+1. Multiply $AB$ by $(C + \bar C)$, which is 1: $AB = ABC + AB\bar C$.
+2. The expression becomes $ABC + AB\bar C + A\bar C + BC$.
+3. $ABC + BC = BC(A + 1) = BC$.
+4. $AB\bar C + A\bar C = A\bar C(B + 1) = A\bar C$.
+5. Result: $BC + A\bar C$. Option **(A)**.
+
+### Why not the others (test with one case)
+- **(C) $AB + A\bar C$:** take $A = 0, B = 1, C = 1$. The original gives 1 (from $BC$). (C) gives 0. Wrong.
+- **(D) $AB + BC$:** take $A = 1, B = 0, C = 0$. The original gives 1 (from $A\bar C$). (D) gives 0. Wrong.
+- **(B)** contains $B$ alone. Take $A = 0, B = 1, C = 0$: the original gives 0, (B) gives 1. Wrong.
+
+```remember
+Find the letter that appears both plain and with a bar (here $C$). Its two partners form the extra term ($A$ and $B$ → $AB$). Drop it.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017_1-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -4405,21 +4794,33 @@ $Q\bar R$
 |---|---|---|---|---|
 | **0** | 1 | 0 | 0 | 1 |
 | **1** | 1 | 1 | 1 | 1 |
-', '**Idea used:** largest groups; the left and right columns are neighbours (see *Karnaugh maps → The Karnaugh map*).
+', '**Answer: (B) $A + \bar C$.**
 
-```example Working
-:::given row $A = 1$ all 1s; row $A = 0$: 1s at BC = 00 and 10
-:::find minimal SOP
-:::step Whole row $A = 1$.
-$A$
-:::step Columns 00 and 10 in both rows ($C = 0$): a group of 4 round the edge.
-$\bar C$
-:::answer $\ans{A + \bar C}$
+### The idea
+A **Karnaugh map** is a truth table, drawn so that neighbours differ in only **one** variable. If two neighbours are both 1, that variable does not matter and falls out. Bigger groups make shorter terms.
+
+```formula
+Group of 2 → one variable gone. Group of 4 → two gone. Always take the **biggest** groups, and overlap is allowed.
 ```
 
-Check: the only 0s are at $A = 0, C = 1$, so $F = \overline{\bar AC} = A + \bar C$. ✓
+![The whole lower row is A; the two outer columns together are C-bar](fig:sol-gate2016-s2-q1)
 
-**Answer: (B).** *(Official GATE 2016 key.)*
+### This question, step by step
+**Group 1: the whole row $A = 1$** (four 1s). $B$ and $C$ take all values, so they drop out. Left: $A$.
+
+**Group 2: the columns 00 and 10**, in both rows (four 1s). The map is like a paper rolled into a tube: the left and the right edge touch. So these columns are neighbours. What is common? $BC = 00$ and $10$: $C$ is 0 in both. Left: $\bar C$.
+
+All 1s are covered. $Y = A + \bar C$. Option **(B)**.
+
+**Check with the zeros:** the output is 0 only at $A = 0$, $C = 1$ (two cells). $A + \bar C = 0 + 0 = 0$ ✓
+
+### Why not the others
+- **(A) $A + \bar B$** takes the columns 00 and 01. But in 01 the upper cell is 0. This is the main trap.
+- **(C)** and **(D)** have $\bar A$. But the upper row is not all 1.
+
+```remember
+The order of the columns is 00, 01, **11, 10**, not 00, 01, 10, 11. And the edges touch.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2016-s2-q1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The output expression for the Karnaugh map shown below is | A \ BC | 00 | 01 | 11 | 10 | |---|---|---|---|---| | 0 | 1 | 0 | 0 | 1 | | 1 | 1 | 1 | 1 | 1 |'), stem_md = 'The output expression for the Karnaugh map shown below is
@@ -4428,21 +4829,33 @@ Check: the only 0s are at $A = 0, C = 1$, so $F = \overline{\bar AC} = A + \bar 
 |---|---|---|---|---|
 | **0** | 1 | 0 | 0 | 1 |
 | **1** | 1 | 1 | 1 | 1 |
-', solution_md = '**Idea used:** largest groups; the left and right columns are neighbours (see *Karnaugh maps → The Karnaugh map*).
+', solution_md = '**Answer: (B) $A + \bar C$.**
 
-```example Working
-:::given row $A = 1$ all 1s; row $A = 0$: 1s at BC = 00 and 10
-:::find minimal SOP
-:::step Whole row $A = 1$.
-$A$
-:::step Columns 00 and 10 in both rows ($C = 0$): a group of 4 round the edge.
-$\bar C$
-:::answer $\ans{A + \bar C}$
+### The idea
+A **Karnaugh map** is a truth table, drawn so that neighbours differ in only **one** variable. If two neighbours are both 1, that variable does not matter and falls out. Bigger groups make shorter terms.
+
+```formula
+Group of 2 → one variable gone. Group of 4 → two gone. Always take the **biggest** groups, and overlap is allowed.
 ```
 
-Check: the only 0s are at $A = 0, C = 1$, so $F = \overline{\bar AC} = A + \bar C$. ✓
+![The whole lower row is A; the two outer columns together are C-bar](fig:sol-gate2016-s2-q1)
 
-**Answer: (B).** *(Official GATE 2016 key.)*
+### This question, step by step
+**Group 1: the whole row $A = 1$** (four 1s). $B$ and $C$ take all values, so they drop out. Left: $A$.
+
+**Group 2: the columns 00 and 10**, in both rows (four 1s). The map is like a paper rolled into a tube: the left and the right edge touch. So these columns are neighbours. What is common? $BC = 00$ and $10$: $C$ is 0 in both. Left: $\bar C$.
+
+All 1s are covered. $Y = A + \bar C$. Option **(B)**.
+
+**Check with the zeros:** the output is 0 only at $A = 0$, $C = 1$ (two cells). $A + \bar C = 0 + 0 = 0$ ✓
+
+### Why not the others
+- **(A) $A + \bar B$** takes the columns 00 and 01. But in 01 the upper cell is 0. This is the main trap.
+- **(C)** and **(D)** have $\bar A$. But the upper row is not all 1.
+
+```remember
+The order of the columns is 00, 01, **11, 10**, not 00, 01, 10, 11. And the edges touch.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q1', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -4453,6 +4866,36 @@ Check: the only 0s are at $A = 0, C = 1$, so $F = \overline{\bar AC} = A + \bar 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\bar A + \bar C$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\bar A + C$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate2016-s2-q1', '<svg xmlns="http://www.w3.org/2000/svg" width="380" viewBox="0 0 380 170">
+<text x="135.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">00</text>
+<text x="190.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">01</text>
+<text x="245.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">11</text>
+<text x="300.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10</text>
+<text x="90.0" y="55.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">A = 0</text>
+<text x="90.0" y="105.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">A = 1</text>
+<rect x="110" y="32" width="50" height="45" rx="2" fill="none" fill-opacity="0.14" stroke="#8a8f98" stroke-width="1.8"/>
+<text x="135.0" y="55.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<rect x="165" y="32" width="50" height="45" rx="2" fill="none" fill-opacity="0.14" stroke="#8a8f98" stroke-width="1.8"/>
+<text x="190.0" y="55.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">0</text>
+<rect x="220" y="32" width="50" height="45" rx="2" fill="none" fill-opacity="0.14" stroke="#8a8f98" stroke-width="1.8"/>
+<text x="245.0" y="55.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">0</text>
+<rect x="275" y="32" width="50" height="45" rx="2" fill="none" fill-opacity="0.14" stroke="#8a8f98" stroke-width="1.8"/>
+<text x="300.0" y="55.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<rect x="110" y="82" width="50" height="45" rx="2" fill="none" fill-opacity="0.14" stroke="#8a8f98" stroke-width="1.8"/>
+<text x="135.0" y="105.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<rect x="165" y="82" width="50" height="45" rx="2" fill="none" fill-opacity="0.14" stroke="#8a8f98" stroke-width="1.8"/>
+<text x="190.0" y="105.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<rect x="220" y="82" width="50" height="45" rx="2" fill="none" fill-opacity="0.14" stroke="#8a8f98" stroke-width="1.8"/>
+<text x="245.0" y="105.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<rect x="275" y="82" width="50" height="45" rx="2" fill="none" fill-opacity="0.14" stroke="#8a8f98" stroke-width="1.8"/>
+<text x="300.0" y="105.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<rect x="104" y="80" width="228" height="50" rx="14" fill="none" stroke="#2f6bff" stroke-width="2.8"/>
+<text x="340.0" y="105.0" font-size="17" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">A</text>
+<rect x="110" y="27" width="50" height="110" rx="14" fill="none" stroke="#e5484d" stroke-width="2.8" stroke-dasharray="7 4"/>
+<rect x="275" y="27" width="50" height="110" rx="14" fill="none" stroke="#e5484d" stroke-width="2.8" stroke-dasharray="7 4"/>
+<text x="218.0" y="156.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">outer columns together: C = 0</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad1-k-maps');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -7702,23 +8145,71 @@ D + XOR = **T**. The other way: $T = D \oplus Q$. And JK with both inputs joined
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A D flip-flop has input $D = S = X \oplus Y \oplus Z$, where $X = 1$, $Y = 0$ and $Z$ is the flip-flop output Q. The present value of Z is 1. Neglecting the...', 'A D flip-flop has input $D = S = X \oplus Y \oplus Z$, where $X = 1$, $Y = 0$ and $Z$ is the flip-flop output Q. The present value of Z is 1. Neglecting the delay in the combinational circuit, the values of S and Z, respectively, after the application of the clock will be
-', '**Idea:** At the clock edge, Q takes the present value of D.
+', '**Answer: (C) 1 and 0.**
 
-**Steps:** Now $S = 1\oplus0\oplus1 = 0$ → after the clock $Z = 0$. Then $S = 1\oplus0\oplus0 = $ **1**. **S = 1, Z = 0.**
+### The idea
+A **D flip-flop** is a camera. At the clock edge it takes a photo of its input $D$ and shows it at the output $Q$ till the next edge. Between two edges the input may change, the photo does not.
 
-**Trap:** Reporting S before the clock (0).
+Here the output is fed back into the gate that makes $D$. So after the photo, the input itself changes. We must keep the order in time:
 
-**Also remember:** with X⊕Y = 1 this is a toggle circuit.
+![Before the clock: Z = 1, S = 0. The clock stores this 0 in Z. Then S becomes 1](fig:sol-gate-2024-25)
+
+```formula
+$$Z_\text{next} = D_\text{now} \qquad\text{and}\qquad S = X \oplus Y \oplus Z$$
+EX-OR of several bits: 1 if the number of ones is **odd**.
+```
+
+### This question, step by step
+1. **Before the clock:** $X = 1$, $Y = 0$, $Z = 1$. Two ones: even. $S = 0$.
+2. **Clock edge:** the flip-flop takes $D = S = 0$. So the new $Z = 0$.
+3. **After the clock:** $X = 1$, $Y = 0$, $Z = 0$. One one: odd. $S = 1$.
+
+So S = 1, Z = 0. Option **(C)**.
+
+### Why not the others
+- **(A) 0 and 0** gives the **old** S with the new Z. This is the main trap. The gate reacts at once to the new Z.
+- **(B) 0 and 1** is the state before the clock.
+- **(D) 1 and 1** changes S but forgets the flip-flop.
+
+**What does the circuit do?** With $X \oplus Y = 1$ it turns over at every clock: 1, 0, 1, 0. With $X \oplus Y = 0$ it holds its value.
+
+```remember
+Three pictures: before, edge, after. Do not mix them.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2024-25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A D flip-flop has input $D = S = X \oplus Y \oplus Z$, where $X = 1$, $Y = 0$ and $Z$ is the flip-flop output Q. The present value of Z is 1. Neglecting the...'), stem_md = 'A D flip-flop has input $D = S = X \oplus Y \oplus Z$, where $X = 1$, $Y = 0$ and $Z$ is the flip-flop output Q. The present value of Z is 1. Neglecting the delay in the combinational circuit, the values of S and Z, respectively, after the application of the clock will be
-', solution_md = '**Idea:** At the clock edge, Q takes the present value of D.
+', solution_md = '**Answer: (C) 1 and 0.**
 
-**Steps:** Now $S = 1\oplus0\oplus1 = 0$ → after the clock $Z = 0$. Then $S = 1\oplus0\oplus0 = $ **1**. **S = 1, Z = 0.**
+### The idea
+A **D flip-flop** is a camera. At the clock edge it takes a photo of its input $D$ and shows it at the output $Q$ till the next edge. Between two edges the input may change, the photo does not.
 
-**Trap:** Reporting S before the clock (0).
+Here the output is fed back into the gate that makes $D$. So after the photo, the input itself changes. We must keep the order in time:
 
-**Also remember:** with X⊕Y = 1 this is a toggle circuit.
+![Before the clock: Z = 1, S = 0. The clock stores this 0 in Z. Then S becomes 1](fig:sol-gate-2024-25)
+
+```formula
+$$Z_\text{next} = D_\text{now} \qquad\text{and}\qquad S = X \oplus Y \oplus Z$$
+EX-OR of several bits: 1 if the number of ones is **odd**.
+```
+
+### This question, step by step
+1. **Before the clock:** $X = 1$, $Y = 0$, $Z = 1$. Two ones: even. $S = 0$.
+2. **Clock edge:** the flip-flop takes $D = S = 0$. So the new $Z = 0$.
+3. **After the clock:** $X = 1$, $Y = 0$, $Z = 0$. One one: odd. $S = 1$.
+
+So S = 1, Z = 0. Option **(C)**.
+
+### Why not the others
+- **(A) 0 and 0** gives the **old** S with the new Z. This is the main trap. The gate reacts at once to the new Z.
+- **(B) 0 and 1** is the state before the clock.
+- **(D) 1 and 1** changes S but forgets the flip-flop.
+
+**What does the circuit do?** With $X \oplus Y = 1$ it turns over at every clock: 1, 0, 1, 0. With $X \oplus Y = 0$ it holds its value.
+
+```remember
+Three pictures: before, edge, after. Do not mix them.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2024-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7729,6 +8220,22 @@ D + XOR = **T**. The other way: $T = D \oplus Q$. And JK with both inputs joined
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1 and 0', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1 and 1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2024-25', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 120">
+<rect x="10.0" y="32.0" width="112.0" height="66.0" rx="6" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.15"/>
+<text x="66.0" y="56.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Z = 1</text>
+<text x="66.0" y="74.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">S = 0</text>
+<text x="66.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">before</text>
+<rect x="153.0" y="32.0" width="112.0" height="66.0" rx="6" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.15"/>
+<text x="209.0" y="65.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Z takes S</text>
+<text x="209.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">clock edge</text>
+<rect x="296.0" y="32.0" width="112.0" height="66.0" rx="6" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="352.0" y="56.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Z = 0</text>
+<text x="352.0" y="74.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">S = 1</text>
+<text x="352.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">after</text>
+<line x1="124.0" y1="65.0" x2="141.0" y2="65.0" stroke="currentColor" stroke-width="2.0"/><polygon points="150.0,65.0 141.0,69.0 141.0,61.0" fill="currentColor"/>
+<line x1="267.0" y1="65.0" x2="284.0" y2="65.0" stroke="currentColor" stroke-width="2.0"/><polygon points="293.0,65.0 284.0,69.0 284.0,61.0" fill="currentColor"/>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad3-flip-flops');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -12089,29 +12596,69 @@ a multiple of $Q$ (absolute value in Coulombs, rounded off to the nearest intege
     VALUES (subj, tid, 'NUMERICAL', 'Given that the op-amp is ideal, the output voltage $Vo$ is', 'Given that the op-amp is ideal, the output voltage $V_o$ is
 
 ![Op-amp circuit](fig:q-gate2010-21)
-', '**Idea:** Non-inverting amplifier: +2 V at the + input, $R$ to ground and $2R$ feedback.
+', '**Answer: (B) 6 V.**
 
-**Steps:** Gain $= 1 + 2R/R = 3$. $V_o = 3\times2 = $ **6 V** (inside the ±10 V supply, so no saturation).
+### The idea
+An ideal op-amp with feedback does one thing: it moves its output until its two inputs are at **equal** voltage. And no current goes into the inputs.
 
-**Trap:** Using the inverting gain ($-2$) gives −4 V.
+![The minus input is held at 2 V; the same current runs through R and 2R, so the output is 3 times 2 V](fig:sol-gate-2010-21)
 
-**Also remember:** always check the output against the supply rails.
+### Follow the voltages
+1. The + input is at 2 V. So the − input is also at **2 V**.
+2. The resistor $R$ from the − input to ground has 2 V across it. Current: $\dfrac2R$.
+3. This current cannot come from the op-amp input. So it comes from the output, through $2R$.
+4. Drop across $2R$: $\dfrac2R \times 2R = 4$ V.
+5. Output: $2 + 4 = 6$ V. Option **(B)**.
 
-**Asked before (APSC):** APSC Forest Ranger (Electrical) 2025 Q92, same circuit and options.
+```formula
+$$V_o = V_\text{in}\left(1 + \frac{R_f}{R_1}\right) = 2 \times (1 + 2) = 6\text{ V} \quad\text{(input at +)}$$
+```
+
+**Last check:** the supply is ±10 V. 6 V is inside. So the output is not cut off ✓
+
+### Why not the others
+- **(A) 4 V** is only the drop over $2R$, or $2 \times 2$. The "1 +" was forgotten. This is the main trap.
+- **(C) 7.5 V** and **(D) 12.12 V** come from other resistor ratios. (D) is above the supply voltage: impossible anyway.
+
+```remember
+Signal at **+**: gain $1 + \dfrac{R_f}{R_1}$, same sign. Signal at **−**: gain $-\dfrac{R_f}{R_1}$, opposite sign. The first is never smaller than 1.
+```
+
+**Asked before (APSC):** Forest Ranger 2025 Q92. The same question came in GATE 2010.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Given that the op-amp is ideal, the output voltage $Vo$ is'), stem_md = 'Given that the op-amp is ideal, the output voltage $V_o$ is
 
 ![Op-amp circuit](fig:q-gate2010-21)
-', solution_md = '**Idea:** Non-inverting amplifier: +2 V at the + input, $R$ to ground and $2R$ feedback.
+', solution_md = '**Answer: (B) 6 V.**
 
-**Steps:** Gain $= 1 + 2R/R = 3$. $V_o = 3\times2 = $ **6 V** (inside the ±10 V supply, so no saturation).
+### The idea
+An ideal op-amp with feedback does one thing: it moves its output until its two inputs are at **equal** voltage. And no current goes into the inputs.
 
-**Trap:** Using the inverting gain ($-2$) gives −4 V.
+![The minus input is held at 2 V; the same current runs through R and 2R, so the output is 3 times 2 V](fig:sol-gate-2010-21)
 
-**Also remember:** always check the output against the supply rails.
+### Follow the voltages
+1. The + input is at 2 V. So the − input is also at **2 V**.
+2. The resistor $R$ from the − input to ground has 2 V across it. Current: $\dfrac2R$.
+3. This current cannot come from the op-amp input. So it comes from the output, through $2R$.
+4. Drop across $2R$: $\dfrac2R \times 2R = 4$ V.
+5. Output: $2 + 4 = 6$ V. Option **(B)**.
 
-**Asked before (APSC):** APSC Forest Ranger (Electrical) 2025 Q92, same circuit and options.
+```formula
+$$V_o = V_\text{in}\left(1 + \frac{R_f}{R_1}\right) = 2 \times (1 + 2) = 6\text{ V} \quad\text{(input at +)}$$
+```
+
+**Last check:** the supply is ±10 V. 6 V is inside. So the output is not cut off ✓
+
+### Why not the others
+- **(A) 4 V** is only the drop over $2R$, or $2 \times 2$. The "1 +" was forgotten. This is the main trap.
+- **(C) 7.5 V** and **(D) 12.12 V** come from other resistor ratios. (D) is above the supply voltage: impossible anyway.
+
+```remember
+Signal at **+**: gain $1 + \dfrac{R_f}{R_1}$, same sign. Signal at **−**: gain $-\dfrac{R_f}{R_1}$, opposite sign. The first is never smaller than 1.
+```
+
+**Asked before (APSC):** Forest Ranger 2025 Q92. The same question came in GATE 2010.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '21', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -12161,6 +12708,27 @@ a multiple of $Q$ (absolute value in Coulombs, rounded off to the nearest intege
 <text x="211.0" y="158.8" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">−10 V</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2010-21', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 180">
+<polyline points="210.0,30.0 210.0,100.0 275.0,65.0 210.0,30.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="222.0" y="48.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="222.0" y="83.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<polyline points="120.0,48.0 210.0,48.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="112.0" y="48.0" font-size="15" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">2 V</text>
+<polyline points="275.0,65.0 370.0,65.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="378.0" y="65.0" font-size="16" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">6 V</text>
+<polyline points="210.0,83.0 180.0,83.0 180.0,140.0 215.0,140.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="215.0,140.0 220.4,146.0 225.8,134.0 231.2,146.0 236.7,134.0 242.1,146.0 247.5,134.0 252.9,146.0 258.3,134.0 263.8,146.0 269.2,134.0 274.6,146.0 280.0,140.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="280.0,140.0 320.0,140.0 320.0,65.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="180.0,140.0 150.0,140.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="90.0,140.0 95.0,146.0 100.0,134.0 105.0,146.0 110.0,134.0 115.0,146.0 120.0,134.0 125.0,146.0 130.0,134.0 135.0,146.0 140.0,134.0 145.0,146.0 150.0,140.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="90.0,140.0 70.0,140.0 70.0,150.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="70.0" y1="150.0" x2="70.0" y2="156.0" stroke="currentColor" stroke-width="1.6"/><line x1="60.0" y1="156.0" x2="80.0" y2="156.0" stroke="currentColor" stroke-width="1.6"/><line x1="64.0" y1="160.0" x2="76.0" y2="160.0" stroke="currentColor" stroke-width="1.6"/><line x1="68.0" y1="164.0" x2="72.0" y2="164.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="120.0" y="122.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R: 2 V</text>
+<text x="248.0" y="122.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2R: 4 V</text>
+<circle cx="180.0" cy="140.0" r="4" fill="#e5484d"/>
+<text x="180.0" y="160.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">2 V</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad7-circuits');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -12866,25 +13434,69 @@ Integrator + steady DC input = ramp = **saturation**. That is why practical inte
     VALUES (subj, tid, 'THEORY', 'Assuming ideal op-amps, the circuit represents a', 'Assuming ideal op-amps, the circuit represents a
 
 ![Circuit](fig:q-gate2025-17)
-', '**Idea:** The second op-amp is a voltage follower of $V_{out}$, and its output goes to the − input of the first op-amp.
+', '**Answer: (D) buffer.**
 
-**Steps:** First op-amp: $v_+ = V_{in}$ and $v_- = V_{out}$ (through the follower). Virtual short: $V_{out} = V_{in}$: a **buffer**.
+### The idea
+Do not look at the number of op-amps. Follow the signal with two rules. For an ideal op-amp with negative feedback:
 
-**Trap:** Two op-amps do not make it a difference amplifier.
+```formula
+Rule 1: no current enters the inputs.
+Rule 2: the output moves until both inputs are at the same voltage, $V_+ = V_-$ (virtual short).
+```
 
-**Also remember:** a buffer has gain 1, very high input and very low output impedance.
+The simplest circuit is the **voltage follower**: the output is joined straight to the − input. By rule 2, output = input. It gives the same voltage but with a strong output. That is a **buffer**. It stands between a weak source and a heavy load, like a helper who repeats a soft voice loudly, word for word.
+
+### This question, step by step
+1. **Second op-amp:** its output goes straight to its own − input, so it is a follower. Its input is $V_{out}$. So its output is also $V_{out}$.
+2. That output goes to the − input of the **first** op-amp. So $V_- = V_{out}$.
+3. The + input of the first op-amp is $V_{in}$. So $V_+ = V_{in}$.
+4. Rule 2 for the first op-amp: $V_+ = V_-$, so $V_{out} = V_{in}$.
+5. Gain 1, no change of sign: a **buffer**. Option **(D)**.
+
+So the whole circuit is a follower whose feedback wire has a second follower in it. That changes nothing in the result.
+
+### Why not the others
+- **(A) Summing amplifier** needs two or more inputs meeting at one node through resistors.
+- **(B) Difference amplifier** needs two inputs and a set of resistors. Two op-amps in the picture do not make it one. This is the trap.
+- **(C) Logarithmic amplifier** needs a diode or a transistor in the feedback path.
+
+```remember
+Output wired straight back to the − input = follower = buffer: gain 1, very high input resistance, very low output resistance.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2025-17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Assuming ideal op-amps, the circuit represents a'), stem_md = 'Assuming ideal op-amps, the circuit represents a
 
 ![Circuit](fig:q-gate2025-17)
-', solution_md = '**Idea:** The second op-amp is a voltage follower of $V_{out}$, and its output goes to the − input of the first op-amp.
+', solution_md = '**Answer: (D) buffer.**
 
-**Steps:** First op-amp: $v_+ = V_{in}$ and $v_- = V_{out}$ (through the follower). Virtual short: $V_{out} = V_{in}$: a **buffer**.
+### The idea
+Do not look at the number of op-amps. Follow the signal with two rules. For an ideal op-amp with negative feedback:
 
-**Trap:** Two op-amps do not make it a difference amplifier.
+```formula
+Rule 1: no current enters the inputs.
+Rule 2: the output moves until both inputs are at the same voltage, $V_+ = V_-$ (virtual short).
+```
 
-**Also remember:** a buffer has gain 1, very high input and very low output impedance.
+The simplest circuit is the **voltage follower**: the output is joined straight to the − input. By rule 2, output = input. It gives the same voltage but with a strong output. That is a **buffer**. It stands between a weak source and a heavy load, like a helper who repeats a soft voice loudly, word for word.
+
+### This question, step by step
+1. **Second op-amp:** its output goes straight to its own − input, so it is a follower. Its input is $V_{out}$. So its output is also $V_{out}$.
+2. That output goes to the − input of the **first** op-amp. So $V_- = V_{out}$.
+3. The + input of the first op-amp is $V_{in}$. So $V_+ = V_{in}$.
+4. Rule 2 for the first op-amp: $V_+ = V_-$, so $V_{out} = V_{in}$.
+5. Gain 1, no change of sign: a **buffer**. Option **(D)**.
+
+So the whole circuit is a follower whose feedback wire has a second follower in it. That changes nothing in the result.
+
+### Why not the others
+- **(A) Summing amplifier** needs two or more inputs meeting at one node through resistors.
+- **(B) Difference amplifier** needs two inputs and a set of resistors. Two op-amps in the picture do not make it one. This is the trap.
+- **(C) Logarithmic amplifier** needs a diode or a transistor in the feedback path.
+
+```remember
+Output wired straight back to the − input = follower = buffer: gain 1, very high input resistance, very low output resistance.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2025-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -13081,27 +13693,81 @@ Active filter = op-amp + R + C, **no L**. Two bonuses: it can give gain, and its
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'An operational amplifier possesses', 'An operational amplifier possesses
-', '**Idea:** An op-amp should draw no input current and drive any load.
+', '**Answer: (B) very large input resistance and very small output resistance.**
 
-**Steps:** **Very large input resistance, very small output resistance**.
+### The idea
+An **operational amplifier** (op-amp) takes a tiny voltage difference at its two inputs and gives a very large copy of it at the output. A good amplifier must do two more things well.
 
-**Trap:** None.
+1. **At the input: do not disturb.** Think of a doctor''s thermometer. It should not cool the patient while measuring. In the same way the op-amp should take almost no current from the source it measures. So its **input resistance is very large**.
+2. **At the output: be strong.** Think of a water tank with a very wide pipe. However many taps you open, the pressure does not fall. The op-amp should hold its output voltage for any load. So its **output resistance is very small**.
 
-**Also remember:** ideal op-amp: infinite gain, infinite bandwidth, infinite CMRR, zero offset.
+![Inside view of an op-amp: a very large resistance between the inputs, a source, and a very small resistance at the output](fig:sol-aegcl-2023-62)
 
-**Asked before (APSC):** APSC JM (AEGCL) 2023 Q88: an op-amp has very high gain, high input and low output impedance (all of the above).
+### Why, with numbers
+A source has its own resistance $R_s$. It makes a voltage divider with the input resistance $R_i$, and the output resistance $R_o$ makes another one with the load $R_L$:
+
+```formula
+$$V_\text{in} = V_s\,\frac{R_i}{R_s + R_i}, \qquad V_\text{load} = V_o\,\frac{R_L}{R_o + R_L}$$
+To lose nothing: $R_i$ very large, $R_o$ very small.
+```
+
+With $R_s = 1$ kΩ and $R_i = 2$ MΩ, we lose only 0.05%. With $R_i = 1$ kΩ we would lose half.
+
+| | Ideal op-amp | Real one (741) |
+|---|---|---|
+| Input resistance | infinite | 2 MΩ |
+| Output resistance | 0 | 75 Ω |
+| Gain | infinite | 200000 |
+
+### Why not the others
+- **(A)** a large output resistance: the output voltage would sink as soon as a load is joined.
+- **(C)** a small input resistance: it would pull down the source.
+- **(D)** is the exact opposite. That is a **current** amplifier: low input, high output resistance.
+
+```remember
+Voltage amplifier: high in, low out. Ideal op-amp: infinite gain, bandwidth, CMRR and input resistance; zero output resistance and offset.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q62. Junior Manager AEGCL 2023 Q88 asks the same fact with "all of the above".
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-62', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'An operational amplifier possesses'), stem_md = 'An operational amplifier possesses
-', solution_md = '**Idea:** An op-amp should draw no input current and drive any load.
+', solution_md = '**Answer: (B) very large input resistance and very small output resistance.**
 
-**Steps:** **Very large input resistance, very small output resistance**.
+### The idea
+An **operational amplifier** (op-amp) takes a tiny voltage difference at its two inputs and gives a very large copy of it at the output. A good amplifier must do two more things well.
 
-**Trap:** None.
+1. **At the input: do not disturb.** Think of a doctor''s thermometer. It should not cool the patient while measuring. In the same way the op-amp should take almost no current from the source it measures. So its **input resistance is very large**.
+2. **At the output: be strong.** Think of a water tank with a very wide pipe. However many taps you open, the pressure does not fall. The op-amp should hold its output voltage for any load. So its **output resistance is very small**.
 
-**Also remember:** ideal op-amp: infinite gain, infinite bandwidth, infinite CMRR, zero offset.
+![Inside view of an op-amp: a very large resistance between the inputs, a source, and a very small resistance at the output](fig:sol-aegcl-2023-62)
 
-**Asked before (APSC):** APSC JM (AEGCL) 2023 Q88: an op-amp has very high gain, high input and low output impedance (all of the above).
+### Why, with numbers
+A source has its own resistance $R_s$. It makes a voltage divider with the input resistance $R_i$, and the output resistance $R_o$ makes another one with the load $R_L$:
+
+```formula
+$$V_\text{in} = V_s\,\frac{R_i}{R_s + R_i}, \qquad V_\text{load} = V_o\,\frac{R_L}{R_o + R_L}$$
+To lose nothing: $R_i$ very large, $R_o$ very small.
+```
+
+With $R_s = 1$ kΩ and $R_i = 2$ MΩ, we lose only 0.05%. With $R_i = 1$ kΩ we would lose half.
+
+| | Ideal op-amp | Real one (741) |
+|---|---|---|
+| Input resistance | infinite | 2 MΩ |
+| Output resistance | 0 | 75 Ω |
+| Gain | infinite | 200000 |
+
+### Why not the others
+- **(A)** a large output resistance: the output voltage would sink as soon as a load is joined.
+- **(C)** a small input resistance: it would pull down the source.
+- **(D)** is the exact opposite. That is a **current** amplifier: low input, high output resistance.
+
+```remember
+Voltage amplifier: high in, low out. Ideal op-amp: infinite gain, bandwidth, CMRR and input resistance; zero output resistance and offset.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q62. Junior Manager AEGCL 2023 Q88 asks the same fact with "all of the above".
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-62', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '62', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -13113,6 +13779,27 @@ Active filter = op-amp + R + C, **no L**. Two bonuses: it can give gain, and its
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'very small input and output resistance', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'very small input resistance and very large output resistance', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aegcl-2023-62', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 205">
+<polyline points="110.0,20.0 110.0,180.0 330.0,100.0 110.0,20.0" fill="none" stroke="#8a8f98" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="40.0" y="55.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+ in</text>
+<text x="40.0" y="145.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">− in</text>
+<polyline points="62.0,55.0 150.0,55.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="62.0,145.0 150.0,145.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="150.0,55.0 156.0,62.5 144.0,70.0 156.0,77.5 144.0,85.0 156.0,92.5 144.0,100.0 156.0,107.5 144.0,115.0 156.0,122.5 144.0,130.0 156.0,137.5 150.0,145.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="162.0" y="100.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">R_i: MΩ</text>
+<circle cx="245.0" cy="122.0" r="17.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="245.0" y="114.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">+</text>
+<text x="245.0" y="130.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">−</text>
+<line x1="245.0" y1="139.0" x2="245.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="245.0" y="162.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">source</text>
+<polyline points="245.0,105.0 245.0,85.0 262.0,85.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="262.0,85.0 266.2,91.0 270.3,79.0 274.5,91.0 278.7,79.0 282.8,91.0 287.0,79.0 291.2,91.0 295.3,79.0 299.5,91.0 303.7,79.0 307.8,91.0 312.0,85.0" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="312.0,85.0 390.0,85.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="287.0" y="58.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">R_o: few Ω</text>
+<text x="400.0" y="85.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">out</text>
+<text x="200.0" y="196.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">takes almost nothing in, holds its voltage out</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad7-basics');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';

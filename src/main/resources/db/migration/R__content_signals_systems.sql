@@ -18777,27 +18777,81 @@ For $t > 0$, $x = Ae^{t}$ **grows** without limit ($e^{10} \approx 22\,000$). It
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Pick the incorrect statement from the options given below.', 'Pick the incorrect statement from the options given below.
-', '**Idea used:** energy and power of discrete signals (see *Energy and power signals → Worked example 5* and the lines after it).
+', '**Answer: (D) None of the above.** (No statement is incorrect.)
 
-- (A) $\sin(\omega_0 n)u[n]$ goes on for ever with size up to 1 but is on for half of all time: power $\tfrac12 \times \tfrac12 = \tfrac14$, finite. A power signal. **Correct statement.**
-- (B) $e^{-|n|}$: energy $= 1 + 2(e^{-2} + e^{-4} + \dots) = 1 + \dfrac{2e^{-2}}{1 - e^{-2}} \approx 1.31$, finite. An energy signal. **Correct.**
-- (C) $n\,u[n]$ grows without limit: infinite energy and infinite power. **Correct.**
+### The idea
+How big is a signal? There are two ways to measure it.
 
-All three statements are correct, so none is "incorrect".
+- **Energy** $E$ = add up the square of every sample. It suits a signal that dies out.
+- **Power** $P$ = the average of the square over a very long time. It suits a signal that goes on for ever.
 
-**Answer: (D).** *(Our solution; APSC key not yet in the dump.)*
+![A pulse is an energy signal, a lasting cosine is a power signal, a growing signal is neither](fig:sol-apdcl-2023-61)
+
+| Signal | Energy | Power |
+|---|---|---|
+| Energy signal (dies out) | finite | 0 |
+| Power signal (goes on, stays bounded) | infinite | finite, not 0 |
+| Neither (grows without limit) | infinite | infinite |
+
+```formula
+$$E = \sum_{n=-\infty}^{\infty}|x[n]|^2, \qquad P = \lim_{N \to \infty}\frac{1}{2N + 1}\sum_{n=-N}^{N}|x[n]|^2$$
+```
+
+### This question, step by step
+We need the statement that is **wrong**. Test each.
+
+1. **(A)** $\sin(\omega_0n)u[n]$ starts at 0 and swings for ever. The mean square of a sine is $\frac12$. It is on for only half of all time, so $P = \frac12 \times \frac12 = \frac14$. Finite. It is a power signal. The statement is **true**.
+2. **(B)** $e^{-|n|}$ dies out on both sides. $E = 1 + 2(e^{-2} + e^{-4} + \dots) \approx 1.31$. Finite. It is an energy signal. **True.**
+3. **(C)** $n\,u[n]$ is 0, 1, 2, 3, 4 ... It grows for ever. Energy and power are both infinite. It is neither. **True.**
+4. All three are true, so none is incorrect. Option **(D)**.
+
+### The trap
+Two traps sit here. First, the question asks for the **incorrect** one, and a quick reader ticks (A) because it is correct. Second, people think that $u[n]$ makes (A) an energy signal. It cuts only the past. The sine still never ends.
+
+```remember
+Dies out: energy signal. Repeats or stays bounded for ever: power signal. Ramp or growing: neither.
+```
+
+**Asked before (APSC):** APDCL 2023 Q61.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-61', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Pick the incorrect statement from the options given below.'), stem_md = 'Pick the incorrect statement from the options given below.
-', solution_md = '**Idea used:** energy and power of discrete signals (see *Energy and power signals → Worked example 5* and the lines after it).
+', solution_md = '**Answer: (D) None of the above.** (No statement is incorrect.)
 
-- (A) $\sin(\omega_0 n)u[n]$ goes on for ever with size up to 1 but is on for half of all time: power $\tfrac12 \times \tfrac12 = \tfrac14$, finite. A power signal. **Correct statement.**
-- (B) $e^{-|n|}$: energy $= 1 + 2(e^{-2} + e^{-4} + \dots) = 1 + \dfrac{2e^{-2}}{1 - e^{-2}} \approx 1.31$, finite. An energy signal. **Correct.**
-- (C) $n\,u[n]$ grows without limit: infinite energy and infinite power. **Correct.**
+### The idea
+How big is a signal? There are two ways to measure it.
 
-All three statements are correct, so none is "incorrect".
+- **Energy** $E$ = add up the square of every sample. It suits a signal that dies out.
+- **Power** $P$ = the average of the square over a very long time. It suits a signal that goes on for ever.
 
-**Answer: (D).** *(Our solution; APSC key not yet in the dump.)*
+![A pulse is an energy signal, a lasting cosine is a power signal, a growing signal is neither](fig:sol-apdcl-2023-61)
+
+| Signal | Energy | Power |
+|---|---|---|
+| Energy signal (dies out) | finite | 0 |
+| Power signal (goes on, stays bounded) | infinite | finite, not 0 |
+| Neither (grows without limit) | infinite | infinite |
+
+```formula
+$$E = \sum_{n=-\infty}^{\infty}|x[n]|^2, \qquad P = \lim_{N \to \infty}\frac{1}{2N + 1}\sum_{n=-N}^{N}|x[n]|^2$$
+```
+
+### This question, step by step
+We need the statement that is **wrong**. Test each.
+
+1. **(A)** $\sin(\omega_0n)u[n]$ starts at 0 and swings for ever. The mean square of a sine is $\frac12$. It is on for only half of all time, so $P = \frac12 \times \frac12 = \frac14$. Finite. It is a power signal. The statement is **true**.
+2. **(B)** $e^{-|n|}$ dies out on both sides. $E = 1 + 2(e^{-2} + e^{-4} + \dots) \approx 1.31$. Finite. It is an energy signal. **True.**
+3. **(C)** $n\,u[n]$ is 0, 1, 2, 3, 4 ... It grows for ever. Energy and power are both infinite. It is neither. **True.**
+4. All three are true, so none is incorrect. Option **(D)**.
+
+### The trap
+Two traps sit here. First, the question asks for the **incorrect** one, and a quick reader ticks (A) because it is correct. Second, people think that $u[n]$ makes (A) an energy signal. It cuts only the past. The sine still never ends.
+
+```remember
+Dies out: energy signal. Repeats or stays bounded for ever: power signal. Ramp or growing: neither.
+```
+
+**Asked before (APSC):** APDCL 2023 Q61.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '61', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -18808,6 +18862,37 @@ All three statements are correct, so none is "incorrect".
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$x[n] = n\,u[n]$ is neither energy signal nor power signal.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'None of the above', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apdcl-2023-61', '<svg xmlns="http://www.w3.org/2000/svg" width="780" viewBox="0 0 780 200">
+<line x1="35.0" y1="82.5" x2="245.0" y2="82.5" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="247.0,82.5 241.0,79.5 241.0,85.5" fill="currentColor"/>
+<line x1="75.0" y1="135.0" x2="75.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="75.0,20.0 72.0,26.0 78.0,26.0" fill="currentColor"/>
+<text x="251.0" y="82.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="68.0" y="93.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="35.0,82.5 95.0,82.5 95.0,38.8 147.0,38.8 147.0,82.5 235.0,82.5" fill="none" stroke="#2f6bff" stroke-width="2.0" stroke-linejoin="round"/>
+<line x1="290.0" y1="82.5" x2="500.0" y2="82.5" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="502.0,82.5 496.0,79.5 496.0,85.5" fill="currentColor"/>
+<line x1="330.0" y1="135.0" x2="330.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="330.0,20.0 327.0,26.0 333.0,26.0" fill="currentColor"/>
+<text x="506.0" y="82.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="323.0" y="93.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="290.0,70.1 290.7,73.6 291.3,77.2 292.0,80.9 292.7,84.5 293.3,88.1 294.0,91.7 294.7,95.3 295.3,98.7 296.0,102.0 296.7,105.2 297.3,108.2 298.0,111.1 298.7,113.8 299.3,116.2 300.0,118.4 300.7,120.4 301.3,122.1 302.0,123.5 302.7,124.6 303.3,125.4 304.0,126.0 304.7,126.2 305.3,126.2 306.0,125.8 306.7,125.1 307.3,124.2 308.0,122.9 308.7,121.4 309.3,119.6 310.0,117.6 310.7,115.2 311.3,112.7 312.0,110.0 312.7,107.1 313.3,104.0 314.0,100.7 314.7,97.3 315.3,93.9 316.0,90.3 316.7,86.7 317.3,83.0 318.0,79.4 318.7,75.8 319.3,72.2 320.0,68.7 320.7,65.3 321.3,62.0 322.0,58.9 322.7,55.9 323.3,53.1 324.0,50.5 324.7,48.1 325.3,46.0 326.0,44.1 326.7,42.5 327.3,41.2 328.0,40.1 328.7,39.4 329.3,38.9 330.0,38.8 330.7,38.9 331.3,39.4 332.0,40.1 332.7,41.2 333.3,42.5 334.0,44.1 334.7,46.0 335.3,48.1 336.0,50.5 336.7,53.1 337.3,55.9 338.0,58.9 338.7,62.0 339.3,65.3 340.0,68.7 340.7,72.2 341.3,75.8 342.0,79.4 342.7,83.0 343.3,86.7 344.0,90.3 344.7,93.9 345.3,97.3 346.0,100.7 346.7,104.0 347.3,107.1 348.0,110.0 348.7,112.7 349.3,115.2 350.0,117.6 350.7,119.6 351.3,121.4 352.0,122.9 352.7,124.2 353.3,125.1 354.0,125.8 354.7,126.2 355.3,126.2 356.0,126.0 356.7,125.4 357.3,124.6 358.0,123.5 358.7,122.1 359.3,120.4 360.0,118.4 360.7,116.2 361.3,113.8 362.0,111.1 362.7,108.2 363.3,105.2 364.0,102.0 364.7,98.7 365.3,95.3 366.0,91.7 366.7,88.1 367.3,84.5 368.0,80.9 368.7,77.2 369.3,73.6 370.0,70.1 370.7,66.6 371.3,63.3 372.0,60.1 372.7,57.0 373.3,54.2 374.0,51.5 374.7,49.0 375.3,46.8 376.0,44.8 376.7,43.1 377.3,41.7 378.0,40.5 378.7,39.6 379.3,39.0 380.0,38.8 380.7,38.8 381.3,39.1 382.0,39.8 382.7,40.7 383.3,41.9 384.0,43.4 384.7,45.2 385.3,47.2 386.0,49.5 386.7,52.0 387.3,54.7 388.0,57.7 388.7,60.7 389.3,64.0 390.0,67.3 390.7,70.8 391.3,74.4 392.0,78.0 392.7,81.6 393.3,85.2 394.0,88.9 394.7,92.4 395.3,96.0 396.0,99.4 396.7,102.7 397.3,105.8 398.0,108.8 398.7,111.7 399.3,114.3 400.0,116.7 400.7,118.8 401.3,120.7 402.0,122.4 402.7,123.7 403.3,124.8 404.0,125.6 404.7,126.1 405.3,126.2 406.0,126.1 406.7,125.7 407.3,125.0 408.0,124.0 408.7,122.6 409.3,121.1 410.0,119.2 410.7,117.1 411.3,114.8 412.0,112.2 412.7,109.4 413.3,106.4 414.0,103.3 414.7,100.0 415.3,96.6 416.0,93.1 416.7,89.6 417.3,85.9 418.0,82.3 418.7,78.7 419.3,75.1 420.0,71.5 420.7,68.0 421.3,64.6 422.0,61.4 422.7,58.2 423.3,55.3 424.0,52.5 424.7,50.0 425.3,47.7 426.0,45.6 426.7,43.8 427.3,42.2 428.0,40.9 428.7,39.9 429.3,39.2 430.0,38.8 430.7,38.8 431.3,39.0 432.0,39.5 432.7,40.3 433.3,41.4 434.0,42.8 434.7,44.5 435.3,46.4 436.0,48.6 436.7,51.0 437.3,53.6 438.0,56.5 438.7,59.5 439.3,62.7 440.0,66.0 440.7,69.4 441.3,72.9 442.0,76.5 442.7,80.1 443.3,83.8 444.0,87.4 444.7,91.0 445.3,94.6 446.0,98.0 446.7,101.4 447.3,104.6 448.0,107.7 448.7,110.6 449.3,113.3 450.0,115.7 450.7,118.0 451.3,120.0 452.0,121.7 452.7,123.2 453.3,124.4 454.0,125.3 454.7,125.9 455.3,126.2 456.0,126.2 456.7,125.9 457.3,125.3 458.0,124.4 458.7,123.2 459.3,121.7 460.0,120.0 460.7,118.0 461.3,115.7 462.0,113.2 462.7,110.5 463.3,107.6 464.0,104.6 464.7,101.3 465.3,98.0 466.0,94.5 466.7,91.0 467.3,87.4 468.0,83.8 468.7,80.1 469.3,76.5 470.0,72.9 470.7,69.4 471.3,66.0 472.0,62.6 472.7,59.5 473.3,56.4 474.0,53.6 474.7,51.0 475.3,48.6 476.0,46.4 476.7,44.5 477.3,42.8 478.0,41.4 478.7,40.3 479.3,39.5 480.0,39.0 480.7,38.8 481.3,38.8 482.0,39.2 482.7,39.9 483.3,40.9 484.0,42.2 484.7,43.8 485.3,45.6 486.0,47.7 486.7,50.0 487.3,52.6 488.0,55.3 488.7,58.3 489.3,61.4 490.0,64.6" fill="none" stroke="#1f9d55" stroke-width="2.0" stroke-linejoin="round"/>
+<line x1="545.0" y1="82.5" x2="755.0" y2="82.5" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="757.0,82.5 751.0,79.5 751.0,85.5" fill="currentColor"/>
+<line x1="585.0" y1="135.0" x2="585.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="585.0,20.0 582.0,26.0 588.0,26.0" fill="currentColor"/>
+<text x="761.0" y="82.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="578.0" y="93.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="585.0,80.3 585.8,80.3 586.6,80.2 587.4,80.2 588.1,80.1 588.9,80.1 589.7,80.0 590.5,80.0 591.3,79.9 592.1,79.9 592.9,79.8 593.7,79.8 594.5,79.7 595.2,79.7 596.0,79.6 596.8,79.6 597.6,79.5 598.4,79.4 599.2,79.4 600.0,79.3 600.8,79.3 601.5,79.2 602.3,79.1 603.1,79.1 603.9,79.0 604.7,78.9 605.5,78.9 606.3,78.8 607.0,78.7 607.8,78.6 608.6,78.6 609.4,78.5 610.2,78.4 611.0,78.3 611.8,78.2 612.6,78.1 613.4,78.1 614.1,78.0 614.9,77.9 615.7,77.8 616.5,77.7 617.3,77.6 618.1,77.5 618.9,77.4 619.6,77.3 620.4,77.2 621.2,77.1 622.0,77.0 622.8,76.9 623.6,76.8 624.4,76.6 625.2,76.5 626.0,76.4 626.7,76.3 627.5,76.2 628.3,76.0 629.1,75.9 629.9,75.8 630.7,75.6 631.5,75.5 632.2,75.4 633.0,75.2 633.8,75.1 634.6,74.9 635.4,74.8 636.2,74.6 637.0,74.5 637.8,74.3 638.5,74.2 639.3,74.0 640.1,73.8 640.9,73.6 641.7,73.5 642.5,73.3 643.3,73.1 644.1,72.9 644.9,72.7 645.6,72.5 646.4,72.3 647.2,72.1 648.0,71.9 648.8,71.7 649.6,71.5 650.4,71.3 651.1,71.1 651.9,70.8 652.7,70.6 653.5,70.4 654.3,70.1 655.1,69.9 655.9,69.6 656.7,69.4 657.5,69.1 658.2,68.9 659.0,68.6 659.8,68.3 660.6,68.0 661.4,67.7 662.2,67.4 663.0,67.1 663.8,66.8 664.5,66.5 665.3,66.2 666.1,65.9 666.9,65.6 667.7,65.2 668.5,64.9 669.3,64.5 670.0,64.2 670.8,63.8 671.6,63.4 672.4,63.0 673.2,62.7 674.0,62.3 674.8,61.9 675.6,61.5 676.4,61.0 677.1,60.6 677.9,60.2 678.7,59.7 679.5,59.3 680.3,58.8 681.1,58.3 681.9,57.9 682.6,57.4 683.4,56.9 684.2,56.4 685.0,55.8 685.8,55.3 686.6,54.8 687.4,54.2 688.2,53.7 689.0,53.1 689.7,52.5 690.5,51.9 691.3,51.3 692.1,50.7 692.9,50.0 693.7,49.4 694.5,48.7 695.2,48.1 696.0,47.4 696.8,46.7 697.6,46.0 698.4,45.2 699.2,44.5 700.0,43.7 700.8,43.0 701.5,42.2 702.3,41.4 703.1,40.6 703.9,39.7 704.7,38.9 705.5,38.0 706.3,37.1 707.1,36.2 707.9,35.3 708.6,34.4 709.4,33.4 710.2,32.4 711.0,31.5" fill="none" stroke="#e5484d" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="545.0,82.5 585.0,82.5 585.0,80.3" fill="none" stroke="#e5484d" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="135.0" y="162.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">energy signal: lasts a while, then 0</text>
+<text x="135.0" y="180.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">E finite, P = 0</text>
+<text x="390.0" y="162.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">power signal: goes on for ever, never grows</text>
+<text x="390.0" y="180.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">P finite, E = ∞</text>
+<text x="645.0" y="162.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">neither: grows without limit</text>
+<text x="645.0" y="180.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">E = ∞ and P = ∞</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg1-energy-power');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
@@ -18823,47 +18908,73 @@ All three statements are correct, so none is "incorrect".
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The r.m.s. value of the current in a wire which carries a DC current of 10 A and a sinusoidal alternating current of peak value 20 A is', 'The r.m.s. value of the current in a wire which carries a DC current of 10 A and a sinusoidal alternating current of peak value 20 A is
-', '**Idea used:** DC plus a sinusoid: the mean squares add (see *Average and RMS values of waveforms → Worked example 3*).
+', '**Answer: (D) 17.32 A.**
 
-```example Working
-:::given DC 10 A; sinusoid of peak 20 A
-:::find $I_{\text{rms}}$
-:::step Mean square of the DC.
-$10^2 = 100$
-:::step Mean square of the sinusoid. $\fx{I_m^2/2}$
-$20^2/2 = 400/2 = 200$
-:::step Add and take the root.
-$I_{\text{rms}} = \sqrt{100 + 200} = \sqrt{300} = 10\sqrt3 \approx 17.32$ A
-:::answer $\ans{17.32\ \text{A}}$
+### The idea
+R.m.s. is about **heat**. The wire carries two currents at once: a steady 10 A and a swinging one with a peak of 20 A. The heat goes with the **square** of the current. So we add the **heats**, not the currents.
+
+![10 (dc) and 14.14 (ac) at a right angle give 17.32](fig:sol-apgcl-2023-5)
+
+### Why may the heats be added?
+$(I_\text{dc} + i_\text{ac})^2 = I_\text{dc}^2 + 2I_\text{dc}\,i_\text{ac} + i_\text{ac}^2$. The middle term swings equally up and down, so its average is zero. What remains are the two squares.
+
+```formula
+$$I_\text{rms} = \sqrt{I_\text{dc}^2 + \frac{I_m^2}{2}}$$
 ```
 
-**Option elimination:** 14.14 A is the RMS of the AC part alone; adding RMS values would give $10 + 14.14 = 24.1$ A (not offered).
+### This question, step by step
+1. Dc: $10^2 = 100$.
+2. Ac: peak 20, so $\dfrac{20^2}{2} = 200$.
+3. Sum: 300.
+4. Root: $\sqrt{300} = 17.32$ A. Option **(D)**.
 
-**Asked before:** GATE EE 2004 Q37 (word for word, options 14.1 / 17.3 / 22.4 / 30.0 A).
+### Why not the others
+- **(B) 14.14 A** is only the ac part: $\dfrac{20}{\sqrt2}$. The dc was forgotten.
+- **(A) 10 A** is only the dc part. It is the **average** of the whole current.
+- **(C) 15 A** is the average of 10 and 20. This has no meaning.
 
-**Answer: (D).** *(Our solution; APSC key not yet in the dump.)*
+**A slip that is not in the list:** $10 + 14.14 = 24.14$ A. Never add r.m.s. values of different kinds directly.
+
+```remember
+Different frequencies (dc counts as 0 Hz): squares add. $\sqrt{100 + 200} = 10\sqrt3$.
+```
+
+**Asked before (APSC):** APGCL 2023 Q5. The same question came in GATE 2004.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The r.m.s. value of the current in a wire which carries a DC current of 10 A and a sinusoidal alternating current of peak value 20 A is'), stem_md = 'The r.m.s. value of the current in a wire which carries a DC current of 10 A and a sinusoidal alternating current of peak value 20 A is
-', solution_md = '**Idea used:** DC plus a sinusoid: the mean squares add (see *Average and RMS values of waveforms → Worked example 3*).
+', solution_md = '**Answer: (D) 17.32 A.**
 
-```example Working
-:::given DC 10 A; sinusoid of peak 20 A
-:::find $I_{\text{rms}}$
-:::step Mean square of the DC.
-$10^2 = 100$
-:::step Mean square of the sinusoid. $\fx{I_m^2/2}$
-$20^2/2 = 400/2 = 200$
-:::step Add and take the root.
-$I_{\text{rms}} = \sqrt{100 + 200} = \sqrt{300} = 10\sqrt3 \approx 17.32$ A
-:::answer $\ans{17.32\ \text{A}}$
+### The idea
+R.m.s. is about **heat**. The wire carries two currents at once: a steady 10 A and a swinging one with a peak of 20 A. The heat goes with the **square** of the current. So we add the **heats**, not the currents.
+
+![10 (dc) and 14.14 (ac) at a right angle give 17.32](fig:sol-apgcl-2023-5)
+
+### Why may the heats be added?
+$(I_\text{dc} + i_\text{ac})^2 = I_\text{dc}^2 + 2I_\text{dc}\,i_\text{ac} + i_\text{ac}^2$. The middle term swings equally up and down, so its average is zero. What remains are the two squares.
+
+```formula
+$$I_\text{rms} = \sqrt{I_\text{dc}^2 + \frac{I_m^2}{2}}$$
 ```
 
-**Option elimination:** 14.14 A is the RMS of the AC part alone; adding RMS values would give $10 + 14.14 = 24.1$ A (not offered).
+### This question, step by step
+1. Dc: $10^2 = 100$.
+2. Ac: peak 20, so $\dfrac{20^2}{2} = 200$.
+3. Sum: 300.
+4. Root: $\sqrt{300} = 17.32$ A. Option **(D)**.
 
-**Asked before:** GATE EE 2004 Q37 (word for word, options 14.1 / 17.3 / 22.4 / 30.0 A).
+### Why not the others
+- **(B) 14.14 A** is only the ac part: $\dfrac{20}{\sqrt2}$. The dc was forgotten.
+- **(A) 10 A** is only the dc part. It is the **average** of the whole current.
+- **(C) 15 A** is the average of 10 and 20. This has no meaning.
 
-**Answer: (D).** *(Our solution; APSC key not yet in the dump.)*
+**A slip that is not in the list:** $10 + 14.14 = 24.14$ A. Never add r.m.s. values of different kinds directly.
+
+```remember
+Different frequencies (dc counts as 0 Hz): squares add. $\sqrt{100 + 200} = 10\sqrt3$.
+```
+
+**Asked before (APSC):** APGCL 2023 Q5. The same question came in GATE 2004.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '5', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -18875,6 +18986,15 @@ $I_{\text{rms}} = \sqrt{100 + 200} = \sqrt{300} = 10\sqrt3 \approx 17.32$ A
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '15 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '17.32 A', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apgcl-2023-5', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 175">
+<line x1="110.0" y1="140.0" x2="211.0" y2="140.0" stroke="#d9822b" stroke-width="3"/><polygon points="220.0,140.0 211.0,144.1 211.0,135.9" fill="#d9822b"/>
+<line x1="220.0" y1="140.0" x2="220.0" y2="27.0" stroke="#2f6bff" stroke-width="3"/><polygon points="220.0,18.0 224.1,27.0 215.9,27.0" fill="#2f6bff"/>
+<line x1="110.0" y1="140.0" x2="212.0" y2="26.7" stroke="#8e4ec6" stroke-width="2.8"/><polygon points="218.0,20.0 215.0,29.4 209.0,24.0" fill="#8e4ec6"/>
+<text x="165.0" y="158.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">dc: 10</text>
+<text x="230.0" y="80.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">ac: 20/√2 = 14.14</text>
+<text x="150.0" y="72.0" font-size="15" text-anchor="end" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">17.32</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg1-average-rms');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
@@ -19018,53 +19138,73 @@ Full square wave: r.m.s. = peak (2 A). Cut half the time away and the heat is ha
     VALUES (subj, tid, 'NUMERICAL', 'The r.m.s. value of the periodic waveform given in the figure below is', 'The r.m.s. value of the periodic waveform given in the figure below is
 
 ![One period: during the first half (0 to T/2) the current falls as a straight line from 0 to −6 A; during the second half (T/2 to T) it is +6 A](fig:q-gate2004-31)
-', '**Idea used:** piece-by-piece mean square: flat $A$ gives $A^2$, ramp 0 → $A$ gives $A^2/3$ (see *Average and RMS values of waveforms → The piece-by-piece method*).
+', '**Answer: (A) $2\sqrt6$ A.**
 
-```example Working
-:::given ramp 0 → −6 A for $T/2$; flat +6 A for $T/2$
-:::find $I_{\text{rms}}$
-:::step Mean square of the ramp piece. $\fx{A^2/3}$
-$6^2/3 = 36/3 = 12$
-:::step Mean square of the flat piece.
-$6^2 = 36$
-:::step Each lasts half the period.
-$\tfrac12 \times 12 + \tfrac12 \times 36 = 6 + 18 = 24$
-:::step Square root.
-$\sqrt{24} = \sqrt{4 \times 6} = 2\sqrt6 \approx 4.9$ A
-:::answer $\ans{2\sqrt6\ \text{A}}$
+### The idea
+The r.m.s. value is found in three moves, read from right to left in the name: **square**, take the **mean**, take the **root**.
+
+If the wave has several pieces, do the squares piece by piece. Each piece counts with the **part of the time** that it lasts.
+
+![The square of the wave: a curve up to 36 in the first half, flat 36 in the second half](fig:sol-apgcl-2023-10)
+
+```formula
+Mean square of a **flat** piece $A$: $A^2$.  Of a **ramp** from 0 to $A$: $\dfrac{A^2}{3}$.
 ```
 
-**Sense check:** the RMS must lie between the RMS of the ramp half ($6/\sqrt3 = 3.46$) and the flat half (6). $4.9$ ✓. (B) $6\sqrt2 = 8.5$ is above the peak 6, impossible.
+### This question, step by step
+1. First half: ramp from 0 to −6. Mean square: $\dfrac{36}{3} = 12$. The minus goes away in the square.
+2. Second half: flat 6. Mean square: 36.
+3. Each lasts half of the time: $\dfrac{12 + 36}{2} = 24$.
+4. Root: $\sqrt{24} = \sqrt{4 \times 6} = 2\sqrt6 = 4.9$ A. Option **(A)**.
 
-**Asked before:** GATE EE 2004 Q31 (word for word).
+### Why not the others
+- **(D) 1.5 A** is the **average**: $\dfrac{-3 + 6}{2} = 1.5$. This is the main trap.
+- **(B) $6\sqrt2 = 8.5$ A** is more than the peak 6 A. Impossible.
+- **(C) $\sqrt{4/3} = 1.15$ A** is less than the average. Also impossible.
 
-**Answer: (A).** *(Our solution; APSC key not yet in the dump.)*
+So by simple size only (A) can be right: between 1.5 and 6.
+
+```remember
+average ≤ r.m.s. ≤ peak. This check throws out wrong options in seconds.
+```
+
+**Asked before (APSC):** APGCL 2023 Q10. The same question came in GATE 2004.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apgcl-2023-10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The r.m.s. value of the periodic waveform given in the figure below is'), stem_md = 'The r.m.s. value of the periodic waveform given in the figure below is
 
 ![One period: during the first half (0 to T/2) the current falls as a straight line from 0 to −6 A; during the second half (T/2 to T) it is +6 A](fig:q-gate2004-31)
-', solution_md = '**Idea used:** piece-by-piece mean square: flat $A$ gives $A^2$, ramp 0 → $A$ gives $A^2/3$ (see *Average and RMS values of waveforms → The piece-by-piece method*).
+', solution_md = '**Answer: (A) $2\sqrt6$ A.**
 
-```example Working
-:::given ramp 0 → −6 A for $T/2$; flat +6 A for $T/2$
-:::find $I_{\text{rms}}$
-:::step Mean square of the ramp piece. $\fx{A^2/3}$
-$6^2/3 = 36/3 = 12$
-:::step Mean square of the flat piece.
-$6^2 = 36$
-:::step Each lasts half the period.
-$\tfrac12 \times 12 + \tfrac12 \times 36 = 6 + 18 = 24$
-:::step Square root.
-$\sqrt{24} = \sqrt{4 \times 6} = 2\sqrt6 \approx 4.9$ A
-:::answer $\ans{2\sqrt6\ \text{A}}$
+### The idea
+The r.m.s. value is found in three moves, read from right to left in the name: **square**, take the **mean**, take the **root**.
+
+If the wave has several pieces, do the squares piece by piece. Each piece counts with the **part of the time** that it lasts.
+
+![The square of the wave: a curve up to 36 in the first half, flat 36 in the second half](fig:sol-apgcl-2023-10)
+
+```formula
+Mean square of a **flat** piece $A$: $A^2$.  Of a **ramp** from 0 to $A$: $\dfrac{A^2}{3}$.
 ```
 
-**Sense check:** the RMS must lie between the RMS of the ramp half ($6/\sqrt3 = 3.46$) and the flat half (6). $4.9$ ✓. (B) $6\sqrt2 = 8.5$ is above the peak 6, impossible.
+### This question, step by step
+1. First half: ramp from 0 to −6. Mean square: $\dfrac{36}{3} = 12$. The minus goes away in the square.
+2. Second half: flat 6. Mean square: 36.
+3. Each lasts half of the time: $\dfrac{12 + 36}{2} = 24$.
+4. Root: $\sqrt{24} = \sqrt{4 \times 6} = 2\sqrt6 = 4.9$ A. Option **(A)**.
 
-**Asked before:** GATE EE 2004 Q31 (word for word).
+### Why not the others
+- **(D) 1.5 A** is the **average**: $\dfrac{-3 + 6}{2} = 1.5$. This is the main trap.
+- **(B) $6\sqrt2 = 8.5$ A** is more than the peak 6 A. Impossible.
+- **(C) $\sqrt{4/3} = 1.15$ A** is less than the average. Also impossible.
 
-**Answer: (A).** *(Our solution; APSC key not yet in the dump.)*
+So by simple size only (A) can be right: between 1.5 and 6.
+
+```remember
+average ≤ r.m.s. ≤ peak. This check throws out wrong options in seconds.
+```
+
+**Asked before (APSC):** APGCL 2023 Q10. The same question came in GATE 2004.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '10', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -19095,6 +19235,24 @@ $\sqrt{24} = \sqrt{4 \times 6} = 2\sqrt6 \approx 4.9$ A
 <polyline points="50.0,77.3 119.0,121.8 119.0,32.8 187.9,32.8 187.9,77.3 187.9,77.3 256.9,121.8 256.9,32.8 325.8,32.8 325.8,77.3" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apgcl-2023-10', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 185">
+<line x1="45.0" y1="140.0" x2="355.0" y2="140.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="357.0,140.0 351.0,137.0 351.0,143.0" fill="currentColor"/>
+<line x1="45.0" y1="140.0" x2="45.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="45.0,15.0 42.0,21.0 48.0,21.0" fill="currentColor"/>
+<text x="51.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">i²</text>
+<polygon points="45.0,140.0 45.0,140.0 48.7,139.9 52.3,139.8 56.0,139.4 59.6,139.0 63.3,138.5 67.0,137.8 70.6,137.0 74.3,136.1 77.9,135.0 81.6,133.8 85.2,132.5 88.9,131.1 92.6,129.6 96.2,127.9 99.9,126.1 103.5,124.2 107.2,122.2 110.9,120.0 114.5,117.8 118.2,115.4 121.8,112.8 125.5,110.2 129.1,107.4 132.8,104.5 136.5,101.5 140.1,98.4 143.8,95.1 147.4,91.7 151.1,88.2 154.8,84.6 158.4,80.8 162.1,76.9 165.7,72.9 169.4,68.8 173.0,64.5 176.7,60.2 180.4,55.7 184.0,51.0 187.7,46.3 191.3,41.4 191.3,140.0" stroke="none" stroke-width="0" fill="#2f6bff" fill-opacity="0.16"/>
+<polygon points="191.3,140.0 191.3,41.4 337.7,41.4 337.7,140.0" stroke="none" stroke-width="0" fill="#d9822b" fill-opacity="0.16"/>
+<polyline points="45.0,140.0 48.7,139.9 52.3,139.8 56.0,139.4 59.6,139.0 63.3,138.5 67.0,137.8 70.6,137.0 74.3,136.1 77.9,135.0 81.6,133.8 85.2,132.5 88.9,131.1 92.6,129.6 96.2,127.9 99.9,126.1 103.5,124.2 107.2,122.2 110.9,120.0 114.5,117.8 118.2,115.4 121.8,112.8 125.5,110.2 129.1,107.4 132.8,104.5 136.5,101.5 140.1,98.4 143.8,95.1 147.4,91.7 151.1,88.2 154.8,84.6 158.4,80.8 162.1,76.9 165.7,72.9 169.4,68.8 173.0,64.5 176.7,60.2 180.4,55.7 184.0,51.0 187.7,46.3 191.3,41.4 337.7,41.4 337.7,140.0" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="45.0,74.3 345.0,74.3" fill="none" stroke="#1f9d55" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="351.0" y="74.3" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">mean 24</text>
+<text x="135.7" y="126.3" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">mean 12</text>
+<text x="264.5" y="107.1" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">36</text>
+<line x1="191.3" y1="137.0" x2="191.3" y2="143.0" stroke="currentColor" stroke-width="1.2"/><text x="191.3" y="155.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T/2</text>
+<line x1="337.7" y1="137.0" x2="337.7" y2="143.0" stroke="currentColor" stroke-width="1.2"/><text x="337.7" y="155.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T</text>
+<text x="39.0" y="41.4" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">36</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg1-average-rms');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
@@ -19112,25 +19270,71 @@ $\sqrt{24} = \sqrt{4 \times 6} = 2\sqrt6 \approx 4.9$ A
     VALUES (subj, tid, 'NUMERICAL', 'The average value of current $i$ is', 'The average value of current $i$ is
 
 ![A sawtooth current rising in a straight line from 0 to 50 A in 4 s, then dropping back to 0, repeating every 4 s](fig:q-apdcl2023-65)
-', '**Idea used:** average of a ramp from $a$ to $b$ is $\dfrac{a + b}{2}$ (see *Average and RMS values of waveforms → The piece-by-piece method*).
+', '**Answer: (A) 25 A.**
 
-One period is a single ramp from 0 to 50 A: average $= \dfrac{0 + 50}{2} = 25$ A. (Area of the triangle $\tfrac12 \times 4 \times 50 = 100$ A·s, divided by the period 4 s: 25 A. ✓)
+### The idea
+**Average** means: if we level the wave flat, how high does it stand? Imagine a heap of sand in the shape of the wave. Push it flat over the same length. The height of the flat sand is the average.
 
-For interest, its RMS is $50/\sqrt3 \approx 28.9$ A.
+```formula
+$$\text{Average} = \frac{\text{area under one period}}{\text{length of one period}}$$
+```
 
-**Answer: (A).** *(Our solution; APSC key not yet in the dump.)*
+![The triangle of sand, pushed flat: 25 A high over the full 4 s](fig:sol-apdcl-2023-65)
+
+### This question, step by step
+1. One period: a ramp from 0 to 50 A in 4 s.
+2. Area of the triangle: $\frac12 \times 4 \times 50 = 100$ A·s.
+3. Average: $\dfrac{100}{4} = 25$ A. Option **(A)**.
+
+**In one look:** a straight line from 0 to 50 is half of the time below 25 and half above. So its average is $\dfrac{0 + 50}{2} = 25$.
+
+### Why not the others
+- **(B) 50 A** is the **peak**.
+- **(C) 100** is the area. The division by 4 s was forgotten. This is the main trap.
+- **(D) 200** is $4 \times 50$, the full rectangle.
+
+An average can never be more than the peak. So (C) and (D) can be thrown out at once.
+
+```remember
+Ramp from $a$ to $b$: average $= \dfrac{a + b}{2}$. Its r.m.s. (from zero) is $\dfrac{\text{peak}}{\sqrt3}$, here 28.9 A. The r.m.s. is always a bit more than the average.
+```
+
+**Asked before (APSC):** APDCL 2023 Q65.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-65', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The average value of current $i$ is'), stem_md = 'The average value of current $i$ is
 
 ![A sawtooth current rising in a straight line from 0 to 50 A in 4 s, then dropping back to 0, repeating every 4 s](fig:q-apdcl2023-65)
-', solution_md = '**Idea used:** average of a ramp from $a$ to $b$ is $\dfrac{a + b}{2}$ (see *Average and RMS values of waveforms → The piece-by-piece method*).
+', solution_md = '**Answer: (A) 25 A.**
 
-One period is a single ramp from 0 to 50 A: average $= \dfrac{0 + 50}{2} = 25$ A. (Area of the triangle $\tfrac12 \times 4 \times 50 = 100$ A·s, divided by the period 4 s: 25 A. ✓)
+### The idea
+**Average** means: if we level the wave flat, how high does it stand? Imagine a heap of sand in the shape of the wave. Push it flat over the same length. The height of the flat sand is the average.
 
-For interest, its RMS is $50/\sqrt3 \approx 28.9$ A.
+```formula
+$$\text{Average} = \frac{\text{area under one period}}{\text{length of one period}}$$
+```
 
-**Answer: (A).** *(Our solution; APSC key not yet in the dump.)*
+![The triangle of sand, pushed flat: 25 A high over the full 4 s](fig:sol-apdcl-2023-65)
+
+### This question, step by step
+1. One period: a ramp from 0 to 50 A in 4 s.
+2. Area of the triangle: $\frac12 \times 4 \times 50 = 100$ A·s.
+3. Average: $\dfrac{100}{4} = 25$ A. Option **(A)**.
+
+**In one look:** a straight line from 0 to 50 is half of the time below 25 and half above. So its average is $\dfrac{0 + 50}{2} = 25$.
+
+### Why not the others
+- **(B) 50 A** is the **peak**.
+- **(C) 100** is the area. The division by 4 s was forgotten. This is the main trap.
+- **(D) 200** is $4 \times 50$, the full rectangle.
+
+An average can never be more than the peak. So (C) and (D) can be thrown out at once.
+
+```remember
+Ramp from $a$ to $b$: average $= \dfrac{a + b}{2}$. Its r.m.s. (from zero) is $\dfrac{\text{peak}}{\sqrt3}$, here 28.9 A. The r.m.s. is always a bit more than the average.
+```
+
+**Asked before (APSC):** APDCL 2023 Q65.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '65', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -19161,6 +19365,22 @@ For interest, its RMS is $50/\sqrt3 \approx 28.9$ A.
 <polyline points="40.0,120.5 125.1,35.1 125.1,120.5 210.2,35.1 210.2,120.5 295.2,35.1 295.2,120.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apdcl-2023-65', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 185">
+<line x1="45.0" y1="140.0" x2="355.0" y2="140.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="357.0,140.0 351.0,137.0 351.0,143.0" fill="currentColor"/>
+<line x1="45.0" y1="140.0" x2="45.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="45.0,10.0 42.0,16.0 48.0,16.0" fill="currentColor"/>
+<text x="355.0" y="170.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t (s)</text>
+<text x="51.0" y="12.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">i (A)</text>
+<polygon points="45.0,140.0 45.0,86.4 189.6,86.4 189.6,140.0" stroke="none" stroke-width="0" fill="#1f9d55" fill-opacity="0.16"/>
+<polyline points="45.0,140.0 189.6,32.9 189.6,140.0 334.2,32.9 334.2,140.0" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="45.0,86.4 345.0,86.4" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="39.0" y="32.9" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">50</text>
+<text x="346.8" y="86.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">25 A flat</text>
+<line x1="189.6" y1="137.0" x2="189.6" y2="143.0" stroke="currentColor" stroke-width="1.2"/><text x="189.6" y="155.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="334.2" y1="137.0" x2="334.2" y2="143.0" stroke="currentColor" stroke-width="1.2"/><text x="334.2" y="155.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">8</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg1-average-rms');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
@@ -19178,45 +19398,71 @@ For interest, its RMS is $50/\sqrt3 \approx 28.9$ A.
     VALUES (subj, tid, 'NUMERICAL', 'The rms value of the periodic waveform $e(t)$, shown in figure is:', 'The rms value of the periodic waveform $e(t)$, shown in figure is:
 
 ![e(t) rises as a straight line from 0 to +A between t = 0 and T/2, then stays at −A from T/2 to T; the pattern repeats](fig:q-gate1995-1-5)
-', '**Idea used:** piece-by-piece mean square (see *Average and RMS values of waveforms → Worked example 1*, the same shape with $A = 4$).
+', '**Answer: (B) $\sqrt{\dfrac{2}{3}}\,A$.**
 
-```example Working
-:::given ramp 0 → $A$ for $T/2$; flat $-A$ for $T/2$
-:::find $E_{\text{rms}}$
-:::step Mean squares of the pieces.
-ramp: $A^2/3$; flat: $(-A)^2 = A^2$
-:::step Weight each by ½ and add.
-$\tfrac12 \cdot \tfrac{A^2}{3} + \tfrac12 A^2 = \tfrac{A^2}{6} + \tfrac{3A^2}{6} = \tfrac{4A^2}{6} = \tfrac{2A^2}{3}$
-:::step Square root.
-$E_{\text{rms}} = \sqrt{2/3}\,A$
-:::answer $\ans{\sqrt{\tfrac23}\,A}$
+### The idea
+The **r.m.s. value** is the steady voltage that heats a resistor as much as the wave does. Heat goes with the square of the voltage. So we work in three steps, from the last letter to the first: **S**quare, **M**ean, **R**oot.
+
+When a wave is made of pieces, find the mean square of each piece, then join them by how long each piece lasts.
+
+![A ramp from 0 to A and its square: the area under the square is one third of the box](fig:sol-gate-1995-1-5)
+
+### Mean square of the two pieces
+- **Flat piece** at $-A$: the square is $A^2$ all the time. The minus sign goes away. Mean square = $A^2$.
+- **Ramp** from 0 to $A$: the square starts slowly and rises at the end. The area under $x^2$ is one third of the box around it. Mean square = $\dfrac{A^2}{3}$.
+
+```formula
+$$\text{flat: } A^2, \qquad \text{ramp or triangle: } \frac{A^2}{3}, \qquad \text{sine: } \frac{A^2}{2}$$
 ```
 
-**Option elimination:** the RMS cannot exceed the peak $A$, so (A) $1.22A$ and (D) $1.41A$ are out; (C) $0.58A$ is the RMS of the ramp alone.
+### This question, step by step
+1. The ramp lasts half the period: $\dfrac12 \times \dfrac{A^2}{3} = \dfrac{A^2}{6}$.
+2. The flat piece lasts the other half: $\dfrac12 \times A^2 = \dfrac{A^2}{2} = \dfrac{3A^2}{6}$.
+3. Add: $\dfrac{A^2 + 3A^2}{6} = \dfrac{4A^2}{6} = \dfrac{2A^2}{3}$.
+4. Root: $\sqrt{\dfrac23}\,A = 0.816A$. Option **(B)**.
 
-**Answer: (B).** *(Our solution; GATE 1995 key not in the dump.)*
+### Why not the others
+- **(A) 1.22A** and **(D) 1.41A** are above the peak $A$. An r.m.s. value can never be more than the peak. Both go out at once.
+- **(C) 0.577A** is the r.m.s. of a ramp alone. But half of the time the wave sits at its full size, so the answer must be more.
+
+```remember
+Mean squares: flat 1, sine ½, ramp ⅓ (times $A^2$). Weight each by its share of time, add, take the root. R.m.s. never exceeds the peak.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-1995-1-5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The rms value of the periodic waveform $e(t)$, shown in figure is:'), stem_md = 'The rms value of the periodic waveform $e(t)$, shown in figure is:
 
 ![e(t) rises as a straight line from 0 to +A between t = 0 and T/2, then stays at −A from T/2 to T; the pattern repeats](fig:q-gate1995-1-5)
-', solution_md = '**Idea used:** piece-by-piece mean square (see *Average and RMS values of waveforms → Worked example 1*, the same shape with $A = 4$).
+', solution_md = '**Answer: (B) $\sqrt{\dfrac{2}{3}}\,A$.**
 
-```example Working
-:::given ramp 0 → $A$ for $T/2$; flat $-A$ for $T/2$
-:::find $E_{\text{rms}}$
-:::step Mean squares of the pieces.
-ramp: $A^2/3$; flat: $(-A)^2 = A^2$
-:::step Weight each by ½ and add.
-$\tfrac12 \cdot \tfrac{A^2}{3} + \tfrac12 A^2 = \tfrac{A^2}{6} + \tfrac{3A^2}{6} = \tfrac{4A^2}{6} = \tfrac{2A^2}{3}$
-:::step Square root.
-$E_{\text{rms}} = \sqrt{2/3}\,A$
-:::answer $\ans{\sqrt{\tfrac23}\,A}$
+### The idea
+The **r.m.s. value** is the steady voltage that heats a resistor as much as the wave does. Heat goes with the square of the voltage. So we work in three steps, from the last letter to the first: **S**quare, **M**ean, **R**oot.
+
+When a wave is made of pieces, find the mean square of each piece, then join them by how long each piece lasts.
+
+![A ramp from 0 to A and its square: the area under the square is one third of the box](fig:sol-gate-1995-1-5)
+
+### Mean square of the two pieces
+- **Flat piece** at $-A$: the square is $A^2$ all the time. The minus sign goes away. Mean square = $A^2$.
+- **Ramp** from 0 to $A$: the square starts slowly and rises at the end. The area under $x^2$ is one third of the box around it. Mean square = $\dfrac{A^2}{3}$.
+
+```formula
+$$\text{flat: } A^2, \qquad \text{ramp or triangle: } \frac{A^2}{3}, \qquad \text{sine: } \frac{A^2}{2}$$
 ```
 
-**Option elimination:** the RMS cannot exceed the peak $A$, so (A) $1.22A$ and (D) $1.41A$ are out; (C) $0.58A$ is the RMS of the ramp alone.
+### This question, step by step
+1. The ramp lasts half the period: $\dfrac12 \times \dfrac{A^2}{3} = \dfrac{A^2}{6}$.
+2. The flat piece lasts the other half: $\dfrac12 \times A^2 = \dfrac{A^2}{2} = \dfrac{3A^2}{6}$.
+3. Add: $\dfrac{A^2 + 3A^2}{6} = \dfrac{4A^2}{6} = \dfrac{2A^2}{3}$.
+4. Root: $\sqrt{\dfrac23}\,A = 0.816A$. Option **(B)**.
 
-**Answer: (B).** *(Our solution; GATE 1995 key not in the dump.)*
+### Why not the others
+- **(A) 1.22A** and **(D) 1.41A** are above the peak $A$. An r.m.s. value can never be more than the peak. Both go out at once.
+- **(C) 0.577A** is the r.m.s. of a ramp alone. But half of the time the wave sits at its full size, so the answer must be more.
+
+```remember
+Mean squares: flat 1, sine ½, ramp ⅓ (times $A^2$). Weight each by its share of time, add, take the root. R.m.s. never exceeds the peak.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-1995-1-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '1.5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -19246,6 +19492,28 @@ $E_{\text{rms}} = \sqrt{2/3}\,A$
 <polyline points="40.0,72.1 106.6,33.5 106.6,110.8 173.3,110.8 173.3,72.1 239.9,33.5 239.9,110.8 306.5,110.8" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-1995-1-5', '<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 220">
+<line x1="60.0" y1="180.0" x2="340.0" y2="180.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="342.0,180.0 336.0,177.0 336.0,183.0" fill="currentColor"/>
+<line x1="60.0" y1="180.0" x2="60.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,20.0 57.0,26.0 63.0,26.0" fill="currentColor"/>
+<text x="346.0" y="180.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="53.0" y="191.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<rect x="60.0" y="49.6" width="225.0" height="130.4" fill="none" stroke="#8a8f98" stroke-dasharray="4 3"/>
+<polygon points="60.0,180.0 60.0,180.0 61.9,180.0 63.8,180.0 65.6,179.9 67.5,179.9 69.4,179.8 71.2,179.7 73.1,179.6 75.0,179.4 76.9,179.3 78.8,179.1 80.6,178.9 82.5,178.7 84.4,178.5 86.2,178.2 88.1,178.0 90.0,177.7 91.9,177.4 93.8,177.1 95.6,176.7 97.5,176.4 99.4,176.0 101.2,175.6 103.1,175.2 105.0,174.8 106.9,174.3 108.8,173.9 110.6,173.4 112.5,172.9 114.4,172.4 116.2,171.8 118.1,171.3 120.0,170.7 121.9,170.1 123.8,169.5 125.6,168.9 127.5,168.3 129.4,167.6 131.2,166.9 133.1,166.2 135.0,165.5 136.9,164.8 138.8,164.0 140.6,163.3 142.5,162.5 144.4,161.7 146.2,160.8 148.1,160.0 150.0,159.1 151.9,158.3 153.8,157.4 155.6,156.4 157.5,155.5 159.4,154.6 161.2,153.6 163.1,152.6 165.0,151.6 166.9,150.6 168.8,149.5 170.6,148.5 172.5,147.4 174.4,146.3 176.3,145.2 178.1,144.0 180.0,142.9 181.9,141.7 183.8,140.5 185.6,139.3 187.5,138.1 189.4,136.9 191.2,135.6 193.1,134.3 195.0,133.0 196.9,131.7 198.8,130.4 200.6,129.0 202.5,127.7 204.4,126.3 206.3,124.9 208.1,123.5 210.0,122.0 211.9,120.6 213.8,119.1 215.6,117.6 217.5,116.1 219.4,114.6 221.2,113.0 223.1,111.4 225.0,109.9 226.9,108.3 228.8,106.6 230.6,105.0 232.5,103.3 234.4,101.7 236.2,100.0 238.1,98.3 240.0,96.5 241.9,94.8 243.8,93.0 245.6,91.2 247.5,89.4 249.4,87.6 251.2,85.8 253.1,83.9 255.0,82.0 256.9,80.1 258.8,78.2 260.6,76.3 262.5,74.3 264.4,72.4 266.2,70.4 268.1,68.4 270.0,66.4 271.9,64.3 273.8,62.3 275.6,60.2 277.5,58.1 279.4,56.0 281.2,53.9 283.1,51.7 285.0,49.6 285.0,180.0" fill="#8e4ec6" fill-opacity="0.22" stroke="none"/>
+<polyline points="60.0,180.0 61.4,179.2 62.8,178.4 64.2,177.6 65.6,176.7 67.0,175.9 68.4,175.1 69.8,174.3 71.2,173.5 72.7,172.7 74.1,171.8 75.5,171.0 76.9,170.2 78.3,169.4 79.7,168.6 81.1,167.8 82.5,167.0 83.9,166.1 85.3,165.3 86.7,164.5 88.1,163.7 89.5,162.9 90.9,162.1 92.3,161.2 93.8,160.4 95.2,159.6 96.6,158.8 98.0,158.0 99.4,157.2 100.8,156.4 102.2,155.5 103.6,154.7 105.0,153.9 106.4,153.1 107.8,152.3 109.2,151.5 110.6,150.7 112.0,149.8 113.4,149.0 114.8,148.2 116.2,147.4 117.7,146.6 119.1,145.8 120.5,144.9 121.9,144.1 123.3,143.3 124.7,142.5 126.1,141.7 127.5,140.9 128.9,140.1 130.3,139.2 131.7,138.4 133.1,137.6 134.5,136.8 135.9,136.0 137.3,135.2 138.8,134.3 140.2,133.5 141.6,132.7 143.0,131.9 144.4,131.1 145.8,130.3 147.2,129.5 148.6,128.6 150.0,127.8 151.4,127.0 152.8,126.2 154.2,125.4 155.6,124.6 157.0,123.8 158.4,122.9 159.8,122.1 161.2,121.3 162.7,120.5 164.1,119.7 165.5,118.9 166.9,118.0 168.3,117.2 169.7,116.4 171.1,115.6 172.5,114.8 173.9,114.0 175.3,113.2 176.7,112.3 178.1,111.5 179.5,110.7 180.9,109.9 182.3,109.1 183.8,108.3 185.2,107.4 186.6,106.6 188.0,105.8 189.4,105.0 190.8,104.2 192.2,103.4 193.6,102.6 195.0,101.7 196.4,100.9 197.8,100.1 199.2,99.3 200.6,98.5 202.0,97.7 203.4,96.8 204.8,96.0 206.3,95.2 207.7,94.4 209.1,93.6 210.5,92.8 211.9,92.0 213.3,91.1 214.7,90.3 216.1,89.5 217.5,88.7 218.9,87.9 220.3,87.1 221.7,86.2 223.1,85.4 224.5,84.6 225.9,83.8 227.3,83.0 228.8,82.2 230.2,81.4 231.6,80.5 233.0,79.7 234.4,78.9 235.8,78.1 237.2,77.3 238.6,76.5 240.0,75.7 241.4,74.8 242.8,74.0 244.2,73.2 245.6,72.4 247.0,71.6 248.4,70.8 249.8,69.9 251.2,69.1 252.7,68.3 254.1,67.5 255.5,66.7 256.9,65.9 258.3,65.1 259.7,64.2 261.1,63.4 262.5,62.6 263.9,61.8 265.3,61.0 266.7,60.2 268.1,59.3 269.5,58.5 270.9,57.7 272.3,56.9 273.8,56.1 275.2,55.3 276.6,54.5 278.0,53.6 279.4,52.8 280.8,52.0 282.2,51.2 283.6,50.4 285.0,49.6" fill="none" stroke="#2f6bff" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="60.0,180.0 61.4,180.0 62.8,180.0 64.2,180.0 65.6,179.9 67.0,179.9 68.4,179.8 69.8,179.8 71.2,179.7 72.7,179.6 74.1,179.5 75.5,179.4 76.9,179.3 78.3,179.1 79.7,179.0 81.1,178.9 82.5,178.7 83.9,178.5 85.3,178.3 86.7,178.2 88.1,178.0 89.5,177.8 90.9,177.5 92.3,177.3 93.8,177.1 95.2,176.8 96.6,176.6 98.0,176.3 99.4,176.0 100.8,175.7 102.2,175.4 103.6,175.1 105.0,174.8 106.4,174.5 107.8,174.1 109.2,173.8 110.6,173.4 112.0,173.0 113.4,172.6 114.8,172.3 116.2,171.8 117.7,171.4 119.1,171.0 120.5,170.6 121.9,170.1 123.3,169.7 124.7,169.2 126.1,168.7 127.5,168.3 128.9,167.8 130.3,167.3 131.7,166.7 133.1,166.2 134.5,165.7 135.9,165.1 137.3,164.6 138.8,164.0 140.2,163.4 141.6,162.9 143.0,162.3 144.4,161.7 145.8,161.0 147.2,160.4 148.6,159.8 150.0,159.1 151.4,158.5 152.8,157.8 154.2,157.1 155.6,156.4 157.0,155.7 158.4,155.0 159.8,154.3 161.2,153.6 162.7,152.8 164.1,152.1 165.5,151.3 166.9,150.6 168.3,149.8 169.7,149.0 171.1,148.2 172.5,147.4 173.9,146.6 175.3,145.7 176.7,144.9 178.1,144.0 179.5,143.2 180.9,142.3 182.3,141.4 183.8,140.5 185.2,139.6 186.6,138.7 188.0,137.8 189.4,136.9 190.8,135.9 192.2,135.0 193.6,134.0 195.0,133.0 196.4,132.1 197.8,131.1 199.2,130.1 200.6,129.0 202.0,128.0 203.4,127.0 204.8,125.9 206.3,124.9 207.7,123.8 209.1,122.8 210.5,121.7 211.9,120.6 213.3,119.5 214.7,118.3 216.1,117.2 217.5,116.1 218.9,114.9 220.3,113.8 221.7,112.6 223.1,111.4 224.5,110.3 225.9,109.1 227.3,107.8 228.8,106.6 230.2,105.4 231.6,104.2 233.0,102.9 234.4,101.7 235.8,100.4 237.2,99.1 238.6,97.8 240.0,96.5 241.4,95.2 242.8,93.9 244.2,92.6 245.6,91.2 247.0,89.9 248.4,88.5 249.8,87.1 251.2,85.8 252.7,84.4 254.1,83.0 255.5,81.6 256.9,80.1 258.3,78.7 259.7,77.3 261.1,75.8 262.5,74.3 263.9,72.9 265.3,71.4 266.7,69.9 268.1,68.4 269.5,66.9 270.9,65.4 272.3,63.8 273.8,62.3 275.2,60.7 276.6,59.2 278.0,57.6 279.4,56.0 280.8,54.4 282.2,52.8 283.6,51.2 285.0,49.6" fill="none" stroke="#8e4ec6" stroke-width="2.0" stroke-linejoin="round"/>
+<line x1="285.0" y1="177.0" x2="285.0" y2="183.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="285.0" y="193.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T</text>
+<line x1="57.0" y1="49.6" x2="63.0" y2="49.6" stroke="currentColor" stroke-width="1.2"/>
+<text x="54.0" y="49.6" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">A, A²</text>
+<text x="138.8" y="86.1" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">x = At/T</text>
+<text x="244.5" y="147.4" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">⅓</text>
+<text x="183.8" y="40.4" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">box A² × T</text>
+<text x="289.5" y="69.1" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">x² = A²t²/T²</text>
+<text x="205.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">the area under x² is one third of the box: E = A²T/3</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg1-average-rms');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
@@ -19334,39 +19602,75 @@ The voltage is always either +100 V or −100 V. Its square is therefore $100^2 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The RMS value of the voltage $u(t) = 3 + 4\cos(3t)$ is:', 'The RMS value of the voltage $u(t) = 3 + 4\cos(3t)$ is:
-', '**Idea used:** DC plus a sinusoid: $V_{\text{rms}}^2 = V_0^2 + V_m^2/2$ (see *Average and RMS values of waveforms → DC plus sinusoids*).
+', '**Answer: (A) $\sqrt{17}$ V.**
 
-```example Working
-:::given DC 3 V; cosine of peak 4 V
-:::find $V_{\text{rms}}$
-:::step Mean squares.
-$3^2 = 9$; $4^2/2 = 16/2 = 8$
-:::step Add and take the root.
-$\sqrt{9 + 8} = \sqrt{17} \approx 4.12$ V
-:::answer $\ans{\sqrt{17}\ \text{V}}$
+### The idea
+The **r.m.s. value** of a voltage is the steady dc voltage that would heat a resistor just as much. Heat goes with the **square** of the voltage. So for a mix of dc and ac, we do not add the voltages. We add the **heats**, that is, the squares.
+
+![The square of a cosine swings around ½, so its average is ½](fig:sol-gate-2005-2)
+
+### Where the formula comes from
+1. Square the whole: $(3 + 4\cos 3t)^2 = 9 + 24\cos 3t + 16\cos^2 3t$.
+2. Take the mean over a full cycle. The mean of 9 is 9.
+3. The mean of $24\cos 3t$ is 0: it is as much above zero as below.
+4. The mean of $\cos^2$ is $\frac{1}{2}$, so the last term gives $\dfrac{16}{2} = 8$.
+
+```formula
+$$V_\text{rms} = \sqrt{V_0^2 + \frac{V_m^2}{2}}$$
+$V_0$ = dc part, $V_m$ = peak of the sine or cosine.
 ```
 
-**Option elimination:** 5 V treats it like a right triangle ($\sqrt{9 + 16}$, forgetting the ½); 7 V is the peak; $(3 + 2\sqrt2)$ adds the DC to the RMS of the AC.
+### This question, step by step
+1. dc part: $3^2 = 9$.
+2. ac part: $\dfrac{4^2}{2} = 8$.
+3. $V_\text{rms} = \sqrt{9 + 8} = \sqrt{17} = 4.12$ V. Option **(A)**.
 
-**Answer: (A).** *(Our solution; GATE 2005 key not in the dump.)*
+The 3 in $\cos 3t$ is only the frequency. It does not change the r.m.s. value.
+
+### Why not the others
+- **(B) 5 V** is $\sqrt{3^2 + 4^2}$. The half was forgotten. 4 is a **peak** value, not an r.m.s. value. This is the main trap.
+- **(C) 7 V** is $3 + 4$, the highest value of the wave.
+- **(D) $3 + 2\sqrt2$** adds the dc to the r.m.s. of the ac ($4/\sqrt2 = 2\sqrt2$). R.m.s. values of different parts add as squares, not directly.
+
+```remember
+Square, mean, root. dc: full square. Sine: half the square of the peak. Average of this voltage is only 3 V.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2005-2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The RMS value of the voltage $u(t) = 3 + 4\cos(3t)$ is:'), stem_md = 'The RMS value of the voltage $u(t) = 3 + 4\cos(3t)$ is:
-', solution_md = '**Idea used:** DC plus a sinusoid: $V_{\text{rms}}^2 = V_0^2 + V_m^2/2$ (see *Average and RMS values of waveforms → DC plus sinusoids*).
+', solution_md = '**Answer: (A) $\sqrt{17}$ V.**
 
-```example Working
-:::given DC 3 V; cosine of peak 4 V
-:::find $V_{\text{rms}}$
-:::step Mean squares.
-$3^2 = 9$; $4^2/2 = 16/2 = 8$
-:::step Add and take the root.
-$\sqrt{9 + 8} = \sqrt{17} \approx 4.12$ V
-:::answer $\ans{\sqrt{17}\ \text{V}}$
+### The idea
+The **r.m.s. value** of a voltage is the steady dc voltage that would heat a resistor just as much. Heat goes with the **square** of the voltage. So for a mix of dc and ac, we do not add the voltages. We add the **heats**, that is, the squares.
+
+![The square of a cosine swings around ½, so its average is ½](fig:sol-gate-2005-2)
+
+### Where the formula comes from
+1. Square the whole: $(3 + 4\cos 3t)^2 = 9 + 24\cos 3t + 16\cos^2 3t$.
+2. Take the mean over a full cycle. The mean of 9 is 9.
+3. The mean of $24\cos 3t$ is 0: it is as much above zero as below.
+4. The mean of $\cos^2$ is $\frac{1}{2}$, so the last term gives $\dfrac{16}{2} = 8$.
+
+```formula
+$$V_\text{rms} = \sqrt{V_0^2 + \frac{V_m^2}{2}}$$
+$V_0$ = dc part, $V_m$ = peak of the sine or cosine.
 ```
 
-**Option elimination:** 5 V treats it like a right triangle ($\sqrt{9 + 16}$, forgetting the ½); 7 V is the peak; $(3 + 2\sqrt2)$ adds the DC to the RMS of the AC.
+### This question, step by step
+1. dc part: $3^2 = 9$.
+2. ac part: $\dfrac{4^2}{2} = 8$.
+3. $V_\text{rms} = \sqrt{9 + 8} = \sqrt{17} = 4.12$ V. Option **(A)**.
 
-**Answer: (A).** *(Our solution; GATE 2005 key not in the dump.)*
+The 3 in $\cos 3t$ is only the frequency. It does not change the r.m.s. value.
+
+### Why not the others
+- **(B) 5 V** is $\sqrt{3^2 + 4^2}$. The half was forgotten. 4 is a **peak** value, not an r.m.s. value. This is the main trap.
+- **(C) 7 V** is $3 + 4$, the highest value of the wave.
+- **(D) $3 + 2\sqrt2$** adds the dc to the r.m.s. of the ac ($4/\sqrt2 = 2\sqrt2$). R.m.s. values of different parts add as squares, not directly.
+
+```remember
+Square, mean, root. dc: full square. Sine: half the square of the peak. Average of this voltage is only 3 V.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2005-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -19377,6 +19681,41 @@ $\sqrt{9 + 8} = \sqrt{17} \approx 4.12$ V
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '7 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$(3 + 2\sqrt2)$ V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2005-2', '<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 262">
+<line x1="60.0" y1="116.7" x2="690.0" y2="116.7" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="692.0,116.7 686.0,113.7 686.0,119.7" fill="currentColor"/>
+<line x1="60.0" y1="200.0" x2="60.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,20.0 57.0,26.0 63.0,26.0" fill="currentColor"/>
+<text x="696.0" y="116.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
+<text x="53.0" y="127.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="60.0,47.3 62.1,47.4 64.1,47.6 66.2,47.9 68.3,48.3 70.3,48.9 72.4,49.5 74.5,50.3 76.5,51.2 78.6,52.2 80.7,53.3 82.7,54.6 84.8,55.9 86.9,57.4 88.9,58.9 91.0,60.6 93.1,62.4 95.1,64.2 97.2,66.2 99.3,68.2 101.3,70.3 103.4,72.5 105.5,74.8 107.5,77.1 109.6,79.6 111.7,82.0 113.7,84.6 115.8,87.2 117.9,89.8 119.9,92.5 122.0,95.3 124.1,98.1 126.1,100.9 128.2,103.7 130.3,106.6 132.3,109.5 134.4,112.4 136.5,115.3 138.5,118.2 140.6,121.1 142.7,124.0 144.7,126.9 146.8,129.7 148.9,132.6 150.9,135.4 153.0,138.2 155.1,140.9 157.1,143.6 159.2,146.3 161.3,148.9 163.3,151.4 165.4,153.9 167.5,156.3 169.5,158.7 171.6,161.0 173.7,163.2 175.7,165.3 177.8,167.3 179.9,169.3 181.9,171.1 184.0,172.9 186.1,174.5 188.1,176.1 190.2,177.5 192.3,178.9 194.3,180.1 196.4,181.2 198.5,182.3 200.5,183.2 202.6,183.9 204.7,184.6 206.7,185.2 208.8,185.6 210.9,185.9 212.9,186.1 215.0,186.1 217.1,186.1 219.1,185.9 221.2,185.6 223.3,185.2 225.3,184.6 227.4,183.9 229.5,183.2 231.5,182.3 233.6,181.2 235.7,180.1 237.7,178.9 239.8,177.5 241.9,176.1 243.9,174.5 246.0,172.9 248.1,171.1 250.1,169.3 252.2,167.3 254.3,165.3 256.3,163.2 258.4,161.0 260.5,158.7 262.5,156.3 264.6,153.9 266.7,151.4 268.7,148.9 270.8,146.3 272.9,143.6 274.9,140.9 277.0,138.2 279.1,135.4 281.1,132.6 283.2,129.7 285.3,126.9 287.3,124.0 289.4,121.1 291.5,118.2 293.5,115.3 295.6,112.4 297.7,109.5 299.7,106.6 301.8,103.7 303.9,100.9 305.9,98.1 308.0,95.3 310.1,92.5 312.1,89.8 314.2,87.2 316.3,84.6 318.3,82.0 320.4,79.6 322.5,77.1 324.5,74.8 326.6,72.5 328.7,70.3 330.7,68.2 332.8,66.2 334.9,64.2 336.9,62.4 339.0,60.6 341.1,58.9 343.1,57.4 345.2,55.9 347.3,54.6 349.3,53.3 351.4,52.2 353.5,51.2 355.5,50.3 357.6,49.5 359.7,48.9 361.7,48.3 363.8,47.9 365.9,47.6 367.9,47.4 370.0,47.3 372.1,47.4 374.1,47.6 376.2,47.9 378.3,48.3 380.3,48.9 382.4,49.5 384.5,50.3 386.5,51.2 388.6,52.2 390.7,53.3 392.7,54.6 394.8,55.9 396.9,57.4 398.9,58.9 401.0,60.6 403.1,62.4 405.1,64.2 407.2,66.2 409.3,68.2 411.3,70.3 413.4,72.5 415.5,74.8 417.5,77.1 419.6,79.6 421.7,82.0 423.7,84.6 425.8,87.2 427.9,89.8 429.9,92.5 432.0,95.3 434.1,98.1 436.1,100.9 438.2,103.7 440.3,106.6 442.3,109.5 444.4,112.4 446.5,115.3 448.5,118.2 450.6,121.1 452.7,124.0 454.7,126.9 456.8,129.7 458.9,132.6 460.9,135.4 463.0,138.2 465.1,140.9 467.1,143.6 469.2,146.3 471.3,148.9 473.3,151.4 475.4,153.9 477.5,156.3 479.5,158.7 481.6,161.0 483.7,163.2 485.7,165.3 487.8,167.3 489.9,169.3 491.9,171.1 494.0,172.9 496.1,174.5 498.1,176.1 500.2,177.5 502.3,178.9 504.3,180.1 506.4,181.2 508.5,182.3 510.5,183.2 512.6,183.9 514.7,184.6 516.7,185.2 518.8,185.6 520.9,185.9 522.9,186.1 525.0,186.1 527.1,186.1 529.1,185.9 531.2,185.6 533.3,185.2 535.3,184.6 537.4,183.9 539.5,183.2 541.5,182.3 543.6,181.2 545.7,180.1 547.7,178.9 549.8,177.5 551.9,176.1 553.9,174.5 556.0,172.9 558.1,171.1 560.1,169.3 562.2,167.3 564.3,165.3 566.3,163.2 568.4,161.0 570.5,158.7 572.5,156.3 574.6,153.9 576.7,151.4 578.7,148.9 580.8,146.3 582.9,143.6 584.9,140.9 587.0,138.2 589.1,135.4 591.1,132.6 593.2,129.7 595.3,126.9 597.3,124.0 599.4,121.1 601.5,118.2 603.5,115.3 605.6,112.4 607.7,109.5 609.7,106.6 611.8,103.7 613.9,100.9 615.9,98.1 618.0,95.3 620.1,92.5 622.1,89.8 624.2,87.2 626.3,84.6 628.3,82.0 630.4,79.6 632.5,77.1 634.5,74.8 636.6,72.5 638.7,70.3 640.7,68.2 642.8,66.2 644.9,64.2 646.9,62.4 649.0,60.6 651.1,58.9 653.1,57.4 655.2,55.9 657.3,54.6 659.3,53.3 661.4,52.2 663.5,51.2 665.5,50.3 667.6,49.5 669.7,48.9 671.7,48.3 673.8,47.9 675.9,47.6 677.9,47.4 680.0,47.3" fill="none" stroke="#8a8f98" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<polygon points="60.0,82.0 60.0,47.3 61.5,47.4 63.1,47.6 64.7,48.0 66.2,48.4 67.8,49.0 69.3,49.8 70.8,50.6 72.4,51.6 74.0,52.7 75.5,54.0 77.0,55.3 78.6,56.8 80.2,58.3 81.7,59.9 83.2,61.6 84.8,63.5 86.4,65.3 87.9,67.3 89.4,69.3 91.0,71.3 92.6,73.4 94.1,75.5 95.7,77.7 97.2,79.9 98.8,82.0 100.3,82.0 101.8,82.0 103.4,82.0 105.0,82.0 106.5,82.0 108.0,82.0 109.6,82.0 111.2,82.0 112.7,82.0 114.2,82.0 115.8,82.0 117.4,82.0 118.9,82.0 120.5,82.0 122.0,82.0 123.5,82.0 125.1,82.0 126.7,82.0 128.2,82.0 129.8,82.0 131.3,82.0 132.9,82.0 134.4,82.0 135.9,82.0 137.5,82.0 139.1,82.0 140.6,82.0 142.2,82.0 143.7,82.0 145.2,82.0 146.8,82.0 148.3,82.0 149.9,82.0 151.4,82.0 153.0,82.0 154.6,82.0 156.1,82.0 157.7,82.0 159.2,82.0 160.8,82.0 162.3,82.0 163.9,82.0 165.4,82.0 166.9,82.0 168.5,82.0 170.1,82.0 171.6,82.0 173.1,82.0 174.7,82.0 176.2,82.0 177.8,79.9 179.4,77.7 180.9,75.5 182.4,73.4 184.0,71.3 185.6,69.3 187.1,67.3 188.7,65.3 190.2,63.5 191.8,61.6 193.3,59.9 194.8,58.3 196.4,56.8 197.9,55.3 199.5,54.0 201.0,52.7 202.6,51.6 204.1,50.6 205.7,49.8 207.2,49.0 208.8,48.4 210.3,48.0 211.9,47.6 213.5,47.4 215.0,47.3 216.6,47.4 218.1,47.6 219.7,48.0 221.2,48.4 222.8,49.0 224.3,49.8 225.9,50.6 227.4,51.6 228.9,52.7 230.5,54.0 232.1,55.3 233.6,56.8 235.1,58.3 236.7,59.9 238.3,61.6 239.8,63.5 241.3,65.3 242.9,67.3 244.4,69.3 246.0,71.3 247.6,73.4 249.1,75.5 250.7,77.7 252.2,79.9 253.7,82.0 255.3,82.0 256.9,82.0 258.4,82.0 260.0,82.0 261.5,82.0 263.1,82.0 264.6,82.0 266.1,82.0 267.7,82.0 269.2,82.0 270.8,82.0 272.4,82.0 273.9,82.0 275.5,82.0 277.0,82.0 278.5,82.0 280.1,82.0 281.7,82.0 283.2,82.0 284.8,82.0 286.3,82.0 287.9,82.0 289.4,82.0 290.9,82.0 292.5,82.0 294.1,82.0 295.6,82.0 297.1,82.0 298.7,82.0 300.2,82.0 301.8,82.0 303.3,82.0 304.9,82.0 306.5,82.0 308.0,82.0 309.5,82.0 311.1,82.0 312.6,82.0 314.2,82.0 315.7,82.0 317.3,82.0 318.9,82.0 320.4,82.0 321.9,82.0 323.5,82.0 325.1,82.0 326.6,82.0 328.1,82.0 329.7,82.0 331.2,82.0 332.8,79.9 334.4,77.7 335.9,75.5 337.4,73.4 339.0,71.3 340.6,69.3 342.1,67.3 343.6,65.3 345.2,63.5 346.8,61.6 348.3,59.9 349.9,58.3 351.4,56.8 353.0,55.3 354.5,54.0 356.1,52.7 357.6,51.6 359.1,50.6 360.7,49.8 362.2,49.0 363.8,48.4 365.4,48.0 366.9,47.6 368.4,47.4 370.0,47.3 371.5,47.4 373.1,47.6 374.7,48.0 376.2,48.4 377.8,49.0 379.3,49.8 380.8,50.6 382.4,51.6 383.9,52.7 385.5,54.0 387.0,55.3 388.6,56.8 390.1,58.3 391.7,59.9 393.2,61.6 394.8,63.5 396.3,65.3 397.9,67.3 399.4,69.3 401.0,71.3 402.6,73.4 404.1,75.5 405.6,77.7 407.2,79.9 408.8,82.0 410.3,82.0 411.9,82.0 413.4,82.0 414.9,82.0 416.5,82.0 418.1,82.0 419.6,82.0 421.2,82.0 422.7,82.0 424.2,82.0 425.8,82.0 427.4,82.0 428.9,82.0 430.4,82.0 432.0,82.0 433.6,82.0 435.1,82.0 436.7,82.0 438.2,82.0 439.8,82.0 441.3,82.0 442.8,82.0 444.4,82.0 445.9,82.0 447.5,82.0 449.1,82.0 450.6,82.0 452.2,82.0 453.7,82.0 455.3,82.0 456.8,82.0 458.4,82.0 459.9,82.0 461.4,82.0 463.0,82.0 464.5,82.0 466.1,82.0 467.7,82.0 469.2,82.0 470.8,82.0 472.3,82.0 473.9,82.0 475.4,82.0 476.9,82.0 478.5,82.0 480.1,82.0 481.6,82.0 483.2,82.0 484.7,82.0 486.3,82.0 487.8,79.9 489.4,77.7 490.9,75.5 492.4,73.4 494.0,71.3 495.6,69.3 497.1,67.3 498.7,65.3 500.2,63.5 501.8,61.6 503.3,59.9 504.9,58.3 506.4,56.8 508.0,55.3 509.5,54.0 511.1,52.7 512.6,51.6 514.1,50.6 515.7,49.8 517.2,49.0 518.8,48.4 520.4,48.0 521.9,47.6 523.5,47.4 525.0,47.3 526.5,47.4 528.1,47.6 529.6,48.0 531.2,48.4 532.8,49.0 534.3,49.8 535.9,50.6 537.4,51.6 539.0,52.7 540.5,54.0 542.0,55.3 543.6,56.8 545.1,58.3 546.7,59.9 548.2,61.6 549.8,63.5 551.4,65.3 552.9,67.3 554.5,69.3 556.0,71.3 557.5,73.4 559.1,75.5 560.6,77.7 562.2,79.9 563.8,82.0 565.3,82.0 566.9,82.0 568.4,82.0 570.0,82.0 571.5,82.0 573.0,82.0 574.6,82.0 576.1,82.0 577.7,82.0 579.2,82.0 580.8,82.0 582.3,82.0 583.9,82.0 585.4,82.0 587.0,82.0 588.5,82.0 590.1,82.0 591.7,82.0 593.2,82.0 594.8,82.0 596.3,82.0 597.9,82.0 599.4,82.0 601.0,82.0 602.5,82.0 604.0,82.0 605.6,82.0 607.1,82.0 608.7,82.0 610.2,82.0 611.8,82.0 613.3,82.0 614.9,82.0 616.4,82.0 618.0,82.0 619.5,82.0 621.1,82.0 622.7,82.0 624.2,82.0 625.8,82.0 627.3,82.0 628.9,82.0 630.4,82.0 632.0,82.0 633.5,82.0 635.0,82.0 636.6,82.0 638.1,82.0 639.7,82.0 641.2,82.0 642.8,79.9 644.3,77.7 645.9,75.5 647.5,73.4 649.0,71.3 650.5,69.3 652.1,67.3 653.6,65.3 655.2,63.5 656.8,61.6 658.3,59.9 659.9,58.3 661.4,56.8 663.0,55.3 664.5,54.0 666.1,52.7 667.6,51.6 669.1,50.6 670.7,49.8 672.2,49.0 673.8,48.4 675.4,48.0 676.9,47.6 678.5,47.4 680.0,47.3 680.0,82.0" fill="#1f9d55" fill-opacity="0.25" stroke="none"/>
+<polygon points="60.0,82.0 60.0,82.0 61.5,82.0 63.1,82.0 64.7,82.0 66.2,82.0 67.8,82.0 69.3,82.0 70.8,82.0 72.4,82.0 74.0,82.0 75.5,82.0 77.0,82.0 78.6,82.0 80.2,82.0 81.7,82.0 83.2,82.0 84.8,82.0 86.4,82.0 87.9,82.0 89.4,82.0 91.0,82.0 92.6,82.0 94.1,82.0 95.7,82.0 97.2,82.0 98.8,82.0 100.3,84.2 101.8,86.4 103.4,88.5 105.0,90.7 106.5,92.8 108.0,94.8 109.6,96.8 111.2,98.8 112.7,100.6 114.2,102.4 115.8,104.2 117.4,105.8 118.9,107.3 120.5,108.8 122.0,110.1 123.5,111.3 125.1,112.4 126.7,113.4 128.2,114.3 129.8,115.0 131.3,115.6 132.9,116.1 134.4,116.5 135.9,116.7 137.5,116.7 139.1,116.7 140.6,116.5 142.2,116.1 143.7,115.6 145.2,115.0 146.8,114.3 148.3,113.4 149.9,112.4 151.4,111.3 153.0,110.1 154.6,108.8 156.1,107.3 157.7,105.8 159.2,104.2 160.8,102.4 162.3,100.6 163.9,98.8 165.4,96.8 166.9,94.8 168.5,92.8 170.1,90.7 171.6,88.5 173.1,86.4 174.7,84.2 176.2,82.0 177.8,82.0 179.4,82.0 180.9,82.0 182.4,82.0 184.0,82.0 185.6,82.0 187.1,82.0 188.7,82.0 190.2,82.0 191.8,82.0 193.3,82.0 194.8,82.0 196.4,82.0 197.9,82.0 199.5,82.0 201.0,82.0 202.6,82.0 204.1,82.0 205.7,82.0 207.2,82.0 208.8,82.0 210.3,82.0 211.9,82.0 213.5,82.0 215.0,82.0 216.6,82.0 218.1,82.0 219.7,82.0 221.2,82.0 222.8,82.0 224.3,82.0 225.9,82.0 227.4,82.0 228.9,82.0 230.5,82.0 232.1,82.0 233.6,82.0 235.1,82.0 236.7,82.0 238.3,82.0 239.8,82.0 241.3,82.0 242.9,82.0 244.4,82.0 246.0,82.0 247.6,82.0 249.1,82.0 250.7,82.0 252.2,82.0 253.7,82.0 255.3,84.2 256.9,86.4 258.4,88.5 260.0,90.7 261.5,92.8 263.1,94.8 264.6,96.8 266.1,98.8 267.7,100.6 269.2,102.4 270.8,104.2 272.4,105.8 273.9,107.3 275.5,108.8 277.0,110.1 278.5,111.3 280.1,112.4 281.7,113.4 283.2,114.3 284.8,115.0 286.3,115.6 287.9,116.1 289.4,116.5 290.9,116.7 292.5,116.7 294.1,116.7 295.6,116.5 297.1,116.1 298.7,115.6 300.2,115.0 301.8,114.3 303.3,113.4 304.9,112.4 306.5,111.3 308.0,110.1 309.5,108.8 311.1,107.3 312.6,105.8 314.2,104.2 315.7,102.4 317.3,100.6 318.9,98.8 320.4,96.8 321.9,94.8 323.5,92.8 325.1,90.7 326.6,88.5 328.1,86.4 329.7,84.2 331.2,82.0 332.8,82.0 334.4,82.0 335.9,82.0 337.4,82.0 339.0,82.0 340.6,82.0 342.1,82.0 343.6,82.0 345.2,82.0 346.8,82.0 348.3,82.0 349.9,82.0 351.4,82.0 353.0,82.0 354.5,82.0 356.1,82.0 357.6,82.0 359.1,82.0 360.7,82.0 362.2,82.0 363.8,82.0 365.4,82.0 366.9,82.0 368.4,82.0 370.0,82.0 371.5,82.0 373.1,82.0 374.7,82.0 376.2,82.0 377.8,82.0 379.3,82.0 380.8,82.0 382.4,82.0 383.9,82.0 385.5,82.0 387.0,82.0 388.6,82.0 390.1,82.0 391.7,82.0 393.2,82.0 394.8,82.0 396.3,82.0 397.9,82.0 399.4,82.0 401.0,82.0 402.6,82.0 404.1,82.0 405.6,82.0 407.2,82.0 408.8,82.0 410.3,84.2 411.9,86.4 413.4,88.5 414.9,90.7 416.5,92.8 418.1,94.8 419.6,96.8 421.2,98.8 422.7,100.6 424.2,102.4 425.8,104.2 427.4,105.8 428.9,107.3 430.4,108.8 432.0,110.1 433.6,111.3 435.1,112.4 436.7,113.4 438.2,114.3 439.8,115.0 441.3,115.6 442.8,116.1 444.4,116.5 445.9,116.7 447.5,116.7 449.1,116.7 450.6,116.5 452.2,116.1 453.7,115.6 455.3,115.0 456.8,114.3 458.4,113.4 459.9,112.4 461.4,111.3 463.0,110.1 464.5,108.8 466.1,107.3 467.7,105.8 469.2,104.2 470.8,102.4 472.3,100.6 473.9,98.8 475.4,96.8 476.9,94.8 478.5,92.8 480.1,90.7 481.6,88.5 483.2,86.4 484.7,84.2 486.3,82.0 487.8,82.0 489.4,82.0 490.9,82.0 492.4,82.0 494.0,82.0 495.6,82.0 497.1,82.0 498.7,82.0 500.2,82.0 501.8,82.0 503.3,82.0 504.9,82.0 506.4,82.0 508.0,82.0 509.5,82.0 511.1,82.0 512.6,82.0 514.1,82.0 515.7,82.0 517.2,82.0 518.8,82.0 520.4,82.0 521.9,82.0 523.5,82.0 525.0,82.0 526.5,82.0 528.1,82.0 529.6,82.0 531.2,82.0 532.8,82.0 534.3,82.0 535.9,82.0 537.4,82.0 539.0,82.0 540.5,82.0 542.0,82.0 543.6,82.0 545.1,82.0 546.7,82.0 548.2,82.0 549.8,82.0 551.4,82.0 552.9,82.0 554.5,82.0 556.0,82.0 557.5,82.0 559.1,82.0 560.6,82.0 562.2,82.0 563.8,82.0 565.3,84.2 566.9,86.4 568.4,88.5 570.0,90.7 571.5,92.8 573.0,94.8 574.6,96.8 576.1,98.8 577.7,100.6 579.2,102.4 580.8,104.2 582.3,105.8 583.9,107.3 585.4,108.8 587.0,110.1 588.5,111.3 590.1,112.4 591.7,113.4 593.2,114.3 594.8,115.0 596.3,115.6 597.9,116.1 599.4,116.5 601.0,116.7 602.5,116.7 604.0,116.7 605.6,116.5 607.1,116.1 608.7,115.6 610.2,115.0 611.8,114.3 613.3,113.4 614.9,112.4 616.4,111.3 618.0,110.1 619.5,108.8 621.1,107.3 622.7,105.8 624.2,104.2 625.8,102.4 627.3,100.6 628.9,98.8 630.4,96.8 632.0,94.8 633.5,92.8 635.0,90.7 636.6,88.5 638.1,86.4 639.7,84.2 641.2,82.0 642.8,82.0 644.3,82.0 645.9,82.0 647.5,82.0 649.0,82.0 650.5,82.0 652.1,82.0 653.6,82.0 655.2,82.0 656.8,82.0 658.3,82.0 659.9,82.0 661.4,82.0 663.0,82.0 664.5,82.0 666.1,82.0 667.6,82.0 669.1,82.0 670.7,82.0 672.2,82.0 673.8,82.0 675.4,82.0 676.9,82.0 678.5,82.0 680.0,82.0 680.0,82.0" fill="#d9822b" fill-opacity="0.0" stroke="none"/>
+<polygon points="98.8,82.0 98.8,82.0 99.4,82.9 100.0,83.9 100.7,84.8 101.3,85.7 102.0,86.6 102.6,87.5 103.3,88.4 103.9,89.3 104.6,90.1 105.2,91.0 105.9,91.9 106.5,92.8 107.1,93.6 107.8,94.5 108.4,95.3 109.1,96.2 109.7,97.0 110.4,97.8 111.0,98.6 111.7,99.4 112.3,100.2 113.0,100.9 113.6,101.7 114.2,102.4 114.9,103.2 115.5,103.9 116.2,104.6 116.8,105.3 117.5,105.9 118.1,106.6 118.8,107.2 119.4,107.8 120.1,108.4 120.7,109.0 121.4,109.6 122.0,110.1 122.6,110.6 123.3,111.1 123.9,111.6 124.6,112.1 125.2,112.5 125.9,113.0 126.5,113.4 127.2,113.7 127.8,114.1 128.5,114.4 129.1,114.7 129.8,115.0 130.4,115.3 131.0,115.6 131.7,115.8 132.3,116.0 133.0,116.2 133.6,116.3 134.3,116.4 134.9,116.5 135.6,116.6 136.2,116.7 136.9,116.7 137.5,116.7 138.1,116.7 138.8,116.7 139.4,116.6 140.1,116.5 140.7,116.4 141.4,116.3 142.0,116.2 142.7,116.0 143.3,115.8 144.0,115.6 144.6,115.3 145.2,115.0 145.9,114.7 146.5,114.4 147.2,114.1 147.8,113.7 148.5,113.4 149.1,113.0 149.8,112.5 150.4,112.1 151.1,111.6 151.7,111.1 152.4,110.6 153.0,110.1 153.6,109.6 154.3,109.0 154.9,108.4 155.6,107.8 156.2,107.2 156.9,106.6 157.5,105.9 158.2,105.3 158.8,104.6 159.5,103.9 160.1,103.2 160.8,102.4 161.4,101.7 162.0,100.9 162.7,100.2 163.3,99.4 164.0,98.6 164.6,97.8 165.3,97.0 165.9,96.2 166.6,95.3 167.2,94.5 167.9,93.6 168.5,92.8 169.1,91.9 169.8,91.0 170.4,90.1 171.1,89.3 171.7,88.4 172.4,87.5 173.0,86.6 173.7,85.7 174.3,84.8 175.0,83.9 175.6,82.9 176.2,82.0 176.2,82.0" fill="#d9822b" fill-opacity="0.28" stroke="none"/>
+<polygon points="253.8,82.0 253.8,82.0 254.4,82.9 255.0,83.9 255.7,84.8 256.3,85.7 257.0,86.6 257.6,87.5 258.3,88.4 258.9,89.3 259.6,90.1 260.2,91.0 260.9,91.9 261.5,92.8 262.1,93.6 262.8,94.5 263.4,95.3 264.1,96.2 264.7,97.0 265.4,97.8 266.0,98.6 266.7,99.4 267.3,100.2 268.0,100.9 268.6,101.7 269.2,102.4 269.9,103.2 270.5,103.9 271.2,104.6 271.8,105.3 272.5,105.9 273.1,106.6 273.8,107.2 274.4,107.8 275.1,108.4 275.7,109.0 276.4,109.6 277.0,110.1 277.6,110.6 278.3,111.1 278.9,111.6 279.6,112.1 280.2,112.5 280.9,113.0 281.5,113.4 282.2,113.7 282.8,114.1 283.5,114.4 284.1,114.7 284.8,115.0 285.4,115.3 286.0,115.6 286.7,115.8 287.3,116.0 288.0,116.2 288.6,116.3 289.3,116.4 289.9,116.5 290.6,116.6 291.2,116.7 291.9,116.7 292.5,116.7 293.1,116.7 293.8,116.7 294.4,116.6 295.1,116.5 295.7,116.4 296.4,116.3 297.0,116.2 297.7,116.0 298.3,115.8 299.0,115.6 299.6,115.3 300.2,115.0 300.9,114.7 301.5,114.4 302.2,114.1 302.8,113.7 303.5,113.4 304.1,113.0 304.8,112.5 305.4,112.1 306.1,111.6 306.7,111.1 307.4,110.6 308.0,110.1 308.6,109.6 309.3,109.0 309.9,108.4 310.6,107.8 311.2,107.2 311.9,106.6 312.5,105.9 313.2,105.3 313.8,104.6 314.5,103.9 315.1,103.2 315.8,102.4 316.4,101.7 317.0,100.9 317.7,100.2 318.3,99.4 319.0,98.6 319.6,97.8 320.3,97.0 320.9,96.2 321.6,95.3 322.2,94.5 322.9,93.6 323.5,92.8 324.1,91.9 324.8,91.0 325.4,90.1 326.1,89.3 326.7,88.4 327.4,87.5 328.0,86.6 328.7,85.7 329.3,84.8 330.0,83.9 330.6,82.9 331.2,82.0 331.2,82.0" fill="#d9822b" fill-opacity="0.28" stroke="none"/>
+<polygon points="408.8,82.0 408.8,82.0 409.4,82.9 410.0,83.9 410.7,84.8 411.3,85.7 412.0,86.6 412.6,87.5 413.3,88.4 413.9,89.3 414.6,90.1 415.2,91.0 415.9,91.9 416.5,92.8 417.1,93.6 417.8,94.5 418.4,95.3 419.1,96.2 419.7,97.0 420.4,97.8 421.0,98.6 421.7,99.4 422.3,100.2 423.0,100.9 423.6,101.7 424.2,102.4 424.9,103.2 425.5,103.9 426.2,104.6 426.8,105.3 427.5,105.9 428.1,106.6 428.8,107.2 429.4,107.8 430.1,108.4 430.7,109.0 431.4,109.6 432.0,110.1 432.6,110.6 433.3,111.1 433.9,111.6 434.6,112.1 435.2,112.5 435.9,113.0 436.5,113.4 437.2,113.7 437.8,114.1 438.5,114.4 439.1,114.7 439.8,115.0 440.4,115.3 441.0,115.6 441.7,115.8 442.3,116.0 443.0,116.2 443.6,116.3 444.3,116.4 444.9,116.5 445.6,116.6 446.2,116.7 446.9,116.7 447.5,116.7 448.1,116.7 448.8,116.7 449.4,116.6 450.1,116.5 450.7,116.4 451.4,116.3 452.0,116.2 452.7,116.0 453.3,115.8 454.0,115.6 454.6,115.3 455.2,115.0 455.9,114.7 456.5,114.4 457.2,114.1 457.8,113.7 458.5,113.4 459.1,113.0 459.8,112.5 460.4,112.1 461.1,111.6 461.7,111.1 462.4,110.6 463.0,110.1 463.6,109.6 464.3,109.0 464.9,108.4 465.6,107.8 466.2,107.2 466.9,106.6 467.5,105.9 468.2,105.3 468.8,104.6 469.5,103.9 470.1,103.2 470.8,102.4 471.4,101.7 472.0,100.9 472.7,100.2 473.3,99.4 474.0,98.6 474.6,97.8 475.3,97.0 475.9,96.2 476.6,95.3 477.2,94.5 477.9,93.6 478.5,92.8 479.1,91.9 479.8,91.0 480.4,90.1 481.1,89.3 481.7,88.4 482.4,87.5 483.0,86.6 483.7,85.7 484.3,84.8 485.0,83.9 485.6,82.9 486.2,82.0 486.2,82.0" fill="#d9822b" fill-opacity="0.28" stroke="none"/>
+<polygon points="563.8,82.0 563.8,82.0 564.4,82.9 565.0,83.9 565.7,84.8 566.3,85.7 567.0,86.6 567.6,87.5 568.3,88.4 568.9,89.3 569.6,90.1 570.2,91.0 570.9,91.9 571.5,92.8 572.1,93.6 572.8,94.5 573.4,95.3 574.1,96.2 574.7,97.0 575.4,97.8 576.0,98.6 576.7,99.4 577.3,100.2 578.0,100.9 578.6,101.7 579.2,102.4 579.9,103.2 580.5,103.9 581.2,104.6 581.8,105.3 582.5,105.9 583.1,106.6 583.8,107.2 584.4,107.8 585.1,108.4 585.7,109.0 586.4,109.6 587.0,110.1 587.6,110.6 588.3,111.1 588.9,111.6 589.6,112.1 590.2,112.5 590.9,113.0 591.5,113.4 592.2,113.7 592.8,114.1 593.5,114.4 594.1,114.7 594.8,115.0 595.4,115.3 596.0,115.6 596.7,115.8 597.3,116.0 598.0,116.2 598.6,116.3 599.3,116.4 599.9,116.5 600.6,116.6 601.2,116.7 601.9,116.7 602.5,116.7 603.1,116.7 603.8,116.7 604.4,116.6 605.1,116.5 605.7,116.4 606.4,116.3 607.0,116.2 607.7,116.0 608.3,115.8 609.0,115.6 609.6,115.3 610.2,115.0 610.9,114.7 611.5,114.4 612.2,114.1 612.8,113.7 613.5,113.4 614.1,113.0 614.8,112.5 615.4,112.1 616.1,111.6 616.7,111.1 617.4,110.6 618.0,110.1 618.6,109.6 619.3,109.0 619.9,108.4 620.6,107.8 621.2,107.2 621.9,106.6 622.5,105.9 623.2,105.3 623.8,104.6 624.5,103.9 625.1,103.2 625.8,102.4 626.4,101.7 627.0,100.9 627.7,100.2 628.3,99.4 629.0,98.6 629.6,97.8 630.3,97.0 630.9,96.2 631.6,95.3 632.2,94.5 632.9,93.6 633.5,92.8 634.1,91.9 634.8,91.0 635.4,90.1 636.1,89.3 636.7,88.4 637.4,87.5 638.0,86.6 638.7,85.7 639.3,84.8 640.0,83.9 640.6,82.9 641.3,82.0 641.3,82.0" fill="#d9822b" fill-opacity="0.28" stroke="none"/>
+<polyline points="60.0,47.3 61.5,47.4 63.1,47.6 64.7,48.0 66.2,48.4 67.8,49.0 69.3,49.8 70.8,50.6 72.4,51.6 74.0,52.7 75.5,54.0 77.0,55.3 78.6,56.8 80.2,58.3 81.7,59.9 83.2,61.6 84.8,63.5 86.4,65.3 87.9,67.3 89.4,69.3 91.0,71.3 92.6,73.4 94.1,75.5 95.7,77.7 97.2,79.9 98.8,82.0 100.3,84.2 101.8,86.4 103.4,88.5 105.0,90.7 106.5,92.8 108.0,94.8 109.6,96.8 111.2,98.8 112.7,100.6 114.2,102.4 115.8,104.2 117.4,105.8 118.9,107.3 120.5,108.8 122.0,110.1 123.5,111.3 125.1,112.4 126.7,113.4 128.2,114.3 129.8,115.0 131.3,115.6 132.9,116.1 134.4,116.5 135.9,116.7 137.5,116.7 139.1,116.7 140.6,116.5 142.2,116.1 143.7,115.6 145.2,115.0 146.8,114.3 148.3,113.4 149.9,112.4 151.4,111.3 153.0,110.1 154.6,108.8 156.1,107.3 157.7,105.8 159.2,104.2 160.8,102.4 162.3,100.6 163.9,98.8 165.4,96.8 166.9,94.8 168.5,92.8 170.1,90.7 171.6,88.5 173.1,86.4 174.7,84.2 176.2,82.0 177.8,79.9 179.4,77.7 180.9,75.5 182.4,73.4 184.0,71.3 185.6,69.3 187.1,67.3 188.7,65.3 190.2,63.5 191.8,61.6 193.3,59.9 194.8,58.3 196.4,56.8 197.9,55.3 199.5,54.0 201.0,52.7 202.6,51.6 204.1,50.6 205.7,49.8 207.2,49.0 208.8,48.4 210.3,48.0 211.9,47.6 213.5,47.4 215.0,47.3 216.6,47.4 218.1,47.6 219.7,48.0 221.2,48.4 222.8,49.0 224.3,49.8 225.9,50.6 227.4,51.6 228.9,52.7 230.5,54.0 232.1,55.3 233.6,56.8 235.1,58.3 236.7,59.9 238.3,61.6 239.8,63.5 241.3,65.3 242.9,67.3 244.4,69.3 246.0,71.3 247.6,73.4 249.1,75.5 250.7,77.7 252.2,79.9 253.7,82.0 255.3,84.2 256.9,86.4 258.4,88.5 260.0,90.7 261.5,92.8 263.1,94.8 264.6,96.8 266.1,98.8 267.7,100.6 269.2,102.4 270.8,104.2 272.4,105.8 273.9,107.3 275.5,108.8 277.0,110.1 278.5,111.3 280.1,112.4 281.7,113.4 283.2,114.3 284.8,115.0 286.3,115.6 287.9,116.1 289.4,116.5 290.9,116.7 292.5,116.7 294.1,116.7 295.6,116.5 297.1,116.1 298.7,115.6 300.2,115.0 301.8,114.3 303.3,113.4 304.9,112.4 306.5,111.3 308.0,110.1 309.5,108.8 311.1,107.3 312.6,105.8 314.2,104.2 315.7,102.4 317.3,100.6 318.9,98.8 320.4,96.8 321.9,94.8 323.5,92.8 325.1,90.7 326.6,88.5 328.1,86.4 329.7,84.2 331.2,82.0 332.8,79.9 334.4,77.7 335.9,75.5 337.4,73.4 339.0,71.3 340.6,69.3 342.1,67.3 343.6,65.3 345.2,63.5 346.8,61.6 348.3,59.9 349.9,58.3 351.4,56.8 353.0,55.3 354.5,54.0 356.1,52.7 357.6,51.6 359.1,50.6 360.7,49.8 362.2,49.0 363.8,48.4 365.4,48.0 366.9,47.6 368.4,47.4 370.0,47.3 371.5,47.4 373.1,47.6 374.7,48.0 376.2,48.4 377.8,49.0 379.3,49.8 380.8,50.6 382.4,51.6 383.9,52.7 385.5,54.0 387.0,55.3 388.6,56.8 390.1,58.3 391.7,59.9 393.2,61.6 394.8,63.5 396.3,65.3 397.9,67.3 399.4,69.3 401.0,71.3 402.6,73.4 404.1,75.5 405.6,77.7 407.2,79.9 408.8,82.0 410.3,84.2 411.9,86.4 413.4,88.5 414.9,90.7 416.5,92.8 418.1,94.8 419.6,96.8 421.2,98.8 422.7,100.6 424.2,102.4 425.8,104.2 427.4,105.8 428.9,107.3 430.4,108.8 432.0,110.1 433.6,111.3 435.1,112.4 436.7,113.4 438.2,114.3 439.8,115.0 441.3,115.6 442.8,116.1 444.4,116.5 445.9,116.7 447.5,116.7 449.1,116.7 450.6,116.5 452.2,116.1 453.7,115.6 455.3,115.0 456.8,114.3 458.4,113.4 459.9,112.4 461.4,111.3 463.0,110.1 464.5,108.8 466.1,107.3 467.7,105.8 469.2,104.2 470.8,102.4 472.3,100.6 473.9,98.8 475.4,96.8 476.9,94.8 478.5,92.8 480.1,90.7 481.6,88.5 483.2,86.4 484.7,84.2 486.3,82.0 487.8,79.9 489.4,77.7 490.9,75.5 492.4,73.4 494.0,71.3 495.6,69.3 497.1,67.3 498.7,65.3 500.2,63.5 501.8,61.6 503.3,59.9 504.9,58.3 506.4,56.8 508.0,55.3 509.5,54.0 511.1,52.7 512.6,51.6 514.1,50.6 515.7,49.8 517.2,49.0 518.8,48.4 520.4,48.0 521.9,47.6 523.5,47.4 525.0,47.3 526.5,47.4 528.1,47.6 529.6,48.0 531.2,48.4 532.8,49.0 534.3,49.8 535.9,50.6 537.4,51.6 539.0,52.7 540.5,54.0 542.0,55.3 543.6,56.8 545.1,58.3 546.7,59.9 548.2,61.6 549.8,63.5 551.4,65.3 552.9,67.3 554.5,69.3 556.0,71.3 557.5,73.4 559.1,75.5 560.6,77.7 562.2,79.9 563.8,82.0 565.3,84.2 566.9,86.4 568.4,88.5 570.0,90.7 571.5,92.8 573.0,94.8 574.6,96.8 576.1,98.8 577.7,100.6 579.2,102.4 580.8,104.2 582.3,105.8 583.9,107.3 585.4,108.8 587.0,110.1 588.5,111.3 590.1,112.4 591.7,113.4 593.2,114.3 594.8,115.0 596.3,115.6 597.9,116.1 599.4,116.5 601.0,116.7 602.5,116.7 604.0,116.7 605.6,116.5 607.1,116.1 608.7,115.6 610.2,115.0 611.8,114.3 613.3,113.4 614.9,112.4 616.4,111.3 618.0,110.1 619.5,108.8 621.1,107.3 622.7,105.8 624.2,104.2 625.8,102.4 627.3,100.6 628.9,98.8 630.4,96.8 632.0,94.8 633.5,92.8 635.0,90.7 636.6,88.5 638.1,86.4 639.7,84.2 641.2,82.0 642.8,79.9 644.3,77.7 645.9,75.5 647.5,73.4 649.0,71.3 650.5,69.3 652.1,67.3 653.6,65.3 655.2,63.5 656.8,61.6 658.3,59.9 659.9,58.3 661.4,56.8 663.0,55.3 664.5,54.0 666.1,52.7 667.6,51.6 669.1,50.6 670.7,49.8 672.2,49.0 673.8,48.4 675.4,48.0 676.9,47.6 678.5,47.4 680.0,47.3" fill="none" stroke="#8e4ec6" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="60.0" y1="82.0" x2="680.0" y2="82.0" stroke="#e5484d" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="57.0" y1="82.0" x2="63.0" y2="82.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="54.0" y="82.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">½</text>
+<line x1="57.0" y1="47.3" x2="63.0" y2="47.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="54.0" y="47.3" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="57.0" y1="186.1" x2="63.0" y2="186.1" stroke="currentColor" stroke-width="1.2"/>
+<text x="54.0" y="186.1" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">−1</text>
+<line x1="215.0" y1="113.7" x2="215.0" y2="119.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="215.0" y="129.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π</text>
+<line x1="370.0" y1="113.7" x2="370.0" y2="119.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="370.0" y="129.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2π</text>
+<line x1="525.0" y1="113.7" x2="525.0" y2="119.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="525.0" y="129.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3π</text>
+<line x1="680.0" y1="113.7" x2="680.0" y2="119.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="680.0" y="129.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4π</text>
+<text x="687.4" y="73.7" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">mean ½</text>
+<text x="380.0" y="228.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">cos ωt (dashed) and cos²ωt (solid): the green humps above ½ exactly fill the orange dips below</text>
+<text x="380.0" y="245.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">so the average of cos² over a period is ½</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg1-average-rms');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
@@ -19580,37 +19919,77 @@ $24/4 = 6$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', '$xR$ and $xA$ are, respectively, the rms and average values of $x(t) = x(t - T)$, and similarly, $yR$ and $yA$ are, respectively, the rms and average values...', '$x_R$ and $x_A$ are, respectively, the rms and average values of $x(t) = x(t - T)$, and similarly, $y_R$ and $y_A$ are, respectively, the rms and average values of $y(t) = kx(t)$. $k$, $T$ are independent of $t$. Which of the following is true?
-', '**Idea used:** effect of scaling on average and RMS (see *Average and RMS values of waveforms → Effect of shifting and scaling*).
+', '**Answer: (A) $y_A = kx_A$; $y_R = kx_R$.**
 
-$x(t) = x(t - T)$ only says that $x$ is periodic with period $T$.
+### The idea
+$y = kx$ means: the whole wave is stretched by $k$. If every student of a class gets double marks, the class average also doubles. That is clear for the average. What about the r.m.s. value, with its squares and roots?
 
-1. **Average:** $y_A = \dfrac1T\int_0^T kx\,dt = k\,x_A$.
-2. **RMS:** $y_R = \sqrt{\dfrac1T\int_0^T k^2x^2\,dt} = \sqrt{k^2}\,x_R = k\,x_R$ for a positive gain $k$.
+### Step by step
+$x(t) = x(t - T)$ only says that the wave repeats after $T$.
 
-So both scale by $k$: **(A)**, the official answer.
+**Average:** $y_A = \text{mean of } kx = k \times \text{mean of } x = kx_A$ ✓
 
-**Example:** $x = \sin t$ ($x_R = 0.707$), $k = 2$: $y_R = 1.414 = 2 \times 0.707$ ✓.
+**R.m.s.:** square, mean, root:
+1. Square: $k^2x^2$.
+2. Mean: $k^2 \times \text{mean of } x^2$.
+3. Root: $k \times \sqrt{\text{mean of } x^2} = kx_R$ ✓
 
-**Trap:** the exact rule is $y_R = |k|\,x_R$, because an RMS value is never negative. With a negative $k$, (B) would be right; GATE takes $k$ as an ordinary positive gain. In the exam, take $k$ as positive unless the question says otherwise.
+```formula
+Squaring makes $k^2$, the root brings it back to $k$. So both scale by $k$.
+```
 
-**Answer: (A).**
+Option **(A)**.
+
+**Example:** $x$ is a sine of peak 1, r.m.s. 0.707. Twice as tall: peak 2, r.m.s. 1.414 = 2 × 0.707 ✓
+
+![A square wave of ±5: squared it is 25 all the time, so the r.m.s. is 5](fig:sol-gate-2020-6)
+
+### Why not the others
+- **(B)** thinks that the r.m.s. grows with $k^2$, because of the square. The root is forgotten. This is the main trap.
+- **(C)** and **(D)** deny it for the average. That is never true.
+
+**A fine point:** if $k$ were negative, say −2, the average would turn its sign, but the r.m.s. can never be negative: $y_R = |k|x_R$. GATE''s key takes $k$ as an ordinary positive factor.
+
+```remember
+Average and r.m.s. scale with $k$. **Power** scales with $k^2$. Adding a dc level shifts the average by that level, but the r.m.s. changes as $\sqrt{\text{sum of squares}}$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2020-6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '$xR$ and $xA$ are, respectively, the rms and average values of $x(t) = x(t - T)$, and similarly, $yR$ and $yA$ are, respectively, the rms and average values...'), stem_md = '$x_R$ and $x_A$ are, respectively, the rms and average values of $x(t) = x(t - T)$, and similarly, $y_R$ and $y_A$ are, respectively, the rms and average values of $y(t) = kx(t)$. $k$, $T$ are independent of $t$. Which of the following is true?
-', solution_md = '**Idea used:** effect of scaling on average and RMS (see *Average and RMS values of waveforms → Effect of shifting and scaling*).
+', solution_md = '**Answer: (A) $y_A = kx_A$; $y_R = kx_R$.**
 
-$x(t) = x(t - T)$ only says that $x$ is periodic with period $T$.
+### The idea
+$y = kx$ means: the whole wave is stretched by $k$. If every student of a class gets double marks, the class average also doubles. That is clear for the average. What about the r.m.s. value, with its squares and roots?
 
-1. **Average:** $y_A = \dfrac1T\int_0^T kx\,dt = k\,x_A$.
-2. **RMS:** $y_R = \sqrt{\dfrac1T\int_0^T k^2x^2\,dt} = \sqrt{k^2}\,x_R = k\,x_R$ for a positive gain $k$.
+### Step by step
+$x(t) = x(t - T)$ only says that the wave repeats after $T$.
 
-So both scale by $k$: **(A)**, the official answer.
+**Average:** $y_A = \text{mean of } kx = k \times \text{mean of } x = kx_A$ ✓
 
-**Example:** $x = \sin t$ ($x_R = 0.707$), $k = 2$: $y_R = 1.414 = 2 \times 0.707$ ✓.
+**R.m.s.:** square, mean, root:
+1. Square: $k^2x^2$.
+2. Mean: $k^2 \times \text{mean of } x^2$.
+3. Root: $k \times \sqrt{\text{mean of } x^2} = kx_R$ ✓
 
-**Trap:** the exact rule is $y_R = |k|\,x_R$, because an RMS value is never negative. With a negative $k$, (B) would be right; GATE takes $k$ as an ordinary positive gain. In the exam, take $k$ as positive unless the question says otherwise.
+```formula
+Squaring makes $k^2$, the root brings it back to $k$. So both scale by $k$.
+```
 
-**Answer: (A).**
+Option **(A)**.
+
+**Example:** $x$ is a sine of peak 1, r.m.s. 0.707. Twice as tall: peak 2, r.m.s. 1.414 = 2 × 0.707 ✓
+
+![A square wave of ±5: squared it is 25 all the time, so the r.m.s. is 5](fig:sol-gate-2020-6)
+
+### Why not the others
+- **(B)** thinks that the r.m.s. grows with $k^2$, because of the square. The root is forgotten. This is the main trap.
+- **(C)** and **(D)** deny it for the average. That is never true.
+
+**A fine point:** if $k$ were negative, say −2, the average would turn its sign, but the r.m.s. can never be negative: $y_R = |k|x_R$. GATE''s key takes $k$ as an ordinary positive factor.
+
+```remember
+Average and r.m.s. scale with $k$. **Power** scales with $k^2$. Adding a dc level shifts the average by that level, but the r.m.s. changes as $\sqrt{\text{sum of squares}}$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2020-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '6', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -19621,6 +20000,53 @@ So both scale by $k$: **(A)**, the official answer.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$y_A \ne kx_A$; $y_R = kx_R$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$y_A \ne kx_A$; $y_R \ne kx_R$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2020-6', '<svg xmlns="http://www.w3.org/2000/svg" width="780" viewBox="0 0 780 190">
+<line x1="35.0" y1="90.0" x2="225.0" y2="90.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="227.0,90.0 221.0,87.0 221.0,93.0" fill="currentColor"/>
+<line x1="35.0" y1="150.0" x2="35.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="35.0,20.0 32.0,26.0 38.0,26.0" fill="currentColor"/>
+<text x="41.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x(t)</text>
+<text x="231.0" y="90.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<polyline points="35.0,47.1 78.9,47.1 78.9,132.9 122.8,132.9 122.8,47.1 166.7,47.1 166.7,132.9 210.6,132.9" fill="none" stroke="#2f6bff" stroke-width="2.0" stroke-linejoin="round"/>
+<line x1="32.0" y1="47.1" x2="38.0" y2="47.1" stroke="currentColor" stroke-width="1.2"/>
+<text x="29.0" y="47.1" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">5</text>
+<line x1="32.0" y1="132.9" x2="38.0" y2="132.9" stroke="currentColor" stroke-width="1.2"/>
+<text x="29.0" y="132.9" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">−5</text>
+<line x1="290.0" y1="130.0" x2="500.0" y2="130.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="502.0,130.0 496.0,127.0 496.0,133.0" fill="currentColor"/>
+<line x1="290.0" y1="150.0" x2="290.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="290.0,20.0 287.0,26.0 293.0,26.0" fill="currentColor"/>
+<text x="296.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x²(t)</text>
+<text x="506.0" y="130.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="283.0" y="141.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polygon points="290.0,130.0 290.0,46.7 291.6,46.7 293.3,46.7 294.9,46.7 296.5,46.7 298.1,46.7 299.8,46.7 301.4,46.7 303.0,46.7 304.6,46.7 306.3,46.7 307.9,46.7 309.5,46.7 311.1,46.7 312.8,46.7 314.4,46.7 316.0,46.7 317.6,46.7 319.3,46.7 320.9,46.7 322.5,46.7 324.1,46.7 325.8,46.7 327.4,46.7 329.0,46.7 330.7,46.7 332.3,46.7 333.9,46.7 335.5,46.7 337.2,46.7 338.8,46.7 340.4,46.7 342.0,46.7 343.7,46.7 345.3,46.7 346.9,46.7 348.5,46.7 350.2,46.7 351.8,46.7 353.4,46.7 355.0,46.7 356.7,46.7 358.3,46.7 359.9,46.7 361.5,46.7 363.2,46.7 364.8,46.7 366.4,46.7 368.0,46.7 369.7,46.7 371.3,46.7 372.9,46.7 374.6,46.7 376.2,46.7 377.8,46.7 379.4,46.7 381.1,46.7 382.7,46.7 384.3,46.7 385.9,46.7 387.6,46.7 389.2,46.7 390.8,46.7 392.4,46.7 394.1,46.7 395.7,46.7 397.3,46.7 398.9,46.7 400.6,46.7 402.2,46.7 403.8,46.7 405.4,46.7 407.1,46.7 408.7,46.7 410.3,46.7 412.0,46.7 413.6,46.7 415.2,46.7 416.8,46.7 418.5,46.7 420.1,46.7 421.7,46.7 423.3,46.7 425.0,46.7 426.6,46.7 428.2,46.7 429.8,46.7 431.5,46.7 433.1,46.7 434.7,46.7 436.3,46.7 438.0,46.7 439.6,46.7 441.2,46.7 442.8,46.7 444.5,46.7 446.1,46.7 447.7,46.7 449.3,46.7 451.0,46.7 452.6,46.7 454.2,46.7 455.9,46.7 457.5,46.7 459.1,46.7 460.7,46.7 462.4,46.7 464.0,46.7 465.6,46.7 467.2,46.7 468.9,46.7 470.5,46.7 472.1,46.7 473.7,46.7 475.4,46.7 477.0,46.7 478.6,46.7 480.2,46.7 481.9,46.7 483.5,46.7 485.1,46.7 485.1,130.0" fill="#8e4ec6" fill-opacity="0.18" stroke="none"/>
+<polyline points="290.0,46.7 485.1,46.7" fill="none" stroke="#8e4ec6" stroke-width="2.0" stroke-linejoin="round"/>
+<line x1="287.0" y1="46.7" x2="293.0" y2="46.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="284.0" y="46.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">25</text>
+<line x1="545.0" y1="130.0" x2="755.0" y2="130.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="757.0,130.0 751.0,127.0 751.0,133.0" fill="currentColor"/>
+<line x1="545.0" y1="150.0" x2="545.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="545.0,20.0 542.0,26.0 548.0,26.0" fill="currentColor"/>
+<text x="761.0" y="130.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="538.0" y="141.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="545.0,113.3 740.1,113.3" fill="none" stroke="#1f9d55" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<line x1="542.0" y1="113.3" x2="548.0" y2="113.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="539.0" y="113.3" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">5</text>
+<line x1="542.0" y1="46.7" x2="548.0" y2="46.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="539.0" y="46.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">25</text>
+<line x1="545.0" y1="46.7" x2="740.1" y2="46.7" stroke="#8e4ec6" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="642.6" y="38.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">mean of square = 25</text>
+<text x="642.6" y="101.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">root: 5</text>
+<text x="262.0" y="80.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">square</text>
+<text x="262.0" y="96.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="currentColor">→</text>
+<text x="515.0" y="66.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">mean,</text>
+<text x="515.0" y="80.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">then √</text>
+<text x="515.0" y="96.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="currentColor">→</text>
+<text x="135.0" y="178.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">average 0 (equal up and down)</text>
+<text x="390.0" y="178.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">square: 25 all the time</text>
+<text x="645.0" y="178.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">RMS = √25 = 5 V</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg1-average-rms');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
@@ -20722,19 +21148,71 @@ Average of "DC + sine" = the DC part alone. A PMMC meter would read this 5 A. A 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The r.m.s. value of a half-wave rectified symmetrical square-wave voltage of 2 V is', 'The r.m.s. value of a half-wave rectified symmetrical square-wave voltage of 2 V is
-', '**Idea:** after half-wave rectification the wave is 2 V for half the period and 0 for the other half.
+', '**Answer: (A) $\sqrt2$ V.**
 
-**Steps:** $V_{rms} = \sqrt{\dfrac{2^2 \times T/2}{T}} = \sqrt2$ V **(A)**.
+### The idea
+A **symmetrical square wave** of 2 V jumps between +2 V and −2 V, half of the time each. A **half-wave rectifier** is a one-way door: it lets the positive half pass and blocks the negative half. So the output is 2 V for half the time and 0 for the other half.
 
-**Trap:** 1 V (B) is the average value.
+![After the rectifier: 2 V for half of the period, zero for the other half](fig:sol-aephe-2024-76)
+
+R.m.s. = the steady voltage with the same heating. Square, mean, root.
+
+```formula
+$$V_\text{rms} = V\sqrt{D}, \qquad V_\text{avg} = V \times D$$
+$D$ = the part of the time in which the pulse is on.
+```
+
+### This question, step by step
+1. Square: $2^2 = 4$ for half of the time, 0 for the rest.
+2. Mean: $\dfrac{4 + 0}{2} = 2$.
+3. Root: $\sqrt2 = 1.414$ V. Option **(A)**.
+
+### Why not the others
+- **(B) 1 V** is the **average**: half of 2 V. This is the main trap. Always read "r.m.s." or "average".
+- **(C) $\dfrac{1}{\sqrt2}$ V** is smaller than the average (1 V). An r.m.s. value can never be smaller than the average. Out at once.
+- **(D) $\sqrt3$ V** fits nothing here.
+
+**Compare:** before the rectifier the r.m.s. was 2 V, because the square is 4 all the time. Cutting away half of the heat divides the r.m.s. by $\sqrt2$, not by 2.
+
+```remember
+Half of the time cut off: average ÷ 2, r.m.s. ÷ $\sqrt2$. Always: average ≤ r.m.s. ≤ peak. Here 1 ≤ 1.41 ≤ 2 ✓
+```
+
+**Asked before (APSC):** AE PHE 2024 Q76.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-76', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The r.m.s. value of a half-wave rectified symmetrical square-wave voltage of 2 V is'), stem_md = 'The r.m.s. value of a half-wave rectified symmetrical square-wave voltage of 2 V is
-', solution_md = '**Idea:** after half-wave rectification the wave is 2 V for half the period and 0 for the other half.
+', solution_md = '**Answer: (A) $\sqrt2$ V.**
 
-**Steps:** $V_{rms} = \sqrt{\dfrac{2^2 \times T/2}{T}} = \sqrt2$ V **(A)**.
+### The idea
+A **symmetrical square wave** of 2 V jumps between +2 V and −2 V, half of the time each. A **half-wave rectifier** is a one-way door: it lets the positive half pass and blocks the negative half. So the output is 2 V for half the time and 0 for the other half.
 
-**Trap:** 1 V (B) is the average value.
+![After the rectifier: 2 V for half of the period, zero for the other half](fig:sol-aephe-2024-76)
+
+R.m.s. = the steady voltage with the same heating. Square, mean, root.
+
+```formula
+$$V_\text{rms} = V\sqrt{D}, \qquad V_\text{avg} = V \times D$$
+$D$ = the part of the time in which the pulse is on.
+```
+
+### This question, step by step
+1. Square: $2^2 = 4$ for half of the time, 0 for the rest.
+2. Mean: $\dfrac{4 + 0}{2} = 2$.
+3. Root: $\sqrt2 = 1.414$ V. Option **(A)**.
+
+### Why not the others
+- **(B) 1 V** is the **average**: half of 2 V. This is the main trap. Always read "r.m.s." or "average".
+- **(C) $\dfrac{1}{\sqrt2}$ V** is smaller than the average (1 V). An r.m.s. value can never be smaller than the average. Out at once.
+- **(D) $\sqrt3$ V** fits nothing here.
+
+**Compare:** before the rectifier the r.m.s. was 2 V, because the square is 4 all the time. Cutting away half of the heat divides the r.m.s. by $\sqrt2$, not by 2.
+
+```remember
+Half of the time cut off: average ÷ 2, r.m.s. ÷ $\sqrt2$. Always: average ≤ r.m.s. ≤ peak. Here 1 ≤ 1.41 ≤ 2 ✓
+```
+
+**Asked before (APSC):** AE PHE 2024 Q76.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-76', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '76', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20745,6 +21223,25 @@ Average of "DC + sine" = the DC part alone. A PMMC meter would read this 5 A. A 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{1}{\sqrt2}$ V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\sqrt3$ V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aephe-2024-76', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 185">
+<line x1="45.0" y1="130.0" x2="355.0" y2="130.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="357.0,130.0 351.0,127.0 351.0,133.0" fill="currentColor"/>
+<line x1="45.0" y1="130.0" x2="45.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="45.0,15.0 42.0,21.0 48.0,21.0" fill="currentColor"/>
+<text x="51.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">v (V)</text>
+<polygon points="45.0,130.0 45.0,42.5 116.4,42.5 116.4,130.0" stroke="none" stroke-width="0" fill="#2f6bff" fill-opacity="0.16"/>
+<polygon points="187.9,130.0 187.9,42.5 259.3,42.5 259.3,130.0" stroke="none" stroke-width="0" fill="#2f6bff" fill-opacity="0.16"/>
+<polyline points="45.0,42.5 116.4,42.5 116.4,130.0 187.9,130.0 187.9,42.5 259.3,42.5 259.3,130.0 337.9,130.0" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="45.0,68.1 337.9,68.1" fill="none" stroke="#1f9d55" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polyline points="45.0,86.2 337.9,86.2" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="3 3"/>
+<text x="341.4" y="68.1" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">r.m.s. 1.41</text>
+<text x="341.4" y="86.2" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">average 1</text>
+<text x="39.0" y="42.5" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="116.4" y1="127.0" x2="116.4" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="116.4" y="145.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T/2</text>
+<line x1="187.9" y1="127.0" x2="187.9" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="187.9" y="145.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T</text>
+<line x1="259.3" y1="127.0" x2="259.3" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="259.3" y="145.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3T/2</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg1-average-rms');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
@@ -20927,25 +21424,81 @@ R.m.s. values: square wave = peak, sine = peak$/\sqrt2$, triangle or sawtooth = 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The continuous time system described by $y(t) = x(t^2)$ is', 'The continuous time system described by $y(t) = x(t^2)$ is
-', '**Idea:** test each property directly.
+', '**Answer: (D) non-causal, linear and time-varying.**
 
-**Steps:**
-1. Causal? $y(2) = x(4)$ needs a future input: non-causal.
-2. Linear? $x \to ax_1 + bx_2$ gives $ay_1 + by_2$: linear.
-3. Time-invariant? Delaying the input gives $x(t^2 - t_0)$, but delaying the output gives $x((t - t_0)^2)$: time-varying.
+### The idea
+Three separate questions. Take one at a time.
+
+```formula
+**Causal:** needs only present and past input.
+**Linear:** sums and multiples pass through fairly.
+**Time-invariant:** an experiment tomorrow gives the same result as today, only later.
+```
+
+![Which instant of the input the system reads: above the dashed line means the future](fig:sol-forest-2025-76)
+
+### This question, step by step: $y(t) = x(t^2)$
+
+**1. Causal?** Put in a number. At $t = 2$: $y(2) = x(4)$. To know the output at 2 s, we need the input at 4 s. That is the future. **Non-causal.**
+(Careful: at $t = 0.5$ it needs $x(0.25)$, the past. One bad moment is enough to spoil it.)
+
+**2. Linear?** Put $a\,x_1 + b\,x_2$ in. Out comes $a\,x_1(t^2) + b\,x_2(t^2)$, which is $a\,y_1 + b\,y_2$. **Linear.** The square is on the **time**, not on the signal.
+
+**3. Time-invariant?**
+- Delay the input by $t_0$: out comes $x(t^2 - t_0)$.
+- Delay the output by $t_0$: $x\big((t - t_0)^2\big)$.
+- They are not equal. **Time-varying.**
 
 So **(D)**.
+
+### Why not the others
+- **(B)** and **(C)** say non-linear. The square misleads. $x^2(t)$ would be non-linear, but $x(t^2)$ is not. This is the main trap.
+- **(A)** says causal. That comes from testing only at $t = 0$ or $t = 1$.
+
+```remember
+Anything done to the **time** inside the bracket (shift, square, scale) keeps the system linear. Anything but a plain shift makes it time-varying.
+```
+
+**Asked before (APSC):** Forest Ranger 2025 Q76.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'forest-2025-76', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The continuous time system described by $y(t) = x(t^2)$ is'), stem_md = 'The continuous time system described by $y(t) = x(t^2)$ is
-', solution_md = '**Idea:** test each property directly.
+', solution_md = '**Answer: (D) non-causal, linear and time-varying.**
 
-**Steps:**
-1. Causal? $y(2) = x(4)$ needs a future input: non-causal.
-2. Linear? $x \to ax_1 + bx_2$ gives $ay_1 + by_2$: linear.
-3. Time-invariant? Delaying the input gives $x(t^2 - t_0)$, but delaying the output gives $x((t - t_0)^2)$: time-varying.
+### The idea
+Three separate questions. Take one at a time.
+
+```formula
+**Causal:** needs only present and past input.
+**Linear:** sums and multiples pass through fairly.
+**Time-invariant:** an experiment tomorrow gives the same result as today, only later.
+```
+
+![Which instant of the input the system reads: above the dashed line means the future](fig:sol-forest-2025-76)
+
+### This question, step by step: $y(t) = x(t^2)$
+
+**1. Causal?** Put in a number. At $t = 2$: $y(2) = x(4)$. To know the output at 2 s, we need the input at 4 s. That is the future. **Non-causal.**
+(Careful: at $t = 0.5$ it needs $x(0.25)$, the past. One bad moment is enough to spoil it.)
+
+**2. Linear?** Put $a\,x_1 + b\,x_2$ in. Out comes $a\,x_1(t^2) + b\,x_2(t^2)$, which is $a\,y_1 + b\,y_2$. **Linear.** The square is on the **time**, not on the signal.
+
+**3. Time-invariant?**
+- Delay the input by $t_0$: out comes $x(t^2 - t_0)$.
+- Delay the output by $t_0$: $x\big((t - t_0)^2\big)$.
+- They are not equal. **Time-varying.**
 
 So **(D)**.
+
+### Why not the others
+- **(B)** and **(C)** say non-linear. The square misleads. $x^2(t)$ would be non-linear, but $x(t^2)$ is not. This is the main trap.
+- **(A)** says causal. That comes from testing only at $t = 0$ or $t = 1$.
+
+```remember
+Anything done to the **time** inside the bracket (shift, square, scale) keeps the system linear. Anything but a plain shift makes it time-varying.
+```
+
+**Asked before (APSC):** Forest Ranger 2025 Q76.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'forest-2025-76', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '76', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20956,6 +21509,47 @@ So **(D)**.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'non-causal, non-linear and time-varying', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'non-causal, linear and time-varying', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-76', '<svg xmlns="http://www.w3.org/2000/svg" width="790" viewBox="0 0 790 300">
+<line x1="70.0" y1="186.2" x2="410.0" y2="186.2" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="412.0,186.2 406.0,183.2 406.0,189.2" fill="currentColor"/>
+<line x1="235.0" y1="280.0" x2="235.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="235.0,20.0 232.0,26.0 238.0,26.0" fill="currentColor"/>
+<text x="241.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">argument of x</text>
+<text x="416.0" y="186.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<polygon points="70.0,280.0 400.0,92.5 400.0,30.0 70.0,30.0" stroke="none" stroke-width="0" fill="#e5484d" fill-opacity="0.1"/>
+<polygon points="70.0,280.0 400.0,92.5 400.0,280.0" stroke="none" stroke-width="0" fill="#1f9d55" fill-opacity="0.1"/>
+<polyline points="70.0,280.0 400.0,92.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="180.0,280.0 181.4,279.2 182.8,278.4 184.1,277.7 185.5,276.9 186.9,276.1 188.2,275.3 189.6,274.5 191.0,273.8 192.4,273.0 193.8,272.2 195.1,271.4 196.5,270.6 197.9,269.8 199.2,269.1 200.6,268.3 202.0,267.5 203.4,266.7 204.8,265.9 206.1,265.2 207.5,264.4 208.9,263.6 210.2,262.8 211.6,262.0 213.0,261.2 214.4,260.5 215.8,259.7 217.1,258.9 218.5,258.1 219.9,257.3 221.2,256.6 222.6,255.8 224.0,255.0 225.4,254.2 226.8,253.4 228.1,252.7 229.5,251.9 230.9,251.1 232.2,250.3 233.6,249.5 235.0,248.8 236.4,248.0 237.8,247.2 239.1,246.4 240.5,245.6 241.9,244.8 243.2,244.1 244.6,243.3 246.0,242.5 247.4,241.7 248.8,240.9 250.1,240.2 251.5,239.4 252.9,238.6 254.2,237.8 255.6,237.0 257.0,236.2 258.4,235.5 259.8,234.7 261.1,233.9 262.5,233.1 263.9,232.3 265.2,231.6 266.6,230.8 268.0,230.0 269.4,229.2 270.8,228.4 272.1,227.7 273.5,226.9 274.9,226.1 276.2,225.3 277.6,224.5 279.0,223.8 280.4,223.0 281.8,222.2 283.1,221.4 284.5,220.6 285.9,219.8 287.2,219.1 288.6,218.3 290.0,217.5 291.4,216.7 292.8,215.9 294.1,215.2 295.5,214.4 296.9,213.6 298.2,212.8 299.6,212.0 301.0,211.2 302.4,210.5 303.8,209.7 305.1,208.9 306.5,208.1 307.9,207.3 309.2,206.6 310.6,205.8 312.0,205.0 313.4,204.2 314.8,203.4 316.1,202.7 317.5,201.9 318.9,201.1 320.2,200.3 321.6,199.5 323.0,198.8 324.4,198.0 325.8,197.2 327.1,196.4 328.5,195.6 329.9,194.8 331.2,194.1 332.6,193.3 334.0,192.5 335.4,191.7 336.7,190.9 338.1,190.2 339.5,189.4 340.9,188.6 342.2,187.8 343.6,187.0 345.0,186.2 346.4,185.5 347.8,184.7 349.1,183.9 350.5,183.1 351.9,182.3 353.2,181.6 354.6,180.8 356.0,180.0 357.4,179.2 358.8,178.4 360.1,177.7 361.5,176.9 362.9,176.1 364.2,175.3 365.6,174.5 367.0,173.8 368.4,173.0 369.8,172.2 371.1,171.4 372.5,170.6 373.9,169.8 375.2,169.1 376.6,168.3 378.0,167.5 379.4,166.7 380.8,165.9 382.1,165.2 383.5,164.4 384.9,163.6 386.2,162.8 387.6,162.0 389.0,161.2 390.4,160.5 391.8,159.7 393.1,158.9 394.5,158.1 395.9,157.3 397.2,156.6 398.6,155.8 400.0,155.0" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="152.5,280.0 153.9,278.4 155.2,276.9 156.6,275.3 158.0,273.8 159.4,272.2 160.8,270.6 162.1,269.1 163.5,267.5 164.9,265.9 166.2,264.4 167.6,262.8 169.0,261.2 170.4,259.7 171.8,258.1 173.1,256.6 174.5,255.0 175.9,253.4 177.2,251.9 178.6,250.3 180.0,248.8 181.4,247.2 182.8,245.6 184.1,244.1 185.5,242.5 186.9,240.9 188.2,239.4 189.6,237.8 191.0,236.2 192.4,234.7 193.8,233.1 195.1,231.6 196.5,230.0 197.9,228.4 199.2,226.9 200.6,225.3 202.0,223.8 203.4,222.2 204.8,220.6 206.1,219.1 207.5,217.5 208.9,215.9 210.2,214.4 211.6,212.8 213.0,211.2 214.4,209.7 215.8,208.1 217.1,206.6 218.5,205.0 219.9,203.4 221.2,201.9 222.6,200.3 224.0,198.8 225.4,197.2 226.8,195.6 228.1,194.1 229.5,192.5 230.9,190.9 232.2,189.4 233.6,187.8 235.0,186.2 236.4,184.7 237.8,183.1 239.1,181.6 240.5,180.0 241.9,178.4 243.2,176.9 244.6,175.3 246.0,173.8 247.4,172.2 248.8,170.6 250.1,169.1 251.5,167.5 252.9,165.9 254.2,164.4 255.6,162.8 257.0,161.2 258.4,159.7 259.8,158.1 261.1,156.6 262.5,155.0 263.9,153.4 265.2,151.9 266.6,150.3 268.0,148.8 269.4,147.2 270.8,145.6 272.1,144.1 273.5,142.5 274.9,140.9 276.2,139.4 277.6,137.8 279.0,136.2 280.4,134.7 281.8,133.1 283.1,131.6 284.5,130.0 285.9,128.4 287.2,126.9 288.6,125.3 290.0,123.8 291.4,122.2 292.8,120.6 294.1,119.1 295.5,117.5 296.9,115.9 298.2,114.4 299.6,112.8 301.0,111.2 302.4,109.7 303.8,108.1 305.1,106.6 306.5,105.0 307.9,103.4 309.2,101.9 310.6,100.3 312.0,98.8 313.4,97.2 314.8,95.6 316.1,94.1 317.5,92.5 318.9,90.9 320.2,89.4 321.6,87.8 323.0,86.2 324.4,84.7 325.8,83.1 327.1,81.6 328.5,80.0 329.9,78.4 331.2,76.9 332.6,75.3 334.0,73.8 335.4,72.2 336.7,70.6 338.1,69.1 339.5,67.5 340.9,65.9 342.2,64.4 343.6,62.8 345.0,61.2 346.4,59.7 347.8,58.1 349.1,56.6 350.5,55.0 351.9,53.4 353.2,51.9 354.6,50.3 356.0,48.7 357.4,47.2 358.8,45.6 360.1,44.1 361.5,42.5 362.9,40.9 364.2,39.4 365.6,37.8 367.0,36.3 368.4,34.7 369.8,33.1 371.1,31.6 372.5,30.0" fill="none" stroke="#d9822b" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="70.0,92.5 72.1,93.7 74.1,94.8 76.2,96.0 78.2,97.2 80.3,98.4 82.4,99.5 84.4,100.7 86.5,101.9 88.6,103.0 90.6,104.2 92.7,105.4 94.8,106.6 96.8,107.7 98.9,108.9 100.9,110.1 103.0,111.2 105.1,112.4 107.1,113.6 109.2,114.8 111.2,115.9 113.3,117.1 115.4,118.3 117.4,119.5 119.5,120.6 121.6,121.8 123.6,123.0 125.7,124.1 127.8,125.3 129.8,126.5 131.9,127.7 133.9,128.8 136.0,130.0 138.1,131.2 140.1,132.3 142.2,133.5 144.2,134.7 146.3,135.9 148.4,137.0 150.4,138.2 152.5,139.4 154.6,140.5 156.6,141.7 158.7,142.9 160.8,144.1 162.8,145.2 164.9,146.4 166.9,147.6 169.0,148.8 171.1,149.9 173.1,151.1 175.2,152.3 177.2,153.4 179.3,154.6 181.4,155.8 183.4,157.0 185.5,158.1 187.6,159.3 189.6,160.5 191.7,161.6 193.8,162.8 195.8,164.0 197.9,165.2 199.9,166.3 202.0,167.5 204.1,168.7 206.1,169.8 208.2,171.0 210.2,172.2 212.3,173.4 214.4,174.5 216.4,175.7 218.5,176.9 220.6,178.0 222.6,179.2 224.7,180.4 226.8,181.6 228.8,182.7 230.9,183.9 232.9,185.1 235.0,186.2 237.1,187.4 239.1,188.6 241.2,189.8 243.2,190.9 245.3,192.1 247.4,193.3 249.4,194.5 251.5,195.6 253.6,196.8 255.6,198.0 257.7,199.1 259.8,200.3 261.8,201.5 263.9,202.7 265.9,203.8 268.0,205.0 270.1,206.2 272.1,207.3 274.2,208.5 276.2,209.7 278.3,210.9 280.4,212.0 282.4,213.2 284.5,214.4 286.6,215.5 288.6,216.7 290.7,217.9 292.8,219.1 294.8,220.2 296.9,221.4 298.9,222.6 301.0,223.8 303.1,224.9 305.1,226.1 307.2,227.3 309.2,228.4 311.3,229.6 313.4,230.8 315.4,232.0 317.5,233.1 319.6,234.3 321.6,235.5 323.7,236.6 325.8,237.8 327.8,239.0 329.9,240.2 331.9,241.3 334.0,242.5 336.1,243.7 338.1,244.8 340.2,246.0 342.2,247.2 344.3,248.4 346.4,249.5 348.4,250.7 350.5,251.9 352.6,253.0 354.6,254.2 356.7,255.4 358.8,256.6 360.8,257.7 362.9,258.9 364.9,260.1 367.0,261.2 369.1,262.4 371.1,263.6 373.2,264.8 375.2,265.9 377.3,267.1 379.4,268.3 381.4,269.5 383.5,270.6 385.6,271.8 387.6,273.0 389.7,274.1 391.8,275.3 393.8,276.5 395.9,277.7 397.9,278.8 400.0,280.0" fill="none" stroke="#8e4ec6" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="70.0,184.7 71.6,184.6 73.2,184.6 74.8,184.6 76.3,184.5 77.9,184.5 79.5,184.4 81.1,184.3 82.7,184.3 84.3,184.2 85.8,184.2 87.4,184.1 89.0,184.1 90.6,184.0 92.2,183.9 93.8,183.9 95.4,183.8 96.9,183.7 98.5,183.6 100.1,183.6 101.7,183.5 103.3,183.4 104.9,183.3 106.4,183.2 108.0,183.1 109.6,183.1 111.2,183.0 112.8,182.9 114.4,182.8 116.0,182.7 117.5,182.6 119.1,182.4 120.7,182.3 122.3,182.2 123.9,182.1 125.5,182.0 127.0,181.9 128.6,181.7 130.2,181.6 131.8,181.5 133.4,181.3 135.0,181.2 136.5,181.0 138.1,180.9 139.7,180.7 141.3,180.6 142.9,180.4 144.5,180.2 146.1,180.0 147.6,179.9 149.2,179.7 150.8,179.5 152.4,179.3 154.0,179.1 155.6,178.9 157.1,178.7 158.7,178.4 160.3,178.2 161.9,178.0 163.5,177.7 165.1,177.5 166.7,177.2 168.2,177.0 169.8,176.7 171.4,176.4 173.0,176.1 174.6,175.8 176.2,175.5 177.7,175.2 179.3,174.9 180.9,174.6 182.5,174.2 184.1,173.9 185.7,173.5 187.3,173.1 188.8,172.7 190.4,172.4 192.0,171.9 193.6,171.5 195.2,171.1 196.8,170.7 198.3,170.2 199.9,169.7 201.5,169.3 203.1,168.8 204.7,168.2 206.3,167.7 207.9,167.2 209.4,166.6 211.0,166.0 212.6,165.5 214.2,164.8 215.8,164.2 217.4,163.6 218.9,162.9 220.5,162.2 222.1,161.5 223.7,160.8 225.3,160.1 226.9,159.3 228.4,158.5 230.0,157.7 231.6,156.9 233.2,156.0 234.8,155.1 236.4,154.2 238.0,153.3 239.5,152.3 241.1,151.3 242.7,150.3 244.3,149.2 245.9,148.2 247.5,147.1 249.0,145.9 250.6,144.7 252.2,143.5 253.8,142.3 255.4,141.0 257.0,139.7 258.6,138.3 260.1,136.9 261.7,135.4 263.3,134.0 264.9,132.4 266.5,130.9 268.1,129.2 269.6,127.6 271.2,125.9 272.8,124.1 274.4,122.3 276.0,120.4 277.6,118.5 279.2,116.5 280.7,114.5 282.3,112.4 283.9,110.2 285.5,108.0 287.1,105.7 288.7,103.3 290.2,100.9 291.8,98.4 293.4,95.9 295.0,93.2 296.6,90.5 298.2,87.7 299.8,84.8 301.3,81.9 302.9,78.8 304.5,75.7 306.1,72.4 307.7,69.1 309.3,65.7 310.8,62.2 312.4,58.5 314.0,54.8 315.6,51.0 317.2,47.0 318.8,42.9 320.4,38.7 321.9,34.4 323.5,30.0" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="404.4" y="92.5" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">= t (now)</text>
+<text x="402.8" y="158.1" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">t − 2</text>
+<text x="375.2" y="39.4" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">2t</text>
+<text x="75.5" y="80.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">−t</text>
+<text x="290.0" y="37.8" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#e5484d">e^t</text>
+<text x="92.0" y="48.7" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">future (above)</text>
+<text x="394.5" y="267.5" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">past (below)</text>
+<line x1="290.0" y1="183.2" x2="290.0" y2="189.2" stroke="currentColor" stroke-width="1.2"/>
+<text x="290.0" y="199.2" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="345.0" y1="183.2" x2="345.0" y2="189.2" stroke="currentColor" stroke-width="1.2"/>
+<text x="345.0" y="199.2" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="180.0" y1="183.2" x2="180.0" y2="189.2" stroke="currentColor" stroke-width="1.2"/>
+<text x="180.0" y="199.2" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−1</text>
+<line x1="125.0" y1="183.2" x2="125.0" y2="189.2" stroke="currentColor" stroke-width="1.2"/>
+<text x="125.0" y="199.2" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−2</text>
+<text x="510.0" y="90.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">t − 2: always below the line</text>
+<text x="530.0" y="107.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">→ causal</text>
+<text x="510.0" y="130.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">2t: above the line for t &gt; 0</text>
+<text x="530.0" y="147.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">→ non-causal</text>
+<text x="510.0" y="170.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">−t: above the line for t &lt; 0</text>
+<text x="530.0" y="187.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">→ non-causal</text>
+<text x="510.0" y="210.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">e^t: above the line for every t</text>
+<text x="530.0" y="227.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">→ non-causal</text>
+<text x="510.0" y="60.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Plot what time the system reads:</text>
+<text x="510.0" y="265.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">one point above the line is enough</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg1-system-properties');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
@@ -21100,15 +21694,77 @@ Dies out: energy signal. Repeats for ever: power signal. Grows for ever: neither
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', '$y(n) = x(n + 2)$ is for', '$y(n) = x(n + 2)$ is for
-', '**Idea:** a system is dynamic (has memory) if the output depends on inputs at any other time than the present.
+', '**Answer: (C) Both linear and dynamic system.**
 
-**Steps:** $x(n + 2)$ is a pure shift of the input, so it is linear; it uses a future input, so it is dynamic (and non-causal). Both: **(C)**.
+### The idea
+Two separate questions are asked about the same system.
+
+**1. Is it linear?** A linear system treats a sum fairly: if two inputs are added, the outputs are added; if an input is doubled, the output is doubled.
+
+**2. Is it dynamic or static?** A **static** system looks only at the present input, like a resistor: $v = iR$ right now. A **dynamic** system needs the input at some **other** time. It has a memory (or looks ahead), like a capacitor, whose voltage depends on the past current.
+
+![A memoryless system reads only the present; others read the past or the future](fig:sol-forest-2025-79)
+
+```formula
+Static: $y(n)$ uses only $x(n)$.
+Dynamic: $y(n)$ uses $x(n - 1)$, $x(n + 2)$ or any other time.
+```
+
+### This question, step by step
+$y(n) = x(n + 2)$ means: the output now is the input **two steps later**.
+
+1. **Linear?** Put $a\,x_1 + b\,x_2$ in. The output is $a\,x_1(n + 2) + b\,x_2(n + 2)$, which is $a\,y_1 + b\,y_2$. Yes. A pure shift only moves the signal. It does not bend it.
+2. **Dynamic?** At $n = 0$ it needs $x(2)$, not $x(0)$. Yes.
+3. So both. Option **(C)**.
+
+It is also **non-causal**: it needs the future. Such a system cannot work live, only on a recorded signal.
+
+### Why not the others
+- **(A)** and **(B)** are each true, but only half the story. When one option holds both truths, choose that.
+- **(D)** is false. The shift is inside the bracket, on time. Non-linear would be a square, $x^2(n)$, or an added constant, $x(n) + 2$.
+
+```remember
+Shift in time: linear and dynamic. $x(n + 2)$ non-causal, $x(n - 2)$ causal. $x(n) + 2$ is **not** linear.
+```
+
+**Asked before (APSC):** Forest Ranger 2025 Q79.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-79', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '$y(n) = x(n + 2)$ is for'), stem_md = '$y(n) = x(n + 2)$ is for
-', solution_md = '**Idea:** a system is dynamic (has memory) if the output depends on inputs at any other time than the present.
+', solution_md = '**Answer: (C) Both linear and dynamic system.**
 
-**Steps:** $x(n + 2)$ is a pure shift of the input, so it is linear; it uses a future input, so it is dynamic (and non-causal). Both: **(C)**.
+### The idea
+Two separate questions are asked about the same system.
+
+**1. Is it linear?** A linear system treats a sum fairly: if two inputs are added, the outputs are added; if an input is doubled, the output is doubled.
+
+**2. Is it dynamic or static?** A **static** system looks only at the present input, like a resistor: $v = iR$ right now. A **dynamic** system needs the input at some **other** time. It has a memory (or looks ahead), like a capacitor, whose voltage depends on the past current.
+
+![A memoryless system reads only the present; others read the past or the future](fig:sol-forest-2025-79)
+
+```formula
+Static: $y(n)$ uses only $x(n)$.
+Dynamic: $y(n)$ uses $x(n - 1)$, $x(n + 2)$ or any other time.
+```
+
+### This question, step by step
+$y(n) = x(n + 2)$ means: the output now is the input **two steps later**.
+
+1. **Linear?** Put $a\,x_1 + b\,x_2$ in. The output is $a\,x_1(n + 2) + b\,x_2(n + 2)$, which is $a\,y_1 + b\,y_2$. Yes. A pure shift only moves the signal. It does not bend it.
+2. **Dynamic?** At $n = 0$ it needs $x(2)$, not $x(0)$. Yes.
+3. So both. Option **(C)**.
+
+It is also **non-causal**: it needs the future. Such a system cannot work live, only on a recorded signal.
+
+### Why not the others
+- **(A)** and **(B)** are each true, but only half the story. When one option holds both truths, choose that.
+- **(D)** is false. The shift is inside the bracket, on time. Non-linear would be a square, $x^2(n)$, or an added constant, $x(n) + 2$.
+
+```remember
+Shift in time: linear and dynamic. $x(n + 2)$ non-causal, $x(n - 2)$ causal. $x(n) + 2$ is **not** linear.
+```
+
+**Asked before (APSC):** Forest Ranger 2025 Q79.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-79', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '79', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21119,6 +21775,28 @@ Dies out: energy signal. Repeats for ever: power signal. Grows for ever: neither
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'both linear and dynamic system', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'a non-linear system', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-79', '<svg xmlns="http://www.w3.org/2000/svg" width="740" viewBox="0 0 740 170">
+<rect x="40.0" y="50.0" width="320.0" height="70.0" rx="0" stroke="#1f9d55" stroke-width="1" fill="#1f9d55" fill-opacity="0.1" stroke-dasharray="4 3"/>
+<rect x="360.0" y="50.0" width="320.0" height="70.0" rx="0" stroke="#e5484d" stroke-width="1" fill="#e5484d" fill-opacity="0.1" stroke-dasharray="4 3"/>
+<text x="200.0" y="36.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">past: a causal system may use it</text>
+<text x="520.0" y="36.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">future: a causal system may not use it</text>
+<line x1="30.0" y1="120.0" x2="690.0" y2="120.0" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="694.0,120.0 688.0,117.0 688.0,123.0" fill="currentColor"/>
+<text x="702.0" y="120.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">time</text>
+<line x1="360.0" y1="44.0" x2="360.0" y2="126.0" stroke="#8e4ec6" stroke-width="2"/>
+<text x="360.0" y="138.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">now (t)</text>
+<line x1="44.0" y1="78.0" x2="347.0" y2="78.0" stroke="#1f9d55" stroke-width="1.6"/><polygon points="356.0,78.0 347.0,82.0 347.0,74.0" fill="#1f9d55"/>
+<text x="200.0" y="68.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">an integral up to t uses all of this</text>
+<circle cx="190.0" cy="120.0" r="5" fill="#1f9d55"/>
+<text x="190.0" y="138.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">x(t − 2)</text>
+<text x="190.0" y="154.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">2 s ago: memory</text>
+<circle cx="360.0" cy="120.0" r="5" fill="#8e4ec6"/>
+<text x="360.0" y="154.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">x(t): memoryless uses only this</text>
+<circle cx="530.0" cy="120.0" r="5" fill="#e5484d"/>
+<text x="530.0" y="138.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">x(t + 1)</text>
+<text x="530.0" y="154.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">1 s ahead: non-causal</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg1-system-properties');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
@@ -21136,17 +21814,75 @@ Dies out: energy signal. Repeats for ever: power signal. Grows for ever: neither
     VALUES (subj, tid, 'NUMERICAL', 'The current waveform, as shown in Fig. 3, is applied in a pure resistor 10 Ω (ten ohms). The power dissipated in the resistor is', 'The current waveform, as shown in Fig. 3, is applied in a pure resistor 10 Ω (ten ohms). The power dissipated in the resistor is
 
 ![Sawtooth current: 0 to 9 A in 3 s, then back to 0, repeating](fig:q-eiped2024-35)
-', '**Idea:** $P = I_{rms}^2R$, and a sawtooth of peak $I_m$ has $I_{rms} = I_m/\sqrt3$.
+', '**Answer: (A) 270 W.**
 
-**Steps:** $I_{rms}^2 = 81/3 = 27$; $P = 27 \times 10 = 270$ W **(A)**.
+### The idea
+A resistor heats up with the **square** of the current. So for heat we need the r.m.s. value. The average would be wrong.
+
+The current here is a ramp: it climbs evenly from 0 to 9 A in 3 s, then falls to 0 and starts again. Square it, and the straight line becomes a curve like $t^2$. The average height of a $t^2$ curve is **one third** of its top.
+
+![Squared, the ramp becomes a curve up to 81; its average height is one third, 27](fig:sol-eiped-2024-35)
+
+```formula
+$$\text{Ramp or triangle from zero:}\quad I_\text{rms}^2 = \frac{I_m^2}{3}, \qquad P = I_\text{rms}^2R$$
+```
+
+### This question, step by step
+1. $I_m^2 = 9^2 = 81$.
+2. Mean square: $\dfrac{81}{3} = 27$ A².
+3. $P = 27 \times 10 = 270$ W. Option **(A)**.
+
+No root is needed at all, because the power uses $I^2$.
+
+### Why not the others
+- **(B) 135 W** is just half of the answer. A mean square of $\dfrac{81}{6}$ would come if the current were zero for half of the time.
+- **(C) 52 W** is about $5.2 \times 10$: here $I_\text{rms} = 5.2$ A was not squared. This is the main trap.
+- **(D) 7 W** fits nothing.
+
+**Another common slip:** with the average 4.5 A you get $4.5^2 \times 10 = 202$ W. That is too little, because the high part of the ramp heats much more than the low part.
+
+```remember
+Mean square: square wave → $I_m^2$; sine → $\dfrac{I_m^2}{2}$; triangle or ramp → $\dfrac{I_m^2}{3}$. (1, 2, 3)
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q35.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-35', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = 'The current waveform, as shown in Fig. 3, is applied in a pure resistor 10 Ω (ten ohms). The power dissipated in the resistor is', stem_md = 'The current waveform, as shown in Fig. 3, is applied in a pure resistor 10 Ω (ten ohms). The power dissipated in the resistor is
 
 ![Sawtooth current: 0 to 9 A in 3 s, then back to 0, repeating](fig:q-eiped2024-35)
-', solution_md = '**Idea:** $P = I_{rms}^2R$, and a sawtooth of peak $I_m$ has $I_{rms} = I_m/\sqrt3$.
+', solution_md = '**Answer: (A) 270 W.**
 
-**Steps:** $I_{rms}^2 = 81/3 = 27$; $P = 27 \times 10 = 270$ W **(A)**.
+### The idea
+A resistor heats up with the **square** of the current. So for heat we need the r.m.s. value. The average would be wrong.
+
+The current here is a ramp: it climbs evenly from 0 to 9 A in 3 s, then falls to 0 and starts again. Square it, and the straight line becomes a curve like $t^2$. The average height of a $t^2$ curve is **one third** of its top.
+
+![Squared, the ramp becomes a curve up to 81; its average height is one third, 27](fig:sol-eiped-2024-35)
+
+```formula
+$$\text{Ramp or triangle from zero:}\quad I_\text{rms}^2 = \frac{I_m^2}{3}, \qquad P = I_\text{rms}^2R$$
+```
+
+### This question, step by step
+1. $I_m^2 = 9^2 = 81$.
+2. Mean square: $\dfrac{81}{3} = 27$ A².
+3. $P = 27 \times 10 = 270$ W. Option **(A)**.
+
+No root is needed at all, because the power uses $I^2$.
+
+### Why not the others
+- **(B) 135 W** is just half of the answer. A mean square of $\dfrac{81}{6}$ would come if the current were zero for half of the time.
+- **(C) 52 W** is about $5.2 \times 10$: here $I_\text{rms} = 5.2$ A was not squared. This is the main trap.
+- **(D) 7 W** fits nothing.
+
+**Another common slip:** with the average 4.5 A you get $4.5^2 \times 10 = 202$ W. That is too little, because the high part of the ramp heats much more than the low part.
+
+```remember
+Mean square: square wave → $I_m^2$; sine → $\dfrac{I_m^2}{2}$; triangle or ramp → $\dfrac{I_m^2}{3}$. (1, 2, 3)
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q35.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '35', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21179,6 +21915,23 @@ Dies out: energy signal. Repeats for ever: power signal. Grows for ever: neither
 <polyline points="40.0,119.8 103.8,36.5 103.8,119.8 167.6,36.5 167.6,119.8 231.4,36.5 231.4,119.8 295.2,36.5 295.2,119.8" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-eiped-2024-35', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 195">
+<line x1="45.0" y1="150.0" x2="365.0" y2="150.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="367.0,150.0 361.0,147.0 361.0,153.0" fill="currentColor"/>
+<line x1="45.0" y1="150.0" x2="45.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="45.0,15.0 42.0,21.0 48.0,21.0" fill="currentColor"/>
+<text x="365.0" y="180.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t (s)</text>
+<text x="51.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">i²</text>
+<polygon points="45.0,150.0 45.0,150.0 48.8,149.9 52.5,149.7 56.2,149.4 60.0,148.9 63.8,148.3 67.5,147.5 71.2,146.6 75.0,145.6 78.8,144.4 82.5,143.1 86.2,141.7 90.0,140.1 93.8,138.4 97.5,136.5 101.2,134.5 105.0,132.4 108.8,130.1 112.5,127.7 116.2,125.2 120.0,122.5 123.8,119.7 127.5,116.7 131.2,113.6 135.0,110.4 138.8,107.0 142.5,103.5 146.2,99.9 150.0,96.1 153.8,92.2 157.5,88.1 161.2,83.9 165.0,79.6 168.8,75.1 172.5,70.5 176.2,65.7 180.0,60.9 183.8,55.8 187.5,50.7 191.2,45.4 195.0,39.9 195.0,150.0" stroke="none" stroke-width="0" fill="#2f6bff" fill-opacity="0.16"/>
+<polygon points="195.0,150.0 195.0,150.0 198.8,149.9 202.5,149.7 206.2,149.4 210.0,148.9 213.8,148.3 217.5,147.5 221.2,146.6 225.0,145.6 228.7,144.4 232.5,143.1 236.2,141.7 240.0,140.1 243.8,138.4 247.5,136.5 251.2,134.5 255.0,132.4 258.8,130.1 262.5,127.7 266.2,125.2 270.0,122.5 273.8,119.7 277.5,116.7 281.2,113.6 285.0,110.4 288.8,107.0 292.5,103.5 296.2,99.9 300.0,96.1 303.8,92.2 307.5,88.1 311.2,83.9 315.0,79.6 318.7,75.1 322.5,70.5 326.2,65.7 330.0,60.9 333.8,55.8 337.5,50.7 341.2,45.4 345.0,39.9 345.0,150.0" stroke="none" stroke-width="0" fill="#2f6bff" fill-opacity="0.16"/>
+<polyline points="45.0,150.0 48.8,149.9 52.5,149.7 56.2,149.4 60.0,148.9 63.8,148.3 67.5,147.5 71.2,146.6 75.0,145.6 78.8,144.4 82.5,143.1 86.2,141.7 90.0,140.1 93.8,138.4 97.5,136.5 101.2,134.5 105.0,132.4 108.8,130.1 112.5,127.7 116.2,125.2 120.0,122.5 123.8,119.7 127.5,116.7 131.2,113.6 135.0,110.4 138.8,107.0 142.5,103.5 146.2,99.9 150.0,96.1 153.8,92.2 157.5,88.1 161.2,83.9 165.0,79.6 168.8,75.1 172.5,70.5 176.2,65.7 180.0,60.9 183.8,55.8 187.5,50.7 191.2,45.4 195.0,39.9 195.0,150.0 195.0,150.0 198.8,149.9 202.5,149.7 206.2,149.4 210.0,148.9 213.8,148.3 217.5,147.5 221.2,146.6 225.0,145.6 228.7,144.4 232.5,143.1 236.2,141.7 240.0,140.1 243.8,138.4 247.5,136.5 251.2,134.5 255.0,132.4 258.8,130.1 262.5,127.7 266.2,125.2 270.0,122.5 273.8,119.7 277.5,116.7 281.2,113.6 285.0,110.4 288.8,107.0 292.5,103.5 296.2,99.9 300.0,96.1 303.8,92.2 307.5,88.1 311.2,83.9 315.0,79.6 318.7,75.1 322.5,70.5 326.2,65.7 330.0,60.9 333.8,55.8 337.5,50.7 341.2,45.4 345.0,39.9 345.0,150.0" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="45.0,113.3 355.0,113.3" fill="none" stroke="#e5484d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="357.5" y="113.3" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">mean 27</text>
+<text x="39.0" y="39.9" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">81</text>
+<line x1="195.0" y1="147.0" x2="195.0" y2="153.0" stroke="currentColor" stroke-width="1.2"/><text x="195.0" y="165.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="345.0" y1="147.0" x2="345.0" y2="153.0" stroke="currentColor" stroke-width="1.2"/><text x="345.0" y="165.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">6</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg1-average-rms');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
@@ -24016,23 +24769,71 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A system has a transfer function $H(s) = \dfrac{1}{s + 2}$. What will be the steady-state response for the input $v(t) = \sin 2t$?', 'A system has a transfer function $H(s) = \dfrac{1}{s + 2}$. What will be the steady-state response for the input $v(t) = \sin 2t$?
-', '**Idea:** a sinusoid of frequency $\omega$ comes out of a stable LTI system scaled by $|H(j\omega)|$ and shifted by $\angle H(j\omega)$.
+', '**Answer: (D) $\dfrac{1}{2\sqrt2}\sin(2t - 45°)$.**
 
-**Steps:**
-1. $H(j2) = \dfrac{1}{2 + j2}$: $|H| = \dfrac{1}{2\sqrt2}$, $\angle H = -\tan^{-1}1 = -45°$.
-2. Output $= \dfrac{1}{2\sqrt2}\sin(2t - 45°)$ **(D)**.
+### The idea
+Send a sine wave into a linear system. After the first disturbance has died away, what comes out? Again a sine wave with the **same frequency**. Only two things can change:
 
-**Trap:** a pole gives a phase lag, so (A) and (C) with $+45°$ are wrong.
+- its **size**, by $|H(j\omega)|$,
+- its **timing**, by the angle of $H(j\omega)$.
+
+![In: size 1. Out: same frequency, size 0.35, and 45° later](fig:sol-uto-2025-19)
+
+```formula
+$$\sin\omega t \;\to\; |H(j\omega)|\,\sin\big(\omega t + \angle H(j\omega)\big)$$
+```
+
+### This question, step by step
+1. The input is $\sin 2t$, so $\omega = 2$.
+2. Put $s = j2$: $H = \dfrac{1}{2 + j2}$.
+3. Size of the bottom: $\sqrt{2^2 + 2^2} = 2\sqrt2$. So $|H| = \dfrac{1}{2\sqrt2} = 0.354$.
+4. Angle of the bottom: $\tan^{-1}\dfrac22 = 45°$. It stands below, so the sign turns: $-45°$.
+5. Output: $\dfrac{1}{2\sqrt2}\sin(2t - 45°)$. Option **(D)**.
+
+### Why not the others
+- **(C)** has $+45°$. The output would come **before** the input. A simple pole always makes it late. This is the main trap.
+- **(A) $\dfrac{1}{\sqrt2}$** takes $\dfrac{1}{1 + j1}$: the 2 was cancelled and then lost.
+- **(B) $\sqrt2$** would make the wave bigger. But even at zero frequency this system gives only $\dfrac12$.
+
+```remember
+At $\omega$ = the pole (here 2) the phase is always −45° and the size is $\dfrac{1}{\sqrt2}$ of its dc value. $\dfrac12 \times \dfrac{1}{\sqrt2} = \dfrac{1}{2\sqrt2}$ ✓
+```
+
+**Asked before (APSC):** UTO 2025 Q19.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A system has a transfer function $H(s) = \dfrac{1}{s + 2}$. What will be the steady-state response for the input $v(t) = \sin 2t$?'), stem_md = 'A system has a transfer function $H(s) = \dfrac{1}{s + 2}$. What will be the steady-state response for the input $v(t) = \sin 2t$?
-', solution_md = '**Idea:** a sinusoid of frequency $\omega$ comes out of a stable LTI system scaled by $|H(j\omega)|$ and shifted by $\angle H(j\omega)$.
+', solution_md = '**Answer: (D) $\dfrac{1}{2\sqrt2}\sin(2t - 45°)$.**
 
-**Steps:**
-1. $H(j2) = \dfrac{1}{2 + j2}$: $|H| = \dfrac{1}{2\sqrt2}$, $\angle H = -\tan^{-1}1 = -45°$.
-2. Output $= \dfrac{1}{2\sqrt2}\sin(2t - 45°)$ **(D)**.
+### The idea
+Send a sine wave into a linear system. After the first disturbance has died away, what comes out? Again a sine wave with the **same frequency**. Only two things can change:
 
-**Trap:** a pole gives a phase lag, so (A) and (C) with $+45°$ are wrong.
+- its **size**, by $|H(j\omega)|$,
+- its **timing**, by the angle of $H(j\omega)$.
+
+![In: size 1. Out: same frequency, size 0.35, and 45° later](fig:sol-uto-2025-19)
+
+```formula
+$$\sin\omega t \;\to\; |H(j\omega)|\,\sin\big(\omega t + \angle H(j\omega)\big)$$
+```
+
+### This question, step by step
+1. The input is $\sin 2t$, so $\omega = 2$.
+2. Put $s = j2$: $H = \dfrac{1}{2 + j2}$.
+3. Size of the bottom: $\sqrt{2^2 + 2^2} = 2\sqrt2$. So $|H| = \dfrac{1}{2\sqrt2} = 0.354$.
+4. Angle of the bottom: $\tan^{-1}\dfrac22 = 45°$. It stands below, so the sign turns: $-45°$.
+5. Output: $\dfrac{1}{2\sqrt2}\sin(2t - 45°)$. Option **(D)**.
+
+### Why not the others
+- **(C)** has $+45°$. The output would come **before** the input. A simple pole always makes it late. This is the main trap.
+- **(A) $\dfrac{1}{\sqrt2}$** takes $\dfrac{1}{1 + j1}$: the 2 was cancelled and then lost.
+- **(B) $\sqrt2$** would make the wave bigger. But even at zero frequency this system gives only $\dfrac12$.
+
+```remember
+At $\omega$ = the pole (here 2) the phase is always −45° and the size is $\dfrac{1}{\sqrt2}$ of its dc value. $\dfrac12 \times \dfrac{1}{\sqrt2} = \dfrac{1}{2\sqrt2}$ ✓
+```
+
+**Asked before (APSC):** UTO 2025 Q19.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24043,6 +24844,20 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{1}{2\sqrt2}\sin(2t + 45°)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{1}{2\sqrt2}\sin(2t - 45°)$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-uto-2025-19', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 180">
+<line x1="40.0" y1="85.0" x2="360.0" y2="85.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="362.0,85.0 356.0,82.0 356.0,88.0" fill="currentColor"/>
+<line x1="40.0" y1="150.0" x2="40.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="40.0,10.0 37.0,16.0 43.0,16.0" fill="currentColor"/>
+<polyline points="40.0,85.0 41.9,80.6 43.9,76.2 45.8,71.8 47.8,67.5 49.7,63.4 51.6,59.3 53.6,55.5 55.5,51.8 57.4,48.3 59.4,45.0 61.3,42.0 63.2,39.3 65.2,36.8 67.1,34.6 69.1,32.8 71.0,31.2 72.9,30.0 74.9,29.2 76.8,28.7 78.8,28.5 80.7,28.7 82.6,29.2 84.6,30.0 86.5,31.2 88.4,32.8 90.4,34.6 92.3,36.8 94.2,39.3 96.2,42.0 98.1,45.0 100.1,48.3 102.0,51.8 103.9,55.5 105.9,59.3 107.8,63.4 109.8,67.5 111.7,71.8 113.6,76.2 115.6,80.6 117.5,85.0 119.4,89.4 121.4,93.8 123.3,98.2 125.2,102.5 127.2,106.6 129.1,110.7 131.1,114.5 133.0,118.2 134.9,121.7 136.9,125.0 138.8,128.0 140.8,130.7 142.7,133.2 144.6,135.4 146.6,137.2 148.5,138.8 150.4,140.0 152.4,140.8 154.3,141.3 156.2,141.5 158.2,141.3 160.1,140.8 162.1,140.0 164.0,138.8 165.9,137.2 167.9,135.4 169.8,133.2 171.8,130.7 173.7,128.0 175.6,125.0 177.6,121.7 179.5,118.2 181.4,114.5 183.4,110.7 185.3,106.6 187.2,102.5 189.2,98.2 191.1,93.8 193.1,89.4 195.0,85.0 196.9,80.6 198.9,76.2 200.8,71.8 202.8,67.5 204.7,63.4 206.6,59.3 208.6,55.5 210.5,51.8 212.4,48.3 214.4,45.0 216.3,42.0 218.2,39.3 220.2,36.8 222.1,34.6 224.1,32.8 226.0,31.2 227.9,30.0 229.9,29.2 231.8,28.7 233.8,28.5 235.7,28.7 237.6,29.2 239.6,30.0 241.5,31.2 243.4,32.8 245.4,34.6 247.3,36.8 249.2,39.3 251.2,42.0 253.1,45.0 255.1,48.3 257.0,51.8 258.9,55.5 260.9,59.3 262.8,63.4 264.8,67.5 266.7,71.8 268.6,76.2 270.6,80.6 272.5,85.0 274.4,89.4 276.4,93.8 278.3,98.2 280.2,102.5 282.2,106.6 284.1,110.7 286.1,114.5 288.0,118.2 289.9,121.7 291.9,125.0 293.8,128.0 295.8,130.7 297.7,133.2 299.6,135.4 301.6,137.2 303.5,138.8 305.4,140.0 307.4,140.8 309.3,141.3 311.2,141.5 313.2,141.3 315.1,140.8 317.1,140.0 319.0,138.8 320.9,137.2 322.9,135.4 324.8,133.2 326.8,130.7 328.7,128.0 330.6,125.0 332.6,121.7 334.5,118.2 336.4,114.5 338.4,110.7 340.3,106.6 342.2,102.5 344.2,98.2 346.1,93.8 348.1,89.4 350.0,85.0" fill="none" stroke="#8a8f98" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="40.0,99.1 41.9,98.0 43.9,96.8 45.8,95.5 47.8,94.1 49.7,92.7 51.6,91.2 53.6,89.7 55.5,88.1 57.4,86.6 59.4,85.0 61.3,83.4 63.2,81.9 65.2,80.3 67.1,78.8 69.1,77.3 71.0,75.9 72.9,74.5 74.9,73.2 76.8,72.0 78.8,70.9 80.7,69.8 82.6,68.8 84.6,67.9 86.5,67.2 88.4,66.5 90.4,66.0 92.3,65.5 94.2,65.2 96.2,65.1 98.1,65.0 100.1,65.1 102.0,65.2 103.9,65.5 105.9,66.0 107.8,66.5 109.8,67.2 111.7,67.9 113.6,68.8 115.6,69.8 117.5,70.9 119.4,72.0 121.4,73.2 123.3,74.5 125.2,75.9 127.2,77.3 129.1,78.8 131.1,80.3 133.0,81.9 134.9,83.4 136.9,85.0 138.8,86.6 140.8,88.1 142.7,89.7 144.6,91.2 146.6,92.7 148.5,94.1 150.4,95.5 152.4,96.8 154.3,98.0 156.2,99.1 158.2,100.2 160.1,101.2 162.1,102.1 164.0,102.8 165.9,103.5 167.9,104.0 169.8,104.5 171.8,104.8 173.7,104.9 175.6,105.0 177.6,104.9 179.5,104.8 181.4,104.5 183.4,104.0 185.3,103.5 187.2,102.8 189.2,102.1 191.1,101.2 193.1,100.2 195.0,99.1 196.9,98.0 198.9,96.8 200.8,95.5 202.8,94.1 204.7,92.7 206.6,91.2 208.6,89.7 210.5,88.1 212.4,86.6 214.4,85.0 216.3,83.4 218.2,81.9 220.2,80.3 222.1,78.8 224.1,77.3 226.0,75.9 227.9,74.5 229.9,73.2 231.8,72.0 233.8,70.9 235.7,69.8 237.6,68.8 239.6,67.9 241.5,67.2 243.4,66.5 245.4,66.0 247.3,65.5 249.2,65.2 251.2,65.1 253.1,65.0 255.1,65.1 257.0,65.2 258.9,65.5 260.9,66.0 262.8,66.5 264.8,67.2 266.7,67.9 268.6,68.8 270.6,69.8 272.5,70.9 274.4,72.0 276.4,73.2 278.3,74.5 280.2,75.9 282.2,77.3 284.1,78.8 286.1,80.3 288.0,81.9 289.9,83.4 291.9,85.0 293.8,86.6 295.8,88.1 297.7,89.7 299.6,91.2 301.6,92.7 303.5,94.1 305.4,95.5 307.4,96.8 309.3,98.0 311.2,99.1 313.2,100.2 315.1,101.2 317.1,102.1 319.0,102.8 320.9,103.5 322.9,104.0 324.8,104.5 326.8,104.8 328.7,104.9 330.6,105.0 332.6,104.9 334.5,104.8 336.4,104.5 338.4,104.0 340.3,103.5 342.2,102.8 344.2,102.1 346.1,101.2 348.1,100.2 350.0,99.1" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="78.8,85.0 78.8,28.5" fill="none" stroke="#8a8f98" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="3 3"/>
+<polyline points="98.1,85.0 98.1,65.0" fill="none" stroke="#2f6bff" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="3 3"/>
+<text x="90.8" y="28.5" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">in: 1</text>
+<text x="112.1" y="57.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">out: 0.35</text>
+<text x="353.3" y="113.3" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">45° late</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-eigen');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
@@ -24058,15 +24873,67 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Suppose signal $y(t)$ is obtained by the time reversal of signal $x(t)$, i.e., $y(t) = x(-t)$, $-\infty < t < \infty$. Which one of the following options is...', 'Suppose signal $y(t)$ is obtained by the time reversal of signal $x(t)$, i.e., $y(t) = x(-t)$, $-\infty < t < \infty$. Which one of the following options is always true for the convolution of $x(t)$ and $y(t)$?
-', '**Idea:** $z(t) = x(t) * x(-t) = \displaystyle\int x(\tau)x(\tau - t)\,d\tau$, which is the autocorrelation of $x$.
+', '**Answer: (A) It is an even signal.**
 
-**Steps:** replacing $t$ by $-t$ and shifting $\tau$ gives the same integral, so $z(-t) = z(t)$: always even **(A)**.
+### The idea
+Convolving a signal with its own mirror picture means: put the signal on top of **itself**, slide one of them by $t$, and measure how much they overlap. This is called the **autocorrelation**.
+
+Now think: two equal sheets of paper lie on each other. I push the upper one 2 cm to the right. Or I push it 2 cm to the left. In both cases the overlap is the **same**. Right or left makes no difference. So the result for $+t$ and $-t$ is equal: **even**.
+
+![A signal and its mirror picture; their convolution is the same on both sides of zero](fig:sol-forest-2025-80)
+
+```formula
+$$z(t) = x(t) * x(-t) = \int x(\tau)\,x(\tau - t)\,d\tau, \qquad z(-t) = z(t)$$
+```
+
+### This question, step by step
+1. In the formula put $-t$: $z(-t) = \int x(\tau)\,x(\tau + t)\,d\tau$.
+2. Call $\tau + t$ a new name, $\sigma$: $\int x(\sigma - t)\,x(\sigma)\,d\sigma$.
+3. That is $z(t)$ again. Even. Option **(A)**.
+
+**In frequency:** $X(\omega) \cdot X^*(\omega) = |X(\omega)|^2$: a real number everywhere. Real spectrum ↔ even signal ✓
+
+### Why not the others
+- **(B)** An odd signal is zero at $t = 0$. But here $z(0) = \int x^2\,d\tau$ is the **energy**, the biggest value of all.
+- **(C)** and **(D)** Causal means zero for $t < 0$. An even signal has as much on the left as on the right. This is the trap for a person who thinks only of a causal $x(t)$.
+
+```remember
+$x(t) * x(-t)$: even, highest at $t = 0$, and that height is the energy.
+```
+
+**Asked before (APSC):** Forest Ranger 2025 Q80.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'forest-2025-80', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Suppose signal $y(t)$ is obtained by the time reversal of signal $x(t)$, i.e., $y(t) = x(-t)$, $-\infty < t < \infty$. Which one of the following options is...'), stem_md = 'Suppose signal $y(t)$ is obtained by the time reversal of signal $x(t)$, i.e., $y(t) = x(-t)$, $-\infty < t < \infty$. Which one of the following options is always true for the convolution of $x(t)$ and $y(t)$?
-', solution_md = '**Idea:** $z(t) = x(t) * x(-t) = \displaystyle\int x(\tau)x(\tau - t)\,d\tau$, which is the autocorrelation of $x$.
+', solution_md = '**Answer: (A) It is an even signal.**
 
-**Steps:** replacing $t$ by $-t$ and shifting $\tau$ gives the same integral, so $z(-t) = z(t)$: always even **(A)**.
+### The idea
+Convolving a signal with its own mirror picture means: put the signal on top of **itself**, slide one of them by $t$, and measure how much they overlap. This is called the **autocorrelation**.
+
+Now think: two equal sheets of paper lie on each other. I push the upper one 2 cm to the right. Or I push it 2 cm to the left. In both cases the overlap is the **same**. Right or left makes no difference. So the result for $+t$ and $-t$ is equal: **even**.
+
+![A signal and its mirror picture; their convolution is the same on both sides of zero](fig:sol-forest-2025-80)
+
+```formula
+$$z(t) = x(t) * x(-t) = \int x(\tau)\,x(\tau - t)\,d\tau, \qquad z(-t) = z(t)$$
+```
+
+### This question, step by step
+1. In the formula put $-t$: $z(-t) = \int x(\tau)\,x(\tau + t)\,d\tau$.
+2. Call $\tau + t$ a new name, $\sigma$: $\int x(\sigma - t)\,x(\sigma)\,d\sigma$.
+3. That is $z(t)$ again. Even. Option **(A)**.
+
+**In frequency:** $X(\omega) \cdot X^*(\omega) = |X(\omega)|^2$: a real number everywhere. Real spectrum ↔ even signal ✓
+
+### Why not the others
+- **(B)** An odd signal is zero at $t = 0$. But here $z(0) = \int x^2\,d\tau$ is the **energy**, the biggest value of all.
+- **(C)** and **(D)** Causal means zero for $t < 0$. An even signal has as much on the left as on the right. This is the trap for a person who thinks only of a causal $x(t)$.
+
+```remember
+$x(t) * x(-t)$: even, highest at $t = 0$, and that height is the energy.
+```
+
+**Asked before (APSC):** Forest Ranger 2025 Q80.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'forest-2025-80', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '80', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24077,6 +24944,21 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'It is a causal signal', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'It is an anti-causal signal', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-80', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 150">
+<line x1="12.0" y1="110.0" x2="119.0" y2="110.0" stroke="#8a8f98" stroke-width="1.3"/><polygon points="128.0,110.0 119.0,114.0 119.0,106.0" fill="#8a8f98"/>
+<polyline points="40.0,110.0 40.0,50.0 95.0,110.0" fill="none" stroke="#2f6bff" stroke-width="2.8" stroke-linejoin="round"/>
+<text x="65.0" y="130.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">x(t)</text>
+<text x="140.0" y="80.0" font-size="24" text-anchor="middle" dominant-baseline="middle" fill="currentColor">*</text>
+<line x1="152.0" y1="110.0" x2="253.0" y2="110.0" stroke="#8a8f98" stroke-width="1.3"/><polygon points="262.0,110.0 253.0,114.0 253.0,106.0" fill="#8a8f98"/>
+<polyline points="178.0,110.0 233.0,50.0 233.0,110.0" fill="none" stroke="#e5484d" stroke-width="2.8" stroke-linejoin="round"/>
+<text x="205.0" y="130.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">x(−t)</text>
+<text x="278.0" y="80.0" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="currentColor">=</text>
+<line x1="292.0" y1="110.0" x2="416.0" y2="110.0" stroke="#8a8f98" stroke-width="1.3"/><polygon points="425.0,110.0 416.0,114.0 416.0,106.0" fill="#8a8f98"/>
+<polyline points="302.0,110.0 303.8,109.9 305.7,109.5 307.5,108.9 309.3,108.0 311.2,106.9 313.0,105.6 314.8,104.1 316.7,102.4 318.5,100.5 320.3,98.4 322.2,96.2 324.0,93.8 325.8,91.2 327.7,88.5 329.5,85.6 331.3,82.6 333.2,79.5 335.0,76.3 336.8,73.0 338.7,69.6 340.5,66.0 342.3,62.5 344.2,58.8 346.0,55.1 347.8,51.3 349.7,47.5 351.5,43.7 353.3,39.8 355.2,35.9 357.0,32.0 357.0,32.0 358.8,35.9 360.7,39.8 362.5,43.7 364.3,47.5 366.2,51.3 368.0,55.1 369.8,58.8 371.7,62.5 373.5,66.0 375.3,69.6 377.2,73.0 379.0,76.3 380.8,79.5 382.7,82.6 384.5,85.6 386.3,88.5 388.2,91.2 390.0,93.8 391.8,96.2 393.7,98.4 395.5,100.5 397.3,102.4 399.2,104.1 401.0,105.6 402.8,106.9 404.7,108.0 406.5,108.9 408.3,109.5 410.2,109.9 412.0,110.0" fill="none" stroke="#1f9d55" stroke-width="2.8" stroke-linejoin="round"/>
+<line x1="357.0" y1="20.0" x2="357.0" y2="116.0" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="357.0" y="130.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">same on both sides</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-convolution');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
@@ -25055,27 +25937,87 @@ If the LTI system is causal and unstable, then
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Fourier series of a real periodic function has only P: cosine terms if it is even; Q: sine terms if it is even; R: cosine terms if it is odd; S: sine...', 'The Fourier series of a real periodic function has only P: cosine terms if it is even; Q: sine terms if it is even; R: cosine terms if it is odd; S: sine terms if it is odd. Which of the above are correct?
-', '**Idea:** cos is even, sin is odd; an even function is built only from even pieces.
+', '**Answer: (A) P and S.**
 
-**Steps:** Even → $a_0$ and cosines (P). Odd → sines only (S). **P and S.**
+### The idea
+A repeating wave is built from dc, cosines and sines. Its symmetry tells which are needed. Think of the mirror on the y-axis:
 
-**Trap:** Mixing up which basic function is even.
+- **Cosine** looks the same in the mirror: **even**.
+- **Sine** turns upside down: **odd**.
 
-**Also remember:** half-wave symmetry → only odd harmonics.
+An even wave can only be built from even bricks, an odd wave only from odd bricks. If you mix one wrong brick in, the symmetry is broken, and no other brick can repair it.
 
-**Asked before:** GATE EC 2009 (1 mark), the same question.
+![An even wave has a cosine inside, an odd wave has a sine inside](fig:sol-aegcl-2023-3)
+
+```formula
+Even wave → cosine terms (and dc). Odd wave → sine terms.
+```
+
+### This question, step by step
+
+| Statement | True? |
+|---|---|
+| P: cosine terms if it is even | **yes** |
+| Q: sine terms if it is even | no |
+| R: cosine terms if it is odd | no |
+| S: sine terms if it is odd | **yes** |
+
+P and S. Option **(A)**.
+
+**A fast way:** P and Q cannot both be true, and R and S cannot both be true. You only have to know one fact: **cosine is even**. P is right, so R is wrong, so S is right.
+
+### Why not the others
+- **(B)** has R: cosines for an odd wave.
+- **(C)** has Q: sines for an even wave.
+- **(D)** has everything turned round. It is for a person who thinks that sine is even.
+
+```remember
+$\cos(-x) = \cos x$: even. $\sin(-x) = -\sin x$: odd. **C**osine is the **c**alm one: it does not care about the sign.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q3. The same question came in GATE EC 2009.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Fourier series of a real periodic function has only P: cosine terms if it is even; Q: sine terms if it is even; R: cosine terms if it is odd; S: sine...'), stem_md = 'The Fourier series of a real periodic function has only P: cosine terms if it is even; Q: sine terms if it is even; R: cosine terms if it is odd; S: sine terms if it is odd. Which of the above are correct?
-', solution_md = '**Idea:** cos is even, sin is odd; an even function is built only from even pieces.
+', solution_md = '**Answer: (A) P and S.**
 
-**Steps:** Even → $a_0$ and cosines (P). Odd → sines only (S). **P and S.**
+### The idea
+A repeating wave is built from dc, cosines and sines. Its symmetry tells which are needed. Think of the mirror on the y-axis:
 
-**Trap:** Mixing up which basic function is even.
+- **Cosine** looks the same in the mirror: **even**.
+- **Sine** turns upside down: **odd**.
 
-**Also remember:** half-wave symmetry → only odd harmonics.
+An even wave can only be built from even bricks, an odd wave only from odd bricks. If you mix one wrong brick in, the symmetry is broken, and no other brick can repair it.
 
-**Asked before:** GATE EC 2009 (1 mark), the same question.
+![An even wave has a cosine inside, an odd wave has a sine inside](fig:sol-aegcl-2023-3)
+
+```formula
+Even wave → cosine terms (and dc). Odd wave → sine terms.
+```
+
+### This question, step by step
+
+| Statement | True? |
+|---|---|
+| P: cosine terms if it is even | **yes** |
+| Q: sine terms if it is even | no |
+| R: cosine terms if it is odd | no |
+| S: sine terms if it is odd | **yes** |
+
+P and S. Option **(A)**.
+
+**A fast way:** P and Q cannot both be true, and R and S cannot both be true. You only have to know one fact: **cosine is even**. P is right, so R is wrong, so S is right.
+
+### Why not the others
+- **(B)** has R: cosines for an odd wave.
+- **(C)** has Q: sines for an even wave.
+- **(D)** has everything turned round. It is for a person who thinks that sine is even.
+
+```remember
+$\cos(-x) = \cos x$: even. $\sin(-x) = -\sin x$: odd. **C**osine is the **c**alm one: it does not care about the sign.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q3. The same question came in GATE EC 2009.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '3', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25086,6 +26028,18 @@ If the LTI system is causal and unstable, then
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Q and S', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Q and R', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aegcl-2023-3', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 160">
+<line x1="13.0" y1="75.0" x2="197.0" y2="75.0" stroke="#8a8f98" stroke-width="1.3"/><polygon points="206.0,75.0 197.0,79.0 197.0,71.0" fill="#8a8f98"/>
+<line x1="108.0" y1="12.0" x2="108.0" y2="128.0" stroke="#d9822b" stroke-width="1.6" stroke-dasharray="5 4"/>
+<polyline points="18.0,75.0 21.0,81.6 24.0,88.0 27.0,94.1 30.0,99.7 33.0,104.7 36.0,109.0 39.0,112.4 42.0,114.9 45.0,116.5 48.0,117.0 51.0,116.5 54.0,114.9 57.0,112.4 60.0,109.0 63.0,104.7 66.0,99.7 69.0,94.1 72.0,88.0 75.0,81.6 78.0,75.0 81.0,68.4 84.0,62.0 87.0,55.9 90.0,50.3 93.0,45.3 96.0,41.0 99.0,37.6 102.0,35.1 105.0,33.5 108.0,33.0 111.0,33.5 114.0,35.1 117.0,37.6 120.0,41.0 123.0,45.3 126.0,50.3 129.0,55.9 132.0,62.0 135.0,68.4 138.0,75.0 141.0,81.6 144.0,88.0 147.0,94.1 150.0,99.7 153.0,104.7 156.0,109.0 159.0,112.4 162.0,114.9 165.0,116.5 168.0,117.0 171.0,116.5 174.0,114.9 177.0,112.4 180.0,109.0 183.0,104.7 186.0,99.7 189.0,94.1 192.0,88.0 195.0,81.6 198.0,75.0" fill="none" stroke="#2f6bff" stroke-width="2.8" stroke-linejoin="round"/>
+<text x="108.0" y="148.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">even: cosine terms</text>
+<line x1="227.0" y1="75.0" x2="411.0" y2="75.0" stroke="#8a8f98" stroke-width="1.3"/><polygon points="420.0,75.0 411.0,79.0 411.0,71.0" fill="#8a8f98"/>
+<line x1="322.0" y1="12.0" x2="322.0" y2="128.0" stroke="#d9822b" stroke-width="1.6" stroke-dasharray="5 4"/>
+<polyline points="232.0,33.0 235.0,33.5 238.0,35.1 241.0,37.6 244.0,41.0 247.0,45.3 250.0,50.3 253.0,55.9 256.0,62.0 259.0,68.4 262.0,75.0 265.0,81.6 268.0,88.0 271.0,94.1 274.0,99.7 277.0,104.7 280.0,109.0 283.0,112.4 286.0,114.9 289.0,116.5 292.0,117.0 295.0,116.5 298.0,114.9 301.0,112.4 304.0,109.0 307.0,104.7 310.0,99.7 313.0,94.1 316.0,88.0 319.0,81.6 322.0,75.0 325.0,68.4 328.0,62.0 331.0,55.9 334.0,50.3 337.0,45.3 340.0,41.0 343.0,37.6 346.0,35.1 349.0,33.5 352.0,33.0 355.0,33.5 358.0,35.1 361.0,37.6 364.0,41.0 367.0,45.3 370.0,50.3 373.0,55.9 376.0,62.0 379.0,68.4 382.0,75.0 385.0,81.6 388.0,88.0 391.0,94.1 394.0,99.7 397.0,104.7 400.0,109.0 403.0,112.4 406.0,114.9 409.0,116.5 412.0,117.0" fill="none" stroke="#e5484d" stroke-width="2.8" stroke-linejoin="round"/>
+<text x="322.0" y="148.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">odd: sine terms</text>
+<text x="134.0" y="18.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">mirror</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg3-symmetry');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
@@ -25101,27 +26055,69 @@ If the LTI system is causal and unstable, then
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The trigonometric Fourier series of an even function of time does not have', 'The trigonometric Fourier series of an even function of time does not have
-', '**Idea:** $b_n = \frac2T\int x(t)\sin n\omega_0t\,dt$; the integrand is even × odd = odd, so it integrates to zero.
+', '**Answer: (C) sine term.**
 
-**Steps:** All $b_n = 0$: no **sine terms**.
+### The idea
+Fourier said: every repeating wave can be built from a dc level, cosines and sines. Which of these bricks are needed depends on the **symmetry** of the wave.
 
-**Trap:** An even function can have a DC term and odd harmonics.
+Hold a mirror on the y-axis:
+- **Even** wave: the left side is the mirror picture of the right side. **Cosine** is even.
+- **Odd** wave: the left side is the mirror picture turned **upside down**. **Sine** is odd.
 
-**Also remember:** odd function → $a_0 = a_n = 0$.
+You cannot build a mirror-symmetric house with bricks that all lean one way. So an even wave uses only even bricks.
 
-**Asked before (APSC):** GATE 2016 S2 Q10 (odd function: sine terms only)
+![The cosine is its own mirror picture; the sine turns upside down in the mirror](fig:sol-apdcl-2023-63)
+
+```formula
+**Even** → dc and cosines, no sines. **Odd** → only sines, no dc, no cosines.
+```
+
+### In formulas
+$b_n = \dfrac2T\displaystyle\int x(t)\sin n\omega_0t\,dt$. Even × odd = odd. The area on the left cancels the area on the right. So $b_n = 0$. No sine terms: option **(C)**.
+
+### Why not the others
+- **(A) dc term:** a constant level is even (its mirror picture is itself). It may be there.
+- **(B) cosine:** the main brick of an even wave.
+- **(D) odd harmonics:** this is the main trap. "Odd harmonic" means the numbers 1, 3, 5. It has nothing to do with an odd **function**. $\cos 3\omega t$ is an odd harmonic, but an even function.
+
+```remember
+Mirror symmetry decides **sine or cosine**. Half-wave symmetry decides **odd or even harmonics**. Two different questions.
+```
+
+**Asked before (APSC):** APDCL 2023 Q63. A similar question came in GATE 2016.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-63', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The trigonometric Fourier series of an even function of time does not have'), stem_md = 'The trigonometric Fourier series of an even function of time does not have
-', solution_md = '**Idea:** $b_n = \frac2T\int x(t)\sin n\omega_0t\,dt$; the integrand is even × odd = odd, so it integrates to zero.
+', solution_md = '**Answer: (C) sine term.**
 
-**Steps:** All $b_n = 0$: no **sine terms**.
+### The idea
+Fourier said: every repeating wave can be built from a dc level, cosines and sines. Which of these bricks are needed depends on the **symmetry** of the wave.
 
-**Trap:** An even function can have a DC term and odd harmonics.
+Hold a mirror on the y-axis:
+- **Even** wave: the left side is the mirror picture of the right side. **Cosine** is even.
+- **Odd** wave: the left side is the mirror picture turned **upside down**. **Sine** is odd.
 
-**Also remember:** odd function → $a_0 = a_n = 0$.
+You cannot build a mirror-symmetric house with bricks that all lean one way. So an even wave uses only even bricks.
 
-**Asked before (APSC):** GATE 2016 S2 Q10 (odd function: sine terms only)
+![The cosine is its own mirror picture; the sine turns upside down in the mirror](fig:sol-apdcl-2023-63)
+
+```formula
+**Even** → dc and cosines, no sines. **Odd** → only sines, no dc, no cosines.
+```
+
+### In formulas
+$b_n = \dfrac2T\displaystyle\int x(t)\sin n\omega_0t\,dt$. Even × odd = odd. The area on the left cancels the area on the right. So $b_n = 0$. No sine terms: option **(C)**.
+
+### Why not the others
+- **(A) dc term:** a constant level is even (its mirror picture is itself). It may be there.
+- **(B) cosine:** the main brick of an even wave.
+- **(D) odd harmonics:** this is the main trap. "Odd harmonic" means the numbers 1, 3, 5. It has nothing to do with an odd **function**. $\cos 3\omega t$ is an odd harmonic, but an even function.
+
+```remember
+Mirror symmetry decides **sine or cosine**. Half-wave symmetry decides **odd or even harmonics**. Two different questions.
+```
+
+**Asked before (APSC):** APDCL 2023 Q63. A similar question came in GATE 2016.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '63', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25132,6 +26128,18 @@ If the LTI system is causal and unstable, then
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'sine term', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'odd harmonic term', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apdcl-2023-63', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 160">
+<line x1="13.0" y1="75.0" x2="197.0" y2="75.0" stroke="#8a8f98" stroke-width="1.3"/><polygon points="206.0,75.0 197.0,79.0 197.0,71.0" fill="#8a8f98"/>
+<line x1="108.0" y1="12.0" x2="108.0" y2="128.0" stroke="#d9822b" stroke-width="1.6" stroke-dasharray="5 4"/>
+<polyline points="18.0,75.0 21.0,81.6 24.0,88.0 27.0,94.1 30.0,99.7 33.0,104.7 36.0,109.0 39.0,112.4 42.0,114.9 45.0,116.5 48.0,117.0 51.0,116.5 54.0,114.9 57.0,112.4 60.0,109.0 63.0,104.7 66.0,99.7 69.0,94.1 72.0,88.0 75.0,81.6 78.0,75.0 81.0,68.4 84.0,62.0 87.0,55.9 90.0,50.3 93.0,45.3 96.0,41.0 99.0,37.6 102.0,35.1 105.0,33.5 108.0,33.0 111.0,33.5 114.0,35.1 117.0,37.6 120.0,41.0 123.0,45.3 126.0,50.3 129.0,55.9 132.0,62.0 135.0,68.4 138.0,75.0 141.0,81.6 144.0,88.0 147.0,94.1 150.0,99.7 153.0,104.7 156.0,109.0 159.0,112.4 162.0,114.9 165.0,116.5 168.0,117.0 171.0,116.5 174.0,114.9 177.0,112.4 180.0,109.0 183.0,104.7 186.0,99.7 189.0,94.1 192.0,88.0 195.0,81.6 198.0,75.0" fill="none" stroke="#2f6bff" stroke-width="2.8" stroke-linejoin="round"/>
+<text x="108.0" y="148.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">cosine: same in the mirror</text>
+<line x1="227.0" y1="75.0" x2="411.0" y2="75.0" stroke="#8a8f98" stroke-width="1.3"/><polygon points="420.0,75.0 411.0,79.0 411.0,71.0" fill="#8a8f98"/>
+<line x1="322.0" y1="12.0" x2="322.0" y2="128.0" stroke="#d9822b" stroke-width="1.6" stroke-dasharray="5 4"/>
+<polyline points="232.0,33.0 235.0,33.5 238.0,35.1 241.0,37.6 244.0,41.0 247.0,45.3 250.0,50.3 253.0,55.9 256.0,62.0 259.0,68.4 262.0,75.0 265.0,81.6 268.0,88.0 271.0,94.1 274.0,99.7 277.0,104.7 280.0,109.0 283.0,112.4 286.0,114.9 289.0,116.5 292.0,117.0 295.0,116.5 298.0,114.9 301.0,112.4 304.0,109.0 307.0,104.7 310.0,99.7 313.0,94.1 316.0,88.0 319.0,81.6 322.0,75.0 325.0,68.4 328.0,62.0 331.0,55.9 334.0,50.3 337.0,45.3 340.0,41.0 343.0,37.6 346.0,35.1 349.0,33.5 352.0,33.0 355.0,33.5 358.0,35.1 361.0,37.6 364.0,41.0 367.0,45.3 370.0,50.3 373.0,55.9 376.0,62.0 379.0,68.4 382.0,75.0 385.0,81.6 388.0,88.0 391.0,94.1 394.0,99.7 397.0,104.7 400.0,109.0 403.0,112.4 406.0,114.9 409.0,116.5 412.0,117.0" fill="none" stroke="#e5484d" stroke-width="2.8" stroke-linejoin="round"/>
+<text x="322.0" y="148.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">sine: turned over</text>
+<text x="134.0" y="18.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">mirror</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg3-symmetry');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
@@ -26438,19 +27446,83 @@ Zero initial conditions: $d/dt \to s$. Always check the output at $t = 0$ and at
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Laplace transform of $f(t)$ is $\dfrac{1}{s + 2}$. Then the $f(t)$ is', 'Laplace transform of $f(t)$ is $\dfrac{1}{s + 2}$. Then the $f(t)$ is
-', '**Idea:** the standard pair $e^{-at}u(t) \leftrightarrow \dfrac{1}{s + a}$.
+', '**Answer: (C) $e^{-2t}$.**
 
-**Steps:** with $a = 2$, $f(t) = e^{-2t}$ (for $t \ge 0$) **(C)**.
+### The idea
+The Laplace transform turns a signal in time into a formula in $s$. Here we go **back**. For this we need a few pairs that we know well, like words in two languages.
 
-**Why not the others:** $\sin 2t \leftrightarrow \dfrac{2}{s^2 + 4}$, $\cos 2t \leftrightarrow \dfrac{s}{s^2 + 4}$, $te^{-2t} \leftrightarrow \dfrac{1}{(s + 2)^2}$.
+The most important word is: a pole at $-a$ means a signal that dies like $e^{-at}$.
+
+![A pole at −2 on the left; the signal e^(−2t) that belongs to it on the right](fig:sol-apdcl-2023-66)
+
+### Where the pair comes from
+$$\int_0^\infty e^{-at}e^{-st}\,dt = \int_0^\infty e^{-(s + a)t}\,dt = \frac{1}{s + a}$$
+
+```formula
+$$e^{-at} \leftrightarrow \frac{1}{s + a}$$
+```
+
+### This question, step by step
+1. $\dfrac{1}{s + 2}$: compare with $\dfrac{1}{s + a}$. So $a = 2$.
+2. $f(t) = e^{-2t}$. Option **(C)**.
+
+**Check at the start:** $f(0^+) = \lim_{s\to\infty}\dfrac{s}{s + 2} = 1$, and $e^0 = 1$ ✓
+
+### Why not the others
+
+| Option | Its transform | Why it does not fit |
+|---|---|---|
+| (A) $\sin 2t$ | $\dfrac{2}{s^2 + 4}$ | has $s^2$ |
+| (B) $\cos 2t$ | $\dfrac{s}{s^2 + 4}$ | has $s^2$ |
+| (D) $te^{-2t}$ | $\dfrac{1}{(s + 2)^2}$ | the pole is there **twice** |
+
+**(D)** is the main trap: same pole, but double.
+
+```remember
+$s + 2$ → $e^{-2t}$ (the sign turns). $\dfrac1s$ → step. $s^2 + \omega^2$ → swinging. Squared bracket → an extra $t$.
+```
+
+**Asked before (APSC):** APDCL 2023 Q66.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-66', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Laplace transform of $f(t)$ is $\dfrac{1}{s + 2}$. Then the $f(t)$ is'), stem_md = 'Laplace transform of $f(t)$ is $\dfrac{1}{s + 2}$. Then the $f(t)$ is
-', solution_md = '**Idea:** the standard pair $e^{-at}u(t) \leftrightarrow \dfrac{1}{s + a}$.
+', solution_md = '**Answer: (C) $e^{-2t}$.**
 
-**Steps:** with $a = 2$, $f(t) = e^{-2t}$ (for $t \ge 0$) **(C)**.
+### The idea
+The Laplace transform turns a signal in time into a formula in $s$. Here we go **back**. For this we need a few pairs that we know well, like words in two languages.
 
-**Why not the others:** $\sin 2t \leftrightarrow \dfrac{2}{s^2 + 4}$, $\cos 2t \leftrightarrow \dfrac{s}{s^2 + 4}$, $te^{-2t} \leftrightarrow \dfrac{1}{(s + 2)^2}$.
+The most important word is: a pole at $-a$ means a signal that dies like $e^{-at}$.
+
+![A pole at −2 on the left; the signal e^(−2t) that belongs to it on the right](fig:sol-apdcl-2023-66)
+
+### Where the pair comes from
+$$\int_0^\infty e^{-at}e^{-st}\,dt = \int_0^\infty e^{-(s + a)t}\,dt = \frac{1}{s + a}$$
+
+```formula
+$$e^{-at} \leftrightarrow \frac{1}{s + a}$$
+```
+
+### This question, step by step
+1. $\dfrac{1}{s + 2}$: compare with $\dfrac{1}{s + a}$. So $a = 2$.
+2. $f(t) = e^{-2t}$. Option **(C)**.
+
+**Check at the start:** $f(0^+) = \lim_{s\to\infty}\dfrac{s}{s + 2} = 1$, and $e^0 = 1$ ✓
+
+### Why not the others
+
+| Option | Its transform | Why it does not fit |
+|---|---|---|
+| (A) $\sin 2t$ | $\dfrac{2}{s^2 + 4}$ | has $s^2$ |
+| (B) $\cos 2t$ | $\dfrac{s}{s^2 + 4}$ | has $s^2$ |
+| (D) $te^{-2t}$ | $\dfrac{1}{(s + 2)^2}$ | the pole is there **twice** |
+
+**(D)** is the main trap: same pole, but double.
+
+```remember
+$s + 2$ → $e^{-2t}$ (the sign turns). $\dfrac1s$ → step. $s^2 + \omega^2$ → swinging. Squared bracket → an extra $t$.
+```
+
+**Asked before (APSC):** APDCL 2023 Q66.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-66', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '66', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26461,6 +27533,21 @@ Zero initial conditions: $d/dt \to s$. Always check the output at $t = 0$ and at
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$e^{-2t}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$t \cdot e^{-2t}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apdcl-2023-66', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 160">
+<line x1="20.0" y1="85.0" x2="171.0" y2="85.0" stroke="#8a8f98" stroke-width="1.4"/><polygon points="180.0,85.0 171.0,89.0 171.0,81.0" fill="#8a8f98"/>
+<line x1="130.0" y1="145.0" x2="130.0" y2="21.0" stroke="#8a8f98" stroke-width="1.4"/><polygon points="130.0,12.0 134.1,21.0 126.0,21.0" fill="#8a8f98"/>
+<line x1="64.0" y1="79.0" x2="76.0" y2="91.0" stroke="#e5484d" stroke-width="2.4"/><line x1="64.0" y1="91.0" x2="76.0" y2="79.0" stroke="#e5484d" stroke-width="2.4"/>
+<text x="70.0" y="106.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">−2</text>
+<text x="160.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">s-plane</text>
+<line x1="192.0" y1="85.0" x2="223.0" y2="85.0" stroke="#1f9d55" stroke-width="3"/><polygon points="232.0,85.0 223.0,89.0 223.0,81.0" fill="#1f9d55"/>
+<line x1="260.0" y1="130.0" x2="401.0" y2="130.0" stroke="#8a8f98" stroke-width="1.4"/><polygon points="410.0,130.0 401.0,134.1 401.0,126.0" fill="#8a8f98"/>
+<line x1="260.0" y1="130.0" x2="260.0" y2="21.0" stroke="#8a8f98" stroke-width="1.4"/><polygon points="260.0,12.0 264.1,21.0 255.9,21.0" fill="#8a8f98"/>
+<polyline points="260.0,35.0 261.4,38.7 262.8,42.3 264.2,45.7 265.6,49.0 267.0,52.2 268.4,55.3 269.8,58.2 271.2,61.0 272.6,63.7 274.0,66.3 275.4,68.8 276.8,71.2 278.2,73.5 279.6,75.7 281.0,77.9 282.4,79.9 283.8,81.9 285.2,83.8 286.6,85.6 288.0,87.3 289.4,89.0 290.8,90.6 292.2,92.1 293.6,93.6 295.0,95.1 296.4,96.4 297.8,97.7 299.2,99.0 300.6,100.2 302.0,101.4 303.4,102.5 304.8,103.6 306.2,104.6 307.6,105.6 309.0,106.6 310.4,107.5 311.8,108.4 313.2,109.2 314.6,110.0 316.0,110.8 317.4,111.6 318.8,112.3 320.2,113.0 321.6,113.7 323.0,114.3 324.4,114.9 325.8,115.5 327.2,116.1 328.6,116.6 330.0,117.1 331.4,117.6 332.8,118.1 334.2,118.6 335.6,119.0 337.0,119.5 338.4,119.9 339.8,120.3 341.2,120.7 342.6,121.0 344.0,121.4 345.4,121.7 346.8,122.0 348.2,122.4 349.6,122.7 351.0,122.9 352.4,123.2 353.8,123.5 355.2,123.7 356.6,124.0 358.0,124.2 359.4,124.4 360.8,124.7 362.2,124.9 363.6,125.1 365.0,125.3 366.4,125.5 367.8,125.6 369.2,125.8 370.6,126.0 372.0,126.1 373.4,126.3 374.8,126.4 376.2,126.6 377.6,126.7 379.0,126.8 380.4,127.0 381.8,127.1 383.2,127.2 384.6,127.3 386.0,127.4 387.4,127.5 388.8,127.6 390.2,127.7 391.6,127.8 393.0,127.9 394.4,128.0 395.8,128.0 397.2,128.1 398.6,128.2" fill="none" stroke="#2f6bff" stroke-width="2.8" stroke-linejoin="round"/>
+<text x="252.0" y="35.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">1</text>
+<text x="312.0" y="62.0" font-size="17" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">e⁻²ᵗ</text>
+<text x="402.0" y="146.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">t</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg5-definition');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
@@ -26476,19 +27563,71 @@ Zero initial conditions: $d/dt \to s$. Always check the output at $t = 0$ and at
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The Laplace transformation of the function $f(t) = \dfrac{A}{t0}$ for $0 < t < t0$, and $f(t) = 0$ for $t < 0$ and $t t0$, is', 'The Laplace transformation of the function $f(t) = \dfrac{A}{t_0}$ for $0 < t < t_0$, and $f(t) = 0$ for $t < 0$ and $t > t_0$, is
-', '**Idea:** a pulse of height $h$ from 0 to $t_0$ is a step up at 0 minus a step down at $t_0$: $h[u(t) - u(t - t_0)]$.
+', '**Answer: (B) $\dfrac{A}{t_0s}(1 - e^{-st_0})$.**
 
-**Steps:** $\mathcal L = h\left(\dfrac1s - \dfrac{e^{-st_0}}{s}\right) = \dfrac{A}{t_0s}(1 - e^{-st_0})$ **(B)**.
+### The idea
+The signal is a box: height $\dfrac{A}{t_0}$, from 0 to $t_0$. To build a box, switch a constant on at 0 and switch the same constant off at $t_0$. Off means: add an equal **negative** step at $t_0$.
 
-**Check:** as $s \to 0$ this tends to $\dfrac{A}{t_0} \cdot t_0 = A$, the area of the pulse. ✓
+![A box of height A/t0 is a step up at 0 and a step down at t0; its area is A](fig:sol-aephe-2024-41)
+
+```formula
+$$\text{step of height } h \to \frac hs, \qquad \text{the same step } t_0 \text{ later} \to \frac hs e^{-st_0}$$
+```
+
+### This question, step by step
+1. $h = \dfrac{A}{t_0}$.
+2. Step up: $\dfrac{A}{t_0s}$.
+3. Step down: $-\dfrac{A}{t_0s}e^{-st_0}$.
+4. Sum: $\dfrac{A}{t_0s}\left(1 - e^{-st_0}\right)$. Option **(B)**.
+
+### A quick test for the options
+At $s \to 0$ the Laplace transform becomes the **area** of the signal. Here the area is $\dfrac{A}{t_0} \times t_0 = A$.
+For small $s$: $1 - e^{-st_0} \approx st_0$. Then (B) gives $\dfrac{A}{t_0s} \times st_0 = A$ ✓. (A) gives $t_0$ ✗.
+
+### Why not the others
+- **(A)** has lost the height $\dfrac{A}{t_0}$: it is a box of height 1. This is the main trap.
+- **(C)** has no $\dfrac1s$, and an $A$ in the exponent. An exponent must be a pure number: $s \times t_0$. An extra $A$ makes no sense.
+- **(D)** does not even contain $s$.
+
+```remember
+Make $t_0$ very small and keep the area $A$: the box becomes an impulse, and its transform becomes just $A$.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q41.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-41', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The Laplace transformation of the function $f(t) = \dfrac{A}{t0}$ for $0 < t < t0$, and $f(t) = 0$ for $t < 0$ and $t t0$, is'), stem_md = 'The Laplace transformation of the function $f(t) = \dfrac{A}{t_0}$ for $0 < t < t_0$, and $f(t) = 0$ for $t < 0$ and $t > t_0$, is
-', solution_md = '**Idea:** a pulse of height $h$ from 0 to $t_0$ is a step up at 0 minus a step down at $t_0$: $h[u(t) - u(t - t_0)]$.
+', solution_md = '**Answer: (B) $\dfrac{A}{t_0s}(1 - e^{-st_0})$.**
 
-**Steps:** $\mathcal L = h\left(\dfrac1s - \dfrac{e^{-st_0}}{s}\right) = \dfrac{A}{t_0s}(1 - e^{-st_0})$ **(B)**.
+### The idea
+The signal is a box: height $\dfrac{A}{t_0}$, from 0 to $t_0$. To build a box, switch a constant on at 0 and switch the same constant off at $t_0$. Off means: add an equal **negative** step at $t_0$.
 
-**Check:** as $s \to 0$ this tends to $\dfrac{A}{t_0} \cdot t_0 = A$, the area of the pulse. ✓
+![A box of height A/t0 is a step up at 0 and a step down at t0; its area is A](fig:sol-aephe-2024-41)
+
+```formula
+$$\text{step of height } h \to \frac hs, \qquad \text{the same step } t_0 \text{ later} \to \frac hs e^{-st_0}$$
+```
+
+### This question, step by step
+1. $h = \dfrac{A}{t_0}$.
+2. Step up: $\dfrac{A}{t_0s}$.
+3. Step down: $-\dfrac{A}{t_0s}e^{-st_0}$.
+4. Sum: $\dfrac{A}{t_0s}\left(1 - e^{-st_0}\right)$. Option **(B)**.
+
+### A quick test for the options
+At $s \to 0$ the Laplace transform becomes the **area** of the signal. Here the area is $\dfrac{A}{t_0} \times t_0 = A$.
+For small $s$: $1 - e^{-st_0} \approx st_0$. Then (B) gives $\dfrac{A}{t_0s} \times st_0 = A$ ✓. (A) gives $t_0$ ✗.
+
+### Why not the others
+- **(A)** has lost the height $\dfrac{A}{t_0}$: it is a box of height 1. This is the main trap.
+- **(C)** has no $\dfrac1s$, and an $A$ in the exponent. An exponent must be a pure number: $s \times t_0$. An extra $A$ makes no sense.
+- **(D)** does not even contain $s$.
+
+```remember
+Make $t_0$ very small and keep the area $A$: the box becomes an impulse, and its transform becomes just $A$.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q41.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '41', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26499,6 +27638,22 @@ Zero initial conditions: $d/dt \to s$. Always check the output at $t = 0$ and at
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{A}{t_0}(1 - e^{-st_0A})$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{1}{t_0}(1 - e^{-t_0A})$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aephe-2024-41', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 180">
+<line x1="50.0" y1="90.0" x2="360.0" y2="90.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="362.0,90.0 356.0,87.0 356.0,93.0" fill="currentColor"/>
+<line x1="50.0" y1="155.0" x2="50.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,10.0 47.0,16.0 53.0,16.0" fill="currentColor"/>
+<text x="360.0" y="120.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t</text>
+<polygon points="50.0,90.0 50.0,40.0 200.0,40.0 200.0,90.0" stroke="none" stroke-width="0" fill="#1f9d55" fill-opacity="0.16"/>
+<polyline points="50.0,90.0 50.0,40.0 350.0,40.0" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="200.0,90.0 200.0,140.0 350.0,140.0" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="282.5" y="27.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">step up at 0</text>
+<text x="282.5" y="154.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">step down at t₀</text>
+<text x="125.0" y="65.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">area A</text>
+<text x="188.0" y="103.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">t₀</text>
+<text x="44.0" y="40.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">A/t₀</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg5-definition');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
@@ -26514,19 +27669,89 @@ Zero initial conditions: $d/dt \to s$. Always check the output at $t = 0$ and at
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'For the equation $\ddot x(t) + 3\dot x(t) + 2x(t) = 5$, the solution $x(t)$ approaches which of the following values as $t \to \infty$?', 'For the equation $\ddot x(t) + 3\dot x(t) + 2x(t) = 5$, the solution $x(t)$ approaches which of the following values as $t \to \infty$?
-', '**Idea:** the roots of $s^2 + 3s + 2$ are $-1$ and $-2$, both negative, so the transient dies out and $x$ settles. In steady state the derivatives are zero.
+', '**Answer: (B) $\dfrac{5}{2}$.**
 
-**Steps:** $2x = 5$, so $x \to 5/2$ **(B)**.
+### The idea
+Think of a mass on a spring with some friction. Hang a steady weight of 5 on it. It moves, slows down and finally **stops** at a new place. When it has stopped, its speed is zero and its acceleration is zero. Only the spring holds the weight.
 
-**Check by final value theorem:** $X(s) = \dfrac{5}{s(s^2 + 3s + 2)}$ (zero initial conditions), $\lim sX(s) = 5/2$. ✓
+In the equation $\ddot x + 3\dot x + 2x = 5$:
+- $\ddot x$ is the acceleration,
+- $\dot x$ is the speed (this term is the friction),
+- $2x$ is the spring force,
+- 5 is the steady push.
+
+![x rises from 0 and settles at 2.5; at the end the slope is zero](fig:sol-aephe-2024-59)
+
+### First check that it really settles
+Without the push, try $x = e^{st}$. It gives $s^2 + 3s + 2 = 0$, that is $(s + 1)(s + 2) = 0$, so $s = -1$ and $s = -2$. Both are negative, so $e^{-t}$ and $e^{-2t}$ die out. The system settles.
+
+```formula
+When everything has settled, all derivatives are 0:
+$$2x_\text{final} = 5$$
+```
+
+### This question, step by step
+1. Roots are $-1$ and $-2$, so the changing part dies out.
+2. Put $\ddot x = 0$ and $\dot x = 0$: $2x = 5$.
+3. $x = \dfrac{5}{2} = 2.5$. Option **(B)**.
+
+**Check by the final value theorem:** $X(s) = \dfrac{5}{s(s^2 + 3s + 2)}$, and $\lim_{s \to 0} sX(s) = \dfrac{5}{2}$ ✓
+
+The starting values do not matter. They only change the path, not the end.
+
+### Why not the others
+- **(A) 0** is the final value when there is no push.
+- **(C) 5** forgets the 2 in front of $x$.
+- **(D) 10** multiplies by 2 in place of dividing.
+
+```remember
+Final value of a stable equation with a constant input: drop all the derivatives and solve what is left. But check first that the roots are negative.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q59. The same question came in GATE 2005.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-59', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For the equation $\ddot x(t) + 3\dot x(t) + 2x(t) = 5$, the solution $x(t)$ approaches which of the following values as $t \to \infty$?'), stem_md = 'For the equation $\ddot x(t) + 3\dot x(t) + 2x(t) = 5$, the solution $x(t)$ approaches which of the following values as $t \to \infty$?
-', solution_md = '**Idea:** the roots of $s^2 + 3s + 2$ are $-1$ and $-2$, both negative, so the transient dies out and $x$ settles. In steady state the derivatives are zero.
+', solution_md = '**Answer: (B) $\dfrac{5}{2}$.**
 
-**Steps:** $2x = 5$, so $x \to 5/2$ **(B)**.
+### The idea
+Think of a mass on a spring with some friction. Hang a steady weight of 5 on it. It moves, slows down and finally **stops** at a new place. When it has stopped, its speed is zero and its acceleration is zero. Only the spring holds the weight.
 
-**Check by final value theorem:** $X(s) = \dfrac{5}{s(s^2 + 3s + 2)}$ (zero initial conditions), $\lim sX(s) = 5/2$. ✓
+In the equation $\ddot x + 3\dot x + 2x = 5$:
+- $\ddot x$ is the acceleration,
+- $\dot x$ is the speed (this term is the friction),
+- $2x$ is the spring force,
+- 5 is the steady push.
+
+![x rises from 0 and settles at 2.5; at the end the slope is zero](fig:sol-aephe-2024-59)
+
+### First check that it really settles
+Without the push, try $x = e^{st}$. It gives $s^2 + 3s + 2 = 0$, that is $(s + 1)(s + 2) = 0$, so $s = -1$ and $s = -2$. Both are negative, so $e^{-t}$ and $e^{-2t}$ die out. The system settles.
+
+```formula
+When everything has settled, all derivatives are 0:
+$$2x_\text{final} = 5$$
+```
+
+### This question, step by step
+1. Roots are $-1$ and $-2$, so the changing part dies out.
+2. Put $\ddot x = 0$ and $\dot x = 0$: $2x = 5$.
+3. $x = \dfrac{5}{2} = 2.5$. Option **(B)**.
+
+**Check by the final value theorem:** $X(s) = \dfrac{5}{s(s^2 + 3s + 2)}$, and $\lim_{s \to 0} sX(s) = \dfrac{5}{2}$ ✓
+
+The starting values do not matter. They only change the path, not the end.
+
+### Why not the others
+- **(A) 0** is the final value when there is no push.
+- **(C) 5** forgets the 2 in front of $x$.
+- **(D) 10** multiplies by 2 in place of dividing.
+
+```remember
+Final value of a stable equation with a constant input: drop all the derivatives and solve what is left. But check first that the roots are negative.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q59. The same question came in GATE 2005.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-59', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '59', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26538,6 +27763,19 @@ Zero initial conditions: $d/dt \to s$. Always check the output at $t = 0$ and at
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '10', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aephe-2024-59', '<svg xmlns="http://www.w3.org/2000/svg" width="410" viewBox="0 0 410 205">
+<line x1="45.0" y1="155.0" x2="365.0" y2="155.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="367.0,155.0 361.0,152.0 361.0,158.0" fill="currentColor"/>
+<line x1="45.0" y1="155.0" x2="45.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="45.0,15.0 42.0,21.0 48.0,21.0" fill="currentColor"/>
+<text x="365.0" y="185.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t</text>
+<text x="51.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">x</text>
+<polyline points="45.0,155.0 46.9,154.9 48.9,154.4 50.8,153.8 52.8,152.9 54.7,151.8 56.6,150.6 58.6,149.2 60.5,147.7 62.4,146.1 64.4,144.4 66.3,142.6 68.2,140.8 70.2,138.9 72.1,136.9 74.1,134.9 76.0,132.9 77.9,130.9 79.9,128.9 81.8,126.9 83.8,124.8 85.7,122.8 87.6,120.8 89.6,118.8 91.5,116.8 93.4,114.9 95.4,113.0 97.3,111.1 99.2,109.2 101.2,107.4 103.1,105.6 105.1,103.8 107.0,102.1 108.9,100.4 110.9,98.8 112.8,97.1 114.8,95.6 116.7,94.0 118.6,92.5 120.6,91.0 122.5,89.6 124.4,88.2 126.4,86.9 128.3,85.6 130.2,84.3 132.2,83.0 134.1,81.8 136.1,80.7 138.0,79.5 139.9,78.4 141.9,77.3 143.8,76.3 145.8,75.3 147.7,74.3 149.6,73.4 151.6,72.5 153.5,71.6 155.4,70.7 157.4,69.9 159.3,69.1 161.2,68.3 163.2,67.5 165.1,66.8 167.1,66.1 169.0,65.4 170.9,64.8 172.9,64.1 174.8,63.5 176.8,62.9 178.7,62.3 180.6,61.8 182.6,61.3 184.5,60.7 186.4,60.2 188.4,59.8 190.3,59.3 192.2,58.8 194.2,58.4 196.1,58.0 198.1,57.6 200.0,57.2 201.9,56.8 203.9,56.4 205.8,56.1 207.8,55.8 209.7,55.4 211.6,55.1 213.6,54.8 215.5,54.5 217.4,54.2 219.4,54.0 221.3,53.7 223.3,53.4 225.2,53.2 227.1,53.0 229.1,52.7 231.0,52.5 232.9,52.3 234.9,52.1 236.8,51.9 238.8,51.7 240.7,51.5 242.6,51.3 244.6,51.2 246.5,51.0 248.4,50.8 250.4,50.7 252.3,50.6 254.2,50.4 256.2,50.3 258.1,50.1 260.1,50.0 262.0,49.9 263.9,49.8 265.9,49.7 267.8,49.6 269.8,49.4 271.7,49.3 273.6,49.2 275.6,49.2 277.5,49.1 279.4,49.0 281.4,48.9 283.3,48.8 285.2,48.7 287.2,48.7 289.1,48.6 291.1,48.5 293.0,48.4 294.9,48.4 296.9,48.3 298.8,48.3 300.8,48.2 302.7,48.1 304.6,48.1 306.6,48.0 308.5,48.0 310.4,47.9 312.4,47.9 314.3,47.8 316.2,47.8 318.2,47.8 320.1,47.7 322.1,47.7 324.0,47.6 325.9,47.6 327.9,47.6 329.8,47.5 331.8,47.5 333.7,47.5 335.6,47.4 337.6,47.4 339.5,47.4 341.4,47.4 343.4,47.3 345.3,47.3 347.2,47.3 349.2,47.3 351.1,47.2 353.1,47.2 355.0,47.2" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="45.0,46.7 355.0,46.7" fill="none" stroke="#1f9d55" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="40.0" y="46.7" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">2.5</text>
+<text x="282.7" y="76.3" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">flat: speed 0, acceleration 0</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg5-properties');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
@@ -27040,27 +28278,75 @@ Output exponents = system exponents + input exponents. Take away the ones in $h(
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Consider the function $F(s) = \dfrac{5}{s(s^2+3s+2)}$, where $F(s)$ is the Laplace transform of the function $f(t)$. The initial value of $f(t)$ is equal to', 'Consider the function $F(s) = \dfrac{5}{s(s^2+3s+2)}$, where $F(s)$ is the Laplace transform of the function $f(t)$. The initial value of $f(t)$ is equal to
-', '**Idea:** $f(0^+) = \lim_{s\to\infty} sF(s)$.
+', '**Answer: (D) 0.**
 
-**Steps:** $\lim \dfrac{5}{s^2+3s+2} = $ **0**.
+### The idea
+We want only the value of $f(t)$ at the very start. Two shortcuts read values straight from $F(s)$:
 
-**Trap:** 5/2 is the **final** value ($s \to 0$).
+```formula
+$$f(0^+) = \lim_{s \to \infty} sF(s), \qquad f(\infty) = \lim_{s \to 0} sF(s)$$
+Start: large $s$. End: small $s$.
+```
 
-**Also remember:** a denominator two degrees higher than the numerator always gives $f(0^+) = 0$.
+Why? A large $s$ belongs to fast things and short times. A small $s$ belongs to slow things and long times.
 
-**Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q34, word for word.
+![How a signal starts: if the bottom is two or more degrees higher, it starts at 0; if one degree, it starts at the ratio of the leading numbers](fig:sol-gate-2004-22)
+
+### This question, step by step
+1. $sF(s) = s \times \dfrac{5}{s(s^2 + 3s + 2)} = \dfrac{5}{s^2 + 3s + 2}$.
+2. Let $s$ grow: the bottom becomes huge while the top stays 5.
+3. The limit is **0**. Option **(D)**.
+
+**Full check:** $f(t) = \dfrac52 - 5e^{-t} + \dfrac52e^{-2t}$. At $t = 0$: $2.5 - 5 + 2.5 = 0$ ✓
+
+**Sense check:** the bottom of $F(s)$ has degree 3, the top degree 0. With so many integrations the signal cannot jump at the start. It must grow from zero.
+
+### Why not the others
+- **(B) 5/2** is the **final** value: put $s = 0$ in $\dfrac{5}{s^2 + 3s + 2}$. This is the main trap. Read whether "initial" or "final" is asked.
+- **(A) 5** is only the number on top.
+- **(C) 5/3** comes from dividing by the middle number.
+
+```remember
+Bottom two or more degrees higher than the top: starts at 0. One degree higher: starts at the ratio of the leading numbers.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q34, word for word. It came first in GATE 2004.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2004-22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider the function $F(s) = \dfrac{5}{s(s^2+3s+2)}$, where $F(s)$ is the Laplace transform of the function $f(t)$. The initial value of $f(t)$ is equal to'), stem_md = 'Consider the function $F(s) = \dfrac{5}{s(s^2+3s+2)}$, where $F(s)$ is the Laplace transform of the function $f(t)$. The initial value of $f(t)$ is equal to
-', solution_md = '**Idea:** $f(0^+) = \lim_{s\to\infty} sF(s)$.
+', solution_md = '**Answer: (D) 0.**
 
-**Steps:** $\lim \dfrac{5}{s^2+3s+2} = $ **0**.
+### The idea
+We want only the value of $f(t)$ at the very start. Two shortcuts read values straight from $F(s)$:
 
-**Trap:** 5/2 is the **final** value ($s \to 0$).
+```formula
+$$f(0^+) = \lim_{s \to \infty} sF(s), \qquad f(\infty) = \lim_{s \to 0} sF(s)$$
+Start: large $s$. End: small $s$.
+```
 
-**Also remember:** a denominator two degrees higher than the numerator always gives $f(0^+) = 0$.
+Why? A large $s$ belongs to fast things and short times. A small $s$ belongs to slow things and long times.
 
-**Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q34, word for word.
+![How a signal starts: if the bottom is two or more degrees higher, it starts at 0; if one degree, it starts at the ratio of the leading numbers](fig:sol-gate-2004-22)
+
+### This question, step by step
+1. $sF(s) = s \times \dfrac{5}{s(s^2 + 3s + 2)} = \dfrac{5}{s^2 + 3s + 2}$.
+2. Let $s$ grow: the bottom becomes huge while the top stays 5.
+3. The limit is **0**. Option **(D)**.
+
+**Full check:** $f(t) = \dfrac52 - 5e^{-t} + \dfrac52e^{-2t}$. At $t = 0$: $2.5 - 5 + 2.5 = 0$ ✓
+
+**Sense check:** the bottom of $F(s)$ has degree 3, the top degree 0. With so many integrations the signal cannot jump at the start. It must grow from zero.
+
+### Why not the others
+- **(B) 5/2** is the **final** value: put $s = 0$ in $\dfrac{5}{s^2 + 3s + 2}$. This is the main trap. Read whether "initial" or "final" is asked.
+- **(A) 5** is only the number on top.
+- **(C) 5/3** comes from dividing by the middle number.
+
+```remember
+Bottom two or more degrees higher than the top: starts at 0. One degree higher: starts at the ratio of the leading numbers.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q34, word for word. It came first in GATE 2004.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2004-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '22', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27072,6 +28358,64 @@ Output exponents = system exponents + input exponents. Take away the ones in $h(
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '5/3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2004-22', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 240">
+<line x1="30.0" y1="160.0" x2="210.0" y2="160.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="212.0,160.0 206.0,157.0 206.0,163.0" fill="currentColor"/>
+<line x1="30.0" y1="160.0" x2="30.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="30.0,40.0 27.0,46.0 33.0,46.0" fill="currentColor"/>
+<text x="216.0" y="160.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="23.0" y="171.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="86.7" y1="157.0" x2="86.7" y2="163.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="86.7" y="173.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="143.3" y1="157.0" x2="143.3" y2="163.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="143.3" y="173.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="27.0" y1="126.7" x2="33.0" y2="126.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="24.0" y="126.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="27.0" y1="60.0" x2="33.0" y2="60.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="24.0" y="60.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">3</text>
+<polyline points="30.0,160.0 31.1,160.0 32.1,159.9 33.2,159.8 34.2,159.6 35.3,159.3 36.4,159.1 37.4,158.7 38.5,158.4 39.6,158.0 40.6,157.6 41.7,157.1 42.8,156.6 43.8,156.1 44.9,155.6 45.9,155.0 47.0,154.4 48.1,153.8 49.1,153.2 50.2,152.5 51.2,151.9 52.3,151.2 53.4,150.5 54.4,149.8 55.5,149.1 56.6,148.3 57.6,147.6 58.7,146.8 59.8,146.1 60.8,145.3 61.9,144.6 62.9,143.8 64.0,143.0 65.1,142.3 66.1,141.5 67.2,140.7 68.2,139.9 69.3,139.1 70.4,138.4 71.4,137.6 72.5,136.8 73.6,136.0 74.6,135.2 75.7,134.5 76.8,133.7 77.8,132.9 78.9,132.2 79.9,131.4 81.0,130.7 82.1,129.9 83.1,129.2 84.2,128.4 85.2,127.7 86.3,126.9 87.4,126.2 88.4,125.5 89.5,124.8 90.6,124.1 91.6,123.4 92.7,122.7 93.8,122.0 94.8,121.3 95.9,120.6 96.9,120.0 98.0,119.3 99.1,118.7 100.1,118.0 101.2,117.4 102.2,116.7 103.3,116.1 104.4,115.5 105.4,114.9 106.5,114.3 107.6,113.7 108.6,113.1 109.7,112.5 110.8,111.9 111.8,111.4 112.9,110.8 113.9,110.3 115.0,109.7 116.1,109.2 117.1,108.6 118.2,108.1 119.2,107.6 120.3,107.1 121.4,106.6 122.4,106.1 123.5,105.6 124.6,105.1 125.6,104.6 126.7,104.2 127.8,103.7 128.8,103.3 129.9,102.8 130.9,102.4 132.0,101.9 133.1,101.5 134.1,101.1 135.2,100.7 136.2,100.3 137.3,99.9 138.4,99.5 139.4,99.1 140.5,98.7 141.6,98.3 142.6,97.9 143.7,97.6 144.8,97.2 145.8,96.9 146.9,96.5 147.9,96.2 149.0,95.8 150.1,95.5 151.1,95.2 152.2,94.8 153.2,94.5 154.3,94.2 155.4,93.9 156.4,93.6 157.5,93.3 158.6,93.0 159.6,92.7 160.7,92.4 161.8,92.2 162.8,91.9 163.9,91.6 164.9,91.4 166.0,91.1 167.1,90.8 168.1,90.6 169.2,90.3 170.2,90.1 171.3,89.9 172.4,89.6 173.4,89.4 174.5,89.2 175.6,88.9 176.6,88.7 177.7,88.5 178.8,88.3 179.8,88.1 180.9,87.9 181.9,87.7 183.0,87.5 184.1,87.3 185.1,87.1 186.2,86.9 187.2,86.7 188.3,86.6 189.4,86.4 190.4,86.2 191.5,86.0 192.6,85.9 193.6,85.7 194.7,85.5 195.8,85.4 196.8,85.2 197.9,85.1 198.9,84.9 200.0,84.8" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="30.0" cy="160.0" r="4" fill="#2f6bff"/>
+<text x="125.0" y="28.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">gap 2 or more: starts at 0</text>
+<text x="125.0" y="198.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">5/(s(s² + 3s + 2))</text>
+<line x1="255.0" y1="148.1" x2="435.0" y2="148.1" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="437.0,148.1 431.0,145.1 431.0,151.1" fill="currentColor"/>
+<line x1="255.0" y1="160.0" x2="255.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="255.0,40.0 252.0,46.0 258.0,46.0" fill="currentColor"/>
+<text x="441.0" y="148.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="248.0" y="159.1" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="311.7" y1="145.1" x2="311.7" y2="151.1" stroke="currentColor" stroke-width="1.2"/>
+<text x="311.7" y="161.1" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="368.3" y1="145.1" x2="368.3" y2="151.1" stroke="currentColor" stroke-width="1.2"/>
+<text x="368.3" y="161.1" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="252.0" y1="118.4" x2="258.0" y2="118.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="249.0" y="118.4" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="252.0" y1="58.9" x2="258.0" y2="58.9" stroke="currentColor" stroke-width="1.2"/>
+<text x="249.0" y="58.9" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">3</text>
+<polyline points="255.0,58.9 256.1,71.9 257.1,83.2 258.2,93.0 259.2,101.5 260.3,108.9 261.4,115.2 262.4,120.7 263.5,125.5 264.6,129.5 265.6,133.0 266.7,136.1 267.8,138.6 268.8,140.8 269.9,142.7 270.9,144.3 272.0,145.6 273.1,146.8 274.1,147.7 275.2,148.5 276.2,149.1 277.3,149.7 278.4,150.1 279.4,150.5 280.5,150.7 281.6,150.9 282.6,151.1 283.7,151.2 284.8,151.2 285.8,151.3 286.9,151.3 287.9,151.3 289.0,151.2 290.1,151.2 291.1,151.1 292.2,151.1 293.2,151.0 294.3,150.9 295.4,150.8 296.4,150.7 297.5,150.6 298.6,150.5 299.6,150.4 300.7,150.3 301.8,150.2 302.8,150.1 303.9,150.1 304.9,150.0 306.0,149.9 307.1,149.8 308.1,149.7 309.2,149.6 310.2,149.6 311.3,149.5 312.4,149.4 313.4,149.4 314.5,149.3 315.6,149.2 316.6,149.2 317.7,149.1 318.8,149.1 319.8,149.0 320.9,149.0 321.9,148.9 323.0,148.9 324.1,148.9 325.1,148.8 326.2,148.8 327.2,148.7 328.3,148.7 329.4,148.7 330.4,148.6 331.5,148.6 332.6,148.6 333.6,148.6 334.7,148.5 335.8,148.5 336.8,148.5 337.9,148.5 338.9,148.5 340.0,148.4 341.1,148.4 342.1,148.4 343.2,148.4 344.2,148.4 345.3,148.4 346.4,148.3 347.4,148.3 348.5,148.3 349.6,148.3 350.6,148.3 351.7,148.3 352.8,148.3 353.8,148.3 354.9,148.3 355.9,148.2 357.0,148.2 358.1,148.2 359.1,148.2 360.2,148.2 361.2,148.2 362.3,148.2 363.4,148.2 364.4,148.2 365.5,148.2 366.6,148.2 367.6,148.2 368.7,148.2 369.8,148.2 370.8,148.2 371.9,148.2 372.9,148.2 374.0,148.2 375.1,148.2 376.1,148.2 377.2,148.2 378.2,148.2 379.3,148.1 380.4,148.1 381.4,148.1 382.5,148.1 383.6,148.1 384.6,148.1 385.7,148.1 386.8,148.1 387.8,148.1 388.9,148.1 389.9,148.1 391.0,148.1 392.1,148.1 393.1,148.1 394.2,148.1 395.2,148.1 396.3,148.1 397.4,148.1 398.4,148.1 399.5,148.1 400.6,148.1 401.6,148.1 402.7,148.1 403.8,148.1 404.8,148.1 405.9,148.1 406.9,148.1 408.0,148.1 409.1,148.1 410.1,148.1 411.2,148.1 412.2,148.1 413.3,148.1 414.4,148.1 415.4,148.1 416.5,148.1 417.6,148.1 418.6,148.1 419.7,148.1 420.8,148.1 421.8,148.1 422.9,148.1 423.9,148.1 425.0,148.1" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="255.0" cy="58.9" r="4" fill="#1f9d55"/>
+<text x="350.0" y="28.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">gap 1: starts at 3 (= 3/1)</text>
+<text x="350.0" y="198.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">(3s + 5)/(s² + 10s + 21)</text>
+<line x1="480.0" y1="160.0" x2="660.0" y2="160.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="662.0,160.0 656.0,157.0 656.0,163.0" fill="currentColor"/>
+<line x1="480.0" y1="160.0" x2="480.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="480.0,40.0 477.0,46.0 483.0,46.0" fill="currentColor"/>
+<text x="666.0" y="160.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="473.0" y="171.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="536.7" y1="157.0" x2="536.7" y2="163.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="536.7" y="173.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="593.3" y1="157.0" x2="593.3" y2="163.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="593.3" y="173.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="477.0" y1="126.7" x2="483.0" y2="126.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="474.0" y="126.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polyline points="480.0,126.7 481.1,127.3 482.1,127.9 483.2,128.5 484.2,129.1 485.3,129.6 486.4,130.2 487.4,130.8 488.5,131.3 489.6,131.8 490.6,132.4 491.7,132.9 492.8,133.4 493.8,133.9 494.9,134.4 495.9,134.8 497.0,135.3 498.1,135.8 499.1,136.2 500.2,136.7 501.2,137.1 502.3,137.5 503.4,137.9 504.4,138.3 505.5,138.7 506.6,139.1 507.6,139.5 508.7,139.9 509.8,140.3 510.8,140.6 511.9,141.0 512.9,141.4 514.0,141.7 515.1,142.0 516.1,142.4 517.2,142.7 518.2,143.0 519.3,143.3 520.4,143.7 521.4,144.0 522.5,144.3 523.6,144.5 524.6,144.8 525.7,145.1 526.8,145.4 527.8,145.7 528.9,145.9 529.9,146.2 531.0,146.4 532.1,146.7 533.1,146.9 534.2,147.2 535.2,147.4 536.3,147.7 537.4,147.9 538.4,148.1 539.5,148.3 540.6,148.6 541.6,148.8 542.7,149.0 543.8,149.2 544.8,149.4 545.9,149.6 546.9,149.8 548.0,150.0 549.1,150.1 550.1,150.3 551.2,150.5 552.2,150.7 553.3,150.9 554.4,151.0 555.4,151.2 556.5,151.4 557.6,151.5 558.6,151.7 559.7,151.8 560.8,152.0 561.8,152.1 562.9,152.3 563.9,152.4 565.0,152.6 566.1,152.7 567.1,152.8 568.2,153.0 569.2,153.1 570.3,153.2 571.4,153.4 572.4,153.5 573.5,153.6 574.6,153.7 575.6,153.8 576.7,153.9 577.8,154.1 578.8,154.2 579.9,154.3 580.9,154.4 582.0,154.5 583.1,154.6 584.1,154.7 585.2,154.8 586.2,154.9 587.3,155.0 588.4,155.1 589.4,155.2 590.5,155.3 591.6,155.3 592.6,155.4 593.7,155.5 594.8,155.6 595.8,155.7 596.9,155.8 597.9,155.8 599.0,155.9 600.1,156.0 601.1,156.1 602.2,156.1 603.2,156.2 604.3,156.3 605.4,156.4 606.4,156.4 607.5,156.5 608.6,156.6 609.6,156.6 610.7,156.7 611.8,156.7 612.8,156.8 613.9,156.9 614.9,156.9 616.0,157.0 617.1,157.0 618.1,157.1 619.2,157.1 620.2,157.2 621.3,157.2 622.4,157.3 623.4,157.3 624.5,157.4 625.6,157.4 626.6,157.5 627.7,157.5 628.8,157.6 629.8,157.6 630.9,157.7 631.9,157.7 633.0,157.8 634.1,157.8 635.1,157.8 636.2,157.9 637.2,157.9 638.3,158.0 639.4,158.0 640.4,158.0 641.5,158.1 642.6,158.1 643.6,158.1 644.7,158.2 645.8,158.2 646.8,158.2 647.9,158.3 648.9,158.3 650.0,158.3" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="482.0" y1="160.0" x2="482.0" y2="63.7" stroke="#e5484d" stroke-width="2.2"/><polygon points="482.0,56.7 478.0,64.7 486.0,64.7" fill="currentColor"/>
+<text x="490.0" y="60.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">δ(t)</text>
+<circle cx="480.0" cy="126.7" r="4" fill="#e5484d"/>
+<text x="575.0" y="28.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">gap 0: impulse at 0, then 1</text>
+<text x="575.0" y="198.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">(s + 2)/(s + 1) = 1 + 1/(s + 1)</text>
+<text x="345.0" y="225.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Degree gap = (degree of denominator) − (degree of numerator). It decides how the signal starts.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg5-laplace');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
@@ -27129,23 +28473,79 @@ Output exponents = system exponents + input exponents. Take away the ones in $h(
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', '$u(t)$ represents the unit step function. The Laplace transform of $u(t-\tau)$ is', '$u(t)$ represents the unit step function. The Laplace transform of $u(t-\tau)$ is
-', '**Idea:** Time shift: $f(t-a)u(t-a) \leftrightarrow e^{-as}F(s)$.
+', '**Answer: (B) $\dfrac{e^{-s\tau}}{s}$.**
 
-**Steps:** $\mathcal{L}\{u(t)\} = 1/s$, so $u(t-\tau) \leftrightarrow$ **$e^{-s\tau}/s$** (B).
+### The idea
+$u(t)$ is a switch closed at $t = 0$. $u(t - \tau)$ is the **same** switch, closed $\tau$ seconds later. The shape is the same, only the moment has changed.
 
-**Trap:** $e^{-s\tau}$ alone is a delayed impulse $\delta(t-\tau)$.
+In the Laplace world a delay is just a stamp put on the formula: $e^{-s\tau}$.
 
-**Also remember:** a delay changes phase only, never the magnitude.
+![The step moved to the right by tau: the same formula with the stamp e^(−s tau)](fig:sol-aegcl-2023-100)
+
+### Where it comes from
+The Laplace transform is the area under $f(t)e^{-st}$. The step is zero until $\tau$, so the area starts there:
+
+$$\int_\tau^\infty e^{-st}\,dt = \left[\frac{e^{-st}}{-s}\right]_\tau^\infty = \frac{e^{-s\tau}}{s}$$
+
+```formula
+$$f(t - \tau)\,u(t - \tau) \;\leftrightarrow\; e^{-s\tau}F(s)$$
+```
+
+### This question, step by step
+1. $u(t) \leftrightarrow \dfrac1s$.
+2. Delay $\tau$: multiply by $e^{-s\tau}$.
+3. $\dfrac{e^{-s\tau}}{s}$. Option **(B)**.
+
+**Check:** with $\tau = 0$ we must get $\dfrac1s$ back ✓. Option (A) would be infinite. Out.
+
+### Why not the others
+- **(D) $e^{-s\tau}$** is a delayed **impulse** $\delta(t - \tau)$. The $\frac1s$ of the step is missing. This is the main trap.
+- **(C) $\dfrac{1}{s - \tau}$** is $e^{\tau t}$, a growing curve. A shift in $s$ belongs to a multiplication by $e^{at}$, not to a delay.
+- **(A)** would come from stretching time.
+
+```remember
+Shift in **time** → multiply by $e^{-s\tau}$. Shift in **s** → multiply by $e^{at}$ in time.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q100.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-100', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '$u(t)$ represents the unit step function. The Laplace transform of $u(t-\tau)$ is'), stem_md = '$u(t)$ represents the unit step function. The Laplace transform of $u(t-\tau)$ is
-', solution_md = '**Idea:** Time shift: $f(t-a)u(t-a) \leftrightarrow e^{-as}F(s)$.
+', solution_md = '**Answer: (B) $\dfrac{e^{-s\tau}}{s}$.**
 
-**Steps:** $\mathcal{L}\{u(t)\} = 1/s$, so $u(t-\tau) \leftrightarrow$ **$e^{-s\tau}/s$** (B).
+### The idea
+$u(t)$ is a switch closed at $t = 0$. $u(t - \tau)$ is the **same** switch, closed $\tau$ seconds later. The shape is the same, only the moment has changed.
 
-**Trap:** $e^{-s\tau}$ alone is a delayed impulse $\delta(t-\tau)$.
+In the Laplace world a delay is just a stamp put on the formula: $e^{-s\tau}$.
 
-**Also remember:** a delay changes phase only, never the magnitude.
+![The step moved to the right by tau: the same formula with the stamp e^(−s tau)](fig:sol-aegcl-2023-100)
+
+### Where it comes from
+The Laplace transform is the area under $f(t)e^{-st}$. The step is zero until $\tau$, so the area starts there:
+
+$$\int_\tau^\infty e^{-st}\,dt = \left[\frac{e^{-st}}{-s}\right]_\tau^\infty = \frac{e^{-s\tau}}{s}$$
+
+```formula
+$$f(t - \tau)\,u(t - \tau) \;\leftrightarrow\; e^{-s\tau}F(s)$$
+```
+
+### This question, step by step
+1. $u(t) \leftrightarrow \dfrac1s$.
+2. Delay $\tau$: multiply by $e^{-s\tau}$.
+3. $\dfrac{e^{-s\tau}}{s}$. Option **(B)**.
+
+**Check:** with $\tau = 0$ we must get $\dfrac1s$ back ✓. Option (A) would be infinite. Out.
+
+### Why not the others
+- **(D) $e^{-s\tau}$** is a delayed **impulse** $\delta(t - \tau)$. The $\frac1s$ of the step is missing. This is the main trap.
+- **(C) $\dfrac{1}{s - \tau}$** is $e^{\tau t}$, a growing curve. A shift in $s$ belongs to a multiplication by $e^{at}$, not to a delay.
+- **(A)** would come from stretching time.
+
+```remember
+Shift in **time** → multiply by $e^{-s\tau}$. Shift in **s** → multiply by $e^{at}$ in time.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q100.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-100', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '100', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27156,6 +28556,20 @@ Output exponents = system exponents + input exponents. Take away the ones in $h(
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{1}{s - \tau}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$e^{-s\tau}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aegcl-2023-100', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 165">
+<line x1="40.0" y1="125.0" x2="380.0" y2="125.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="382.0,125.0 376.0,122.0 376.0,128.0" fill="currentColor"/>
+<line x1="40.0" y1="125.0" x2="40.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="40.0,10.0 37.0,16.0 43.0,16.0" fill="currentColor"/>
+<text x="380.0" y="155.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t</text>
+<polyline points="40.0,125.0 40.0,50.0 370.0,50.0" fill="none" stroke="#8a8f98" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polyline points="40.0,125.0 172.0,125.0 172.0,50.0 370.0,50.0" fill="none" stroke="#2f6bff" stroke-width="3" stroke-linejoin="round"/>
+<line x1="46.6" y1="87.5" x2="156.4" y2="87.5" stroke="#e5484d" stroke-width="2.4"/><polygon points="165.4,87.5 156.4,91.5 156.4,83.5" fill="#e5484d"/>
+<text x="106.0" y="74.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">later by τ</text>
+<line x1="172.0" y1="122.0" x2="172.0" y2="128.0" stroke="currentColor" stroke-width="1.2"/><text x="172.0" y="140.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">τ</text>
+<text x="271.0" y="36.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">u(t − τ)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg5-definition');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
@@ -27217,23 +28631,77 @@ Output exponents = system exponents + input exponents. Take away the ones in $h(
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The Laplace transform of $x(t)$ is $X(s) = \dfrac{s+2}{s^2+2s-2}$. The initial value of $x(t)$ is', 'The Laplace transform of $x(t)$ is $X(s) = \dfrac{s+2}{s^2+2s-2}$. The initial value of $x(t)$ is
-', '**Idea:** $x(0^+) = \lim_{s\to\infty} sX(s)$.
+', '**Answer: (A) 1.**
 
-**Steps:** $\lim \dfrac{s^2+2s}{s^2+2s-2} = $ **1**.
+### The idea
+$X(s)$ is the same signal as $x(t)$, written in another language. Sometimes we want only **one value** of $x(t)$, the one right after the start. We need not translate everything back. There is a shortcut.
 
-**Trap:** The initial value theorem works even though the system has a right-half pole; only the final value theorem needs stability.
+![The weight s·e^(−st): for a large s it is crowded near t = 0+, so it picks out the first value](fig:sol-uto-2025-18)
 
-**Also remember:** $-1 = X(0)$ is not an initial value.
+### Where the shortcut comes from
+$sX(s) = \int s\,e^{-st}x(t)\,dt$. The factor $s\,e^{-st}$ has a total area of 1. When $s$ is very large, all this area sits right at the start. So the integral sees only the first value $x(0^+)$.
+
+```formula
+$$x(0^+) = \lim_{s \to \infty} sX(s) \quad\text{(initial value theorem)}$$
+Large $s$ = small time.
+```
+
+### This question, step by step
+1. $sX(s) = \dfrac{s(s + 2)}{s^2 + 2s - 2} = \dfrac{s^2 + 2s}{s^2 + 2s - 2}$.
+2. For very large $s$ only the highest powers count: $\dfrac{s^2}{s^2}$.
+3. The limit is **1**. Option **(A)**.
+
+**In two seconds:** if the bottom is exactly **one** degree higher than the top, the initial value is the ratio of the leading numbers. Here $\dfrac{1}{1} = 1$.
+
+### Why not the others
+- $\dfrac{2}{-2} = -1$ is $X(0)$. It is the area under $x(t)$ on paper, not a starting value.
+- **(D) 0** would be right if the bottom were two or more degrees higher.
+- **(B)** and **(C)** do not come from any theorem.
+
+**One more thing:** the bottom $s^2 + 2s - 2$ has a root on the right side ($s = 0.73$), so $x(t)$ grows without end. The **final** value theorem may not be used. But the **initial** one is still fine, because it looks only at the start.
+
+```remember
+Start: $s \to \infty$. End: $s \to 0$ (only if stable). Both use $sX(s)$, not $X(s)$.
+```
+
+**Asked before (APSC):** Urban Tech Officer 2025 Q18.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The Laplace transform of $x(t)$ is $X(s) = \dfrac{s+2}{s^2+2s-2}$. The initial value of $x(t)$ is'), stem_md = 'The Laplace transform of $x(t)$ is $X(s) = \dfrac{s+2}{s^2+2s-2}$. The initial value of $x(t)$ is
-', solution_md = '**Idea:** $x(0^+) = \lim_{s\to\infty} sX(s)$.
+', solution_md = '**Answer: (A) 1.**
 
-**Steps:** $\lim \dfrac{s^2+2s}{s^2+2s-2} = $ **1**.
+### The idea
+$X(s)$ is the same signal as $x(t)$, written in another language. Sometimes we want only **one value** of $x(t)$, the one right after the start. We need not translate everything back. There is a shortcut.
 
-**Trap:** The initial value theorem works even though the system has a right-half pole; only the final value theorem needs stability.
+![The weight s·e^(−st): for a large s it is crowded near t = 0+, so it picks out the first value](fig:sol-uto-2025-18)
 
-**Also remember:** $-1 = X(0)$ is not an initial value.
+### Where the shortcut comes from
+$sX(s) = \int s\,e^{-st}x(t)\,dt$. The factor $s\,e^{-st}$ has a total area of 1. When $s$ is very large, all this area sits right at the start. So the integral sees only the first value $x(0^+)$.
+
+```formula
+$$x(0^+) = \lim_{s \to \infty} sX(s) \quad\text{(initial value theorem)}$$
+Large $s$ = small time.
+```
+
+### This question, step by step
+1. $sX(s) = \dfrac{s(s + 2)}{s^2 + 2s - 2} = \dfrac{s^2 + 2s}{s^2 + 2s - 2}$.
+2. For very large $s$ only the highest powers count: $\dfrac{s^2}{s^2}$.
+3. The limit is **1**. Option **(A)**.
+
+**In two seconds:** if the bottom is exactly **one** degree higher than the top, the initial value is the ratio of the leading numbers. Here $\dfrac{1}{1} = 1$.
+
+### Why not the others
+- $\dfrac{2}{-2} = -1$ is $X(0)$. It is the area under $x(t)$ on paper, not a starting value.
+- **(D) 0** would be right if the bottom were two or more degrees higher.
+- **(B)** and **(C)** do not come from any theorem.
+
+**One more thing:** the bottom $s^2 + 2s - 2$ has a root on the right side ($s = 0.73$), so $x(t)$ grows without end. The **final** value theorem may not be used. But the **initial** one is still fine, because it looks only at the start.
+
+```remember
+Start: $s \to \infty$. End: $s \to 0$ (only if stable). Both use $sX(s)$, not $X(s)$.
+```
+
+**Asked before (APSC):** Urban Tech Officer 2025 Q18.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27244,6 +28712,38 @@ Output exponents = system exponents + input exponents. Take away the ones in $h(
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '−13', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-uto-2025-18', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 255">
+<line x1="60.0" y1="205.0" x2="590.0" y2="205.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="592.0,205.0 586.0,202.0 586.0,208.0" fill="currentColor"/>
+<line x1="60.0" y1="205.0" x2="60.0" y2="37.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,35.0 57.0,41.0 63.0,41.0" fill="currentColor"/>
+<text x="596.0" y="205.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="53.0" y="216.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="190.0" y1="202.0" x2="190.0" y2="208.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="190.0" y="218.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="320.0" y1="202.0" x2="320.0" y2="208.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="320.0" y="218.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="450.0" y1="202.0" x2="450.0" y2="208.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="450.0" y="218.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="580.0" y1="202.0" x2="580.0" y2="208.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="580.0" y="218.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="57.0" y1="167.8" x2="63.0" y2="167.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="54.0" y="167.8" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="57.0" y1="56.2" x2="63.0" y2="56.2" stroke="currentColor" stroke-width="1.2"/>
+<text x="54.0" y="56.2" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">4</text>
+<polygon points="60.0,205.0 60.0,186.4 64.3,186.7 68.7,187.0 73.0,187.3 77.3,187.6 81.7,187.9 86.0,188.2 90.3,188.4 94.7,188.7 99.0,189.0 103.3,189.3 107.7,189.5 112.0,189.8 116.3,190.0 120.7,190.3 125.0,190.5 129.3,190.8 133.7,191.0 138.0,191.2 142.3,191.4 146.7,191.7 151.0,191.9 155.3,192.1 159.7,192.3 164.0,192.5 168.3,192.7 172.7,192.9 177.0,193.1 181.3,193.3 185.7,193.5 190.0,193.7 194.3,193.9 198.7,194.1 203.0,194.3 207.3,194.4 211.7,194.6 216.0,194.8 220.3,195.0 224.7,195.1 229.0,195.3 233.3,195.4 237.7,195.6 242.0,195.8 246.3,195.9 250.7,196.1 255.0,196.2 259.3,196.4 263.7,196.5 268.0,196.6 272.3,196.8 276.7,196.9 281.0,197.0 285.3,197.2 289.7,197.3 294.0,197.4 298.3,197.6 302.7,197.7 307.0,197.8 311.3,197.9 315.7,198.0 320.0,198.2 324.3,198.3 328.7,198.4 333.0,198.5 337.3,198.6 341.7,198.7 346.0,198.8 350.3,198.9 354.7,199.0 359.0,199.1 363.3,199.2 367.7,199.3 372.0,199.4 376.3,199.5 380.7,199.6 385.0,199.7 389.3,199.8 393.7,199.8 398.0,199.9 402.3,200.0 406.7,200.1 411.0,200.2 415.3,200.3 419.7,200.3 424.0,200.4 428.3,200.5 432.7,200.6 437.0,200.6 441.3,200.7 445.7,200.8 450.0,200.8 454.3,200.9 458.7,201.0 463.0,201.1 467.3,201.1 471.7,201.2 476.0,201.2 480.3,201.3 484.7,201.4 489.0,201.4 493.3,201.5 497.7,201.5 502.0,201.6 506.3,201.7 510.7,201.7 515.0,201.8 519.3,201.8 523.7,201.9 528.0,201.9 532.3,202.0 536.7,202.0 541.0,202.1 545.3,202.1 549.7,202.2 554.0,202.2 558.3,202.3 562.7,202.3 567.0,202.4 571.3,202.4 575.7,202.4 580.0,202.5 580.0,205.0" fill="#2f6bff" fill-opacity="0.08" stroke="none"/>
+<polyline points="60.0,186.4 61.7,186.5 63.5,186.6 65.2,186.8 66.9,186.9 68.7,187.0 70.4,187.1 72.1,187.2 73.9,187.4 75.6,187.5 77.3,187.6 79.1,187.7 80.8,187.8 82.5,187.9 84.3,188.1 86.0,188.2 87.7,188.3 89.5,188.4 91.2,188.5 92.9,188.6 94.7,188.7 96.4,188.8 98.1,188.9 99.9,189.0 101.6,189.1 103.3,189.3 105.1,189.4 106.8,189.5 108.5,189.6 110.3,189.7 112.0,189.8 113.7,189.9 115.5,190.0 117.2,190.1 118.9,190.2 120.7,190.3 122.4,190.4 124.1,190.5 125.9,190.6 127.6,190.7 129.3,190.8 131.1,190.8 132.8,190.9 134.5,191.0 136.3,191.1 138.0,191.2 139.7,191.3 141.5,191.4 143.2,191.5 144.9,191.6 146.7,191.7 148.4,191.8 150.1,191.8 151.9,191.9 153.6,192.0 155.3,192.1 157.1,192.2 158.8,192.3 160.5,192.4 162.3,192.4 164.0,192.5 165.7,192.6 167.5,192.7 169.2,192.8 170.9,192.9 172.7,192.9 174.4,193.0 176.1,193.1 177.9,193.2 179.6,193.3 181.3,193.3 183.1,193.4 184.8,193.5 186.5,193.6 188.3,193.6 190.0,193.7 191.7,193.8 193.5,193.9 195.2,193.9 196.9,194.0 198.7,194.1 200.4,194.2 202.1,194.2 203.9,194.3 205.6,194.4 207.3,194.4 209.1,194.5 210.8,194.6 212.5,194.7 214.3,194.7 216.0,194.8 217.7,194.9 219.5,194.9 221.2,195.0 222.9,195.1 224.7,195.1 226.4,195.2 228.1,195.3 229.9,195.3 231.6,195.4 233.3,195.4 235.1,195.5 236.8,195.6 238.5,195.6 240.3,195.7 242.0,195.8 243.7,195.8 245.5,195.9 247.2,195.9 248.9,196.0 250.7,196.1 252.4,196.1 254.1,196.2 255.9,196.2 257.6,196.3 259.3,196.4 261.1,196.4 262.8,196.5 264.5,196.5 266.3,196.6 268.0,196.6 269.7,196.7 271.5,196.8 273.2,196.8 274.9,196.9 276.7,196.9 278.4,197.0 280.1,197.0 281.9,197.1 283.6,197.1 285.3,197.2 287.1,197.2 288.8,197.3 290.5,197.3 292.3,197.4 294.0,197.4 295.7,197.5 297.5,197.5 299.2,197.6 300.9,197.6 302.7,197.7 304.4,197.7 306.1,197.8 307.9,197.8 309.6,197.9 311.3,197.9 313.1,198.0 314.8,198.0 316.5,198.1 318.3,198.1 320.0,198.2 321.7,198.2 323.5,198.2 325.2,198.3 326.9,198.3 328.7,198.4 330.4,198.4 332.1,198.5 333.9,198.5 335.6,198.6 337.3,198.6 339.1,198.6 340.8,198.7 342.5,198.7 344.3,198.8 346.0,198.8 347.7,198.8 349.5,198.9 351.2,198.9 352.9,199.0 354.7,199.0 356.4,199.0 358.1,199.1 359.9,199.1 361.6,199.2 363.3,199.2 365.1,199.2 366.8,199.3 368.5,199.3 370.3,199.4 372.0,199.4 373.7,199.4 375.5,199.5 377.2,199.5 378.9,199.5 380.7,199.6 382.4,199.6 384.1,199.7 385.9,199.7 387.6,199.7 389.3,199.8 391.1,199.8 392.8,199.8 394.5,199.9 396.3,199.9 398.0,199.9 399.7,200.0 401.5,200.0 403.2,200.0 404.9,200.1 406.7,200.1 408.4,200.1 410.1,200.2 411.9,200.2 413.6,200.2 415.3,200.3 417.1,200.3 418.8,200.3 420.5,200.4 422.3,200.4 424.0,200.4 425.7,200.4 427.5,200.5 429.2,200.5 430.9,200.5 432.7,200.6 434.4,200.6 436.1,200.6 437.9,200.7 439.6,200.7 441.3,200.7 443.1,200.7 444.8,200.8 446.5,200.8 448.3,200.8 450.0,200.8 451.7,200.9 453.5,200.9 455.2,200.9 456.9,201.0 458.7,201.0 460.4,201.0 462.1,201.0 463.9,201.1 465.6,201.1 467.3,201.1 469.1,201.1 470.8,201.2 472.5,201.2 474.3,201.2 476.0,201.2 477.7,201.3 479.5,201.3 481.2,201.3 482.9,201.3 484.7,201.4 486.4,201.4 488.1,201.4 489.9,201.4 491.6,201.5 493.3,201.5 495.1,201.5 496.8,201.5 498.5,201.6 500.3,201.6 502.0,201.6 503.7,201.6 505.5,201.6 507.2,201.7 508.9,201.7 510.7,201.7 512.4,201.7 514.1,201.8 515.9,201.8 517.6,201.8 519.3,201.8 521.1,201.8 522.8,201.9 524.5,201.9 526.3,201.9 528.0,201.9 529.7,201.9 531.5,202.0 533.2,202.0 534.9,202.0 536.7,202.0 538.4,202.0 540.1,202.1 541.9,202.1 543.6,202.1 545.3,202.1 547.1,202.1 548.8,202.2 550.5,202.2 552.3,202.2 554.0,202.2 555.7,202.2 557.5,202.3 559.2,202.3 560.9,202.3 562.7,202.3 564.4,202.3 566.1,202.3 567.9,202.4 569.6,202.4 571.3,202.4 573.1,202.4 574.8,202.4 576.5,202.4 578.3,202.5 580.0,202.5" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="406.0" y="189.9" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="600">s = 0.5: weight spread far out</text>
+<polygon points="60.0,205.0 60.0,149.2 64.3,151.9 68.7,154.5 73.0,157.0 77.3,159.3 81.7,161.5 86.0,163.7 90.3,165.7 94.7,167.6 99.0,169.4 103.3,171.1 107.7,172.8 112.0,174.4 116.3,175.9 120.7,177.3 125.0,178.6 129.3,179.9 133.7,181.1 138.0,182.3 142.3,183.4 146.7,184.5 151.0,185.5 155.3,186.4 159.7,187.3 164.0,188.2 168.3,189.0 172.7,189.8 177.0,190.5 181.3,191.2 185.7,191.9 190.0,192.5 194.3,193.2 198.7,193.7 203.0,194.3 207.3,194.8 211.7,195.3 216.0,195.8 220.3,196.2 224.7,196.7 229.0,197.1 233.3,197.4 237.7,197.8 242.0,198.2 246.3,198.5 250.7,198.8 255.0,199.1 259.3,199.4 263.7,199.7 268.0,199.9 272.3,200.2 276.7,200.4 281.0,200.6 285.3,200.9 289.7,201.1 294.0,201.2 298.3,201.4 302.7,201.6 307.0,201.8 311.3,201.9 315.7,202.1 320.0,202.2 324.3,202.4 328.7,202.5 333.0,202.6 337.3,202.7 341.7,202.8 346.0,202.9 350.3,203.0 354.7,203.1 359.0,203.2 363.3,203.3 367.7,203.4 372.0,203.5 376.3,203.5 380.7,203.6 385.0,203.7 389.3,203.8 393.7,203.8 398.0,203.9 402.3,203.9 406.7,204.0 411.0,204.0 415.3,204.1 419.7,204.1 424.0,204.2 428.3,204.2 432.7,204.2 437.0,204.3 441.3,204.3 445.7,204.3 450.0,204.4 454.3,204.4 458.7,204.4 463.0,204.5 467.3,204.5 471.7,204.5 476.0,204.5 480.3,204.6 484.7,204.6 489.0,204.6 493.3,204.6 497.7,204.6 502.0,204.7 506.3,204.7 510.7,204.7 515.0,204.7 519.3,204.7 523.7,204.7 528.0,204.7 532.3,204.8 536.7,204.8 541.0,204.8 545.3,204.8 549.7,204.8 554.0,204.8 558.3,204.8 562.7,204.8 567.0,204.8 571.3,204.8 575.7,204.9 580.0,204.9 580.0,205.0" fill="#1f9d55" fill-opacity="0.08" stroke="none"/>
+<polyline points="60.0,149.2 61.7,150.3 63.5,151.4 65.2,152.4 66.9,153.5 68.7,154.5 70.4,155.5 72.1,156.5 73.9,157.4 75.6,158.4 77.3,159.3 79.1,160.2 80.8,161.1 82.5,162.0 84.3,162.8 86.0,163.7 87.7,164.5 89.5,165.3 91.2,166.1 92.9,166.8 94.7,167.6 96.4,168.3 98.1,169.1 99.9,169.8 101.6,170.5 103.3,171.1 105.1,171.8 106.8,172.5 108.5,173.1 110.3,173.7 112.0,174.4 113.7,175.0 115.5,175.6 117.2,176.2 118.9,176.7 120.7,177.3 122.4,177.8 124.1,178.4 125.9,178.9 127.6,179.4 129.3,179.9 131.1,180.4 132.8,180.9 134.5,181.4 136.3,181.8 138.0,182.3 139.7,182.8 141.5,183.2 143.2,183.6 144.9,184.1 146.7,184.5 148.4,184.9 150.1,185.3 151.9,185.7 153.6,186.0 155.3,186.4 157.1,186.8 158.8,187.1 160.5,187.5 162.3,187.8 164.0,188.2 165.7,188.5 167.5,188.8 169.2,189.2 170.9,189.5 172.7,189.8 174.4,190.1 176.1,190.4 177.9,190.7 179.6,191.0 181.3,191.2 183.1,191.5 184.8,191.8 186.5,192.0 188.3,192.3 190.0,192.5 191.7,192.8 193.5,193.0 195.2,193.3 196.9,193.5 198.7,193.7 200.4,194.0 202.1,194.2 203.9,194.4 205.6,194.6 207.3,194.8 209.1,195.0 210.8,195.2 212.5,195.4 214.3,195.6 216.0,195.8 217.7,196.0 219.5,196.1 221.2,196.3 222.9,196.5 224.7,196.7 226.4,196.8 228.1,197.0 229.9,197.1 231.6,197.3 233.3,197.4 235.1,197.6 236.8,197.7 238.5,197.9 240.3,198.0 242.0,198.2 243.7,198.3 245.5,198.4 247.2,198.6 248.9,198.7 250.7,198.8 252.4,198.9 254.1,199.1 255.9,199.2 257.6,199.3 259.3,199.4 261.1,199.5 262.8,199.6 264.5,199.7 266.3,199.8 268.0,199.9 269.7,200.0 271.5,200.1 273.2,200.2 274.9,200.3 276.7,200.4 278.4,200.5 280.1,200.6 281.9,200.7 283.6,200.8 285.3,200.9 287.1,200.9 288.8,201.0 290.5,201.1 292.3,201.2 294.0,201.2 295.7,201.3 297.5,201.4 299.2,201.5 300.9,201.5 302.7,201.6 304.4,201.7 306.1,201.7 307.9,201.8 309.6,201.9 311.3,201.9 313.1,202.0 314.8,202.0 316.5,202.1 318.3,202.2 320.0,202.2 321.7,202.3 323.5,202.3 325.2,202.4 326.9,202.4 328.7,202.5 330.4,202.5 332.1,202.6 333.9,202.6 335.6,202.7 337.3,202.7 339.1,202.8 340.8,202.8 342.5,202.9 344.3,202.9 346.0,202.9 347.7,203.0 349.5,203.0 351.2,203.1 352.9,203.1 354.7,203.1 356.4,203.2 358.1,203.2 359.9,203.2 361.6,203.3 363.3,203.3 365.1,203.3 366.8,203.4 368.5,203.4 370.3,203.4 372.0,203.5 373.7,203.5 375.5,203.5 377.2,203.6 378.9,203.6 380.7,203.6 382.4,203.6 384.1,203.7 385.9,203.7 387.6,203.7 389.3,203.8 391.1,203.8 392.8,203.8 394.5,203.8 396.3,203.8 398.0,203.9 399.7,203.9 401.5,203.9 403.2,203.9 404.9,204.0 406.7,204.0 408.4,204.0 410.1,204.0 411.9,204.0 413.6,204.1 415.3,204.1 417.1,204.1 418.8,204.1 420.5,204.1 422.3,204.1 424.0,204.2 425.7,204.2 427.5,204.2 429.2,204.2 430.9,204.2 432.7,204.2 434.4,204.3 436.1,204.3 437.9,204.3 439.6,204.3 441.3,204.3 443.1,204.3 444.8,204.3 446.5,204.4 448.3,204.4 450.0,204.4 451.7,204.4 453.5,204.4 455.2,204.4 456.9,204.4 458.7,204.4 460.4,204.5 462.1,204.5 463.9,204.5 465.6,204.5 467.3,204.5 469.1,204.5 470.8,204.5 472.5,204.5 474.3,204.5 476.0,204.5 477.7,204.5 479.5,204.6 481.2,204.6 482.9,204.6 484.7,204.6 486.4,204.6 488.1,204.6 489.9,204.6 491.6,204.6 493.3,204.6 495.1,204.6 496.8,204.6 498.5,204.6 500.3,204.7 502.0,204.7 503.7,204.7 505.5,204.7 507.2,204.7 508.9,204.7 510.7,204.7 512.4,204.7 514.1,204.7 515.9,204.7 517.6,204.7 519.3,204.7 521.1,204.7 522.8,204.7 524.5,204.7 526.3,204.7 528.0,204.7 529.7,204.8 531.5,204.8 533.2,204.8 534.9,204.8 536.7,204.8 538.4,204.8 540.1,204.8 541.9,204.8 543.6,204.8 545.3,204.8 547.1,204.8 548.8,204.8 550.5,204.8 552.3,204.8 554.0,204.8 555.7,204.8 557.5,204.8 559.2,204.8 560.9,204.8 562.7,204.8 564.4,204.8 566.1,204.8 567.9,204.8 569.6,204.8 571.3,204.8 573.1,204.9 574.8,204.9 576.5,204.9 578.3,204.9 580.0,204.9" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="185.0" y="180.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="600">s = 1.5</text>
+<polygon points="60.0,205.0 60.0,56.2 64.3,74.7 68.7,91.0 73.0,105.2 77.3,117.7 81.7,128.6 86.0,138.1 90.3,146.5 94.7,153.8 99.0,160.2 103.3,165.8 107.7,170.7 112.0,175.0 116.3,178.7 120.7,182.0 125.0,184.9 129.3,187.4 133.7,189.6 138.0,191.5 142.3,193.2 146.7,194.7 151.0,195.9 155.3,197.1 159.7,198.1 164.0,198.9 168.3,199.7 172.7,200.4 177.0,200.9 181.3,201.4 185.7,201.9 190.0,202.3 194.3,202.6 198.7,202.9 203.0,203.2 207.3,203.4 211.7,203.6 216.0,203.8 220.3,203.9 224.7,204.1 229.0,204.2 233.3,204.3 237.7,204.4 242.0,204.4 246.3,204.5 250.7,204.6 255.0,204.6 259.3,204.7 263.7,204.7 268.0,204.8 272.3,204.8 276.7,204.8 281.0,204.8 285.3,204.9 289.7,204.9 294.0,204.9 298.3,204.9 302.7,204.9 307.0,204.9 311.3,204.9 315.7,204.9 320.0,205.0 324.3,205.0 328.7,205.0 333.0,205.0 337.3,205.0 341.7,205.0 346.0,205.0 350.3,205.0 354.7,205.0 359.0,205.0 363.3,205.0 367.7,205.0 372.0,205.0 376.3,205.0 380.7,205.0 385.0,205.0 389.3,205.0 393.7,205.0 398.0,205.0 402.3,205.0 406.7,205.0 411.0,205.0 415.3,205.0 419.7,205.0 424.0,205.0 428.3,205.0 432.7,205.0 437.0,205.0 441.3,205.0 445.7,205.0 450.0,205.0 454.3,205.0 458.7,205.0 463.0,205.0 467.3,205.0 471.7,205.0 476.0,205.0 480.3,205.0 484.7,205.0 489.0,205.0 493.3,205.0 497.7,205.0 502.0,205.0 506.3,205.0 510.7,205.0 515.0,205.0 519.3,205.0 523.7,205.0 528.0,205.0 532.3,205.0 536.7,205.0 541.0,205.0 545.3,205.0 549.7,205.0 554.0,205.0 558.3,205.0 562.7,205.0 567.0,205.0 571.3,205.0 575.7,205.0 580.0,205.0 580.0,205.0" fill="#e5484d" fill-opacity="0.08" stroke="none"/>
+<polyline points="60.0,56.2 61.7,63.9 63.5,71.2 65.2,78.2 66.9,84.8 68.7,91.0 70.4,96.9 72.1,102.5 73.9,107.9 75.6,112.9 77.3,117.7 79.1,122.2 80.8,126.5 82.5,130.6 84.3,134.5 86.0,138.1 87.7,141.6 89.5,144.9 91.2,148.0 92.9,151.0 94.7,153.8 96.4,156.4 98.1,159.0 99.9,161.4 101.6,163.6 103.3,165.8 105.1,167.8 106.8,169.7 108.5,171.6 110.3,173.3 112.0,175.0 113.7,176.5 115.5,178.0 117.2,179.4 118.9,180.7 120.7,182.0 122.4,183.2 124.1,184.3 125.9,185.4 127.6,186.4 129.3,187.4 131.1,188.3 132.8,189.2 134.5,190.0 136.3,190.8 138.0,191.5 139.7,192.2 141.5,192.9 143.2,193.5 144.9,194.1 146.7,194.7 148.4,195.2 150.1,195.7 151.9,196.2 153.6,196.6 155.3,197.1 157.1,197.5 158.8,197.9 160.5,198.3 162.3,198.6 164.0,198.9 165.7,199.2 167.5,199.5 169.2,199.8 170.9,200.1 172.7,200.4 174.4,200.6 176.1,200.8 177.9,201.0 179.6,201.2 181.3,201.4 183.1,201.6 184.8,201.8 186.5,202.0 188.3,202.1 190.0,202.3 191.7,202.4 193.5,202.5 195.2,202.7 196.9,202.8 198.7,202.9 200.4,203.0 202.1,203.1 203.9,203.2 205.6,203.3 207.3,203.4 209.1,203.5 210.8,203.6 212.5,203.6 214.3,203.7 216.0,203.8 217.7,203.8 219.5,203.9 221.2,204.0 222.9,204.0 224.7,204.1 226.4,204.1 228.1,204.2 229.9,204.2 231.6,204.2 233.3,204.3 235.1,204.3 236.8,204.4 238.5,204.4 240.3,204.4 242.0,204.4 243.7,204.5 245.5,204.5 247.2,204.5 248.9,204.6 250.7,204.6 252.4,204.6 254.1,204.6 255.9,204.6 257.6,204.7 259.3,204.7 261.1,204.7 262.8,204.7 264.5,204.7 266.3,204.7 268.0,204.8 269.7,204.8 271.5,204.8 273.2,204.8 274.9,204.8 276.7,204.8 278.4,204.8 280.1,204.8 281.9,204.8 283.6,204.8 285.3,204.9 287.1,204.9 288.8,204.9 290.5,204.9 292.3,204.9 294.0,204.9 295.7,204.9 297.5,204.9 299.2,204.9 300.9,204.9 302.7,204.9 304.4,204.9 306.1,204.9 307.9,204.9 309.6,204.9 311.3,204.9 313.1,204.9 314.8,204.9 316.5,204.9 318.3,204.9 320.0,205.0 321.7,205.0 323.5,205.0 325.2,205.0 326.9,205.0 328.7,205.0 330.4,205.0 332.1,205.0 333.9,205.0 335.6,205.0 337.3,205.0 339.1,205.0 340.8,205.0 342.5,205.0 344.3,205.0 346.0,205.0 347.7,205.0 349.5,205.0 351.2,205.0 352.9,205.0 354.7,205.0 356.4,205.0 358.1,205.0 359.9,205.0 361.6,205.0 363.3,205.0 365.1,205.0 366.8,205.0 368.5,205.0 370.3,205.0 372.0,205.0 373.7,205.0 375.5,205.0 377.2,205.0 378.9,205.0 380.7,205.0 382.4,205.0 384.1,205.0 385.9,205.0 387.6,205.0 389.3,205.0 391.1,205.0 392.8,205.0 394.5,205.0 396.3,205.0 398.0,205.0 399.7,205.0 401.5,205.0 403.2,205.0 404.9,205.0 406.7,205.0 408.4,205.0 410.1,205.0 411.9,205.0 413.6,205.0 415.3,205.0 417.1,205.0 418.8,205.0 420.5,205.0 422.3,205.0 424.0,205.0 425.7,205.0 427.5,205.0 429.2,205.0 430.9,205.0 432.7,205.0 434.4,205.0 436.1,205.0 437.9,205.0 439.6,205.0 441.3,205.0 443.1,205.0 444.8,205.0 446.5,205.0 448.3,205.0 450.0,205.0 451.7,205.0 453.5,205.0 455.2,205.0 456.9,205.0 458.7,205.0 460.4,205.0 462.1,205.0 463.9,205.0 465.6,205.0 467.3,205.0 469.1,205.0 470.8,205.0 472.5,205.0 474.3,205.0 476.0,205.0 477.7,205.0 479.5,205.0 481.2,205.0 482.9,205.0 484.7,205.0 486.4,205.0 488.1,205.0 489.9,205.0 491.6,205.0 493.3,205.0 495.1,205.0 496.8,205.0 498.5,205.0 500.3,205.0 502.0,205.0 503.7,205.0 505.5,205.0 507.2,205.0 508.9,205.0 510.7,205.0 512.4,205.0 514.1,205.0 515.9,205.0 517.6,205.0 519.3,205.0 521.1,205.0 522.8,205.0 524.5,205.0 526.3,205.0 528.0,205.0 529.7,205.0 531.5,205.0 533.2,205.0 534.9,205.0 536.7,205.0 538.4,205.0 540.1,205.0 541.9,205.0 543.6,205.0 545.3,205.0 547.1,205.0 548.8,205.0 550.5,205.0 552.3,205.0 554.0,205.0 555.7,205.0 557.5,205.0 559.2,205.0 560.9,205.0 562.7,205.0 564.4,205.0 566.1,205.0 567.9,205.0 569.6,205.0 571.3,205.0 573.1,205.0 574.8,205.0 576.5,205.0 578.3,205.0 580.0,205.0" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="100.5" y="140.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="600">s = 4: weight crowded near t = 0⁺</text>
+<text x="320.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">The weight s·e⁻ˢᵗ always has area 1. sF(s) = ∫ f(t)·(s·e⁻ˢᵗ) dt is a weighted average of f(t).</text>
+<text x="320.0" y="240.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">s → ∞: the average only sees f near 0⁺ (initial value).   s → 0: it sees only the far end (final value).</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg5-laplace');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
@@ -27439,15 +28939,81 @@ Finite length: ROC is the whole plane, no poles. Right-sided: ROC to the right o
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The Nyquist frequency of the signal $x(t) = \cos(100\pi t) + 100\sin(600\pi t) + \cos(200\pi t)$ is', 'The Nyquist frequency of the signal $x(t) = \cos(100\pi t) + 100\sin(600\pi t) + \cos(200\pi t)$ is
-', '**Idea:** the minimum sampling rate (Nyquist rate) is twice the highest frequency in the signal.
+', '**Answer: (A) 600 Hz.**
 
-**Steps:** the components are 50 Hz, 300 Hz and 100 Hz, so $2 \times 300 = 600$ Hz **(A)** (the question''s "Nyquist frequency" means this rate).
+### The idea
+To store a wave as numbers we take quick photos of it (samples). For each full up and down of the wave we need at least **two** photos. The fastest wave in the signal therefore sets the pace.
+
+```formula
+$$f_s \ge 2f_\text{max}$$
+$f$ from $\cos(2\pi ft)$: the number before $\pi t$, divided by 2.
+```
+
+![The copy at 0 ends at fm, the next copy begins at fs − fm. They stay apart only if fs is at least 2fm](fig:sol-forest-2025-75)
+
+### This question, step by step
+
+| Part | Number before $\pi t$ | $f$ |
+|---|---|---|
+| $\cos(100\pi t)$ | 100 | 50 Hz |
+| $100\sin(600\pi t)$ | 600 | **300 Hz** |
+| $\cos(200\pi t)$ | 200 | 100 Hz |
+
+Highest: 300 Hz. $2 \times 300 = 600$ Hz. Option **(A)**.
+
+The factor 100 in front of the sine is only its size. It has no influence.
+
+### Why not the others
+- **(B) 400 Hz** fits no part.
+- **(C) 200 Hz** is twice the 100 Hz part.
+- **(D) 100 Hz** is twice the slowest part, or simply the first number in the question.
+
+**About the word:** strictly, "Nyquist **rate**" is $2f_\text{max}$ = 600 Hz. "Nyquist **frequency**" often means half of the sampling rate. As 300 Hz is not among the options, the question means 600 Hz.
+
+```remember
+Shortcut: the biggest number in front of $\pi t$ is the Nyquist rate.
+```
+
+**Asked before (APSC):** Forest Ranger 2025 Q75.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-75', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The Nyquist frequency of the signal $x(t) = \cos(100\pi t) + 100\sin(600\pi t) + \cos(200\pi t)$ is'), stem_md = 'The Nyquist frequency of the signal $x(t) = \cos(100\pi t) + 100\sin(600\pi t) + \cos(200\pi t)$ is
-', solution_md = '**Idea:** the minimum sampling rate (Nyquist rate) is twice the highest frequency in the signal.
+', solution_md = '**Answer: (A) 600 Hz.**
 
-**Steps:** the components are 50 Hz, 300 Hz and 100 Hz, so $2 \times 300 = 600$ Hz **(A)** (the question''s "Nyquist frequency" means this rate).
+### The idea
+To store a wave as numbers we take quick photos of it (samples). For each full up and down of the wave we need at least **two** photos. The fastest wave in the signal therefore sets the pace.
+
+```formula
+$$f_s \ge 2f_\text{max}$$
+$f$ from $\cos(2\pi ft)$: the number before $\pi t$, divided by 2.
+```
+
+![The copy at 0 ends at fm, the next copy begins at fs − fm. They stay apart only if fs is at least 2fm](fig:sol-forest-2025-75)
+
+### This question, step by step
+
+| Part | Number before $\pi t$ | $f$ |
+|---|---|---|
+| $\cos(100\pi t)$ | 100 | 50 Hz |
+| $100\sin(600\pi t)$ | 600 | **300 Hz** |
+| $\cos(200\pi t)$ | 200 | 100 Hz |
+
+Highest: 300 Hz. $2 \times 300 = 600$ Hz. Option **(A)**.
+
+The factor 100 in front of the sine is only its size. It has no influence.
+
+### Why not the others
+- **(B) 400 Hz** fits no part.
+- **(C) 200 Hz** is twice the 100 Hz part.
+- **(D) 100 Hz** is twice the slowest part, or simply the first number in the question.
+
+**About the word:** strictly, "Nyquist **rate**" is $2f_\text{max}$ = 600 Hz. "Nyquist **frequency**" often means half of the sampling rate. As 300 Hz is not among the options, the question means 600 Hz.
+
+```remember
+Shortcut: the biggest number in front of $\pi t$ is the Nyquist rate.
+```
+
+**Asked before (APSC):** Forest Ranger 2025 Q75.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-75', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '75', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27458,6 +29024,27 @@ Finite length: ROC is the whole plane, no poles. Right-sided: ROC to the right o
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '200 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '100 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-75', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 208">
+<line x1="40.0" y1="150.0" x2="610.0" y2="150.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="612.0,150.0 606.0,147.0 606.0,153.0" fill="currentColor"/>
+<line x1="220.3" y1="150.0" x2="220.3" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="220.3,30.0 217.3,36.0 223.3,36.0" fill="currentColor"/>
+<text x="618.0" y="150.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">f</text>
+<polyline points="125.4,150.0 220.3,62.0 315.3,150.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="381.7,150.0 476.6,62.0 571.5,150.0" fill="none" stroke="#1f9d55" stroke-width="2.4" stroke-linejoin="round"/>
+<rect x="315.3" y="46.2" width="66.4" height="103.8" rx="0" stroke="#d9822b" stroke-width="1.0" fill="#d9822b" fill-opacity="0.14" stroke-dasharray="4 3"/>
+<text x="348.5" y="92.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">gap</text>
+<text x="348.5" y="106.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">(guard band)</text>
+<line x1="125.4" y1="147.0" x2="125.4" y2="153.0" stroke="currentColor" stroke-width="1.2"/><text x="125.4" y="164.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">−fm</text>
+<line x1="315.3" y1="147.0" x2="315.3" y2="153.0" stroke="currentColor" stroke-width="1.2"/><text x="315.3" y="164.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">fm</text>
+<line x1="381.7" y1="147.0" x2="381.7" y2="153.0" stroke="currentColor" stroke-width="1.2"/><text x="381.7" y="164.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">fs − fm</text>
+<line x1="476.6" y1="147.0" x2="476.6" y2="153.0" stroke="currentColor" stroke-width="1.2"/><text x="476.6" y="164.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">fs</text>
+<line x1="571.5" y1="147.0" x2="571.5" y2="153.0" stroke="currentColor" stroke-width="1.2"/><text x="571.5" y="164.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">fs + fm</text>
+<text x="210.3" y="62.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">original (copy at 0)</text>
+<text x="476.6" y="47.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">copy at fs</text>
+<text x="320.0" y="192.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">no overlap needs   fs − fm ≥ fm,   that is   fs ≥ 2fm</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg6-sampling');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
@@ -27473,15 +29060,71 @@ Finite length: ROC is the whole plane, no poles. Right-sided: ROC to the right o
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The DFT is the Z-transform evaluated along the', 'The DFT is the Z-transform evaluated along the
-', '**Idea:** putting $z = e^{j\omega}$ in the Z-transform gives the DTFT; the DFT samples it at $N$ equally spaced points.
+', '**Answer: (C) unit circle in Z-plane.**
 
-**Steps:** all those points lie on $|z| = 1$, the unit circle **(C)**.
+### The idea
+The z-transform is a big map: for every point $z$ of the plane it gives a value. Each point stands for one kind of test signal $z^n$:
+
+- **inside** the unit circle: the test signal dies out,
+- **outside**: it grows,
+- **on** the unit circle: it neither grows nor dies. It is a pure, steady oscillation $e^{j\omega n}$.
+
+"Which frequencies are in my signal?" means: compare it with **steady** oscillations. So walk along the unit circle only.
+
+![The DFT with N = 8 reads the z-transform at 8 evenly spaced points of the unit circle](fig:sol-forest-2025-78)
+
+```formula
+$$z = e^{j\omega}: |z| = 1. \qquad \text{DFT points: } z = e^{j2\pi k/N}, \; k = 0, 1, \dots, N - 1$$
+```
+
+### This question
+1. All DFT points have the size $|e^{j2\pi k/N}| = 1$.
+2. So they all lie on the unit circle, evenly spaced like the numbers on a clock. Option **(C)**.
+
+### Why not the others
+- **(A) imaginary axis:** this is the main trap. It is right for the **Laplace** transform: the Fourier transform is Laplace along the $j\omega$ axis. In the z-plane the $j\omega$ axis has been bent into the unit circle.
+- **(B) real axis:** there the test signals are $a^n$, growing or dying.
+- **(D) entire plane:** that is the z-transform itself.
+
+```remember
+s-plane: $j\omega$ axis. z-plane: unit circle. The left half of the s-plane becomes the **inside** of the circle: the stable part.
+```
+
+**Asked before (APSC):** Forest Ranger 2025 Q78.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-78', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The DFT is the Z-transform evaluated along the'), stem_md = 'The DFT is the Z-transform evaluated along the
-', solution_md = '**Idea:** putting $z = e^{j\omega}$ in the Z-transform gives the DTFT; the DFT samples it at $N$ equally spaced points.
+', solution_md = '**Answer: (C) unit circle in Z-plane.**
 
-**Steps:** all those points lie on $|z| = 1$, the unit circle **(C)**.
+### The idea
+The z-transform is a big map: for every point $z$ of the plane it gives a value. Each point stands for one kind of test signal $z^n$:
+
+- **inside** the unit circle: the test signal dies out,
+- **outside**: it grows,
+- **on** the unit circle: it neither grows nor dies. It is a pure, steady oscillation $e^{j\omega n}$.
+
+"Which frequencies are in my signal?" means: compare it with **steady** oscillations. So walk along the unit circle only.
+
+![The DFT with N = 8 reads the z-transform at 8 evenly spaced points of the unit circle](fig:sol-forest-2025-78)
+
+```formula
+$$z = e^{j\omega}: |z| = 1. \qquad \text{DFT points: } z = e^{j2\pi k/N}, \; k = 0, 1, \dots, N - 1$$
+```
+
+### This question
+1. All DFT points have the size $|e^{j2\pi k/N}| = 1$.
+2. So they all lie on the unit circle, evenly spaced like the numbers on a clock. Option **(C)**.
+
+### Why not the others
+- **(A) imaginary axis:** this is the main trap. It is right for the **Laplace** transform: the Fourier transform is Laplace along the $j\omega$ axis. In the z-plane the $j\omega$ axis has been bent into the unit circle.
+- **(B) real axis:** there the test signals are $a^n$, growing or dying.
+- **(D) entire plane:** that is the z-transform itself.
+
+```remember
+s-plane: $j\omega$ axis. z-plane: unit circle. The left half of the s-plane becomes the **inside** of the circle: the stable part.
+```
+
+**Asked before (APSC):** Forest Ranger 2025 Q78.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-78', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '78', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27492,6 +29135,24 @@ Finite length: ROC is the whole plane, no poles. Right-sided: ROC to the right o
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'unit circle in Z-plane', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'entire Z-plane', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-78', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 200">
+<line x1="110.0" y1="100.0" x2="306.0" y2="100.0" stroke="#8a8f98" stroke-width="1.4"/><polygon points="315.0,100.0 306.0,104.0 306.0,96.0" fill="#8a8f98"/>
+<line x1="210.0" y1="190.0" x2="210.0" y2="19.0" stroke="#8a8f98" stroke-width="1.4"/><polygon points="210.0,10.0 214.1,19.0 205.9,19.0" fill="#8a8f98"/>
+<circle cx="210.0" cy="100.0" r="70.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="280.0" cy="100.0" r="5.5" fill="#e5484d"/>
+<circle cx="259.5" cy="50.5" r="5.5" fill="#e5484d"/>
+<circle cx="210.0" cy="30.0" r="5.5" fill="#e5484d"/>
+<circle cx="160.5" cy="50.5" r="5.5" fill="#e5484d"/>
+<circle cx="140.0" cy="100.0" r="5.5" fill="#e5484d"/>
+<circle cx="160.5" cy="149.5" r="5.5" fill="#e5484d"/>
+<circle cx="210.0" cy="170.0" r="5.5" fill="#e5484d"/>
+<circle cx="259.5" cy="149.5" r="5.5" fill="#e5484d"/>
+<text x="292.0" y="86.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">k = 0</text>
+<text x="270.0" y="42.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">k = 1</text>
+<text x="120.0" y="185.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">z-plane</text>
+<text x="240.0" y="122.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">radius 1</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg6-dft');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
@@ -27591,27 +29252,79 @@ Finite length: ROC is the whole plane, no poles. Right-sided: ROC to the right o
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Consider the analog signal $x(t) = 3\cos(50\pi t) + 10\sin(300\pi t) - \cos(100\pi t)$. The Nyquist rate for the signal is', 'Consider the analog signal $x(t) = 3\cos(50\pi t) + 10\sin(300\pi t) - \cos(100\pi t)$. The Nyquist rate for the signal is
-', '**Idea:** Nyquist rate $= 2f_{max}$.
+', '**Answer: (D) 300 Hz.**
 
-**Steps:** Frequencies 25, 150, 50 Hz. $f_{max} = 150$ → **300 Hz**.
+### The idea
+A computer cannot store a smooth wave. It takes quick photos of it: **samples**. How many photos per second are needed so that nothing is lost?
 
-**Trap:** 150 Hz is $f_{max}$ itself.
+A wave goes up and down once in each cycle. To see that, you need at least one photo of the "up" and one of the "down". So **two per cycle**. The fastest wave in the signal needs the most.
 
-**Also remember:** Nyquist **rate** = $2f_{max}$; Nyquist **interval** = $1/(2f_{max})$.
+```formula
+$$\text{Nyquist rate} = 2 \times f_\text{max}$$
+```
 
-**Asked before:** Proakis and Manolakis, Digital Signal Processing, Chapter 1 (sampling example), the same question.
+![The three frequencies in the signal: 25, 50 and 150 Hz. The highest one decides](fig:sol-apdcl-2023-64)
+
+### This question, step by step
+Read each frequency from $2\pi ft$. So $f$ = (number before $\pi t$) ÷ 2.
+
+1. $3\cos(50\pi t)$: $f = 25$ Hz.
+2. $10\sin(300\pi t)$: $f = 150$ Hz.
+3. $\cos(100\pi t)$: $f = 50$ Hz.
+4. Highest: 150 Hz. Nyquist rate: $2 \times 150 = 300$ Hz. Option **(D)**.
+
+The sizes 3, 10 and 1 do not matter. Even a tiny fast part must be sampled fast enough.
+
+**Shortcut:** the number before $\pi t$ **is** the Nyquist rate. Largest: 300.
+
+### Why not the others
+- **(C) 150 Hz** is the highest frequency itself. The 2 was forgotten. This is the main trap.
+- **(B) 100 Hz** is twice the **middle** one.
+- **(A) 50 Hz** is twice the lowest one.
+
+```remember
+Nyquist **rate** = $2f_\text{max}$ (samples per second). Nyquist **interval** = $\dfrac{1}{2f_\text{max}}$ (seconds). If you sample slower, a fast wave looks like a slow one: aliasing.
+```
+
+**Asked before (APSC):** APDCL 2023 Q64.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-64', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider the analog signal $x(t) = 3\cos(50\pi t) + 10\sin(300\pi t) - \cos(100\pi t)$. The Nyquist rate for the signal is'), stem_md = 'Consider the analog signal $x(t) = 3\cos(50\pi t) + 10\sin(300\pi t) - \cos(100\pi t)$. The Nyquist rate for the signal is
-', solution_md = '**Idea:** Nyquist rate $= 2f_{max}$.
+', solution_md = '**Answer: (D) 300 Hz.**
 
-**Steps:** Frequencies 25, 150, 50 Hz. $f_{max} = 150$ → **300 Hz**.
+### The idea
+A computer cannot store a smooth wave. It takes quick photos of it: **samples**. How many photos per second are needed so that nothing is lost?
 
-**Trap:** 150 Hz is $f_{max}$ itself.
+A wave goes up and down once in each cycle. To see that, you need at least one photo of the "up" and one of the "down". So **two per cycle**. The fastest wave in the signal needs the most.
 
-**Also remember:** Nyquist **rate** = $2f_{max}$; Nyquist **interval** = $1/(2f_{max})$.
+```formula
+$$\text{Nyquist rate} = 2 \times f_\text{max}$$
+```
 
-**Asked before:** Proakis and Manolakis, Digital Signal Processing, Chapter 1 (sampling example), the same question.
+![The three frequencies in the signal: 25, 50 and 150 Hz. The highest one decides](fig:sol-apdcl-2023-64)
+
+### This question, step by step
+Read each frequency from $2\pi ft$. So $f$ = (number before $\pi t$) ÷ 2.
+
+1. $3\cos(50\pi t)$: $f = 25$ Hz.
+2. $10\sin(300\pi t)$: $f = 150$ Hz.
+3. $\cos(100\pi t)$: $f = 50$ Hz.
+4. Highest: 150 Hz. Nyquist rate: $2 \times 150 = 300$ Hz. Option **(D)**.
+
+The sizes 3, 10 and 1 do not matter. Even a tiny fast part must be sampled fast enough.
+
+**Shortcut:** the number before $\pi t$ **is** the Nyquist rate. Largest: 300.
+
+### Why not the others
+- **(C) 150 Hz** is the highest frequency itself. The 2 was forgotten. This is the main trap.
+- **(B) 100 Hz** is twice the **middle** one.
+- **(A) 50 Hz** is twice the lowest one.
+
+```remember
+Nyquist **rate** = $2f_\text{max}$ (samples per second). Nyquist **interval** = $\dfrac{1}{2f_\text{max}}$ (seconds). If you sample slower, a fast wave looks like a slow one: aliasing.
+```
+
+**Asked before (APSC):** APDCL 2023 Q64.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-64', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '64', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27622,6 +29335,25 @@ Finite length: ROC is the whole plane, no poles. Right-sided: ROC to the right o
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '150 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '300 Hz', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apdcl-2023-64', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 185">
+<line x1="45.0" y1="135.0" x2="365.0" y2="135.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="367.0,135.0 361.0,132.0 361.0,138.0" fill="currentColor"/>
+<line x1="45.0" y1="135.0" x2="45.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="45.0,15.0 42.0,21.0 48.0,21.0" fill="currentColor"/>
+<text x="365.0" y="165.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">f (Hz)</text>
+<text x="51.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">size</text>
+<line x1="90.6" y1="135.0" x2="90.6" y2="114.0" stroke="#2f6bff" stroke-width="3.2"/><polygon points="90.6,105.0 94.6,114.0 86.5,114.0" fill="#2f6bff"/>
+<text x="90.6" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">25</text>
+<text x="102.6" y="105.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">3</text>
+<line x1="136.2" y1="135.0" x2="136.2" y2="134.0" stroke="#2f6bff" stroke-width="3.2"/><polygon points="136.2,125.0 140.2,134.0 132.1,134.0" fill="#2f6bff"/>
+<text x="136.2" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">50</text>
+<text x="148.2" y="125.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">1</text>
+<line x1="318.5" y1="135.0" x2="318.5" y2="44.0" stroke="#e5484d" stroke-width="3.2"/><polygon points="318.5,35.0 322.6,44.0 314.5,44.0" fill="#e5484d"/>
+<text x="318.5" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">150</text>
+<text x="330.5" y="35.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">10</text>
+<text x="227.4" y="55.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">highest: take × 2</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg6-sampling');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
@@ -27766,23 +29498,65 @@ Product of sines: take the **sum** of the two frequencies, then double it. Quick
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The discrete-time Fourier transform is periodic with period', 'The discrete-time Fourier transform is periodic with period
-', '**Idea:** $e^{-j\omega n}$ is the same for $\omega$ and $\omega + 2\pi$ (n integer).
+', '**Answer: (B) $2\pi$.**
 
-**Steps:** So $X(e^{j\omega})$ repeats every **$2\pi$**.
+### The idea
+A discrete signal is seen only at the moments $n = 0, 1, 2, \dots$ Between them we are blind. Now think of the wheel of a cart in an old film. The camera takes pictures at fixed moments. If the wheel makes **one full extra turn** between two pictures, the pictures look exactly the same. We cannot tell the difference.
 
-**Trap:** The continuous-time Fourier transform is not periodic.
+In the same way, a frequency $\omega$ and a frequency $\omega + 2\pi$ look the same to a discrete signal.
 
-**Also remember:** all distinct frequencies of a discrete signal lie in $-\pi < \omega \le \pi$.
+```formula
+$$e^{-j(\omega + 2\pi)n} = e^{-j\omega n}\,e^{-j2\pi n} = e^{-j\omega n} \times 1$$
+because $n$ is a whole number.
+```
+
+### This question, step by step
+1. $X(e^{j\omega}) = \sum x[n]\,e^{-j\omega n}$.
+2. Put $\omega + 2\pi$ in place of $\omega$: every term stays the same.
+3. So the whole sum repeats after $2\pi$. Option **(B)**.
+
+![The spectrum of a discrete signal repeats every 2π](fig:sol-aegcl-2023-2)
+
+### Why not the others
+- **(D) $\pi$**: at $\omega = \pi$ the factor is $e^{-j\pi n} = (-1)^n$, not 1. So $\pi$ is not a period. It is only the **highest** frequency (half of the period). This is the main trap.
+- **(C) $\pi/2$** and **(A) 2** do not make a full turn.
+
+```remember
+**Discrete in time → periodic in frequency.** Periodic in time → discrete in frequency (Fourier series). The ordinary Fourier transform of a continuous signal is not periodic.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q2.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The discrete-time Fourier transform is periodic with period'), stem_md = 'The discrete-time Fourier transform is periodic with period
-', solution_md = '**Idea:** $e^{-j\omega n}$ is the same for $\omega$ and $\omega + 2\pi$ (n integer).
+', solution_md = '**Answer: (B) $2\pi$.**
 
-**Steps:** So $X(e^{j\omega})$ repeats every **$2\pi$**.
+### The idea
+A discrete signal is seen only at the moments $n = 0, 1, 2, \dots$ Between them we are blind. Now think of the wheel of a cart in an old film. The camera takes pictures at fixed moments. If the wheel makes **one full extra turn** between two pictures, the pictures look exactly the same. We cannot tell the difference.
 
-**Trap:** The continuous-time Fourier transform is not periodic.
+In the same way, a frequency $\omega$ and a frequency $\omega + 2\pi$ look the same to a discrete signal.
 
-**Also remember:** all distinct frequencies of a discrete signal lie in $-\pi < \omega \le \pi$.
+```formula
+$$e^{-j(\omega + 2\pi)n} = e^{-j\omega n}\,e^{-j2\pi n} = e^{-j\omega n} \times 1$$
+because $n$ is a whole number.
+```
+
+### This question, step by step
+1. $X(e^{j\omega}) = \sum x[n]\,e^{-j\omega n}$.
+2. Put $\omega + 2\pi$ in place of $\omega$: every term stays the same.
+3. So the whole sum repeats after $2\pi$. Option **(B)**.
+
+![The spectrum of a discrete signal repeats every 2π](fig:sol-aegcl-2023-2)
+
+### Why not the others
+- **(D) $\pi$**: at $\omega = \pi$ the factor is $e^{-j\pi n} = (-1)^n$, not 1. So $\pi$ is not a period. It is only the **highest** frequency (half of the period). This is the main trap.
+- **(C) $\pi/2$** and **(A) 2** do not make a full turn.
+
+```remember
+**Discrete in time → periodic in frequency.** Periodic in time → discrete in frequency (Fourier series). The ordinary Fourier transform of a continuous signal is not periodic.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q2.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '2', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27793,6 +29567,23 @@ Product of sines: take the **sum** of the two frequencies, then double it. Quick
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\pi/2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\pi$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aegcl-2023-2', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 185">
+<line x1="205.0" y1="125.0" x2="395.0" y2="125.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="397.0,125.0 391.0,122.0 391.0,128.0" fill="currentColor"/>
+<line x1="205.0" y1="125.0" x2="205.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="205.0,15.0 202.0,21.0 208.0,21.0" fill="currentColor"/>
+<text x="395.0" y="155.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">ω</text>
+<polyline points="54.0,125.0 54.4,124.0 54.8,123.0 55.2,122.0 55.6,121.0 56.0,120.0 56.3,119.0 56.7,118.0 57.1,117.0 57.5,116.0 57.9,115.0 58.3,114.0 58.6,113.0 59.0,112.0 59.4,111.0 59.8,110.0 60.2,109.0 60.6,108.0 60.9,107.0 61.3,106.0 61.7,105.0 62.1,104.0 62.5,103.0 62.9,102.0 63.2,101.0 63.6,100.0 64.0,99.0 64.4,98.0 64.8,97.0 65.2,96.0 65.5,95.0 65.9,94.0 66.3,93.0 66.7,92.0 67.1,91.0 67.4,90.0 67.8,89.0 68.2,88.0 68.6,87.0 69.0,86.0 69.4,85.0 69.7,84.0 70.1,83.0 70.5,82.0 70.9,81.0 71.3,80.0 71.7,79.0 72.0,78.0 72.4,77.0 72.8,76.0 73.2,75.0 73.6,74.0 74.0,73.0 74.3,72.0 74.7,71.0 75.1,70.0 75.5,69.0 75.9,68.0 76.3,67.0 76.6,66.0 77.0,65.0 77.4,64.0 77.8,63.0 78.2,62.0 78.6,61.0 78.9,60.0 79.3,59.0 79.7,58.0 80.1,57.0 80.5,56.0 80.9,55.0 81.2,54.0 81.6,53.0 82.0,52.0 82.4,51.0 82.8,50.0 83.2,49.0 83.5,48.0 83.9,47.0 84.3,46.0 84.7,45.0 85.1,46.0 85.4,47.0 85.8,48.0 86.2,49.0 86.6,50.0 87.0,51.0 87.4,52.0 87.7,53.0 88.1,54.0 88.5,55.0 88.9,56.0 89.3,57.0 89.7,58.0 90.0,59.0 90.4,60.0 90.8,61.0 91.2,62.0 91.6,63.0 92.0,64.0 92.3,65.0 92.7,66.0 93.1,67.0 93.5,68.0 93.9,69.0 94.3,70.0 94.6,71.0 95.0,72.0 95.4,73.0 95.8,74.0 96.2,75.0 96.6,76.0 96.9,77.0 97.3,78.0 97.7,79.0 98.1,80.0 98.5,81.0 98.9,82.0 99.2,83.0 99.6,84.0 100.0,85.0 100.4,86.0 100.8,87.0 101.2,88.0 101.5,89.0 101.9,90.0 102.3,91.0 102.7,92.0 103.1,93.0 103.4,94.0 103.8,95.0 104.2,96.0 104.6,97.0 105.0,98.0 105.4,99.0 105.7,100.0 106.1,101.0 106.5,102.0 106.9,103.0 107.3,104.0 107.7,105.0 108.0,106.0 108.4,107.0 108.8,108.0 109.2,109.0 109.6,110.0 110.0,111.0 110.3,112.0 110.7,113.0 111.1,114.0 111.5,115.0 111.9,116.0 112.3,117.0 112.6,118.0 113.0,119.0 113.4,120.0 113.8,121.0 114.2,122.0 114.6,123.0 114.9,124.0 115.3,125.0" fill="none" stroke="#8a8f98" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="174.4,125.0 174.7,124.0 175.1,123.0 175.5,122.0 175.9,121.0 176.3,120.0 176.7,119.0 177.0,118.0 177.4,117.0 177.8,116.0 178.2,115.0 178.6,114.0 179.0,113.0 179.3,112.0 179.7,111.0 180.1,110.0 180.5,109.0 180.9,108.0 181.3,107.0 181.6,106.0 182.0,105.0 182.4,104.0 182.8,103.0 183.2,102.0 183.6,101.0 183.9,100.0 184.3,99.0 184.7,98.0 185.1,97.0 185.5,96.0 185.9,95.0 186.2,94.0 186.6,93.0 187.0,92.0 187.4,91.0 187.8,90.0 188.1,89.0 188.5,88.0 188.9,87.0 189.3,86.0 189.7,85.0 190.1,84.0 190.4,83.0 190.8,82.0 191.2,81.0 191.6,80.0 192.0,79.0 192.4,78.0 192.7,77.0 193.1,76.0 193.5,75.0 193.9,74.0 194.3,73.0 194.7,72.0 195.0,71.0 195.4,70.0 195.8,69.0 196.2,68.0 196.6,67.0 197.0,66.0 197.3,65.0 197.7,64.0 198.1,63.0 198.5,62.0 198.9,61.0 199.3,60.0 199.6,59.0 200.0,58.0 200.4,57.0 200.8,56.0 201.2,55.0 201.6,54.0 201.9,53.0 202.3,52.0 202.7,51.0 203.1,50.0 203.5,49.0 203.9,48.0 204.2,47.0 204.6,46.0 205.0,45.0 205.4,46.0 205.8,47.0 206.1,48.0 206.5,49.0 206.9,50.0 207.3,51.0 207.7,52.0 208.1,53.0 208.4,54.0 208.8,55.0 209.2,56.0 209.6,57.0 210.0,58.0 210.4,59.0 210.7,60.0 211.1,61.0 211.5,62.0 211.9,63.0 212.3,64.0 212.7,65.0 213.0,66.0 213.4,67.0 213.8,68.0 214.2,69.0 214.6,70.0 215.0,71.0 215.3,72.0 215.7,73.0 216.1,74.0 216.5,75.0 216.9,76.0 217.3,77.0 217.6,78.0 218.0,79.0 218.4,80.0 218.8,81.0 219.2,82.0 219.6,83.0 219.9,84.0 220.3,85.0 220.7,86.0 221.1,87.0 221.5,88.0 221.9,89.0 222.2,90.0 222.6,91.0 223.0,92.0 223.4,93.0 223.8,94.0 224.1,95.0 224.5,96.0 224.9,97.0 225.3,98.0 225.7,99.0 226.1,100.0 226.4,101.0 226.8,102.0 227.2,103.0 227.6,104.0 228.0,105.0 228.4,106.0 228.7,107.0 229.1,108.0 229.5,109.0 229.9,110.0 230.3,111.0 230.7,112.0 231.0,113.0 231.4,114.0 231.8,115.0 232.2,116.0 232.6,117.0 233.0,118.0 233.3,119.0 233.7,120.0 234.1,121.0 234.5,122.0 234.9,123.0 235.3,124.0 235.6,125.0" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="294.7,125.0 295.1,124.0 295.4,123.0 295.8,122.0 296.2,121.0 296.6,120.0 297.0,119.0 297.4,118.0 297.7,117.0 298.1,116.0 298.5,115.0 298.9,114.0 299.3,113.0 299.7,112.0 300.0,111.0 300.4,110.0 300.8,109.0 301.2,108.0 301.6,107.0 302.0,106.0 302.3,105.0 302.7,104.0 303.1,103.0 303.5,102.0 303.9,101.0 304.3,100.0 304.6,99.0 305.0,98.0 305.4,97.0 305.8,96.0 306.2,95.0 306.6,94.0 306.9,93.0 307.3,92.0 307.7,91.0 308.1,90.0 308.5,89.0 308.8,88.0 309.2,87.0 309.6,86.0 310.0,85.0 310.4,84.0 310.8,83.0 311.1,82.0 311.5,81.0 311.9,80.0 312.3,79.0 312.7,78.0 313.1,77.0 313.4,76.0 313.8,75.0 314.2,74.0 314.6,73.0 315.0,72.0 315.4,71.0 315.7,70.0 316.1,69.0 316.5,68.0 316.9,67.0 317.3,66.0 317.7,65.0 318.0,64.0 318.4,63.0 318.8,62.0 319.2,61.0 319.6,60.0 320.0,59.0 320.3,58.0 320.7,57.0 321.1,56.0 321.5,55.0 321.9,54.0 322.3,53.0 322.6,52.0 323.0,51.0 323.4,50.0 323.8,49.0 324.2,48.0 324.6,47.0 324.9,46.0 325.3,45.0 325.7,46.0 326.1,47.0 326.5,48.0 326.8,49.0 327.2,50.0 327.6,51.0 328.0,52.0 328.4,53.0 328.8,54.0 329.1,55.0 329.5,56.0 329.9,57.0 330.3,58.0 330.7,59.0 331.1,60.0 331.4,61.0 331.8,62.0 332.2,63.0 332.6,64.0 333.0,65.0 333.4,66.0 333.7,67.0 334.1,68.0 334.5,69.0 334.9,70.0 335.3,71.0 335.7,72.0 336.0,73.0 336.4,74.0 336.8,75.0 337.2,76.0 337.6,77.0 338.0,78.0 338.3,79.0 338.7,80.0 339.1,81.0 339.5,82.0 339.9,83.0 340.3,84.0 340.6,85.0 341.0,86.0 341.4,87.0 341.8,88.0 342.2,89.0 342.6,90.0 342.9,91.0 343.3,92.0 343.7,93.0 344.1,94.0 344.5,95.0 344.8,96.0 345.2,97.0 345.6,98.0 346.0,99.0 346.4,100.0 346.8,101.0 347.1,102.0 347.5,103.0 347.9,104.0 348.3,105.0 348.7,106.0 349.1,107.0 349.4,108.0 349.8,109.0 350.2,110.0 350.6,111.0 351.0,112.0 351.4,113.0 351.7,114.0 352.1,115.0 352.5,116.0 352.9,117.0 353.3,118.0 353.7,119.0 354.0,120.0 354.4,121.0 354.8,122.0 355.2,123.0 355.6,124.0 356.0,125.0" fill="none" stroke="#8a8f98" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="84.7" y1="122.0" x2="84.7" y2="128.0" stroke="currentColor" stroke-width="1.2"/><text x="84.7" y="140.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−2π</text>
+<line x1="144.8" y1="122.0" x2="144.8" y2="128.0" stroke="currentColor" stroke-width="1.2"/><text x="144.8" y="140.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−π</text>
+<line x1="205.0" y1="122.0" x2="205.0" y2="128.0" stroke="currentColor" stroke-width="1.2"/><text x="205.0" y="140.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="265.2" y1="122.0" x2="265.2" y2="128.0" stroke="currentColor" stroke-width="1.2"/><text x="265.2" y="140.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π</text>
+<line x1="325.3" y1="122.0" x2="325.3" y2="128.0" stroke="currentColor" stroke-width="1.2"/><text x="325.3" y="140.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2π</text>
+<text x="265.2" y="65.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">again after 2π</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg6-dtft');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
@@ -27947,18 +29738,41 @@ the frequency spectrum of the sampled signal will be
 $$H(z^{-1}) = \frac{b_0}{1 - z^{-1} + a_2z^{-2}}$$
 
 where $a_2$ is real. The transfer function is BIBO stable if the value of $a_2$ is
-', '**Idea:** a causal discrete system is stable when both poles are inside the unit circle. Multiply by $z^2$: the poles are the roots of $z^2 - z + a_2 = 0$.
+', '**Answer: (A) 0.5.**
 
-**Steps (Jury''s test for $z^2 + a_1z + a_0$, here $a_1 = -1$, $a_0 = a_2$):**
-1. $|a_0| < 1$: $-1 < a_2 < 1$.
-2. $P(1) > 0$: $1 - 1 + a_2 > 0$, so $a_2 > 0$.
-3. $P(-1) > 0$: $1 + 1 + a_2 > 0$, so $a_2 > -2$.
-4. Together: $0 < a_2 < 1$. Only $a_2 = 0.5$ fits **(A)**.
+### The idea
+A discrete system works in steps. Each pole $p$ gives a part $p^n$ in the output. If $|p| < 1$, then $p, p^2, p^3 \dots$ gets smaller and dies out. If $|p| > 1$, it grows for ever.
 
-**Check (A):** $z^2 - z + 0.5 = 0$ gives $z = 0.5 \pm j0.5$, $|z| = 0.707 < 1$. Stable.
-**Check (B):** $a_2 = -0.75$ gives $z = 1.5$ and $-0.5$. The pole at 1.5 is outside: unstable.
+```formula
+Stable (causal, discrete): **all poles inside the unit circle**, $|p| < 1$.
+```
 
-**Trap:** looking only at $|a_2| < 1$ would also pass (B).
+(For continuous systems the rule was "left half plane". Here it is "inside the circle".)
+
+![The unit circle: for a₂ = 0.5 the poles are inside; for a₂ = −0.75 one pole is outside at 1.5](fig:sol-apdcl-2023-60)
+
+### Get the equation of the poles
+Bottom: $1 - z^{-1} + a_2z^{-2} = 0$. Multiply by $z^2$:
+
+$$z^2 - z + a_2 = 0$$
+
+From school algebra: **sum** of the roots = 1, **product** of the roots = $a_2$.
+
+### This question, step by step
+1. Both poles inside means that their product is less than 1 in size: $|a_2| < 1$. This removes **(C) −1.5** and **(D) 1.5**.
+2. Test **(B) −0.75:** $z^2 - z - 0.75 = 0$ gives $z = 1.5$ and $z = -0.5$. (Sum 1 ✓, product −0.75 ✓.) The pole 1.5 is **outside**. Unstable.
+3. Test **(A) 0.5:** $z = \dfrac{1 \pm \sqrt{1 - 2}}{2} = 0.5 \pm j0.5$. Size: $\sqrt{0.25 + 0.25} = 0.707 < 1$. **Stable**. Option **(A)**.
+
+**The full range:** at $z = 1$ the expression must be positive: $1 - 1 + a_2 > 0$, so $a_2 > 0$. Together with $a_2 < 1$: stable for $0 < a_2 < 1$.
+
+### The trap
+(B) passes the test $|a_2| < 1$, and many stop there. The product can be small while **one** root is big and the other small. Always make the second test.
+
+```remember
+For $z^2 + a_1z + a_0$: need $|a_0| < 1$ **and** $|a_1| < 1 + a_0$. Here $1 < 1 + a_2$, so $a_2 > 0$.
+```
+
+**Asked before (APSC):** APDCL 2023 Q60.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-60', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The transfer function of a discrete-time system is given by $$H(z^{-1}) = \frac{b0}{1 - z^{-1} + a2z^{-2}}$$ where $a2$ is real. The transfer function is...'), stem_md = 'The transfer function of a discrete-time system is given by
@@ -27966,18 +29780,41 @@ where $a_2$ is real. The transfer function is BIBO stable if the value of $a_2$ 
 $$H(z^{-1}) = \frac{b_0}{1 - z^{-1} + a_2z^{-2}}$$
 
 where $a_2$ is real. The transfer function is BIBO stable if the value of $a_2$ is
-', solution_md = '**Idea:** a causal discrete system is stable when both poles are inside the unit circle. Multiply by $z^2$: the poles are the roots of $z^2 - z + a_2 = 0$.
+', solution_md = '**Answer: (A) 0.5.**
 
-**Steps (Jury''s test for $z^2 + a_1z + a_0$, here $a_1 = -1$, $a_0 = a_2$):**
-1. $|a_0| < 1$: $-1 < a_2 < 1$.
-2. $P(1) > 0$: $1 - 1 + a_2 > 0$, so $a_2 > 0$.
-3. $P(-1) > 0$: $1 + 1 + a_2 > 0$, so $a_2 > -2$.
-4. Together: $0 < a_2 < 1$. Only $a_2 = 0.5$ fits **(A)**.
+### The idea
+A discrete system works in steps. Each pole $p$ gives a part $p^n$ in the output. If $|p| < 1$, then $p, p^2, p^3 \dots$ gets smaller and dies out. If $|p| > 1$, it grows for ever.
 
-**Check (A):** $z^2 - z + 0.5 = 0$ gives $z = 0.5 \pm j0.5$, $|z| = 0.707 < 1$. Stable.
-**Check (B):** $a_2 = -0.75$ gives $z = 1.5$ and $-0.5$. The pole at 1.5 is outside: unstable.
+```formula
+Stable (causal, discrete): **all poles inside the unit circle**, $|p| < 1$.
+```
 
-**Trap:** looking only at $|a_2| < 1$ would also pass (B).
+(For continuous systems the rule was "left half plane". Here it is "inside the circle".)
+
+![The unit circle: for a₂ = 0.5 the poles are inside; for a₂ = −0.75 one pole is outside at 1.5](fig:sol-apdcl-2023-60)
+
+### Get the equation of the poles
+Bottom: $1 - z^{-1} + a_2z^{-2} = 0$. Multiply by $z^2$:
+
+$$z^2 - z + a_2 = 0$$
+
+From school algebra: **sum** of the roots = 1, **product** of the roots = $a_2$.
+
+### This question, step by step
+1. Both poles inside means that their product is less than 1 in size: $|a_2| < 1$. This removes **(C) −1.5** and **(D) 1.5**.
+2. Test **(B) −0.75:** $z^2 - z - 0.75 = 0$ gives $z = 1.5$ and $z = -0.5$. (Sum 1 ✓, product −0.75 ✓.) The pole 1.5 is **outside**. Unstable.
+3. Test **(A) 0.5:** $z = \dfrac{1 \pm \sqrt{1 - 2}}{2} = 0.5 \pm j0.5$. Size: $\sqrt{0.25 + 0.25} = 0.707 < 1$. **Stable**. Option **(A)**.
+
+**The full range:** at $z = 1$ the expression must be positive: $1 - 1 + a_2 > 0$, so $a_2 > 0$. Together with $a_2 < 1$: stable for $0 < a_2 < 1$.
+
+### The trap
+(B) passes the test $|a_2| < 1$, and many stop there. The product can be small while **one** root is big and the other small. Always make the second test.
+
+```remember
+For $z^2 + a_1z + a_0$: need $|a_0| < 1$ **and** $|a_1| < 1 + a_0$. Here $1 < 1 + a_2$, so $a_2 > 0$.
+```
+
+**Asked before (APSC):** APDCL 2023 Q60.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-60', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '60', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27988,6 +29825,23 @@ where $a_2$ is real. The transfer function is BIBO stable if the value of $a_2$ 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '−1.5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1.5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apdcl-2023-60', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 235">
+<polygon points="220.0,115.0 219.6,107.7 218.5,100.4 216.6,93.4 213.9,86.5 210.6,80.0 206.6,73.9 202.0,68.2 196.8,63.0 191.1,58.4 185.0,54.4 178.5,51.1 171.6,48.4 164.6,46.5 157.3,45.4 150.0,45.0 142.7,45.4 135.4,46.5 128.4,48.4 121.5,51.1 115.0,54.4 108.9,58.4 103.2,63.0 98.0,68.2 93.4,73.9 89.4,80.0 86.1,86.5 83.4,93.4 81.5,100.4 80.4,107.7 80.0,115.0 80.4,122.3 81.5,129.6 83.4,136.6 86.1,143.5 89.4,150.0 93.4,156.1 98.0,161.8 103.2,167.0 108.9,171.6 115.0,175.6 121.5,178.9 128.4,181.6 135.4,183.5 142.7,184.6 150.0,185.0 157.3,184.6 164.6,183.5 171.6,181.6 178.5,178.9 185.0,175.6 191.1,171.6 196.8,167.0 202.0,161.8 206.6,156.1 210.6,150.0 213.9,143.5 216.6,136.6 218.5,129.6 219.6,122.3" stroke="none" stroke-width="0" fill="#1f9d55" fill-opacity="0.12"/>
+<circle cx="150.0" cy="115.0" r="70.0" stroke="#1f9d55" stroke-width="1.6" fill="none"/>
+<line x1="55.0" y1="115.0" x2="293.0" y2="115.0" stroke="currentColor" stroke-width="1.2"/><polygon points="300.0,115.0 293.0,118.2 293.0,111.8" fill="currentColor"/>
+<line x1="150.0" y1="210.0" x2="150.0" y2="27.0" stroke="currentColor" stroke-width="1.2"/><polygon points="150.0,20.0 153.2,27.0 146.8,27.0" fill="currentColor"/>
+<line x1="179.0" y1="74.0" x2="191.0" y2="86.0" stroke="#1f9d55" stroke-width="2.4"/><line x1="179.0" y1="86.0" x2="191.0" y2="74.0" stroke="#1f9d55" stroke-width="2.4"/>
+<line x1="179.0" y1="144.0" x2="191.0" y2="156.0" stroke="#1f9d55" stroke-width="2.4"/><line x1="179.0" y1="156.0" x2="191.0" y2="144.0" stroke="#1f9d55" stroke-width="2.4"/>
+<text x="212.0" y="47.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">both inside: a₂ = 0.5</text>
+<line x1="249.0" y1="109.0" x2="261.0" y2="121.0" stroke="#e5484d" stroke-width="2.4"/><line x1="249.0" y1="121.0" x2="261.0" y2="109.0" stroke="#e5484d" stroke-width="2.4"/>
+<line x1="109.0" y1="109.0" x2="121.0" y2="121.0" stroke="#e5484d" stroke-width="2.4"/><line x1="109.0" y1="121.0" x2="121.0" y2="109.0" stroke="#e5484d" stroke-width="2.4"/>
+<text x="255.0" y="98.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">1.5</text>
+<text x="115.0" y="99.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">−0.5</text>
+<text x="232.0" y="137.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">outside: unstable</text>
+<text x="232.0" y="155.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">(a₂ = −0.75)</text>
+<text x="150.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">green area: stable</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg7-roc');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
@@ -28045,23 +29899,71 @@ where $a_2$ is real. The transfer function is BIBO stable if the value of $a_2$ 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The z-transform of the unit-step sequence $u[n]$ is', 'The z-transform of the unit-step sequence $u[n]$ is
-', '**Idea:** $\sum_{n=0}^{\infty}z^{-n}$ is a geometric series.
+', '**Answer: (B) $\dfrac{z}{z - 1}$.**
 
-**Steps:** $= \dfrac{1}{1 - z^{-1}} = $ **$\dfrac{z}{z - 1}$**, ROC $|z| > 1$.
+### The idea
+A sequence is a list of numbers: $x[0], x[1], x[2], \dots$ The **z-transform** packs the whole list into one formula. Each number gets a label $z^{-n}$ that says at which step it stands, and then all are added.
 
-**Trap:** $\dfrac{z}{z + 1}$ is $(-1)^nu[n]$.
+```formula
+$$X(z) = \sum_{n} x[n]\,z^{-n}, \qquad z^{-1} = \text{delay by one step}$$
+```
 
-**Also remember:** $Z\{\delta[n]\} = 1$.
+The **unit step** $u[n]$ is the simplest list: 1, 1, 1, 1, ... for ever, starting at $n = 0$.
+
+### This question, step by step
+1. $U(z) = 1 + z^{-1} + z^{-2} + z^{-3} + \dots$
+2. This is a geometric series: each term is $z^{-1}$ times the one before.
+3. Its sum is $\dfrac{1}{1 - z^{-1}}$ (if $|z^{-1}| < 1$, that is $|z| > 1$).
+4. Multiply top and bottom by $z$: $\dfrac{z}{z - 1}$. Option **(B)**.
+
+**Check:** divide $z$ by $z - 1$ by hand: $1 + z^{-1} + z^{-2} + \dots$ ✓
+
+![The unit step: 1 at n = 0, 1, 2, 3 ... Each sample gets the label z to the power minus n](fig:sol-apdcl-2023-62)
+
+### Why not the others
+- **(A) $\dfrac{1}{z - 1}$** is $z^{-1} \times \dfrac{z}{z - 1}$: the step **delayed** by one, starting at $n = 1$. This is the main trap.
+- **(D) $\dfrac{z}{z + 1}$** is the list $1, -1, 1, -1, \dots$
+- **(C) $\dfrac{z + 1}{z} = 1 + z^{-1}$** is only two samples: 1, 1.
+
+```remember
+$a^nu[n] \to \dfrac{z}{z - a}$. Put $a = 1$: the unit step. $\delta[n] \to 1$. In Laplace the step was $\dfrac1s$; here it is $\dfrac{z}{z - 1}$.
+```
+
+**Asked before (APSC):** APDCL 2023 Q62.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-62', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The z-transform of the unit-step sequence $u[n]$ is'), stem_md = 'The z-transform of the unit-step sequence $u[n]$ is
-', solution_md = '**Idea:** $\sum_{n=0}^{\infty}z^{-n}$ is a geometric series.
+', solution_md = '**Answer: (B) $\dfrac{z}{z - 1}$.**
 
-**Steps:** $= \dfrac{1}{1 - z^{-1}} = $ **$\dfrac{z}{z - 1}$**, ROC $|z| > 1$.
+### The idea
+A sequence is a list of numbers: $x[0], x[1], x[2], \dots$ The **z-transform** packs the whole list into one formula. Each number gets a label $z^{-n}$ that says at which step it stands, and then all are added.
 
-**Trap:** $\dfrac{z}{z + 1}$ is $(-1)^nu[n]$.
+```formula
+$$X(z) = \sum_{n} x[n]\,z^{-n}, \qquad z^{-1} = \text{delay by one step}$$
+```
 
-**Also remember:** $Z\{\delta[n]\} = 1$.
+The **unit step** $u[n]$ is the simplest list: 1, 1, 1, 1, ... for ever, starting at $n = 0$.
+
+### This question, step by step
+1. $U(z) = 1 + z^{-1} + z^{-2} + z^{-3} + \dots$
+2. This is a geometric series: each term is $z^{-1}$ times the one before.
+3. Its sum is $\dfrac{1}{1 - z^{-1}}$ (if $|z^{-1}| < 1$, that is $|z| > 1$).
+4. Multiply top and bottom by $z$: $\dfrac{z}{z - 1}$. Option **(B)**.
+
+**Check:** divide $z$ by $z - 1$ by hand: $1 + z^{-1} + z^{-2} + \dots$ ✓
+
+![The unit step: 1 at n = 0, 1, 2, 3 ... Each sample gets the label z to the power minus n](fig:sol-apdcl-2023-62)
+
+### Why not the others
+- **(A) $\dfrac{1}{z - 1}$** is $z^{-1} \times \dfrac{z}{z - 1}$: the step **delayed** by one, starting at $n = 1$. This is the main trap.
+- **(D) $\dfrac{z}{z + 1}$** is the list $1, -1, 1, -1, \dots$
+- **(C) $\dfrac{z + 1}{z} = 1 + z^{-1}$** is only two samples: 1, 1.
+
+```remember
+$a^nu[n] \to \dfrac{z}{z - a}$. Put $a = 1$: the unit step. $\delta[n] \to 1$. In Laplace the step was $\dfrac1s$; here it is $\dfrac{z}{z - 1}$.
+```
+
+**Asked before (APSC):** APDCL 2023 Q62.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-62', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '62', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28072,6 +29974,30 @@ where $a_2$ is real. The transfer function is BIBO stable if the value of $a_2$ 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{z + 1}{z}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{z}{z + 1}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apdcl-2023-62', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 175">
+<line x1="71.2" y1="115.0" x2="375.0" y2="115.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="377.0,115.0 371.0,112.0 371.0,118.0" fill="currentColor"/>
+<line x1="71.2" y1="115.0" x2="71.2" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="71.2,20.0 68.2,26.0 74.2,26.0" fill="currentColor"/>
+<text x="375.0" y="145.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">n</text>
+<line x1="71.2" y1="115.0" x2="71.2" y2="53.2" stroke="#2f6bff" stroke-width="2.6"/><polygon points="71.2,44.2 75.3,53.2 67.2,53.2" fill="#2f6bff"/>
+<text x="83.2" y="30.2" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">1</text>
+<text x="71.2" y="130.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="123.7" y1="115.0" x2="123.7" y2="53.2" stroke="#2f6bff" stroke-width="2.6"/><polygon points="123.7,44.2 127.7,53.2 119.6,53.2" fill="#2f6bff"/>
+<text x="123.7" y="30.2" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">z⁻¹</text>
+<text x="123.7" y="130.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="176.1" y1="115.0" x2="176.1" y2="53.2" stroke="#2f6bff" stroke-width="2.6"/><polygon points="176.1,44.2 180.2,53.2 172.1,53.2" fill="#2f6bff"/>
+<text x="176.1" y="30.2" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">z⁻²</text>
+<text x="176.1" y="130.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="228.6" y1="115.0" x2="228.6" y2="53.2" stroke="#2f6bff" stroke-width="2.6"/><polygon points="228.6,44.2 232.7,53.2 224.6,53.2" fill="#2f6bff"/>
+<text x="228.6" y="30.2" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">z⁻³</text>
+<text x="228.6" y="130.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="281.1" y1="115.0" x2="281.1" y2="53.2" stroke="#2f6bff" stroke-width="2.6"/><polygon points="281.1,44.2 285.1,53.2 277.0,53.2" fill="#2f6bff"/>
+<text x="281.1" y="30.2" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">z⁻⁴</text>
+<text x="281.1" y="130.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<text x="344.0" y="72.5" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="currentColor">...</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg7-transform');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';

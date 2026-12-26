@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 290">
+<text x="210.0" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">A bar-type current transformer</text>
+<ellipse cx="210" cy="100" rx="46" ry="66" fill="none" stroke="#8a8f98" stroke-width="18"/>
+<line x1="20.0" y1="100.0" x2="154.0" y2="100.0" stroke="#e5484d" stroke-width="6"/><line x1="174.0" y1="100.0" x2="400.0" y2="100.0" stroke="#e5484d" stroke-width="6"/>
+<line x1="36.0" y1="82.0" x2="75.0" y2="82.0" stroke="#e5484d" stroke-width="2"/><polygon points="84.0,82.0 75.0,86.0 75.0,78.0" fill="#e5484d"/><text x="20.0" y="64.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">line current, 100 A</text>
+<text x="20.0" y="120.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">primary: one turn,</text><text x="20.0" y="136.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">the line itself</text>
+<text x="276.0" y="50.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">ring core</text>
+<line x1="183.0" y1="150.0" x2="180.0" y2="182.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="192.0" y1="150.0" x2="189.0" y2="182.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="201.0" y1="150.0" x2="198.0" y2="182.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="210.0" y1="150.0" x2="207.0" y2="182.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="219.0" y1="150.0" x2="216.0" y2="182.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="228.0" y1="150.0" x2="225.0" y2="182.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="237.0" y1="150.0" x2="234.0" y2="182.0" stroke="#2f6bff" stroke-width="3"/>
+<polyline points="183.0,182.0 150.0,182.0 150.0,220.0 194.0,220.0" fill="none" stroke="#2f6bff" stroke-width="2" stroke-linejoin="round"/><polyline points="237.0,150.0 270.0,160.0 270.0,220.0 226.0,220.0" fill="none" stroke="#2f6bff" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="210.0" cy="220.0" r="16.0" stroke="currentColor" stroke-width="1.6" fill="none"/><text x="210.0" y="220.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<text x="280.0" y="170.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">secondary:</text>
+<text x="280.0" y="185.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">many turns,</text>
+<text x="280.0" y="200.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">5 A or 1 A</text>
+<text x="210.0" y="256.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">The ammeter is almost a short circuit.</text>
+<text x="210.0" y="276.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Line current = reading × 100/5</text>
+</svg>

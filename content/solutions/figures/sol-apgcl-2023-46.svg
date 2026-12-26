@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 145">
+<rect x="12.0" y="20.0" width="100.0" height="60.0" rx="6" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.15"/>
+<text x="62.0" y="42.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1 slack</text>
+<text x="62.0" y="58.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0 unknown</text>
+<rect x="140.0" y="20.0" width="120.0" height="60.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="200.0" y="42.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">9 PV</text>
+<text x="200.0" y="58.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">angle: 1 each</text>
+<rect x="288.0" y="20.0" width="124.0" height="60.0" rx="6" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.15"/>
+<text x="350.0" y="42.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">90 PQ</text>
+<text x="350.0" y="57.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">|V| and angle: 2 each</text>
+<text x="62.0" y="102.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">0</text>
+<text x="200.0" y="102.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">9</text>
+<text x="350.0" y="102.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">180</text>
+<text x="210.0" y="130.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">together 189</text>
+</svg>

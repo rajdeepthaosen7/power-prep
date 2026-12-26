@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" viewBox="0 0 380 235">
+<polyline points="40.0,105.0 40.0,25.0 260.0,25.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="40.0,135.0 40.0,210.0 260.0,210.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="18.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V</text>
+<line x1="28.0" y1="113.0" x2="52.0" y2="113.0" stroke="currentColor" stroke-width="2.4"/>
+<line x1="33.0" y1="125.0" x2="47.0" y2="125.0" stroke="currentColor" stroke-width="2.4"/>
+<polyline points="40.0,105.0 40.0,113.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="40.0,125.0 40.0,135.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="150.0,25.0 156.0,32.7 144.0,40.3 156.0,48.0 144.0,55.7 156.0,63.3 144.0,71.0 156.0,78.7 144.0,86.3 156.0,94.0 144.0,101.7 156.0,109.3 150.0,117.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="150.0,117.0 156.0,124.8 144.0,132.5 156.0,140.2 144.0,148.0 156.0,155.8 144.0,163.5 156.0,171.2 144.0,179.0 156.0,186.8 144.0,194.5 156.0,202.2 150.0,210.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="150.0" cy="117.0" r="3.5" fill="currentColor"/>
+<polyline points="260.0,25.0 266.0,32.7 254.0,40.3 266.0,48.0 254.0,55.7 266.0,63.3 254.0,71.0 266.0,78.7 254.0,86.3 266.0,94.0 254.0,101.7 266.0,109.3 260.0,117.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="260.0,117.0 266.0,124.8 254.0,132.5 266.0,140.2 254.0,148.0 266.0,155.8 254.0,163.5 266.0,171.2 254.0,179.0 266.0,186.8 254.0,194.5 266.0,202.2 260.0,210.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="260.0" cy="117.0" r="3.5" fill="currentColor"/>
+<line x1="150.0" y1="117.0" x2="190.0" y2="117.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="205.0" cy="117.0" r="14.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="205.0" y="117.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">G</text>
+<line x1="219.0" y1="117.0" x2="260.0" y2="117.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="132.0" y="72.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">R1</text>
+<text x="132.0" y="164.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">R3</text>
+<text x="278.0" y="72.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">R2</text>
+<text x="278.0" y="164.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">R4</text>
+<text x="205.0" y="226.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">opposite arms have the same colour</text>
+</svg>

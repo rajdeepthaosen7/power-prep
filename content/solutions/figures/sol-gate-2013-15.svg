@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 190">
+<line x1="102.6" y1="116.9" x2="335.0" y2="116.9" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="337.0,116.9 331.0,113.9 331.0,119.9" fill="currentColor"/>
+<line x1="102.6" y1="160.0" x2="102.6" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="102.6,10.0 99.6,16.0 105.6,16.0" fill="currentColor"/>
+<text x="108.6" y="12.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">dB</text>
+<polyline points="55.0,22.2 309.1,160.0" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="102.6" cy="48.0" r="4.5" fill="#e5484d"/>
+<circle cx="261.5" cy="134.2" r="4.5" fill="#e5484d"/>
+<polyline points="102.6,48.0 261.5,48.0 261.5,134.2" fill="none" stroke="#8a8f98" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="269.5" y="86.8" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">−40 dB</text>
+<text x="92.6" y="56.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">32</text>
+<text x="251.5" y="140.2" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">−8</text>
+<text x="182.1" y="37.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one decade</text>
+<text x="93.6" y="129.9" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="282.1" y="106.9" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10</text>
+</svg>

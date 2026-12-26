@@ -27284,35 +27284,79 @@ Wider spacing: $L$ up, $C$ down. Thicker wire (or bundle): $L$ down, $C$ up. Cur
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The total reactance and total susceptance of a lossless overhead EHV line, operating at 50 Hz, are given by 0.045 p.u. and 1.2 p.u., respectively. If the...', 'The total reactance and total susceptance of a lossless overhead EHV line, operating at 50 Hz, are given by 0.045 p.u. and 1.2 p.u., respectively. If the velocity of wave propagation is $3 \times 10^5$ km/s, then the approximate length of the line is
-', '**Idea:** for a lossless line the total phase angle $\beta l$ can be found two ways: from the line constants, $\beta l = \sqrt{XB}$, and from the wave speed, $\beta = \omega / v$. Equate them.
+', '**Answer: (C) 222 km.**
 
-**Steps:**
-1. Total $X = \omega L l$ and total $B = \omega C l$, so $XB = \omega^2 LC\,l^2 = (\beta l)^2$. The per-unit bases cancel in the product.
-2. $\beta l = \sqrt{0.045 \times 1.2} = \sqrt{0.054} = 0.2324$ rad.
-3. $\beta = \dfrac{\omega}{v} = \dfrac{2\pi \times 50}{3 \times 10^5} = 1.047 \times 10^{-3}$ rad/km.
-4. $l = \dfrac{0.2324}{1.047 \times 10^{-3}} \approx 222$ km **(C)**.
+### The idea
+Electricity moves along a line as a **wave**, almost at the speed of light. If you could take a photo of the voltage along a very long line, you would see a sine wave lying on it. One full wave (360° or $2\pi$ rad) at 50 Hz is 6000 km long. A real line holds only a small part of it.
 
-**Without a calculator:** $\sqrt{0.054} \approx 0.23$ and $\omega/v = 314/300000 \approx 1.05 \times 10^{-3}$; $0.23 / 0.00105 \approx 220$ km.
+$\beta$ (beta) tells how much angle each km covers. So a line of length $l$ covers the angle $\beta l$.
 
-**Trap:** using $\sqrt{X/B}$ (that is the surge impedance, not the angle) leads nowhere near the options.
+![A snapshot of a wave along the line: one wavelength is the distance for 2π of angle](fig:sol-aegcl-2023-39)
 
-**Also remember:** a wave travels one wavelength (6000 km at 50 Hz) for every $2\pi$ rad of $\beta l$.
+### Two ways to find the same angle
+**From the speed:** in one second the wave moves $v$ km and turns $\omega$ radians, so each km turns $\beta = \dfrac{\omega}{v}$.
+
+**From the line''s own values:** for a line without loss, $\beta = \omega\sqrt{LC}$ per km. The total series reactance is $X = \omega Ll$ and the total shunt susceptance is $B = \omega Cl$. Multiply them: $XB = \omega^2LC\,l^2 = (\beta l)^2$.
+
+```formula
+$$\beta l = \sqrt{XB}, \qquad l = \frac{v}{\omega}\sqrt{XB}$$
+```
+
+In per unit, the base values cancel in the product $XB$, so p.u. numbers can be used directly.
+
+### This question, step by step
+1. $XB = 0.045 \times 1.2 = 0.054$.
+2. $\sqrt{0.054} \approx 0.232$ rad (since $0.23^2 = 0.0529$).
+3. $\dfrac{v}{\omega} = \dfrac{300000}{314} = 955$ km per radian.
+4. $l = 955 \times 0.232 = 222$ km. Option **(C)**.
+
+### Why not the others
+The options are 50 km apart, so rough numbers are enough. (A) needs $\beta l = 0.128$, (B) needs 0.18 and (D) needs 0.285. Ours is 0.232.
+- Do not use $\sqrt{X/B}$. That is the surge impedance. It is not an angle.
+
+```remember
+At 50 Hz the wavelength is 6000 km, so 1 radian = 955 km and 1° ≈ 16.7 km. Product $XB$ gives the angle, ratio $X/B$ gives the surge impedance.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q39. The same question came in GATE 2007.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'aegcl-2023-39', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The total reactance and total susceptance of a lossless overhead EHV line, operating at 50 Hz, are given by 0.045 p.u. and 1.2 p.u., respectively. If the...'), stem_md = 'The total reactance and total susceptance of a lossless overhead EHV line, operating at 50 Hz, are given by 0.045 p.u. and 1.2 p.u., respectively. If the velocity of wave propagation is $3 \times 10^5$ km/s, then the approximate length of the line is
-', solution_md = '**Idea:** for a lossless line the total phase angle $\beta l$ can be found two ways: from the line constants, $\beta l = \sqrt{XB}$, and from the wave speed, $\beta = \omega / v$. Equate them.
+', solution_md = '**Answer: (C) 222 km.**
 
-**Steps:**
-1. Total $X = \omega L l$ and total $B = \omega C l$, so $XB = \omega^2 LC\,l^2 = (\beta l)^2$. The per-unit bases cancel in the product.
-2. $\beta l = \sqrt{0.045 \times 1.2} = \sqrt{0.054} = 0.2324$ rad.
-3. $\beta = \dfrac{\omega}{v} = \dfrac{2\pi \times 50}{3 \times 10^5} = 1.047 \times 10^{-3}$ rad/km.
-4. $l = \dfrac{0.2324}{1.047 \times 10^{-3}} \approx 222$ km **(C)**.
+### The idea
+Electricity moves along a line as a **wave**, almost at the speed of light. If you could take a photo of the voltage along a very long line, you would see a sine wave lying on it. One full wave (360° or $2\pi$ rad) at 50 Hz is 6000 km long. A real line holds only a small part of it.
 
-**Without a calculator:** $\sqrt{0.054} \approx 0.23$ and $\omega/v = 314/300000 \approx 1.05 \times 10^{-3}$; $0.23 / 0.00105 \approx 220$ km.
+$\beta$ (beta) tells how much angle each km covers. So a line of length $l$ covers the angle $\beta l$.
 
-**Trap:** using $\sqrt{X/B}$ (that is the surge impedance, not the angle) leads nowhere near the options.
+![A snapshot of a wave along the line: one wavelength is the distance for 2π of angle](fig:sol-aegcl-2023-39)
 
-**Also remember:** a wave travels one wavelength (6000 km at 50 Hz) for every $2\pi$ rad of $\beta l$.
+### Two ways to find the same angle
+**From the speed:** in one second the wave moves $v$ km and turns $\omega$ radians, so each km turns $\beta = \dfrac{\omega}{v}$.
+
+**From the line''s own values:** for a line without loss, $\beta = \omega\sqrt{LC}$ per km. The total series reactance is $X = \omega Ll$ and the total shunt susceptance is $B = \omega Cl$. Multiply them: $XB = \omega^2LC\,l^2 = (\beta l)^2$.
+
+```formula
+$$\beta l = \sqrt{XB}, \qquad l = \frac{v}{\omega}\sqrt{XB}$$
+```
+
+In per unit, the base values cancel in the product $XB$, so p.u. numbers can be used directly.
+
+### This question, step by step
+1. $XB = 0.045 \times 1.2 = 0.054$.
+2. $\sqrt{0.054} \approx 0.232$ rad (since $0.23^2 = 0.0529$).
+3. $\dfrac{v}{\omega} = \dfrac{300000}{314} = 955$ km per radian.
+4. $l = 955 \times 0.232 = 222$ km. Option **(C)**.
+
+### Why not the others
+The options are 50 km apart, so rough numbers are enough. (A) needs $\beta l = 0.128$, (B) needs 0.18 and (D) needs 0.285. Ours is 0.232.
+- Do not use $\sqrt{X/B}$. That is the surge impedance. It is not an angle.
+
+```remember
+At 50 Hz the wavelength is 6000 km, so 1 radian = 955 km and 1° ≈ 16.7 km. Product $XB$ gives the angle, ratio $X/B$ gives the surge impedance.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q39. The same question came in GATE 2007.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '27', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27324,6 +27368,26 @@ Wider spacing: $L$ up, $C$ down. Thicker wire (or bundle): $L$ down, $C$ up. Cur
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '222 km', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '272 km', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aegcl-2023-39', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 260">
+<line x1="60.0" y1="125.0" x2="630.0" y2="125.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="632.0,125.0 626.0,122.0 626.0,128.0" fill="currentColor"/>
+<line x1="60.0" y1="200.0" x2="60.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,40.0 57.0,46.0 63.0,46.0" fill="currentColor"/>
+<text x="66.0" y="42.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">voltage</text>
+<polyline points="60.0,65.0 61.8,65.2 63.6,65.7 65.4,66.5 67.2,67.4 69.0,68.6 70.8,69.9 72.6,71.5 74.5,73.3 76.3,75.3 78.1,77.5 79.9,79.9 81.7,82.4 83.5,85.1 85.3,87.9 87.1,90.9 88.9,94.0 90.7,97.2 92.5,100.4 94.3,103.8 96.1,107.3 97.9,110.8 99.7,114.3 101.5,117.9 103.4,121.4 105.2,125.0 107.0,128.6 108.8,132.1 110.6,135.6 112.4,139.0 114.2,142.4 116.0,145.6 117.8,148.8 119.6,151.9 121.4,154.8 123.2,157.7 125.0,160.3 126.8,162.9 128.6,165.2 130.5,167.4 132.3,169.5 134.1,171.3 135.9,172.9 137.7,174.4 139.5,175.6 141.3,176.7 143.1,177.5 144.9,178.1 146.7,178.6 148.5,178.8 150.3,178.8 152.1,178.5 153.9,178.1 155.7,177.5 157.5,176.6 159.4,175.6 161.2,174.3 163.0,172.9 164.8,171.3 166.6,169.5 168.4,167.5 170.2,165.4 172.0,163.2 173.8,160.8 175.6,158.2 177.4,155.6 179.2,152.8 181.0,149.9 182.8,147.0 184.6,144.0 186.5,140.9 188.3,137.8 190.1,134.6 191.9,131.4 193.7,128.2 195.5,125.0 197.3,121.8 199.1,118.7 200.9,115.5 202.7,112.5 204.5,109.5 206.3,106.5 208.1,103.7 209.9,100.9 211.7,98.3 213.5,95.7 215.4,93.3 217.2,91.1 219.0,89.0 220.8,87.0 222.6,85.2 224.4,83.5 226.2,82.1 228.0,80.8 229.8,79.6 231.6,78.7 233.4,77.9 235.2,77.4 237.0,77.0 238.8,76.8 240.6,76.8 242.5,77.0 244.3,77.4 246.1,78.0 247.9,78.8 249.7,79.7 251.5,80.8 253.3,82.1 255.1,83.5 256.9,85.1 258.7,86.9 260.5,88.8 262.3,90.8 264.1,93.0 265.9,95.2 267.7,97.6 269.5,100.1 271.4,102.7 273.2,105.3 275.0,108.0 276.8,110.8 278.6,113.6 280.4,116.4 282.2,119.3 284.0,122.1 285.8,125.0 287.6,127.9 289.4,130.7 291.2,133.5 293.0,136.2 294.8,138.9 296.6,141.6 298.5,144.1 300.3,146.6 302.1,148.9 303.9,151.2 305.7,153.4 307.5,155.4 309.3,157.3 311.1,159.1 312.9,160.7 314.7,162.1 316.5,163.5 318.3,164.6 320.1,165.6 321.9,166.5 323.7,167.1 325.5,167.7 327.4,168.0 329.2,168.1 331.0,168.1 332.8,168.0 334.6,167.6 336.4,167.1 338.2,166.4 340.0,165.6 341.8,164.6 343.6,163.4 345.4,162.1 347.2,160.7 349.0,159.1 350.8,157.4 352.6,155.6 354.5,153.7 356.3,151.7 358.1,149.5 359.9,147.3 361.7,145.0 363.5,142.7 365.3,140.2 367.1,137.8 368.9,135.2 370.7,132.7 372.5,130.1 374.3,127.6 376.1,125.0 377.9,122.4 379.7,119.9 381.5,117.4 383.4,114.9 385.2,112.5 387.0,110.2 388.8,107.9 390.6,105.7 392.4,103.6 394.2,101.5 396.0,99.6 397.8,97.8 399.6,96.1 401.4,94.5 403.2,93.0 405.0,91.7 406.8,90.5 408.6,89.5 410.5,88.6 412.3,87.8 414.1,87.2 415.9,86.8 417.7,86.5 419.5,86.3 421.3,86.4 423.1,86.5 424.9,86.8 426.7,87.3 428.5,87.9 430.3,88.7 432.1,89.5 433.9,90.6 435.7,91.7 437.5,93.0 439.4,94.4 441.2,95.9 443.0,97.6 444.8,99.3 446.6,101.1 448.4,103.0 450.2,105.0 452.0,107.1 453.8,109.2 455.6,111.4 457.4,113.6 459.2,115.8 461.0,118.1 462.8,120.4 464.6,122.7 466.5,125.0 468.3,127.3 470.1,129.6 471.9,131.8 473.7,134.0 475.5,136.2 477.3,138.3 479.1,140.3 480.9,142.3 482.7,144.2 484.5,146.0 486.3,147.8 488.1,149.4 489.9,150.9 491.7,152.3 493.5,153.6 495.4,154.8 497.2,155.9 499.0,156.8 500.8,157.6 502.6,158.3 504.4,158.8 506.2,159.2 508.0,159.5 509.8,159.6 511.6,159.6 513.4,159.5 515.2,159.2 517.0,158.8 518.8,158.2 520.6,157.6 522.5,156.8 524.3,155.8 526.1,154.8 527.9,153.7 529.7,152.4 531.5,151.0 533.3,149.6 535.1,148.0 536.9,146.4 538.7,144.7 540.5,142.9 542.3,141.1 544.1,139.2 545.9,137.2 547.7,135.2 549.5,133.2 551.4,131.2 553.2,129.1 555.0,127.1 556.8,125.0 558.6,122.9 560.4,120.9 562.2,118.9 564.0,116.9 565.8,115.0 567.6,113.1 569.4,111.3 571.2,109.5 573.0,107.8 574.8,106.2 576.6,104.6 578.5,103.2 580.3,101.8 582.1,100.5 583.9,99.4 585.7,98.3 587.5,97.3 589.3,96.5 591.1,95.8 592.9,95.2 594.7,94.7 596.5,94.3 598.3,94.1 600.1,94.0 601.9,94.0 603.7,94.1 605.5,94.4 607.4,94.7 609.2,95.2 611.0,95.8 612.8,96.5 614.6,97.4 616.4,98.3 618.2,99.3 620.0,100.5" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="60.0,65.0 69.0,65.7 78.1,66.3 87.1,66.9 96.1,67.6 105.2,68.2 114.2,68.8 123.2,69.4 132.3,70.1 141.3,70.7 150.3,71.2 159.4,71.8 168.4,72.4 177.4,73.0 186.5,73.6 195.5,74.1 204.5,74.7 213.5,75.2 222.6,75.8 231.6,76.3 240.6,76.8 249.7,77.4 258.7,77.9 267.7,78.4 276.8,78.9 285.8,79.4 294.8,79.9 303.9,80.4 312.9,80.9 321.9,81.4 331.0,81.9 340.0,82.3 349.0,82.8 358.1,83.3 367.1,83.7 376.1,84.2 385.2,84.6 394.2,85.1 403.2,85.5 412.3,85.9 421.3,86.4 430.3,86.8 439.4,87.2 448.4,87.6 457.4,88.0 466.5,88.4 475.5,88.8 484.5,89.2 493.5,89.6 502.6,90.0 511.6,90.4 520.6,90.8 529.7,91.1 538.7,91.5 547.7,91.9 556.8,92.2 565.8,92.6 574.8,92.9 583.9,93.3 592.9,93.6 601.9,94.0 611.0,94.3 620.0,94.7" fill="none" stroke="#e5484d" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="60.0,185.0 69.0,184.3 78.1,183.7 87.1,183.1 96.1,182.4 105.2,181.8 114.2,181.2 123.2,180.6 132.3,179.9 141.3,179.3 150.3,178.8 159.4,178.2 168.4,177.6 177.4,177.0 186.5,176.4 195.5,175.9 204.5,175.3 213.5,174.8 222.6,174.2 231.6,173.7 240.6,173.2 249.7,172.6 258.7,172.1 267.7,171.6 276.8,171.1 285.8,170.6 294.8,170.1 303.9,169.6 312.9,169.1 321.9,168.6 331.0,168.1 340.0,167.7 349.0,167.2 358.1,166.7 367.1,166.3 376.1,165.8 385.2,165.4 394.2,164.9 403.2,164.5 412.3,164.1 421.3,163.6 430.3,163.2 439.4,162.8 448.4,162.4 457.4,162.0 466.5,161.6 475.5,161.2 484.5,160.8 493.5,160.4 502.6,160.0 511.6,159.6 520.6,159.2 529.7,158.9 538.7,158.5 547.7,158.1 556.8,157.8 565.8,157.4 574.8,157.1 583.9,156.7 592.9,156.4 601.9,156.0 611.0,155.7 620.0,155.3" fill="none" stroke="#e5484d" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<line x1="240.6" y1="65.0" x2="421.3" y2="65.0" stroke="#8e4ec6" stroke-width="1.4"/>
+<polygon points="421.3,65.0 415.3,62.0 415.3,68.0" fill="currentColor"/>
+<polygon points="240.6,65.0 246.6,62.0 246.6,68.0" fill="currentColor"/>
+<text x="331.0" y="53.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">one wavelength λ = 2π/β</text>
+<text x="620.0" y="206.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">distance along the line →</text>
+<text x="556.8" y="57.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">dashed: size shrinks as e^(−αx)</text>
+<text x="340.0" y="225.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">β (phase constant): how many radians the angle turns per km. A full turn (2π) takes one wavelength.</text>
+<text x="340.0" y="245.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">α (attenuation constant): how fast the size shrinks per km. Lossless line: α = 0, no shrinking.</text>
+<text x="340.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A snapshot of the voltage wave along a line at one instant</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps6-long-line');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -28509,19 +28573,75 @@ Wider spacing: $L$ up, $C$ down. Thicker wire (or bundle): $L$ down, $C$ up. Cur
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'In a 400 kV network, 360 kV is recorded at a 400 kV bus. The reactive power absorbed by the shunt reactor rated for 50 MVAR, 400 kV connected at the bus is', 'In a 400 kV network, 360 kV is recorded at a 400 kV bus. The reactive power absorbed by the shunt reactor rated for 50 MVAR, 400 kV connected at the bus is
-', '**Idea:** a reactor is a fixed reactance, so $Q = V^2/X$ goes as $V^2$.
+', '**Answer: (D) 40.5 MVAR.**
 
-**Steps:** $Q = 50 \times \left(\dfrac{360}{400}\right)^2 = 50 \times 0.81 = 40.5$ MVAR **(D)**.
+### The idea
+A **shunt reactor** is a big coil joined from the line to ground. It takes reactive power from the line. It is used when the line is lightly loaded, because then the voltage tends to rise too much.
 
-**Trap:** (C) scales linearly with voltage.
+The coil itself does not change: its reactance $X$ is fixed. But the reactive power it takes depends on the voltage across it.
+
+![Series capacitor, shunt reactor and shunt capacitor on a line](fig:sol-eiped-2024-84)
+
+### Why the square?
+1. Current in the coil: $I = \dfrac{V}{X}$. If the voltage falls, the current falls too.
+2. Reactive power = voltage × current = $V \times \dfrac{V}{X}$.
+
+```formula
+$$Q = \frac{V^2}{X}, \qquad \frac{Q_\text{actual}}{Q_\text{rated}} = \left(\frac{V_\text{actual}}{V_\text{rated}}\right)^2$$
+```
+
+The "50 MVAR, 400 kV" on the name plate means: it takes 50 MVAR **only when** it gets 400 kV.
+
+### This question, step by step
+1. Voltage ratio: $\dfrac{360}{400} = 0.9$.
+2. Square: $0.9^2 = 0.81$.
+3. $Q = 50 \times 0.81 = 40.5$ MVAR. Option **(D)**.
+
+### Why not the others
+- **(C) 45** is $50 \times 0.9$. The square was forgotten. This is the main trap: **both** the voltage and the current fall.
+- **(B) 55.56** is $50 \div 0.9$, and **(A) 61.73** is $50 \div 0.81$. Both are more than 50. With less voltage a coil cannot take more. Rule them out at once.
+
+```remember
+Any fixed coil, capacitor or resistor: power goes with $V^2$. 10% less voltage gives 19% less MVAR. That is the weak point of a shunt capacitor too: it helps least when the voltage is low.
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q84. The same question came in GATE 1994.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-84', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a 400 kV network, 360 kV is recorded at a 400 kV bus. The reactive power absorbed by the shunt reactor rated for 50 MVAR, 400 kV connected at the bus is'), stem_md = 'In a 400 kV network, 360 kV is recorded at a 400 kV bus. The reactive power absorbed by the shunt reactor rated for 50 MVAR, 400 kV connected at the bus is
-', solution_md = '**Idea:** a reactor is a fixed reactance, so $Q = V^2/X$ goes as $V^2$.
+', solution_md = '**Answer: (D) 40.5 MVAR.**
 
-**Steps:** $Q = 50 \times \left(\dfrac{360}{400}\right)^2 = 50 \times 0.81 = 40.5$ MVAR **(D)**.
+### The idea
+A **shunt reactor** is a big coil joined from the line to ground. It takes reactive power from the line. It is used when the line is lightly loaded, because then the voltage tends to rise too much.
 
-**Trap:** (C) scales linearly with voltage.
+The coil itself does not change: its reactance $X$ is fixed. But the reactive power it takes depends on the voltage across it.
+
+![Series capacitor, shunt reactor and shunt capacitor on a line](fig:sol-eiped-2024-84)
+
+### Why the square?
+1. Current in the coil: $I = \dfrac{V}{X}$. If the voltage falls, the current falls too.
+2. Reactive power = voltage × current = $V \times \dfrac{V}{X}$.
+
+```formula
+$$Q = \frac{V^2}{X}, \qquad \frac{Q_\text{actual}}{Q_\text{rated}} = \left(\frac{V_\text{actual}}{V_\text{rated}}\right)^2$$
+```
+
+The "50 MVAR, 400 kV" on the name plate means: it takes 50 MVAR **only when** it gets 400 kV.
+
+### This question, step by step
+1. Voltage ratio: $\dfrac{360}{400} = 0.9$.
+2. Square: $0.9^2 = 0.81$.
+3. $Q = 50 \times 0.81 = 40.5$ MVAR. Option **(D)**.
+
+### Why not the others
+- **(C) 45** is $50 \times 0.9$. The square was forgotten. This is the main trap: **both** the voltage and the current fall.
+- **(B) 55.56** is $50 \div 0.9$, and **(A) 61.73** is $50 \div 0.81$. Both are more than 50. With less voltage a coil cannot take more. Rule them out at once.
+
+```remember
+Any fixed coil, capacitor or resistor: power goes with $V^2$. 10% less voltage gives 19% less MVAR. That is the weak point of a shunt capacitor too: it helps least when the voltage is low.
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q84. The same question came in GATE 1994.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-84', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '84', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28533,6 +28653,28 @@ Wider spacing: $L$ up, $C$ down. Thicker wire (or bundle): $L$ down, $C$ up. Cur
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '45 MVAR', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '40.5 MVAR', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-eiped-2024-84', '<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 215">
+<line x1="20.0" y1="70.0" x2="120.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polyline points="120.0,70.0 131.0,76.0 142.0,64.0 153.0,76.0 164.0,64.0 175.0,76.0 186.0,64.0 197.0,76.0 208.0,64.0 219.0,76.0 230.0,70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="175.0" y="48.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">line X_L</text>
+<line x1="230.0" y1="70.0" x2="290.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="290.0" y1="56.0" x2="290.0" y2="84.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="300.0" y1="56.0" x2="300.0" y2="84.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="300.0" y1="70.0" x2="580.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="295.0" y="44.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">series C</text>
+<text x="295.0" y="100.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">cancels part of X_L</text>
+<line x1="20.0" y1="170.0" x2="580.0" y2="170.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="430.0" y1="70.0" x2="430.0" y2="110.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polyline points="430.0,110.0 424.0,116.7 436.0,123.3 424.0,130.0 436.0,136.7 424.0,143.3 430.0,150.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="430.0" y1="150.0" x2="430.0" y2="170.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="418.0" y="130.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#d9822b">shunt reactor (light load)</text>
+<line x1="540.0" y1="70.0" x2="540.0" y2="115.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="528.0" y1="115.0" x2="552.0" y2="115.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="528.0" y1="125.0" x2="552.0" y2="125.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="540.0" y1="125.0" x2="540.0" y2="170.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="540.0" y="192.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">shunt capacitor (heavy load)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps7-compensation');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -29707,27 +29849,95 @@ MVA: straight. kV: upside down and **squared**. Both halved → pu **doubles**.
     VALUES (subj, tid, 'NUMERICAL', 'For a Y-bus matrix of a 4-bus system given in per unit, the buses having shunt elements are $$Y{bus} = j\begin{bmatrix} -5 & 2 & 2.5 & 0 \\ 2 & -10 & 2.5 &...', 'For a Y-bus matrix of a 4-bus system given in per unit, the buses having shunt elements are
 
 $$Y_{bus} = j\begin{bmatrix} -5 & 2 & 2.5 & 0 \\ 2 & -10 & 2.5 & 4 \\ 2.5 & 2.5 & -9 & 4 \\ 0 & 4 & 4 & -8 \end{bmatrix}$$
-', '**Idea:** $Y_{ii}$ = (shunt admittance at bus $i$) + (all line admittances from bus $i$), and each line term appears again, with a minus sign, in the off-diagonals. So a row sums to zero unless the bus has a shunt element; the row sum **is** that shunt admittance.
+', '**Answer: (C) 1 and 2.**
 
-**Steps (row sums, times $j$):**
-- Row 1: $-5 + 2 + 2.5 + 0 = -0.5$: shunt.
-- Row 2: $2 - 10 + 2.5 + 4 = -1.5$: shunt.
-- Row 3: $2.5 + 2.5 - 9 + 4 = 0$. Row 4: $0 + 4 + 4 - 8 = 0$.
+### The idea
+The **Y-bus** is a table of how the buses are joined. "Admittance" is how easily current flows, the opposite of impedance.
 
-Buses 1 and 2 **(C)**.
+- **Off-diagonal** $Y_{ik}$ = minus the admittance of the line between buses $i$ and $k$. Zero means no line.
+- **Diagonal** $Y_{ii}$ = the sum of **everything** joined to bus $i$: all its lines, plus anything from the bus to ground.
+
+Something joined from a bus to ground is a **shunt element**: a capacitor, a reactor, or the charging of a line.
+
+![Current injected at a bus must leave through the lines connected to it](fig:sol-aephe-2024-90)
+
+### Why the row sum shows the shunt
+In a row, each line appears twice: once with plus in the diagonal, once with minus in the off-diagonal. When we add the row, the lines cancel. Only the shunt is left.
+
+```formula
+$$\text{Sum of row } i = \text{shunt admittance at bus } i$$
+Row sum zero: no shunt at that bus.
+```
+
+### This question, step by step
+Add each row (all are times $j$):
+
+| Row | Sum | Shunt? |
+|---|---|---|
+| 1 | $-5 + 2 + 2.5 + 0 = -0.5$ | **yes** |
+| 2 | $2 - 10 + 2.5 + 4 = -1.5$ | **yes** |
+| 3 | $2.5 + 2.5 - 9 + 4 = 0$ | no |
+| 4 | $0 + 4 + 4 - 8 = 0$ | no |
+
+Buses **1 and 2**. Option **(C)**.
+
+The sums are negative $j$, so these shunts are inductors (reactors). A capacitor would give $+j$.
+
+### Why not the others
+Each of the other options contains bus 3 or bus 4. Their rows add to exactly zero, so nothing is joined to ground there. In an exam, check row 4 first: it has a zero in it, so it is the quickest. It removes (A) and (D) at once. Then row 3 removes (B).
+
+```remember
+Add the row. Zero = no shunt. Not zero = that is the shunt''s value.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q90. The same question came in GATE 2009.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'aephe-2024-90', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For a Y-bus matrix of a 4-bus system given in per unit, the buses having shunt elements are $$Y{bus} = j\begin{bmatrix} -5 & 2 & 2.5 & 0 \\ 2 & -10 & 2.5 &...'), stem_md = 'For a Y-bus matrix of a 4-bus system given in per unit, the buses having shunt elements are
 
 $$Y_{bus} = j\begin{bmatrix} -5 & 2 & 2.5 & 0 \\ 2 & -10 & 2.5 & 4 \\ 2.5 & 2.5 & -9 & 4 \\ 0 & 4 & 4 & -8 \end{bmatrix}$$
-', solution_md = '**Idea:** $Y_{ii}$ = (shunt admittance at bus $i$) + (all line admittances from bus $i$), and each line term appears again, with a minus sign, in the off-diagonals. So a row sums to zero unless the bus has a shunt element; the row sum **is** that shunt admittance.
+', solution_md = '**Answer: (C) 1 and 2.**
 
-**Steps (row sums, times $j$):**
-- Row 1: $-5 + 2 + 2.5 + 0 = -0.5$: shunt.
-- Row 2: $2 - 10 + 2.5 + 4 = -1.5$: shunt.
-- Row 3: $2.5 + 2.5 - 9 + 4 = 0$. Row 4: $0 + 4 + 4 - 8 = 0$.
+### The idea
+The **Y-bus** is a table of how the buses are joined. "Admittance" is how easily current flows, the opposite of impedance.
 
-Buses 1 and 2 **(C)**.
+- **Off-diagonal** $Y_{ik}$ = minus the admittance of the line between buses $i$ and $k$. Zero means no line.
+- **Diagonal** $Y_{ii}$ = the sum of **everything** joined to bus $i$: all its lines, plus anything from the bus to ground.
+
+Something joined from a bus to ground is a **shunt element**: a capacitor, a reactor, or the charging of a line.
+
+![Current injected at a bus must leave through the lines connected to it](fig:sol-aephe-2024-90)
+
+### Why the row sum shows the shunt
+In a row, each line appears twice: once with plus in the diagonal, once with minus in the off-diagonal. When we add the row, the lines cancel. Only the shunt is left.
+
+```formula
+$$\text{Sum of row } i = \text{shunt admittance at bus } i$$
+Row sum zero: no shunt at that bus.
+```
+
+### This question, step by step
+Add each row (all are times $j$):
+
+| Row | Sum | Shunt? |
+|---|---|---|
+| 1 | $-5 + 2 + 2.5 + 0 = -0.5$ | **yes** |
+| 2 | $2 - 10 + 2.5 + 4 = -1.5$ | **yes** |
+| 3 | $2.5 + 2.5 - 9 + 4 = 0$ | no |
+| 4 | $0 + 4 + 4 - 8 = 0$ | no |
+
+Buses **1 and 2**. Option **(C)**.
+
+The sums are negative $j$, so these shunts are inductors (reactors). A capacitor would give $+j$.
+
+### Why not the others
+Each of the other options contains bus 3 or bus 4. Their rows add to exactly zero, so nothing is joined to ground there. In an exam, check row 4 first: it has a zero in it, so it is the quickest. It removes (A) and (D) at once. Then row 3 removes (B).
+
+```remember
+Add the row. Zero = no shunt. Not zero = that is the shunt''s value.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q90. The same question came in GATE 2009.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-90', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '90', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -29739,6 +29949,33 @@ Buses 1 and 2 **(C)**.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1 and 2', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1, 2 and 4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aephe-2024-90', '<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 320">
+<line x1="110.0" y1="80.0" x2="430.0" y2="80.0" stroke="currentColor" stroke-width="2"/>
+<text x="270.0" y="66.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">1-2: j0.1 → y = −j10</text>
+<line x1="110.0" y1="80.0" x2="270.0" y2="200.0" stroke="currentColor" stroke-width="2"/>
+<text x="150.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">1-3: j0.2 → −j5</text>
+<line x1="430.0" y1="80.0" x2="270.0" y2="200.0" stroke="currentColor" stroke-width="2"/>
+<text x="395.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">2-3: j0.25 → −j4</text>
+<circle cx="110.0" cy="80.0" r="6" fill="currentColor"/>
+<text x="110.0" y="68.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">bus 1</text>
+<circle cx="430.0" cy="80.0" r="6" fill="currentColor"/>
+<text x="430.0" y="68.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">bus 2</text>
+<circle cx="270.0" cy="200.0" r="6" fill="currentColor"/>
+<text x="256.0" y="220.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="bold">bus 3</text>
+<line x1="40.0" y1="80.0" x2="95.0" y2="80.0" stroke="#e5484d" stroke-width="2"/><polygon points="104.0,80.0 95.0,84.0 95.0,76.0" fill="#e5484d"/>
+<text x="52.0" y="70.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">I₁</text>
+<line x1="500.0" y1="80.0" x2="445.0" y2="80.0" stroke="#e5484d" stroke-width="2"/><polygon points="436.0,80.0 445.0,76.0 445.0,84.0" fill="#e5484d"/>
+<text x="490.0" y="70.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">I₂</text>
+<line x1="270.0" y1="260.0" x2="270.0" y2="215.0" stroke="#e5484d" stroke-width="2"/><polygon points="270.0,206.0 274.1,215.0 265.9,215.0" fill="#e5484d"/>
+<text x="285.0" y="250.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">I₃</text>
+<line x1="110.0" y1="86.0" x2="110.0" y2="115.0" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="4 3"/>
+<line x1="110.0" y1="118.0" x2="110.0" y2="124.0" stroke="#8a8f98" stroke-width="1.6"/><line x1="100.0" y1="124.0" x2="120.0" y2="124.0" stroke="#8a8f98" stroke-width="1.6"/><line x1="104.0" y1="128.0" x2="116.0" y2="128.0" stroke="#8a8f98" stroke-width="1.6"/><line x1="108.0" y1="132.0" x2="112.0" y2="132.0" stroke="#8a8f98" stroke-width="1.6"/>
+<text x="60.0" y="138.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">half charging</text>
+<text x="60.0" y="152.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">j0.02 to ground</text>
+<text x="270.0" y="290.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">KCL at bus 1: I₁ = y₁₂(V₁ − V₂) + y₁₃(V₁ − V₃) + y_sh V₁</text>
+<text x="270.0" y="305.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">= (y₁₂ + y₁₃ + y_sh) V₁ − y₁₂ V₂ − y₁₃ V₃   →   row 1 of Y-bus</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps9-ybus');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -29822,23 +30059,77 @@ Buses 1 and 2 **(C)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A power system has 100 buses including 10 generator buses. For the load flow analysis using Newton-Raphson method in polar coordinates, the size of the...', 'A power system has 100 buses including 10 generator buses. For the load flow analysis using Newton-Raphson method in polar coordinates, the size of the Jacobian is
-', '**Idea:** Unknowns: δ at every bus except the slack; |V| at every PQ bus.
+', '**Answer: (A) 189 × 189.**
 
-**Steps:** 1 slack, 9 PV, 90 PQ. Size $= 99 + 90 = $ **189 × 189**.
+### The idea
+In a load flow each bus has a voltage with a **size** $|V|$ and an **angle** $\delta$. Some of them are known, some not. The Jacobian of Newton''s method has one row and one column for each **unknown**. So just count the unknowns.
 
-**Trap:** Forgetting that the slack is one of the 10 generator buses.
+| Bus | Known | Unknown | How many unknowns |
+|---|---|---|---|
+| Slack (1) | $\lvert V\rvert, \delta$ | none | 0 |
+| Generator, PV | $P, \lvert V\rvert$ | $\delta$ | 1 |
+| Load, PQ | $P, Q$ | $\lvert V\rvert, \delta$ | 2 |
 
-**Also remember:** size $= 2N - 2 - N_{PV}$.
+![1 slack bus, 9 PV buses with one unknown each, 90 PQ buses with two each](fig:sol-apgcl-2023-46)
+
+```formula
+$$\text{size} = 1 \times N_{PV} + 2 \times N_{PQ}$$
+```
+
+### This question, step by step
+1. 10 generator buses. One of them is the **slack**. So 9 PV buses.
+2. Load buses: $100 - 10 = 90$.
+3. Unknowns: $9 + 2 \times 90 = 189$. Option **(A)**.
+
+### Why not the others
+- **(D) 180** counts only the load buses. The angles of the 9 PV buses were forgotten.
+- **(B) 100** is the number of buses: the size of $Y_\text{bus}$. This is the main trap.
+- **(C) 90** is the number of load buses.
+
+**A slip that is not in the list:** 190, if the slack is taken as a PV bus.
+
+```remember
+Size $= 2N - 2 - N_{PV}$ → $200 - 2 - 9 = 189$ ✓. In every "including generator buses" question take the slack out first.
+```
+
+**Asked before (APSC):** APGCL 2023 Q46 and AEGCL 2023 Q35. The same question came in GATE 2016.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-46', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A power system has 100 buses including 10 generator buses. For the load flow analysis using Newton-Raphson method in polar coordinates, the size of the...'), stem_md = 'A power system has 100 buses including 10 generator buses. For the load flow analysis using Newton-Raphson method in polar coordinates, the size of the Jacobian is
-', solution_md = '**Idea:** Unknowns: δ at every bus except the slack; |V| at every PQ bus.
+', solution_md = '**Answer: (A) 189 × 189.**
 
-**Steps:** 1 slack, 9 PV, 90 PQ. Size $= 99 + 90 = $ **189 × 189**.
+### The idea
+In a load flow each bus has a voltage with a **size** $|V|$ and an **angle** $\delta$. Some of them are known, some not. The Jacobian of Newton''s method has one row and one column for each **unknown**. So just count the unknowns.
 
-**Trap:** Forgetting that the slack is one of the 10 generator buses.
+| Bus | Known | Unknown | How many unknowns |
+|---|---|---|---|
+| Slack (1) | $\lvert V\rvert, \delta$ | none | 0 |
+| Generator, PV | $P, \lvert V\rvert$ | $\delta$ | 1 |
+| Load, PQ | $P, Q$ | $\lvert V\rvert, \delta$ | 2 |
 
-**Also remember:** size $= 2N - 2 - N_{PV}$.
+![1 slack bus, 9 PV buses with one unknown each, 90 PQ buses with two each](fig:sol-apgcl-2023-46)
+
+```formula
+$$\text{size} = 1 \times N_{PV} + 2 \times N_{PQ}$$
+```
+
+### This question, step by step
+1. 10 generator buses. One of them is the **slack**. So 9 PV buses.
+2. Load buses: $100 - 10 = 90$.
+3. Unknowns: $9 + 2 \times 90 = 189$. Option **(A)**.
+
+### Why not the others
+- **(D) 180** counts only the load buses. The angles of the 9 PV buses were forgotten.
+- **(B) 100** is the number of buses: the size of $Y_\text{bus}$. This is the main trap.
+- **(C) 90** is the number of load buses.
+
+**A slip that is not in the list:** 190, if the slack is taken as a PV bus.
+
+```remember
+Size $= 2N - 2 - N_{PV}$ → $200 - 2 - 9 = 189$ ✓. In every "including generator buses" question take the slack out first.
+```
+
+**Asked before (APSC):** APGCL 2023 Q46 and AEGCL 2023 Q35. The same question came in GATE 2016.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '46', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -29851,6 +30142,22 @@ Buses 1 and 2 **(C)**.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '90 × 90', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '180 × 180', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apgcl-2023-46', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 145">
+<rect x="12.0" y="20.0" width="100.0" height="60.0" rx="6" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.15"/>
+<text x="62.0" y="42.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1 slack</text>
+<text x="62.0" y="58.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0 unknown</text>
+<rect x="140.0" y="20.0" width="120.0" height="60.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="200.0" y="42.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">9 PV</text>
+<text x="200.0" y="58.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">angle: 1 each</text>
+<rect x="288.0" y="20.0" width="124.0" height="60.0" rx="6" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.15"/>
+<text x="350.0" y="42.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">90 PQ</text>
+<text x="350.0" y="57.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">|V| and angle: 2 each</text>
+<text x="62.0" y="102.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">0</text>
+<text x="200.0" y="102.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">9</text>
+<text x="350.0" y="102.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">180</text>
+<text x="210.0" y="130.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">together 189</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps9-nr');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -29954,23 +30261,75 @@ Buses 1 and 2 **(C)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'In a load flow problem solved by Newton-Raphson method with polar coordinates, the size of the Jacobian is 100 × 100. If there are 20 PV buses in addition...', 'In a load flow problem solved by Newton-Raphson method with polar coordinates, the size of the Jacobian is 100 × 100. If there are 20 PV buses in addition to PQ buses and a slack bus, the total number of buses in the system is
-', '**Idea:** Jacobian size $= 2N_{PQ} + N_{PV}$.
+', '**Answer: (B) 61.**
 
-**Steps:** $2N_{PQ} + 20 = 100$ → $N_{PQ} = 40$. Total $= 40 + 20 + 1 = $ **61**.
+### The idea
+A load flow finds the voltage at every bus. Each bus has a voltage size $|V|$ and an angle $\delta$. Some of these are given, the rest are unknown. The **Jacobian** is a square table with one row and one column for **each unknown**. So its size = the number of unknowns.
 
-**Trap:** Forgetting the slack (60).
+![The three kinds of bus and what is given at each](fig:sol-gate-2017-2-25)
 
-**Also remember:** work back from the formula, then add the slack.
+| Bus | What we know | What is unknown | Unknowns |
+|---|---|---|---|
+| Slack | size and angle | nothing | 0 |
+| PV (generator) | $P$ and size | angle | 1 |
+| PQ (load) | $P$ and $Q$ | size and angle | 2 |
+
+```formula
+$$\text{Jacobian size} = 2N_{PQ} + N_{PV}$$
+```
+
+### This question, step by step
+1. $2N_{PQ} + 20 = 100$.
+2. $2N_{PQ} = 80$, so $N_{PQ} = 40$.
+3. Total buses = PQ + PV + slack = $40 + 20 + 1 = 61$. Option **(B)**.
+
+**Another way:** give every bus except the slack 2 unknowns, then take away one for each PV bus: $2(n - 1) - 20 = 100$, so $n - 1 = 60$ and $n = 61$ ✓
+
+### Why not the others
+- **(A) 41** counts the PQ buses and the slack but forgets the 20 PV buses.
+- **(C) 81** adds the 20 PV buses twice.
+- **(D) 101** takes one unknown for each bus, plus the slack.
+- **60** (not in the list) is what you get if you forget the slack bus. That is the most common slip.
+
+```remember
+Unknowns: PQ gives 2, PV gives 1, slack gives 0. Never forget to add the slack bus at the end.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2017-2-25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a load flow problem solved by Newton-Raphson method with polar coordinates, the size of the Jacobian is 100 × 100. If there are 20 PV buses in addition...'), stem_md = 'In a load flow problem solved by Newton-Raphson method with polar coordinates, the size of the Jacobian is 100 × 100. If there are 20 PV buses in addition to PQ buses and a slack bus, the total number of buses in the system is
-', solution_md = '**Idea:** Jacobian size $= 2N_{PQ} + N_{PV}$.
+', solution_md = '**Answer: (B) 61.**
 
-**Steps:** $2N_{PQ} + 20 = 100$ → $N_{PQ} = 40$. Total $= 40 + 20 + 1 = $ **61**.
+### The idea
+A load flow finds the voltage at every bus. Each bus has a voltage size $|V|$ and an angle $\delta$. Some of these are given, the rest are unknown. The **Jacobian** is a square table with one row and one column for **each unknown**. So its size = the number of unknowns.
 
-**Trap:** Forgetting the slack (60).
+![The three kinds of bus and what is given at each](fig:sol-gate-2017-2-25)
 
-**Also remember:** work back from the formula, then add the slack.
+| Bus | What we know | What is unknown | Unknowns |
+|---|---|---|---|
+| Slack | size and angle | nothing | 0 |
+| PV (generator) | $P$ and size | angle | 1 |
+| PQ (load) | $P$ and $Q$ | size and angle | 2 |
+
+```formula
+$$\text{Jacobian size} = 2N_{PQ} + N_{PV}$$
+```
+
+### This question, step by step
+1. $2N_{PQ} + 20 = 100$.
+2. $2N_{PQ} = 80$, so $N_{PQ} = 40$.
+3. Total buses = PQ + PV + slack = $40 + 20 + 1 = 61$. Option **(B)**.
+
+**Another way:** give every bus except the slack 2 unknowns, then take away one for each PV bus: $2(n - 1) - 20 = 100$, so $n - 1 = 60$ and $n = 61$ ✓
+
+### Why not the others
+- **(A) 41** counts the PQ buses and the slack but forgets the 20 PV buses.
+- **(C) 81** adds the 20 PV buses twice.
+- **(D) 101** takes one unknown for each bus, plus the slack.
+- **60** (not in the list) is what you get if you forget the slack bus. That is the most common slip.
+
+```remember
+Unknowns: PQ gives 2, PV gives 1, slack gives 0. Never forget to add the slack bus at the end.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017-2-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -29981,6 +30340,26 @@ Buses 1 and 2 **(C)**.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '81', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '101', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2017-2-25', '<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 265">
+<line x1="90.0" y1="70.0" x2="430.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="90.0" y1="70.0" x2="260.0" y2="210.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="430.0" y1="70.0" x2="260.0" y2="210.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="60.0" y1="70.0" x2="120.0" y2="70.0" stroke="currentColor" stroke-width="5"/>
+<line x1="400.0" y1="70.0" x2="460.0" y2="70.0" stroke="currentColor" stroke-width="5"/>
+<line x1="230.0" y1="210.0" x2="290.0" y2="210.0" stroke="currentColor" stroke-width="5"/>
+<circle cx="40.0" cy="70.0" r="18.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="58.0" y1="70.0" x2="60.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="40.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">G</text>
+<circle cx="480.0" cy="70.0" r="18.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="480.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">G</text>
+<line x1="260.0" y1="210.0" x2="260.0" y2="236.0" stroke="currentColor" stroke-width="2"/><polygon points="260.0,245.0 255.9,236.0 264.1,236.0" fill="currentColor"/>
+<text x="90.0" y="30.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">slack: |V| and δ = 0 given</text>
+<text x="90.0" y="106.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">finds P and Q (covers the losses)</text>
+<text x="430.0" y="30.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">PV (generator): P and |V| given</text>
+<text x="430.0" y="106.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">finds Q and δ</text>
+<text x="330.0" y="232.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">PQ (load): P and Q given; finds |V| and δ</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps9-nr');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -30080,23 +30459,53 @@ Buses 1 and 2 **(C)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Out of the following options, the most relevant information needed to specify the real power (P) at the PV buses in a load flow analysis is', 'Out of the following options, the most relevant information needed to specify the real power (P) at the PV buses in a load flow analysis is
-', '**Idea:** How much each generator should produce is decided by economic scheduling.
+', '**Answer: (A) solution of economic load dispatch.**
 
-**Steps:** P at PV buses comes from the **economic load dispatch** solution.
+### The idea
+In a load flow we must first tell each bus what we know. For a generator bus (PV bus) we give the **real power** $P$ that it will produce, and its voltage size. But who decides $P$?
 
-**Trap:** Rated output is only the upper limit.
+Suppose the load is 1000 MW and we have three plants. The hydro plant is cheap, the coal plant costs more, the gas plant is the costliest. The control room asks: how do we share the 1000 MW so that the total fuel bill is **smallest**? The answer to this question is the **economic load dispatch**. It gives, for example: hydro 400, coal 450, gas 150 MW.
 
-**Also remember:** the slack bus picks up the losses, which are known only after the load flow.
+These numbers are then put in at the PV buses.
+
+![First economic dispatch decides how much each plant gives, then the load flow uses it](fig:sol-gate-2020-9)
+
+### This question
+The scheduled $P$ comes from the economic load dispatch. Option **(A)**.
+
+### Why not the others
+- **(B) rated power** is the main trap. It is only the **upper limit** of a machine. A 500 MW set may be asked to give 300 MW today.
+- **(C) rated voltage** helps with the other known quantity, the voltage $|V|$, not with $P$.
+- **(D) base power** is only the unit for per-unit numbers. It could be 100 MVA for the whole system.
+
+```remember
+Order of work in the control room: load forecast → which units to run (unit commitment) → how much each gives (**economic dispatch**) → load flow to check voltages and lines. The slack bus covers the losses.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2020-9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Out of the following options, the most relevant information needed to specify the real power (P) at the PV buses in a load flow analysis is'), stem_md = 'Out of the following options, the most relevant information needed to specify the real power (P) at the PV buses in a load flow analysis is
-', solution_md = '**Idea:** How much each generator should produce is decided by economic scheduling.
+', solution_md = '**Answer: (A) solution of economic load dispatch.**
 
-**Steps:** P at PV buses comes from the **economic load dispatch** solution.
+### The idea
+In a load flow we must first tell each bus what we know. For a generator bus (PV bus) we give the **real power** $P$ that it will produce, and its voltage size. But who decides $P$?
 
-**Trap:** Rated output is only the upper limit.
+Suppose the load is 1000 MW and we have three plants. The hydro plant is cheap, the coal plant costs more, the gas plant is the costliest. The control room asks: how do we share the 1000 MW so that the total fuel bill is **smallest**? The answer to this question is the **economic load dispatch**. It gives, for example: hydro 400, coal 450, gas 150 MW.
 
-**Also remember:** the slack bus picks up the losses, which are known only after the load flow.
+These numbers are then put in at the PV buses.
+
+![First economic dispatch decides how much each plant gives, then the load flow uses it](fig:sol-gate-2020-9)
+
+### This question
+The scheduled $P$ comes from the economic load dispatch. Option **(A)**.
+
+### Why not the others
+- **(B) rated power** is the main trap. It is only the **upper limit** of a machine. A 500 MW set may be asked to give 300 MW today.
+- **(C) rated voltage** helps with the other known quantity, the voltage $|V|$, not with $P$.
+- **(D) base power** is only the unit for per-unit numbers. It could be 100 MVA for the whole system.
+
+```remember
+Order of work in the control room: load forecast → which units to run (unit commitment) → how much each gives (**economic dispatch**) → load flow to check voltages and lines. The slack bus covers the losses.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2020-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -30107,6 +30516,21 @@ Buses 1 and 2 **(C)**.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'rated voltage of the generator', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'base power of the generator', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2020-9', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 120">
+<rect x="8.0" y="35.0" width="120.0" height="50.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="68.0" y="52.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Economic dispatch</text>
+<text x="68.0" y="67.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">cheapest sharing</text>
+<line x1="128.0" y1="60.0" x2="161.0" y2="60.0" stroke="currentColor" stroke-width="2"/><polygon points="170.0,60.0 161.0,64.0 161.0,56.0" fill="currentColor"/>
+<rect x="174.0" y="25.0" width="110.0" height="70.0" rx="6" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="229.0" y="45.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">hydro 400 MW</text>
+<text x="229.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">coal 450 MW</text>
+<text x="229.0" y="75.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">gas 150 MW</text>
+<line x1="284.0" y1="60.0" x2="317.0" y2="60.0" stroke="currentColor" stroke-width="2"/><polygon points="326.0,60.0 317.0,64.0 317.0,56.0" fill="currentColor"/>
+<rect x="330.0" y="35.0" width="102.0" height="50.0" rx="6" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.15"/>
+<text x="381.0" y="52.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Load flow</text>
+<text x="381.0" y="67.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">P at PV buses</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps9-ybus');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -30122,23 +30546,73 @@ Buses 1 and 2 **(C)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'During a power failure, a domestic household uninterruptible power supply (UPS) supplies AC power to a limited number of lights and fans in various rooms....', 'During a power failure, a domestic household uninterruptible power supply (UPS) supplies AC power to a limited number of lights and fans in various rooms. As per a Newton-Raphson load-flow formulation, the UPS would be represented as a
-', '**Idea:** The UPS is the **only** source: it fixes voltage magnitude and angle, and supplies whatever the load needs.
+', '**Answer: (A) Slack bus.**
 
-**Steps:** That is exactly the **slack (reference) bus**.
+### The idea
+In a load flow, each bus gets a role by what it **holds fixed**.
 
-**Trap:** A PV bus has a fixed P; the UPS''s P follows the load.
+![The three kinds of bus and what is given at each](fig:sol-gate-2025-24)
 
-**Also remember:** every load flow needs one slack bus.
+| Bus | Holds fixed | Everyday picture |
+|---|---|---|
+| **Slack** | voltage size and angle | gives whatever is needed |
+| PV | power $P$ and voltage size | a worker with a fixed daily task |
+| PQ | $P$ and $Q$ | a customer who takes a fixed amount |
+
+The total load plus the losses must be supplied by someone. The losses are not known before the calculation. So one bus must be free to give "whatever is left". That is the slack bus. It also gives the zero mark for all the angles.
+
+### This question, step by step
+1. The mains has failed. The UPS is the **only** source in the house.
+2. It keeps the voltage at 230 V, 50 Hz. So the voltage is fixed.
+3. Its power is not fixed. Switch on one more fan and the UPS gives more. It gives whatever the lights, fans and wires need.
+4. Fixed voltage and free power: that is a **slack bus**. Option **(A)**.
+
+```formula
+Slack bus: $|V|$ and $\delta$ given; $P$ and $Q$ come out of the calculation.
+```
+
+### Why not the others
+- **(B) PV bus** is the trap. A UPS holds its voltage like a generator, but a PV bus has a **fixed** $P$. Here $P$ follows the load. Also, a network with only a PV bus would have nobody to balance the power.
+- **(C) PQ bus** and **(D) load bus** are two names for the same thing: the lights and fans. When two options are the same, neither can be the answer.
+
+```remember
+Every load flow needs exactly one slack bus. When there is only one source, that source is the slack.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2025-24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'During a power failure, a domestic household uninterruptible power supply (UPS) supplies AC power to a limited number of lights and fans in various rooms....'), stem_md = 'During a power failure, a domestic household uninterruptible power supply (UPS) supplies AC power to a limited number of lights and fans in various rooms. As per a Newton-Raphson load-flow formulation, the UPS would be represented as a
-', solution_md = '**Idea:** The UPS is the **only** source: it fixes voltage magnitude and angle, and supplies whatever the load needs.
+', solution_md = '**Answer: (A) Slack bus.**
 
-**Steps:** That is exactly the **slack (reference) bus**.
+### The idea
+In a load flow, each bus gets a role by what it **holds fixed**.
 
-**Trap:** A PV bus has a fixed P; the UPS''s P follows the load.
+![The three kinds of bus and what is given at each](fig:sol-gate-2025-24)
 
-**Also remember:** every load flow needs one slack bus.
+| Bus | Holds fixed | Everyday picture |
+|---|---|---|
+| **Slack** | voltage size and angle | gives whatever is needed |
+| PV | power $P$ and voltage size | a worker with a fixed daily task |
+| PQ | $P$ and $Q$ | a customer who takes a fixed amount |
+
+The total load plus the losses must be supplied by someone. The losses are not known before the calculation. So one bus must be free to give "whatever is left". That is the slack bus. It also gives the zero mark for all the angles.
+
+### This question, step by step
+1. The mains has failed. The UPS is the **only** source in the house.
+2. It keeps the voltage at 230 V, 50 Hz. So the voltage is fixed.
+3. Its power is not fixed. Switch on one more fan and the UPS gives more. It gives whatever the lights, fans and wires need.
+4. Fixed voltage and free power: that is a **slack bus**. Option **(A)**.
+
+```formula
+Slack bus: $|V|$ and $\delta$ given; $P$ and $Q$ come out of the calculation.
+```
+
+### Why not the others
+- **(B) PV bus** is the trap. A UPS holds its voltage like a generator, but a PV bus has a **fixed** $P$. Here $P$ follows the load. Also, a network with only a PV bus would have nobody to balance the power.
+- **(C) PQ bus** and **(D) load bus** are two names for the same thing: the lights and fans. When two options are the same, neither can be the answer.
+
+```remember
+Every load flow needs exactly one slack bus. When there is only one source, that source is the slack.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2025-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -30149,6 +30623,26 @@ Buses 1 and 2 **(C)**.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'PQ bus', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Load bus', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2025-24', '<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 265">
+<line x1="90.0" y1="70.0" x2="430.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="90.0" y1="70.0" x2="260.0" y2="210.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="430.0" y1="70.0" x2="260.0" y2="210.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="60.0" y1="70.0" x2="120.0" y2="70.0" stroke="currentColor" stroke-width="5"/>
+<line x1="400.0" y1="70.0" x2="460.0" y2="70.0" stroke="currentColor" stroke-width="5"/>
+<line x1="230.0" y1="210.0" x2="290.0" y2="210.0" stroke="currentColor" stroke-width="5"/>
+<circle cx="40.0" cy="70.0" r="18.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="58.0" y1="70.0" x2="60.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="40.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">G</text>
+<circle cx="480.0" cy="70.0" r="18.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="480.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">G</text>
+<line x1="260.0" y1="210.0" x2="260.0" y2="236.0" stroke="currentColor" stroke-width="2"/><polygon points="260.0,245.0 255.9,236.0 264.1,236.0" fill="currentColor"/>
+<text x="90.0" y="30.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">slack: |V| and δ = 0 given</text>
+<text x="90.0" y="106.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">finds P and Q (covers the losses)</text>
+<text x="430.0" y="30.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">PV (generator): P and |V| given</text>
+<text x="430.0" y="106.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">finds Q and δ</text>
+<text x="330.0" y="232.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">PQ (load): P and Q given; finds |V| and δ</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps9-ybus');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -33634,23 +34128,81 @@ Shunt capacitance is neglected. If the line has positive sequence impedance 15 �
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'For a fully transposed transmission line', 'For a fully transposed transmission line
-', '**Idea:** A static, symmetrical (transposed) element looks the same to phase order abc and acb.
+', '**Answer: (B) Positive and negative sequence impedances are equal.**
 
-**Steps:** So $Z_1 = Z_2 = Z_s - Z_m$, while $Z_0 = Z_s + 2Z_m$ is larger. **Positive and negative are equal.**
+### The idea
+Any unbalanced set of three currents can be split into three simple sets:
 
-**Trap:** Thinking all three are equal; zero sequence sees the earth return.
+- **positive** sequence: equal currents, order a-b-c;
+- **negative** sequence: equal currents, order a-c-b;
+- **zero** sequence: equal currents, all **in step**.
 
-**Also remember:** for a rotating machine $Z_1 \ne Z_2$ (negative sequence field rotates against the rotor).
+The **sequence impedance** is what the line offers to each set.
+
+A **transposed** line is one where the three wires exchange places along the way, so that all three see the same surroundings on average. Then the line is fully symmetrical.
+
+![Why a line offers more impedance to zero-sequence current](fig:sol-gate-2014-s3-15)
+
+### Why positive = negative
+A line is a still thing. It has no "forward" direction. If you swap the names b and c, the line does not notice. So a-b-c and a-c-b meet the same impedance.
+
+### Why zero is different
+Each wire has its own impedance $Z_s$ and feels its neighbours through $Z_m$.
+
+- Balanced currents: the other two add up to $-I_a$. So wire a sees $Z_sI_a - Z_mI_a$. The neighbours **help** to cancel the flux.
+- Zero sequence: the other two are both $+I_a$. So wire a sees $Z_sI_a + 2Z_mI_a$. The neighbours **add** to the flux.
+
+```formula
+$$Z_1 = Z_2 = Z_s - Z_m, \qquad Z_0 = Z_s + 2Z_m$$
+```
+
+So $Z_0$ is larger, usually 2 to 3.5 times $Z_1$. Option **(B)**.
+
+### Why not the others
+- **(A), (C), (D)** all make the zero sequence equal to another one. That would need $Z_m = 0$, that is, wires that do not feel each other.
+
+```remember
+Lines and transformers (still things): $Z_1 = Z_2$. Rotating machines: $Z_1 \ne Z_2$, because the negative sequence field turns against the rotor. For a line $Z_0$ is the largest.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s3-15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For a fully transposed transmission line'), stem_md = 'For a fully transposed transmission line
-', solution_md = '**Idea:** A static, symmetrical (transposed) element looks the same to phase order abc and acb.
+', solution_md = '**Answer: (B) Positive and negative sequence impedances are equal.**
 
-**Steps:** So $Z_1 = Z_2 = Z_s - Z_m$, while $Z_0 = Z_s + 2Z_m$ is larger. **Positive and negative are equal.**
+### The idea
+Any unbalanced set of three currents can be split into three simple sets:
 
-**Trap:** Thinking all three are equal; zero sequence sees the earth return.
+- **positive** sequence: equal currents, order a-b-c;
+- **negative** sequence: equal currents, order a-c-b;
+- **zero** sequence: equal currents, all **in step**.
 
-**Also remember:** for a rotating machine $Z_1 \ne Z_2$ (negative sequence field rotates against the rotor).
+The **sequence impedance** is what the line offers to each set.
+
+A **transposed** line is one where the three wires exchange places along the way, so that all three see the same surroundings on average. Then the line is fully symmetrical.
+
+![Why a line offers more impedance to zero-sequence current](fig:sol-gate-2014-s3-15)
+
+### Why positive = negative
+A line is a still thing. It has no "forward" direction. If you swap the names b and c, the line does not notice. So a-b-c and a-c-b meet the same impedance.
+
+### Why zero is different
+Each wire has its own impedance $Z_s$ and feels its neighbours through $Z_m$.
+
+- Balanced currents: the other two add up to $-I_a$. So wire a sees $Z_sI_a - Z_mI_a$. The neighbours **help** to cancel the flux.
+- Zero sequence: the other two are both $+I_a$. So wire a sees $Z_sI_a + 2Z_mI_a$. The neighbours **add** to the flux.
+
+```formula
+$$Z_1 = Z_2 = Z_s - Z_m, \qquad Z_0 = Z_s + 2Z_m$$
+```
+
+So $Z_0$ is larger, usually 2 to 3.5 times $Z_1$. Option **(B)**.
+
+### Why not the others
+- **(A), (C), (D)** all make the zero sequence equal to another one. That would need $Z_m = 0$, that is, wires that do not feel each other.
+
+```remember
+Lines and transformers (still things): $Z_1 = Z_2$. Rotating machines: $Z_1 \ne Z_2$, because the negative sequence field turns against the rotor. For a line $Z_0$ is the largest.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s3-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33661,6 +34213,37 @@ Shunt capacitance is neglected. If the line has positive sequence impedance 15 �
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'zero and positive sequence impedances are equal', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'negative and zero sequence impedances are equal', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2014-s3-15', '<svg xmlns="http://www.w3.org/2000/svg" width="600" viewBox="0 0 600 268">
+<text x="150.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">positive sequence: X1 = Xs − Xm</text>
+<line x1="30.0" y1="75.0" x2="270.0" y2="75.0" stroke="currentColor" stroke-width="2"/>
+<text x="22.0" y="79.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">a</text>
+<line x1="30.0" y1="105.0" x2="270.0" y2="105.0" stroke="currentColor" stroke-width="2"/>
+<text x="22.0" y="109.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">b</text>
+<line x1="30.0" y1="135.0" x2="270.0" y2="135.0" stroke="currentColor" stroke-width="2"/>
+<text x="22.0" y="139.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">c</text>
+<line x1="110.0" y1="75.0" x2="181.0" y2="75.0" stroke="#e5484d" stroke-width="2.6"/><polygon points="190.0,75.0 181.0,79.0 181.0,71.0" fill="#e5484d"/>
+<line x1="190.0" y1="105.0" x2="159.0" y2="105.0" stroke="#8a8f98" stroke-width="2"/><polygon points="150.0,105.0 159.0,101.0 159.0,109.0" fill="#8a8f98"/>
+<line x1="190.0" y1="135.0" x2="159.0" y2="135.0" stroke="#8a8f98" stroke-width="2"/><polygon points="150.0,135.0 159.0,130.9 159.0,139.1" fill="#8a8f98"/>
+<text x="150.0" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">b and c together carry −Ia:</text>
+<text x="150.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">their field fights a''s own field</text>
+<text x="440.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">zero sequence: X0 = Xs + 2Xm</text>
+<line x1="320.0" y1="75.0" x2="560.0" y2="75.0" stroke="currentColor" stroke-width="2"/>
+<text x="312.0" y="79.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">a</text>
+<line x1="320.0" y1="105.0" x2="560.0" y2="105.0" stroke="currentColor" stroke-width="2"/>
+<text x="312.0" y="109.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">b</text>
+<line x1="320.0" y1="135.0" x2="560.0" y2="135.0" stroke="currentColor" stroke-width="2"/>
+<text x="312.0" y="139.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">c</text>
+<line x1="400.0" y1="75.0" x2="471.0" y2="75.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="480.0,75.0 471.0,79.0 471.0,71.0" fill="#2f6bff"/>
+<line x1="400.0" y1="105.0" x2="471.0" y2="105.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="480.0,105.0 471.0,109.0 471.0,101.0" fill="#2f6bff"/>
+<line x1="400.0" y1="135.0" x2="471.0" y2="135.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="480.0,135.0 471.0,139.1 471.0,130.9" fill="#2f6bff"/>
+<line x1="320.0" y1="160.0" x2="560.0" y2="160.0" stroke="#8a8f98" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="480.0" y1="160.0" x2="409.0" y2="160.0" stroke="#d9822b" stroke-width="2.4"/><polygon points="400.0,160.0 409.0,155.9 409.0,164.1" fill="#d9822b"/>
+<text x="560.0" y="178.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#d9822b">earth: 3I0 back</text>
+<text x="440.0" y="202.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">all three push the same way:</text>
+<text x="440.0" y="217.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">each sees two helping neighbours</text>
+<text x="300.0" y="252.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">so on a line Z1 = Z2 is smaller than Z0, which is typically 2 to 3.5 times Z1</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps14-sequence-impedances');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -33676,23 +34259,77 @@ Shunt capacitance is neglected. If the line has positive sequence impedance 15 �
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The valid positive, negative and zero sequence impedances (in pu), respectively, for a 220 kV, fully transposed three-phase transmission line, from the...', 'The valid positive, negative and zero sequence impedances (in pu), respectively, for a 220 kV, fully transposed three-phase transmission line, from the given choices are
-', '**Idea:** Transposed line: $Z_1 = Z_2$, and $Z_0 > Z_1$ (about 2–3.5 times).
+', '**Answer: (B) 0.15, 0.15 and 0.35.**
 
-**Steps:** Only **0.15, 0.15, 0.35** has $Z_1 = Z_2$ with a larger $Z_0$.
+### The idea
+The question gives four sets of numbers and asks which can be true for a real line. We do not calculate. We only need two facts about a transposed line:
 
-**Trap:** (C) has $Z_0 = Z_1$, which would need zero mutual coupling.
+1. **Positive = negative.** A line is a still thing. It does not care in which order the phases come. So $Z_1 = Z_2$.
+2. **Zero is larger.** In zero sequence all three currents go the same way at the same time. Their fluxes help each other, and the current must return through the earth or the ground wire. So the line offers more.
 
-**Also remember:** $Z_0 = Z_1 + 3Z_m$.
+![Why a line offers more impedance to zero-sequence current](fig:sol-gate-2022-15)
+
+```formula
+$$Z_1 = Z_2 = Z_s - Z_m, \qquad Z_0 = Z_s + 2Z_m \;>\; Z_1$$
+$Z_s$ = a wire''s own impedance, $Z_m$ = the effect of a neighbour wire. Usually $Z_0 \approx 2$ to $3.5$ times $Z_1$.
+```
+
+### This question, step by step
+
+| Option | $Z_1 = Z_2$? | $Z_0 > Z_1$? |
+|---|---|---|
+| (A) 1.1, 0.15, 0.08 | no | no |
+| **(B) 0.15, 0.15, 0.35** | **yes** | **yes** (2.3 times) |
+| (C) 0.2, 0.2, 0.2 | yes | no |
+| (D) 0.1, 0.3, 0.1 | no | no |
+
+Only **(B)** passes both.
+
+### Why not the others
+- **(C)** is the trap. All equal looks neat. But it would need $Z_m = 0$, wires that do not feel each other at all.
+- **(A)** looks more like a **synchronous machine**: $X_1$ large (1.1), $X_2$ about 0.15 and $X_0$ smallest (0.08). GATE put it there on purpose.
+- **(D)** fits nothing.
+
+```remember
+Line: $Z_1 = Z_2 < Z_0$. Machine: $X_1 > X_2 > X_0$. Transformer: all about equal, if the zero sequence has a path.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2022-15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The valid positive, negative and zero sequence impedances (in pu), respectively, for a 220 kV, fully transposed three-phase transmission line, from the...'), stem_md = 'The valid positive, negative and zero sequence impedances (in pu), respectively, for a 220 kV, fully transposed three-phase transmission line, from the given choices are
-', solution_md = '**Idea:** Transposed line: $Z_1 = Z_2$, and $Z_0 > Z_1$ (about 2–3.5 times).
+', solution_md = '**Answer: (B) 0.15, 0.15 and 0.35.**
 
-**Steps:** Only **0.15, 0.15, 0.35** has $Z_1 = Z_2$ with a larger $Z_0$.
+### The idea
+The question gives four sets of numbers and asks which can be true for a real line. We do not calculate. We only need two facts about a transposed line:
 
-**Trap:** (C) has $Z_0 = Z_1$, which would need zero mutual coupling.
+1. **Positive = negative.** A line is a still thing. It does not care in which order the phases come. So $Z_1 = Z_2$.
+2. **Zero is larger.** In zero sequence all three currents go the same way at the same time. Their fluxes help each other, and the current must return through the earth or the ground wire. So the line offers more.
 
-**Also remember:** $Z_0 = Z_1 + 3Z_m$.
+![Why a line offers more impedance to zero-sequence current](fig:sol-gate-2022-15)
+
+```formula
+$$Z_1 = Z_2 = Z_s - Z_m, \qquad Z_0 = Z_s + 2Z_m \;>\; Z_1$$
+$Z_s$ = a wire''s own impedance, $Z_m$ = the effect of a neighbour wire. Usually $Z_0 \approx 2$ to $3.5$ times $Z_1$.
+```
+
+### This question, step by step
+
+| Option | $Z_1 = Z_2$? | $Z_0 > Z_1$? |
+|---|---|---|
+| (A) 1.1, 0.15, 0.08 | no | no |
+| **(B) 0.15, 0.15, 0.35** | **yes** | **yes** (2.3 times) |
+| (C) 0.2, 0.2, 0.2 | yes | no |
+| (D) 0.1, 0.3, 0.1 | no | no |
+
+Only **(B)** passes both.
+
+### Why not the others
+- **(C)** is the trap. All equal looks neat. But it would need $Z_m = 0$, wires that do not feel each other at all.
+- **(A)** looks more like a **synchronous machine**: $X_1$ large (1.1), $X_2$ about 0.15 and $X_0$ smallest (0.08). GATE put it there on purpose.
+- **(D)** fits nothing.
+
+```remember
+Line: $Z_1 = Z_2 < Z_0$. Machine: $X_1 > X_2 > X_0$. Transformer: all about equal, if the zero sequence has a path.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33703,6 +34340,37 @@ Shunt capacitance is neglected. If the line has positive sequence impedance 15 �
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.2, 0.2 and 0.2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.1, 0.3 and 0.1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2022-15', '<svg xmlns="http://www.w3.org/2000/svg" width="600" viewBox="0 0 600 268">
+<text x="150.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">positive sequence: X1 = Xs − Xm</text>
+<line x1="30.0" y1="75.0" x2="270.0" y2="75.0" stroke="currentColor" stroke-width="2"/>
+<text x="22.0" y="79.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">a</text>
+<line x1="30.0" y1="105.0" x2="270.0" y2="105.0" stroke="currentColor" stroke-width="2"/>
+<text x="22.0" y="109.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">b</text>
+<line x1="30.0" y1="135.0" x2="270.0" y2="135.0" stroke="currentColor" stroke-width="2"/>
+<text x="22.0" y="139.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">c</text>
+<line x1="110.0" y1="75.0" x2="181.0" y2="75.0" stroke="#e5484d" stroke-width="2.6"/><polygon points="190.0,75.0 181.0,79.0 181.0,71.0" fill="#e5484d"/>
+<line x1="190.0" y1="105.0" x2="159.0" y2="105.0" stroke="#8a8f98" stroke-width="2"/><polygon points="150.0,105.0 159.0,101.0 159.0,109.0" fill="#8a8f98"/>
+<line x1="190.0" y1="135.0" x2="159.0" y2="135.0" stroke="#8a8f98" stroke-width="2"/><polygon points="150.0,135.0 159.0,130.9 159.0,139.1" fill="#8a8f98"/>
+<text x="150.0" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">b and c together carry −Ia:</text>
+<text x="150.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">their field fights a''s own field</text>
+<text x="440.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">zero sequence: X0 = Xs + 2Xm</text>
+<line x1="320.0" y1="75.0" x2="560.0" y2="75.0" stroke="currentColor" stroke-width="2"/>
+<text x="312.0" y="79.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">a</text>
+<line x1="320.0" y1="105.0" x2="560.0" y2="105.0" stroke="currentColor" stroke-width="2"/>
+<text x="312.0" y="109.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">b</text>
+<line x1="320.0" y1="135.0" x2="560.0" y2="135.0" stroke="currentColor" stroke-width="2"/>
+<text x="312.0" y="139.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">c</text>
+<line x1="400.0" y1="75.0" x2="471.0" y2="75.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="480.0,75.0 471.0,79.0 471.0,71.0" fill="#2f6bff"/>
+<line x1="400.0" y1="105.0" x2="471.0" y2="105.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="480.0,105.0 471.0,109.0 471.0,101.0" fill="#2f6bff"/>
+<line x1="400.0" y1="135.0" x2="471.0" y2="135.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="480.0,135.0 471.0,139.1 471.0,130.9" fill="#2f6bff"/>
+<line x1="320.0" y1="160.0" x2="560.0" y2="160.0" stroke="#8a8f98" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="480.0" y1="160.0" x2="409.0" y2="160.0" stroke="#d9822b" stroke-width="2.4"/><polygon points="400.0,160.0 409.0,155.9 409.0,164.1" fill="#d9822b"/>
+<text x="560.0" y="178.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#d9822b">earth: 3I0 back</text>
+<text x="440.0" y="202.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">all three push the same way:</text>
+<text x="440.0" y="217.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">each sees two helping neighbours</text>
+<text x="300.0" y="252.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">so on a line Z1 = Z2 is smaller than Z0, which is typically 2 to 3.5 times Z1</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps14-sequence-impedances');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -33718,27 +34386,75 @@ Shunt capacitance is neglected. If the line has positive sequence impedance 15 �
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The sequence components of the fault current are as follows: $I{positive} = j1.5$ pu, $I{negative} = -j0.5$ pu, $I{zero} = -j1$ pu. The type of fault in the...', 'The sequence components of the fault current are as follows: $I_{positive} = j1.5$ pu, $I_{negative} = -j0.5$ pu, $I_{zero} = -j1$ pu. The type of fault in the system is
-', '**Idea:** Look at how the sequence currents are related.
+', '**Answer: (C) LLG (double line to ground).**
 
-**Steps:** $I_1 + I_2 + I_0 = j1.5 - j0.5 - j1 = 0$: the three sequence currents add to zero and all three exist. That is the signature of a **double line-to-ground (LLG)** fault (the three networks are in parallel).
+### The idea
+A fault makes the three phase currents unequal. **Sequence components** break them into three simple balanced sets: positive ($I_1$, the normal order), negative ($I_2$, the reverse order) and zero ($I_0$, all three in step). Each type of fault joins these three "networks" in its own way, so the sequence currents carry a **signature** of the fault.
 
-**Trap:** LG needs $I_1 = I_2 = I_0$; LL needs $I_2 = -I_1$ and $I_0 = 0$.
+![How the sequence networks are joined for LL and LLG faults](fig:sol-gate-2012-22)
 
-**Also remember:** 3-phase fault: only $I_1$ exists.
+| Fault | How the networks are joined | Signature |
+|---|---|---|
+| 3-phase | only positive | only $I_1$ |
+| LG | all three in **series** | $I_1 = I_2 = I_0$ |
+| LL | positive and negative face to face | $I_2 = -I_1$, $I_0 = 0$ |
+| **LLG** | all three in **parallel** | $I_1 + I_2 + I_0 = 0$, all present |
 
-**Asked before (APSC):** Forest Ranger 2025 Q59 (same numbers)
+**Why these?** In series the same current runs through all three (LG). In parallel, the current coming out of the positive network returns through the other two, so the three add to zero (LLG). Without ground there is no path for $I_0$ (LL).
+
+### This question, step by step
+1. Zero sequence is present ($-j1$), so ground is in the fault. LL is out.
+2. The three are not equal, so it is not LG.
+3. Add them: $j1.5 - j0.5 - j1 = 0$. They add to zero: **LLG**. Option **(C)**.
+
+The healthy phase confirms it. Its current is $I_a = I_0 + I_1 + I_2 = 0$, just as it should be.
+
+### Why not the others
+- **(A) LG** needs three equal currents.
+- **(B) LL** needs $I_0 = 0$.
+- **(D) LLLG** is a balanced fault. It has only $I_1$.
+
+```remember
+All equal: LG. Equal and opposite, no zero: LL. Sum zero, all present: LLG. Only positive: 3-phase.
+```
+
+**Asked before (APSC):** Forest Ranger 2025 Q59, with the same numbers.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2012-22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The sequence components of the fault current are as follows: $I{positive} = j1.5$ pu, $I{negative} = -j0.5$ pu, $I{zero} = -j1$ pu. The type of fault in the...'), stem_md = 'The sequence components of the fault current are as follows: $I_{positive} = j1.5$ pu, $I_{negative} = -j0.5$ pu, $I_{zero} = -j1$ pu. The type of fault in the system is
-', solution_md = '**Idea:** Look at how the sequence currents are related.
+', solution_md = '**Answer: (C) LLG (double line to ground).**
 
-**Steps:** $I_1 + I_2 + I_0 = j1.5 - j0.5 - j1 = 0$: the three sequence currents add to zero and all three exist. That is the signature of a **double line-to-ground (LLG)** fault (the three networks are in parallel).
+### The idea
+A fault makes the three phase currents unequal. **Sequence components** break them into three simple balanced sets: positive ($I_1$, the normal order), negative ($I_2$, the reverse order) and zero ($I_0$, all three in step). Each type of fault joins these three "networks" in its own way, so the sequence currents carry a **signature** of the fault.
 
-**Trap:** LG needs $I_1 = I_2 = I_0$; LL needs $I_2 = -I_1$ and $I_0 = 0$.
+![How the sequence networks are joined for LL and LLG faults](fig:sol-gate-2012-22)
 
-**Also remember:** 3-phase fault: only $I_1$ exists.
+| Fault | How the networks are joined | Signature |
+|---|---|---|
+| 3-phase | only positive | only $I_1$ |
+| LG | all three in **series** | $I_1 = I_2 = I_0$ |
+| LL | positive and negative face to face | $I_2 = -I_1$, $I_0 = 0$ |
+| **LLG** | all three in **parallel** | $I_1 + I_2 + I_0 = 0$, all present |
 
-**Asked before (APSC):** Forest Ranger 2025 Q59 (same numbers)
+**Why these?** In series the same current runs through all three (LG). In parallel, the current coming out of the positive network returns through the other two, so the three add to zero (LLG). Without ground there is no path for $I_0$ (LL).
+
+### This question, step by step
+1. Zero sequence is present ($-j1$), so ground is in the fault. LL is out.
+2. The three are not equal, so it is not LG.
+3. Add them: $j1.5 - j0.5 - j1 = 0$. They add to zero: **LLG**. Option **(C)**.
+
+The healthy phase confirms it. Its current is $I_a = I_0 + I_1 + I_2 = 0$, just as it should be.
+
+### Why not the others
+- **(A) LG** needs three equal currents.
+- **(B) LL** needs $I_0 = 0$.
+- **(D) LLLG** is a balanced fault. It has only $I_1$.
+
+```remember
+All equal: LG. Equal and opposite, no zero: LL. Sum zero, all present: LLG. Only positive: 3-phase.
+```
+
+**Asked before (APSC):** Forest Ranger 2025 Q59, with the same numbers.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2012-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '22', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33749,6 +34465,46 @@ Shunt capacitance is neglected. If the line has positive sequence impedance 15 �
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'LLG', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'LLLG', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2012-22', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 255">
+<text x="150.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">LL fault (b to c)</text>
+<rect x="40.0" y="70.0" width="110.0" height="100.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="95.0" y="112.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">positive</text>
+<text x="95.0" y="127.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Z1, source E</text>
+<line x1="95.0" y1="50.0" x2="95.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="95.0" y1="170.0" x2="95.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="200.0" y="70.0" width="110.0" height="100.0" rx="6" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="255.0" y="112.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">negative</text>
+<text x="255.0" y="127.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Z2</text>
+<line x1="255.0" y1="50.0" x2="255.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="255.0" y1="170.0" x2="255.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="95.0" y1="50.0" x2="255.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="95.0" y1="190.0" x2="255.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="130.0" y1="50.0" x2="211.0" y2="50.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="220.0,50.0 211.0,54.0 211.0,46.0" fill="#e5484d"/>
+<text x="175.0" y="42.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">I1 = −I2</text>
+<text x="150.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">zero network left out: no earth, I0 = 0</text>
+<text x="150.0" y="237.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">I1 = E / (Z1 + Z2)</text>
+<text x="500.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">LLG fault (b and c to earth)</text>
+<rect x="330.0" y="70.0" width="110.0" height="100.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="385.0" y="112.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">positive</text>
+<text x="385.0" y="127.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Z1, source E</text>
+<line x1="385.0" y1="50.0" x2="385.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="385.0" y1="170.0" x2="385.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="450.0" y="70.0" width="110.0" height="100.0" rx="6" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="505.0" y="112.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">negative</text>
+<text x="505.0" y="127.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Z2</text>
+<line x1="505.0" y1="50.0" x2="505.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="505.0" y1="170.0" x2="505.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="570.0" y="70.0" width="110.0" height="100.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="625.0" y="112.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">zero</text>
+<text x="625.0" y="127.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Z0</text>
+<line x1="625.0" y1="50.0" x2="625.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="625.0" y1="170.0" x2="625.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="385.0" y1="50.0" x2="625.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="385.0" y1="190.0" x2="625.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="500.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">all three in parallel: I1 + I2 + I0 = 0</text>
+<text x="500.0" y="237.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">I1 = E / (Z1 + Z2·Z0 / (Z2 + Z0))</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps14-faults');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -33806,23 +34562,71 @@ Shunt capacitance is neglected. If the line has positive sequence impedance 15 �
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'For a fault at the terminals of a synchronous generator, the fault current is maximum for a', 'For a fault at the terminals of a synchronous generator, the fault current is maximum for a
-', '**Idea:** Compare $I_{3\phi} = \dfrac{E}{X_1}$ with $I_{LG} = \dfrac{3E}{X_1 + X_2 + X_0}$.
+', '**Answer: (C) line-to-ground fault.**
 
-**Steps:** For a solidly grounded generator $X_2 \approx X_1$ and $X_0$ is much smaller, so $X_1 + X_2 + X_0 < 3X_1$ and $I_{LG} > I_{3\phi}$. **Line-to-ground fault.**
+### The idea
+A fault is a short circuit. The current is limited only by the reactances in its way. For unequal faults we use three "layers" (sequence networks): $X_1$ (normal), $X_2$ (backward), $X_0$ (zero sequence, through the ground).
 
-**Trap:** For a fault far out on a line (large $X_0$ of the line), the 3-phase fault is usually the largest.
+```formula
+$$I_{3\phi} = \frac{E}{X_1}, \qquad I_{LG} = \frac{3E}{X_1 + X_2 + X_0}$$
+```
 
-**Also remember:** this is why generator neutrals are grounded through a reactance or resistance.
+![LG fault: the three sequence networks in series, and the current is three times the common one](fig:sol-gate-1997-1-21)
+
+### Compare the two
+If all three reactances were equal, both formulas would give the same: $\dfrac{3E}{3X_1} = \dfrac{E}{X_1}$.
+
+But in a **generator** $X_0$ is much smaller than $X_1$. Zero sequence currents are in step in all three phases, and their fields in the air gap cancel. Little flux, little reactance.
+
+### Example
+$X_1 = 0.2$, $X_2 = 0.2$, $X_0 = 0.05$, $E = 1$:
+- 3-phase: $\dfrac{1}{0.2} = 5$ pu.
+- LG: $\dfrac{3}{0.45} = 6.7$ pu. **Bigger.**
+
+So option **(C)** (for a neutral that is grounded directly).
+
+### Why not the others
+- **(A) 3-phase** is the main trap. It is the most severe fault far out on a **line**, because there $X_0$ is 2 to 3 times $X_1$. At the generator terminals it is not.
+- **(B)** In a balanced 3-phase fault no current goes to ground. So it is the same as (A).
+- **(D) LL:** $\dfrac{\sqrt3E}{X_1 + X_2} = 0.87 \times$ the 3-phase value. Always less.
+
+```remember
+At the generator: LG is the worst. That is why the neutral is grounded through a resistor or reactor: it adds $3Z_n$ to the LG path.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1997-1-21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For a fault at the terminals of a synchronous generator, the fault current is maximum for a'), stem_md = 'For a fault at the terminals of a synchronous generator, the fault current is maximum for a
-', solution_md = '**Idea:** Compare $I_{3\phi} = \dfrac{E}{X_1}$ with $I_{LG} = \dfrac{3E}{X_1 + X_2 + X_0}$.
+', solution_md = '**Answer: (C) line-to-ground fault.**
 
-**Steps:** For a solidly grounded generator $X_2 \approx X_1$ and $X_0$ is much smaller, so $X_1 + X_2 + X_0 < 3X_1$ and $I_{LG} > I_{3\phi}$. **Line-to-ground fault.**
+### The idea
+A fault is a short circuit. The current is limited only by the reactances in its way. For unequal faults we use three "layers" (sequence networks): $X_1$ (normal), $X_2$ (backward), $X_0$ (zero sequence, through the ground).
 
-**Trap:** For a fault far out on a line (large $X_0$ of the line), the 3-phase fault is usually the largest.
+```formula
+$$I_{3\phi} = \frac{E}{X_1}, \qquad I_{LG} = \frac{3E}{X_1 + X_2 + X_0}$$
+```
 
-**Also remember:** this is why generator neutrals are grounded through a reactance or resistance.
+![LG fault: the three sequence networks in series, and the current is three times the common one](fig:sol-gate-1997-1-21)
+
+### Compare the two
+If all three reactances were equal, both formulas would give the same: $\dfrac{3E}{3X_1} = \dfrac{E}{X_1}$.
+
+But in a **generator** $X_0$ is much smaller than $X_1$. Zero sequence currents are in step in all three phases, and their fields in the air gap cancel. Little flux, little reactance.
+
+### Example
+$X_1 = 0.2$, $X_2 = 0.2$, $X_0 = 0.05$, $E = 1$:
+- 3-phase: $\dfrac{1}{0.2} = 5$ pu.
+- LG: $\dfrac{3}{0.45} = 6.7$ pu. **Bigger.**
+
+So option **(C)** (for a neutral that is grounded directly).
+
+### Why not the others
+- **(A) 3-phase** is the main trap. It is the most severe fault far out on a **line**, because there $X_0$ is 2 to 3 times $X_1$. At the generator terminals it is not.
+- **(B)** In a balanced 3-phase fault no current goes to ground. So it is the same as (A).
+- **(D) LL:** $\dfrac{\sqrt3E}{X_1 + X_2} = 0.87 \times$ the 3-phase value. Always less.
+
+```remember
+At the generator: LG is the worst. That is why the neutral is grounded through a resistor or reactor: it adds $3Z_n$ to the LG path.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1997-1-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '1.21', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33833,6 +34637,29 @@ Shunt capacitance is neglected. If the line has positive sequence impedance 15 �
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'line-to-ground fault', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'line-to-line fault', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-1997-1-21', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 260">
+<rect x="120" y="30" width="200" height="44" rx="6" stroke="#e5484d" fill="#e5484d" fill-opacity="0.1" stroke-width="1.6"/>
+<text x="220.0" y="52.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">positive network (Z1, source E)</text>
+<rect x="120" y="110" width="200" height="44" rx="6" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.1" stroke-width="1.6"/>
+<text x="220.0" y="132.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">negative network (Z2)</text>
+<rect x="120" y="190" width="200" height="44" rx="6" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.1" stroke-width="1.6"/>
+<text x="220.0" y="212.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">zero network (Z0)</text>
+<line x1="320.0" y1="52.0" x2="380.0" y2="52.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="380.0" y1="52.0" x2="380.0" y2="132.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="320.0" y1="132.0" x2="380.0" y2="132.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="380.0" y1="132.0" x2="380.0" y2="212.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="320.0" y1="212.0" x2="380.0" y2="212.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="120.0" y1="52.0" x2="80.0" y2="52.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="80.0" y1="52.0" x2="80.0" y2="212.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="80.0" y1="212.0" x2="120.0" y2="212.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="66" y="120" width="28" height="26" stroke="currentColor" fill="white" stroke-width="1.6"/>
+<text x="60.0" y="133.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">3Zf</text>
+<text x="395.0" y="132.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">all three in series:</text>
+<text x="395.0" y="152.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Ia1 = Ia2 = Ia0 = E / (Z1 + Z2 + Z0 + 3Zf)</text>
+<text x="395.0" y="172.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">fault current If = 3 Ia0</text>
+<text x="395.0" y="210.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">(one loop: positive → negative → zero → 3Zf)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps14-faults');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -38961,29 +39788,75 @@ HVDC: the **line** is good (low loss, cheap), the **terminals** are bad (dear, h
     VALUES (subj, tid, 'THEORY', 'Two regional systems, each having several synchronous generators and loads are interconnected by an ac line and a HVDC link (in parallel; $P{dc}$ flows in...', 'Two regional systems, each having several synchronous generators and loads are interconnected by an ac line and a HVDC link
 (in parallel; $P_{dc}$ flows in the link and $P_{ac}$ in the ac line, both from Region 1 to Region 2). Which of the
 following statements is true in the steady state:
-', '**Idea:** the ac line ties the two regions together (same frequency); the dc link carries whatever power its converters are set to.
+', '**Answer: (C) The sharing between the ac line and the HVDC link can be changed by the HVDC converters alone.**
 
-**Steps:**
-1. (A) false: the ac line keeps both regions in synchronism, so one frequency.
-2. (B) false: the total exchange is fixed by generation and load in each region; the converters cannot change it alone.
-3. (C) true: changing $P_{dc}$ by converter control simply moves power between the dc link and the ac line.
-4. (D) false: reversing the dc voltage polarity (rectifier ↔ inverter) reverses $P_{dc}$.
+### The idea
+Two regions are joined by two roads. They behave very differently.
 
-**Also remember:** fast dc power control in parallel with an ac line is used to damp oscillations on the ac line.
+- An **ac line** is like a stiff rod between two spinning wheels. The wheels must turn at the same speed. The power through it depends on the angle between the two ends, and nobody sets it directly.
+- An **HVDC link** first changes ac to dc, then dc back to ac. The dc wire carries no frequency, so it does not tie the two sides. Its **converters** decide how much power goes through, like a tap.
+
+![An HVDC link between two AC grids: a converter at each end, dc in between](fig:sol-gate-2007-5)
+
+### What fixes the total power?
+Region 1 makes some power and uses some. Whatever is left over must go to Region 2. Region 2 needs exactly what it does not make itself.
+
+```formula
+$$P_{ac} + P_{dc} = \text{generation of Region 1} - \text{load of Region 1}$$
+The total is fixed by generators and loads, not by the links.
+```
+
+So if the converters push 100 MW more through the dc link, the ac line carries 100 MW less. The total stays the same.
+
+### This question, step by step
+1. **(A)** The ac line is still there, and it ties the two regions. In steady state both must have the **same** frequency. False.
+2. **(B)** The total is fixed by generation and load. The converters alone cannot change it. False.
+3. **(C)** The converters set $P_{dc}$, and the ac line takes the rest. So the **sharing** changes. True.
+4. **(D)** The dc power can be reversed: turn the dc voltage around by the firing angles, while the current keeps its direction. False.
+
+### The trap
+(A) would be true if **only** the HVDC link joined them. Read "in parallel" carefully.
+
+```remember
+DC link alone: frequencies can differ. DC link in parallel with an ac line: same frequency, and the converters only share out the flow.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Two regional systems, each having several synchronous generators and loads are interconnected by an ac line and a HVDC link (in parallel; $P{dc}$ flows in...'), stem_md = 'Two regional systems, each having several synchronous generators and loads are interconnected by an ac line and a HVDC link
 (in parallel; $P_{dc}$ flows in the link and $P_{ac}$ in the ac line, both from Region 1 to Region 2). Which of the
 following statements is true in the steady state:
-', solution_md = '**Idea:** the ac line ties the two regions together (same frequency); the dc link carries whatever power its converters are set to.
+', solution_md = '**Answer: (C) The sharing between the ac line and the HVDC link can be changed by the HVDC converters alone.**
 
-**Steps:**
-1. (A) false: the ac line keeps both regions in synchronism, so one frequency.
-2. (B) false: the total exchange is fixed by generation and load in each region; the converters cannot change it alone.
-3. (C) true: changing $P_{dc}$ by converter control simply moves power between the dc link and the ac line.
-4. (D) false: reversing the dc voltage polarity (rectifier ↔ inverter) reverses $P_{dc}$.
+### The idea
+Two regions are joined by two roads. They behave very differently.
 
-**Also remember:** fast dc power control in parallel with an ac line is used to damp oscillations on the ac line.
+- An **ac line** is like a stiff rod between two spinning wheels. The wheels must turn at the same speed. The power through it depends on the angle between the two ends, and nobody sets it directly.
+- An **HVDC link** first changes ac to dc, then dc back to ac. The dc wire carries no frequency, so it does not tie the two sides. Its **converters** decide how much power goes through, like a tap.
+
+![An HVDC link between two AC grids: a converter at each end, dc in between](fig:sol-gate-2007-5)
+
+### What fixes the total power?
+Region 1 makes some power and uses some. Whatever is left over must go to Region 2. Region 2 needs exactly what it does not make itself.
+
+```formula
+$$P_{ac} + P_{dc} = \text{generation of Region 1} - \text{load of Region 1}$$
+The total is fixed by generators and loads, not by the links.
+```
+
+So if the converters push 100 MW more through the dc link, the ac line carries 100 MW less. The total stays the same.
+
+### This question, step by step
+1. **(A)** The ac line is still there, and it ties the two regions. In steady state both must have the **same** frequency. False.
+2. **(B)** The total is fixed by generation and load. The converters alone cannot change it. False.
+3. **(C)** The converters set $P_{dc}$, and the ac line takes the rest. So the **sharing** changes. True.
+4. **(D)** The dc power can be reversed: turn the dc voltage around by the firing angles, while the current keeps its direction. False.
+
+### The trap
+(A) would be true if **only** the HVDC link joined them. Read "in parallel" carefully.
+
+```remember
+DC link alone: frequencies can differ. DC link in parallel with an ac line: same frequency, and the converters only share out the flow.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -38994,6 +39867,37 @@ following statements is true in the steady state:
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'The power sharing between the ac line and the HVDC link can be changed by controlling the HVDC converters alone.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'The direction of power flow in the HVDC link ($P_{dc}$) cannot be reversed.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2007-5', '<svg xmlns="http://www.w3.org/2000/svg" width="740" viewBox="0 0 740 195">
+<circle cx="40.0" cy="90.0" r="20.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="40.0" y="90.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">~</text>
+<text x="40.0" y="128.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">AC grid 1</text>
+<line x1="60.0" y1="90.0" x2="110.0" y2="90.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="120.0" cy="90.0" r="14.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="136.0" cy="90.0" r="14.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="150.0" y1="90.0" x2="180.0" y2="90.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="180" y="60" width="90" height="60" rx="6" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.6"/>
+<text x="225.0" y="84.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">rectifier</text>
+<text x="225.0" y="102.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">AC → DC</text>
+<line x1="270.0" y1="72.0" x2="470.0" y2="72.0" stroke="currentColor" stroke-width="2.4"/>
+<line x1="270.0" y1="108.0" x2="470.0" y2="108.0" stroke="currentColor" stroke-width="2.4"/>
+<text x="370.0" y="58.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+ DC line</text>
+<text x="370.0" y="124.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">− (bipolar link)</text>
+<line x1="330.0" y1="90.0" x2="401.0" y2="90.0" stroke="#1f9d55" stroke-width="2"/><polygon points="410.0,90.0 401.0,94.0 401.0,86.0" fill="#1f9d55"/>
+<text x="370.0" y="92.0" font-size="1" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-style="italic"></text>
+<rect x="470" y="60" width="90" height="60" rx="6" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/>
+<text x="515.0" y="84.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">inverter</text>
+<text x="515.0" y="102.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">DC → AC</text>
+<line x1="560.0" y1="90.0" x2="590.0" y2="90.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="600.0" cy="90.0" r="14.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="616.0" cy="90.0" r="14.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="630.0" y1="90.0" x2="680.0" y2="90.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="700.0" cy="90.0" r="20.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="700.0" y="90.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">~</text>
+<text x="700.0" y="128.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">AC grid 2</text>
+<text x="370.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">only the long-distance link is DC; generation and use stay AC</text>
+<text x="370.0" y="180.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">converters need reactive power and filters; no charging current, no stability limit on the DC line</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps17-hvdc');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';

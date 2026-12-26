@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 185">
+<line x1="45.0" y1="92.6" x2="355.0" y2="92.6" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="357.0,92.6 351.0,89.6 351.0,95.6" fill="currentColor"/>
+<line x1="45.0" y1="160.0" x2="45.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="45.0,10.0 42.0,16.0 48.0,16.0" fill="currentColor"/>
+<text x="355.0" y="122.6" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t</text>
+<polygon points="45.0,92.6 45.0,40.7 195.0,40.7 195.0,92.6" stroke="none" stroke-width="0" fill="#1f9d55" fill-opacity="0.16"/>
+<polyline points="45.0,92.6 45.0,40.7 345.0,40.7" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="195.0,92.6 195.0,144.4 345.0,144.4" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="270.0" y="27.7" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">step up at 0</text>
+<text x="270.0" y="158.4" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">step down at T</text>
+<text x="120.0" y="66.7" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">pulse</text>
+<text x="185.0" y="105.6" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T</text>
+<text x="300.0" y="80.6" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">sum: 0</text>
+</svg>

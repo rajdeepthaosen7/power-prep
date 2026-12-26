@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 150">
+<line x1="12.0" y1="110.0" x2="119.0" y2="110.0" stroke="#8a8f98" stroke-width="1.3"/><polygon points="128.0,110.0 119.0,114.0 119.0,106.0" fill="#8a8f98"/>
+<polyline points="40.0,110.0 40.0,50.0 95.0,110.0" fill="none" stroke="#2f6bff" stroke-width="2.8" stroke-linejoin="round"/>
+<text x="65.0" y="130.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">x(t)</text>
+<text x="140.0" y="80.0" font-size="24" text-anchor="middle" dominant-baseline="middle" fill="currentColor">*</text>
+<line x1="152.0" y1="110.0" x2="253.0" y2="110.0" stroke="#8a8f98" stroke-width="1.3"/><polygon points="262.0,110.0 253.0,114.0 253.0,106.0" fill="#8a8f98"/>
+<polyline points="178.0,110.0 233.0,50.0 233.0,110.0" fill="none" stroke="#e5484d" stroke-width="2.8" stroke-linejoin="round"/>
+<text x="205.0" y="130.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">x(−t)</text>
+<text x="278.0" y="80.0" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="currentColor">=</text>
+<line x1="292.0" y1="110.0" x2="416.0" y2="110.0" stroke="#8a8f98" stroke-width="1.3"/><polygon points="425.0,110.0 416.0,114.0 416.0,106.0" fill="#8a8f98"/>
+<polyline points="302.0,110.0 303.8,109.9 305.7,109.5 307.5,108.9 309.3,108.0 311.2,106.9 313.0,105.6 314.8,104.1 316.7,102.4 318.5,100.5 320.3,98.4 322.2,96.2 324.0,93.8 325.8,91.2 327.7,88.5 329.5,85.6 331.3,82.6 333.2,79.5 335.0,76.3 336.8,73.0 338.7,69.6 340.5,66.0 342.3,62.5 344.2,58.8 346.0,55.1 347.8,51.3 349.7,47.5 351.5,43.7 353.3,39.8 355.2,35.9 357.0,32.0 357.0,32.0 358.8,35.9 360.7,39.8 362.5,43.7 364.3,47.5 366.2,51.3 368.0,55.1 369.8,58.8 371.7,62.5 373.5,66.0 375.3,69.6 377.2,73.0 379.0,76.3 380.8,79.5 382.7,82.6 384.5,85.6 386.3,88.5 388.2,91.2 390.0,93.8 391.8,96.2 393.7,98.4 395.5,100.5 397.3,102.4 399.2,104.1 401.0,105.6 402.8,106.9 404.7,108.0 406.5,108.9 408.3,109.5 410.2,109.9 412.0,110.0" fill="none" stroke="#1f9d55" stroke-width="2.8" stroke-linejoin="round"/>
+<line x1="357.0" y1="20.0" x2="357.0" y2="116.0" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="357.0" y="130.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">same on both sides</text>
+</svg>

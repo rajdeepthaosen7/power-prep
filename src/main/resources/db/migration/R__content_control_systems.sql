@@ -16308,53 +16308,81 @@ $G(0) = \dfrac{2}{1 \times 3 \times 4} = \dfrac{2}{12} = \dfrac16$.
     VALUES (subj, tid, 'NUMERICAL', 'Which of the following options is correct for the system shown below?', 'Which of the following options is correct for the system shown below?
 
 ![Unity-sign negative feedback loop: R(s) to a summing point (+), then blocks 1/(s+1) and 1/s² in series to Y(s); Y(s) fed back through 20/(s+20) to the summing point (−)](fig:q-gate2020-35)
-', '**Idea used:** closed-loop denominator from $1 + GH = 0$; quick stability test: every power of $s$ must be present (see *Transfer function, poles, zeros, order and type → Where the poles lie*).
+', '**Answer: (C) 4th order and unstable.**
 
-```example Working
-:::given $G = \dfrac{1}{(s + 1)s^2}$, $H = \dfrac{20}{s + 20}$
-:::find order and stability
-:::step Characteristic equation. $\fx{1 + GH = 0}$
-$(s + 1)s^2(s + 20) + 20 = 0$
-:::step Multiply out.
-$(s + 1)(s + 20) = s^2 + 21s + 20$
-$s^2(s^2 + 21s + 20) = s^4 + 21s^3 + 20s^2$
-$s^4 + 21s^3 + 20s^2 + 0\cdot s + 20 = 0$
-:::step Order: highest power.
-4
-:::step The $s^1$ term is missing.
-not stable
-:::answer $\ans{\text{4th order and unstable}}$
+### The idea
+Two things are asked.
+
+- **Order** = the highest power of $s$ at the bottom of the **closed loop**. It counts how many energy stores (memories) the system has.
+- **Stable** = left alone, it comes to rest. All the roots of the closed loop bottom must lie on the left side.
+
+```formula
+$$1 + G(s)H(s) = 0$$
+The roots of this equation are the closed loop poles.
 ```
 
-(Routh''s table, Chapter 3, confirms two right-half poles.)
+![The loop: 1/(s+1) and 1/s² forward, 20/(s+20) in the feedback](fig:sol-gate-2020-35)
 
-**Answer: (C).** *(Our solution; the official key is not in the dump yet.)*
+### This question, step by step
+1. $G = \dfrac{1}{(s + 1)s^2}$ and $H = \dfrac{20}{s + 20}$.
+2. $1 + GH = 0$ gives $s^2(s + 1)(s + 20) + 20 = 0$.
+3. Multiply: $(s + 1)(s + 20) = s^2 + 21s + 20$.
+4. Times $s^2$: $s^4 + 21s^3 + 20s^2 + 20 = 0$.
+5. The highest power is 4: **4th order**.
+6. Look for missing powers: the term with $s$ is **missing** (its coefficient is 0). For a stable system every power must be there with the same sign. So it is **unstable**. Option **(C)**.
+
+### Why does a missing term mean unstable?
+If all the roots are on the left, each factor is $(s + a)$ or $(s^2 + bs + c)$ with positive numbers. Multiplying such factors gives only positive numbers. No term can vanish. So a missing term proves that at least one root is not on the left.
+
+**Routh confirms:** the row $s^1$ is $\dfrac{20 \times 0 - 21 \times 20}{20} = -21$. Two sign changes: two roots on the right.
+
+### Why not the others
+- **(B)** and **(D)** count only the forward path (3). The feedback block has its own pole, so it adds one. This is the main trap.
+- **(A)** forgets to look for the missing term. In words: two integrators bring −180° of delay already, and the other blocks add more. Nothing leads.
+
+```remember
+First look: is any power of $s$ missing, or any sign different? Then it is not stable. No Routh table needed.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2020-35', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Which of the following options is correct for the system shown below?'), stem_md = 'Which of the following options is correct for the system shown below?
 
 ![Unity-sign negative feedback loop: R(s) to a summing point (+), then blocks 1/(s+1) and 1/s² in series to Y(s); Y(s) fed back through 20/(s+20) to the summing point (−)](fig:q-gate2020-35)
-', solution_md = '**Idea used:** closed-loop denominator from $1 + GH = 0$; quick stability test: every power of $s$ must be present (see *Transfer function, poles, zeros, order and type → Where the poles lie*).
+', solution_md = '**Answer: (C) 4th order and unstable.**
 
-```example Working
-:::given $G = \dfrac{1}{(s + 1)s^2}$, $H = \dfrac{20}{s + 20}$
-:::find order and stability
-:::step Characteristic equation. $\fx{1 + GH = 0}$
-$(s + 1)s^2(s + 20) + 20 = 0$
-:::step Multiply out.
-$(s + 1)(s + 20) = s^2 + 21s + 20$
-$s^2(s^2 + 21s + 20) = s^4 + 21s^3 + 20s^2$
-$s^4 + 21s^3 + 20s^2 + 0\cdot s + 20 = 0$
-:::step Order: highest power.
-4
-:::step The $s^1$ term is missing.
-not stable
-:::answer $\ans{\text{4th order and unstable}}$
+### The idea
+Two things are asked.
+
+- **Order** = the highest power of $s$ at the bottom of the **closed loop**. It counts how many energy stores (memories) the system has.
+- **Stable** = left alone, it comes to rest. All the roots of the closed loop bottom must lie on the left side.
+
+```formula
+$$1 + G(s)H(s) = 0$$
+The roots of this equation are the closed loop poles.
 ```
 
-(Routh''s table, Chapter 3, confirms two right-half poles.)
+![The loop: 1/(s+1) and 1/s² forward, 20/(s+20) in the feedback](fig:sol-gate-2020-35)
 
-**Answer: (C).** *(Our solution; the official key is not in the dump yet.)*
+### This question, step by step
+1. $G = \dfrac{1}{(s + 1)s^2}$ and $H = \dfrac{20}{s + 20}$.
+2. $1 + GH = 0$ gives $s^2(s + 1)(s + 20) + 20 = 0$.
+3. Multiply: $(s + 1)(s + 20) = s^2 + 21s + 20$.
+4. Times $s^2$: $s^4 + 21s^3 + 20s^2 + 20 = 0$.
+5. The highest power is 4: **4th order**.
+6. Look for missing powers: the term with $s$ is **missing** (its coefficient is 0). For a stable system every power must be there with the same sign. So it is **unstable**. Option **(C)**.
+
+### Why does a missing term mean unstable?
+If all the roots are on the left, each factor is $(s + a)$ or $(s^2 + bs + c)$ with positive numbers. Multiplying such factors gives only positive numbers. No term can vanish. So a missing term proves that at least one root is not on the left.
+
+**Routh confirms:** the row $s^1$ is $\dfrac{20 \times 0 - 21 \times 20}{20} = -21$. Two sign changes: two roots on the right.
+
+### Why not the others
+- **(B)** and **(D)** count only the forward path (3). The feedback block has its own pole, so it adds one. This is the main trap.
+- **(A)** forgets to look for the missing term. In words: two integrators bring −180° of delay already, and the other blocks add more. Nothing leads.
+
+```remember
+First look: is any power of $s$ missing, or any sign different? Then it is not stable. No Routh table needed.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2020-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '35', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16392,6 +16420,30 @@ not stable
 <polygon points="110.0,71.0 112.9,77.4 107.1,77.4" fill="currentColor"/>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2020-35', '<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 150">
+<line x1="20.0" y1="60.0" x2="59.0" y2="60.0" stroke="currentColor" stroke-width="2.0"/><polygon points="68.0,60.0 59.0,64.0 59.0,56.0" fill="currentColor"/>
+<text x="36.0" y="46.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R</text>
+<circle cx="80.0" cy="60.0" r="10.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="64.0" y="48.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="92.0" y="80.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<line x1="90.0" y1="60.0" x2="131.0" y2="60.0" stroke="currentColor" stroke-width="2.0"/><polygon points="140.0,60.0 131.0,64.0 131.0,56.0" fill="currentColor"/>
+<rect x="140.0" y="39.0" width="80.0" height="42.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="180.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1/(s + 1)</text>
+<line x1="220.0" y1="60.0" x2="256.0" y2="60.0" stroke="currentColor" stroke-width="2.0"/><polygon points="265.0,60.0 256.0,64.0 256.0,56.0" fill="currentColor"/>
+<rect x="265.0" y="39.0" width="70.0" height="42.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="300.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1/s²</text>
+<line x1="335.0" y1="60.0" x2="431.0" y2="60.0" stroke="currentColor" stroke-width="2.0"/><polygon points="440.0,60.0 431.0,64.0 431.0,56.0" fill="currentColor"/>
+<text x="450.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Y</text>
+<polyline points="400.0,60.0 400.0,115.0 275.0,115.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="195.0" y="94.0" width="80.0" height="42.0" rx="6" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.15"/>
+<text x="235.0" y="115.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">20/(s + 20)</text>
+<polyline points="195.0,115.0 80.0,115.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="80.0" y1="115.0" x2="80.0" y2="80.0" stroke="currentColor" stroke-width="2.0"/><polygon points="80.0,71.0 84.0,80.0 76.0,80.0" fill="currentColor"/>
+<text x="180.0" y="24.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">pole 1</text>
+<text x="300.0" y="24.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">poles 2 and 3</text>
+<text x="330.0" y="134.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">pole 4</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct1-transfer-function');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -17512,29 +17564,91 @@ $\Delta_1 = 1$
     VALUES (subj, tid, 'THEORY', 'Which of the options is an equivalent representation of the signal flow graph shown here?', 'Which of the options is an equivalent representation of the signal flow graph shown here?
 
 ![Nodes n0 → n1 → n2 → n3 → n4 with gains 1, a, d, 1. A branch c goes from n3 back to n2 (above), and a branch e goes from n3 back to n1 (below)](fig:q-gate2020-13)
-', '**Idea used:** a branch $d$ with a loop $c$ back across it reduces to $\dfrac{d}{1 - cd}$ (a positive-sign loop: the loop gain $cd$ enters as $1 - cd$) (see *Signal flow graphs and Mason''s gain formula* and the loop rule $\frac{G}{1 - GH}$).
+', '**Answer: (C) Forward gains $1$, $a\left(\dfrac{d}{1 - cd}\right)$, $1$, with the branch $e$ around the middle branch.**
 
-- From $n_2$ to $n_3$: forward $d$, loop $d \cdot c$, so the equivalent gain is $\dfrac{d}{1 - cd}$.
-- In series with $a$: $a\dfrac{d}{1 - cd}$ from $n_1$ to $n_3$.
-- The branch $e$ still runs from $n_3$ back to $n_1$: a feedback branch around the middle.
+### The idea
+A signal flow graph is a road map for signals. Each dot (node) holds a signal. Each arrow (branch) carries the signal to the next node and multiplies it by the number on the arrow (the gain).
 
-**Check with Mason** for the original: $T = \dfrac{ad}{1 - cd - ade}$; for (C): $\dfrac{a\frac{d}{1 - cd}}{1 - a\frac{d}{1 - cd}e} = \dfrac{ad}{1 - cd - ade}$. ✓
+To make a map simpler we remove one node, but the signal that comes out must stay the same. The only tricky part is a **loop**: an arrow that takes the signal back to a node it has already passed.
 
-**Answer: (C).** *(Our solution; the official key is not in the dump yet.)*
+![The small loop between n2 and n3 is replaced by one branch d/(1 − cd)](fig:sol-gate-2020-13)
+
+### Where the loop formula comes from
+Look only at $n_2$ and $n_3$. Let $x$ be the signal that arrives at $n_2$ from the left.
+
+1. Node $n_2$ adds what arrives: $n_2 = x + c\,n_3$.
+2. Node $n_3$ gets $n_3 = d\,n_2$.
+3. Put 1 into 2: $n_3 = d\,x + cd\,n_3$.
+4. Bring the $n_3$ terms together: $n_3(1 - cd) = d\,x$.
+
+```formula
+$$\frac{n_3}{x} = \frac{d}{1 - cd}$$
+Forward gain divided by (1 − loop gain).
+```
+
+The sign is **minus** because the loop here simply adds. In a control loop with negative feedback, the loop gain is itself $-GH$, so the same rule gives $1 + GH$.
+
+### This question, step by step
+1. From $n_2$ to $n_3$: replace the branch $d$ and its loop $c$ by $\dfrac{d}{1 - cd}$.
+2. This branch comes straight after $a$. Branches in a row multiply: $a \times \dfrac{d}{1 - cd}$.
+3. The branch $e$ still goes from $n_3$ back to $n_1$. We did not touch it.
+
+This is option **(C)**.
+
+**Check:** both graphs should give the same total. Original: $\dfrac{ad}{1 - cd - ade}$. Option (C): $\dfrac{ad/(1 - cd)}{1 - ade/(1 - cd)} = \dfrac{ad}{1 - cd - ade}$ ✓
+
+### Why not the others
+- **(A)** and **(B)** just **add** $c$. Adding is for two branches going the **same way** between the same nodes. Here $c$ goes backwards, so it makes a loop.
+- **(D)** has $c$ on top. The top must be the forward gain, which is $d$.
+
+```remember
+Same direction: add. One after the other: multiply. Loop: forward ÷ (1 − loop gain).
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2020-13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the options is an equivalent representation of the signal flow graph shown here?'), stem_md = 'Which of the options is an equivalent representation of the signal flow graph shown here?
 
 ![Nodes n0 → n1 → n2 → n3 → n4 with gains 1, a, d, 1. A branch c goes from n3 back to n2 (above), and a branch e goes from n3 back to n1 (below)](fig:q-gate2020-13)
-', solution_md = '**Idea used:** a branch $d$ with a loop $c$ back across it reduces to $\dfrac{d}{1 - cd}$ (a positive-sign loop: the loop gain $cd$ enters as $1 - cd$) (see *Signal flow graphs and Mason''s gain formula* and the loop rule $\frac{G}{1 - GH}$).
+', solution_md = '**Answer: (C) Forward gains $1$, $a\left(\dfrac{d}{1 - cd}\right)$, $1$, with the branch $e$ around the middle branch.**
 
-- From $n_2$ to $n_3$: forward $d$, loop $d \cdot c$, so the equivalent gain is $\dfrac{d}{1 - cd}$.
-- In series with $a$: $a\dfrac{d}{1 - cd}$ from $n_1$ to $n_3$.
-- The branch $e$ still runs from $n_3$ back to $n_1$: a feedback branch around the middle.
+### The idea
+A signal flow graph is a road map for signals. Each dot (node) holds a signal. Each arrow (branch) carries the signal to the next node and multiplies it by the number on the arrow (the gain).
 
-**Check with Mason** for the original: $T = \dfrac{ad}{1 - cd - ade}$; for (C): $\dfrac{a\frac{d}{1 - cd}}{1 - a\frac{d}{1 - cd}e} = \dfrac{ad}{1 - cd - ade}$. ✓
+To make a map simpler we remove one node, but the signal that comes out must stay the same. The only tricky part is a **loop**: an arrow that takes the signal back to a node it has already passed.
 
-**Answer: (C).** *(Our solution; the official key is not in the dump yet.)*
+![The small loop between n2 and n3 is replaced by one branch d/(1 − cd)](fig:sol-gate-2020-13)
+
+### Where the loop formula comes from
+Look only at $n_2$ and $n_3$. Let $x$ be the signal that arrives at $n_2$ from the left.
+
+1. Node $n_2$ adds what arrives: $n_2 = x + c\,n_3$.
+2. Node $n_3$ gets $n_3 = d\,n_2$.
+3. Put 1 into 2: $n_3 = d\,x + cd\,n_3$.
+4. Bring the $n_3$ terms together: $n_3(1 - cd) = d\,x$.
+
+```formula
+$$\frac{n_3}{x} = \frac{d}{1 - cd}$$
+Forward gain divided by (1 − loop gain).
+```
+
+The sign is **minus** because the loop here simply adds. In a control loop with negative feedback, the loop gain is itself $-GH$, so the same rule gives $1 + GH$.
+
+### This question, step by step
+1. From $n_2$ to $n_3$: replace the branch $d$ and its loop $c$ by $\dfrac{d}{1 - cd}$.
+2. This branch comes straight after $a$. Branches in a row multiply: $a \times \dfrac{d}{1 - cd}$.
+3. The branch $e$ still goes from $n_3$ back to $n_1$. We did not touch it.
+
+This is option **(C)**.
+
+**Check:** both graphs should give the same total. Original: $\dfrac{ad}{1 - cd - ade}$. Option (C): $\dfrac{ad/(1 - cd)}{1 - ade/(1 - cd)} = \dfrac{ad}{1 - cd - ade}$ ✓
+
+### Why not the others
+- **(A)** and **(B)** just **add** $c$. Adding is for two branches going the **same way** between the same nodes. Here $c$ goes backwards, so it makes a loop.
+- **(D)** has $c$ on top. The top must be the forward gain, which is $d$.
+
+```remember
+Same direction: add. One after the other: multiply. Loop: forward ÷ (1 − loop gain).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2020-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17571,6 +17685,52 @@ $\Delta_1 = 1$
 <text x="270.0" y="158.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">e</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2020-13', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 250">
+<circle cx="30.0" cy="80.0" r="4.5" fill="currentColor"/>
+<circle cx="100.0" cy="80.0" r="4.5" fill="currentColor"/>
+<circle cx="180.0" cy="80.0" r="4.5" fill="currentColor"/>
+<circle cx="280.0" cy="80.0" r="4.5" fill="currentColor"/>
+<circle cx="350.0" cy="80.0" r="4.5" fill="currentColor"/>
+<line x1="30.0" y1="80.0" x2="100.0" y2="80.0" stroke="currentColor" stroke-width="2"/>
+<line x1="59.0" y1="80.0" x2="64.0" y2="80.0" stroke="currentColor" stroke-width="2"/><polygon points="73.0,80.0 64.0,84.0 64.0,76.0" fill="currentColor"/>
+<text x="65.0" y="66.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<line x1="100.0" y1="80.0" x2="180.0" y2="80.0" stroke="currentColor" stroke-width="2"/>
+<line x1="134.0" y1="80.0" x2="139.0" y2="80.0" stroke="currentColor" stroke-width="2"/><polygon points="148.0,80.0 139.0,84.0 139.0,76.0" fill="currentColor"/>
+<text x="140.0" y="66.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">a</text>
+<line x1="180.0" y1="80.0" x2="280.0" y2="80.0" stroke="#e5484d" stroke-width="2"/>
+<line x1="224.0" y1="80.0" x2="229.0" y2="80.0" stroke="#e5484d" stroke-width="2"/><polygon points="238.0,80.0 229.0,84.0 229.0,76.0" fill="#e5484d"/>
+<text x="230.0" y="66.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">d</text>
+<line x1="280.0" y1="80.0" x2="350.0" y2="80.0" stroke="currentColor" stroke-width="2"/>
+<line x1="309.0" y1="80.0" x2="314.0" y2="80.0" stroke="currentColor" stroke-width="2"/><polygon points="323.0,80.0 314.0,84.0 314.0,76.0" fill="currentColor"/>
+<text x="315.0" y="66.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<path d="M 280 80 Q 230.0 24 180 80" stroke="#e5484d" stroke-width="2" fill="none"/>
+<line x1="236.0" y1="52.0" x2="232.0" y2="52.0" stroke="#e5484d" stroke-width="2"/><polygon points="223.0,52.0 232.0,48.0 232.0,56.0" fill="#e5484d"/>
+<text x="230.0" y="39.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">c</text>
+<path d="M 280 80 Q 190.0 144 100 80" stroke="#8a8f98" stroke-width="2" fill="none"/>
+<line x1="196.0" y1="112.0" x2="192.0" y2="112.0" stroke="#8a8f98" stroke-width="2"/><polygon points="183.0,112.0 192.0,108.0 192.0,116.0" fill="#8a8f98"/>
+<text x="190.0" y="127.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">e</text>
+<text x="186.0" y="95.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">n2</text>
+<text x="292.0" y="95.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">n3</text>
+<text x="92.0" y="95.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">n1</text>
+<text x="200.0" y="145.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">the red part becomes one branch</text>
+<circle cx="30.0" cy="190.0" r="4.5" fill="currentColor"/>
+<circle cx="100.0" cy="190.0" r="4.5" fill="currentColor"/>
+<circle cx="280.0" cy="190.0" r="4.5" fill="currentColor"/>
+<circle cx="350.0" cy="190.0" r="4.5" fill="currentColor"/>
+<line x1="30.0" y1="190.0" x2="100.0" y2="190.0" stroke="currentColor" stroke-width="2"/>
+<line x1="59.0" y1="190.0" x2="64.0" y2="190.0" stroke="currentColor" stroke-width="2"/><polygon points="73.0,190.0 64.0,194.1 64.0,185.9" fill="currentColor"/>
+<text x="65.0" y="176.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<line x1="100.0" y1="190.0" x2="280.0" y2="190.0" stroke="#e5484d" stroke-width="2"/>
+<line x1="184.0" y1="190.0" x2="189.0" y2="190.0" stroke="#e5484d" stroke-width="2"/><polygon points="198.0,190.0 189.0,194.1 189.0,185.9" fill="#e5484d"/>
+<text x="190.0" y="176.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">a × d/(1 − cd)</text>
+<line x1="280.0" y1="190.0" x2="350.0" y2="190.0" stroke="currentColor" stroke-width="2"/>
+<line x1="309.0" y1="190.0" x2="314.0" y2="190.0" stroke="currentColor" stroke-width="2"/><polygon points="323.0,190.0 314.0,194.1 314.0,185.9" fill="currentColor"/>
+<text x="315.0" y="176.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<path d="M 280 190 Q 190.0 242 100 190" stroke="#8a8f98" stroke-width="2" fill="none"/>
+<line x1="196.0" y1="216.0" x2="192.0" y2="216.0" stroke="#8a8f98" stroke-width="2"/><polygon points="183.0,216.0 192.0,211.9 192.0,220.1" fill="#8a8f98"/>
+<text x="190.0" y="231.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">e</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct1-signal-flow-graphs');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -20960,23 +21120,83 @@ So $t = 4\tau = 4 \times 1 = 4$ s.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'When a unit ramp input is applied to the unity feedback system having closed loop transfer function $\dfrac{C(s)}{R(s)} = \dfrac{Ks+b}{s^2+as+b}$ $(a0, b0,...', 'When a unit ramp input is applied to the unity feedback system having closed loop transfer function $\dfrac{C(s)}{R(s)} = \dfrac{Ks+b}{s^2+as+b}$ $(a>0, b>0, K>0)$, the steady state error will be
-', '**Idea:** $E(s) = R(s)[1 - T(s)]$, then final value.
+', '**Answer: (D) $\dfrac{a - K}{b}$.**
 
-**Steps:** $1 - T = \dfrac{s^2 + (a-K)s}{s^2+as+b}$. With $R = 1/s^2$: $e_{ss} = \lim_{s\to0} s\cdot\dfrac{1}{s^2}\cdot\dfrac{s(s+a-K)}{s^2+as+b} = $ **$\dfrac{a-K}{b}$**.
+### The idea
+A **ramp** input asks the output to keep moving at a steady speed, like following a car that drives at 1 metre per second. Many systems follow at the right speed but stay a fixed distance behind. That fixed distance is the **steady state error**.
 
-**Trap:** The zero ($Ks$) reduces the ramp error.
+Error = what we asked for − what we got: $e = r - c$.
 
-**Also remember:** ramp error $= 1/K_v$.
+![A unity feedback loop: the error E is what we asked for (R) minus what we got (C)](fig:sol-gate-2017-s2-6)
+
+### Two tools we need
+1. The closed loop function is given: $T = \dfrac{C}{R}$. So $E = R - C = R(1 - T)$. There is no need to find $G(s)$ first.
+2. The **final value theorem** gives the value after a long time:
+
+```formula
+$$e_{ss} = \lim_{s \to 0} s\,E(s)$$
+Small $s$ means slow changes, that is, what is left after a long time.
+```
+
+A unit ramp has $R(s) = \dfrac{1}{s^2}$.
+
+### This question, step by step
+1. $1 - T = \dfrac{(s^2 + as + b) - (Ks + b)}{s^2 + as + b}$.
+2. The two $b$''s cancel on top: $1 - T = \dfrac{s^2 + (a - K)s}{s^2 + as + b}$.
+3. Take one $s$ out on top: $\dfrac{s\,(s + a - K)}{s^2 + as + b}$.
+4. $s\,E(s) = s \times \dfrac{1}{s^2} \times \dfrac{s\,(s + a - K)}{s^2 + as + b} = \dfrac{s + a - K}{s^2 + as + b}$. The $s^2$ has cancelled.
+5. Put $s = 0$: $e_{ss} = \dfrac{a - K}{b}$. Option **(D)**.
+
+**Why does $K$ reduce the error?** The term $Ks$ on top is a derivative. It pushes the output using the **speed** of the input, so the system lags less. With $K = a$ the error becomes zero.
+
+### Why not the others
+- **(B) $a/b$** is the answer when there is no $Ks$ on top. The zero was forgotten.
+- **(C)** has a wrong sign: $K$ is subtracted, not added.
+- **(A) 0** is right for a **step** input ($1 - T$ is zero at $s = 0$), not for a ramp.
+
+```remember
+When the closed loop $T(s)$ is given: $E = R(1 - T)$. The last terms cancel (no step error), and the ramp error is the difference of the $s$ terms ÷ the constant.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2017-s2-6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'When a unit ramp input is applied to the unity feedback system having closed loop transfer function $\dfrac{C(s)}{R(s)} = \dfrac{Ks+b}{s^2+as+b}$ $(a0, b0,...'), stem_md = 'When a unit ramp input is applied to the unity feedback system having closed loop transfer function $\dfrac{C(s)}{R(s)} = \dfrac{Ks+b}{s^2+as+b}$ $(a>0, b>0, K>0)$, the steady state error will be
-', solution_md = '**Idea:** $E(s) = R(s)[1 - T(s)]$, then final value.
+', solution_md = '**Answer: (D) $\dfrac{a - K}{b}$.**
 
-**Steps:** $1 - T = \dfrac{s^2 + (a-K)s}{s^2+as+b}$. With $R = 1/s^2$: $e_{ss} = \lim_{s\to0} s\cdot\dfrac{1}{s^2}\cdot\dfrac{s(s+a-K)}{s^2+as+b} = $ **$\dfrac{a-K}{b}$**.
+### The idea
+A **ramp** input asks the output to keep moving at a steady speed, like following a car that drives at 1 metre per second. Many systems follow at the right speed but stay a fixed distance behind. That fixed distance is the **steady state error**.
 
-**Trap:** The zero ($Ks$) reduces the ramp error.
+Error = what we asked for − what we got: $e = r - c$.
 
-**Also remember:** ramp error $= 1/K_v$.
+![A unity feedback loop: the error E is what we asked for (R) minus what we got (C)](fig:sol-gate-2017-s2-6)
+
+### Two tools we need
+1. The closed loop function is given: $T = \dfrac{C}{R}$. So $E = R - C = R(1 - T)$. There is no need to find $G(s)$ first.
+2. The **final value theorem** gives the value after a long time:
+
+```formula
+$$e_{ss} = \lim_{s \to 0} s\,E(s)$$
+Small $s$ means slow changes, that is, what is left after a long time.
+```
+
+A unit ramp has $R(s) = \dfrac{1}{s^2}$.
+
+### This question, step by step
+1. $1 - T = \dfrac{(s^2 + as + b) - (Ks + b)}{s^2 + as + b}$.
+2. The two $b$''s cancel on top: $1 - T = \dfrac{s^2 + (a - K)s}{s^2 + as + b}$.
+3. Take one $s$ out on top: $\dfrac{s\,(s + a - K)}{s^2 + as + b}$.
+4. $s\,E(s) = s \times \dfrac{1}{s^2} \times \dfrac{s\,(s + a - K)}{s^2 + as + b} = \dfrac{s + a - K}{s^2 + as + b}$. The $s^2$ has cancelled.
+5. Put $s = 0$: $e_{ss} = \dfrac{a - K}{b}$. Option **(D)**.
+
+**Why does $K$ reduce the error?** The term $Ks$ on top is a derivative. It pushes the output using the **speed** of the input, so the system lags less. With $K = a$ the error becomes zero.
+
+### Why not the others
+- **(B) $a/b$** is the answer when there is no $Ks$ on top. The zero was forgotten.
+- **(C)** has a wrong sign: $K$ is subtracted, not added.
+- **(A) 0** is right for a **step** input ($1 - T$ is zero at $s = 0$), not for a ramp.
+
+```remember
+When the closed loop $T(s)$ is given: $E = R(1 - T)$. The last terms cancel (no step error), and the ramp error is the difference of the $s$ terms ÷ the constant.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2017-s2-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '6', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20987,6 +21207,27 @@ So $t = 4\tau = 4 \times 1 = 4$ s.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{a+K}{b}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{a-K}{b}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2017-s2-6', '<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 150">
+<circle cx="120.0" cy="60.0" r="11" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="103.0" y="51.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="129.0" y="79.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<rect x="230.0" y="43.0" width="80.0" height="34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="270.0" y="61.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G(s)</text>
+<polyline points="40.0,60.0 109.0,60.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="109.0,60.0 102.6,62.9 102.6,57.1" fill="currentColor"/>
+<text x="55.0" y="45.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">R(s)</text>
+<polyline points="131.0,60.0 230.0,60.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="230.0,60.0 223.6,62.9 223.6,57.1" fill="currentColor"/>
+<text x="180.0" y="45.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">E(s)</text>
+<polyline points="310.0,60.0 450.0,60.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="450.0,60.0 443.6,62.9 443.6,57.1" fill="currentColor"/>
+<text x="450.0" y="45.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">C(s)</text>
+<circle cx="390.0" cy="60.0" r="2.8" fill="currentColor"/>
+<polyline points="390.0,60.0 390.0,110.0 120.0,110.0 120.0,71.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="120.0,71.0 122.9,77.4 117.1,77.4" fill="currentColor"/>
+<text x="270.0" y="132.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">error = what we asked for − what we got:  E = R − C</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-steady-state-error');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -21253,23 +21494,75 @@ I: Overdamped; II: Critically damped; III: Underdamped
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Selected data points of the step response of a stable first-order LTI system are: at 0.6 s output 0.78; 1.6 s, 1.65; 2.6 s, 2.18; 10 s, 2.98; ∞, 3. The...', 'Selected data points of the step response of a stable first-order LTI system are: at 0.6 s output 0.78; 1.6 s, 1.65; 2.6 s, 2.18; 10 s, 2.98; ∞, 3. The closest value of the time-constant, in sec, of the system is
-', '**Idea:** $y = 3(1 - e^{-t/\tau})$; find $t$ where $y = 0.632\times3 = 1.9$.
+', '**Answer: (B) 2 s.**
 
-**Steps:** Check $\tau = 2$: at 1.6 s, $3(1-e^{-0.8}) = 1.65$ ✓; at 0.6 s, $3(1-e^{-0.3}) = 0.78$ ✓. **2 s**.
+### The idea
+A **first-order** system has one place to store energy, like a tank being filled or a kettle heating up. At first it rises fast. As it comes near the final value, the push gets smaller, so it slows down.
 
-**Trap:** The data start at 0.6 s, not 0.
+The **time constant** $\tau$ (tau) tells how slow it is. After one $\tau$ the output has covered 63.2% of the way.
 
-**Also remember:** 63.2 % at one time constant.
+![The output rises to 3; it reaches 1.9, which is 63.2 percent of 3, at 2 seconds](fig:sol-gate-2025-22)
+
+### Where the formula comes from
+The speed of rise is proportional to the gap that is left. A gap that shrinks in proportion to itself shrinks as $e^{-t/\tau}$. So:
+
+```formula
+$$y(t) = Y_\text{final}\left(1 - e^{-t/\tau}\right)$$
+At $t = \tau$: $1 - e^{-1} = 1 - 0.368 = 0.632$.
+```
+
+### This question, step by step
+1. The final value (at ∞) is 3.
+2. 63.2% of 3 is $0.632 \times 3 = 1.9$.
+3. Find the time when the output is 1.9. The data give 1.65 at 1.6 s and 2.18 at 2.6 s. So 1.9 comes between them, near **2 s**. Option **(B)**.
+
+**Check with a data point:** with $\tau = 2$, at $t = 1.6$ s: $3(1 - e^{-0.8}) = 3(1 - 0.45) = 1.65$ ✓
+
+### Why not the others
+- **(A) 1 s:** at 1 s the output would have to be 1.9. But even at 1.6 s it is only 1.65.
+- **(C) 3 s** and **(D) 4 s:** by 2.6 s the output is already 2.18, more than 1.9. So $\tau$ is less than 2.6 s.
+
+So the table alone puts $\tau$ between 1.6 s and 2.6 s, and only one option lies there. No logarithm is needed.
+
+```remember
+Time constant from data: find 63.2% of the final value, then read the time. After $4\tau$ the output is within 2% of the end.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2025-22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Selected data points of the step response of a stable first-order LTI system are: at 0.6 s output 0.78; 1.6 s, 1.65; 2.6 s, 2.18; 10 s, 2.98; ∞, 3. The...'), stem_md = 'Selected data points of the step response of a stable first-order LTI system are: at 0.6 s output 0.78; 1.6 s, 1.65; 2.6 s, 2.18; 10 s, 2.98; ∞, 3. The closest value of the time-constant, in sec, of the system is
-', solution_md = '**Idea:** $y = 3(1 - e^{-t/\tau})$; find $t$ where $y = 0.632\times3 = 1.9$.
+', solution_md = '**Answer: (B) 2 s.**
 
-**Steps:** Check $\tau = 2$: at 1.6 s, $3(1-e^{-0.8}) = 1.65$ ✓; at 0.6 s, $3(1-e^{-0.3}) = 0.78$ ✓. **2 s**.
+### The idea
+A **first-order** system has one place to store energy, like a tank being filled or a kettle heating up. At first it rises fast. As it comes near the final value, the push gets smaller, so it slows down.
 
-**Trap:** The data start at 0.6 s, not 0.
+The **time constant** $\tau$ (tau) tells how slow it is. After one $\tau$ the output has covered 63.2% of the way.
 
-**Also remember:** 63.2 % at one time constant.
+![The output rises to 3; it reaches 1.9, which is 63.2 percent of 3, at 2 seconds](fig:sol-gate-2025-22)
+
+### Where the formula comes from
+The speed of rise is proportional to the gap that is left. A gap that shrinks in proportion to itself shrinks as $e^{-t/\tau}$. So:
+
+```formula
+$$y(t) = Y_\text{final}\left(1 - e^{-t/\tau}\right)$$
+At $t = \tau$: $1 - e^{-1} = 1 - 0.368 = 0.632$.
+```
+
+### This question, step by step
+1. The final value (at ∞) is 3.
+2. 63.2% of 3 is $0.632 \times 3 = 1.9$.
+3. Find the time when the output is 1.9. The data give 1.65 at 1.6 s and 2.18 at 2.6 s. So 1.9 comes between them, near **2 s**. Option **(B)**.
+
+**Check with a data point:** with $\tau = 2$, at $t = 1.6$ s: $3(1 - e^{-0.8}) = 3(1 - 0.45) = 1.65$ ✓
+
+### Why not the others
+- **(A) 1 s:** at 1 s the output would have to be 1.9. But even at 1.6 s it is only 1.65.
+- **(C) 3 s** and **(D) 4 s:** by 2.6 s the output is already 2.18, more than 1.9. So $\tau$ is less than 2.6 s.
+
+So the table alone puts $\tau$ between 1.6 s and 2.6 s, and only one option lies there. No logarithm is needed.
+
+```remember
+Time constant from data: find 63.2% of the final value, then read the time. After $4\tau$ the output is within 2% of the end.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '22', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21280,6 +21573,26 @@ I: Overdamped; II: Critically damped; III: Underdamped
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2025-22', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 215">
+<line x1="45.0" y1="165.0" x2="375.0" y2="165.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="377.0,165.0 371.0,162.0 371.0,168.0" fill="currentColor"/>
+<line x1="45.0" y1="165.0" x2="45.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="45.0,15.0 42.0,21.0 48.0,21.0" fill="currentColor"/>
+<text x="375.0" y="195.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t (s)</text>
+<text x="51.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">output</text>
+<polyline points="45.0,165.0 47.0,161.9 49.0,158.8 51.0,155.8 53.0,152.9 55.0,150.0 57.0,147.3 59.0,144.6 61.0,141.9 63.0,139.4 65.0,136.8 67.0,134.4 69.0,132.0 71.0,129.7 73.0,127.4 75.0,125.2 77.0,123.0 79.0,120.9 81.0,118.9 83.0,116.9 85.0,114.9 87.0,113.0 89.0,111.2 91.0,109.3 93.0,107.6 95.0,105.9 97.0,104.2 99.0,102.5 101.0,100.9 103.0,99.4 105.0,97.8 107.0,96.4 109.0,94.9 111.0,93.5 113.0,92.1 115.0,90.8 117.0,89.5 119.0,88.2 121.0,86.9 123.0,85.7 125.0,84.5 127.0,83.4 129.0,82.3 131.0,81.2 133.0,80.1 135.0,79.0 137.0,78.0 139.0,77.0 141.0,76.1 143.0,75.1 145.0,74.2 147.0,73.3 149.0,72.4 151.0,71.6 153.0,70.7 155.0,69.9 157.0,69.1 159.0,68.3 161.0,67.6 163.0,66.8 165.0,66.1 167.0,65.4 169.0,64.7 171.0,64.1 173.0,63.4 175.0,62.8 177.0,62.2 179.0,61.6 181.0,61.0 183.0,60.4 185.0,59.8 187.0,59.3 189.0,58.8 191.0,58.2 193.0,57.7 195.0,57.2 197.0,56.8 199.0,56.3 201.0,55.8 203.0,55.4 205.0,55.0 207.0,54.5 209.0,54.1 211.0,53.7 213.0,53.3 215.0,52.9 217.0,52.6 219.0,52.2 221.0,51.8 223.0,51.5 225.0,51.1 227.0,50.8 229.0,50.5 231.0,50.2 233.0,49.9 235.0,49.6 237.0,49.3 239.0,49.0 241.0,48.7 243.0,48.4 245.0,48.2 247.0,47.9 249.0,47.7 251.0,47.4 253.0,47.2 255.0,46.9 257.0,46.7 259.0,46.5 261.0,46.3 263.0,46.1 265.0,45.9 267.0,45.7 269.0,45.5 271.0,45.3 273.0,45.1 275.0,44.9 277.0,44.7 279.0,44.6 281.0,44.4 283.0,44.2 285.0,44.1 287.0,43.9 289.0,43.8 291.0,43.6 293.0,43.5 295.0,43.3 297.0,43.2 299.0,43.0 301.0,42.9 303.0,42.8 305.0,42.7 307.0,42.5 309.0,42.4 311.0,42.3 313.0,42.2 315.0,42.1 317.0,42.0 319.0,41.9 321.0,41.8 323.0,41.7 325.0,41.6 327.0,41.5 329.0,41.4 331.0,41.3 333.0,41.2 335.0,41.1 337.0,41.0 339.0,41.0 341.0,40.9 343.0,40.8 345.0,40.7 347.0,40.6 349.0,40.6 351.0,40.5 353.0,40.4 355.0,40.4 357.0,40.3 359.0,40.2 361.0,40.2 363.0,40.1 365.0,40.1" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="45.0,37.7 365.0,37.7" fill="none" stroke="#8a8f98" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="369.0" y="37.7" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">3</text>
+<polyline points="45.0,84.4 125.0,84.4 125.0,165.0" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="40.0" y="84.4" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">1.9</text>
+<line x1="125.0" y1="162.0" x2="125.0" y2="168.0" stroke="#e5484d" stroke-width="1.2"/><text x="125.0" y="180.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">2</text>
+<circle cx="125.0" cy="84.4" r="4.5" fill="#e5484d"/>
+<circle cx="69.0" cy="131.9" r="4.5" fill="#2f6bff"/>
+<circle cx="109.0" cy="95.0" r="4.5" fill="#2f6bff"/>
+<circle cx="149.0" cy="72.5" r="4.5" fill="#2f6bff"/>
+<text x="133.0" y="99.2" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">63.2% of the way</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-first-order');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -21295,23 +21608,85 @@ I: Overdamped; II: Critically damped; III: Underdamped
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The Laplace transform of the step response of a system is $Y(s) = \dfrac{100}{s(s+100)}$. Rise time is the time from 0.1 to 0.9 of the final value; settling...', 'The Laplace transform of the step response of a system is $Y(s) = \dfrac{100}{s(s+100)}$. Rise time is the time from 0.1 to 0.9 of the final value; settling time is the time to reach 0.98 of the final value. The rise time $T_r$, settling time $T_s$ and time constant $T_c$, in seconds, are
-', '**Idea:** First order with $\tau = 1/100$ s.
+', '**Answer: (A) $T_r = 0.022$, $T_s = 0.04$, $T_c = 0.01$.**
 
-**Steps:** $T_r = 2.2\tau = 0.022$, $T_s = 4\tau = 0.04$, $T_c = 0.01$: **option A**.
+### The idea
+A first-order system rises like a tank that is filling: fast at first, then slower and slower. One number describes it, the **time constant** $T_c$. After each $T_c$, the gap that is left becomes 37% of what it was.
 
-**Trap:** Mixing up $\tau$ with the pole value 100.
+![Rise time, delay time and the 2 % band on the first-order step response](fig:sol-gate-2026-13)
 
-**Also remember:** $T_r = \tau\ln 9 = 2.197\tau$.
+### Read the time constant
+The standard form is $\dfrac{1}{1 + sT_c}$. Bring ours to this form: divide top and bottom by 100.
+
+$$\frac{100}{s + 100} = \frac{1}{1 + 0.01s}$$
+
+So $T_c = 0.01$ s. (The pole is at $-100$, and $T_c = 1/100$.)
+
+### Where 2.2 and 4 come from
+The output is $y = 1 - e^{-t/T_c}$.
+
+1. It reaches 0.1 when $e^{-t/T_c} = 0.9$: $t = 0.105\,T_c$.
+2. It reaches 0.9 when $e^{-t/T_c} = 0.1$: $t = 2.303\,T_c$.
+3. The difference is the rise time: $2.2\,T_c$.
+4. It reaches 0.98 when $e^{-t/T_c} = 0.02$: $t = 3.9\,T_c$, taken as $4T_c$.
+
+```formula
+$$T_r = 2.2\,T_c, \qquad T_s = 4\,T_c$$
+```
+
+### This question, step by step
+1. $T_c = 0.01$ s.
+2. $T_r = 2.2 \times 0.01 = 0.022$ s.
+3. $T_s = 4 \times 0.01 = 0.04$ s. Option **(A)**.
+
+### Why not the others
+- **(B)** has the right $T_c$ but the other two are 10 times too large. Check: $T_r$ must be about **twice** $T_c$, not 22 times. This is the trap for a quick reader who sees $T_c = 0.01$ and stops.
+- **(C)** and **(D)** have wrong time constants.
+
+```remember
+Rise 2.2, settle 4 (times the time constant). Pole at $-a$: time constant $1/a$. Far left pole = fast system.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2026-13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The Laplace transform of the step response of a system is $Y(s) = \dfrac{100}{s(s+100)}$. Rise time is the time from 0.1 to 0.9 of the final value; settling...'), stem_md = 'The Laplace transform of the step response of a system is $Y(s) = \dfrac{100}{s(s+100)}$. Rise time is the time from 0.1 to 0.9 of the final value; settling time is the time to reach 0.98 of the final value. The rise time $T_r$, settling time $T_s$ and time constant $T_c$, in seconds, are
-', solution_md = '**Idea:** First order with $\tau = 1/100$ s.
+', solution_md = '**Answer: (A) $T_r = 0.022$, $T_s = 0.04$, $T_c = 0.01$.**
 
-**Steps:** $T_r = 2.2\tau = 0.022$, $T_s = 4\tau = 0.04$, $T_c = 0.01$: **option A**.
+### The idea
+A first-order system rises like a tank that is filling: fast at first, then slower and slower. One number describes it, the **time constant** $T_c$. After each $T_c$, the gap that is left becomes 37% of what it was.
 
-**Trap:** Mixing up $\tau$ with the pole value 100.
+![Rise time, delay time and the 2 % band on the first-order step response](fig:sol-gate-2026-13)
 
-**Also remember:** $T_r = \tau\ln 9 = 2.197\tau$.
+### Read the time constant
+The standard form is $\dfrac{1}{1 + sT_c}$. Bring ours to this form: divide top and bottom by 100.
+
+$$\frac{100}{s + 100} = \frac{1}{1 + 0.01s}$$
+
+So $T_c = 0.01$ s. (The pole is at $-100$, and $T_c = 1/100$.)
+
+### Where 2.2 and 4 come from
+The output is $y = 1 - e^{-t/T_c}$.
+
+1. It reaches 0.1 when $e^{-t/T_c} = 0.9$: $t = 0.105\,T_c$.
+2. It reaches 0.9 when $e^{-t/T_c} = 0.1$: $t = 2.303\,T_c$.
+3. The difference is the rise time: $2.2\,T_c$.
+4. It reaches 0.98 when $e^{-t/T_c} = 0.02$: $t = 3.9\,T_c$, taken as $4T_c$.
+
+```formula
+$$T_r = 2.2\,T_c, \qquad T_s = 4\,T_c$$
+```
+
+### This question, step by step
+1. $T_c = 0.01$ s.
+2. $T_r = 2.2 \times 0.01 = 0.022$ s.
+3. $T_s = 4 \times 0.01 = 0.04$ s. Option **(A)**.
+
+### Why not the others
+- **(B)** has the right $T_c$ but the other two are 10 times too large. Check: $T_r$ must be about **twice** $T_c$, not 22 times. This is the trap for a quick reader who sees $T_c = 0.01$ and stops.
+- **(C)** and **(D)** have wrong time constants.
+
+```remember
+Rise 2.2, settle 4 (times the time constant). Pole at $-a$: time constant $1/a$. Far left pole = fast system.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2026-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21322,6 +21697,39 @@ I: Overdamped; II: Critically damped; III: Underdamped
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$T_r = 2.2$, $T_s = 4.04$, $T_c = 1.01$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$T_r = 22$, $T_s = 40.4$, $T_c = 10.1$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2026-13', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 300">
+<line x1="70.0" y1="265.0" x2="618.0" y2="265.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="620.0,265.0 614.0,262.0 614.0,268.0" fill="currentColor"/>
+<line x1="70.0" y1="265.0" x2="70.0" y2="19.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="70.0,17.0 67.0,23.0 73.0,23.0" fill="currentColor"/>
+<text x="623.0" y="265.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="76.0" y="19.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">c(t)</text>
+<rect x="70.0" y="52.1" width="540.0" height="8.3" rx="0" stroke="#1f9d55" stroke-width="0" fill="#1f9d55" fill-opacity="0.15"/>
+<line x1="70.0" y1="244.1" x2="80.9" y2="244.1" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="70.0" y1="160.7" x2="142.0" y2="160.7" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="70.0" y1="77.2" x2="309.1" y2="77.2" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="80.9" y1="265.0" x2="80.9" y2="244.2" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="80.9" y="279.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0.1τ</text>
+<line x1="142.0" y1="265.0" x2="142.0" y2="160.7" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="142.0" y="279.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0.7τ</text>
+<line x1="309.2" y1="265.0" x2="309.2" y2="77.2" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="309.2" y="279.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2.3τ</text>
+<line x1="476.2" y1="265.0" x2="476.2" y2="60.5" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="476.2" y="279.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3.9τ</text>
+<text x="63.0" y="244.1" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">0.1</text>
+<text x="63.0" y="160.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">0.5</text>
+<text x="63.0" y="77.2" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">0.9</text>
+<text x="63.0" y="56.3" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polyline points="70.0,265.0 72.2,260.5 74.5,256.1 76.8,251.9 79.0,247.7 81.2,243.6 83.5,239.6 85.8,235.6 88.0,231.8 90.2,228.0 92.5,224.3 94.8,220.7 97.0,217.2 99.2,213.8 101.5,210.4 103.8,207.1 106.0,203.9 108.2,200.7 110.5,197.6 112.8,194.6 115.0,191.6 117.2,188.7 119.5,185.9 121.8,183.1 124.0,180.4 126.2,177.7 128.5,175.1 130.8,172.6 133.0,170.1 135.2,167.6 137.5,165.3 139.8,162.9 142.0,160.6 144.2,158.4 146.5,156.2 148.8,154.1 151.0,152.0 153.2,149.9 155.5,147.9 157.8,146.0 160.0,144.0 162.2,142.1 164.5,140.3 166.8,138.5 169.0,136.7 171.2,135.0 173.5,133.3 175.8,131.7 178.0,130.1 180.2,128.5 182.5,126.9 184.8,125.4 187.0,123.9 189.2,122.5 191.5,121.1 193.8,119.7 196.0,118.3 198.2,117.0 200.5,115.7 202.8,114.4 205.0,113.2 207.2,112.0 209.5,110.8 211.8,109.6 214.0,108.5 216.3,107.3 218.5,106.2 220.8,105.2 223.0,104.1 225.3,103.1 227.5,102.1 229.8,101.1 232.0,100.2 234.3,99.2 236.5,98.3 238.8,97.4 241.0,96.5 243.2,95.7 245.5,94.8 247.8,94.0 250.0,93.2 252.2,92.4 254.5,91.6 256.8,90.9 259.0,90.1 261.2,89.4 263.5,88.7 265.8,88.0 268.0,87.3 270.2,86.6 272.5,86.0 274.8,85.4 277.0,84.7 279.2,84.1 281.5,83.5 283.8,82.9 286.0,82.4 288.2,81.8 290.5,81.3 292.8,80.7 295.0,80.2 297.2,79.7 299.5,79.2 301.8,78.7 304.0,78.2 306.2,77.8 308.5,77.3 310.8,76.8 313.0,76.4 315.2,76.0 317.5,75.6 319.8,75.1 322.0,74.7 324.2,74.3 326.5,74.0 328.8,73.6 331.0,73.2 333.2,72.8 335.5,72.5 337.8,72.1 340.0,71.8 342.3,71.5 344.5,71.1 346.8,70.8 349.0,70.5 351.2,70.2 353.5,69.9 355.7,69.6 358.0,69.3 360.3,69.1 362.5,68.8 364.8,68.5 367.0,68.3 369.2,68.0 371.5,67.7 373.8,67.5 376.0,67.3 378.2,67.0 380.5,66.8 382.8,66.6 385.0,66.4 387.2,66.1 389.5,65.9 391.8,65.7 394.0,65.5 396.2,65.3 398.5,65.1 400.8,64.9 403.0,64.8 405.2,64.6 407.5,64.4 409.8,64.2 412.0,64.1 414.2,63.9 416.5,63.7 418.8,63.6 421.0,63.4 423.2,63.3 425.5,63.1 427.8,63.0 430.0,62.8 432.3,62.7 434.5,62.5 436.8,62.4 439.0,62.3 441.2,62.2 443.5,62.0 445.8,61.9 448.0,61.8 450.2,61.7 452.5,61.6 454.8,61.4 457.0,61.3 459.2,61.2 461.5,61.1 463.8,61.0 466.0,60.9 468.2,60.8 470.5,60.7 472.8,60.6 475.0,60.5 477.2,60.4 479.5,60.3 481.8,60.3 484.0,60.2 486.2,60.1 488.5,60.0 490.8,59.9 493.0,59.9 495.3,59.8 497.5,59.7 499.8,59.6 502.0,59.6 504.2,59.5 506.5,59.4 508.7,59.4 511.0,59.3 513.2,59.2 515.5,59.2 517.8,59.1 520.0,59.0 522.2,59.0 524.5,58.9 526.8,58.9 529.0,58.8 531.2,58.8 533.5,58.7 535.8,58.7 538.0,58.6 540.2,58.6 542.5,58.5 544.8,58.5 547.0,58.4 549.2,58.4 551.5,58.3 553.8,58.3 556.0,58.2 558.2,58.2 560.5,58.2 562.8,58.1 565.0,58.1 567.2,58.0 569.5,58.0 571.8,58.0 574.0,57.9 576.2,57.9 578.5,57.9 580.8,57.8 583.0,57.8 585.2,57.8 587.5,57.7 589.8,57.7 592.0,57.7 594.2,57.6 596.5,57.6 598.8,57.6 601.0,57.6 603.2,57.5 605.5,57.5 607.8,57.5 610.0,57.5" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="80.9" y1="223.3" x2="302.2" y2="223.3" stroke="#d9822b" stroke-width="1.5"/><polygon points="309.2,223.3 302.2,226.4 302.2,220.1" fill="#d9822b"/><line x1="309.2" y1="223.3" x2="87.9" y2="223.3" stroke="#d9822b" stroke-width="1.5"/><polygon points="80.9,223.3 87.9,220.1 87.9,226.4" fill="#d9822b"/>
+<text x="225.8" y="211.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">rise time tr = 2.2τ</text>
+<text x="225.8" y="236.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">(10 % to 90 %)</text>
+<line x1="205.0" y1="135.6" x2="154.4" y2="156.0" stroke="#8e4ec6" stroke-width="1.4"/><polygon points="147.9,158.6 153.2,153.0 155.6,158.9" fill="#8e4ec6"/>
+<text x="210.2" y="131.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">delay time td = 0.69τ (50 %)</text>
+<text x="381.5" y="85.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">enters the 2 % band at 3.9τ ≈ 4τ</text>
+<line x1="469.8" y1="80.3" x2="474.8" y2="70.8" stroke="#1f9d55" stroke-width="1.4"/><polygon points="478.1,64.7 477.6,72.3 472.1,69.4" fill="#1f9d55"/>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-first-order');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -22571,23 +22979,73 @@ Shortcut for $\dfrac{K}{s(s+a)(s+b)}$: $K_{max} = ab(a+b)$. Here $2 \times 4 \ti
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A closed loop system has the characteristic equation given by $s^3 + Ks^2 + (K + 2)s + 3 = 0$. For this system to be stable, which one of the following...', 'A closed loop system has the characteristic equation given by $s^3 + Ks^2 + (K + 2)s + 3 = 0$. For this system to be stable, which one of the following conditions should be satisfied?
-', '**Idea:** Cubic rule: $K(K + 2) > 3$ with all coefficients positive.
+', '**Answer: (D) $K > 1$.**
 
-**Steps:** $K^2 + 2K - 3 > 0$ → $(K + 3)(K - 1) > 0$ → **$K > 1$**.
+### The idea
+A system is stable when every disturbance dies away. For that all roots of the characteristic equation must lie in the left half plane. Routh found a way to check this **without solving** the equation.
 
-**Trap:** Solving the equality and picking the wrong side.
+For a cubic, his long table comes down to one short rule. For $as^3 + bs^2 + cs + d$:
 
-**Also remember:** check $K > 0$ as well (coefficient of $s^2$).
+```formula
+All of $a, b, c, d$ positive **and** $b\,c > a\,d$
+(the two inner ones beat the two outer ones)
+```
+
+### Where it comes from
+In the Routh table the row $s^1$ has the entry $\dfrac{bc - ad}{b}$. The first column must not change its sign. So this entry must be positive.
+
+![K(K + 2) against 3: they meet at K = 1; to the right the system is stable](fig:sol-gate-2017-1-11)
+
+### This question, step by step
+1. $a = 1$, $b = K$, $c = K + 2$, $d = 3$.
+2. Inner: $K(K + 2)$. Outer: $1 \times 3 = 3$.
+3. Condition: $K^2 + 2K > 3$, so $(K + 3)(K - 1) > 0$.
+4. With $K > 0$ needed, this leaves $K > 1$. Option **(D)**.
+
+**Test with a number:** $K = 2$: $2 \times 4 = 8 > 3$ ✓ stable. $K = 0.5$: $0.5 \times 2.5 = 1.25 < 3$ ✗ unstable.
+
+### Why not the others
+- **(C)** $0 < K < 1$ is exactly the **unstable** part. It comes from turning the sign round. This is the main trap, because in most questions a **small** $K$ is the safe one.
+- **(A)** and **(B)** are parts of that same unstable range.
+
+```remember
+Cubic: inner product > outer product. In doubt, try one easy number like $K = 2$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2017-1-11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A closed loop system has the characteristic equation given by $s^3 + Ks^2 + (K + 2)s + 3 = 0$. For this system to be stable, which one of the following...'), stem_md = 'A closed loop system has the characteristic equation given by $s^3 + Ks^2 + (K + 2)s + 3 = 0$. For this system to be stable, which one of the following conditions should be satisfied?
-', solution_md = '**Idea:** Cubic rule: $K(K + 2) > 3$ with all coefficients positive.
+', solution_md = '**Answer: (D) $K > 1$.**
 
-**Steps:** $K^2 + 2K - 3 > 0$ → $(K + 3)(K - 1) > 0$ → **$K > 1$**.
+### The idea
+A system is stable when every disturbance dies away. For that all roots of the characteristic equation must lie in the left half plane. Routh found a way to check this **without solving** the equation.
 
-**Trap:** Solving the equality and picking the wrong side.
+For a cubic, his long table comes down to one short rule. For $as^3 + bs^2 + cs + d$:
 
-**Also remember:** check $K > 0$ as well (coefficient of $s^2$).
+```formula
+All of $a, b, c, d$ positive **and** $b\,c > a\,d$
+(the two inner ones beat the two outer ones)
+```
+
+### Where it comes from
+In the Routh table the row $s^1$ has the entry $\dfrac{bc - ad}{b}$. The first column must not change its sign. So this entry must be positive.
+
+![K(K + 2) against 3: they meet at K = 1; to the right the system is stable](fig:sol-gate-2017-1-11)
+
+### This question, step by step
+1. $a = 1$, $b = K$, $c = K + 2$, $d = 3$.
+2. Inner: $K(K + 2)$. Outer: $1 \times 3 = 3$.
+3. Condition: $K^2 + 2K > 3$, so $(K + 3)(K - 1) > 0$.
+4. With $K > 0$ needed, this leaves $K > 1$. Option **(D)**.
+
+**Test with a number:** $K = 2$: $2 \times 4 = 8 > 3$ ✓ stable. $K = 0.5$: $0.5 \times 2.5 = 1.25 < 3$ ✗ unstable.
+
+### Why not the others
+- **(C)** $0 < K < 1$ is exactly the **unstable** part. It comes from turning the sign round. This is the main trap, because in most questions a **small** $K$ is the safe one.
+- **(A)** and **(B)** are parts of that same unstable range.
+
+```remember
+Cubic: inner product > outer product. In doubt, try one easy number like $K = 2$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017-1-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22598,6 +23056,24 @@ Shortcut for $\dfrac{K}{s(s+a)(s+b)}$: $K_{max} = ab(a+b)$. Here $2 \times 4 \ti
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$0 < K < 1$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$K > 1$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2017-1-11', '<svg xmlns="http://www.w3.org/2000/svg" width="410" viewBox="0 0 410 195">
+<line x1="45.0" y1="150.0" x2="345.0" y2="150.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="347.0,150.0 341.0,147.0 341.0,153.0" fill="currentColor"/>
+<line x1="45.0" y1="150.0" x2="45.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="45.0,10.0 42.0,16.0 48.0,16.0" fill="currentColor"/>
+<text x="345.0" y="180.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">K</text>
+<polygon points="190.0,150.0 190.0,20.0 335.0,20.0 335.0,150.0" stroke="none" stroke-width="0" fill="#1f9d55" fill-opacity="0.14"/>
+<polyline points="45.0,150.0 46.8,149.6 48.6,149.2 50.4,148.8 52.2,148.3 54.1,147.9 55.9,147.5 57.7,147.0 59.5,146.6 61.3,146.1 63.1,145.7 64.9,145.2 66.8,144.8 68.6,144.3 70.4,143.8 72.2,143.3 74.0,142.8 75.8,142.4 77.6,141.9 79.4,141.4 81.2,140.9 83.1,140.3 84.9,139.8 86.7,139.3 88.5,138.8 90.3,138.3 92.1,137.7 93.9,137.2 95.8,136.6 97.6,136.1 99.4,135.5 101.2,135.0 103.0,134.4 104.8,133.8 106.6,133.3 108.4,132.7 110.2,132.1 112.1,131.5 113.9,130.9 115.7,130.3 117.5,129.7 119.3,129.1 121.1,128.5 122.9,127.8 124.8,127.2 126.6,126.6 128.4,125.9 130.2,125.3 132.0,124.6 133.8,124.0 135.6,123.3 137.4,122.7 139.2,122.0 141.1,121.3 142.9,120.7 144.7,120.0 146.5,119.3 148.3,118.6 150.1,117.9 151.9,117.2 153.8,116.5 155.6,115.8 157.4,115.1 159.2,114.3 161.0,113.6 162.8,112.9 164.6,112.1 166.4,111.4 168.2,110.6 170.1,109.9 171.9,109.1 173.7,108.4 175.5,107.6 177.3,106.8 179.1,106.0 180.9,105.2 182.8,104.5 184.6,103.7 186.4,102.9 188.2,102.1 190.0,101.2 191.8,100.4 193.6,99.6 195.4,98.8 197.2,98.0 199.1,97.1 200.9,96.3 202.7,95.4 204.5,94.6 206.3,93.7 208.1,92.9 209.9,92.0 211.8,91.1 213.6,90.3 215.4,89.4 217.2,88.5 219.0,87.6 220.8,86.7 222.6,85.8 224.4,84.9 226.2,84.0 228.1,83.1 229.9,82.1 231.7,81.2 233.5,80.3 235.3,79.4 237.1,78.4 238.9,77.5 240.8,76.5 242.6,75.6 244.4,74.6 246.2,73.6 248.0,72.7 249.8,71.7 251.6,70.7 253.4,69.7 255.2,68.7 257.1,67.7 258.9,66.7 260.7,65.7 262.5,64.7 264.3,63.7 266.1,62.6 267.9,61.6 269.8,60.6 271.6,59.5 273.4,58.5 275.2,57.5 277.0,56.4 278.8,55.3 280.6,54.3 282.4,53.2 284.2,52.1 286.1,51.1 287.9,50.0 289.7,48.9 291.5,47.8 293.3,46.7 295.1,45.6 296.9,44.5 298.8,43.4 300.6,42.2 302.4,41.1 304.2,40.0 306.0,38.9 307.8,37.7 309.6,36.6 311.4,35.4 313.2,34.3 315.1,33.1 316.9,31.9 318.7,30.8 320.5,29.6 322.3,28.4 324.1,27.2 325.9,26.0 327.8,24.8 329.6,23.6 331.4,22.4 333.2,21.2 335.0,20.0" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="45.0,101.2 335.0,101.2" fill="none" stroke="#e5484d" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="190.0" cy="101.2" r="4.5" fill="#d9822b"/>
+<line x1="190.0" y1="147.0" x2="190.0" y2="153.0" stroke="currentColor" stroke-width="1.2"/><text x="190.0" y="165.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="335.0" y1="147.0" x2="335.0" y2="153.0" stroke="currentColor" stroke-width="1.2"/><text x="335.0" y="165.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<text x="343.0" y="29.7" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">K(K + 2)</text>
+<text x="343.0" y="101.2" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">3</text>
+<text x="240.8" y="135.4" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">stable</text>
+<text x="117.5" y="62.2" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">unstable</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct3-routh');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -22613,23 +23089,91 @@ Shortcut for $\dfrac{K}{s(s+a)(s+b)}$: $K_{max} = ab(a+b)$. Here $2 \times 4 \ti
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The characteristic equation of a linear time-invariant (LTI) system is given by $\Delta(s) = s^4 + 3s^3 + 3s^2 + s + k = 0$. The system is BIBO stable if', 'The characteristic equation of a linear time-invariant (LTI) system is given by $\Delta(s) = s^4 + 3s^3 + 3s^2 + s + k = 0$. The system is BIBO stable if
-', '**Idea:** Routh array.
+', '**Answer: (A) $0 < k < \dfrac{8}{9}$.**
 
-**Steps:** Rows: $s^4$: 1, 3, $k$; $s^3$: 3, 1; $s^2$: $\frac{9 - 1}{3} = \frac83$, $k$; $s^1$: $\dfrac{\frac83\cdot1 - 3k}{8/3} = 1 - \dfrac{9k}{8}$; $s^0$: $k$. Need $1 - 9k/8 > 0$ and $k > 0$: **$0 < k < 8/9$**.
+### The idea
+The roots of the characteristic equation decide how the system behaves when left alone. Each root $p$ gives a part $e^{pt}$. If every root has a **negative** real part, every part dies out: the system is stable. One root on the right side is enough to blow up.
 
-**Trap:** Using the cubic shortcut on a quartic.
+Finding four roots by hand is hard. **Routh''s array** only tells how many roots lie on the right, and that is all we need.
 
-**Also remember:** at $k = 8/9$ the auxiliary equation $\frac83s^2 + \frac89 = 0$ gives $s = \pm j/\sqrt3$.
+![The first two rows are the coefficients taken alternately; each new number is a cross product divided by the first number of the row above](fig:sol-gate-2019-15)
+
+```formula
+Number of right-side roots = number of sign changes in the first column.
+Stable: every number in the first column has the same sign.
+```
+
+### This question, step by step
+1. Write the coefficients 1, 3, 3, 1, $k$ alternately in two rows.
+
+| Row | | | |
+|---|---|---|---|
+| $s^4$ | 1 | 3 | $k$ |
+| $s^3$ | 3 | 1 | 0 |
+| $s^2$ | $\dfrac{8}{3}$ | $k$ | |
+| $s^1$ | $1 - \dfrac{9k}{8}$ | 0 | |
+| $s^0$ | $k$ | | |
+
+2. Row $s^2$, first number: $\dfrac{3 \times 3 - 1 \times 1}{3} = \dfrac{8}{3}$. Second number: $\dfrac{3 \times k - 1 \times 0}{3} = k$.
+3. Row $s^1$: $\dfrac{\frac{8}{3} \times 1 - 3 \times k}{8/3} = 1 - \dfrac{9k}{8}$.
+4. Row $s^0$: always the last coefficient, $k$.
+5. Now ask for all plus signs. $k > 0$, and $1 - \dfrac{9k}{8} > 0$, which gives $k < \dfrac{8}{9}$.
+
+So $0 < k < \dfrac{8}{9}$. Option **(A)**.
+
+### Why not the others
+- **(B)** and **(D)** let $k$ grow without limit. In a feedback system too much gain usually brings swinging, so be careful with such options.
+- **(C) $0 < k < 3$** looks at only one part of the array and forgets the $s^1$ row.
+
+**What happens at $k = 8/9$?** The $s^1$ row becomes zero. Then $\frac{8}{3}s^2 + \frac{8}{9} = 0$, so $s = \pm j0.577$: the system swings for ever at 0.577 rad/s.
+
+```remember
+First column all of one sign = stable. The $s^1$ row usually gives the upper limit of $k$, the $s^0$ row the lower one.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2019-15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The characteristic equation of a linear time-invariant (LTI) system is given by $\Delta(s) = s^4 + 3s^3 + 3s^2 + s + k = 0$. The system is BIBO stable if'), stem_md = 'The characteristic equation of a linear time-invariant (LTI) system is given by $\Delta(s) = s^4 + 3s^3 + 3s^2 + s + k = 0$. The system is BIBO stable if
-', solution_md = '**Idea:** Routh array.
+', solution_md = '**Answer: (A) $0 < k < \dfrac{8}{9}$.**
 
-**Steps:** Rows: $s^4$: 1, 3, $k$; $s^3$: 3, 1; $s^2$: $\frac{9 - 1}{3} = \frac83$, $k$; $s^1$: $\dfrac{\frac83\cdot1 - 3k}{8/3} = 1 - \dfrac{9k}{8}$; $s^0$: $k$. Need $1 - 9k/8 > 0$ and $k > 0$: **$0 < k < 8/9$**.
+### The idea
+The roots of the characteristic equation decide how the system behaves when left alone. Each root $p$ gives a part $e^{pt}$. If every root has a **negative** real part, every part dies out: the system is stable. One root on the right side is enough to blow up.
 
-**Trap:** Using the cubic shortcut on a quartic.
+Finding four roots by hand is hard. **Routh''s array** only tells how many roots lie on the right, and that is all we need.
 
-**Also remember:** at $k = 8/9$ the auxiliary equation $\frac83s^2 + \frac89 = 0$ gives $s = \pm j/\sqrt3$.
+![The first two rows are the coefficients taken alternately; each new number is a cross product divided by the first number of the row above](fig:sol-gate-2019-15)
+
+```formula
+Number of right-side roots = number of sign changes in the first column.
+Stable: every number in the first column has the same sign.
+```
+
+### This question, step by step
+1. Write the coefficients 1, 3, 3, 1, $k$ alternately in two rows.
+
+| Row | | | |
+|---|---|---|---|
+| $s^4$ | 1 | 3 | $k$ |
+| $s^3$ | 3 | 1 | 0 |
+| $s^2$ | $\dfrac{8}{3}$ | $k$ | |
+| $s^1$ | $1 - \dfrac{9k}{8}$ | 0 | |
+| $s^0$ | $k$ | | |
+
+2. Row $s^2$, first number: $\dfrac{3 \times 3 - 1 \times 1}{3} = \dfrac{8}{3}$. Second number: $\dfrac{3 \times k - 1 \times 0}{3} = k$.
+3. Row $s^1$: $\dfrac{\frac{8}{3} \times 1 - 3 \times k}{8/3} = 1 - \dfrac{9k}{8}$.
+4. Row $s^0$: always the last coefficient, $k$.
+5. Now ask for all plus signs. $k > 0$, and $1 - \dfrac{9k}{8} > 0$, which gives $k < \dfrac{8}{9}$.
+
+So $0 < k < \dfrac{8}{9}$. Option **(A)**.
+
+### Why not the others
+- **(B)** and **(D)** let $k$ grow without limit. In a feedback system too much gain usually brings swinging, so be careful with such options.
+- **(C) $0 < k < 3$** looks at only one part of the array and forgets the $s^1$ row.
+
+**What happens at $k = 8/9$?** The $s^1$ row becomes zero. Then $\frac{8}{3}s^2 + \frac{8}{9} = 0$, so $s = \pm j0.577$: the system swings for ever at 0.577 rad/s.
+
+```remember
+First column all of one sign = stable. The $s^1$ row usually gives the upper limit of $k$, the $s^0$ row the lower one.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2019-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22640,6 +23184,44 @@ Shortcut for $\dfrac{K}{s(s+a)(s+b)}$: $K_{max} = ab(a+b)$. Here $2 \times 4 \ti
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$0 < k < 3$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$k > \dfrac89$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2019-15', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 290">
+<text x="345.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Building the array for a₀s⁴ + a₁s³ + a₂s² + a₃s + a₄ = 0</text>
+<line x1="90.0" y1="52.0" x2="90.0" y2="250.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="65.0" y="70.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">s⁴</text>
+<text x="130.0" y="70.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">a₀</text>
+<text x="220.0" y="70.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">a₂</text>
+<text x="310.0" y="70.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">a₄</text>
+<text x="65.0" y="110.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">s³</text>
+<text x="130.0" y="110.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">a₁</text>
+<text x="220.0" y="110.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">a₃</text>
+<text x="310.0" y="110.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">0</text>
+<text x="65.0" y="150.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">s²</text>
+<text x="130.0" y="150.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">b₁</text>
+<text x="220.0" y="150.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">b₂</text>
+<text x="310.0" y="150.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55"></text>
+<text x="65.0" y="190.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">s¹</text>
+<text x="130.0" y="190.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">c₁</text>
+<text x="220.0" y="190.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<text x="310.0" y="190.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<text x="65.0" y="230.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">s⁰</text>
+<text x="130.0" y="230.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">d₁</text>
+<text x="220.0" y="230.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<text x="310.0" y="230.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<rect x="108.0" y="54.0" width="134.0" height="72.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.08"/>
+<rect x="103.0" y="49.0" width="49.0" height="82.0" rx="8" stroke="#d9822b" stroke-width="1.6" fill="none" stroke-dasharray="5 3"/>
+<line x1="220.0" y1="128.0" x2="152.9" y2="140.7" stroke="#1f9d55" stroke-width="1.6"/><polygon points="146.0,142.0 152.3,137.6 153.5,143.8" fill="#1f9d55"/>
+<text x="380.0" y="62.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">Rows 1 and 2: the coefficients, taken</text>
+<text x="380.0" y="78.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">alternately (a₀ a₂ a₄ ... / a₁ a₃ ...)</text>
+<text x="380.0" y="108.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">Each new number: a 2 × 2 cross product</text>
+<text x="380.0" y="124.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">of the two rows just above it, divided</text>
+<text x="380.0" y="140.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">by the first number of the row above:</text>
+<text x="390.0" y="170.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">b₁ = (a₁a₂ − a₀a₃)/a₁</text>
+<text x="390.0" y="194.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">b₂ = (a₁a₄ − a₀·0)/a₁ = a₄</text>
+<text x="390.0" y="218.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">c₁ = (b₁a₃ − a₁b₂)/b₁</text>
+<text x="390.0" y="242.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">d₁ = b₂ (= a₄)</text>
+<text x="380.0" y="274.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">orange: the divisor is always in the FIRST column</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct3-routh');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -22655,23 +23237,75 @@ Shortcut for $\dfrac{K}{s(s+a)(s+b)}$: $K_{max} = ab(a+b)$. Here $2 \times 4 \ti
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In the formation of Routh-Hurwitz array for a polynomial, all the elements of a row have zero values. This premature termination of the array indicates the...', 'In the formation of Routh-Hurwitz array for a polynomial, all the elements of a row have zero values. This premature termination of the array indicates the presence of
-', '**Idea:** A row of zeros means the polynomial has a factor (the auxiliary polynomial) whose roots are **symmetric about the origin**.
+', '**Answer: (B) imaginary roots.**
 
-**Steps:** Such pairs are $\pm j\omega$, $\pm\sigma$ or quadruplets. The standard answer: **imaginary roots** (the usual case, giving sustained oscillation).
+### The idea
+Routh''s table is made row by row out of the coefficients. Sometimes a whole row comes out as **zeros** and you cannot go on. That is not a mistake. The table is telling you something: the equation contains roots that are **mirror images of each other through the origin**.
 
-**Trap:** A single root at the origin shows up as a zero last coefficient, not a zero row.
+![Roots that are symmetric about the origin make a row of zeros](fig:sol-gate-2014-s1-17)
 
-**Also remember:** replace the zero row with the derivative of the auxiliary polynomial and continue.
+### Why?
+Take the simplest example: $(s + 2)(s^2 + 9) = s^3 + 2s^2 + 9s + 18$.
+
+| Row | | |
+|---|---|---|
+| $s^3$ | 1 | 9 |
+| $s^2$ | 2 | 18 |
+| $s^1$ | $\dfrac{2 \times 9 - 1 \times 18}{2} = 0$ | |
+
+The first two rows are in the same ratio (1 : 9 = 2 : 18). So their difference is zero. The row above says $2s^2 + 18 = 0$, so $s = \pm j3$: a pair on the **imaginary axis**.
+
+```formula
+Row of zeros → take the row **above** as the auxiliary equation → solve it → these are the mirrored roots.
+```
+
+So the best answer is imaginary roots, option **(B)**. It means steady swinging that neither grows nor dies.
+
+### Why not the others
+- **(A)** One root at the origin shows itself differently: the **last coefficient** of the equation is zero. No full row is zero. This is the main trap.
+- **(C)** and **(D)** "Only positive" or "only negative" roots have no mirror partner on the other side.
+
+**Fine point:** a mirrored pair could also be $+2$ and $-2$. But no option says that, and the usual case is $\pm j\omega$.
+
+```remember
+Zero **row** → symmetric roots, usually $\pm j\omega$. Zero only in the **first place** → write a small $\varepsilon$ and go on.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s1-17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the formation of Routh-Hurwitz array for a polynomial, all the elements of a row have zero values. This premature termination of the array indicates the...'), stem_md = 'In the formation of Routh-Hurwitz array for a polynomial, all the elements of a row have zero values. This premature termination of the array indicates the presence of
-', solution_md = '**Idea:** A row of zeros means the polynomial has a factor (the auxiliary polynomial) whose roots are **symmetric about the origin**.
+', solution_md = '**Answer: (B) imaginary roots.**
 
-**Steps:** Such pairs are $\pm j\omega$, $\pm\sigma$ or quadruplets. The standard answer: **imaginary roots** (the usual case, giving sustained oscillation).
+### The idea
+Routh''s table is made row by row out of the coefficients. Sometimes a whole row comes out as **zeros** and you cannot go on. That is not a mistake. The table is telling you something: the equation contains roots that are **mirror images of each other through the origin**.
 
-**Trap:** A single root at the origin shows up as a zero last coefficient, not a zero row.
+![Roots that are symmetric about the origin make a row of zeros](fig:sol-gate-2014-s1-17)
 
-**Also remember:** replace the zero row with the derivative of the auxiliary polynomial and continue.
+### Why?
+Take the simplest example: $(s + 2)(s^2 + 9) = s^3 + 2s^2 + 9s + 18$.
+
+| Row | | |
+|---|---|---|
+| $s^3$ | 1 | 9 |
+| $s^2$ | 2 | 18 |
+| $s^1$ | $\dfrac{2 \times 9 - 1 \times 18}{2} = 0$ | |
+
+The first two rows are in the same ratio (1 : 9 = 2 : 18). So their difference is zero. The row above says $2s^2 + 18 = 0$, so $s = \pm j3$: a pair on the **imaginary axis**.
+
+```formula
+Row of zeros → take the row **above** as the auxiliary equation → solve it → these are the mirrored roots.
+```
+
+So the best answer is imaginary roots, option **(B)**. It means steady swinging that neither grows nor dies.
+
+### Why not the others
+- **(A)** One root at the origin shows itself differently: the **last coefficient** of the equation is zero. No full row is zero. This is the main trap.
+- **(C)** and **(D)** "Only positive" or "only negative" roots have no mirror partner on the other side.
+
+**Fine point:** a mirrored pair could also be $+2$ and $-2$. But no option says that, and the usual case is $\pm j\omega$.
+
+```remember
+Zero **row** → symmetric roots, usually $\pm j\omega$. Zero only in the **first place** → write a small $\varepsilon$ and go on.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s1-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22682,6 +23316,43 @@ Shortcut for $\dfrac{K}{s(s+a)(s+b)}$: $K_{max} = ab(a+b)$. Here $2 \times 4 \ti
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'only positive real roots', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'only negative real roots', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2014-s1-17', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 290">
+<text x="350.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">A zero row means a factor A(s) whose roots are mirror images through the origin</text>
+<line x1="35.0" y1="125.0" x2="195.0" y2="125.0" stroke="currentColor" stroke-width="1.1"/>
+<line x1="115.0" y1="45.0" x2="115.0" y2="205.0" stroke="currentColor" stroke-width="1.1"/>
+<text x="197.0" y="137.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="120.0" y="49.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="115.0" y1="65.0" x2="115.0" y2="185.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="108.5" y1="58.5" x2="121.5" y2="71.5" stroke="#d9822b" stroke-width="2.2"/><line x1="108.5" y1="71.5" x2="121.5" y2="58.5" stroke="#d9822b" stroke-width="2.2"/>
+<line x1="108.5" y1="178.5" x2="121.5" y2="191.5" stroke="#d9822b" stroke-width="2.2"/><line x1="108.5" y1="191.5" x2="121.5" y2="178.5" stroke="#d9822b" stroke-width="2.2"/>
+<circle cx="115.0" cy="125.0" r="3" fill="currentColor"/>
+<text x="115.0" y="225.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">± jω pair (the usual case)</text>
+<text x="115.0" y="243.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">steady oscillation at ω</text>
+<line x1="270.0" y1="125.0" x2="430.0" y2="125.0" stroke="currentColor" stroke-width="1.1"/>
+<line x1="350.0" y1="45.0" x2="350.0" y2="205.0" stroke="currentColor" stroke-width="1.1"/>
+<text x="432.0" y="137.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="355.0" y="49.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="410.0" y1="125.0" x2="290.0" y2="125.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="403.5" y1="118.5" x2="416.5" y2="131.5" stroke="#e5484d" stroke-width="2.2"/><line x1="403.5" y1="131.5" x2="416.5" y2="118.5" stroke="#e5484d" stroke-width="2.2"/>
+<line x1="283.5" y1="118.5" x2="296.5" y2="131.5" stroke="#1f9d55" stroke-width="2.2"/><line x1="283.5" y1="131.5" x2="296.5" y2="118.5" stroke="#1f9d55" stroke-width="2.2"/>
+<circle cx="350.0" cy="125.0" r="3" fill="currentColor"/>
+<text x="350.0" y="225.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">± σ pair (real)</text>
+<text x="350.0" y="243.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">one root on the right</text>
+<line x1="505.0" y1="125.0" x2="665.0" y2="125.0" stroke="currentColor" stroke-width="1.1"/>
+<line x1="585.0" y1="45.0" x2="585.0" y2="205.0" stroke="currentColor" stroke-width="1.1"/>
+<text x="667.0" y="137.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="590.0" y="49.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="633.0" y1="77.0" x2="537.0" y2="173.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="626.5" y1="70.5" x2="639.5" y2="83.5" stroke="#e5484d" stroke-width="2.2"/><line x1="626.5" y1="83.5" x2="639.5" y2="70.5" stroke="#e5484d" stroke-width="2.2"/>
+<line x1="626.5" y1="166.5" x2="639.5" y2="179.5" stroke="#e5484d" stroke-width="2.2"/><line x1="626.5" y1="179.5" x2="639.5" y2="166.5" stroke="#e5484d" stroke-width="2.2"/>
+<line x1="530.5" y1="70.5" x2="543.5" y2="83.5" stroke="#1f9d55" stroke-width="2.2"/><line x1="530.5" y1="83.5" x2="543.5" y2="70.5" stroke="#1f9d55" stroke-width="2.2"/>
+<line x1="530.5" y1="166.5" x2="543.5" y2="179.5" stroke="#1f9d55" stroke-width="2.2"/><line x1="530.5" y1="179.5" x2="543.5" y2="166.5" stroke="#1f9d55" stroke-width="2.2"/>
+<circle cx="585.0" cy="125.0" r="3" fill="currentColor"/>
+<text x="585.0" y="225.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">quadruplet ± σ ± jω</text>
+<text x="585.0" y="243.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">two roots on the right</text>
+<text x="350.0" y="272.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">If s₀ is a root of A(s), so is −s₀, because A(s) has only even powers of s.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct3-routh');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -22885,23 +23556,67 @@ For $s^3 + As^2 + Bs + C$ the border is $AB = C$, and there $\omega = \sqrt B$. 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The open loop transfer function of a unity gain negative feedback system is given by $G(s) = \dfrac{k}{s^2 + 4s - 5}$. The range of $k$ for which the system...', 'The open loop transfer function of a unity gain negative feedback system is given by $G(s) = \dfrac{k}{s^2 + 4s - 5}$. The range of $k$ for which the system is stable, is
-', '**Idea:** Closed loop: $s^2 + 4s + (k - 5) = 0$; second order is stable if all coefficients are positive.
+', '**Answer: (C) $k > 5$.**
 
-**Steps:** $k - 5 > 0$ → **$k > 5$**.
+### The idea
+Balance a broomstick on your hand. Alone it falls: it is unstable. But with your eyes and hand it stands. Feedback can make an unstable thing stable, if it is **strong enough**. That is this question.
 
-**Trap:** The open-loop system is unstable (pole at +1), but feedback can stabilise it.
+The plant has $s^2 + 4s - 5 = (s + 5)(s - 1)$. There is a pole at $+1$, in the right half. Alone it runs away.
 
-**Also remember:** at $k = 5$ a closed-loop pole sits at the origin.
+![The pole at +1 moves to the left as k grows; at k = 5 it passes the origin](fig:sol-gate-2022-19)
+
+### The rule
+```formula
+Closed loop: $s^2 + 4s - 5 + k = 0$
+A **second-order** equation is stable when all its coefficients have the same sign.
+```
+
+### This question, step by step
+1. $1 + G = 0$ gives $s^2 + 4s + (k - 5) = 0$.
+2. The first two coefficients, 1 and 4, are positive.
+3. The last must be positive too: $k - 5 > 0$, so $k > 5$. Option **(C)**.
+
+**Test:** $k = 9$: $s^2 + 4s + 4 = (s + 2)^2$: stable ✓. $k = 0$: pole at $+1$: unstable ✓.
+
+### Why not the others
+- **(D) $k < 5$** is the unstable side. Often a **small** gain is the safe one, so many tick this. Here the plant itself is unstable and needs a **minimum** gain. This is the main trap.
+- **(A)** and **(B)** have 3, which comes from a wrong constant.
+
+```remember
+Second order: all coefficients positive, that is enough. Third order: also inner > outer. Unstable plant → the gain needs a lower limit.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2022-19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The open loop transfer function of a unity gain negative feedback system is given by $G(s) = \dfrac{k}{s^2 + 4s - 5}$. The range of $k$ for which the system...'), stem_md = 'The open loop transfer function of a unity gain negative feedback system is given by $G(s) = \dfrac{k}{s^2 + 4s - 5}$. The range of $k$ for which the system is stable, is
-', solution_md = '**Idea:** Closed loop: $s^2 + 4s + (k - 5) = 0$; second order is stable if all coefficients are positive.
+', solution_md = '**Answer: (C) $k > 5$.**
 
-**Steps:** $k - 5 > 0$ → **$k > 5$**.
+### The idea
+Balance a broomstick on your hand. Alone it falls: it is unstable. But with your eyes and hand it stands. Feedback can make an unstable thing stable, if it is **strong enough**. That is this question.
 
-**Trap:** The open-loop system is unstable (pole at +1), but feedback can stabilise it.
+The plant has $s^2 + 4s - 5 = (s + 5)(s - 1)$. There is a pole at $+1$, in the right half. Alone it runs away.
 
-**Also remember:** at $k = 5$ a closed-loop pole sits at the origin.
+![The pole at +1 moves to the left as k grows; at k = 5 it passes the origin](fig:sol-gate-2022-19)
+
+### The rule
+```formula
+Closed loop: $s^2 + 4s - 5 + k = 0$
+A **second-order** equation is stable when all its coefficients have the same sign.
+```
+
+### This question, step by step
+1. $1 + G = 0$ gives $s^2 + 4s + (k - 5) = 0$.
+2. The first two coefficients, 1 and 4, are positive.
+3. The last must be positive too: $k - 5 > 0$, so $k > 5$. Option **(C)**.
+
+**Test:** $k = 9$: $s^2 + 4s + 4 = (s + 2)^2$: stable ✓. $k = 0$: pole at $+1$: unstable ✓.
+
+### Why not the others
+- **(D) $k < 5$** is the unstable side. Often a **small** gain is the safe one, so many tick this. Here the plant itself is unstable and needs a **minimum** gain. This is the main trap.
+- **(A)** and **(B)** have 3, which comes from a wrong constant.
+
+```remember
+Second order: all coefficients positive, that is enough. Third order: also inner > outer. Unstable plant → the gain needs a lower limit.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22912,6 +23627,24 @@ For $s^3 + As^2 + Bs + C$ the border is $AB = C$, and there $\omega = \sqrt B$. 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$k > 5$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$k < 5$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2022-19', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 130">
+<line x1="20.0" y1="65.0" x2="410.0" y2="65.0" stroke="#8a8f98" stroke-width="1.4"/>
+<line x1="320.0" y1="15.0" x2="320.0" y2="108.0" stroke="#8a8f98" stroke-width="1.4"/>
+<rect x="321" y="25" width="90" height="78" rx="2" fill="#e5484d" fill-opacity="0.14" stroke="none" stroke-width="1.8"/>
+<line x1="359.0" y1="59.0" x2="371.0" y2="71.0" stroke="#e5484d" stroke-width="2.4"/><line x1="359.0" y1="71.0" x2="371.0" y2="59.0" stroke="#e5484d" stroke-width="2.4"/>
+<line x1="89.0" y1="59.0" x2="101.0" y2="71.0" stroke="#e5484d" stroke-width="2.4"/><line x1="89.0" y1="71.0" x2="101.0" y2="59.0" stroke="#e5484d" stroke-width="2.4"/>
+<line x1="357.0" y1="52.0" x2="334.0" y2="52.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="325.0,52.0 334.0,48.0 334.0,56.0" fill="#2f6bff"/>
+<line x1="312.0" y1="52.0" x2="254.0" y2="52.0" stroke="#1f9d55" stroke-width="2.4"/><polygon points="245.0,52.0 254.0,48.0 254.0,56.0" fill="#1f9d55"/>
+<line x1="105.0" y1="52.0" x2="151.0" y2="52.0" stroke="#1f9d55" stroke-width="2.4"/><polygon points="160.0,52.0 151.0,56.0 151.0,48.0" fill="#1f9d55"/>
+<text x="365.0" y="88.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+1</text>
+<text x="95.0" y="88.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">−5</text>
+<text x="230.0" y="88.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−2</text>
+<circle cx="230.0" cy="65.0" r="3" fill="currentColor"/>
+<text x="320.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">k = 5 here</text>
+<text x="366.0" y="18.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">unstable</text>
+<text x="170.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">stable</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct3-routh');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -23012,17 +23745,35 @@ $s^3$ row: 2, 2
 $s^2$ row: 4, 4
 
 This means there are
-', '**Idea:** The first two rows give the four coefficients of the cubic directly.
+', '**Answer: (D) two roots at $s = \pm j$ and one root in the left half of the s-plane.**
 
-**Steps:**
+### The idea
+Routh''s table is built from the coefficients of the equation: the first row takes the 1st and 3rd, the second row the 2nd and 4th. So from the first two rows we can **write the equation back**.
+
+```formula
+Rows 2, 2 and 4, 4 → $2s^3 + 4s^2 + 2s + 4 = 0$
+```
+
+![A row of zeros means roots that are mirror images about the origin, such as a pair on the imaginary axis](fig:sol-gate-2009-18)
+
+### This question, step by step
 1. Equation: $2s^3 + 4s^2 + 2s + 4 = 0$.
-2. Group: $2s(s^2 + 1) + 4(s^2 + 1) = (2s + 4)(s^2 + 1)$.
-3. Roots: $s = -2$ (left half) and $s = \pm j$.
-4. Answer **(D)**.
+2. Group in pairs: $2s(s^2 + 1) + 4(s^2 + 1) = 0$.
+3. Take out the common part: $(2s + 4)(s^2 + 1) = 0$.
+4. First bracket: $s = -2$. It is in the **left** half.
+5. Second bracket: $s^2 = -1$, so $s = \pm j$.
 
-**Trap:** The $s^1$ row becomes all zero (rows 1 and 2 are in the same ratio); the auxiliary equation $4s^2 + 4 = 0$ gives $\pm j$, not $\pm j2$.
+Option **(D)**. The system swings for ever at 1 rad/s.
 
-**Also remember:** a zero row → roots symmetric about the origin, found from the auxiliary equation of the row above.
+**By Routh''s rule:** row $s^1$ is $\dfrac{4 \times 2 - 2 \times 4}{4} = 0$: a row of zeros. Take the row above as the auxiliary equation: $4s^2 + 4 = 0$, so $s = \pm j$ ✓. The first column shows no change of sign, so no root is on the right.
+
+### Why not the others
+- **(B)** and **(C)** say $\pm j2$. That comes from taking $s^2 + 4 = 0$, as if the row 4, 4 meant $s^2$ and 4. But the row gives $4s^2 + 4$. This is the main trap.
+- **(A)** puts the third root on the right. With all coefficients positive, a real root cannot be positive.
+
+```remember
+Two rows in the same ratio → the next row is zero → pair on the imaginary axis. Auxiliary equation = the row **above** the zero row.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2009-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The first two rows of Routh''s tabulation of a third order equation are as follows. $s^3$ row: 2, 2 $s^2$ row: 4, 4 This means there are'), stem_md = 'The first two rows of Routh''s tabulation of a third order equation are as follows.
@@ -23032,17 +23783,35 @@ $s^3$ row: 2, 2
 $s^2$ row: 4, 4
 
 This means there are
-', solution_md = '**Idea:** The first two rows give the four coefficients of the cubic directly.
+', solution_md = '**Answer: (D) two roots at $s = \pm j$ and one root in the left half of the s-plane.**
 
-**Steps:**
+### The idea
+Routh''s table is built from the coefficients of the equation: the first row takes the 1st and 3rd, the second row the 2nd and 4th. So from the first two rows we can **write the equation back**.
+
+```formula
+Rows 2, 2 and 4, 4 → $2s^3 + 4s^2 + 2s + 4 = 0$
+```
+
+![A row of zeros means roots that are mirror images about the origin, such as a pair on the imaginary axis](fig:sol-gate-2009-18)
+
+### This question, step by step
 1. Equation: $2s^3 + 4s^2 + 2s + 4 = 0$.
-2. Group: $2s(s^2 + 1) + 4(s^2 + 1) = (2s + 4)(s^2 + 1)$.
-3. Roots: $s = -2$ (left half) and $s = \pm j$.
-4. Answer **(D)**.
+2. Group in pairs: $2s(s^2 + 1) + 4(s^2 + 1) = 0$.
+3. Take out the common part: $(2s + 4)(s^2 + 1) = 0$.
+4. First bracket: $s = -2$. It is in the **left** half.
+5. Second bracket: $s^2 = -1$, so $s = \pm j$.
 
-**Trap:** The $s^1$ row becomes all zero (rows 1 and 2 are in the same ratio); the auxiliary equation $4s^2 + 4 = 0$ gives $\pm j$, not $\pm j2$.
+Option **(D)**. The system swings for ever at 1 rad/s.
 
-**Also remember:** a zero row → roots symmetric about the origin, found from the auxiliary equation of the row above.
+**By Routh''s rule:** row $s^1$ is $\dfrac{4 \times 2 - 2 \times 4}{4} = 0$: a row of zeros. Take the row above as the auxiliary equation: $4s^2 + 4 = 0$, so $s = \pm j$ ✓. The first column shows no change of sign, so no root is on the right.
+
+### Why not the others
+- **(B)** and **(C)** say $\pm j2$. That comes from taking $s^2 + 4 = 0$, as if the row 4, 4 meant $s^2$ and 4. But the row gives $4s^2 + 4$. This is the main trap.
+- **(A)** puts the third root on the right. With all coefficients positive, a real root cannot be positive.
+
+```remember
+Two rows in the same ratio → the next row is zero → pair on the imaginary axis. Auxiliary equation = the row **above** the zero row.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2009-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23053,6 +23822,43 @@ This means there are
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'two roots at $s = \pm j2$ and one root in right half s-plane', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'two roots at $s = \pm j$ and one root in left half s-plane', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2009-18', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 290">
+<text x="350.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">A zero row means a factor A(s) whose roots are mirror images through the origin</text>
+<line x1="35.0" y1="125.0" x2="195.0" y2="125.0" stroke="currentColor" stroke-width="1.1"/>
+<line x1="115.0" y1="45.0" x2="115.0" y2="205.0" stroke="currentColor" stroke-width="1.1"/>
+<text x="197.0" y="137.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="120.0" y="49.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="115.0" y1="65.0" x2="115.0" y2="185.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="108.5" y1="58.5" x2="121.5" y2="71.5" stroke="#d9822b" stroke-width="2.2"/><line x1="108.5" y1="71.5" x2="121.5" y2="58.5" stroke="#d9822b" stroke-width="2.2"/>
+<line x1="108.5" y1="178.5" x2="121.5" y2="191.5" stroke="#d9822b" stroke-width="2.2"/><line x1="108.5" y1="191.5" x2="121.5" y2="178.5" stroke="#d9822b" stroke-width="2.2"/>
+<circle cx="115.0" cy="125.0" r="3" fill="currentColor"/>
+<text x="115.0" y="225.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">± jω pair (the usual case)</text>
+<text x="115.0" y="243.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">steady oscillation at ω</text>
+<line x1="270.0" y1="125.0" x2="430.0" y2="125.0" stroke="currentColor" stroke-width="1.1"/>
+<line x1="350.0" y1="45.0" x2="350.0" y2="205.0" stroke="currentColor" stroke-width="1.1"/>
+<text x="432.0" y="137.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="355.0" y="49.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="410.0" y1="125.0" x2="290.0" y2="125.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="403.5" y1="118.5" x2="416.5" y2="131.5" stroke="#e5484d" stroke-width="2.2"/><line x1="403.5" y1="131.5" x2="416.5" y2="118.5" stroke="#e5484d" stroke-width="2.2"/>
+<line x1="283.5" y1="118.5" x2="296.5" y2="131.5" stroke="#1f9d55" stroke-width="2.2"/><line x1="283.5" y1="131.5" x2="296.5" y2="118.5" stroke="#1f9d55" stroke-width="2.2"/>
+<circle cx="350.0" cy="125.0" r="3" fill="currentColor"/>
+<text x="350.0" y="225.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">± σ pair (real)</text>
+<text x="350.0" y="243.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">one root on the right</text>
+<line x1="505.0" y1="125.0" x2="665.0" y2="125.0" stroke="currentColor" stroke-width="1.1"/>
+<line x1="585.0" y1="45.0" x2="585.0" y2="205.0" stroke="currentColor" stroke-width="1.1"/>
+<text x="667.0" y="137.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="590.0" y="49.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="633.0" y1="77.0" x2="537.0" y2="173.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="626.5" y1="70.5" x2="639.5" y2="83.5" stroke="#e5484d" stroke-width="2.2"/><line x1="626.5" y1="83.5" x2="639.5" y2="70.5" stroke="#e5484d" stroke-width="2.2"/>
+<line x1="626.5" y1="166.5" x2="639.5" y2="179.5" stroke="#e5484d" stroke-width="2.2"/><line x1="626.5" y1="179.5" x2="639.5" y2="166.5" stroke="#e5484d" stroke-width="2.2"/>
+<line x1="530.5" y1="70.5" x2="543.5" y2="83.5" stroke="#1f9d55" stroke-width="2.2"/><line x1="530.5" y1="83.5" x2="543.5" y2="70.5" stroke="#1f9d55" stroke-width="2.2"/>
+<line x1="530.5" y1="166.5" x2="543.5" y2="179.5" stroke="#1f9d55" stroke-width="2.2"/><line x1="530.5" y1="179.5" x2="543.5" y2="166.5" stroke="#1f9d55" stroke-width="2.2"/>
+<circle cx="585.0" cy="125.0" r="3" fill="currentColor"/>
+<text x="585.0" y="225.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">quadruplet ± σ ± jω</text>
+<text x="585.0" y="243.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">two roots on the right</text>
+<text x="350.0" y="272.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">If s₀ is a root of A(s), so is −s₀, because A(s) has only even powers of s.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct3-routh');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -23478,23 +24284,71 @@ Breakaway: $\dfrac{dK}{ds} = 0$, then keep the root that lies **between** two po
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The root locus of the feedback control system having the characteristic equation $s^2 + 6Ks + 2s + 5 = 0$, where $K 0$, enters into the real axis at', 'The root locus of the feedback control system having the characteristic equation $s^2 + 6Ks + 2s + 5 = 0$, where $K > 0$, enters into the real axis at
-', '**Idea:** Rewrite as $1 + K\dfrac{6s}{s^2 + 2s + 5} = 0$: poles $-1 \pm j2$, zero at 0. Break-in from $dK/ds = 0$.
+', '**Answer: (B) $s = -\sqrt5$.**
 
-**Steps:** $K = -\dfrac{s^2 + 2s + 5}{6s}$; $\dfrac{dK}{ds} = 0$ → $s^2 - 5 = 0$ → $s = \pm\sqrt5$. On the locus (left of the zero): **$-\sqrt5$**.
+### The idea
+When $K$ grows, two complex poles travel towards the real axis, meet there, and then part along the axis: one to the left, one to the right. The meeting point is the **break-in point**.
 
-**Trap:** $+\sqrt5$ is not on the locus.
+At the meeting point both roots are **equal**. That gives a quick way.
 
-**Also remember:** with complex poles and one zero, the locus is a circle centred at the zero, radius $\sqrt5$.
+```formula
+Two equal roots of $s^2 + bs + c = 0$: $(s + a)^2 = s^2 + 2as + a^2$, so $a = \sqrt c$.
+```
+
+![The poles start at −1 ± j2, run along a circle and meet the real axis at −√5](fig:sol-apgcl-2023-58)
+
+### This question, step by step
+1. Equation: $s^2 + (6K + 2)s + 5 = 0$.
+2. The last number is 5, for **every** $K$. So the product of the two roots is always 5.
+3. At the meeting point they are equal: $s \times s = 5$, so $s = \pm\sqrt5$.
+4. Their sum is $-(6K + 2)$: negative for $K > 0$. So $s = -\sqrt5 = -2.24$. Option **(B)**.
+
+**The usual way** gives the same: $K = -\dfrac{s^2 + 2s + 5}{6s}$, $\dfrac{dK}{ds} = 0$ → $s^2 = 5$ ✓
+
+### Why not the others
+- **(D) $+\sqrt5$** solves $s^2 = 5$ too, but needs a negative $K$. This is the main trap. After $\dfrac{dK}{ds} = 0$ always check which point is really on the locus.
+- **(A) −1** is the real part of the starting poles. They do not go straight to the axis.
+- **(C) −5** is the last coefficient without the root.
+
+```remember
+Constant term fixed at $c$: complex roots run on a **circle** of radius $\sqrt c$ about the origin, because $|s|^2 = c$.
+```
+
+**Asked before (APSC):** APGCL 2023 Q58. The same question came in GATE 2017.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apgcl-2023-58', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The root locus of the feedback control system having the characteristic equation $s^2 + 6Ks + 2s + 5 = 0$, where $K 0$, enters into the real axis at'), stem_md = 'The root locus of the feedback control system having the characteristic equation $s^2 + 6Ks + 2s + 5 = 0$, where $K > 0$, enters into the real axis at
-', solution_md = '**Idea:** Rewrite as $1 + K\dfrac{6s}{s^2 + 2s + 5} = 0$: poles $-1 \pm j2$, zero at 0. Break-in from $dK/ds = 0$.
+', solution_md = '**Answer: (B) $s = -\sqrt5$.**
 
-**Steps:** $K = -\dfrac{s^2 + 2s + 5}{6s}$; $\dfrac{dK}{ds} = 0$ → $s^2 - 5 = 0$ → $s = \pm\sqrt5$. On the locus (left of the zero): **$-\sqrt5$**.
+### The idea
+When $K$ grows, two complex poles travel towards the real axis, meet there, and then part along the axis: one to the left, one to the right. The meeting point is the **break-in point**.
 
-**Trap:** $+\sqrt5$ is not on the locus.
+At the meeting point both roots are **equal**. That gives a quick way.
 
-**Also remember:** with complex poles and one zero, the locus is a circle centred at the zero, radius $\sqrt5$.
+```formula
+Two equal roots of $s^2 + bs + c = 0$: $(s + a)^2 = s^2 + 2as + a^2$, so $a = \sqrt c$.
+```
+
+![The poles start at −1 ± j2, run along a circle and meet the real axis at −√5](fig:sol-apgcl-2023-58)
+
+### This question, step by step
+1. Equation: $s^2 + (6K + 2)s + 5 = 0$.
+2. The last number is 5, for **every** $K$. So the product of the two roots is always 5.
+3. At the meeting point they are equal: $s \times s = 5$, so $s = \pm\sqrt5$.
+4. Their sum is $-(6K + 2)$: negative for $K > 0$. So $s = -\sqrt5 = -2.24$. Option **(B)**.
+
+**The usual way** gives the same: $K = -\dfrac{s^2 + 2s + 5}{6s}$, $\dfrac{dK}{ds} = 0$ → $s^2 = 5$ ✓
+
+### Why not the others
+- **(D) $+\sqrt5$** solves $s^2 = 5$ too, but needs a negative $K$. This is the main trap. After $\dfrac{dK}{ds} = 0$ always check which point is really on the locus.
+- **(A) −1** is the real part of the starting poles. They do not go straight to the axis.
+- **(C) −5** is the last coefficient without the root.
+
+```remember
+Constant term fixed at $c$: complex roots run on a **circle** of radius $\sqrt c$ about the origin, because $|s|^2 = c$.
+```
+
+**Asked before (APSC):** APGCL 2023 Q58. The same question came in GATE 2017.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-58', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '58', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23506,6 +24360,21 @@ Breakaway: $\dfrac{dK}{ds} = 0$, then keep the root that lies **between** two po
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$s = -5$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$s = \sqrt5$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apgcl-2023-58', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 200">
+<line x1="40.0" y1="100.0" x2="321.0" y2="100.0" stroke="#8a8f98" stroke-width="1.3"/><polygon points="330.0,100.0 321.0,104.0 321.0,96.0" fill="#8a8f98"/>
+<line x1="270.0" y1="192.0" x2="270.0" y2="17.0" stroke="#8a8f98" stroke-width="1.3"/><polygon points="270.0,8.0 274.1,17.0 265.9,17.0" fill="#8a8f98"/>
+<polyline points="237.5,36.2 236.4,36.8 235.3,37.4 234.2,38.0 233.1,38.7 232.1,39.3 231.0,40.0 230.0,40.7 229.0,41.4 227.9,42.1 226.9,42.9 225.9,43.6 225.0,44.4 224.0,45.2 223.1,46.0 222.1,46.8 221.2,47.7 220.3,48.5 219.4,49.4 218.5,50.3 217.7,51.2 216.8,52.1 216.0,53.1 215.2,54.0 214.4,55.0 213.6,55.9 212.9,56.9 212.1,57.9 211.4,59.0 210.7,60.0 210.0,61.0 209.3,62.1 208.7,63.1 208.0,64.2 207.4,65.3 206.8,66.4 206.2,67.5 205.7,68.6 205.1,69.8 204.6,70.9 204.1,72.0 203.7,73.2 203.2,74.4 202.8,75.5 202.3,76.7 201.9,77.9 201.6,79.1 201.2,80.3 200.9,81.5 200.6,82.7 200.3,83.9 200.0,85.1 199.8,86.3 199.5,87.6 199.3,88.8 199.1,90.0 199.0,91.3 198.8,92.5 198.7,93.8 198.6,95.0 198.5,96.3 198.5,97.5 198.5,98.8 198.4,100.0 198.5,101.2 198.5,102.5 198.5,103.7 198.6,105.0 198.7,106.2 198.8,107.5 199.0,108.7 199.1,110.0 199.3,111.2 199.5,112.4 199.8,113.7 200.0,114.9 200.3,116.1 200.6,117.3 200.9,118.5 201.2,119.7 201.6,120.9 201.9,122.1 202.3,123.3 202.8,124.5 203.2,125.6 203.7,126.8 204.1,128.0 204.6,129.1 205.1,130.2 205.7,131.4 206.2,132.5 206.8,133.6 207.4,134.7 208.0,135.8 208.7,136.9 209.3,137.9 210.0,139.0 210.7,140.0 211.4,141.0 212.1,142.1 212.9,143.1 213.6,144.1 214.4,145.0 215.2,146.0 216.0,146.9 216.8,147.9 217.7,148.8 218.5,149.7 219.4,150.6 220.3,151.5 221.2,152.3 222.1,153.2 223.1,154.0 224.0,154.8 225.0,155.6 225.9,156.4 226.9,157.1 227.9,157.9 229.0,158.6 230.0,159.3 231.0,160.0 232.1,160.7 233.1,161.3 234.2,162.0 235.3,162.6 236.4,163.2 237.5,163.8" fill="none" stroke="#2f6bff" stroke-width="2.8" stroke-linejoin="round"/>
+<line x1="50.0" y1="100.0" x2="270.0" y2="100.0" stroke="#2f6bff" stroke-width="2.8"/>
+<line x1="232.0" y1="30.0" x2="244.0" y2="42.0" stroke="#e5484d" stroke-width="2.4"/><line x1="232.0" y1="42.0" x2="244.0" y2="30.0" stroke="#e5484d" stroke-width="2.4"/>
+<line x1="232.0" y1="158.0" x2="244.0" y2="170.0" stroke="#e5484d" stroke-width="2.4"/><line x1="232.0" y1="170.0" x2="244.0" y2="158.0" stroke="#e5484d" stroke-width="2.4"/>
+<circle cx="270.0" cy="100.0" r="6.0" stroke="#1f9d55" stroke-width="1.6" fill="none"/>
+<circle cx="198.4" cy="100.0" r="6" fill="#e5484d"/>
+<text x="186.0" y="120.0" font-size="15" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">−√5</text>
+<text x="228.0" y="24.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">−1 + j2</text>
+<text x="228.0" y="178.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">−1 − j2</text>
+<text x="284.0" y="86.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">zero</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct4-rules');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -23567,19 +24436,44 @@ Breakaway: $\dfrac{dK}{ds} = 0$, then keep the root that lies **between** two po
 $$G(s) = \frac{Ks(s + 2)}{(s + 5)(s + 7)}$$
 
 For $K \ge 0$, which of the following real axis points lie on the root locus? (GATE asked this as multiple-select; here it is one answer.)
-', '**Idea:** A real-axis point is on the root locus if the number of real poles + zeros **to its right** is **odd**.
+', '**Answer: (A) −1 and −6 only.**
 
-**Steps:**
-1. Poles: −5, −7. Zeros: 0, −2.
-2. Point −1: to its right only the zero at 0 → 1 (odd) → **on**.
-3. Point −4: to its right 0, −2 → 2 (even) → off.
-4. Point −6: to its right 0, −2, −5 → 3 (odd) → **on**.
-5. Point −10: all four → 4 (even) → off.
-6. Answer **(A)**: −1 and −6.
+### The idea
+When we raise the gain $K$ of a feedback loop, the closed loop poles walk about. The path they walk on is the **root locus**. A point can be on the path only if the **angle** of $G(s)$ there is 180°, because then $1 + G = 0$ can be true with some positive $K$.
 
-**Trap:** Counting only poles; zeros count too.
+### Why only the things to the right count
+Stand at a point on the real axis and look at each pole and zero.
+- If it lies to your **left**, the arrow from it to you points right: angle 0°. It adds nothing.
+- If it lies to your **right**, the arrow points left: angle 180°.
 
-**Also remember:** here the real-axis parts are $(-7, -5)$ and $(-2, 0)$: the two branches start at −5 and −7, break away as a complex pair, and come back to end at the zeros −2 and 0.
+The total must be an **odd** number of 180°.
+
+```formula
+A real-axis point is on the locus if the number of poles **and** zeros to its **right** is **odd**.
+```
+
+![Real axis with zeros at 0 and −2 and poles at −5 and −7; the parts between 0 and −2 and between −5 and −7 are on the locus](fig:sol-gate-2025-29)
+
+### This question, step by step
+Zeros: 0 and −2. Poles: −5 and −7.
+
+| Point | To its right | Count | On the locus? |
+|---|---|---|---|
+| −1 | 0 | 1 | **yes** |
+| −4 | 0, −2 | 2 | no |
+| −6 | 0, −2, −5 | 3 | **yes** |
+| −10 | all four | 4 | no |
+
+So −1 and −6. Option **(A)**.
+
+### Why not the others
+- **(B)** is exactly the opposite: the even ones.
+- **(C)** forgets −6. That happens when only zeros are counted.
+- **(D)** adds −4, which lies in an empty gap.
+
+```remember
+Walk from the far right to the left. The locus is **on** after the 1st, **off** after the 2nd, on after the 3rd, off after the 4th. Zeros count like poles.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2025-29', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A unity negative feedback system has the open-loop transfer function $$G(s) = \frac{Ks(s + 2)}{(s + 5)(s + 7)}$$ For $K \ge 0$, which of the following real...'), stem_md = 'A unity negative feedback system has the open-loop transfer function
@@ -23587,19 +24481,44 @@ For $K \ge 0$, which of the following real axis points lie on the root locus? (G
 $$G(s) = \frac{Ks(s + 2)}{(s + 5)(s + 7)}$$
 
 For $K \ge 0$, which of the following real axis points lie on the root locus? (GATE asked this as multiple-select; here it is one answer.)
-', solution_md = '**Idea:** A real-axis point is on the root locus if the number of real poles + zeros **to its right** is **odd**.
+', solution_md = '**Answer: (A) −1 and −6 only.**
 
-**Steps:**
-1. Poles: −5, −7. Zeros: 0, −2.
-2. Point −1: to its right only the zero at 0 → 1 (odd) → **on**.
-3. Point −4: to its right 0, −2 → 2 (even) → off.
-4. Point −6: to its right 0, −2, −5 → 3 (odd) → **on**.
-5. Point −10: all four → 4 (even) → off.
-6. Answer **(A)**: −1 and −6.
+### The idea
+When we raise the gain $K$ of a feedback loop, the closed loop poles walk about. The path they walk on is the **root locus**. A point can be on the path only if the **angle** of $G(s)$ there is 180°, because then $1 + G = 0$ can be true with some positive $K$.
 
-**Trap:** Counting only poles; zeros count too.
+### Why only the things to the right count
+Stand at a point on the real axis and look at each pole and zero.
+- If it lies to your **left**, the arrow from it to you points right: angle 0°. It adds nothing.
+- If it lies to your **right**, the arrow points left: angle 180°.
 
-**Also remember:** here the real-axis parts are $(-7, -5)$ and $(-2, 0)$: the two branches start at −5 and −7, break away as a complex pair, and come back to end at the zeros −2 and 0.
+The total must be an **odd** number of 180°.
+
+```formula
+A real-axis point is on the locus if the number of poles **and** zeros to its **right** is **odd**.
+```
+
+![Real axis with zeros at 0 and −2 and poles at −5 and −7; the parts between 0 and −2 and between −5 and −7 are on the locus](fig:sol-gate-2025-29)
+
+### This question, step by step
+Zeros: 0 and −2. Poles: −5 and −7.
+
+| Point | To its right | Count | On the locus? |
+|---|---|---|---|
+| −1 | 0 | 1 | **yes** |
+| −4 | 0, −2 | 2 | no |
+| −6 | 0, −2, −5 | 3 | **yes** |
+| −10 | all four | 4 | no |
+
+So −1 and −6. Option **(A)**.
+
+### Why not the others
+- **(B)** is exactly the opposite: the even ones.
+- **(C)** forgets −6. That happens when only zeros are counted.
+- **(D)** adds −4, which lies in an empty gap.
+
+```remember
+Walk from the far right to the left. The locus is **on** after the 1st, **off** after the 2nd, on after the 3rd, off after the 4th. Zeros count like poles.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2025-29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '29', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23610,6 +24529,29 @@ For $K \ge 0$, which of the following real axis points lie on the root locus? (G
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '−1 only', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '−1, −4 and −6', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2025-29', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 125">
+<line x1="20.0" y1="60.0" x2="415.0" y2="60.0" stroke="#8a8f98" stroke-width="1.4"/>
+<line x1="324.0" y1="60.0" x2="390.0" y2="60.0" stroke="#1f9d55" stroke-width="5"/>
+<line x1="159.0" y1="60.0" x2="225.0" y2="60.0" stroke="#1f9d55" stroke-width="5"/>
+<circle cx="390.0" cy="60.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<circle cx="324.0" cy="60.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<line x1="219.0" y1="54.0" x2="231.0" y2="66.0" stroke="#e5484d" stroke-width="2.4"/><line x1="219.0" y1="66.0" x2="231.0" y2="54.0" stroke="#e5484d" stroke-width="2.4"/>
+<line x1="153.0" y1="54.0" x2="165.0" y2="66.0" stroke="#e5484d" stroke-width="2.4"/><line x1="153.0" y1="66.0" x2="165.0" y2="54.0" stroke="#e5484d" stroke-width="2.4"/>
+<text x="390.0" y="84.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="324.0" y="84.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−2</text>
+<text x="225.0" y="84.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−5</text>
+<text x="159.0" y="84.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−7</text>
+<circle cx="357.0" cy="60.0" r="4.5" fill="#1f9d55"/>
+<text x="357.0" y="38.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">−1</text>
+<circle cx="258.0" cy="60.0" r="4.5" fill="#e5484d"/>
+<text x="258.0" y="38.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">−4</text>
+<circle cx="192.0" cy="60.0" r="4.5" fill="#1f9d55"/>
+<text x="192.0" y="38.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">−6</text>
+<circle cx="60.0" cy="60.0" r="4.5" fill="#e5484d"/>
+<text x="60.0" y="38.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">−10</text>
+<text x="215.0" y="112.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">green: on the locus (odd number to the right)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct4-rules');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -24181,23 +25123,63 @@ Only zeros **on the $j\omega$ axis** block a sine wave: a factor $(s^2 + a^2)$ o
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The Bode plot of a transfer function $G(s)$ is a straight line. The gain $20\log|G(s)|$ is 32 dB and −8 dB at 1 rad/s and 10 rad/s respectively. The phase...', 'The Bode plot of a transfer function $G(s)$ is a straight line. The gain $20\log|G(s)|$ is 32 dB and −8 dB at 1 rad/s and 10 rad/s respectively. The phase is negative for all $\omega$. Then $G(s)$ is
-', '**Idea:** Slope tells the order; value at $\omega = 1$ gives $K$.
+', '**Answer: (B) $\dfrac{39.8}{s^2}$.**
 
-**Steps:** Slope $= (-8 - 32)/1$ decade $= -40$ dB/dec → $K/s^2$. At $\omega = 1$: $20\log K = 32$ → $K = 10^{1.6} = 39.8$. **$39.8/s^2$**.
+### The idea
+A Bode plot shows the gain in dB against the frequency on a log scale. There, each integrator $\dfrac1s$ makes a straight line that falls by **20 dB for every ten times** in frequency. Two integrators: 40 dB. So the **slope** tells how many, and the height at $\omega = 1$ tells the $K$.
 
-**Trap:** Using 32 directly as $K$.
+![From 32 dB to −8 dB in one decade: a fall of 40 dB, so two integrators](fig:sol-gate-2013-15)
 
-**Also remember:** for $K/s^n$ the line crosses 0 dB at $\omega = K^{1/n}$.
+```formula
+$$G = \frac{K}{s^n}: \quad \text{slope} = -20n\ \text{dB/decade}, \qquad \text{at } \omega = 1: 20\log K$$
+```
+
+### This question, step by step
+1. From 1 to 10 rad/s is exactly one decade.
+2. Fall: $32 - (-8) = 40$ dB. So $n = 2$. Left: (B) and (D).
+3. At $\omega = 1$: $20\log K = 32$, $\log K = 1.6$, $K = 10^{1.6} = 39.8$. Option **(B)**.
+
+**Without a calculator:** 32 dB = 20 + 12 dB = 10 × 4 = 40 ✓ (20 dB is a factor 10, 6 dB a factor 2, so 12 dB a factor 4.)
+
+### Why not the others
+- **(D) $\dfrac{32}{s^2}$** takes the 32 dB directly as $K$. This is the main trap. dB is a logarithm.
+- **(A)** and **(C)** have only one integrator: a fall of 20 dB.
+
+The phase is −180° everywhere, so it is negative ✓. This excludes $\dfrac{-K}{s^2}$ or other forms.
+
+```remember
+6 dB = × 2, 12 dB = × 4, 20 dB = × 10, 40 dB = × 100. With these you can do every Bode question in your head.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The Bode plot of a transfer function $G(s)$ is a straight line. The gain $20\log|G(s)|$ is 32 dB and −8 dB at 1 rad/s and 10 rad/s respectively. The phase...'), stem_md = 'The Bode plot of a transfer function $G(s)$ is a straight line. The gain $20\log|G(s)|$ is 32 dB and −8 dB at 1 rad/s and 10 rad/s respectively. The phase is negative for all $\omega$. Then $G(s)$ is
-', solution_md = '**Idea:** Slope tells the order; value at $\omega = 1$ gives $K$.
+', solution_md = '**Answer: (B) $\dfrac{39.8}{s^2}$.**
 
-**Steps:** Slope $= (-8 - 32)/1$ decade $= -40$ dB/dec → $K/s^2$. At $\omega = 1$: $20\log K = 32$ → $K = 10^{1.6} = 39.8$. **$39.8/s^2$**.
+### The idea
+A Bode plot shows the gain in dB against the frequency on a log scale. There, each integrator $\dfrac1s$ makes a straight line that falls by **20 dB for every ten times** in frequency. Two integrators: 40 dB. So the **slope** tells how many, and the height at $\omega = 1$ tells the $K$.
 
-**Trap:** Using 32 directly as $K$.
+![From 32 dB to −8 dB in one decade: a fall of 40 dB, so two integrators](fig:sol-gate-2013-15)
 
-**Also remember:** for $K/s^n$ the line crosses 0 dB at $\omega = K^{1/n}$.
+```formula
+$$G = \frac{K}{s^n}: \quad \text{slope} = -20n\ \text{dB/decade}, \qquad \text{at } \omega = 1: 20\log K$$
+```
+
+### This question, step by step
+1. From 1 to 10 rad/s is exactly one decade.
+2. Fall: $32 - (-8) = 40$ dB. So $n = 2$. Left: (B) and (D).
+3. At $\omega = 1$: $20\log K = 32$, $\log K = 1.6$, $K = 10^{1.6} = 39.8$. Option **(B)**.
+
+**Without a calculator:** 32 dB = 20 + 12 dB = 10 × 4 = 40 ✓ (20 dB is a factor 10, 6 dB a factor 2, so 12 dB a factor 4.)
+
+### Why not the others
+- **(D) $\dfrac{32}{s^2}$** takes the 32 dB directly as $K$. This is the main trap. dB is a logarithm.
+- **(A)** and **(C)** have only one integrator: a fall of 20 dB.
+
+The phase is −180° everywhere, so it is negative ✓. This excludes $\dfrac{-K}{s^2}$ or other forms.
+
+```remember
+6 dB = × 2, 12 dB = × 4, 20 dB = × 10, 40 dB = × 100. With these you can do every Bode question in your head.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24208,6 +25190,24 @@ Only zeros **on the $j\omega$ axis** block a sine wave: a factor $(s^2 + a^2)$ o
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{32}{s}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{32}{s^2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2013-15', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 190">
+<line x1="102.6" y1="116.9" x2="335.0" y2="116.9" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="337.0,116.9 331.0,113.9 331.0,119.9" fill="currentColor"/>
+<line x1="102.6" y1="160.0" x2="102.6" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="102.6,10.0 99.6,16.0 105.6,16.0" fill="currentColor"/>
+<text x="108.6" y="12.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">dB</text>
+<polyline points="55.0,22.2 309.1,160.0" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="102.6" cy="48.0" r="4.5" fill="#e5484d"/>
+<circle cx="261.5" cy="134.2" r="4.5" fill="#e5484d"/>
+<polyline points="102.6,48.0 261.5,48.0 261.5,134.2" fill="none" stroke="#8a8f98" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="269.5" y="86.8" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">−40 dB</text>
+<text x="92.6" y="56.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">32</text>
+<text x="251.5" y="140.2" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">−8</text>
+<text x="182.1" y="37.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one decade</text>
+<text x="93.6" y="129.9" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="282.1" y="106.9" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct5-bode');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -25554,16 +26554,43 @@ P: faster, less error. I: error **zero**, but more swing. D: **more damping**, l
 $$C(s) = \frac{\left(1 + \dfrac{s}{0.1}\right)\left(1 + \dfrac{s}{100}\right)}{(1 + s)\left(1 + \dfrac{s}{10}\right)}$$
 
 The frequency range in which the phase (lead) introduced by the compensator reaches the maximum is
-', '**Idea:** Corner frequencies in order: zero 0.1, pole 1, pole 10, zero 100. A zero **before** a pole gives lead; a pole before a zero gives lag.
+', '**Answer: (A) $0.1 < \omega < 1$.**
 
-**Steps:**
-1. 0.1 (zero) then 1 (pole): a **lead** section, maximum lead at $\sqrt{0.1 \times 1} \approx 0.32$ rad/s.
-2. 10 (pole) then 100 (zero): a **lag** section, maximum lag near $\sqrt{1000} \approx 32$ rad/s.
-3. So the phase lead peaks between 0.1 and 1: option **A**.
+### The idea
+A compensator changes the **phase** of a sine wave that goes through it. A **zero** pushes the phase up (lead), up to +90°. A **pole** pulls it down (lag), up to −90°. Each one starts to act near its own **corner frequency**.
 
-**Trap:** Looking only at the overall shape "lag-lead" and picking the high-frequency band.
+So write the corners on a line and see who comes first.
 
-**Also remember:** maximum phase of a lead network occurs at the geometric mean of its zero and pole: $\omega_m = \sqrt{\omega_z\omega_p}$.
+![Zero at 0.1, pole at 1, pole at 10, zero at 100: the phase goes up between the first two and down between the last two](fig:sol-gate-2017-2-7)
+
+### Read the corners
+A factor $\left(1 + \dfrac{s}{\omega_c}\right)$ has its corner at $\omega_c$.
+
+| Corner (rad/s) | 0.1 | 1 | 10 | 100 |
+|---|---|---|---|---|
+| What is it? | zero | pole | pole | zero |
+| Phase | goes up | comes back | goes down | comes back |
+
+### This question, step by step
+1. At very low frequency the phase is 0°.
+2. The zero at 0.1 acts first, so the phase rises: **lead**.
+3. The pole at 1 pulls it back. So the top lies **between 0.1 and 1**. By symmetry on the log scale it is near $\sqrt{0.1 \times 1} = 0.32$ rad/s.
+4. Next the pole at 10 acts with no zero to help, so the phase goes negative: **lag**. The lowest point is near $\sqrt{10 \times 100} = 32$ rad/s.
+5. The question asks for maximum **lead**: $0.1 < \omega < 1$. Option **(A)**.
+
+```formula
+$$\omega_m = \sqrt{\omega_z\,\omega_p}$$
+A lead (or lag) section has its peak half-way between its two corners on a log scale.
+```
+
+### Why not the others
+- **(B) 1 to 10:** here the lead is dying and the lag is starting. The phase crosses zero.
+- **(C) 10 to 100:** this is the maximum **lag**. It is the trap for a quick reader.
+- **(D) above 100:** all four have finished acting. The phase goes back to 0°.
+
+```remember
+Zero first, then pole = lead. Pole first, then zero = lag. The peak lies between the two corners.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2017-2-7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The transfer function $C(s)$ of a compensator is given below. $$C(s) = \frac{\left(1 + \dfrac{s}{0.1}\right)\left(1 + \dfrac{s}{100}\right)}{(1 + s)\left(1...'), stem_md = 'The transfer function $C(s)$ of a compensator is given below.
@@ -25571,16 +26598,43 @@ The frequency range in which the phase (lead) introduced by the compensator reac
 $$C(s) = \frac{\left(1 + \dfrac{s}{0.1}\right)\left(1 + \dfrac{s}{100}\right)}{(1 + s)\left(1 + \dfrac{s}{10}\right)}$$
 
 The frequency range in which the phase (lead) introduced by the compensator reaches the maximum is
-', solution_md = '**Idea:** Corner frequencies in order: zero 0.1, pole 1, pole 10, zero 100. A zero **before** a pole gives lead; a pole before a zero gives lag.
+', solution_md = '**Answer: (A) $0.1 < \omega < 1$.**
 
-**Steps:**
-1. 0.1 (zero) then 1 (pole): a **lead** section, maximum lead at $\sqrt{0.1 \times 1} \approx 0.32$ rad/s.
-2. 10 (pole) then 100 (zero): a **lag** section, maximum lag near $\sqrt{1000} \approx 32$ rad/s.
-3. So the phase lead peaks between 0.1 and 1: option **A**.
+### The idea
+A compensator changes the **phase** of a sine wave that goes through it. A **zero** pushes the phase up (lead), up to +90°. A **pole** pulls it down (lag), up to −90°. Each one starts to act near its own **corner frequency**.
 
-**Trap:** Looking only at the overall shape "lag-lead" and picking the high-frequency band.
+So write the corners on a line and see who comes first.
 
-**Also remember:** maximum phase of a lead network occurs at the geometric mean of its zero and pole: $\omega_m = \sqrt{\omega_z\omega_p}$.
+![Zero at 0.1, pole at 1, pole at 10, zero at 100: the phase goes up between the first two and down between the last two](fig:sol-gate-2017-2-7)
+
+### Read the corners
+A factor $\left(1 + \dfrac{s}{\omega_c}\right)$ has its corner at $\omega_c$.
+
+| Corner (rad/s) | 0.1 | 1 | 10 | 100 |
+|---|---|---|---|---|
+| What is it? | zero | pole | pole | zero |
+| Phase | goes up | comes back | goes down | comes back |
+
+### This question, step by step
+1. At very low frequency the phase is 0°.
+2. The zero at 0.1 acts first, so the phase rises: **lead**.
+3. The pole at 1 pulls it back. So the top lies **between 0.1 and 1**. By symmetry on the log scale it is near $\sqrt{0.1 \times 1} = 0.32$ rad/s.
+4. Next the pole at 10 acts with no zero to help, so the phase goes negative: **lag**. The lowest point is near $\sqrt{10 \times 100} = 32$ rad/s.
+5. The question asks for maximum **lead**: $0.1 < \omega < 1$. Option **(A)**.
+
+```formula
+$$\omega_m = \sqrt{\omega_z\,\omega_p}$$
+A lead (or lag) section has its peak half-way between its two corners on a log scale.
+```
+
+### Why not the others
+- **(B) 1 to 10:** here the lead is dying and the lag is starting. The phase crosses zero.
+- **(C) 10 to 100:** this is the maximum **lag**. It is the trap for a quick reader.
+- **(D) above 100:** all four have finished acting. The phase goes back to 0°.
+
+```remember
+Zero first, then pole = lead. Pole first, then zero = lag. The peak lies between the two corners.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2017-2-7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '7', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25591,6 +26645,27 @@ The frequency range in which the phase (lead) introduced by the compensator reac
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$10 < \omega < 100$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\omega > 100$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2017-2-7', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 235">
+<line x1="186.7" y1="100.0" x2="395.0" y2="100.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="397.0,100.0 391.0,97.0 391.0,103.0" fill="currentColor"/>
+<line x1="186.7" y1="175.0" x2="186.7" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="186.7,15.0 183.7,21.0 189.7,21.0" fill="currentColor"/>
+<text x="192.7" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">phase</text>
+<polygon points="130.0,100.0 130.0,27.4 186.7,27.4 186.7,100.0" stroke="none" stroke-width="0" fill="#1f9d55" fill-opacity="0.13"/>
+<polygon points="243.3,100.0 243.3,172.6 300.0,172.6 300.0,100.0" stroke="none" stroke-width="0" fill="#e5484d" fill-opacity="0.13"/>
+<polyline points="45.0,98.0 47.1,97.9 49.3,97.7 51.4,97.5 53.5,97.2 55.6,97.0 57.8,96.7 59.9,96.4 62.0,96.1 64.1,95.8 66.2,95.4 68.4,95.0 70.5,94.5 72.6,94.0 74.8,93.5 76.9,92.9 79.0,92.3 81.1,91.6 83.2,90.8 85.4,90.0 87.5,89.1 89.6,88.2 91.8,87.2 93.9,86.0 96.0,84.8 98.1,83.5 100.2,82.1 102.4,80.6 104.5,79.0 106.6,77.3 108.8,75.5 110.9,73.6 113.0,71.6 115.1,69.5 117.2,67.3 119.4,65.0 121.5,62.6 123.6,60.3 125.8,57.9 127.9,55.5 130.0,53.1 132.1,50.8 134.2,48.5 136.4,46.4 138.5,44.4 140.6,42.6 142.8,40.9 144.9,39.5 147.0,38.2 149.1,37.2 151.2,36.4 153.4,35.9 155.5,35.6 157.6,35.5 159.8,35.7 161.9,36.2 164.0,36.9 166.1,37.9 168.2,39.1 170.4,40.6 172.5,42.3 174.6,44.3 176.8,46.4 178.9,48.8 181.0,51.3 183.1,53.9 185.2,56.8 187.4,59.7 189.5,62.7 191.6,65.7 193.8,68.9 195.9,72.0 198.0,75.2 200.1,78.3 202.2,81.4 204.4,84.6 206.5,87.7 208.6,90.8 210.8,93.9 212.9,96.9 215.0,100.0 217.1,103.1 219.3,106.1 221.4,109.2 223.5,112.3 225.6,115.4 227.8,118.6 229.9,121.7 232.0,124.8 234.1,128.0 236.2,131.1 238.4,134.3 240.5,137.3 242.6,140.3 244.8,143.2 246.9,146.1 249.0,148.7 251.1,151.2 253.2,153.6 255.4,155.7 257.5,157.7 259.6,159.4 261.8,160.9 263.9,162.1 266.0,163.1 268.1,163.8 270.2,164.3 272.4,164.5 274.5,164.4 276.6,164.1 278.8,163.6 280.9,162.8 283.0,161.8 285.1,160.5 287.2,159.1 289.4,157.4 291.5,155.6 293.6,153.6 295.8,151.5 297.9,149.2 300.0,146.9 302.1,144.5 304.2,142.1 306.4,139.7 308.5,137.4 310.6,135.0 312.8,132.7 314.9,130.5 317.0,128.4 319.1,126.4 321.2,124.5 323.4,122.7 325.5,121.0 327.6,119.4 329.8,117.9 331.9,116.5 334.0,115.2 336.1,114.0 338.2,112.8 340.4,111.8 342.5,110.9 344.6,110.0 346.8,109.2 348.9,108.4 351.0,107.7 353.1,107.1 355.2,106.5 357.4,106.0 359.5,105.5 361.6,105.0 363.8,104.6 365.9,104.2 368.0,103.9 370.1,103.6 372.2,103.3 374.4,103.0 376.5,102.8 378.6,102.5 380.8,102.3 382.9,102.1 385.0,102.0" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="130.0" cy="100.0" r="4" fill="#1f9d55"/>
+<text x="130.0" y="189.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">0.1 zero</text>
+<circle cx="186.7" cy="100.0" r="4" fill="#e5484d"/>
+<text x="186.7" y="189.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">1 pole</text>
+<circle cx="243.3" cy="100.0" r="4" fill="#e5484d"/>
+<text x="243.3" y="189.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">10 pole</text>
+<circle cx="300.0" cy="100.0" r="4" fill="#1f9d55"/>
+<text x="300.0" y="189.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">100 zero</text>
+<text x="158.3" y="22.6" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">lead</text>
+<text x="271.7" y="167.6" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">lag</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct6-lead-lag');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -25978,23 +27053,75 @@ Write the equations and follow the arrows from $u$. A state that no arrow reache
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The state transition matrix for the system $\dot x = \begin{bmatrix}1 & 0\\ 1 & 1\end{bmatrix}x + \begin{bmatrix}1\\1\end{bmatrix}u$ is', 'The state transition matrix for the system $\dot x = \begin{bmatrix}1 & 0\\ 1 & 1\end{bmatrix}x + \begin{bmatrix}1\\1\end{bmatrix}u$ is
-', '**Idea:** $\Phi(t) = \mathcal L^{-1}[(sI - A)^{-1}]$.
+', '**Answer: (C) $\begin{bmatrix}e^t & 0\\ te^t & e^t\end{bmatrix}$.**
 
-**Steps:** $(sI - A)^{-1} = \begin{bmatrix}\frac1{s-1} & 0\\ \frac1{(s-1)^2} & \frac1{s-1}\end{bmatrix}$ → **$\begin{bmatrix}e^t & 0\\ te^t & e^t\end{bmatrix}$**.
+### The idea
+The state transition matrix $\Phi(t)$ carries the state from the start to time $t$: $x(t) = \Phi(t)x(0)$. Before you calculate anything, use two cheap tests that every such matrix must pass.
 
-**Trap:** (D) is the transpose (for $A^T$).
+```formula
+**Test 1:** $\Phi(0) = I$ (after no time nothing has changed)
+**Test 2:** $\dot\Phi(0) = A$ (the first push is given by $A$)
+```
 
-**Also remember:** check $\Phi(0) = I$.
+![Phi carries the state from the start to any later time](fig:sol-gate-2014-s2-18)
+
+### This question by the two tests
+$A = \begin{bmatrix}1 & 0\\ 1 & 1\end{bmatrix}$
+
+1. At $t = 0$, option **(A)** gives $\begin{bmatrix}1 & 0\\ 1 & 1\end{bmatrix}$. Not $I$. Out.
+2. The zero of $A$ stands at the **top right**: the second state does not push the first. So $\Phi$ has a zero there too. **(D)** is out.
+3. Between (B) and (C): the slope of the lower left entry at 0 must be 1. For $te^t$: slope 1 ✓. For $t^2e^t$: slope 0 ✗.
+
+So **(C)**. No inverse was needed.
+
+### The full way
+1. $sI - A = \begin{bmatrix}s - 1 & 0\\ -1 & s - 1\end{bmatrix}$.
+2. Its inverse: $\begin{bmatrix}\frac{1}{s - 1} & 0\\ \frac{1}{(s - 1)^2} & \frac{1}{s - 1}\end{bmatrix}$.
+3. Back to time: $\dfrac{1}{s - 1} \to e^t$ and $\dfrac{1}{(s - 1)^2} \to te^t$ ✓
+
+### Why not the others
+- **(D)** is the main trap: it belongs to $A$ with rows and columns exchanged.
+- **(B)** would need $\dfrac{2}{(s - 1)^3}$.
+
+```remember
+Repeated root → a $t$ appears. The input matrix $B$ and $u$ play **no** role in $\Phi$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s2-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The state transition matrix for the system $\dot x = \begin{bmatrix}1 & 0\\ 1 & 1\end{bmatrix}x + \begin{bmatrix}1\\1\end{bmatrix}u$ is'), stem_md = 'The state transition matrix for the system $\dot x = \begin{bmatrix}1 & 0\\ 1 & 1\end{bmatrix}x + \begin{bmatrix}1\\1\end{bmatrix}u$ is
-', solution_md = '**Idea:** $\Phi(t) = \mathcal L^{-1}[(sI - A)^{-1}]$.
+', solution_md = '**Answer: (C) $\begin{bmatrix}e^t & 0\\ te^t & e^t\end{bmatrix}$.**
 
-**Steps:** $(sI - A)^{-1} = \begin{bmatrix}\frac1{s-1} & 0\\ \frac1{(s-1)^2} & \frac1{s-1}\end{bmatrix}$ → **$\begin{bmatrix}e^t & 0\\ te^t & e^t\end{bmatrix}$**.
+### The idea
+The state transition matrix $\Phi(t)$ carries the state from the start to time $t$: $x(t) = \Phi(t)x(0)$. Before you calculate anything, use two cheap tests that every such matrix must pass.
 
-**Trap:** (D) is the transpose (for $A^T$).
+```formula
+**Test 1:** $\Phi(0) = I$ (after no time nothing has changed)
+**Test 2:** $\dot\Phi(0) = A$ (the first push is given by $A$)
+```
 
-**Also remember:** check $\Phi(0) = I$.
+![Phi carries the state from the start to any later time](fig:sol-gate-2014-s2-18)
+
+### This question by the two tests
+$A = \begin{bmatrix}1 & 0\\ 1 & 1\end{bmatrix}$
+
+1. At $t = 0$, option **(A)** gives $\begin{bmatrix}1 & 0\\ 1 & 1\end{bmatrix}$. Not $I$. Out.
+2. The zero of $A$ stands at the **top right**: the second state does not push the first. So $\Phi$ has a zero there too. **(D)** is out.
+3. Between (B) and (C): the slope of the lower left entry at 0 must be 1. For $te^t$: slope 1 ✓. For $t^2e^t$: slope 0 ✗.
+
+So **(C)**. No inverse was needed.
+
+### The full way
+1. $sI - A = \begin{bmatrix}s - 1 & 0\\ -1 & s - 1\end{bmatrix}$.
+2. Its inverse: $\begin{bmatrix}\frac{1}{s - 1} & 0\\ \frac{1}{(s - 1)^2} & \frac{1}{s - 1}\end{bmatrix}$.
+3. Back to time: $\dfrac{1}{s - 1} \to e^t$ and $\dfrac{1}{(s - 1)^2} \to te^t$ ✓
+
+### Why not the others
+- **(D)** is the main trap: it belongs to $A$ with rows and columns exchanged.
+- **(B)** would need $\dfrac{2}{(s - 1)^3}$.
+
+```remember
+Repeated root → a $t$ appears. The input matrix $B$ and $u$ play **no** role in $\Phi$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s2-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26005,6 +27132,29 @@ Write the equations and follow the arrows from $u$. A state that no arrow reache
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\begin{bmatrix}e^t & 0\\ te^t & e^t\end{bmatrix}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\begin{bmatrix}e^t & te^t\\ 0 & e^t\end{bmatrix}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2014-s2-18', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 260">
+<polyline points="515.7,75.3 511.0,73.2 506.3,71.2 501.5,69.3 496.7,67.5 491.9,65.8 487.1,64.1 482.3,62.6 477.5,61.1 472.6,59.8 467.8,58.5 462.9,57.3 458.1,56.2 453.3,55.2 448.5,54.3 443.7,53.4 438.9,52.7 434.1,52.0 429.3,51.4 424.6,50.8 419.9,50.4 415.2,50.0 410.6,49.7 406.0,49.5 401.4,49.4 396.9,49.3 392.4,49.3 387.9,49.4 383.5,49.5 379.1,49.7 374.8,50.0 370.6,50.3 366.4,50.7 362.2,51.2 358.1,51.7 354.0,52.3 350.0,52.9 346.1,53.6 342.2,54.4 338.4,55.2 334.7,56.0 331.0,56.9 327.4,57.9 323.9,58.9 320.4,59.9 317.0,61.0 313.6,62.1 310.4,63.3 307.2,64.5 304.0,65.8 301.0,67.0 298.0,68.4 295.1,69.7 292.3,71.1 289.5,72.5 286.9,74.0 284.3,75.5 281.7,77.0 279.3,78.5 276.9,80.0 274.6,81.6 272.4,83.2 270.2,84.8 268.2,86.5 266.2,88.1 264.3,89.8 262.4,91.5 260.7,93.1 259.0,94.8 257.4,96.6 255.8,98.3 254.4,100.0 253.0,101.8 251.7,103.5 250.4,105.2 249.3,107.0 248.2,108.7 247.1,110.5 246.2,112.2 245.3,114.0 244.5,115.7 243.8,117.5 243.1,119.2 242.5,121.0 241.9,122.7 241.4,124.4 241.0,126.1 240.7,127.8 240.4,129.5 240.2,131.2 240.0,132.8 239.9,134.5 239.8,136.1 239.9,137.8 239.9,139.4 240.1,141.0 240.2,142.5 240.5,144.1 240.7,145.6 241.1,147.2 241.5,148.7 241.9,150.1 242.4,151.6 242.9,153.0 243.5,154.5 244.1,155.9 244.8,157.2 245.5,158.6 246.2,159.9 247.0,161.2 247.8,162.5 248.7,163.7 249.6,165.0 250.5,166.2 251.4,167.3 252.4,168.5 253.5,169.6 254.5,170.7 255.6,171.8 256.7,172.8 257.9,173.9 259.0,174.8 260.2,175.8 261.4,176.7 262.6,177.7 263.9,178.5 265.1,179.4 266.4,180.2 267.7,181.0 269.1,181.8 270.4,182.5 271.7,183.2 273.1,183.9 274.5,184.6 275.8,185.2 277.2,185.8 278.6,186.4 280.0,187.0 281.4,187.5 282.9,188.0 284.3,188.4 285.7,188.9 287.1,189.3 288.6,189.7 290.0,190.1 291.4,190.4 292.8,190.7 294.3,191.0 295.7,191.3 297.1,191.5 298.5,191.7 299.9,191.9 301.3,192.1 302.7,192.2 304.1,192.4 305.4,192.5 306.8,192.5 308.2,192.6 309.5,192.6 310.8,192.6 312.2,192.6 313.5,192.6 314.8,192.5 316.0,192.5 317.3,192.4 318.6,192.3 319.8,192.2 321.0,192.0 322.2,191.9 323.4,191.7 324.6,191.5 325.7,191.3 326.9,191.0 328.0,190.8 329.1,190.5 330.1,190.3 331.2,190.0 332.2,189.7 333.3,189.4 334.3,189.0 335.2,188.7 336.2,188.4 337.1,188.0 338.0,187.6 338.9,187.2 339.8,186.8 340.6,186.4 341.5,186.0 342.3,185.6 343.0,185.2 343.8,184.7 344.5,184.3 345.2,183.8 345.9,183.4 346.6,182.9 347.2,182.4 347.9,182.0 348.5,181.5 349.0,181.0 349.6,180.5" fill="none" stroke="#8a8f98" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<circle cx="515.7" cy="75.3" r="5" fill="currentColor"/>
+<circle cx="290.7" cy="71.9" r="5" fill="currentColor"/>
+<circle cx="270.5" cy="182.6" r="5" fill="currentColor"/>
+<text x="527.7" y="79.3" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x(0)</text>
+<text x="294.7" y="55.9" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x(t₁)</text>
+<text x="258.5" y="184.6" font-size="14" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">x(t₁ + t₂)</text>
+<polyline points="515.7,75.3 510.2,73.3 504.7,71.4 499.2,69.6 493.7,67.9 488.1,66.3 482.6,64.7 477.1,63.3 471.6,62.0 466.1,60.8 460.5,59.6 455.0,58.6 449.5,57.7 444.0,56.8 438.4,56.1 432.9,55.4 427.4,54.9 421.8,54.4 416.3,54.1 410.8,53.8 405.2,53.6 399.7,53.6 394.1,53.6 388.6,53.7 383.1,54.0 377.5,54.3 372.0,54.7 366.4,55.2 360.9,55.8 355.3,56.6 349.8,57.4 344.2,58.3 338.7,59.3 333.1,60.4 327.5,61.6 322.0,62.8 316.4,64.2 310.9,65.7 305.3,67.3 299.7,69.0" fill="none" stroke="#2f6bff" stroke-width="2.0" stroke-linejoin="round"/>
+<polygon points="299.7,69.0 307.1,62.2 309.6,70.5" fill="#2f6bff"/>
+<text x="413.6" y="43.6" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">Φ(t₁)</text>
+<polyline points="290.7,71.9 288.3,74.3 286.0,76.7 283.8,79.1 281.7,81.5 279.7,84.0 277.8,86.5 276.0,89.0 274.3,91.5 272.7,94.0 271.1,96.5 269.7,99.1 268.4,101.6 267.1,104.2 266.0,106.8 264.9,109.5 264.0,112.1 263.1,114.8 262.3,117.4 261.7,120.1 261.1,122.8 260.6,125.6 260.2,128.3 260.0,131.1 259.8,133.9 259.7,136.6 259.7,139.5 259.8,142.3 259.9,145.1 260.2,148.0 260.6,150.9 261.1,153.8 261.7,156.7 262.3,159.7 263.1,162.6 263.9,165.6 264.9,168.6 265.9,171.6 267.1,174.6 268.3,177.6" fill="none" stroke="#d9822b" stroke-width="2.0" stroke-linejoin="round"/>
+<polygon points="268.3,177.6 260.9,170.9 269.0,167.7" fill="#d9822b"/>
+<text x="243.0" y="123.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">Φ(t₂)</text>
+<polyline points="515.7,75.3 510.7,80.4 505.7,85.3 500.6,90.1 495.5,94.8 490.3,99.4 485.0,103.8 479.7,108.2 474.4,112.4 469.0,116.5 463.5,120.4 458.0,124.3 452.5,128.0 446.8,131.6 441.2,135.0 435.5,138.4 429.7,141.6 423.8,144.7 418.0,147.7 412.0,150.6 406.0,153.3 400.0,155.9 393.9,158.4 387.7,160.8 381.5,163.1 375.3,165.2 369.0,167.2 362.6,169.1 356.2,170.8 349.7,172.5 343.2,174.0 336.6,175.4 330.0,176.7 323.3,177.8 316.5,178.9 309.8,179.8 302.9,180.6 296.0,181.2 289.1,181.8 282.0,182.2" fill="none" stroke="#8e4ec6" stroke-width="2.0" stroke-linejoin="round"/>
+<polygon points="282.0,182.2 290.8,177.3 291.3,186.0" fill="#8e4ec6"/>
+<text x="436.4" y="181.2" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">Φ(t₁ + t₂) = Φ(t₂)Φ(t₁)</text>
+<polyline points="290.7,71.9 296.2,73.0 301.7,74.0 307.3,74.9 312.8,75.8 318.3,76.7 323.8,77.5 329.4,78.2 334.9,78.9 340.4,79.6 346.0,80.2 351.5,80.7 357.0,81.2 362.6,81.7 368.1,82.1 373.6,82.5 379.2,82.8 384.7,83.1 390.2,83.3 395.8,83.5 401.3,83.6 406.9,83.7 412.4,83.7 417.9,83.7 423.5,83.6 429.0,83.5 434.6,83.3 440.1,83.1 445.6,82.8 451.2,82.5 456.7,82.1 462.3,81.7 467.8,81.3 473.4,80.8 478.9,80.2 484.5,79.6 490.0,79.0 495.6,78.3 501.1,77.5 506.7,76.7" fill="none" stroke="#1f9d55" stroke-width="2.0" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polygon points="506.7,76.7 498.4,82.3 497.1,73.7" fill="#1f9d55"/>
+<text x="463.0" y="95.6" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">Φ(−t₁) runs back</text>
+<text x="330.0" y="245.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Φ(t) is a ''move the state forward by time t'' machine. Two moves in a row = one longer move.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct7-solution');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';

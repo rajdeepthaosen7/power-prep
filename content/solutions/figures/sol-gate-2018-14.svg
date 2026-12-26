@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 150">
+<path d="M90 24 h18 a16 16 0 0 1 0 32 h-18 z" fill="#2f6bff" fill-opacity=".12" stroke="#2f6bff" stroke-width="2"/>
+<circle cx="128.0" cy="40.0" r="4.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<path d="M90 94 h18 a16 16 0 0 1 0 32 h-18 z" fill="#2f6bff" fill-opacity=".12" stroke="#2f6bff" stroke-width="2"/>
+<circle cx="128.0" cy="110.0" r="4.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<polyline points="40.0,32.0 90.0,32.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="40.0,48.0 90.0,48.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="40.0,102.0 90.0,102.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="40.0,118.0 90.0,118.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="30.0" y="32.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<text x="30.0" y="48.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<text x="30.0" y="102.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">C</text>
+<text x="30.0" y="118.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">D</text>
+<polyline points="132.0,40.0 190.0,40.0 190.0,67.0 230.0,67.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="132.0,110.0 190.0,110.0 190.0,83.0 230.0,83.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M230 59 h18 a16 16 0 0 1 0 32 h-18 z" fill="#e5484d" fill-opacity=".12" stroke="#e5484d" stroke-width="2"/>
+<circle cx="268.0" cy="75.0" r="4.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<polyline points="272.0,75.0 310.0,75.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="320.0" y="75.0" font-size="16" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">AB + CD</text>
+<text x="142.0" y="24.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">NOT(AB)</text>
+<text x="142.0" y="128.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">NOT(CD)</text>
+</svg>

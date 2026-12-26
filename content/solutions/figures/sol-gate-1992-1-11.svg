@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 350">
+<rect x="20" y="40" width="640" height="16" rx="3" stroke="#2f6bff" fill="none" stroke-width="1.6"/>
+<text x="340.0" y="48.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">8-bit internal data bus</text>
+<rect x="30" y="80" width="90" height="34" rx="3" stroke="#8e4ec6" fill="none" stroke-width="1.6"/>
+<text x="75.0" y="97.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Accumulator A</text>
+<rect x="130" y="80" width="70" height="34" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="165.0" y="97.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Temp reg</text>
+<rect x="30" y="130" width="90" height="34" rx="3" stroke="#d9822b" fill="none" stroke-width="1.6"/>
+<text x="75.0" y="147.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Flags</text>
+<path d="M 130 130 L 200 130 L 185 175 L 145 175 Z" stroke="#1f9d55" fill="none" stroke-width="1.6"/>
+<text x="165.0" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">ALU</text>
+<line x1="75.0" y1="56.0" x2="75.0" y2="80.0" stroke="currentColor" fill="none" stroke-width="1.1"/>
+<line x1="165.0" y1="56.0" x2="165.0" y2="80.0" stroke="currentColor" fill="none" stroke-width="1.1"/>
+<line x1="165.0" y1="175.0" x2="165.0" y2="190.0" stroke="currentColor" fill="none" stroke-width="1.1"/>
+<polyline points="165.0,190.0 215.0,190.0 215.0,56.0" stroke="currentColor" fill="none" stroke-width="1.1"/>
+<rect x="230" y="80" width="100" height="30" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="280.0" y="95.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Instruction reg</text>
+<rect x="230" y="125" width="100" height="40" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="280.0" y="139.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Instruction</text>
+<text x="280.0" y="154.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">decoder</text>
+<line x1="280.0" y1="56.0" x2="280.0" y2="80.0" stroke="currentColor" fill="none" stroke-width="1.1"/>
+<line x1="280.0" y1="110.0" x2="280.0" y2="125.0" stroke="currentColor" fill="none" stroke-width="1.1"/>
+<rect x="360" y="70" width="180" height="175" rx="3" stroke="#2f6bff" fill="none" stroke-width="1.6"/>
+<text x="450.0" y="82.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">Register array</text>
+<rect x="375" y="95" width="70" height="24" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="410.0" y="107.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<rect x="455" y="95" width="70" height="24" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="490.0" y="107.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">C</text>
+<rect x="375" y="123" width="70" height="24" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="410.0" y="135.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">D</text>
+<rect x="455" y="123" width="70" height="24" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="490.0" y="135.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">E</text>
+<rect x="375" y="151" width="70" height="24" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="410.0" y="163.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">H</text>
+<rect x="455" y="151" width="70" height="24" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="490.0" y="163.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">L</text>
+<rect x="370" y="180" width="160" height="24" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="450.0" y="192.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Stack pointer SP (16 bit)</text>
+<rect x="370" y="210" width="160" height="24" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="450.0" y="222.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Program counter PC (16 bit)</text>
+<line x1="450.0" y1="56.0" x2="450.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.1"/>
+<rect x="560" y="75" width="100" height="40" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="610.0" y="89.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Interrupt</text>
+<text x="610.0" y="103.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">control</text>
+<rect x="560" y="125" width="100" height="40" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="610.0" y="139.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Serial I/O</text>
+<text x="610.0" y="153.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">control</text>
+<line x1="610.0" y1="56.0" x2="610.0" y2="75.0" stroke="currentColor" fill="none" stroke-width="1.1"/>
+<rect x="20" y="210" width="320" height="40" rx="3" stroke="#e5484d" fill="none" stroke-width="1.6"/>
+<text x="180.0" y="223.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">Timing and control unit</text>
+<text x="180.0" y="239.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">CLK, ALE, RD, WR, IO/M, S0, S1, READY, HOLD</text>
+<line x1="280.0" y1="165.0" x2="280.0" y2="210.0" stroke="currentColor" fill="none" stroke-width="1.1"/>
+<rect x="360" y="260" width="85" height="34" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="402.0" y="277.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Address buffer</text>
+<rect x="455" y="260" width="85" height="34" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="497.0" y="277.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Addr/data buffer</text>
+<line x1="450.0" y1="245.0" x2="402.0" y2="260.0" stroke="currentColor" fill="none" stroke-width="1.1"/>
+<line x1="450.0" y1="245.0" x2="497.0" y2="260.0" stroke="currentColor" fill="none" stroke-width="1.1"/>
+<line x1="402.0" y1="294.0" x2="402.0" y2="318.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polygon points="402.0,324.0 398.5,317.0 405.5,317.0" fill="currentColor"/>
+<text x="402.0" y="338.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A15–A8</text>
+<line x1="497.0" y1="294.0" x2="497.0" y2="318.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polygon points="497.0,324.0 493.5,317.0 500.5,317.0" fill="currentColor"/>
+<polygon points="497.0,294.0 493.5,301.0 500.5,301.0" fill="currentColor"/>
+<text x="497.0" y="338.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">AD7–AD0</text>
+<text x="180.0" y="280.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">40-pin chip, +5 V supply, 8-bit data, 16-bit address</text>
+</svg>

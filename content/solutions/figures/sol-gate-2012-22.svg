@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 255">
+<text x="150.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">LL fault (b to c)</text>
+<rect x="40.0" y="70.0" width="110.0" height="100.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="95.0" y="112.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">positive</text>
+<text x="95.0" y="127.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Z1, source E</text>
+<line x1="95.0" y1="50.0" x2="95.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="95.0" y1="170.0" x2="95.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="200.0" y="70.0" width="110.0" height="100.0" rx="6" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="255.0" y="112.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">negative</text>
+<text x="255.0" y="127.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Z2</text>
+<line x1="255.0" y1="50.0" x2="255.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="255.0" y1="170.0" x2="255.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="95.0" y1="50.0" x2="255.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="95.0" y1="190.0" x2="255.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="130.0" y1="50.0" x2="211.0" y2="50.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="220.0,50.0 211.0,54.0 211.0,46.0" fill="#e5484d"/>
+<text x="175.0" y="42.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">I1 = −I2</text>
+<text x="150.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">zero network left out: no earth, I0 = 0</text>
+<text x="150.0" y="237.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">I1 = E / (Z1 + Z2)</text>
+<text x="500.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">LLG fault (b and c to earth)</text>
+<rect x="330.0" y="70.0" width="110.0" height="100.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="385.0" y="112.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">positive</text>
+<text x="385.0" y="127.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Z1, source E</text>
+<line x1="385.0" y1="50.0" x2="385.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="385.0" y1="170.0" x2="385.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="450.0" y="70.0" width="110.0" height="100.0" rx="6" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="505.0" y="112.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">negative</text>
+<text x="505.0" y="127.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Z2</text>
+<line x1="505.0" y1="50.0" x2="505.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="505.0" y1="170.0" x2="505.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="570.0" y="70.0" width="110.0" height="100.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="625.0" y="112.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">zero</text>
+<text x="625.0" y="127.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Z0</text>
+<line x1="625.0" y1="50.0" x2="625.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="625.0" y1="170.0" x2="625.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="385.0" y1="50.0" x2="625.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="385.0" y1="190.0" x2="625.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="500.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">all three in parallel: I1 + I2 + I0 = 0</text>
+<text x="500.0" y="237.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">I1 = E / (Z1 + Z2·Z0 / (Z2 + Z0))</text>
+</svg>

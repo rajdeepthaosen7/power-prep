@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 185">
+<line x1="55.0" y1="145.0" x2="345.0" y2="145.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="347.0,145.0 341.0,142.0 341.0,148.0" fill="currentColor"/>
+<line x1="55.0" y1="145.0" x2="55.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="55.0,10.0 52.0,16.0 58.0,16.0" fill="currentColor"/>
+<text x="345.0" y="175.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">speed (r.p.m.)</text>
+<text x="61.0" y="12.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">E (V)</text>
+<polyline points="55.0,145.0 325.0,24.5" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="255.0,145.0 255.0,55.7 55.0,55.7" fill="none" stroke="#8a8f98" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<polyline points="295.0,145.0 295.0,37.9 55.0,37.9" fill="none" stroke="#e5484d" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<circle cx="255.0" cy="55.7" r="4.5" fill="#2f6bff"/>
+<circle cx="295.0" cy="37.9" r="4.5" fill="#e5484d"/>
+<line x1="255.0" y1="142.0" x2="255.0" y2="148.0" stroke="currentColor" stroke-width="1.2"/><text x="255.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1000</text>
+<line x1="295.0" y1="142.0" x2="295.0" y2="148.0" stroke="currentColor" stroke-width="1.2"/><text x="295.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1200</text>
+<text x="49.0" y="55.7" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">100</text>
+<text x="49.0" y="37.9" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">120</text>
+</svg>

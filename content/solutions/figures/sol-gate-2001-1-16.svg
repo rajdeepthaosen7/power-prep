@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 420">
+<text x="220.0" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Induction energy meter, seen from the front</text>
+<polygon points="84.6,40.0 199.4,40.0 199.4,150.0 179.7,150.0 179.7,66.0 151.8,66.0 151.8,178.0 132.2,178.0 132.2,66.0 104.3,66.0 104.3,150.0 84.6,150.0" stroke="currentColor" stroke-width="1.4" fill="#2f6bff" fill-opacity="0.25"/>
+<line x1="127.2" y1="82.0" x2="156.8" y2="86.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="127.2" y1="95.0" x2="156.8" y2="99.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="127.2" y1="108.0" x2="156.8" y2="112.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="127.2" y1="121.0" x2="156.8" y2="125.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="127.2" y1="134.0" x2="156.8" y2="138.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="127.2" y1="147.0" x2="156.8" y2="151.0" stroke="#2f6bff" stroke-width="3"/>
+<rect x="125.6" y="160.0" width="32.8" height="10.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.5"/><line x1="158.4" y1="165.0" x2="226.0" y2="148.0" stroke="#d9822b" stroke-width="1.2"/>
+<text x="230.0" y="134.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">copper shading band:</text>
+<text x="230.0" y="149.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">sets the 90° lag</text>
+<text x="222.0" y="56.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">shunt magnet: many fine</text>
+<text x="222.0" y="71.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">turns across the supply</text>
+<text x="222.0" y="86.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">(flux ∝ V, 90° behind V)</text>
+<rect x="66" y="190" width="332" height="7" fill="#8a8f98" stroke="currentColor" stroke-width="1"/>
+<text x="20.0" y="176.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">aluminium</text><text x="20.0" y="210.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">disc</text>
+<polygon points="101.0,210.0 122.3,210.0 122.3,272.0 161.7,272.0 161.7,210.0 183.0,210.0 183.0,298.0 101.0,298.0" stroke="currentColor" stroke-width="1.4" fill="#e5484d" fill-opacity="0.25"/>
+<line x1="99.4" y1="230.0" x2="124.0" y2="234.0" stroke="#e5484d" stroke-width="5"/>
+<line x1="99.4" y1="242.0" x2="124.0" y2="246.0" stroke="#e5484d" stroke-width="5"/>
+<line x1="99.4" y1="254.0" x2="124.0" y2="258.0" stroke="#e5484d" stroke-width="5"/>
+<line x1="160.0" y1="230.0" x2="184.6" y2="234.0" stroke="#e5484d" stroke-width="5"/>
+<line x1="160.0" y1="242.0" x2="184.6" y2="246.0" stroke="#e5484d" stroke-width="5"/>
+<line x1="160.0" y1="254.0" x2="184.6" y2="258.0" stroke="#e5484d" stroke-width="5"/>
+<text x="40.0" y="322.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">series magnet: few thick turns</text>
+<text x="40.0" y="337.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">in the load line (flux ∝ I)</text>
+<polygon points="336.0,184.0 336.0,172.0 420.0,172.0 420.0,216.0 336.0,216.0 336.0,204.0 406.0,204.0 406.0,184.0" stroke="currentColor" stroke-width="1.4" fill="#8e4ec6" fill-opacity="0.35"/>
+<text x="378.0" y="234.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">brake magnet</text>
+<text x="378.0" y="249.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">(permanent)</text>
+<line x1="232.0" y1="197.0" x2="232.0" y2="268.0" stroke="currentColor" stroke-width="3"/><rect x="196.0" y="268.0" width="72.0" height="32.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="232.0" y="277.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">register</text>
+<text x="232.0" y="291.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(kWh)</text>
+<text x="242.0" y="234.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">spindle</text>
+<text x="220.0" y="368.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">The two fluxes drag the disc round: push ∝ power.</text>
+<text x="220.0" y="386.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">The brake magnet holds it back: drag ∝ speed.</text>
+<text x="220.0" y="404.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">So speed ∝ power, and turns counted ∝ energy.</text>
+</svg>

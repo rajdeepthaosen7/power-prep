@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 170">
+<rect x="15.0" y="55.0" width="100.0" height="60.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="65.0" y="77.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one event</text>
+<text x="65.0" y="92.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(your first exam)</text>
+<line x1="115.0" y1="70.0" x2="157.0" y2="49.0" stroke="currentColor" stroke-width="1.8"/><polygon points="165.0,45.0 158.8,52.6 155.1,45.4" fill="currentColor"/>
+<line x1="115.0" y1="100.0" x2="157.0" y2="121.0" stroke="currentColor" stroke-width="1.8"/><polygon points="165.0,125.0 155.1,124.6 158.8,117.4" fill="currentColor"/>
+<rect x="170.0" y="18.0" width="115.0" height="50.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="227.5" y="35.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Hippocampus</text>
+<text x="227.5" y="51.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the facts</text>
+<rect x="170.0" y="102.0" width="115.0" height="50.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="227.5" y="119.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Amygdala</text>
+<text x="227.5" y="135.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the feeling</text>
+<text x="295.0" y="43.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">date, hall, paper</text>
+<text x="295.0" y="127.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">beating heart, fear</text>
+</svg>
