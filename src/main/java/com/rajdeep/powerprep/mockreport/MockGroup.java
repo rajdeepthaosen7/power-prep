@@ -45,7 +45,7 @@ public enum MockGroup {
         return switch (kind) {
             case "CHAPTER", "TOPIC" -> CHAPTER;
             case "PYQ_PAPER" -> PAPER_2_PAST;
-            default -> code.startsWith("gs-model-") ? FULL_PAPER_2 : code.startsWith("crash-gs-") ? PAPER_2_TOPIC
+            default -> code.startsWith("gs-model-") ? FULL_PAPER_2 : code.startsWith("crash-gs-") || code.startsWith("crash-week-gs-") ? PAPER_2_TOPIC
                 : code.startsWith("crash-week-") ? REVISION : ROUND;
         };
     }
