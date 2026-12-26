@@ -1,0 +1,9 @@
+title: Pick day or night from a small list
+lines:
+  - Rest the mouse on the day and night button and a small list of looks opens. Pick one and it changes at once. A click on the button works as before.
+  - On a phone, press and hold the button at the foot of the menu to open the list.
+links:
+  - page: /today
+    label: Today
+prs: []
+web_prs: [85]
