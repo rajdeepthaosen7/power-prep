@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 185">
+<circle cx="200.0" cy="92.0" r="84.0" stroke="#1f9d55" stroke-width="2" fill="#1f9d55" fill-opacity="0.12"/>
+<circle cx="200.0" cy="106.0" r="58.0" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.16"/>
+<circle cx="200.0" cy="122.0" r="30.0" stroke="#e5484d" stroke-width="2" fill="#e5484d" fill-opacity="0.3"/>
+<text x="200.0" y="24.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">tables</text>
+<text x="200.0" y="66.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">books</text>
+<text x="200.0" y="122.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">pens</text>
+<line x1="330.0" y1="122.0" x2="245.0" y2="122.0" stroke="currentColor" stroke-width="1.6"/><polygon points="236.0,122.0 245.0,118.0 245.0,126.0" fill="currentColor"/>
+<text x="336.0" y="114.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">these tables</text>
+<text x="336.0" y="130.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">are pens</text>
+</svg>

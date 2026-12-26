@@ -647,3 +647,34 @@ fig("forest-2025-62", 420, 120, rect(60, 25, 90, 56, BLUE, BLUE, .2), T(105, 53,
 fig("gate1999-q1-12", 420, 185, vec(120, 100, 260, 100, GREEN, 3.2), T(270, 100, "R: 100 V, the whole source", GREEN, 13, "start") if False else T(270, 100, "R: all 100 V", GREEN, 14, "start", "bold"), vec(120, 100, 120, 14, BLUE, 3.2), T(108, 30, "L: 200 V", BLUE, 14, "end", "bold"), vec(120, 100, 120, 178, RED, 3.2) if False else vec(120, 100, 120, 184, RED, 3.2), T(108, 170, "C: 200 V", RED, 14, "end", "bold"), T(150, 40, "up and down cancel", CC, 13, "start"))
 fig("gate2002-q2-17", 420, 145, T(30, 40, "u", RED, 17, w="bold"), vec(42, 40, 100, 40, RED, 3), box(150, 40, 96, 40, "x₁: grows, 2", BLUE, 13), box(150, 110, 96, 40, "x₂: grows, 5", ORANGE, 13), vec(150, 90, 150, 62, CC, 2.6), T(162, 76, "3", CC, 13, "start"), cross(70, 110, RED, 9), dash(42, 48, 98, 104, RED), T(225, 40, "the input reaches x₁", BLUE, 13, "start"), T(225, 110, "no way from u to x₂", RED, 13, "start", "bold"))
 fig("gate2006-q23", 420, 130, *[[cline(30, y, 400, y, GRAY, 1.3), T(18, y - 12, n, c, 15, w="bold"), [dot(215 + 24 * k, y, 6, c) for k in ks]] for y, n, c, ks in ((35, "x", BLUE, (0, -2, -4, -6)), (85, "y₂", RED, (1, 3, 5, 7)))], [T(215 + 24 * k, 112, str(k).replace("-", "−"), CC, 12) for k in range(-7, 8)], T(320, 20, "nothing here", GRAY, 12), T(120, 70, "nothing here", GRAY, 12))
+
+
+# ---------------- part 9: our practice questions of the Paper II week ----------------
+def train(x, y, n, c=BLUE, w=34):
+    return [[rect(x + k * (w + 4), y, w, 22, c, c, .3), circle(x + k * (w + 4) + 8, y + 26, 4, c), circle(x + k * (w + 4) + w - 8, y + 26, 4, c)] for k in range(n)]
+
+
+def cube(x, y, n, s, c=CC, paint=()):
+    """n x n x n cube: front face at (x, y) with small side s; paint = {(face, i, j): colour}, face F, T or R."""
+    d = s * .45
+    P = {"F": lambda a, b: (x + a * s, y + b * s), "T": lambda a, b: (x + a * s + (n - b) * d, y - (n - b) * d), "R": lambda a, b: (x + n * s + a * d, y + b * s - a * d)}
+    out = []
+    for f in "FTR":
+        for i in range(n):
+            for j in range(n):
+                q = [P[f](i, j), P[f](i + 1, j), P[f](i + 1, j + 1), P[f](i, j + 1)]
+                k = dict(paint).get((f, i, j))
+                out.append(polygon(q, c, k, .5, 1.2))
+    return out
+
+
+fig("gsa-p-003", 420, 165, T(20, 28, "begins", CC, 13, "start", "bold"), train(80, 18, 4), T(20, 108, "ends", CC, 13, "start", "bold"), train(236, 98, 4), cline(232, 8, 232, 134, RED, 3), T(232, 150, "pole", RED, 14, w="bold"), vec(310, 74, 380, 74, GREEN, 2.6), T(300, 74, "15 m/s", GREEN, 13, "end"), T(80, 66, "engine at the pole", CC, 12, "start"), T(224, 122, "last coach leaves it", CC, 12, "end"))
+fig("gsr-p-025", 400, 215, vec(90, 180, 90, 45, BLUE, 3), T(80, 112, "6 km", BLUE, 15, "end", "bold"), vec(90, 45, 270, 45, GREEN, 3), T(180, 30, "8 km", GREEN, 15, w="bold"), dash(90, 180, 270, 45, RED), T(196, 128, "10 km", RED, 16, "start", "bold"), wire((90, 58), (103, 58), (103, 45)), dot(90, 180, 5), T(90, 199, "start", CC, 13), dot(270, 45, 5), T(282, 45, "he is here", CC, 13, "start"), vec(355, 185, 355, 145, CC, 2), T(355, 134, "N", CC, 14, w="bold"))
+fig("gsr-p-026", 400, 185, vec(90, 140, 290, 140, BLUE, 3), T(190, 158, "5 km east", BLUE, 14, w="bold"), vec(290, 140, 290, 45, GREEN, 3), T(300, 92, "3 km north", GREEN, 14, "start", "bold"), vec(290, 45, 96, 45, ORANGE, 3), T(190, 30, "5 km west", ORANGE, 14, w="bold"), dash(90, 140, 90, 45, RED), T(80, 92, "3 km", RED, 15, "end", "bold"), dot(90, 140, 5), T(90, 158, "start", CC, 13), dot(90, 45, 5), T(80, 32, "she is here", CC, 13), vec(375, 175, 375, 140, CC, 2), T(375, 129, "N", CC, 14, w="bold"))
+fig("gsr-p-031", 400, 205, box(200, 28, 120, 32, "mother", GRAY, 14), cline(200, 44, 200, 68), cline(105, 68, 295, 68), cline(105, 68, 105, 86), cline(295, 68, 295, 86), box(105, 102, 120, 32, "Meena speaks", PURPLE, 14), box(295, 102, 150, 32, "only son = brother", BLUE, 14), cline(295, 118, 295, 156), box(295, 172, 120, 32, "the boy", GREEN, 14), dash(132, 120, 230, 170, RED), T(165, 160, "nephew", RED, 15, "end", "bold"))
+fig("gsa-p-012", 430, 150, cline(40, 70, 390, 70, CC, 2), dot(40, 70, 5), dot(390, 70, 5), vec(40, 50, 180, 50, BLUE, 4), T(110, 34, "40 km/h: 120 km", BLUE, 13, w="bold"), vec(390, 50, 180, 50, GREEN, 4), T(285, 34, "60 km/h: 180 km", GREEN, 13, w="bold"), dot(180, 70, 6, RED), T(180, 90, "they meet after 3 h", RED, 13, w="bold"), vec(210, 125, 40, 125, CC, 1.4), vec(210, 125, 390, 125, CC, 1.4), T(215, 112, "300 km", CC, 14, w="bold"))
+fig("gsst-p-014", 430, 215, circle(125, 108, 98, ORANGE, ORANGE, .10, 1.2, "4 4"), circle(125, 108, 70, RED, RED, .15, 1.6), circle(125, 108, 62, "#eab308", "#facc15", .55, 2.4), circle(125, 108, 24, RED, RED, .4, 1.6), T(125, 108, "core", CC, 13), *[[cline(xa, ya, 262, yb, CC, 1), T(268, yb, s, c, 14, "start", "bold"), T(268, yb + 17, t, CC, 12, "start")] for xa, ya, yb, s, t, c in ((190, 36, 28, "corona", "only in a total eclipse", ORANGE), (191, 82, 82, "chromosphere", "thin red ring", RED), (180, 125, 136, "photosphere", "the light we see", "#ca8a04"))])
+fig("gsr-p-037", 430, 205, cube(40, 75, 4, 25, CC, {("F", i, j): BLUE for i in range(4) for j in range(4)} | {("T", i, j): BLUE for i in range(4) for j in range(4)} | {("R", i, j): BLUE for i in range(4) for j in range(4)}), T(110, 193, "4 along each edge", CC, 13), vec(215, 110, 265, 110, RED, 3), T(240, 92, "peel", RED, 13), cube(300, 98, 2, 25), T(335, 182, "2 × 2 × 2 = 8", GREEN, 15, w="bold"), T(335, 58, "no paint inside", CC, 13))
+fig("gsr-p-040", 400, 185, cube(120, 62, 3, 32, CC, {("F", 0, 0): RED, ("F", 2, 0): RED, ("F", 0, 2): RED, ("F", 2, 2): RED, ("T", 0, 0): RED, ("T", 2, 0): RED, ("T", 0, 2): RED, ("T", 2, 2): RED, ("R", 0, 0): RED, ("R", 2, 0): RED, ("R", 0, 2): RED, ("R", 2, 2): RED}), T(285, 80, "7 corners seen", RED, 14, "start", "bold"), T(285, 102, "+ 1 hidden behind", CC, 13, "start"), T(285, 128, "= 8", RED, 17, "start", "bold"))
+fig("gsr-p-052", 440, 185, circle(200, 92, 84, GREEN, GREEN, .12, 2), circle(200, 106, 58, BLUE, BLUE, .16, 2), circle(200, 122, 30, RED, RED, .3, 2), T(200, 24, "tables", GREEN, 15, w="bold"), T(200, 66, "books", BLUE, 15, w="bold"), T(200, 122, "pens", RED, 15, w="bold"), vec(330, 122, 236, 122, CC, 1.6), T(336, 114, "these tables", CC, 13, "start") , T(336, 130, "are pens", CC, 13, "start"))
+fig("gsa-p-034", 430, 150, *[[T(92, 30 + 40 * k, n, CC, 14, "end", "bold"), [rect(104 + 26 * j, 18 + 40 * k, 22, 24, c, c, .4) for j, c in enumerate(cs)], T(112 + 26 * len(cs), 30 + 40 * k, t, CC, 13, "start")] for k, (n, cs, t) in enumerate((("A", [BLUE] * 3, "a day: 30 ÷ 3 = 10 days"), ("B", [ORANGE] * 2, "a day: 30 ÷ 2 = 15 days"), ("together", [BLUE] * 3 + [ORANGE] * 2, "a day: 30 ÷ 5 = 6 days")))])
