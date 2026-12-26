@@ -18,6 +18,9 @@ public final class BoardRequests {
 
     public record CommentBody(String body) {}
 
+    /** One check box: its line in the text (1 first), that line as the page showed it, and ticked or not. */
+    public record TaskTick(Integer line, String text, Boolean done) {}
+
     /** kind: BLOCKS (this card blocks {@code to}), BLOCKED_BY or RELATED. */
     public record LinkBody(Integer to, String kind) {}
 

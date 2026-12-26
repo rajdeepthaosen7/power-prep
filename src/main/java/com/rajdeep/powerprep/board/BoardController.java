@@ -64,6 +64,17 @@ public class BoardController {
         return board.comment(user.requireId(), num, body);
     }
 
+    /** Ticks or clears one check box in the card's text; other boxes ticked at the same moment are kept. */
+    @PatchMapping("/cards/{num}/tasks")
+    public BoardView.CardDetail tick(@PathVariable int num, @RequestBody BoardRequests.TaskTick body, CurrentUser user) {
+        return board.tick(user.requireId(), num, body);
+    }
+
+    @PatchMapping("/comments/{id}/tasks")
+    public BoardView.CardDetail tickComment(@PathVariable long id, @RequestBody BoardRequests.TaskTick body, CurrentUser user) {
+        return board.tickComment(user.requireId(), id, body);
+    }
+
     @PatchMapping("/comments/{id}")
     public BoardView.CardDetail editComment(@PathVariable long id, @RequestBody BoardRequests.CommentBody body, CurrentUser user) {
         return board.editComment(user.requireId(), id, body);

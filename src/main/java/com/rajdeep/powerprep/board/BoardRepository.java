@@ -269,16 +269,21 @@ public class BoardRepository {
                    (SELECT array_agg(cl.label_id ORDER BY cl.label_id) FROM board_card_label cl WHERE cl.card_id = b.id) AS label_ids,
                    (SELECT array_agg(f.num ORDER BY f.num) FROM board_card_link l JOIN board_card f ON f.id = l.from_card
                      WHERE l.to_card = b.id AND l.kind = 'BLOCKS' AND f.state <> 'DONE') AS blocked_by,
-                   (SELECT count(*) FROM board_comment c WHERE c.card_id = b.id) AS comments, b.done_at, b.updated_at
+                   (SELECT count(*) FROM board_comment c WHERE c.card_id = b.id) AS comments, b.done_at, b.updated_at,
+                   CASE WHEN b.body_md ~ '\\[[ xX]\\]' THEN b.body_md END AS task_text
             FROM board_card b""";
 
-    private static final RowMapper<BoardView.Card> CARD = (rs, i) -> new BoardView.Card(
-        rs.getInt("num"), rs.getString("title"), rs.getString("state"), (Long) rs.getObject("status", Long.class),
-        rs.getString("priority"), rs.getInt("weight"),
-        rs.getObject("iteration", LocalDate.class), rs.getInt("carried_over"), first(strings(rs.getArray("milestones"))),
-        strings(rs.getArray("milestones")), rs.getObject("due_date", LocalDate.class), rs.getString("item_code"), rs.getString("kind"),
-        longs(rs.getArray("label_ids")), ints(rs.getArray("blocked_by")), rs.getInt("comments"),
-        instant(rs, "done_at"), instant(rs, "updated_at"));
+    private static final RowMapper<BoardView.Card> CARD = (rs, i) -> card(rs, TaskList.count(rs.getString("task_text")));
+
+    private static BoardView.Card card(ResultSet rs, TaskList.Count tasks) throws SQLException {
+        return new BoardView.Card(
+            rs.getInt("num"), rs.getString("title"), rs.getString("state"), (Long) rs.getObject("status", Long.class),
+            rs.getString("priority"), rs.getInt("weight"),
+            rs.getObject("iteration", LocalDate.class), rs.getInt("carried_over"), first(strings(rs.getArray("milestones"))),
+            strings(rs.getArray("milestones")), rs.getObject("due_date", LocalDate.class), rs.getString("item_code"), rs.getString("kind"),
+            longs(rs.getArray("label_ids")), ints(rs.getArray("blocked_by")), rs.getInt("comments"),
+            tasks.total(), tasks.done(), instant(rs, "done_at"), instant(rs, "updated_at"));
+    }
 
     Optional<CardRow> cardRow(long userId, int num) {
         return jdbc.sql("""
@@ -548,6 +553,20 @@ public class BoardRepository {
     Optional<Long> commentCard(long userId, long commentId) {
         return jdbc.sql("SELECT c.card_id FROM board_comment c JOIN board_card b ON b.id = c.card_id WHERE c.id = :id AND b.user_id = :uid")
             .param("id", commentId).param("uid", userId).query(Long.class).optional();
+    }
+
+    /** Only the text, for a ticked check box. */
+    void setBody(long cardId, String body) {
+        jdbc.sql("UPDATE board_card SET body_md = :b WHERE id = :id").param("id", cardId).param("b", body).update();
+    }
+
+    String commentText(long commentId) {
+        return jdbc.sql("SELECT body_md FROM board_comment WHERE id = :id").param("id", commentId).query(String.class).single();
+    }
+
+    /** A ticked check box in a comment; it does not count as editing the comment. */
+    void setCommentText(long commentId, String body) {
+        jdbc.sql("UPDATE board_comment SET body_md = :b WHERE id = :id").param("id", commentId).param("b", body).update();
     }
 
     void updateComment(long commentId, String body) {
