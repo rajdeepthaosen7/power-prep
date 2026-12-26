@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 150">
+<text x="120.0" y="25.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">thyristor</text>
+<rect x="130" y="14" width="35" height="22" rx="2" fill="#e5484d" fill-opacity="0.35" stroke="#e5484d" stroke-width="1.8"/>
+<text x="173.0" y="25.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">below 1 kHz</text>
+<text x="120.0" y="59.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#d9822b" font-weight="bold">BJT</text>
+<rect x="130" y="48" width="80" height="22" rx="2" fill="#d9822b" fill-opacity="0.35" stroke="#d9822b" stroke-width="1.8"/>
+<text x="218.0" y="59.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b">about 10 kHz</text>
+<text x="120.0" y="93.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">IGBT</text>
+<rect x="130" y="82" width="110" height="22" rx="2" fill="#2f6bff" fill-opacity="0.35" stroke="#2f6bff" stroke-width="1.8"/>
+<text x="248.0" y="93.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">about 20 kHz</text>
+<text x="120.0" y="127.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">MOSFET</text>
+<rect x="130" y="116" width="185" height="22" rx="2" fill="#1f9d55" fill-opacity="0.35" stroke="#1f9d55" stroke-width="1.8"/>
+<text x="323.0" y="127.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">100 kHz, more</text>
+</svg>

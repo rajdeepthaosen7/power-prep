@@ -15444,11 +15444,61 @@ In wind-turbine design, the **tip speed** (the tip speed ratio $\lambda = \omega
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The function of a surge tank is to', 'The function of a surge tank is to
-', '**Idea:** when the turbine gates close suddenly, the moving water in the penstock is stopped and its pressure shoots up (water hammer). The surge tank gives that water somewhere to rise, so the pressure is relieved **(B)**. It also supplies extra water when the load rises suddenly.
+', '**Answer: (B) relieve water hammer pressure in the penstock pipe.**
+
+### The idea, as a story
+A long train rolls quickly, and suddenly the first wagon is stopped. All the others crash into it. The same happens in a water pipe. In the **penstock**, perhaps a kilometre long, hundreds of tons of water rush down. Suddenly the load is gone, and the governor closes the gate of the turbine. The water cannot stop at once. It crashes against the gate, and the pressure shoots up. This blow is called **water hammer**. (You hear it at home when a tap is shut quickly and the pipe knocks.)
+
+The remedy: an open tank on the pipe, near the power house. The water that has nowhere to go **rises into the tank**. The blow becomes a gentle going up and down.
+
+![The surge tank is joined to the pipe just before the power house](fig:sol-jmapgcl-2023-39)
+
+### This question
+Its function: to relieve the **water hammer**. Option **(B)**.
+
+### Why not the others
+- **(C) produce surge** is the main trap: the word *surge* is in the name. But the tank does not make the surge, it **takes it up**. (Just like a surge arrester.)
+- **(A) constant pressure** is a side effect, not the purpose.
+
+### The reverse case
+If the load rises **suddenly**, the gate opens wide. The water in the long tunnel is slow to start. Then the tank gives its water for the first moments. So it helps in both directions.
+
+A run-of-river plant with a short pipe needs none.
+
+```remember
+Gate shut → pressure **up** → water into the tank. Gate opened → water **out** of the tank. High head, long penstock → surge tank.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q39.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-39', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The function of a surge tank is to'), stem_md = 'The function of a surge tank is to
-', solution_md = '**Idea:** when the turbine gates close suddenly, the moving water in the penstock is stopped and its pressure shoots up (water hammer). The surge tank gives that water somewhere to rise, so the pressure is relieved **(B)**. It also supplies extra water when the load rises suddenly.
+', solution_md = '**Answer: (B) relieve water hammer pressure in the penstock pipe.**
+
+### The idea, as a story
+A long train rolls quickly, and suddenly the first wagon is stopped. All the others crash into it. The same happens in a water pipe. In the **penstock**, perhaps a kilometre long, hundreds of tons of water rush down. Suddenly the load is gone, and the governor closes the gate of the turbine. The water cannot stop at once. It crashes against the gate, and the pressure shoots up. This blow is called **water hammer**. (You hear it at home when a tap is shut quickly and the pipe knocks.)
+
+The remedy: an open tank on the pipe, near the power house. The water that has nowhere to go **rises into the tank**. The blow becomes a gentle going up and down.
+
+![The surge tank is joined to the pipe just before the power house](fig:sol-jmapgcl-2023-39)
+
+### This question
+Its function: to relieve the **water hammer**. Option **(B)**.
+
+### Why not the others
+- **(C) produce surge** is the main trap: the word *surge* is in the name. But the tank does not make the surge, it **takes it up**. (Just like a surge arrester.)
+- **(A) constant pressure** is a side effect, not the purpose.
+
+### The reverse case
+If the load rises **suddenly**, the gate opens wide. The water in the long tunnel is slow to start. Then the tank gives its water for the first moments. So it helps in both directions.
+
+A run-of-river plant with a short pipe needs none.
+
+```remember
+Gate shut → pressure **up** → water into the tank. Gate opened → water **out** of the tank. High head, long penstock → surge tank.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q39.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '39', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15459,6 +15509,31 @@ In wind-turbine design, the **tip speed** (the tip speed ratio $\lambda = \omega
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'produce surge in the pipeline', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'None of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jmapgcl-2023-39', '<svg xmlns="http://www.w3.org/2000/svg" width="380" viewBox="0 0 380 350">
+<rect x="20" y="8" width="190" height="42" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="115.0" y="29.0" font-size="12.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Reservoir (behind dam)</text>
+<line x1="115" y1="50" x2="115" y2="72" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="115.0,72.0 112.0,66.0 118.0,66.0" fill="currentColor"/>
+<rect x="20" y="72" width="190" height="42" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="115.0" y="93.0" font-size="12.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Penstock (pipe)</text>
+<line x1="115" y1="114" x2="115" y2="136" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="115.0,136.0 112.0,130.0 118.0,130.0" fill="currentColor"/>
+<rect x="20" y="136" width="190" height="42" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="115.0" y="157.0" font-size="12.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Turbine → alternator</text>
+<line x1="115" y1="178" x2="115" y2="200" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="115.0,200.0 112.0,194.0 118.0,194.0" fill="currentColor"/>
+<rect x="20" y="200" width="190" height="42" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="115.0" y="221.0" font-size="12.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Draft tube</text>
+<line x1="115" y1="242" x2="115" y2="264" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="115.0,264.0 112.0,258.0 118.0,258.0" fill="currentColor"/>
+<rect x="20" y="264" width="190" height="42" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="115.0" y="285.0" font-size="12.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Tail race (river below)</text>
+<rect x="250" y="50" width="110" height="42" rx="6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="305.0" y="71.0" font-size="12.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Surge tank</text>
+<polyline points="250,71 230,71 230,93 210,93" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="190.0" y="334.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">H = head: height of the water level above the turbine</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps1-hydro-plants');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -38753,15 +38828,81 @@ SF₆: **heavy + flows easily** → cools. **Catches electrons** → insulates a
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 3-phase, 33 kV oil circuit breaker is rated 1200 A, 2000 MVA, 3 s. The symmetrical breaking current is', 'A 3-phase, 33 kV oil circuit breaker is rated 1200 A, 2000 MVA, 3 s. The symmetrical breaking current is
-', '**Idea:** breaking capacity $= \sqrt3 \times V \times I_{break}$.
+', '**Answer: (C) 35 kA.**
 
-**Steps:** $I = \dfrac{2000 \times 10^6}{\sqrt3 \times 33 \times 10^3} = 35$ kA **(C)**.
+### The idea
+On the name plate of a breaker stand several numbers. Each answers another question:
+- **1200 A**: how much current may it carry every day, for ever?
+- **2000 MVA**: how strong a short circuit can it interrupt?
+- **3 s**: how long can it bear the short-circuit current without melting?
+
+"Breaking current" → the **2000 MVA** count. MVA is just another way to write a current, together with the voltage:
+
+```formula
+$$\text{breaking capacity} = \sqrt3\;V_L\;I_{break}$$
+```
+
+![The breaking current is hidden in the MVA rating](fig:sol-forest-2025-62)
+
+### This question, step by step
+1. $I = \dfrac{2000 \times 10^6}{\sqrt3 \times 33 \times 10^3}$.
+2. $\sqrt3 \times 33 = 57.2$ → $\dfrac{2000}{57.2} = 35$.
+3. MVA ÷ kV = kA → **35 kA**. Option **(C)**.
+
+### Why not the others
+- **(D) 104.8 kA** is the main trap: three times 35, the √3 on the wrong side.
+- **(B) 3.6 kA** = 1200 × 3: somebody has multiplied by the 3 seconds.
+- **(A) 120 A** no breaker would be needed for that.
+
+### One step further: the making current
+When a breaker **closes** on a fault, the first peak is much higher: $2.55 \times 35 = 89$ kA. ($\sqrt2 \times 1.8 = 2.55$: peak, and the extra dc part.)
+
+(No official key is known for this paper.)
+
+```remember
+kA = **MVA ÷ (√3 × kV)**. Making = 2.55 × breaking. Rated current ≠ breaking current.
+```
+
+**Asked before (APSC):** Forest 2025 Q62.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-62', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 3-phase, 33 kV oil circuit breaker is rated 1200 A, 2000 MVA, 3 s. The symmetrical breaking current is'), stem_md = 'A 3-phase, 33 kV oil circuit breaker is rated 1200 A, 2000 MVA, 3 s. The symmetrical breaking current is
-', solution_md = '**Idea:** breaking capacity $= \sqrt3 \times V \times I_{break}$.
+', solution_md = '**Answer: (C) 35 kA.**
 
-**Steps:** $I = \dfrac{2000 \times 10^6}{\sqrt3 \times 33 \times 10^3} = 35$ kA **(C)**.
+### The idea
+On the name plate of a breaker stand several numbers. Each answers another question:
+- **1200 A**: how much current may it carry every day, for ever?
+- **2000 MVA**: how strong a short circuit can it interrupt?
+- **3 s**: how long can it bear the short-circuit current without melting?
+
+"Breaking current" → the **2000 MVA** count. MVA is just another way to write a current, together with the voltage:
+
+```formula
+$$\text{breaking capacity} = \sqrt3\;V_L\;I_{break}$$
+```
+
+![The breaking current is hidden in the MVA rating](fig:sol-forest-2025-62)
+
+### This question, step by step
+1. $I = \dfrac{2000 \times 10^6}{\sqrt3 \times 33 \times 10^3}$.
+2. $\sqrt3 \times 33 = 57.2$ → $\dfrac{2000}{57.2} = 35$.
+3. MVA ÷ kV = kA → **35 kA**. Option **(C)**.
+
+### Why not the others
+- **(D) 104.8 kA** is the main trap: three times 35, the √3 on the wrong side.
+- **(B) 3.6 kA** = 1200 × 3: somebody has multiplied by the 3 seconds.
+- **(A) 120 A** no breaker would be needed for that.
+
+### One step further: the making current
+When a breaker **closes** on a fault, the first peak is much higher: $2.55 \times 35 = 89$ kA. ($\sqrt2 \times 1.8 = 2.55$: peak, and the extra dc part.)
+
+(No official key is known for this paper.)
+
+```remember
+kA = **MVA ÷ (√3 × kV)**. Making = 2.55 × breaking. Rated current ≠ breaking current.
+```
+
+**Asked before (APSC):** Forest 2025 Q62.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-62', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '62', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -38772,6 +38913,16 @@ SF₆: **heavy + flows easily** → cools. **Catches electrons** → insulates a
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '35 kA', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '104.8 kA', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-62', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 120">
+<rect x="60" y="25" width="90" height="56" rx="2" fill="#2f6bff" fill-opacity="0.2" stroke="#2f6bff" stroke-width="1.8"/>
+<text x="105.0" y="53.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">breaker</text>
+<text x="105.0" y="98.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">every day: 1200 A</text>
+<line x1="170.0" y1="53.0" x2="221.0" y2="53.0" stroke="#e5484d" stroke-width="4"/><polygon points="230.0,53.0 221.0,57.0 221.0,49.0" fill="#e5484d"/>
+<text x="245.0" y="40.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">in a fault it must break</text>
+<text x="245.0" y="62.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">2000 MVA ÷ (√3 × 33 kV)</text>
+<text x="245.0" y="86.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">= 35 000 A</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps16-ratings');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';

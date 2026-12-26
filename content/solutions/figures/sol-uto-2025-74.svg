@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 150">
+<circle cx="110.0" cy="68.0" r="48.0" stroke="#8a8f98" stroke-width="1.6" fill="none"/>
+<text x="110.0" y="34.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">N</text>
+<text x="110.0" y="102.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">S</text>
+<text x="110.0" y="134.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">2 poles: 3000 r.p.m.</text>
+<circle cx="310.0" cy="68.0" r="48.0" stroke="#8a8f98" stroke-width="1.6" fill="none"/>
+<text x="310.0" y="34.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">N</text>
+<text x="276.0" y="68.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">S</text>
+<text x="310.0" y="102.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">N</text>
+<text x="344.0" y="68.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">S</text>
+<text x="310.0" y="134.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">4 poles: 1500 r.p.m.</text>
+</svg>

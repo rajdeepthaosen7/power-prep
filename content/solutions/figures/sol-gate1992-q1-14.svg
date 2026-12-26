@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 150">
+<line x1="120.0" y1="12.0" x2="120.0" y2="130.0" stroke="currentColor" stroke-width="2"/>
+<line x1="112.0" y1="26.8" x2="128.0" y2="26.8" stroke="currentColor" stroke-width="1.6"/>
+<line x1="112.0" y1="41.5" x2="128.0" y2="41.5" stroke="currentColor" stroke-width="1.6"/>
+<line x1="112.0" y1="56.2" x2="128.0" y2="56.2" stroke="currentColor" stroke-width="1.6"/>
+<line x1="112.0" y1="71.0" x2="128.0" y2="71.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="112.0" y1="85.8" x2="128.0" y2="85.8" stroke="currentColor" stroke-width="1.6"/>
+<line x1="112.0" y1="100.5" x2="128.0" y2="100.5" stroke="currentColor" stroke-width="1.6"/>
+<line x1="112.0" y1="115.2" x2="128.0" y2="115.2" stroke="currentColor" stroke-width="1.6"/>
+<text x="140.0" y="26.8" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<text x="140.0" y="41.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<text x="140.0" y="56.2" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<text x="140.0" y="71.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<text x="140.0" y="85.8" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<text x="140.0" y="100.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<text x="140.0" y="115.2" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<line x1="200.0" y1="26.8" x2="143.0" y2="26.8" stroke="#2f6bff" stroke-width="1.6"/><polygon points="134.0,26.8 143.0,22.7 143.0,30.8" fill="#2f6bff"/>
+<line x1="200.0" y1="41.5" x2="143.0" y2="41.5" stroke="#2f6bff" stroke-width="1.6"/><polygon points="134.0,41.5 143.0,37.5 143.0,45.5" fill="#2f6bff"/>
+<line x1="200.0" y1="56.2" x2="143.0" y2="56.2" stroke="#2f6bff" stroke-width="1.6"/><polygon points="134.0,56.2 143.0,52.2 143.0,60.3" fill="#2f6bff"/>
+<line x1="200.0" y1="71.0" x2="143.0" y2="71.0" stroke="#2f6bff" stroke-width="1.6"/><polygon points="134.0,71.0 143.0,67.0 143.0,75.0" fill="#2f6bff"/>
+<line x1="200.0" y1="85.8" x2="143.0" y2="85.8" stroke="#2f6bff" stroke-width="1.6"/><polygon points="134.0,85.8 143.0,81.7 143.0,89.8" fill="#2f6bff"/>
+<line x1="200.0" y1="100.5" x2="143.0" y2="100.5" stroke="#2f6bff" stroke-width="1.6"/><polygon points="134.0,100.5 143.0,96.5 143.0,104.5" fill="#2f6bff"/>
+<line x1="200.0" y1="115.2" x2="143.0" y2="115.2" stroke="#2f6bff" stroke-width="1.6"/><polygon points="134.0,115.2 143.0,111.2 143.0,119.3" fill="#2f6bff"/>
+<text x="60.0" y="70.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">8 steps</text>
+<text x="212.0" y="50.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">7 fences between them</text>
+<text x="212.0" y="76.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">3 bits: 8 − 1 = 7</text>
+<text x="212.0" y="100.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">8 bits: 256 − 1 = 255</text>
+</svg>

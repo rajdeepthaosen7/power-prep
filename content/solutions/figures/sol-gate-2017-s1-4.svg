@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 170">
+<rect x="150" y="60" width="120" height="50" rx="2" fill="#8a8f98" fill-opacity="0.35" stroke="#8a8f98" stroke-width="1.8"/>
+<text x="210.0" y="85.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">iron</text>
+<path d="M20 12 C 90 12 110 64 150 64 L270 64 C310 64 330 12 400 12" fill="none" stroke="#2f6bff" stroke-width="2"/>
+<path d="M20 40 C 90 40 110 72 150 72 L270 72 C310 72 330 40 400 40" fill="none" stroke="#2f6bff" stroke-width="2"/>
+<path d="M20 130 C 90 130 110 98 150 98 L270 98 C310 98 330 130 400 130" fill="none" stroke="#2f6bff" stroke-width="2"/>
+<path d="M20 158 C 90 158 110 106 150 106 L270 106 C310 106 330 158 400 158" fill="none" stroke="#2f6bff" stroke-width="2"/>
+<line x1="20.0" y1="85.0" x2="190.0" y2="85.0" stroke="#2f6bff" stroke-width="2"/>
+<line x1="230.0" y1="85.0" x2="400.0" y2="85.0" stroke="#2f6bff" stroke-width="2"/>
+<text x="55.0" y="72.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">evenly</text>
+<text x="210.0" y="128.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">crowded near the axis</text>
+</svg>

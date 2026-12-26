@@ -1977,19 +1977,67 @@ $\pi r^2 h = \pi \times 16 \times 4$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The curl of the gradient of the scalar field defined by $V = 2x^2y + 3y^2z + 4z^2x$ is', 'The curl of the gradient of the scalar field defined by $V = 2x^2y + 3y^2z + 4z^2x$ is
-', '**Idea used:** the curl of a gradient is always zero, whatever the scalar field (see *Gradient, divergence and curl → Curl and Stokes'' theorem*).
+', '**Answer: (D) 0.**
 
-No working is needed. (C) is only the gradient itself, $\nabla V$.
+### The idea
+Think of $V$ as a landscape, with a height at each point. Its **gradient** is the slope: it shows uphill, and how steeply.
 
-**Answer: (D).** *(Our solution; GATE 2013 key not in the dump.)*
+The **curl** asks: if I go on a small round trip and add up all climbs and falls, what is left? At the end I stand at the same place, at the same height. So nothing. Always **zero**, for every landscape in the world.
+
+```formula
+$$\nabla \times (\nabla V) = 0 \qquad\text{for every } V$$
+```
+
+### This question
+"The **curl of the gradient** of ..." → 0. The long formula for $V$ is only there to make you calculate. Option **(D)**.
+
+### If you want to see it
+$\nabla V = (4xy + 4z^2,\; 2x^2 + 6yz,\; 3y^2 + 8zx)$.
+The z-part of the curl: $\dfrac{\partial}{\partial x}(2x^2 + 6yz) - \dfrac{\partial}{\partial y}(4xy + 4z^2) = 4x - 4x = 0$ ✓. The two others likewise.
+
+### Why not the others
+- **(C)** is the main trap: this is the **gradient** itself. Whoever stops half way, finds his number among the options and is glad.
+- **(A)** and **(B)** are pieces of derivatives, put together wrongly.
+
+### The two zeros to know
+1. curl (grad) = 0 → the static electric field
+2. div (curl) = 0 → the magnetic field, no magnetic charges
+
+```remember
+**curl grad = 0, div curl = 0.** The other combinations (div grad = ∇²) are not zero. See the words, write 0, go on.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The curl of the gradient of the scalar field defined by $V = 2x^2y + 3y^2z + 4z^2x$ is'), stem_md = 'The curl of the gradient of the scalar field defined by $V = 2x^2y + 3y^2z + 4z^2x$ is
-', solution_md = '**Idea used:** the curl of a gradient is always zero, whatever the scalar field (see *Gradient, divergence and curl → Curl and Stokes'' theorem*).
+', solution_md = '**Answer: (D) 0.**
 
-No working is needed. (C) is only the gradient itself, $\nabla V$.
+### The idea
+Think of $V$ as a landscape, with a height at each point. Its **gradient** is the slope: it shows uphill, and how steeply.
 
-**Answer: (D).** *(Our solution; GATE 2013 key not in the dump.)*
+The **curl** asks: if I go on a small round trip and add up all climbs and falls, what is left? At the end I stand at the same place, at the same height. So nothing. Always **zero**, for every landscape in the world.
+
+```formula
+$$\nabla \times (\nabla V) = 0 \qquad\text{for every } V$$
+```
+
+### This question
+"The **curl of the gradient** of ..." → 0. The long formula for $V$ is only there to make you calculate. Option **(D)**.
+
+### If you want to see it
+$\nabla V = (4xy + 4z^2,\; 2x^2 + 6yz,\; 3y^2 + 8zx)$.
+The z-part of the curl: $\dfrac{\partial}{\partial x}(2x^2 + 6yz) - \dfrac{\partial}{\partial y}(4xy + 4z^2) = 4x - 4x = 0$ ✓. The two others likewise.
+
+### Why not the others
+- **(C)** is the main trap: this is the **gradient** itself. Whoever stops half way, finds his number among the options and is glad.
+- **(A)** and **(B)** are pieces of derivatives, put together wrongly.
+
+### The two zeros to know
+1. curl (grad) = 0 → the static electric field
+2. div (curl) = 0 → the magnetic field, no magnetic charges
+
+```remember
+**curl grad = 0, div curl = 0.** The other combinations (div grad = ∇²) are not zero. See the words, write 0, go on.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -2127,29 +2175,65 @@ The divergence gives a plain **number**, not an arrow. So the result is the numb
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In cylindrical coordinate system, the potential produced by a uniform ring charge is given by $\varphi = f(r, z)$, where $f$ is a continuous function of $r$...', 'In cylindrical coordinate system, the potential produced by a uniform ring charge is given by $\varphi = f(r, z)$, where $f$ is a continuous function of $r$ and $z$. Let $\vec{E}$ be the resulting electric field. Then the magnitude of $\nabla \times \vec{E}$
-', '**Idea used:** an electrostatic field comes from a potential, $\vec{E} = -\nabla\varphi$, and the curl of a gradient is always zero (see *Gradient, divergence and curl → Conservative and solenoidal fields*).
+', '**Answer: (B) is 0.**
 
-1. $\vec{E} = -\nabla f(r, z)$.
-2. $\nabla \times \vec{E} = -\nabla \times (\nabla f) = 0$, for any smooth $f$.
+### The idea
+Do not calculate the ring! Read what is given: **charge at rest**, and a **potential**.
 
-So the electrostatic field is **conservative** (irrotational) everywhere, whatever the shape of the charge.
+Think of a hill. The potential is the height, the field is the slope. If you walk round in a circle and come back to the same place, you are at the same height again. All the ups and downs cancel. One can never gain anything by going round.
 
-**Without a calculator:** "static charge" and "potential is given" are the two clues.
+*Curl* measures just this: how much one would gain on a small round trip. On a hill it is **zero everywhere**.
 
-**Answer: (B) 0.** *(Official GATE 2016 key.)*
+```formula
+$$\vec E = -\nabla\varphi \quad\Rightarrow\quad \nabla \times \vec E = -\nabla \times (\nabla\varphi) = 0$$
+```
+
+(The curl of a gradient is always zero.)
+
+### This question
+$\vec E$ comes from a potential → $\nabla \times \vec E = 0$, whether the charge is a ring, a ball or a cow. Option **(B)**.
+
+### Why not the others
+- **(A) increases with r** and **(D) decreases with z** are the main traps: they sound like answers for the **strength** of the field. That does change from place to place. But the curl is something else.
+- **(C) 3** is a joke of the examiner: there is not a single number in the question.
+
+### When is the curl of E not zero?
+When a **magnetic field changes**: $\nabla \times \vec E = -\dfrac{\partial \vec B}{\partial t}$. That is Faraday''s law. In a transformer one does gain voltage by going round the core, turn by turn.
+
+```remember
+Charges **at rest** → curl E = 0 (conservative). Magnets: div B = 0. If a question describes a complicated shape but asks for the curl of a static E: zero.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2016-s1-q13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In cylindrical coordinate system, the potential produced by a uniform ring charge is given by $\varphi = f(r, z)$, where $f$ is a continuous function of $r$...'), stem_md = 'In cylindrical coordinate system, the potential produced by a uniform ring charge is given by $\varphi = f(r, z)$, where $f$ is a continuous function of $r$ and $z$. Let $\vec{E}$ be the resulting electric field. Then the magnitude of $\nabla \times \vec{E}$
-', solution_md = '**Idea used:** an electrostatic field comes from a potential, $\vec{E} = -\nabla\varphi$, and the curl of a gradient is always zero (see *Gradient, divergence and curl → Conservative and solenoidal fields*).
+', solution_md = '**Answer: (B) is 0.**
 
-1. $\vec{E} = -\nabla f(r, z)$.
-2. $\nabla \times \vec{E} = -\nabla \times (\nabla f) = 0$, for any smooth $f$.
+### The idea
+Do not calculate the ring! Read what is given: **charge at rest**, and a **potential**.
 
-So the electrostatic field is **conservative** (irrotational) everywhere, whatever the shape of the charge.
+Think of a hill. The potential is the height, the field is the slope. If you walk round in a circle and come back to the same place, you are at the same height again. All the ups and downs cancel. One can never gain anything by going round.
 
-**Without a calculator:** "static charge" and "potential is given" are the two clues.
+*Curl* measures just this: how much one would gain on a small round trip. On a hill it is **zero everywhere**.
 
-**Answer: (B) 0.** *(Official GATE 2016 key.)*
+```formula
+$$\vec E = -\nabla\varphi \quad\Rightarrow\quad \nabla \times \vec E = -\nabla \times (\nabla\varphi) = 0$$
+```
+
+(The curl of a gradient is always zero.)
+
+### This question
+$\vec E$ comes from a potential → $\nabla \times \vec E = 0$, whether the charge is a ring, a ball or a cow. Option **(B)**.
+
+### Why not the others
+- **(A) increases with r** and **(D) decreases with z** are the main traps: they sound like answers for the **strength** of the field. That does change from place to place. But the curl is something else.
+- **(C) 3** is a joke of the examiner: there is not a single number in the question.
+
+### When is the curl of E not zero?
+When a **magnetic field changes**: $\nabla \times \vec E = -\dfrac{\partial \vec B}{\partial t}$. That is Faraday''s law. In a transformer one does gain voltage by going round the core, turn by turn.
+
+```remember
+Charges **at rest** → curl E = 0 (conservative). Magnets: div B = 0. If a question describes a complicated shape but asks for the curl of a static E: zero.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8022,29 +8106,63 @@ Maximum charge: **Q = εEA**, no distance needed. 1 kV/cm = $10^5$ V/m.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A solid iron cylinder is placed in a region containing a uniform magnetic field such that the cylinder axis is parallel to the magnetic field direction. The...', 'A solid iron cylinder is placed in a region containing a uniform magnetic field such that the cylinder axis is parallel to the magnetic field direction. The magnetic field lines inside the cylinder will
-', '**Idea:** iron offers a much easier path to magnetic flux than air ($\mu_r$ is in the thousands). Flux crowds into the iron.
+', '**Answer: (A) bend closer to the cylinder axis.**
 
-**Steps:**
-1. Without the iron, the lines are evenly spaced.
-2. With the iron, lines from the air around it turn inwards and enter the cylinder through its end.
-3. So the lines come **closer to the cylinder axis (A)**, the official answer.
+### The idea
+There is a good asphalt road through a swamp. Everybody who walks nearby makes a small detour to reach the road, walks on it, and leaves it at the end.
 
-**Trap:** (C) "remain uniform". For an *infinitely long* cylinder, $H$ is the same inside and outside, and the lines inside are straight and parallel. But $B$ inside is $\mu_r$ times larger, which means more lines in the same area. A real cylinder has ends, and the lines bend in there.
+For the flux, iron is the road and air the swamp: iron carries it a thousand times more easily. So the lines from the surroundings turn **inwards**, enter through the end of the cylinder, run through it close together, and spread out again behind it.
 
-**Also remember:** soft iron pulls flux in; this is how an iron core concentrates a field and how an iron shell shields the space inside it.
+![The lines leave the air and crowd into the iron](fig:sol-gate-2017-s1-4)
+
+```formula
+$$\mathcal{R} = \frac{l}{\mu_0\mu_rA} \qquad\text{large } \mu_r \Rightarrow \text{easy path}$$
+```
+
+### This question
+The lines come **closer to the axis**. Option **(A)**.
+
+### Why not the others
+- **(C) remain uniform** is the main trap: "the field is parallel to the cylinder, so nothing happens at the side". For an infinitely long cylinder this would be nearly so. But a real one has ends, and there the lines are drawn in.
+- **(B) farther away** would happen with a **superconductor** or, very weakly, with a diamagnetic body like copper or bismuth. They push the lines out.
+- **(D) cease to exist inside**: this is the superconductor, too.
+
+### Where does one use it?
+Magnetic **screening**: put an instrument into an iron box. The lines run round in the wall of the box, and inside it is quiet.
+
+```remember
+Iron **attracts** lines (more inside), superconductor **expels** them. The flux takes the easy road, just as current does.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2017-s1-4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A solid iron cylinder is placed in a region containing a uniform magnetic field such that the cylinder axis is parallel to the magnetic field direction. The...'), stem_md = 'A solid iron cylinder is placed in a region containing a uniform magnetic field such that the cylinder axis is parallel to the magnetic field direction. The magnetic field lines inside the cylinder will
-', solution_md = '**Idea:** iron offers a much easier path to magnetic flux than air ($\mu_r$ is in the thousands). Flux crowds into the iron.
+', solution_md = '**Answer: (A) bend closer to the cylinder axis.**
 
-**Steps:**
-1. Without the iron, the lines are evenly spaced.
-2. With the iron, lines from the air around it turn inwards and enter the cylinder through its end.
-3. So the lines come **closer to the cylinder axis (A)**, the official answer.
+### The idea
+There is a good asphalt road through a swamp. Everybody who walks nearby makes a small detour to reach the road, walks on it, and leaves it at the end.
 
-**Trap:** (C) "remain uniform". For an *infinitely long* cylinder, $H$ is the same inside and outside, and the lines inside are straight and parallel. But $B$ inside is $\mu_r$ times larger, which means more lines in the same area. A real cylinder has ends, and the lines bend in there.
+For the flux, iron is the road and air the swamp: iron carries it a thousand times more easily. So the lines from the surroundings turn **inwards**, enter through the end of the cylinder, run through it close together, and spread out again behind it.
 
-**Also remember:** soft iron pulls flux in; this is how an iron core concentrates a field and how an iron shell shields the space inside it.
+![The lines leave the air and crowd into the iron](fig:sol-gate-2017-s1-4)
+
+```formula
+$$\mathcal{R} = \frac{l}{\mu_0\mu_rA} \qquad\text{large } \mu_r \Rightarrow \text{easy path}$$
+```
+
+### This question
+The lines come **closer to the axis**. Option **(A)**.
+
+### Why not the others
+- **(C) remain uniform** is the main trap: "the field is parallel to the cylinder, so nothing happens at the side". For an infinitely long cylinder this would be nearly so. But a real one has ends, and there the lines are drawn in.
+- **(B) farther away** would happen with a **superconductor** or, very weakly, with a diamagnetic body like copper or bismuth. They push the lines out.
+- **(D) cease to exist inside**: this is the superconductor, too.
+
+### Where does one use it?
+Magnetic **screening**: put an instrument into an iron box. The lines run round in the wall of the box, and inside it is quiet.
+
+```remember
+Iron **attracts** lines (more inside), superconductor **expels** them. The flux takes the easy road, just as current does.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017-s1-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '4', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8055,6 +8173,19 @@ Maximum charge: **Q = εEA**, no distance needed. 1 kV/cm = $10^5$ V/m.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'remain uniform as before', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'cease to exist inside the cylinder', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2017-s1-4', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 170">
+<rect x="150" y="60" width="120" height="50" rx="2" fill="#8a8f98" fill-opacity="0.35" stroke="#8a8f98" stroke-width="1.8"/>
+<text x="210.0" y="85.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">iron</text>
+<path d="M20 12 C 90 12 110 64 150 64 L270 64 C310 64 330 12 400 12" fill="none" stroke="#2f6bff" stroke-width="2"/>
+<path d="M20 40 C 90 40 110 72 150 72 L270 72 C310 72 330 40 400 40" fill="none" stroke="#2f6bff" stroke-width="2"/>
+<path d="M20 130 C 90 130 110 98 150 98 L270 98 C310 98 330 130 400 130" fill="none" stroke="#2f6bff" stroke-width="2"/>
+<path d="M20 158 C 90 158 110 106 150 106 L270 106 C310 106 330 158 400 158" fill="none" stroke="#2f6bff" stroke-width="2"/>
+<line x1="20.0" y1="85.0" x2="190.0" y2="85.0" stroke="#2f6bff" stroke-width="2"/>
+<line x1="230.0" y1="85.0" x2="400.0" y2="85.0" stroke="#2f6bff" stroke-width="2"/>
+<text x="55.0" y="72.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">evenly</text>
+<text x="210.0" y="128.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">crowded near the axis</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef3-b-field-boundaries');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
@@ -8154,23 +8285,73 @@ Maximum charge: **Q = εEA**, no distance needed. 1 kV/cm = $10^5$ V/m.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A positive point charge with velocity $\vec v = 5\hat x$ enters a region having electric field $\vec E = 4\hat y$ and magnetic field $\vec B = -6\hat z$....', 'A positive point charge with velocity $\vec v = 5\hat x$ enters a region having electric field $\vec E = 4\hat y$ and magnetic field $\vec B = -6\hat z$. Which one of the following statements is correct for the force on the charge as it enters the region?
-', '**Idea:** $\vec F = q(\vec E + \vec v\times\vec B)$.
+', '**Answer: (B) The force will be along the electric field but perpendicular to the magnetic field.**
 
-**Steps:** $\vec v\times\vec B = 5\hat x\times(-6\hat z) = -30(\hat x\times\hat z) = +30\hat y$. Total $\propto (4 + 30)\hat y$: **along E, perpendicular to B**.
+### The idea
+Two forces act on the charge:
+- the **electric** one: straight along $\vec E$
+- the **magnetic** one: at right angles to the motion **and** to $\vec B$
 
-**Trap:** $\hat x\times\hat z = -\hat y$, not $+\hat y$.
+```formula
+$$\vec F = q\,(\vec E + \vec v \times \vec B)$$
+```
 
-**Also remember:** the magnetic force never does work (it is perpendicular to $\vec v$).
+![Both parts of the force point upwards, along y](fig:sol-gate-2026-16)
+
+### This question, step by step
+1. Electric part: $\vec E = 4\hat y$.
+2. Magnetic part: $5\hat x \times (-6\hat z) = -30\,(\hat x \times \hat z)$.
+3. In the circle x → y → z → x we have $\hat z \times \hat x = \hat y$. So $\hat x \times \hat z = -\hat y$ (backwards = minus).
+4. $-30 \times (-\hat y) = +30\hat y$.
+5. Sum: $q\,(4 + 30)\hat y = 34q\,\hat y$. Along **y**.
+
+$\vec E$ also lies along y → parallel ✓. $\vec B$ lies along z → perpendicular ✓. Option **(B)**.
+
+### Why not the others
+- **(C) perpendicular to both** is the main trap: it holds for the magnetic part when E and B are left alone. But the electric part always goes along E.
+- **(A)** has the two exchanged. The magnetic force is **never** along B.
+- **(D)** would be true if the charge moved **along** B, or stood still.
+
+Even with a slip in the sign (−30 + 4 = −26) the force would lie along the y-axis, and (B) would still be right.
+
+```remember
+x × y = z, y × z = x, z × x = y. Backwards → minus. The magnetic force is always ⊥ v and ⊥ B, so it does no work.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2026-16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A positive point charge with velocity $\vec v = 5\hat x$ enters a region having electric field $\vec E = 4\hat y$ and magnetic field $\vec B = -6\hat z$....'), stem_md = 'A positive point charge with velocity $\vec v = 5\hat x$ enters a region having electric field $\vec E = 4\hat y$ and magnetic field $\vec B = -6\hat z$. Which one of the following statements is correct for the force on the charge as it enters the region?
-', solution_md = '**Idea:** $\vec F = q(\vec E + \vec v\times\vec B)$.
+', solution_md = '**Answer: (B) The force will be along the electric field but perpendicular to the magnetic field.**
 
-**Steps:** $\vec v\times\vec B = 5\hat x\times(-6\hat z) = -30(\hat x\times\hat z) = +30\hat y$. Total $\propto (4 + 30)\hat y$: **along E, perpendicular to B**.
+### The idea
+Two forces act on the charge:
+- the **electric** one: straight along $\vec E$
+- the **magnetic** one: at right angles to the motion **and** to $\vec B$
 
-**Trap:** $\hat x\times\hat z = -\hat y$, not $+\hat y$.
+```formula
+$$\vec F = q\,(\vec E + \vec v \times \vec B)$$
+```
 
-**Also remember:** the magnetic force never does work (it is perpendicular to $\vec v$).
+![Both parts of the force point upwards, along y](fig:sol-gate-2026-16)
+
+### This question, step by step
+1. Electric part: $\vec E = 4\hat y$.
+2. Magnetic part: $5\hat x \times (-6\hat z) = -30\,(\hat x \times \hat z)$.
+3. In the circle x → y → z → x we have $\hat z \times \hat x = \hat y$. So $\hat x \times \hat z = -\hat y$ (backwards = minus).
+4. $-30 \times (-\hat y) = +30\hat y$.
+5. Sum: $q\,(4 + 30)\hat y = 34q\,\hat y$. Along **y**.
+
+$\vec E$ also lies along y → parallel ✓. $\vec B$ lies along z → perpendicular ✓. Option **(B)**.
+
+### Why not the others
+- **(C) perpendicular to both** is the main trap: it holds for the magnetic part when E and B are left alone. But the electric part always goes along E.
+- **(A)** has the two exchanged. The magnetic force is **never** along B.
+- **(D)** would be true if the charge moved **along** B, or stood still.
+
+Even with a slip in the sign (−30 + 4 = −26) the force would lie along the y-axis, and (B) would still be right.
+
+```remember
+x × y = z, y × z = x, z × x = y. Backwards → minus. The magnetic force is always ⊥ v and ⊥ B, so it does no work.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2026-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8181,6 +8362,20 @@ Maximum charge: **Q = εEA**, no distance needed. 1 kV/cm = $10^5$ V/m.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'The force will be perpendicular to both electric and magnetic field', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'The magnetic field does not exert any force on the charge', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2026-16', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 175">
+<line x1="120.0" y1="110.0" x2="211.0" y2="110.0" stroke="#2f6bff" stroke-width="3"/><polygon points="220.0,110.0 211.0,114.0 211.0,106.0" fill="#2f6bff"/>
+<text x="232.0" y="110.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">v = 5 (x)</text>
+<line x1="105.0" y1="110.0" x2="105.0" y2="84.0" stroke="#d9822b" stroke-width="3"/><polygon points="105.0,75.0 109.0,84.0 101.0,84.0" fill="#d9822b"/>
+<text x="95.0" y="84.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#d9822b" font-weight="bold">E: 4</text>
+<line x1="125.0" y1="100.0" x2="125.0" y2="24.0" stroke="#e5484d" stroke-width="3.4"/><polygon points="125.0,15.0 129.1,24.0 121.0,24.0" fill="#e5484d"/>
+<text x="136.0" y="40.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">magnetic part: 30</text>
+<circle cx="120.0" cy="118.0" r="7.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="60.0" cy="140.0" r="11.0" stroke="#8e4ec6" stroke-width="1.6" fill="none"/>
+<line x1="53.0" y1="133.0" x2="67.0" y2="147.0" stroke="#8e4ec6" stroke-width="2.4"/><line x1="53.0" y1="147.0" x2="67.0" y2="133.0" stroke="#8e4ec6" stroke-width="2.4"/>
+<text x="78.0" y="140.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">B into the page (−z)</text>
+<text x="250.0" y="66.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">both upwards (y)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef3-lorentz');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';

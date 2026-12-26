@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 180">
+<text x="120.0" y="28.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">full: copper</text>
+<rect x="130" y="17" width="180" height="22" rx="2" fill="#e5484d" fill-opacity="0.35" stroke="#e5484d" stroke-width="1.8"/>
+<text x="320.0" y="28.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">1000 W</text>
+<text x="120.0" y="62.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">full: iron</text>
+<rect x="130" y="51" width="90" height="22" rx="2" fill="#2f6bff" fill-opacity="0.35" stroke="#2f6bff" stroke-width="1.8"/>
+<text x="230.0" y="62.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">500 W</text>
+<text x="120.0" y="96.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">half: copper</text>
+<rect x="130" y="85" width="45" height="22" rx="2" fill="#e5484d" fill-opacity="0.35" stroke="#e5484d" stroke-width="1.8"/>
+<text x="185.0" y="96.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">250 W</text>
+<text x="120.0" y="130.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">half: iron</text>
+<rect x="130" y="119" width="90" height="22" rx="2" fill="#2f6bff" fill-opacity="0.35" stroke="#2f6bff" stroke-width="1.8"/>
+<text x="230.0" y="130.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">500 W</text>
+<text x="210.0" y="166.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">half the current: a quarter of the copper loss</text>
+</svg>

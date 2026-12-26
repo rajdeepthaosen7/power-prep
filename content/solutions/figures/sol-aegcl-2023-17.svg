@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 110">
+<text x="120.0" y="28.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">600 kVA</text>
+<rect x="130" y="17" width="145" height="22" rx="2" fill="#2f6bff" fill-opacity="0.35" stroke="#2f6bff" stroke-width="1.8"/>
+<text x="285.0" y="28.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">484.5 kVA (81% full)</text>
+<text x="120.0" y="62.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">350 kVA</text>
+<rect x="130" y="51" width="95" height="22" rx="2" fill="#e5484d" fill-opacity="0.35" stroke="#e5484d" stroke-width="1.8"/>
+<text x="235.0" y="62.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">315.5 kVA (90% full)</text>
+<text x="210.0" y="96.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the smaller reactance takes the larger share</text>
+</svg>

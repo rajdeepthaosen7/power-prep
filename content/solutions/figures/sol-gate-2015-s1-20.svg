@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 150">
+<rect x="30" y="50" width="50" height="50" rx="2" fill="#2f6bff" fill-opacity="0.3" stroke="#2f6bff" stroke-width="1.8"/>
+<text x="55.0" y="115.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">width 1</text>
+<text x="100.0" y="80.0" font-size="24" text-anchor="middle" dominant-baseline="middle" fill="currentColor">*</text>
+<rect x="120" y="50" width="50" height="50" rx="2" fill="#e5484d" fill-opacity="0.3" stroke="#e5484d" stroke-width="1.8"/>
+<text x="145.0" y="115.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">width 1</text>
+<text x="195.0" y="75.0" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="currentColor">=</text>
+<polyline points="220.0,100.0 290.0,50.0 360.0,100.0" fill="none" stroke="#1f9d55" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="220.0,100.0 290.0,50.0 360.0,100.0" stroke="none" stroke-width="0" fill="#1f9d55" fill-opacity="0.16"/>
+<line x1="290.0" y1="50.0" x2="290.0" y2="100.0" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="290.0" y="36.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">1</text>
+<text x="220.0" y="115.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="290.0" y="115.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="360.0" y="115.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<text x="290.0" y="138.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">full overlap at t = 1</text>
+</svg>

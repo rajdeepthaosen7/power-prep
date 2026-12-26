@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 180">
+<line x1="190.0" y1="113.8" x2="345.0" y2="113.8" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="347.0,113.8 341.0,110.8 341.0,116.8" fill="currentColor"/>
+<line x1="190.0" y1="145.0" x2="190.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="190.0,10.0 187.0,16.0 193.0,16.0" fill="currentColor"/>
+<text x="196.0" y="12.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">dB</text>
+<polyline points="45.0,113.8 190.0,113.8 335.0,24.5" fill="none" stroke="#2f6bff" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="139.2,145.0 190.0,113.8" fill="none" stroke="#e5484d" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<circle cx="190.0" cy="113.8" r="4.5" fill="#1f9d55"/>
+<text x="103.0" y="100.8" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">the 1 rules: flat</text>
+<text x="252.5" y="69.1" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">jf/f₁ rules</text>
+<text x="204.0" y="129.8" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">f₁</text>
+<text x="131.6" y="133.8" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">jf/f₁ alone</text>
+</svg>

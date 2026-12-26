@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 130">
+<polyline points="25.0,95.0 55.0,95.0 135.0,35.0 135.0,95.0 185.0,95.0" fill="none" stroke="#2f6bff" stroke-width="2.8" stroke-linejoin="round"/>
+<line x1="105.0" y1="22.0" x2="105.0" y2="104.0" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="105.0" y="118.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">f(t)</text>
+<polyline points="235.0,95.0 285.0,95.0 285.0,35.0 365.0,95.0 395.0,95.0" fill="none" stroke="#e5484d" stroke-width="2.8" stroke-linejoin="round"/>
+<line x1="315.0" y1="22.0" x2="315.0" y2="104.0" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="315.0" y="118.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">transformed twice: f(−t)</text>
+<text x="210.0" y="60.0" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="currentColor">→</text>
+</svg>

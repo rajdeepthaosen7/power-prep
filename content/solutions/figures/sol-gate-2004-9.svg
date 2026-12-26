@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 165">
+<circle cx="105.0" cy="75.0" r="45.0" stroke="#8a8f98" stroke-width="1.6" fill="none"/>
+<text x="105.0" y="17.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">A</text>
+<text x="155.2" y="104.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">B</text>
+<text x="54.8" y="104.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">C</text>
+<polyline points="80.8,61.0 81.6,59.6 82.5,58.3 83.5,57.1 84.5,55.9 85.6,54.8 86.8,53.7 88.1,52.7 89.3,51.8 90.7,50.9 92.1,50.2 93.5,49.5 95.0,48.9 96.5,48.3 98.0,47.9 99.5,47.5 101.1,47.3 102.7,47.1 104.3,47.0 105.9,47.0 107.4,47.1 109.0,47.3 110.6,47.6 112.1,47.9 113.7,48.4 115.1,48.9 116.6,49.5 118.0,50.2 119.4,51.0 120.8,51.9 122.0,52.8 123.3,53.8 124.5,54.9 125.6,56.0 126.6,57.2 127.6,58.4 128.5,59.8 129.3,61.1 130.1,62.5 130.7,63.9 131.3,65.4" fill="none" stroke="#2f6bff" stroke-width="3" stroke-linejoin="round"/>
+<line x1="129.2" y1="61.0" x2="129.8" y2="62.6" stroke="#2f6bff" stroke-width="3"/><polygon points="132.7,71.1 126.0,63.9 133.6,61.3" fill="#2f6bff"/>
+<text x="105.0" y="152.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">A B C = B C A = C A B</text>
+<circle cx="315.0" cy="75.0" r="45.0" stroke="#8a8f98" stroke-width="1.6" fill="none"/>
+<text x="315.0" y="17.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">A</text>
+<text x="365.2" y="104.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">C</text>
+<text x="264.8" y="104.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">B</text>
+<polyline points="339.2,61.0 338.4,59.6 337.5,58.3 336.5,57.1 335.5,55.9 334.4,54.8 333.2,53.7 331.9,52.7 330.7,51.8 329.3,50.9 327.9,50.2 326.5,49.5 325.0,48.9 323.5,48.3 322.0,47.9 320.5,47.5 318.9,47.3 317.3,47.1 315.7,47.0 314.1,47.0 312.6,47.1 311.0,47.3 309.4,47.6 307.9,47.9 306.3,48.4 304.9,48.9 303.4,49.5 302.0,50.2 300.6,51.0 299.2,51.9 298.0,52.8 296.7,53.8 295.5,54.9 294.4,56.0 293.4,57.2 292.4,58.4 291.5,59.8 290.7,61.1 289.9,62.5 289.3,63.9 288.7,65.4" fill="none" stroke="#e5484d" stroke-width="3" stroke-linejoin="round"/>
+<line x1="290.8" y1="61.0" x2="290.2" y2="62.6" stroke="#e5484d" stroke-width="3"/><polygon points="287.3,71.1 286.4,61.3 294.0,63.9" fill="#e5484d"/>
+<text x="315.0" y="152.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">A C B: other way</text>
+</svg>

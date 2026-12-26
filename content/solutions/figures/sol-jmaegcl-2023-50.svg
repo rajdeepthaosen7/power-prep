@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" viewBox="0 0 740 300">
+<rect x="90.0" y="30.0" width="120.0" height="90.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.2"/>
+<path d="M 60 120 L 240 120 L 240 150 L 60 150 Z" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.2"/>
+<rect x="72.0" y="45.0" width="18.0" height="12.0" rx="0" stroke="#d9822b" stroke-width="0.8" fill="#d9822b" fill-opacity="0.6"/>
+<rect x="210.0" y="45.0" width="18.0" height="12.0" rx="0" stroke="#d9822b" stroke-width="0.8" fill="#d9822b" fill-opacity="0.6"/>
+<rect x="72.0" y="63.0" width="18.0" height="12.0" rx="0" stroke="#d9822b" stroke-width="0.8" fill="#d9822b" fill-opacity="0.6"/>
+<rect x="210.0" y="63.0" width="18.0" height="12.0" rx="0" stroke="#d9822b" stroke-width="0.8" fill="#d9822b" fill-opacity="0.6"/>
+<rect x="72.0" y="81.0" width="18.0" height="12.0" rx="0" stroke="#d9822b" stroke-width="0.8" fill="#d9822b" fill-opacity="0.6"/>
+<rect x="210.0" y="81.0" width="18.0" height="12.0" rx="0" stroke="#d9822b" stroke-width="0.8" fill="#d9822b" fill-opacity="0.6"/>
+<rect x="72.0" y="99.0" width="18.0" height="12.0" rx="0" stroke="#d9822b" stroke-width="0.8" fill="#d9822b" fill-opacity="0.6"/>
+<rect x="210.0" y="99.0" width="18.0" height="12.0" rx="0" stroke="#d9822b" stroke-width="0.8" fill="#d9822b" fill-opacity="0.6"/>
+<text x="150.0" y="20.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">main winding on the pole (1-phase AC)</text>
+<rect x="178.0" y="116.0" width="68.0" height="38.0" rx="0" stroke="#e5484d" stroke-width="3.0" fill="none"/>
+<text x="300.0" y="108.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">shading ring (thick copper,</text>
+<text x="300.0" y="124.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">short-circuited)</text>
+<line x1="246.0" y1="130.0" x2="296.0" y2="112.0" stroke="#e5484d" stroke-width="1.0"/>
+<path d="M 30 215 Q 150 170 270 215" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="150.0" y="228.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">rotor</text>
+<line x1="115.0" y1="152.0" x2="115.0" y2="182.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="115.0,190.0 111.4,182.0 118.6,182.0" fill="#2f6bff"/>
+<text x="100.0" y="172.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">φu</text>
+<line x1="212.0" y1="152.0" x2="212.0" y2="182.0" stroke="#8e4ec6" stroke-width="2.2"/><polygon points="212.0,190.0 208.4,182.0 215.6,182.0" fill="#8e4ec6"/>
+<text x="228.0" y="172.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">φs</text>
+<line x1="110.0" y1="262.0" x2="211.0" y2="262.0" stroke="#1f9d55" stroke-width="2.4"/><polygon points="220.0,262.0 211.0,266.1 211.0,257.9" fill="#1f9d55"/>
+<text x="165.0" y="280.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">field moves from unshaded to shaded part</text>
+<line x1="470.0" y1="200.0" x2="591.0" y2="200.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="600.0,200.0 591.0,204.1 591.0,195.9" fill="#2f6bff"/>
+<text x="610.0" y="200.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">φu (unshaded part)</text>
+<line x1="470.0" y1="200.0" x2="557.5" y2="250.5" stroke="#8e4ec6" stroke-width="2.2"/><polygon points="565.3,255.0 555.4,254.0 559.5,247.0" fill="#8e4ec6"/>
+<text x="573.3" y="259.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">φs (shaded part): lags</text>
+<path d="M 513.3 225.0 A 50 50 0 0 0 520.0 200.0" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<text x="559.3" y="222.3" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">small angle</text>
+<text x="560.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">The ring's induced current opposes</text>
+<text x="560.0" y="55.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">changes of flux in the shaded part,</text>
+<text x="560.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">so that flux rises and falls later.</text>
+<text x="560.0" y="85.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Two fluxes, displaced in space and</text>
+<text x="560.0" y="100.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">a little in time: a weak sweep.</text>
+</svg>
