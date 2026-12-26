@@ -25888,30 +25888,78 @@ steady state output be represented as $a_2 F(\omega_2 t + \phi_2)$. Then which o
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'An LTI system is described by the equation $y[n] - 2ay[n-1] + a^2y[n-2] = x[n] - ax[n-1]$. If the LTI system is causal and unstable, then', 'An LTI system is described by the equation $y[n] - 2ay[n-1] + a^2y[n-2] = x[n] - ax[n-1]$.
 If the LTI system is causal and unstable, then
-', '**Idea:** take the z-transform; a causal system is stable only if all its poles are inside the unit circle.
+', '**Answer: (C) $|a| \ge 1$.**
 
-**Steps:**
-1. $H(z) = \dfrac{1 - az^{-1}}{1 - 2az^{-1} + a^2z^{-2}} = \dfrac{1 - az^{-1}}{(1 - az^{-1})^2} = \dfrac{1}{1 - az^{-1}}$.
-2. One pole is cancelled by the zero; one pole remains at $z = a$.
-3. Causal and **unstable** means this pole is on or outside the unit circle: $|a| \ge 1$.
+### The idea
+This equation uses **old outputs** to make the new one. Imagine a rumour: each day the number of people who know it is $a$ times yesterday''s number.
+- $a = 0.5$: it dies out. **Stable.**
+- $a = 2$: it doubles every day. **Unstable.**
+- $a = 1$: it never dies. It is not counted as stable.
 
-**Trap:** forgetting the cancellation and reasoning with a double pole gives the same condition here, but always cancel first.
+So everything depends on the size of $a$ compared with 1.
 
-**Also remember:** $h[n] = a^nu[n]$; it decays only when $|a| < 1$.
+![a = 0.6 dies out, a = 1 stays, a = 1.3 grows](fig:sol-apgcl-2023-12)
+
+```formula
+Causal system: stable only if all poles are **inside** the unit circle, $|z| < 1$.
+```
+
+### This question, step by step
+1. Take the z-transform ($y[n-1] \to z^{-1}Y$):
+$$H = \frac{1 - az^{-1}}{1 - 2az^{-1} + a^2z^{-2}}$$
+2. The bottom is a perfect square: $(1 - az^{-1})^2$.
+3. Cancel one bracket: $H = \dfrac{1}{1 - az^{-1}}$.
+4. One pole is left, at $z = a$. The impulse response is $a^nu[n]$.
+5. **Un**stable means: not inside the circle, so $|a| \ge 1$. Option **(C)**.
+
+### Why not the others
+- **(A) $|a| < 1$** is the condition for **stable**. This is the main trap: the word is "unstable".
+- **(B) $|a| > 0.5$** would come from thinking that $2a$ is the pole.
+- **(D)** A causal system can well be unstable.
+
+```remember
+z-plane: inside the unit circle = dies out. On it = not stable (BIBO). s-plane: left half = dies out.
+```
+
+**Asked before (APSC):** APGCL 2023 Q12.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apgcl-2023-12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'An LTI system is described by the equation $y[n] - 2ay[n-1] + a^2y[n-2] = x[n] - ax[n-1]$. If the LTI system is causal and unstable, then'), stem_md = 'An LTI system is described by the equation $y[n] - 2ay[n-1] + a^2y[n-2] = x[n] - ax[n-1]$.
 If the LTI system is causal and unstable, then
-', solution_md = '**Idea:** take the z-transform; a causal system is stable only if all its poles are inside the unit circle.
+', solution_md = '**Answer: (C) $|a| \ge 1$.**
 
-**Steps:**
-1. $H(z) = \dfrac{1 - az^{-1}}{1 - 2az^{-1} + a^2z^{-2}} = \dfrac{1 - az^{-1}}{(1 - az^{-1})^2} = \dfrac{1}{1 - az^{-1}}$.
-2. One pole is cancelled by the zero; one pole remains at $z = a$.
-3. Causal and **unstable** means this pole is on or outside the unit circle: $|a| \ge 1$.
+### The idea
+This equation uses **old outputs** to make the new one. Imagine a rumour: each day the number of people who know it is $a$ times yesterday''s number.
+- $a = 0.5$: it dies out. **Stable.**
+- $a = 2$: it doubles every day. **Unstable.**
+- $a = 1$: it never dies. It is not counted as stable.
 
-**Trap:** forgetting the cancellation and reasoning with a double pole gives the same condition here, but always cancel first.
+So everything depends on the size of $a$ compared with 1.
 
-**Also remember:** $h[n] = a^nu[n]$; it decays only when $|a| < 1$.
+![a = 0.6 dies out, a = 1 stays, a = 1.3 grows](fig:sol-apgcl-2023-12)
+
+```formula
+Causal system: stable only if all poles are **inside** the unit circle, $|z| < 1$.
+```
+
+### This question, step by step
+1. Take the z-transform ($y[n-1] \to z^{-1}Y$):
+$$H = \frac{1 - az^{-1}}{1 - 2az^{-1} + a^2z^{-2}}$$
+2. The bottom is a perfect square: $(1 - az^{-1})^2$.
+3. Cancel one bracket: $H = \dfrac{1}{1 - az^{-1}}$.
+4. One pole is left, at $z = a$. The impulse response is $a^nu[n]$.
+5. **Un**stable means: not inside the circle, so $|a| \ge 1$. Option **(C)**.
+
+### Why not the others
+- **(A) $|a| < 1$** is the condition for **stable**. This is the main trap: the word is "unstable".
+- **(B) $|a| > 0.5$** would come from thinking that $2a$ is the pole.
+- **(D)** A causal system can well be unstable.
+
+```remember
+z-plane: inside the unit circle = dies out. On it = not stable (BIBO). s-plane: left half = dies out.
+```
+
+**Asked before (APSC):** APGCL 2023 Q12.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25922,6 +25970,60 @@ If the LTI system is causal and unstable, then
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$|a| \ge 1$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Not possible', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apgcl-2023-12', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 190">
+<line x1="45.0" y1="155.0" x2="355.0" y2="155.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="357.0,155.0 351.0,152.0 351.0,158.0" fill="currentColor"/>
+<line x1="45.0" y1="155.0" x2="45.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="45.0,10.0 42.0,16.0 48.0,16.0" fill="currentColor"/>
+<text x="355.0" y="185.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">n</text>
+<text x="51.0" y="12.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">aⁿ</text>
+<line x1="39.0" y1="155.0" x2="39.0" y2="128.0" stroke="#1f9d55" stroke-width="2.4"/>
+<circle cx="39.0" cy="128.0" r="3" fill="#1f9d55"/>
+<line x1="80.1" y1="155.0" x2="80.1" y2="138.8" stroke="#1f9d55" stroke-width="2.4"/>
+<circle cx="80.1" cy="138.8" r="3" fill="#1f9d55"/>
+<line x1="121.2" y1="155.0" x2="121.2" y2="145.3" stroke="#1f9d55" stroke-width="2.4"/>
+<circle cx="121.2" cy="145.3" r="3" fill="#1f9d55"/>
+<line x1="162.3" y1="155.0" x2="162.3" y2="149.2" stroke="#1f9d55" stroke-width="2.4"/>
+<circle cx="162.3" cy="149.2" r="3" fill="#1f9d55"/>
+<line x1="203.4" y1="155.0" x2="203.4" y2="151.5" stroke="#1f9d55" stroke-width="2.4"/>
+<circle cx="203.4" cy="151.5" r="3" fill="#1f9d55"/>
+<line x1="244.5" y1="155.0" x2="244.5" y2="152.9" stroke="#1f9d55" stroke-width="2.4"/>
+<circle cx="244.5" cy="152.9" r="3" fill="#1f9d55"/>
+<line x1="285.6" y1="155.0" x2="285.6" y2="153.7" stroke="#1f9d55" stroke-width="2.4"/>
+<circle cx="285.6" cy="153.7" r="3" fill="#1f9d55"/>
+<line x1="45.0" y1="155.0" x2="45.0" y2="128.0" stroke="#d9822b" stroke-width="2.4"/>
+<circle cx="45.0" cy="128.0" r="3" fill="#d9822b"/>
+<line x1="86.1" y1="155.0" x2="86.1" y2="128.0" stroke="#d9822b" stroke-width="2.4"/>
+<circle cx="86.1" cy="128.0" r="3" fill="#d9822b"/>
+<line x1="127.2" y1="155.0" x2="127.2" y2="128.0" stroke="#d9822b" stroke-width="2.4"/>
+<circle cx="127.2" cy="128.0" r="3" fill="#d9822b"/>
+<line x1="168.3" y1="155.0" x2="168.3" y2="128.0" stroke="#d9822b" stroke-width="2.4"/>
+<circle cx="168.3" cy="128.0" r="3" fill="#d9822b"/>
+<line x1="209.4" y1="155.0" x2="209.4" y2="128.0" stroke="#d9822b" stroke-width="2.4"/>
+<circle cx="209.4" cy="128.0" r="3" fill="#d9822b"/>
+<line x1="250.5" y1="155.0" x2="250.5" y2="128.0" stroke="#d9822b" stroke-width="2.4"/>
+<circle cx="250.5" cy="128.0" r="3" fill="#d9822b"/>
+<line x1="291.6" y1="155.0" x2="291.6" y2="128.0" stroke="#d9822b" stroke-width="2.4"/>
+<circle cx="291.6" cy="128.0" r="3" fill="#d9822b"/>
+<line x1="51.0" y1="155.0" x2="51.0" y2="128.0" stroke="#e5484d" stroke-width="2.4"/>
+<circle cx="51.0" cy="128.0" r="3" fill="#e5484d"/>
+<line x1="92.1" y1="155.0" x2="92.1" y2="119.9" stroke="#e5484d" stroke-width="2.4"/>
+<circle cx="92.1" cy="119.9" r="3" fill="#e5484d"/>
+<line x1="133.2" y1="155.0" x2="133.2" y2="109.4" stroke="#e5484d" stroke-width="2.4"/>
+<circle cx="133.2" cy="109.4" r="3" fill="#e5484d"/>
+<line x1="174.3" y1="155.0" x2="174.3" y2="95.7" stroke="#e5484d" stroke-width="2.4"/>
+<circle cx="174.3" cy="95.7" r="3" fill="#e5484d"/>
+<line x1="215.4" y1="155.0" x2="215.4" y2="77.9" stroke="#e5484d" stroke-width="2.4"/>
+<circle cx="215.4" cy="77.9" r="3" fill="#e5484d"/>
+<line x1="256.5" y1="155.0" x2="256.5" y2="54.8" stroke="#e5484d" stroke-width="2.4"/>
+<circle cx="256.5" cy="54.8" r="3" fill="#e5484d"/>
+<line x1="297.6" y1="155.0" x2="297.6" y2="24.7" stroke="#e5484d" stroke-width="2.4"/>
+<circle cx="297.6" cy="24.7" r="3" fill="#e5484d"/>
+<text x="315.9" y="30.8" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">1.3 grows</text>
+<text x="315.9" y="124.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b">1 stays</text>
+<text x="315.9" y="146.9" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">0.6 dies</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-causality-stability');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
@@ -30223,29 +30325,67 @@ $a^nu[n] \to \dfrac{z}{z - a}$. Put $a = 1$: the unit step. $\delta[n] \to 1$. I
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'If $x[n] = (1/3)^{|n|} - (1/2)^n u[n]$, then the region of convergence (ROC) of its Z-transform in the Z-plane will be', 'If $x[n] = (1/3)^{|n|} - (1/2)^n u[n]$, then the region of convergence (ROC) of its Z-transform in the Z-plane will be
-', '**Idea:** The ROC of a sum is the **overlap** of the separate ROCs.
+', '**Answer: (C) $\dfrac12 < |z| < 3$.**
 
-**Steps:**
-1. $(1/3)^{|n|}$ = right-sided part $(1/3)^n u[n]$ (ROC $|z| > 1/3$) + left-sided part $3^{n}u[-n-1]$ (ROC $|z| < 3$) → $\dfrac13 < |z| < 3$.
-2. $(1/2)^n u[n]$ → $|z| > \dfrac12$.
-3. Overlap: $\dfrac12 < |z| < 3$: option **C**.
+### The idea
+The z-transform is an endless sum. It has a value only for those $z$ for which the sum does not run away. This area is the **region of convergence** (ROC).
 
-**Trap:** Option A forgets the second term; the larger right-sided pole (1/2) sets the inner edge.
+- A signal that goes on to the **right** ($n \to +\infty$): ROC is **outside** a circle.
+- A signal that goes on to the **left**: ROC is **inside** a circle.
+- Several parts added: all must converge, so take the **overlap**.
 
-**Also remember:** right-sided → outside the outermost pole; left-sided → inside the innermost pole; two-sided → a ring.
+![Outside 1/2 and inside 3: the ring where all parts converge](fig:sol-gate-2012-8)
+
+```formula
+$a^nu[n]$ → $|z| > |a|$.   Left-sided with pole $b$ → $|z| < |b|$.
+```
+
+### This question, step by step
+1. $\left(\frac13\right)^{|n|}$ goes to both sides. Right half: $\left(\frac13\right)^n$ → $|z| > \frac13$.
+2. Left half ($n < 0$): $\left(\frac13\right)^{-n} = 3^n$ → $|z| < 3$.
+3. $\left(\frac12\right)^nu[n]$ → $|z| > \frac12$.
+4. Overlap: bigger than $\frac13$ **and** bigger than $\frac12$ **and** smaller than 3. So $\frac12 < |z| < 3$. Option **(C)**.
+
+### Why not the others
+- **(A)** forgets the second signal. This is the main trap.
+- **(B)** $\frac13 < |z| < \frac12$ treats $\left(\frac12\right)^nu[n]$ as left-sided.
+- **(D)** forgets that there is a left-sided part.
+
+```remember
+For "greater than" take the **largest** number, for "less than" take the **smallest**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2012-8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If $x[n] = (1/3)^{|n|} - (1/2)^n u[n]$, then the region of convergence (ROC) of its Z-transform in the Z-plane will be'), stem_md = 'If $x[n] = (1/3)^{|n|} - (1/2)^n u[n]$, then the region of convergence (ROC) of its Z-transform in the Z-plane will be
-', solution_md = '**Idea:** The ROC of a sum is the **overlap** of the separate ROCs.
+', solution_md = '**Answer: (C) $\dfrac12 < |z| < 3$.**
 
-**Steps:**
-1. $(1/3)^{|n|}$ = right-sided part $(1/3)^n u[n]$ (ROC $|z| > 1/3$) + left-sided part $3^{n}u[-n-1]$ (ROC $|z| < 3$) → $\dfrac13 < |z| < 3$.
-2. $(1/2)^n u[n]$ → $|z| > \dfrac12$.
-3. Overlap: $\dfrac12 < |z| < 3$: option **C**.
+### The idea
+The z-transform is an endless sum. It has a value only for those $z$ for which the sum does not run away. This area is the **region of convergence** (ROC).
 
-**Trap:** Option A forgets the second term; the larger right-sided pole (1/2) sets the inner edge.
+- A signal that goes on to the **right** ($n \to +\infty$): ROC is **outside** a circle.
+- A signal that goes on to the **left**: ROC is **inside** a circle.
+- Several parts added: all must converge, so take the **overlap**.
 
-**Also remember:** right-sided → outside the outermost pole; left-sided → inside the innermost pole; two-sided → a ring.
+![Outside 1/2 and inside 3: the ring where all parts converge](fig:sol-gate-2012-8)
+
+```formula
+$a^nu[n]$ → $|z| > |a|$.   Left-sided with pole $b$ → $|z| < |b|$.
+```
+
+### This question, step by step
+1. $\left(\frac13\right)^{|n|}$ goes to both sides. Right half: $\left(\frac13\right)^n$ → $|z| > \frac13$.
+2. Left half ($n < 0$): $\left(\frac13\right)^{-n} = 3^n$ → $|z| < 3$.
+3. $\left(\frac12\right)^nu[n]$ → $|z| > \frac12$.
+4. Overlap: bigger than $\frac13$ **and** bigger than $\frac12$ **and** smaller than 3. So $\frac12 < |z| < 3$. Option **(C)**.
+
+### Why not the others
+- **(A)** forgets the second signal. This is the main trap.
+- **(B)** $\frac13 < |z| < \frac12$ treats $\left(\frac12\right)^nu[n]$ as left-sided.
+- **(D)** forgets that there is a left-sided part.
+
+```remember
+For "greater than" take the **largest** number, for "less than" take the **smallest**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2012-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '8', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -30256,6 +30396,18 @@ $a^nu[n] \to \dfrac{z}{z - a}$. Put $a = 1$: the unit step. $\delta[n] \to 1$. I
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac12 < |z| < 3$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac13 < |z|$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2012-8', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 200">
+<path d="M200 12 a88 88 0 1 0 .1 0 z M200 80 a20 20 0 1 1 -.1 0 z" fill="#1f9d55" fill-opacity=".2" fill-rule="evenodd"/>
+<circle cx="200.0" cy="100.0" r="88.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<circle cx="200.0" cy="100.0" r="20.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<circle cx="200" cy="100" r="13" fill="none" stroke="#8a8f98" stroke-width="1.8" stroke-dasharray="6 4"/>
+<line x1="95.0" y1="100.0" x2="303.0" y2="100.0" stroke="#8a8f98" stroke-width="1.2"/><polygon points="312.0,100.0 303.0,104.0 303.0,96.0" fill="#8a8f98"/>
+<line x1="200.0" y1="195.0" x2="200.0" y2="14.0" stroke="#8a8f98" stroke-width="1.2"/><polygon points="200.0,5.0 204.1,14.0 195.9,14.0" fill="#8a8f98"/>
+<text x="296.0" y="114.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">3</text>
+<text x="224.0" y="114.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">½</text>
+<text x="200.0" y="52.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">ROC</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg7-roc');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';

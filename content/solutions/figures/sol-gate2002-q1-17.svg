@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 190">
+<circle cx="200.0" cy="45.0" r="15.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<line x1="30.0" y1="165.0" x2="390.0" y2="165.0" stroke="currentColor" stroke-width="3"/>
+<rect x="30" y="166" width="360" height="12" rx="2" fill="#8a8f98" fill-opacity="0.3" stroke="none" stroke-width="1.8"/>
+<path d="M185.8 40.2 Q110.8 80.2 60.0 163" fill="none" stroke="#e5484d" stroke-width="1.8"/>
+<path d="M186.0 50.4 Q131.0 90.4 100.0 163" fill="none" stroke="#e5484d" stroke-width="1.8"/>
+<path d="M190.3 56.5 Q158.3 96.5 138.0 163" fill="none" stroke="#e5484d" stroke-width="1.8"/>
+<path d="M195.1 59.2 Q181.1 99.2 170.0 163" fill="none" stroke="#e5484d" stroke-width="1.8"/>
+<path d="M200.0 60.0 Q200.0 100.0 200.0 163" fill="none" stroke="#e5484d" stroke-width="1.8"/>
+<path d="M204.9 59.2 Q218.9 99.2 230.0 163" fill="none" stroke="#e5484d" stroke-width="1.8"/>
+<path d="M209.7 56.5 Q241.7 96.5 262.0 163" fill="none" stroke="#e5484d" stroke-width="1.8"/>
+<path d="M214.0 50.4 Q269.0 90.4 300.0 163" fill="none" stroke="#e5484d" stroke-width="1.8"/>
+<path d="M214.2 40.2 Q289.2 80.2 340.0 163" fill="none" stroke="#e5484d" stroke-width="1.8"/>
+<line x1="290.0" y1="40.0" x2="230.6" y2="57.5" stroke="#d9822b" stroke-width="2.4"/><polygon points="222.0,60.0 229.5,53.6 231.8,61.3" fill="#d9822b"/>
+<text x="330.0" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">crowded: strongest</text>
+</svg>

@@ -27571,19 +27571,75 @@ At 50 Hz the wavelength is 6000 km, so 1 radian = 955 km and 1° ≈ 16.7 km. Pr
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A transmission line having a surge impedance of 400 Ω is connected with a cable which has surge impedance of 40 Ω. A surge magnitude of 100 kV is travelling...', 'A transmission line having a surge impedance of 400 Ω is connected with a cable which has surge impedance of 40 Ω. A surge magnitude of 100 kV is travelling from the transmission line towards the cable. The transmitted voltage will be
-', '**Idea:** transmitted voltage $= \dfrac{2Z_2}{Z_1 + Z_2}V$.
+', '**Answer: (C) 18.18 kV.**
 
-**Steps:** $\dfrac{2 \times 40}{400 + 40} \times 100 = 18.18$ kV **(C)**.
+### The idea
+Lightning sends a wave of 100 kV along a line. At the end the line is joined to a cable. A line has a high surge impedance (400 Ω), a cable a low one (40 Ω). At the joint the wave meets something new. A part goes on into the cable, a part is thrown back.
 
-**Note:** the voltage entering a low-impedance cable is much smaller than the incident surge.
+A cable has a big capacitance. It swallows charge easily without its voltage rising much. So only a **small** voltage goes in.
+
+![100 kV arrives, 18 kV goes on into the cable, −82 kV is thrown back](fig:sol-eiped-2024-58)
+
+```formula
+$$V_\text{on} = \frac{2Z_2}{Z_1 + Z_2}\,V, \qquad V_\text{back} = \frac{Z_2 - Z_1}{Z_1 + Z_2}\,V$$
+$Z_1$ = where the wave comes from, $Z_2$ = where it goes
+```
+
+### This question, step by step
+1. $Z_1 = 400$, $Z_2 = 40$.
+2. $\dfrac{2 \times 40}{440} = \dfrac{80}{440} = 0.1818$.
+3. $0.1818 \times 100 = 18.18$ kV. Option **(C)**.
+
+**Check:** back: $\dfrac{40 - 400}{440} \times 100 = -81.8$ kV. And $100 - 81.8 = 18.2$ ✓. At the joint both sides must have the same voltage.
+
+### Why not the others
+- **(D) 36.36 kV** is twice the answer: a factor 2 too much.
+- **(A) 100 kV** would be with equal impedances: no change.
+- **(B)** fits no formula.
+
+The big trap is to exchange $Z_1$ and $Z_2$: $\dfrac{800}{440} \times 100 = 182$ kV. That would be the wave from the cable **into** the line.
+
+```remember
+Into low impedance: small voltage. This is why a short cable protects a transformer. Open end: the voltage **doubles**.
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q58.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-58', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A transmission line having a surge impedance of 400 Ω is connected with a cable which has surge impedance of 40 Ω. A surge magnitude of 100 kV is travelling...'), stem_md = 'A transmission line having a surge impedance of 400 Ω is connected with a cable which has surge impedance of 40 Ω. A surge magnitude of 100 kV is travelling from the transmission line towards the cable. The transmitted voltage will be
-', solution_md = '**Idea:** transmitted voltage $= \dfrac{2Z_2}{Z_1 + Z_2}V$.
+', solution_md = '**Answer: (C) 18.18 kV.**
 
-**Steps:** $\dfrac{2 \times 40}{400 + 40} \times 100 = 18.18$ kV **(C)**.
+### The idea
+Lightning sends a wave of 100 kV along a line. At the end the line is joined to a cable. A line has a high surge impedance (400 Ω), a cable a low one (40 Ω). At the joint the wave meets something new. A part goes on into the cable, a part is thrown back.
 
-**Note:** the voltage entering a low-impedance cable is much smaller than the incident surge.
+A cable has a big capacitance. It swallows charge easily without its voltage rising much. So only a **small** voltage goes in.
+
+![100 kV arrives, 18 kV goes on into the cable, −82 kV is thrown back](fig:sol-eiped-2024-58)
+
+```formula
+$$V_\text{on} = \frac{2Z_2}{Z_1 + Z_2}\,V, \qquad V_\text{back} = \frac{Z_2 - Z_1}{Z_1 + Z_2}\,V$$
+$Z_1$ = where the wave comes from, $Z_2$ = where it goes
+```
+
+### This question, step by step
+1. $Z_1 = 400$, $Z_2 = 40$.
+2. $\dfrac{2 \times 40}{440} = \dfrac{80}{440} = 0.1818$.
+3. $0.1818 \times 100 = 18.18$ kV. Option **(C)**.
+
+**Check:** back: $\dfrac{40 - 400}{440} \times 100 = -81.8$ kV. And $100 - 81.8 = 18.2$ ✓. At the joint both sides must have the same voltage.
+
+### Why not the others
+- **(D) 36.36 kV** is twice the answer: a factor 2 too much.
+- **(A) 100 kV** would be with equal impedances: no change.
+- **(B)** fits no formula.
+
+The big trap is to exchange $Z_1$ and $Z_2$: $\dfrac{800}{440} \times 100 = 182$ kV. That would be the wave from the cable **into** the line.
+
+```remember
+Into low impedance: small voltage. This is why a short cable protects a transformer. Open end: the voltage **doubles**.
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q58.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-58', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '58', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27594,6 +27650,21 @@ At 50 Hz the wavelength is 6000 km, so 1 radian = 955 km and 1° ≈ 16.7 km. Pr
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '18.18 kV', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '36.36 kV', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-eiped-2024-58', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 150">
+<line x1="20.0" y1="100.0" x2="240.0" y2="100.0" stroke="currentColor" stroke-width="2.4"/>
+<line x1="240.0" y1="100.0" x2="415.0" y2="100.0" stroke="#d9822b" stroke-width="8"/>
+<text x="110.0" y="122.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">line 400 Ω</text>
+<text x="325.0" y="124.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">cable 40 Ω</text>
+<rect x="30" y="30" width="80" height="70" rx="2" fill="#2f6bff" fill-opacity="0.14" stroke="#2f6bff" stroke-width="1.8"/>
+<line x1="114.0" y1="45.0" x2="151.0" y2="45.0" stroke="#2f6bff" stroke-width="2.6"/><polygon points="160.0,45.0 151.0,49.0 151.0,41.0" fill="#2f6bff"/>
+<text x="70.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">100 kV comes</text>
+<rect x="270" y="87" width="70" height="13" rx="2" fill="#1f9d55" fill-opacity="0.4" stroke="#1f9d55" stroke-width="1.8"/>
+<line x1="345.0" y1="86.0" x2="381.0" y2="86.0" stroke="#1f9d55" stroke-width="2.6"/><polygon points="390.0,86.0 381.0,90.0 381.0,82.0" fill="#1f9d55"/>
+<text x="325.0" y="68.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">18.18 kV goes in</text>
+<circle cx="240.0" cy="100.0" r="5" fill="#e5484d"/>
+<text x="210.0" y="142.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">81.8 kV is thrown back</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps6-travelling-waves');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -36525,27 +36596,61 @@ IDMT: **inverse** at first, **flat** later. The flat part is iron **saturation**
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The transmission line distance protection relay having the property of being inherently directional is', 'The transmission line distance protection relay having the property of being inherently directional is
-', '**Idea:** Look at the R–X diagram.
+', '**Answer: (B) MHO relay.**
 
-**Steps:** The **mho** characteristic is a circle **through the origin**: it covers only the forward direction. A plain impedance relay is a circle centred at the origin (non-directional).
+### The idea
+A distance relay measures $Z = \dfrac VI$ and draws the point in the $R$-$X$ picture. If the point falls inside its circle, it trips.
 
-**Trap:** Reactance relays need a directional element added.
+A fault **in front** of the relay (on its own line) lies in the first quarter: $R$ and $X$ positive. A fault **behind** it (in the station or on another line) lies in the opposite quarter: both negative.
 
-**Also remember:** mho → long lines (least affected by power swings); reactance → short lines (unaffected by arc resistance).
+The relay should trip only for faults in front. That is "directional".
 
-**Asked before (APSC):** AEGCL 2023 Q37 (main relay for 90 % of line in the forward direction: mho)
+![The impedance circle also covers faults behind; the mho circle passes through the origin and looks only forward](fig:sol-gate-2004-15)
+
+```formula
+**Impedance** relay: circle **round** the origin → sees both sides.
+**Mho** relay: circle **through** the origin → sees only the front.
+```
+
+The mho relay needs no extra help to know the direction. Option **(B)**.
+
+### Why not the others
+- **(A)** The impedance circle covers the back side too. It needs an extra directional relay. This is the main trap.
+- **(D)** The reactance relay is a horizontal line. Everything below it, also behind, trips.
+- **(C)** The ohm relay is a slanting straight line. It is mostly used as a helper (blinder).
+
+```remember
+**Mho** for **long** lines (hardly disturbed by power swings), **reactance** for **short** lines (does not mind arc resistance), **impedance** for medium lines.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2004-15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The transmission line distance protection relay having the property of being inherently directional is'), stem_md = 'The transmission line distance protection relay having the property of being inherently directional is
-', solution_md = '**Idea:** Look at the R–X diagram.
+', solution_md = '**Answer: (B) MHO relay.**
 
-**Steps:** The **mho** characteristic is a circle **through the origin**: it covers only the forward direction. A plain impedance relay is a circle centred at the origin (non-directional).
+### The idea
+A distance relay measures $Z = \dfrac VI$ and draws the point in the $R$-$X$ picture. If the point falls inside its circle, it trips.
 
-**Trap:** Reactance relays need a directional element added.
+A fault **in front** of the relay (on its own line) lies in the first quarter: $R$ and $X$ positive. A fault **behind** it (in the station or on another line) lies in the opposite quarter: both negative.
 
-**Also remember:** mho → long lines (least affected by power swings); reactance → short lines (unaffected by arc resistance).
+The relay should trip only for faults in front. That is "directional".
 
-**Asked before (APSC):** AEGCL 2023 Q37 (main relay for 90 % of line in the forward direction: mho)
+![The impedance circle also covers faults behind; the mho circle passes through the origin and looks only forward](fig:sol-gate-2004-15)
+
+```formula
+**Impedance** relay: circle **round** the origin → sees both sides.
+**Mho** relay: circle **through** the origin → sees only the front.
+```
+
+The mho relay needs no extra help to know the direction. Option **(B)**.
+
+### Why not the others
+- **(A)** The impedance circle covers the back side too. It needs an extra directional relay. This is the main trap.
+- **(D)** The reactance relay is a horizontal line. Everything below it, also behind, trips.
+- **(C)** The ohm relay is a slanting straight line. It is mostly used as a helper (blinder).
+
+```remember
+**Mho** for **long** lines (hardly disturbed by power swings), **reactance** for **short** lines (does not mind arc resistance), **impedance** for medium lines.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2004-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -36556,6 +36661,29 @@ IDMT: **inverse** at first, **flat** later. The flat part is iron **saturation**
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'OHM relay', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'reactance relay', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2004-15', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 202">
+<line x1="17.0" y1="95.0" x2="188.0" y2="95.0" stroke="#8a8f98" stroke-width="1.3"/><polygon points="197.0,95.0 188.0,99.0 188.0,91.0" fill="#8a8f98"/>
+<line x1="105.0" y1="180.0" x2="105.0" y2="23.0" stroke="#8a8f98" stroke-width="1.3"/><polygon points="105.0,14.0 109.0,23.0 101.0,23.0" fill="#8a8f98"/>
+<circle cx="105.0" cy="95.0" r="58.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<text x="195.0" y="109.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R</text>
+<text x="117.0" y="14.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">X</text>
+<text x="105.0" y="192.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">impedance: sees both</text>
+<circle cx="131.0" cy="58.0" r="5" fill="#1f9d55"/>
+<text x="139.0" y="52.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">front</text>
+<circle cx="79.0" cy="132.0" r="5" fill="#d9822b"/>
+<text x="71.0" y="140.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#d9822b">behind</text>
+<line x1="232.0" y1="95.0" x2="403.0" y2="95.0" stroke="#8a8f98" stroke-width="1.3"/><polygon points="412.0,95.0 403.0,99.0 403.0,91.0" fill="#8a8f98"/>
+<line x1="320.0" y1="180.0" x2="320.0" y2="23.0" stroke="#8a8f98" stroke-width="1.3"/><polygon points="320.0,14.0 324.1,23.0 315.9,23.0" fill="#8a8f98"/>
+<circle cx="344.0" cy="61.0" r="41.6" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.18"/>
+<text x="410.0" y="109.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R</text>
+<text x="332.0" y="14.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">X</text>
+<text x="320.0" y="192.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">mho: only the front</text>
+<circle cx="346.0" cy="58.0" r="5" fill="#1f9d55"/>
+<text x="354.0" y="52.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">front</text>
+<circle cx="294.0" cy="132.0" r="5" fill="#d9822b"/>
+<text x="286.0" y="140.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#d9822b">behind</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps15-distance');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';

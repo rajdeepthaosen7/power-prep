@@ -2898,17 +2898,71 @@ Inputs 00, 01, 10 give 1; input 11 gives 0: that is NAND.
     VALUES (subj, tid, 'THEORY', 'The output Y of the logic circuit given below is', 'The output Y of the logic circuit given below is
 
 ![X goes to one input of an XOR gate directly and to the other input through a NOT gate.](fig:q-gate2011-24)
-', '**Idea used:** $X \oplus \bar X = 1$ (see *Logic gates → XOR: parity and special properties*, Worked example 1, which is this circuit).
+', '**Answer: (A) 1.**
 
-**Answer: (A).** *(Our solution; GATE 2011 key not in the dump.)*
+### The idea
+An **EX-OR** gate asks one question: are my two inputs **different**? If yes, it gives 1. If they are the same, it gives 0.
+
+Now look at the inputs here. One is $X$. The other is $X$ turned over by a NOT gate, so $\bar X$. Can $X$ and $\bar X$ ever be the same? Never. If one is 0, the other is 1.
+
+![X and its opposite are always different, so the EX-OR always gives 1](fig:sol-gate-2011-24)
+
+```formula
+$$X \oplus \bar X = 1 \qquad\text{always}$$
+```
+
+### This question, step by step
+
+| $X$ | $\bar X$ | Different? | Y |
+|---|---|---|---|
+| 0 | 1 | yes | 1 |
+| 1 | 0 | yes | 1 |
+
+So Y = 1, whatever $X$ is. Option **(A)**.
+
+### Why not the others
+- **(B) 0** is what we would get if both inputs were the same wire: $X \oplus X = 0$. This is the main trap. Look for the NOT gate.
+- **(C)** would need the second input fixed at 0: $X \oplus 0 = X$.
+- **(D)** would need the second input fixed at 1: $X \oplus 1 = \bar X$.
+
+```remember
+Four facts about EX-OR: with itself → 0, with its opposite → 1, with 0 → passes it, with 1 → turns it over.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2011-24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The output Y of the logic circuit given below is'), stem_md = 'The output Y of the logic circuit given below is
 
 ![X goes to one input of an XOR gate directly and to the other input through a NOT gate.](fig:q-gate2011-24)
-', solution_md = '**Idea used:** $X \oplus \bar X = 1$ (see *Logic gates → XOR: parity and special properties*, Worked example 1, which is this circuit).
+', solution_md = '**Answer: (A) 1.**
 
-**Answer: (A).** *(Our solution; GATE 2011 key not in the dump.)*
+### The idea
+An **EX-OR** gate asks one question: are my two inputs **different**? If yes, it gives 1. If they are the same, it gives 0.
+
+Now look at the inputs here. One is $X$. The other is $X$ turned over by a NOT gate, so $\bar X$. Can $X$ and $\bar X$ ever be the same? Never. If one is 0, the other is 1.
+
+![X and its opposite are always different, so the EX-OR always gives 1](fig:sol-gate-2011-24)
+
+```formula
+$$X \oplus \bar X = 1 \qquad\text{always}$$
+```
+
+### This question, step by step
+
+| $X$ | $\bar X$ | Different? | Y |
+|---|---|---|---|
+| 0 | 1 | yes | 1 |
+| 1 | 0 | yes | 1 |
+
+So Y = 1, whatever $X$ is. Option **(A)**.
+
+### Why not the others
+- **(B) 0** is what we would get if both inputs were the same wire: $X \oplus X = 0$. This is the main trap. Look for the NOT gate.
+- **(C)** would need the second input fixed at 0: $X \oplus 0 = X$.
+- **(D)** would need the second input fixed at 1: $X \oplus 1 = \bar X$.
+
+```remember
+Four facts about EX-OR: with itself → 0, with its opposite → 1, with 0 → passes it, with 1 → turns it over.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2011-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -2937,6 +2991,22 @@ Inputs 00, 01, 10 give 1; input 11 gives 0: that is NAND.
 <text x="222.0" y="40.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Y</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2011-24', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 120">
+<text x="30.0" y="60.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">X</text>
+<polyline points="44.0,60.0 70.0,60.0 70.0,35.0 240.0,35.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="70.0,60.0 70.0,85.0 110.0,85.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="110.0,70.0 110.0,100.0 138.0,85.0 110.0,70.0" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="143.0" cy="85.0" r="4.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<polyline points="148.0,85.0 240.0,85.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="190.0" y="22.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">X</text>
+<text x="190.0" y="102.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">not X</text>
+<rect x="240.0" y="24.0" width="80.0" height="72.0" rx="6" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="280.0" y="52.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">different?</text>
+<text x="280.0" y="68.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">always</text>
+<polyline points="320.0,60.0 350.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="362.0" y="60.0" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">1</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad1-logic-gates');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -7509,23 +7579,77 @@ Knock-out: number of 2×1 MUXes = inputs **minus 1**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a 4×1 multiplexer with select lines $S1 = A$ (MSB) and $S0 = B$, the output is $F = A \oplus B$. The required inputs $I3I2I1I0$ are', 'In a 4×1 multiplexer with select lines $S_1 = A$ (MSB) and $S_0 = B$, the output is $F = A \oplus B$. The required inputs $I_3I_2I_1I_0$ are
-', '**Idea:** Input $I_k$ is the value of F when $AB = k$ in binary.
+', '**Answer: (B) 0110.**
 
-**Steps:** $AB = 00 \to 0$ ($I_0$), $01 \to 1$ ($I_1$), $10 \to 1$ ($I_2$), $11 \to 0$ ($I_3$). $I_3I_2I_1I_0 = $ **0110**.
+### The idea
+A multiplexer with four inputs is a table with four boxes, $I_0$ to $I_3$. The select lines $AB$ choose the box. To make it an EX-OR, write the EX-OR''s answers into the boxes.
 
-**Trap:** Writing the bits in the order $I_0I_1I_2I_3$.
+![A 4-to-1 multiplexer: the select bits choose which input reaches the output](fig:sol-gate-2015-s1-25)
 
-**Also remember:** any function of $n$ variables fits a $2^n$:1 MUX by putting its truth table on the inputs.
+```formula
+EX-OR: 1 when A and B are **different**
+```
+
+### This question, step by step
+
+| $A$ | $B$ | Box | $A \oplus B$ |
+|---|---|---|---|
+| 0 | 0 | $I_0$ | 0 |
+| 0 | 1 | $I_1$ | 1 |
+| 1 | 0 | $I_2$ | 1 |
+| 1 | 1 | $I_3$ | 0 |
+
+The question wants them in the order $I_3I_2I_1I_0$: 0, 1, 1, 0. So 0110. Option **(B)**.
+
+Here the order does not matter, because 0110 reads the same from both sides. In other questions it does! So always look at the order.
+
+### Why not the others
+- **(A) 1010:** $I_1 = 1$ and $I_3 = 1$: this is $F = B$.
+- **(C) 1000:** only $I_3 = 1$: this is AND.
+- **(D) 1110:** $I_1, I_2, I_3$ are 1: this is OR.
+
+So the four options are four different gates. That is a nice way to remember them.
+
+```remember
+AND 1000, OR 1110, EX-OR 0110, NAND 0111, NOR 0001, EX-NOR 1001 (all as $I_3I_2I_1I_0$).
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2015-s1-25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a 4×1 multiplexer with select lines $S1 = A$ (MSB) and $S0 = B$, the output is $F = A \oplus B$. The required inputs $I3I2I1I0$ are'), stem_md = 'In a 4×1 multiplexer with select lines $S_1 = A$ (MSB) and $S_0 = B$, the output is $F = A \oplus B$. The required inputs $I_3I_2I_1I_0$ are
-', solution_md = '**Idea:** Input $I_k$ is the value of F when $AB = k$ in binary.
+', solution_md = '**Answer: (B) 0110.**
 
-**Steps:** $AB = 00 \to 0$ ($I_0$), $01 \to 1$ ($I_1$), $10 \to 1$ ($I_2$), $11 \to 0$ ($I_3$). $I_3I_2I_1I_0 = $ **0110**.
+### The idea
+A multiplexer with four inputs is a table with four boxes, $I_0$ to $I_3$. The select lines $AB$ choose the box. To make it an EX-OR, write the EX-OR''s answers into the boxes.
 
-**Trap:** Writing the bits in the order $I_0I_1I_2I_3$.
+![A 4-to-1 multiplexer: the select bits choose which input reaches the output](fig:sol-gate-2015-s1-25)
 
-**Also remember:** any function of $n$ variables fits a $2^n$:1 MUX by putting its truth table on the inputs.
+```formula
+EX-OR: 1 when A and B are **different**
+```
+
+### This question, step by step
+
+| $A$ | $B$ | Box | $A \oplus B$ |
+|---|---|---|---|
+| 0 | 0 | $I_0$ | 0 |
+| 0 | 1 | $I_1$ | 1 |
+| 1 | 0 | $I_2$ | 1 |
+| 1 | 1 | $I_3$ | 0 |
+
+The question wants them in the order $I_3I_2I_1I_0$: 0, 1, 1, 0. So 0110. Option **(B)**.
+
+Here the order does not matter, because 0110 reads the same from both sides. In other questions it does! So always look at the order.
+
+### Why not the others
+- **(A) 1010:** $I_1 = 1$ and $I_3 = 1$: this is $F = B$.
+- **(C) 1000:** only $I_3 = 1$: this is AND.
+- **(D) 1110:** $I_1, I_2, I_3$ are 1: this is OR.
+
+So the four options are four different gates. That is a nice way to remember them.
+
+```remember
+AND 1000, OR 1110, EX-OR 0110, NAND 0111, NOR 0001, EX-NOR 1001 (all as $I_3I_2I_1I_0$).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2015-s1-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7536,6 +7660,33 @@ Knock-out: number of 2×1 MUXes = inputs **minus 1**.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1000', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1110', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2015-s1-25', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 320">
+<polygon points="230,50 320,85 320,215 230,250" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="150.0" y1="80.0" x2="230.0" y2="80.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="140.0" y="84.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">I0</text>
+<text x="238.0" y="84.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="150.0" y1="125.0" x2="230.0" y2="125.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="140.0" y="129.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">I1</text>
+<text x="238.0" y="129.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="150.0" y1="170.0" x2="230.0" y2="170.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="140.0" y="174.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">I2</text>
+<text x="238.0" y="174.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="150.0" y1="215.0" x2="230.0" y2="215.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="140.0" y="219.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">I3</text>
+<text x="238.0" y="219.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="320.0" y1="150.0" x2="400.0" y2="150.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="408.0" y="154.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Y</text>
+<line x1="260.0" y1="238.3" x2="260.0" y2="290.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="260.0" y="306.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">S1</text>
+<line x1="295.0" y1="224.7" x2="295.0" y2="290.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="295.0" y="306.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">S0</text>
+<text x="275.0" y="30.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">4 : 1 MUX</text>
+<text x="450.0" y="120.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">the select bits S1 S0 pick</text>
+<text x="450.0" y="136.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">which input reaches Y:</text>
+<text x="450.0" y="158.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">S1 S0 = 10 → Y = I2</text>
+<text x="450.0" y="190.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">2ⁿ inputs need n select lines</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad2-mux');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -7551,23 +7702,75 @@ Knock-out: number of 2×1 MUXes = inputs **minus 1**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'To obtain the Boolean function $F(X, Y) = X\bar Y + \bar X$ with a 4:1 multiplexer whose inputs 0, 1, 2, 3 are P, Q, R, S and whose select lines are $S1 =...', 'To obtain the Boolean function $F(X, Y) = X\bar Y + \bar X$ with a 4:1 multiplexer whose inputs 0, 1, 2, 3 are P, Q, R, S and whose select lines are $S_1 = X$ (MSB) and $S_0 = Y$ (LSB), the inputs PQRS should be
-', '**Idea:** Truth table on the data inputs.
+', '**Answer: (A) 1110.**
 
-**Steps:** $XY = 00$: $F = 1$ (P). $01$: $F = 1$ (Q). $10$: $F = 1\cdot1 = 1$ (R). $11$: $F = 0$ (S). **PQRS = 1110**.
+### The idea
+A 4-to-1 multiplexer is a table with four boxes. The select lines $XY$ say which box is read: 00 → box 0, 01 → box 1, 10 → box 2, 11 → box 3. To make a function, just write its values into the boxes.
 
-**Trap:** Reading S as input 0.
+![A 4-to-1 multiplexer: the select bits choose which input reaches the output](fig:sol-gate-2024-26)
 
-**Also remember:** $X\bar Y + \bar X = \bar X + \bar Y$ = NAND.
+```formula
+Input number $k$ = value of $F$ when $XY$ is $k$ in binary
+```
+
+### This question, step by step
+$F = X\bar Y + \bar X$
+
+| $XY$ | $X\bar Y$ | $\bar X$ | $F$ | Box |
+|---|---|---|---|---|
+| 00 | 0 | 1 | **1** | P |
+| 01 | 0 | 1 | **1** | Q |
+| 10 | 1 | 0 | **1** | R |
+| 11 | 0 | 0 | **0** | S |
+
+PQRS = 1110. Option **(A)**.
+
+**Shortcut:** when is $F = 0$? Only when $\bar X = 0$ (so $X = 1$) and $\bar Y = 0$ (so $Y = 1$). That is box 3, S. So only S is 0.
+
+### Why not the others
+- **(B) 0111** is the same row read from the wrong end: SRQP. This is the main trap. P is input **0**.
+- **(C) 1010** would be $F = \bar Y$.
+- **(D) 0101** would be $F = Y$.
+
+```remember
+$X\bar Y + \bar X = \bar X + \bar Y = \overline{XY}$: it is a NAND. One zero, at 11.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2024-26', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'To obtain the Boolean function $F(X, Y) = X\bar Y + \bar X$ with a 4:1 multiplexer whose inputs 0, 1, 2, 3 are P, Q, R, S and whose select lines are $S1 =...'), stem_md = 'To obtain the Boolean function $F(X, Y) = X\bar Y + \bar X$ with a 4:1 multiplexer whose inputs 0, 1, 2, 3 are P, Q, R, S and whose select lines are $S_1 = X$ (MSB) and $S_0 = Y$ (LSB), the inputs PQRS should be
-', solution_md = '**Idea:** Truth table on the data inputs.
+', solution_md = '**Answer: (A) 1110.**
 
-**Steps:** $XY = 00$: $F = 1$ (P). $01$: $F = 1$ (Q). $10$: $F = 1\cdot1 = 1$ (R). $11$: $F = 0$ (S). **PQRS = 1110**.
+### The idea
+A 4-to-1 multiplexer is a table with four boxes. The select lines $XY$ say which box is read: 00 → box 0, 01 → box 1, 10 → box 2, 11 → box 3. To make a function, just write its values into the boxes.
 
-**Trap:** Reading S as input 0.
+![A 4-to-1 multiplexer: the select bits choose which input reaches the output](fig:sol-gate-2024-26)
 
-**Also remember:** $X\bar Y + \bar X = \bar X + \bar Y$ = NAND.
+```formula
+Input number $k$ = value of $F$ when $XY$ is $k$ in binary
+```
+
+### This question, step by step
+$F = X\bar Y + \bar X$
+
+| $XY$ | $X\bar Y$ | $\bar X$ | $F$ | Box |
+|---|---|---|---|---|
+| 00 | 0 | 1 | **1** | P |
+| 01 | 0 | 1 | **1** | Q |
+| 10 | 1 | 0 | **1** | R |
+| 11 | 0 | 0 | **0** | S |
+
+PQRS = 1110. Option **(A)**.
+
+**Shortcut:** when is $F = 0$? Only when $\bar X = 0$ (so $X = 1$) and $\bar Y = 0$ (so $Y = 1$). That is box 3, S. So only S is 0.
+
+### Why not the others
+- **(B) 0111** is the same row read from the wrong end: SRQP. This is the main trap. P is input **0**.
+- **(C) 1010** would be $F = \bar Y$.
+- **(D) 0101** would be $F = Y$.
+
+```remember
+$X\bar Y + \bar X = \bar X + \bar Y = \overline{XY}$: it is a NAND. One zero, at 11.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2024-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '26', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7578,6 +7781,33 @@ Knock-out: number of 2×1 MUXes = inputs **minus 1**.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1010', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0101', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2024-26', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 320">
+<polygon points="230,50 320,85 320,215 230,250" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="150.0" y1="80.0" x2="230.0" y2="80.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="140.0" y="84.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">I0</text>
+<text x="238.0" y="84.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="150.0" y1="125.0" x2="230.0" y2="125.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="140.0" y="129.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">I1</text>
+<text x="238.0" y="129.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="150.0" y1="170.0" x2="230.0" y2="170.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="140.0" y="174.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">I2</text>
+<text x="238.0" y="174.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="150.0" y1="215.0" x2="230.0" y2="215.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="140.0" y="219.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">I3</text>
+<text x="238.0" y="219.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="320.0" y1="150.0" x2="400.0" y2="150.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="408.0" y="154.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Y</text>
+<line x1="260.0" y1="238.3" x2="260.0" y2="290.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="260.0" y="306.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">S1</text>
+<line x1="295.0" y1="224.7" x2="295.0" y2="290.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="295.0" y="306.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">S0</text>
+<text x="275.0" y="30.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">4 : 1 MUX</text>
+<text x="450.0" y="120.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">the select bits S1 S0 pick</text>
+<text x="450.0" y="136.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">which input reaches Y:</text>
+<text x="450.0" y="158.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">S1 S0 = 10 → Y = I2</text>
+<text x="450.0" y="190.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">2ⁿ inputs need n select lines</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad2-mux');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';

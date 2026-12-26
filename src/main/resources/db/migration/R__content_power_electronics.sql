@@ -17010,15 +17010,63 @@ Converter grade thyristor: slow, $t_q$ 50 to 100 μs, for 50 Hz. Inverter grade:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Natural commutation of a thyristor occurs when', 'Natural commutation of a thyristor occurs when
-', '**Idea used:** see *Turning a thyristor off: commutation → Natural and forced commutation*. On ac the anode current falls to zero by itself; removing the gate current never turns a latched SCR off.
+', '**Answer: (A) anode current becomes zero.**
 
-**Answer: (A).** *(Our solution; APSC key not in the dump.)*
+### The idea
+A thyristor is like a door that locks itself **open**. The gate gives only the push to open it. After that the gate has no more power over it. It stays open as long as enough current flows through it. Only when the current dies does the door close.
+
+How does the current die?
+- **Natural commutation:** on ac, the current comes to zero **by itself** in every cycle. Nature does the work.
+- **Forced commutation:** on dc the current never becomes zero by itself. An extra circuit (a charged capacitor) must push it to zero.
+
+![On ac the current goes through zero by itself: there the thyristor turns off](fig:sol-apdcl-2023-18)
+
+```formula
+Turn-off: anode current below the **holding current** (about zero), then a short time of reverse voltage.
+```
+
+So natural commutation happens when the **anode current becomes zero**. Option **(A)**.
+
+### Why not the others
+- **(B)** The gate current may be zero for a long time. The thyristor goes on conducting. This is the main trap.
+- **(C)** While it conducts, its voltage is always almost zero (1 to 2 V). That is the "on" state, not the turn-off.
+- **(D)** With an inductive load the supply voltage may become negative while the current still flows. The thyristor stays on until the **current** is zero. After that the negative voltage helps to keep it off.
+
+```remember
+Current decides, not voltage, not gate. Natural (line) commutation: rectifiers, ac controllers, cycloconverters. Forced: choppers and inverters with thyristors.
+```
+
+**Asked before (APSC):** APDCL 2023 Q18.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Natural commutation of a thyristor occurs when'), stem_md = 'Natural commutation of a thyristor occurs when
-', solution_md = '**Idea used:** see *Turning a thyristor off: commutation → Natural and forced commutation*. On ac the anode current falls to zero by itself; removing the gate current never turns a latched SCR off.
+', solution_md = '**Answer: (A) anode current becomes zero.**
 
-**Answer: (A).** *(Our solution; APSC key not in the dump.)*
+### The idea
+A thyristor is like a door that locks itself **open**. The gate gives only the push to open it. After that the gate has no more power over it. It stays open as long as enough current flows through it. Only when the current dies does the door close.
+
+How does the current die?
+- **Natural commutation:** on ac, the current comes to zero **by itself** in every cycle. Nature does the work.
+- **Forced commutation:** on dc the current never becomes zero by itself. An extra circuit (a charged capacitor) must push it to zero.
+
+![On ac the current goes through zero by itself: there the thyristor turns off](fig:sol-apdcl-2023-18)
+
+```formula
+Turn-off: anode current below the **holding current** (about zero), then a short time of reverse voltage.
+```
+
+So natural commutation happens when the **anode current becomes zero**. Option **(A)**.
+
+### Why not the others
+- **(B)** The gate current may be zero for a long time. The thyristor goes on conducting. This is the main trap.
+- **(C)** While it conducts, its voltage is always almost zero (1 to 2 V). That is the "on" state, not the turn-off.
+- **(D)** With an inductive load the supply voltage may become negative while the current still flows. The thyristor stays on until the **current** is zero. After that the negative voltage helps to keep it off.
+
+```remember
+Current decides, not voltage, not gate. Natural (line) commutation: rectifiers, ac controllers, cycloconverters. Forced: choppers and inverters with thyristors.
+```
+
+**Asked before (APSC):** APDCL 2023 Q18.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '18', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17029,6 +17077,21 @@ Converter grade thyristor: slow, $t_q$ 50 to 100 μs, for 50 Hz. Inverter grade:
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'voltage across the device becomes zero', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'voltage across the device becomes negative', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apdcl-2023-18', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 175">
+<line x1="30.0" y1="85.0" x2="350.0" y2="85.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="352.0,85.0 346.0,82.0 346.0,88.0" fill="currentColor"/>
+<line x1="30.0" y1="155.0" x2="30.0" y2="7.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="30.0,5.0 27.0,11.0 33.0,11.0" fill="currentColor"/>
+<polyline points="30.0,85.0 31.9,82.2 33.9,79.5 35.8,76.7 37.8,73.9 39.7,71.2 41.6,68.5 43.6,65.9 45.5,63.2 47.4,60.6 49.4,58.1 51.3,55.6 53.2,53.2 55.2,50.8 57.1,48.5 59.1,46.3 61.0,44.1 62.9,42.0 64.9,40.0 66.8,38.1 68.8,36.3 70.7,34.5 72.6,32.9 74.6,31.3 76.5,29.9 78.4,28.6 80.4,27.3 82.3,26.2 84.2,25.2 86.2,24.3 88.1,23.5 90.1,22.9 92.0,22.3 93.9,21.9 95.9,21.6 97.8,21.4 99.8,21.4 101.7,21.4 103.6,21.6 105.6,21.9 107.5,22.3 109.4,22.9 111.4,23.5 113.3,24.3 115.2,25.2 117.2,26.2 119.1,27.3 121.1,28.6 123.0,29.9 124.9,31.3 126.9,32.9 128.8,34.5 130.8,36.3 132.7,38.1 134.6,40.0 136.6,42.0 138.5,44.1 140.4,46.3 142.4,48.5 144.3,50.8 146.2,53.2 148.2,55.6 150.1,58.1 152.1,60.6 154.0,63.2 155.9,65.9 157.9,68.5 159.8,71.2 161.8,73.9 163.7,76.7 165.6,79.5 167.6,82.2 169.5,85.0 171.4,87.8 173.4,90.5 175.3,93.3 177.2,96.1 179.2,98.8 181.1,101.5 183.1,104.1 185.0,106.8 186.9,109.4 188.9,111.9 190.8,114.4 192.8,116.8 194.7,119.2 196.6,121.5 198.6,123.7 200.5,125.9 202.4,128.0 204.4,130.0 206.3,131.9 208.2,133.7 210.2,135.5 212.1,137.1 214.1,138.7 216.0,140.1 217.9,141.4 219.9,142.7 221.8,143.8 223.8,144.8 225.7,145.7 227.6,146.5 229.6,147.1 231.5,147.7 233.4,148.1 235.4,148.4 237.3,148.6 239.2,148.6 241.2,148.6 243.1,148.4 245.1,148.1 247.0,147.7 248.9,147.1 250.9,146.5 252.8,145.7 254.8,144.8 256.7,143.8 258.6,142.7 260.6,141.4 262.5,140.1 264.4,138.7 266.4,137.1 268.3,135.5 270.2,133.7 272.2,131.9 274.1,130.0 276.1,128.0 278.0,125.9 279.9,123.7 281.9,121.5 283.8,119.2 285.8,116.8 287.7,114.4 289.6,111.9 291.6,109.4 293.5,106.8 295.4,104.1 297.4,101.5 299.3,98.8 301.2,96.1 303.2,93.3 305.1,90.5 307.1,87.8 309.0,85.0 310.9,82.2 312.9,79.5 314.8,76.7 316.8,73.9 318.7,71.2 320.6,68.5 322.6,65.9 324.5,63.2 326.4,60.6 328.4,58.1 330.3,55.6 332.2,53.2 334.2,50.8 336.1,48.5 338.1,46.3 340.0,44.1" fill="none" stroke="#8a8f98" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="61.0,44.1 61.7,43.4 62.4,42.6 63.0,41.9 63.7,41.2 64.4,40.5 65.1,39.8 65.7,39.1 66.4,38.5 67.1,37.8 67.8,37.2 68.5,36.5 69.1,35.9 69.8,35.3 70.5,34.7 71.2,34.1 71.8,33.5 72.5,33.0 73.2,32.4 73.9,31.9 74.6,31.3 75.2,30.8 75.9,30.3 76.6,29.8 77.3,29.3 78.0,28.9 78.6,28.4 79.3,28.0 80.0,27.6 80.7,27.2 81.3,26.8 82.0,26.4 82.7,26.0 83.4,25.6 84.1,25.3 84.7,25.0 85.4,24.7 86.1,24.4 86.8,24.1 87.4,23.8 88.1,23.5 88.8,23.3 89.5,23.1 90.2,22.8 90.8,22.6 91.5,22.5 92.2,22.3 92.9,22.1 93.5,22.0 94.2,21.9 94.9,21.7 95.6,21.6 96.3,21.6 96.9,21.5 97.6,21.4 98.3,21.4 99.0,21.4 99.7,21.4 100.3,21.4 101.0,21.4 101.7,21.4 102.4,21.5 103.0,21.5 103.7,21.6 104.4,21.7 105.1,21.8 105.8,21.9 106.4,22.1 107.1,22.2 107.8,22.4 108.5,22.6 109.1,22.8 109.8,23.0 110.5,23.2 111.2,23.5 111.9,23.7 112.5,24.0 113.2,24.3 113.9,24.6 114.6,24.9 115.2,25.2 115.9,25.5 116.6,25.9 117.3,26.3 118.0,26.6 118.6,27.0 119.3,27.4 120.0,27.9 120.7,28.3 121.4,28.7 122.0,29.2 122.7,29.7 123.4,30.2 124.1,30.7 124.7,31.2 125.4,31.7 126.1,32.2 126.8,32.8 127.5,33.4 128.1,33.9 128.8,34.5 129.5,35.1 130.2,35.7 130.8,36.3 131.5,37.0 132.2,37.6 132.9,38.3 133.6,38.9 134.2,39.6 134.9,40.3 135.6,41.0 136.3,41.7 136.9,42.4 137.6,43.1 138.3,43.9 139.0,44.6 139.7,45.4 140.3,46.2 141.0,46.9 141.7,47.7 142.4,48.5 143.1,49.3 143.7,50.1 144.4,50.9 145.1,51.8 145.8,52.6 146.4,53.4 147.1,54.3 147.8,55.1 148.5,56.0 149.2,56.9 149.8,57.7 150.5,58.6 151.2,59.5 151.9,60.4 152.5,61.3 153.2,62.2 153.9,63.1 154.6,64.0 155.3,64.9 155.9,65.9 156.6,66.8 157.3,67.7 158.0,68.7 158.7,69.6 159.3,70.5 160.0,71.5 160.7,72.4 161.4,73.4 162.0,74.4 162.7,75.3 163.4,76.3 164.1,77.2 164.8,78.2 165.4,79.2 166.1,80.1 166.8,81.1 167.5,82.1 168.1,83.1 168.8,84.0 169.5,85.0" fill="none" stroke="#2f6bff" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="61.0,85.0 61.0,44.1" fill="none" stroke="#2f6bff" stroke-width="3.2" stroke-linejoin="round"/>
+<polygon points="61.0,85.0 61.0,44.1 64.1,40.8 67.2,37.7 70.3,34.9 73.4,32.2 76.5,29.9 79.6,27.8 82.7,26.0 85.8,24.5 88.9,23.3 92.0,22.3 95.1,21.7 98.2,21.4 101.3,21.4 104.4,21.7 107.5,22.3 110.6,23.3 113.7,24.5 116.8,26.0 119.9,27.8 123.0,29.9 126.1,32.2 129.2,34.9 132.3,37.7 135.4,40.8 138.5,44.1 141.6,47.6 144.7,51.3 147.8,55.1 150.9,59.1 154.0,63.2 157.1,67.5 160.2,71.8 163.3,76.1 166.4,80.6 169.5,85.0" stroke="none" stroke-width="0" fill="#2f6bff" fill-opacity="0.16"/>
+<circle cx="169.5" cy="85.0" r="4.5" fill="#e5484d"/>
+<text x="177.5" y="73.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">current zero: off</text>
+<text x="115.2" y="59.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">conducting</text>
+<text x="67.0" y="99.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">gate pulse</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe1-commutation');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
@@ -21997,29 +22060,67 @@ Free-wheeling diode: across the load, pointing against the output voltage. Job: 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The maximum d.c. voltage available from a single-phase fully controlled bridge converter supplying a motor and operating from a low-impedance 230 V main is', 'The maximum d.c. voltage available from a single-phase fully controlled bridge converter supplying a motor and operating from a low-impedance 230 V main is
-', '**Idea used:** see *Single-phase full and semi converters → Average output voltage*, Worked example 1, which is this question.
+', '**Answer: (A) 207 V.**
 
-1. The output is largest at $\alpha = 0$: $V_{d0} = \dfrac{2V_m}{\pi} = 0.9V_s$.
-2. $0.9\times230 = 207$ V.
+### The idea
+A single-phase bridge turns the negative half waves up. The dc output is the **average** of these humps. With thyristors we can start each hump later (firing angle $\alpha$) and so make the average smaller. The **most** we can get is with no delay, $\alpha = 0$.
 
-**Trap:** 230 V is the ac rms, not the dc output.
+![The full humps have a peak of 325 V; levelled out they give 207 V](fig:sol-aegcl-2023-76)
 
-**Asked before:** MPSC Assistant Engineer (Electrical) Mains 2018, Paper 1, the same question.
+```formula
+$$V_{dc} = \frac{2V_m}{\pi}\cos\alpha, \qquad \text{maximum} = \frac{2\sqrt2}{\pi}V_s = 0.9\,V_s$$
+```
 
-**Answer: (A) 207 V.** *(AEGCL 2023 key.)*
+**Where does $\dfrac2\pi$ come from?** One hump of $V_m\sin\theta$ has the area $2V_m$. Spread over the length $\pi$ it gives $\dfrac{2V_m}{\pi}$.
+
+### This question, step by step
+1. $V_s = 230$ V (r.m.s.).
+2. $0.9 \times 230 = 207$ V. Option **(A)**.
+
+"Low-impedance main" tells us that no voltage is lost in the supply (no overlap).
+
+### Why not the others
+- **(B) 230 V** is the r.m.s. value of the ac. This is the main trap. R.m.s. and average are two different things.
+- **(C) 115 V** is half of 230. A half-wave rectifier would give $0.45 \times 230 = 103.5$ V.
+- **(D) 146 V** is $0.9 \times 230 \times \cos45°$: a firing angle of 45°.
+
+```remember
+Single-phase bridge: 0.9 × ac voltage. Three-phase bridge: 1.35 × line voltage.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q76.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-76', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The maximum d.c. voltage available from a single-phase fully controlled bridge converter supplying a motor and operating from a low-impedance 230 V main is'), stem_md = 'The maximum d.c. voltage available from a single-phase fully controlled bridge converter supplying a motor and operating from a low-impedance 230 V main is
-', solution_md = '**Idea used:** see *Single-phase full and semi converters → Average output voltage*, Worked example 1, which is this question.
+', solution_md = '**Answer: (A) 207 V.**
 
-1. The output is largest at $\alpha = 0$: $V_{d0} = \dfrac{2V_m}{\pi} = 0.9V_s$.
-2. $0.9\times230 = 207$ V.
+### The idea
+A single-phase bridge turns the negative half waves up. The dc output is the **average** of these humps. With thyristors we can start each hump later (firing angle $\alpha$) and so make the average smaller. The **most** we can get is with no delay, $\alpha = 0$.
 
-**Trap:** 230 V is the ac rms, not the dc output.
+![The full humps have a peak of 325 V; levelled out they give 207 V](fig:sol-aegcl-2023-76)
 
-**Asked before:** MPSC Assistant Engineer (Electrical) Mains 2018, Paper 1, the same question.
+```formula
+$$V_{dc} = \frac{2V_m}{\pi}\cos\alpha, \qquad \text{maximum} = \frac{2\sqrt2}{\pi}V_s = 0.9\,V_s$$
+```
 
-**Answer: (A) 207 V.** *(AEGCL 2023 key.)*
+**Where does $\dfrac2\pi$ come from?** One hump of $V_m\sin\theta$ has the area $2V_m$. Spread over the length $\pi$ it gives $\dfrac{2V_m}{\pi}$.
+
+### This question, step by step
+1. $V_s = 230$ V (r.m.s.).
+2. $0.9 \times 230 = 207$ V. Option **(A)**.
+
+"Low-impedance main" tells us that no voltage is lost in the supply (no overlap).
+
+### Why not the others
+- **(B) 230 V** is the r.m.s. value of the ac. This is the main trap. R.m.s. and average are two different things.
+- **(C) 115 V** is half of 230. A half-wave rectifier would give $0.45 \times 230 = 103.5$ V.
+- **(D) 146 V** is $0.9 \times 230 \times \cos45°$: a firing angle of 45°.
+
+```remember
+Single-phase bridge: 0.9 × ac voltage. Three-phase bridge: 1.35 × line voltage.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q76.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-76', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '76', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22030,6 +22131,20 @@ Free-wheeling diode: across the load, pointing against the output voltage. Job: 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '115 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '146 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aegcl-2023-76', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 175">
+<line x1="50.0" y1="135.0" x2="350.0" y2="135.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="352.0,135.0 346.0,132.0 346.0,138.0" fill="currentColor"/>
+<line x1="50.0" y1="135.0" x2="50.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,10.0 47.0,16.0 53.0,16.0" fill="currentColor"/>
+<polygon points="50.0,135.0 54.0,126.3 58.1,117.6 62.1,109.1 66.1,100.8 70.1,92.7 74.2,85.0 78.2,77.6 82.2,70.7 86.2,64.3 90.3,58.4 94.3,53.1 98.3,48.4 102.4,44.4 106.4,41.0 110.4,38.4 114.4,36.5 118.5,35.4 122.5,35.0 126.5,35.4 130.6,36.5 134.6,38.4 138.6,41.0 142.6,44.4 146.7,48.4 150.7,53.1 154.7,58.4 158.8,64.3 162.8,70.7 166.8,77.6 170.8,85.0 174.9,92.7 178.9,100.8 182.9,109.1 186.9,117.6 191.0,126.3 195.0,135.0 199.0,126.3 203.1,117.6 207.1,109.1 211.1,100.8 215.1,92.7 219.2,85.0 223.2,77.6 227.2,70.7 231.2,64.3 235.3,58.4 239.3,53.1 243.3,48.4 247.4,44.4 251.4,41.0 255.4,38.4 259.4,36.5 263.5,35.4 267.5,35.0 271.5,35.4 275.6,36.5 279.6,38.4 283.6,41.0 287.6,44.4 291.7,48.4 295.7,53.1 299.7,58.4 303.8,64.3 307.8,70.7 311.8,77.6 315.8,85.0 319.9,92.7 323.9,100.8 327.9,109.1 331.9,117.6 336.0,126.3 340.0,135.0" stroke="none" stroke-width="0" fill="#2f6bff" fill-opacity="0.16"/>
+<polyline points="50.0,135.0 51.8,131.1 53.6,127.2 55.4,123.2 57.2,119.4 59.1,115.5 60.9,111.7 62.7,107.9 64.5,104.1 66.3,100.4 68.1,96.7 69.9,93.1 71.8,89.6 73.6,86.1 75.4,82.8 77.2,79.4 79.0,76.2 80.8,73.1 82.6,70.1 84.4,67.1 86.2,64.3 88.1,61.6 89.9,59.0 91.7,56.5 93.5,54.1 95.3,51.9 97.1,49.7 98.9,47.8 100.8,45.9 102.6,44.2 104.4,42.6 106.2,41.2 108.0,39.9 109.8,38.8 111.6,37.8 113.4,36.9 115.2,36.2 117.1,35.7 118.9,35.3 120.7,35.1 122.5,35.0 124.3,35.1 126.1,35.3 127.9,35.7 129.8,36.2 131.6,36.9 133.4,37.8 135.2,38.8 137.0,39.9 138.8,41.2 140.6,42.6 142.4,44.2 144.2,45.9 146.1,47.8 147.9,49.7 149.7,51.9 151.5,54.1 153.3,56.5 155.1,59.0 156.9,61.6 158.8,64.3 160.6,67.1 162.4,70.1 164.2,73.1 166.0,76.2 167.8,79.4 169.6,82.8 171.4,86.1 173.2,89.6 175.1,93.1 176.9,96.7 178.7,100.4 180.5,104.1 182.3,107.9 184.1,111.7 185.9,115.5 187.8,119.4 189.6,123.2 191.4,127.2 193.2,131.1 195.0,135.0 196.8,131.1 198.6,127.2 200.4,123.2 202.2,119.4 204.1,115.5 205.9,111.7 207.7,107.9 209.5,104.1 211.3,100.4 213.1,96.7 214.9,93.1 216.8,89.6 218.6,86.1 220.4,82.8 222.2,79.4 224.0,76.2 225.8,73.1 227.6,70.1 229.4,67.1 231.2,64.3 233.1,61.6 234.9,59.0 236.7,56.5 238.5,54.1 240.3,51.9 242.1,49.7 243.9,47.8 245.8,45.9 247.6,44.2 249.4,42.6 251.2,41.2 253.0,39.9 254.8,38.8 256.6,37.8 258.4,36.9 260.2,36.2 262.1,35.7 263.9,35.3 265.7,35.1 267.5,35.0 269.3,35.1 271.1,35.3 272.9,35.7 274.8,36.2 276.6,36.9 278.4,37.8 280.2,38.8 282.0,39.9 283.8,41.2 285.6,42.6 287.4,44.2 289.2,45.9 291.1,47.8 292.9,49.7 294.7,51.9 296.5,54.1 298.3,56.5 300.1,59.0 301.9,61.6 303.8,64.3 305.6,67.1 307.4,70.1 309.2,73.1 311.0,76.2 312.8,79.4 314.6,82.8 316.4,86.1 318.2,89.6 320.1,93.1 321.9,96.7 323.7,100.4 325.5,104.1 327.3,107.9 329.1,111.7 330.9,115.5 332.8,119.4 334.6,123.2 336.4,127.2 338.2,131.1 340.0,135.0" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="50.0,71.3 340.0,71.3" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="346.0" y="71.3" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">207 V</text>
+<text x="44.0" y="35.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">325</text>
+<line x1="195.0" y1="132.0" x2="195.0" y2="138.0" stroke="currentColor" stroke-width="1.2"/><text x="195.0" y="150.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">180°</text>
+<line x1="340.0" y1="132.0" x2="340.0" y2="138.0" stroke="currentColor" stroke-width="1.2"/><text x="340.0" y="150.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">360°</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe3-single-phase');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
@@ -24526,14 +24641,36 @@ The current drawn by the converter is
 $$i_i = 10\sqrt2\sin(100\pi t - \pi/3) + 5\sqrt2\sin(300\pi t + \pi/4) + 2\sqrt2\sin(500\pi t - \pi/6)\ \text{A}$$
 
 The input power factor of the converter is
-', '**Idea used:** see *Input current, harmonics and power factor → Power factor when the current is not a sine*, Worked example 4, which is this question.
+', '**Answer: (B) 0.44.**
 
-1. $I_1 = 10$ A; $I = \sqrt{100 + 25 + 4} = 11.36$ A.
-2. pf $= \dfrac{10}{11.36}\times\cos60° = 0.880\times0.5 = 0.44$.
+### The idea
+The voltage is a pure 50 Hz sine. The current has three parts: 50 Hz, 150 Hz and 250 Hz. Only the part with the **same frequency** as the voltage brings power. The other two only make the current bigger.
 
-**Trap:** 0.5 is only the displacement factor.
+So two things spoil the power factor:
+1. the 50 Hz current comes late (here by 60°),
+2. the harmonics add useless current.
 
-**Answer: (B) 0.44.** *(Our solution.)*
+![All three currents together: 11.36 A. Only the 10 A at 50 Hz can work, and it is 60° late](fig:sol-gate-2011-48)
+
+```formula
+$$\text{pf} = \underbrace{\frac{I_1}{I_\text{rms}}}_{\text{harmonics}} \times \underbrace{\cos\phi_1}_{\text{delay}}$$
+```
+
+### This question, step by step
+1. $10\sqrt2$ is a peak, so the r.m.s. values are simply 10, 5 and 2 A.
+2. $I_\text{rms} = \sqrt{10^2 + 5^2 + 2^2} = \sqrt{129} = 11.36$ A.
+3. First factor: $\dfrac{10}{11.36} = 0.88$.
+4. Second factor: $\cos\dfrac\pi3 = \cos60° = 0.5$.
+5. pf $= 0.88 \times 0.5 = 0.44$. Option **(B)**.
+
+### Why not the others
+- **(C) 0.5** is only $\cos60°$. The harmonics were forgotten. This is the main trap.
+- **(A) 0.31** is $0.44 \div \sqrt2$: a peak was mixed with an r.m.s. value.
+- **(D) 0.71** is $\cos45°$, the angle of the 3rd harmonic. It plays no role.
+
+```remember
+Harmonics can only make the pf smaller than $\cos\phi_1$. The angles of the harmonics are never needed.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2011-48', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The input voltage given to a converter is $$vi = 100\sqrt2\sin(100\pi t)\ \text{V}$$ The current drawn by the converter is $$ii = 10\sqrt2\sin(100\pi t -...'), stem_md = 'The input voltage given to a converter is
@@ -24545,14 +24682,36 @@ The current drawn by the converter is
 $$i_i = 10\sqrt2\sin(100\pi t - \pi/3) + 5\sqrt2\sin(300\pi t + \pi/4) + 2\sqrt2\sin(500\pi t - \pi/6)\ \text{A}$$
 
 The input power factor of the converter is
-', solution_md = '**Idea used:** see *Input current, harmonics and power factor → Power factor when the current is not a sine*, Worked example 4, which is this question.
+', solution_md = '**Answer: (B) 0.44.**
 
-1. $I_1 = 10$ A; $I = \sqrt{100 + 25 + 4} = 11.36$ A.
-2. pf $= \dfrac{10}{11.36}\times\cos60° = 0.880\times0.5 = 0.44$.
+### The idea
+The voltage is a pure 50 Hz sine. The current has three parts: 50 Hz, 150 Hz and 250 Hz. Only the part with the **same frequency** as the voltage brings power. The other two only make the current bigger.
 
-**Trap:** 0.5 is only the displacement factor.
+So two things spoil the power factor:
+1. the 50 Hz current comes late (here by 60°),
+2. the harmonics add useless current.
 
-**Answer: (B) 0.44.** *(Our solution.)*
+![All three currents together: 11.36 A. Only the 10 A at 50 Hz can work, and it is 60° late](fig:sol-gate-2011-48)
+
+```formula
+$$\text{pf} = \underbrace{\frac{I_1}{I_\text{rms}}}_{\text{harmonics}} \times \underbrace{\cos\phi_1}_{\text{delay}}$$
+```
+
+### This question, step by step
+1. $10\sqrt2$ is a peak, so the r.m.s. values are simply 10, 5 and 2 A.
+2. $I_\text{rms} = \sqrt{10^2 + 5^2 + 2^2} = \sqrt{129} = 11.36$ A.
+3. First factor: $\dfrac{10}{11.36} = 0.88$.
+4. Second factor: $\cos\dfrac\pi3 = \cos60° = 0.5$.
+5. pf $= 0.88 \times 0.5 = 0.44$. Option **(B)**.
+
+### Why not the others
+- **(C) 0.5** is only $\cos60°$. The harmonics were forgotten. This is the main trap.
+- **(A) 0.31** is $0.44 \div \sqrt2$: a peak was mixed with an r.m.s. value.
+- **(D) 0.71** is $\cos45°$, the angle of the 3rd harmonic. It plays no role.
+
+```remember
+Harmonics can only make the pf smaller than $\cos\phi_1$. The angles of the harmonics are never needed.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2011-48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '48', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24563,6 +24722,21 @@ The input power factor of the converter is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.71', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2011-48', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 160">
+<rect x="150" y="18" width="180" height="22" rx="2" fill="#1f9d55" fill-opacity="0.3" stroke="#1f9d55" stroke-width="1.8"/>
+<text x="140.0" y="29.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">50 Hz</text>
+<text x="338.0" y="29.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">10 A: works</text>
+<rect x="150" y="52" width="90" height="22" rx="2" fill="#e5484d" fill-opacity="0.3" stroke="#e5484d" stroke-width="1.8"/>
+<text x="140.0" y="63.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">150 Hz</text>
+<text x="248.0" y="63.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">5 A: only heat</text>
+<rect x="150" y="86" width="36" height="22" rx="2" fill="#e5484d" fill-opacity="0.3" stroke="#e5484d" stroke-width="1.8"/>
+<text x="140.0" y="97.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">250 Hz</text>
+<text x="194.0" y="97.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">2 A: only heat</text>
+<rect x="150" y="122" width="204.48" height="22" rx="2" fill="#8e4ec6" fill-opacity="0.3" stroke="#8e4ec6" stroke-width="1.8"/>
+<text x="140.0" y="133.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#8e4ec6">together</text>
+<text x="364.5" y="133.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">11.36 A</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe3-input-pf');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
@@ -25102,27 +25276,69 @@ Single-phase **full** converter: $pf = 0.9\cos\alpha$. Three-phase full converte
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A three phase fully controlled bridge converter is feeding a load drawing a constant and ripple free load current of 10 A at a firing angle of 30°. The...', 'A three phase fully controlled bridge converter is feeding a load drawing a constant and ripple free load current of 10 A at a firing angle of 30°. The approximate Total Harmonic Distortion (%THD) and the rms value of fundamental component of the input current will respectively be
-', '**Idea used:** see *Input current, harmonics and power factor → Three-phase full converter: six-step current*, Worked example 10, which is this question.
+', '**Answer: (B) 31% and 7.8 A.**
 
-1. $I_1 = \dfrac{\sqrt6}{\pi}\times10 = 7.80$ A.
-2. $I = \sqrt{2/3}\times10 = 8.165$ A.
-3. THD $= \sqrt{8.165^2 - 7.797^2}/7.797 = 0.31$.
+### The idea
+A 3-phase bridge switches the steady load current of 10 A from one phase to the next. So each supply line carries +10 A for 120°, then nothing for 60°, then −10 A for 120°, then nothing for 60°. It is a **block**, not a sine.
 
-**Trap:** $\alpha$ only shifts the current; 6.8 A is $7.8\cos30°$.
+A block contains a sine (the fundamental) plus harmonics. **THD** tells how much harmonic there is, compared with the fundamental.
 
-**Answer: (B) 31 % and 7.8 A.** *(Our solution.)*
+![The line current is a block of 120°; its fundamental has the r.m.s. value 7.8 A](fig:sol-gate-2008-62)
+
+```formula
+$$I_\text{rms} = \sqrt{\tfrac23}\,I_d, \qquad I_1 = \frac{\sqrt6}{\pi}I_d = 0.78\,I_d, \qquad \text{THD} = \frac{\sqrt{I_\text{rms}^2 - I_1^2}}{I_1}$$
+```
+
+(The $\frac23$: the current flows for 240° out of 360°.)
+
+### This question, step by step
+1. $I_1 = 0.78 \times 10 = 7.8$ A.
+2. $I_\text{rms} = \sqrt{0.667} \times 10 = 8.16$ A.
+3. $\sqrt{8.16^2 - 7.8^2} = \sqrt{66.7 - 60.8} = \sqrt{5.9} = 2.42$ A.
+4. THD $= \dfrac{2.42}{7.8} = 0.31 = 31\%$. Option **(B)**.
+
+### Why not the others
+- **(C)** and **(D)** say 66%. That is close to the $\frac23$ in the r.m.s. formula. It is the trap. (For a full square wave, single-phase, THD is 48%.)
+- **(A)** has $I_1 = 6.8$ A, a wrong factor.
+
+The firing angle of 30° does **not** matter: it moves the block, but does not change its shape.
+
+```remember
+3-phase bridge: THD 31%, $I_1 = 0.78I_d$. Single-phase bridge: THD 48%, $I_1 = 0.9I_d$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2008-62', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A three phase fully controlled bridge converter is feeding a load drawing a constant and ripple free load current of 10 A at a firing angle of 30°. The...'), stem_md = 'A three phase fully controlled bridge converter is feeding a load drawing a constant and ripple free load current of 10 A at a firing angle of 30°. The approximate Total Harmonic Distortion (%THD) and the rms value of fundamental component of the input current will respectively be
-', solution_md = '**Idea used:** see *Input current, harmonics and power factor → Three-phase full converter: six-step current*, Worked example 10, which is this question.
+', solution_md = '**Answer: (B) 31% and 7.8 A.**
 
-1. $I_1 = \dfrac{\sqrt6}{\pi}\times10 = 7.80$ A.
-2. $I = \sqrt{2/3}\times10 = 8.165$ A.
-3. THD $= \sqrt{8.165^2 - 7.797^2}/7.797 = 0.31$.
+### The idea
+A 3-phase bridge switches the steady load current of 10 A from one phase to the next. So each supply line carries +10 A for 120°, then nothing for 60°, then −10 A for 120°, then nothing for 60°. It is a **block**, not a sine.
 
-**Trap:** $\alpha$ only shifts the current; 6.8 A is $7.8\cos30°$.
+A block contains a sine (the fundamental) plus harmonics. **THD** tells how much harmonic there is, compared with the fundamental.
 
-**Answer: (B) 31 % and 7.8 A.** *(Our solution.)*
+![The line current is a block of 120°; its fundamental has the r.m.s. value 7.8 A](fig:sol-gate-2008-62)
+
+```formula
+$$I_\text{rms} = \sqrt{\tfrac23}\,I_d, \qquad I_1 = \frac{\sqrt6}{\pi}I_d = 0.78\,I_d, \qquad \text{THD} = \frac{\sqrt{I_\text{rms}^2 - I_1^2}}{I_1}$$
+```
+
+(The $\frac23$: the current flows for 240° out of 360°.)
+
+### This question, step by step
+1. $I_1 = 0.78 \times 10 = 7.8$ A.
+2. $I_\text{rms} = \sqrt{0.667} \times 10 = 8.16$ A.
+3. $\sqrt{8.16^2 - 7.8^2} = \sqrt{66.7 - 60.8} = \sqrt{5.9} = 2.42$ A.
+4. THD $= \dfrac{2.42}{7.8} = 0.31 = 31\%$. Option **(B)**.
+
+### Why not the others
+- **(C)** and **(D)** say 66%. That is close to the $\frac23$ in the r.m.s. formula. It is the trap. (For a full square wave, single-phase, THD is 48%.)
+- **(A)** has $I_1 = 6.8$ A, a wrong factor.
+
+The firing angle of 30° does **not** matter: it moves the block, but does not change its shape.
+
+```remember
+3-phase bridge: THD 31%, $I_1 = 0.78I_d$. Single-phase bridge: THD 48%, $I_1 = 0.9I_d$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2008-62', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '62', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25133,6 +25349,19 @@ Single-phase **full** converter: $pf = 0.9\cos\alpha$. Three-phase full converte
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '66% and 6.8 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '66% and 7.8 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2008-62', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 185">
+<line x1="45.0" y1="90.0" x2="355.0" y2="90.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="357.0,90.0 351.0,87.0 351.0,93.0" fill="currentColor"/>
+<line x1="45.0" y1="165.0" x2="45.0" y2="7.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="45.0,5.0 42.0,11.0 48.0,11.0" fill="currentColor"/>
+<polyline points="45.0,90.0 70.0,90.0 70.0,32.3 170.0,32.3 170.0,90.0 220.0,90.0 220.0,147.7 320.0,147.7 320.0,90.0 345.0,90.0" fill="none" stroke="#2f6bff" stroke-width="2.8" stroke-linejoin="round"/>
+<polyline points="45.0,90.0 46.9,87.5 48.8,85.0 50.6,82.5 52.5,80.0 54.4,77.6 56.2,75.1 58.1,72.7 60.0,70.3 61.9,68.0 63.8,65.6 65.6,63.4 67.5,61.1 69.4,58.9 71.2,56.8 73.1,54.6 75.0,52.6 76.9,50.6 78.8,48.7 80.6,46.8 82.5,45.0 84.4,43.3 86.2,41.6 88.1,40.0 90.0,38.5 91.9,37.1 93.8,35.7 95.6,34.5 97.5,33.3 99.4,32.2 101.2,31.2 103.1,30.3 105.0,29.5 106.9,28.8 108.8,28.1 110.6,27.6 112.5,27.1 114.4,26.8 116.2,26.6 118.1,26.4 120.0,26.4 121.9,26.4 123.8,26.6 125.6,26.8 127.5,27.1 129.4,27.6 131.2,28.1 133.1,28.8 135.0,29.5 136.9,30.3 138.8,31.2 140.6,32.2 142.5,33.3 144.4,34.5 146.2,35.7 148.1,37.1 150.0,38.5 151.9,40.0 153.8,41.6 155.6,43.3 157.5,45.0 159.4,46.8 161.2,48.7 163.1,50.6 165.0,52.6 166.9,54.6 168.8,56.8 170.6,58.9 172.5,61.1 174.4,63.4 176.2,65.6 178.1,68.0 180.0,70.3 181.9,72.7 183.8,75.1 185.6,77.6 187.5,80.0 189.4,82.5 191.2,85.0 193.1,87.5 195.0,90.0 196.9,92.5 198.8,95.0 200.6,97.5 202.5,100.0 204.4,102.4 206.2,104.9 208.1,107.3 210.0,109.7 211.9,112.0 213.8,114.4 215.6,116.6 217.5,118.9 219.4,121.1 221.2,123.2 223.1,125.4 225.0,127.4 226.9,129.4 228.8,131.3 230.6,133.2 232.5,135.0 234.4,136.7 236.2,138.4 238.1,140.0 240.0,141.5 241.9,142.9 243.8,144.3 245.6,145.5 247.5,146.7 249.4,147.8 251.2,148.8 253.1,149.7 255.0,150.5 256.9,151.2 258.8,151.9 260.6,152.4 262.5,152.9 264.4,153.2 266.2,153.4 268.1,153.6 270.0,153.6 271.9,153.6 273.8,153.4 275.6,153.2 277.5,152.9 279.4,152.4 281.2,151.9 283.1,151.2 285.0,150.5 286.9,149.7 288.8,148.8 290.6,147.8 292.5,146.7 294.4,145.5 296.2,144.3 298.1,142.9 300.0,141.5 301.9,140.0 303.8,138.4 305.6,136.7 307.5,135.0 309.4,133.2 311.2,131.3 313.1,129.4 315.0,127.4 316.9,125.4 318.8,123.2 320.6,121.1 322.5,118.9 324.4,116.6 326.2,114.4 328.1,112.0 330.0,109.7 331.9,107.3 333.8,104.9 335.6,102.4 337.5,100.0 339.4,97.5 341.2,95.0 343.1,92.5 345.0,90.0" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="39.0" y="32.3" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">10 A</text>
+<text x="346.7" y="41.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">sine part:</text>
+<text x="346.7" y="55.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">7.8 A rms</text>
+<text x="120.0" y="61.2" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">120°</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe3-input-pf');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';

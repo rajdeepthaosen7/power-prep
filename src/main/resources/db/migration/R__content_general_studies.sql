@@ -16637,15 +16637,61 @@ APSC''s provisional key gives **(A)**. But (A) lists only the five twigs of **on
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The MSCEIT is a unique tool, because', 'The MSCEIT is a unique tool, because
-', '**Idea:** MSCEIT (Mayer–Salovey–Caruso) is an **ability (performance) test**: answers are scored as right or wrong, unlike self-report EI tools.
+', '**Answer: (C) it has right or wrong answers.**
 
-**Also remember:** MSCEIT measures the four branches: perceive, use, understand, manage.
+### The idea
+Most tests of emotional intelligence simply ask you: "Are you good with people?" Everybody says yes. What is such a test worth? It would be like a maths exam with the question "Are you good at maths?"
+
+Mayer, Salovey and Caruso wanted something better. In their test, the **MSCEIT** (say: "mes-keet"), you must **solve tasks**:
+- Which feeling is in this face?
+- Rahul is angry and then feels ashamed. What probably happened in between?
+- What should Anita do to keep her good mood?
+
+Some answers are better than others. They were compared with the answers of experts and of thousands of people. So it can be **scored** like an exam. That makes it unique among EI tests.
+
+### This question
+"Unique, because ... it has right or wrong answers." Option **(C)**.
+
+### Why not the others
+- **(B)** is the main trap. The first half is true (it is **not** self-report), but the second half is false. A half true option is still false.
+- **(A)** and **(D)** say "no right or wrong". That belongs to the self-report tests.
+
+Three options say "no right or wrong", only one says the opposite. If the tool is *unique*, it must be the one that is different.
+
+```remember
+MSCEIT = **M**ayer, **S**alovey, **C**aruso **E**motional **I**ntelligence **T**est. Four branches: perceive, use, understand, manage.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q56.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-56', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The MSCEIT is a unique tool, because'), stem_md = 'The MSCEIT is a unique tool, because
-', solution_md = '**Idea:** MSCEIT (Mayer–Salovey–Caruso) is an **ability (performance) test**: answers are scored as right or wrong, unlike self-report EI tools.
+', solution_md = '**Answer: (C) it has right or wrong answers.**
 
-**Also remember:** MSCEIT measures the four branches: perceive, use, understand, manage.
+### The idea
+Most tests of emotional intelligence simply ask you: "Are you good with people?" Everybody says yes. What is such a test worth? It would be like a maths exam with the question "Are you good at maths?"
+
+Mayer, Salovey and Caruso wanted something better. In their test, the **MSCEIT** (say: "mes-keet"), you must **solve tasks**:
+- Which feeling is in this face?
+- Rahul is angry and then feels ashamed. What probably happened in between?
+- What should Anita do to keep her good mood?
+
+Some answers are better than others. They were compared with the answers of experts and of thousands of people. So it can be **scored** like an exam. That makes it unique among EI tests.
+
+### This question
+"Unique, because ... it has right or wrong answers." Option **(C)**.
+
+### Why not the others
+- **(B)** is the main trap. The first half is true (it is **not** self-report), but the second half is false. A half true option is still false.
+- **(A)** and **(D)** say "no right or wrong". That belongs to the self-report tests.
+
+Three options say "no right or wrong", only one says the opposite. If the tool is *unique*, it must be the one that is different.
+
+```remember
+MSCEIT = **M**ayer, **S**alovey, **C**aruso **E**motional **I**ntelligence **T**est. Four branches: perceive, use, understand, manage.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q56.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-56', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '56', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16827,15 +16873,61 @@ Statements with *may, may not, depends on* are often true. Statements with *alwa
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Identify which is not a personality disorder.', 'Identify which is not a personality disorder.
-', '**Idea:** **Schizophrenia** is a psychotic disorder, not a personality disorder.
+', '**Answer: (B) Schizophrenic disorder.**
 
-**Also remember:** schizoid and schizotypal ARE personality disorders (Cluster A).
+### The idea
+Two very different things:
+
+- **Psychosis**: the person has lost touch with **reality**. He hears voices that nobody speaks, or is sure that the TV sends him orders. The main example is **schizophrenia**.
+- **Personality disorder**: the person knows what is real. But his **way** of being with others is stiff and extreme: too clinging, too shy, too dramatic.
+
+### This question
+Dependent (clings), avoidant (shy), histrionic (dramatic): all three are ways of being. Schizophrenia is an illness with voices and false beliefs. So it is **not** a personality disorder. Option **(B)**.
+
+### Why not the others
+The other three carry the words "personality disorder" in their name. But do not trust such hints always!
+
+### The real trap
+There are two personality disorders that **sound** like schizophrenia:
+- **Schizoid**: a loner who wants no friends.
+- **Schizotypal**: odd ideas and odd clothes, believes in magic signs.
+
+These two **are** personality disorders. So read the end of the word: schizo**phrenia** no, schizo**id** and schizo**typal** yes.
+
+```remember
+10 personality disorders. A: paranoid, schizoid, schizotypal. B: antisocial, borderline, histrionic, narcissistic. C: avoidant, dependent, obsessive-compulsive.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q59.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-59', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Identify which is not a personality disorder.'), stem_md = 'Identify which is not a personality disorder.
-', solution_md = '**Idea:** **Schizophrenia** is a psychotic disorder, not a personality disorder.
+', solution_md = '**Answer: (B) Schizophrenic disorder.**
 
-**Also remember:** schizoid and schizotypal ARE personality disorders (Cluster A).
+### The idea
+Two very different things:
+
+- **Psychosis**: the person has lost touch with **reality**. He hears voices that nobody speaks, or is sure that the TV sends him orders. The main example is **schizophrenia**.
+- **Personality disorder**: the person knows what is real. But his **way** of being with others is stiff and extreme: too clinging, too shy, too dramatic.
+
+### This question
+Dependent (clings), avoidant (shy), histrionic (dramatic): all three are ways of being. Schizophrenia is an illness with voices and false beliefs. So it is **not** a personality disorder. Option **(B)**.
+
+### Why not the others
+The other three carry the words "personality disorder" in their name. But do not trust such hints always!
+
+### The real trap
+There are two personality disorders that **sound** like schizophrenia:
+- **Schizoid**: a loner who wants no friends.
+- **Schizotypal**: odd ideas and odd clothes, believes in magic signs.
+
+These two **are** personality disorders. So read the end of the word: schizo**phrenia** no, schizo**id** and schizo**typal** yes.
+
+```remember
+10 personality disorders. A: paranoid, schizoid, schizotypal. B: antisocial, borderline, histrionic, narcissistic. C: avoidant, dependent, obsessive-compulsive.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q59.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-59', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '59', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16861,15 +16953,51 @@ Statements with *may, may not, depends on* are often true. Statements with *alwa
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The word ''spectrum'' in autism spectrum disorder signifies', 'The word ''spectrum'' in autism spectrum disorder signifies
-', '**Idea:** Symptoms and severity vary widely from person to person → **heterogeneity**.
+', '**Answer: (A) heterogeneity in the presentation and severity of symptoms.**
 
-**Also remember:** ASD is a neurodevelopmental disorder (DSM-5).
+### The idea
+Hold a glass prism into the sun. White light opens into a **spectrum**: red, orange, yellow, green, blue ... without any sharp border, and no two places are quite the same.
+
+Autism is like that. One child does not speak at all and needs help all day. Another is a brilliant engineer who only finds small talk and noise hard. Both have autism. Between them there is every shade. There is no single picture. So doctors call it autism **spectrum** disorder.
+
+### This question
+**Heterogeneity** = *hetero* (different) + *gen* (kind): **differences**, many kinds. In how the signs look ("presentation") and how strong they are ("severity"). That is the idea of a spectrum. Option **(A)**.
+
+### Why not the others
+- **(D) homogeneity** is the main trap. *Homo* = same. It says the exact opposite, but the two words look so much alike.
+- **(B) fixed** and **(C) uniform** also say "all the same".
+
+So three options say "same", one says "different". The odd one out is the answer.
+
+```remember
+**Hetero** = different, **homo** = same. (Heterogeneous mixture: sand and sugar. Homogeneous: salt in water.) The word *spectrum* is official since DSM-5 (2013), which joined autism, Asperger''s and others into one.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q60.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-60', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The word ''spectrum'' in autism spectrum disorder signifies'), stem_md = 'The word ''spectrum'' in autism spectrum disorder signifies
-', solution_md = '**Idea:** Symptoms and severity vary widely from person to person → **heterogeneity**.
+', solution_md = '**Answer: (A) heterogeneity in the presentation and severity of symptoms.**
 
-**Also remember:** ASD is a neurodevelopmental disorder (DSM-5).
+### The idea
+Hold a glass prism into the sun. White light opens into a **spectrum**: red, orange, yellow, green, blue ... without any sharp border, and no two places are quite the same.
+
+Autism is like that. One child does not speak at all and needs help all day. Another is a brilliant engineer who only finds small talk and noise hard. Both have autism. Between them there is every shade. There is no single picture. So doctors call it autism **spectrum** disorder.
+
+### This question
+**Heterogeneity** = *hetero* (different) + *gen* (kind): **differences**, many kinds. In how the signs look ("presentation") and how strong they are ("severity"). That is the idea of a spectrum. Option **(A)**.
+
+### Why not the others
+- **(D) homogeneity** is the main trap. *Homo* = same. It says the exact opposite, but the two words look so much alike.
+- **(B) fixed** and **(C) uniform** also say "all the same".
+
+So three options say "same", one says "different". The odd one out is the answer.
+
+```remember
+**Hetero** = different, **homo** = same. (Heterogeneous mixture: sand and sugar. Homogeneous: salt in water.) The word *spectrum* is official since DSM-5 (2013), which joined autism, Asperger''s and others into one.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q60.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-60', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '60', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17045,15 +17173,61 @@ Leadership, performance, business → **Goleman**. Definition and ability → Sa
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Cluster C of the personality disorders is best described as', 'Cluster C of the personality disorders is best described as
-', '**Idea:** Cluster C (avoidant, dependent, obsessive-compulsive) = **anxious and fearful**.
+', '**Answer: (C) anxious and fearful.**
 
-**Also remember:** A = odd/eccentric; B = dramatic/emotional/erratic.
+### The idea
+There are ten personality disorders. To keep order, they are put into three boxes. Give each box one short name, going down from A to C:
+
+- **A = "weird"**: odd, eccentric. Lives in his own world. (paranoid, schizoid, schizotypal)
+- **B = "wild"**: dramatic, emotional, unpredictable. (antisocial, borderline, histrionic, narcissistic)
+- **C = "worried"**: anxious, fearful. (avoidant, dependent, obsessive-compulsive)
+
+**Weird, wild, worried**: this small rhyme is used by medical students all over the world.
+
+### This question
+Cluster C → worried → **anxious and fearful**. Option **(C)**.
+
+Look at its members: the avoidant is afraid of being laughed at, the dependent is afraid of being alone, the obsessive-compulsive is afraid of making a mistake. Fear in all three.
+
+### Why not the others
+- **(A) odd and eccentric** is Cluster A.
+- **(B) dramatic and emotional** is Cluster B.
+- **(D) erratic and volatile** is just another way to say Cluster B. This is the trap: two options mean the same, so neither of them can be the answer.
+
+```remember
+A weird, B wild, C worried. (C also stands for **c**autious.)
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q63.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-63', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Cluster C of the personality disorders is best described as'), stem_md = 'Cluster C of the personality disorders is best described as
-', solution_md = '**Idea:** Cluster C (avoidant, dependent, obsessive-compulsive) = **anxious and fearful**.
+', solution_md = '**Answer: (C) anxious and fearful.**
 
-**Also remember:** A = odd/eccentric; B = dramatic/emotional/erratic.
+### The idea
+There are ten personality disorders. To keep order, they are put into three boxes. Give each box one short name, going down from A to C:
+
+- **A = "weird"**: odd, eccentric. Lives in his own world. (paranoid, schizoid, schizotypal)
+- **B = "wild"**: dramatic, emotional, unpredictable. (antisocial, borderline, histrionic, narcissistic)
+- **C = "worried"**: anxious, fearful. (avoidant, dependent, obsessive-compulsive)
+
+**Weird, wild, worried**: this small rhyme is used by medical students all over the world.
+
+### This question
+Cluster C → worried → **anxious and fearful**. Option **(C)**.
+
+Look at its members: the avoidant is afraid of being laughed at, the dependent is afraid of being alone, the obsessive-compulsive is afraid of making a mistake. Fear in all three.
+
+### Why not the others
+- **(A) odd and eccentric** is Cluster A.
+- **(B) dramatic and emotional** is Cluster B.
+- **(D) erratic and volatile** is just another way to say Cluster B. This is the trap: two options mean the same, so neither of them can be the answer.
+
+```remember
+A weird, B wild, C worried. (C also stands for **c**autious.)
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q63.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '63', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17167,15 +17341,59 @@ Interpersonal + intrapersonal intelligence (Gardner) are the seeds from which **
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Hot intelligence processes information pertaining to', 'Hot intelligence processes information pertaining to
-', '**Idea:** Hot intelligences (Mayer) deal with information of personal and **emotional** significance.
+', '**Answer: (C) emotional well-being.**
 
-**Also remember:** verbal, spatial and maths are ''cool'' intelligences.
+### The idea
+John Mayer, one of the fathers of emotional intelligence, sorted the kinds of intelligence by **temperature**.
+
+- **Cool** intelligences work with things that leave us cold: numbers, words, shapes. You do not weep over a triangle.
+- **Hot** intelligences work with things that **touch us**: our feelings, our relations, who we are. Here the heart beats faster.
+
+To the hot ones belong: **emotional**, social and personal intelligence.
+
+### This question
+"Hot intelligence processes information pertaining to ..." something that touches us → **emotional well-being**. Option **(C)**.
+
+### Why not the others
+- **(A) verbal-propositional** = words and sentences: cool.
+- **(B) visual-spatial** = shapes and space: cool.
+- **(D) math** = numbers: cool.
+
+Three cool ones and one hot one. Even without knowing Mayer you can find the odd one out.
+
+```remember
+**Hot** = heart (feelings, people). **Cool** = head (words, shapes, numbers). In the exam you need the hot one too: to stay calm when a question looks strange.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q65.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-65', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Hot intelligence processes information pertaining to'), stem_md = 'Hot intelligence processes information pertaining to
-', solution_md = '**Idea:** Hot intelligences (Mayer) deal with information of personal and **emotional** significance.
+', solution_md = '**Answer: (C) emotional well-being.**
 
-**Also remember:** verbal, spatial and maths are ''cool'' intelligences.
+### The idea
+John Mayer, one of the fathers of emotional intelligence, sorted the kinds of intelligence by **temperature**.
+
+- **Cool** intelligences work with things that leave us cold: numbers, words, shapes. You do not weep over a triangle.
+- **Hot** intelligences work with things that **touch us**: our feelings, our relations, who we are. Here the heart beats faster.
+
+To the hot ones belong: **emotional**, social and personal intelligence.
+
+### This question
+"Hot intelligence processes information pertaining to ..." something that touches us → **emotional well-being**. Option **(C)**.
+
+### Why not the others
+- **(A) verbal-propositional** = words and sentences: cool.
+- **(B) visual-spatial** = shapes and space: cool.
+- **(D) math** = numbers: cool.
+
+Three cool ones and one hot one. Even without knowing Mayer you can find the odd one out.
+
+```remember
+**Hot** = heart (feelings, people). **Cool** = head (words, shapes, numbers). In the exam you need the hot one too: to stay calm when a question looks strange.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q65.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '65', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17529,19 +17747,63 @@ Old: **multiple personality**. New: **dissociative identity**. Both words change
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A standardized test may be reliable but may not be valid. This statement is', 'A standardized test may be reliable but may not be valid. This statement is
-', '**Idea:** A test can give consistent results (reliable) while measuring the wrong thing (not valid) → **correct**.
+', '**Answer: (A) correct.**
 
-**Also remember:** valid ⇒ reliable, but reliable ⇏ valid.
+### The idea
+Two words describe a good test:
 
-**Official key:** APSC''s provisional key gives (B) incorrect. In psychometrics the statement is a standard true fact (reliable does not mean valid), so we keep (A).
+- **Reliable** = it gives the **same** result again and again.
+- **Valid** = it measures **what it should** measure.
+
+Take a weighing machine that always shows 5 kg too much. You step on it ten times: always 70 kg, though you weigh 65. It is very **reliable** (always the same) but not **valid** (not the truth).
+
+Or an archer: all arrows sit close together, but at the edge of the target. Steady, but not in the centre.
+
+### This question
+"A test may be reliable but may not be valid." Yes, the weighing machine shows it. The statement is **correct**. Option **(A)**.
+
+### Please note about the key
+APSC''s **provisional** key gives **(B) incorrect** for this question. But every textbook on testing says that a test can be reliable without being valid. So the portal keeps (A). If you marked (A), your knowledge is right. We could not see a final key.
+
+### Why not the others
+- The sentence works only in **one** direction, and here people slip: a valid test **must** be reliable, but a reliable one need not be valid.
+- **(C)** and **(D)** are for those who are unsure.
+
+```remember
+Valid → always reliable. Reliable → not always valid. Weighing machine: same wrong number every day.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q71.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'apgcl-gs-2023-71', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A standardized test may be reliable but may not be valid. This statement is'), stem_md = 'A standardized test may be reliable but may not be valid. This statement is
-', solution_md = '**Idea:** A test can give consistent results (reliable) while measuring the wrong thing (not valid) → **correct**.
+', solution_md = '**Answer: (A) correct.**
 
-**Also remember:** valid ⇒ reliable, but reliable ⇏ valid.
+### The idea
+Two words describe a good test:
 
-**Official key:** APSC''s provisional key gives (B) incorrect. In psychometrics the statement is a standard true fact (reliable does not mean valid), so we keep (A).
+- **Reliable** = it gives the **same** result again and again.
+- **Valid** = it measures **what it should** measure.
+
+Take a weighing machine that always shows 5 kg too much. You step on it ten times: always 70 kg, though you weigh 65. It is very **reliable** (always the same) but not **valid** (not the truth).
+
+Or an archer: all arrows sit close together, but at the edge of the target. Steady, but not in the centre.
+
+### This question
+"A test may be reliable but may not be valid." Yes, the weighing machine shows it. The statement is **correct**. Option **(A)**.
+
+### Please note about the key
+APSC''s **provisional** key gives **(B) incorrect** for this question. But every textbook on testing says that a test can be reliable without being valid. So the portal keeps (A). If you marked (A), your knowledge is right. We could not see a final key.
+
+### Why not the others
+- The sentence works only in **one** direction, and here people slip: a valid test **must** be reliable, but a reliable one need not be valid.
+- **(C)** and **(D)** are for those who are unsure.
+
+```remember
+Valid → always reliable. Reliable → not always valid. Weighing machine: same wrong number every day.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q71.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'apgcl-gs-2023-71', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '71', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17567,15 +17829,53 @@ Old: **multiple personality**. New: **dissociative identity**. Both words change
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Differentiated from IQ, these skills rely much more on emotional intelligence, sometimes referred to as EI or EQ. These skills are known as', 'Differentiated from IQ, these skills rely much more on emotional intelligence, sometimes referred to as EI or EQ. These skills are known as
-', '**Idea:** People skills (communication, teamwork) = **soft skills**.
+', '**Answer: (B) soft skills.**
 
-**Also remember:** hard skills = technical, teachable skills.
+### The idea
+Two kinds of skills are needed at work:
+
+- **Hard skills**: what you can **prove with a certificate**: wiring a panel, writing Java, reading a drawing. You learn them from books and training. Here IQ helps.
+- **Soft skills**: how you deal with **people** and with yourself: listening, working in a team, staying calm with an angry customer, saying no in a friendly way. Here emotional intelligence helps.
+
+The names come from the American army, about 1970. Work with machines was called "hard", because machines are hard. Everything with people was called "soft".
+
+### This question
+"Rely much more on **emotional intelligence**" than on IQ → **soft skills**. Option **(B)**.
+
+### Why not the others
+- **(A) hard skills** depend more on IQ and training.
+- **(C) both** is the trap. A good engineer needs both, that is true. But the question asks which ones rely more on **EI**.
+
+```remember
+Hard skills get you the **interview**, soft skills get you the **job** and the promotion. Soft does not mean easy!
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q72.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-72', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Differentiated from IQ, these skills rely much more on emotional intelligence, sometimes referred to as EI or EQ. These skills are known as'), stem_md = 'Differentiated from IQ, these skills rely much more on emotional intelligence, sometimes referred to as EI or EQ. These skills are known as
-', solution_md = '**Idea:** People skills (communication, teamwork) = **soft skills**.
+', solution_md = '**Answer: (B) soft skills.**
 
-**Also remember:** hard skills = technical, teachable skills.
+### The idea
+Two kinds of skills are needed at work:
+
+- **Hard skills**: what you can **prove with a certificate**: wiring a panel, writing Java, reading a drawing. You learn them from books and training. Here IQ helps.
+- **Soft skills**: how you deal with **people** and with yourself: listening, working in a team, staying calm with an angry customer, saying no in a friendly way. Here emotional intelligence helps.
+
+The names come from the American army, about 1970. Work with machines was called "hard", because machines are hard. Everything with people was called "soft".
+
+### This question
+"Rely much more on **emotional intelligence**" than on IQ → **soft skills**. Option **(B)**.
+
+### Why not the others
+- **(A) hard skills** depend more on IQ and training.
+- **(C) both** is the trap. A good engineer needs both, that is true. But the question asks which ones rely more on **EI**.
+
+```remember
+Hard skills get you the **interview**, soft skills get you the **job** and the promotion. Soft does not mean easy!
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q72.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-72', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '72', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17601,15 +17901,51 @@ Old: **multiple personality**. New: **dissociative identity**. Both words change
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Repetitive motor movements, lining up of toys, echolalia, flipping objects are the typical symptoms of', 'Repetitive motor movements, lining up of toys, echolalia, flipping objects are the typical symptoms of
-', '**Idea:** Classic restricted, repetitive behaviours of **autism spectrum disorder**.
+', '**Answer: (B) autism spectrum disorder.**
 
-**Also remember:** echolalia = repeating others'' words.
+### The idea
+Think of a small boy, three years old. He does not play *with* his toy cars. He puts them in a **long straight line**, and cries if you move one. He **flaps his hands**. When you ask "Do you want water?", he answers "Do you want water?". This repeating is called **echolalia** (from *echo*).
+
+What is behind it? For him the world is loud and confusing. Things that repeat are safe. DSM-5 names two groups of signs for autism:
+1. difficulty in **contact** with others,
+2. **repeating** movements, words and interests.
+
+The question lists only signs of the second group. So: **autism**. Option **(B)**.
+
+### Why not the others
+- **(A) obsessive compulsive disorder** is the main trap, because there too things are repeated and arranged. But the person with OCD **suffers** from it. A bad thought forces him: "If I don''t wash, someone will die." The child with autism **likes** his row of cars. And echolalia does not belong to OCD.
+- **(D) Broca''s aphasia** is a loss of speech after damage to the brain, like a stroke. The person knows what to say, but the words do not come.
+- **(C) associative disorder** is not a known term. (*Dissociative* is.)
+
+```remember
+Echolalia + lining up toys → autism. OCD: repeated **against** one''s will, out of fear.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q75.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-75', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Repetitive motor movements, lining up of toys, echolalia, flipping objects are the typical symptoms of'), stem_md = 'Repetitive motor movements, lining up of toys, echolalia, flipping objects are the typical symptoms of
-', solution_md = '**Idea:** Classic restricted, repetitive behaviours of **autism spectrum disorder**.
+', solution_md = '**Answer: (B) autism spectrum disorder.**
 
-**Also remember:** echolalia = repeating others'' words.
+### The idea
+Think of a small boy, three years old. He does not play *with* his toy cars. He puts them in a **long straight line**, and cries if you move one. He **flaps his hands**. When you ask "Do you want water?", he answers "Do you want water?". This repeating is called **echolalia** (from *echo*).
+
+What is behind it? For him the world is loud and confusing. Things that repeat are safe. DSM-5 names two groups of signs for autism:
+1. difficulty in **contact** with others,
+2. **repeating** movements, words and interests.
+
+The question lists only signs of the second group. So: **autism**. Option **(B)**.
+
+### Why not the others
+- **(A) obsessive compulsive disorder** is the main trap, because there too things are repeated and arranged. But the person with OCD **suffers** from it. A bad thought forces him: "If I don''t wash, someone will die." The child with autism **likes** his row of cars. And echolalia does not belong to OCD.
+- **(D) Broca''s aphasia** is a loss of speech after damage to the brain, like a stroke. The person knows what to say, but the words do not come.
+- **(C) associative disorder** is not a known term. (*Dissociative* is.)
+
+```remember
+Echolalia + lining up toys → autism. OCD: repeated **against** one''s will, out of fear.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q75.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-75', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '75', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17879,15 +18215,61 @@ The most powerful form is **empathy**. Option **(A)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', '"They are of lower intensity, generally last for longer periods of time, may not be necessarily associated with a certain immediate cause." This describes', '"They are of lower intensity, generally last for longer periods of time, may not be necessarily associated with a certain immediate cause." This describes
-', '**Idea:** Low intensity + long lasting + no clear cause → **mood**.
+', '**Answer: (C) mood.**
 
-**Also remember:** emotion = short, strong, clear cause.
+### The idea
+Think of the weather.
+
+- **Emotion** is a **thunderstorm**: strong, short, and you know what brought it. *A dog jumps at you: fear, for ten seconds.*
+- **Mood** is a **cloudy day**: not strong, but it stays for hours or days. And if somebody asks "why?", you say "I don''t know". *Today I am just low.*
+
+### This question, step by step
+Read the three signs in the text:
+1. "**lower intensity**" → not a storm.
+2. "**longer periods of time**" → stays.
+3. "**not … associated with a certain immediate cause**" → no clear reason.
+
+All three describe a **mood**. Option **(C)**.
+
+### Why not the others
+- **(A) emotion** is the opposite in all three points: strong, short, with a cause. This is the main trap, because it is the word we use most.
+- **(B) feeling** is what you **notice** inside when an emotion comes: the private, conscious part of it.
+- **(D) affect** is the big umbrella word for all of them: emotion + mood + feeling.
+
+```remember
+Storm = emotion. Cloudy day = mood. What you notice = feeling. The whole weather = affect. *Why useful?* If you know that it is only a mood, you do not take big decisions in it.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q31.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '"They are of lower intensity, generally last for longer periods of time, may not be necessarily associated with a certain immediate cause." This describes'), stem_md = '"They are of lower intensity, generally last for longer periods of time, may not be necessarily associated with a certain immediate cause." This describes
-', solution_md = '**Idea:** Low intensity + long lasting + no clear cause → **mood**.
+', solution_md = '**Answer: (C) mood.**
 
-**Also remember:** emotion = short, strong, clear cause.
+### The idea
+Think of the weather.
+
+- **Emotion** is a **thunderstorm**: strong, short, and you know what brought it. *A dog jumps at you: fear, for ten seconds.*
+- **Mood** is a **cloudy day**: not strong, but it stays for hours or days. And if somebody asks "why?", you say "I don''t know". *Today I am just low.*
+
+### This question, step by step
+Read the three signs in the text:
+1. "**lower intensity**" → not a storm.
+2. "**longer periods of time**" → stays.
+3. "**not … associated with a certain immediate cause**" → no clear reason.
+
+All three describe a **mood**. Option **(C)**.
+
+### Why not the others
+- **(A) emotion** is the opposite in all three points: strong, short, with a cause. This is the main trap, because it is the word we use most.
+- **(B) feeling** is what you **notice** inside when an emotion comes: the private, conscious part of it.
+- **(D) affect** is the big umbrella word for all of them: emotion + mood + feeling.
+
+```remember
+Storm = emotion. Cloudy day = mood. What you notice = feeling. The whole weather = affect. *Why useful?* If you know that it is only a mood, you do not take big decisions in it.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q31.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '31', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17913,15 +18295,59 @@ The most powerful form is **empathy**. Option **(A)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Emotional intelligence can be measured using performance assessments that have a criterion of correctness. This idea of assessment is put forward by the', 'Emotional intelligence can be measured using performance assessments that have a criterion of correctness. This idea of assessment is put forward by the
-', '**Idea:** Performance tests with right/wrong answers (MSCEIT) belong to the **ability model**.
+', '**Answer: (B) ability model.**
 
-**Also remember:** trait model uses self-report.
+### The idea, as a story
+How can one measure emotional intelligence? Two camps fight about it.
+
+**Camp 1, ability:** "It is a real skill, like arithmetic. So give a **task**." *Here is a photo of a face. What does this person feel?* There is a better and a worse answer. You cannot cheat by praising yourself. (Mayer, Salovey, Caruso; the test is **MSCEIT**.)
+
+**Camp 2, trait:** "It is a part of the personality. So **ask** the person." *I stay calm under stress: yes / no.* There is no right answer. It only shows how you see yourself. (Petrides; the test is **TEIQue**.)
+
+### This question, step by step
+Two words are the key:
+1. "**performance** assessments" → you must do something.
+2. "criterion of **correctness**" → there is right and wrong.
+
+Both point to Camp 1: the **ability model**. Option **(B)**.
+
+### Why not the others
+- **(A) trait model** uses self-report, without right or wrong.
+- **(C) both** is the trap for those who think that every model uses every test. The two camps are opposites here.
+
+```remember
+Ability = **exam** (right or wrong). Trait = **interview** about yourself (no wrong answer).
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q32.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-32', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Emotional intelligence can be measured using performance assessments that have a criterion of correctness. This idea of assessment is put forward by the'), stem_md = 'Emotional intelligence can be measured using performance assessments that have a criterion of correctness. This idea of assessment is put forward by the
-', solution_md = '**Idea:** Performance tests with right/wrong answers (MSCEIT) belong to the **ability model**.
+', solution_md = '**Answer: (B) ability model.**
 
-**Also remember:** trait model uses self-report.
+### The idea, as a story
+How can one measure emotional intelligence? Two camps fight about it.
+
+**Camp 1, ability:** "It is a real skill, like arithmetic. So give a **task**." *Here is a photo of a face. What does this person feel?* There is a better and a worse answer. You cannot cheat by praising yourself. (Mayer, Salovey, Caruso; the test is **MSCEIT**.)
+
+**Camp 2, trait:** "It is a part of the personality. So **ask** the person." *I stay calm under stress: yes / no.* There is no right answer. It only shows how you see yourself. (Petrides; the test is **TEIQue**.)
+
+### This question, step by step
+Two words are the key:
+1. "**performance** assessments" → you must do something.
+2. "criterion of **correctness**" → there is right and wrong.
+
+Both point to Camp 1: the **ability model**. Option **(B)**.
+
+### Why not the others
+- **(A) trait model** uses self-report, without right or wrong.
+- **(C) both** is the trap for those who think that every model uses every test. The two camps are opposites here.
+
+```remember
+Ability = **exam** (right or wrong). Trait = **interview** about yourself (no wrong answer).
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q32.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '32', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17947,15 +18373,53 @@ The most powerful form is **empathy**. Option **(A)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The term ''quotient'' in emotional quotient (EQ) refers to', 'The term ''quotient'' in emotional quotient (EQ) refers to
-', '**Idea:** A quotient is a **measured amount** (a score).
+', '**Answer: (C) an amount.**
 
-**Also remember:** IQ was originally mental age ÷ age × 100.
+### The idea, as a story
+You know the word **quotient** from arithmetic: 12 ÷ 4, the quotient is 3. It is a **number**, the result of a division. It answers "how much?" or "how many times?".
+
+In 1912 the German psychologist William **Stern** wanted one number for a child''s intelligence. A child of 8 who solves the tasks of a 10-year-old is ahead. So he **divided**: mental age ÷ real age. This was the first *intelligence quotient*, IQ. (Later it was multiplied by 100: $\frac{10}{8} \times 100 = 125$.)
+
+When people began to speak of emotional intelligence, they copied the name: **emotional quotient**, EQ. It says **how much** emotional intelligence somebody has, as a score.
+
+### This question
+The word "quotient" → a measured **amount**. Option **(C)**.
+
+### Why not the others
+- **(B) an ability** is the main trap. Emotional **intelligence** may be called an ability. But the question asks only for the word **quotient**, not for the whole.
+- **(A) a trait** is a lasting part of a person''s nature, such as being calm.
+- **(D) a feeling** belongs to "emotional".
+
+```remember
+EI = the thing itself. EQ = the number that measures it. The term EQ was made famous by Reuven Bar-On.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q33.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-33', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The term ''quotient'' in emotional quotient (EQ) refers to'), stem_md = 'The term ''quotient'' in emotional quotient (EQ) refers to
-', solution_md = '**Idea:** A quotient is a **measured amount** (a score).
+', solution_md = '**Answer: (C) an amount.**
 
-**Also remember:** IQ was originally mental age ÷ age × 100.
+### The idea, as a story
+You know the word **quotient** from arithmetic: 12 ÷ 4, the quotient is 3. It is a **number**, the result of a division. It answers "how much?" or "how many times?".
+
+In 1912 the German psychologist William **Stern** wanted one number for a child''s intelligence. A child of 8 who solves the tasks of a 10-year-old is ahead. So he **divided**: mental age ÷ real age. This was the first *intelligence quotient*, IQ. (Later it was multiplied by 100: $\frac{10}{8} \times 100 = 125$.)
+
+When people began to speak of emotional intelligence, they copied the name: **emotional quotient**, EQ. It says **how much** emotional intelligence somebody has, as a score.
+
+### This question
+The word "quotient" → a measured **amount**. Option **(C)**.
+
+### Why not the others
+- **(B) an ability** is the main trap. Emotional **intelligence** may be called an ability. But the question asks only for the word **quotient**, not for the whole.
+- **(A) a trait** is a lasting part of a person''s nature, such as being calm.
+- **(D) a feeling** belongs to "emotional".
+
+```remember
+EI = the thing itself. EQ = the number that measures it. The term EQ was made famous by Reuven Bar-On.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q33.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '33', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17981,15 +18445,59 @@ The most powerful form is **empathy**. Option **(A)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Sohail is out of a long relationship; he feels he will always be alone. But he chose to step back and think about ways he and his partner did not match; he...', 'Sohail is out of a long relationship; he feels he will always be alone. But he chose to step back and think about ways he and his partner did not match; he saw the loss differently. This is an example of
-', '**Idea:** Seeing the same event from a new angle = **cognitive reframing**.
+', '**Answer: (D) cognitive reframing.**
 
-**Also remember:** cognitive dissonance = discomfort from holding two conflicting beliefs.
+### The idea
+Take the same photo and put it into another **frame**. The photo has not changed, but it looks different. We can do this with events too. The event stays, but we look at it in another way, and then it **feels** different.
+
+- *Old frame:* "I lost my partner. I will always be alone."
+- *New frame:* "We did not fit together. Now I am free to find someone who fits."
+
+To do this on purpose is called **cognitive reframing**: *cognitive* = in thinking, *re-frame* = give a new frame.
+
+### This question
+The key words are at the end: "he saw the loss **differently**". Same loss, new view → reframing. Option **(D)**.
+
+### Why not the others
+- **(A) cognitive dissonance** is the main trap, because it is a real and famous term (Festinger, 1957). But it means the **discomfort** when two thoughts do not fit: *I know that smoking kills, and I smoke.*
+- **(B) cognitive confluence** and **(C) cognitive pacification** are made up to sound learned.
+
+### Where can you use it?
+After a bad mock: not "I am weak", but "now I know exactly which 20 questions to repair". The marks are the same. The next day is not.
+
+```remember
+Dissonance = two thoughts **clash**. Reframing = one event, a **new view**. It is a main tool of cognitive behaviour therapy.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q34.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-34', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Sohail is out of a long relationship; he feels he will always be alone. But he chose to step back and think about ways he and his partner did not match; he...'), stem_md = 'Sohail is out of a long relationship; he feels he will always be alone. But he chose to step back and think about ways he and his partner did not match; he saw the loss differently. This is an example of
-', solution_md = '**Idea:** Seeing the same event from a new angle = **cognitive reframing**.
+', solution_md = '**Answer: (D) cognitive reframing.**
 
-**Also remember:** cognitive dissonance = discomfort from holding two conflicting beliefs.
+### The idea
+Take the same photo and put it into another **frame**. The photo has not changed, but it looks different. We can do this with events too. The event stays, but we look at it in another way, and then it **feels** different.
+
+- *Old frame:* "I lost my partner. I will always be alone."
+- *New frame:* "We did not fit together. Now I am free to find someone who fits."
+
+To do this on purpose is called **cognitive reframing**: *cognitive* = in thinking, *re-frame* = give a new frame.
+
+### This question
+The key words are at the end: "he saw the loss **differently**". Same loss, new view → reframing. Option **(D)**.
+
+### Why not the others
+- **(A) cognitive dissonance** is the main trap, because it is a real and famous term (Festinger, 1957). But it means the **discomfort** when two thoughts do not fit: *I know that smoking kills, and I smoke.*
+- **(B) cognitive confluence** and **(C) cognitive pacification** are made up to sound learned.
+
+### Where can you use it?
+After a bad mock: not "I am weak", but "now I know exactly which 20 questions to repair". The marks are the same. The next day is not.
+
+```remember
+Dissonance = two thoughts **clash**. Reframing = one event, a **new view**. It is a main tool of cognitive behaviour therapy.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q34.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '34', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -18179,19 +18687,45 @@ EI: self-report, ability test, 360°. Projective: Rorschach, TAT, for hidden par
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Diagnostic and Statistical Manual of Mental Disorders is reviewed and published by', 'The Diagnostic and Statistical Manual of Mental Disorders is reviewed and published by
-', '**Idea:** DSM is published by the **American Psychiatric Association**.
+', '**Answer: (B) American Psychiatric Association.**
 
-**Trap:** The American Psychological Association (APA too!) publishes the APA style guide, not the DSM.
+### The idea
+Ask: who needs this book? It is a list of **mental disorders** with their signs. Doctors use it to name an illness. A doctor for the mind is a **psychiatrist**. So it comes from the psychiatrists: the American **Psychiatric** Association. Option **(B)**.
 
-**Also remember:** WHO publishes the ICD.
+- **Psychiatrist** = a medical doctor (MBBS, then MD). May write medicines.
+- **Psychologist** = studied how people think and behave. Helps by talking and by tests, usually without medicines.
+
+### Why not the others
+- **(A) American Psychological Association** is the main trap. It has the same short name, **APA**! It is known for the *APA style* of writing research papers. When you see two almost equal options, one of them is usually the answer, and one letter decides.
+- **(C) World Health Organization** makes the other big book, the **ICD**, for **all** diseases, not only mental ones.
+- **(D) Rehabilitation Council of India** registers people who work with the disabled.
+
+```remember
+DSM → psych**iatric** (doctors). Style guide → psych**ological**. ICD → WHO. Latest DSM: DSM-5-TR (2022).
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q37.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Diagnostic and Statistical Manual of Mental Disorders is reviewed and published by'), stem_md = 'The Diagnostic and Statistical Manual of Mental Disorders is reviewed and published by
-', solution_md = '**Idea:** DSM is published by the **American Psychiatric Association**.
+', solution_md = '**Answer: (B) American Psychiatric Association.**
 
-**Trap:** The American Psychological Association (APA too!) publishes the APA style guide, not the DSM.
+### The idea
+Ask: who needs this book? It is a list of **mental disorders** with their signs. Doctors use it to name an illness. A doctor for the mind is a **psychiatrist**. So it comes from the psychiatrists: the American **Psychiatric** Association. Option **(B)**.
 
-**Also remember:** WHO publishes the ICD.
+- **Psychiatrist** = a medical doctor (MBBS, then MD). May write medicines.
+- **Psychologist** = studied how people think and behave. Helps by talking and by tests, usually without medicines.
+
+### Why not the others
+- **(A) American Psychological Association** is the main trap. It has the same short name, **APA**! It is known for the *APA style* of writing research papers. When you see two almost equal options, one of them is usually the answer, and one letter decides.
+- **(C) World Health Organization** makes the other big book, the **ICD**, for **all** diseases, not only mental ones.
+- **(D) Rehabilitation Council of India** registers people who work with the disabled.
+
+```remember
+DSM → psych**iatric** (doctors). Style guide → psych**ological**. ICD → WHO. Latest DSM: DSM-5-TR (2022).
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q37.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '37', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -18217,15 +18751,65 @@ EI: self-report, ability test, 360°. Projective: Rorschach, TAT, for hidden par
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Pooja has been suffering from unstable emotional experiences with frequent mood changes. She has fears of falling apart and losing control. She also fears...', 'Pooja has been suffering from unstable emotional experiences with frequent mood changes. She has fears of falling apart and losing control. She also fears rejection and has engaged in dangerous, risky and potentially self-damaging activities. These symptoms along with chronic emptiness have been present for over 1 year. These symptoms match
-', '**Idea:** Unstable mood, fear of rejection, risky self-damaging acts, chronic emptiness → **borderline** (Cluster B).
+', '**Answer: (C) borderline personality disorder.**
 
-**Also remember:** histrionic = attention-seeking; avoidant = shy, fears criticism; dependent = needs to be cared for.
+### The idea
+A **personality disorder** is a way of feeling and acting that has become so stiff and extreme that it hurts the person and others for years. Each type has one main sentence in its heart:
+
+- **Borderline:** "Don''t leave me! I hate you, I love you." Everything swings: mood, relations, the picture of oneself.
+- **Histrionic:** "Look at me!"
+- **Dependent:** "I can''t decide without you."
+- **Avoidant:** "They will laugh at me, so I stay away."
+
+### This question, step by step
+Mark the signs of Pooja:
+1. moods change often → swinging
+2. fear of losing control, fear of being rejected
+3. risky things that harm herself
+4. **chronic emptiness** (feels hollow inside for a long time)
+
+Emptiness + self-damage + fear of being left = **borderline**. Option **(C)**.
+
+### Why not the others
+- **(D) histrionic** is the main trap, as it also has strong, quick emotions. But there the person wants to be the centre of attention. There is no emptiness and no self-harm.
+- **(A)** and **(B)** share the fear of rejection. But dependent people cling quietly, and avoidant people withdraw. They do not take wild risks.
+
+```remember
+Borderline = **unstable + empty + self-harm**. It belongs to Cluster B (dramatic, emotional), with histrionic, narcissistic and antisocial.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q38.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-38', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Pooja has been suffering from unstable emotional experiences with frequent mood changes. She has fears of falling apart and losing control. She also fears...'), stem_md = 'Pooja has been suffering from unstable emotional experiences with frequent mood changes. She has fears of falling apart and losing control. She also fears rejection and has engaged in dangerous, risky and potentially self-damaging activities. These symptoms along with chronic emptiness have been present for over 1 year. These symptoms match
-', solution_md = '**Idea:** Unstable mood, fear of rejection, risky self-damaging acts, chronic emptiness → **borderline** (Cluster B).
+', solution_md = '**Answer: (C) borderline personality disorder.**
 
-**Also remember:** histrionic = attention-seeking; avoidant = shy, fears criticism; dependent = needs to be cared for.
+### The idea
+A **personality disorder** is a way of feeling and acting that has become so stiff and extreme that it hurts the person and others for years. Each type has one main sentence in its heart:
+
+- **Borderline:** "Don''t leave me! I hate you, I love you." Everything swings: mood, relations, the picture of oneself.
+- **Histrionic:** "Look at me!"
+- **Dependent:** "I can''t decide without you."
+- **Avoidant:** "They will laugh at me, so I stay away."
+
+### This question, step by step
+Mark the signs of Pooja:
+1. moods change often → swinging
+2. fear of losing control, fear of being rejected
+3. risky things that harm herself
+4. **chronic emptiness** (feels hollow inside for a long time)
+
+Emptiness + self-damage + fear of being left = **borderline**. Option **(C)**.
+
+### Why not the others
+- **(D) histrionic** is the main trap, as it also has strong, quick emotions. But there the person wants to be the centre of attention. There is no emptiness and no self-harm.
+- **(A)** and **(B)** share the fear of rejection. But dependent people cling quietly, and avoidant people withdraw. They do not take wild risks.
+
+```remember
+Borderline = **unstable + empty + self-harm**. It belongs to Cluster B (dramatic, emotional), with histrionic, narcissistic and antisocial.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q38.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '38', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -18335,15 +18919,45 @@ Bradberry and Greaves: whole person = **IQ + EQ + personality**. Their four EQ s
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', '"If the test of social skill is the ability to calm distressing emotions in others, then handling someone at the peak of rage is perhaps the ultimate...', '"If the test of social skill is the ability to calm distressing emotions in others, then handling someone at the peak of rage is perhaps the ultimate measure of mastery." This statement is
-', '**Idea:** This is Goleman''s own line about social skill → **true**.
+', '**Answer: (A) true.**
 
-**Also remember:** social skill = managing emotions in relationships.
+### The idea, as a story
+In his book *Emotional Intelligence* Goleman tells of a train in Tokyo. A huge drunken man gets in, shouts, and hits at the passengers. A young American, trained in aikido, stands up to fight him. Then a small old man in a kimono calls out cheerfully: "Hey! What have you been drinking?" "Sake", the giant growls. "Oh, wonderful, I love sake too! Every evening I drink a cup in the garden with my wife ..." The giant''s face becomes soft. "I have no wife", he says, and begins to cry. A minute later he lies with his head in the old man''s lap.
+
+No blow was struck. Goleman''s comment is this very sentence: if social skill means to calm others, then handling someone at the **peak of rage** is the highest proof of it.
+
+### This question
+The statement is Goleman''s own, and it makes sense: it is easy to calm a slightly upset friend, and very hard to calm a raging man. **True**. Option **(A)**.
+
+### Why not the others
+**(C) partially true** is the trap for the careful reader, because of the words "perhaps" and "ultimate". But the thought as a whole is right. In EI papers, sentences in quotation marks are often taken from Goleman and are then true.
+
+```remember
+What did the old man do? He did not argue. He showed interest, found something in common, and gave the man a chance to talk about his pain. That is **empathy + social skill**.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q40.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-40', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '"If the test of social skill is the ability to calm distressing emotions in others, then handling someone at the peak of rage is perhaps the ultimate...'), stem_md = '"If the test of social skill is the ability to calm distressing emotions in others, then handling someone at the peak of rage is perhaps the ultimate measure of mastery." This statement is
-', solution_md = '**Idea:** This is Goleman''s own line about social skill → **true**.
+', solution_md = '**Answer: (A) true.**
 
-**Also remember:** social skill = managing emotions in relationships.
+### The idea, as a story
+In his book *Emotional Intelligence* Goleman tells of a train in Tokyo. A huge drunken man gets in, shouts, and hits at the passengers. A young American, trained in aikido, stands up to fight him. Then a small old man in a kimono calls out cheerfully: "Hey! What have you been drinking?" "Sake", the giant growls. "Oh, wonderful, I love sake too! Every evening I drink a cup in the garden with my wife ..." The giant''s face becomes soft. "I have no wife", he says, and begins to cry. A minute later he lies with his head in the old man''s lap.
+
+No blow was struck. Goleman''s comment is this very sentence: if social skill means to calm others, then handling someone at the **peak of rage** is the highest proof of it.
+
+### This question
+The statement is Goleman''s own, and it makes sense: it is easy to calm a slightly upset friend, and very hard to calm a raging man. **True**. Option **(A)**.
+
+### Why not the others
+**(C) partially true** is the trap for the careful reader, because of the words "perhaps" and "ultimate". But the thought as a whole is right. In EI papers, sentences in quotation marks are often taken from Goleman and are then true.
+
+```remember
+What did the old man do? He did not argue. He showed interest, found something in common, and gave the man a chance to talk about his pain. That is **empathy + social skill**.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q40.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '40', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -18435,15 +19049,57 @@ EQ can be learned: **Glossop and Mitchell** (this quote). Conditioning: Pavlov. 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'According to DSM-5, intellectual disability, autism spectrum and attention deficit/hyperactivity disorder are termed as', 'According to DSM-5, intellectual disability, autism spectrum and attention deficit/hyperactivity disorder are termed as
-', '**Idea:** They begin in the developmental period → **neurodevelopmental disorders**.
+', '**Answer: (B) neuro-developmental disorder.**
 
-**Also remember:** learning and communication disorders are in the same group.
+### The idea
+Take the word apart: **neuro** = of the brain and nerves, **developmental** = while growing up.
+
+Some difficulties come later in life, after a shock or an illness. Others are there from **early childhood**, because the brain **grows** in a different way. A child speaks late, does not look into people''s eyes, cannot sit still, learns slowly. Such conditions have a common name: **neurodevelopmental disorders**.
+
+### This question
+- intellectual disability → seen in childhood
+- autism spectrum → seen in childhood
+- ADHD (cannot pay attention, always moving) → seen in childhood
+
+What they share is the **time**: during development. Option **(B)**.
+
+### Why not the others
+- **(A) neuro-anatomical** would mean that a part of the brain is built wrongly, something you could see. In these children the pictures of the brain usually look normal.
+- **(D) neuro-motor** is about **movement**, like cerebral palsy. It is the trap for ADHD because of "hyperactivity". But the problem there is attention and control, not the muscles.
+- **(C) neuro-social** is not a term of the DSM.
+
+```remember
+Neurodevelopmental group in DSM-5: intellectual disability, autism, ADHD, learning disorders (dyslexia), communication disorders, tics. All begin **before** school age or in the early school years.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q42.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-42', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'According to DSM-5, intellectual disability, autism spectrum and attention deficit/hyperactivity disorder are termed as'), stem_md = 'According to DSM-5, intellectual disability, autism spectrum and attention deficit/hyperactivity disorder are termed as
-', solution_md = '**Idea:** They begin in the developmental period → **neurodevelopmental disorders**.
+', solution_md = '**Answer: (B) neuro-developmental disorder.**
 
-**Also remember:** learning and communication disorders are in the same group.
+### The idea
+Take the word apart: **neuro** = of the brain and nerves, **developmental** = while growing up.
+
+Some difficulties come later in life, after a shock or an illness. Others are there from **early childhood**, because the brain **grows** in a different way. A child speaks late, does not look into people''s eyes, cannot sit still, learns slowly. Such conditions have a common name: **neurodevelopmental disorders**.
+
+### This question
+- intellectual disability → seen in childhood
+- autism spectrum → seen in childhood
+- ADHD (cannot pay attention, always moving) → seen in childhood
+
+What they share is the **time**: during development. Option **(B)**.
+
+### Why not the others
+- **(A) neuro-anatomical** would mean that a part of the brain is built wrongly, something you could see. In these children the pictures of the brain usually look normal.
+- **(D) neuro-motor** is about **movement**, like cerebral palsy. It is the trap for ADHD because of "hyperactivity". But the problem there is attention and control, not the muscles.
+- **(C) neuro-social** is not a term of the DSM.
+
+```remember
+Neurodevelopmental group in DSM-5: intellectual disability, autism, ADHD, learning disorders (dyslexia), communication disorders, tics. All begin **before** school age or in the early school years.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q42.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '42', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -18728,15 +19384,57 @@ IQ = thinking, EQ = feeling, **AQ = facing trouble** (Stoltz), SQ = spiritual or
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Dark Triad personality traits can be toxic and damaging at workplace. The Dark Triad personality traits include', 'The Dark Triad personality traits can be toxic and damaging at workplace. The Dark Triad personality traits include
-', '**Idea:** Dark Triad = **narcissism, Machiavellianism, psychopathy**.
+', '**Answer: (A) narcissism, psychopathy and Machiavellianism.**
 
-**Also remember:** adding sadism gives the ''Dark Tetrad''.
+### The idea
+In 2002 two psychologists, Paulhus and Williams, saw that three nasty characters often go together. They called them the **Dark Triad** (*triad* = group of three). Each has a story:
+
+- **Narcissism**: *Narcissus*, a handsome youth in a Greek story, fell in love with his own face in the water. → "I am the greatest."
+- **Machiavellianism**: *Machiavelli*, an Italian writer around 1513, advised princes to use tricks and lies to keep power. → "People are my tools."
+- **Psychopathy**: cold, without pity or bad conscience. → "Your pain does not touch me."
+
+At work such a boss takes the credit, plays people against each other and feels no guilt.
+
+### This question
+The three names together: option **(A)**.
+
+### Why not the others
+- **(C) gaslighting, manipulation, aggression** is the main trap. These are things that such people **do**. But the question asks for personality **traits**, what they **are**.
+- **(B)** mixes in depression, which is an illness, not a dark trait.
+- **(D)** is a mixed bag.
+
+```remember
+**N**arcissism (me!), **M**achiavellianism (I use you), **P**sychopathy (I don''t care). With sadism added: the Dark **Tetrad** (four).
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q48.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-48', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Dark Triad personality traits can be toxic and damaging at workplace. The Dark Triad personality traits include'), stem_md = 'The Dark Triad personality traits can be toxic and damaging at workplace. The Dark Triad personality traits include
-', solution_md = '**Idea:** Dark Triad = **narcissism, Machiavellianism, psychopathy**.
+', solution_md = '**Answer: (A) narcissism, psychopathy and Machiavellianism.**
 
-**Also remember:** adding sadism gives the ''Dark Tetrad''.
+### The idea
+In 2002 two psychologists, Paulhus and Williams, saw that three nasty characters often go together. They called them the **Dark Triad** (*triad* = group of three). Each has a story:
+
+- **Narcissism**: *Narcissus*, a handsome youth in a Greek story, fell in love with his own face in the water. → "I am the greatest."
+- **Machiavellianism**: *Machiavelli*, an Italian writer around 1513, advised princes to use tricks and lies to keep power. → "People are my tools."
+- **Psychopathy**: cold, without pity or bad conscience. → "Your pain does not touch me."
+
+At work such a boss takes the credit, plays people against each other and feels no guilt.
+
+### This question
+The three names together: option **(A)**.
+
+### Why not the others
+- **(C) gaslighting, manipulation, aggression** is the main trap. These are things that such people **do**. But the question asks for personality **traits**, what they **are**.
+- **(B)** mixes in depression, which is an illness, not a dark trait.
+- **(D)** is a mixed bag.
+
+```remember
+**N**arcissism (me!), **M**achiavellianism (I use you), **P**sychopathy (I don''t care). With sadism added: the Dark **Tetrad** (four).
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q48.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '48', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20834,15 +21532,57 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Complete the sentence: Neeta failed to qualify in the examination because none of her answers was to the question.', 'Complete the sentence: Neeta failed to qualify in the examination because none of her answers was ___ to the question.
-', '**Idea:** An answer must be **pertinent** (relevant) to the question.
+', '**Answer: (C) pertinent.**
 
-**Also remember:** pertinent to = relevant to.
+### The idea
+*Neeta failed because none of her answers was ___ to the question.* What was wrong with her answers? They did not answer what was asked. They missed the point. So the word must mean "**to the point**".
+
+**Pertinent** comes from Latin *pertinere* = to **belong** to. A pertinent answer belongs to the question.
+
+### This question
+*None of her answers was **pertinent** to the question.* Option **(C)**.
+
+### Why not the others
+- **(A) directive** is the main trap, because it contains *direct*: "a direct answer". But *directive* means "giving orders". As a noun it is an official order.
+- **(D) allusive** = only hinting at something. *Allusion* = a hint. Not to be mixed with *illusion* (a false picture) or *elusive* (hard to catch).
+- **(B) attended**: a person attends **to** a matter. An answer does not.
+
+### The family
+- **pertinent** = to the point
+- **impertinent** = rude! (First it meant "does not belong here", then "a remark that has no place here", then "cheeky".)
+
+```remember
+pertinent = relevant = to the point. Opposite: irrelevant. In your exam too: answer what is **asked**, not what you know.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q1.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Complete the sentence: Neeta failed to qualify in the examination because none of her answers was to the question.'), stem_md = 'Complete the sentence: Neeta failed to qualify in the examination because none of her answers was ___ to the question.
-', solution_md = '**Idea:** An answer must be **pertinent** (relevant) to the question.
+', solution_md = '**Answer: (C) pertinent.**
 
-**Also remember:** pertinent to = relevant to.
+### The idea
+*Neeta failed because none of her answers was ___ to the question.* What was wrong with her answers? They did not answer what was asked. They missed the point. So the word must mean "**to the point**".
+
+**Pertinent** comes from Latin *pertinere* = to **belong** to. A pertinent answer belongs to the question.
+
+### This question
+*None of her answers was **pertinent** to the question.* Option **(C)**.
+
+### Why not the others
+- **(A) directive** is the main trap, because it contains *direct*: "a direct answer". But *directive* means "giving orders". As a noun it is an official order.
+- **(D) allusive** = only hinting at something. *Allusion* = a hint. Not to be mixed with *illusion* (a false picture) or *elusive* (hard to catch).
+- **(B) attended**: a person attends **to** a matter. An answer does not.
+
+### The family
+- **pertinent** = to the point
+- **impertinent** = rude! (First it meant "does not belong here", then "a remark that has no place here", then "cheeky".)
+
+```remember
+pertinent = relevant = to the point. Opposite: irrelevant. In your exam too: answer what is **asked**, not what you know.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q1.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '1', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20868,15 +21608,59 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Complete the sentence: A pair of sharp scissors on the table.', 'Complete the sentence: A pair of sharp scissors ___ on the table.
-', '**Idea:** Subject = **a pair** (singular) → *is*; *lie* = rest (no object) → **is lying**.
+', '**Answer: (B) is lying.**
 
-**Also remember:** lay = put something down (needs an object).
+### The idea
+Two small problems are hidden here.
+
+**1. One or many?** *Scissors* is always plural: *The scissors **are** sharp.* But the sentence begins with **a pair of**. Now the subject is *a pair*: one. → **is**.
+
+**2. Lie or lay?**
+- **lie** (lying) = to rest somewhere, by itself. *The cat is lying on the mat.*
+- **lay** (laying) = to **put** something down. You need a thing after it. *She is laying **the plates** on the table.* A hen lays **eggs**.
+
+The scissors do not put anything down. They rest. → **lying**.
+
+### This question
+*A pair of sharp scissors **is lying** on the table.* Option **(B)**.
+
+### Why not the others
+- **(A) are lying** is the main trap: the ear hears *scissors* next to the blank and wants *are*.
+- **(C)** and **(D)** have *laying*. What are the scissors laying? Eggs? That small joke helps.
+
+```remember
+A pair of trousers **is**, trousers **are**. **L**ie = no object. L**a**y = **a**ction on something. Lie, lay, lain; lay, laid, laid.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q2.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Complete the sentence: A pair of sharp scissors on the table.'), stem_md = 'Complete the sentence: A pair of sharp scissors ___ on the table.
-', solution_md = '**Idea:** Subject = **a pair** (singular) → *is*; *lie* = rest (no object) → **is lying**.
+', solution_md = '**Answer: (B) is lying.**
 
-**Also remember:** lay = put something down (needs an object).
+### The idea
+Two small problems are hidden here.
+
+**1. One or many?** *Scissors* is always plural: *The scissors **are** sharp.* But the sentence begins with **a pair of**. Now the subject is *a pair*: one. → **is**.
+
+**2. Lie or lay?**
+- **lie** (lying) = to rest somewhere, by itself. *The cat is lying on the mat.*
+- **lay** (laying) = to **put** something down. You need a thing after it. *She is laying **the plates** on the table.* A hen lays **eggs**.
+
+The scissors do not put anything down. They rest. → **lying**.
+
+### This question
+*A pair of sharp scissors **is lying** on the table.* Option **(B)**.
+
+### Why not the others
+- **(A) are lying** is the main trap: the ear hears *scissors* next to the blank and wants *are*.
+- **(C)** and **(D)** have *laying*. What are the scissors laying? Eggs? That small joke helps.
+
+```remember
+A pair of trousers **is**, trousers **are**. **L**ie = no object. L**a**y = **a**ction on something. Lie, lay, lain; lay, laid, laid.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q2.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20902,15 +21686,53 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Complete the sentence: The teacher was by her students because she often them for not working hard enough.', 'Complete the sentence: The teacher was ___ by her students because she often ___ them for not working hard enough.
-', '**Idea:** Scolding often (**rebuked**) makes students dislike her (**resented**); both blanks point the same way.
+', '**Answer: (B) resented, rebuked.**
 
-**Also remember:** eulogize = praise highly.
+### The idea
+Two blanks and the word **because** between them. *Because* tells: the second is the **reason** for the first. So both must point in the **same direction**: she did something unpleasant → they disliked her.
+
+### This question, step by step
+1. Second blank first: *she often ___ them **for not working hard enough***. What does a teacher do then? She **scolds**. Possible: *taunted, rebuked, berated*.
+2. First blank: how do students feel? They do **not** like it. → *resented*.
+3. **resented, rebuked**. Option **(B)**.
+
+- **rebuke** = scold
+- **resent** = be bitter and angry about something
+
+### Why not the others
+- **(A) respected, taunted** and **(D) cherished, berated**: the second word fits, but then she would be loved **because** she scolds. That does not match. (*berate* = scold loudly, *cherish* = love, *taunt* = mock.) **(D)** is the main trap.
+- **(C) disrespected, eulogized**: the first fits, but *eulogize* = praise highly. Nobody is praised for being lazy.
+
+```remember
+*because, so, and* → same direction (− −, + +). *but, although, yet* → opposite direction (+ −). First find the direction, then the words.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q3.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Complete the sentence: The teacher was by her students because she often them for not working hard enough.'), stem_md = 'Complete the sentence: The teacher was ___ by her students because she often ___ them for not working hard enough.
-', solution_md = '**Idea:** Scolding often (**rebuked**) makes students dislike her (**resented**); both blanks point the same way.
+', solution_md = '**Answer: (B) resented, rebuked.**
 
-**Also remember:** eulogize = praise highly.
+### The idea
+Two blanks and the word **because** between them. *Because* tells: the second is the **reason** for the first. So both must point in the **same direction**: she did something unpleasant → they disliked her.
+
+### This question, step by step
+1. Second blank first: *she often ___ them **for not working hard enough***. What does a teacher do then? She **scolds**. Possible: *taunted, rebuked, berated*.
+2. First blank: how do students feel? They do **not** like it. → *resented*.
+3. **resented, rebuked**. Option **(B)**.
+
+- **rebuke** = scold
+- **resent** = be bitter and angry about something
+
+### Why not the others
+- **(A) respected, taunted** and **(D) cherished, berated**: the second word fits, but then she would be loved **because** she scolds. That does not match. (*berate* = scold loudly, *cherish* = love, *taunt* = mock.) **(D)** is the main trap.
+- **(C) disrespected, eulogized**: the first fits, but *eulogize* = praise highly. Nobody is praised for being lazy.
+
+```remember
+*because, so, and* → same direction (− −, + +). *but, although, yet* → opposite direction (+ −). First find the direction, then the words.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q3.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '3', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20936,15 +21758,51 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Complete the sentence: One the new scheme is that it might actually those applicants that it was intended to encourage.', 'Complete the sentence: One ___ the new scheme is that it might actually ___ those applicants that it was intended to encourage.
-', '**Idea:** Putting off the very people it should encourage = **daunt**; that is a **drawback**.
+', '**Answer: (D) drawback of, daunt.**
 
-**Also remember:** daunt = discourage.
+### The idea
+Read the end: *... those applicants that it was intended to **encourage***. The scheme should encourage. And the small word **actually** says: in truth the opposite happens. So the second blank = **dis**courage.
+
+Which word means that? **Daunt** = make someone lose courage. (You know the opposite: *undaunted* = without fear.)
+
+And a scheme that frightens away the very people it should help: is that good or bad? Bad → **drawback** (weak point).
+
+### This question
+*One **drawback of** the new scheme is that it might actually **daunt** those applicants ...* Option **(D)**.
+
+### Why not the others
+- **(B) problem with, induce** is the main trap. The first half fits perfectly. But *induce* = lead someone to do something. That would be close to encouraging, and so no problem.
+- **(A) feature of, attract** and **(C) highlight of, stimulate**: both words are positive. But then *actually* and *was intended to* would make no sense.
+
+```remember
+*Actually, in fact, ironically* = the opposite of what one expects. *Daunt, deter, dishearten, dissuade*: many **d**-words push you **d**own.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q4.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Complete the sentence: One the new scheme is that it might actually those applicants that it was intended to encourage.'), stem_md = 'Complete the sentence: One ___ the new scheme is that it might actually ___ those applicants that it was intended to encourage.
-', solution_md = '**Idea:** Putting off the very people it should encourage = **daunt**; that is a **drawback**.
+', solution_md = '**Answer: (D) drawback of, daunt.**
 
-**Also remember:** daunt = discourage.
+### The idea
+Read the end: *... those applicants that it was intended to **encourage***. The scheme should encourage. And the small word **actually** says: in truth the opposite happens. So the second blank = **dis**courage.
+
+Which word means that? **Daunt** = make someone lose courage. (You know the opposite: *undaunted* = without fear.)
+
+And a scheme that frightens away the very people it should help: is that good or bad? Bad → **drawback** (weak point).
+
+### This question
+*One **drawback of** the new scheme is that it might actually **daunt** those applicants ...* Option **(D)**.
+
+### Why not the others
+- **(B) problem with, induce** is the main trap. The first half fits perfectly. But *induce* = lead someone to do something. That would be close to encouraging, and so no problem.
+- **(A) feature of, attract** and **(C) highlight of, stimulate**: both words are positive. But then *actually* and *was intended to* would make no sense.
+
+```remember
+*Actually, in fact, ironically* = the opposite of what one expects. *Daunt, deter, dishearten, dissuade*: many **d**-words push you **d**own.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q4.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '4', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20970,15 +21828,51 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Improve the underlined part (shown in bold): Rita and Ravi are staying with some friends who are owning a farm.', 'Improve the underlined part (shown in bold): Rita and Ravi are staying with some friends who **are owning** a farm.
-', '**Idea:** *Own* is a **stative verb** — no -ing form: friends who **own** a farm.
+', '**Answer: (B) own.**
 
-**Also remember:** know, believe, belong, contain are stative too.
+### The idea
+The **-ing** form is like a video: something is **going on** just now, and it can stop. *They are eating. They are building a house.*
+
+But some verbs are like a photo. They tell a **state**, not an action: *I know him. The bag belongs to me. They own a farm.* You cannot say "Wait, I am just owning a farm, I will finish in five minutes." So these verbs do **not** take -ing.
+
+### This question
+*... some friends who **own** a farm.* Option **(B)**. Friends: many → *own*, not *owns*.
+
+Look at the first half: *Rita and Ravi **are staying***. Staying is an action for some days, so -ing is right there. The examiner put both side by side as a test.
+
+### Why not the others
+- **(A) will be owning** and **(C) has been owning** still have -ing.
+- **(D) has owned**: *has* does not fit to *friends* (plural).
+
+```remember
+No -ing (state verbs): **have** things (own, belong, contain), **know** (understand, believe, remember), **feel** (like, love, want, need), **senses** (see, hear, smell).
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q5.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Improve the underlined part (shown in bold): Rita and Ravi are staying with some friends who are owning a farm.'), stem_md = 'Improve the underlined part (shown in bold): Rita and Ravi are staying with some friends who **are owning** a farm.
-', solution_md = '**Idea:** *Own* is a **stative verb** — no -ing form: friends who **own** a farm.
+', solution_md = '**Answer: (B) own.**
 
-**Also remember:** know, believe, belong, contain are stative too.
+### The idea
+The **-ing** form is like a video: something is **going on** just now, and it can stop. *They are eating. They are building a house.*
+
+But some verbs are like a photo. They tell a **state**, not an action: *I know him. The bag belongs to me. They own a farm.* You cannot say "Wait, I am just owning a farm, I will finish in five minutes." So these verbs do **not** take -ing.
+
+### This question
+*... some friends who **own** a farm.* Option **(B)**. Friends: many → *own*, not *owns*.
+
+Look at the first half: *Rita and Ravi **are staying***. Staying is an action for some days, so -ing is right there. The examiner put both side by side as a test.
+
+### Why not the others
+- **(A) will be owning** and **(C) has been owning** still have -ing.
+- **(D) has owned**: *has* does not fit to *friends* (plural).
+
+```remember
+No -ing (state verbs): **have** things (own, belong, contain), **know** (understand, believe, remember), **feel** (like, love, want, need), **senses** (see, hear, smell).
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q5.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21004,15 +21898,57 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Improve the underlined part (shown in bold): He would surely assist me if I had requested him to do so.', 'Improve the underlined part (shown in bold): He **would surely assist me** if I had requested him to do so.
-', '**Idea:** If + **had** + V3 (third conditional) → **would have** + V3.
+', '**Answer: (A) would have surely assisted me.**
 
-**Also remember:** second conditional: if + past → would + verb.
+### The idea
+Look at the other half first: *if I **had requested** him*. So I did **not** request him. The chance is gone. This is the "too late" pair:
+
+```formula
+if + **had** + third form   ↔   **would have** + third form
+```
+
+### This question, step by step
+1. *had requested* → the other half needs *would have*.
+2. *would have ... assisted*. *Surely* may stand in between.
+3. *He **would have surely assisted** me if I had requested him to do so.* Option **(A)**.
+
+### Why not the others
+- The given *would surely assist* belongs to the dream pair: *He would assist me if I **requested** him.*
+- **(B) would surely assisted** has the third form without *have*. This is the trap for quick readers.
+- **(C) will have** and **(D) will be**: *will* never goes together with *had*.
+
+```remember
+Two *had*-brothers: **had** in the *if*-part, **have** in the *would*-part. *If you **had** told me, I **would have** come.* But never *would* inside the *if*-part!
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q6.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Improve the underlined part (shown in bold): He would surely assist me if I had requested him to do so.'), stem_md = 'Improve the underlined part (shown in bold): He **would surely assist me** if I had requested him to do so.
-', solution_md = '**Idea:** If + **had** + V3 (third conditional) → **would have** + V3.
+', solution_md = '**Answer: (A) would have surely assisted me.**
 
-**Also remember:** second conditional: if + past → would + verb.
+### The idea
+Look at the other half first: *if I **had requested** him*. So I did **not** request him. The chance is gone. This is the "too late" pair:
+
+```formula
+if + **had** + third form   ↔   **would have** + third form
+```
+
+### This question, step by step
+1. *had requested* → the other half needs *would have*.
+2. *would have ... assisted*. *Surely* may stand in between.
+3. *He **would have surely assisted** me if I had requested him to do so.* Option **(A)**.
+
+### Why not the others
+- The given *would surely assist* belongs to the dream pair: *He would assist me if I **requested** him.*
+- **(B) would surely assisted** has the third form without *have*. This is the trap for quick readers.
+- **(C) will have** and **(D) will be**: *will* never goes together with *had*.
+
+```remember
+Two *had*-brothers: **had** in the *if*-part, **have** in the *would*-part. *If you **had** told me, I **would have** come.* But never *would* inside the *if*-part!
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q6.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '6', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21038,15 +21974,67 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Improve the underlined part (shown in bold): As soon as Gautam arrived in home, he knew that something was wrong.', 'Improve the underlined part (shown in bold): As soon as Gautam **arrived in home**, he knew that something was wrong.
-', '**Idea:** *Home* after arrive/reach/go takes **no preposition**: arrived home.
+', '**Answer: (B) arrived home.**
 
-**Also remember:** arrive at a place, arrive in a city.
+### The idea
+**Home** is a strange word. It means not only the house, but also "**to** the house": the *to* is already inside. So after verbs of moving no preposition stands before it:
+
+*go home, come home, reach home, get home, **arrive home***
+
+The same with *here* and *there*: *come here*, not *come to here*.
+
+### This question, step by step
+1. *arrived in home* → the *in* must go.
+2. The time stays past, because of *he **knew***.
+3. *As soon as Gautam **arrived home**, he knew ...* Option **(B)**.
+
+### Why not the others
+- **(C) arrive home** has thrown out *in*, but the time is wrong. This is the main trap.
+- **(D) arrives at home** has the wrong time and *at*.
+- **(A) arrived by home**: no.
+
+### With other places
+- **at** a small place: *arrive at the station, at the office*
+- **in** a big place: *arrive in Assam, in Delhi*
+- never *arrive **to***
+
+```remember
+Moving → **home** alone. Resting → **at home**: *I go home. I am at home.*
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q7.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Improve the underlined part (shown in bold): As soon as Gautam arrived in home, he knew that something was wrong.'), stem_md = 'Improve the underlined part (shown in bold): As soon as Gautam **arrived in home**, he knew that something was wrong.
-', solution_md = '**Idea:** *Home* after arrive/reach/go takes **no preposition**: arrived home.
+', solution_md = '**Answer: (B) arrived home.**
 
-**Also remember:** arrive at a place, arrive in a city.
+### The idea
+**Home** is a strange word. It means not only the house, but also "**to** the house": the *to* is already inside. So after verbs of moving no preposition stands before it:
+
+*go home, come home, reach home, get home, **arrive home***
+
+The same with *here* and *there*: *come here*, not *come to here*.
+
+### This question, step by step
+1. *arrived in home* → the *in* must go.
+2. The time stays past, because of *he **knew***.
+3. *As soon as Gautam **arrived home**, he knew ...* Option **(B)**.
+
+### Why not the others
+- **(C) arrive home** has thrown out *in*, but the time is wrong. This is the main trap.
+- **(D) arrives at home** has the wrong time and *at*.
+- **(A) arrived by home**: no.
+
+### With other places
+- **at** a small place: *arrive at the station, at the office*
+- **in** a big place: *arrive in Assam, in Delhi*
+- never *arrive **to***
+
+```remember
+Moving → **home** alone. Resting → **at home**: *I go home. I am at home.*
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q7.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '7', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21072,15 +22060,65 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Improve the underlined part (shown in bold): The thief stole the cycle which he bought yesterday.', 'Improve the underlined part (shown in bold): The thief stole the cycle **which he bought yesterday**.
-', '**Idea:** Buying came **before** stealing → **past perfect**: that he **had bought**.
+', '**Answer: (D) that he had bought yesterday.**
 
-**Also remember:** the earlier of two past actions takes had + V3.
+### The idea
+Two things happened in the past, one before the other. English marks the **earlier** one with **had**.
+
+*bought (earlier) → stole (later) → now*
+
+```formula
+earlier past = **had** + third form (*had bought*). later past = simple past (*stole*).
+```
+
+### This question, step by step
+1. Which two actions? *stole* and *bought*.
+2. Which came first? You must buy a cycle before a thief can steal it. So *buying* is earlier.
+3. **had bought**. Option **(D)**.
+
+### Why not the others
+- **(A) that he bought** has only changed *which* into *that*. The time is the same as before, so nothing is improved. This is the main trap.
+- **(C) has bought** cannot stand with *yesterday*. *Has* reaches up to now, *yesterday* is over.
+- **(B) was bought**: then someone would have bought **him**!
+
+(The sentence is badly built: "he" sounds as if the **thief** had bought the cycle. Never mind, the question is only about the tense.)
+
+```remember
+*The train **had left** before I **reached** the station.* First the train, then I. Had = first.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q8.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Improve the underlined part (shown in bold): The thief stole the cycle which he bought yesterday.'), stem_md = 'Improve the underlined part (shown in bold): The thief stole the cycle **which he bought yesterday**.
-', solution_md = '**Idea:** Buying came **before** stealing → **past perfect**: that he **had bought**.
+', solution_md = '**Answer: (D) that he had bought yesterday.**
 
-**Also remember:** the earlier of two past actions takes had + V3.
+### The idea
+Two things happened in the past, one before the other. English marks the **earlier** one with **had**.
+
+*bought (earlier) → stole (later) → now*
+
+```formula
+earlier past = **had** + third form (*had bought*). later past = simple past (*stole*).
+```
+
+### This question, step by step
+1. Which two actions? *stole* and *bought*.
+2. Which came first? You must buy a cycle before a thief can steal it. So *buying* is earlier.
+3. **had bought**. Option **(D)**.
+
+### Why not the others
+- **(A) that he bought** has only changed *which* into *that*. The time is the same as before, so nothing is improved. This is the main trap.
+- **(C) has bought** cannot stand with *yesterday*. *Has* reaches up to now, *yesterday* is over.
+- **(B) was bought**: then someone would have bought **him**!
+
+(The sentence is badly built: "he" sounds as if the **thief** had bought the cycle. Never mind, the question is only about the tense.)
+
+```remember
+*The train **had left** before I **reached** the station.* First the train, then I. Had = first.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q8.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '8', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21106,15 +22144,65 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Rearrange: Our body takes in many toxins from — P: we eat, and we must have / Q: a process of purging these impurities / R: the atmosphere and the food', 'Rearrange: Our body takes in many toxins from — P: we eat, and we must have / Q: a process of purging these impurities / R: the atmosphere and the food
-', '**Idea:** from **the atmosphere and the food** (R) **we eat, and we must have** (P) **a process of purging these impurities** (Q).
+', '**Answer: (B) RPQ.**
 
-**Also remember:** start with the part that fits the opening word.
+### The idea
+The given beginning ends with the word **from**: *Our body takes in many toxins from ...* After *from* there must come a **noun**: from **what**?
+
+- P begins with *we eat* ✗ (no noun)
+- Q begins with *a process of purging*: toxins come from a process of cleaning? ✗
+- R begins with ***the atmosphere and the food*** ✓
+
+So R is first. This leaves (B) and (D).
+
+### This question, step by step
+1. **R** *the atmosphere and the food*
+2. Which food? **P** *we eat, and we must have*
+3. Must have what? **Q** *a process of purging these impurities*
+
+*... from the atmosphere and the food we eat, and we must have a process of purging these impurities.* → **RPQ**, option **(B)**.
+
+### Why not the others
+**(D) RQP** is the main trap, as it also begins with R. But then the end would be *... and we must have*, and one asks: have **what**? A sentence cannot end there.
+
+(*Purge* = clean out. *Toxin* = poison. *Impurities* = dirt.)
+
+```remember
+Look at the **last word before** the gap and at the **last words of each part**. *from* wants a noun, *must have* wants an object. The hooks do the work for you.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q9.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Rearrange: Our body takes in many toxins from — P: we eat, and we must have / Q: a process of purging these impurities / R: the atmosphere and the food'), stem_md = 'Rearrange: Our body takes in many toxins from — P: we eat, and we must have / Q: a process of purging these impurities / R: the atmosphere and the food
-', solution_md = '**Idea:** from **the atmosphere and the food** (R) **we eat, and we must have** (P) **a process of purging these impurities** (Q).
+', solution_md = '**Answer: (B) RPQ.**
 
-**Also remember:** start with the part that fits the opening word.
+### The idea
+The given beginning ends with the word **from**: *Our body takes in many toxins from ...* After *from* there must come a **noun**: from **what**?
+
+- P begins with *we eat* ✗ (no noun)
+- Q begins with *a process of purging*: toxins come from a process of cleaning? ✗
+- R begins with ***the atmosphere and the food*** ✓
+
+So R is first. This leaves (B) and (D).
+
+### This question, step by step
+1. **R** *the atmosphere and the food*
+2. Which food? **P** *we eat, and we must have*
+3. Must have what? **Q** *a process of purging these impurities*
+
+*... from the atmosphere and the food we eat, and we must have a process of purging these impurities.* → **RPQ**, option **(B)**.
+
+### Why not the others
+**(D) RQP** is the main trap, as it also begins with R. But then the end would be *... and we must have*, and one asks: have **what**? A sentence cannot end there.
+
+(*Purge* = clean out. *Toxin* = poison. *Impurities* = dirt.)
+
+```remember
+Look at the **last word before** the gap and at the **last words of each part**. *from* wants a noun, *must have* wants an object. The hooks do the work for you.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q9.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21140,15 +22228,59 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Rearrange: The grocer — P: did not listen to protests of the customer / Q: who was in the habit of weighing less / R: whom he had cheated / S: with great...', 'Rearrange: The grocer — P: did not listen to protests of the customer / Q: who was in the habit of weighing less / R: whom he had cheated / S: with great audacity
-', '**Idea:** The grocer **who was in the habit of weighing less** (Q) **did not listen to protests of the customer** (P) **whom he had cheated** (R) **with great audacity** (S).
+', '**Answer: (C) QPRS.**
 
-**Also remember:** ''who'' goes right after the noun it describes.
+### The idea
+Look for **hooks**. The words *who* and *whom* must stand right behind the **person** they speak of.
+
+- **Q** *who was in the habit of weighing less* → who gives less weight? The **grocer**. So Q comes right after *The grocer*.
+- **R** *whom he had cheated* → whom had he cheated? The **customer**. So R comes right after *customer*, which stands at the end of P.
+
+### This question, step by step
+1. *The grocer* + **Q**.
+2. **P** + **R** belong together.
+3. **S** *with great audacity* goes to the end.
+4. *The grocer who was in the habit of weighing less did not listen to protests of the customer whom he had cheated with great audacity.* ✓
+
+**QPRS**, option **(C)**.
+
+### Why not the others
+- **(A)** and **(D)** begin with P. Then *who ... weighing less* would hang on to the customer or to nothing.
+- **(B) QSPR** is the main trap: it has Q first and PR together, too. *... weighing less with great audacity did not listen ...* It could be understood. But *audacity* (boldness, cheek) fits best to the cheating. The key takes QPRS.
+
+```remember
+*Who* = does something (he). *Whom* = something is done to him (him). *Audacity* = shameless courage. *Audacious* is its adjective.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q10.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Rearrange: The grocer — P: did not listen to protests of the customer / Q: who was in the habit of weighing less / R: whom he had cheated / S: with great...'), stem_md = 'Rearrange: The grocer — P: did not listen to protests of the customer / Q: who was in the habit of weighing less / R: whom he had cheated / S: with great audacity
-', solution_md = '**Idea:** The grocer **who was in the habit of weighing less** (Q) **did not listen to protests of the customer** (P) **whom he had cheated** (R) **with great audacity** (S).
+', solution_md = '**Answer: (C) QPRS.**
 
-**Also remember:** ''who'' goes right after the noun it describes.
+### The idea
+Look for **hooks**. The words *who* and *whom* must stand right behind the **person** they speak of.
+
+- **Q** *who was in the habit of weighing less* → who gives less weight? The **grocer**. So Q comes right after *The grocer*.
+- **R** *whom he had cheated* → whom had he cheated? The **customer**. So R comes right after *customer*, which stands at the end of P.
+
+### This question, step by step
+1. *The grocer* + **Q**.
+2. **P** + **R** belong together.
+3. **S** *with great audacity* goes to the end.
+4. *The grocer who was in the habit of weighing less did not listen to protests of the customer whom he had cheated with great audacity.* ✓
+
+**QPRS**, option **(C)**.
+
+### Why not the others
+- **(A)** and **(D)** begin with P. Then *who ... weighing less* would hang on to the customer or to nothing.
+- **(B) QSPR** is the main trap: it has Q first and PR together, too. *... weighing less with great audacity did not listen ...* It could be understood. But *audacity* (boldness, cheek) fits best to the cheating. The key takes QPRS.
+
+```remember
+*Who* = does something (he). *Whom* = something is done to him (him). *Audacity* = shameless courage. *Audacious* is its adjective.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q10.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '10', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21174,15 +22306,55 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Rearrange: When it began to rain suddenly on the first day of January — P: to celebrate the new year / Q: we ran for shelter / R: to the neighbouring house...', 'Rearrange: When it began to rain suddenly on the first day of January — P: to celebrate the new year / Q: we ran for shelter / R: to the neighbouring house / S: where many people had gathered
-', '**Idea:** we ran for shelter (Q) to the neighbouring house (R) where many people had gathered (S) to celebrate the new year (P).
+', '**Answer: (A) QRSP.**
 
-**Also remember:** ''where'' follows the place it describes.
+### The idea
+A good sentence tells a story in the right order. Ask one question after the other: *What happened? Where to? What was there? What for?*
+
+### This question, step by step
+*When it began to rain suddenly on the first day of January ...*
+1. What did we do? **Q** *we ran for shelter*. (After *When ...* the main clause with subject and verb must come.)
+2. Where to? **R** *to the neighbouring house*
+3. What was there? **S** ***where** many people had gathered* (*where* hangs on to *house*)
+4. Why were they there? **P** *to celebrate the new year*
+
+*... we ran for shelter to the neighbouring house where many people had gathered to celebrate the new year.* → **QRSP**, option **(A)**.
+
+### Why not the others
+- **(D) QRPS** is the main trap: *we ran ... to the neighbouring house **to celebrate the new year** where ...* Did we run to celebrate? No, because of the rain. And *where* would no longer stand beside *house*.
+- **(B)** and **(C)** begin with P. Then the sentence has no subject and no verb for a long time.
+
+```remember
+After *When/If/As ...* first look for the part with **subject + verb**. Then the hooks: *where* → place, *who* → person, *which* → thing.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q11.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Rearrange: When it began to rain suddenly on the first day of January — P: to celebrate the new year / Q: we ran for shelter / R: to the neighbouring house...'), stem_md = 'Rearrange: When it began to rain suddenly on the first day of January — P: to celebrate the new year / Q: we ran for shelter / R: to the neighbouring house / S: where many people had gathered
-', solution_md = '**Idea:** we ran for shelter (Q) to the neighbouring house (R) where many people had gathered (S) to celebrate the new year (P).
+', solution_md = '**Answer: (A) QRSP.**
 
-**Also remember:** ''where'' follows the place it describes.
+### The idea
+A good sentence tells a story in the right order. Ask one question after the other: *What happened? Where to? What was there? What for?*
+
+### This question, step by step
+*When it began to rain suddenly on the first day of January ...*
+1. What did we do? **Q** *we ran for shelter*. (After *When ...* the main clause with subject and verb must come.)
+2. Where to? **R** *to the neighbouring house*
+3. What was there? **S** ***where** many people had gathered* (*where* hangs on to *house*)
+4. Why were they there? **P** *to celebrate the new year*
+
+*... we ran for shelter to the neighbouring house where many people had gathered to celebrate the new year.* → **QRSP**, option **(A)**.
+
+### Why not the others
+- **(D) QRPS** is the main trap: *we ran ... to the neighbouring house **to celebrate the new year** where ...* Did we run to celebrate? No, because of the rain. And *where* would no longer stand beside *house*.
+- **(B)** and **(C)** begin with P. Then the sentence has no subject and no verb for a long time.
+
+```remember
+After *When/If/As ...* first look for the part with **subject + verb**. Then the hooks: *where* → place, *who* → person, *which* → thing.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q11.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21208,15 +22380,59 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Find the part with the error: Had you not (A) / reached in time (B) / we will have lost (C) / our lives (D).', 'Find the part with the error: Had you not (A) / reached in time (B) / we will have lost (C) / our lives (D).
-', '**Idea:** ''Had you not…'' is the third conditional → **would** have lost.
+', '**Answer: (C) we will have lost.**
 
-**Also remember:** inverted ''Had you…'' = ''If you had…''.
+### The idea
+The sentence speaks of something that did **not** happen: *You did reach in time. So we are alive.* We only imagine the other case. English has a special pair for this "too late" story:
+
+```formula
+If + **had** + third form ..., **would have** + third form
+```
+
+*If you **had** not reached in time, we **would have** lost our lives.*
+
+### This question, step by step
+1. *Had you not reached* is only a more elegant way to say *If you had not reached*. The *if* is dropped, and *had* jumps to the front.
+2. So the second half needs **would have lost**.
+3. It has *will have lost* ✗. The error is in **(C)**.
+
+### Why not the others
+- **(A) Had you not** looks odd, and many mark it. This is the main trap. But it is correct and rather fine English.
+- **(B)** and **(D)** are correct: *in time* = early enough, *our lives* (many people, many lives).
+
+```remember
+Three *if*-pairs: *If it **rains**, I **will** stay* (possible). *If I **were** rich, I **would** travel* (dream). *If I **had** studied, I **would have** passed* (too late). Never mix *had* with *will*.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q12.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Find the part with the error: Had you not (A) / reached in time (B) / we will have lost (C) / our lives (D).'), stem_md = 'Find the part with the error: Had you not (A) / reached in time (B) / we will have lost (C) / our lives (D).
-', solution_md = '**Idea:** ''Had you not…'' is the third conditional → **would** have lost.
+', solution_md = '**Answer: (C) we will have lost.**
 
-**Also remember:** inverted ''Had you…'' = ''If you had…''.
+### The idea
+The sentence speaks of something that did **not** happen: *You did reach in time. So we are alive.* We only imagine the other case. English has a special pair for this "too late" story:
+
+```formula
+If + **had** + third form ..., **would have** + third form
+```
+
+*If you **had** not reached in time, we **would have** lost our lives.*
+
+### This question, step by step
+1. *Had you not reached* is only a more elegant way to say *If you had not reached*. The *if* is dropped, and *had* jumps to the front.
+2. So the second half needs **would have lost**.
+3. It has *will have lost* ✗. The error is in **(C)**.
+
+### Why not the others
+- **(A) Had you not** looks odd, and many mark it. This is the main trap. But it is correct and rather fine English.
+- **(B)** and **(D)** are correct: *in time* = early enough, *our lives* (many people, many lives).
+
+```remember
+Three *if*-pairs: *If it **rains**, I **will** stay* (possible). *If I **were** rich, I **would** travel* (dream). *If I **had** studied, I **would have** passed* (too late). Never mix *had* with *will*.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q12.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21242,15 +22458,65 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Find the part with the error: Mausumi sings (A) / very sweet (B) / when she is (C) / in a good mood (D).', 'Find the part with the error: Mausumi sings (A) / very sweet (B) / when she is (C) / in a good mood (D).
-', '**Idea:** *Sings* is a verb → needs an **adverb**: very **sweetly**.
+', '**Answer: (B) very sweet.**
 
-**Also remember:** after linking verbs (looks, tastes) use an adjective.
+### The idea
+**Adjective**: tells what a **thing or person** is like. *a sweet mango.*
+**Adverb**: tells **how something is done**. *She sings sweetly.*
+
+So ask: does the word belong to the person or to the doing?
+
+### This question
+*Mausumi sings very ___.* **How** does she sing? It belongs to *sings*, a verb. So we need the adverb: **sweetly**. The sentence has *sweet* ✗. The error is in **(B)**.
+
+### Why not the others
+- **(A)** *Mausumi sings* ✓
+- **(C)** *when she is* ✓
+- **(D)** *in a good mood* ✓ (*in* a mood, not *at* or *on*)
+
+### The exception that is often asked
+Some verbs are only a bridge, like *is*: **look, taste, smell, feel, sound, seem, become**. After them comes the **adjective**, because it describes the thing:
+- *The mango tastes **sweet**.* (not *sweetly*)
+- *Her song sounds **sweet**.*
+
+But *she **sings sweetly***.
+
+```remember
+Can you put *is* in its place? *The mango **is** sweet* ✓ → adjective. *Mausumi **is** sweet* changes the meaning → adverb. Special ones: *good* → **well**, *fast* → fast, *hard* → hard.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q13.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Find the part with the error: Mausumi sings (A) / very sweet (B) / when she is (C) / in a good mood (D).'), stem_md = 'Find the part with the error: Mausumi sings (A) / very sweet (B) / when she is (C) / in a good mood (D).
-', solution_md = '**Idea:** *Sings* is a verb → needs an **adverb**: very **sweetly**.
+', solution_md = '**Answer: (B) very sweet.**
 
-**Also remember:** after linking verbs (looks, tastes) use an adjective.
+### The idea
+**Adjective**: tells what a **thing or person** is like. *a sweet mango.*
+**Adverb**: tells **how something is done**. *She sings sweetly.*
+
+So ask: does the word belong to the person or to the doing?
+
+### This question
+*Mausumi sings very ___.* **How** does she sing? It belongs to *sings*, a verb. So we need the adverb: **sweetly**. The sentence has *sweet* ✗. The error is in **(B)**.
+
+### Why not the others
+- **(A)** *Mausumi sings* ✓
+- **(C)** *when she is* ✓
+- **(D)** *in a good mood* ✓ (*in* a mood, not *at* or *on*)
+
+### The exception that is often asked
+Some verbs are only a bridge, like *is*: **look, taste, smell, feel, sound, seem, become**. After them comes the **adjective**, because it describes the thing:
+- *The mango tastes **sweet**.* (not *sweetly*)
+- *Her song sounds **sweet**.*
+
+But *she **sings sweetly***.
+
+```remember
+Can you put *is* in its place? *The mango **is** sweet* ✓ → adjective. *Mausumi **is** sweet* changes the meaning → adverb. Special ones: *good* → **well**, *fast* → fast, *hard* → hard.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q13.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21276,15 +22542,53 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Find the part with the error: The government employees (A) / went doors to doors (B) / in a bid to (C) / collect some data (D).', 'Find the part with the error: The government employees (A) / went doors to doors (B) / in a bid to (C) / collect some data (D).
-', '**Idea:** The fixed phrase is **door to door**.
+', '**Answer: (B) went doors to doors.**
 
-**Also remember:** other fixed phrases: one of the + plural noun; too… to.
+### The idea
+Some expressions are frozen, like a photo. Two equal nouns with a small word between them always stand in the **singular** and without *the*:
+
+**door to door**, *face to face, hand in hand, step by step, day by day, side by side, year after year*
+
+The idea "many" is already in the repetition. No *s* is needed.
+
+### This question
+*The government employees went **door to door** ...* The sentence has *doors to doors* ✗. The error is in **(B)**.
+
+### Why not the others
+- **(A)** *The government employees* ✓
+- **(C)** *in a bid to* ✓ It means *in an attempt to, in order to*. It looks strange, and so it is the trap. *Bid* = an offer at an auction, and also an attempt.
+- **(D)** *collect some data* ✓ (*Data* is already plural, so no *datas*.)
+
+```remember
+Two twins with a small word: never an **s**. *Man to man, shoulder to shoulder, word for word, inch by inch, time after time.*
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q14.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Find the part with the error: The government employees (A) / went doors to doors (B) / in a bid to (C) / collect some data (D).'), stem_md = 'Find the part with the error: The government employees (A) / went doors to doors (B) / in a bid to (C) / collect some data (D).
-', solution_md = '**Idea:** The fixed phrase is **door to door**.
+', solution_md = '**Answer: (B) went doors to doors.**
 
-**Also remember:** other fixed phrases: one of the + plural noun; too… to.
+### The idea
+Some expressions are frozen, like a photo. Two equal nouns with a small word between them always stand in the **singular** and without *the*:
+
+**door to door**, *face to face, hand in hand, step by step, day by day, side by side, year after year*
+
+The idea "many" is already in the repetition. No *s* is needed.
+
+### This question
+*The government employees went **door to door** ...* The sentence has *doors to doors* ✗. The error is in **(B)**.
+
+### Why not the others
+- **(A)** *The government employees* ✓
+- **(C)** *in a bid to* ✓ It means *in an attempt to, in order to*. It looks strange, and so it is the trap. *Bid* = an offer at an auction, and also an attempt.
+- **(D)** *collect some data* ✓ (*Data* is already plural, so no *datas*.)
+
+```remember
+Two twins with a small word: never an **s**. *Man to man, shoulder to shoulder, word for word, inch by inch, time after time.*
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q14.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21310,15 +22614,67 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Find the part with the error: If you have loan him a book (A) / he will lend it to someone else (B) / and you will (C) / never get it back (D).', 'Find the part with the error: If you have loan him a book (A) / he will lend it to someone else (B) / and you will (C) / never get it back (D).
-', '**Idea:** *Loan* is mainly a noun; the verb is **lend** (If you lend him a book…).
+', '**Answer: (A) If you have loan him a book.**
 
-**Also remember:** lend = give for a time; borrow = take.
+### The idea
+Two mistakes meet in one place.
+
+**1. The form.** After *have* comes the third form: *have given, have taken*. *Have loan* has the first form ✗.
+
+**2. The word.** *A **loan*** is a noun: money from a bank. For books and other things the verb is **lend**.
+
+**3. The time.** This is a real, possible case: *If you **lend** him a book, he **will** lend it to someone else.* So in the *if*-part the simple present.
+
+→ *If you **lend** him a book ...* The error is in **(A)**.
+
+### Why not the others
+- **(B)** *he will **lend it to** someone else* ✓
+- **(C)** *and you will* ✓
+- **(D)** *never get it back* ✓
+
+The sentence itself gives the hint: part (B) uses the right verb, *lend*.
+
+### Lend or borrow?
+- **lend** = give for a time (goes **away** from me): *I lend him my pen.*
+- **borrow** = take for a time (comes **to** me): *He borrows my pen.*
+
+```remember
+**L**end = **l**et go. **B**orrow = **b**ring to me. Forms: lend, lent, lent.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q15.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Find the part with the error: If you have loan him a book (A) / he will lend it to someone else (B) / and you will (C) / never get it back (D).'), stem_md = 'Find the part with the error: If you have loan him a book (A) / he will lend it to someone else (B) / and you will (C) / never get it back (D).
-', solution_md = '**Idea:** *Loan* is mainly a noun; the verb is **lend** (If you lend him a book…).
+', solution_md = '**Answer: (A) If you have loan him a book.**
 
-**Also remember:** lend = give for a time; borrow = take.
+### The idea
+Two mistakes meet in one place.
+
+**1. The form.** After *have* comes the third form: *have given, have taken*. *Have loan* has the first form ✗.
+
+**2. The word.** *A **loan*** is a noun: money from a bank. For books and other things the verb is **lend**.
+
+**3. The time.** This is a real, possible case: *If you **lend** him a book, he **will** lend it to someone else.* So in the *if*-part the simple present.
+
+→ *If you **lend** him a book ...* The error is in **(A)**.
+
+### Why not the others
+- **(B)** *he will **lend it to** someone else* ✓
+- **(C)** *and you will* ✓
+- **(D)** *never get it back* ✓
+
+The sentence itself gives the hint: part (B) uses the right verb, *lend*.
+
+### Lend or borrow?
+- **lend** = give for a time (goes **away** from me): *I lend him my pen.*
+- **borrow** = take for a time (comes **to** me): *He borrows my pen.*
+
+```remember
+**L**end = **l**et go. **B**orrow = **b**ring to me. Forms: lend, lent, lent.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q15.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21344,15 +22700,53 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Fill in the blank: If she a bird, she would fly.', 'Fill in the blank: If she ___ a bird, she would fly.
-', '**Idea:** Unreal present condition → subjunctive **were** with every subject.
+', '**Answer: (A) were.**
 
-**Also remember:** I wish I **were**…
+### The idea
+Can she become a bird? No. It is only a **dream**. For dreams English uses a little signal: it takes **were** for everybody, even for *I, he, she*. When the listener hears *she **were***, he knows at once: this is not real.
+
+```formula
+If + subject + **were** ..., subject + **would** + verb   (dream, not real)
+```
+
+### This question
+*If she **were** a bird, she would fly.* The second half has *would* → dream pair → **were**. Option **(A)**.
+
+### Why not the others
+- **(B) was** is the main trap. It is the ordinary partner of *she*, and in daily talk people do say it. In an exam *were* is the correct one.
+- **(D) is** would go with *will*: *If she is at home, she will help you.*
+- **(C) had been** would go with *would **have** flown*: too late, past.
+
+```remember
+*If I **were** you ... I wish I **were** taller ... as if he **were** the king.* After *if*, *wish* and *as if*: dream = **were**.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q23.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: If she a bird, she would fly.'), stem_md = 'Fill in the blank: If she ___ a bird, she would fly.
-', solution_md = '**Idea:** Unreal present condition → subjunctive **were** with every subject.
+', solution_md = '**Answer: (A) were.**
 
-**Also remember:** I wish I **were**…
+### The idea
+Can she become a bird? No. It is only a **dream**. For dreams English uses a little signal: it takes **were** for everybody, even for *I, he, she*. When the listener hears *she **were***, he knows at once: this is not real.
+
+```formula
+If + subject + **were** ..., subject + **would** + verb   (dream, not real)
+```
+
+### This question
+*If she **were** a bird, she would fly.* The second half has *would* → dream pair → **were**. Option **(A)**.
+
+### Why not the others
+- **(B) was** is the main trap. It is the ordinary partner of *she*, and in daily talk people do say it. In an exam *were* is the correct one.
+- **(D) is** would go with *will*: *If she is at home, she will help you.*
+- **(C) had been** would go with *would **have** flown*: too late, past.
+
+```remember
+*If I **were** you ... I wish I **were** taller ... as if he **were** the king.* After *if*, *wish* and *as if*: dream = **were**.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q23.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '23', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21378,15 +22772,49 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Fill in the phrasal verb: The custody battle for the child for many months.', 'Fill in the phrasal verb: The custody battle for the child ___ for many months.
-', '**Idea:** **Drag on** = continue for too long.
+', '**Answer: (C) dragged on.**
 
-**Also remember:** drag down = make worse or sadder.
+### The idea
+A phrasal verb is a verb with a small word, and the small word paints the picture.
+
+**Drag** = pull something heavy over the ground, slowly and with effort. **On** = further, without stopping (*go on, carry on, keep on*). So **drag on** = something goes on and on, slowly, much longer than it should. A boring speech drags on. A court case drags on.
+
+### This question
+*The custody battle for the child **dragged on** for many months.* The words "for many months" tell that it took long. Option **(C)**. (*Custody battle* = the parents fight in court over who may keep the child.)
+
+### Why not the others
+- **(B) dragged down** = pulled someone into a worse state: *His debts dragged him down.* This is the main trap.
+- **(D) dragged in** = pulled someone into a matter who did not want it: *Don''t drag me in!* It needs a person.
+- **(A) dragged of** does not exist.
+
+```remember
+**on** = goes further: go on, carry on, drag on, move on. **down** = gets lower or worse: break down, calm down, drag down.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q93.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-93', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the phrasal verb: The custody battle for the child for many months.'), stem_md = 'Fill in the phrasal verb: The custody battle for the child ___ for many months.
-', solution_md = '**Idea:** **Drag on** = continue for too long.
+', solution_md = '**Answer: (C) dragged on.**
 
-**Also remember:** drag down = make worse or sadder.
+### The idea
+A phrasal verb is a verb with a small word, and the small word paints the picture.
+
+**Drag** = pull something heavy over the ground, slowly and with effort. **On** = further, without stopping (*go on, carry on, keep on*). So **drag on** = something goes on and on, slowly, much longer than it should. A boring speech drags on. A court case drags on.
+
+### This question
+*The custody battle for the child **dragged on** for many months.* The words "for many months" tell that it took long. Option **(C)**. (*Custody battle* = the parents fight in court over who may keep the child.)
+
+### Why not the others
+- **(B) dragged down** = pulled someone into a worse state: *His debts dragged him down.* This is the main trap.
+- **(D) dragged in** = pulled someone into a matter who did not want it: *Don''t drag me in!* It needs a person.
+- **(A) dragged of** does not exist.
+
+```remember
+**on** = goes further: go on, carry on, drag on, move on. **down** = gets lower or worse: break down, calm down, drag down.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q93.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-93', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '93', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21412,15 +22840,59 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Fill in the phrasal verb: He started to his life and then decided to embark on another journey.', 'Fill in the phrasal verb: He started to ___ his life and then decided to embark on another journey.
-', '**Idea:** **Look back on** = think about the past.
+', '**Answer: (A) look back on.**
 
-**Also remember:** look forward to = wait eagerly.
+### The idea
+Imagine that you stand on a hill and turn round to see the road that you have come. You **look back**. And your eyes rest **on** the road. So **look back on** something = think about the past.
+
+### This question
+*He started to **look back on** his life and then decided to embark on another journey.* First he thinks about what was, then he begins (*embark on* = start) something new. Option **(A)**.
+
+### Why not the others
+- **(B) look back in**, **(C) look back from**, **(D) look back down** are not fixed phrases with this meaning. The trap is that each of them can be built in another sentence, like *He looked back from the door*. But then it is about the eyes, not about memories.
+
+### The *look* family
+- look **after** = take care of
+- look **for** = search
+- look **forward to** = wait with joy (then **-ing**: *look forward to meeting you*)
+- look **down on** = think that someone is worth less
+- look **up to** = admire
+- look **into** = examine a matter
+- look **up** = find in a book
+
+```remember
+Back **on** the past, forward **to** the future.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q94.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-94', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the phrasal verb: He started to his life and then decided to embark on another journey.'), stem_md = 'Fill in the phrasal verb: He started to ___ his life and then decided to embark on another journey.
-', solution_md = '**Idea:** **Look back on** = think about the past.
+', solution_md = '**Answer: (A) look back on.**
 
-**Also remember:** look forward to = wait eagerly.
+### The idea
+Imagine that you stand on a hill and turn round to see the road that you have come. You **look back**. And your eyes rest **on** the road. So **look back on** something = think about the past.
+
+### This question
+*He started to **look back on** his life and then decided to embark on another journey.* First he thinks about what was, then he begins (*embark on* = start) something new. Option **(A)**.
+
+### Why not the others
+- **(B) look back in**, **(C) look back from**, **(D) look back down** are not fixed phrases with this meaning. The trap is that each of them can be built in another sentence, like *He looked back from the door*. But then it is about the eyes, not about memories.
+
+### The *look* family
+- look **after** = take care of
+- look **for** = search
+- look **forward to** = wait with joy (then **-ing**: *look forward to meeting you*)
+- look **down on** = think that someone is worth less
+- look **up to** = admire
+- look **into** = examine a matter
+- look **up** = find in a book
+
+```remember
+Back **on** the past, forward **to** the future.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q94.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-94', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '94', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21446,15 +22918,49 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Fill in the blank: His uncle is too proud to ask for .', 'Fill in the blank: His uncle is too proud to ask for ___.
-', '**Idea:** **Handouts** = free gifts of money or food.
+', '**Answer: (A) hand outs.**
 
-**Also remember:** hand-me-downs = used clothes passed on.
+### The idea
+Someone stands in the street and gives food to the poor. He holds his **hand out** and gives. So a **handout** is a thing that is given for free: money, food, clothes. Mostly the word has a slightly bitter taste: help for those who cannot help themselves.
+
+(In a classroom a handout is a sheet of paper, given out to all. The same picture.)
+
+### This question
+*His uncle is too **proud** to ask for ___.* What would a proud man never ask for? Free help. → **handouts**. Option **(A)**. Usually it is written as one word.
+
+### Why not the others
+- **(D) hand downs** is the main trap. *Hand-me-downs* are clothes that go from the elder to the younger brother. They are also something free, but one gets them, one does not ask for them. And the form *hand downs* is not used.
+- **(C) hand overs** = passing something on officially: *the handover of the keys*, of Hong Kong in 1997.
+- **(B) hand ins**: *to hand in* = give your paper to the teacher.
+
+```remember
+hand **out** = give to many. hand **in** = give to the boss. hand **over** = give up control. hand **down** = pass to the next generation.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q96.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-96', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: His uncle is too proud to ask for .'), stem_md = 'Fill in the blank: His uncle is too proud to ask for ___.
-', solution_md = '**Idea:** **Handouts** = free gifts of money or food.
+', solution_md = '**Answer: (A) hand outs.**
 
-**Also remember:** hand-me-downs = used clothes passed on.
+### The idea
+Someone stands in the street and gives food to the poor. He holds his **hand out** and gives. So a **handout** is a thing that is given for free: money, food, clothes. Mostly the word has a slightly bitter taste: help for those who cannot help themselves.
+
+(In a classroom a handout is a sheet of paper, given out to all. The same picture.)
+
+### This question
+*His uncle is too **proud** to ask for ___.* What would a proud man never ask for? Free help. → **handouts**. Option **(A)**. Usually it is written as one word.
+
+### Why not the others
+- **(D) hand downs** is the main trap. *Hand-me-downs* are clothes that go from the elder to the younger brother. They are also something free, but one gets them, one does not ask for them. And the form *hand downs* is not used.
+- **(C) hand overs** = passing something on officially: *the handover of the keys*, of Hong Kong in 1997.
+- **(B) hand ins**: *to hand in* = give your paper to the teacher.
+
+```remember
+hand **out** = give to many. hand **in** = give to the boss. hand **over** = give up control. hand **down** = pass to the next generation.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q96.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-96', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '96', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21480,15 +22986,53 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Fill in the preposition: The watch is a gift my father.', 'Fill in the preposition: The watch is a gift ___ my father.
-', '**Idea:** A gift **from** someone (to/for someone).
+', '**Answer: (C) from.**
 
-**Also remember:** presented to someone, by someone (passive).
+### The idea
+A gift goes on a small journey: it starts at the giver and ends at the receiver.
+
+*father* → gift → *me*
+
+The **start** of a journey is **from**: the train from Guwahati, a letter from Delhi, a gift **from** my father. The **end** is **to** or **for**: a gift for me.
+
+### This question
+*The watch is a gift **from** my father.* Option **(C)**.
+
+### Why not the others
+- **(A) by** is the main trap, because in Hindi and Assamese one can think of it as "given **by**". With the verb it is right: *The watch **was given by** my father.* But here stands the noun *gift*, not the verb *given*.
+- **(B) of** tells to what something belongs: *a photo of my father*. *A gift of my father* could mean that the father **is** the gift!
+- **(D) in** makes no sense.
+
+```remember
+Noun *gift, letter, call, present* → **from**. Verb *given, written, sent, made* → **by**. *A letter **from** Rina, written **by** Rina.*
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q97.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-97', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the preposition: The watch is a gift my father.'), stem_md = 'Fill in the preposition: The watch is a gift ___ my father.
-', solution_md = '**Idea:** A gift **from** someone (to/for someone).
+', solution_md = '**Answer: (C) from.**
 
-**Also remember:** presented to someone, by someone (passive).
+### The idea
+A gift goes on a small journey: it starts at the giver and ends at the receiver.
+
+*father* → gift → *me*
+
+The **start** of a journey is **from**: the train from Guwahati, a letter from Delhi, a gift **from** my father. The **end** is **to** or **for**: a gift for me.
+
+### This question
+*The watch is a gift **from** my father.* Option **(C)**.
+
+### Why not the others
+- **(A) by** is the main trap, because in Hindi and Assamese one can think of it as "given **by**". With the verb it is right: *The watch **was given by** my father.* But here stands the noun *gift*, not the verb *given*.
+- **(B) of** tells to what something belongs: *a photo of my father*. *A gift of my father* could mean that the father **is** the gift!
+- **(D) in** makes no sense.
+
+```remember
+Noun *gift, letter, call, present* → **from**. Verb *given, written, sent, made* → **by**. *A letter **from** Rina, written **by** Rina.*
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q97.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-97', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '97', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21514,15 +23058,57 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Fill in the preposition: They will leave the school 9 PM.', 'Fill in the preposition: They will leave the school ___ 9 PM.
-', '**Idea:** Clock time → **at**.
+', '**Answer: (D) at.**
 
-**Also remember:** on Monday, in May.
+### The idea
+Think of time as three boxes, from big to small:
+
+- **in** = a big box: *in 2026, in December, in winter, in the morning*
+- **on** = a day, a flat surface: *on Monday, on 3 January, on my birthday*
+- **at** = a **point**, the tip of a needle: ***at** 9 PM, at noon, at midnight, at sunrise*
+
+The smaller the time, the smaller the word feels: in → on → at.
+
+### This question
+*They will leave the school ___ **9 PM**.* A clock time is a point → **at**. Option **(D)**.
+
+### Why not the others
+- **(A) since** is the main trap. *Since 9 PM* means "from 9 PM up to now", with *has/have*: *They **have been** here since 9 PM.* Leaving is one short act.
+- **(C) for** needs a length: *for two hours*.
+- **(B) on** is for days.
+
+```remember
+**IN** a month, **ON** a day, **AT** a time. Exceptions: *at night*, *at the weekend* (British), *in time* (early enough), *on time* (exactly).
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q98.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-98', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the preposition: They will leave the school 9 PM.'), stem_md = 'Fill in the preposition: They will leave the school ___ 9 PM.
-', solution_md = '**Idea:** Clock time → **at**.
+', solution_md = '**Answer: (D) at.**
 
-**Also remember:** on Monday, in May.
+### The idea
+Think of time as three boxes, from big to small:
+
+- **in** = a big box: *in 2026, in December, in winter, in the morning*
+- **on** = a day, a flat surface: *on Monday, on 3 January, on my birthday*
+- **at** = a **point**, the tip of a needle: ***at** 9 PM, at noon, at midnight, at sunrise*
+
+The smaller the time, the smaller the word feels: in → on → at.
+
+### This question
+*They will leave the school ___ **9 PM**.* A clock time is a point → **at**. Option **(D)**.
+
+### Why not the others
+- **(A) since** is the main trap. *Since 9 PM* means "from 9 PM up to now", with *has/have*: *They **have been** here since 9 PM.* Leaving is one short act.
+- **(C) for** needs a length: *for two hours*.
+- **(B) on** is for days.
+
+```remember
+**IN** a month, **ON** a day, **AT** a time. Exceptions: *at night*, *at the weekend* (British), *in time* (early enough), *on time* (exactly).
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q98.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-98', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '98', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21548,15 +23134,51 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Fill in the preposition: They have quarrelled a plot of land.', 'Fill in the preposition: They have quarrelled ___ a plot of land.
-', '**Idea:** Quarrel **with** a person **over/about** a thing.
+', '**Answer: (C) over.**
 
-**Also remember:** angry with a person, at a thing.
+### The idea
+Two brothers stand in a field and shout at each other. The land lies between them. They bend **over** it, like two dogs over one bone. So: quarrel **over** a thing.
+
+A quarrel has two partners:
+- **with** a person: *He quarrelled **with** his brother*
+- **over** (or *about*) a thing: ***over** a plot of land*
+
+### This question
+*They have quarrelled ___ **a plot of land**.* A thing → **over**. Option **(C)**.
+
+### Why not the others
+- **(D) for** is the main trap. We say *fight **for** freedom*: there *for* means that one wants to win something good. But *quarrel* takes *over* or *about*.
+- **(A) on** and **(B) at** do not go with *quarrel*. (*On a plot of land* would only tell **where** they stood.)
+
+```remember
+The same picture: fight **over** money, argue **over** a bill, a war **over** water, a dispute **over** the border. Person → **with**. Thing → **over**.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q99.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-99', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the preposition: They have quarrelled a plot of land.'), stem_md = 'Fill in the preposition: They have quarrelled ___ a plot of land.
-', solution_md = '**Idea:** Quarrel **with** a person **over/about** a thing.
+', solution_md = '**Answer: (C) over.**
 
-**Also remember:** angry with a person, at a thing.
+### The idea
+Two brothers stand in a field and shout at each other. The land lies between them. They bend **over** it, like two dogs over one bone. So: quarrel **over** a thing.
+
+A quarrel has two partners:
+- **with** a person: *He quarrelled **with** his brother*
+- **over** (or *about*) a thing: ***over** a plot of land*
+
+### This question
+*They have quarrelled ___ **a plot of land**.* A thing → **over**. Option **(C)**.
+
+### Why not the others
+- **(D) for** is the main trap. We say *fight **for** freedom*: there *for* means that one wants to win something good. But *quarrel* takes *over* or *about*.
+- **(A) on** and **(B) at** do not go with *quarrel*. (*On a plot of land* would only tell **where** they stood.)
+
+```remember
+The same picture: fight **over** money, argue **over** a bill, a war **over** water, a dispute **over** the border. Person → **with**. Thing → **over**.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q99.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-99', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '99', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21582,15 +23204,63 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Add the question tag: Pranita sings very well, ?', 'Add the question tag: Pranita sings very well, ___?
-', '**Idea:** Positive sentence, verb ''sings'' (does) → **doesn''t she**.
+', '**Answer: (B) doesn''t she.**
 
-**Also remember:** negative sentence → positive tag.
+### The idea
+A **question tag** is the small "isn''t it?" at the end. In Hindi and Assamese one word does for all: *na?*, *nohoi ne?* English is fussier. It works like a mirror with three rules:
+
+1. **Plus becomes minus**, minus becomes plus.
+2. Take the **helping verb** of the sentence. If there is none, use *do / does / did*.
+3. The name becomes a **pronoun**: Pranita → she.
+
+### This question, step by step
+*Pranita sings very well, ...*
+1. The sentence is plus → the tag is minus: *-n''t*.
+2. No helping verb. *Sings* = *does sing* → **does**.
+3. Pranita → **she**.
+
+→ **doesn''t she?** Option **(B)**.
+
+### Why not the others
+- **(A) does she** forgets rule 1. This is the main trap.
+- **(C) isn''t she** would need *is*: *Pranita **is singing**, isn''t she?*
+- **(D) aren''t she** is wrong in any case.
+
+```remember
+*He went, **didn''t** he? She can''t swim, **can** she? I am late, **aren''t** I? Let''s go, **shall we**? Open the door, **will you**?* The last three are favourites of examiners.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q100.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-100', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Add the question tag: Pranita sings very well, ?'), stem_md = 'Add the question tag: Pranita sings very well, ___?
-', solution_md = '**Idea:** Positive sentence, verb ''sings'' (does) → **doesn''t she**.
+', solution_md = '**Answer: (B) doesn''t she.**
 
-**Also remember:** negative sentence → positive tag.
+### The idea
+A **question tag** is the small "isn''t it?" at the end. In Hindi and Assamese one word does for all: *na?*, *nohoi ne?* English is fussier. It works like a mirror with three rules:
+
+1. **Plus becomes minus**, minus becomes plus.
+2. Take the **helping verb** of the sentence. If there is none, use *do / does / did*.
+3. The name becomes a **pronoun**: Pranita → she.
+
+### This question, step by step
+*Pranita sings very well, ...*
+1. The sentence is plus → the tag is minus: *-n''t*.
+2. No helping verb. *Sings* = *does sing* → **does**.
+3. Pranita → **she**.
+
+→ **doesn''t she?** Option **(B)**.
+
+### Why not the others
+- **(A) does she** forgets rule 1. This is the main trap.
+- **(C) isn''t she** would need *is*: *Pranita **is singing**, isn''t she?*
+- **(D) aren''t she** is wrong in any case.
+
+```remember
+*He went, **didn''t** he? She can''t swim, **can** she? I am late, **aren''t** I? Let''s go, **shall we**? Open the door, **will you**?* The last three are favourites of examiners.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q100.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-100', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '100', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21618,17 +23288,53 @@ Only **(A)** has all four.
     VALUES (subj, tid, 'THEORY', 'Improve the italicised part of the sentence: I have come to request your help.', 'Improve the italicised part of the sentence:
 
 I have come to *request* your help.
-', '**Idea:** *request your help* means *ask (for) your help*. The one-word verb **ask** keeps the meaning and is the simplest form.
+', '**Answer: (B) ask.**
 
-**Trap:** *make a request for your help* is wordy; *kindly provide* / *please extend* change the sentence''s tone and grammar.
+### The idea
+In "improve the sentence" the best answer is mostly the **shortest and simplest** one that keeps the meaning. Good English does not use five words where one is enough.
+
+*I have come to **ask your help**.* Clear, short, polite enough. Option **(B)**.
+
+### Why not the others
+- **(A) make a request for** is the main trap. The grammar is right. But *make a request for* says in four words what *ask* says in one. That makes the sentence heavier, not better.
+- **(C) kindly provide** and **(D) please extend** sound polite. But put them in: *I have come to **kindly provide** your help.* Now **I** provide **your** help? That makes no sense. *Please* and *kindly* belong to a request to the other person: *Please help me.*
+
+### A small rule for *request* and *ask*
+- *request something* (without *for*): *I request your help.*
+- *ask (for) something*: *I ask for your help.* The older form *ask your help* is also correct.
+- The noun: *a request **for** help*.
+
+```remember
+Put each option **into** the sentence and read it aloud. The ear finds (C) and (D) in two seconds.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q1.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Improve the italicised part of the sentence: I have come to request your help.'), stem_md = 'Improve the italicised part of the sentence:
 
 I have come to *request* your help.
-', solution_md = '**Idea:** *request your help* means *ask (for) your help*. The one-word verb **ask** keeps the meaning and is the simplest form.
+', solution_md = '**Answer: (B) ask.**
 
-**Trap:** *make a request for your help* is wordy; *kindly provide* / *please extend* change the sentence''s tone and grammar.
+### The idea
+In "improve the sentence" the best answer is mostly the **shortest and simplest** one that keeps the meaning. Good English does not use five words where one is enough.
+
+*I have come to **ask your help**.* Clear, short, polite enough. Option **(B)**.
+
+### Why not the others
+- **(A) make a request for** is the main trap. The grammar is right. But *make a request for* says in four words what *ask* says in one. That makes the sentence heavier, not better.
+- **(C) kindly provide** and **(D) please extend** sound polite. But put them in: *I have come to **kindly provide** your help.* Now **I** provide **your** help? That makes no sense. *Please* and *kindly* belong to a request to the other person: *Please help me.*
+
+### A small rule for *request* and *ask*
+- *request something* (without *for*): *I request your help.*
+- *ask (for) something*: *I ask for your help.* The older form *ask your help* is also correct.
+- The noun: *a request **for** help*.
+
+```remember
+Put each option **into** the sentence and read it aloud. The ear finds (C) and (D) in two seconds.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q1.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '1', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21656,13 +23362,59 @@ I have come to *request* your help.
     VALUES (subj, tid, 'THEORY', 'Improve the italicised part of the sentence: He took a critical position on the government''s stand.', 'Improve the italicised part of the sentence:
 
 He *took a critical position on* the government''s stand.
-', '**Idea:** *took a critical position on* is a roundabout way of saying **criticised**. Sentence improvement prefers the short, exact verb.
+', '**Answer: (C) criticised.**
+
+### The idea
+Politicians and officials love long phrases: *took a critical position on the government''s stand*. A good writer asks: what did he **do**? He **criticised** it. One verb, and the sentence is alive.
+
+*He **criticised** the government''s stand.* Option **(C)**.
+
+### Why not the others
+- **(D) took a negative stand on** is the main trap. Put it in: *He took a negative **stand** on the government''s **stand**.* The word comes twice, and it is as long as before.
+- **(A) took a critical view on**: we say *a view **of***, not *on*. And again it is long.
+- **(B) critically viewed** means something else: he looked at it carefully. Such a look can also end in praise.
+
+### More of these swollen phrases
+- *made a decision* → **decided**
+- *gave an explanation* → **explained**
+- *is in possession of* → **has**
+- *at this point of time* → **now**
+- *due to the fact that* → **because**
+
+```remember
+In sentence improvement: the shortest option that keeps the **full** meaning usually wins. *Criticise* = point out the good and bad, mostly the bad.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q2.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Improve the italicised part of the sentence: He took a critical position on the government''s stand.'), stem_md = 'Improve the italicised part of the sentence:
 
 He *took a critical position on* the government''s stand.
-', solution_md = '**Idea:** *took a critical position on* is a roundabout way of saying **criticised**. Sentence improvement prefers the short, exact verb.
+', solution_md = '**Answer: (C) criticised.**
+
+### The idea
+Politicians and officials love long phrases: *took a critical position on the government''s stand*. A good writer asks: what did he **do**? He **criticised** it. One verb, and the sentence is alive.
+
+*He **criticised** the government''s stand.* Option **(C)**.
+
+### Why not the others
+- **(D) took a negative stand on** is the main trap. Put it in: *He took a negative **stand** on the government''s **stand**.* The word comes twice, and it is as long as before.
+- **(A) took a critical view on**: we say *a view **of***, not *on*. And again it is long.
+- **(B) critically viewed** means something else: he looked at it carefully. Such a look can also end in praise.
+
+### More of these swollen phrases
+- *made a decision* → **decided**
+- *gave an explanation* → **explained**
+- *is in possession of* → **has**
+- *at this point of time* → **now**
+- *due to the fact that* → **because**
+
+```remember
+In sentence improvement: the shortest option that keeps the **full** meaning usually wins. *Criticise* = point out the good and bad, mostly the bad.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q2.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21690,17 +23442,69 @@ He *took a critical position on* the government''s stand.
     VALUES (subj, tid, 'THEORY', 'Improve the italicised part of the sentence: She felt exhausted as she was working since 5 am in the morning.', 'Improve the italicised part of the sentence:
 
 She felt exhausted as she *was working* since 5 am in the morning.
-', '**Idea:** an action that started in the past (5 am) and went on up to another past moment (when she *felt* exhausted) takes the **past perfect continuous**: *had been working*.
+', '**Answer: (B) had been working.**
 
-**Trap:** *has been working* is for an action continuing up to *now*; the sentence is in the past (*felt*).
+### The idea
+Draw a line for time and put the things on it.
+
+*5 am → work, work, work → **she felt exhausted** → now*
+
+The work began at 5 am and went on **up to another moment in the past**, when she felt tired. For this English has a special form:
+
+```formula
+**had been + -ing** = went on up to a moment in the **past**
+**has been + -ing** = goes on up to **now**
+```
+
+### This question, step by step
+1. *Since 5 am* → something went on for some time: *been ...-ing*.
+2. Up to when? *She **felt*** → past. So **had**, not *has*.
+3. **had been working**. Option **(B)**.
+
+### Why not the others
+- **(A) has been working** is the main trap. It would be right with *She **feels** exhausted.* Always look at the other verb of the sentence.
+- **(C) is working** has nothing to do with *since*.
+- The given *was working* does not go with *since 5 am*.
+
+```remember
+*Since / for* + a past verb nearby → **had been**. *Since / for* + a present verb → **has been**. (*5 am in the morning* says the same thing twice. Better: *since 5 in the morning*.)
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q3.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Improve the italicised part of the sentence: She felt exhausted as she was working since 5 am in the morning.'), stem_md = 'Improve the italicised part of the sentence:
 
 She felt exhausted as she *was working* since 5 am in the morning.
-', solution_md = '**Idea:** an action that started in the past (5 am) and went on up to another past moment (when she *felt* exhausted) takes the **past perfect continuous**: *had been working*.
+', solution_md = '**Answer: (B) had been working.**
 
-**Trap:** *has been working* is for an action continuing up to *now*; the sentence is in the past (*felt*).
+### The idea
+Draw a line for time and put the things on it.
+
+*5 am → work, work, work → **she felt exhausted** → now*
+
+The work began at 5 am and went on **up to another moment in the past**, when she felt tired. For this English has a special form:
+
+```formula
+**had been + -ing** = went on up to a moment in the **past**
+**has been + -ing** = goes on up to **now**
+```
+
+### This question, step by step
+1. *Since 5 am* → something went on for some time: *been ...-ing*.
+2. Up to when? *She **felt*** → past. So **had**, not *has*.
+3. **had been working**. Option **(B)**.
+
+### Why not the others
+- **(A) has been working** is the main trap. It would be right with *She **feels** exhausted.* Always look at the other verb of the sentence.
+- **(C) is working** has nothing to do with *since*.
+- The given *was working* does not go with *since 5 am*.
+
+```remember
+*Since / for* + a past verb nearby → **had been**. *Since / for* + a present verb → **has been**. (*5 am in the morning* says the same thing twice. Better: *since 5 in the morning*.)
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q3.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '3', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21728,13 +23532,59 @@ She felt exhausted as she *was working* since 5 am in the morning.
     VALUES (subj, tid, 'THEORY', 'Improve the italicised part of the sentence: Most people in the world like to give a lot of advice.', 'Improve the italicised part of the sentence:
 
 Most people in the world like to give a lot of *advice*.
-', '**Idea:** *advice* is an **uncountable noun**, so *a lot of advice* is already correct. *advices* does not exist in this sense, *advises* is the verb, *invoices* means bills. So **None of the above**.
+', '**Answer: (D) None of the above.**
+
+### The idea
+Some things can be counted: one pen, two pens. Others are like water: you cannot say *two waters*. **Advice** is like water. There is no *an advice* and no *advices*. We say *some advice*, *a piece of advice*, *a lot of advice*.
+
+And watch the spelling:
+- advi**c**e = the noun, the good word that I give. (Ends like *ice*.)
+- advi**s**e = the verb: *I advise you to rest.*
+
+### This question
+*Most people like to give a lot of **advice**.* Noun, no plural: it is **already right**. None of the changes makes it better. Option **(D)**.
+
+### Why not the others
+- **(B) advices** is the main trap, because in Hindi and Assamese one can count it.
+- **(C) advises** is a verb.
+- **(A) invoices** are bills.
+
+Do not be afraid to choose "None of the above". In about every fourth such question the sentence is right.
+
+```remember
+No plural in English: **advice, information, furniture, luggage, equipment, news, homework, scenery, machinery**. To count them: *a piece of ...*
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q4.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Improve the italicised part of the sentence: Most people in the world like to give a lot of advice.'), stem_md = 'Improve the italicised part of the sentence:
 
 Most people in the world like to give a lot of *advice*.
-', solution_md = '**Idea:** *advice* is an **uncountable noun**, so *a lot of advice* is already correct. *advices* does not exist in this sense, *advises* is the verb, *invoices* means bills. So **None of the above**.
+', solution_md = '**Answer: (D) None of the above.**
+
+### The idea
+Some things can be counted: one pen, two pens. Others are like water: you cannot say *two waters*. **Advice** is like water. There is no *an advice* and no *advices*. We say *some advice*, *a piece of advice*, *a lot of advice*.
+
+And watch the spelling:
+- advi**c**e = the noun, the good word that I give. (Ends like *ice*.)
+- advi**s**e = the verb: *I advise you to rest.*
+
+### This question
+*Most people like to give a lot of **advice**.* Noun, no plural: it is **already right**. None of the changes makes it better. Option **(D)**.
+
+### Why not the others
+- **(B) advices** is the main trap, because in Hindi and Assamese one can count it.
+- **(C) advises** is a verb.
+- **(A) invoices** are bills.
+
+Do not be afraid to choose "None of the above". In about every fourth such question the sentence is right.
+
+```remember
+No plural in English: **advice, information, furniture, luggage, equipment, news, homework, scenery, machinery**. To count them: *a piece of ...*
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q4.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '4', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21930,17 +23780,61 @@ After *tell me, I know, ask him, I wonder*: statement order. *Do you know what t
     VALUES (subj, tid, 'THEORY', 'Combine using an adverb clause: He goes home; he takes a taxi.', 'Combine using an adverb clause:
 
 He goes home; he takes a taxi.
-', '**Idea:** an **adverb clause of time** begins with *when*: *When he goes home, he takes a taxi.*
+', '**Answer: (A) When he goes home, he takes a taxi.**
 
-**Trap:** (B) and (C) use a participle phrase (*going home*), not a clause (a clause has its own subject and verb).
+### The idea
+Three words in the question tell exactly what is wanted: **adverb clause**.
+
+- A **clause** has its own **subject** and its own **verb**: *he goes*.
+- An **adverb** clause answers *when? where? why? how?* It begins with a joining word: **when**, *because, if, although, where*.
+
+### This question, step by step
+1. *When does he take a taxi?* → *When he goes home.*
+2. Is it a clause? Subject *he* ✓, verb *goes* ✓, joining word *when* ✓.
+3. *When he goes home, he takes a taxi.* Option **(A)**.
+
+### Why not the others
+- **(B) When going home** is the main trap. It begins with *when* and means the same. But where is its subject? There is none. It is only a **phrase**, not a clause.
+- **(C) while going home**: the same.
+- **(D) He would be take**: broken grammar.
+
+So (B) and (C) are good English, but they do not do what was asked.
+
+```remember
+**Clause** = subject + verb. **Phrase** = a group of words without its own subject and verb. When you read "using a clause", look for a second subject.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q7.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Combine using an adverb clause: He goes home; he takes a taxi.'), stem_md = 'Combine using an adverb clause:
 
 He goes home; he takes a taxi.
-', solution_md = '**Idea:** an **adverb clause of time** begins with *when*: *When he goes home, he takes a taxi.*
+', solution_md = '**Answer: (A) When he goes home, he takes a taxi.**
 
-**Trap:** (B) and (C) use a participle phrase (*going home*), not a clause (a clause has its own subject and verb).
+### The idea
+Three words in the question tell exactly what is wanted: **adverb clause**.
+
+- A **clause** has its own **subject** and its own **verb**: *he goes*.
+- An **adverb** clause answers *when? where? why? how?* It begins with a joining word: **when**, *because, if, although, where*.
+
+### This question, step by step
+1. *When does he take a taxi?* → *When he goes home.*
+2. Is it a clause? Subject *he* ✓, verb *goes* ✓, joining word *when* ✓.
+3. *When he goes home, he takes a taxi.* Option **(A)**.
+
+### Why not the others
+- **(B) When going home** is the main trap. It begins with *when* and means the same. But where is its subject? There is none. It is only a **phrase**, not a clause.
+- **(C) while going home**: the same.
+- **(D) He would be take**: broken grammar.
+
+So (B) and (C) are good English, but they do not do what was asked.
+
+```remember
+**Clause** = subject + verb. **Phrase** = a group of words without its own subject and verb. When you read "using a clause", look for a second subject.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q7.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '7', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21968,17 +23862,63 @@ He goes home; he takes a taxi.
     VALUES (subj, tid, 'THEORY', 'Combine into a complex sentence: I gave you a pen yesterday. Please return it.', 'Combine into a complex sentence:
 
 I gave you a pen yesterday. Please return it.
-', '**Idea:** a **complex sentence** = one main clause + one subordinate clause. *Please return the pen* (main) + *that I gave you* (relative clause).
+', '**Answer: (D) Please return the pen that I gave you.**
 
-**Trap:** (A) joins with *and*: that makes a compound sentence.
+### The idea
+Three kinds of sentences, like three kinds of families:
+
+- **Simple**: one clause. *He is ill.*
+- **Compound**: two **equal** brothers, joined by *and, but, or*. *He is ill, and he stays at home.*
+- **Complex**: a **mother** and a **child**. The child cannot stand alone. It begins with *that, which, who, because, when, if*. *He stays at home **because he is ill**.*
+
+### This question, step by step
+1. Main thing: *Please return the pen.* (mother)
+2. Which pen? ***that** I gave you* (child)
+3. *Please return the pen that I gave you.* Option **(D)**.
+
+### Why not the others
+- **(A)** joins with *and*: that is **compound**. This is the main trap.
+- **(C) the pen given to you** has only one clause. *Given to you* is a phrase. So it is **simple**.
+- **(B) ... to return it** is also simple, and the sense is odd.
+
+(In (D) *yesterday* is lost. The question is about the form, so it does not matter here.)
+
+```remember
+*and, but, or, so* → compound. *that, which, who, when, because, if, although* → **complex**.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q8.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Combine into a complex sentence: I gave you a pen yesterday. Please return it.'), stem_md = 'Combine into a complex sentence:
 
 I gave you a pen yesterday. Please return it.
-', solution_md = '**Idea:** a **complex sentence** = one main clause + one subordinate clause. *Please return the pen* (main) + *that I gave you* (relative clause).
+', solution_md = '**Answer: (D) Please return the pen that I gave you.**
 
-**Trap:** (A) joins with *and*: that makes a compound sentence.
+### The idea
+Three kinds of sentences, like three kinds of families:
+
+- **Simple**: one clause. *He is ill.*
+- **Compound**: two **equal** brothers, joined by *and, but, or*. *He is ill, and he stays at home.*
+- **Complex**: a **mother** and a **child**. The child cannot stand alone. It begins with *that, which, who, because, when, if*. *He stays at home **because he is ill**.*
+
+### This question, step by step
+1. Main thing: *Please return the pen.* (mother)
+2. Which pen? ***that** I gave you* (child)
+3. *Please return the pen that I gave you.* Option **(D)**.
+
+### Why not the others
+- **(A)** joins with *and*: that is **compound**. This is the main trap.
+- **(C) the pen given to you** has only one clause. *Given to you* is a phrase. So it is **simple**.
+- **(B) ... to return it** is also simple, and the sense is odd.
+
+(In (D) *yesterday* is lost. The question is about the form, so it does not matter here.)
+
+```remember
+*and, but, or, so* → compound. *that, which, who, when, because, if, although* → **complex**.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q8.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '8', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22006,13 +23946,73 @@ I gave you a pen yesterday. Please return it.
     VALUES (subj, tid, 'THEORY', 'Replace the part in bold with the appropriate option: The Indian Meteorological Department aims to providing with satellite-based data on climate change...', 'Replace the part in bold with the appropriate option:
 
 The Indian Meteorological Department aims **to providing with** satellite-based data on climate change with the highest possible accuracy.
-', '**Idea:** *aim* takes **to + base verb** (*aims to provide*) or **at + -ing** (*aims at providing*). *provide* needs no *with* when the thing given (data) follows directly.
+', '**Answer: (C) to provide.**
+
+### The idea
+The verb **aim** has two ways, and they must not be mixed:
+
+```formula
+aim **to** + first form: *aims to provide*
+aim **at** + -ing: *aims at providing*
+```
+
+The given *aims **to providing*** is a mixture: half of the one, half of the other ✗.
+
+The second point: *provide* **with** needs a person before it:
+- *provide **farmers with** data*
+- *provide **data** (to farmers)*
+
+Here the thing (*data*) follows at once. So no *with*.
+
+### This question
+*The department aims **to provide** satellite-based data ...* Option **(C)**.
+
+### Why not the others
+- **(B) at providing with** is the main trap. *At providing* would be right! But the *with* is still there.
+- **(A) to provided**: after *to* never a past form.
+- **(D)**: the sentence is wrong as it stands.
+
+```remember
+to + **first form** (except where *to* is a preposition: *look forward to -ing*). Provide **somebody with** something, provide something **to** somebody. The same with *supply*.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q9.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Replace the part in bold with the appropriate option: The Indian Meteorological Department aims to providing with satellite-based data on climate change...'), stem_md = 'Replace the part in bold with the appropriate option:
 
 The Indian Meteorological Department aims **to providing with** satellite-based data on climate change with the highest possible accuracy.
-', solution_md = '**Idea:** *aim* takes **to + base verb** (*aims to provide*) or **at + -ing** (*aims at providing*). *provide* needs no *with* when the thing given (data) follows directly.
+', solution_md = '**Answer: (C) to provide.**
+
+### The idea
+The verb **aim** has two ways, and they must not be mixed:
+
+```formula
+aim **to** + first form: *aims to provide*
+aim **at** + -ing: *aims at providing*
+```
+
+The given *aims **to providing*** is a mixture: half of the one, half of the other ✗.
+
+The second point: *provide* **with** needs a person before it:
+- *provide **farmers with** data*
+- *provide **data** (to farmers)*
+
+Here the thing (*data*) follows at once. So no *with*.
+
+### This question
+*The department aims **to provide** satellite-based data ...* Option **(C)**.
+
+### Why not the others
+- **(B) at providing with** is the main trap. *At providing* would be right! But the *with* is still there.
+- **(A) to provided**: after *to* never a past form.
+- **(D)**: the sentence is wrong as it stands.
+
+```remember
+to + **first form** (except where *to* is a preposition: *look forward to -ing*). Provide **somebody with** something, provide something **to** somebody. The same with *supply*.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q9.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22040,13 +24040,61 @@ The Indian Meteorological Department aims **to providing with** satellite-based 
     VALUES (subj, tid, 'THEORY', 'Replace the part in bold with the appropriate option: They were all shell-shocked at his failure in the competition.', 'Replace the part in bold with the appropriate option:
 
 They **were all shell-shocked at** his failure in the competition.
-', '**Idea:** the sentence is correct: *shell-shocked* means stunned; *were all shocked at* is the right order and preposition. **No correction is required**.
+', '**Answer: (C) No correction is required.**
+
+### The idea
+In the First World War shells fell on the soldiers for days. Many came home shaking and staring, unable to speak. Doctors called it **shell shock**. Today *shell-shocked* is used for anyone who is **stunned**, too shocked to react.
+
+### This question, step by step
+*They **were all shell-shocked at** his failure ...*
+1. The word: *shell-shocked* exists ✓
+2. The order: *They were **all** shocked*: *all* stands after *were* ✓
+3. The preposition: *shocked **at** something* ✓
+
+Everything is right. Option **(C)**.
+
+### Why not the others
+- **(A) were shocked at all** is the main trap. It uses the same words, but *at all* is a fixed phrase that belongs to *not*: *They were **not** shocked at all.*
+- **(B) had all shocked at**: then they would have shocked somebody.
+- **(D)** would mean that there is an error and none of the options repairs it.
+
+If a word is unknown to you, do not think at once that it is the mistake. The examiner likes to use rare but correct words.
+
+```remember
+Place of *all*: after *be* (*They **are all** here*), before other verbs (*They **all came***).
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q10.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Replace the part in bold with the appropriate option: They were all shell-shocked at his failure in the competition.'), stem_md = 'Replace the part in bold with the appropriate option:
 
 They **were all shell-shocked at** his failure in the competition.
-', solution_md = '**Idea:** the sentence is correct: *shell-shocked* means stunned; *were all shocked at* is the right order and preposition. **No correction is required**.
+', solution_md = '**Answer: (C) No correction is required.**
+
+### The idea
+In the First World War shells fell on the soldiers for days. Many came home shaking and staring, unable to speak. Doctors called it **shell shock**. Today *shell-shocked* is used for anyone who is **stunned**, too shocked to react.
+
+### This question, step by step
+*They **were all shell-shocked at** his failure ...*
+1. The word: *shell-shocked* exists ✓
+2. The order: *They were **all** shocked*: *all* stands after *were* ✓
+3. The preposition: *shocked **at** something* ✓
+
+Everything is right. Option **(C)**.
+
+### Why not the others
+- **(A) were shocked at all** is the main trap. It uses the same words, but *at all* is a fixed phrase that belongs to *not*: *They were **not** shocked at all.*
+- **(B) had all shocked at**: then they would have shocked somebody.
+- **(D)** would mean that there is an error and none of the options repairs it.
+
+If a word is unknown to you, do not think at once that it is the mistake. The examiner likes to use rare but correct words.
+
+```remember
+Place of *all*: after *be* (*They **are all** here*), before other verbs (*They **all came***).
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q10.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '10', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22074,13 +24122,55 @@ They **were all shell-shocked at** his failure in the competition.
     VALUES (subj, tid, 'THEORY', 'Replace the part in bold with the appropriate option: English today is closer to been a world language than any other has been in history.', 'Replace the part in bold with the appropriate option:
 
 English today is **closer to been** a world language than any other has been in history.
-', '**Idea:** in *closer to*, **to** is a preposition, and a verb after a preposition takes the **-ing form**: *closer to being* a world language.
+', '**Answer: (C) closer to being.**
+
+### The idea
+The little word **to** has two jobs.
+
+1. It stands before a **verb** as its helper: *to go, to eat* → first form.
+2. It is a real **preposition** like *near, towards*: *close **to** the river*. After a preposition comes a noun, and if you want a verb there, it must dress up as a noun: with **-ing**.
+
+**Test:** can you put a noun after it? *Closer to **the goal*** ✓ → so it is a preposition → **-ing**.
+
+### This question
+*English today is **closer to being** a world language ...* Option **(C)**.
+
+### Why not the others
+- **(D) No correction**: *closer to **been*** is wrong. *Been* can only follow *have, has, had*. In fast speech *being* and *been* sound alike. This is the main trap.
+- **(A)** and **(B)** still have *been*, and *closer for*, *closer upon* do not exist.
+
+```remember
+*To* + **-ing** after: look forward **to**, be used **to**, close **to**, object **to**, addicted **to**, with a view **to**. *I look forward to **meeting** you.* This is one of the most asked points of all.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q11.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Replace the part in bold with the appropriate option: English today is closer to been a world language than any other has been in history.'), stem_md = 'Replace the part in bold with the appropriate option:
 
 English today is **closer to been** a world language than any other has been in history.
-', solution_md = '**Idea:** in *closer to*, **to** is a preposition, and a verb after a preposition takes the **-ing form**: *closer to being* a world language.
+', solution_md = '**Answer: (C) closer to being.**
+
+### The idea
+The little word **to** has two jobs.
+
+1. It stands before a **verb** as its helper: *to go, to eat* → first form.
+2. It is a real **preposition** like *near, towards*: *close **to** the river*. After a preposition comes a noun, and if you want a verb there, it must dress up as a noun: with **-ing**.
+
+**Test:** can you put a noun after it? *Closer to **the goal*** ✓ → so it is a preposition → **-ing**.
+
+### This question
+*English today is **closer to being** a world language ...* Option **(C)**.
+
+### Why not the others
+- **(D) No correction**: *closer to **been*** is wrong. *Been* can only follow *have, has, had*. In fast speech *being* and *been* sound alike. This is the main trap.
+- **(A)** and **(B)** still have *been*, and *closer for*, *closer upon* do not exist.
+
+```remember
+*To* + **-ing** after: look forward **to**, be used **to**, close **to**, object **to**, addicted **to**, with a view **to**. *I look forward to **meeting** you.* This is one of the most asked points of all.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q11.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22108,17 +24198,67 @@ English today is **closer to been** a world language than any other has been in 
     VALUES (subj, tid, 'THEORY', 'The phrase in bold is not acceptable. Choose the answer acceptable in formal writing: The prices of essential commodities has risen unprecedentedly, causing...', 'The phrase in bold is not acceptable. Choose the answer acceptable in formal writing:
 
 The prices of essential commodities **has risen** unprecedentedly, causing a lot of hardship to the common man.
-', '**Idea:** the subject is *The prices* (plural), so the verb is plural: **have risen**. *Risen* is the past participle of *rise* (rise, rose, risen).
+', '**Answer: (C) have risen.**
 
-**Trap:** *of essential commodities* sits between subject and verb; do not let it decide the verb.
+### The idea
+A verb must agree with its **subject**, not with the word that happens to stand next to it. Between the two there is often a long guest. Put the guest out of the room:
+
+*The **prices** ~~of essential commodities~~ ___ risen.*
+
+Prices: many. So **have**, not *has*.
+
+### This question, step by step
+1. Who has gone up? The **prices**. Plural → **have**.
+2. After *have* we need the third form. *Rise, rose, **risen***.
+3. **have risen**. Option **(C)**.
+
+### Why not the others
+- **(D) have rose**: the number is right, but *rose* is the second form. It never comes after *have*. This is the main trap.
+- **(A) has rosen**: *rosen* does not exist.
+- **(B) has rising**: *-ing* needs *is/are/been*.
+
+### Rise or raise?
+- *rise* = go up **by itself**: The sun rises. Prices have risen.
+- *raise* = **somebody** lifts it: The company raised its prices.
+
+```remember
+Cross out everything that begins with "of ..." and look at what is left. *The **quality** of the mangoes **is** good. The **mangoes** of this tree **are** good.*
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q12.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The phrase in bold is not acceptable. Choose the answer acceptable in formal writing: The prices of essential commodities has risen unprecedentedly, causing...'), stem_md = 'The phrase in bold is not acceptable. Choose the answer acceptable in formal writing:
 
 The prices of essential commodities **has risen** unprecedentedly, causing a lot of hardship to the common man.
-', solution_md = '**Idea:** the subject is *The prices* (plural), so the verb is plural: **have risen**. *Risen* is the past participle of *rise* (rise, rose, risen).
+', solution_md = '**Answer: (C) have risen.**
 
-**Trap:** *of essential commodities* sits between subject and verb; do not let it decide the verb.
+### The idea
+A verb must agree with its **subject**, not with the word that happens to stand next to it. Between the two there is often a long guest. Put the guest out of the room:
+
+*The **prices** ~~of essential commodities~~ ___ risen.*
+
+Prices: many. So **have**, not *has*.
+
+### This question, step by step
+1. Who has gone up? The **prices**. Plural → **have**.
+2. After *have* we need the third form. *Rise, rose, **risen***.
+3. **have risen**. Option **(C)**.
+
+### Why not the others
+- **(D) have rose**: the number is right, but *rose* is the second form. It never comes after *have*. This is the main trap.
+- **(A) has rosen**: *rosen* does not exist.
+- **(B) has rising**: *-ing* needs *is/are/been*.
+
+### Rise or raise?
+- *rise* = go up **by itself**: The sun rises. Prices have risen.
+- *raise* = **somebody** lifts it: The company raised its prices.
+
+```remember
+Cross out everything that begins with "of ..." and look at what is left. *The **quality** of the mangoes **is** good. The **mangoes** of this tree **are** good.*
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q12.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22146,13 +24286,71 @@ The prices of essential commodities **has risen** unprecedentedly, causing a lot
     VALUES (subj, tid, 'THEORY', 'The phrase in bold is not acceptable. Choose the answer acceptable in formal writing: We discussed on her project.', 'The phrase in bold is not acceptable. Choose the answer acceptable in formal writing:
 
 We **discussed on** her project.
-', '**Idea:** *discuss* is a **transitive verb**: it takes its object directly. *We discussed her project* (no *on*, no *about*).
+', '**Answer: (B) discussed.**
+
+### The idea
+**Discuss** already means "talk **about**". The *about* is inside the word, like the sugar in a sweet. If you add it again, it is too much.
+
+```formula
+talk **about** the project = discuss the project
+```
+
+### This question
+*We **discussed** her project.* No small word in between. Option **(B)**.
+
+### Why not the others
+- **(A) discussed about** is the most common mistake in India, and so the main trap. It comes from our languages: *bare mein baat ki*.
+- **(C)** and **(D)** only change the time. The wrong *on* is still there.
+
+But the **noun** needs it: *a discussion **on / about** her project*. So look: verb or noun?
+
+### Other verbs that swallow their preposition
+- *enter the room* (not *enter into*)
+- *reach the station* (not *reach to*)
+- *marry her* (not *marry with*)
+- *resemble his father* (not *resemble to*)
+- *attend the meeting*, *order tea*, *request him*, *emphasise this*
+
+```remember
+Verb **alone**, noun with **on**: *discuss it*, *a discussion on it*. *Emphasise it*, *emphasis on it*. *Request help*, *a request for help*.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q13.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The phrase in bold is not acceptable. Choose the answer acceptable in formal writing: We discussed on her project.'), stem_md = 'The phrase in bold is not acceptable. Choose the answer acceptable in formal writing:
 
 We **discussed on** her project.
-', solution_md = '**Idea:** *discuss* is a **transitive verb**: it takes its object directly. *We discussed her project* (no *on*, no *about*).
+', solution_md = '**Answer: (B) discussed.**
+
+### The idea
+**Discuss** already means "talk **about**". The *about* is inside the word, like the sugar in a sweet. If you add it again, it is too much.
+
+```formula
+talk **about** the project = discuss the project
+```
+
+### This question
+*We **discussed** her project.* No small word in between. Option **(B)**.
+
+### Why not the others
+- **(A) discussed about** is the most common mistake in India, and so the main trap. It comes from our languages: *bare mein baat ki*.
+- **(C)** and **(D)** only change the time. The wrong *on* is still there.
+
+But the **noun** needs it: *a discussion **on / about** her project*. So look: verb or noun?
+
+### Other verbs that swallow their preposition
+- *enter the room* (not *enter into*)
+- *reach the station* (not *reach to*)
+- *marry her* (not *marry with*)
+- *resemble his father* (not *resemble to*)
+- *attend the meeting*, *order tea*, *request him*, *emphasise this*
+
+```remember
+Verb **alone**, noun with **on**: *discuss it*, *a discussion on it*. *Emphasise it*, *emphasis on it*. *Request help*, *a request for help*.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q13.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22180,13 +24378,57 @@ We **discussed on** her project.
     VALUES (subj, tid, 'THEORY', 'The phrase in bold is not acceptable. Choose the answer acceptable in formal writing: He asked had we taken our tea.', 'The phrase in bold is not acceptable. Choose the answer acceptable in formal writing:
 
 He asked **had we taken** our tea.
-', '**Idea:** a reported yes/no question uses **whether/if + statement order**, with the tense moved back: *He asked whether we had taken our tea.*
+', '**Answer: (D) whether we had taken.**
+
+### The idea
+He asked: *"Have you taken your tea?"* Now you tell it to someone else. Three things change:
+
+1. A yes/no question gets a joining word: **if** or **whether**.
+2. It is no longer a question, so the order becomes normal: *we have*, not *have we*.
+3. The time moves **one step back**: *have taken* → **had taken**, because *he asked* is past.
+
+### This question, step by step
+*He asked **whether** (1) **we had** (2) **taken** (3) our tea.* Option **(D)**.
+
+### Why not the others
+- **(C) whether we have taken** has 1 and 2 right, but forgets step 3. This is the main trap.
+- **(B) whether we took** would come from *"**Did** you take your tea?"*, or rather from *Do you take ...?*
+- **(A) whether we taken** has no helping verb.
+- The given *had we taken* still has the order of a question.
+
+```remember
+Reported yes/no question: **whether + subject + verb, one step back**. With *what, where, why* no *whether* is needed: *He asked **where I lived***.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q14.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The phrase in bold is not acceptable. Choose the answer acceptable in formal writing: He asked had we taken our tea.'), stem_md = 'The phrase in bold is not acceptable. Choose the answer acceptable in formal writing:
 
 He asked **had we taken** our tea.
-', solution_md = '**Idea:** a reported yes/no question uses **whether/if + statement order**, with the tense moved back: *He asked whether we had taken our tea.*
+', solution_md = '**Answer: (D) whether we had taken.**
+
+### The idea
+He asked: *"Have you taken your tea?"* Now you tell it to someone else. Three things change:
+
+1. A yes/no question gets a joining word: **if** or **whether**.
+2. It is no longer a question, so the order becomes normal: *we have*, not *have we*.
+3. The time moves **one step back**: *have taken* → **had taken**, because *he asked* is past.
+
+### This question, step by step
+*He asked **whether** (1) **we had** (2) **taken** (3) our tea.* Option **(D)**.
+
+### Why not the others
+- **(C) whether we have taken** has 1 and 2 right, but forgets step 3. This is the main trap.
+- **(B) whether we took** would come from *"**Did** you take your tea?"*, or rather from *Do you take ...?*
+- **(A) whether we taken** has no helping verb.
+- The given *had we taken* still has the order of a question.
+
+```remember
+Reported yes/no question: **whether + subject + verb, one step back**. With *what, where, why* no *whether* is needed: *He asked **where I lived***.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q14.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22214,17 +24456,59 @@ He asked **had we taken** our tea.
     VALUES (subj, tid, 'THEORY', 'Fill in the blank: It is bad to hanker wealth.', 'Fill in the blank:
 
 It is bad to hanker ___ wealth.
-', '**Idea:** *hanker* (to long for) is followed by **after** or **for**; APSC''s key gives **after**: *It is bad to hanker after wealth.*
+', '**Answer: (B) after.**
 
-**Watch out:** dictionaries accept both *hanker after* and *hanker for*; if both appear, the older textbook form *after* is the safer choice.
+### The idea
+**Hanker** = to want something so much that you cannot rest. Picture a hungry dog that runs **after** a cart with bones. He does not get it, but he runs on and on. So: *hanker **after** wealth*.
+
+### This question
+*It is bad to hanker **after** wealth.* Option **(B)**.
+
+### Watch out
+Dictionaries also allow *hanker **for***. So (A) is not wrong English. But both stand among the options, and APSC''s key says **after**. It is the older form of the school grammars, and it is the safer choice if this question comes again.
+
+### Why not the others
+- **(A) for**: possible, see above. This is the main trap.
+- **(C) in** and **(D) of** do not go with *hanker*.
+
+### Run after or wait for?
+- With **after** we chase: *run after, hanker after, seek after, lust after*.
+- With **for** we feel the wish: *long for, wish for, hope for, yearn for, crave for*.
+
+```remember
+Hanker = hungry dog **after** the cart. Do not mix with *hunger **for*** and *thirst **for***.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q15.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: It is bad to hanker wealth.'), stem_md = 'Fill in the blank:
 
 It is bad to hanker ___ wealth.
-', solution_md = '**Idea:** *hanker* (to long for) is followed by **after** or **for**; APSC''s key gives **after**: *It is bad to hanker after wealth.*
+', solution_md = '**Answer: (B) after.**
 
-**Watch out:** dictionaries accept both *hanker after* and *hanker for*; if both appear, the older textbook form *after* is the safer choice.
+### The idea
+**Hanker** = to want something so much that you cannot rest. Picture a hungry dog that runs **after** a cart with bones. He does not get it, but he runs on and on. So: *hanker **after** wealth*.
+
+### This question
+*It is bad to hanker **after** wealth.* Option **(B)**.
+
+### Watch out
+Dictionaries also allow *hanker **for***. So (A) is not wrong English. But both stand among the options, and APSC''s key says **after**. It is the older form of the school grammars, and it is the safer choice if this question comes again.
+
+### Why not the others
+- **(A) for**: possible, see above. This is the main trap.
+- **(C) in** and **(D) of** do not go with *hanker*.
+
+### Run after or wait for?
+- With **after** we chase: *run after, hanker after, seek after, lust after*.
+- With **for** we feel the wish: *long for, wish for, hope for, yearn for, crave for*.
+
+```remember
+Hanker = hungry dog **after** the cart. Do not mix with *hunger **for*** and *thirst **for***.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q15.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22252,13 +24536,61 @@ It is bad to hanker ___ wealth.
     VALUES (subj, tid, 'THEORY', 'Fill in the blank: of us is late today.', 'Fill in the blank:
 
 ___ of us is late today.
-', '**Idea:** only **None** can be followed by *of us*: *None of us is late today.* *No one* and *Nobody* are never followed by *of*. (Formal grammar takes *None ... is*.)
+', '**Answer: (C) None.**
+
+### The idea
+Look at the words **of us** after the blank. "Of us" means: from our group. So we need a word that can take a part **out of a group**.
+
+- **None** = *not one* (of a group). It likes *of*: none **of us**, none of the books.
+- **Nobody** and **no one** = *no person* in general. The "body" and the "one" are already inside. So they stand **alone**: *Nobody is late.*
+
+It is like *some* and *somebody*: we say *some of us*, never *somebody of us*.
+
+### This question
+*___ **of us** is late today.* Only **None** can stand before *of us*. Option **(C)**.
+
+### Why not the others
+- **(A) No one** and **(B) Nobody** are the main traps. The meaning is right, but not with *of us*.
+- **(D) None any** does not exist.
+
+### And why "is"?
+None = *not one*, so formal grammar takes the singular: *None of us **is** late.* In daily English one also hears *are*.
+
+```remember
+Before **of us / of them / of the**: none, one, some, any, each, both. **Without** of: nobody, somebody, anybody, everybody. (Everybody, but *every one of us* in two words.)
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q16.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: of us is late today.'), stem_md = 'Fill in the blank:
 
 ___ of us is late today.
-', solution_md = '**Idea:** only **None** can be followed by *of us*: *None of us is late today.* *No one* and *Nobody* are never followed by *of*. (Formal grammar takes *None ... is*.)
+', solution_md = '**Answer: (C) None.**
+
+### The idea
+Look at the words **of us** after the blank. "Of us" means: from our group. So we need a word that can take a part **out of a group**.
+
+- **None** = *not one* (of a group). It likes *of*: none **of us**, none of the books.
+- **Nobody** and **no one** = *no person* in general. The "body" and the "one" are already inside. So they stand **alone**: *Nobody is late.*
+
+It is like *some* and *somebody*: we say *some of us*, never *somebody of us*.
+
+### This question
+*___ **of us** is late today.* Only **None** can stand before *of us*. Option **(C)**.
+
+### Why not the others
+- **(A) No one** and **(B) Nobody** are the main traps. The meaning is right, but not with *of us*.
+- **(D) None any** does not exist.
+
+### And why "is"?
+None = *not one*, so formal grammar takes the singular: *None of us **is** late.* In daily English one also hears *are*.
+
+```remember
+Before **of us / of them / of the**: none, one, some, any, each, both. **Without** of: nobody, somebody, anybody, everybody. (Everybody, but *every one of us* in two words.)
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q16.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22286,13 +24618,53 @@ ___ of us is late today.
     VALUES (subj, tid, 'THEORY', 'Fill in the blank with the appropriate preposition: The teacher was angry his misconduct.', 'Fill in the blank with the appropriate preposition:
 
 The teacher was angry ___ his misconduct.
-', '**Idea:** angry **with** a person, angry **at** a thing or an action. *Misconduct* is an action: *angry at his misconduct*.
+', '**Answer: (D) at.**
+
+### The idea
+When you are angry, there is a **person** and there is a **thing** that he did.
+
+- **with** the person: you stand face to face **with** him. *angry **with** Rahul*
+- **at** the thing: like an arrow that flies **at** a target. *angry **at** his lies*
+
+### This question
+*The teacher was angry ___ his **misconduct**.* Misconduct = bad behaviour. It is not a person but an act → **at**. Option **(D)**.
+
+### Why not the others
+- **(A) with** is the main trap, because "angry with" is what we learn first. The word *his* makes us think of a person. But read one word further: his **misconduct**. *Angry with **him**, at his **misconduct***.
+- **(C) for** is used for the reason with *-ing*: *angry with him **for** coming late*.
+- **(B) in** no.
+
+```remember
+angry **with** him **at** his behaviour **for** shouting: all three in one sentence. The same: *annoyed with* a person, *annoyed at* a thing; *surprised at*, *shocked at* things.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q50.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-50', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank with the appropriate preposition: The teacher was angry his misconduct.'), stem_md = 'Fill in the blank with the appropriate preposition:
 
 The teacher was angry ___ his misconduct.
-', solution_md = '**Idea:** angry **with** a person, angry **at** a thing or an action. *Misconduct* is an action: *angry at his misconduct*.
+', solution_md = '**Answer: (D) at.**
+
+### The idea
+When you are angry, there is a **person** and there is a **thing** that he did.
+
+- **with** the person: you stand face to face **with** him. *angry **with** Rahul*
+- **at** the thing: like an arrow that flies **at** a target. *angry **at** his lies*
+
+### This question
+*The teacher was angry ___ his **misconduct**.* Misconduct = bad behaviour. It is not a person but an act → **at**. Option **(D)**.
+
+### Why not the others
+- **(A) with** is the main trap, because "angry with" is what we learn first. The word *his* makes us think of a person. But read one word further: his **misconduct**. *Angry with **him**, at his **misconduct***.
+- **(C) for** is used for the reason with *-ing*: *angry with him **for** coming late*.
+- **(B) in** no.
+
+```remember
+angry **with** him **at** his behaviour **for** shouting: all three in one sentence. The same: *annoyed with* a person, *annoyed at* a thing; *surprised at*, *shocked at* things.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q50.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '50', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22320,13 +24692,59 @@ The teacher was angry ___ his misconduct.
     VALUES (subj, tid, 'THEORY', 'Fill in the blank with the appropriate preposition: He died cholera.', 'Fill in the blank with the appropriate preposition:
 
 He died ___ cholera.
-', '**Idea:** die **of** a disease (*of cholera*, *of fever*); die **from** a cause such as a wound or overwork.
+', '**Answer: (C) of.**
+
+### The idea
+English distinguishes where death came from:
+
+- **of** = from **inside**: an illness. *He died **of** cholera, of cancer, of hunger, of old age.*
+- **from** = from **outside**: a wound, a blow, too much work. *He died **from** his injuries.*
+
+### This question
+Cholera is an illness → **of**. Option **(C)**.
+
+### Why not the others
+- **(A) from** is the main trap. Many people say *die from cancer*, and modern dictionaries accept it more and more. In the exam the old rule counts: illness → **of**.
+- **(B) for** tells an aim: *He died **for** his country.*
+- **(D) in** tells the place or the event: *He died **in** an accident, in hospital, in 1920.*
+
+### All in one story
+*My great-grandfather''s brothers: one died **of** malaria, one **from** a snake bite, one **in** a flood, and one **for** the freedom of India.*
+
+```remember
+**Of** = **o**wn body (illness). **From** = **f**oreign cause (wound). **For** = aim. **In** = accident.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q51.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-51', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank with the appropriate preposition: He died cholera.'), stem_md = 'Fill in the blank with the appropriate preposition:
 
 He died ___ cholera.
-', solution_md = '**Idea:** die **of** a disease (*of cholera*, *of fever*); die **from** a cause such as a wound or overwork.
+', solution_md = '**Answer: (C) of.**
+
+### The idea
+English distinguishes where death came from:
+
+- **of** = from **inside**: an illness. *He died **of** cholera, of cancer, of hunger, of old age.*
+- **from** = from **outside**: a wound, a blow, too much work. *He died **from** his injuries.*
+
+### This question
+Cholera is an illness → **of**. Option **(C)**.
+
+### Why not the others
+- **(A) from** is the main trap. Many people say *die from cancer*, and modern dictionaries accept it more and more. In the exam the old rule counts: illness → **of**.
+- **(B) for** tells an aim: *He died **for** his country.*
+- **(D) in** tells the place or the event: *He died **in** an accident, in hospital, in 1920.*
+
+### All in one story
+*My great-grandfather''s brothers: one died **of** malaria, one **from** a snake bite, one **in** a flood, and one **for** the freedom of India.*
+
+```remember
+**Of** = **o**wn body (illness). **From** = **f**oreign cause (wound). **For** = aim. **In** = accident.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q51.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '51', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22354,17 +24772,55 @@ He died ___ cholera.
     VALUES (subj, tid, 'THEORY', 'Fill in the blank with the appropriate preposition: You should put something for the rainy days.', 'Fill in the blank with the appropriate preposition:
 
 You should put ___ something for the rainy days.
-', '**Idea:** **put by** = save for later use: *You should put by something for a rainy day.* Other phrasal verbs: *put off* = postpone, *put up* = give someone a place to stay, *put in* = spend (time or effort) or install.
+', '**Answer: (A) by.**
 
-**Official key:** APSC''s provisional key gives (B) *in*. *Put in something for the rainy days* does not mean saving; the standard idiom (Wren & Martin, Oxford) is *put by*, so we keep (A).
+### The idea
+Your grandmother does not spend all her money. She puts a note **to the side**, into a tin box. *By* is an old word for "beside, at the side" (*stand by me*). So **put by** = lay aside, save for later.
+
+And the *rainy day*? In the sunshine you can work and earn. On a rainy day you cannot. So it means **bad times**.
+
+### This question
+*You should put **by** something for the rainy days.* = Save something for bad times. Option **(A)**.
+
+### Please note about the key
+APSC''s **provisional** key gives **(B) in**. But *put in* means to install something or to spend time: *He put in two hours of work.* "Put in something for the rainy days" does not make this sense. *Put by* is the known phrase for saving. So the portal keeps (A). We could not see a final key.
+
+### Why not the others
+- **(C) put off** = delay: *Don''t put off your mock till tomorrow.*
+- **(D) put up** = give someone a place to sleep; *put up **with*** = bear.
+
+```remember
+put **by** = save. put **off** = delay. put **out** = a fire. put **on** = clothes. put **up with** = bear. *Save, set aside, lay by, put by* all mean the same.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q52.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'apdcl-gs-2023-52', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank with the appropriate preposition: You should put something for the rainy days.'), stem_md = 'Fill in the blank with the appropriate preposition:
 
 You should put ___ something for the rainy days.
-', solution_md = '**Idea:** **put by** = save for later use: *You should put by something for a rainy day.* Other phrasal verbs: *put off* = postpone, *put up* = give someone a place to stay, *put in* = spend (time or effort) or install.
+', solution_md = '**Answer: (A) by.**
 
-**Official key:** APSC''s provisional key gives (B) *in*. *Put in something for the rainy days* does not mean saving; the standard idiom (Wren & Martin, Oxford) is *put by*, so we keep (A).
+### The idea
+Your grandmother does not spend all her money. She puts a note **to the side**, into a tin box. *By* is an old word for "beside, at the side" (*stand by me*). So **put by** = lay aside, save for later.
+
+And the *rainy day*? In the sunshine you can work and earn. On a rainy day you cannot. So it means **bad times**.
+
+### This question
+*You should put **by** something for the rainy days.* = Save something for bad times. Option **(A)**.
+
+### Please note about the key
+APSC''s **provisional** key gives **(B) in**. But *put in* means to install something or to spend time: *He put in two hours of work.* "Put in something for the rainy days" does not make this sense. *Put by* is the known phrase for saving. So the portal keeps (A). We could not see a final key.
+
+### Why not the others
+- **(C) put off** = delay: *Don''t put off your mock till tomorrow.*
+- **(D) put up** = give someone a place to sleep; *put up **with*** = bear.
+
+```remember
+put **by** = save. put **off** = delay. put **out** = a fire. put **on** = clothes. put **up with** = bear. *Save, set aside, lay by, put by* all mean the same.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q52.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'apdcl-gs-2023-52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '52', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22868,17 +25324,61 @@ sanguine about = hopeful about. Do not mix it with **sanguinary**, from the same
     VALUES (subj, tid, 'THEORY', 'Fill in the blank with the appropriate option: Because I find the hot summer weather me and leaves me very tired, I will try to leave the city in August.', 'Fill in the blank with the appropriate option:
 
 Because I find the hot summer weather ___ me and leaves me very tired, I will try to leave the city in August.
-', '**Idea:** APSC''s key gives **disturbs**: the hot weather disturbs me and leaves me tired, so I leave the city.
+', '**Answer: (A) disturbs.**
 
-**Trap:** *bores* means makes bored; *boils* does not take a person as object; *angers* does not match *leaves me very tired*.
+### The idea
+Do not start with the options. Read the whole sentence and collect the hints:
+
+*the hot summer weather ___ me **and leaves me very tired**, I will try to **leave the city***
+
+So the missing word tells what heat does to a person, something that ends in tiredness, and that makes him go away.
+
+### This question
+Go through them:
+- **disturbs** = takes away one''s rest. No rest → tired → go away ✓
+- **angers** → one becomes angry, not tired.
+- **bores** → a dull film bores. Weather does not. This is the main trap, because boring things do make us a little tired.
+- **boils** → water boils. We may say *I am boiling!*, but not *the weather boils me*.
+
+Option **(A)**.
+
+Honestly, *disturbs* is not a very natural word here either. An Englishman would write *exhausts me* or *drains me*. (In the American original of this sentence stood *enervates* = makes weak.) But among the four it fits best, and it is the official key.
+
+```remember
+In fill-in questions: 1. read to the end, 2. think of **your own** word (here: *weakens*), 3. take the option that comes nearest.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q59.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-59', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank with the appropriate option: Because I find the hot summer weather me and leaves me very tired, I will try to leave the city in August.'), stem_md = 'Fill in the blank with the appropriate option:
 
 Because I find the hot summer weather ___ me and leaves me very tired, I will try to leave the city in August.
-', solution_md = '**Idea:** APSC''s key gives **disturbs**: the hot weather disturbs me and leaves me tired, so I leave the city.
+', solution_md = '**Answer: (A) disturbs.**
 
-**Trap:** *bores* means makes bored; *boils* does not take a person as object; *angers* does not match *leaves me very tired*.
+### The idea
+Do not start with the options. Read the whole sentence and collect the hints:
+
+*the hot summer weather ___ me **and leaves me very tired**, I will try to **leave the city***
+
+So the missing word tells what heat does to a person, something that ends in tiredness, and that makes him go away.
+
+### This question
+Go through them:
+- **disturbs** = takes away one''s rest. No rest → tired → go away ✓
+- **angers** → one becomes angry, not tired.
+- **bores** → a dull film bores. Weather does not. This is the main trap, because boring things do make us a little tired.
+- **boils** → water boils. We may say *I am boiling!*, but not *the weather boils me*.
+
+Option **(A)**.
+
+Honestly, *disturbs* is not a very natural word here either. An Englishman would write *exhausts me* or *drains me*. (In the American original of this sentence stood *enervates* = makes weak.) But among the four it fits best, and it is the official key.
+
+```remember
+In fill-in questions: 1. read to the end, 2. think of **your own** word (here: *weakens*), 3. take the option that comes nearest.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q59.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-59', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '59', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22982,13 +25482,57 @@ salutary = beneficial. Do not mix it with **salubrious** (healthy, for a place o
     VALUES (subj, tid, 'THEORY', 'Fill in the blank with the appropriate option: In the early 20th century, Indian nationalists began to newspapers explicitly to advocate their cause.', 'Fill in the blank with the appropriate option:
 
 In the early 20th century, Indian nationalists began to ___ newspapers explicitly to advocate their cause.
-', '**Idea:** **bring out** a newspaper = start publishing it. Early 20th-century nationalists brought out newspapers (*Kesari*, *Yugantar*, *Bande Mataram*) to spread their cause.
+', '**Answer: (B) bring out.**
+
+### The idea, as a story
+Around 1905 Bengal was divided, and the whole country was in anger. How do you wake up millions? With newspapers! *Bande Mataram* of Bipin Chandra Pal and Aurobindo, *Yugantar*, Tilak''s *Kesari*. A new number came **out** of the press every day or week and went from hand to hand.
+
+**Bring out** a newspaper = make it come out: print it and send it to the readers.
+
+### This question
+*... Indian nationalists began to **bring out** newspapers explicitly to advocate their cause.* Option **(B)**.
+
+### Why not the others
+All of them can stand with *newspapers*. That makes it hard.
+- **(A) publish** is the main trap. It means nearly the same, and the sentence would be good English. The key takes the phrase that is used especially for newspapers, books and magazines.
+- **(D) establish** = found. One establishes a newspaper **company** once. One does not "begin to establish newspapers".
+- **(C) promote** = make better known, advertise.
+
+If you marked (A), your English was not wrong. Keep the official answer in mind.
+
+```remember
+bring **out** = publish. bring **up** = raise a child. bring **about** = cause. bring **down** = lower. bring **round** = persuade.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q61.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-61', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank with the appropriate option: In the early 20th century, Indian nationalists began to newspapers explicitly to advocate their cause.'), stem_md = 'Fill in the blank with the appropriate option:
 
 In the early 20th century, Indian nationalists began to ___ newspapers explicitly to advocate their cause.
-', solution_md = '**Idea:** **bring out** a newspaper = start publishing it. Early 20th-century nationalists brought out newspapers (*Kesari*, *Yugantar*, *Bande Mataram*) to spread their cause.
+', solution_md = '**Answer: (B) bring out.**
+
+### The idea, as a story
+Around 1905 Bengal was divided, and the whole country was in anger. How do you wake up millions? With newspapers! *Bande Mataram* of Bipin Chandra Pal and Aurobindo, *Yugantar*, Tilak''s *Kesari*. A new number came **out** of the press every day or week and went from hand to hand.
+
+**Bring out** a newspaper = make it come out: print it and send it to the readers.
+
+### This question
+*... Indian nationalists began to **bring out** newspapers explicitly to advocate their cause.* Option **(B)**.
+
+### Why not the others
+All of them can stand with *newspapers*. That makes it hard.
+- **(A) publish** is the main trap. It means nearly the same, and the sentence would be good English. The key takes the phrase that is used especially for newspapers, books and magazines.
+- **(D) establish** = found. One establishes a newspaper **company** once. One does not "begin to establish newspapers".
+- **(C) promote** = make better known, advertise.
+
+If you marked (A), your English was not wrong. Keep the official answer in mind.
+
+```remember
+bring **out** = publish. bring **up** = raise a child. bring **about** = cause. bring **down** = lower. bring **round** = persuade.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q61.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '61', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23016,13 +25560,69 @@ In the early 20th century, Indian nationalists began to ___ newspapers explicitl
     VALUES (subj, tid, 'THEORY', 'Change the voice: Someone has picked my pocket.', 'Change the voice:
 
 Someone has picked my pocket.
-', '**Idea:** present perfect active (*has picked*) → present perfect passive **has been + past participle**: *My pocket has been picked.* The doer (*someone*) is dropped.
+', '**Answer: (B) My pocket has been picked.**
+
+### The idea
+**Active**: the doer comes first. *Someone has picked my pocket.*
+**Passive**: the thing comes first. We use it when the doer is not known or not important. Here we do not know the thief anyway!
+
+To change, move the thing to the front and put **be** in the **same time** as the old verb:
+
+```formula
+has picked → has **been** picked.   picks → **is** picked.   picked → **was** picked.   had picked → had **been** picked.
+```
+
+### This question, step by step
+1. The thing: *my pocket* → to the front.
+2. The time: *has picked* (present perfect) → *has been picked*.
+3. *By someone* tells nothing, so it is dropped.
+
+*My pocket has been picked.* Option **(B)**.
+
+### Why not the others
+- **(A) was picked** has changed the time to simple past. This is the main trap, because it sounds natural. In voice questions the time **never** changes.
+- **(C) had been picked**: the time has gone one step back. That belongs to reported speech.
+- **(D)** is still active.
+
+```remember
+Find the word before the third form: *has* stays *has*. Just push **been** in between.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q62.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-62', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Change the voice: Someone has picked my pocket.'), stem_md = 'Change the voice:
 
 Someone has picked my pocket.
-', solution_md = '**Idea:** present perfect active (*has picked*) → present perfect passive **has been + past participle**: *My pocket has been picked.* The doer (*someone*) is dropped.
+', solution_md = '**Answer: (B) My pocket has been picked.**
+
+### The idea
+**Active**: the doer comes first. *Someone has picked my pocket.*
+**Passive**: the thing comes first. We use it when the doer is not known or not important. Here we do not know the thief anyway!
+
+To change, move the thing to the front and put **be** in the **same time** as the old verb:
+
+```formula
+has picked → has **been** picked.   picks → **is** picked.   picked → **was** picked.   had picked → had **been** picked.
+```
+
+### This question, step by step
+1. The thing: *my pocket* → to the front.
+2. The time: *has picked* (present perfect) → *has been picked*.
+3. *By someone* tells nothing, so it is dropped.
+
+*My pocket has been picked.* Option **(B)**.
+
+### Why not the others
+- **(A) was picked** has changed the time to simple past. This is the main trap, because it sounds natural. In voice questions the time **never** changes.
+- **(C) had been picked**: the time has gone one step back. That belongs to reported speech.
+- **(D)** is still active.
+
+```remember
+Find the word before the third form: *has* stays *has*. Just push **been** in between.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q62.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-62', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '62', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23050,13 +25650,69 @@ Someone has picked my pocket.
     VALUES (subj, tid, 'THEORY', 'Change the voice: Alas! We shall hear his voice no more.', 'Change the voice:
 
 Alas! We shall hear his voice no more.
-', '**Idea:** future active (*shall hear*) → future passive **will be + past participle**: *His voice will be heard no more.* The exclamation *Alas!* stays.
+', '**Answer: (D) Alas! His voice will be heard no more.**
+
+### The idea
+A sad sentence about someone who has died. *We shall hear his voice no more.* In the passive the voice comes first:
+
+```formula
+shall/will + verb → will + **be** + **third form**
+```
+
+*hear, heard, **heard*** (sounds like "hurd").
+
+### This question, step by step
+1. The thing: *his voice* → to the front.
+2. *shall hear* → *will **be heard***. (With *his voice*, a third person, *shall* becomes *will*.)
+3. *No more* stays *no more*. *By us* is clear and may be dropped.
+4. *Alas!* stays too. It is only a sigh.
+
+*His voice will be heard no more.* Option **(D)**.
+
+### Why not the others
+- **(C) will not be hear anymore** is the main trap. The sense is the same, but after *be* it has the first form *hear* instead of *heard*.
+- **(A)** is still active. Only *shall* was changed to *will*.
+- **(B) will heard** has no *be* and is active in order.
+
+```remember
+No **be**, no passive. In voice questions first strike out every option without a form of *be* + third form.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q63.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-63', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Change the voice: Alas! We shall hear his voice no more.'), stem_md = 'Change the voice:
 
 Alas! We shall hear his voice no more.
-', solution_md = '**Idea:** future active (*shall hear*) → future passive **will be + past participle**: *His voice will be heard no more.* The exclamation *Alas!* stays.
+', solution_md = '**Answer: (D) Alas! His voice will be heard no more.**
+
+### The idea
+A sad sentence about someone who has died. *We shall hear his voice no more.* In the passive the voice comes first:
+
+```formula
+shall/will + verb → will + **be** + **third form**
+```
+
+*hear, heard, **heard*** (sounds like "hurd").
+
+### This question, step by step
+1. The thing: *his voice* → to the front.
+2. *shall hear* → *will **be heard***. (With *his voice*, a third person, *shall* becomes *will*.)
+3. *No more* stays *no more*. *By us* is clear and may be dropped.
+4. *Alas!* stays too. It is only a sigh.
+
+*His voice will be heard no more.* Option **(D)**.
+
+### Why not the others
+- **(C) will not be hear anymore** is the main trap. The sense is the same, but after *be* it has the first form *hear* instead of *heard*.
+- **(A)** is still active. Only *shall* was changed to *will*.
+- **(B) will heard** has no *be* and is active in order.
+
+```remember
+No **be**, no passive. In voice questions first strike out every option without a form of *be* + third form.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q63.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '63', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23084,13 +25740,63 @@ Alas! We shall hear his voice no more.
     VALUES (subj, tid, 'THEORY', 'Change the voice: All desire wealth and some acquire it.', 'Change the voice:
 
 All desire wealth and some acquire it.
-', '**Idea:** each part keeps its own subject: *All desire wealth* → *Wealth is desired by all*; *some acquire it* → *(is) acquired by some*. *Some* stays *some* (not *few*).
+', '**Answer: (B) Wealth is desired by all and (is) acquired by some.**
+
+### The idea
+Here two short sentences are joined with *and*:
+
+1. *All desire wealth.*
+2. *Some acquire it.*
+
+Change each one for itself, and join them again. Do not change any other word!
+
+### This question, step by step
+1. *All desire wealth* → *Wealth **is desired** by **all***.
+2. *Some acquire it* → *It **is acquired** by **some***.
+3. Join: *Wealth is desired by all and (is) acquired by some.* Option **(B)**.
+
+The second *is* may be left out, because it was said already.
+
+### Why not the others
+- **(A) ... by few** is the main trap. *Few* and *some* look alike, but *few* means "hardly any", *some* means "a certain number". The voice may change, the **meaning** may not.
+- **(C)** and **(D)** turn the verb *desire* into a noun: *a desire of all*. That is no passive.
+
+```remember
+all → by all, some → by some, nobody → *not ... by anybody*. Only the seats change, not the people.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q64.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-64', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Change the voice: All desire wealth and some acquire it.'), stem_md = 'Change the voice:
 
 All desire wealth and some acquire it.
-', solution_md = '**Idea:** each part keeps its own subject: *All desire wealth* → *Wealth is desired by all*; *some acquire it* → *(is) acquired by some*. *Some* stays *some* (not *few*).
+', solution_md = '**Answer: (B) Wealth is desired by all and (is) acquired by some.**
+
+### The idea
+Here two short sentences are joined with *and*:
+
+1. *All desire wealth.*
+2. *Some acquire it.*
+
+Change each one for itself, and join them again. Do not change any other word!
+
+### This question, step by step
+1. *All desire wealth* → *Wealth **is desired** by **all***.
+2. *Some acquire it* → *It **is acquired** by **some***.
+3. Join: *Wealth is desired by all and (is) acquired by some.* Option **(B)**.
+
+The second *is* may be left out, because it was said already.
+
+### Why not the others
+- **(A) ... by few** is the main trap. *Few* and *some* look alike, but *few* means "hardly any", *some* means "a certain number". The voice may change, the **meaning** may not.
+- **(C)** and **(D)** turn the verb *desire* into a noun: *a desire of all*. That is no passive.
+
+```remember
+all → by all, some → by some, nobody → *not ... by anybody*. Only the seats change, not the people.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q64.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-64', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '64', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23118,17 +25824,57 @@ All desire wealth and some acquire it.
     VALUES (subj, tid, 'THEORY', 'Change the voice: He was refused admittance.', 'Change the voice:
 
 He was refused admittance.
-', '**Idea:** the given sentence is already **passive** (*He was refused admittance*), so the change of voice gives the **active**: *They refused him admittance.*
+', '**Answer: (D) They refused him admittance.**
 
-**Trap:** (A) is another passive (the direct object made the subject).
+### The idea
+"Change the voice" does not always mean *make a passive*. First ask: **what is it now?**
+
+*He **was refused** admittance.* There is *was* + third form. It is **already passive**. So we must make it **active**: who refused him? It is not said. So we take *they* (the people at the gate).
+
+### This question, step by step
+1. Passive now → make active.
+2. Doer in front: *They*.
+3. Time: *was refused* = past → *refused*.
+4. *They refused **him** admittance.* Option **(D)**.
+
+### Why not the others
+- **(A) Admittance was refused to him** is the main trap. It sounds like a real change, but it is **again passive**. Only the other object stands in front.
+- **(B)** is the same sentence.
+- **(C) They refused to admit him** is active and means the same. But the words were changed: *admittance* became *to admit*. Voice changes only the form, not the words.
+
+```remember
+Some verbs have two objects: give, tell, show, refuse, offer. *They gave **me a book*** → *I was given a book* or *A book was given to me.*
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q65.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-65', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Change the voice: He was refused admittance.'), stem_md = 'Change the voice:
 
 He was refused admittance.
-', solution_md = '**Idea:** the given sentence is already **passive** (*He was refused admittance*), so the change of voice gives the **active**: *They refused him admittance.*
+', solution_md = '**Answer: (D) They refused him admittance.**
 
-**Trap:** (A) is another passive (the direct object made the subject).
+### The idea
+"Change the voice" does not always mean *make a passive*. First ask: **what is it now?**
+
+*He **was refused** admittance.* There is *was* + third form. It is **already passive**. So we must make it **active**: who refused him? It is not said. So we take *they* (the people at the gate).
+
+### This question, step by step
+1. Passive now → make active.
+2. Doer in front: *They*.
+3. Time: *was refused* = past → *refused*.
+4. *They refused **him** admittance.* Option **(D)**.
+
+### Why not the others
+- **(A) Admittance was refused to him** is the main trap. It sounds like a real change, but it is **again passive**. Only the other object stands in front.
+- **(B)** is the same sentence.
+- **(C) They refused to admit him** is active and means the same. But the words were changed: *admittance* became *to admit*. Voice changes only the form, not the words.
+
+```remember
+Some verbs have two objects: give, tell, show, refuse, offer. *They gave **me a book*** → *I was given a book* or *A book was given to me.*
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q65.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '65', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23156,13 +25902,69 @@ He was refused admittance.
     VALUES (subj, tid, 'THEORY', 'Change the voice: A dog bit her on her left leg.', 'Change the voice:
 
 A dog bit her on her left leg.
-', '**Idea:** the past participle of *bite* is **bitten**: *She was bitten by a dog on her left leg.*
+', '**Answer: (D) She was bitten by a dog on her left leg.**
+
+### The idea
+This question is about one word: the third form of **bite**.
+
+```formula
+bite, bit, **bitten** (like: hide, hid, hidden; write, wrote, written)
+```
+
+The passive needs the **third** form, never the second.
+
+### This question, step by step
+1. Whom did the dog bite? *Her* → in front as **She**.
+2. *bit* = past → *was* + third form = **was bitten**.
+3. The doer: *by a dog*.
+4. The place at the end: *on her left leg*.
+
+*She was bitten by a dog on her left leg.* Option **(D)**.
+
+### Why not the others
+- **(A) She was bit** is the main trap. The order is right, but it has the second form.
+- **(B) Her left leg was bit** has the same mistake, and puts the leg in front instead of the person. Also *by dog* without *a*.
+- **(C) was being bit** changes the time to "was just going on".
+
+```remember
+Third forms with **-en** that are often asked: bitten, beaten, eaten, broken, chosen, stolen, frozen, forgotten, torn, worn.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q66.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-66', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Change the voice: A dog bit her on her left leg.'), stem_md = 'Change the voice:
 
 A dog bit her on her left leg.
-', solution_md = '**Idea:** the past participle of *bite* is **bitten**: *She was bitten by a dog on her left leg.*
+', solution_md = '**Answer: (D) She was bitten by a dog on her left leg.**
+
+### The idea
+This question is about one word: the third form of **bite**.
+
+```formula
+bite, bit, **bitten** (like: hide, hid, hidden; write, wrote, written)
+```
+
+The passive needs the **third** form, never the second.
+
+### This question, step by step
+1. Whom did the dog bite? *Her* → in front as **She**.
+2. *bit* = past → *was* + third form = **was bitten**.
+3. The doer: *by a dog*.
+4. The place at the end: *on her left leg*.
+
+*She was bitten by a dog on her left leg.* Option **(D)**.
+
+### Why not the others
+- **(A) She was bit** is the main trap. The order is right, but it has the second form.
+- **(B) Her left leg was bit** has the same mistake, and puts the leg in front instead of the person. Also *by dog* without *a*.
+- **(C) was being bit** changes the time to "was just going on".
+
+```remember
+Third forms with **-en** that are often asked: bitten, beaten, eaten, broken, chosen, stolen, frozen, forgotten, torn, worn.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q66.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-66', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '66', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23190,13 +25992,67 @@ A dog bit her on her left leg.
     VALUES (subj, tid, 'THEORY', 'Change the voice: Who taught her to dance?', 'Change the voice:
 
 Who taught her to dance?
-', '**Idea:** in the passive of a *who* question, *who* becomes **by whom**, with question order (auxiliary before subject): *By whom was she taught to dance?*
+', '**Answer: (B) By whom was she taught to dance?**
+
+### The idea
+*Who* asks for the **doer**. In the passive the doer stands behind *by*. After *by* the word *who* becomes **whom**, just as *he* becomes *him*: *by him*, *by whom*.
+
+And it must stay a **question**: so the helping verb comes **before** the person.
+
+```formula
+Who + verb ...?  →  **By whom + was/is + subject + third form** ...?
+```
+
+### This question, step by step
+1. *Who* → *By whom*.
+2. *taught* (past) → *was taught*.
+3. Question order: ***was she** taught*, not *she was taught*.
+
+*By whom was she taught to dance?* Option **(B)**.
+
+### Why not the others
+- **(C) By whom **she was** taught** is the main trap. Everything is right except the order. Without the change of order it is not a question.
+- **(A) Who was she taught** has lost the *by*.
+- **(D) ... by who?** puts the question at the end and has *who* instead of *whom*.
+
+```remember
+Test: answer with *he* or *him*? *Taught by **him*** → *whom*. Both end in **m**.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q67.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-67', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Change the voice: Who taught her to dance?'), stem_md = 'Change the voice:
 
 Who taught her to dance?
-', solution_md = '**Idea:** in the passive of a *who* question, *who* becomes **by whom**, with question order (auxiliary before subject): *By whom was she taught to dance?*
+', solution_md = '**Answer: (B) By whom was she taught to dance?**
+
+### The idea
+*Who* asks for the **doer**. In the passive the doer stands behind *by*. After *by* the word *who* becomes **whom**, just as *he* becomes *him*: *by him*, *by whom*.
+
+And it must stay a **question**: so the helping verb comes **before** the person.
+
+```formula
+Who + verb ...?  →  **By whom + was/is + subject + third form** ...?
+```
+
+### This question, step by step
+1. *Who* → *By whom*.
+2. *taught* (past) → *was taught*.
+3. Question order: ***was she** taught*, not *she was taught*.
+
+*By whom was she taught to dance?* Option **(B)**.
+
+### Why not the others
+- **(C) By whom **she was** taught** is the main trap. Everything is right except the order. Without the change of order it is not a question.
+- **(A) Who was she taught** has lost the *by*.
+- **(D) ... by who?** puts the question at the end and has *who* instead of *whom*.
+
+```remember
+Test: answer with *he* or *him*? *Taught by **him*** → *whom*. Both end in **m**.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q67.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-67', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '67', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23392,13 +26248,61 @@ Look at the word right **after** the article. *an hour, an honest man, an MLA* (
     VALUES (subj, tid, 'THEORY', 'Spot the part of the sentence that has a grammatical error: At a time which most firms (A) / were finding it difficult (B) / to raise money, we succeeded...', 'Spot the part of the sentence that has a grammatical error:
 
 At a time which most firms **(A)** / were finding it difficult **(B)** / to raise money, we succeeded **(C)** / in raising the necessary funds. **(D)**
-', '**Idea:** after a noun of time, the relative word is **when**: *At a time when most firms were finding it difficult ...* So the error is in (A).
+', '**Answer: (A) At a time which most firms.**
+
+### The idea
+A joining word points back to a noun. Which one we take depends on the noun:
+
+- a person → **who**: *the man who ...*
+- a thing → **which**: *the book which ...*
+- a place → **where**: *the town where ...*
+- a **time** → **when**: *the day when ...*
+
+### This question, step by step
+1. *At a **time** ___ most firms were finding it difficult ...* The noun is *time* → **when**.
+2. The sentence has *which* ✗. The error is in **(A)**.
+
+**A test:** try to put the noun back. *Most firms were finding it difficult **at this time***. We need *at*. *When* = *at which*. So *which* alone is not enough.
+
+### Why not the others
+- **(B)** *were finding **it** difficult* is right. The small *it* stands for *to raise money*. It looks superfluous, and that is the trap.
+- **(C)** and **(D)** are right too: *succeed **in** raising*.
+
+```remember
+time → **when**, place → **where**, reason → **why**, thing → **which**. With a preposition *which* is also fine: *the time **at which***.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q73.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-73', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Spot the part of the sentence that has a grammatical error: At a time which most firms (A) / were finding it difficult (B) / to raise money, we succeeded...'), stem_md = 'Spot the part of the sentence that has a grammatical error:
 
 At a time which most firms **(A)** / were finding it difficult **(B)** / to raise money, we succeeded **(C)** / in raising the necessary funds. **(D)**
-', solution_md = '**Idea:** after a noun of time, the relative word is **when**: *At a time when most firms were finding it difficult ...* So the error is in (A).
+', solution_md = '**Answer: (A) At a time which most firms.**
+
+### The idea
+A joining word points back to a noun. Which one we take depends on the noun:
+
+- a person → **who**: *the man who ...*
+- a thing → **which**: *the book which ...*
+- a place → **where**: *the town where ...*
+- a **time** → **when**: *the day when ...*
+
+### This question, step by step
+1. *At a **time** ___ most firms were finding it difficult ...* The noun is *time* → **when**.
+2. The sentence has *which* ✗. The error is in **(A)**.
+
+**A test:** try to put the noun back. *Most firms were finding it difficult **at this time***. We need *at*. *When* = *at which*. So *which* alone is not enough.
+
+### Why not the others
+- **(B)** *were finding **it** difficult* is right. The small *it* stands for *to raise money*. It looks superfluous, and that is the trap.
+- **(C)** and **(D)** are right too: *succeed **in** raising*.
+
+```remember
+time → **when**, place → **where**, reason → **why**, thing → **which**. With a preposition *which* is also fine: *the time **at which***.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q73.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-73', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '73', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23506,13 +26410,59 @@ Verb → noun: invite → invitation, request → request, advise (verb, with s)
     VALUES (subj, tid, 'THEORY', 'Spot the part of the sentence that has a grammatical error: He was tired (A) / of people (B) / saying him (C) / what to do. (D)', 'Spot the part of the sentence that has a grammatical error:
 
 He was tired **(A)** / of people **(B)** / saying him **(C)** / what to do. **(D)**
-', '**Idea:** *say* does not take a person as its object; **tell** does: *people telling him what to do*.
+', '**Answer: (C) saying him.**
+
+### The idea
+**Say** and **tell** mean nearly the same. But they behave differently:
+
+- **tell** wants a **person** right after it: *tell **me**, tell **him***.
+- **say** wants the **words**: *say something, say hello*. If you want to name the person, you need **to**: *say **to** him*.
+
+```formula
+tell + person.   say + words (+ to person).
+```
+
+### This question
+*... of people **saying him** what to do.* After *say* there stands a person ✗. Correct: *of people **telling him** what to do*. The error is in **(C)**.
+
+### Why not the others
+- **(A) He was tired** and **(B) of people**: *tired **of*** = fed up with. Correct. (*Tired **from** work* = without strength.)
+- **(D) what to do** is correct.
+
+```remember
+*Tell* also in fixed phrases: tell a story, tell a lie, tell the truth, tell the time. *Say*: say a prayer, say good night. In reported speech: *He **said to** me* → *He **told** me*.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q75.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-75', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Spot the part of the sentence that has a grammatical error: He was tired (A) / of people (B) / saying him (C) / what to do. (D)'), stem_md = 'Spot the part of the sentence that has a grammatical error:
 
 He was tired **(A)** / of people **(B)** / saying him **(C)** / what to do. **(D)**
-', solution_md = '**Idea:** *say* does not take a person as its object; **tell** does: *people telling him what to do*.
+', solution_md = '**Answer: (C) saying him.**
+
+### The idea
+**Say** and **tell** mean nearly the same. But they behave differently:
+
+- **tell** wants a **person** right after it: *tell **me**, tell **him***.
+- **say** wants the **words**: *say something, say hello*. If you want to name the person, you need **to**: *say **to** him*.
+
+```formula
+tell + person.   say + words (+ to person).
+```
+
+### This question
+*... of people **saying him** what to do.* After *say* there stands a person ✗. Correct: *of people **telling him** what to do*. The error is in **(C)**.
+
+### Why not the others
+- **(A) He was tired** and **(B) of people**: *tired **of*** = fed up with. Correct. (*Tired **from** work* = without strength.)
+- **(D) what to do** is correct.
+
+```remember
+*Tell* also in fixed phrases: tell a story, tell a lie, tell the truth, tell the time. *Say*: say a prayer, say good night. In reported speech: *He **said to** me* → *He **told** me*.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q75.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-75', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '75', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23630,17 +26580,63 @@ Test: put "because he wanted" in the middle. If it makes sense, use *so that*. I
     VALUES (subj, tid, 'THEORY', 'Passage completion. Choose the word that fits blank (77): Anyone studying the culture of India needs to study India''s oral traditions of which (77) is an...', 'Passage completion. Choose the word that fits blank (77):
 
 > Anyone studying the culture of India needs to study India''s oral traditions of which **(77)** ___ is an important part. Folklore pervades **(78)** ___ and families in communities as the symbolic language of the **(79)** ___ parts of the people. Wherever people live, folklore **(80)** ___; new jokes, proverbs, rhymes, tales and songs **(81)** ___ in the oral tradition. Verbal folklore has specific **(82)** ___ such as proverbs, riddles, tales, songs, etc. On the other hand, non-verbal modes **(83)** ___ dances, games, floor or wall designs, etc. Every kind of Indian cultural **(84)** ___ is indebted to oral traditions.
-', '**Idea:** the passage is about **folklore**, and the next sentence starts *Folklore pervades ...*: India''s oral traditions, of which folklore is an important part.
+', '**Answer: (C) folklore.**
 
-**Also remember:** the passage is from A.K. Ramanujan''s essay on Indian folklore: *Folklore pervades childhood and families ... as the symbolic language of the non-literate parts of the people. Wherever people live, folklore grows; new jokes, proverbs, rhymes, tales and songs circulate in the oral tradition.* Read the whole passage once before filling any blank.
+### The idea
+A passage with blanks is not eight small questions. It is **one text**. The writer uses his most important word again and again. So do not fill the blank at once. **Read on.**
+
+### This question, step by step
+1. *India''s oral traditions of which **(77)** ___ is an important part.*
+2. Look at the very next sentence: ***Folklore** pervades ...* The writer goes on speaking about the same thing.
+3. Later: *wherever people live, **folklore** ...*, and *verbal **folklore** has ...*
+4. So the subject is **folklore**. Option **(C)**.
+
+**Folklore** = *folk* (the common people) + *lore* (knowledge): all that the people know and hand on by mouth: tales, songs, riddles, dances, customs.
+
+### Why not the others
+All of them are **parts** of folklore. They are too small:
+- **(A) folk literature** is the main trap: only the part with words. But the passage also counts dances, games and wall designs, the *non-verbal* things.
+- **(D) folktale**: only the stories.
+- **(B) folk belief**: only what people believe, like the evil eye.
+
+folklore ⊃ folk literature ⊃ folktale. Take the biggest box.
+
+```remember
+In a cloze passage the answer to a blank often stands **printed** a line below. First read all, then fill.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q77 (passage for Q77 to Q84, after an essay of A.K. Ramanujan).
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-77', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Passage completion. Choose the word that fits blank (77): Anyone studying the culture of India needs to study India''s oral traditions of which (77) is an...'), stem_md = 'Passage completion. Choose the word that fits blank (77):
 
 > Anyone studying the culture of India needs to study India''s oral traditions of which **(77)** ___ is an important part. Folklore pervades **(78)** ___ and families in communities as the symbolic language of the **(79)** ___ parts of the people. Wherever people live, folklore **(80)** ___; new jokes, proverbs, rhymes, tales and songs **(81)** ___ in the oral tradition. Verbal folklore has specific **(82)** ___ such as proverbs, riddles, tales, songs, etc. On the other hand, non-verbal modes **(83)** ___ dances, games, floor or wall designs, etc. Every kind of Indian cultural **(84)** ___ is indebted to oral traditions.
-', solution_md = '**Idea:** the passage is about **folklore**, and the next sentence starts *Folklore pervades ...*: India''s oral traditions, of which folklore is an important part.
+', solution_md = '**Answer: (C) folklore.**
 
-**Also remember:** the passage is from A.K. Ramanujan''s essay on Indian folklore: *Folklore pervades childhood and families ... as the symbolic language of the non-literate parts of the people. Wherever people live, folklore grows; new jokes, proverbs, rhymes, tales and songs circulate in the oral tradition.* Read the whole passage once before filling any blank.
+### The idea
+A passage with blanks is not eight small questions. It is **one text**. The writer uses his most important word again and again. So do not fill the blank at once. **Read on.**
+
+### This question, step by step
+1. *India''s oral traditions of which **(77)** ___ is an important part.*
+2. Look at the very next sentence: ***Folklore** pervades ...* The writer goes on speaking about the same thing.
+3. Later: *wherever people live, **folklore** ...*, and *verbal **folklore** has ...*
+4. So the subject is **folklore**. Option **(C)**.
+
+**Folklore** = *folk* (the common people) + *lore* (knowledge): all that the people know and hand on by mouth: tales, songs, riddles, dances, customs.
+
+### Why not the others
+All of them are **parts** of folklore. They are too small:
+- **(A) folk literature** is the main trap: only the part with words. But the passage also counts dances, games and wall designs, the *non-verbal* things.
+- **(D) folktale**: only the stories.
+- **(B) folk belief**: only what people believe, like the evil eye.
+
+folklore ⊃ folk literature ⊃ folktale. Take the biggest box.
+
+```remember
+In a cloze passage the answer to a blank often stands **printed** a line below. First read all, then fill.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q77 (passage for Q77 to Q84, after an essay of A.K. Ramanujan).
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-77', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '77', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23668,17 +26664,55 @@ Test: put "because he wanted" in the middle. If it makes sense, use *so that*. I
     VALUES (subj, tid, 'THEORY', 'Passage completion. Choose the word that fits blank (78): Anyone studying the culture of India needs to study India''s oral traditions of which (77) is an...', 'Passage completion. Choose the word that fits blank (78):
 
 > Anyone studying the culture of India needs to study India''s oral traditions of which **(77)** ___ is an important part. Folklore pervades **(78)** ___ and families in communities as the symbolic language of the **(79)** ___ parts of the people. Wherever people live, folklore **(80)** ___; new jokes, proverbs, rhymes, tales and songs **(81)** ___ in the oral tradition. Verbal folklore has specific **(82)** ___ such as proverbs, riddles, tales, songs, etc. On the other hand, non-verbal modes **(83)** ___ dances, games, floor or wall designs, etc. Every kind of Indian cultural **(84)** ___ is indebted to oral traditions.
-', '**Idea:** folklore pervades **childhood** and families (nursery rhymes, lullabies, tales told to children).
+', '**Answer: (A) childhood.**
 
-**Also remember:** the passage is from A.K. Ramanujan''s essay on Indian folklore: *Folklore pervades childhood and families ... as the symbolic language of the non-literate parts of the people. Wherever people live, folklore grows; new jokes, proverbs, rhymes, tales and songs circulate in the oral tradition.* Read the whole passage once before filling any blank.
+### The idea
+The blank stands in a pair: *folklore pervades **___ and families***. **Pervades** = goes through and fills everything, like the smell of cooking in the house. So: what is filled with folklore?
+
+Think of your own early years: grandmother''s story of *Tejimola*, a lullaby, a riddle in the evening, a counting rhyme in the game. Our whole **childhood** is full of it, and so is the family.
+
+### This question
+*Folklore pervades **childhood** and families in communities ...* Option **(A)**.
+
+### Why not the others
+- **(B) infancy** is the main trap. It is the time of a **baby**, up to about one or two years. A baby hears a lullaby, but jokes, riddles and tales come later. *Childhood* is the longer time and has it all.
+- **(C) playgrounds** and **(D) nurseries** are **places**. There are games and rhymes there, but how does "playgrounds and families" sound? And villages have had folklore long before there was any nursery. Too narrow.
+
+### How to decide between two near words
+Ask: which one covers **all** that the passage speaks of? The passage names jokes, proverbs, tales, songs, games. A baby has no proverbs. So *childhood*.
+
+```remember
+infancy (baby) → **childhood** (up to about 12) → adolescence (teens) → adulthood → old age. **Pervade** = spread through every part.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q78 (passage for Q77 to Q84).
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-78', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Passage completion. Choose the word that fits blank (78): Anyone studying the culture of India needs to study India''s oral traditions of which (77) is an...'), stem_md = 'Passage completion. Choose the word that fits blank (78):
 
 > Anyone studying the culture of India needs to study India''s oral traditions of which **(77)** ___ is an important part. Folklore pervades **(78)** ___ and families in communities as the symbolic language of the **(79)** ___ parts of the people. Wherever people live, folklore **(80)** ___; new jokes, proverbs, rhymes, tales and songs **(81)** ___ in the oral tradition. Verbal folklore has specific **(82)** ___ such as proverbs, riddles, tales, songs, etc. On the other hand, non-verbal modes **(83)** ___ dances, games, floor or wall designs, etc. Every kind of Indian cultural **(84)** ___ is indebted to oral traditions.
-', solution_md = '**Idea:** folklore pervades **childhood** and families (nursery rhymes, lullabies, tales told to children).
+', solution_md = '**Answer: (A) childhood.**
 
-**Also remember:** the passage is from A.K. Ramanujan''s essay on Indian folklore: *Folklore pervades childhood and families ... as the symbolic language of the non-literate parts of the people. Wherever people live, folklore grows; new jokes, proverbs, rhymes, tales and songs circulate in the oral tradition.* Read the whole passage once before filling any blank.
+### The idea
+The blank stands in a pair: *folklore pervades **___ and families***. **Pervades** = goes through and fills everything, like the smell of cooking in the house. So: what is filled with folklore?
+
+Think of your own early years: grandmother''s story of *Tejimola*, a lullaby, a riddle in the evening, a counting rhyme in the game. Our whole **childhood** is full of it, and so is the family.
+
+### This question
+*Folklore pervades **childhood** and families in communities ...* Option **(A)**.
+
+### Why not the others
+- **(B) infancy** is the main trap. It is the time of a **baby**, up to about one or two years. A baby hears a lullaby, but jokes, riddles and tales come later. *Childhood* is the longer time and has it all.
+- **(C) playgrounds** and **(D) nurseries** are **places**. There are games and rhymes there, but how does "playgrounds and families" sound? And villages have had folklore long before there was any nursery. Too narrow.
+
+### How to decide between two near words
+Ask: which one covers **all** that the passage speaks of? The passage names jokes, proverbs, tales, songs, games. A baby has no proverbs. So *childhood*.
+
+```remember
+infancy (baby) → **childhood** (up to about 12) → adolescence (teens) → adulthood → old age. **Pervade** = spread through every part.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q78 (passage for Q77 to Q84).
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-78', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '78', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23706,21 +26740,65 @@ Test: put "because he wanted" in the middle. If it makes sense, use *so that*. I
     VALUES (subj, tid, 'THEORY', 'Passage completion. Choose the word that fits blank (79): Anyone studying the culture of India needs to study India''s oral traditions of which (77) is an...', 'Passage completion. Choose the word that fits blank (79):
 
 > Anyone studying the culture of India needs to study India''s oral traditions of which **(77)** ___ is an important part. Folklore pervades **(78)** ___ and families in communities as the symbolic language of the **(79)** ___ parts of the people. Wherever people live, folklore **(80)** ___; new jokes, proverbs, rhymes, tales and songs **(81)** ___ in the oral tradition. Verbal folklore has specific **(82)** ___ such as proverbs, riddles, tales, songs, etc. On the other hand, non-verbal modes **(83)** ___ dances, games, floor or wall designs, etc. Every kind of Indian cultural **(84)** ___ is indebted to oral traditions.
-', '**Idea:** folklore is the symbolic language of the **non-literate** parts of the people (those who pass knowledge by word of mouth, not writing).
+', '**Answer: (A) non-literate.**
 
-**Official key:** APSC''s provisional key gives (B) *primitive*. The passage is quoted from A.K. Ramanujan, whose text reads *non-literate*; *primitive* is also a loaded word that the passage avoids. We keep (A).
+### The idea
+Who carries folklore? The text gives the hint at the beginning: *India''s **oral** traditions*. **Oral** = by mouth. People who write have books. People who do not write have stories, songs and riddles, and hand them on by mouth. So the word must have to do with **reading and writing**.
 
-**Also remember:** the passage is from A.K. Ramanujan''s essay on Indian folklore: *Folklore pervades childhood and families ... as the symbolic language of the non-literate parts of the people. Wherever people live, folklore grows; new jokes, proverbs, rhymes, tales and songs circulate in the oral tradition.* Read the whole passage once before filling any blank.
+**Non-literate** = living without writing. It is a neutral word, without any blame.
+
+### This question
+*... as the symbolic language of the **non-literate** parts of the people.* Option **(A)**.
+
+### Please note about the key
+APSC''s **provisional** key gives **(B) primitive**. But the passage is taken from an essay of A.K. Ramanujan, and there stands *non-literate*. *Primitive* = backward, at a low stage: an insulting word, and the passage speaks of folklore with respect. So the portal keeps (A). If this very question comes again, remember that the board''s provisional answer was (B). We could not see a final key.
+
+### Why not the others
+- **(B) primitive**: see above.
+- **(C) basic** and **(D) early**: *the basic parts of the people*, *the early parts of the people*: this is not good English at all.
+
+### Three near words
+- **illiterate** = cannot read, with some blame
+- **non-literate** = has a culture without writing, no blame
+- **aliterate** = can read, but does not want to
+
+```remember
+oral ↔ written. Folklore lives in the **mouth**, so its people are **non-literate**.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q79 (passage for Q77 to Q84).
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'apdcl-gs-2023-79', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Passage completion. Choose the word that fits blank (79): Anyone studying the culture of India needs to study India''s oral traditions of which (77) is an...'), stem_md = 'Passage completion. Choose the word that fits blank (79):
 
 > Anyone studying the culture of India needs to study India''s oral traditions of which **(77)** ___ is an important part. Folklore pervades **(78)** ___ and families in communities as the symbolic language of the **(79)** ___ parts of the people. Wherever people live, folklore **(80)** ___; new jokes, proverbs, rhymes, tales and songs **(81)** ___ in the oral tradition. Verbal folklore has specific **(82)** ___ such as proverbs, riddles, tales, songs, etc. On the other hand, non-verbal modes **(83)** ___ dances, games, floor or wall designs, etc. Every kind of Indian cultural **(84)** ___ is indebted to oral traditions.
-', solution_md = '**Idea:** folklore is the symbolic language of the **non-literate** parts of the people (those who pass knowledge by word of mouth, not writing).
+', solution_md = '**Answer: (A) non-literate.**
 
-**Official key:** APSC''s provisional key gives (B) *primitive*. The passage is quoted from A.K. Ramanujan, whose text reads *non-literate*; *primitive* is also a loaded word that the passage avoids. We keep (A).
+### The idea
+Who carries folklore? The text gives the hint at the beginning: *India''s **oral** traditions*. **Oral** = by mouth. People who write have books. People who do not write have stories, songs and riddles, and hand them on by mouth. So the word must have to do with **reading and writing**.
 
-**Also remember:** the passage is from A.K. Ramanujan''s essay on Indian folklore: *Folklore pervades childhood and families ... as the symbolic language of the non-literate parts of the people. Wherever people live, folklore grows; new jokes, proverbs, rhymes, tales and songs circulate in the oral tradition.* Read the whole passage once before filling any blank.
+**Non-literate** = living without writing. It is a neutral word, without any blame.
+
+### This question
+*... as the symbolic language of the **non-literate** parts of the people.* Option **(A)**.
+
+### Please note about the key
+APSC''s **provisional** key gives **(B) primitive**. But the passage is taken from an essay of A.K. Ramanujan, and there stands *non-literate*. *Primitive* = backward, at a low stage: an insulting word, and the passage speaks of folklore with respect. So the portal keeps (A). If this very question comes again, remember that the board''s provisional answer was (B). We could not see a final key.
+
+### Why not the others
+- **(B) primitive**: see above.
+- **(C) basic** and **(D) early**: *the basic parts of the people*, *the early parts of the people*: this is not good English at all.
+
+### Three near words
+- **illiterate** = cannot read, with some blame
+- **non-literate** = has a culture without writing, no blame
+- **aliterate** = can read, but does not want to
+
+```remember
+oral ↔ written. Folklore lives in the **mouth**, so its people are **non-literate**.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q79 (passage for Q77 to Q84).
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'apdcl-gs-2023-79', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '79', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23748,17 +26826,65 @@ Test: put "because he wanted" in the middle. If it makes sense, use *so that*. I
     VALUES (subj, tid, 'THEORY', 'Passage completion. Choose the word that fits blank (80): Anyone studying the culture of India needs to study India''s oral traditions of which (77) is an...', 'Passage completion. Choose the word that fits blank (80):
 
 > Anyone studying the culture of India needs to study India''s oral traditions of which **(77)** ___ is an important part. Folklore pervades **(78)** ___ and families in communities as the symbolic language of the **(79)** ___ parts of the people. Wherever people live, folklore **(80)** ___; new jokes, proverbs, rhymes, tales and songs **(81)** ___ in the oral tradition. Verbal folklore has specific **(82)** ___ such as proverbs, riddles, tales, songs, etc. On the other hand, non-verbal modes **(83)** ___ dances, games, floor or wall designs, etc. Every kind of Indian cultural **(84)** ___ is indebted to oral traditions.
-', '**Idea:** wherever people live, folklore **grows**: new jokes and songs keep being made.
+', '**Answer: (A) grows.**
 
-**Also remember:** the passage is from A.K. Ramanujan''s essay on Indian folklore: *Folklore pervades childhood and families ... as the symbolic language of the non-literate parts of the people. Wherever people live, folklore grows; new jokes, proverbs, rhymes, tales and songs circulate in the oral tradition.* Read the whole passage once before filling any blank.
+### The idea
+After the blank there stands a **semicolon (;)**. It is like a hand that points forward: what comes now explains what I have just said. So read the second half first.
+
+*...; **new** jokes, proverbs, rhymes, tales and songs circulate in the oral tradition.*
+
+**New** ones come up all the time. So folklore is like a plant: wherever people live, it **grows**.
+
+### This question
+*Wherever people live, folklore **grows**.* Option **(A)**.
+
+### Why not the others
+- **(B) exists** is the main trap. It is true, and the grammar is right. But *exists* only says: it is there. The word **new** needs a verb of becoming **more**. (WhatsApp jokes are new folklore, too.)
+- **(C) develops** comes near. But *develop* means to change step by step into something better or higher. The text says only that more is added.
+- **(D) conceives** = forms an idea, or becomes pregnant. A person conceives a plan, folklore does not.
+
+### In such "all fit" questions
+1. Strike out what is impossible: (D).
+2. Look for a hint word near the blank: here *new*.
+3. Take the word that goes with the hint.
+
+```remember
+**Semicolon and colon** = the explanation follows. Read behind them before you choose.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q80 (passage for Q77 to Q84).
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-80', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Passage completion. Choose the word that fits blank (80): Anyone studying the culture of India needs to study India''s oral traditions of which (77) is an...'), stem_md = 'Passage completion. Choose the word that fits blank (80):
 
 > Anyone studying the culture of India needs to study India''s oral traditions of which **(77)** ___ is an important part. Folklore pervades **(78)** ___ and families in communities as the symbolic language of the **(79)** ___ parts of the people. Wherever people live, folklore **(80)** ___; new jokes, proverbs, rhymes, tales and songs **(81)** ___ in the oral tradition. Verbal folklore has specific **(82)** ___ such as proverbs, riddles, tales, songs, etc. On the other hand, non-verbal modes **(83)** ___ dances, games, floor or wall designs, etc. Every kind of Indian cultural **(84)** ___ is indebted to oral traditions.
-', solution_md = '**Idea:** wherever people live, folklore **grows**: new jokes and songs keep being made.
+', solution_md = '**Answer: (A) grows.**
 
-**Also remember:** the passage is from A.K. Ramanujan''s essay on Indian folklore: *Folklore pervades childhood and families ... as the symbolic language of the non-literate parts of the people. Wherever people live, folklore grows; new jokes, proverbs, rhymes, tales and songs circulate in the oral tradition.* Read the whole passage once before filling any blank.
+### The idea
+After the blank there stands a **semicolon (;)**. It is like a hand that points forward: what comes now explains what I have just said. So read the second half first.
+
+*...; **new** jokes, proverbs, rhymes, tales and songs circulate in the oral tradition.*
+
+**New** ones come up all the time. So folklore is like a plant: wherever people live, it **grows**.
+
+### This question
+*Wherever people live, folklore **grows**.* Option **(A)**.
+
+### Why not the others
+- **(B) exists** is the main trap. It is true, and the grammar is right. But *exists* only says: it is there. The word **new** needs a verb of becoming **more**. (WhatsApp jokes are new folklore, too.)
+- **(C) develops** comes near. But *develop* means to change step by step into something better or higher. The text says only that more is added.
+- **(D) conceives** = forms an idea, or becomes pregnant. A person conceives a plan, folklore does not.
+
+### In such "all fit" questions
+1. Strike out what is impossible: (D).
+2. Look for a hint word near the blank: here *new*.
+3. Take the word that goes with the hint.
+
+```remember
+**Semicolon and colon** = the explanation follows. Read behind them before you choose.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q80 (passage for Q77 to Q84).
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-80', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '80', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23786,17 +26912,51 @@ Test: put "because he wanted" in the middle. If it makes sense, use *so that*. I
     VALUES (subj, tid, 'THEORY', 'Passage completion. Choose the word that fits blank (81): Anyone studying the culture of India needs to study India''s oral traditions of which (77) is an...', 'Passage completion. Choose the word that fits blank (81):
 
 > Anyone studying the culture of India needs to study India''s oral traditions of which **(77)** ___ is an important part. Folklore pervades **(78)** ___ and families in communities as the symbolic language of the **(79)** ___ parts of the people. Wherever people live, folklore **(80)** ___; new jokes, proverbs, rhymes, tales and songs **(81)** ___ in the oral tradition. Verbal folklore has specific **(82)** ___ such as proverbs, riddles, tales, songs, etc. On the other hand, non-verbal modes **(83)** ___ dances, games, floor or wall designs, etc. Every kind of Indian cultural **(84)** ___ is indebted to oral traditions.
-', '**Idea:** jokes, proverbs, rhymes and songs **circulate** (pass from person to person) in the oral tradition.
+', '**Answer: (C) circulate.**
 
-**Also remember:** the passage is from A.K. Ramanujan''s essay on Indian folklore: *Folklore pervades childhood and families ... as the symbolic language of the non-literate parts of the people. Wherever people live, folklore grows; new jokes, proverbs, rhymes, tales and songs circulate in the oral tradition.* Read the whole passage once before filling any blank.
+### The idea
+How does a joke live? Someone tells it at the tea stall. A driver hears it and tells it in Nagaon. There a student hears it and takes it to the hostel, and after a month it comes back to the first tea stall. It goes round and round, like **blood** in the body or a **coin** in the market.
+
+That is **circulate** (from *circle*): to pass from one to the next, again and again.
+
+### This question
+*New jokes, proverbs, rhymes, tales and songs **circulate** in the oral tradition.* Option **(C)**.
+
+### Why not the others
+- **(A) spread** is the main trap. A fire spreads, a disease spreads: from one place **outwards**. It would be good English here too. But then we would say *spread **through** the people*. And *in the oral tradition* fits better to something that keeps moving **inside** it.
+- **(B) grow**: a single joke does not grow. The whole folklore grows, and that was the blank before (80). The two words belong together: *folklore grows; new jokes circulate*.
+- **(D) exist** is too weak for something new and lively.
+
+```remember
+What circulates? **Blood, money, newspapers, news, jokes, books of a library.** All come from hand to hand or from mouth to mouth. Noun: *circulation* (of a newspaper).
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q81 (passage for Q77 to Q84).
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-81', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Passage completion. Choose the word that fits blank (81): Anyone studying the culture of India needs to study India''s oral traditions of which (77) is an...'), stem_md = 'Passage completion. Choose the word that fits blank (81):
 
 > Anyone studying the culture of India needs to study India''s oral traditions of which **(77)** ___ is an important part. Folklore pervades **(78)** ___ and families in communities as the symbolic language of the **(79)** ___ parts of the people. Wherever people live, folklore **(80)** ___; new jokes, proverbs, rhymes, tales and songs **(81)** ___ in the oral tradition. Verbal folklore has specific **(82)** ___ such as proverbs, riddles, tales, songs, etc. On the other hand, non-verbal modes **(83)** ___ dances, games, floor or wall designs, etc. Every kind of Indian cultural **(84)** ___ is indebted to oral traditions.
-', solution_md = '**Idea:** jokes, proverbs, rhymes and songs **circulate** (pass from person to person) in the oral tradition.
+', solution_md = '**Answer: (C) circulate.**
 
-**Also remember:** the passage is from A.K. Ramanujan''s essay on Indian folklore: *Folklore pervades childhood and families ... as the symbolic language of the non-literate parts of the people. Wherever people live, folklore grows; new jokes, proverbs, rhymes, tales and songs circulate in the oral tradition.* Read the whole passage once before filling any blank.
+### The idea
+How does a joke live? Someone tells it at the tea stall. A driver hears it and tells it in Nagaon. There a student hears it and takes it to the hostel, and after a month it comes back to the first tea stall. It goes round and round, like **blood** in the body or a **coin** in the market.
+
+That is **circulate** (from *circle*): to pass from one to the next, again and again.
+
+### This question
+*New jokes, proverbs, rhymes, tales and songs **circulate** in the oral tradition.* Option **(C)**.
+
+### Why not the others
+- **(A) spread** is the main trap. A fire spreads, a disease spreads: from one place **outwards**. It would be good English here too. But then we would say *spread **through** the people*. And *in the oral tradition* fits better to something that keeps moving **inside** it.
+- **(B) grow**: a single joke does not grow. The whole folklore grows, and that was the blank before (80). The two words belong together: *folklore grows; new jokes circulate*.
+- **(D) exist** is too weak for something new and lively.
+
+```remember
+What circulates? **Blood, money, newspapers, news, jokes, books of a library.** All come from hand to hand or from mouth to mouth. Noun: *circulation* (of a newspaper).
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q81 (passage for Q77 to Q84).
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-81', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '81', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23824,17 +26984,67 @@ Test: put "because he wanted" in the middle. If it makes sense, use *so that*. I
     VALUES (subj, tid, 'THEORY', 'Passage completion. Choose the word that fits blank (82): Anyone studying the culture of India needs to study India''s oral traditions of which (77) is an...', 'Passage completion. Choose the word that fits blank (82):
 
 > Anyone studying the culture of India needs to study India''s oral traditions of which **(77)** ___ is an important part. Folklore pervades **(78)** ___ and families in communities as the symbolic language of the **(79)** ___ parts of the people. Wherever people live, folklore **(80)** ___; new jokes, proverbs, rhymes, tales and songs **(81)** ___ in the oral tradition. Verbal folklore has specific **(82)** ___ such as proverbs, riddles, tales, songs, etc. On the other hand, non-verbal modes **(83)** ___ dances, games, floor or wall designs, etc. Every kind of Indian cultural **(84)** ___ is indebted to oral traditions.
-', '**Idea:** proverbs, riddles, tales and songs are **genres** (kinds, forms) of verbal folklore.
+', '**Answer: (B) genres.**
 
-**Also remember:** the passage is from A.K. Ramanujan''s essay on Indian folklore: *Folklore pervades childhood and families ... as the symbolic language of the non-literate parts of the people. Wherever people live, folklore grows; new jokes, proverbs, rhymes, tales and songs circulate in the oral tradition.* Read the whole passage once before filling any blank.
+### The idea
+Behind the blank stands **such as**. What follows are examples of the missing word. So ask: what are these things altogether?
+
+*___ **such as** proverbs, riddles, tales, songs*
+
+They are **kinds**, sorts, forms. For kinds of literature, music and film there is one special word: **genre** (French, you say *zhon-ruh*). It is related to *general* and to *genus* in biology = kind.
+
+### This question
+*Verbal folklore has specific **genres** such as proverbs, riddles, tales, songs, etc.* Option **(B)**.
+
+### Why not the others
+Put each one in: "... such as proverbs":
+- **(A) ideas**: is a riddle an idea? No. There are ideas **in** it. This is the main trap.
+- **(D) views** = opinions. A song is not an opinion.
+- **(C) actions**: *verbal* = with words, so just not actions. (Dances would be actions.)
+
+### Genres you know
+- films: comedy, horror, thriller, romance
+- music: Bihu, classical, rock
+- literature: novel, drama, poem, essay
+
+```remember
+**X such as a, b, c** → X must be the **name of the box** in which a, b and c lie. Test: *"a is a kind of X"*. *A riddle is a genre of folklore* ✓
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q82 (passage for Q77 to Q84).
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-82', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Passage completion. Choose the word that fits blank (82): Anyone studying the culture of India needs to study India''s oral traditions of which (77) is an...'), stem_md = 'Passage completion. Choose the word that fits blank (82):
 
 > Anyone studying the culture of India needs to study India''s oral traditions of which **(77)** ___ is an important part. Folklore pervades **(78)** ___ and families in communities as the symbolic language of the **(79)** ___ parts of the people. Wherever people live, folklore **(80)** ___; new jokes, proverbs, rhymes, tales and songs **(81)** ___ in the oral tradition. Verbal folklore has specific **(82)** ___ such as proverbs, riddles, tales, songs, etc. On the other hand, non-verbal modes **(83)** ___ dances, games, floor or wall designs, etc. Every kind of Indian cultural **(84)** ___ is indebted to oral traditions.
-', solution_md = '**Idea:** proverbs, riddles, tales and songs are **genres** (kinds, forms) of verbal folklore.
+', solution_md = '**Answer: (B) genres.**
 
-**Also remember:** the passage is from A.K. Ramanujan''s essay on Indian folklore: *Folklore pervades childhood and families ... as the symbolic language of the non-literate parts of the people. Wherever people live, folklore grows; new jokes, proverbs, rhymes, tales and songs circulate in the oral tradition.* Read the whole passage once before filling any blank.
+### The idea
+Behind the blank stands **such as**. What follows are examples of the missing word. So ask: what are these things altogether?
+
+*___ **such as** proverbs, riddles, tales, songs*
+
+They are **kinds**, sorts, forms. For kinds of literature, music and film there is one special word: **genre** (French, you say *zhon-ruh*). It is related to *general* and to *genus* in biology = kind.
+
+### This question
+*Verbal folklore has specific **genres** such as proverbs, riddles, tales, songs, etc.* Option **(B)**.
+
+### Why not the others
+Put each one in: "... such as proverbs":
+- **(A) ideas**: is a riddle an idea? No. There are ideas **in** it. This is the main trap.
+- **(D) views** = opinions. A song is not an opinion.
+- **(C) actions**: *verbal* = with words, so just not actions. (Dances would be actions.)
+
+### Genres you know
+- films: comedy, horror, thriller, romance
+- music: Bihu, classical, rock
+- literature: novel, drama, poem, essay
+
+```remember
+**X such as a, b, c** → X must be the **name of the box** in which a, b and c lie. Test: *"a is a kind of X"*. *A riddle is a genre of folklore* ✓
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q82 (passage for Q77 to Q84).
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-82', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '82', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23862,17 +27072,61 @@ Test: put "because he wanted" in the middle. If it makes sense, use *so that*. I
     VALUES (subj, tid, 'THEORY', 'Passage completion. Choose the word that fits blank (83): Anyone studying the culture of India needs to study India''s oral traditions of which (77) is an...', 'Passage completion. Choose the word that fits blank (83):
 
 > Anyone studying the culture of India needs to study India''s oral traditions of which **(77)** ___ is an important part. Folklore pervades **(78)** ___ and families in communities as the symbolic language of the **(79)** ___ parts of the people. Wherever people live, folklore **(80)** ___; new jokes, proverbs, rhymes, tales and songs **(81)** ___ in the oral tradition. Verbal folklore has specific **(82)** ___ such as proverbs, riddles, tales, songs, etc. On the other hand, non-verbal modes **(83)** ___ dances, games, floor or wall designs, etc. Every kind of Indian cultural **(84)** ___ is indebted to oral traditions.
-', '**Idea:** non-verbal modes **include** dances, games and floor or wall designs (e.g. rangoli, alpana).
+', '**Answer: (B) include.**
 
-**Also remember:** the passage is from A.K. Ramanujan''s essay on Indian folklore: *Folklore pervades childhood and families ... as the symbolic language of the non-literate parts of the people. Wherever people live, folklore grows; new jokes, proverbs, rhymes, tales and songs circulate in the oral tradition.* Read the whole passage once before filling any blank.
+### The idea
+After the blank comes a **list**: *dances, games, floor or wall designs, **etc.*** The little *etc.* says: these are only some, there are more. The verb that opens such a list is **include** = to have among other things.
+
+And look at the sentence before it: *Verbal folklore has genres **such as** proverbs ...* The writer builds both halves alike:
+
+- with words: *has genres such as* proverbs, riddles, tales, songs
+- *on the other hand* without words: *modes **include*** dances, games, designs
+
+### This question
+*Non-verbal modes **include** dances, games, floor or wall designs, etc.* Option **(B)**.
+
+(*Non-verbal* = without words. *Mode* = way. Floor designs: *rangoli*, *alpana*.)
+
+### Why not the others
+- **(A) have** is the main trap. *A house **has** rooms*: the house is one thing and the rooms are inside. But the dances are not **in** the modes, they **are** the modes.
+- **(D) use**: *modes use dances*? People use, ways do not.
+- **(C) take**: no sense.
+
+```remember
+**include** = some of the parts (often with *etc.*). **Consist of / comprise** = **all** the parts: *A week consists of seven days.* Never *comprise of*, a favourite mistake in exams.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q83 (passage for Q77 to Q84).
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-83', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Passage completion. Choose the word that fits blank (83): Anyone studying the culture of India needs to study India''s oral traditions of which (77) is an...'), stem_md = 'Passage completion. Choose the word that fits blank (83):
 
 > Anyone studying the culture of India needs to study India''s oral traditions of which **(77)** ___ is an important part. Folklore pervades **(78)** ___ and families in communities as the symbolic language of the **(79)** ___ parts of the people. Wherever people live, folklore **(80)** ___; new jokes, proverbs, rhymes, tales and songs **(81)** ___ in the oral tradition. Verbal folklore has specific **(82)** ___ such as proverbs, riddles, tales, songs, etc. On the other hand, non-verbal modes **(83)** ___ dances, games, floor or wall designs, etc. Every kind of Indian cultural **(84)** ___ is indebted to oral traditions.
-', solution_md = '**Idea:** non-verbal modes **include** dances, games and floor or wall designs (e.g. rangoli, alpana).
+', solution_md = '**Answer: (B) include.**
 
-**Also remember:** the passage is from A.K. Ramanujan''s essay on Indian folklore: *Folklore pervades childhood and families ... as the symbolic language of the non-literate parts of the people. Wherever people live, folklore grows; new jokes, proverbs, rhymes, tales and songs circulate in the oral tradition.* Read the whole passage once before filling any blank.
+### The idea
+After the blank comes a **list**: *dances, games, floor or wall designs, **etc.*** The little *etc.* says: these are only some, there are more. The verb that opens such a list is **include** = to have among other things.
+
+And look at the sentence before it: *Verbal folklore has genres **such as** proverbs ...* The writer builds both halves alike:
+
+- with words: *has genres such as* proverbs, riddles, tales, songs
+- *on the other hand* without words: *modes **include*** dances, games, designs
+
+### This question
+*Non-verbal modes **include** dances, games, floor or wall designs, etc.* Option **(B)**.
+
+(*Non-verbal* = without words. *Mode* = way. Floor designs: *rangoli*, *alpana*.)
+
+### Why not the others
+- **(A) have** is the main trap. *A house **has** rooms*: the house is one thing and the rooms are inside. But the dances are not **in** the modes, they **are** the modes.
+- **(D) use**: *modes use dances*? People use, ways do not.
+- **(C) take**: no sense.
+
+```remember
+**include** = some of the parts (often with *etc.*). **Consist of / comprise** = **all** the parts: *A week consists of seven days.* Never *comprise of*, a favourite mistake in exams.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q83 (passage for Q77 to Q84).
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-83', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '83', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23900,17 +27154,61 @@ Test: put "because he wanted" in the middle. If it makes sense, use *so that*. I
     VALUES (subj, tid, 'THEORY', 'Passage completion. Choose the word that fits blank (84): Anyone studying the culture of India needs to study India''s oral traditions of which (77) is an...', 'Passage completion. Choose the word that fits blank (84):
 
 > Anyone studying the culture of India needs to study India''s oral traditions of which **(77)** ___ is an important part. Folklore pervades **(78)** ___ and families in communities as the symbolic language of the **(79)** ___ parts of the people. Wherever people live, folklore **(80)** ___; new jokes, proverbs, rhymes, tales and songs **(81)** ___ in the oral tradition. Verbal folklore has specific **(82)** ___ such as proverbs, riddles, tales, songs, etc. On the other hand, non-verbal modes **(83)** ___ dances, games, floor or wall designs, etc. Every kind of Indian cultural **(84)** ___ is indebted to oral traditions.
-', '**Idea:** every kind of Indian cultural **performance** (music, dance, drama) is indebted to oral traditions.
+', '**Answer: (A) performance.**
 
-**Also remember:** the passage is from A.K. Ramanujan''s essay on Indian folklore: *Folklore pervades childhood and families ... as the symbolic language of the non-literate parts of the people. Wherever people live, folklore grows; new jokes, proverbs, rhymes, tales and songs circulate in the oral tradition.* Read the whole passage once before filling any blank.
+### The idea
+The last sentence of a passage usually pulls the whole together. Before it the writer has spoken of songs, tales, dances, games. What are all these, when people **do them before others**? A **performance**.
+
+*Every kind of Indian cultural **performance** is **indebted to** oral traditions.*
+
+**Indebted** = in debt, owing something. So: whether Bihu, Ojapali, Kathakali or Ramlila, each one has taken something from the old spoken stories.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(D) tradition** is the main trap. Put it in: *every cultural **tradition** is indebted to oral **traditions***. The word would come twice, and it would say almost nothing: a tradition comes from traditions.
+- **(B) programme** = one evening with a plan: *a cultural programme on Saturday*. One can print a programme on paper. The writer means the art itself, not the event.
+- **(C) belief**: *kind of cultural belief*? The text spoke of songs and dances, not of what people believe.
+
+### A last check for all eight blanks
+When all are filled, read the passage once from beginning to end: *folklore, childhood, non-literate, grows, circulate, genres, include, performance*. If it flows, it is right. It takes half a minute.
+
+```remember
+**indebted to** = thankful to, built upon. The last sentence **sums up**: look for the word that covers all examples.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q84 (passage for Q77 to Q84).
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-84', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Passage completion. Choose the word that fits blank (84): Anyone studying the culture of India needs to study India''s oral traditions of which (77) is an...'), stem_md = 'Passage completion. Choose the word that fits blank (84):
 
 > Anyone studying the culture of India needs to study India''s oral traditions of which **(77)** ___ is an important part. Folklore pervades **(78)** ___ and families in communities as the symbolic language of the **(79)** ___ parts of the people. Wherever people live, folklore **(80)** ___; new jokes, proverbs, rhymes, tales and songs **(81)** ___ in the oral tradition. Verbal folklore has specific **(82)** ___ such as proverbs, riddles, tales, songs, etc. On the other hand, non-verbal modes **(83)** ___ dances, games, floor or wall designs, etc. Every kind of Indian cultural **(84)** ___ is indebted to oral traditions.
-', solution_md = '**Idea:** every kind of Indian cultural **performance** (music, dance, drama) is indebted to oral traditions.
+', solution_md = '**Answer: (A) performance.**
 
-**Also remember:** the passage is from A.K. Ramanujan''s essay on Indian folklore: *Folklore pervades childhood and families ... as the symbolic language of the non-literate parts of the people. Wherever people live, folklore grows; new jokes, proverbs, rhymes, tales and songs circulate in the oral tradition.* Read the whole passage once before filling any blank.
+### The idea
+The last sentence of a passage usually pulls the whole together. Before it the writer has spoken of songs, tales, dances, games. What are all these, when people **do them before others**? A **performance**.
+
+*Every kind of Indian cultural **performance** is **indebted to** oral traditions.*
+
+**Indebted** = in debt, owing something. So: whether Bihu, Ojapali, Kathakali or Ramlila, each one has taken something from the old spoken stories.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(D) tradition** is the main trap. Put it in: *every cultural **tradition** is indebted to oral **traditions***. The word would come twice, and it would say almost nothing: a tradition comes from traditions.
+- **(B) programme** = one evening with a plan: *a cultural programme on Saturday*. One can print a programme on paper. The writer means the art itself, not the event.
+- **(C) belief**: *kind of cultural belief*? The text spoke of songs and dances, not of what people believe.
+
+### A last check for all eight blanks
+When all are filled, read the passage once from beginning to end: *folklore, childhood, non-literate, grows, circulate, genres, include, performance*. If it flows, it is right. It takes half a minute.
+
+```remember
+**indebted to** = thankful to, built upon. The last sentence **sums up**: look for the word that covers all examples.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q84 (passage for Q77 to Q84).
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-84', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '84', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23943,9 +27241,38 @@ P. was mingled with
 Q. so in my character
 R. the mutterings of my wrath
 S. a flash of humour
-', '**Idea:** the comparison is *Just as lightning accompanies thunder, **so** in my character ...* (Q first). Then the subject and verb must agree: ***a flash of humour** (S) **was mingled with** (P) **the mutterings of my wrath** (R)*: **QSPR**. The flash of humour matches the lightning, the mutterings of wrath the thunder.
+', '**Answer: (A) QSPR.**
 
-**Official key:** APSC''s provisional key gives (D) QRPS, which makes *the mutterings of my wrath was mingled with a flash of humour*: a plural subject with *was*. We keep (A).
+### The idea
+The sentence begins with **Just as ...** This is one half of a pair of scales. The other half must begin with **so**:
+
+*Just as* A, ***so*** B.
+
+So the next part is the one with *so*: **Q**. That is step one, and it is sure.
+
+### This question, step by step
+1. *Just as lightning accompanies thunder,* → **Q**: *so in my character*
+2. Now a subject is needed. Who or what? **S**: *a flash of humour* (like the lightning)
+3. A verb: **P**: *was mingled with*
+4. With what? **R**: *the mutterings of my wrath* (like the thunder)
+
+*Just as lightning accompanies thunder, so in my character a flash of humour was mingled with the mutterings of my wrath.* → **QSPR**, option **(A)**.
+
+He means: even when I am angry, there is a joke in between. (*mutterings* = low grumbling, *wrath* = anger.)
+
+### Please note about the key
+APSC''s **provisional** key gives another option. But only QSPR lets **was** (singular) agree with its subject *a flash*. *The mutterings ... **was*** would be wrong. So the portal keeps (A).
+
+### Why not the others
+- **(D) QRPS**: *the mutterings of my wrath **was** mingled*: plural with *was* ✗. This is the main trap.
+- **(B)** does not begin with *so*.
+- **(C) QPRS** has no subject before *was*.
+
+```remember
+Pairs in word order questions: *just as ... so, not only ... but also, either ... or, no sooner ... than, hardly ... when*.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q89.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'apdcl-gs-2023-89', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Arrange the parts P, Q, R, S to complete the sentence: Just as lightning accompanies thunder P. was mingled with Q. so in my character R. the mutterings of...'), stem_md = 'Arrange the parts P, Q, R, S to complete the sentence:
@@ -23956,9 +27283,38 @@ P. was mingled with
 Q. so in my character
 R. the mutterings of my wrath
 S. a flash of humour
-', solution_md = '**Idea:** the comparison is *Just as lightning accompanies thunder, **so** in my character ...* (Q first). Then the subject and verb must agree: ***a flash of humour** (S) **was mingled with** (P) **the mutterings of my wrath** (R)*: **QSPR**. The flash of humour matches the lightning, the mutterings of wrath the thunder.
+', solution_md = '**Answer: (A) QSPR.**
 
-**Official key:** APSC''s provisional key gives (D) QRPS, which makes *the mutterings of my wrath was mingled with a flash of humour*: a plural subject with *was*. We keep (A).
+### The idea
+The sentence begins with **Just as ...** This is one half of a pair of scales. The other half must begin with **so**:
+
+*Just as* A, ***so*** B.
+
+So the next part is the one with *so*: **Q**. That is step one, and it is sure.
+
+### This question, step by step
+1. *Just as lightning accompanies thunder,* → **Q**: *so in my character*
+2. Now a subject is needed. Who or what? **S**: *a flash of humour* (like the lightning)
+3. A verb: **P**: *was mingled with*
+4. With what? **R**: *the mutterings of my wrath* (like the thunder)
+
+*Just as lightning accompanies thunder, so in my character a flash of humour was mingled with the mutterings of my wrath.* → **QSPR**, option **(A)**.
+
+He means: even when I am angry, there is a joke in between. (*mutterings* = low grumbling, *wrath* = anger.)
+
+### Please note about the key
+APSC''s **provisional** key gives another option. But only QSPR lets **was** (singular) agree with its subject *a flash*. *The mutterings ... **was*** would be wrong. So the portal keeps (A).
+
+### Why not the others
+- **(D) QRPS**: *the mutterings of my wrath **was** mingled*: plural with *was* ✗. This is the main trap.
+- **(B)** does not begin with *so*.
+- **(C) QPRS** has no subject before *was*.
+
+```remember
+Pairs in word order questions: *just as ... so, not only ... but also, either ... or, no sooner ... than, hardly ... when*.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q89.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'apdcl-gs-2023-89', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '89', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24089,7 +27445,34 @@ P. he was a versatile writer who
 Q. that are all considered the best in their spheres
 R. before everything else but
 S. wrote novels, plays, essays and short stories
-', '**Idea:** *Tagore was a poet* **before everything else but** (R) **he was a versatile writer who** (P) **wrote novels, plays, essays and short stories** (S) **that are all considered the best in their spheres** (Q): **RPSQ**.
+', '**Answer: (D) RPSQ.**
+
+### The idea
+In word order questions look for **hooks**: words that must hang on to another word.
+
+- **Q** begins with *that are all considered the best*: *that* needs **many things** before it.
+- **P** ends with *who*: after it a **verb** must follow.
+- **S** begins with a verb: *wrote novels, plays, essays ...*: many things!
+- **R** ends with *but*: after it a new thought.
+
+### This question, step by step
+1. P (*... writer **who***) + S (***wrote** novels ...*) → **PS** belong together.
+2. S (*novels, plays, essays*) + Q (***that** are all considered the best*) → **SQ**.
+3. So **PSQ** is one chain. Only **(D)** has it: R + PSQ.
+4. Read: *Tagore was a poet before everything else, but he was a versatile writer who wrote novels, plays, essays and short stories that are all considered the best in their spheres.* ✓
+
+Option **(D)**.
+
+### Why not the others
+**(A) RPQS** is the main trap: it begins well with RP. But then *a writer who **that are***? The chain breaks.
+
+(*Versatile* = can do many different things. *Sphere* = field.)
+
+```remember
+Do not start with the first word. Find **one sure pair**, then look which options have it. Here PS alone is enough: only (D).
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q91.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-91', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Arrange the parts P, Q, R, S to complete the sentence: Tagore was a poet P. he was a versatile writer who Q. that are all considered the best in their...'), stem_md = 'Arrange the parts P, Q, R, S to complete the sentence:
@@ -24100,7 +27483,34 @@ P. he was a versatile writer who
 Q. that are all considered the best in their spheres
 R. before everything else but
 S. wrote novels, plays, essays and short stories
-', solution_md = '**Idea:** *Tagore was a poet* **before everything else but** (R) **he was a versatile writer who** (P) **wrote novels, plays, essays and short stories** (S) **that are all considered the best in their spheres** (Q): **RPSQ**.
+', solution_md = '**Answer: (D) RPSQ.**
+
+### The idea
+In word order questions look for **hooks**: words that must hang on to another word.
+
+- **Q** begins with *that are all considered the best*: *that* needs **many things** before it.
+- **P** ends with *who*: after it a **verb** must follow.
+- **S** begins with a verb: *wrote novels, plays, essays ...*: many things!
+- **R** ends with *but*: after it a new thought.
+
+### This question, step by step
+1. P (*... writer **who***) + S (***wrote** novels ...*) → **PS** belong together.
+2. S (*novels, plays, essays*) + Q (***that** are all considered the best*) → **SQ**.
+3. So **PSQ** is one chain. Only **(D)** has it: R + PSQ.
+4. Read: *Tagore was a poet before everything else, but he was a versatile writer who wrote novels, plays, essays and short stories that are all considered the best in their spheres.* ✓
+
+Option **(D)**.
+
+### Why not the others
+**(A) RPQS** is the main trap: it begins well with RP. But then *a writer who **that are***? The chain breaks.
+
+(*Versatile* = can do many different things. *Sphere* = field.)
+
+```remember
+Do not start with the first word. Find **one sure pair**, then look which options have it. Here PS alone is enough: only (D).
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q91.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-91', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '91', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24230,17 +27640,81 @@ Once you have the pair S-R, only (A) and (C) are left, and (C) begins wrongly.
     VALUES (subj, tid, 'THEORY', 'Choose the correct transformation: This car is not as big as my old car. (Change to comparative degree)', 'Choose the correct transformation:
 
 This car is not as big as my old car. (Change to comparative degree)
-', '**Idea:** *not as big as* (positive degree) becomes the comparative with *bigger than*; among the options only **This car is not bigger than my old car** is grammatical. (*as ... as* never takes *bigger*; *not so bigger than* mixes two forms.)
+', '**Answer: (D) This car is not bigger than my old car.**
 
-**Also remember:** the full textbook transformation is *My old car is bigger than this car.*
+### The idea
+Comparing has three steps:
+
+- **positive**: *as **big** as*
+- **comparative**: ***bigger** than*
+- **superlative**: *the **biggest***
+
+Each form has its own partner. They must never be mixed:
+
+```formula
+as + **big** + as.   **bigger** + than.
+```
+
+### This question
+*This car is not **as big as** my old car.* We need the comparative: **bigger ... than**. Check the options for the pair:
+- (A) *as bigger as* ✗
+- (B) *as bigger than* ✗
+- (C) *so bigger than* ✗
+- (D) *bigger than* ✓
+
+Option **(D)**.
+
+### A remark
+The exact change would be: *My old car is bigger than this car.* The sentence in (D) says a little less: the two could also be equal. But the options offer nothing better, and (D) is the only correct English. In the exam choose the **best**, not the perfect one.
+
+### Why not the others
+All three mix a word of the first step (*as, so*) with *bigger*. If you hold on to the pair, the question takes five seconds.
+
+```remember
+-er → **than**. as → **as**. Never *more bigger*. Before *-er* we may put *much, far, a little*: *much bigger than*.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q93.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-93', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct transformation: This car is not as big as my old car. (Change to comparative degree)'), stem_md = 'Choose the correct transformation:
 
 This car is not as big as my old car. (Change to comparative degree)
-', solution_md = '**Idea:** *not as big as* (positive degree) becomes the comparative with *bigger than*; among the options only **This car is not bigger than my old car** is grammatical. (*as ... as* never takes *bigger*; *not so bigger than* mixes two forms.)
+', solution_md = '**Answer: (D) This car is not bigger than my old car.**
 
-**Also remember:** the full textbook transformation is *My old car is bigger than this car.*
+### The idea
+Comparing has three steps:
+
+- **positive**: *as **big** as*
+- **comparative**: ***bigger** than*
+- **superlative**: *the **biggest***
+
+Each form has its own partner. They must never be mixed:
+
+```formula
+as + **big** + as.   **bigger** + than.
+```
+
+### This question
+*This car is not **as big as** my old car.* We need the comparative: **bigger ... than**. Check the options for the pair:
+- (A) *as bigger as* ✗
+- (B) *as bigger than* ✗
+- (C) *so bigger than* ✗
+- (D) *bigger than* ✓
+
+Option **(D)**.
+
+### A remark
+The exact change would be: *My old car is bigger than this car.* The sentence in (D) says a little less: the two could also be equal. But the options offer nothing better, and (D) is the only correct English. In the exam choose the **best**, not the perfect one.
+
+### Why not the others
+All three mix a word of the first step (*as, so*) with *bigger*. If you hold on to the pair, the question takes five seconds.
+
+```remember
+-er → **than**. as → **as**. Never *more bigger*. Before *-er* we may put *much, far, a little*: *much bigger than*.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q93.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-93', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '93', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24360,13 +27834,65 @@ One change turns the meaning over. Two changes keep it. So always look for *not*
     VALUES (subj, tid, 'THEORY', 'Choose the correct transformation: It is a very lonely house. (Change from statement to exclamation)', 'Choose the correct transformation:
 
 It is a very lonely house. (Change from statement to exclamation)
-', '**Idea:** exclamation pattern **What a + adjective + noun + subject + verb!** *What a lonely house it is!* (statement order after the noun).
+', '**Answer: (A) What a lonely house it is!**
+
+### The idea
+We say something with a strong feeling. English has two patterns:
+
+```formula
+**What** a + adjective + **noun** + subject + verb!   *What a lonely house it is!*
+**How** + adjective + subject + verb!   *How lonely the house is!*
+```
+
+In both the end has **normal** order (*it is*), not question order (*is it*).
+
+### This question, step by step
+1. *It is a very lonely **house**.* There is a noun with an adjective → **What a**.
+2. *Very* goes away. The *what* does its work.
+3. *What a lonely house **it is**!* Option **(A)**.
+
+### Why not the others
+- **(B) What a lonely house **is it**!** is the main trap. Only the last two words are exchanged. That would be the order of a question.
+- **(C) What lonely is**: *what* needs a noun.
+- **(D) How lonely **is** this house!** has *how*, which fits the adjective. But again question order. *How lonely this house **is**!* would be correct.
+
+```remember
+**What** + noun, **how** + adjective. At the end: subject first, then verb. *What a fool I **was**! How sweetly she **sings**!*
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q95.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-95', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct transformation: It is a very lonely house. (Change from statement to exclamation)'), stem_md = 'Choose the correct transformation:
 
 It is a very lonely house. (Change from statement to exclamation)
-', solution_md = '**Idea:** exclamation pattern **What a + adjective + noun + subject + verb!** *What a lonely house it is!* (statement order after the noun).
+', solution_md = '**Answer: (A) What a lonely house it is!**
+
+### The idea
+We say something with a strong feeling. English has two patterns:
+
+```formula
+**What** a + adjective + **noun** + subject + verb!   *What a lonely house it is!*
+**How** + adjective + subject + verb!   *How lonely the house is!*
+```
+
+In both the end has **normal** order (*it is*), not question order (*is it*).
+
+### This question, step by step
+1. *It is a very lonely **house**.* There is a noun with an adjective → **What a**.
+2. *Very* goes away. The *what* does its work.
+3. *What a lonely house **it is**!* Option **(A)**.
+
+### Why not the others
+- **(B) What a lonely house **is it**!** is the main trap. Only the last two words are exchanged. That would be the order of a question.
+- **(C) What lonely is**: *what* needs a noun.
+- **(D) How lonely **is** this house!** has *how*, which fits the adjective. But again question order. *How lonely this house **is**!* would be correct.
+
+```remember
+**What** + noun, **how** + adjective. At the end: subject first, then verb. *What a fool I **was**! How sweetly she **sings**!*
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q95.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-95', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '95', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24394,13 +27920,69 @@ It is a very lonely house. (Change from statement to exclamation)
     VALUES (subj, tid, 'THEORY', 'Choose the correct transformation: "If only I were a bit taller." (Make it a statement)', 'Choose the correct transformation:
 
 "If only I were a bit taller." (Make it a statement)
-', '**Idea:** *If only I were ...* becomes *I wish I were a bit taller.* An unreal wish takes the subjunctive **were** for every person.
+', '**Answer: (C) I wish I were a bit taller.**
+
+### The idea
+*If only I were a bit taller!* A sigh. The speaker is short and dreams. As a quiet statement the same dream begins with **I wish**.
+
+For dreams English takes **were** for every person. It is the signal: this is not real.
+
+```formula
+If only I **were** ... ! = I wish I **were** ...
+```
+
+### This question
+*I wish I **were** a bit **taller**.* Option **(C)**.
+
+### Why not the others
+- **(A) I wish I was a bit taller** is the main trap. In daily talk it is common. In the exam *were* is the correct form, and it stands also in the given sentence.
+- **(B) ... was a bit tall**: two things wrong. *A bit* with a comparison needs *tall**er***.
+- **(D) had been** would be a wish about the **past**: *I wish I **had been** there yesterday.*
+
+### Wishes in three times
+- now: *I wish I **were** rich.*
+- past: *I wish I **had studied**.*
+- future: *I wish it **would** stop raining.*
+
+```remember
+*Wish* always goes one step back in time. Now → **were**. Past → **had**.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q96.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-96', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct transformation: "If only I were a bit taller." (Make it a statement)'), stem_md = 'Choose the correct transformation:
 
 "If only I were a bit taller." (Make it a statement)
-', solution_md = '**Idea:** *If only I were ...* becomes *I wish I were a bit taller.* An unreal wish takes the subjunctive **were** for every person.
+', solution_md = '**Answer: (C) I wish I were a bit taller.**
+
+### The idea
+*If only I were a bit taller!* A sigh. The speaker is short and dreams. As a quiet statement the same dream begins with **I wish**.
+
+For dreams English takes **were** for every person. It is the signal: this is not real.
+
+```formula
+If only I **were** ... ! = I wish I **were** ...
+```
+
+### This question
+*I wish I **were** a bit **taller**.* Option **(C)**.
+
+### Why not the others
+- **(A) I wish I was a bit taller** is the main trap. In daily talk it is common. In the exam *were* is the correct form, and it stands also in the given sentence.
+- **(B) ... was a bit tall**: two things wrong. *A bit* with a comparison needs *tall**er***.
+- **(D) had been** would be a wish about the **past**: *I wish I **had been** there yesterday.*
+
+### Wishes in three times
+- now: *I wish I **were** rich.*
+- past: *I wish I **had studied**.*
+- future: *I wish it **would** stop raining.*
+
+```remember
+*Wish* always goes one step back in time. Now → **were**. Past → **had**.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q96.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-96', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '96', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27298,15 +30880,67 @@ It is a very lonely house. (Change from statement to exclamation)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Select the synonym of: Plagiarism', 'Select the synonym of: Plagiarism
-', '**Idea:** Plagiarism = copying another''s work or **ideas** as your own.
+', '**Answer: (B) Theft of ideas.**
 
-**Also remember:** arson = setting fire deliberately.
+### The idea, as a story
+Rome, about 1,900 years ago. The poet **Martial** hears that a man named Fidentinus reads out Martial''s poems at parties, as if he had written them himself. Martial is furious. He writes: these poems are my children, and you are a *plagiarius*, a **kidnapper**!
+
+Since then: **plagiarism** = to take another man''s words or ideas and to put your own name on them.
+
+### This question
+Not money is stolen, but thoughts → **theft of ideas**. Option **(B)**.
+
+*Example:* A student copies three pages from the internet into his thesis and does not say where they are from.
+
+### Why not the others
+- **(A) Theft of funds** is the main trap: it is a theft too. But for money there is another word: **embezzlement** (when someone steals the money that was given into his care).
+- **(D) Arson** = setting a house on fire on purpose.
+- **(C) Belief in Gods** = **theism**. It stands there because of the *-ism*.
+
+### Crimes in one word
+- *forgery*: false signature or paper
+- *perjury*: lie in court
+- *espionage*: spying
+- *smuggling*: secretly over the border
+- *piracy*: robbery at sea, and copying of films
+
+```remember
+Plagiarism = **kidnapping of ideas**. Copyright = the law against it. Citing the source makes it honest.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q16.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Select the synonym of: Plagiarism'), stem_md = 'Select the synonym of: Plagiarism
-', solution_md = '**Idea:** Plagiarism = copying another''s work or **ideas** as your own.
+', solution_md = '**Answer: (B) Theft of ideas.**
 
-**Also remember:** arson = setting fire deliberately.
+### The idea, as a story
+Rome, about 1,900 years ago. The poet **Martial** hears that a man named Fidentinus reads out Martial''s poems at parties, as if he had written them himself. Martial is furious. He writes: these poems are my children, and you are a *plagiarius*, a **kidnapper**!
+
+Since then: **plagiarism** = to take another man''s words or ideas and to put your own name on them.
+
+### This question
+Not money is stolen, but thoughts → **theft of ideas**. Option **(B)**.
+
+*Example:* A student copies three pages from the internet into his thesis and does not say where they are from.
+
+### Why not the others
+- **(A) Theft of funds** is the main trap: it is a theft too. But for money there is another word: **embezzlement** (when someone steals the money that was given into his care).
+- **(D) Arson** = setting a house on fire on purpose.
+- **(C) Belief in Gods** = **theism**. It stands there because of the *-ism*.
+
+### Crimes in one word
+- *forgery*: false signature or paper
+- *perjury*: lie in court
+- *espionage*: spying
+- *smuggling*: secretly over the border
+- *piracy*: robbery at sea, and copying of films
+
+```remember
+Plagiarism = **kidnapping of ideas**. Copyright = the law against it. Citing the source makes it honest.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q16.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27332,15 +30966,67 @@ It is a very lonely house. (Change from statement to exclamation)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Select the synonym of: Licentious', 'Select the synonym of: Licentious
-', '**Idea:** Licentious = lacking moral restraint → **immoral**.
+', '**Answer: (D) Immoral.**
 
-**Also remember:** licence (freedom) taken too far.
+### The idea
+You have a driving **licence**: it says that you **may** drive. *Licence* = freedom, permission. Now imagine a man who gives himself a licence for **everything**: every night another bed, no shame, no limit. His freedom has become too much. He is **licentious**.
+
+So: *licentious* = without moral limits, above all in matters of sex.
+
+### This question
+Without morals → **immoral**. Option **(D)**.
+
+*Example:* The old king was known for his licentious life.
+
+### Why not the others
+- **(A) Desire** is the main trap: a licentious man has many desires. But *desire* is a noun or a verb, and *licentious* is an adjective. Check the kind of word first!
+- **(B) Heal** is a verb.
+- **(C) Reluctant** is an adjective, but means: not willing. The licentious man is all too willing.
+
+So the kind of word alone leaves two, and the sense decides.
+
+### Immoral, amoral, immortal
+- **immoral** = against morals: he knows it is bad
+- **amoral** = without any sense for it, like an animal or a baby
+- **immortal** = never dies (*mort* = death). Take care in fast reading!
+
+```remember
+**licen**tious = **licen**ce for everything. Synonyms: lewd, lustful, dissolute. Opposite: chaste, virtuous.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q17.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Select the synonym of: Licentious'), stem_md = 'Select the synonym of: Licentious
-', solution_md = '**Idea:** Licentious = lacking moral restraint → **immoral**.
+', solution_md = '**Answer: (D) Immoral.**
 
-**Also remember:** licence (freedom) taken too far.
+### The idea
+You have a driving **licence**: it says that you **may** drive. *Licence* = freedom, permission. Now imagine a man who gives himself a licence for **everything**: every night another bed, no shame, no limit. His freedom has become too much. He is **licentious**.
+
+So: *licentious* = without moral limits, above all in matters of sex.
+
+### This question
+Without morals → **immoral**. Option **(D)**.
+
+*Example:* The old king was known for his licentious life.
+
+### Why not the others
+- **(A) Desire** is the main trap: a licentious man has many desires. But *desire* is a noun or a verb, and *licentious* is an adjective. Check the kind of word first!
+- **(B) Heal** is a verb.
+- **(C) Reluctant** is an adjective, but means: not willing. The licentious man is all too willing.
+
+So the kind of word alone leaves two, and the sense decides.
+
+### Immoral, amoral, immortal
+- **immoral** = against morals: he knows it is bad
+- **amoral** = without any sense for it, like an animal or a baby
+- **immortal** = never dies (*mort* = death). Take care in fast reading!
+
+```remember
+**licen**tious = **licen**ce for everything. Synonyms: lewd, lustful, dissolute. Opposite: chaste, virtuous.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q17.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27366,15 +31052,55 @@ It is a very lonely house. (Change from statement to exclamation)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Select the synonym of: Reprisal', 'Select the synonym of: Reprisal
-', '**Idea:** Reprisal = an act of **retaliation**.
+', '**Answer: (A) Retaliation.**
 
-**Also remember:** unequivocal = clear, without doubt.
+### The idea, as a story
+Two villages. The people of the first steal ten cows from the second. In the next night the people of the second come and **take back** ten cows, and burn a barn besides. That is a **reprisal**.
+
+*re* = back, *pris* = taken (French *prendre, pris*, as in *prise*, *surprise*). To take back. Today: to hit back because one was hit, mostly between states: *The country feared reprisals after the attack.*
+
+### This question
+**Retaliation**: *re* = back, and *tal* = the same kind (*lex **tal**ionis* = the law of an eye for an eye, a tooth for a tooth). To give back like for like. Both words mean the same. Option **(A)**.
+
+### Why not the others
+- **(B) Reluctance** = unwillingness. It begins with *re* too, and so it is the main trap.
+- **(D) Denial** = saying no, saying that it is not true.
+- **(C) Unequivocal** = clear, with only one meaning. It is an adjective, so out. (*equi* = equal, *voc* = voice: *equivocal* = two voices, unclear.)
+
+### Words for hitting back
+*revenge, vengeance, retribution, tit for tat, an eye for an eye*. Opposite: *forgiveness*.
+
+```remember
+**re** = back. **Re**prisal, **re**taliation, **re**venge, **re**tribution: four times **back**.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q18.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Select the synonym of: Reprisal'), stem_md = 'Select the synonym of: Reprisal
-', solution_md = '**Idea:** Reprisal = an act of **retaliation**.
+', solution_md = '**Answer: (A) Retaliation.**
 
-**Also remember:** unequivocal = clear, without doubt.
+### The idea, as a story
+Two villages. The people of the first steal ten cows from the second. In the next night the people of the second come and **take back** ten cows, and burn a barn besides. That is a **reprisal**.
+
+*re* = back, *pris* = taken (French *prendre, pris*, as in *prise*, *surprise*). To take back. Today: to hit back because one was hit, mostly between states: *The country feared reprisals after the attack.*
+
+### This question
+**Retaliation**: *re* = back, and *tal* = the same kind (*lex **tal**ionis* = the law of an eye for an eye, a tooth for a tooth). To give back like for like. Both words mean the same. Option **(A)**.
+
+### Why not the others
+- **(B) Reluctance** = unwillingness. It begins with *re* too, and so it is the main trap.
+- **(D) Denial** = saying no, saying that it is not true.
+- **(C) Unequivocal** = clear, with only one meaning. It is an adjective, so out. (*equi* = equal, *voc* = voice: *equivocal* = two voices, unclear.)
+
+### Words for hitting back
+*revenge, vengeance, retribution, tit for tat, an eye for an eye*. Opposite: *forgiveness*.
+
+```remember
+**re** = back. **Re**prisal, **re**taliation, **re**venge, **re**tribution: four times **back**.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q18.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27400,19 +31126,65 @@ It is a very lonely house. (Change from statement to exclamation)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Select the antonym of: Nepotism', 'Select the antonym of: Nepotism
-', '**Idea:** Nepotism = favouring relatives; opposite = **impartiality**.
+', '**Answer: (A) Impartiality.**
 
-**Trap:** Favouritism means the same thing.
+### The idea, as a story
+Rome in the Middle Ages. A pope may not marry, so he has no sons. Whom does he give the rich posts to? His **nephews**! Some became cardinals as boys. Italian *nipote* = nephew. From it: **nepotism** = to give jobs to one''s own relatives.
 
-**Also remember:** favouritism is a synonym (trap).
+Today we know it from Bollywood, from politics and from offices: *He got the post because his uncle is the chairman.*
+
+### This question, step by step
+1. Nepotism = I favour my own **part** of the people.
+2. The opposite: I take nobody''s **part**. *im* (not) + *partial* (on one side) = **impartial**. All are equal before me, like before a judge.
+
+Option **(A)**.
+
+### Why not the others
+- **(B) Favouritism** is the synonym, and the main trap. (It is the wider word: favouring anyone I like. Nepotism = only relatives.)
+- **(C) Legitimate** = lawful. It is an adjective, and we need a noun. But it comes near in sense, so take care.
+- **(D) Clear** no link.
+
+### Related words
+- *cronyism* = jobs for friends
+- *red-tapism* = endless files
+- *meritocracy* = the best one gets the job: the real opposite in life
+
+```remember
+**nep**otism = **nep**hew. Opposite: impartiality, fairness. An exam with an answer key is the opposite of nepotism!
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q19.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Select the antonym of: Nepotism'), stem_md = 'Select the antonym of: Nepotism
-', solution_md = '**Idea:** Nepotism = favouring relatives; opposite = **impartiality**.
+', solution_md = '**Answer: (A) Impartiality.**
 
-**Trap:** Favouritism means the same thing.
+### The idea, as a story
+Rome in the Middle Ages. A pope may not marry, so he has no sons. Whom does he give the rich posts to? His **nephews**! Some became cardinals as boys. Italian *nipote* = nephew. From it: **nepotism** = to give jobs to one''s own relatives.
 
-**Also remember:** favouritism is a synonym (trap).
+Today we know it from Bollywood, from politics and from offices: *He got the post because his uncle is the chairman.*
+
+### This question, step by step
+1. Nepotism = I favour my own **part** of the people.
+2. The opposite: I take nobody''s **part**. *im* (not) + *partial* (on one side) = **impartial**. All are equal before me, like before a judge.
+
+Option **(A)**.
+
+### Why not the others
+- **(B) Favouritism** is the synonym, and the main trap. (It is the wider word: favouring anyone I like. Nepotism = only relatives.)
+- **(C) Legitimate** = lawful. It is an adjective, and we need a noun. But it comes near in sense, so take care.
+- **(D) Clear** no link.
+
+### Related words
+- *cronyism* = jobs for friends
+- *red-tapism* = endless files
+- *meritocracy* = the best one gets the job: the real opposite in life
+
+```remember
+**nep**otism = **nep**hew. Opposite: impartiality, fairness. An exam with an answer key is the opposite of nepotism!
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q19.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27438,15 +31210,61 @@ It is a very lonely house. (Change from statement to exclamation)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Select the antonym of: Illegible', 'Select the antonym of: Illegible
-', '**Idea:** Illegible = cannot be read → opposite **readable**.
+', '**Answer: (B) Readable.**
 
-**Also remember:** illegible ≠ illegal.
+### The idea
+A doctor writes a prescription. You hold it near, you hold it far, you turn it round. You cannot **read** it. It is **illegible**.
+
+**il** (not) + **leg** (to read) + **ible** (can) = cannot be read. The same *leg/lect* stands in **lect**ure (once: a reading) and in *lectern* (the desk for the book).
+
+### This question
+The opposite of "cannot be read" = "can be read" = **readable**. Option **(B)**.
+
+### Why not the others
+- **(D) Clear** is the main trap. A clear handwriting is legible, that is true. But *clear* can be said of water, of the sky, of a thought. *Readable* hits the point exactly. When one option is **general** and one **exact**, take the exact one.
+- **(C) Illegal** only looks alike. *leg* here = **law** (*legal*). Two different stems that by chance have the same letters.
+- **(A) Contempt** = looking down on someone.
+
+### One *leg* or the other?
+- *illegible* = cannot be read
+- *illegal* = against the law
+- *illegitimate* = not lawful, also a child born outside marriage
+- *ineligible* = not allowed to take part: *ineligible for the exam* (from *elect* = choose)
+
+```remember
+**Illegible** = doctor''s handwriting. **Ineligible** = the form was rejected. Before **l** the *in-* becomes **il-**: illegal, illogical, illiterate.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q20.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Select the antonym of: Illegible'), stem_md = 'Select the antonym of: Illegible
-', solution_md = '**Idea:** Illegible = cannot be read → opposite **readable**.
+', solution_md = '**Answer: (B) Readable.**
 
-**Also remember:** illegible ≠ illegal.
+### The idea
+A doctor writes a prescription. You hold it near, you hold it far, you turn it round. You cannot **read** it. It is **illegible**.
+
+**il** (not) + **leg** (to read) + **ible** (can) = cannot be read. The same *leg/lect* stands in **lect**ure (once: a reading) and in *lectern* (the desk for the book).
+
+### This question
+The opposite of "cannot be read" = "can be read" = **readable**. Option **(B)**.
+
+### Why not the others
+- **(D) Clear** is the main trap. A clear handwriting is legible, that is true. But *clear* can be said of water, of the sky, of a thought. *Readable* hits the point exactly. When one option is **general** and one **exact**, take the exact one.
+- **(C) Illegal** only looks alike. *leg* here = **law** (*legal*). Two different stems that by chance have the same letters.
+- **(A) Contempt** = looking down on someone.
+
+### One *leg* or the other?
+- *illegible* = cannot be read
+- *illegal* = against the law
+- *illegitimate* = not lawful, also a child born outside marriage
+- *ineligible* = not allowed to take part: *ineligible for the exam* (from *elect* = choose)
+
+```remember
+**Illegible** = doctor''s handwriting. **Ineligible** = the form was rejected. Before **l** the *in-* becomes **il-**: illegal, illogical, illiterate.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q20.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27472,15 +31290,57 @@ It is a very lonely house. (Change from statement to exclamation)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Meaning of the idiom: A square peg in a round hole', 'Meaning of the idiom: A square peg in a round hole
-', '**Idea:** Something that does not fit → a person **unsuitable** for the job.
+', '**Answer: (A) A person whose character makes him unsuitable for a job.**
 
-**Also remember:** the opposite: the right man in the right place.
+### The idea, as a story
+You know the wooden toy for small children: a board with holes, round ones and square ones, and pieces (*pegs*) to put in. The child takes the **square** piece and hammers it on the **round** hole. It does not go in. Is the piece bad? No. Is the hole bad? No. They only do **not fit each other**.
+
+So it is with a shy boy who loves drawing, and whose father makes him a police officer. He is **a square peg in a round hole**.
+
+### This question
+A person who does not fit in his job or his surroundings, because he is of another kind. Option **(A)**.
+
+### Why not the others
+- **(C) A man who faces stiff competition** is the main trap, because one thinks of something that has difficulty to get in. But nobody else wants the hole here. It is a matter of **shape**.
+- **(B) A man of importance** = *a big shot, a bigwig*.
+- **(D) A good bargain** = something good for little money.
+
+### Similar and opposite
+- *a fish out of water* = someone who feels strange in his surroundings (very near)
+- *cut out for* something = made for it: *He is not cut out for the police.* (opposite)
+
+```remember
+Square + round = **does not fit**. Take the picture seriously, then turn it into a person.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q21.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Meaning of the idiom: A square peg in a round hole'), stem_md = 'Meaning of the idiom: A square peg in a round hole
-', solution_md = '**Idea:** Something that does not fit → a person **unsuitable** for the job.
+', solution_md = '**Answer: (A) A person whose character makes him unsuitable for a job.**
 
-**Also remember:** the opposite: the right man in the right place.
+### The idea, as a story
+You know the wooden toy for small children: a board with holes, round ones and square ones, and pieces (*pegs*) to put in. The child takes the **square** piece and hammers it on the **round** hole. It does not go in. Is the piece bad? No. Is the hole bad? No. They only do **not fit each other**.
+
+So it is with a shy boy who loves drawing, and whose father makes him a police officer. He is **a square peg in a round hole**.
+
+### This question
+A person who does not fit in his job or his surroundings, because he is of another kind. Option **(A)**.
+
+### Why not the others
+- **(C) A man who faces stiff competition** is the main trap, because one thinks of something that has difficulty to get in. But nobody else wants the hole here. It is a matter of **shape**.
+- **(B) A man of importance** = *a big shot, a bigwig*.
+- **(D) A good bargain** = something good for little money.
+
+### Similar and opposite
+- *a fish out of water* = someone who feels strange in his surroundings (very near)
+- *cut out for* something = made for it: *He is not cut out for the police.* (opposite)
+
+```remember
+Square + round = **does not fit**. Take the picture seriously, then turn it into a person.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q21.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '21', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27506,15 +31366,63 @@ It is a very lonely house. (Change from statement to exclamation)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Meaning of the idiom: To turn over a new leaf', 'Meaning of the idiom: To turn over a new leaf
-', '**Idea:** Start afresh = **change one''s behaviour for the better**.
+', '**Answer: (C) To change one''s behaviour in a positive way.**
 
-**Also remember:** leaf = a page of a book.
+### The idea, as a story
+A schoolboy has a copy full of blots, crossed-out sums and red marks. He is ashamed of it. He **turns over the leaf**, and there lies a clean white page. From now on he will write neatly.
+
+**Leaf** here is not the leaf of a tree, but the **sheet of a book** (as in *leaflet*, or *to leaf through a book*). To turn over a new leaf = to leave the bad past behind and begin better. We hear it above all on 1 January.
+
+### This question
+Option **(C)**. *Example:* After he came out of jail, he turned over a new leaf and opened a tea shop.
+
+### Why not the others
+- **(B) To waste time in petty things** is the main trap for those who see a man who turns leaves in the garden the whole day. That would be the literal picture.
+- **(A) To act in a foolish way** = *to play the fool*.
+- **(D) To do something funny**: no.
+
+Look at the small word **new**: it already says that something good begins.
+
+### Leaves and pages
+- *take a leaf out of someone''s book* = follow his good example
+- *on the same page* = of the same opinion
+- *an open book* = a person without secrets
+
+```remember
+leaf = **page**. New page = new life. Always **for the better**, never for the worse.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q22.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Meaning of the idiom: To turn over a new leaf'), stem_md = 'Meaning of the idiom: To turn over a new leaf
-', solution_md = '**Idea:** Start afresh = **change one''s behaviour for the better**.
+', solution_md = '**Answer: (C) To change one''s behaviour in a positive way.**
 
-**Also remember:** leaf = a page of a book.
+### The idea, as a story
+A schoolboy has a copy full of blots, crossed-out sums and red marks. He is ashamed of it. He **turns over the leaf**, and there lies a clean white page. From now on he will write neatly.
+
+**Leaf** here is not the leaf of a tree, but the **sheet of a book** (as in *leaflet*, or *to leaf through a book*). To turn over a new leaf = to leave the bad past behind and begin better. We hear it above all on 1 January.
+
+### This question
+Option **(C)**. *Example:* After he came out of jail, he turned over a new leaf and opened a tea shop.
+
+### Why not the others
+- **(B) To waste time in petty things** is the main trap for those who see a man who turns leaves in the garden the whole day. That would be the literal picture.
+- **(A) To act in a foolish way** = *to play the fool*.
+- **(D) To do something funny**: no.
+
+Look at the small word **new**: it already says that something good begins.
+
+### Leaves and pages
+- *take a leaf out of someone''s book* = follow his good example
+- *on the same page* = of the same opinion
+- *an open book* = a person without secrets
+
+```remember
+leaf = **page**. New page = new life. Always **for the better**, never for the worse.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q22.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '22', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27540,15 +31448,71 @@ It is a very lonely house. (Change from statement to exclamation)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Fill in the blank: A group of fish is called .', 'Fill in the blank: A group of fish is called ___.
-', '**Idea:** A **school** (or shoal) of fish.
+', '**Answer: (B) school.**
 
-**Also remember:** a pride of lions, a pack of wolves.
+### The idea
+English has a special word for the group of almost every animal. For fish it is **school**. No, the fish do not learn anything. The word comes from old Dutch *schole* = a crowd, a troop. The other word for the same thing, **shoal**, is its brother.
+
+But as a picture it helps: hundreds of small fish swim in one row, all turn at the same time, as if a teacher had given a command. A **school** in the morning assembly!
+
+### This question
+*A group of fish is called a **school**.* Option **(B)**.
+
+### Why not the others
+- **(D) army** is the main trap. A big crowd, yes. But *army* belongs to **ants** and soldiers.
+- **(A) collage** is a picture glued together from many pieces. (It looks like *college*, which would go so nicely with *school*. That is why it stands there.)
+- **(C) tour** is a journey.
+
+### The most asked groups
+- a **pride** of lions
+- a **pack** of wolves
+- a **herd** of cattle, elephants
+- a **flock** of sheep, birds
+- a **swarm** of bees
+- a **litter** of puppies
+- a **bunch** of keys, grapes
+- a **fleet** of ships
+- a **bouquet** of flowers
+
+```remember
+Do not learn the list, see the pictures: lions are **proud**, bees **swarm**, the fish go to **school**.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q24.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: A group of fish is called .'), stem_md = 'Fill in the blank: A group of fish is called ___.
-', solution_md = '**Idea:** A **school** (or shoal) of fish.
+', solution_md = '**Answer: (B) school.**
 
-**Also remember:** a pride of lions, a pack of wolves.
+### The idea
+English has a special word for the group of almost every animal. For fish it is **school**. No, the fish do not learn anything. The word comes from old Dutch *schole* = a crowd, a troop. The other word for the same thing, **shoal**, is its brother.
+
+But as a picture it helps: hundreds of small fish swim in one row, all turn at the same time, as if a teacher had given a command. A **school** in the morning assembly!
+
+### This question
+*A group of fish is called a **school**.* Option **(B)**.
+
+### Why not the others
+- **(D) army** is the main trap. A big crowd, yes. But *army* belongs to **ants** and soldiers.
+- **(A) collage** is a picture glued together from many pieces. (It looks like *college*, which would go so nicely with *school*. That is why it stands there.)
+- **(C) tour** is a journey.
+
+### The most asked groups
+- a **pride** of lions
+- a **pack** of wolves
+- a **herd** of cattle, elephants
+- a **flock** of sheep, birds
+- a **swarm** of bees
+- a **litter** of puppies
+- a **bunch** of keys, grapes
+- a **fleet** of ships
+- a **bouquet** of flowers
+
+```remember
+Do not learn the list, see the pictures: lions are **proud**, bees **swarm**, the fish go to **school**.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q24.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27574,19 +31538,67 @@ It is a very lonely house. (Change from statement to exclamation)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Fill in the blank: A group of actors or performers is a .', 'Fill in the blank: A group of actors or performers is a ___.
-', '**Idea:** Performers = a **troupe**; soldiers = a troop.
+', '**Answer: (A) troupe.**
 
-**Trap:** Troop is for soldiers.
+### The idea
+Two words sound exactly alike: **troop** and **troupe**. Both come from the French *troupe* = a crowd. English took it twice:
 
-**Also remember:** troupe and troop sound alike — a common trap.
+- first for the soldiers, and made it English: **troop** (with *oo*)
+- later again for the theatre, and left it French and elegant: **troupe** (with *ou* and *e*)
+
+So: soldiers → *troop*, artists → *troupe*.
+
+### This question
+*A group of actors or performers is a **troupe**.* Option **(A)**. In Assam think of the *Bihu troupe*, or of a *bhramyaman* theatre that travels from town to town.
+
+### Why not the others
+- **(B) troop** is the main trap: the same sound. It is for soldiers, scouts and also for monkeys.
+- **(C) batch** = things or people of one round: a batch of bread, the 2020 batch of a college.
+- **(D) ballet** is the dance itself, not the group. (The group is a *ballet troupe* or *company*.)
+
+### More pairs with the same sound
+- *principal* (head of a college) / *principle* (rule)
+- *stationary* (standing still) / *stationery* (paper, pens)
+- *compliment* (praise) / *complement* (what completes)
+- *council* (a body) / *counsel* (advice)
+
+```remember
+tro**up**e = curtain goes **up**. tr**oo**p = b**oo**ts of soldiers.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q25.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: A group of actors or performers is a .'), stem_md = 'Fill in the blank: A group of actors or performers is a ___.
-', solution_md = '**Idea:** Performers = a **troupe**; soldiers = a troop.
+', solution_md = '**Answer: (A) troupe.**
 
-**Trap:** Troop is for soldiers.
+### The idea
+Two words sound exactly alike: **troop** and **troupe**. Both come from the French *troupe* = a crowd. English took it twice:
 
-**Also remember:** troupe and troop sound alike — a common trap.
+- first for the soldiers, and made it English: **troop** (with *oo*)
+- later again for the theatre, and left it French and elegant: **troupe** (with *ou* and *e*)
+
+So: soldiers → *troop*, artists → *troupe*.
+
+### This question
+*A group of actors or performers is a **troupe**.* Option **(A)**. In Assam think of the *Bihu troupe*, or of a *bhramyaman* theatre that travels from town to town.
+
+### Why not the others
+- **(B) troop** is the main trap: the same sound. It is for soldiers, scouts and also for monkeys.
+- **(C) batch** = things or people of one round: a batch of bread, the 2020 batch of a college.
+- **(D) ballet** is the dance itself, not the group. (The group is a *ballet troupe* or *company*.)
+
+### More pairs with the same sound
+- *principal* (head of a college) / *principle* (rule)
+- *stationary* (standing still) / *stationery* (paper, pens)
+- *compliment* (praise) / *complement* (what completes)
+- *council* (a body) / *counsel* (advice)
+
+```remember
+tro**up**e = curtain goes **up**. tr**oo**p = b**oo**ts of soldiers.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q25.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27612,15 +31624,67 @@ It is a very lonely house. (Change from statement to exclamation)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the word nearest in meaning to: Penitent', 'Choose the word nearest in meaning to: Penitent
-', '**Idea:** Penitent = sorry for wrongdoing → **remorseful**.
+', '**Answer: (A) Remorseful.**
 
-**Also remember:** break words into roots when unsure.
+### The idea, as a story
+A thief sits in his cell. For weeks he was only angry that he was caught. But one night he thinks of the old woman whose savings he took. He begins to weep. He is sorry, not for himself but for what he **did**. Now he is **penitent**.
+
+In America a big prison is called a *penitentiary*: the house where one should become penitent. And you know **repent**: the same stem *pent/penit*.
+
+### This question
+**Penitent** = truly sorry for one''s wrong deed.
+**Remorseful** = full of *remorse*. Latin *mordere* = to **bite**: the bad conscience bites again and again.
+
+The same thing. Option **(A)**.
+
+### Why not the others
+- **(B) Obedient** is the main trap: a penitent man often becomes obedient. But one can be obedient without having done anything wrong.
+- **(C) Innocent** is just the opposite situation: he has **nothing** to be sorry for.
+- **(D) Respectful** = polite, showing respect.
+
+### The family of being sorry
+- *repent, repentance, repentant*
+- *remorse, regret, guilt*
+- *contrite* = the same as penitent, a stronger word
+- opposite: **impenitent, unrepentant**
+
+```remember
+**penit** = sorry: **penit**ent, re**pent**, **penit**entiary. Think of the thief who weeps in his cell.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q76.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-76', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the word nearest in meaning to: Penitent'), stem_md = 'Choose the word nearest in meaning to: Penitent
-', solution_md = '**Idea:** Penitent = sorry for wrongdoing → **remorseful**.
+', solution_md = '**Answer: (A) Remorseful.**
 
-**Also remember:** break words into roots when unsure.
+### The idea, as a story
+A thief sits in his cell. For weeks he was only angry that he was caught. But one night he thinks of the old woman whose savings he took. He begins to weep. He is sorry, not for himself but for what he **did**. Now he is **penitent**.
+
+In America a big prison is called a *penitentiary*: the house where one should become penitent. And you know **repent**: the same stem *pent/penit*.
+
+### This question
+**Penitent** = truly sorry for one''s wrong deed.
+**Remorseful** = full of *remorse*. Latin *mordere* = to **bite**: the bad conscience bites again and again.
+
+The same thing. Option **(A)**.
+
+### Why not the others
+- **(B) Obedient** is the main trap: a penitent man often becomes obedient. But one can be obedient without having done anything wrong.
+- **(C) Innocent** is just the opposite situation: he has **nothing** to be sorry for.
+- **(D) Respectful** = polite, showing respect.
+
+### The family of being sorry
+- *repent, repentance, repentant*
+- *remorse, regret, guilt*
+- *contrite* = the same as penitent, a stronger word
+- opposite: **impenitent, unrepentant**
+
+```remember
+**penit** = sorry: **penit**ent, re**pent**, **penit**entiary. Think of the thief who weeps in his cell.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q76.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-76', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '76', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27724,15 +31788,59 @@ Small endings: **-cule** (molecule), **-ette** (kitchenette, cigarette), **-let*
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the word nearest in meaning to: Primordial', 'Choose the word nearest in meaning to: Primordial
-', '**Idea:** Primordial = existing from the beginning, basic → **elementary**.
+', '**Answer: (A) Elementary.**
 
-**Also remember:** break words into roots when unsure.
+### The idea, as a story
+Go back in time: before the cities, before man, before the animals. There was only warm water with a few simple stuffs in it. Scientists call it the **primordial soup**. Out of it all life came.
+
+**Primordial** = *prim* (first) + *ord* (to begin): there from the very **first beginning**. And what is there first is also the most simple, the **basic** thing.
+
+### This question
+Which option has the sense *first, basic*? **Elementary**: from *element*, the first simple building stone. The *elementary school* is the first school. Option **(A)**.
+
+The two are not perfect twins: *primordial* thinks of **time**, *elementary* of **simple**. But among the four it is the nearest one.
+
+### Why not the others
+- **(D) Important** is the main trap: *prim* reminds us of *prime, prime minister* = the most important. The stem is the same (first), but *primordial* means first in **time**.
+- **(B) Gloomy** = dark and sad. Perhaps you think of a dark early world.
+- **(C) Feeling of happiness** is even a noun. Such an option is out at once.
+
+### The family of *prim* = first
+*primary* school, *primitive*, *prime* number, *prima facie* (at first sight), *primate*, *primer*.
+
+```remember
+**prim = first**. Synonyms: primeval, primal, original. *Primordial soup* = where it all began.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q78.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-78', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the word nearest in meaning to: Primordial'), stem_md = 'Choose the word nearest in meaning to: Primordial
-', solution_md = '**Idea:** Primordial = existing from the beginning, basic → **elementary**.
+', solution_md = '**Answer: (A) Elementary.**
 
-**Also remember:** break words into roots when unsure.
+### The idea, as a story
+Go back in time: before the cities, before man, before the animals. There was only warm water with a few simple stuffs in it. Scientists call it the **primordial soup**. Out of it all life came.
+
+**Primordial** = *prim* (first) + *ord* (to begin): there from the very **first beginning**. And what is there first is also the most simple, the **basic** thing.
+
+### This question
+Which option has the sense *first, basic*? **Elementary**: from *element*, the first simple building stone. The *elementary school* is the first school. Option **(A)**.
+
+The two are not perfect twins: *primordial* thinks of **time**, *elementary* of **simple**. But among the four it is the nearest one.
+
+### Why not the others
+- **(D) Important** is the main trap: *prim* reminds us of *prime, prime minister* = the most important. The stem is the same (first), but *primordial* means first in **time**.
+- **(B) Gloomy** = dark and sad. Perhaps you think of a dark early world.
+- **(C) Feeling of happiness** is even a noun. Such an option is out at once.
+
+### The family of *prim* = first
+*primary* school, *primitive*, *prime* number, *prima facie* (at first sight), *primate*, *primer*.
+
+```remember
+**prim = first**. Synonyms: primeval, primal, original. *Primordial soup* = where it all began.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q78.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-78', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '78', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27758,15 +31866,71 @@ Small endings: **-cule** (molecule), **-ette** (kitchenette, cigarette), **-let*
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the word nearest in meaning to: Veracity', 'Choose the word nearest in meaning to: Veracity
-', '**Idea:** Veracity = truthfulness → **truth** (ver = true).
+', '**Answer: (A) Truth.**
 
-**Also remember:** break words into roots when unsure.
+### The idea
+One small stem opens a whole row of words: Latin **ver** = **true**.
+
+- **ver**ify = to check whether it is true (*verify your mobile number*)
+- **ver**dict = true + *dict* (said): what the court says as the truth
+- **ver**y = once it meant *truly*: *very good* = truly good
+- **ver**acity = truthfulness
+
+So you need not learn *veracity* by heart. You have known its family for years.
+
+### This question
+**Veracity** → *ver* → **truth**. Option **(A)**.
+
+*Example:* The police doubted the veracity of his story.
+
+### Why not the others
+- **(B) Various** is the main trap: *ver...*, *var...* look alike. But *vari* = different: *vary, variety, variable*.
+- **(D) Judgement**: one thinks of *verdict*. The verdict is a judgement, but the *ver* in it is just the truth.
+- **(C) Perfection** = without any fault. No link.
+
+### Do not mix
+- **veracity** = truth
+- **voracity** = great hunger! (*devour, carnivore*: *vor* = eat). *A voracious reader* eats books.
+
+```remember
+v**e**r = tru**e**. v**o**r = f**oo**d. Adjective: *veracious* (truthful). Opposite of veracity: **falsehood, mendacity**.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q79.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-79', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the word nearest in meaning to: Veracity'), stem_md = 'Choose the word nearest in meaning to: Veracity
-', solution_md = '**Idea:** Veracity = truthfulness → **truth** (ver = true).
+', solution_md = '**Answer: (A) Truth.**
 
-**Also remember:** break words into roots when unsure.
+### The idea
+One small stem opens a whole row of words: Latin **ver** = **true**.
+
+- **ver**ify = to check whether it is true (*verify your mobile number*)
+- **ver**dict = true + *dict* (said): what the court says as the truth
+- **ver**y = once it meant *truly*: *very good* = truly good
+- **ver**acity = truthfulness
+
+So you need not learn *veracity* by heart. You have known its family for years.
+
+### This question
+**Veracity** → *ver* → **truth**. Option **(A)**.
+
+*Example:* The police doubted the veracity of his story.
+
+### Why not the others
+- **(B) Various** is the main trap: *ver...*, *var...* look alike. But *vari* = different: *vary, variety, variable*.
+- **(D) Judgement**: one thinks of *verdict*. The verdict is a judgement, but the *ver* in it is just the truth.
+- **(C) Perfection** = without any fault. No link.
+
+### Do not mix
+- **veracity** = truth
+- **voracity** = great hunger! (*devour, carnivore*: *vor* = eat). *A voracious reader* eats books.
+
+```remember
+v**e**r = tru**e**. v**o**r = f**oo**d. Adjective: *veracious* (truthful). Opposite of veracity: **falsehood, mendacity**.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q79.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-79', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '79', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27792,15 +31956,57 @@ Small endings: **-cule** (molecule), **-ette** (kitchenette, cigarette), **-let*
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the word opposite in meaning to: Burgeoning', 'Choose the word opposite in meaning to: Burgeoning
-', '**Idea:** Burgeoning: growing fast; opposite **dwindling** (shrinking).
+', '**Answer: (B) Dwindling.**
 
-**Also remember:** find the synonym first, then its opposite; cut options that are synonyms.
+### The idea, as a story
+In spring you look at a bare branch. There is a small **bud**. A week later there are ten, then a hundred, and the whole tree is green. The old French word for a bud is *burjon*. From it comes **burgeon** = to shoot out, to grow fast.
+
+*Guwahati''s burgeoning traffic*: every month more cars.
+
+### This question, step by step
+1. Burgeoning = growing fast.
+2. The opposite = growing less, bit by bit.
+3. **Dwindling** = becoming smaller and smaller, like a candle that burns down, or money at the end of the month.
+
+Option **(B)**.
+
+### Why not the others
+- **(D) Disappearing** is the main trap. It goes too far. What disappears is **gone**. What dwindles is still there, only less. The opposite of "becoming more" is "becoming less", not "becoming nothing".
+- **(A) Minimising** = **making** something as small as possible. Someone does it on purpose: *minimise the cost*. Burgeoning and dwindling happen by themselves.
+- **(C) Increasing** is a **synonym**. In every antonym question a synonym waits for tired readers.
+
+```remember
+burgeon = **bud** → grows. dwindle = candle → shrinks. More of the first: *flourish, thrive, mushroom, boom*. More of the second: *shrink, decline, wane, ebb*.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q80.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-80', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the word opposite in meaning to: Burgeoning'), stem_md = 'Choose the word opposite in meaning to: Burgeoning
-', solution_md = '**Idea:** Burgeoning: growing fast; opposite **dwindling** (shrinking).
+', solution_md = '**Answer: (B) Dwindling.**
 
-**Also remember:** find the synonym first, then its opposite; cut options that are synonyms.
+### The idea, as a story
+In spring you look at a bare branch. There is a small **bud**. A week later there are ten, then a hundred, and the whole tree is green. The old French word for a bud is *burjon*. From it comes **burgeon** = to shoot out, to grow fast.
+
+*Guwahati''s burgeoning traffic*: every month more cars.
+
+### This question, step by step
+1. Burgeoning = growing fast.
+2. The opposite = growing less, bit by bit.
+3. **Dwindling** = becoming smaller and smaller, like a candle that burns down, or money at the end of the month.
+
+Option **(B)**.
+
+### Why not the others
+- **(D) Disappearing** is the main trap. It goes too far. What disappears is **gone**. What dwindles is still there, only less. The opposite of "becoming more" is "becoming less", not "becoming nothing".
+- **(A) Minimising** = **making** something as small as possible. Someone does it on purpose: *minimise the cost*. Burgeoning and dwindling happen by themselves.
+- **(C) Increasing** is a **synonym**. In every antonym question a synonym waits for tired readers.
+
+```remember
+burgeon = **bud** → grows. dwindle = candle → shrinks. More of the first: *flourish, thrive, mushroom, boom*. More of the second: *shrink, decline, wane, ebb*.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q80.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-80', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '80', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27898,15 +32104,65 @@ begin / commence / initiate ↔ end / cease / terminate. Do not mix **cessation*
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the word opposite in meaning to: Consanguinity', 'Choose the word opposite in meaning to: Consanguinity
-', '**Idea:** Consanguinity: blood relationship (sang = blood); opposite **estrangement**.
+', '**Answer: (A) Estrangement.**
 
-**Also remember:** find the synonym first, then its opposite; cut options that are synonyms.
+### The idea
+A long word, but it falls into three pieces:
+
+**con** (together) + **sanguin** (blood) + **ity** (makes a noun)
+
+= having the same **blood**: to be related by birth. In law: *marriage within the degrees of consanguinity is not allowed*. You know *sang* from French, and *khoon ka rishta* is just the same thought.
+
+### This question, step by step
+1. Consanguinity = being close by blood.
+2. The opposite = being far from each other, like **strangers**.
+3. **Estrangement**: look into it: e-**strange**-ment = to become a stranger to someone who was once near. *An estranged son* does not speak with his father any more.
+
+Option **(A)**.
+
+It is not a perfect opposite: an estranged son still has his father''s blood. But "near relation" against "become strangers" is the only pair that fits here.
+
+### Why not the others
+- **(C) Similarity** is the main trap: blood relatives look alike. But this goes in the **same** direction, not in the opposite one.
+- **(B) Anarchy** = *an* (without) + *archy* (rule): no government.
+- **(D) Prodigious** = enormous. It is an adjective, and we need a noun. Out.
+
+```remember
+**sangu = blood**: con**sangu**inity, **sangu**inary (bloody), **sangu**ine (red cheeks → cheerful, hopeful). e**strange** = make a stranger.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q82.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-82', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the word opposite in meaning to: Consanguinity'), stem_md = 'Choose the word opposite in meaning to: Consanguinity
-', solution_md = '**Idea:** Consanguinity: blood relationship (sang = blood); opposite **estrangement**.
+', solution_md = '**Answer: (A) Estrangement.**
 
-**Also remember:** find the synonym first, then its opposite; cut options that are synonyms.
+### The idea
+A long word, but it falls into three pieces:
+
+**con** (together) + **sanguin** (blood) + **ity** (makes a noun)
+
+= having the same **blood**: to be related by birth. In law: *marriage within the degrees of consanguinity is not allowed*. You know *sang* from French, and *khoon ka rishta* is just the same thought.
+
+### This question, step by step
+1. Consanguinity = being close by blood.
+2. The opposite = being far from each other, like **strangers**.
+3. **Estrangement**: look into it: e-**strange**-ment = to become a stranger to someone who was once near. *An estranged son* does not speak with his father any more.
+
+Option **(A)**.
+
+It is not a perfect opposite: an estranged son still has his father''s blood. But "near relation" against "become strangers" is the only pair that fits here.
+
+### Why not the others
+- **(C) Similarity** is the main trap: blood relatives look alike. But this goes in the **same** direction, not in the opposite one.
+- **(B) Anarchy** = *an* (without) + *archy* (rule): no government.
+- **(D) Prodigious** = enormous. It is an adjective, and we need a noun. Out.
+
+```remember
+**sangu = blood**: con**sangu**inity, **sangu**inary (bloody), **sangu**ine (red cheeks → cheerful, hopeful). e**strange** = make a stranger.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q82.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-82', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '82', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27932,15 +32188,61 @@ begin / commence / initiate ↔ end / cease / terminate. Do not mix **cessation*
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the word opposite in meaning to: Rancid', 'Choose the word opposite in meaning to: Rancid
-', '**Idea:** Rancid: stale, rotten; opposite **fresh**.
+', '**Answer: (C) Fresh.**
 
-**Also remember:** find the synonym first, then its opposite; cut options that are synonyms.
+### The idea, as a story
+You find an old packet of chips behind the shelf. You open it, and there is that smell: sharp, like old oil. The fat has gone bad in the air. That is **rancid**. We say it above all of **butter, oil, ghee and nuts**.
+
+(You know it from chemistry too: *rancidity* = fats react with oxygen. That is why chips are packed in **nitrogen**.)
+
+### This question
+Rancid = gone bad, with a bad smell. Opposite: **fresh**. Option **(C)**.
+
+### Why not the others
+- **(A) Delicious** is the main trap. Rancid butter tastes awful, so its opposite would be tasty? But *rancid* first tells about the **state** (old and bad), not only about the taste. A fresh raw potato is fresh, but not delicious.
+- **(B) Stale** and **(D) Rotten** are **synonyms**. If two options mean the same as the question word, strike both out at once.
+
+### What goes bad, and how do we call it?
+- bread, news → **stale**
+- butter, oil → **rancid**
+- milk → **sour**
+- eggs, fruit, meat → **rotten**
+- water → **stagnant**, foul
+
+```remember
+rancid = **oil that went bad**. *Rancid* is for fat, *stale* for bread. Opposite of all of them: fresh.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q83.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-83', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the word opposite in meaning to: Rancid'), stem_md = 'Choose the word opposite in meaning to: Rancid
-', solution_md = '**Idea:** Rancid: stale, rotten; opposite **fresh**.
+', solution_md = '**Answer: (C) Fresh.**
 
-**Also remember:** find the synonym first, then its opposite; cut options that are synonyms.
+### The idea, as a story
+You find an old packet of chips behind the shelf. You open it, and there is that smell: sharp, like old oil. The fat has gone bad in the air. That is **rancid**. We say it above all of **butter, oil, ghee and nuts**.
+
+(You know it from chemistry too: *rancidity* = fats react with oxygen. That is why chips are packed in **nitrogen**.)
+
+### This question
+Rancid = gone bad, with a bad smell. Opposite: **fresh**. Option **(C)**.
+
+### Why not the others
+- **(A) Delicious** is the main trap. Rancid butter tastes awful, so its opposite would be tasty? But *rancid* first tells about the **state** (old and bad), not only about the taste. A fresh raw potato is fresh, but not delicious.
+- **(B) Stale** and **(D) Rotten** are **synonyms**. If two options mean the same as the question word, strike both out at once.
+
+### What goes bad, and how do we call it?
+- bread, news → **stale**
+- butter, oil → **rancid**
+- milk → **sour**
+- eggs, fruit, meat → **rotten**
+- water → **stagnant**, foul
+
+```remember
+rancid = **oil that went bad**. *Rancid* is for fat, *stale* for bread. Opposite of all of them: fresh.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q83.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-83', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '83', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27966,15 +32268,51 @@ begin / commence / initiate ↔ end / cease / terminate. Do not mix **cessation*
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the correct meaning of the idiom: To read between the lines', 'Choose the correct meaning of the idiom: To read between the lines
-', '**Idea:** ''To read between the lines'' = to understand the hidden meaning.
+', '**Answer: (A) To understand the hidden meaning.**
 
-**Also remember:** idioms never mean their literal words (trap: the literal option).
+### The idea, as a story
+Your friend writes after an interview: *"It went fine. Anyway, I did not want that job so much."* The **lines** say: all is fine. But you know your friend. In the white space **between** the lines there stands something else: *I was rejected and I am sad.* Nobody wrote it. You understood it. You have **read between the lines**.
+
+### This question
+To read between the lines = to understand what is meant but not said. Option **(A)**.
+
+### Why not the others
+- **(C) To read carefully** is the main trap, because the idiom has the word *read*. A careful reader sees everything that **is** written. Here one sees what is **not** written.
+- **(D) To find an alternate meaning** comes near. But an alternate (other) meaning is one you could also give to the words. The hidden meaning is the one the writer truly has in mind.
+- **(B) To suspect** = to think that someone did something bad. The hidden thing need not be bad.
+
+### How to handle any idiom
+First throw out the option that repeats the **picture** of the idiom (here *read*). The true meaning nearly always leaves the picture.
+
+```remember
+Lines = what is said. **Between** the lines = what is meant. *He said yes, but reading between the lines, he meant no.*
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q84.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-84', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct meaning of the idiom: To read between the lines'), stem_md = 'Choose the correct meaning of the idiom: To read between the lines
-', solution_md = '**Idea:** ''To read between the lines'' = to understand the hidden meaning.
+', solution_md = '**Answer: (A) To understand the hidden meaning.**
 
-**Also remember:** idioms never mean their literal words (trap: the literal option).
+### The idea, as a story
+Your friend writes after an interview: *"It went fine. Anyway, I did not want that job so much."* The **lines** say: all is fine. But you know your friend. In the white space **between** the lines there stands something else: *I was rejected and I am sad.* Nobody wrote it. You understood it. You have **read between the lines**.
+
+### This question
+To read between the lines = to understand what is meant but not said. Option **(A)**.
+
+### Why not the others
+- **(C) To read carefully** is the main trap, because the idiom has the word *read*. A careful reader sees everything that **is** written. Here one sees what is **not** written.
+- **(D) To find an alternate meaning** comes near. But an alternate (other) meaning is one you could also give to the words. The hidden meaning is the one the writer truly has in mind.
+- **(B) To suspect** = to think that someone did something bad. The hidden thing need not be bad.
+
+### How to handle any idiom
+First throw out the option that repeats the **picture** of the idiom (here *read*). The true meaning nearly always leaves the picture.
+
+```remember
+Lines = what is said. **Between** the lines = what is meant. *He said yes, but reading between the lines, he meant no.*
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q84.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-84', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '84', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28000,15 +32338,65 @@ begin / commence / initiate ↔ end / cease / terminate. Do not mix **cessation*
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the correct meaning of the idiom: Between the devil and the deep sea', 'Choose the correct meaning of the idiom: Between the devil and the deep sea
-', '**Idea:** ''Between the devil and the deep sea'' = to be in a dilemma.
+', '**Answer: (B) To be in a dilemma.**
 
-**Also remember:** idioms never mean their literal words (trap: the literal option).
+### The idea, as a story
+A sailor stands on a small ship. On one side waits the devil. On the other side is the deep sea, and he cannot swim. Whatever he does, it is bad. He is **between the devil and the deep sea**.
+
+So: two choices, **both bad**, and one must take one of them.
+
+### This question
+**Dilemma** comes from Greek: *di* = two. Two ways, and both are hard. That is just the sailor. Option **(B)**.
+
+*Example:* If he tells the truth, his friend goes to jail. If he lies, he goes himself. He is between the devil and the deep sea.
+
+### Why not the others
+- **(A) To be tempted** is the main trap, because the devil tempts people in stories. But where would the sea come in?
+- **(C) To be depressed** = to be very sad. He may be sad too, but the point is the **choice**.
+- **(D) To be indifferent** = not to care. The sailor cares very much!
+
+### Brothers of this idiom
+- *between a rock and a hard place*: the same
+- *on the horns of a dilemma*: a bull has two horns
+- *out of the frying pan into the fire*: from bad to worse
+- *Hobson''s choice*: only one choice (asked in the same paper!)
+
+```remember
+Count the choices: **two bad ones** = devil and deep sea. **Only one** = Hobson.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q85.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-85', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct meaning of the idiom: Between the devil and the deep sea'), stem_md = 'Choose the correct meaning of the idiom: Between the devil and the deep sea
-', solution_md = '**Idea:** ''Between the devil and the deep sea'' = to be in a dilemma.
+', solution_md = '**Answer: (B) To be in a dilemma.**
 
-**Also remember:** idioms never mean their literal words (trap: the literal option).
+### The idea, as a story
+A sailor stands on a small ship. On one side waits the devil. On the other side is the deep sea, and he cannot swim. Whatever he does, it is bad. He is **between the devil and the deep sea**.
+
+So: two choices, **both bad**, and one must take one of them.
+
+### This question
+**Dilemma** comes from Greek: *di* = two. Two ways, and both are hard. That is just the sailor. Option **(B)**.
+
+*Example:* If he tells the truth, his friend goes to jail. If he lies, he goes himself. He is between the devil and the deep sea.
+
+### Why not the others
+- **(A) To be tempted** is the main trap, because the devil tempts people in stories. But where would the sea come in?
+- **(C) To be depressed** = to be very sad. He may be sad too, but the point is the **choice**.
+- **(D) To be indifferent** = not to care. The sailor cares very much!
+
+### Brothers of this idiom
+- *between a rock and a hard place*: the same
+- *on the horns of a dilemma*: a bull has two horns
+- *out of the frying pan into the fire*: from bad to worse
+- *Hobson''s choice*: only one choice (asked in the same paper!)
+
+```remember
+Count the choices: **two bad ones** = devil and deep sea. **Only one** = Hobson.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q85.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-85', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '85', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28034,15 +32422,51 @@ begin / commence / initiate ↔ end / cease / terminate. Do not mix **cessation*
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the correct meaning of the idiom: To burn one''s fingers', 'Choose the correct meaning of the idiom: To burn one''s fingers
-', '**Idea:** ''To burn one''s fingers'' = to suffer from meddling in something.
+', '**Answer: (A) To suffer from meddling in something.**
 
-**Also remember:** idioms never mean their literal words (trap: the literal option).
+### The idea, as a story
+Mother is cooking. A small boy wants to know what is in the pot. Nobody has asked him. He puts his fingers in, and *ouch!* He has **burnt his fingers**.
+
+Later he is a grown man. A friend tells him of a "sure" share that will double his money. He knows nothing about shares, but he puts his fingers in. The money is gone. Again he has burnt his fingers.
+
+So: to go into a thing that one should have left alone, and to suffer for it, often with money.
+
+### This question
+**Meddling** = putting your hands into things that are not your business. Option **(A)** has both halves: the meddling **and** the suffering.
+
+### Why not the others
+- **(B) To get burnt on the hands** and **(C) injured in an accident** take the words literally. An idiom never means its picture. Strike such options out first.
+- **(D) To pay a small penalty** is the main trap: there is some loss in it. But a penalty is given by someone, for example by the police. And the *meddling* is missing.
+
+```remember
+*Once bitten, twice shy*: he who has burnt his fingers does not touch the pot again. Do not mix with *to have a finger in every pie* (to take part in everything).
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q86.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-86', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct meaning of the idiom: To burn one''s fingers'), stem_md = 'Choose the correct meaning of the idiom: To burn one''s fingers
-', solution_md = '**Idea:** ''To burn one''s fingers'' = to suffer from meddling in something.
+', solution_md = '**Answer: (A) To suffer from meddling in something.**
 
-**Also remember:** idioms never mean their literal words (trap: the literal option).
+### The idea, as a story
+Mother is cooking. A small boy wants to know what is in the pot. Nobody has asked him. He puts his fingers in, and *ouch!* He has **burnt his fingers**.
+
+Later he is a grown man. A friend tells him of a "sure" share that will double his money. He knows nothing about shares, but he puts his fingers in. The money is gone. Again he has burnt his fingers.
+
+So: to go into a thing that one should have left alone, and to suffer for it, often with money.
+
+### This question
+**Meddling** = putting your hands into things that are not your business. Option **(A)** has both halves: the meddling **and** the suffering.
+
+### Why not the others
+- **(B) To get burnt on the hands** and **(C) injured in an accident** take the words literally. An idiom never means its picture. Strike such options out first.
+- **(D) To pay a small penalty** is the main trap: there is some loss in it. But a penalty is given by someone, for example by the police. And the *meddling* is missing.
+
+```remember
+*Once bitten, twice shy*: he who has burnt his fingers does not touch the pot again. Do not mix with *to have a finger in every pie* (to take part in everything).
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q86.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-86', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '86', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28068,15 +32492,61 @@ begin / commence / initiate ↔ end / cease / terminate. Do not mix **cessation*
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the correct meaning of the idiom: Hobson''s choice', 'Choose the correct meaning of the idiom: Hobson''s choice
-', '**Idea:** ''Hobson''s choice'' = no choice at all.
+', '**Answer: (B) No choice at all.**
 
-**Also remember:** idioms never mean their literal words (trap: the literal option).
+### The idea, as a story
+Cambridge in England, about 1600. **Thomas Hobson** rents out horses to the students. He has some forty of them. The students always want the fastest ones, and these are soon tired to death. So Hobson makes a rule: *"You take the horse that stands next to the door. That one, or none."*
+
+A big stable full of horses, it **looks** like a great choice. But in truth there is only one: take it or leave it. This is **Hobson''s choice**.
+
+### This question
+No choice at all. Option **(B)**.
+
+*Example:* The shop says: "You may have any colour, as long as it is black."
+
+### Why not the others
+- **(A) Excellent choice** and **(C) First choice** are traps for those who only see the word *choice* and think: something good. (C) could even seem to fit, as the first horse at the door is taken. But the student did not **choose** it.
+- **(D) The lost choice** does not exist.
+
+### Compare
+- **Hobson''s choice**: one offer, take it or leave it
+- **dilemma**: two offers, both bad
+- **Between the devil and the deep sea**: the same as a dilemma
+
+```remember
+Hobson = **h**orse at the door. This one or none. It is one of the most asked idioms in Indian exams.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q87.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-87', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct meaning of the idiom: Hobson''s choice'), stem_md = 'Choose the correct meaning of the idiom: Hobson''s choice
-', solution_md = '**Idea:** ''Hobson''s choice'' = no choice at all.
+', solution_md = '**Answer: (B) No choice at all.**
 
-**Also remember:** idioms never mean their literal words (trap: the literal option).
+### The idea, as a story
+Cambridge in England, about 1600. **Thomas Hobson** rents out horses to the students. He has some forty of them. The students always want the fastest ones, and these are soon tired to death. So Hobson makes a rule: *"You take the horse that stands next to the door. That one, or none."*
+
+A big stable full of horses, it **looks** like a great choice. But in truth there is only one: take it or leave it. This is **Hobson''s choice**.
+
+### This question
+No choice at all. Option **(B)**.
+
+*Example:* The shop says: "You may have any colour, as long as it is black."
+
+### Why not the others
+- **(A) Excellent choice** and **(C) First choice** are traps for those who only see the word *choice* and think: something good. (C) could even seem to fit, as the first horse at the door is taken. But the student did not **choose** it.
+- **(D) The lost choice** does not exist.
+
+### Compare
+- **Hobson''s choice**: one offer, take it or leave it
+- **dilemma**: two offers, both bad
+- **Between the devil and the deep sea**: the same as a dilemma
+
+```remember
+Hobson = **h**orse at the door. This one or none. It is one of the most asked idioms in Indian exams.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q87.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-87', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '87', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28180,15 +32650,61 @@ In French words the sound "er/uh" is written **eu**: chauff**eu**r, entrepren**e
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the correct spelling.', 'Choose the correct spelling.
-', '**Idea:** Correct: **Rehearsal**.
+', '**Answer: (D) Rehearsal.**
 
-**Also remember:** say it in parts: re-hear-sal, mas-sa-cre, sanc-ti-mo-ni-ous, dan-seuse.
+### The idea
+You need not learn a spelling by heart letter by letter. Look at how the word is **built**.
+
+**Rehearsal** = *re* + *hears* + *al*.
+- *re* = again
+- in the middle you can see **hear**: at a rehearsal one hears the play again and again
+- *al* = makes a noun out of a verb: *arrive → arriv**al**, refuse → refus**al**, propose → propos**al**, rehearse → rehears**al***
+
+(The real origin is even nicer: an old French word for going over the field **again** with the harrow, the farmer''s rake.)
+
+### This question, step by step
+1. *re-* at the start: (A) *Ri...* and (B) *Ri...* are out.
+2. *hear* in the middle: (C) and (D) both have it.
+3. The end: noun from a verb → **-al**. (C) *-el* is out.
+4. **Rehearsal**. Option **(D)**.
+
+### Why not the others
+**(C) Rehearsel** is the main trap: only one letter is wrong, and when we speak we do not hear any difference between *-al* and *-el*. So the ear does not help, only the building of the word does.
+
+```remember
+**re + hear + s + al**. *Hear it again.* Other nouns in **-al**: approval, denial, removal, survival, burial, trial.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q89.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-89', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct spelling.'), stem_md = 'Choose the correct spelling.
-', solution_md = '**Idea:** Correct: **Rehearsal**.
+', solution_md = '**Answer: (D) Rehearsal.**
 
-**Also remember:** say it in parts: re-hear-sal, mas-sa-cre, sanc-ti-mo-ni-ous, dan-seuse.
+### The idea
+You need not learn a spelling by heart letter by letter. Look at how the word is **built**.
+
+**Rehearsal** = *re* + *hears* + *al*.
+- *re* = again
+- in the middle you can see **hear**: at a rehearsal one hears the play again and again
+- *al* = makes a noun out of a verb: *arrive → arriv**al**, refuse → refus**al**, propose → propos**al**, rehearse → rehears**al***
+
+(The real origin is even nicer: an old French word for going over the field **again** with the harrow, the farmer''s rake.)
+
+### This question, step by step
+1. *re-* at the start: (A) *Ri...* and (B) *Ri...* are out.
+2. *hear* in the middle: (C) and (D) both have it.
+3. The end: noun from a verb → **-al**. (C) *-el* is out.
+4. **Rehearsal**. Option **(D)**.
+
+### Why not the others
+**(C) Rehearsel** is the main trap: only one letter is wrong, and when we speak we do not hear any difference between *-al* and *-el*. So the ear does not help, only the building of the word does.
+
+```remember
+**re + hear + s + al**. *Hear it again.* Other nouns in **-al**: approval, denial, removal, survival, burial, trial.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q89.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-89', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '89', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28214,15 +32730,63 @@ In French words the sound "er/uh" is written **eu**: chauff**eu**r, entrepren**e
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the correct spelling.', 'Choose the correct spelling.
-', '**Idea:** Correct: **Massacre**.
+', '**Answer: (B) Massacre.**
 
-**Also remember:** say it in parts: re-hear-sal, mas-sa-cre, sanc-ti-mo-ni-ous, dan-seuse.
+### The idea
+**Massacre** = the cruel killing of many people who cannot defend themselves. You know it from history: the **Jallianwala Bagh massacre**, Amritsar, 13 April 1919.
+
+The word is French, so the end is written differently from how we say it: we say *mas-sa-ker*, but write ***-cre***. The same end stands in the French word **acre** (a measure of land).
+
+### This question, step by step
+Break it into two pieces that you know:
+
+**mass + acre**
+
+1. **mass** = a big crowd. With *a* and with *ss*.
+2. **acre** = a piece of land.
+
+*A **mass** of people on an **acre** of land*: that was the closed garden in Amritsar. One picture, and the spelling is safe. Option **(B)**.
+
+### Why not the others
+- **(C) Masacre** has only one *s*. This is the main trap, because the ear hears only one.
+- **(D) Messacre** has *e*: think of *mass*, not of *mess*.
+- **(A) Massacar** is written as one hears it.
+
+```remember
+**mass + acre = massacre**. Other words that end in **-re** in British English: centre, metre, theatre, fibre, calibre.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q90.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-90', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct spelling.'), stem_md = 'Choose the correct spelling.
-', solution_md = '**Idea:** Correct: **Massacre**.
+', solution_md = '**Answer: (B) Massacre.**
 
-**Also remember:** say it in parts: re-hear-sal, mas-sa-cre, sanc-ti-mo-ni-ous, dan-seuse.
+### The idea
+**Massacre** = the cruel killing of many people who cannot defend themselves. You know it from history: the **Jallianwala Bagh massacre**, Amritsar, 13 April 1919.
+
+The word is French, so the end is written differently from how we say it: we say *mas-sa-ker*, but write ***-cre***. The same end stands in the French word **acre** (a measure of land).
+
+### This question, step by step
+Break it into two pieces that you know:
+
+**mass + acre**
+
+1. **mass** = a big crowd. With *a* and with *ss*.
+2. **acre** = a piece of land.
+
+*A **mass** of people on an **acre** of land*: that was the closed garden in Amritsar. One picture, and the spelling is safe. Option **(B)**.
+
+### Why not the others
+- **(C) Masacre** has only one *s*. This is the main trap, because the ear hears only one.
+- **(D) Messacre** has *e*: think of *mass*, not of *mess*.
+- **(A) Massacar** is written as one hears it.
+
+```remember
+**mass + acre = massacre**. Other words that end in **-re** in British English: centre, metre, theatre, fibre, calibre.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q90.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-90', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '90', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28486,13 +33050,63 @@ Antonym in three steps: meaning → turn it over → same type of word (noun for
     VALUES (subj, tid, 'THEORY', 'Choose the correct antonym: Amicable', 'Choose the correct antonym:
 
 **Amicable**
-', '**Idea:** **amicable** = friendly, peaceful. Opposite: **hostile**.
+', '**Answer: (B) Hostile.**
+
+### The idea
+Latin *amicus* = **friend**. In French it became *ami*, in Spanish *amigo*. So **amicable** = in a friendly way, without a quarrel.
+
+We use it mostly for **settling** something: *an amicable settlement, an amicable divorce*. The two brothers did not go to court. They sat down with tea and divided the land amicably.
+
+### This question, step by step
+1. Amicable = friendly.
+2. The opposite of a friend is the **enemy**. Latin for enemy: *hostis*. From it: **hostile** = like an enemy.
+
+Friend ↔ enemy: *amicus* ↔ *hostis*. A perfect pair. Option **(B)**.
+
+### Why not the others
+- **(A) Friendly** is the **synonym**, and the main trap. You find the right meaning, you are glad, and tick it. Read the question once more: **antonym** was asked!
+- **(C) Crazy** and **(D) Foolish** have no link.
+
+### Amicable or amiable?
+- **amicable**: an agreement, a talk: *an amicable solution*
+- **amiable**: a person: *an amiable old man* (kind, easy to like)
+
+```remember
+**ami = friend**: amicable, amiable, amity (friendship). **host(is) = enemy**: hostile, hostility. Under every antonym question write a small **"opp."** with the pen before you look at the options.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q43.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-43', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct antonym: Amicable'), stem_md = 'Choose the correct antonym:
 
 **Amicable**
-', solution_md = '**Idea:** **amicable** = friendly, peaceful. Opposite: **hostile**.
+', solution_md = '**Answer: (B) Hostile.**
+
+### The idea
+Latin *amicus* = **friend**. In French it became *ami*, in Spanish *amigo*. So **amicable** = in a friendly way, without a quarrel.
+
+We use it mostly for **settling** something: *an amicable settlement, an amicable divorce*. The two brothers did not go to court. They sat down with tea and divided the land amicably.
+
+### This question, step by step
+1. Amicable = friendly.
+2. The opposite of a friend is the **enemy**. Latin for enemy: *hostis*. From it: **hostile** = like an enemy.
+
+Friend ↔ enemy: *amicus* ↔ *hostis*. A perfect pair. Option **(B)**.
+
+### Why not the others
+- **(A) Friendly** is the **synonym**, and the main trap. You find the right meaning, you are glad, and tick it. Read the question once more: **antonym** was asked!
+- **(C) Crazy** and **(D) Foolish** have no link.
+
+### Amicable or amiable?
+- **amicable**: an agreement, a talk: *an amicable solution*
+- **amiable**: a person: *an amiable old man* (kind, easy to like)
+
+```remember
+**ami = friend**: amicable, amiable, amity (friendship). **host(is) = enemy**: hostile, hostility. Under every antonym question write a small **"opp."** with the pen before you look at the options.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q43.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '43', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28520,13 +33134,75 @@ Antonym in three steps: meaning → turn it over → same type of word (noun for
     VALUES (subj, tid, 'THEORY', 'Choose the correct antonym: Impeccable', 'Choose the correct antonym:
 
 **Impeccable**
-', '**Idea:** **impeccable** = faultless, perfect. Opposite: **imperfect**.
+', '**Answer: (A) Imperfect.**
+
+### The idea
+Take the word apart:
+
+**im** (not) + **pecc** (to sin, to make a fault) + **able** (can) = one who **cannot** sin. Without any fault.
+
+*He speaks impeccable English* = not one mistake. *Impeccable clothes* = no spot, no crease.
+
+### This question, step by step
+1. Impeccable = without fault = perfect.
+2. The opposite = with faults = **imperfect**.
+
+Option **(A)**.
+
+### Why not the others
+- **(B) Perfect** is the synonym, and the main trap in an antonym question.
+- **(C) Polished** and **(D) Refined** = made fine and smooth. They also go in the good direction.
+
+Look at the four: three are good (perfect, polished, refined), only **one** is bad. If you know only that *impeccable* is something good, the odd one is already the answer. This trick helps with unknown words very often.
+
+### Watch out for *im-*
+We are used to: *im-* = bad (*impossible, impure, impolite*). Here *im-* denies a **bad** thing (sin), and minus times minus is plus. The same:
+- *im-maculate* = without a spot
+- *in-fallible* = never wrong
+- *un-blemished* = without a stain
+
+```remember
+**im + peccable** = no sin. Opposites: imperfect, faulty, flawed. One bad among three good: take the odd one.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q44.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-44', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct antonym: Impeccable'), stem_md = 'Choose the correct antonym:
 
 **Impeccable**
-', solution_md = '**Idea:** **impeccable** = faultless, perfect. Opposite: **imperfect**.
+', solution_md = '**Answer: (A) Imperfect.**
+
+### The idea
+Take the word apart:
+
+**im** (not) + **pecc** (to sin, to make a fault) + **able** (can) = one who **cannot** sin. Without any fault.
+
+*He speaks impeccable English* = not one mistake. *Impeccable clothes* = no spot, no crease.
+
+### This question, step by step
+1. Impeccable = without fault = perfect.
+2. The opposite = with faults = **imperfect**.
+
+Option **(A)**.
+
+### Why not the others
+- **(B) Perfect** is the synonym, and the main trap in an antonym question.
+- **(C) Polished** and **(D) Refined** = made fine and smooth. They also go in the good direction.
+
+Look at the four: three are good (perfect, polished, refined), only **one** is bad. If you know only that *impeccable* is something good, the odd one is already the answer. This trick helps with unknown words very often.
+
+### Watch out for *im-*
+We are used to: *im-* = bad (*impossible, impure, impolite*). Here *im-* denies a **bad** thing (sin), and minus times minus is plus. The same:
+- *im-maculate* = without a spot
+- *in-fallible* = never wrong
+- *un-blemished* = without a stain
+
+```remember
+**im + peccable** = no sin. Opposites: imperfect, faulty, flawed. One bad among three good: take the odd one.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q44.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '44', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28554,13 +33230,63 @@ Antonym in three steps: meaning → turn it over → same type of word (noun for
     VALUES (subj, tid, 'THEORY', 'Choose the correct antonym: Defy', 'Choose the correct antonym:
 
 **Defy**
-', '**Idea:** **defy** = openly resist or refuse to obey. Opposite: **submit** (give in, obey).
+', '**Answer: (B) Submit.**
+
+### The idea, as a story
+Gandhiji, 1930. The British law says: nobody may make salt. He walks to the sea at Dandi, bends down and picks up a handful of salt. He **defies** the law. In the open, before all eyes, he says: I will not obey.
+
+**Defy** = refuse openly to obey. The noun is **defiance**. The movement was called *Civil **Disobedience***.
+
+### This question, step by step
+1. Defy = stand up against.
+2. The opposite = bow down, give in.
+3. **Submit**: *sub* = under (*subway*), *mit* = send, put: to put oneself **under** someone.
+
+Option **(B)**.
+
+### Why not the others
+- **(A) Deny** is the main trap: it looks nearly the same. But *deny* = to say that something is not true: *He denied that he had taken the money.* Opposite of *deny*: admit.
+- **(C) Inhibit** = hold back, hinder.
+- **(D) Classify** = put into groups. It only rhymes with *defy*.
+
+*Submit* has a second meaning that you use in every test: *submit your answers* = hand in. Do not let this confuse you.
+
+```remember
+**defy** the law ↔ **obey, submit, surrender, yield**. defy ≠ deny: de**f**y = **f**ight, de**n**y = say **n**o.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q45.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-45', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct antonym: Defy'), stem_md = 'Choose the correct antonym:
 
 **Defy**
-', solution_md = '**Idea:** **defy** = openly resist or refuse to obey. Opposite: **submit** (give in, obey).
+', solution_md = '**Answer: (B) Submit.**
+
+### The idea, as a story
+Gandhiji, 1930. The British law says: nobody may make salt. He walks to the sea at Dandi, bends down and picks up a handful of salt. He **defies** the law. In the open, before all eyes, he says: I will not obey.
+
+**Defy** = refuse openly to obey. The noun is **defiance**. The movement was called *Civil **Disobedience***.
+
+### This question, step by step
+1. Defy = stand up against.
+2. The opposite = bow down, give in.
+3. **Submit**: *sub* = under (*subway*), *mit* = send, put: to put oneself **under** someone.
+
+Option **(B)**.
+
+### Why not the others
+- **(A) Deny** is the main trap: it looks nearly the same. But *deny* = to say that something is not true: *He denied that he had taken the money.* Opposite of *deny*: admit.
+- **(C) Inhibit** = hold back, hinder.
+- **(D) Classify** = put into groups. It only rhymes with *defy*.
+
+*Submit* has a second meaning that you use in every test: *submit your answers* = hand in. Do not let this confuse you.
+
+```remember
+**defy** the law ↔ **obey, submit, surrender, yield**. defy ≠ deny: de**f**y = **f**ight, de**n**y = say **n**o.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q45.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '45', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28588,17 +33314,59 @@ Antonym in three steps: meaning → turn it over → same type of word (noun for
     VALUES (subj, tid, 'THEORY', 'Choose the correct synonym: Impediment', 'Choose the correct synonym:
 
 **Impediment**
-', '**Idea:** **impediment** = something that blocks progress. Synonym: **hindrance** (obstacle).
+', '**Answer: (D) Hindrance.**
 
-**Trap:** *Impairment* (damage, weakening) only looks similar.
+### The idea
+Look into the word: im-**ped**-iment. **Ped** = **foot** (*pedal, pedestrian*). To the old Romans *impede* meant: to put chains on someone''s **feet**. He wants to go, but he cannot get on.
+
+**Impediment** = something that stops you from getting ahead. *Bad roads are an impediment to trade. A speech impediment* = stammering.
+
+### This question
+**Hindrance** = a thing that hinders. The same picture: something lies in the way. Option **(D)**.
+
+### Why not the others
+- **(C) Impairment** is the main trap. It begins with *imp*, ends with *ment* and looks like a twin. But *impair* = make **worse**, weaken: *hearing impairment*. An impairment is a **damage**, an impediment is an **obstacle**. The ear is damaged; the road is blocked.
+- **(A) Inform** and **(B) Confirm** are verbs. *Impediment* is a noun. Out at once.
+
+First check the kind of word: that alone leaves only two options here.
+
+### The family of *ped* = foot
+*pedestrian* (goes on foot), *pedal*, *biped* (two feet), *expedite* (free the feet = make faster). See: *im-pede* ↔ *ex-pedite*!
+
+```remember
+im**ped**iment = chain on the **foot** = hindrance, obstacle, barrier. impairment = damage.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q46.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-46', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct synonym: Impediment'), stem_md = 'Choose the correct synonym:
 
 **Impediment**
-', solution_md = '**Idea:** **impediment** = something that blocks progress. Synonym: **hindrance** (obstacle).
+', solution_md = '**Answer: (D) Hindrance.**
 
-**Trap:** *Impairment* (damage, weakening) only looks similar.
+### The idea
+Look into the word: im-**ped**-iment. **Ped** = **foot** (*pedal, pedestrian*). To the old Romans *impede* meant: to put chains on someone''s **feet**. He wants to go, but he cannot get on.
+
+**Impediment** = something that stops you from getting ahead. *Bad roads are an impediment to trade. A speech impediment* = stammering.
+
+### This question
+**Hindrance** = a thing that hinders. The same picture: something lies in the way. Option **(D)**.
+
+### Why not the others
+- **(C) Impairment** is the main trap. It begins with *imp*, ends with *ment* and looks like a twin. But *impair* = make **worse**, weaken: *hearing impairment*. An impairment is a **damage**, an impediment is an **obstacle**. The ear is damaged; the road is blocked.
+- **(A) Inform** and **(B) Confirm** are verbs. *Impediment* is a noun. Out at once.
+
+First check the kind of word: that alone leaves only two options here.
+
+### The family of *ped* = foot
+*pedestrian* (goes on foot), *pedal*, *biped* (two feet), *expedite* (free the feet = make faster). See: *im-pede* ↔ *ex-pedite*!
+
+```remember
+im**ped**iment = chain on the **foot** = hindrance, obstacle, barrier. impairment = damage.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q46.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '46', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28774,13 +33542,67 @@ The same root *ject* (throw): re**ject** = throw back, e**ject** = throw out, pr
     VALUES (subj, tid, 'THEORY', 'Choose the correct synonym: Glean', 'Choose the correct synonym:
 
 **Glean**
-', '**Idea:** **glean** = **obtain** (information) bit by bit; originally, to gather leftover grain after the harvest.
+', '**Answer: (D) Obtain something.**
+
+### The idea, as a story
+The harvest is over. The farmer has brought in his rice. But here and there an ear still lies in the field. Poor women come and pick them up, one by one, until the evening. In the end they have a small basket full. This is **to glean**.
+
+Today we glean mostly **information**: a little from the newspaper, a little from a neighbour, a little from a look. Bit by bit, with patience, one gets the whole.
+
+### This question
+Glean = to get something, bit by bit → **obtain something**. Option **(D)**.
+
+*Example:* From his letters we could glean that he was not happy.
+
+### Why not the others
+- **(B) To cultivate** is the main trap for all who know that the word comes from the field. But to cultivate is to **grow** the crop, at the beginning. Gleaning is what happens after the end.
+- **(C) Make a guess**: someone who gleans does not guess. He **collects** facts.
+- **(A) Distribute something** = give out. That is the opposite direction.
+
+### From the field into the language
+- *reap* = cut the crop → get the result: *As you sow, so you reap.*
+- *harvest* → *data harvesting*
+- *winnow* = blow the chaff away → sort out
+- *glean* → gather bit by bit
+
+```remember
+glean = pick up the **left-over ears, one by one**. Synonyms: gather, collect, obtain.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q49.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-49', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct synonym: Glean'), stem_md = 'Choose the correct synonym:
 
 **Glean**
-', solution_md = '**Idea:** **glean** = **obtain** (information) bit by bit; originally, to gather leftover grain after the harvest.
+', solution_md = '**Answer: (D) Obtain something.**
+
+### The idea, as a story
+The harvest is over. The farmer has brought in his rice. But here and there an ear still lies in the field. Poor women come and pick them up, one by one, until the evening. In the end they have a small basket full. This is **to glean**.
+
+Today we glean mostly **information**: a little from the newspaper, a little from a neighbour, a little from a look. Bit by bit, with patience, one gets the whole.
+
+### This question
+Glean = to get something, bit by bit → **obtain something**. Option **(D)**.
+
+*Example:* From his letters we could glean that he was not happy.
+
+### Why not the others
+- **(B) To cultivate** is the main trap for all who know that the word comes from the field. But to cultivate is to **grow** the crop, at the beginning. Gleaning is what happens after the end.
+- **(C) Make a guess**: someone who gleans does not guess. He **collects** facts.
+- **(A) Distribute something** = give out. That is the opposite direction.
+
+### From the field into the language
+- *reap* = cut the crop → get the result: *As you sow, so you reap.*
+- *harvest* → *data harvesting*
+- *winnow* = blow the chaff away → sort out
+- *glean* → gather bit by bit
+
+```remember
+glean = pick up the **left-over ears, one by one**. Synonyms: gather, collect, obtain.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q49.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '49', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28806,11 +33628,69 @@ The same root *ject* (throw): re**ject** = throw back, e**ject** = throw out, pr
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the correctly spelt word:', 'Choose the correctly spelt word:
-', '**Idea:** **Benefitted** (British spelling doubles the *t*; American English writes *benefited*).
+', '**Answer: (B) Benefitted.**
+
+### The idea
+Build the word from its Latin stones:
+
+- **bene** = good, well (*benevolent* = kind, *benediction* = blessing)
+- **fit** = made (*pro-fit* is its brother)
+
+*bene + fit* = a thing that makes good. So the letters are clear: b-**e**-n-**e**-f-**i**-t. First two *e*, then *i*.
+
+### This question, step by step
+1. *bene-*: (C) *Beni...* and (D) *Beni...* are out.
+2. *-fit*: (A) *Bene**fe**ted* is out.
+3. Left: **Benefitted**. Option **(B)**.
+
+### One *t* or two?
+Both exist: *benefited* and *benefitted*. The old rule: double the last letter only when the **last** part is spoken strongly:
+- *ad-**MIT*** → admi**tt**ed, *oc-**CUR*** → occu**rr**ed
+- ***BE**-ne-fit* → by the rule benefi**t**ed; ***O**-pen* → opened
+
+So *benefited* is found in most dictionaries as the first form, but *benefitted* is accepted too. If once **both** should stand among the options, take *benefited*. Here only one correct form is offered.
+
+### Why not the others
+**(C) Benifited** is the main trap, because we say *benni-fit*. Think of ***bene***.
+
+```remember
+**bene = good**: benefit, beneficial, benevolent, benefactor. All with **bene**, never *beni*.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q68.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-68', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correctly spelt word:'), stem_md = 'Choose the correctly spelt word:
-', solution_md = '**Idea:** **Benefitted** (British spelling doubles the *t*; American English writes *benefited*).
+', solution_md = '**Answer: (B) Benefitted.**
+
+### The idea
+Build the word from its Latin stones:
+
+- **bene** = good, well (*benevolent* = kind, *benediction* = blessing)
+- **fit** = made (*pro-fit* is its brother)
+
+*bene + fit* = a thing that makes good. So the letters are clear: b-**e**-n-**e**-f-**i**-t. First two *e*, then *i*.
+
+### This question, step by step
+1. *bene-*: (C) *Beni...* and (D) *Beni...* are out.
+2. *-fit*: (A) *Bene**fe**ted* is out.
+3. Left: **Benefitted**. Option **(B)**.
+
+### One *t* or two?
+Both exist: *benefited* and *benefitted*. The old rule: double the last letter only when the **last** part is spoken strongly:
+- *ad-**MIT*** → admi**tt**ed, *oc-**CUR*** → occu**rr**ed
+- ***BE**-ne-fit* → by the rule benefi**t**ed; ***O**-pen* → opened
+
+So *benefited* is found in most dictionaries as the first form, but *benefitted* is accepted too. If once **both** should stand among the options, take *benefited*. Here only one correct form is offered.
+
+### Why not the others
+**(C) Benifited** is the main trap, because we say *benni-fit*. Think of ***bene***.
+
+```remember
+**bene = good**: benefit, beneficial, benevolent, benefactor. All with **bene**, never *beni*.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q68.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-68', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '68', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28916,11 +33796,69 @@ F-A-H, R-E-N, H-E-I-T. To change the scale: $F = \dfrac{9}{5}C + 32$. The two sc
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the correctly spelt word:', 'Choose the correctly spelt word:
-', '**Idea:** **Tentative** (provisional, not certain): ten-ta-tive.
+', '**Answer: (D) Tentative.**
+
+### The idea
+**Tentative** = not yet fixed, only as a trial. *APSC gives a tentative date for the exam*: it may still change.
+
+It comes from Latin *tentare* = to **try**, to feel with the hand. You know the same stem from **attempt** and **tempt**. Think of a man in a dark room who puts his foot forward carefully: he makes a *tentative* step.
+
+And the building of the word is simple:
+
+**ten + ta + tive** (like *ac-tive, na-tive, rela-tive*)
+
+### This question, step by step
+1. Say it slowly: *ten - ta - tive*.
+2. (A) *Ta-ti-tive* has lost the *n* ✗
+3. (B) *Ten-**ti**-tive* ✗
+4. (C) *Ten-**tai**-tive* ✗
+5. (D) *Ten-**ta**-tive* ✓
+
+Option **(D)**.
+
+### Why not the others
+**(B) Tentitive** is the main trap. In fast speech the middle is so weak that one hears *tenti-tiv*. Build it: *tent**a**re* has an *a*.
+
+A small picture: a **tent** is only a house for a time, not a fixed one. **Tent**ative = not fixed.
+
+```remember
+**tent + a + tive**. Synonyms: provisional, not final. Opposite: definite, final. (APSC''s *provisional* answer key is a tentative key.)
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q70.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-70', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correctly spelt word:'), stem_md = 'Choose the correctly spelt word:
-', solution_md = '**Idea:** **Tentative** (provisional, not certain): ten-ta-tive.
+', solution_md = '**Answer: (D) Tentative.**
+
+### The idea
+**Tentative** = not yet fixed, only as a trial. *APSC gives a tentative date for the exam*: it may still change.
+
+It comes from Latin *tentare* = to **try**, to feel with the hand. You know the same stem from **attempt** and **tempt**. Think of a man in a dark room who puts his foot forward carefully: he makes a *tentative* step.
+
+And the building of the word is simple:
+
+**ten + ta + tive** (like *ac-tive, na-tive, rela-tive*)
+
+### This question, step by step
+1. Say it slowly: *ten - ta - tive*.
+2. (A) *Ta-ti-tive* has lost the *n* ✗
+3. (B) *Ten-**ti**-tive* ✗
+4. (C) *Ten-**tai**-tive* ✗
+5. (D) *Ten-**ta**-tive* ✓
+
+Option **(D)**.
+
+### Why not the others
+**(B) Tentitive** is the main trap. In fast speech the middle is so weak that one hears *tenti-tiv*. Build it: *tent**a**re* has an *a*.
+
+A small picture: a **tent** is only a house for a time, not a fixed one. **Tent**ative = not fixed.
+
+```remember
+**tent + a + tive**. Synonyms: provisional, not final. Opposite: definite, final. (APSC''s *provisional* answer key is a tentative key.)
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q70.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-70', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '70', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28948,17 +33886,65 @@ F-A-H, R-E-N, H-E-I-T. To change the scale: $F = \dfrac{9}{5}C + 32$. The two sc
     VALUES (subj, tid, 'THEORY', 'Choose the one word for the expression: Excessive love for money', 'Choose the one word for the expression:
 
 Excessive love for money
-', '**Idea:** **avarice** = excessive love of money, greed for wealth.
+', '**Answer: (A) Avarice.**
 
-**Trap:** *greedy* is an adjective; the expression asks for a noun. *Berserk* = wildly violent; *begotten* = fathered.
+### The idea, as a story
+You know King Midas: he had a palace full of gold, but he wanted more. He wished that everything he touched should turn to gold. Then his bread became gold too, and he was hungry. That is **avarice**: a love of money that has no end.
+
+### This question, step by step
+1. *Excessive **love** for money*: love is a **thing** (noun). So the answer must be a noun.
+2. **Avarice** = noun: strong greed for riches ✓
+3. **Greedy** = adjective: *a greedy man*. It says what he **is** like.
+
+Option **(A)**.
+
+### Why not the others
+- **(D) Greedy** is the main trap. The meaning is right, but the kind of word is wrong. If *greed* stood there, it would be hard to decide. In "one word" questions always check first: is a person, a quality or a thing wanted?
+- **(B) Berserk** = mad with anger. *He went berserk.* The berserkers were wild warriors of the Vikings.
+- **(C) Begotten** = fathered, brought into the world (old English of the Bible).
+
+### Kinds of lovers of money
+- **avaricious** = always wants more
+- **miser** = has it and does not spend it
+- **mercenary** = does everything only for money
+
+```remember
+**Avarice** = love of money. *Avarice* the noun, *avaricious* the adjective. Opposite: **generosity**.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q85.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-85', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the one word for the expression: Excessive love for money'), stem_md = 'Choose the one word for the expression:
 
 Excessive love for money
-', solution_md = '**Idea:** **avarice** = excessive love of money, greed for wealth.
+', solution_md = '**Answer: (A) Avarice.**
 
-**Trap:** *greedy* is an adjective; the expression asks for a noun. *Berserk* = wildly violent; *begotten* = fathered.
+### The idea, as a story
+You know King Midas: he had a palace full of gold, but he wanted more. He wished that everything he touched should turn to gold. Then his bread became gold too, and he was hungry. That is **avarice**: a love of money that has no end.
+
+### This question, step by step
+1. *Excessive **love** for money*: love is a **thing** (noun). So the answer must be a noun.
+2. **Avarice** = noun: strong greed for riches ✓
+3. **Greedy** = adjective: *a greedy man*. It says what he **is** like.
+
+Option **(A)**.
+
+### Why not the others
+- **(D) Greedy** is the main trap. The meaning is right, but the kind of word is wrong. If *greed* stood there, it would be hard to decide. In "one word" questions always check first: is a person, a quality or a thing wanted?
+- **(B) Berserk** = mad with anger. *He went berserk.* The berserkers were wild warriors of the Vikings.
+- **(C) Begotten** = fathered, brought into the world (old English of the Bible).
+
+### Kinds of lovers of money
+- **avaricious** = always wants more
+- **miser** = has it and does not spend it
+- **mercenary** = does everything only for money
+
+```remember
+**Avarice** = love of money. *Avarice* the noun, *avaricious* the adjective. Opposite: **generosity**.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q85.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-85', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '85', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28986,17 +33972,67 @@ Excessive love for money
     VALUES (subj, tid, 'THEORY', 'Choose the one word for the expression: Repetition of the same sounds at the beginning of words close to each other', 'Choose the one word for the expression:
 
 Repetition of the same sounds at the beginning of words close to each other
-', '**Idea:** **alliteration** = the same sound repeated at the start of nearby words (*Peter Piper picked a peck*).
+', '**Answer: (C) Alliteration.**
 
-**Also remember:** rhyme = same sound at the end; pun = play on words; oxymoron = contradictory words together (*deafening silence*).
+### The idea
+Say it aloud: ***P**eter **P**iper **p**icked a **p**eck of **p**ickled **p**epper.* The same sound comes again and again at the **beginning** of the words. This is **alliteration**.
+
+Inside is the Latin *littera* = **letter**: al-**liter**-ation. The same letter stands in a row.
+
+It is used because it stays in the ear: *Coca-Cola, Dunkin'' Donuts, KitKat, Mickey Mouse, "Digital Dibrugarh"*.
+
+### This question
+*Repetition of the same sounds at the **beginning** of words close to each other* → **alliteration**. Option **(C)**.
+
+### Why not the others
+- **(B) Rhyme** is the main trap. There too a sound comes again, but at the **end**: *night - light, day - play*.
+- **(A) Pun** = a joke with a word of two meanings: *I am reading a book on glue. I can''t **put it down**.*
+- **(D) Oxymoron** = two words that fight each other: *an open secret, deafening silence, living death*.
+
+### More of this family
+- **simile**: compares with *like* or *as*: *brave as a lion*
+- **metaphor**: without *like*: *he is a lion*
+- **personification**: a thing acts like a person: *the wind whispers*
+- **hyperbole**: too much: *I have told you a thousand times*
+
+```remember
+**A**lliteration = **a**t the start. **R**hyme = **r**ear end. For exams learn one example for each, not the definition.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q86.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-86', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the one word for the expression: Repetition of the same sounds at the beginning of words close to each other'), stem_md = 'Choose the one word for the expression:
 
 Repetition of the same sounds at the beginning of words close to each other
-', solution_md = '**Idea:** **alliteration** = the same sound repeated at the start of nearby words (*Peter Piper picked a peck*).
+', solution_md = '**Answer: (C) Alliteration.**
 
-**Also remember:** rhyme = same sound at the end; pun = play on words; oxymoron = contradictory words together (*deafening silence*).
+### The idea
+Say it aloud: ***P**eter **P**iper **p**icked a **p**eck of **p**ickled **p**epper.* The same sound comes again and again at the **beginning** of the words. This is **alliteration**.
+
+Inside is the Latin *littera* = **letter**: al-**liter**-ation. The same letter stands in a row.
+
+It is used because it stays in the ear: *Coca-Cola, Dunkin'' Donuts, KitKat, Mickey Mouse, "Digital Dibrugarh"*.
+
+### This question
+*Repetition of the same sounds at the **beginning** of words close to each other* → **alliteration**. Option **(C)**.
+
+### Why not the others
+- **(B) Rhyme** is the main trap. There too a sound comes again, but at the **end**: *night - light, day - play*.
+- **(A) Pun** = a joke with a word of two meanings: *I am reading a book on glue. I can''t **put it down**.*
+- **(D) Oxymoron** = two words that fight each other: *an open secret, deafening silence, living death*.
+
+### More of this family
+- **simile**: compares with *like* or *as*: *brave as a lion*
+- **metaphor**: without *like*: *he is a lion*
+- **personification**: a thing acts like a person: *the wind whispers*
+- **hyperbole**: too much: *I have told you a thousand times*
+
+```remember
+**A**lliteration = **a**t the start. **R**hyme = **r**ear end. For exams learn one example for each, not the definition.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q86.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-86', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '86', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -29024,17 +34060,55 @@ Repetition of the same sounds at the beginning of words close to each other
     VALUES (subj, tid, 'THEORY', 'Choose the one word for the expression: Going out or leaving by a large number of people', 'Choose the one word for the expression:
 
 Going out or leaving by a large number of people
-', '**Idea:** **exodus** = mass departure of people.
+', '**Answer: (A) Exodus.**
 
-**Trap:** emigration = leaving one''s own country to live abroad; immigration = coming into a country.
+### The idea, as a story
+In the Bible there is a book with this name. The people of Israel are slaves in Egypt. One night they all leave, thousands and thousands, with Moses in front, and the sea opens before them. The book is called **Exodus**. In Greek: *ex* = out, *hodos* = way: **the way out**. (You see *ex* in *exit* too.)
+
+Since then we say *exodus* when **very many people leave a place at the same time**.
+
+### This question
+*Going out or leaving by a **large number** of people*: two hints: **out** and **many**. → **Exodus**. Option **(A)**.
+
+*Example:* In the lockdown of 2020 there was an exodus of workers from the big cities.
+
+### Why not the others
+- **(D) Emigration** is the main trap. *E* = out. It also means leaving, but one''s **country**, for good, and even a single man can emigrate.
+- **(C) Immigration** = coming **in**to a country.
+- **(B) Migration** = moving from one place to another in general, as birds do too.
+
+```remember
+**E**migration = **e**xit. **Im**migration = **in**. **Ex**odus = **ex**it of a crowd. The same man is an *emigrant* in India and an *immigrant* in Canada.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q87.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-87', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the one word for the expression: Going out or leaving by a large number of people'), stem_md = 'Choose the one word for the expression:
 
 Going out or leaving by a large number of people
-', solution_md = '**Idea:** **exodus** = mass departure of people.
+', solution_md = '**Answer: (A) Exodus.**
 
-**Trap:** emigration = leaving one''s own country to live abroad; immigration = coming into a country.
+### The idea, as a story
+In the Bible there is a book with this name. The people of Israel are slaves in Egypt. One night they all leave, thousands and thousands, with Moses in front, and the sea opens before them. The book is called **Exodus**. In Greek: *ex* = out, *hodos* = way: **the way out**. (You see *ex* in *exit* too.)
+
+Since then we say *exodus* when **very many people leave a place at the same time**.
+
+### This question
+*Going out or leaving by a **large number** of people*: two hints: **out** and **many**. → **Exodus**. Option **(A)**.
+
+*Example:* In the lockdown of 2020 there was an exodus of workers from the big cities.
+
+### Why not the others
+- **(D) Emigration** is the main trap. *E* = out. It also means leaving, but one''s **country**, for good, and even a single man can emigrate.
+- **(C) Immigration** = coming **in**to a country.
+- **(B) Migration** = moving from one place to another in general, as birds do too.
+
+```remember
+**E**migration = **e**xit. **Im**migration = **in**. **Ex**odus = **ex**it of a crowd. The same man is an *emigrant* in India and an *immigrant* in Canada.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q87.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-87', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '87', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -29062,17 +34136,69 @@ Going out or leaving by a large number of people
     VALUES (subj, tid, 'THEORY', 'Choose the one word for the expression: People attending a public meeting', 'Choose the one word for the expression:
 
 People attending a public meeting
-', '**Idea:** people gathered to hear a speech or public meeting = an **audience**.
+', '**Answer: (A) Audience.**
 
-**Trap:** congregation = people gathered for worship; spectators = those who watch a show or match; mob = a disorderly crowd.
+### The idea
+Ask what the people **do** there. At a public meeting someone speaks and the others **listen**.
+
+**Audience** comes from Latin *audire* = to **hear**. You know it from **audio**, *auditorium* (hall for hearing), *audible* (one can hear it).
+
+### This question
+Public meeting → speech → listeners → **audience**. Option **(A)**.
+
+### Why not the others
+Each word tells what the people have come for:
+- **(B) Spectator** comes from Latin *spectare* = to **look** (*spectacles, inspect*). One sees a match. This is the main trap. Also it is only one person, not a group.
+- **(C) Congregation** = people who have come together to **pray**, in a church.
+- **(D) Mob** = an angry crowd that breaks things. (*Mob lynching*.)
+
+### Other groups of people
+- **jury / bench**: judges
+- **crew**: people working on a ship or plane
+- **panel**: experts
+- **staff**: people working in an office
+- **gang**: thieves
+- **troupe**: actors and dancers (asked in APGCL 2023)
+
+```remember
+**Audi**ence = audio, **ears**. **Spect**ators = spectacles, **eyes**. Congregation = prayer. Mob = trouble.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q88.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-88', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the one word for the expression: People attending a public meeting'), stem_md = 'Choose the one word for the expression:
 
 People attending a public meeting
-', solution_md = '**Idea:** people gathered to hear a speech or public meeting = an **audience**.
+', solution_md = '**Answer: (A) Audience.**
 
-**Trap:** congregation = people gathered for worship; spectators = those who watch a show or match; mob = a disorderly crowd.
+### The idea
+Ask what the people **do** there. At a public meeting someone speaks and the others **listen**.
+
+**Audience** comes from Latin *audire* = to **hear**. You know it from **audio**, *auditorium* (hall for hearing), *audible* (one can hear it).
+
+### This question
+Public meeting → speech → listeners → **audience**. Option **(A)**.
+
+### Why not the others
+Each word tells what the people have come for:
+- **(B) Spectator** comes from Latin *spectare* = to **look** (*spectacles, inspect*). One sees a match. This is the main trap. Also it is only one person, not a group.
+- **(C) Congregation** = people who have come together to **pray**, in a church.
+- **(D) Mob** = an angry crowd that breaks things. (*Mob lynching*.)
+
+### Other groups of people
+- **jury / bench**: judges
+- **crew**: people working on a ship or plane
+- **panel**: experts
+- **staff**: people working in an office
+- **gang**: thieves
+- **troupe**: actors and dancers (asked in APGCL 2023)
+
+```remember
+**Audi**ence = audio, **ears**. **Spect**ators = spectacles, **eyes**. Congregation = prayer. Mob = trouble.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q88.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-88', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '88', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -29100,13 +34226,61 @@ People attending a public meeting
     VALUES (subj, tid, 'THEORY', 'Choose the correct meaning of the idiom/phrase: To wear your heart on your sleeve', 'Choose the correct meaning of the idiom/phrase:
 
 To wear your heart on your sleeve
-', '**Idea:** **wear your heart on your sleeve** = show your feelings openly to other people.
+', '**Answer: (A) Show other people your emotions.**
+
+### The idea, as a story
+The heart sits deep in the chest. Nobody can see what is in it. But imagine that a man had sewn it on the **sleeve** of his shirt. Everyone on the street could look at it: today he is in love, today he is hurt. He hides nothing.
+
+That is **to wear your heart on your sleeve**. Shakespeare used it in *Othello*, about 1604. There the villain Iago says that he will never do so, because then the birds would pick at his heart. In other words: he who shows his feelings can easily be hurt.
+
+### This question
+Option **(A)**: to show others openly what one feels.
+
+*Example:* You always know if Rahul is happy or sad. He wears his heart on his sleeve.
+
+### Why not the others
+- **(C) To have a kind and helpful nature** is the main trap. We think: heart = kind. For this one says *He has a heart of gold.*
+- **(D) To show one''s concern** is too narrow. Concern (worry for others) is only one feeling. Here **all** feelings are shown.
+- **(B) Make somebody unhappy** = *to break someone''s heart*.
+
+### Hearts in English
+*heart of gold* = kind. *heart of stone* = hard. *lose heart* = lose courage. *by heart* = from memory. *a change of heart* = to think differently now.
+
+```remember
+Sleeve = **outside**, where all can see it. So: feelings outside.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q97.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-97', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct meaning of the idiom/phrase: To wear your heart on your sleeve'), stem_md = 'Choose the correct meaning of the idiom/phrase:
 
 To wear your heart on your sleeve
-', solution_md = '**Idea:** **wear your heart on your sleeve** = show your feelings openly to other people.
+', solution_md = '**Answer: (A) Show other people your emotions.**
+
+### The idea, as a story
+The heart sits deep in the chest. Nobody can see what is in it. But imagine that a man had sewn it on the **sleeve** of his shirt. Everyone on the street could look at it: today he is in love, today he is hurt. He hides nothing.
+
+That is **to wear your heart on your sleeve**. Shakespeare used it in *Othello*, about 1604. There the villain Iago says that he will never do so, because then the birds would pick at his heart. In other words: he who shows his feelings can easily be hurt.
+
+### This question
+Option **(A)**: to show others openly what one feels.
+
+*Example:* You always know if Rahul is happy or sad. He wears his heart on his sleeve.
+
+### Why not the others
+- **(C) To have a kind and helpful nature** is the main trap. We think: heart = kind. For this one says *He has a heart of gold.*
+- **(D) To show one''s concern** is too narrow. Concern (worry for others) is only one feeling. Here **all** feelings are shown.
+- **(B) Make somebody unhappy** = *to break someone''s heart*.
+
+### Hearts in English
+*heart of gold* = kind. *heart of stone* = hard. *lose heart* = lose courage. *by heart* = from memory. *a change of heart* = to think differently now.
+
+```remember
+Sleeve = **outside**, where all can see it. So: feelings outside.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q97.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-97', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '97', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -29134,13 +34308,71 @@ To wear your heart on your sleeve
     VALUES (subj, tid, 'THEORY', 'Choose the correct meaning of the idiom/phrase: To save one''s face', 'Choose the correct meaning of the idiom/phrase:
 
 To save one''s face
-', '**Idea:** **save one''s face** = avoid disgrace or humiliation, keep one''s dignity.
+', '**Answer: (C) To evade disgrace.**
+
+### The idea, as a story
+A father has invited three hundred guests to the wedding. In the evening the cook says: "The rice will not be enough." If the guests go home hungry, the family will not be able to **show its face** in the village. A neighbour quietly sends two big pots from his own kitchen. Nobody notices anything. He has **saved the father''s face**.
+
+So *face* means **honour**, the good name before other people. To save one''s face = to keep it, to avoid shame.
+
+### This question
+- **evade** = to get round, avoid
+- **disgrace** = shame, loss of honour
+
+→ *to evade disgrace*. Option **(C)**.
+
+### Why not the others
+- **(A) To hide oneself** is the main trap. One thinks of a man who covers his face. But hiding comes when the face is already **lost**.
+- **(B) To oppose** = to be against something.
+- **(D) To say plainly**: that would be *to say it to his face*.
+
+### Faces in English
+- *lose face* = be put to shame (the opposite)
+- *face the music* = take the punishment
+- *make faces* = pull funny faces
+- *on the face of it* = as it seems at first
+- *face to face*
+
+```remember
+Face = **honour**. **Save** face = keep it, **lose** face = shame.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q98.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-98', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct meaning of the idiom/phrase: To save one''s face'), stem_md = 'Choose the correct meaning of the idiom/phrase:
 
 To save one''s face
-', solution_md = '**Idea:** **save one''s face** = avoid disgrace or humiliation, keep one''s dignity.
+', solution_md = '**Answer: (C) To evade disgrace.**
+
+### The idea, as a story
+A father has invited three hundred guests to the wedding. In the evening the cook says: "The rice will not be enough." If the guests go home hungry, the family will not be able to **show its face** in the village. A neighbour quietly sends two big pots from his own kitchen. Nobody notices anything. He has **saved the father''s face**.
+
+So *face* means **honour**, the good name before other people. To save one''s face = to keep it, to avoid shame.
+
+### This question
+- **evade** = to get round, avoid
+- **disgrace** = shame, loss of honour
+
+→ *to evade disgrace*. Option **(C)**.
+
+### Why not the others
+- **(A) To hide oneself** is the main trap. One thinks of a man who covers his face. But hiding comes when the face is already **lost**.
+- **(B) To oppose** = to be against something.
+- **(D) To say plainly**: that would be *to say it to his face*.
+
+### Faces in English
+- *lose face* = be put to shame (the opposite)
+- *face the music* = take the punishment
+- *make faces* = pull funny faces
+- *on the face of it* = as it seems at first
+- *face to face*
+
+```remember
+Face = **honour**. **Save** face = keep it, **lose** face = shame.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q98.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-98', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '98', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -29168,13 +34400,57 @@ To save one''s face
     VALUES (subj, tid, 'THEORY', 'Choose the correct meaning of the idiom/phrase: To nail your colours to the mast', 'Choose the correct meaning of the idiom/phrase:
 
 To nail your colours to the mast
-', '**Idea:** **nail one''s colours to the mast** = declare your position openly and **refuse to give in / admit defeat** (a ship that nailed its flag to the mast could not lower it to surrender).
+', '**Answer: (A) To refuse to admit defeat.**
+
+### The idea, as a story
+A sea battle in the time of wooden ships. Each ship flies its flag, its **colours**, high on the **mast**. If a captain wants to give up, he pulls the flag **down**. That is the sign: we surrender.
+
+Now the rope is shot through and the flag falls. The enemy may think that we give up! A young sailor climbs up the mast in the middle of the fire and **nails** the flag to the wood. It is told of Jack Crawford at the battle of Camperdown, 1797. A flag that is nailed cannot be pulled down any more. So everyone knows: this ship will **not** give up.
+
+### This question
+To nail your colours to the mast = to show openly on which side you stand, and to stay there to the end. → *refuse to admit defeat*. Option **(A)**.
+
+### Why not the others
+- **(B) To announce a policy formally** is the main trap. There is something in it: one does show one''s opinion openly. But a dry announcement can be changed tomorrow. The **nail** says: never.
+- **(C) To make a weak statement** and **(D) To weaken one''s position** are the very opposite.
+
+### Colours in English
+- *show one''s true colours* = show what one is really like
+- *with flying colours* = with great success: *She passed with flying colours.* (The ship comes home with its flags up.)
+
+```remember
+colours = **flag**. Nailed = cannot come down = **no surrender**.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q99.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-99', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct meaning of the idiom/phrase: To nail your colours to the mast'), stem_md = 'Choose the correct meaning of the idiom/phrase:
 
 To nail your colours to the mast
-', solution_md = '**Idea:** **nail one''s colours to the mast** = declare your position openly and **refuse to give in / admit defeat** (a ship that nailed its flag to the mast could not lower it to surrender).
+', solution_md = '**Answer: (A) To refuse to admit defeat.**
+
+### The idea, as a story
+A sea battle in the time of wooden ships. Each ship flies its flag, its **colours**, high on the **mast**. If a captain wants to give up, he pulls the flag **down**. That is the sign: we surrender.
+
+Now the rope is shot through and the flag falls. The enemy may think that we give up! A young sailor climbs up the mast in the middle of the fire and **nails** the flag to the wood. It is told of Jack Crawford at the battle of Camperdown, 1797. A flag that is nailed cannot be pulled down any more. So everyone knows: this ship will **not** give up.
+
+### This question
+To nail your colours to the mast = to show openly on which side you stand, and to stay there to the end. → *refuse to admit defeat*. Option **(A)**.
+
+### Why not the others
+- **(B) To announce a policy formally** is the main trap. There is something in it: one does show one''s opinion openly. But a dry announcement can be changed tomorrow. The **nail** says: never.
+- **(C) To make a weak statement** and **(D) To weaken one''s position** are the very opposite.
+
+### Colours in English
+- *show one''s true colours* = show what one is really like
+- *with flying colours* = with great success: *She passed with flying colours.* (The ship comes home with its flags up.)
+
+```remember
+colours = **flag**. Nailed = cannot come down = **no surrender**.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q99.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-99', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '99', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -29202,13 +34478,65 @@ To nail your colours to the mast
     VALUES (subj, tid, 'THEORY', 'Choose the correct meaning of the idiom/phrase: A lady''s man', 'Choose the correct meaning of the idiom/phrase:
 
 A lady''s man
-', '**Idea:** **a lady''s man** (ladies'' man) = a man who enjoys, and seeks, the company of women.
+', '**Answer: (B) A man who enjoys the company of women.**
+
+### The idea, as a story
+There is a wedding party. The men stand in one corner and talk about cricket and land prices. But one of them is not there. He sits at the other table among the women. He tells jokes, praises a sari, brings the tea. He likes it there, and they like him too. He is a **lady''s man** (more often written *ladies'' man*).
+
+So: a man who likes to be with women, and gives himself trouble to please them.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(C) A man working under a woman''s direction** is the main trap. The little *''s* sounds like "belonging to a lady", as her worker. But then every man with a woman as his boss would be a lady''s man.
+- **(D) A timid husband**: for this English has another word: ***henpecked***. The hen pecks him.
+- **(A) Domestic help** = a servant in the house.
+
+### Other people with *man*
+- *a man of letters* = a scholar, a writer
+- *a man of his word* = he keeps his promise
+- *a man of straw* = weak, without real power
+- *a yes-man* = he always agrees with the boss
+- *the man in the street* = the ordinary citizen
+
+```remember
+lady''s man = likes the **company** of women. henpecked = **fears** his wife. Two different men!
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q100.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-100', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct meaning of the idiom/phrase: A lady''s man'), stem_md = 'Choose the correct meaning of the idiom/phrase:
 
 A lady''s man
-', solution_md = '**Idea:** **a lady''s man** (ladies'' man) = a man who enjoys, and seeks, the company of women.
+', solution_md = '**Answer: (B) A man who enjoys the company of women.**
+
+### The idea, as a story
+There is a wedding party. The men stand in one corner and talk about cricket and land prices. But one of them is not there. He sits at the other table among the women. He tells jokes, praises a sari, brings the tea. He likes it there, and they like him too. He is a **lady''s man** (more often written *ladies'' man*).
+
+So: a man who likes to be with women, and gives himself trouble to please them.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(C) A man working under a woman''s direction** is the main trap. The little *''s* sounds like "belonging to a lady", as her worker. But then every man with a woman as his boss would be a lady''s man.
+- **(D) A timid husband**: for this English has another word: ***henpecked***. The hen pecks him.
+- **(A) Domestic help** = a servant in the house.
+
+### Other people with *man*
+- *a man of letters* = a scholar, a writer
+- *a man of his word* = he keeps his promise
+- *a man of straw* = weak, without real power
+- *a yes-man* = he always agrees with the boss
+- *the man in the street* = the ordinary citizen
+
+```remember
+lady''s man = likes the **company** of women. henpecked = **fears** his wife. Two different men!
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q100.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-100', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '100', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33534,19 +38862,73 @@ The two chief engineers met in Guwahati and exchanged ____ on sharing power duri
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The combined age of four persons is 80 years at present. What was the combined age of the same four persons 3 years ago?', 'The combined age of four persons is 80 years at present. What was the combined age of the same four persons 3 years ago?
-', '**Idea:** each person was 3 years younger.
+', '**Answer: (D) 68 years.**
 
-**Steps:** $80 - 4 \times 3 = 68$ years **(D)**.
+### The idea
+Four persons sit at a table. One year goes by. **How many birthdays** are there? Not one, but four. So the combined age of four persons grows by **4** in every year, and going back it shrinks by 4 in every year.
 
-**Trap:** (A) takes 3 years off only once.
+```formula
+combined age changes by (number of persons) × (number of years)
+```
+
+### This question, step by step
+1. In 3 years each of the four became 3 years older: 4 × 3 = 12 years in all.
+2. Three years ago the sum was 12 less: 80 − 12 = **68**.
+
+Option **(D)**.
+
+**Check with real people:** say today 20, 20, 20, 20 (sum 80). Three years ago: 17, 17, 17, 17. Sum 4 × 17 = 68 ✓
+
+### Why not the others
+- **(A) 77** = 80 − 3 is the main trap. It lets only **one** person become younger.
+- **(B) 74** = 80 − 6: only two persons.
+- **(C) 71** = 80 − 9: only three persons.
+
+The examiner has made each option from a real slip. If you are unsure, take easy numbers like 20, 20, 20, 20 and count.
+
+### One step further
+If the question had said "**average** age", it would change by only 3, not by 12: average now 20, then 17.
+
+```remember
+**Sum** of ages: × number of persons. **Average** age: just the years. **Difference** of two ages: never changes.
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q27.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-27', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The combined age of four persons is 80 years at present. What was the combined age of the same four persons 3 years ago?'), stem_md = 'The combined age of four persons is 80 years at present. What was the combined age of the same four persons 3 years ago?
-', solution_md = '**Idea:** each person was 3 years younger.
+', solution_md = '**Answer: (D) 68 years.**
 
-**Steps:** $80 - 4 \times 3 = 68$ years **(D)**.
+### The idea
+Four persons sit at a table. One year goes by. **How many birthdays** are there? Not one, but four. So the combined age of four persons grows by **4** in every year, and going back it shrinks by 4 in every year.
 
-**Trap:** (A) takes 3 years off only once.
+```formula
+combined age changes by (number of persons) × (number of years)
+```
+
+### This question, step by step
+1. In 3 years each of the four became 3 years older: 4 × 3 = 12 years in all.
+2. Three years ago the sum was 12 less: 80 − 12 = **68**.
+
+Option **(D)**.
+
+**Check with real people:** say today 20, 20, 20, 20 (sum 80). Three years ago: 17, 17, 17, 17. Sum 4 × 17 = 68 ✓
+
+### Why not the others
+- **(A) 77** = 80 − 3 is the main trap. It lets only **one** person become younger.
+- **(B) 74** = 80 − 6: only two persons.
+- **(C) 71** = 80 − 9: only three persons.
+
+The examiner has made each option from a real slip. If you are unsure, take easy numbers like 20, 20, 20, 20 and count.
+
+### One step further
+If the question had said "**average** age", it would change by only 3, not by 12: average now 20, then 17.
+
+```remember
+**Sum** of ages: × number of persons. **Average** age: just the years. **Difference** of two ages: never changes.
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q27.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '27', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33572,21 +38954,67 @@ The two chief engineers met in Guwahati and exchanged ____ on sharing power duri
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Naren can type 100 pages in 10 hours, Rani can do the same work in 15 hours. Both Naren and Rani work together for 5 hours. The remaining job was done by...', 'Naren can type 100 pages in 10 hours, Rani can do the same work in 15 hours. Both Naren and Rani work together for 5 hours. The remaining job was done by Rakhi in 2 hours. If Naren and Rani got ₹2,400 for the whole work, how much did Rakhi get for the work done by her?
-', '**Idea:** pay is shared in proportion to the work done. Read ₹2,400 as the pay for the whole job.
+', '**Answer: (B) ₹400.**
 
-**Steps:**
-1. Together Naren and Rani do $\dfrac{1}{10} + \dfrac{1}{15} = \dfrac{1}{6}$ of the job per hour, so in 5 hours they do $\dfrac56$.
-2. Rakhi does the remaining $\dfrac16$.
-3. Her share $= \dfrac16 \times 2400 = ₹400$ **(B)**.
+### The idea
+Two simple thoughts are enough:
+
+1. **Work per hour.** Who needs 10 hours does 1/10 of the job in an hour.
+2. **Fair pay.** Who does a sixth of the work gets a sixth of the money. The time does not matter, only the work done.
+
+### This question, step by step
+Take the 100 pages, then it becomes easy to see:
+1. Naren: 100 ÷ 10 = 10 pages per hour. Rani: 100 ÷ 15 = 6⅔ pages per hour. Together 16⅔.
+2. In 5 hours: 16⅔ × 5 = 83⅓ pages. That is **5/6** of the job.
+3. Left for Rakhi: **1/6**.
+4. The whole job pays ₹2,400. Her part: 2400 ÷ 6 = **₹400**.
+
+Option **(B)**.
+
+### A word about the wording
+The question says "Naren and Rani got ₹2,400 for the whole work". It must mean: the **whole job** is worth ₹2,400. If the two alone had got ₹2,400 for their 5/6, Rakhi would get ₹480, and that is not offered. When a sentence has two readings, the options show which one was meant.
+
+### Why not the others
+- **(D) ₹600** = a quarter: main trap for those who share by hours (5 + 5 + 2 hours and the like). Rakhi''s 2 hours play no part.
+- **(A) ₹300** and **(C) ₹500** come from wrong fractions.
+
+```remember
+Pay ∝ **work done**. Together 1/10 + 1/15 = 1/6 per hour. (Rakhi is fast: 1/6 in 2 hours means the whole in 12.)
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q28.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'eiped-2024-28', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Naren can type 100 pages in 10 hours, Rani can do the same work in 15 hours. Both Naren and Rani work together for 5 hours. The remaining job was done by...'), stem_md = 'Naren can type 100 pages in 10 hours, Rani can do the same work in 15 hours. Both Naren and Rani work together for 5 hours. The remaining job was done by Rakhi in 2 hours. If Naren and Rani got ₹2,400 for the whole work, how much did Rakhi get for the work done by her?
-', solution_md = '**Idea:** pay is shared in proportion to the work done. Read ₹2,400 as the pay for the whole job.
+', solution_md = '**Answer: (B) ₹400.**
 
-**Steps:**
-1. Together Naren and Rani do $\dfrac{1}{10} + \dfrac{1}{15} = \dfrac{1}{6}$ of the job per hour, so in 5 hours they do $\dfrac56$.
-2. Rakhi does the remaining $\dfrac16$.
-3. Her share $= \dfrac16 \times 2400 = ₹400$ **(B)**.
+### The idea
+Two simple thoughts are enough:
+
+1. **Work per hour.** Who needs 10 hours does 1/10 of the job in an hour.
+2. **Fair pay.** Who does a sixth of the work gets a sixth of the money. The time does not matter, only the work done.
+
+### This question, step by step
+Take the 100 pages, then it becomes easy to see:
+1. Naren: 100 ÷ 10 = 10 pages per hour. Rani: 100 ÷ 15 = 6⅔ pages per hour. Together 16⅔.
+2. In 5 hours: 16⅔ × 5 = 83⅓ pages. That is **5/6** of the job.
+3. Left for Rakhi: **1/6**.
+4. The whole job pays ₹2,400. Her part: 2400 ÷ 6 = **₹400**.
+
+Option **(B)**.
+
+### A word about the wording
+The question says "Naren and Rani got ₹2,400 for the whole work". It must mean: the **whole job** is worth ₹2,400. If the two alone had got ₹2,400 for their 5/6, Rakhi would get ₹480, and that is not offered. When a sentence has two readings, the options show which one was meant.
+
+### Why not the others
+- **(D) ₹600** = a quarter: main trap for those who share by hours (5 + 5 + 2 hours and the like). Rakhi''s 2 hours play no part.
+- **(A) ₹300** and **(C) ₹500** come from wrong fractions.
+
+```remember
+Pay ∝ **work done**. Together 1/10 + 1/15 = 1/6 per hour. (Rakhi is fast: 1/6 in 2 hours means the whole in 12.)
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q28.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '28', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -34030,11 +39458,79 @@ There and back: work with **times**, never with the average of the speeds. Total
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A man has to reach Mumbai, which is 500 km away, in 10 hours. His starting speed for 3 hours was 60 km/hr. For the next 200 km, his speed was 50 km/hr. By...', 'A man has to reach Mumbai, which is 500 km away, in 10 hours. His starting speed for 3 hours was 60 km/hr. For the next 200 km, his speed was 50 km/hr. By what speed must he travel now so as to reach Mumbai in the decided time of 10 hours?
-', '**Steps:** 180 km in 3 h; 200 km in 4 h → 380 km in 7 h. Left: 120 km in 3 h → **40 km/h**.
+', '**Answer: (A) 40 km/hr.**
+
+### The idea
+He has two purses. In one are the **kilometres** that are left, in the other the **hours** that are left. After each part of the journey take the used amount out of both purses. At the end:
+
+```formula
+needed speed = km left ÷ hours left
+```
+
+### This question, step by step
+
+| Part | Speed | Time | Distance |
+|---|---|---|---|
+| 1 | 60 | 3 h | 60 × 3 = 180 km |
+| 2 | 50 | 200 ÷ 50 = 4 h | 200 km |
+| So far | | **7 h** | **380 km** |
+
+1. Left on the road: 500 − 380 = **120 km**.
+2. Left on the clock: 10 − 7 = **3 h**.
+3. Needed speed: 120 ÷ 3 = **40 km/h**.
+
+Option **(A)**.
+
+### Why not the others
+- **(B) 50 km/hr** is the main trap: 500 km in 10 hours = 50, the average for the **whole** way. But he drove faster in the beginning. So he may be slower now.
+- **(C) 60** would bring him there after 2 hours, one hour too early.
+- **(D) 20** would need 6 hours.
+
+**Does it make sense?** In the first 7 hours he should have done 350 km at an average of 50. He has done 380. He is 30 km ahead. So the needed speed must be **below** 50 ✓
+
+```remember
+Make the small table: speed, time, distance. In each row two are given, the third you find. Never average the speeds.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q26.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-26', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A man has to reach Mumbai, which is 500 km away, in 10 hours. His starting speed for 3 hours was 60 km/hr. For the next 200 km, his speed was 50 km/hr. By...'), stem_md = 'A man has to reach Mumbai, which is 500 km away, in 10 hours. His starting speed for 3 hours was 60 km/hr. For the next 200 km, his speed was 50 km/hr. By what speed must he travel now so as to reach Mumbai in the decided time of 10 hours?
-', solution_md = '**Steps:** 180 km in 3 h; 200 km in 4 h → 380 km in 7 h. Left: 120 km in 3 h → **40 km/h**.
+', solution_md = '**Answer: (A) 40 km/hr.**
+
+### The idea
+He has two purses. In one are the **kilometres** that are left, in the other the **hours** that are left. After each part of the journey take the used amount out of both purses. At the end:
+
+```formula
+needed speed = km left ÷ hours left
+```
+
+### This question, step by step
+
+| Part | Speed | Time | Distance |
+|---|---|---|---|
+| 1 | 60 | 3 h | 60 × 3 = 180 km |
+| 2 | 50 | 200 ÷ 50 = 4 h | 200 km |
+| So far | | **7 h** | **380 km** |
+
+1. Left on the road: 500 − 380 = **120 km**.
+2. Left on the clock: 10 − 7 = **3 h**.
+3. Needed speed: 120 ÷ 3 = **40 km/h**.
+
+Option **(A)**.
+
+### Why not the others
+- **(B) 50 km/hr** is the main trap: 500 km in 10 hours = 50, the average for the **whole** way. But he drove faster in the beginning. So he may be slower now.
+- **(C) 60** would bring him there after 2 hours, one hour too early.
+- **(D) 20** would need 6 hours.
+
+**Does it make sense?** In the first 7 hours he should have done 350 km at an average of 50. He has done 380. He is 30 km ahead. So the needed speed must be **below** 50 ✓
+
+```remember
+Make the small table: speed, time, distance. In each row two are given, the third you find. Never average the speeds.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q26.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '26', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -34060,11 +39556,75 @@ There and back: work with **times**, never with the average of the speeds. Total
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'P, Q and R are in a cycle race of 4500 m. P cycles twice as fast as Q. R cycles 1/3rd as fast as Q. R completes the race in 45 minutes. Then where was Q...', 'P, Q and R are in a cycle race of 4500 m. P cycles twice as fast as Q. R cycles 1/3rd as fast as Q. R completes the race in 45 minutes. Then where was Q from the finishing point when P finished the race?
-', '**Steps:** R: 100 m/min; Q: 300; P: 600. P finishes in 7.5 min; Q has done 2250 m → **2250 m** from the finish.
+', '**Answer: (C) 2250 m.**
+
+### The idea
+In the **same time** the one who is twice as fast gets twice as far. So at the moment when P is at the finish, Q must be exactly at **half** the way. The time is not needed at all!
+
+```formula
+same time: distances are in the ratio of the speeds
+```
+
+### This question, step by step
+1. P is twice as fast as Q.
+2. P has done 4500 m → Q has done 4500 ÷ 2 = 2250 m.
+3. Left for Q: 4500 − 2250 = **2250 m**.
+
+Option **(C)**. Finished in ten seconds.
+
+### The long way (as a check)
+- R: 4500 m in 45 min = 100 m/min
+- R is 1/3 as fast as Q → Q = 300 m/min
+- P = 2 × 300 = 600 m/min
+- P needs 4500 ÷ 600 = 7.5 min. In this time Q does 300 × 7.5 = 2250 m ✓
+
+### Why not the others
+- **(D) 3000** and **(B) 1500**: thirds of the way, from the 1/3 of R. This is the main trap: the numbers of R stand there only to keep you busy.
+- **(A) 300** is Q''s speed, not a distance.
+
+**Take care:** the question asks how far from the **finish**, not from the start. Here both are the same, because it is just the middle. With "three times as fast" Q would have done 1500 and 3000 would be left.
+
+```remember
+First ask: which facts do I **need**? Here: only "P = 2 × Q" and 4500 m. Extra numbers are often there to steal time.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q27.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-27', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'P, Q and R are in a cycle race of 4500 m. P cycles twice as fast as Q. R cycles 1/3rd as fast as Q. R completes the race in 45 minutes. Then where was Q...'), stem_md = 'P, Q and R are in a cycle race of 4500 m. P cycles twice as fast as Q. R cycles 1/3rd as fast as Q. R completes the race in 45 minutes. Then where was Q from the finishing point when P finished the race?
-', solution_md = '**Steps:** R: 100 m/min; Q: 300; P: 600. P finishes in 7.5 min; Q has done 2250 m → **2250 m** from the finish.
+', solution_md = '**Answer: (C) 2250 m.**
+
+### The idea
+In the **same time** the one who is twice as fast gets twice as far. So at the moment when P is at the finish, Q must be exactly at **half** the way. The time is not needed at all!
+
+```formula
+same time: distances are in the ratio of the speeds
+```
+
+### This question, step by step
+1. P is twice as fast as Q.
+2. P has done 4500 m → Q has done 4500 ÷ 2 = 2250 m.
+3. Left for Q: 4500 − 2250 = **2250 m**.
+
+Option **(C)**. Finished in ten seconds.
+
+### The long way (as a check)
+- R: 4500 m in 45 min = 100 m/min
+- R is 1/3 as fast as Q → Q = 300 m/min
+- P = 2 × 300 = 600 m/min
+- P needs 4500 ÷ 600 = 7.5 min. In this time Q does 300 × 7.5 = 2250 m ✓
+
+### Why not the others
+- **(D) 3000** and **(B) 1500**: thirds of the way, from the 1/3 of R. This is the main trap: the numbers of R stand there only to keep you busy.
+- **(A) 300** is Q''s speed, not a distance.
+
+**Take care:** the question asks how far from the **finish**, not from the start. Here both are the same, because it is just the middle. With "three times as fast" Q would have done 1500 and 3000 would be left.
+
+```remember
+First ask: which facts do I **need**? Here: only "P = 2 × Q" and 4500 m. Extra numbers are often there to steal time.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q27.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '27', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -34090,11 +39650,69 @@ There and back: work with **times**, never with the average of the speeds. Total
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A car travelling with 5/7th of its actual speed covers 42 km in 1 hour 40 minutes 48 seconds. Find the actual speed of the car.', 'A car travelling with 5/7th of its actual speed covers 42 km in 1 hour 40 minutes 48 seconds. Find the actual speed of the car.
-', '**Steps:** Time = 1 + 40/60 + 48/3600 = 1.68 h. Speed = 42/1.68 = 25 km/h = 5/7 of actual → actual = **35 km/h**.
+', '**Answer: (B) 35 km/hr.**
+
+### The idea
+A tired car: it does only 5 parts of the 7 parts that it can do. First find the speed that it **really had** on this day. Then go up from 5 parts to 7.
+
+### This question, step by step
+1. **The time.** 1 h 40 min 48 s. Turn it into hours from the back:
+   - 48 s = 48/60 = 0.8 min
+   - 40.8 min = 40.8/60 = 0.68 h
+   - in all **1.68 h**
+2. **The speed on this day:** 42 ÷ 1.68 = **25 km/h**. (4200 ÷ 168 = 25)
+3. **The full speed:** 25 is 5 parts → 1 part = 5 → 7 parts = **35 km/h**.
+
+Option **(B)**.
+
+### The way to save the division
+Look at the options and take 5/7 of each: only 35 is divisible by 7! 5/7 of 35 = 25. Check: at 25 km/h, 42 km take 1.68 h ✓. The odd time was made so that it comes out even.
+
+### Why not the others
+- **(C) 25 km/hr** is the main trap. It is the speed of this day, not the actual (full) one. One step is still missing.
+- **(A) 17.5** = half of 35.
+- **(D) 30**: 5/7 of it is 21.4. Then 42 km would need nearly 2 hours.
+
+**Sense check:** the actual speed must be **more** than 25, so (A) and (C) are out at once.
+
+```remember
+5/7 of X = 25 → X = 25 × **7/5**. To go back, turn the fraction over. Seconds → minutes → hours: divide by 60 each time.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q28.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-28', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A car travelling with 5/7th of its actual speed covers 42 km in 1 hour 40 minutes 48 seconds. Find the actual speed of the car.'), stem_md = 'A car travelling with 5/7th of its actual speed covers 42 km in 1 hour 40 minutes 48 seconds. Find the actual speed of the car.
-', solution_md = '**Steps:** Time = 1 + 40/60 + 48/3600 = 1.68 h. Speed = 42/1.68 = 25 km/h = 5/7 of actual → actual = **35 km/h**.
+', solution_md = '**Answer: (B) 35 km/hr.**
+
+### The idea
+A tired car: it does only 5 parts of the 7 parts that it can do. First find the speed that it **really had** on this day. Then go up from 5 parts to 7.
+
+### This question, step by step
+1. **The time.** 1 h 40 min 48 s. Turn it into hours from the back:
+   - 48 s = 48/60 = 0.8 min
+   - 40.8 min = 40.8/60 = 0.68 h
+   - in all **1.68 h**
+2. **The speed on this day:** 42 ÷ 1.68 = **25 km/h**. (4200 ÷ 168 = 25)
+3. **The full speed:** 25 is 5 parts → 1 part = 5 → 7 parts = **35 km/h**.
+
+Option **(B)**.
+
+### The way to save the division
+Look at the options and take 5/7 of each: only 35 is divisible by 7! 5/7 of 35 = 25. Check: at 25 km/h, 42 km take 1.68 h ✓. The odd time was made so that it comes out even.
+
+### Why not the others
+- **(C) 25 km/hr** is the main trap. It is the speed of this day, not the actual (full) one. One step is still missing.
+- **(A) 17.5** = half of 35.
+- **(D) 30**: 5/7 of it is 21.4. Then 42 km would need nearly 2 hours.
+
+**Sense check:** the actual speed must be **more** than 25, so (A) and (C) are out at once.
+
+```remember
+5/7 of X = 25 → X = 25 × **7/5**. To go back, turn the fraction over. Seconds → minutes → hours: divide by 60 each time.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q28.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '28', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -34120,15 +39738,81 @@ There and back: work with **times**, never with the average of the speeds. Total
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A walks from Jammu to Delhi and at the same time B starts walking from Delhi to Jammu. After passing each other, they complete their journeys in 361 hours...', 'A walks from Jammu to Delhi and at the same time B starts walking from Delhi to Jammu. After passing each other, they complete their journeys in 361 hours and 289 hours, respectively. Find out the ratio of the speed of A to that of B.
-', '**Steps:** $v_A : v_B = \sqrt{t_B} : \sqrt{t_A} = 17 : 19$.
+', '**Answer: (A) 17 : 19.**
 
-**Also remember:** the one who takes longer after meeting is slower.
+### The idea, with its logic
+A and B start at the same time towards each other, and meet at M after t hours.
+
+Picture the road: A at the left end, **M** in between, B at the right end.
+
+- The road **M to B**: B has walked it **before** the meeting (t hours), A walks it **after** (361 hours).
+- The road **A to M**: A walked it before (t hours), B walks it after (289 hours).
+
+Write each road in two ways (a, b = the speeds):
+
+- M to B: b × t = a × 361
+- A to M: a × t = b × 289
+
+Divide the first by the second: b/a = (a × 361)/(b × 289) → b²/a² = 361/289. So
+
+```formula
+a : b = √(time of B after meeting) : √(time of A after meeting)
+```
+
+### This question, step by step
+1. A needs 361 h more, B needs 289 h more.
+2. a : b = √289 : √361 = **17 : 19**.
+
+Option **(A)**. (17² = 289 and 19² = 361: the squares show that a root will come.)
+
+### Why not the others
+- **(D) 19 : 17** is the main trap: the order is turned round. **Sense check:** A needs **longer** after the meeting, so A is **slower**. So A''s number must be the smaller one ✓
+- **(B)** and **(C)** have forgotten the root.
+
+```remember
+The times stand **crosswise** under the root. If you forget which way: longer time = slower man = smaller number.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q29.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-29', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A walks from Jammu to Delhi and at the same time B starts walking from Delhi to Jammu. After passing each other, they complete their journeys in 361 hours...'), stem_md = 'A walks from Jammu to Delhi and at the same time B starts walking from Delhi to Jammu. After passing each other, they complete their journeys in 361 hours and 289 hours, respectively. Find out the ratio of the speed of A to that of B.
-', solution_md = '**Steps:** $v_A : v_B = \sqrt{t_B} : \sqrt{t_A} = 17 : 19$.
+', solution_md = '**Answer: (A) 17 : 19.**
 
-**Also remember:** the one who takes longer after meeting is slower.
+### The idea, with its logic
+A and B start at the same time towards each other, and meet at M after t hours.
+
+Picture the road: A at the left end, **M** in between, B at the right end.
+
+- The road **M to B**: B has walked it **before** the meeting (t hours), A walks it **after** (361 hours).
+- The road **A to M**: A walked it before (t hours), B walks it after (289 hours).
+
+Write each road in two ways (a, b = the speeds):
+
+- M to B: b × t = a × 361
+- A to M: a × t = b × 289
+
+Divide the first by the second: b/a = (a × 361)/(b × 289) → b²/a² = 361/289. So
+
+```formula
+a : b = √(time of B after meeting) : √(time of A after meeting)
+```
+
+### This question, step by step
+1. A needs 361 h more, B needs 289 h more.
+2. a : b = √289 : √361 = **17 : 19**.
+
+Option **(A)**. (17² = 289 and 19² = 361: the squares show that a root will come.)
+
+### Why not the others
+- **(D) 19 : 17** is the main trap: the order is turned round. **Sense check:** A needs **longer** after the meeting, so A is **slower**. So A''s number must be the smaller one ✓
+- **(B)** and **(C)** have forgotten the root.
+
+```remember
+The times stand **crosswise** under the root. If you forget which way: longer time = slower man = smaller number.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q29.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '29', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -34154,11 +39838,73 @@ There and back: work with **times**, never with the average of the speeds. Total
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Rohan drives from his home at a speed of 30 km/hr and reaches his bank 20 minutes late. The next day he increases his speed by 15 km/hr but still he is late...', 'Rohan drives from his home at a speed of 30 km/hr and reaches his bank 20 minutes late. The next day he increases his speed by 15 km/hr but still he is late by 8 minutes. How far is his bank from his home?
-', '**Steps:** $\frac d{30} - \frac d{45} = \frac{12}{60}$ → $\frac d{90} = 0.2$ → **18 km**.
+', '**Answer: (A) 18 km.**
+
+### The idea
+The bank stands still and the opening time too. Only his travelling time changes. The first day he is 20 minutes late, the second day 8. So by driving faster he has saved 20 − 8 = **12 minutes**. All is in this one difference.
+
+```formula
+D/slow − D/fast = time saved
+```
+
+### This question, step by step
+1. Speeds: 30 and 30 + 15 = **45** km/h.
+2. Time saved: 12 min = 12/60 = 1/5 hour.
+3. D/30 − D/45 = 1/5. Take the common number 90: 3D/90 − 2D/90 = D/90.
+4. D/90 = 1/5 → D = **18 km**.
+
+Option **(A)**.
+
+### Without any x
+For **1 km**: at 30 km/h one needs 2 min, at 45 km/h 1⅓ min. Saved per km: 2/3 min. To save 12 min: 12 ÷ 2/3 = **18 km** ✓
+
+**Check:** 18 km at 30 = 36 min, at 45 = 24 min. Difference 12 ✓
+
+### Why not the others
+- **Main trap:** to **add** 20 + 8 = 28 min. Then D = 42, which is not offered, luckily. One adds only if one day he is **late** and the other day **early**.
+- **(C) 20**, **(D) 27**, **(B) 35** give differences of 13⅓, 18 and 23⅓ minutes.
+- And do not take 15 as the new speed: he **increases** it **by** 15.
+
+```remember
+Late and late → **subtract**. Late and early → **add**. Then minutes into hours!
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q30.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Rohan drives from his home at a speed of 30 km/hr and reaches his bank 20 minutes late. The next day he increases his speed by 15 km/hr but still he is late...'), stem_md = 'Rohan drives from his home at a speed of 30 km/hr and reaches his bank 20 minutes late. The next day he increases his speed by 15 km/hr but still he is late by 8 minutes. How far is his bank from his home?
-', solution_md = '**Steps:** $\frac d{30} - \frac d{45} = \frac{12}{60}$ → $\frac d{90} = 0.2$ → **18 km**.
+', solution_md = '**Answer: (A) 18 km.**
+
+### The idea
+The bank stands still and the opening time too. Only his travelling time changes. The first day he is 20 minutes late, the second day 8. So by driving faster he has saved 20 − 8 = **12 minutes**. All is in this one difference.
+
+```formula
+D/slow − D/fast = time saved
+```
+
+### This question, step by step
+1. Speeds: 30 and 30 + 15 = **45** km/h.
+2. Time saved: 12 min = 12/60 = 1/5 hour.
+3. D/30 − D/45 = 1/5. Take the common number 90: 3D/90 − 2D/90 = D/90.
+4. D/90 = 1/5 → D = **18 km**.
+
+Option **(A)**.
+
+### Without any x
+For **1 km**: at 30 km/h one needs 2 min, at 45 km/h 1⅓ min. Saved per km: 2/3 min. To save 12 min: 12 ÷ 2/3 = **18 km** ✓
+
+**Check:** 18 km at 30 = 36 min, at 45 = 24 min. Difference 12 ✓
+
+### Why not the others
+- **Main trap:** to **add** 20 + 8 = 28 min. Then D = 42, which is not offered, luckily. One adds only if one day he is **late** and the other day **early**.
+- **(C) 20**, **(D) 27**, **(B) 35** give differences of 13⅓, 18 and 23⅓ minutes.
+- And do not take 15 as the new speed: he **increases** it **by** 15.
+
+```remember
+Late and late → **subtract**. Late and early → **add**. Then minutes into hours!
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q30.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '30', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -34184,15 +39930,75 @@ There and back: work with **times**, never with the average of the speeds. Total
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A picture is copied onto a sheet of paper 8.5 inches by 10 inches. A 1.5 inch margin is left all around. What area in square inches does the picture cover?', 'A picture is copied onto a sheet of paper 8.5 inches by 10 inches. A 1.5 inch margin is left all around. What area in square inches does the picture cover?
-', '**Steps:** (8.5 − 3) × (10 − 3) = 5.5 × 7 = **38.5**.
+', '**Answer: (D) 38.5.**
 
-**Also remember:** subtract the margin from both sides.
+### The idea
+Think of a photo in a frame. The margin runs **all around**: on the left **and** on the right, at the top **and** at the bottom. So from each side of the sheet the margin is taken away **twice**.
+
+```formula
+picture side = paper side − 2 × margin
+```
+
+### This question, step by step
+1. Width: 8.5 − 2 × 1.5 = 8.5 − 3 = **5.5** inches.
+2. Height: 10 − 2 × 1.5 = 10 − 3 = **7** inches.
+3. Area: 5.5 × 7 = **38.5** square inches.
+
+Option **(D)**.
+
+### Why not the others
+- **(B) 35** comes from 5 × 7. Someone has rounded 5.5 down. This is the main trap, as it lies near.
+- **(C) 49** = 7 × 7. The .5 of 8.5 was taken as if only one margin was cut (8.5 − 1.5 = 7).
+- **(A) 76** comes near to 8.5 × 10 = 85 with only a little taken away.
+
+**Quick check:** if one takes the margin off only once, one gets 7 × 8.5 = 59.5. It is not among the options. Good: that mistake would show itself.
+
+### The same idea in other clothes
+- path **inside** a garden: − 2 × width
+- path **outside** around a garden: + 2 × width
+- area of the path = big rectangle − small rectangle. Here: 85 − 38.5 = 46.5
+
+```remember
+"All around" = **two times** the margin on every side. Draw the two rectangles, it takes five seconds.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q46.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-46', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A picture is copied onto a sheet of paper 8.5 inches by 10 inches. A 1.5 inch margin is left all around. What area in square inches does the picture cover?'), stem_md = 'A picture is copied onto a sheet of paper 8.5 inches by 10 inches. A 1.5 inch margin is left all around. What area in square inches does the picture cover?
-', solution_md = '**Steps:** (8.5 − 3) × (10 − 3) = 5.5 × 7 = **38.5**.
+', solution_md = '**Answer: (D) 38.5.**
 
-**Also remember:** subtract the margin from both sides.
+### The idea
+Think of a photo in a frame. The margin runs **all around**: on the left **and** on the right, at the top **and** at the bottom. So from each side of the sheet the margin is taken away **twice**.
+
+```formula
+picture side = paper side − 2 × margin
+```
+
+### This question, step by step
+1. Width: 8.5 − 2 × 1.5 = 8.5 − 3 = **5.5** inches.
+2. Height: 10 − 2 × 1.5 = 10 − 3 = **7** inches.
+3. Area: 5.5 × 7 = **38.5** square inches.
+
+Option **(D)**.
+
+### Why not the others
+- **(B) 35** comes from 5 × 7. Someone has rounded 5.5 down. This is the main trap, as it lies near.
+- **(C) 49** = 7 × 7. The .5 of 8.5 was taken as if only one margin was cut (8.5 − 1.5 = 7).
+- **(A) 76** comes near to 8.5 × 10 = 85 with only a little taken away.
+
+**Quick check:** if one takes the margin off only once, one gets 7 × 8.5 = 59.5. It is not among the options. Good: that mistake would show itself.
+
+### The same idea in other clothes
+- path **inside** a garden: − 2 × width
+- path **outside** around a garden: + 2 × width
+- area of the path = big rectangle − small rectangle. Here: 85 − 38.5 = 46.5
+
+```remember
+"All around" = **two times** the margin on every side. Draw the two rectangles, it takes five seconds.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q46.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '46', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -36390,13 +42196,63 @@ There and back: work with **times**, never with the average of the speeds. Total
     VALUES (subj, tid, 'THEORY', 'In the midterm examination, Rabin and Rubul scored more than Haren. Paban scored more than Rubul in the same examination. Based on the above information,...', 'In the midterm examination, Rabin and Rubul scored more than Haren. Paban scored more than Rubul in the same examination. Based on the above information, one concludes that among Rabin, Rubul, Haren and Paban, Haren''s score is the lowest.
 
 Identify the nature of the conclusion.
-', '**Steps:** Rabin > Haren and Rubul > Haren. Paban > Rubul > Haren. So all three scored more than Haren, and Haren is the lowest: the conclusion is true **(A)**.
+', '**Answer: (A) The conclusion is true.**
+
+### The idea
+Put the persons on a ladder. Who scored more stands higher. If A is above B and B is above C, then A is above C too, even if nobody says it.
+
+### This question, step by step
+1. *Rabin and Rubul scored more than Haren*:
+   Rabin > Haren, Rubul > Haren.
+2. *Paban scored more than Rubul*: Paban > Rubul.
+3. Join them: **Paban > Rubul > Haren**. So Paban is above Haren too.
+4. Now ask: is there anyone below Haren? Rabin: no. Rubul: no. Paban: no.
+
+Haren is the lowest. The conclusion is **true**. Option **(A)**.
+
+### Why not the others
+- **(C) uncertain** and **(D) data not sufficient** are the main traps. There **is** something uncertain here: we do not know whether **Rabin** or Paban is on top, and Rabin could be above or below Rubul. But nobody asked that! The conclusion speaks only of the **lowest** place, and that is sure.
+- **(B) false** would need one person below Haren.
+
+### How to test a conclusion
+Try to **break** it: can I give marks so that all the statements are right, but Haren is not the lowest? Haren 40, Rubul more than 40, Paban more than Rubul, Rabin more than 40. No, it does not work. So it is true.
+
+```remember
+True = cannot be broken. False = can never be. Uncertain = sometimes so, sometimes not. **Answer only what the conclusion says**, not everything that is open.
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q23.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the midterm examination, Rabin and Rubul scored more than Haren. Paban scored more than Rubul in the same examination. Based on the above information,...'), stem_md = 'In the midterm examination, Rabin and Rubul scored more than Haren. Paban scored more than Rubul in the same examination. Based on the above information, one concludes that among Rabin, Rubul, Haren and Paban, Haren''s score is the lowest.
 
 Identify the nature of the conclusion.
-', solution_md = '**Steps:** Rabin > Haren and Rubul > Haren. Paban > Rubul > Haren. So all three scored more than Haren, and Haren is the lowest: the conclusion is true **(A)**.
+', solution_md = '**Answer: (A) The conclusion is true.**
+
+### The idea
+Put the persons on a ladder. Who scored more stands higher. If A is above B and B is above C, then A is above C too, even if nobody says it.
+
+### This question, step by step
+1. *Rabin and Rubul scored more than Haren*:
+   Rabin > Haren, Rubul > Haren.
+2. *Paban scored more than Rubul*: Paban > Rubul.
+3. Join them: **Paban > Rubul > Haren**. So Paban is above Haren too.
+4. Now ask: is there anyone below Haren? Rabin: no. Rubul: no. Paban: no.
+
+Haren is the lowest. The conclusion is **true**. Option **(A)**.
+
+### Why not the others
+- **(C) uncertain** and **(D) data not sufficient** are the main traps. There **is** something uncertain here: we do not know whether **Rabin** or Paban is on top, and Rabin could be above or below Rubul. But nobody asked that! The conclusion speaks only of the **lowest** place, and that is sure.
+- **(B) false** would need one person below Haren.
+
+### How to test a conclusion
+Try to **break** it: can I give marks so that all the statements are right, but Haren is not the lowest? Haren 40, Rubul more than 40, Paban more than Rubul, Rabin more than 40. No, it does not work. So it is true.
+
+```remember
+True = cannot be broken. False = can never be. Uncertain = sometimes so, sometimes not. **Answer only what the conclusion says**, not everything that is open.
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q23.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '23', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -36429,9 +42285,35 @@ Identify the nature of the conclusion.
 (iv). Mr. Das usually buys lottery tickets on Sunday because one of his close friends had told him that Sunday is his lucky day.
 
 Identify the speculative activity from those narrated above from the codes given below.
-', '**Idea:** a speculative act rests on a guess with no evidence behind it.
+', '**Answer: (D) (iv).**
 
-**Steps:** (i), (ii) and (iii) are based on information (a weather report, a known rally, reviews). Buying lottery tickets because a friend called Sunday a lucky day rests on no evidence at all **(D)**.
+### The idea
+**Speculate** = to guess without sure knowledge, and to act on it. (That is why one also says it of people who buy shares only because of a rumour.) So go to each man and ask: **"What do you base this on?"**
+
+- He has a fact, a report, an experience → a **reasoned** act.
+- He has only a belief or luck → a **speculative** act.
+
+### This question, step by step
+
+| Man | What he does | Based on |
+|---|---|---|
+| (i) Bhuyan | takes the umbrella | the **weather report** ✓ |
+| (ii) Gupta | leaves the office early | a **planned** rally ✓ |
+| (iii) Borah | buys a certain phone | several **reviews** of buyers ✓ |
+| (iv) Das | buys lottery tickets on Sunday | a friend says it is his **lucky day** ✗ |
+
+A day of the week cannot change the draw. It is a pure guess, and the lottery itself is a game of luck, too. Option **(D)**.
+
+### Why not the others
+- **(A) (i)** is the main trap: the weather report can be wrong, so is it not a guess as well? No. It is made from measurements. A forecast is not sure, but it has a **reason**.
+- **(B) (ii)** has the word *anticipating* (= expecting). It sounds like guessing, but the rally was **scheduled** (planned and known).
+- **(C) (iii)**: reviews are the experience of others.
+
+```remember
+Speculative = **no evidence**. It does not matter whether it turns out right in the end. It matters what one knew **before**.
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q24.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following statements: (i). While going out for morning walk, Mr. Bhuyan took the umbrella with him after checking the weather report. (ii)....'), stem_md = 'Consider the following statements:
@@ -36442,9 +42324,35 @@ Identify the speculative activity from those narrated above from the codes given
 (iv). Mr. Das usually buys lottery tickets on Sunday because one of his close friends had told him that Sunday is his lucky day.
 
 Identify the speculative activity from those narrated above from the codes given below.
-', solution_md = '**Idea:** a speculative act rests on a guess with no evidence behind it.
+', solution_md = '**Answer: (D) (iv).**
 
-**Steps:** (i), (ii) and (iii) are based on information (a weather report, a known rally, reviews). Buying lottery tickets because a friend called Sunday a lucky day rests on no evidence at all **(D)**.
+### The idea
+**Speculate** = to guess without sure knowledge, and to act on it. (That is why one also says it of people who buy shares only because of a rumour.) So go to each man and ask: **"What do you base this on?"**
+
+- He has a fact, a report, an experience → a **reasoned** act.
+- He has only a belief or luck → a **speculative** act.
+
+### This question, step by step
+
+| Man | What he does | Based on |
+|---|---|---|
+| (i) Bhuyan | takes the umbrella | the **weather report** ✓ |
+| (ii) Gupta | leaves the office early | a **planned** rally ✓ |
+| (iii) Borah | buys a certain phone | several **reviews** of buyers ✓ |
+| (iv) Das | buys lottery tickets on Sunday | a friend says it is his **lucky day** ✗ |
+
+A day of the week cannot change the draw. It is a pure guess, and the lottery itself is a game of luck, too. Option **(D)**.
+
+### Why not the others
+- **(A) (i)** is the main trap: the weather report can be wrong, so is it not a guess as well? No. It is made from measurements. A forecast is not sure, but it has a **reason**.
+- **(B) (ii)** has the word *anticipating* (= expecting). It sounds like guessing, but the rally was **scheduled** (planned and known).
+- **(C) (iii)**: reviews are the experience of others.
+
+```remember
+Speculative = **no evidence**. It does not matter whether it turns out right in the end. It matters what one knew **before**.
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q24.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -36560,15 +42468,75 @@ EJOTY = 5, 10, 15, 20, 25. Test the rule on **two** full rows before you use it 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'There are twenty people working in an office. The first group of five people works between 8 AM and 2 PM. The second group of ten people works between 10 AM...', 'There are twenty people working in an office. The first group of five people works between 8 AM and 2 PM. The second group of ten people works between 10 AM to 4 PM. The third group of five people works between 12 noon to 6 PM. There are three computers in the office which all employees frequently use. During which of the following hours, the computers are likely to be used most?
-', '**Idea:** the computers are busiest when the most people are in the office.
+', '**Answer: (B) 12 noon to 2 PM.**
 
-**Steps:** from 12 noon to 2 PM all three groups overlap, so all 20 people are present **(B)**. From 2 PM to 4 PM only the second and third groups (15 people) are there.
+### The idea
+The computers are used most when the **most people** are in the office. So count the heads for each part of the day. A small time line does it all.
+
+### This question, step by step
+Draw the three groups:
+
+| Time | Group 1 (5) | Group 2 (10) | Group 3 (5) | In the office |
+|---|---|---|---|---|
+| 8 to 10 | ✓ | | | 5 |
+| 10 to 12 | ✓ | ✓ | | 15 |
+| **12 to 2** | ✓ | ✓ | ✓ | **20** |
+| 2 to 4 | | ✓ | ✓ | 15 |
+| 4 to 6 | | | ✓ | 5 |
+
+From 12 noon to 2 PM all twenty are there. Option **(B)**.
+
+### The short way
+When are **all three** there? The **latest** beginning is 12 noon. The **earliest** end is 2 PM. So from 12 to 2. No table needed.
+
+### Why not the others
+- **(A) 1 PM to 3 PM** is the main trap. From 1 to 2 there are 20, but from 2 to 3 only 15. In (B) it is full **all the time**.
+- **(C) 2 PM to 4 PM**: 15 people.
+- **(D) Cannot be ascertained**: well, strictly we do not know who sits at the computer. But the question says "**likely**" and "all use them frequently". Then more people means more use.
+
+(The number of computers, three, plays no part.)
+
+```remember
+Common time = from the **latest start** to the **earliest end**. The same trick finds a time for a meeting.
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q29.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-29', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'There are twenty people working in an office. The first group of five people works between 8 AM and 2 PM. The second group of ten people works between 10 AM...'), stem_md = 'There are twenty people working in an office. The first group of five people works between 8 AM and 2 PM. The second group of ten people works between 10 AM to 4 PM. The third group of five people works between 12 noon to 6 PM. There are three computers in the office which all employees frequently use. During which of the following hours, the computers are likely to be used most?
-', solution_md = '**Idea:** the computers are busiest when the most people are in the office.
+', solution_md = '**Answer: (B) 12 noon to 2 PM.**
 
-**Steps:** from 12 noon to 2 PM all three groups overlap, so all 20 people are present **(B)**. From 2 PM to 4 PM only the second and third groups (15 people) are there.
+### The idea
+The computers are used most when the **most people** are in the office. So count the heads for each part of the day. A small time line does it all.
+
+### This question, step by step
+Draw the three groups:
+
+| Time | Group 1 (5) | Group 2 (10) | Group 3 (5) | In the office |
+|---|---|---|---|---|
+| 8 to 10 | ✓ | | | 5 |
+| 10 to 12 | ✓ | ✓ | | 15 |
+| **12 to 2** | ✓ | ✓ | ✓ | **20** |
+| 2 to 4 | | ✓ | ✓ | 15 |
+| 4 to 6 | | | ✓ | 5 |
+
+From 12 noon to 2 PM all twenty are there. Option **(B)**.
+
+### The short way
+When are **all three** there? The **latest** beginning is 12 noon. The **earliest** end is 2 PM. So from 12 to 2. No table needed.
+
+### Why not the others
+- **(A) 1 PM to 3 PM** is the main trap. From 1 to 2 there are 20, but from 2 to 3 only 15. In (B) it is full **all the time**.
+- **(C) 2 PM to 4 PM**: 15 people.
+- **(D) Cannot be ascertained**: well, strictly we do not know who sits at the computer. But the question says "**likely**" and "all use them frequently". Then more people means more use.
+
+(The number of computers, three, plays no part.)
+
+```remember
+Common time = from the **latest start** to the **earliest end**. The same trick finds a time for a meeting.
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q29.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '29', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -36604,14 +42572,39 @@ Conclusions:
 (b) Some circles are cubes.
 (c) Some circles are squares.
 (d) All squares are cubes.
-', '**Idea:** use Venn diagrams.
+', '**Answer: (C) Only conclusions (b) and (c) follow.**
 
-**Steps:**
-1. The cubes that are squares are also circles, so some circles are cubes: (b) follows.
-2. All squares are circles, so some circles are squares: (c) follows.
-3. Nothing says all cubes are squares or all squares are cubes, so (a) and (d) do not follow.
+### The idea
+Forget what cubes and circles really are. Draw them as **bags**. *All squares are circles* = the bag of squares lies wholly **inside** the bag of circles. *Some cubes are squares* = the bag of cubes and the bag of squares **overlap**.
 
-So **(C)**.
+### This question, step by step
+Let one thing help you: take a real thing **T** that is a cube **and** a square. (It exists, because of statement 1.)
+
+- T is a square → so it is a circle, too (statement 2).
+- So T is a **cube and a circle** at the same time.
+
+Now the conclusions:
+- **(a) All cubes are circles**: we know it only for T, not for all the other cubes ✗
+- **(b) Some circles are cubes**: T is one ✓
+- **(c) Some circles are squares**: all squares lie in the bag of circles, T for example ✓
+- **(d) All squares are cubes**: we know only that **some** are ✗
+
+(b) and (c). Option **(C)**.
+
+### Why not the others
+- **(B) (a), (b) and (c)** is the main trap: from "some cubes" it makes "all cubes". From *some* one can **never** get *all*.
+- **(A)** and **(D)** fall because of (a) and (d).
+
+### What may be turned round?
+- *Some A are B* → *Some B are A* ✓
+- *All A are B* → *Some B are A* ✓ but **not** *All B are A* ✗ (All dogs are animals. All animals are dogs?)
+- *No A is B* → *No B is A* ✓
+
+```remember
+some + all (joined at the middle word) → **some**. Always look for the one thing T that lies in both bags.
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q30.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Read the following statements and conclusions carefully. Select the set of conclusions which logically follows from the given statements. Choose the correct...'), stem_md = 'Read the following statements and conclusions carefully. Select the set of conclusions which logically follows from the given statements. Choose the correct option from the codes given below:
@@ -36625,14 +42618,39 @@ Conclusions:
 (b) Some circles are cubes.
 (c) Some circles are squares.
 (d) All squares are cubes.
-', solution_md = '**Idea:** use Venn diagrams.
+', solution_md = '**Answer: (C) Only conclusions (b) and (c) follow.**
 
-**Steps:**
-1. The cubes that are squares are also circles, so some circles are cubes: (b) follows.
-2. All squares are circles, so some circles are squares: (c) follows.
-3. Nothing says all cubes are squares or all squares are cubes, so (a) and (d) do not follow.
+### The idea
+Forget what cubes and circles really are. Draw them as **bags**. *All squares are circles* = the bag of squares lies wholly **inside** the bag of circles. *Some cubes are squares* = the bag of cubes and the bag of squares **overlap**.
 
-So **(C)**.
+### This question, step by step
+Let one thing help you: take a real thing **T** that is a cube **and** a square. (It exists, because of statement 1.)
+
+- T is a square → so it is a circle, too (statement 2).
+- So T is a **cube and a circle** at the same time.
+
+Now the conclusions:
+- **(a) All cubes are circles**: we know it only for T, not for all the other cubes ✗
+- **(b) Some circles are cubes**: T is one ✓
+- **(c) Some circles are squares**: all squares lie in the bag of circles, T for example ✓
+- **(d) All squares are cubes**: we know only that **some** are ✗
+
+(b) and (c). Option **(C)**.
+
+### Why not the others
+- **(B) (a), (b) and (c)** is the main trap: from "some cubes" it makes "all cubes". From *some* one can **never** get *all*.
+- **(A)** and **(D)** fall because of (a) and (d).
+
+### What may be turned round?
+- *Some A are B* → *Some B are A* ✓
+- *All A are B* → *Some B are A* ✓ but **not** *All B are A* ✗ (All dogs are animals. All animals are dogs?)
+- *No A is B* → *No B is A* ✓
+
+```remember
+some + all (joined at the middle word) → **some**. Always look for the one thing T that lies in both bags.
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q30.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '30', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -38150,15 +44168,67 @@ Common machines: +1, −1, +2, written backwards, and A ↔ Z (opposite letters 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Complete the series: 17, 13, 11, 7, 5, ?', 'Complete the series: 17, 13, 11, 7, 5, ?
-', '**Steps:** Differences −4, −2, −4, −2 → next −4: 5 − 4 = **1**.
+', '**Answer: (B) 1.**
 
-**Also remember:** alternating differences.
+### The idea
+A number series is like someone walking on stairs. Do not look at the stairs, look at the **steps**: write the difference between the numbers underneath.
+
+### This question, step by step
+
+17 → 13 → 11 → 7 → 5 → ?
+
+Steps: **−4, −2, −4, −2**, ...
+
+The walker takes a big step, a small one, a big one, a small one. Now a big one is due: 5 − 4 = **1**. Option **(B)**.
+
+### Why not the others
+- **The great trap is 3!** The numbers 17, 13, 11, 7, 5 are just the **prime numbers** going down, and then 3 would follow. A fine idea. But look: 3 is **not among the options**. So the examiner had the other rule in mind. If your rule gives a number that is not offered, look for a second rule. Do not doubt the paper at once.
+- **(D) 2** is prime, too. But 3 would have been left out.
+- **(A) −1** = 5 − 6 and **(C) 0** = 5 − 5 do not fit the steps.
+
+### In which order should I look?
+1. Differences: equal, growing, or taking turns?
+2. Multiplied (× 2, × 2 + 1)?
+3. Squares, cubes, primes?
+4. Two series mixed together (each second number)?
+
+```remember
+Write the steps **under** the numbers, always. Steps that take turns (−4, −2, −4, −2) are a favourite.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q31.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Complete the series: 17, 13, 11, 7, 5, ?'), stem_md = 'Complete the series: 17, 13, 11, 7, 5, ?
-', solution_md = '**Steps:** Differences −4, −2, −4, −2 → next −4: 5 − 4 = **1**.
+', solution_md = '**Answer: (B) 1.**
 
-**Also remember:** alternating differences.
+### The idea
+A number series is like someone walking on stairs. Do not look at the stairs, look at the **steps**: write the difference between the numbers underneath.
+
+### This question, step by step
+
+17 → 13 → 11 → 7 → 5 → ?
+
+Steps: **−4, −2, −4, −2**, ...
+
+The walker takes a big step, a small one, a big one, a small one. Now a big one is due: 5 − 4 = **1**. Option **(B)**.
+
+### Why not the others
+- **The great trap is 3!** The numbers 17, 13, 11, 7, 5 are just the **prime numbers** going down, and then 3 would follow. A fine idea. But look: 3 is **not among the options**. So the examiner had the other rule in mind. If your rule gives a number that is not offered, look for a second rule. Do not doubt the paper at once.
+- **(D) 2** is prime, too. But 3 would have been left out.
+- **(A) −1** = 5 − 6 and **(C) 0** = 5 − 5 do not fit the steps.
+
+### In which order should I look?
+1. Differences: equal, growing, or taking turns?
+2. Multiplied (× 2, × 2 + 1)?
+3. Squares, cubes, primes?
+4. Two series mixed together (each second number)?
+
+```remember
+Write the steps **under** the numbers, always. Steps that take turns (−4, −2, −4, −2) are a favourite.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q31.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '31', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -38184,11 +44254,75 @@ Common machines: +1, −1, +2, written backwards, and A ↔ Z (opposite letters 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Complete the series: 4, 9, 19, 39, ?', 'Complete the series: 4, 9, 19, 39, ?
-', '**Steps:** ×2 + 1: 39 × 2 + 1 = **79**.
+', '**Answer: (B) 79.**
+
+### The idea
+Look how fast the numbers grow. If they become about **double** each time, multiplying is at work. Then see what is too much or too little.
+
+### This question, step by step
+1. 4 → 9: the double of 4 is 8, and **1** more = 9
+2. 9 → 19: double 18, + 1 = 19 ✓
+3. 19 → 39: double 38, + 1 = 39 ✓
+4. 39 → ?: double 78, + 1 = **79**
+
+Option **(B)**.
+
+### The second way: steps
+Differences: 5, 10, 20, ... they double too. The next one: 40. 39 + 40 = **79** ✓ Two ways, one answer: now you can be sure.
+
+### Why not the others
+- **(D) 59** = 39 + 20 is the main trap. The last step (20) is simply used once more.
+- **(A) 49** = 39 + 10.
+- **(C) 89** = 39 + 50.
+
+All of them end in 9, as the numbers of the series do. So the last digit does not help. One must calculate.
+
+### Growth tells you the rule
+- grows by nearly the same → **plus**
+- becomes about 2 or 3 times → **times**, with a small + or −
+- grows very fast → **squares, cubes**
+
+```remember
+**× 2 + 1** and **× 2 − 1** are the most asked rules. *3, 7, 15, 31, 63* is the same type.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q33.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-33', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Complete the series: 4, 9, 19, 39, ?'), stem_md = 'Complete the series: 4, 9, 19, 39, ?
-', solution_md = '**Steps:** ×2 + 1: 39 × 2 + 1 = **79**.
+', solution_md = '**Answer: (B) 79.**
+
+### The idea
+Look how fast the numbers grow. If they become about **double** each time, multiplying is at work. Then see what is too much or too little.
+
+### This question, step by step
+1. 4 → 9: the double of 4 is 8, and **1** more = 9
+2. 9 → 19: double 18, + 1 = 19 ✓
+3. 19 → 39: double 38, + 1 = 39 ✓
+4. 39 → ?: double 78, + 1 = **79**
+
+Option **(B)**.
+
+### The second way: steps
+Differences: 5, 10, 20, ... they double too. The next one: 40. 39 + 40 = **79** ✓ Two ways, one answer: now you can be sure.
+
+### Why not the others
+- **(D) 59** = 39 + 20 is the main trap. The last step (20) is simply used once more.
+- **(A) 49** = 39 + 10.
+- **(C) 89** = 39 + 50.
+
+All of them end in 9, as the numbers of the series do. So the last digit does not help. One must calculate.
+
+### Growth tells you the rule
+- grows by nearly the same → **plus**
+- becomes about 2 or 3 times → **times**, with a small + or −
+- grows very fast → **squares, cubes**
+
+```remember
+**× 2 + 1** and **× 2 − 1** are the most asked rules. *3, 7, 15, 31, 63* is the same type.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q33.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '33', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -38214,15 +44348,63 @@ Common machines: +1, −1, +2, written backwards, and A ↔ Z (opposite letters 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Complete the series: 7, 11, 13, 17, 19, ?', 'Complete the series: 7, 11, 13, 17, 19, ?
-', '**Steps:** Prime numbers → **23**.
+', '**Answer: (C) 23.**
 
-**Also remember:** 21 = 3 × 7 is not prime.
+### The idea
+The steps are: 7 → 11 (+4), 11 → 13 (+2), 13 → 17 (+4), 17 → 19 (+2). By the steps the next is +4: 19 + 4 = **23**.
+
+And the numbers themselves? 7, 11, 13, 17, 19: each one can be divided only by 1 and by itself. These are the **prime numbers** in order. The next prime after 19: 20 ✗, 21 = 3 × 7 ✗, 22 ✗, **23** ✓
+
+### This question
+Both rules give **23**. Option **(C)**.
+
+### Why not the others
+- **(A) 21** is the main trap: it comes from 19 + 2, or from the thought "21 looks like a prime". It is 3 × 7.
+- **(B) 29** and **(D) 31** are primes, but one may not jump over 23.
+
+### Compare with its neighbour
+In the same paper stood 17, 13, 11, 7, 5, ? There the primes would have given 3, but it was not offered, and the rule of steps gave 1. Here both rules agree. So always look at the options as well.
+
+### The primes up to 50
+2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47
+
+They look like primes but are not: **21** (3 × 7), **27** (3 × 9), **33** (3 × 11), **39** (3 × 13), **49** (7 × 7), **51** (3 × 17), **91** (7 × 13).
+
+```remember
+Test for 3: add the digits. 2 + 1 = 3 → 21 is divisible by 3. **2** is the only even prime, and 1 is no prime.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q34.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-34', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Complete the series: 7, 11, 13, 17, 19, ?'), stem_md = 'Complete the series: 7, 11, 13, 17, 19, ?
-', solution_md = '**Steps:** Prime numbers → **23**.
+', solution_md = '**Answer: (C) 23.**
 
-**Also remember:** 21 = 3 × 7 is not prime.
+### The idea
+The steps are: 7 → 11 (+4), 11 → 13 (+2), 13 → 17 (+4), 17 → 19 (+2). By the steps the next is +4: 19 + 4 = **23**.
+
+And the numbers themselves? 7, 11, 13, 17, 19: each one can be divided only by 1 and by itself. These are the **prime numbers** in order. The next prime after 19: 20 ✗, 21 = 3 × 7 ✗, 22 ✗, **23** ✓
+
+### This question
+Both rules give **23**. Option **(C)**.
+
+### Why not the others
+- **(A) 21** is the main trap: it comes from 19 + 2, or from the thought "21 looks like a prime". It is 3 × 7.
+- **(B) 29** and **(D) 31** are primes, but one may not jump over 23.
+
+### Compare with its neighbour
+In the same paper stood 17, 13, 11, 7, 5, ? There the primes would have given 3, but it was not offered, and the rule of steps gave 1. Here both rules agree. So always look at the options as well.
+
+### The primes up to 50
+2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47
+
+They look like primes but are not: **21** (3 × 7), **27** (3 × 9), **33** (3 × 11), **39** (3 × 13), **49** (7 × 7), **51** (3 × 17), **91** (7 × 13).
+
+```remember
+Test for 3: add the digits. 2 + 1 = 3 → 21 is divisible by 3. **2** is the only even prime, and 1 is no prime.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q34.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '34', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -38248,15 +44430,75 @@ Common machines: +1, −1, +2, written backwards, and A ↔ Z (opposite letters 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Complete the series: KUZ, MOX, OIV, QET, ?', 'Complete the series: KUZ, MOX, OIV, QET, ?
-', '**Steps:** 1st letters +2 (K M O Q **S**); 2nd are the vowels going back (U O I E **A**); 3rd −2 (Z X V T **R**) → **SAR**.
+', '**Answer: (C) SAR.**
 
-**Also remember:** treat each letter position as its own series.
+### The idea
+Three letters stand together, but they are **three separate lines** that walk side by side. Do not read KUZ as a word. Write them one under the other and read **downwards**.
+
+### This question, step by step
+
+| 1st | 2nd | 3rd |
+|---|---|---|
+| K | U | Z |
+| M | O | X |
+| O | I | V |
+| Q | E | T |
+| **S** | **A** | **R** |
+
+1. **First letters:** K, M, O, Q: each time one letter is jumped over (+2) → **S**.
+2. **Middle letters:** U, O, I, E: the **vowels** backwards (A E I O U) → **A**.
+3. **Last letters:** Z, X, V, T: backwards, one jumped over (−2) → **R**.
+
+**SAR**. Option **(C)**.
+
+### Why not the others
+All four begin with S and end with R. (Look at the options first!) So only the **middle** letter decides, and you need just one line: vowels backwards → A. Ten seconds.
+- **(B) SUR** is the main trap: the vowels begin again with U. But A has not yet come.
+- **(A) SDR** and **(D) SMR** have consonants in the middle.
+
+(U → O → I → E → A by numbers: 21, 15, 9, 5, 1. The steps −6, −6, −4, −4 look confusing. That is the sign: think of vowels, not of numbers.)
+
+```remember
+1. Look what the options have **in common**. 2. Work only on the letter that differs. Help: E = 5, J = 10, O = 15, T = 20, Y = 25 (**EJOTY**).
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q35.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-35', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Complete the series: KUZ, MOX, OIV, QET, ?'), stem_md = 'Complete the series: KUZ, MOX, OIV, QET, ?
-', solution_md = '**Steps:** 1st letters +2 (K M O Q **S**); 2nd are the vowels going back (U O I E **A**); 3rd −2 (Z X V T **R**) → **SAR**.
+', solution_md = '**Answer: (C) SAR.**
 
-**Also remember:** treat each letter position as its own series.
+### The idea
+Three letters stand together, but they are **three separate lines** that walk side by side. Do not read KUZ as a word. Write them one under the other and read **downwards**.
+
+### This question, step by step
+
+| 1st | 2nd | 3rd |
+|---|---|---|
+| K | U | Z |
+| M | O | X |
+| O | I | V |
+| Q | E | T |
+| **S** | **A** | **R** |
+
+1. **First letters:** K, M, O, Q: each time one letter is jumped over (+2) → **S**.
+2. **Middle letters:** U, O, I, E: the **vowels** backwards (A E I O U) → **A**.
+3. **Last letters:** Z, X, V, T: backwards, one jumped over (−2) → **R**.
+
+**SAR**. Option **(C)**.
+
+### Why not the others
+All four begin with S and end with R. (Look at the options first!) So only the **middle** letter decides, and you need just one line: vowels backwards → A. Ten seconds.
+- **(B) SUR** is the main trap: the vowels begin again with U. But A has not yet come.
+- **(A) SDR** and **(D) SMR** have consonants in the middle.
+
+(U → O → I → E → A by numbers: 21, 15, 9, 5, 1. The steps −6, −6, −4, −4 look confusing. That is the sign: think of vowels, not of numbers.)
+
+```remember
+1. Look what the options have **in common**. 2. Work only on the letter that differs. Help: E = 5, J = 10, O = 15, T = 20, Y = 25 (**EJOTY**).
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q35.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '35', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -38282,15 +44524,55 @@ Common machines: +1, −1, +2, written backwards, and A ↔ Z (opposite letters 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Complete the analogy: Light : Sun :: Heat : ?', 'Complete the analogy: Light : Sun :: Heat : ?
-', '**Steps:** Light comes from the sun; heat from **fire**.
+', '**Answer: (C) Fire.**
 
-**Also remember:** say the first pair as a sentence.
+### The idea
+An analogy is a small sentence with the middle left out. Find the sentence for the first pair, and say the **same sentence** with the second.
+
+*Light : Sun* → "**Light comes from** the sun."
+
+### This question
+*Heat : ?* → "**Heat comes from** ___." → from **fire**. Option **(C)**.
+
+### Why not the others
+- **(D) Star** is the main trap, and a clever one. The sun **is** a star, so *sun* and *star* seem to be a pair. And a star gives heat, too. But on earth nobody gets warm from the stars. The relation is *what we feel : where we get it from*, and our natural example for heat is the fire.
+- **(B) Moon**: *sun* and *moon* go together in every song. But the moon gives no heat. It does not even have light of its own.
+- **(A) Smoke** also comes **from** fire. It is a product, not a source. The direction is wrong.
+
+### Make the sentence as sharp as needed
+If two options fit, make the sentence more exact. "Light comes from the sun" lets *star* in. "The best known source of light is the sun" → "the best known source of heat is the **fire**". Now only one is left.
+
+```remember
+Do not look for words that **go together**, look for the same **relation**. Say it aloud, with the same words, in the same **direction**.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q36.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Complete the analogy: Light : Sun :: Heat : ?'), stem_md = 'Complete the analogy: Light : Sun :: Heat : ?
-', solution_md = '**Steps:** Light comes from the sun; heat from **fire**.
+', solution_md = '**Answer: (C) Fire.**
 
-**Also remember:** say the first pair as a sentence.
+### The idea
+An analogy is a small sentence with the middle left out. Find the sentence for the first pair, and say the **same sentence** with the second.
+
+*Light : Sun* → "**Light comes from** the sun."
+
+### This question
+*Heat : ?* → "**Heat comes from** ___." → from **fire**. Option **(C)**.
+
+### Why not the others
+- **(D) Star** is the main trap, and a clever one. The sun **is** a star, so *sun* and *star* seem to be a pair. And a star gives heat, too. But on earth nobody gets warm from the stars. The relation is *what we feel : where we get it from*, and our natural example for heat is the fire.
+- **(B) Moon**: *sun* and *moon* go together in every song. But the moon gives no heat. It does not even have light of its own.
+- **(A) Smoke** also comes **from** fire. It is a product, not a source. The direction is wrong.
+
+### Make the sentence as sharp as needed
+If two options fit, make the sentence more exact. "Light comes from the sun" lets *star* in. "The best known source of light is the sun" → "the best known source of heat is the **fire**". Now only one is left.
+
+```remember
+Do not look for words that **go together**, look for the same **relation**. Say it aloud, with the same words, in the same **direction**.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q36.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '36', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -38316,15 +44598,71 @@ Common machines: +1, −1, +2, written backwards, and A ↔ Z (opposite letters 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Complete the analogy: Odometer : Mileage :: Compass : ?', 'Complete the analogy: Odometer : Mileage :: Compass : ?
-', '**Steps:** An odometer measures mileage; a compass shows **direction**.
+', '**Answer: (D) Direction.**
 
-**Also remember:** say the first pair as a sentence.
+### The idea
+Make a sentence: "An **odometer** tells me the **mileage**", that is, how many kilometres (miles) the car has run. So: *instrument : what it shows*.
+
+### This question
+"A **compass** tells me the ___" → the **direction**. Its needle always points north. Option **(D)**.
+
+### Why not the others
+- **(C) Needle** is the main trap: a compass has a needle. But a needle is a **part** of it, not what it shows. Turn it to the first pair: is mileage a part of the odometer? No.
+- **(B) Hiking**: one takes a compass on a hike. That would be the relation *thing : where one uses it*.
+- **(A) Speed** is shown by the **speedometer**. It stands there because one thinks of the car.
+
+### Instruments that APSC may ask, and what they show
+- **speedometer**: speed
+- **barometer**: air pressure
+- **thermometer**: temperature
+- **hygrometer**: moisture of the air
+- **hydrometer**: density of a liquid (battery acid!)
+- **anemometer**: speed of the wind
+- **seismograph**: earthquakes
+- **lactometer**: purity of milk
+- **altimeter**: height
+
+You know more of them from your own subject: *ammeter, voltmeter, megger* (insulation resistance).
+
+```remember
+**hygro** = moisture, **hydro** = water, **baro** = weight, **odo** = way (as in ex-*odus*, the way out).
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q37.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Complete the analogy: Odometer : Mileage :: Compass : ?'), stem_md = 'Complete the analogy: Odometer : Mileage :: Compass : ?
-', solution_md = '**Steps:** An odometer measures mileage; a compass shows **direction**.
+', solution_md = '**Answer: (D) Direction.**
 
-**Also remember:** say the first pair as a sentence.
+### The idea
+Make a sentence: "An **odometer** tells me the **mileage**", that is, how many kilometres (miles) the car has run. So: *instrument : what it shows*.
+
+### This question
+"A **compass** tells me the ___" → the **direction**. Its needle always points north. Option **(D)**.
+
+### Why not the others
+- **(C) Needle** is the main trap: a compass has a needle. But a needle is a **part** of it, not what it shows. Turn it to the first pair: is mileage a part of the odometer? No.
+- **(B) Hiking**: one takes a compass on a hike. That would be the relation *thing : where one uses it*.
+- **(A) Speed** is shown by the **speedometer**. It stands there because one thinks of the car.
+
+### Instruments that APSC may ask, and what they show
+- **speedometer**: speed
+- **barometer**: air pressure
+- **thermometer**: temperature
+- **hygrometer**: moisture of the air
+- **hydrometer**: density of a liquid (battery acid!)
+- **anemometer**: speed of the wind
+- **seismograph**: earthquakes
+- **lactometer**: purity of milk
+- **altimeter**: height
+
+You know more of them from your own subject: *ammeter, voltmeter, megger* (insulation resistance).
+
+```remember
+**hygro** = moisture, **hydro** = water, **baro** = weight, **odo** = way (as in ex-*odus*, the way out).
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q37.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '37', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -38350,15 +44688,67 @@ Common machines: +1, −1, +2, written backwards, and A ↔ Z (opposite letters 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Complete the analogy: Optimist : Cheerful :: Pessimist : ?', 'Complete the analogy: Optimist : Cheerful :: Pessimist : ?
-', '**Steps:** An optimist is cheerful; a pessimist is **gloomy**.
+', '**Answer: (A) Gloomy.**
 
-**Also remember:** say the first pair as a sentence.
+### The idea, as a story
+A glass of water stands on the table. The **optimist** says: "Nice, still half full!" and is cheerful. The **pessimist** says: "Half empty already. Soon it will be gone," and hangs his head.
+
+Latin *optimus* = the best, *pessimus* = the worst. The one expects the best, the other the worst.
+
+### This question
+Sentence: "An optimist is by nature **cheerful**." → "A pessimist is by nature **gloomy**." *Gloomy* = dark and sad. (*Gloom* = half darkness.) Option **(A)**.
+
+### Why not the others
+- **(B) Mean** (= nasty, or stingy) is the main trap. It is a bad quality, and pessimist sounds bad. But a pessimist does nothing bad to anyone. He only sees everything black.
+- **(C) Petty** = small-minded, busy with trifles.
+- **(D) Helpful**: a good quality, no link.
+
+*Second check:* optimist ↔ pessimist are opposites. So the second words should be opposites too: **cheerful ↔ gloomy** ✓. Cheerful ↔ mean? No.
+
+### More people in *-ist*
+- **altruist**: thinks of others
+- **egoist**: thinks of himself
+- **realist**: sees things as they are
+- **philanthropist**: gives for mankind
+- **atheist**: believes in no God
+
+```remember
+In an analogy with opposites on the left, there must be opposites on the right. **o**ptimist = **o**pen sky, **p**essimist = **p**itch dark.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q38.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-38', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Complete the analogy: Optimist : Cheerful :: Pessimist : ?'), stem_md = 'Complete the analogy: Optimist : Cheerful :: Pessimist : ?
-', solution_md = '**Steps:** An optimist is cheerful; a pessimist is **gloomy**.
+', solution_md = '**Answer: (A) Gloomy.**
 
-**Also remember:** say the first pair as a sentence.
+### The idea, as a story
+A glass of water stands on the table. The **optimist** says: "Nice, still half full!" and is cheerful. The **pessimist** says: "Half empty already. Soon it will be gone," and hangs his head.
+
+Latin *optimus* = the best, *pessimus* = the worst. The one expects the best, the other the worst.
+
+### This question
+Sentence: "An optimist is by nature **cheerful**." → "A pessimist is by nature **gloomy**." *Gloomy* = dark and sad. (*Gloom* = half darkness.) Option **(A)**.
+
+### Why not the others
+- **(B) Mean** (= nasty, or stingy) is the main trap. It is a bad quality, and pessimist sounds bad. But a pessimist does nothing bad to anyone. He only sees everything black.
+- **(C) Petty** = small-minded, busy with trifles.
+- **(D) Helpful**: a good quality, no link.
+
+*Second check:* optimist ↔ pessimist are opposites. So the second words should be opposites too: **cheerful ↔ gloomy** ✓. Cheerful ↔ mean? No.
+
+### More people in *-ist*
+- **altruist**: thinks of others
+- **egoist**: thinks of himself
+- **realist**: sees things as they are
+- **philanthropist**: gives for mankind
+- **atheist**: believes in no God
+
+```remember
+In an analogy with opposites on the left, there must be opposites on the right. **o**ptimist = **o**pen sky, **p**essimist = **p**itch dark.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q38.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '38', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -38384,15 +44774,81 @@ Common machines: +1, −1, +2, written backwards, and A ↔ Z (opposite letters 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Complete the analogy: Pen : Poet :: Needle : ?', 'Complete the analogy: Pen : Poet :: Needle : ?
-', '**Steps:** The tool and its user: needle – **tailor**.
+', '**Answer: (D) Tailor.**
 
-**Also remember:** say the first pair as a sentence.
+### The idea
+Sentence for the first pair: "The **pen** is the tool of the **poet**." So: *tool : the person who works with it*.
+
+### This question
+"The **needle** is the tool of the ___" → **tailor**. Option **(D)**.
+
+### Why not the others
+- **(A) Thread** is the main trap: needle and thread belong together like bread and butter. But thread is no person. Test it on the first pair: that would be *pen : ink*, not *pen : poet*.
+- **(C) Sewing** is the **activity**. The first pair would then have to be *pen : writing*.
+- **(B) Button** is what one sews on.
+
+See how the examiner has built it: all four have to do with the needle. So "belongs together" is of no use. Only the **kind** of relation decides: is it a person, a thing, a deed?
+
+### Pairs of the same type
+- scalpel : surgeon
+- chisel : sculptor (also carpenter)
+- plough : farmer
+- anvil : blacksmith
+- brush : painter
+- trowel : mason
+- awl : cobbler
+
+### The most asked relations
+1. tool : user (here)
+2. tool : what it does (*knife : cut*)
+3. worker : place (*doctor : hospital*)
+4. part : whole (*wheel : car*)
+5. cause : effect (*virus : flu*)
+
+```remember
+First ask: what **kind of word** stands at the second place? *Poet* = a **person**. So strike out all that is no person: only the tailor is left.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q39.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-39', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Complete the analogy: Pen : Poet :: Needle : ?'), stem_md = 'Complete the analogy: Pen : Poet :: Needle : ?
-', solution_md = '**Steps:** The tool and its user: needle – **tailor**.
+', solution_md = '**Answer: (D) Tailor.**
 
-**Also remember:** say the first pair as a sentence.
+### The idea
+Sentence for the first pair: "The **pen** is the tool of the **poet**." So: *tool : the person who works with it*.
+
+### This question
+"The **needle** is the tool of the ___" → **tailor**. Option **(D)**.
+
+### Why not the others
+- **(A) Thread** is the main trap: needle and thread belong together like bread and butter. But thread is no person. Test it on the first pair: that would be *pen : ink*, not *pen : poet*.
+- **(C) Sewing** is the **activity**. The first pair would then have to be *pen : writing*.
+- **(B) Button** is what one sews on.
+
+See how the examiner has built it: all four have to do with the needle. So "belongs together" is of no use. Only the **kind** of relation decides: is it a person, a thing, a deed?
+
+### Pairs of the same type
+- scalpel : surgeon
+- chisel : sculptor (also carpenter)
+- plough : farmer
+- anvil : blacksmith
+- brush : painter
+- trowel : mason
+- awl : cobbler
+
+### The most asked relations
+1. tool : user (here)
+2. tool : what it does (*knife : cut*)
+3. worker : place (*doctor : hospital*)
+4. part : whole (*wheel : car*)
+5. cause : effect (*virus : flu*)
+
+```remember
+First ask: what **kind of word** stands at the second place? *Poet* = a **person**. So strike out all that is no person: only the tailor is left.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q39.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '39', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -38418,15 +44874,69 @@ Common machines: +1, −1, +2, written backwards, and A ↔ Z (opposite letters 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Complete the analogy: Exercise : Gym :: Eating : ?', 'Complete the analogy: Exercise : Gym :: Eating : ?
-', '**Steps:** The activity and its place: eating – **restaurant**.
+', '**Answer: (D) Restaurant.**
 
-**Also remember:** say the first pair as a sentence.
+### The idea
+Sentence: "One does **exercise** in a **gym**." So: *activity : the place for it*.
+
+### This question
+"One does the **eating** in a ___" → **restaurant**. Option **(D)**.
+
+### Why not the others
+Again first look at the **kind of word**: *gym* is a **place**. Which options are places? Only one!
+- **(A) Food** is the main trap: *eating* and *food* belong together most closely. But food is the **thing** that one eats, not the place. The first pair would then have to be *exercise : dumb-bell*.
+- **(B) Dieting** and **(C) Fitness** are baits for those who think of the gym: gym, diet, fitness. They belong to the **first** pair, not to *eating*.
+
+In analogies this is a common trick: one or two options fit well to the first pair. But the answer must fit to the **third** word.
+
+### Pairs of the same type
+- prayer : temple
+- trial : court
+- experiment : laboratory
+- treatment : hospital
+- shopping : market
+- generation of power : power station
+
+And with the same idea *thing : place where it is kept*: money : bank, books : library, bees : apiary, birds : aviary, grain : granary, aeroplanes : hangar.
+
+```remember
+1. Which **kind** of word is at place two (person, place, thing, deed)? 2. Strike out all others. 3. Only then make the sentence. Often step 2 is enough.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q40.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-40', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Complete the analogy: Exercise : Gym :: Eating : ?'), stem_md = 'Complete the analogy: Exercise : Gym :: Eating : ?
-', solution_md = '**Steps:** The activity and its place: eating – **restaurant**.
+', solution_md = '**Answer: (D) Restaurant.**
 
-**Also remember:** say the first pair as a sentence.
+### The idea
+Sentence: "One does **exercise** in a **gym**." So: *activity : the place for it*.
+
+### This question
+"One does the **eating** in a ___" → **restaurant**. Option **(D)**.
+
+### Why not the others
+Again first look at the **kind of word**: *gym* is a **place**. Which options are places? Only one!
+- **(A) Food** is the main trap: *eating* and *food* belong together most closely. But food is the **thing** that one eats, not the place. The first pair would then have to be *exercise : dumb-bell*.
+- **(B) Dieting** and **(C) Fitness** are baits for those who think of the gym: gym, diet, fitness. They belong to the **first** pair, not to *eating*.
+
+In analogies this is a common trick: one or two options fit well to the first pair. But the answer must fit to the **third** word.
+
+### Pairs of the same type
+- prayer : temple
+- trial : court
+- experiment : laboratory
+- treatment : hospital
+- shopping : market
+- generation of power : power station
+
+And with the same idea *thing : place where it is kept*: money : bank, books : library, bees : apiary, birds : aviary, grain : granary, aeroplanes : hangar.
+
+```remember
+1. Which **kind** of word is at place two (person, place, thing, deed)? 2. Strike out all others. 3. Only then make the sentence. Often step 2 is enough.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q40.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '40', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -38452,15 +44962,79 @@ Common machines: +1, −1, +2, written backwards, and A ↔ Z (opposite letters 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'One morning U and V were talking to each other face-to-face at a crossing. If V''s shadow was exactly to the left of U, which direction was U facing?', 'One morning U and V were talking to each other face-to-face at a crossing. If V''s shadow was exactly to the left of U, which direction was U facing?
-', '**Steps:** Morning sun in the east → shadows point **west**. So U''s left = west → U faces **North**.
+', '**Answer: (C) North.**
 
-**Also remember:** evening shadows point east.
+### The idea
+The sun rises in the **east**. A shadow always falls on the side **away** from the sun. So in the morning every shadow points to the **west**.
+
+```formula
+morning: shadow → **west**.   evening: shadow → **east**.
+```
+
+### This question, step by step
+1. Morning → V''s shadow points west.
+2. The shadow lies to the **left of U**. So U''s left hand points **west**.
+3. In which direction do I look when my left hand is in the west? Stand up and try: face to the north, right hand east, left hand west ✓
+
+U faces **north**. Option **(C)**. (And V, who stands opposite, looks south. V''s shadow falls to V''s own **right**.)
+
+### Why not the others
+- **(D) South** is the main trap. It comes out when one takes the shadow at **V''s** left, or thinks of the evening. The question says "to the left of **U**".
+- **(A) East** or **(B) West**: then the shadow would lie in front of U or behind, not at the side.
+
+### A small map for all such questions
+Draw a cross: N at the top, E on the right, S below, W on the left. Put U in the middle with an arrow upwards. Whoever faces north has left = west, right = east, just as on paper.
+
+| Facing | Left | Right |
+|---|---|---|
+| North | West | East |
+| East | North | South |
+| South | East | West |
+| West | South | North |
+
+```remember
+Shadow to the **left** in the **morning** → facing **north**. In the evening → south. At 12 noon such questions are not asked: the shadow is too short.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q41.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-41', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'One morning U and V were talking to each other face-to-face at a crossing. If V''s shadow was exactly to the left of U, which direction was U facing?'), stem_md = 'One morning U and V were talking to each other face-to-face at a crossing. If V''s shadow was exactly to the left of U, which direction was U facing?
-', solution_md = '**Steps:** Morning sun in the east → shadows point **west**. So U''s left = west → U faces **North**.
+', solution_md = '**Answer: (C) North.**
 
-**Also remember:** evening shadows point east.
+### The idea
+The sun rises in the **east**. A shadow always falls on the side **away** from the sun. So in the morning every shadow points to the **west**.
+
+```formula
+morning: shadow → **west**.   evening: shadow → **east**.
+```
+
+### This question, step by step
+1. Morning → V''s shadow points west.
+2. The shadow lies to the **left of U**. So U''s left hand points **west**.
+3. In which direction do I look when my left hand is in the west? Stand up and try: face to the north, right hand east, left hand west ✓
+
+U faces **north**. Option **(C)**. (And V, who stands opposite, looks south. V''s shadow falls to V''s own **right**.)
+
+### Why not the others
+- **(D) South** is the main trap. It comes out when one takes the shadow at **V''s** left, or thinks of the evening. The question says "to the left of **U**".
+- **(A) East** or **(B) West**: then the shadow would lie in front of U or behind, not at the side.
+
+### A small map for all such questions
+Draw a cross: N at the top, E on the right, S below, W on the left. Put U in the middle with an arrow upwards. Whoever faces north has left = west, right = east, just as on paper.
+
+| Facing | Left | Right |
+|---|---|---|
+| North | West | East |
+| East | North | South |
+| South | East | West |
+| West | South | North |
+
+```remember
+Shadow to the **left** in the **morning** → facing **north**. In the evening → south. At 12 noon such questions are not asked: the shadow is too short.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q41.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '41', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -38486,11 +45060,69 @@ Common machines: +1, −1, +2, written backwards, and A ↔ Z (opposite letters 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A man walks 5 km towards south and then turns to the right. After walking 3 km, he turns to the left and walks 5 km. Now in which direction is he from the...', 'A man walks 5 km towards south and then turns to the right. After walking 3 km, he turns to the left and walks 5 km. Now in which direction is he from the starting place?
-', '**Steps:** South 5, west 3, south 5 → 10 km south, 3 km west → **South-West**.
+', '**Answer: (D) South-West.**
+
+### The idea
+In such questions do not turn yourself round in your head. Take a pen, make a dot, and draw every step with an arrow. North is always at the top.
+
+The only hard thing are the turns. When you walk to the **south** (down on the paper), your right hand is in the **west** (left on the paper!). Turn the sheet upside down if you do not believe it.
+
+### This question, step by step
+1. Start. 5 km **south** ↓
+2. Turn right: from south to the right = **west** ← 3 km
+3. Turn left: from west to the left = **south** ↓ 5 km
+4. Add up: south 5 + 5 = **10 km**, west **3 km**.
+
+He is below and to the left of the start → **South-West**. Option **(D)**.
+
+(The straight way would be √(10² + 3²) = √109 ≈ 10.4 km, if someone should ask.)
+
+### Why not the others
+- **Main trap:** to take "right" as the right side of the **paper**. Then one ends in the South-**East**. It is not offered, so you would notice it.
+- **(B) South** forgets the 3 km to the west.
+- **(A) West** and **(C) North-West** forget the 10 km to the south.
+
+### The turning wheel
+N → E → S → W → N: each step is a **right** turn. Backwards: a **left** turn. From S one step to the right on the wheel: W ✓. From W one back: S ✓.
+
+```remember
+"Never Eat Soggy Waffles" = N, E, S, W, clockwise. Right = forward in the row, left = back.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q42.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-42', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A man walks 5 km towards south and then turns to the right. After walking 3 km, he turns to the left and walks 5 km. Now in which direction is he from the...'), stem_md = 'A man walks 5 km towards south and then turns to the right. After walking 3 km, he turns to the left and walks 5 km. Now in which direction is he from the starting place?
-', solution_md = '**Steps:** South 5, west 3, south 5 → 10 km south, 3 km west → **South-West**.
+', solution_md = '**Answer: (D) South-West.**
+
+### The idea
+In such questions do not turn yourself round in your head. Take a pen, make a dot, and draw every step with an arrow. North is always at the top.
+
+The only hard thing are the turns. When you walk to the **south** (down on the paper), your right hand is in the **west** (left on the paper!). Turn the sheet upside down if you do not believe it.
+
+### This question, step by step
+1. Start. 5 km **south** ↓
+2. Turn right: from south to the right = **west** ← 3 km
+3. Turn left: from west to the left = **south** ↓ 5 km
+4. Add up: south 5 + 5 = **10 km**, west **3 km**.
+
+He is below and to the left of the start → **South-West**. Option **(D)**.
+
+(The straight way would be √(10² + 3²) = √109 ≈ 10.4 km, if someone should ask.)
+
+### Why not the others
+- **Main trap:** to take "right" as the right side of the **paper**. Then one ends in the South-**East**. It is not offered, so you would notice it.
+- **(B) South** forgets the 3 km to the west.
+- **(A) West** and **(C) North-West** forget the 10 km to the south.
+
+### The turning wheel
+N → E → S → W → N: each step is a **right** turn. Backwards: a **left** turn. From S one step to the right on the wheel: W ✓. From W one back: S ✓.
+
+```remember
+"Never Eat Soggy Waffles" = N, E, S, W, clockwise. Right = forward in the row, left = back.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q42.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '42', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -38516,11 +45148,75 @@ Common machines: +1, −1, +2, written backwards, and A ↔ Z (opposite letters 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A boy rode his bicycle northward, then turned left and rode 1 km and again turned left and rode 2 km. He found himself 1 km west of his starting point. How...', 'A boy rode his bicycle northward, then turned left and rode 1 km and again turned left and rode 2 km. He found himself 1 km west of his starting point. How far did he ride northward initially?
-', '**Steps:** North $x$, west 1, south 2 → ends $(x - 2)$ north and 1 west. It is exactly 1 km west → $x - 2 = 0$ → **2 km**.
+', '**Answer: (B) 2 km.**
+
+### The idea
+Up and down on the map belong together, left and right belong together. They do not mix. If at the end he is **exactly west** of the start, then he is neither higher nor lower than it. So all his way **up** must be equal to all his way **down**.
+
+### This question, step by step
+1. North: x km ↑ (unknown)
+2. Left from north = **west** ←: 1 km
+3. Left from west = **south** ↓: 2 km
+4. At the end: 1 km west of the start, not north or south of it.
+5. So up = down: x = **2 km**.
+
+Option **(B)**. The path looks like a door: up on one side, across at the top, down on the other side.
+
+### Why not the others
+- **(A) 1 km** is the main trap: the number stands twice in the question. But with x = 1 he would end 1 km **below** the line, in the south-west.
+- **(C) 3 km** = 1 + 2: all numbers added. Then he would end 1 km too high, in the north-west.
+- **(D) 5 km** likewise.
+
+### The short method for all such questions
+Make two accounts:
+
+| North − South | East − West |
+|---|---|
+| x − 2 | −1 |
+
+"1 km west of the start" means: first account 0, second −1. So x − 2 = 0.
+
+```remember
+Left turns from north: N → W → S → E. "**Exactly** west" means: the north-south account is **zero**.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q44.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-44', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A boy rode his bicycle northward, then turned left and rode 1 km and again turned left and rode 2 km. He found himself 1 km west of his starting point. How...'), stem_md = 'A boy rode his bicycle northward, then turned left and rode 1 km and again turned left and rode 2 km. He found himself 1 km west of his starting point. How far did he ride northward initially?
-', solution_md = '**Steps:** North $x$, west 1, south 2 → ends $(x - 2)$ north and 1 west. It is exactly 1 km west → $x - 2 = 0$ → **2 km**.
+', solution_md = '**Answer: (B) 2 km.**
+
+### The idea
+Up and down on the map belong together, left and right belong together. They do not mix. If at the end he is **exactly west** of the start, then he is neither higher nor lower than it. So all his way **up** must be equal to all his way **down**.
+
+### This question, step by step
+1. North: x km ↑ (unknown)
+2. Left from north = **west** ←: 1 km
+3. Left from west = **south** ↓: 2 km
+4. At the end: 1 km west of the start, not north or south of it.
+5. So up = down: x = **2 km**.
+
+Option **(B)**. The path looks like a door: up on one side, across at the top, down on the other side.
+
+### Why not the others
+- **(A) 1 km** is the main trap: the number stands twice in the question. But with x = 1 he would end 1 km **below** the line, in the south-west.
+- **(C) 3 km** = 1 + 2: all numbers added. Then he would end 1 km too high, in the north-west.
+- **(D) 5 km** likewise.
+
+### The short method for all such questions
+Make two accounts:
+
+| North − South | East − West |
+|---|---|
+| x − 2 | −1 |
+
+"1 km west of the start" means: first account 0, second −1. So x − 2 = 0.
+
+```remember
+Left turns from north: N → W → S → E. "**Exactly** west" means: the north-south account is **zero**.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q44.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '44', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -38546,11 +45242,77 @@ Common machines: +1, −1, +2, written backwards, and A ↔ Z (opposite letters 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Some boys are sitting in three rows, all facing north. A is in the middle row, P is just to the right of A in the same row, Q is just behind P, and R is in...', 'Some boys are sitting in three rows, all facing north. A is in the middle row, P is just to the right of A in the same row, Q is just behind P, and R is in the north of A. In which direction of R is Q?
-', '**Steps:** Facing north, right = east: P east of A; Q south of P; R north of A → Q is **South-East** of R.
+', '**Answer: (D) South-East.**
+
+### The idea
+All face **north**. That is the lucky case: then the paper is right as it is. North is up, right is right (east), and *behind* is down (south). So just draw the places.
+
+### This question, step by step
+Three rows, A in the middle one:
+
+| | | |
+|---|---|---|
+| Front row (north) | **R** | |
+| Middle row | **A** | **P** |
+| Back row (south) | | **Q** |
+
+1. P is to the right of A → east of A.
+2. Q is **behind** P. P looks north, so behind = south.
+3. R is north of A → in the front row.
+4. Now stand at **R** and look for **Q**: down and to the right = **south-east**.
+
+Option **(D)**.
+
+### Why not the others
+- **(C) North-West** is the main trap: this is the direction of **R as seen from Q**. The question is: "In which direction **of R** is Q?" So you stand at R.
+- **(A) South** forgets that P is one place to the right.
+- **(B) South-West** comes when one puts P to the left. This would be right if all faced **south**.
+
+### Where do I stand?
+"Q is in which direction **of** R", "**from** R", "**with respect to** R": always stand at **R**. Put your finger on R first, then look.
+
+```remember
+The word after **of / from** is my own place. If the answer is turned right round (SE instead of NW), I stood at the wrong man.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q45.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-45', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Some boys are sitting in three rows, all facing north. A is in the middle row, P is just to the right of A in the same row, Q is just behind P, and R is in...'), stem_md = 'Some boys are sitting in three rows, all facing north. A is in the middle row, P is just to the right of A in the same row, Q is just behind P, and R is in the north of A. In which direction of R is Q?
-', solution_md = '**Steps:** Facing north, right = east: P east of A; Q south of P; R north of A → Q is **South-East** of R.
+', solution_md = '**Answer: (D) South-East.**
+
+### The idea
+All face **north**. That is the lucky case: then the paper is right as it is. North is up, right is right (east), and *behind* is down (south). So just draw the places.
+
+### This question, step by step
+Three rows, A in the middle one:
+
+| | | |
+|---|---|---|
+| Front row (north) | **R** | |
+| Middle row | **A** | **P** |
+| Back row (south) | | **Q** |
+
+1. P is to the right of A → east of A.
+2. Q is **behind** P. P looks north, so behind = south.
+3. R is north of A → in the front row.
+4. Now stand at **R** and look for **Q**: down and to the right = **south-east**.
+
+Option **(D)**.
+
+### Why not the others
+- **(C) North-West** is the main trap: this is the direction of **R as seen from Q**. The question is: "In which direction **of R** is Q?" So you stand at R.
+- **(A) South** forgets that P is one place to the right.
+- **(B) South-West** comes when one puts P to the left. This would be right if all faced **south**.
+
+### Where do I stand?
+"Q is in which direction **of** R", "**from** R", "**with respect to** R": always stand at **R**. Put your finger on R first, then look.
+
+```remember
+The word after **of / from** is my own place. If the answer is turned right round (SE instead of NW), I stood at the wrong man.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q45.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '45', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -38576,15 +45338,81 @@ Common machines: +1, −1, +2, written backwards, and A ↔ Z (opposite letters 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A cube is painted blue on two adjacent surfaces, black on the surfaces opposite to the blue surfaces and green on the remaining surfaces. Now the cube is...', 'A cube is painted blue on two adjacent surfaces, black on the surfaces opposite to the blue surfaces and green on the remaining surfaces. Now the cube is cut into 216 smaller cubes of equal sizes. Find the number of cubes with no surface painted.
-', '**Steps:** All six faces painted; $n = 6$ → unpainted $= (n - 2)^3 = 4^3 = $ **64**.
+', '**Answer: (D) 64.**
 
-**Also remember:** colours do not matter here.
+### The idea
+A painted cube is like a loaf of bread. The paint is the **crust**. We look for the pieces that have no crust: the soft **inside**. To get at it, cut off one layer on each side: left and right, top and bottom, front and back. So every edge becomes **2** shorter.
+
+```formula
+cubes without paint = (n − 2)³,   n = small cubes along one edge
+```
+
+### This question, step by step
+1. Are **all** six sides painted? 2 blue + 2 black (opposite) + 2 green (the rest) = 6 ✓. So the colours do not matter. They are only there to frighten you.
+2. n: 216 = 6 × 6 × 6 → **n = 6**.
+3. Inside: 6 − 2 = 4 → 4 × 4 × 4 = **64**.
+
+Option **(D)**.
+
+### Why not the others
+- **(B) 48** is the main trap: it is the number with **two** painted sides (12 × 4, see below).
+- **(A) 56** and **(C) 32**: not a cube number (4³ = 64, 3³ = 27). The inside of a cube is again a cube, so the answer **must** be a cube number. Only 64 is one. Solved without any calculation!
+
+### All four kinds for n = 6
+
+| Painted sides | Where | How many |
+|---|---|---|
+| 3 | corners | 8 |
+| 2 | edges | 12 × 4 = 48 |
+| 1 | middle of the faces | 6 × 16 = 96 |
+| 0 | inside | 64 |
+
+Sum: 8 + 48 + 96 + 64 = 216 ✓
+
+```remember
+Corners always **8**. Edges 12(n−2). Faces 6(n−2)². Inside (n−2)³.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q47.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-47', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A cube is painted blue on two adjacent surfaces, black on the surfaces opposite to the blue surfaces and green on the remaining surfaces. Now the cube is...'), stem_md = 'A cube is painted blue on two adjacent surfaces, black on the surfaces opposite to the blue surfaces and green on the remaining surfaces. Now the cube is cut into 216 smaller cubes of equal sizes. Find the number of cubes with no surface painted.
-', solution_md = '**Steps:** All six faces painted; $n = 6$ → unpainted $= (n - 2)^3 = 4^3 = $ **64**.
+', solution_md = '**Answer: (D) 64.**
 
-**Also remember:** colours do not matter here.
+### The idea
+A painted cube is like a loaf of bread. The paint is the **crust**. We look for the pieces that have no crust: the soft **inside**. To get at it, cut off one layer on each side: left and right, top and bottom, front and back. So every edge becomes **2** shorter.
+
+```formula
+cubes without paint = (n − 2)³,   n = small cubes along one edge
+```
+
+### This question, step by step
+1. Are **all** six sides painted? 2 blue + 2 black (opposite) + 2 green (the rest) = 6 ✓. So the colours do not matter. They are only there to frighten you.
+2. n: 216 = 6 × 6 × 6 → **n = 6**.
+3. Inside: 6 − 2 = 4 → 4 × 4 × 4 = **64**.
+
+Option **(D)**.
+
+### Why not the others
+- **(B) 48** is the main trap: it is the number with **two** painted sides (12 × 4, see below).
+- **(A) 56** and **(C) 32**: not a cube number (4³ = 64, 3³ = 27). The inside of a cube is again a cube, so the answer **must** be a cube number. Only 64 is one. Solved without any calculation!
+
+### All four kinds for n = 6
+
+| Painted sides | Where | How many |
+|---|---|---|
+| 3 | corners | 8 |
+| 2 | edges | 12 × 4 = 48 |
+| 1 | middle of the faces | 6 × 16 = 96 |
+| 0 | inside | 64 |
+
+Sum: 8 + 48 + 96 + 64 = 216 ✓
+
+```remember
+Corners always **8**. Edges 12(n−2). Faces 6(n−2)². Inside (n−2)³.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q47.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '47', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -38610,15 +45438,61 @@ Common machines: +1, −1, +2, written backwards, and A ↔ Z (opposite letters 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A dice is numbered from 1 to 6 in different ways. If 1 is adjacent to 2, 4 and 6, then which of the following statements is necessarily true?', 'A dice is numbered from 1 to 6 in different ways. If 1 is adjacent to 2, 4 and 6, then which of the following statements is necessarily true?
-', '**Steps:** 1 touches four faces: 2, 4, 6 and one of 3/5; the other is opposite 1. The face opposite 1 touches all four of 1''s neighbours, which include the other of 3/5 → **3 and 5 are adjacent**.
+', '**Answer: (C) 3 is adjacent to 5.**
 
-**Also remember:** each face has 4 neighbours and 1 opposite.
+### The idea
+Take a box in your hand. Each side touches **four** others and has **one** opposite to it. So for the 1 there are 4 neighbours and 1 opposite.
+
+### This question, step by step
+1. Neighbours of 1 that are given: 2, 4, 6. That makes three. One neighbour is still missing.
+2. Left over are **3** and **5**. One of them is the fourth neighbour, the other one is **opposite** to 1. We do not know which.
+3. Say 5 is opposite to 1 (the 1 on top, 5 at the bottom). Then the walls are 2, 4, 6 and **3**. The bottom touches all walls. So 3 touches 5 ✓
+4. Say 3 is opposite. Then 3 is at the bottom, and 5 is a wall. Again they touch ✓
+
+In **both** cases 3 and 5 are adjacent. Option **(C)**.
+
+### Why not the others
+The question says **necessarily true** = true in every possible case.
+- **(B) 1 is adjacent to 3** is the main trap: it **may** be so (first case), but it need not (second case).
+- **(A) 2 is opposite to 6**: may be. 2 could also be opposite to 4.
+- **(D) 3 is opposite to 5**: never. One of them is a wall and the other the bottom.
+
+(On a usual dice 1 is opposite to 6. This one is numbered "in different ways", so do not use that.)
+
+```remember
+Top and bottom touch **all four walls**. "**Necessarily**" → try every case; one counterexample kills an option.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q48.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-48', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A dice is numbered from 1 to 6 in different ways. If 1 is adjacent to 2, 4 and 6, then which of the following statements is necessarily true?'), stem_md = 'A dice is numbered from 1 to 6 in different ways. If 1 is adjacent to 2, 4 and 6, then which of the following statements is necessarily true?
-', solution_md = '**Steps:** 1 touches four faces: 2, 4, 6 and one of 3/5; the other is opposite 1. The face opposite 1 touches all four of 1''s neighbours, which include the other of 3/5 → **3 and 5 are adjacent**.
+', solution_md = '**Answer: (C) 3 is adjacent to 5.**
 
-**Also remember:** each face has 4 neighbours and 1 opposite.
+### The idea
+Take a box in your hand. Each side touches **four** others and has **one** opposite to it. So for the 1 there are 4 neighbours and 1 opposite.
+
+### This question, step by step
+1. Neighbours of 1 that are given: 2, 4, 6. That makes three. One neighbour is still missing.
+2. Left over are **3** and **5**. One of them is the fourth neighbour, the other one is **opposite** to 1. We do not know which.
+3. Say 5 is opposite to 1 (the 1 on top, 5 at the bottom). Then the walls are 2, 4, 6 and **3**. The bottom touches all walls. So 3 touches 5 ✓
+4. Say 3 is opposite. Then 3 is at the bottom, and 5 is a wall. Again they touch ✓
+
+In **both** cases 3 and 5 are adjacent. Option **(C)**.
+
+### Why not the others
+The question says **necessarily true** = true in every possible case.
+- **(B) 1 is adjacent to 3** is the main trap: it **may** be so (first case), but it need not (second case).
+- **(A) 2 is opposite to 6**: may be. 2 could also be opposite to 4.
+- **(D) 3 is opposite to 5**: never. One of them is a wall and the other the bottom.
+
+(On a usual dice 1 is opposite to 6. This one is numbered "in different ways", so do not use that.)
+
+```remember
+Top and bottom touch **all four walls**. "**Necessarily**" → try every case; one counterexample kills an option.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q48.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '48', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -40777,9 +47651,29 @@ Which statement must be true?
 (iv). It is a programme designed to ensure sustainable development of the tea gardens.
 
 Select the correct answer from the codes given below.
-', '**Idea:** Mission Basundhara (launched in 2021, with Basundhara 2.0 and 3.0 later) is the Revenue and Disaster Management Department''s drive to clear land-record work.
+', '**Answer: (B) (i) and (iii) are correct.**
 
-**Steps:** it lets people apply online for land services such as mutation, partition, conversion and settlement, so (i) and (iii) are true **(B)**. It is not an employment or tea-garden programme.
+### The idea
+The name tells the story. ***Basundhara*** means **the earth, land**. So the mission is about **land**.
+
+For many families in Assam the land papers are not in order. The land still stands in the name of a dead grandfather, or it was never registered. To change it one had to run to the circle office for years. In **October 2021** the government started **Mission Basundhara**: apply online, and the old cases are cleared in a fixed time. Later came 2.0 and 3.0.
+
+### This question, step by step
+- **(i)** By the **Revenue** and Disaster Management Department: true. Land records belong to the revenue department.
+- **(ii)** To create jobs: no, it is about land papers ✗
+- **(iii)** To make land revenue services easier for citizens: true ✓
+- **(iv)** For the tea gardens: no ✗
+
+So (i) and (iii). Option **(B)**.
+
+### Why not the others
+**(A)** and **(D)** contain (i), which is right, but join it with a wrong aim. Aims like "jobs" and "sustainable development" sound good for every scheme. This is the trap. Hold on to the meaning of the name.
+
+```remember
+Basundhara → land → Revenue department. Orunodoi → money for women of poor families. Mission Amrit Sarovar → ponds. Ask first: what does the name mean?
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q4.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following statements regarding ''Mission Basundhara'' launched by the Government of Assam: (i). It is a flagship programme launched by the...'), stem_md = 'Consider the following statements regarding ''Mission Basundhara'' launched by the Government of Assam:
@@ -40790,9 +47684,29 @@ Select the correct answer from the codes given below.
 (iv). It is a programme designed to ensure sustainable development of the tea gardens.
 
 Select the correct answer from the codes given below.
-', solution_md = '**Idea:** Mission Basundhara (launched in 2021, with Basundhara 2.0 and 3.0 later) is the Revenue and Disaster Management Department''s drive to clear land-record work.
+', solution_md = '**Answer: (B) (i) and (iii) are correct.**
 
-**Steps:** it lets people apply online for land services such as mutation, partition, conversion and settlement, so (i) and (iii) are true **(B)**. It is not an employment or tea-garden programme.
+### The idea
+The name tells the story. ***Basundhara*** means **the earth, land**. So the mission is about **land**.
+
+For many families in Assam the land papers are not in order. The land still stands in the name of a dead grandfather, or it was never registered. To change it one had to run to the circle office for years. In **October 2021** the government started **Mission Basundhara**: apply online, and the old cases are cleared in a fixed time. Later came 2.0 and 3.0.
+
+### This question, step by step
+- **(i)** By the **Revenue** and Disaster Management Department: true. Land records belong to the revenue department.
+- **(ii)** To create jobs: no, it is about land papers ✗
+- **(iii)** To make land revenue services easier for citizens: true ✓
+- **(iv)** For the tea gardens: no ✗
+
+So (i) and (iii). Option **(B)**.
+
+### Why not the others
+**(A)** and **(D)** contain (i), which is right, but join it with a wrong aim. Aims like "jobs" and "sustainable development" sound good for every scheme. This is the trap. Hold on to the meaning of the name.
+
+```remember
+Basundhara → land → Revenue department. Orunodoi → money for women of poor families. Mission Amrit Sarovar → ponds. Ask first: what does the name mean?
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q4.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '4', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -40825,9 +47739,29 @@ Select the correct answer from the codes given below.
 (iv). The NRC is governed by the National Register of Citizens Act, 1985.
 
 Select the statement/statements which is/are **not correct**.
-', '**Idea:** the NRC update in Assam follows the Assam Accord''s cut-off date of 24 March 1971, using the 1951 NRC and electoral rolls up to 1971 as "legacy data".
+', '**Answer: (D) (iv) only.**
 
-**Steps:** (i), (ii) and (iii) describe it correctly. There is no "National Register of Citizens Act, 1985": the NRC works under the Citizenship Act, 1955 and the Citizenship (Registration of Citizens and Issue of National Identity Cards) Rules, 2003. So only (iv) is not correct **(D)**.
+### The idea, as a story
+After 1947, and again in 1971, many people crossed into Assam. Who is a citizen, and who came later? This question led to a six-year movement (1979 to 1985). It ended with the **Assam Accord** of 15 August 1985. The accord fixed one date: whoever came **after 24 March 1971** is a foreigner.
+
+But how to prove when a family came? With old papers. There was an NRC of **1951** and there were voters'' lists up to **1971**. If your father''s or grandfather''s name is in one of them ("legacy data"), your family belongs. This is what "updating the NRC" means.
+
+### This question, step by step
+- **(i)** Root in the Assam Accord, 1985: true.
+- **(ii)** A list of all legal citizens of Assam: true.
+- **(iii)** Based on the 1951 NRC and voters'' lists up to 1971: true.
+- **(iv)** "National Register of Citizens **Act**, 1985": **there is no such Act**. The NRC works under the **Citizenship Act, 1955** and the Citizenship **Rules, 2003**.
+
+The question asks for what is **not** correct: only (iv). Option **(D)**.
+
+### Why not the others
+The trap is the year 1985. It is right for the Accord, so a false Act with the same year sounds right too. An accord is an agreement, not a law.
+
+```remember
+1951 first NRC → 1955 Citizenship Act → 24 March 1971 cut-off → 1985 Assam Accord (Section 6A was added to the Act) → final list 31 August 2019.
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q6.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following statements is/are not correct with regard to National Register of Citizens, Assam: (i). The present NRC has its root in the Assam...'), stem_md = 'Which of the following statements is/are **not correct** with regard to National Register of Citizens, Assam:
@@ -40838,9 +47772,29 @@ Select the statement/statements which is/are **not correct**.
 (iv). The NRC is governed by the National Register of Citizens Act, 1985.
 
 Select the statement/statements which is/are **not correct**.
-', solution_md = '**Idea:** the NRC update in Assam follows the Assam Accord''s cut-off date of 24 March 1971, using the 1951 NRC and electoral rolls up to 1971 as "legacy data".
+', solution_md = '**Answer: (D) (iv) only.**
 
-**Steps:** (i), (ii) and (iii) describe it correctly. There is no "National Register of Citizens Act, 1985": the NRC works under the Citizenship Act, 1955 and the Citizenship (Registration of Citizens and Issue of National Identity Cards) Rules, 2003. So only (iv) is not correct **(D)**.
+### The idea, as a story
+After 1947, and again in 1971, many people crossed into Assam. Who is a citizen, and who came later? This question led to a six-year movement (1979 to 1985). It ended with the **Assam Accord** of 15 August 1985. The accord fixed one date: whoever came **after 24 March 1971** is a foreigner.
+
+But how to prove when a family came? With old papers. There was an NRC of **1951** and there were voters'' lists up to **1971**. If your father''s or grandfather''s name is in one of them ("legacy data"), your family belongs. This is what "updating the NRC" means.
+
+### This question, step by step
+- **(i)** Root in the Assam Accord, 1985: true.
+- **(ii)** A list of all legal citizens of Assam: true.
+- **(iii)** Based on the 1951 NRC and voters'' lists up to 1971: true.
+- **(iv)** "National Register of Citizens **Act**, 1985": **there is no such Act**. The NRC works under the **Citizenship Act, 1955** and the Citizenship **Rules, 2003**.
+
+The question asks for what is **not** correct: only (iv). Option **(D)**.
+
+### Why not the others
+The trap is the year 1985. It is right for the Accord, so a false Act with the same year sounds right too. An accord is an agreement, not a law.
+
+```remember
+1951 first NRC → 1955 Citizenship Act → 24 March 1971 cut-off → 1985 Assam Accord (Section 6A was added to the Act) → final list 31 August 2019.
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q6.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '6', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -40873,9 +47827,29 @@ Select the statement/statements which is/are **not correct**.
 | (b) Nayanmoni Saikia | (ii) Boxing |
 | (c) Jintimani Kalita | (iii) Athletics |
 | (d) Amlan Borgohain | (iv) Lawn Ball |
-', '**Idea:** four sportspersons from Assam.
+', '**Answer: (C) (a)-(ii), (b)-(iv), (c)-(i), (d)-(iii).**
 
-**Steps:** Jamuna Boro is a boxer (world championship medallist); Nayanmoni Saikia won gold in women''s fours lawn bowls at the 2022 Commonwealth Games; Jintimani Kalita is a cricketer (Assam, Mumbai Indians in the WPL); Amlan Borgohain is a sprinter (athletics). So (a)-(ii), (b)-(iv), (c)-(i), (d)-(iii) **(C)**.
+### The idea
+In a matching question you do not need all four. Find the one or two you are sure of, and strike out options.
+
+### The four stars of Assam
+- **Jamuna Boro**, from a small village in Sonitpur. She sold vegetables with her mother and first learnt wushu. Then she took up **boxing** and won a bronze medal at the World Championship in 2019.
+- **Nayanmoni Saikia**, from Golaghat, a police officer. In 2022 four Indian women won a gold medal at the Commonwealth Games in a game that hardly anyone in India knew: **lawn bowls**. She was one of the four.
+- **Jintimani Kalita**, an all-rounder in **cricket**. She played for Mumbai Indians in the first Women''s Premier League.
+- **Amlan Borgohain**, from Jorhat, the fastest man of India in his time: national records in the 100 m and 200 m. **Athletics**.
+
+### This question, step by step
+1. Lawn bowls → Nayanmoni Saikia: (b)-(iv). Only **(C)** has it. Finished!
+2. Check: Jamuna Boro, boxing (a)-(ii) ✓.
+
+### Why not the others
+**(B)** has Jamuna Boro right, but puts Nayanmoni into cricket and Jintimani into lawn bowls. This is the main trap.
+
+```remember
+Other names from Assam: Lovlina Borgohain (boxing, Olympic bronze 2021), Hima Das (400 m), Riyan Parag (cricket). Two Borgohains: Lovlina boxes, Amlan runs.
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q7.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the pairs given below and choose the correct match from the codes given below: | Names (Sportsperson) | Sports associated with | |---|---| | (a)...'), stem_md = 'Match the pairs given below and choose the correct match from the codes given below:
@@ -40886,9 +47860,29 @@ Select the statement/statements which is/are **not correct**.
 | (b) Nayanmoni Saikia | (ii) Boxing |
 | (c) Jintimani Kalita | (iii) Athletics |
 | (d) Amlan Borgohain | (iv) Lawn Ball |
-', solution_md = '**Idea:** four sportspersons from Assam.
+', solution_md = '**Answer: (C) (a)-(ii), (b)-(iv), (c)-(i), (d)-(iii).**
 
-**Steps:** Jamuna Boro is a boxer (world championship medallist); Nayanmoni Saikia won gold in women''s fours lawn bowls at the 2022 Commonwealth Games; Jintimani Kalita is a cricketer (Assam, Mumbai Indians in the WPL); Amlan Borgohain is a sprinter (athletics). So (a)-(ii), (b)-(iv), (c)-(i), (d)-(iii) **(C)**.
+### The idea
+In a matching question you do not need all four. Find the one or two you are sure of, and strike out options.
+
+### The four stars of Assam
+- **Jamuna Boro**, from a small village in Sonitpur. She sold vegetables with her mother and first learnt wushu. Then she took up **boxing** and won a bronze medal at the World Championship in 2019.
+- **Nayanmoni Saikia**, from Golaghat, a police officer. In 2022 four Indian women won a gold medal at the Commonwealth Games in a game that hardly anyone in India knew: **lawn bowls**. She was one of the four.
+- **Jintimani Kalita**, an all-rounder in **cricket**. She played for Mumbai Indians in the first Women''s Premier League.
+- **Amlan Borgohain**, from Jorhat, the fastest man of India in his time: national records in the 100 m and 200 m. **Athletics**.
+
+### This question, step by step
+1. Lawn bowls → Nayanmoni Saikia: (b)-(iv). Only **(C)** has it. Finished!
+2. Check: Jamuna Boro, boxing (a)-(ii) ✓.
+
+### Why not the others
+**(B)** has Jamuna Boro right, but puts Nayanmoni into cricket and Jintimani into lawn bowls. This is the main trap.
+
+```remember
+Other names from Assam: Lovlina Borgohain (boxing, Olympic bronze 2021), Hima Das (400 m), Riyan Parag (cricket). Two Borgohains: Lovlina boxes, Amlan runs.
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q7.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '7', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -41103,13 +48097,30 @@ Second Bharat Ratna for Assam: the first was Gopinath Bordoloi (1999). The bridg
 (iv). take necessary steps to provide safeguard to the language
 
 Select the correct answer from the codes given below.
-', '**Idea:** "Dhrupadi" means classical. Assamese, with Marathi, Pali, Prakrit and Bengali, was declared a classical language on 3 October 2024.
+', '**Answer: (B) (ii), (iii) and (iv) are correct.**
 
-**Steps:**
-1. The Ministry of Education''s list of benefits: two major international awards every year for eminent scholars, a Centre of Excellence for studies in the language, and professional chairs for classical languages in central universities. So (ii) and (iii) are true.
-2. Grants to foreign universities (i) are not part of the scheme, so every option with (i) is out. That leaves **(B)**, which reads (iv) as the general duty to protect and promote the language.
+### The idea, as a story
+Some Indian languages are not only old, but have an old **literature** of their own. For them the government made a special title in 2004: **classical language**, in Assamese *Dhrupadi bhasha*. Tamil was the first.
 
-**Note:** (iv) is not one of the listed benefits in so many words; (B) is the only option without the false statement (i).
+Assam waited long. On **3 October 2024** Assamese got the title, together with Marathi, Bengali, Pali and Prakrit. The proof was old: the *Charyapada* songs, copper plates, and Madhab Kandali''s Ramayana of the 14th century, the first in a modern north Indian language.
+
+### What does the title bring?
+- two big **international awards** every year for scholars (iii) ✓
+- **professional chairs** for the language in central universities (ii) ✓
+- a centre of excellence, so steps to **protect** the language (iv) ✓
+
+All this is work **in India**. Nothing is said of paying universities in **other countries**: (i) ✗.
+
+So (ii), (iii), (iv). Option **(B)**.
+
+### Why not the others
+**(A)**, **(C)** and **(D)** all contain (i). So this one false statement decides the whole question. The trap is that it sounds generous and modern.
+
+```remember
+11 classical languages now: Tamil (2004), Sanskrit, Telugu, Kannada, Malayalam, Odia (2014), and five in 2024: Marathi, Bengali, **Assamese**, Pali, Prakrit.
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q15.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'eiped-2024-15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Assamese language has been declared as a Dhrupadi language. Consequent to this declaration, the Union Government is required to (i). offer financial grant...'), stem_md = 'Assamese language has been declared as a Dhrupadi language. Consequent to this declaration, the Union Government is required to
@@ -41120,13 +48131,30 @@ Select the correct answer from the codes given below.
 (iv). take necessary steps to provide safeguard to the language
 
 Select the correct answer from the codes given below.
-', solution_md = '**Idea:** "Dhrupadi" means classical. Assamese, with Marathi, Pali, Prakrit and Bengali, was declared a classical language on 3 October 2024.
+', solution_md = '**Answer: (B) (ii), (iii) and (iv) are correct.**
 
-**Steps:**
-1. The Ministry of Education''s list of benefits: two major international awards every year for eminent scholars, a Centre of Excellence for studies in the language, and professional chairs for classical languages in central universities. So (ii) and (iii) are true.
-2. Grants to foreign universities (i) are not part of the scheme, so every option with (i) is out. That leaves **(B)**, which reads (iv) as the general duty to protect and promote the language.
+### The idea, as a story
+Some Indian languages are not only old, but have an old **literature** of their own. For them the government made a special title in 2004: **classical language**, in Assamese *Dhrupadi bhasha*. Tamil was the first.
 
-**Note:** (iv) is not one of the listed benefits in so many words; (B) is the only option without the false statement (i).
+Assam waited long. On **3 October 2024** Assamese got the title, together with Marathi, Bengali, Pali and Prakrit. The proof was old: the *Charyapada* songs, copper plates, and Madhab Kandali''s Ramayana of the 14th century, the first in a modern north Indian language.
+
+### What does the title bring?
+- two big **international awards** every year for scholars (iii) ✓
+- **professional chairs** for the language in central universities (ii) ✓
+- a centre of excellence, so steps to **protect** the language (iv) ✓
+
+All this is work **in India**. Nothing is said of paying universities in **other countries**: (i) ✗.
+
+So (ii), (iii), (iv). Option **(B)**.
+
+### Why not the others
+**(A)**, **(C)** and **(D)** all contain (i). So this one false statement decides the whole question. The trap is that it sounds generous and modern.
+
+```remember
+11 classical languages now: Tamil (2004), Sanskrit, Telugu, Kannada, Malayalam, Odia (2014), and five in 2024: Marathi, Bengali, **Assamese**, Pali, Prakrit.
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q15.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -41157,11 +48185,29 @@ Select the correct answer from the codes given below.
 (ii). e-Prastuti ensures uniformity in all Assam Government Websites.
 (iii). e-Prastuti ensures consistent, accurate and updated content in the Government Websites.
 (iv). e-Prastuti ensures upgradation of Website development skills of Government employees through training and workshop.
-', '**Idea:** ePrastuti is the Government of Assam''s flagship project to standardise the websites of all its departments, districts and bodies on one website framework (nodal department: Information Technology; built by NIC Assam).
+', '**Answer: (A) Only (i).**
 
-**Steps:**
-1. Uniform websites (ii), regularly updated content (iii) and training of master trainers and content managers through workshops (iv) are what the project''s own guidelines describe.
-2. (i) is the odd one out: it is a state government project about websites, not a project to digitise the public administration system. So only (i) is not correct **(A)**.
+### The idea
+Look at the websites of ten government offices a few years ago: ten designs, old phone numbers, no Assamese, some not working on a phone. A citizen gets lost. So the Government of Assam started **e-Prastuti**: one common frame for **all** its websites, simple, the same everywhere, and always up to date.
+
+### This question, step by step
+We look for the statement that is **not** correct.
+
+- **(ii)** Uniform websites: true, that is the main aim.
+- **(iii)** Correct and up to date content: true.
+- **(iv)** Training of government staff through workshops: true. They have to keep the pages up to date themselves.
+- **(i)** "A project by the National **Information** Centre, Assam, to standardize and digitize websites **and the public administration system**": wrong. It is a project of the **Government of Assam** (Information Technology department). The NIC only builds the technical part. And NIC means National **Informatics** Centre. Also, it is about websites, not about the whole administration.
+
+So only (i). Option **(A)**.
+
+### Why not the others
+**(B)** and **(C)** would call (ii) false as well, but uniform sites are the very heart of the project. The trap in (i) is small: one wrong word, and one claim too many. In "find the wrong statement" read every name slowly.
+
+```remember
+NIC = National **Informatics** Centre. *Prastuti* = preparation, presentation.
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q20.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'eiped-2024-20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following statements and select the statement/statements which is/are not correct: (i). e-Prastuti is a project by the National Information...'), stem_md = 'Consider the following statements and select the statement/statements which is/are **not correct**:
@@ -41170,11 +48216,29 @@ Select the correct answer from the codes given below.
 (ii). e-Prastuti ensures uniformity in all Assam Government Websites.
 (iii). e-Prastuti ensures consistent, accurate and updated content in the Government Websites.
 (iv). e-Prastuti ensures upgradation of Website development skills of Government employees through training and workshop.
-', solution_md = '**Idea:** ePrastuti is the Government of Assam''s flagship project to standardise the websites of all its departments, districts and bodies on one website framework (nodal department: Information Technology; built by NIC Assam).
+', solution_md = '**Answer: (A) Only (i).**
 
-**Steps:**
-1. Uniform websites (ii), regularly updated content (iii) and training of master trainers and content managers through workshops (iv) are what the project''s own guidelines describe.
-2. (i) is the odd one out: it is a state government project about websites, not a project to digitise the public administration system. So only (i) is not correct **(A)**.
+### The idea
+Look at the websites of ten government offices a few years ago: ten designs, old phone numbers, no Assamese, some not working on a phone. A citizen gets lost. So the Government of Assam started **e-Prastuti**: one common frame for **all** its websites, simple, the same everywhere, and always up to date.
+
+### This question, step by step
+We look for the statement that is **not** correct.
+
+- **(ii)** Uniform websites: true, that is the main aim.
+- **(iii)** Correct and up to date content: true.
+- **(iv)** Training of government staff through workshops: true. They have to keep the pages up to date themselves.
+- **(i)** "A project by the National **Information** Centre, Assam, to standardize and digitize websites **and the public administration system**": wrong. It is a project of the **Government of Assam** (Information Technology department). The NIC only builds the technical part. And NIC means National **Informatics** Centre. Also, it is about websites, not about the whole administration.
+
+So only (i). Option **(A)**.
+
+### Why not the others
+**(B)** and **(C)** would call (ii) false as well, but uniform sites are the very heart of the project. The trap in (i) is small: one wrong word, and one claim too many. In "find the wrong statement" read every name slowly.
+
+```remember
+NIC = National **Informatics** Centre. *Prastuti* = preparation, presentation.
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q20.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -41200,15 +48264,49 @@ Select the correct answer from the codes given below.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In which year was Assam separated from Bengal and made a Chief Commissioner''s province?', 'In which year was Assam separated from Bengal and made a Chief Commissioner''s province?
-', '**Idea:** In **1874** Assam became a Chief Commissioner''s province with Shillong as capital.
+', '**Answer: (C) 1874.**
 
-**Also remember:** 1905: it joined ''Eastern Bengal and Assam'' (Partition of Bengal).
+### The idea, as a story
+After the Treaty of Yandaboo (1826) Assam fell to the British. They did not know what to do with it, so they hung it on to **Bengal**. The ruler sat far away in Calcutta. Nearly 50 years long Assam was a neglected corner.
+
+But then tea became big business, and the hills had to be watched. Bengal was too large for one man. So in **1874** the British cut Assam out and made it a province of its own under a **Chief Commissioner**. The first one was Colonel Keatinge. The capital was the cool hill town of **Shillong**. To give the poor province more income, they added Sylhet.
+
+### This question
+Separated from Bengal, Chief Commissioner''s province: **1874**. Option **(C)**.
+
+### Why not the others
+- **(A) 1905** is the main trap. That year Curzon divided Bengal, and Assam was **joined** with East Bengal: "Eastern Bengal and Assam". Just the opposite of being separated.
+- **(D) 1857** is the great revolt. In Assam Maniram Dewan was hanged in 1858.
+- **(B) 1947** is independence. Sylhet then went to Pakistan.
+
+```remember
+1826 British → **1874** own province → 1905 joined with East Bengal → 1912 own again → 1921 Governor''s province → 1947.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q56.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-56', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In which year was Assam separated from Bengal and made a Chief Commissioner''s province?'), stem_md = 'In which year was Assam separated from Bengal and made a Chief Commissioner''s province?
-', solution_md = '**Idea:** In **1874** Assam became a Chief Commissioner''s province with Shillong as capital.
+', solution_md = '**Answer: (C) 1874.**
 
-**Also remember:** 1905: it joined ''Eastern Bengal and Assam'' (Partition of Bengal).
+### The idea, as a story
+After the Treaty of Yandaboo (1826) Assam fell to the British. They did not know what to do with it, so they hung it on to **Bengal**. The ruler sat far away in Calcutta. Nearly 50 years long Assam was a neglected corner.
+
+But then tea became big business, and the hills had to be watched. Bengal was too large for one man. So in **1874** the British cut Assam out and made it a province of its own under a **Chief Commissioner**. The first one was Colonel Keatinge. The capital was the cool hill town of **Shillong**. To give the poor province more income, they added Sylhet.
+
+### This question
+Separated from Bengal, Chief Commissioner''s province: **1874**. Option **(C)**.
+
+### Why not the others
+- **(A) 1905** is the main trap. That year Curzon divided Bengal, and Assam was **joined** with East Bengal: "Eastern Bengal and Assam". Just the opposite of being separated.
+- **(D) 1857** is the great revolt. In Assam Maniram Dewan was hanged in 1858.
+- **(B) 1947** is independence. Sylhet then went to Pakistan.
+
+```remember
+1826 British → **1874** own province → 1905 joined with East Bengal → 1912 own again → 1921 Governor''s province → 1947.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q56.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-56', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '56', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -41234,11 +48332,55 @@ Select the correct answer from the codes given below.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Who among the following from Assam participated in the Round Table Conference in London in 1930?', 'Who among the following from Assam participated in the Round Table Conference in London in 1930?
-', '**Idea:** **Chandradhar Barua**, Jonaki-era poet, represented Assam (''Other Provinces'') at the First Round Table Conference.
+', '**Answer: (C) Chandradhar Barua.**
+
+### The idea, as a story
+In 1930 the British called Indians to London to talk about a new constitution: the **First Round Table Conference**. But who went? The Congress did **not**. Gandhiji had just made the Salt March, and most Congress leaders were in jail.
+
+So look at the list with this one thought: **a Congress leader cannot be the answer.**
+
+- Tarun Ram Phukan: Congress ✗
+- Gopinath Bordoloi: Congress ✗
+- Bijoy Bhagawati: a Congress and trade union man ✗
+- **Chandradhar Barua**: a poet and tea planter of Jorhat, member of the legislature, not a man of the Congress movement ✓
+
+He went to London for Assam. Option **(C)**.
+
+### Why not the others
+- **(B) Gopinath Bordoloi** is the main trap, because his name comes first to mind in every Assam question. But his great days came later: Premier in 1938, and in 1946 he saved Assam from being put into Group C with Bengal.
+- **(A) Tarun Ram Phukan** ("Deshbhakta") was the first president of the Assam Congress in 1921.
+
+```remember
+Three conferences: 1930 (without Congress), 1931 (Gandhiji went), 1932 (without Congress). Chandradhar Barua is also known for poems and plays of the Jonaki age, such as *Ranjan*.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q59.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-59', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who among the following from Assam participated in the Round Table Conference in London in 1930?'), stem_md = 'Who among the following from Assam participated in the Round Table Conference in London in 1930?
-', solution_md = '**Idea:** **Chandradhar Barua**, Jonaki-era poet, represented Assam (''Other Provinces'') at the First Round Table Conference.
+', solution_md = '**Answer: (C) Chandradhar Barua.**
+
+### The idea, as a story
+In 1930 the British called Indians to London to talk about a new constitution: the **First Round Table Conference**. But who went? The Congress did **not**. Gandhiji had just made the Salt March, and most Congress leaders were in jail.
+
+So look at the list with this one thought: **a Congress leader cannot be the answer.**
+
+- Tarun Ram Phukan: Congress ✗
+- Gopinath Bordoloi: Congress ✗
+- Bijoy Bhagawati: a Congress and trade union man ✗
+- **Chandradhar Barua**: a poet and tea planter of Jorhat, member of the legislature, not a man of the Congress movement ✓
+
+He went to London for Assam. Option **(C)**.
+
+### Why not the others
+- **(B) Gopinath Bordoloi** is the main trap, because his name comes first to mind in every Assam question. But his great days came later: Premier in 1938, and in 1946 he saved Assam from being put into Group C with Bengal.
+- **(A) Tarun Ram Phukan** ("Deshbhakta") was the first president of the Assam Congress in 1921.
+
+```remember
+Three conferences: 1930 (without Congress), 1931 (Gandhiji went), 1932 (without Congress). Chandradhar Barua is also known for poems and plays of the Jonaki age, such as *Ranjan*.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q59.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-59', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '59', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -41264,15 +48406,49 @@ Select the correct answer from the codes given below.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which Ahom king built the famous Dhodar Ali road from Kamargaon, Golaghat to Joypur, Dibrugarh?', 'Which Ahom king built the famous Dhodar Ali road from Kamargaon, Golaghat to Joypur, Dibrugarh?
-', '**Idea:** **Gadadhar Singha** (1681–96) built the Dhodar Ali with labour of the poor (''dhodar'' = idle).
+', '**Answer: (B) Gadadhar Singha.**
 
-**Also remember:** Rudra Singha built the Jaysagar tank.
+### The idea, as a story
+In Assamese a lazy person is called **dhod**. The Ahom king **Gadadhar Singha** (1681 to 1696) was a strong, strict man. Before he became king he had wandered through the land in disguise, hiding from his enemies, and had seen how common people live. As king he could not stand idle men, many of them slaves of opium.
+
+So he gathered the idle ones and gave them work: build a road! It ran along the foot of the Naga hills, from Kamargaon in Golaghat to Joypur in Dibrugarh. People called it **Dhodar Ali**, "the road of the lazy". *Ali* means a raised road.
+
+### This question
+Dhodar Ali → the idle → the strict king: **Gadadhar Singha**. Option **(B)**.
+
+### Why not the others
+- **(A) Rudra Singha** was his **son**. He built the Joysagar tank for his mother Joymoti, and the Rang Ghar''s first form. This is the main trap.
+- **(C) Pratap Singha** (1603 to 1641) also built many roads and set up the Paik system in full. He came earlier.
+- **(D) Gaurinath Singha** ruled in the time of decay, during the Moamoria rebellion.
+
+```remember
+Gadadhar Singha: Dhodar Ali, Umananda temple on Peacock Island, victory at Itakhuli (1682), which ended Mughal rule in Assam. His wife: Sati Joymoti.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q63.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-63', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which Ahom king built the famous Dhodar Ali road from Kamargaon, Golaghat to Joypur, Dibrugarh?'), stem_md = 'Which Ahom king built the famous Dhodar Ali road from Kamargaon, Golaghat to Joypur, Dibrugarh?
-', solution_md = '**Idea:** **Gadadhar Singha** (1681–96) built the Dhodar Ali with labour of the poor (''dhodar'' = idle).
+', solution_md = '**Answer: (B) Gadadhar Singha.**
 
-**Also remember:** Rudra Singha built the Jaysagar tank.
+### The idea, as a story
+In Assamese a lazy person is called **dhod**. The Ahom king **Gadadhar Singha** (1681 to 1696) was a strong, strict man. Before he became king he had wandered through the land in disguise, hiding from his enemies, and had seen how common people live. As king he could not stand idle men, many of them slaves of opium.
+
+So he gathered the idle ones and gave them work: build a road! It ran along the foot of the Naga hills, from Kamargaon in Golaghat to Joypur in Dibrugarh. People called it **Dhodar Ali**, "the road of the lazy". *Ali* means a raised road.
+
+### This question
+Dhodar Ali → the idle → the strict king: **Gadadhar Singha**. Option **(B)**.
+
+### Why not the others
+- **(A) Rudra Singha** was his **son**. He built the Joysagar tank for his mother Joymoti, and the Rang Ghar''s first form. This is the main trap.
+- **(C) Pratap Singha** (1603 to 1641) also built many roads and set up the Paik system in full. He came earlier.
+- **(D) Gaurinath Singha** ruled in the time of decay, during the Moamoria rebellion.
+
+```remember
+Gadadhar Singha: Dhodar Ali, Umananda temple on Peacock Island, victory at Itakhuli (1682), which ended Mughal rule in Assam. His wife: Sati Joymoti.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q63.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '63', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -41298,15 +48474,57 @@ Select the correct answer from the codes given below.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Match the national parks / wildlife sanctuaries with their locations: a. Nameri NP, b. Raimona NP, c. Laokhowa WLS, d. Gibbon WLS, e. Pabitora WLS, f....', 'Match the national parks / wildlife sanctuaries with their locations: a. Nameri NP, b. Raimona NP, c. Laokhowa WLS, d. Gibbon WLS, e. Pabitora WLS, f. Pani-Dihing WLS — 1. Jorhat, 2. Nagaon, 3. Morigaon, 4. Kokrajhar, 5. Sibsagar, 6. Sonitpur
-', '**Idea:** Nameri–Sonitpur, Raimona–Kokrajhar, Laokhowa–Nagaon, Gibbon–Jorhat, Pabitora–Morigaon, Pani-Dihing–Sibsagar.
+', '**Answer: (B) a-6, b-4, c-2, d-1, e-3, f-5.**
 
-**Also remember:** Pobitora has the densest rhino population.
+### The idea
+Do not learn six pairs by heart. Travel once through Assam, from west to east:
+
+1. **Raimona** NP: the far west, at the Bhutan border → **Kokrajhar** (b-4). It became a national park in 2021.
+2. **Pabitora**: a short drive from Guwahati, the most crowded rhino home of the world → **Morigaon** (e-3).
+3. **Laokhowa**: on the south bank, across from the hills → **Nagaon** (c-2).
+4. **Nameri**: north bank, at the foot of the Arunachal hills, with the Jia Bhoroli river → **Sonitpur** (a-6).
+5. **Gibbon** (Hoollongapar): a small forest between tea gardens, home of India''s only ape → **Jorhat** (d-1).
+6. **Pani-Dihing**: a bird wetland in the east → **Sibsagar** (f-5).
+
+### This question, step by step
+Take the surest ones: Gibbon → Jorhat (d-1). Only **(B)** has d-1. Finished.
+
+### Why not the others
+- **(D)** has a-6 and e-3 right, but puts the gibbons in Nagaon and Raimona in Morigaon. This is the main trap.
+- In all four options Pabitora is Morigaon (e-3), so this one does not help to decide.
+
+```remember
+Seven national parks of Assam: Kaziranga, Manas, Nameri, Orang, Dibru-Saikhowa, Raimona, Dehing Patkai (the last two in 2021).
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q65.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-65', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the national parks / wildlife sanctuaries with their locations: a. Nameri NP, b. Raimona NP, c. Laokhowa WLS, d. Gibbon WLS, e. Pabitora WLS, f....'), stem_md = 'Match the national parks / wildlife sanctuaries with their locations: a. Nameri NP, b. Raimona NP, c. Laokhowa WLS, d. Gibbon WLS, e. Pabitora WLS, f. Pani-Dihing WLS — 1. Jorhat, 2. Nagaon, 3. Morigaon, 4. Kokrajhar, 5. Sibsagar, 6. Sonitpur
-', solution_md = '**Idea:** Nameri–Sonitpur, Raimona–Kokrajhar, Laokhowa–Nagaon, Gibbon–Jorhat, Pabitora–Morigaon, Pani-Dihing–Sibsagar.
+', solution_md = '**Answer: (B) a-6, b-4, c-2, d-1, e-3, f-5.**
 
-**Also remember:** Pobitora has the densest rhino population.
+### The idea
+Do not learn six pairs by heart. Travel once through Assam, from west to east:
+
+1. **Raimona** NP: the far west, at the Bhutan border → **Kokrajhar** (b-4). It became a national park in 2021.
+2. **Pabitora**: a short drive from Guwahati, the most crowded rhino home of the world → **Morigaon** (e-3).
+3. **Laokhowa**: on the south bank, across from the hills → **Nagaon** (c-2).
+4. **Nameri**: north bank, at the foot of the Arunachal hills, with the Jia Bhoroli river → **Sonitpur** (a-6).
+5. **Gibbon** (Hoollongapar): a small forest between tea gardens, home of India''s only ape → **Jorhat** (d-1).
+6. **Pani-Dihing**: a bird wetland in the east → **Sibsagar** (f-5).
+
+### This question, step by step
+Take the surest ones: Gibbon → Jorhat (d-1). Only **(B)** has d-1. Finished.
+
+### Why not the others
+- **(D)** has a-6 and e-3 right, but puts the gibbons in Nagaon and Raimona in Morigaon. This is the main trap.
+- In all four options Pabitora is Morigaon (e-3), so this one does not help to decide.
+
+```remember
+Seven national parks of Assam: Kaziranga, Manas, Nameri, Orang, Dibru-Saikhowa, Raimona, Dehing Patkai (the last two in 2021).
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q65.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '65', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -41654,11 +48872,53 @@ R**ima** Das → *Village Rockstars*. Reema **Borah** → *Anunaad*. Reema **Kag
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Match the books to their authors: a. Aatmanusandhan, b. Asimat Jar Heral Seema, c. Iyaruingam, d. Dhanya Nara Tanu Bhal — 1. Birendra Kumar Bhattacharya, 2....', 'Match the books to their authors: a. Aatmanusandhan, b. Asimat Jar Heral Seema, c. Iyaruingam, d. Dhanya Nara Tanu Bhal — 1. Birendra Kumar Bhattacharya, 2. Homen Borgohain, 3. Syed Abdul Malik, 4. Kanchan Baruah
-', '**Idea:** Aatmanusandhan – Homen Borgohain; Asimat Jar Heral Seema – Kanchan Baruah; Iyaruingam – Birendra Kumar Bhattacharya; Dhanya Nara Tanu Bhal – Syed Abdul Malik → **2 4 1 3**.
+', '**Answer: (B) 2 4 1 3.**
+
+### The idea
+Four Assamese books, four writers. Tie each book to a small picture.
+
+- ***Aatmanusandhan*** = "search for one''s own self". It is an autobiography by **Homen Borgohain**, journalist and writer, who often looked at himself honestly. (a-2)
+- ***Asimat Jar Heral Seema*** = "whose limits were lost in the limitless". A love story of the hills, loved by young readers for generations, by **Kanchan Baruah** (pen name of Bhubaneswar Baruah). (b-4)
+- ***Iyaruingam*** = "people''s rule" in the Tangkhul Naga language. **Birendra Kumar Bhattacharya** had taught at a school in Ukhrul, Manipur, and saw the Nagas after the war. It won the Sahitya Akademi Award in 1961. (c-1)
+- ***Dhanya Nara Tanu Bhal*** is the life of **Srimanta Sankardeva** as a novel. It was written by a Muslim writer, **Syed Abdul Malik**. A beautiful example of Assam''s harmony. (d-3)
+
+### This question, step by step
+1. The surest: *Iyaruingam* → Birendra Kumar Bhattacharya: c-1. This leaves (B) and (C).
+2. *Asimat* is 4 in both. *Aatmanusandhan* → Homen Borgohain, 2 → **(B)**.
+
+### Why not the others
+**(C)** exchanges Homen Borgohain and Syed Abdul Malik. This is the trap. Malik wrote the novel on Sankardeva, not an autobiography with this title.
+
+```remember
+Birendra Kumar Bhattacharya: *Iyaruingam* (Sahitya Akademi), *Mrityunjay* (Jnanpith). Homen Borgohain: *Pita Putra* (Sahitya Akademi).
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q86.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-86', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the books to their authors: a. Aatmanusandhan, b. Asimat Jar Heral Seema, c. Iyaruingam, d. Dhanya Nara Tanu Bhal — 1. Birendra Kumar Bhattacharya, 2....'), stem_md = 'Match the books to their authors: a. Aatmanusandhan, b. Asimat Jar Heral Seema, c. Iyaruingam, d. Dhanya Nara Tanu Bhal — 1. Birendra Kumar Bhattacharya, 2. Homen Borgohain, 3. Syed Abdul Malik, 4. Kanchan Baruah
-', solution_md = '**Idea:** Aatmanusandhan – Homen Borgohain; Asimat Jar Heral Seema – Kanchan Baruah; Iyaruingam – Birendra Kumar Bhattacharya; Dhanya Nara Tanu Bhal – Syed Abdul Malik → **2 4 1 3**.
+', solution_md = '**Answer: (B) 2 4 1 3.**
+
+### The idea
+Four Assamese books, four writers. Tie each book to a small picture.
+
+- ***Aatmanusandhan*** = "search for one''s own self". It is an autobiography by **Homen Borgohain**, journalist and writer, who often looked at himself honestly. (a-2)
+- ***Asimat Jar Heral Seema*** = "whose limits were lost in the limitless". A love story of the hills, loved by young readers for generations, by **Kanchan Baruah** (pen name of Bhubaneswar Baruah). (b-4)
+- ***Iyaruingam*** = "people''s rule" in the Tangkhul Naga language. **Birendra Kumar Bhattacharya** had taught at a school in Ukhrul, Manipur, and saw the Nagas after the war. It won the Sahitya Akademi Award in 1961. (c-1)
+- ***Dhanya Nara Tanu Bhal*** is the life of **Srimanta Sankardeva** as a novel. It was written by a Muslim writer, **Syed Abdul Malik**. A beautiful example of Assam''s harmony. (d-3)
+
+### This question, step by step
+1. The surest: *Iyaruingam* → Birendra Kumar Bhattacharya: c-1. This leaves (B) and (C).
+2. *Asimat* is 4 in both. *Aatmanusandhan* → Homen Borgohain, 2 → **(B)**.
+
+### Why not the others
+**(C)** exchanges Homen Borgohain and Syed Abdul Malik. This is the trap. Malik wrote the novel on Sankardeva, not an autobiography with this title.
+
+```remember
+Birendra Kumar Bhattacharya: *Iyaruingam* (Sahitya Akademi), *Mrityunjay* (Jnanpith). Homen Borgohain: *Pita Putra* (Sahitya Akademi).
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q86.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-86', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '86', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -41684,15 +48944,49 @@ R**ima** Das → *Village Rockstars*. Reema **Borah** → *Anunaad*. Reema **Kag
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following Assamese writers have been awarded the Jnanpith Award? (i) Nilmani Phukan (ii) Mamoni Raisom Goswami (iii) Homen Borgohain (iv)...', 'Which of the following Assamese writers have been awarded the Jnanpith Award? (i) Nilmani Phukan (ii) Mamoni Raisom Goswami (iii) Homen Borgohain (iv) Birendra Kumar Bhattacharya
-', '**Idea:** Jnanpith from Assam: Birendra Kumar Bhattacharya (1979), Mamoni Raisom Goswami (2000), Nilmani Phukan (2021).
+', '**Answer: (B) (i), (ii) and (iv).**
 
-**Also remember:** Homen Borgohain won the Sahitya Akademi, not the Jnanpith.
+### The idea, as a story
+The **Jnanpith** is the highest prize for an Indian writer. Three times it came to Assam:
+
+1. **Birendra Kumar Bhattacharya**, 1979, for *Mrityunjay*. The novel tells how villagers in Assam blew up a British train in 1942.
+2. **Mamoni Raisom Goswami** (Indira Goswami), 2000. She wrote about widows in Vrindavan and later helped in the peace talks with ULFA.
+3. **Nilmani Phukan**, the poet: the 56th Jnanpith, announced in December 2021.
+
+### This question
+So (i), (ii) and (iv). Option **(B)**.
+
+### Why not the others
+All other options contain **(iii) Homen Borgohain**. He is the odd one out. He was a great novelist and editor, but he got the **Sahitya Akademi** Award (1978, for *Pita Putra*), not the Jnanpith. This is the main trap, because he is so famous. Once you know this one fact, only (B) is left.
+
+```remember
+Jnanpith from Assam: a novelist, a lady, a poet = **B**irendra, **M**amoni, **N**ilmani. First winner in India: G. Sankara Kurup (Malayalam), 1965.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q88.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-88', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following Assamese writers have been awarded the Jnanpith Award? (i) Nilmani Phukan (ii) Mamoni Raisom Goswami (iii) Homen Borgohain (iv)...'), stem_md = 'Which of the following Assamese writers have been awarded the Jnanpith Award? (i) Nilmani Phukan (ii) Mamoni Raisom Goswami (iii) Homen Borgohain (iv) Birendra Kumar Bhattacharya
-', solution_md = '**Idea:** Jnanpith from Assam: Birendra Kumar Bhattacharya (1979), Mamoni Raisom Goswami (2000), Nilmani Phukan (2021).
+', solution_md = '**Answer: (B) (i), (ii) and (iv).**
 
-**Also remember:** Homen Borgohain won the Sahitya Akademi, not the Jnanpith.
+### The idea, as a story
+The **Jnanpith** is the highest prize for an Indian writer. Three times it came to Assam:
+
+1. **Birendra Kumar Bhattacharya**, 1979, for *Mrityunjay*. The novel tells how villagers in Assam blew up a British train in 1942.
+2. **Mamoni Raisom Goswami** (Indira Goswami), 2000. She wrote about widows in Vrindavan and later helped in the peace talks with ULFA.
+3. **Nilmani Phukan**, the poet: the 56th Jnanpith, announced in December 2021.
+
+### This question
+So (i), (ii) and (iv). Option **(B)**.
+
+### Why not the others
+All other options contain **(iii) Homen Borgohain**. He is the odd one out. He was a great novelist and editor, but he got the **Sahitya Akademi** Award (1978, for *Pita Putra*), not the Jnanpith. This is the main trap, because he is so famous. Once you know this one fact, only (B) is left.
+
+```remember
+Jnanpith from Assam: a novelist, a lady, a poet = **B**irendra, **M**amoni, **N**ilmani. First winner in India: G. Sankara Kurup (Malayalam), 1965.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q88.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-88', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '88', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -65067,15 +72361,61 @@ So (i), (iii) and (iv) **(C)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which one of the following statements is correct regarding RHUMI-1?', 'Which one of the following statements is correct regarding RHUMI-1?
-', '**Idea:** RHUMI-1 was launched on 24 August 2024 from Thiruvidandhai near Chennai by the Chennai start-up Space Zone India with the Martin Group.
+', '**Answer: (A) It is the first reusable hybrid rocket launched by India.**
 
-**Steps:** it is India''s first reusable hybrid rocket (it burns a mix of solid and liquid propellants and its parts are recovered by parachute) **(A)**. India''s fast breeder reactor is the PFBR at Kalpakkam; the light tank is Zorawar.
+### The idea
+On **24 August 2024** a rocket started near Chennai, not from ISRO, but from a small private company, **Space Zone India**. Its name: **RHUMI-1**. Two words describe it:
+
+- **Hybrid** = mixed. The fuel is **solid**, the oxidiser (which gives the oxygen) is **liquid**. A solid rocket is simple, but cannot be stopped once lit. A liquid one can be controlled, but is complicated. The hybrid takes the good side of both.
+- **Reusable**: after the flight it comes down on a **parachute** and can fly again. That makes it cheap.
+
+It carried 3 small cube satellites up to study the air and the climate.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+Each of them is a real thing, but with another name:
+- **(B)** India''s fast breeder reactor is the **PFBR** at Kalpakkam.
+- **(C)** Indian submarines have names like **Arihant** (nuclear) and Kalvari.
+- **(D)** The light tank of DRDO is **Zorawar**.
+
+The trap is that "R-1" could be anything: reactor, rocket, robot. If you do not know it, strike out those options whose real name you know.
+
+```remember
+Private rockets of India: **Vikram-S** (Skyroot, 2022, the first), **Agnibaan** (Agnikul, 2024), **RHUMI-1** (Space Zone, 2024, hybrid and reusable).
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q3.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following statements is correct regarding RHUMI-1?'), stem_md = 'Which one of the following statements is correct regarding RHUMI-1?
-', solution_md = '**Idea:** RHUMI-1 was launched on 24 August 2024 from Thiruvidandhai near Chennai by the Chennai start-up Space Zone India with the Martin Group.
+', solution_md = '**Answer: (A) It is the first reusable hybrid rocket launched by India.**
 
-**Steps:** it is India''s first reusable hybrid rocket (it burns a mix of solid and liquid propellants and its parts are recovered by parachute) **(A)**. India''s fast breeder reactor is the PFBR at Kalpakkam; the light tank is Zorawar.
+### The idea
+On **24 August 2024** a rocket started near Chennai, not from ISRO, but from a small private company, **Space Zone India**. Its name: **RHUMI-1**. Two words describe it:
+
+- **Hybrid** = mixed. The fuel is **solid**, the oxidiser (which gives the oxygen) is **liquid**. A solid rocket is simple, but cannot be stopped once lit. A liquid one can be controlled, but is complicated. The hybrid takes the good side of both.
+- **Reusable**: after the flight it comes down on a **parachute** and can fly again. That makes it cheap.
+
+It carried 3 small cube satellites up to study the air and the climate.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+Each of them is a real thing, but with another name:
+- **(B)** India''s fast breeder reactor is the **PFBR** at Kalpakkam.
+- **(C)** Indian submarines have names like **Arihant** (nuclear) and Kalvari.
+- **(D)** The light tank of DRDO is **Zorawar**.
+
+The trap is that "R-1" could be anything: reactor, rocket, robot. If you do not know it, strike out those options whose real name you know.
+
+```remember
+Private rockets of India: **Vikram-S** (Skyroot, 2022, the first), **Agnibaan** (Agnikul, 2024), **RHUMI-1** (Space Zone, 2024, hybrid and reusable).
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q3.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '3', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -65108,13 +72448,32 @@ So (i), (iii) and (iv) **(C)**.
 (iv). The second batch will be released in Manas National Park.
 
 Select the correct statements from the codes given below.
-', '**Idea:** Project Cheetah brought cheetahs back to India, 70 years after they died out here.
+', '**Answer: (C) (i) and (iii).**
 
-**Steps:**
-1. The first 8 came from Namibia on 17 September 2022 and were released in Kuno National Park, Madhya Pradesh: (i) and (iii) true.
-2. The second batch of 12 came from South Africa in February 2023 (not 20 from South Sudan), also to Kuno; the next site is Gandhi Sagar Wildlife Sanctuary, not Manas: (ii) and (iv) false.
+### The idea, as a story
+The fastest animal on land once lived in India. Emperor Akbar kept a thousand cheetahs for hunting. The last three were shot in 1947, and in **1952** the cheetah was declared extinct in India. It is the only large animal that we have lost since independence.
 
-So **(C)**.
+70 years later it came back, by aeroplane from **Africa**:
+
+1. **17 September 2022**: 8 cheetahs from **Namibia**, to **Kuno** National Park in Madhya Pradesh.
+2. **February 2023**: 12 more from **South Africa**, also to Kuno.
+
+### This question, step by step
+- (i) First 8 from Namibia ✓
+- (ii) Second batch of **20** from South **Sudan** ✗ (12, from South Africa)
+- (iii) First ones set free in Kuno ✓
+- (iv) Second batch to **Manas** ✗
+
+(i) and (iii) → option **(C)**.
+
+### Why not the others
+**(A)** adds Manas. This is the main trap for us in Assam, because we know and love Manas. But think: a cheetah needs **open, dry grassland** to run. Manas is wet and thick, and full of tigers.
+
+```remember
+Namibia 8 + South Africa 12 = 20. This is where the examiner took his "20" from. Second home: Gandhi Sagar sanctuary, also in Madhya Pradesh.
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q5.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following statements regarding the ''Action Plan for Introduction of Cheetah'' in India: (i). The first batch of 8 cheetahs was received from...'), stem_md = 'Consider the following statements regarding the ''Action Plan for Introduction of Cheetah'' in India:
@@ -65125,13 +72484,32 @@ So **(C)**.
 (iv). The second batch will be released in Manas National Park.
 
 Select the correct statements from the codes given below.
-', solution_md = '**Idea:** Project Cheetah brought cheetahs back to India, 70 years after they died out here.
+', solution_md = '**Answer: (C) (i) and (iii).**
 
-**Steps:**
-1. The first 8 came from Namibia on 17 September 2022 and were released in Kuno National Park, Madhya Pradesh: (i) and (iii) true.
-2. The second batch of 12 came from South Africa in February 2023 (not 20 from South Sudan), also to Kuno; the next site is Gandhi Sagar Wildlife Sanctuary, not Manas: (ii) and (iv) false.
+### The idea, as a story
+The fastest animal on land once lived in India. Emperor Akbar kept a thousand cheetahs for hunting. The last three were shot in 1947, and in **1952** the cheetah was declared extinct in India. It is the only large animal that we have lost since independence.
 
-So **(C)**.
+70 years later it came back, by aeroplane from **Africa**:
+
+1. **17 September 2022**: 8 cheetahs from **Namibia**, to **Kuno** National Park in Madhya Pradesh.
+2. **February 2023**: 12 more from **South Africa**, also to Kuno.
+
+### This question, step by step
+- (i) First 8 from Namibia ✓
+- (ii) Second batch of **20** from South **Sudan** ✗ (12, from South Africa)
+- (iii) First ones set free in Kuno ✓
+- (iv) Second batch to **Manas** ✗
+
+(i) and (iii) → option **(C)**.
+
+### Why not the others
+**(A)** adds Manas. This is the main trap for us in Assam, because we know and love Manas. But think: a cheetah needs **open, dry grassland** to run. Manas is wet and thick, and full of tigers.
+
+```remember
+Namibia 8 + South Africa 12 = 20. This is where the examiner took his "20" from. Second home: Gandhi Sagar sanctuary, also in Madhya Pradesh.
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q5.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -65517,9 +72895,29 @@ Drain theory: Naoroji first; R. C. Dutt (*Economic History of India*) and M. G. 
 (iii). The three ''doshas'' (faults) central to Ayurveda are ''vata'' (wind), ''pitta'' (bile) and ''kapha'' (phlegm).
 
 Select the correct answer from the codes given below.
-', '**Idea:** the two classic Ayurveda texts: *Charaka Samhita* on medicine (kaya chikitsa), *Sushruta Samhita* on surgery.
+', '**Answer: (C) (ii) and (iii) are correct.**
 
-**Steps:** (i) is false, because surgery is Sushruta''s subject. One of the oldest surviving palm-leaf copies of the *Sushruta Samhita* is in the Kaiser Library, Kathmandu, and the three doshas are vata, pitta and kapha. So (ii) and (iii) **(C)**.
+### The idea, as a story
+Old Indian medicine has two great books, and each is about one side of healing:
+
+- ***Charaka Samhita***: **Charaka** was the **physician**. He healed with herbs, food and good habits. His book is about **medicine**.
+- ***Sushruta Samhita***: **Sushruta** was the **surgeon**. He describes more than 100 instruments and even how to make a new **nose** from the skin of the cheek or forehead. In those days noses were cut off as a punishment. He is called the father of plastic surgery.
+
+### This question, step by step
+- (i) Charaka deals mainly with **surgery** ✗ (that is Sushruta)
+- (ii) One of the oldest palm leaf copies of the *Sushruta Samhita* lies in the **Kaiser Library in Kathmandu** ✓ (written in the year 878)
+- (iii) Three doshas: **vata** (wind), **pitta** (bile), **kapha** (phlegm) ✓
+
+(ii) and (iii) → option **(C)**.
+
+### Why not the others
+All the others contain (i). So one fact decides everything: who was the surgeon? The trap in (ii) is that Nepal sounds unlikely. But the cool, dry air there kept many old Indian manuscripts safe.
+
+```remember
+**S**ushruta = **s**urgery. **C**haraka = **c**ures with herbs. Third great name: Vagbhata.
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q14.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following statement/statements is/are correct? (i). Charaka Samhita deals mainly with surgery. (ii). One of the oldest palm leaf manuscripts of...'), stem_md = 'Which of the following statement/statements is/are correct?
@@ -65529,9 +72927,29 @@ Select the correct answer from the codes given below.
 (iii). The three ''doshas'' (faults) central to Ayurveda are ''vata'' (wind), ''pitta'' (bile) and ''kapha'' (phlegm).
 
 Select the correct answer from the codes given below.
-', solution_md = '**Idea:** the two classic Ayurveda texts: *Charaka Samhita* on medicine (kaya chikitsa), *Sushruta Samhita* on surgery.
+', solution_md = '**Answer: (C) (ii) and (iii) are correct.**
 
-**Steps:** (i) is false, because surgery is Sushruta''s subject. One of the oldest surviving palm-leaf copies of the *Sushruta Samhita* is in the Kaiser Library, Kathmandu, and the three doshas are vata, pitta and kapha. So (ii) and (iii) **(C)**.
+### The idea, as a story
+Old Indian medicine has two great books, and each is about one side of healing:
+
+- ***Charaka Samhita***: **Charaka** was the **physician**. He healed with herbs, food and good habits. His book is about **medicine**.
+- ***Sushruta Samhita***: **Sushruta** was the **surgeon**. He describes more than 100 instruments and even how to make a new **nose** from the skin of the cheek or forehead. In those days noses were cut off as a punishment. He is called the father of plastic surgery.
+
+### This question, step by step
+- (i) Charaka deals mainly with **surgery** ✗ (that is Sushruta)
+- (ii) One of the oldest palm leaf copies of the *Sushruta Samhita* lies in the **Kaiser Library in Kathmandu** ✓ (written in the year 878)
+- (iii) Three doshas: **vata** (wind), **pitta** (bile), **kapha** (phlegm) ✓
+
+(ii) and (iii) → option **(C)**.
+
+### Why not the others
+All the others contain (i). So one fact decides everything: who was the surgeon? The trap in (ii) is that Nepal sounds unlikely. But the cool, dry air there kept many old Indian manuscripts safe.
+
+```remember
+**S**ushruta = **s**urgery. **C**haraka = **c**ures with herbs. Third great name: Vagbhata.
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q14.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -65564,7 +72982,27 @@ Select the correct answer from the codes given below.
 | (b) Rumtek Dharma Chakra | (ii) Bhubaneswar |
 | (c) Lakshmi Narayan Temple | (iii) Thiruvananthapuram |
 | (d) Padmanabhaswamy Temple | (iv) Gangtok |
-', '**Steps:** Lingaraj Temple: Bhubaneswar. Rumtek Dharma Chakra Centre (monastery): near Gangtok, Sikkim. Lakshmi Narayan Temple (Birla Mandir): New Delhi. Padmanabhaswamy Temple: Thiruvananthapuram. So (a)-(ii), (b)-(iv), (c)-(i), (d)-(iii) **(D)**.
+', '**Answer: (D) (a)-(ii), (b)-(iv), (c)-(i), (d)-(iii).**
+
+### The idea
+Read the **sound** of the names. Each belongs to a region.
+
+- **Lingaraj** = "king of the lingas", Shiva. **Bhubaneswar** = "lord of the world", also Shiva. The city is named after its god. (a)-(ii)
+- **Rumtek**: a Tibetan sounding word → a Buddhist monastery in the hills of Sikkim, near **Gangtok**. It is the seat of the Karmapa. (b)-(iv)
+- **Lakshmi Narayan** temple, known as **Birla Mandir**, in **New Delhi**. Opened by Gandhiji in 1939, on the condition that people of all castes may enter. (c)-(i)
+- **Padmanabhaswamy**: Vishnu lying on the snake, a lotus (*padma*) growing from his navel (*nabha*). **Thiruvananthapuram** = "city of the holy Ananta", the snake! In 2011 its cellars were found full of gold. (d)-(iii)
+
+### This question, step by step
+Take the surest: Rumtek → Gangtok, (b)-(iv). This leaves (B) and (D). Lingaraj → Bhubaneswar, (a)-(ii) → **(D)**.
+
+### Why not the others
+**(B)** has two right ones, (b) and (c), but exchanges Bhubaneswar and Thiruvananthapuram. This is the main trap.
+
+```remember
+Name of the god ↔ name of the city: Lingaraj ↔ Bhubaneswar, Ananta ↔ Thiruvananthapuram.
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q16.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'List-I gives the names of some temples/monastries in India and List-II gives the names of places where these are situated. Match List-I and List-II and...'), stem_md = 'List-I gives the names of some temples/monastries in India and List-II gives the names of places where these are situated. Match List-I and List-II and select the correct match from the codes given below:
@@ -65575,7 +73013,27 @@ Select the correct answer from the codes given below.
 | (b) Rumtek Dharma Chakra | (ii) Bhubaneswar |
 | (c) Lakshmi Narayan Temple | (iii) Thiruvananthapuram |
 | (d) Padmanabhaswamy Temple | (iv) Gangtok |
-', solution_md = '**Steps:** Lingaraj Temple: Bhubaneswar. Rumtek Dharma Chakra Centre (monastery): near Gangtok, Sikkim. Lakshmi Narayan Temple (Birla Mandir): New Delhi. Padmanabhaswamy Temple: Thiruvananthapuram. So (a)-(ii), (b)-(iv), (c)-(i), (d)-(iii) **(D)**.
+', solution_md = '**Answer: (D) (a)-(ii), (b)-(iv), (c)-(i), (d)-(iii).**
+
+### The idea
+Read the **sound** of the names. Each belongs to a region.
+
+- **Lingaraj** = "king of the lingas", Shiva. **Bhubaneswar** = "lord of the world", also Shiva. The city is named after its god. (a)-(ii)
+- **Rumtek**: a Tibetan sounding word → a Buddhist monastery in the hills of Sikkim, near **Gangtok**. It is the seat of the Karmapa. (b)-(iv)
+- **Lakshmi Narayan** temple, known as **Birla Mandir**, in **New Delhi**. Opened by Gandhiji in 1939, on the condition that people of all castes may enter. (c)-(i)
+- **Padmanabhaswamy**: Vishnu lying on the snake, a lotus (*padma*) growing from his navel (*nabha*). **Thiruvananthapuram** = "city of the holy Ananta", the snake! In 2011 its cellars were found full of gold. (d)-(iii)
+
+### This question, step by step
+Take the surest: Rumtek → Gangtok, (b)-(iv). This leaves (B) and (D). Lingaraj → Bhubaneswar, (a)-(ii) → **(D)**.
+
+### Why not the others
+**(B)** has two right ones, (b) and (c), but exchanges Bhubaneswar and Thiruvananthapuram. This is the main trap.
+
+```remember
+Name of the god ↔ name of the city: Lingaraj ↔ Bhubaneswar, Ananta ↔ Thiruvananthapuram.
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q16.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -65706,15 +73164,30 @@ Ayodhya-Sarayu, Lucknow-Gomti, Agra and Mathura-Yamuna, Srinagar-Jhelum, Surat-T
 (iv). These islands have the only active volcano in the Indian subcontinent.
 
 Select the correct answer from the codes given below.
-', '**Idea:** recent renamings and basic geography of the islands.
+', '**Answer: (D) (i), (ii) and (iv) are correct.**
 
-**Steps:**
-1. Port Blair was renamed Sri Vijaya Puram in September 2024: true.
-2. Mount Harriet National Park was renamed Mount Manipur National Park in 2021: true.
-3. The Uyghurs live in Xinjiang, China; the islands'' tribes include the Great Andamanese, Onge, Jarawa, Sentinelese, Shompen and Nicobarese: false.
-4. Barren Island is India''s (and South Asia''s) only active volcano: true.
+### The idea, as a story
+The Andaman and Nicobar Islands have a dark history: the British prison "Kala Pani". In the last years names from that time were changed.
 
-So **(D)**.
+- **Port Blair** was named after a British officer. Since September 2024: **Sri Vijaya Puram**. (i) ✓
+- **Mount Harriet** National Park was named after an officer''s wife. Since 2021: **Mount Manipur**. Why Manipur? After the war of 1891 the British sent Maharaja Kulachandra and other Manipuri fighters to this very hill. (ii) ✓
+
+And nature:
+- **Barren Island** is the only active **volcano** of the Indian subcontinent. (iv) ✓
+
+The tribes:
+- Jarawa, Onge, Sentinelese, Great Andamanese, Shompen, Nicobarese. The **Uyghur** live in **Xinjiang, China**. (iii) ✗
+
+So (i), (ii), (iv). Option **(D)**.
+
+### Why not the others
+**(A)** and **(B)** contain the Uyghur. **(C)** says "**only** (i) and (ii)" and forgets the volcano. This is the main trap. The Uyghur are often in the news, so the name sounds known. But known from where? China.
+
+```remember
+Sri Vijaya = a sea empire of Sumatra; the Cholas used the islands as a base against it. Ross Island → Netaji Subhas Chandra Bose Dweep, Neil → Shaheed, Havelock → Swaraj.
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q18.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following statements regarding Andaman and Nicobar Islands: (i). A city in these islands is named as Sri Vijaya Puram. (ii). One of the islands...'), stem_md = 'Consider the following statements regarding Andaman and Nicobar Islands:
@@ -65725,15 +73198,30 @@ So **(D)**.
 (iv). These islands have the only active volcano in the Indian subcontinent.
 
 Select the correct answer from the codes given below.
-', solution_md = '**Idea:** recent renamings and basic geography of the islands.
+', solution_md = '**Answer: (D) (i), (ii) and (iv) are correct.**
 
-**Steps:**
-1. Port Blair was renamed Sri Vijaya Puram in September 2024: true.
-2. Mount Harriet National Park was renamed Mount Manipur National Park in 2021: true.
-3. The Uyghurs live in Xinjiang, China; the islands'' tribes include the Great Andamanese, Onge, Jarawa, Sentinelese, Shompen and Nicobarese: false.
-4. Barren Island is India''s (and South Asia''s) only active volcano: true.
+### The idea, as a story
+The Andaman and Nicobar Islands have a dark history: the British prison "Kala Pani". In the last years names from that time were changed.
 
-So **(D)**.
+- **Port Blair** was named after a British officer. Since September 2024: **Sri Vijaya Puram**. (i) ✓
+- **Mount Harriet** National Park was named after an officer''s wife. Since 2021: **Mount Manipur**. Why Manipur? After the war of 1891 the British sent Maharaja Kulachandra and other Manipuri fighters to this very hill. (ii) ✓
+
+And nature:
+- **Barren Island** is the only active **volcano** of the Indian subcontinent. (iv) ✓
+
+The tribes:
+- Jarawa, Onge, Sentinelese, Great Andamanese, Shompen, Nicobarese. The **Uyghur** live in **Xinjiang, China**. (iii) ✗
+
+So (i), (ii), (iv). Option **(D)**.
+
+### Why not the others
+**(A)** and **(B)** contain the Uyghur. **(C)** says "**only** (i) and (ii)" and forgets the volcano. This is the main trap. The Uyghur are often in the news, so the name sounds known. But known from where? China.
+
+```remember
+Sri Vijaya = a sea empire of Sumatra; the Cholas used the islands as a base against it. Ross Island → Netaji Subhas Chandra Bose Dweep, Neil → Shaheed, Havelock → Swaraj.
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q18.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -66069,17 +73557,71 @@ Government names are usually **short forms**. Open them: the letters tell the ta
     VALUES (subj, tid, 'THEORY', 'Identify the most appropriate substance that can be added to the given list from the codes given below: carbon dioxide, methane, nitrous oxide, CFC-12,', 'Identify the most appropriate substance that can be added to the given list from the codes given below:
 
 carbon dioxide, methane, nitrous oxide, CFC-12, ___
-', '**Idea:** the list is of greenhouse gases.
+', '**Answer: (D) HFC-23.**
 
-**Steps:** HFC-23 (trifluoromethane) is a very strong greenhouse gas, covered by the Kyoto Protocol and the Kigali Amendment **(D)**. The others are not greenhouse gases of this group.
+### The idea
+In a "which one fits" question, first find out **what the list has in common**.
+
+Carbon dioxide, methane, nitrous oxide, CFC-12: all of them hold back the warmth of the earth, like the glass of a **greenhouse**. They are **greenhouse gases**.
+
+Now look for one more.
+
+- **HFC-23**: a gas from refrigerator factories. It holds back about **14 000 times** as much warmth as the same weight of CO₂! ✓
+
+Option **(D)**.
+
+### The story of the cooling gases
+1. **CFC** (such as CFC-12): good for cooling, but destroyed the ozone. Forbidden by the Montreal Protocol, 1987.
+2. **HFC** took its place: harmless for ozone, but a very strong greenhouse gas.
+3. So in 2016 the **Kigali Amendment** decided to bring HFCs down too.
+
+One problem solved, the next one made, and then a better solution.
+
+### Why not the others
+- **(C) formaldehyde** is the main trap, because it is also a harmful gas. But it is a poison in rooms (glue, furniture), not a greenhouse gas of this list.
+- **(A) acetic acid** is vinegar.
+- **(B) xenon dioxide** is a rare substance of the laboratory.
+
+```remember
+Kyoto list: CO₂, CH₄, N₂O, HFCs, PFCs, SF₆ (later also NF₃). **SF₆** is in our circuit breakers: about 23 500 times CO₂!
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q26.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-26', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Identify the most appropriate substance that can be added to the given list from the codes given below: carbon dioxide, methane, nitrous oxide, CFC-12,'), stem_md = 'Identify the most appropriate substance that can be added to the given list from the codes given below:
 
 carbon dioxide, methane, nitrous oxide, CFC-12, ___
-', solution_md = '**Idea:** the list is of greenhouse gases.
+', solution_md = '**Answer: (D) HFC-23.**
 
-**Steps:** HFC-23 (trifluoromethane) is a very strong greenhouse gas, covered by the Kyoto Protocol and the Kigali Amendment **(D)**. The others are not greenhouse gases of this group.
+### The idea
+In a "which one fits" question, first find out **what the list has in common**.
+
+Carbon dioxide, methane, nitrous oxide, CFC-12: all of them hold back the warmth of the earth, like the glass of a **greenhouse**. They are **greenhouse gases**.
+
+Now look for one more.
+
+- **HFC-23**: a gas from refrigerator factories. It holds back about **14 000 times** as much warmth as the same weight of CO₂! ✓
+
+Option **(D)**.
+
+### The story of the cooling gases
+1. **CFC** (such as CFC-12): good for cooling, but destroyed the ozone. Forbidden by the Montreal Protocol, 1987.
+2. **HFC** took its place: harmless for ozone, but a very strong greenhouse gas.
+3. So in 2016 the **Kigali Amendment** decided to bring HFCs down too.
+
+One problem solved, the next one made, and then a better solution.
+
+### Why not the others
+- **(C) formaldehyde** is the main trap, because it is also a harmful gas. But it is a poison in rooms (glue, furniture), not a greenhouse gas of this list.
+- **(A) acetic acid** is vinegar.
+- **(B) xenon dioxide** is a rare substance of the laboratory.
+
+```remember
+Kyoto list: CO₂, CH₄, N₂O, HFCs, PFCs, SF₆ (later also NF₃). **SF₆** is in our circuit breakers: about 23 500 times CO₂!
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q26.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '26', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -66105,15 +73647,55 @@ carbon dioxide, methane, nitrous oxide, CFC-12, ___
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following parts of the Sun is visible to humans?', 'Which of the following parts of the Sun is visible to humans?
-', '**Idea:** The bright surface we see is the **photosphere**.
+', '**Answer: (A) Photosphere.**
 
-**Also remember:** corona: seen in a total eclipse.
+### The idea
+The sun is built like an onion, in layers. The Greek names tell what each one is:
+
+- **Core**: the kernel. Here hydrogen becomes helium, at 15 million °C.
+- **Photosphere**: *photo* = light. The layer from which the **light** comes to us. This is the bright disc that we see, about 5500 °C. Dark sunspots are here too.
+- **Chromosphere**: *chroma* = colour. A thin reddish layer above it.
+- **Corona**: *crown*. A wide, very thin veil outside.
+
+### This question
+What do we see? The layer that gives the light: **photosphere**. Option **(A)**.
+
+### Why not the others
+- **(B) corona** is the main trap. We can see it, but only for a few minutes in a **total eclipse**, when the moon covers the bright disc. Normally the photosphere outshines it.
+- **(C) chromosphere** is also seen only in an eclipse, as a red rim.
+- **(D) core** lies deep inside. Its light needs many thousands of years to work its way out.
+
+```remember
+Photo**graph** = drawing with light, photo**sphere** = ball of light. A riddle of science: the corona (over 1 million °C) is much **hotter** than the photosphere below it. India''s **Aditya-L1** (2023) is looking for the reason.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q51.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-51', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following parts of the Sun is visible to humans?'), stem_md = 'Which of the following parts of the Sun is visible to humans?
-', solution_md = '**Idea:** The bright surface we see is the **photosphere**.
+', solution_md = '**Answer: (A) Photosphere.**
 
-**Also remember:** corona: seen in a total eclipse.
+### The idea
+The sun is built like an onion, in layers. The Greek names tell what each one is:
+
+- **Core**: the kernel. Here hydrogen becomes helium, at 15 million °C.
+- **Photosphere**: *photo* = light. The layer from which the **light** comes to us. This is the bright disc that we see, about 5500 °C. Dark sunspots are here too.
+- **Chromosphere**: *chroma* = colour. A thin reddish layer above it.
+- **Corona**: *crown*. A wide, very thin veil outside.
+
+### This question
+What do we see? The layer that gives the light: **photosphere**. Option **(A)**.
+
+### Why not the others
+- **(B) corona** is the main trap. We can see it, but only for a few minutes in a **total eclipse**, when the moon covers the bright disc. Normally the photosphere outshines it.
+- **(C) chromosphere** is also seen only in an eclipse, as a red rim.
+- **(D) core** lies deep inside. Its light needs many thousands of years to work its way out.
+
+```remember
+Photo**graph** = drawing with light, photo**sphere** = ball of light. A riddle of science: the corona (over 1 million °C) is much **hotter** than the photosphere below it. India''s **Aditya-L1** (2023) is looking for the reason.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q51.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '51', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -66351,11 +73933,53 @@ Ukraine is in the north → **Ganga**, river of north India. Sudan lies further 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Match the countries with their capitals: a. Azerbaijan, b. Uzbekistan, c. Turkmenistan, d. Kazakhstan — 1. Ashgabat, 2. Astana, 3. Baku, 4. Tashkent', 'Match the countries with their capitals: a. Azerbaijan, b. Uzbekistan, c. Turkmenistan, d. Kazakhstan — 1. Ashgabat, 2. Astana, 3. Baku, 4. Tashkent
-', '**Idea:** Baku, Tashkent, Ashgabat, Astana → **3 4 1 2**.
+', '**Answer: (D) 3 4 1 2.**
+
+### The idea
+Four countries of the old Soviet Union. Give each capital a small picture:
+
+- **Baku** → **Azerbaijan**: the city on the Caspian Sea, famous for **oil**. In 1900 half of the world''s oil came from here. The climate meeting COP29 was held here in 2024. (a-3)
+- **Tashkent** → **Uzbekistan**: every Indian should know it. Here **Lal Bahadur Shastri** signed the peace with Pakistan and died the same night, 11 January 1966. (b-4)
+- **Ashgabat** → **Turkmenistan**: "city of love", all in white marble. (c-1)
+- **Astana** → **Kazakhstan**: the word simply means "capital" in Kazakh. From 2019 to 2022 it was called Nur-Sultan. (d-2)
+
+### This question, step by step
+1. The surest is Tashkent → Uzbekistan: b-4. This leaves (C) and (D).
+2. Baku → Azerbaijan: a-3 → **(D)**.
+
+### Why not the others
+**(C)** has b-4 as well, but gives Ashgabat to Azerbaijan. This is the main trap. Both begin with **A**, but so does Astana.
+
+```remember
+**B**aku burns (oil), **T**ashkent = Shastri, **Ash**gabat = Turkmenistan, **Asta**na = Kazakhstan. Kyrgyzstan: Bishkek. Tajikistan: Dushanbe.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q57.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-57', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the countries with their capitals: a. Azerbaijan, b. Uzbekistan, c. Turkmenistan, d. Kazakhstan — 1. Ashgabat, 2. Astana, 3. Baku, 4. Tashkent'), stem_md = 'Match the countries with their capitals: a. Azerbaijan, b. Uzbekistan, c. Turkmenistan, d. Kazakhstan — 1. Ashgabat, 2. Astana, 3. Baku, 4. Tashkent
-', solution_md = '**Idea:** Baku, Tashkent, Ashgabat, Astana → **3 4 1 2**.
+', solution_md = '**Answer: (D) 3 4 1 2.**
+
+### The idea
+Four countries of the old Soviet Union. Give each capital a small picture:
+
+- **Baku** → **Azerbaijan**: the city on the Caspian Sea, famous for **oil**. In 1900 half of the world''s oil came from here. The climate meeting COP29 was held here in 2024. (a-3)
+- **Tashkent** → **Uzbekistan**: every Indian should know it. Here **Lal Bahadur Shastri** signed the peace with Pakistan and died the same night, 11 January 1966. (b-4)
+- **Ashgabat** → **Turkmenistan**: "city of love", all in white marble. (c-1)
+- **Astana** → **Kazakhstan**: the word simply means "capital" in Kazakh. From 2019 to 2022 it was called Nur-Sultan. (d-2)
+
+### This question, step by step
+1. The surest is Tashkent → Uzbekistan: b-4. This leaves (C) and (D).
+2. Baku → Azerbaijan: a-3 → **(D)**.
+
+### Why not the others
+**(C)** has b-4 as well, but gives Ashgabat to Azerbaijan. This is the main trap. Both begin with **A**, but so does Astana.
+
+```remember
+**B**aku burns (oil), **T**ashkent = Shastri, **Ash**gabat = Turkmenistan, **Asta**na = Kazakhstan. Kyrgyzstan: Bishkek. Tajikistan: Dushanbe.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q57.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-57', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '57', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -66879,11 +74503,43 @@ Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Consider the statements: (i) The Bible is the best-selling book of all time. (ii) The Lord of the Rings is the best-selling book series of all time.', 'Consider the statements: (i) The Bible is the best-selling book of all time. (ii) The Lord of the Rings is the best-selling book series of all time.
-', '**Idea:** The Bible is the best-selling book; the best-selling **series** is **Harry Potter**.
+', '**Answer: (B) (i) is true and (ii) is false.**
+
+### The idea
+**Statement (i): a single book.** Nobody can count exactly, but the **Bible** is far ahead: about 5 to 7 thousand million copies. It has been printed since Gutenberg (about 1455), in nearly all languages, and is often given away. True.
+
+**Statement (ii): a series.** A series is a set of books that belong together. *The Lord of the Rings* by Tolkien has sold about 150 million copies. That is a lot. But **Harry Potter** by J. K. Rowling has sold more than **600 million** (seven books, 1997 to 2007). So (ii) is false.
+
+True, false → option **(B)**.
+
+### Why not the others
+**(A)** is the main trap. *The Lord of the Rings* is so famous, and its films won so many Oscars, that the sentence sounds right. Always ask: is there something **even bigger**? With "the most", "the first", "the largest", one single better example makes the sentence false.
+
+```remember
+Best-selling **book**: Bible. Best-selling **series**: Harry Potter. *The Hobbit* and *The Lord of the Rings*: Tolkien.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q87.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-87', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the statements: (i) The Bible is the best-selling book of all time. (ii) The Lord of the Rings is the best-selling book series of all time.'), stem_md = 'Consider the statements: (i) The Bible is the best-selling book of all time. (ii) The Lord of the Rings is the best-selling book series of all time.
-', solution_md = '**Idea:** The Bible is the best-selling book; the best-selling **series** is **Harry Potter**.
+', solution_md = '**Answer: (B) (i) is true and (ii) is false.**
+
+### The idea
+**Statement (i): a single book.** Nobody can count exactly, but the **Bible** is far ahead: about 5 to 7 thousand million copies. It has been printed since Gutenberg (about 1455), in nearly all languages, and is often given away. True.
+
+**Statement (ii): a series.** A series is a set of books that belong together. *The Lord of the Rings* by Tolkien has sold about 150 million copies. That is a lot. But **Harry Potter** by J. K. Rowling has sold more than **600 million** (seven books, 1997 to 2007). So (ii) is false.
+
+True, false → option **(B)**.
+
+### Why not the others
+**(A)** is the main trap. *The Lord of the Rings* is so famous, and its films won so many Oscars, that the sentence sounds right. Always ask: is there something **even bigger**? With "the most", "the first", "the largest", one single better example makes the sentence false.
+
+```remember
+Best-selling **book**: Bible. Best-selling **series**: Harry Potter. *The Hobbit* and *The Lord of the Rings*: Tolkien.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q87.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-87', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '87', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -66939,11 +74595,55 @@ Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Match the international recognitions with their fields: a. Ramon Magsaysay Award, b. The Fields Medal, c. The Pulitzer Prize, d. The Hugo Award — 1....', 'Match the international recognitions with their fields: a. Ramon Magsaysay Award, b. The Fields Medal, c. The Pulitzer Prize, d. The Hugo Award — 1. Mathematics, 2. Novel and short stories, 3. Governance, leadership, public service, 4. Journalism
-', '**Idea:** Magsaysay – public service; Fields – maths; Pulitzer – journalism; Hugo – (science-fiction) novels and stories → **3 1 4 2**.
+', '**Answer: (A) 3 1 4 2.**
+
+### The idea
+Four prizes, each named after a person. If you know the person, you know the field.
+
+- **Ramon Magsaysay** was a much loved president of the **Philippines**, who died in an air crash in 1957. The prize is for those who serve the people: **public service, leadership**. Often called the Nobel Prize of Asia. (a-3)
+- **John Fields** was a Canadian **mathematician**. The medal is given every four years, only to people **under 40**. (b-1)
+- **Joseph Pulitzer** owned newspapers in New York. The prize is for **journalism** (also books and music). (c-4)
+- **Hugo Gernsback** started the first magazine for **science fiction** stories in 1926. (d-2)
+
+### This question
+3, 1, 4, 2 → option **(A)**.
+
+**Fast way:** Fields = mathematics (b-1). This leaves (A), (B) and (D). Magsaysay = public service (a-3) → **(A)**.
+
+### Why not the others
+**(B)** exchanges Magsaysay and Hugo. This is the main trap for a person who is not sure about the Hugo Award.
+
+```remember
+Why no Nobel Prize for maths? Nobel did not name it in his will. So maths has the **Fields Medal** and the **Abel Prize**. Manjul Bhargava (of Indian origin) got the Fields Medal in 2014.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q90.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-90', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the international recognitions with their fields: a. Ramon Magsaysay Award, b. The Fields Medal, c. The Pulitzer Prize, d. The Hugo Award — 1....'), stem_md = 'Match the international recognitions with their fields: a. Ramon Magsaysay Award, b. The Fields Medal, c. The Pulitzer Prize, d. The Hugo Award — 1. Mathematics, 2. Novel and short stories, 3. Governance, leadership, public service, 4. Journalism
-', solution_md = '**Idea:** Magsaysay – public service; Fields – maths; Pulitzer – journalism; Hugo – (science-fiction) novels and stories → **3 1 4 2**.
+', solution_md = '**Answer: (A) 3 1 4 2.**
+
+### The idea
+Four prizes, each named after a person. If you know the person, you know the field.
+
+- **Ramon Magsaysay** was a much loved president of the **Philippines**, who died in an air crash in 1957. The prize is for those who serve the people: **public service, leadership**. Often called the Nobel Prize of Asia. (a-3)
+- **John Fields** was a Canadian **mathematician**. The medal is given every four years, only to people **under 40**. (b-1)
+- **Joseph Pulitzer** owned newspapers in New York. The prize is for **journalism** (also books and music). (c-4)
+- **Hugo Gernsback** started the first magazine for **science fiction** stories in 1926. (d-2)
+
+### This question
+3, 1, 4, 2 → option **(A)**.
+
+**Fast way:** Fields = mathematics (b-1). This leaves (A), (B) and (D). Magsaysay = public service (a-3) → **(A)**.
+
+### Why not the others
+**(B)** exchanges Magsaysay and Hugo. This is the main trap for a person who is not sure about the Hugo Award.
+
+```remember
+Why no Nobel Prize for maths? Nobel did not name it in his will. So maths has the **Fields Medal** and the **Abel Prize**. Manjul Bhargava (of Indian origin) got the Fields Medal in 2014.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q90.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-90', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '90', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -66969,11 +74669,51 @@ Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'What does GPT stand for in ChatGPT?', 'What does GPT stand for in ChatGPT?
-', '**Idea:** **Generative Pre-trained Transformer**.
+', '**Answer: (D) Generative Pre-trained Transformer.**
+
+### The idea
+Each of the three words tells what the machine does:
+
+- **Generative**: it **makes** (generates) new text. It does not just look up an old one.
+- **Pre-trained**: before you ever ask it, it has already **read** a huge amount of text and learnt how words follow each other. Like a student who studied for years before the exam.
+- **Transformer**: the name of the way it is built. It was invented at Google in 2017 (paper: *Attention Is All You Need*). It looks at **all** words of a sentence at once and finds out which belong together. This has nothing to do with our electrical transformer!
+
+### This question
+Generative Pre-trained Transformer. Option **(D)**.
+
+### Why not the others
+- **(B) Generated Transformer Programmable** is the main trap, because it contains the word *Transformer*. But the order G-**T**-P does not fit the letters G-**P**-T. Check the order of the letters first!
+- **(A)** and **(C)** contain "Trainee" and "Train". Close to "trained", but they make no sense.
+
+```remember
+ChatGPT was made by **OpenAI** and came out on 30 November 2022. G = makes, P = has read before, T = its engine.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q92.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-92', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'What does GPT stand for in ChatGPT?'), stem_md = 'What does GPT stand for in ChatGPT?
-', solution_md = '**Idea:** **Generative Pre-trained Transformer**.
+', solution_md = '**Answer: (D) Generative Pre-trained Transformer.**
+
+### The idea
+Each of the three words tells what the machine does:
+
+- **Generative**: it **makes** (generates) new text. It does not just look up an old one.
+- **Pre-trained**: before you ever ask it, it has already **read** a huge amount of text and learnt how words follow each other. Like a student who studied for years before the exam.
+- **Transformer**: the name of the way it is built. It was invented at Google in 2017 (paper: *Attention Is All You Need*). It looks at **all** words of a sentence at once and finds out which belong together. This has nothing to do with our electrical transformer!
+
+### This question
+Generative Pre-trained Transformer. Option **(D)**.
+
+### Why not the others
+- **(B) Generated Transformer Programmable** is the main trap, because it contains the word *Transformer*. But the order G-**T**-P does not fit the letters G-**P**-T. Check the order of the letters first!
+- **(A)** and **(C)** contain "Trainee" and "Train". Close to "trained", but they make no sense.
+
+```remember
+ChatGPT was made by **OpenAI** and came out on 30 November 2022. G = makes, P = has read before, T = its engine.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q92.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-92', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '92', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -67071,11 +74811,55 @@ Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Match the days to their dates: a. International Women''s Day, b. International Yoga Day, c. World Environment Day, d. International Labour Day — 1. May 1, 2....', 'Match the days to their dates: a. International Women''s Day, b. International Yoga Day, c. World Environment Day, d. International Labour Day — 1. May 1, 2. June 5, 3. June 21, 4. March 8
-', '**Idea:** Women''s Day 8 Mar, Yoga Day 21 Jun, Environment Day 5 Jun, Labour Day 1 May → **4 3 2 1**.
+', '**Answer: (B) 4 3 2 1.**
+
+### The idea
+Dates stay in mind when they have a reason.
+
+- **1 May, Labour Day:** on 1 May 1886 workers in **Chicago** went on strike for an 8-hour day. (d-1)
+- **5 June, World Environment Day:** on 5 June 1972 the first UN conference on the environment began in **Stockholm**. (c-2)
+- **21 June, Yoga Day:** the **longest day** of the year in the north. India proposed it to the UN in 2014, first held in 2015. (b-3)
+- **8 March, Women''s Day:** on this day in 1917 women in **Russia** went on strike for bread and peace. A few days later the Tsar was gone. (a-4)
+
+### This question
+a, b, c, d = 4, 3, 2, 1. Option **(B)**.
+
+**Fast way:** the dates in the list run from May to March. Labour Day = 1 May (d-1) leaves (B) alone, since only (B) ends with 1? Check: (A) also ends with 1. So one more: Environment Day = 5 June (c-2) → **(B)**.
+
+### Why not the others
+**(A)** gives 21 June to Women''s Day and 5 June to Yoga Day. The trap: two days in June, 5 and 21, are easily exchanged. Longest day = Yoga.
+
+```remember
+March 8 women, May 1 workers, June 5 earth, June 21 yoga. Also: 22 April Earth Day, 11 July Population Day, 10 December Human Rights Day.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q96.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-96', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the days to their dates: a. International Women''s Day, b. International Yoga Day, c. World Environment Day, d. International Labour Day — 1. May 1, 2....'), stem_md = 'Match the days to their dates: a. International Women''s Day, b. International Yoga Day, c. World Environment Day, d. International Labour Day — 1. May 1, 2. June 5, 3. June 21, 4. March 8
-', solution_md = '**Idea:** Women''s Day 8 Mar, Yoga Day 21 Jun, Environment Day 5 Jun, Labour Day 1 May → **4 3 2 1**.
+', solution_md = '**Answer: (B) 4 3 2 1.**
+
+### The idea
+Dates stay in mind when they have a reason.
+
+- **1 May, Labour Day:** on 1 May 1886 workers in **Chicago** went on strike for an 8-hour day. (d-1)
+- **5 June, World Environment Day:** on 5 June 1972 the first UN conference on the environment began in **Stockholm**. (c-2)
+- **21 June, Yoga Day:** the **longest day** of the year in the north. India proposed it to the UN in 2014, first held in 2015. (b-3)
+- **8 March, Women''s Day:** on this day in 1917 women in **Russia** went on strike for bread and peace. A few days later the Tsar was gone. (a-4)
+
+### This question
+a, b, c, d = 4, 3, 2, 1. Option **(B)**.
+
+**Fast way:** the dates in the list run from May to March. Labour Day = 1 May (d-1) leaves (B) alone, since only (B) ends with 1? Check: (A) also ends with 1. So one more: Environment Day = 5 June (c-2) → **(B)**.
+
+### Why not the others
+**(A)** gives 21 June to Women''s Day and 5 June to Yoga Day. The trap: two days in June, 5 and 21, are easily exchanged. Longest day = Yoga.
+
+```remember
+March 8 women, May 1 workers, June 5 earth, June 21 yoga. Also: 22 April Earth Day, 11 July Population Day, 10 December Human Rights Day.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q96.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-96', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '96', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -67101,15 +74885,59 @@ Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following statements are true? (i) Children''s Day in India is celebrated on November 14. (ii) World Children''s Day takes place on November 20....', 'Which of the following statements are true? (i) Children''s Day in India is celebrated on November 14. (ii) World Children''s Day takes place on November 20. (iii) November 14 marks the birthday of Pandit Jawaharlal Nehru. (iv) November 20 marks the adoption of the Declaration of the Rights of the Child by the UN in 1959.
-', '**Idea:** All four are true.
+', '**Answer: (D) (i), (ii), (iii) and (iv).**
 
-**Also remember:** the UN Convention on the Rights of the Child was also adopted on 20 Nov (1989).
+### The idea, as a story
+There are **two** children''s days, and that causes the mix-up.
+
+**In India: 14 November.** It is the birthday of **Jawaharlal Nehru** (born 1889 in Allahabad), the "Chacha Nehru" of the children. Before his death India also kept 20 November. After he died in 1964, the day was moved to his birthday.
+
+**In the world: 20 November.** On this day in **1959** the UN adopted the *Declaration of the Rights of the Child*. Exactly 30 years later, on 20 November **1989**, came the stronger *Convention*.
+
+### This question, step by step
+- (i) India, 14 November ✓
+- (ii) World, 20 November ✓
+- (iii) Nehru''s birthday ✓
+- (iv) UN Declaration, 1959 ✓
+
+All four. Option **(D)**.
+
+### Why not the others
+**(B)** leaves out (iv). This is the main trap, because many know only the year 1989. Both are right: **1959 Declaration** (a promise), **1989 Convention** (a treaty with duties).
+
+```remember
+14 = Nehru. 20 = UN. 1959 Declaration → 1989 Convention. India joined the Convention in 1992.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q97.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-97', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following statements are true? (i) Children''s Day in India is celebrated on November 14. (ii) World Children''s Day takes place on November 20....'), stem_md = 'Which of the following statements are true? (i) Children''s Day in India is celebrated on November 14. (ii) World Children''s Day takes place on November 20. (iii) November 14 marks the birthday of Pandit Jawaharlal Nehru. (iv) November 20 marks the adoption of the Declaration of the Rights of the Child by the UN in 1959.
-', solution_md = '**Idea:** All four are true.
+', solution_md = '**Answer: (D) (i), (ii), (iii) and (iv).**
 
-**Also remember:** the UN Convention on the Rights of the Child was also adopted on 20 Nov (1989).
+### The idea, as a story
+There are **two** children''s days, and that causes the mix-up.
+
+**In India: 14 November.** It is the birthday of **Jawaharlal Nehru** (born 1889 in Allahabad), the "Chacha Nehru" of the children. Before his death India also kept 20 November. After he died in 1964, the day was moved to his birthday.
+
+**In the world: 20 November.** On this day in **1959** the UN adopted the *Declaration of the Rights of the Child*. Exactly 30 years later, on 20 November **1989**, came the stronger *Convention*.
+
+### This question, step by step
+- (i) India, 14 November ✓
+- (ii) World, 20 November ✓
+- (iii) Nehru''s birthday ✓
+- (iv) UN Declaration, 1959 ✓
+
+All four. Option **(D)**.
+
+### Why not the others
+**(B)** leaves out (iv). This is the main trap, because many know only the year 1989. Both are right: **1959 Declaration** (a promise), **1989 Convention** (a treaty with duties).
+
+```remember
+14 = Nehru. 20 = UN. 1959 Declaration → 1989 Convention. India joined the Convention in 1992.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q97.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-97', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '97', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -67135,15 +74963,57 @@ Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following statements is false regarding Vijay Diwas?', 'Which of the following statements is false regarding Vijay Diwas?
-', '**Idea:** Vijay Diwas is on **16 December**. (Options B–D are reworded: the scan is unreadable there.)
+', '**Answer: (A) It takes place on 17 December.**
 
-**Also remember:** Kargil Vijay Diwas: 26 July.
+### The idea, as a story
+In December 1971 India and the Mukti Bahini fought together for the freedom of East Pakistan. The war lasted only **13 days**. On **16 December 1971**, in Dhaka, General Niazi of Pakistan signed the surrender before Lieutenant General **Jagjit Singh Aurora**. About 93 000 soldiers laid down their arms. A new country was born: **Bangladesh**.
+
+So **Vijay Diwas**, "victory day", is **16** December.
+
+### This question
+We look for the **false** statement.
+- (B) day of the surrender ✓ true
+- (C) celebrated in India and in Bangladesh ✓ true
+- (D) honours the soldiers of 1971 ✓ true
+- (A) **17** December ✗ false
+
+Option **(A)**. (In our copy of the paper the options B to D could not be read clearly. They are written here in our own words.)
+
+### Why not the others
+The trap is small: 16 and 17 lie side by side. In questions about dates an examiner often changes only one digit. If you are not sure of the date, check whether the other three are clearly true. Here they are.
+
+```remember
+Vijay Diwas = 16 December (1971, Bangladesh). **Kargil** Vijay Diwas = 26 July (1999). War 1971 began on 3 December.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q98.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-98', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following statements is false regarding Vijay Diwas?'), stem_md = 'Which of the following statements is false regarding Vijay Diwas?
-', solution_md = '**Idea:** Vijay Diwas is on **16 December**. (Options B–D are reworded: the scan is unreadable there.)
+', solution_md = '**Answer: (A) It takes place on 17 December.**
 
-**Also remember:** Kargil Vijay Diwas: 26 July.
+### The idea, as a story
+In December 1971 India and the Mukti Bahini fought together for the freedom of East Pakistan. The war lasted only **13 days**. On **16 December 1971**, in Dhaka, General Niazi of Pakistan signed the surrender before Lieutenant General **Jagjit Singh Aurora**. About 93 000 soldiers laid down their arms. A new country was born: **Bangladesh**.
+
+So **Vijay Diwas**, "victory day", is **16** December.
+
+### This question
+We look for the **false** statement.
+- (B) day of the surrender ✓ true
+- (C) celebrated in India and in Bangladesh ✓ true
+- (D) honours the soldiers of 1971 ✓ true
+- (A) **17** December ✗ false
+
+Option **(A)**. (In our copy of the paper the options B to D could not be read clearly. They are written here in our own words.)
+
+### Why not the others
+The trap is small: 16 and 17 lie side by side. In questions about dates an examiner often changes only one digit. If you are not sure of the date, check whether the other three are clearly true. Here they are.
+
+```remember
+Vijay Diwas = 16 December (1971, Bangladesh). **Kargil** Vijay Diwas = 26 July (1999). War 1971 began on 3 December.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q98.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-98', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '98', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -67174,7 +75044,27 @@ I. The full form of SIM is Subscriber Identity Module.
 II. A SIM card is a smart card.
 III. A SIM card stores certain information that pinpoints a mobile phone to a specific mobile network.
 IV. A SIM card is an integrated circuit.
-', '**Idea:** all four are true. **SIM = Subscriber Identity Module**; it is a **smart card** carrying an **integrated circuit** (chip) that stores the IMSI number and keys which tie the phone to one subscriber on one mobile network.
+', '**Answer: (D) All statements are correct.**
+
+### The idea
+What is the small golden card in your phone for? Without it the phone is only a computer. The network must know: **who are you**, and who pays? The SIM card answers this.
+
+### Check each statement
+- **I.** SIM = **S**ubscriber **I**dentity **M**odule. *Subscriber* = the customer, *identity* = who he is, *module* = a small part. ✓
+- **II.** It is a **smart card**: a plastic card with a chip that can store and compute, like your ATM card. ✓
+- **III.** It stores a number (IMSI) and a secret key that tie the phone to **one** network. That is why you change the SIM to change from Jio to Airtel, not the phone. ✓
+- **IV.** The golden part is a chip, an **integrated circuit**. ✓
+
+All four are true. Option **(D)**.
+
+### Why not the others
+**(C)** is the main trap. It leaves out II, "a SIM card is a smart card", because many think that a smart card must have the size of an ATM card. The first SIM cards in 1991 really had this size! They only became smaller: standard, micro, nano, and now **eSIM**, which is built in.
+
+```remember
+SIM = who **you** are (IMSI). IMEI = which **phone** it is. Dial *#06# to see the IMEI.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q17.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Identify the correct statement/statements and select the answer using the code: I. The full form of SIM is Subscriber Identity Module. II. A SIM card is a...'), stem_md = 'Identify the correct statement/statements and select the answer using the code:
@@ -67183,7 +75073,27 @@ I. The full form of SIM is Subscriber Identity Module.
 II. A SIM card is a smart card.
 III. A SIM card stores certain information that pinpoints a mobile phone to a specific mobile network.
 IV. A SIM card is an integrated circuit.
-', solution_md = '**Idea:** all four are true. **SIM = Subscriber Identity Module**; it is a **smart card** carrying an **integrated circuit** (chip) that stores the IMSI number and keys which tie the phone to one subscriber on one mobile network.
+', solution_md = '**Answer: (D) All statements are correct.**
+
+### The idea
+What is the small golden card in your phone for? Without it the phone is only a computer. The network must know: **who are you**, and who pays? The SIM card answers this.
+
+### Check each statement
+- **I.** SIM = **S**ubscriber **I**dentity **M**odule. *Subscriber* = the customer, *identity* = who he is, *module* = a small part. ✓
+- **II.** It is a **smart card**: a plastic card with a chip that can store and compute, like your ATM card. ✓
+- **III.** It stores a number (IMSI) and a secret key that tie the phone to **one** network. That is why you change the SIM to change from Jio to Airtel, not the phone. ✓
+- **IV.** The golden part is a chip, an **integrated circuit**. ✓
+
+All four are true. Option **(D)**.
+
+### Why not the others
+**(C)** is the main trap. It leaves out II, "a SIM card is a smart card", because many think that a smart card must have the size of an ATM card. The first SIM cards in 1991 really had this size! They only became smaller: standard, micro, nano, and now **eSIM**, which is built in.
+
+```remember
+SIM = who **you** are (IMSI). IMEI = which **phone** it is. Dial *#06# to see the IMEI.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q17.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -67209,15 +75119,55 @@ IV. A SIM card is an integrated circuit.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The computer-assisted method that helps in recording and analysis of a hypothetical or an existing system is known as', 'The computer-assisted method that helps in recording and analysis of a hypothetical or an existing system is known as
-', '**Idea:** APSC''s key gives **data flow**: the computer-assisted method of recording and analysing how data moves through an existing or planned system (drawn as a *data flow diagram*, DFD, in systems analysis).
+', '**Answer: (C) data flow.**
 
-**Also remember:** data capture = collecting data; data processing = working on it; data transmission = sending it.
+### The idea
+Suppose an office wants a computer system for its electricity bills. First somebody must understand how the work goes: the meter reader brings a number, a clerk works out the bill, the customer pays, the cashier writes it down. Follow the **data** on its way: from where, through whom, to where.
+
+You write this down as a picture with arrows and boxes. This way of **recording and analysing** a system, one that exists already or one that is only planned ("hypothetical"), is called **data flow**. The picture is the *data flow diagram* (DFD).
+
+### This question
+"Recording and analysis of a hypothetical or an existing **system**" → you study the system, not just the data → **data flow**. Option **(C)**.
+
+### Why not the others
+Each of them is only **one step** on the way:
+- **(B) data capture**: taking data in, like scanning a bar code.
+- **(A) data processing**: working on the data, like adding up. This is the main trap, as it is the most common word.
+- **(D) data transmission**: sending data from place to place.
+
+None of them records and studies a whole system.
+
+```remember
+Capture → process → transmit are steps. The **flow** is the map of all steps.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q18.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The computer-assisted method that helps in recording and analysis of a hypothetical or an existing system is known as'), stem_md = 'The computer-assisted method that helps in recording and analysis of a hypothetical or an existing system is known as
-', solution_md = '**Idea:** APSC''s key gives **data flow**: the computer-assisted method of recording and analysing how data moves through an existing or planned system (drawn as a *data flow diagram*, DFD, in systems analysis).
+', solution_md = '**Answer: (C) data flow.**
 
-**Also remember:** data capture = collecting data; data processing = working on it; data transmission = sending it.
+### The idea
+Suppose an office wants a computer system for its electricity bills. First somebody must understand how the work goes: the meter reader brings a number, a clerk works out the bill, the customer pays, the cashier writes it down. Follow the **data** on its way: from where, through whom, to where.
+
+You write this down as a picture with arrows and boxes. This way of **recording and analysing** a system, one that exists already or one that is only planned ("hypothetical"), is called **data flow**. The picture is the *data flow diagram* (DFD).
+
+### This question
+"Recording and analysis of a hypothetical or an existing **system**" → you study the system, not just the data → **data flow**. Option **(C)**.
+
+### Why not the others
+Each of them is only **one step** on the way:
+- **(B) data capture**: taking data in, like scanning a bar code.
+- **(A) data processing**: working on the data, like adding up. This is the main trap, as it is the most common word.
+- **(D) data transmission**: sending data from place to place.
+
+None of them records and studies a whole system.
+
+```remember
+Capture → process → transmit are steps. The **flow** is the map of all steps.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q18.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -67243,11 +75193,53 @@ IV. A SIM card is an integrated circuit.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following parts would interpret a program''s instructions to initiate the control operation?', 'Which of the following parts would interpret a program''s instructions to initiate the control operation?
-', '**Idea:** the **control unit** (part of the CPU) fetches and interprets (decodes) each instruction and sends the control signals that start the operation. The ALU (logic unit) does the arithmetic and logic.
+', '**Answer: (B) Control unit.**
+
+### The idea
+The brain of a computer is the CPU. It has three parts, like a kitchen:
+
+- **Control unit (CU)** = the **head cook**. Reads the recipe line by line and tells everyone what to do. Does not cook himself.
+- **Arithmetic logic unit (ALU)** = the **helper with the knife**. Adds, subtracts, compares. Does only what he is told.
+- **Storage (memory)** = the **shelf**. Keeps the recipe and the ingredients.
+
+### This question
+"**Interpret** a program''s instructions" = read the recipe. "Initiate the **control** operation" = give the orders. That is the head cook: the **control unit**. The answer is even hidden in the question: *control* operation. Option **(B)**.
+
+### Why not the others
+- **(A) Logic unit** is the main trap. "Interpret" sounds like thinking, and logic sounds like thinking. But the ALU only calculates and compares.
+- **(C)** only stores.
+- **(D) Input** (keyboard, mouse) only brings data in.
+
+```remember
+The endless work of the control unit: **fetch → decode → execute**. "Decode" is the same as "interpret". In the 8085 it is the *timing and control unit* with the instruction decoder.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q19.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following parts would interpret a program''s instructions to initiate the control operation?'), stem_md = 'Which of the following parts would interpret a program''s instructions to initiate the control operation?
-', solution_md = '**Idea:** the **control unit** (part of the CPU) fetches and interprets (decodes) each instruction and sends the control signals that start the operation. The ALU (logic unit) does the arithmetic and logic.
+', solution_md = '**Answer: (B) Control unit.**
+
+### The idea
+The brain of a computer is the CPU. It has three parts, like a kitchen:
+
+- **Control unit (CU)** = the **head cook**. Reads the recipe line by line and tells everyone what to do. Does not cook himself.
+- **Arithmetic logic unit (ALU)** = the **helper with the knife**. Adds, subtracts, compares. Does only what he is told.
+- **Storage (memory)** = the **shelf**. Keeps the recipe and the ingredients.
+
+### This question
+"**Interpret** a program''s instructions" = read the recipe. "Initiate the **control** operation" = give the orders. That is the head cook: the **control unit**. The answer is even hidden in the question: *control* operation. Option **(B)**.
+
+### Why not the others
+- **(A) Logic unit** is the main trap. "Interpret" sounds like thinking, and logic sounds like thinking. But the ALU only calculates and compares.
+- **(C)** only stores.
+- **(D) Input** (keyboard, mouse) only brings data in.
+
+```remember
+The endless work of the control unit: **fetch → decode → execute**. "Decode" is the same as "interpret". In the 8085 it is the *timing and control unit* with the instruction decoder.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q19.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -67273,15 +75265,61 @@ IV. A SIM card is an integrated circuit.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'One packet on any data link is called', 'One packet on any data link is called
-', '**Idea:** at the **data link layer** (layer 2 of the OSI model) a packet is called a **frame**.
+', '**Answer: (C) frame.**
 
-**Also remember:** network layer = packet, transport layer = segment, physical layer = bits.
+### The idea
+You send a letter. You put the paper into an envelope, the postman puts the envelope into a bag, the bag goes into a van. At each stage it is packed again and gets another **name**. In a computer network it is the same. The data goes down through layers, and at each layer it is wrapped and called by a new name:
+
+| Layer | Name of the parcel |
+|---|---|
+| Transport | segment |
+| Network | packet |
+| **Data link** | **frame** |
+| Physical | bits |
+
+### This question
+"One packet on any **data link**" → data link layer → **frame**. Option **(C)**.
+
+Why "frame"? This layer puts something at the front (address) **and** at the end (check number). So the data stands between two borders, like a picture in its frame.
+
+### Why not the others
+- **(B) block** is the main trap. We speak of blocks of data on a disk or in coding, but not on a network link.
+- **(A) group** and **(D) path** are ordinary words. *Path* is the way, not the parcel.
+
+```remember
+From top to bottom: **S**egment, **P**acket, **F**rame, **B**its: "**S**ome **P**eople **F**ear **B**irds". Frame ↔ MAC address, packet ↔ IP address.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q20.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'One packet on any data link is called'), stem_md = 'One packet on any data link is called
-', solution_md = '**Idea:** at the **data link layer** (layer 2 of the OSI model) a packet is called a **frame**.
+', solution_md = '**Answer: (C) frame.**
 
-**Also remember:** network layer = packet, transport layer = segment, physical layer = bits.
+### The idea
+You send a letter. You put the paper into an envelope, the postman puts the envelope into a bag, the bag goes into a van. At each stage it is packed again and gets another **name**. In a computer network it is the same. The data goes down through layers, and at each layer it is wrapped and called by a new name:
+
+| Layer | Name of the parcel |
+|---|---|
+| Transport | segment |
+| Network | packet |
+| **Data link** | **frame** |
+| Physical | bits |
+
+### This question
+"One packet on any **data link**" → data link layer → **frame**. Option **(C)**.
+
+Why "frame"? This layer puts something at the front (address) **and** at the end (check number). So the data stands between two borders, like a picture in its frame.
+
+### Why not the others
+- **(B) block** is the main trap. We speak of blocks of data on a disk or in coding, but not on a network link.
+- **(A) group** and **(D) path** are ordinary words. *Path* is the way, not the parcel.
+
+```remember
+From top to bottom: **S**egment, **P**acket, **F**rame, **B**its: "**S**ome **P**eople **F**ear **B**irds". Frame ↔ MAC address, packet ↔ IP address.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q20.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -67307,11 +75345,53 @@ IV. A SIM card is an integrated circuit.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'refers to the datum that would indicate the important state in an input or an output content.', '___ refers to the datum that would indicate the important state in an input or an output content.
-', '**Idea:** a **sentinel** (flag value) is a special datum that marks a state, such as the end of input (e.g. -1 or 9999 to stop a loop).
+', '**Answer: (A) Sentinel.**
+
+### The idea
+A **sentinel** is a **guard** who stands at the gate. When you see him, you know: here is the border.
+
+In a programme it is a special value that stands at the end of a list and says: "Stop, the data ends here." Suppose you type in the marks of students one after the other. How shall the computer know when you have finished? You agree: **−1** means the end. Nobody can have −1 marks, so there is no mix-up. This −1 is the sentinel.
+
+So it is a piece of data (**datum**) that does not mean a mark, but tells about the **state**: "input finished".
+
+### This question
+"Datum that would indicate the important **state** in an input or an output" → **sentinel**. Option **(A)**.
+
+### Why not the others
+- **(B) Sequence** is an order: 1, 2, 3.
+- **(C) Sibling** = brother or sister. In a tree structure two nodes with the same parent.
+- **(D) SIO** = Serial Input/Output, a chip for sending data bit by bit. This is the trap, because "input or output" stands in the question.
+
+```remember
+Sentinel = guard value at the end. In the language C a text ends with the sentinel "\0".
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q21.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'refers to the datum that would indicate the important state in an input or an output content.'), stem_md = '___ refers to the datum that would indicate the important state in an input or an output content.
-', solution_md = '**Idea:** a **sentinel** (flag value) is a special datum that marks a state, such as the end of input (e.g. -1 or 9999 to stop a loop).
+', solution_md = '**Answer: (A) Sentinel.**
+
+### The idea
+A **sentinel** is a **guard** who stands at the gate. When you see him, you know: here is the border.
+
+In a programme it is a special value that stands at the end of a list and says: "Stop, the data ends here." Suppose you type in the marks of students one after the other. How shall the computer know when you have finished? You agree: **−1** means the end. Nobody can have −1 marks, so there is no mix-up. This −1 is the sentinel.
+
+So it is a piece of data (**datum**) that does not mean a mark, but tells about the **state**: "input finished".
+
+### This question
+"Datum that would indicate the important **state** in an input or an output" → **sentinel**. Option **(A)**.
+
+### Why not the others
+- **(B) Sequence** is an order: 1, 2, 3.
+- **(C) Sibling** = brother or sister. In a tree structure two nodes with the same parent.
+- **(D) SIO** = Serial Input/Output, a chip for sending data bit by bit. This is the trap, because "input or output" stands in the question.
+
+```remember
+Sentinel = guard value at the end. In the language C a text ends with the sentinel "\0".
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q21.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '21', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -67337,15 +75417,69 @@ IV. A SIM card is an integrated circuit.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The 1''s complement of 10 is', 'The 1''s complement of 10 is
-', '**Idea:** 1''s complement = **flip every bit** (0 becomes 1, 1 becomes 0). 10 → **01**.
+', '**Answer: (D) 01.**
 
-**Also remember:** 2''s complement = 1''s complement + 1.
+### The idea
+A computer knows only 0 and 1. To subtract, it uses a trick: it adds the "opposite" number. The first step to this opposite is the **1''s complement**. It is very simple: **turn every bit over**. 0 becomes 1, and 1 becomes 0. Like pressing every light switch once.
+
+```formula
+1''s complement: turn over each bit.   2''s complement: the same, then add 1.
+```
+
+### This question, step by step
+The number is binary 10:
+1. first bit 1 → 0
+2. second bit 0 → 1
+
+Result: **01**. Option **(D)**.
+
+**Check:** a number and its 1''s complement always add up to all ones: $10 + 01 = 11$ ✓. That is where the name comes from: it *completes* the number to ones.
+
+### Why not the others
+- **(A) 10** is the number itself. It is also its **2''s** complement: $01 + 1 = 10$. This is the main trap.
+- **(B) 11** is all ones, the sum.
+- **(C) 110** has three bits. The complement never changes the number of bits.
+
+**Careful:** the "10" here is binary, not ten. You see it from the options, which all contain only 0 and 1.
+
+```remember
+1''s: flip. 2''s: flip and add 1. Computers use 2''s, because with 1''s there would be two zeros (000 and 111).
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q22.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The 1''s complement of 10 is'), stem_md = 'The 1''s complement of 10 is
-', solution_md = '**Idea:** 1''s complement = **flip every bit** (0 becomes 1, 1 becomes 0). 10 → **01**.
+', solution_md = '**Answer: (D) 01.**
 
-**Also remember:** 2''s complement = 1''s complement + 1.
+### The idea
+A computer knows only 0 and 1. To subtract, it uses a trick: it adds the "opposite" number. The first step to this opposite is the **1''s complement**. It is very simple: **turn every bit over**. 0 becomes 1, and 1 becomes 0. Like pressing every light switch once.
+
+```formula
+1''s complement: turn over each bit.   2''s complement: the same, then add 1.
+```
+
+### This question, step by step
+The number is binary 10:
+1. first bit 1 → 0
+2. second bit 0 → 1
+
+Result: **01**. Option **(D)**.
+
+**Check:** a number and its 1''s complement always add up to all ones: $10 + 01 = 11$ ✓. That is where the name comes from: it *completes* the number to ones.
+
+### Why not the others
+- **(A) 10** is the number itself. It is also its **2''s** complement: $01 + 1 = 10$. This is the main trap.
+- **(B) 11** is all ones, the sum.
+- **(C) 110** has three bits. The complement never changes the number of bits.
+
+**Careful:** the "10" here is binary, not ten. You see it from the options, which all contain only 0 and 1.
+
+```remember
+1''s: flip. 2''s: flip and add 1. Computers use 2''s, because with 1''s there would be two zeros (000 and 111).
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q22.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '22', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -67371,11 +75505,61 @@ IV. A SIM card is an integrated circuit.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A total of how many bit codes are used for teleprinter machines by the ''Murray code''?', 'A total of how many bit codes are used for teleprinter machines by the ''Murray code''?
-', '**Idea:** the **Murray code** (Baudot-Murray, International Telegraph Alphabet No. 2) used for teleprinters is a **5-bit code**: 2^5 = 32 combinations, with letter/figure shift keys for more characters.
+', '**Answer: (C) 5.**
+
+### The idea, as a story
+Before e-mail there was the **teleprinter**: a typewriter that sends its letters through a wire to another typewriter far away. How do you send letters through a wire that knows only "current on" and "current off"?
+
+A Frenchman, **Émile Baudot**, gave each letter a pattern of **5** on/off signals (about 1870). Donald **Murray** from New Zealand improved it in 1901: the letters used most often got the patterns with the fewest holes, so the punching machine wore out less.
+
+### Why just 5?
+With $n$ bits one can make $2^n$ patterns.
+- 4 bits: 16 patterns. Not enough for 26 letters.
+- **5 bits: 32 patterns.** Enough.
+
+### This question
+Murray code → **5** bits. Option **(C)**.
+
+### Why not the others
+- **(D) 4** gives only 16 patterns. It is the trap for those who do not count.
+- **(B) 9** and **(A) 25** are far too many for a slow machine.
+
+And the figures? 26 letters + 10 figures = 36, more than 32. So there is a **shift** key: the same pattern means a letter or a figure.
+
+```remember
+Murray/Baudot 5 bits → ASCII 7 bits (128 signs) → Unicode for all scripts of the world. The unit **baud** is named after Baudot.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q23.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A total of how many bit codes are used for teleprinter machines by the ''Murray code''?'), stem_md = 'A total of how many bit codes are used for teleprinter machines by the ''Murray code''?
-', solution_md = '**Idea:** the **Murray code** (Baudot-Murray, International Telegraph Alphabet No. 2) used for teleprinters is a **5-bit code**: 2^5 = 32 combinations, with letter/figure shift keys for more characters.
+', solution_md = '**Answer: (C) 5.**
+
+### The idea, as a story
+Before e-mail there was the **teleprinter**: a typewriter that sends its letters through a wire to another typewriter far away. How do you send letters through a wire that knows only "current on" and "current off"?
+
+A Frenchman, **Émile Baudot**, gave each letter a pattern of **5** on/off signals (about 1870). Donald **Murray** from New Zealand improved it in 1901: the letters used most often got the patterns with the fewest holes, so the punching machine wore out less.
+
+### Why just 5?
+With $n$ bits one can make $2^n$ patterns.
+- 4 bits: 16 patterns. Not enough for 26 letters.
+- **5 bits: 32 patterns.** Enough.
+
+### This question
+Murray code → **5** bits. Option **(C)**.
+
+### Why not the others
+- **(D) 4** gives only 16 patterns. It is the trap for those who do not count.
+- **(B) 9** and **(A) 25** are far too many for a slow machine.
+
+And the figures? 26 letters + 10 figures = 36, more than 32. So there is a **shift** key: the same pattern means a letter or a figure.
+
+```remember
+Murray/Baudot 5 bits → ASCII 7 bits (128 signs) → Unicode for all scripts of the world. The unit **baud** is named after Baudot.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q23.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '23', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -67401,11 +75585,59 @@ IV. A SIM card is an integrated circuit.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'What is the name of renewable natural energy resource that is exhaustible?', 'What is the name of renewable natural energy resource that is exhaustible?
-', '**Idea:** **biomass** (wood, crop waste, dung) is renewable because it regrows, yet it can be **exhausted** if used faster than it is replaced. Kerosene, petroleum and coal are fossil fuels: non-renewable.
+', '**Answer: (A) Biomass.**
+
+### The idea
+Two words that look like opposites, but are not:
+
+- **Renewable** = nature makes it again within a short time.
+- **Exhaustible** = it can be used up.
+
+Can something be both? Yes! Think of a **well**. It fills again by itself. But if you take out water faster than it comes in, it runs dry.
+
+**Biomass** (wood, straw, dung) is like that. A tree grows again in 20 years: renewable. But if a village cuts its whole forest in 5 years, the wood is gone: exhaustible.
+
+And the sun? It is renewable and can **never** be used up by us.
+
+### This question
+"Renewable, but exhaustible" → **biomass**. Option **(A)**.
+
+### Why not the others
+**Kerosene**, **petroleum** and **coal** are fossil fuels. They can be exhausted, that is right. But they are **not** renewable: nature needs millions of years. The trap is to look only at the last word, "exhaustible". Read both words!
+
+```remember
+Sun, wind, tides: renewable, never used up. Biomass, fish, groundwater: renewable, but can be used up. Coal, oil, gas: not renewable.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q25.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'What is the name of renewable natural energy resource that is exhaustible?'), stem_md = 'What is the name of renewable natural energy resource that is exhaustible?
-', solution_md = '**Idea:** **biomass** (wood, crop waste, dung) is renewable because it regrows, yet it can be **exhausted** if used faster than it is replaced. Kerosene, petroleum and coal are fossil fuels: non-renewable.
+', solution_md = '**Answer: (A) Biomass.**
+
+### The idea
+Two words that look like opposites, but are not:
+
+- **Renewable** = nature makes it again within a short time.
+- **Exhaustible** = it can be used up.
+
+Can something be both? Yes! Think of a **well**. It fills again by itself. But if you take out water faster than it comes in, it runs dry.
+
+**Biomass** (wood, straw, dung) is like that. A tree grows again in 20 years: renewable. But if a village cuts its whole forest in 5 years, the wood is gone: exhaustible.
+
+And the sun? It is renewable and can **never** be used up by us.
+
+### This question
+"Renewable, but exhaustible" → **biomass**. Option **(A)**.
+
+### Why not the others
+**Kerosene**, **petroleum** and **coal** are fossil fuels. They can be exhausted, that is right. But they are **not** renewable: nature needs millions of years. The trap is to look only at the last word, "exhaustible". Read both words!
+
+```remember
+Sun, wind, tides: renewable, never used up. Biomass, fish, groundwater: renewable, but can be used up. Coal, oil, gas: not renewable.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q25.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -67431,11 +75663,55 @@ IV. A SIM card is an integrated circuit.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Allelopathy is used to describe which of the following?', 'Allelopathy is used to describe which of the following?
-', '**Idea:** **allelopathy** = one plant releases chemicals (allelochemicals, toxins) that **inhibit the growth of another**. Example: juglone from the black walnut tree.
+', '**Answer: (A) The generation of toxins by one species which inhibits the development of another.**
+
+### The idea, as a story
+Farmers in America noticed long ago: under a **black walnut** tree tomatoes will not grow. They yellow and die, though there is enough water and light. Why? The walnut makes a poison (juglone) in its roots and leaves. It keeps its neighbours away and has the water and the food of the soil for itself. A quiet chemical war!
+
+In 1937 the scientist Molisch gave it a name from Greek: *allelon* = one another, *pathos* = suffering: **allelopathy**, "making each other suffer".
+
+### This question
+One species makes **toxins** (poisons), another cannot grow. Option **(A)**.
+
+### Why not the others
+- **(D)** is the main trap. It also speaks of one species holding back another, but by stopping its **reproduction**. In allelopathy it is done by **chemicals**, and mostly the growth or the sprouting of seeds is hit.
+- **(B)** is about a disease and its host: that is resistance.
+- **(C)** changing breeding cycles has nothing to do with it.
+
+### In Assam
+*Parthenium* (congress grass) and *Mikania* do the same: they poison the ground for other plants. So they spread so fast.
+
+```remember
+Allelo**pathy** = chemical weapon between plants. Eucalyptus is another example: little grows under it.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q26.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-26', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Allelopathy is used to describe which of the following?'), stem_md = 'Allelopathy is used to describe which of the following?
-', solution_md = '**Idea:** **allelopathy** = one plant releases chemicals (allelochemicals, toxins) that **inhibit the growth of another**. Example: juglone from the black walnut tree.
+', solution_md = '**Answer: (A) The generation of toxins by one species which inhibits the development of another.**
+
+### The idea, as a story
+Farmers in America noticed long ago: under a **black walnut** tree tomatoes will not grow. They yellow and die, though there is enough water and light. Why? The walnut makes a poison (juglone) in its roots and leaves. It keeps its neighbours away and has the water and the food of the soil for itself. A quiet chemical war!
+
+In 1937 the scientist Molisch gave it a name from Greek: *allelon* = one another, *pathos* = suffering: **allelopathy**, "making each other suffer".
+
+### This question
+One species makes **toxins** (poisons), another cannot grow. Option **(A)**.
+
+### Why not the others
+- **(D)** is the main trap. It also speaks of one species holding back another, but by stopping its **reproduction**. In allelopathy it is done by **chemicals**, and mostly the growth or the sprouting of seeds is hit.
+- **(B)** is about a disease and its host: that is resistance.
+- **(C)** changing breeding cycles has nothing to do with it.
+
+### In Assam
+*Parthenium* (congress grass) and *Mikania* do the same: they poison the ground for other plants. So they spread so fast.
+
+```remember
+Allelo**pathy** = chemical weapon between plants. Eucalyptus is another example: little grows under it.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q26.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '26', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -67461,15 +75737,47 @@ IV. A SIM card is an integrated circuit.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'As per Kyoto Protocol on Climate Change, 1997, a new concept has been developed from 2002 in regards to reducing carbon in the atmosphere for the...', 'As per Kyoto Protocol on Climate Change, 1997, a new concept has been developed from 2002 in regards to reducing carbon in the atmosphere for the industrially developed nations. What is this concept?
-', '**Idea:** the Kyoto Protocol (1997) created **carbon trading** (emissions trading): developed countries with emission caps can buy and sell carbon credits.
+', '**Answer: (B) Carbon trading.**
 
-**Also remember:** Kyoto''s other market tools: Clean Development Mechanism (CDM) and Joint Implementation.
+### The idea, as a story
+In **1997**, in the Japanese city of **Kyoto**, the rich countries promised to blow less carbon dioxide into the air. Each got a **limit**. But some asked: what if it is very expensive for us, and cheap for our neighbour?
+
+The answer was borrowed from the market. If you stay **below** your limit, you have something left over. You may **sell** it to someone who is above his limit. For the air it does not matter who saves. So saving carbon became worth money: **carbon trading**. One carbon credit = 1 tonne of CO₂ not blown out.
+
+### This question
+"A new **concept** ... for the industrially developed nations" under the Kyoto Protocol → **carbon trading**. Option **(B)**.
+
+### Why not the others
+- **(A) carbon reduction** is the main trap. It is the **aim**. The question asks for the new **way** to reach it.
+- **(C) net zero** is a later idea. It became known with the Paris Agreement (2015). India''s aim: net zero by **2070**.
+
+```remember
+Three tools of Kyoto: **trading** (between rich countries), **CDM** (rich country pays for a clean project in a poor one), **Joint Implementation** (two rich ones together). Kyoto 1997, in force 2005, Paris 2015.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q27.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-27', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'As per Kyoto Protocol on Climate Change, 1997, a new concept has been developed from 2002 in regards to reducing carbon in the atmosphere for the...'), stem_md = 'As per Kyoto Protocol on Climate Change, 1997, a new concept has been developed from 2002 in regards to reducing carbon in the atmosphere for the industrially developed nations. What is this concept?
-', solution_md = '**Idea:** the Kyoto Protocol (1997) created **carbon trading** (emissions trading): developed countries with emission caps can buy and sell carbon credits.
+', solution_md = '**Answer: (B) Carbon trading.**
 
-**Also remember:** Kyoto''s other market tools: Clean Development Mechanism (CDM) and Joint Implementation.
+### The idea, as a story
+In **1997**, in the Japanese city of **Kyoto**, the rich countries promised to blow less carbon dioxide into the air. Each got a **limit**. But some asked: what if it is very expensive for us, and cheap for our neighbour?
+
+The answer was borrowed from the market. If you stay **below** your limit, you have something left over. You may **sell** it to someone who is above his limit. For the air it does not matter who saves. So saving carbon became worth money: **carbon trading**. One carbon credit = 1 tonne of CO₂ not blown out.
+
+### This question
+"A new **concept** ... for the industrially developed nations" under the Kyoto Protocol → **carbon trading**. Option **(B)**.
+
+### Why not the others
+- **(A) carbon reduction** is the main trap. It is the **aim**. The question asks for the new **way** to reach it.
+- **(C) net zero** is a later idea. It became known with the Paris Agreement (2015). India''s aim: net zero by **2070**.
+
+```remember
+Three tools of Kyoto: **trading** (between rich countries), **CDM** (rich country pays for a clean project in a poor one), **Joint Implementation** (two rich ones together). Kyoto 1997, in force 2005, Paris 2015.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q27.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '27', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -67495,11 +75803,59 @@ IV. A SIM card is an integrated circuit.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Near-Earth Objects (NEOs) are small solar system bodies that have been nudged by the gravitational attraction of nearby planets into orbits that allow them...', 'Near-Earth Objects (NEOs) are small solar system bodies that have been nudged by the gravitational attraction of nearby planets into orbits that allow them to enter the earth''s neighbourhood. Which of the following falls under NEO?
-', '**Idea:** Near-Earth Objects are mainly **asteroids and comets**; small ones (meteoroids) are also tracked. APSC''s key: **All of the above**.
+', '**Answer: (D) All of the above.**
+
+### The idea
+When the sun and the planets were made, a lot of building rubble was left over. It still flies around the sun:
+
+- **Asteroids**: big lumps of rock or metal, mostly between Mars and Jupiter.
+- **Comets**: dirty balls of **ice** from the cold outer region. Near the sun the ice turns into gas, and a tail appears.
+- **Meteoroids**: small pieces, from a grain of sand to a few metres.
+
+Normally they stay in their places. But now and then a planet passes and **pulls** at one of them. Its path changes, and it comes near the earth. Then it is a **Near-Earth Object**. What it is made of does not matter. Only its path matters.
+
+### This question
+All three can be nudged in this way. Option **(D)**.
+
+### Why not the others
+**(A)** is the main trap: more than 99% of the known NEOs are asteroids. But the definition says "small solar system **bodies**", and comets and small pieces belong to it as well.
+
+### Why do we watch them?
+66 million years ago a piece of about 10 km ended the age of the dinosaurs. In 2022 NASA''s **DART** probe hit a small asteroid on purpose and changed its path.
+
+```remember
+In space: meteor**oid**. Burning in the air: **meteor** (shooting star). Lying on the ground: meteor**ite**.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q28.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-28', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Near-Earth Objects (NEOs) are small solar system bodies that have been nudged by the gravitational attraction of nearby planets into orbits that allow them...'), stem_md = 'Near-Earth Objects (NEOs) are small solar system bodies that have been nudged by the gravitational attraction of nearby planets into orbits that allow them to enter the earth''s neighbourhood. Which of the following falls under NEO?
-', solution_md = '**Idea:** Near-Earth Objects are mainly **asteroids and comets**; small ones (meteoroids) are also tracked. APSC''s key: **All of the above**.
+', solution_md = '**Answer: (D) All of the above.**
+
+### The idea
+When the sun and the planets were made, a lot of building rubble was left over. It still flies around the sun:
+
+- **Asteroids**: big lumps of rock or metal, mostly between Mars and Jupiter.
+- **Comets**: dirty balls of **ice** from the cold outer region. Near the sun the ice turns into gas, and a tail appears.
+- **Meteoroids**: small pieces, from a grain of sand to a few metres.
+
+Normally they stay in their places. But now and then a planet passes and **pulls** at one of them. Its path changes, and it comes near the earth. Then it is a **Near-Earth Object**. What it is made of does not matter. Only its path matters.
+
+### This question
+All three can be nudged in this way. Option **(D)**.
+
+### Why not the others
+**(A)** is the main trap: more than 99% of the known NEOs are asteroids. But the definition says "small solar system **bodies**", and comets and small pieces belong to it as well.
+
+### Why do we watch them?
+66 million years ago a piece of about 10 km ended the age of the dinosaurs. In 2022 NASA''s **DART** probe hit a small asteroid on purpose and changed its path.
+
+```remember
+In space: meteor**oid**. Burning in the air: **meteor** (shooting star). Lying on the ground: meteor**ite**.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q28.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '28', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -67525,11 +75881,61 @@ IV. A SIM card is an integrated circuit.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'What is ''galinstan''?', 'What is ''galinstan''?
-', '**Idea:** **Galinstan** = **gal**lium + **in**dium + **stan**num (tin). It is **liquid at room temperature** (melts about -19 °C) and replaces toxic mercury in thermometers.
+', '**Answer: (B) It is an alloy made from gallium, indium and tin metal and remains liquid at room temperature.**
+
+### The idea
+Break the name into its parts:
+
+**gal** + **in** + **stan** = **gal**lium + **in**dium + **stan**num.
+
+*Stannum* is the Latin name of **tin**. You know it from its symbol: **Sn**.
+
+So the name itself is the recipe. And the special thing: this mixture melts at about −19 °C. At room temperature it is **liquid**, like mercury.
+
+### What is it good for?
+Old fever thermometers were filled with mercury. If one breaks, the poisonous drops run under the cupboard. Galinstan is not poisonous. So it has taken the place of mercury.
+
+### This question
+Gallium, indium, **tin**, liquid → option **(B)**.
+
+### Why not the others
+- **(D)** is the main trap: gallium, indium and **thallium**. The first two are right. But *stan* = tin, not thallium. Thallium is even a strong poison.
+- **(A)** and **(C)** play with the ending *-stan*, as in Pakistan. The capital of Tajikistan is Dushanbe.
+
+```remember
+Latin names behind symbols: Sn stannum (tin), Pb plumbum (lead), Fe ferrum (iron), Ag argentum (silver), Au aurum (gold).
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q29.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-29', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'What is ''galinstan''?'), stem_md = 'What is ''galinstan''?
-', solution_md = '**Idea:** **Galinstan** = **gal**lium + **in**dium + **stan**num (tin). It is **liquid at room temperature** (melts about -19 °C) and replaces toxic mercury in thermometers.
+', solution_md = '**Answer: (B) It is an alloy made from gallium, indium and tin metal and remains liquid at room temperature.**
+
+### The idea
+Break the name into its parts:
+
+**gal** + **in** + **stan** = **gal**lium + **in**dium + **stan**num.
+
+*Stannum* is the Latin name of **tin**. You know it from its symbol: **Sn**.
+
+So the name itself is the recipe. And the special thing: this mixture melts at about −19 °C. At room temperature it is **liquid**, like mercury.
+
+### What is it good for?
+Old fever thermometers were filled with mercury. If one breaks, the poisonous drops run under the cupboard. Galinstan is not poisonous. So it has taken the place of mercury.
+
+### This question
+Gallium, indium, **tin**, liquid → option **(B)**.
+
+### Why not the others
+- **(D)** is the main trap: gallium, indium and **thallium**. The first two are right. But *stan* = tin, not thallium. Thallium is even a strong poison.
+- **(A)** and **(C)** play with the ending *-stan*, as in Pakistan. The capital of Tajikistan is Dushanbe.
+
+```remember
+Latin names behind symbols: Sn stannum (tin), Pb plumbum (lead), Fe ferrum (iron), Ag argentum (silver), Au aurum (gold).
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q29.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '29', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -67594,7 +76000,32 @@ I. Lactose is a sugar found in milk and milk products.
 II. Lactose is a fat found in milk and milk products.
 III. Lactose intolerance means body''s inability to break down or digest lactose.
 IV. Lactose intolerance is usually caused by the deficiency of an enzyme in the body called lactase.
-', '**Idea:** lactose is the **sugar** of milk (a disaccharide), not a fat, so II is false. Lactose intolerance = the body cannot digest lactose (III), usually because the enzyme **lactase** is lacking (IV). So **I, III and IV**.
+', '**Answer: (C) I, III and IV.**
+
+### The idea
+Look at the **endings**:
+- **-ose** = a **sugar**: glucose, fructose, sucrose, **lactose** (*lac* = milk).
+- **-ase** = an **enzyme**, a pair of scissors that cuts something: **lactase** cuts lactose.
+
+Babies have plenty of lactase, because they live on milk. In many people it becomes less as they grow up. Then the milk sugar is not cut. It goes on into the large intestine, bacteria eat it and make gas: pain, wind, loose motions. That is **lactose intolerance**.
+
+### This question, step by step
+- I. Lactose is a **sugar** in milk ✓
+- II. Lactose is a **fat** ✗
+- III. The body cannot digest it ✓
+- IV. Because the enzyme lactase is lacking ✓
+
+I, III and IV → option **(C)**.
+
+### Why not the others
+- **(A)** and **(B)** contain only true statements, but not **all** of them. This is the trap: take the most complete answer.
+- **(D)** contains II, which is false. I and II cannot both be true.
+
+```remember
+Lact**ose** = sugar, lact**ase** = scissors. Curd is easier to digest than milk, because its bacteria have already eaten a part of the lactose.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q31.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Identify the correct statements and select the answer using the code: I. Lactose is a sugar found in milk and milk products. II. Lactose is a fat found in...'), stem_md = 'Identify the correct statements and select the answer using the code:
@@ -67603,7 +76034,32 @@ I. Lactose is a sugar found in milk and milk products.
 II. Lactose is a fat found in milk and milk products.
 III. Lactose intolerance means body''s inability to break down or digest lactose.
 IV. Lactose intolerance is usually caused by the deficiency of an enzyme in the body called lactase.
-', solution_md = '**Idea:** lactose is the **sugar** of milk (a disaccharide), not a fat, so II is false. Lactose intolerance = the body cannot digest lactose (III), usually because the enzyme **lactase** is lacking (IV). So **I, III and IV**.
+', solution_md = '**Answer: (C) I, III and IV.**
+
+### The idea
+Look at the **endings**:
+- **-ose** = a **sugar**: glucose, fructose, sucrose, **lactose** (*lac* = milk).
+- **-ase** = an **enzyme**, a pair of scissors that cuts something: **lactase** cuts lactose.
+
+Babies have plenty of lactase, because they live on milk. In many people it becomes less as they grow up. Then the milk sugar is not cut. It goes on into the large intestine, bacteria eat it and make gas: pain, wind, loose motions. That is **lactose intolerance**.
+
+### This question, step by step
+- I. Lactose is a **sugar** in milk ✓
+- II. Lactose is a **fat** ✗
+- III. The body cannot digest it ✓
+- IV. Because the enzyme lactase is lacking ✓
+
+I, III and IV → option **(C)**.
+
+### Why not the others
+- **(A)** and **(B)** contain only true statements, but not **all** of them. This is the trap: take the most complete answer.
+- **(D)** contains II, which is false. I and II cannot both be true.
+
+```remember
+Lact**ose** = sugar, lact**ase** = scissors. Curd is easier to digest than milk, because its bacteria have already eaten a part of the lactose.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q31.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '31', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -67629,15 +76085,49 @@ IV. Lactose intolerance is usually caused by the deficiency of an enzyme in the 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Identify the correct statement:', 'Identify the correct statement:
-', '**Idea:** **Srinivasa Ramanujan** (1887–1920) was a **mathematician** (number theory, infinite series); elected FRS in 1918.
+', '**Answer: (B) Srinivasa Ramanujan, FRS (1887–1920) worked in the field of Mathematics.**
 
-**Also remember:** National Mathematics Day = 22 December, his birthday.
+### The idea, as a story
+A poor clerk at the port office in Madras fills his notebooks with strange formulas. He has failed his college exams, because he cared only for one subject. In 1913 he writes a letter to the famous Professor **G. H. Hardy** in Cambridge, with pages full of results. Hardy first thinks that it is a joke. Then he sees: "They must be true, because no one could have the imagination to invent them."
+
+Ramanujan goes to England. In 1918 he becomes a Fellow of the Royal Society (FRS). But the cold and the food make him ill. He dies in 1920, only 32 years old.
+
+Once Hardy visits him in hospital and says that his taxi had a dull number, 1729. "No", says Ramanujan, "it is very interesting! It is the smallest number that is a sum of two cubes in **two** ways": $1^3 + 12^3 = 9^3 + 10^3$.
+
+### This question
+**Mathematics**. Option **(B)**.
+
+### Why not the others
+**(A) Physics** is the trap for those who mix him with **C. V. Raman**. **(C) Heredity** (Hargobind Khorana) and **(D) Medicine** do not fit.
+
+```remember
+**Ramanujan** = maths, 1729, National Mathematics Day 22 December. **Raman** = physics, scattering of light, National Science Day 28 February.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q32.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-32', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Identify the correct statement:'), stem_md = 'Identify the correct statement:
-', solution_md = '**Idea:** **Srinivasa Ramanujan** (1887–1920) was a **mathematician** (number theory, infinite series); elected FRS in 1918.
+', solution_md = '**Answer: (B) Srinivasa Ramanujan, FRS (1887–1920) worked in the field of Mathematics.**
 
-**Also remember:** National Mathematics Day = 22 December, his birthday.
+### The idea, as a story
+A poor clerk at the port office in Madras fills his notebooks with strange formulas. He has failed his college exams, because he cared only for one subject. In 1913 he writes a letter to the famous Professor **G. H. Hardy** in Cambridge, with pages full of results. Hardy first thinks that it is a joke. Then he sees: "They must be true, because no one could have the imagination to invent them."
+
+Ramanujan goes to England. In 1918 he becomes a Fellow of the Royal Society (FRS). But the cold and the food make him ill. He dies in 1920, only 32 years old.
+
+Once Hardy visits him in hospital and says that his taxi had a dull number, 1729. "No", says Ramanujan, "it is very interesting! It is the smallest number that is a sum of two cubes in **two** ways": $1^3 + 12^3 = 9^3 + 10^3$.
+
+### This question
+**Mathematics**. Option **(B)**.
+
+### Why not the others
+**(A) Physics** is the trap for those who mix him with **C. V. Raman**. **(C) Heredity** (Hargobind Khorana) and **(D) Medicine** do not fit.
+
+```remember
+**Ramanujan** = maths, 1729, National Mathematics Day 22 December. **Raman** = physics, scattering of light, National Science Day 28 February.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q32.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '32', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -67668,7 +76158,29 @@ I. The class of particles that obeys Bose-Einstein statistics is called boson.
 II. The term ''boson'' was coined by Paul Dirac.
 III. The term ''boson'' was named after Satyendra Nath Bose.
 IV. The term ''boson'' was named after Jagadish Chandra Bose.
-', '**Idea:** particles obeying Bose-Einstein statistics are **bosons** (I). The word was coined by **Paul Dirac** (II) in honour of **Satyendra Nath Bose** (III). Jagadish Chandra Bose is a different scientist (radio waves, plant physiology). So **I, II and III**.
+', '**Answer: (C) I, II and III.**
+
+### The idea, as a story
+In 1924 a young teacher in Dhaka, **Satyendra Nath Bose**, found a new way to count particles of light. No journal wanted to print his paper. So he sent it to **Einstein** in Berlin. Einstein saw at once how good it was, translated it himself into German and carried the idea further: **Bose-Einstein statistics**.
+
+What is new in it? Some particles like to be **together** in the same state, like friends on one bench. Others will not share a place. Later the English physicist **Paul Dirac** gave the friendly ones a name in honour of Bose: **bosons**. The others he called fermions, after Fermi.
+
+### This question, step by step
+- I. Bosons follow Bose-Einstein statistics ✓
+- II. The word comes from Paul Dirac ✓
+- III. Named after Satyendra Nath Bose ✓
+- IV. Named after **Jagadish Chandra** Bose ✗
+
+I, II, III → option **(C)**.
+
+### Why not the others
+**(D)** takes the wrong Bose. This is the main trap. J. C. Bose was the **teacher** of S. N. Bose. He worked on radio waves and showed that plants feel. III and IV cannot both be true.
+
+```remember
+Boson: photon, Higgs ("God particle", found 2012). Fermion: electron, proton, neutron. **S**atyendra → **s**tatistics.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q33.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-33', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Identify the correct statement/statements and select the answer using the code: I. The class of particles that obeys Bose-Einstein statistics is called...'), stem_md = 'Identify the correct statement/statements and select the answer using the code:
@@ -67677,7 +76189,29 @@ I. The class of particles that obeys Bose-Einstein statistics is called boson.
 II. The term ''boson'' was coined by Paul Dirac.
 III. The term ''boson'' was named after Satyendra Nath Bose.
 IV. The term ''boson'' was named after Jagadish Chandra Bose.
-', solution_md = '**Idea:** particles obeying Bose-Einstein statistics are **bosons** (I). The word was coined by **Paul Dirac** (II) in honour of **Satyendra Nath Bose** (III). Jagadish Chandra Bose is a different scientist (radio waves, plant physiology). So **I, II and III**.
+', solution_md = '**Answer: (C) I, II and III.**
+
+### The idea, as a story
+In 1924 a young teacher in Dhaka, **Satyendra Nath Bose**, found a new way to count particles of light. No journal wanted to print his paper. So he sent it to **Einstein** in Berlin. Einstein saw at once how good it was, translated it himself into German and carried the idea further: **Bose-Einstein statistics**.
+
+What is new in it? Some particles like to be **together** in the same state, like friends on one bench. Others will not share a place. Later the English physicist **Paul Dirac** gave the friendly ones a name in honour of Bose: **bosons**. The others he called fermions, after Fermi.
+
+### This question, step by step
+- I. Bosons follow Bose-Einstein statistics ✓
+- II. The word comes from Paul Dirac ✓
+- III. Named after Satyendra Nath Bose ✓
+- IV. Named after **Jagadish Chandra** Bose ✗
+
+I, II, III → option **(C)**.
+
+### Why not the others
+**(D)** takes the wrong Bose. This is the main trap. J. C. Bose was the **teacher** of S. N. Bose. He worked on radio waves and showed that plants feel. III and IV cannot both be true.
+
+```remember
+Boson: photon, Higgs ("God particle", found 2012). Fermion: electron, proton, neutron. **S**atyendra → **s**tatistics.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q33.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '33', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -67703,11 +76237,63 @@ IV. The term ''boson'' was named after Jagadish Chandra Bose.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Identify the correct statement:', 'Identify the correct statement:
-', '**Idea:** in Chandrayaan-2 (2019) and Chandrayaan-3 (2023), **Vikram was the lander and Pragyan the rover**; the orbiter was a separate module.
+', '**Answer: (B) In the Chandrayaan-2 mission, Pragyan was the rover and Vikram was the lander.**
+
+### The idea
+A moon mission has three parts, like a trip by ship:
+- **Orbiter** = the big ship. It stays outside and circles the moon.
+- **Lander** = the boat that goes down to the shore. It stands still.
+- **Rover** = the small car that rolls out of the boat and looks around.
+
+The names help:
+- **Vikram** = courage. To land is the most dangerous part, so it needs courage. It is also named after **Vikram Sarabhai**, the father of India''s space programme.
+- **Pragyan** = wisdom, knowledge. The rover rolls about and **collects knowledge**.
+
+### This question
+Vikram lander, Pragyan rover → option **(B)**.
+
+### Why not the others
+- **(A)** has the two exchanged. This is the main trap.
+- **(C)** and **(D)**: the orbiter had no name of its own. It was simply "the orbiter", and it still works today.
+
+### What happened
+In September 2019 Vikram crashed in the last minutes. **Chandrayaan-3** used the same names and landed softly near the **south pole** on **23 August 2023**. India was the first there, and the fourth country to land on the moon.
+
+```remember
+**V**ikram comes down **v**ertically (lander). **P**ragyan has wheels like a **p**ram (rover). 23 August = National Space Day.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q34.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-34', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Identify the correct statement:'), stem_md = 'Identify the correct statement:
-', solution_md = '**Idea:** in Chandrayaan-2 (2019) and Chandrayaan-3 (2023), **Vikram was the lander and Pragyan the rover**; the orbiter was a separate module.
+', solution_md = '**Answer: (B) In the Chandrayaan-2 mission, Pragyan was the rover and Vikram was the lander.**
+
+### The idea
+A moon mission has three parts, like a trip by ship:
+- **Orbiter** = the big ship. It stays outside and circles the moon.
+- **Lander** = the boat that goes down to the shore. It stands still.
+- **Rover** = the small car that rolls out of the boat and looks around.
+
+The names help:
+- **Vikram** = courage. To land is the most dangerous part, so it needs courage. It is also named after **Vikram Sarabhai**, the father of India''s space programme.
+- **Pragyan** = wisdom, knowledge. The rover rolls about and **collects knowledge**.
+
+### This question
+Vikram lander, Pragyan rover → option **(B)**.
+
+### Why not the others
+- **(A)** has the two exchanged. This is the main trap.
+- **(C)** and **(D)**: the orbiter had no name of its own. It was simply "the orbiter", and it still works today.
+
+### What happened
+In September 2019 Vikram crashed in the last minutes. **Chandrayaan-3** used the same names and landed softly near the **south pole** on **23 August 2023**. India was the first there, and the fourth country to land on the moon.
+
+```remember
+**V**ikram comes down **v**ertically (lander). **P**ragyan has wheels like a **p**ram (rover). 23 August = National Space Day.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q34.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '34', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -67733,11 +76319,45 @@ IV. The term ''boson'' was named after Jagadish Chandra Bose.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Identify the correct statement:', 'Identify the correct statement:
-', '**Idea:** **Kanchan armour** was developed in **India** by DRDO''s Defence Metallurgical Research Laboratory (DMRL), Hyderabad; it is named after Kanchanbagh, where DMRL is.
+', '**Answer: (D) The Kanchan armour of the main battle tank Arjun was developed by India.**
+
+### The idea
+Armour is the thick skin of a tank. A simple steel plate is not enough against modern shells. So one uses a sandwich: steel, then ceramic tiles and other materials, then steel again. The hard ceramic breaks up the shell.
+
+No country gives the recipe of such armour to others. It is top secret. So India had to find its own. The laboratory **DMRL** of the DRDO in Hyderabad did it. The place is called **Kanchanbagh** ("golden garden"), and so the armour was named **Kanchan**.
+
+### This question
+An Indian name (*Kanchan* = gold), an Indian tank (*Arjun*, the hero of the Mahabharata) → **India**. Option **(D)**.
+
+### Why not the others
+**(B) Russia** is the main trap. Most tanks of the Indian army (T-72, T-90) come from Russia. But the Arjun is India''s own. **Israel** and **France** have sold India other weapons, such as the Barak missile and the Rafale aircraft.
+
+```remember
+Arjun = main battle tank, DRDO, armour **Kanchan**. Light tank for the mountains: **Zorawar**. The name of an Indian thing often tells you that it is Indian.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q35.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-35', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Identify the correct statement:'), stem_md = 'Identify the correct statement:
-', solution_md = '**Idea:** **Kanchan armour** was developed in **India** by DRDO''s Defence Metallurgical Research Laboratory (DMRL), Hyderabad; it is named after Kanchanbagh, where DMRL is.
+', solution_md = '**Answer: (D) The Kanchan armour of the main battle tank Arjun was developed by India.**
+
+### The idea
+Armour is the thick skin of a tank. A simple steel plate is not enough against modern shells. So one uses a sandwich: steel, then ceramic tiles and other materials, then steel again. The hard ceramic breaks up the shell.
+
+No country gives the recipe of such armour to others. It is top secret. So India had to find its own. The laboratory **DMRL** of the DRDO in Hyderabad did it. The place is called **Kanchanbagh** ("golden garden"), and so the armour was named **Kanchan**.
+
+### This question
+An Indian name (*Kanchan* = gold), an Indian tank (*Arjun*, the hero of the Mahabharata) → **India**. Option **(D)**.
+
+### Why not the others
+**(B) Russia** is the main trap. Most tanks of the Indian army (T-72, T-90) come from Russia. But the Arjun is India''s own. **Israel** and **France** have sold India other weapons, such as the Barak missile and the Rafale aircraft.
+
+```remember
+Arjun = main battle tank, DRDO, armour **Kanchan**. Light tank for the mountains: **Zorawar**. The name of an Indian thing often tells you that it is Indian.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q35.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '35', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -67763,11 +76383,55 @@ IV. The term ''boson'' was named after Jagadish Chandra Bose.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Identify the correct statement:', 'Identify the correct statement:
-', '**Idea:** the **Raman effect** is the **inelastic scattering of light (photons) by matter**: the scattered light has a slightly changed wavelength. Discovered by C.V. Raman on 28 February 1928 (National Science Day); Nobel Prize 1930.
+', '**Answer: (B) Raman effect is the inelastic scattering of photons with matter.**
+
+### The idea, as a story
+In 1921 C. V. **Raman** sat on a ship in the Mediterranean and wondered: why is the sea so blue? He did not believe the usual answer that it only mirrors the sky. Back in Calcutta he let light fall on liquids. On **28 February 1928** he saw it: a tiny part of the light came out with a **different colour**.
+
+Why? Think of a ball thrown at a drum.
+- Usually it bounces back with the same speed: **elastic**.
+- But sometimes it makes the drum shake and loses a little energy: **inelastic**. It comes back slower.
+
+A photon that loses (or gains) a bit of energy at a molecule changes its **wavelength**, its colour. That is the Raman effect.
+
+### This question
+Light (photons) + matter + energy changes = **inelastic** → option **(B)**.
+
+### Why not the others
+- **(A) elastic** is the main trap. This is **Rayleigh** scattering: same colour. It makes the sky blue.
+- **(C)** and **(D)** speak of neutrons. Raman worked with light.
+
+```remember
+**R**ayleigh = colour **r**emains. **Raman** = colour changes. Nobel Prize 1930, the first in science for an Asian. 28 February = National Science Day.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q36.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Identify the correct statement:'), stem_md = 'Identify the correct statement:
-', solution_md = '**Idea:** the **Raman effect** is the **inelastic scattering of light (photons) by matter**: the scattered light has a slightly changed wavelength. Discovered by C.V. Raman on 28 February 1928 (National Science Day); Nobel Prize 1930.
+', solution_md = '**Answer: (B) Raman effect is the inelastic scattering of photons with matter.**
+
+### The idea, as a story
+In 1921 C. V. **Raman** sat on a ship in the Mediterranean and wondered: why is the sea so blue? He did not believe the usual answer that it only mirrors the sky. Back in Calcutta he let light fall on liquids. On **28 February 1928** he saw it: a tiny part of the light came out with a **different colour**.
+
+Why? Think of a ball thrown at a drum.
+- Usually it bounces back with the same speed: **elastic**.
+- But sometimes it makes the drum shake and loses a little energy: **inelastic**. It comes back slower.
+
+A photon that loses (or gains) a bit of energy at a molecule changes its **wavelength**, its colour. That is the Raman effect.
+
+### This question
+Light (photons) + matter + energy changes = **inelastic** → option **(B)**.
+
+### Why not the others
+- **(A) elastic** is the main trap. This is **Rayleigh** scattering: same colour. It makes the sky blue.
+- **(C)** and **(D)** speak of neutrons. Raman worked with light.
+
+```remember
+**R**ayleigh = colour **r**emains. **Raman** = colour changes. Nobel Prize 1930, the first in science for an Asian. 28 February = National Science Day.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q36.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '36', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -67798,7 +76462,33 @@ I. India''s manned ocean mission is named as Mahasagaryaan.
 II. India''s manned ocean mission is named as Samudrayaan.
 III. National Institute of Ocean Technology (NIOT) will be undertaking India''s manned ocean mission.
 IV. Matsya 6000 is a part of the India''s manned ocean mission.
-', '**Idea:** India''s manned ocean mission is **Samudrayaan** (II), under the Deep Ocean Mission, run by the **National Institute of Ocean Technology, Chennai** (III), using the submersible **Matsya 6000** to reach 6,000 m depth (IV). *Mahasagaryaan* is not a real name. So **II, III and IV**.
+', '**Answer: (D) II, III and IV.**
+
+### The idea
+India sends people not only up, but also **down**. The names are built in the same way:
+
+- **Gaganyaan**: *gagan* = sky → people into space.
+- **Samudrayaan**: *samudra* = sea → people into the deep ocean.
+
+Three people shall dive to **6000 metres** in a ball of titanium. There the water presses with 600 kg on every square centimetre. What do they look for? Lumps on the sea floor that contain nickel, cobalt and manganese, metals for batteries.
+
+### This question, step by step
+- I. Mahasagaryaan ✗ (this name does not exist)
+- II. **Samudrayaan** ✓
+- III. Done by the National Institute of **Ocean Technology**, Chennai ✓
+- IV. The vehicle is **Matsya 6000** ✓ (*matsya* = fish, 6000 = metres)
+
+II, III and IV → option **(D)**.
+
+### Why not the others
+- **(C)** is true, but leaves out IV. This is the main trap: take the most complete one.
+- **(A)**: *mahasagar* means ocean, so the name sounds even better. But it was invented by the examiner. I and II cannot both be true.
+
+```remember
+Gaganyaan → ISRO, Bengaluru. Samudrayaan → NIOT, Chennai, under the Ministry of Earth Sciences (Deep Ocean Mission).
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q37.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Identify the correct statement/statements and select the answer using the code: I. India''s manned ocean mission is named as Mahasagaryaan. II. India''s...'), stem_md = 'Identify the correct statement/statements and select the answer using the code:
@@ -67807,7 +76497,33 @@ I. India''s manned ocean mission is named as Mahasagaryaan.
 II. India''s manned ocean mission is named as Samudrayaan.
 III. National Institute of Ocean Technology (NIOT) will be undertaking India''s manned ocean mission.
 IV. Matsya 6000 is a part of the India''s manned ocean mission.
-', solution_md = '**Idea:** India''s manned ocean mission is **Samudrayaan** (II), under the Deep Ocean Mission, run by the **National Institute of Ocean Technology, Chennai** (III), using the submersible **Matsya 6000** to reach 6,000 m depth (IV). *Mahasagaryaan* is not a real name. So **II, III and IV**.
+', solution_md = '**Answer: (D) II, III and IV.**
+
+### The idea
+India sends people not only up, but also **down**. The names are built in the same way:
+
+- **Gaganyaan**: *gagan* = sky → people into space.
+- **Samudrayaan**: *samudra* = sea → people into the deep ocean.
+
+Three people shall dive to **6000 metres** in a ball of titanium. There the water presses with 600 kg on every square centimetre. What do they look for? Lumps on the sea floor that contain nickel, cobalt and manganese, metals for batteries.
+
+### This question, step by step
+- I. Mahasagaryaan ✗ (this name does not exist)
+- II. **Samudrayaan** ✓
+- III. Done by the National Institute of **Ocean Technology**, Chennai ✓
+- IV. The vehicle is **Matsya 6000** ✓ (*matsya* = fish, 6000 = metres)
+
+II, III and IV → option **(D)**.
+
+### Why not the others
+- **(C)** is true, but leaves out IV. This is the main trap: take the most complete one.
+- **(A)**: *mahasagar* means ocean, so the name sounds even better. But it was invented by the examiner. I and II cannot both be true.
+
+```remember
+Gaganyaan → ISRO, Bengaluru. Samudrayaan → NIOT, Chennai, under the Ministry of Earth Sciences (Deep Ocean Mission).
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q37.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '37', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -67833,11 +76549,47 @@ IV. Matsya 6000 is a part of the India''s manned ocean mission.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Identify the correct statement:', 'Identify the correct statement:
-', '**Idea:** India''s first **3-D printed post office** opened in **Bengaluru** (Cambridge Layout, Ulsoor) in August 2023, built by L&T with IIT Madras.
+', '**Answer: (C) India''s first 3-D printed post office is located at Bengaluru.**
+
+### The idea
+How can one **print** a house? The printer is as big as a room. Instead of ink it presses out **concrete**, like toothpaste from a tube. A computer moves the nozzle, layer upon layer, and the wall grows by itself. No bricks, hardly any waste.
+
+In August **2023** India''s first post office built in this way was opened in **Bengaluru** (Cambridge Layout). It took only 43 days, where the usual way needs 6 to 8 months. It was built by **Larsen & Toubro** with help from **IIT Madras**.
+
+### This question
+New technology → India''s city of technology: **Bengaluru**. Option **(C)**.
+
+### Why not the others
+- **(D) Chennai** is the main trap, because IIT **Madras** gave the know-how. In Chennai stands India''s first 3-D printed **house** (on the campus, 2021), not the post office.
+- **(A) New Delhi** and **(B) Mumbai** are simply the biggest names. A "first of its kind" is often **not** in the capital.
+
+```remember
+Know-how: IIT Madras. Building: L&T. Place: Bengaluru, 2023. House in Chennai, **post office in Bengaluru**.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q38.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-38', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Identify the correct statement:'), stem_md = 'Identify the correct statement:
-', solution_md = '**Idea:** India''s first **3-D printed post office** opened in **Bengaluru** (Cambridge Layout, Ulsoor) in August 2023, built by L&T with IIT Madras.
+', solution_md = '**Answer: (C) India''s first 3-D printed post office is located at Bengaluru.**
+
+### The idea
+How can one **print** a house? The printer is as big as a room. Instead of ink it presses out **concrete**, like toothpaste from a tube. A computer moves the nozzle, layer upon layer, and the wall grows by itself. No bricks, hardly any waste.
+
+In August **2023** India''s first post office built in this way was opened in **Bengaluru** (Cambridge Layout). It took only 43 days, where the usual way needs 6 to 8 months. It was built by **Larsen & Toubro** with help from **IIT Madras**.
+
+### This question
+New technology → India''s city of technology: **Bengaluru**. Option **(C)**.
+
+### Why not the others
+- **(D) Chennai** is the main trap, because IIT **Madras** gave the know-how. In Chennai stands India''s first 3-D printed **house** (on the campus, 2021), not the post office.
+- **(A) New Delhi** and **(B) Mumbai** are simply the biggest names. A "first of its kind" is often **not** in the capital.
+
+```remember
+Know-how: IIT Madras. Building: L&T. Place: Bengaluru, 2023. House in Chennai, **post office in Bengaluru**.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q38.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '38', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -67868,9 +76620,29 @@ I. Ozone layer exists in the lower portion of the earth''s stratosphere.
 II. Ozone layer acts as sunscreens against the sun''s ultraviolet radiations.
 III. The first ozone layer was discovered over Antarctica in 1985.
 IV. Chlorofluorocarbons (CFCs), halons, carbon tetrachloride, etc. are ozone depleting substances.
-', '**Idea:** APSC''s key: **all statements correct**. The ozone layer lies in the **lower stratosphere** (about 15–35 km) (I) and screens out the sun''s **ultraviolet** rays (II). In 1985 scientists reported the **ozone hole over Antarctica** (III). **CFCs, halons, carbon tetrachloride** destroy ozone (IV).
+', '**Answer: (D) All statements are correct.**
 
-**Watch out:** statement III really describes the discovery of the ozone *hole* (Farman, Gardiner and Shanklin, 1985); the ozone *layer* itself was found in 1913 by Fabry and Buisson.
+### The idea, as a story
+High above us, 15 to 35 km up, lies a thin veil of **ozone** (O₃). It holds back the ultraviolet rays of the sun. Without it we would get skin cancer and eye disease.
+
+In the 1930s chemists had found a wonderful gas for refrigerators and sprays: **CFC**. It does not burn, does not smell, does not poison. But it rises slowly to the ozone. There the sun splits it, and one single chlorine atom destroys up to 100 000 ozone molecules. In **1985** three British scientists found a huge **hole** over Antarctica. Two years later the world acted: the **Montreal Protocol** (1987).
+
+### This question, step by step
+- I. In the **lower** stratosphere ✓
+- II. Works like a sunscreen ✓
+- III. "The first ozone **layer** was discovered over Antarctica in 1985": strictly, it was the ozone **hole**. APSC''s key counts the statement as correct.
+- IV. CFCs, halons, carbon tetrachloride destroy ozone ✓
+
+So by the key: all. Option **(D)**.
+
+### Why not the others
+**(C)** I, II and IV is what a very careful reader would choose. It leaves out the badly worded III. If you marked it, your knowledge is right. But the examiner surely meant the hole.
+
+```remember
+Ozone high up = good, ozone near the ground = poison. Montreal 1987 → ozone. Kyoto 1997 → climate. 16 September = Ozone Day.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q39.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-39', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Identify the correct statements and select the answer using the code: I. Ozone layer exists in the lower portion of the earth''s stratosphere. II. Ozone...'), stem_md = 'Identify the correct statements and select the answer using the code:
@@ -67879,9 +76651,29 @@ I. Ozone layer exists in the lower portion of the earth''s stratosphere.
 II. Ozone layer acts as sunscreens against the sun''s ultraviolet radiations.
 III. The first ozone layer was discovered over Antarctica in 1985.
 IV. Chlorofluorocarbons (CFCs), halons, carbon tetrachloride, etc. are ozone depleting substances.
-', solution_md = '**Idea:** APSC''s key: **all statements correct**. The ozone layer lies in the **lower stratosphere** (about 15–35 km) (I) and screens out the sun''s **ultraviolet** rays (II). In 1985 scientists reported the **ozone hole over Antarctica** (III). **CFCs, halons, carbon tetrachloride** destroy ozone (IV).
+', solution_md = '**Answer: (D) All statements are correct.**
 
-**Watch out:** statement III really describes the discovery of the ozone *hole* (Farman, Gardiner and Shanklin, 1985); the ozone *layer* itself was found in 1913 by Fabry and Buisson.
+### The idea, as a story
+High above us, 15 to 35 km up, lies a thin veil of **ozone** (O₃). It holds back the ultraviolet rays of the sun. Without it we would get skin cancer and eye disease.
+
+In the 1930s chemists had found a wonderful gas for refrigerators and sprays: **CFC**. It does not burn, does not smell, does not poison. But it rises slowly to the ozone. There the sun splits it, and one single chlorine atom destroys up to 100 000 ozone molecules. In **1985** three British scientists found a huge **hole** over Antarctica. Two years later the world acted: the **Montreal Protocol** (1987).
+
+### This question, step by step
+- I. In the **lower** stratosphere ✓
+- II. Works like a sunscreen ✓
+- III. "The first ozone **layer** was discovered over Antarctica in 1985": strictly, it was the ozone **hole**. APSC''s key counts the statement as correct.
+- IV. CFCs, halons, carbon tetrachloride destroy ozone ✓
+
+So by the key: all. Option **(D)**.
+
+### Why not the others
+**(C)** I, II and IV is what a very careful reader would choose. It leaves out the badly worded III. If you marked it, your knowledge is right. But the examiner surely meant the hole.
+
+```remember
+Ozone high up = good, ozone near the ground = poison. Montreal 1987 → ozone. Kyoto 1997 → climate. 16 September = Ozone Day.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q39.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '39', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -67907,11 +76699,49 @@ IV. Chlorofluorocarbons (CFCs), halons, carbon tetrachloride, etc. are ozone dep
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Identify the correct statement:', 'Identify the correct statement:
-', '**Idea:** hardness of water comes mainly from dissolved **calcium and magnesium** salts (bicarbonates give temporary hardness; chlorides and sulphates give permanent hardness).
+', '**Answer: (A) Water hardness is generally the amount of dissolved minerals, mainly calcium and magnesium.**
+
+### The idea
+Look into an old kettle: at the bottom there is a white crust. Where does it come from? Rain water is soft. But on its way through **limestone** it takes a little of the stone with it: **calcium** and **magnesium**. When you boil the water, they fall out as the white crust.
+
+"Hard" water has another bad habit: soap does not foam. The calcium catches the soap and makes a grey scum. So you need more soap. The word "hard" comes from there: it is **hard to wash** with.
+
+### This question
+Hardness → **calcium and magnesium**. Option **(A)**.
+
+### Why not the others
+- **(B) iron** is the main trap for us in Assam. Our ground water often has much iron: it turns brown and stains the clothes. That is a real problem, but it is not called hardness.
+- **(D) sodium chloride** is common salt. It makes water salty, not hard.
+- **(C) iron and zinc**: no.
+
+```remember
+**Temporary** hardness: bicarbonates, goes away by **boiling**. **Permanent** hardness: chlorides and sulphates, needs **washing soda** or an ion exchanger. In a boiler the crust can lead to an explosion, so power plants soften their water.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q40.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-40', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Identify the correct statement:'), stem_md = 'Identify the correct statement:
-', solution_md = '**Idea:** hardness of water comes mainly from dissolved **calcium and magnesium** salts (bicarbonates give temporary hardness; chlorides and sulphates give permanent hardness).
+', solution_md = '**Answer: (A) Water hardness is generally the amount of dissolved minerals, mainly calcium and magnesium.**
+
+### The idea
+Look into an old kettle: at the bottom there is a white crust. Where does it come from? Rain water is soft. But on its way through **limestone** it takes a little of the stone with it: **calcium** and **magnesium**. When you boil the water, they fall out as the white crust.
+
+"Hard" water has another bad habit: soap does not foam. The calcium catches the soap and makes a grey scum. So you need more soap. The word "hard" comes from there: it is **hard to wash** with.
+
+### This question
+Hardness → **calcium and magnesium**. Option **(A)**.
+
+### Why not the others
+- **(B) iron** is the main trap for us in Assam. Our ground water often has much iron: it turns brown and stains the clothes. That is a real problem, but it is not called hardness.
+- **(D) sodium chloride** is common salt. It makes water salty, not hard.
+- **(C) iron and zinc**: no.
+
+```remember
+**Temporary** hardness: bicarbonates, goes away by **boiling**. **Permanent** hardness: chlorides and sulphates, needs **washing soda** or an ion exchanger. In a boiler the crust can lead to an explosion, so power plants soften their water.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q40.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '40', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -67937,11 +76767,63 @@ IV. Chlorofluorocarbons (CFCs), halons, carbon tetrachloride, etc. are ozone dep
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Identify the correct statement:', 'Identify the correct statement:
-', '**Idea:** **wrought iron** is the purest commercial form of iron (carbon below about 0.1 %). Cast iron and pig iron carry 2–4 % carbon; stainless steel is an alloy (iron + chromium + nickel).
+', '**Answer: (B) The purest form of iron is wrought iron.**
+
+### The idea
+Iron ore is melted in a tall furnace with coke (carbon). The iron that runs out at the bottom has taken up a lot of **carbon**. Then it is cleaned step by step. The less carbon, the purer and the softer:
+
+| Kind | Carbon | Nature |
+|---|---|---|
+| **Pig iron** | about 4% | straight from the furnace, brittle |
+| **Cast iron** | 2 to 4% | poured into moulds: manhole covers. Breaks under a hammer |
+| **Steel** | 0.1 to 2% | strong and tough |
+| **Wrought iron** | under 0.1% | **purest**, soft, can be hammered: chains, gates |
+
+*Wrought* is an old form of "worked": iron that was worked with the hammer. That squeezed the dirt out.
+
+### This question
+Purest → least carbon → **wrought iron**. Option **(B)**.
+
+### Why not the others
+- **(D) pig iron** is the most impure.
+- **(C) cast iron** is hardly better.
+- **(A) stainless steel** is the main trap, because it shines so clean. But "stainless" means that it does not rust. It is a **mixture**: iron with chromium and nickel.
+
+```remember
+Pig → cast → steel → **wrought**: carbon goes down, purity goes up. The Iron Pillar of Delhi is wrought iron: 1600 years without rust.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q41.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-41', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Identify the correct statement:'), stem_md = 'Identify the correct statement:
-', solution_md = '**Idea:** **wrought iron** is the purest commercial form of iron (carbon below about 0.1 %). Cast iron and pig iron carry 2–4 % carbon; stainless steel is an alloy (iron + chromium + nickel).
+', solution_md = '**Answer: (B) The purest form of iron is wrought iron.**
+
+### The idea
+Iron ore is melted in a tall furnace with coke (carbon). The iron that runs out at the bottom has taken up a lot of **carbon**. Then it is cleaned step by step. The less carbon, the purer and the softer:
+
+| Kind | Carbon | Nature |
+|---|---|---|
+| **Pig iron** | about 4% | straight from the furnace, brittle |
+| **Cast iron** | 2 to 4% | poured into moulds: manhole covers. Breaks under a hammer |
+| **Steel** | 0.1 to 2% | strong and tough |
+| **Wrought iron** | under 0.1% | **purest**, soft, can be hammered: chains, gates |
+
+*Wrought* is an old form of "worked": iron that was worked with the hammer. That squeezed the dirt out.
+
+### This question
+Purest → least carbon → **wrought iron**. Option **(B)**.
+
+### Why not the others
+- **(D) pig iron** is the most impure.
+- **(C) cast iron** is hardly better.
+- **(A) stainless steel** is the main trap, because it shines so clean. But "stainless" means that it does not rust. It is a **mixture**: iron with chromium and nickel.
+
+```remember
+Pig → cast → steel → **wrought**: carbon goes down, purity goes up. The Iron Pillar of Delhi is wrought iron: 1600 years without rust.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q41.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '41', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
