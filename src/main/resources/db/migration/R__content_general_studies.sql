@@ -29506,11 +29506,47 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Complete the sentence: Although the plan looked simple on paper, it proved in practice.', 'Complete the sentence: Although the plan looked simple on paper, it proved ___ in practice.
-', '**Idea:** *Although* signals the opposite of the first part: simple on paper, so difficult in practice.
+', '**Answer: (B) difficult.**
+
+### The idea
+Some small words tell you **which way the sentence will turn**, like the indicator of a car. *Although, though, but, however, yet, in spite of* say: **a turn is coming, expect the opposite**. *And, so, because, therefore* say: **going straight**.
+
+You plan a trip to Haflong on a map. One thin line, three hours, simple! Then you meet the rain, the bends and a truck on the road. *Although the plan looked simple on paper, it proved **difficult** in practice.*
+
+### This question, step by step
+1. The signal word is *Although*. So the second half must turn against the first half.
+2. The first half says *simple*.
+3. The opposite of *simple* is ***difficult***. Option **(B)**.
+
+### Why not the others
+- **(A) easy** goes straight on: *simple, so easy*. That would need *and* or *so*, not *Although*.
+- **(C) useful** and **(D) popular** are good words, but they are not the opposite of *simple*. They belong to some other pair (*useless*, *disliked*).
+
+```remember
+First find the signal word. **although / but / yet** = turn (opposite). **so / because / and** = straight (same side). Only then look at the options.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-050', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Complete the sentence: Although the plan looked simple on paper, it proved in practice.'), stem_md = 'Complete the sentence: Although the plan looked simple on paper, it proved ___ in practice.
-', solution_md = '**Idea:** *Although* signals the opposite of the first part: simple on paper, so difficult in practice.
+', solution_md = '**Answer: (B) difficult.**
+
+### The idea
+Some small words tell you **which way the sentence will turn**, like the indicator of a car. *Although, though, but, however, yet, in spite of* say: **a turn is coming, expect the opposite**. *And, so, because, therefore* say: **going straight**.
+
+You plan a trip to Haflong on a map. One thin line, three hours, simple! Then you meet the rain, the bends and a truck on the road. *Although the plan looked simple on paper, it proved **difficult** in practice.*
+
+### This question, step by step
+1. The signal word is *Although*. So the second half must turn against the first half.
+2. The first half says *simple*.
+3. The opposite of *simple* is ***difficult***. Option **(B)**.
+
+### Why not the others
+- **(A) easy** goes straight on: *simple, so easy*. That would need *and* or *so*, not *Although*.
+- **(C) useful** and **(D) popular** are good words, but they are not the opposite of *simple*. They belong to some other pair (*useless*, *disliked*).
+
+```remember
+First find the signal word. **although / but / yet** = turn (opposite). **so / because / and** = straight (same side). Only then look at the options.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-050', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29536,11 +29572,47 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Complete the sentence: Ravi is so that he never spends money even on necessary things.', 'Complete the sentence: Ravi is so ___ that he never spends money even on necessary things.
-', '**Idea:** *so … that he never spends money* describes a person who hoards money: *miserly*.
+', '**Answer: (B) miserly.**
+
+### The idea
+A blank is often **explained by the sentence itself**. Here the explaining part begins with *that*. In ***so ... that***, the part after *that* is the **result**, and the result shows what kind of man he is.
+
+Think of a man who walks home in the rain because the umbrella "costs too much", though his bank account is full. We call him a **miser**. *Miserly* = like a miser: he has money, and it hurts him to spend it.
+
+### This question, step by step
+1. Clue: *he **never** spends money **even on necessary things***.
+2. A person who does not spend even on food or medicine: ***miserly***. Option **(B)**.
+
+### Why not the others
+- **(A) generous** = gives freely to others. The opposite.
+- **(D) extravagant** = spends too much, on things not needed. Also the opposite.
+- **(C) careless** = does not take care. A careless man would **lose** money, not guard it.
+
+```remember
+From tight hand to open hand: **miserly** (will not spend) → **thrifty** (spends wisely, a praise) → **generous** (gives) → **extravagant** (wastes). *Thrifty* is good, *miserly* is bad.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-051', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Complete the sentence: Ravi is so that he never spends money even on necessary things.'), stem_md = 'Complete the sentence: Ravi is so ___ that he never spends money even on necessary things.
-', solution_md = '**Idea:** *so … that he never spends money* describes a person who hoards money: *miserly*.
+', solution_md = '**Answer: (B) miserly.**
+
+### The idea
+A blank is often **explained by the sentence itself**. Here the explaining part begins with *that*. In ***so ... that***, the part after *that* is the **result**, and the result shows what kind of man he is.
+
+Think of a man who walks home in the rain because the umbrella "costs too much", though his bank account is full. We call him a **miser**. *Miserly* = like a miser: he has money, and it hurts him to spend it.
+
+### This question, step by step
+1. Clue: *he **never** spends money **even on necessary things***.
+2. A person who does not spend even on food or medicine: ***miserly***. Option **(B)**.
+
+### Why not the others
+- **(A) generous** = gives freely to others. The opposite.
+- **(D) extravagant** = spends too much, on things not needed. Also the opposite.
+- **(C) careless** = does not take care. A careless man would **lose** money, not guard it.
+
+```remember
+From tight hand to open hand: **miserly** (will not spend) → **thrifty** (spends wisely, a praise) → **generous** (gives) → **extravagant** (wastes). *Thrifty* is good, *miserly* is bad.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-051', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29566,15 +29638,55 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Complete the sentence: The scientist''s claims were , so the committee them.', 'Complete the sentence: The scientist''s claims were ___, so the committee ___ them.
-', '**Idea:** *so* = result in the same direction: claims that were unproven were naturally questioned.
+', '**Answer: (C) unproven, questioned.**
 
-**Trap:** Pairs like (convincing, rejected) break the logic of *so*.
+### The idea
+With two blanks, do not try to fill both at once. First ask: **how are the two halves joined?** Here the joining word is ***so***. *So* means *as a result*. Good claims lead to a good result, weak claims to a bad result. The two blanks must be on the **same side**.
+
+### This question, step by step
+Put a plus or a minus on each word.
+
+| Option | Claims | Committee | Same side? |
+|---|---|---|---|
+| (A) | baseless (−) | accepted (+) | no |
+| (B) | convincing (+) | rejected (−) | no |
+| **(C)** | **unproven (−)** | **questioned (−)** | **yes** |
+| (D) | valid (+) | ignored (−) | no |
+
+Read it back: *The claims were unproven, so the committee questioned them.* It makes sense. Option **(C)**.
+
+### Why the others are tempting
+Each of them would be right with ***but***: *The claims were valid, **but** the committee ignored them.* The examiner keeps such pairs ready for the student who does not look at the joining word.
+
+```remember
+Two blanks: look at the joining word first. **so** = plus with plus, minus with minus. **but / although** = plus with minus. This one test often leaves a single option.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gse-p-052', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Complete the sentence: The scientist''s claims were , so the committee them.'), stem_md = 'Complete the sentence: The scientist''s claims were ___, so the committee ___ them.
-', solution_md = '**Idea:** *so* = result in the same direction: claims that were unproven were naturally questioned.
+', solution_md = '**Answer: (C) unproven, questioned.**
 
-**Trap:** Pairs like (convincing, rejected) break the logic of *so*.
+### The idea
+With two blanks, do not try to fill both at once. First ask: **how are the two halves joined?** Here the joining word is ***so***. *So* means *as a result*. Good claims lead to a good result, weak claims to a bad result. The two blanks must be on the **same side**.
+
+### This question, step by step
+Put a plus or a minus on each word.
+
+| Option | Claims | Committee | Same side? |
+|---|---|---|---|
+| (A) | baseless (−) | accepted (+) | no |
+| (B) | convincing (+) | rejected (−) | no |
+| **(C)** | **unproven (−)** | **questioned (−)** | **yes** |
+| (D) | valid (+) | ignored (−) | no |
+
+Read it back: *The claims were unproven, so the committee questioned them.* It makes sense. Option **(C)**.
+
+### Why the others are tempting
+Each of them would be right with ***but***: *The claims were valid, **but** the committee ignored them.* The examiner keeps such pairs ready for the student who does not look at the joining word.
+
+```remember
+Two blanks: look at the joining word first. **so** = plus with plus, minus with minus. **but / although** = plus with minus. This one test often leaves a single option.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gse-p-052', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29600,11 +29712,45 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Improve the bold part: He made a decision to resign from the post.', 'Improve the bold part: He **made a decision to resign** from the post.
-', '**Idea:** One verb (*decided*) says the same thing more briefly and correctly.
+', '**Answer: (B) decided to resign.**
+
+### The idea
+English has a habit of hiding a strong verb inside a noun. *Decide* becomes *make a decision*, *discuss* becomes *have a discussion*, *help* becomes *give help*. It is not wrong, but it is longer. In a *sentence improvement* question the best sentence says the same thing in **fewer words**, with no change of meaning.
+
+### This question, step by step
+1. What does he really do? He **decides**.
+2. *made a decision to resign* = five words. *decided to resign* = three words, the same meaning.
+3. After *decide* we use **to + verb**: *decided **to resign***. Correct. Option **(B)**.
+
+### Why not the others
+- **(A) made a resignation decision** puts two nouns side by side. Nobody speaks like this.
+- **(C) took a decision of resigning** has the wrong pattern: *decision **to** resign*, not *of resigning*.
+- **(D) No improvement** is the trap, because the given sentence is grammatically correct. But the question asks for the **better** one, and (B) is shorter and cleaner.
+
+```remember
+Pull the verb out of the noun: *made a decision* → **decided**. *gave an explanation* → **explained**. *came to the conclusion* → **concluded**. Choose (D) only when no option is better.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-053', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Improve the bold part: He made a decision to resign from the post.'), stem_md = 'Improve the bold part: He **made a decision to resign** from the post.
-', solution_md = '**Idea:** One verb (*decided*) says the same thing more briefly and correctly.
+', solution_md = '**Answer: (B) decided to resign.**
+
+### The idea
+English has a habit of hiding a strong verb inside a noun. *Decide* becomes *make a decision*, *discuss* becomes *have a discussion*, *help* becomes *give help*. It is not wrong, but it is longer. In a *sentence improvement* question the best sentence says the same thing in **fewer words**, with no change of meaning.
+
+### This question, step by step
+1. What does he really do? He **decides**.
+2. *made a decision to resign* = five words. *decided to resign* = three words, the same meaning.
+3. After *decide* we use **to + verb**: *decided **to resign***. Correct. Option **(B)**.
+
+### Why not the others
+- **(A) made a resignation decision** puts two nouns side by side. Nobody speaks like this.
+- **(C) took a decision of resigning** has the wrong pattern: *decision **to** resign*, not *of resigning*.
+- **(D) No improvement** is the trap, because the given sentence is grammatically correct. But the question asks for the **better** one, and (B) is shorter and cleaner.
+
+```remember
+Pull the verb out of the noun: *made a decision* → **decided**. *gave an explanation* → **explained**. *came to the conclusion* → **concluded**. Choose (D) only when no option is better.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-053', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29630,11 +29776,47 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Improve the bold part: She returned back the book to the library.', 'Improve the bold part: She **returned back** the book to the library.
-', '**Idea:** *return* already means *give back*; *back* is an extra word.
+', '**Answer: (A) returned.**
+
+### The idea
+Some words already carry another word in their pocket. *Return* comes from *re-* (= back, again) + *turn*. So **back is already inside return**. *Returned back* says "gave back back". Such an extra word is a **redundant** word.
+
+It is like saying *PIN number*: the N in PIN is already *number*.
+
+### This question, step by step
+1. *She returned back the book.* *Return* = give back.
+2. So *back* is extra. Remove it: *She **returned** the book to the library.* Option **(A)**.
+
+### Why not the others
+- **(B) returned again** means she had returned it once before. The meaning changes.
+- **(C) gave back again** has the same change: *again* = a second time.
+- **(D) No improvement** is the trap, because we hear *return back* every day.
+
+```remember
+Say it once: **return** (not return back), **repeat** (not repeat again), **revert** (not revert back), **discuss** the plan (not discuss about), **enter** the room (not enter into).
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-054', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Improve the bold part: She returned back the book to the library.'), stem_md = 'Improve the bold part: She **returned back** the book to the library.
-', solution_md = '**Idea:** *return* already means *give back*; *back* is an extra word.
+', solution_md = '**Answer: (A) returned.**
+
+### The idea
+Some words already carry another word in their pocket. *Return* comes from *re-* (= back, again) + *turn*. So **back is already inside return**. *Returned back* says "gave back back". Such an extra word is a **redundant** word.
+
+It is like saying *PIN number*: the N in PIN is already *number*.
+
+### This question, step by step
+1. *She returned back the book.* *Return* = give back.
+2. So *back* is extra. Remove it: *She **returned** the book to the library.* Option **(A)**.
+
+### Why not the others
+- **(B) returned again** means she had returned it once before. The meaning changes.
+- **(C) gave back again** has the same change: *again* = a second time.
+- **(D) No improvement** is the trap, because we hear *return back* every day.
+
+```remember
+Say it once: **return** (not return back), **repeat** (not repeat again), **revert** (not revert back), **discuss** the plan (not discuss about), **enter** the room (not enter into).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-054', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29660,15 +29842,51 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Improve the bold part: The children were playing in the park when it started to rain.', 'Improve the bold part: The children **were playing** in the park when it started to rain.
-', '**Idea:** A longer action in progress (past continuous) interrupted by a short one (simple past) is correct as written.
+', '**Answer: (D) No improvement.**
 
-**Trap:** Changing a sentence that is already right.
+### The idea
+Imagine a long film and one flash of light. The film runs on (*the children were playing*), and in the middle something short happens (*it started to rain*).
+
+- The **long** action, already going on: **past continuous**, *was / were + -ing*.
+- The **short** action that cuts into it: **simple past**.
+
+### This question, step by step
+1. Short action: *it **started** to rain*. Simple past, correct.
+2. Long action: the playing was going on at that moment. So *were playing*. Correct.
+3. Nothing has to change. Option **(D)**.
+
+### Why not the others
+- **(A) played**: *The children played when it started to rain* means the rain came first, and **then** they played. A different story.
+- **(B) have been playing** is a **present** tense (it runs till now). It cannot stand with *started*.
+- **(C) had played** means the playing was **over** before the rain. Then the rain disturbs nobody.
+
+```remember
+**was/were + -ing** ... **when** + simple past = a long action cut by a short one. And do not fear *No improvement*: some sentences in the paper are simply right.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gse-p-055', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Improve the bold part: The children were playing in the park when it started to rain.'), stem_md = 'Improve the bold part: The children **were playing** in the park when it started to rain.
-', solution_md = '**Idea:** A longer action in progress (past continuous) interrupted by a short one (simple past) is correct as written.
+', solution_md = '**Answer: (D) No improvement.**
 
-**Trap:** Changing a sentence that is already right.
+### The idea
+Imagine a long film and one flash of light. The film runs on (*the children were playing*), and in the middle something short happens (*it started to rain*).
+
+- The **long** action, already going on: **past continuous**, *was / were + -ing*.
+- The **short** action that cuts into it: **simple past**.
+
+### This question, step by step
+1. Short action: *it **started** to rain*. Simple past, correct.
+2. Long action: the playing was going on at that moment. So *were playing*. Correct.
+3. Nothing has to change. Option **(D)**.
+
+### Why not the others
+- **(A) played**: *The children played when it started to rain* means the rain came first, and **then** they played. A different story.
+- **(B) have been playing** is a **present** tense (it runs till now). It cannot stand with *started*.
+- **(C) had played** means the playing was **over** before the rain. Then the rain disturbs nobody.
+
+```remember
+**was/were + -ing** ... **when** + simple past = a long action cut by a short one. And do not fear *No improvement*: some sentences in the paper are simply right.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gse-p-055', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29694,11 +29912,53 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Find the part with the error: She likes reading (A) / to write (B) / and painting (C) / No error (D).', 'Find the part with the error: She likes reading (A) / to write (B) / and painting (C) / No error (D).
-', '**Idea:** Items joined by *and* must be in the same form (parallel structure): *reading, writing and painting*.
+', '**Answer: (B) to write.**
+
+### The idea
+A list in a sentence is like the coaches of one train: all must be of the **same type** so that they can be joined. If the first item is an *-ing* word, all are *-ing* words. This is called **parallel structure**.
+
+### This question, step by step
+1. She likes three things. Write them one below the other:
+   - reading
+   - **to write**
+   - painting
+2. Two are *-ing* words. One is *to + verb*. The odd one is the error.
+3. Correct sentence: *She likes reading, **writing** and painting.* The error is in part **(B)**.
+
+### But is "likes to write" not correct?
+Alone, yes. *She likes to write* and *She likes writing* are both good. The fault is only in the **mixing**. *She likes to read, to write and to paint* would also be correct.
+
+### Why not (D)
+A sentence with a mixed list sounds nearly fine when we read fast. That is why *No error* is tempting. Whenever you see **A, B and C** in an error question, check the three forms.
+
+```remember
+Items joined by **and / or / but / than** wear the same uniform: *reading, writing and painting*. *He is honest, brave and **kind*** (not *and has kindness*).
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-056', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Find the part with the error: She likes reading (A) / to write (B) / and painting (C) / No error (D).'), stem_md = 'Find the part with the error: She likes reading (A) / to write (B) / and painting (C) / No error (D).
-', solution_md = '**Idea:** Items joined by *and* must be in the same form (parallel structure): *reading, writing and painting*.
+', solution_md = '**Answer: (B) to write.**
+
+### The idea
+A list in a sentence is like the coaches of one train: all must be of the **same type** so that they can be joined. If the first item is an *-ing* word, all are *-ing* words. This is called **parallel structure**.
+
+### This question, step by step
+1. She likes three things. Write them one below the other:
+   - reading
+   - **to write**
+   - painting
+2. Two are *-ing* words. One is *to + verb*. The odd one is the error.
+3. Correct sentence: *She likes reading, **writing** and painting.* The error is in part **(B)**.
+
+### But is "likes to write" not correct?
+Alone, yes. *She likes to write* and *She likes writing* are both good. The fault is only in the **mixing**. *She likes to read, to write and to paint* would also be correct.
+
+### Why not (D)
+A sentence with a mixed list sounds nearly fine when we read fast. That is why *No error* is tempting. Whenever you see **A, B and C** in an error question, check the three forms.
+
+```remember
+Items joined by **and / or / but / than** wear the same uniform: *reading, writing and painting*. *He is honest, brave and **kind*** (not *and has kindness*).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-056', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29724,11 +29984,55 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Combine using a noun clause: What is his name? I don''t know.', 'Combine using a noun clause: What is his name? I don''t know.
-', '**Idea:** A question inside a sentence becomes statement order: *what his name is*.
+', '**Answer: (B) I don''t know what his name is.**
+
+### The idea
+When you ask a question, the verb jumps **before** the subject: *What **is his name**?* The jump is the sign that says "I am asking".
+
+Now put the question inside a bigger sentence: *I don''t know ...* You are no longer asking. You are **telling**. So the verb goes back to its normal place, after the subject: *what **his name is***. This small part inside, which does the work of a noun, is the **noun clause**.
+
+### This question, step by step
+1. Main sentence: *I don''t know (something).*
+2. Something = *what is his name?* Take off the question mark and put the subject first: *his name is*.
+3. *I don''t know **what his name is**.* Option **(B)**.
+
+### Why not the others
+- **(A) what is his name** keeps the question order. This is the commonest mistake in India, and the trap here.
+- **(C)** has the object two times: *What his name is* and *it*.
+- **(D)** has the words in no order at all.
+
+### Try it on another
+*Where does he live? Tell me.* → *Tell me where he **lives**.* The helper *does* also goes away.
+
+```remember
+Question inside a sentence = **statement order**: *I know where he **is***, *Ask her what she **wants***, *Tell me why he **left***. No *do/does/did*, no question mark.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-057', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Combine using a noun clause: What is his name? I don''t know.'), stem_md = 'Combine using a noun clause: What is his name? I don''t know.
-', solution_md = '**Idea:** A question inside a sentence becomes statement order: *what his name is*.
+', solution_md = '**Answer: (B) I don''t know what his name is.**
+
+### The idea
+When you ask a question, the verb jumps **before** the subject: *What **is his name**?* The jump is the sign that says "I am asking".
+
+Now put the question inside a bigger sentence: *I don''t know ...* You are no longer asking. You are **telling**. So the verb goes back to its normal place, after the subject: *what **his name is***. This small part inside, which does the work of a noun, is the **noun clause**.
+
+### This question, step by step
+1. Main sentence: *I don''t know (something).*
+2. Something = *what is his name?* Take off the question mark and put the subject first: *his name is*.
+3. *I don''t know **what his name is**.* Option **(B)**.
+
+### Why not the others
+- **(A) what is his name** keeps the question order. This is the commonest mistake in India, and the trap here.
+- **(C)** has the object two times: *What his name is* and *it*.
+- **(D)** has the words in no order at all.
+
+### Try it on another
+*Where does he live? Tell me.* → *Tell me where he **lives**.* The helper *does* also goes away.
+
+```remember
+Question inside a sentence = **statement order**: *I know where he **is***, *Ask her what she **wants***, *Tell me why he **left***. No *do/does/did*, no question mark.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-057', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29754,11 +30058,51 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Combine using a participle: She finished her work. She went home.', 'Combine using a participle: She finished her work. She went home.
-', '**Idea:** *Having* + V3 shows the first action was complete before the second.
+', '**Answer: (B) Having finished her work, she went home.**
+
+### The idea
+Two short sentences with the **same person** can be joined by turning one verb into a **participle**. English has two for this work:
+
+- **Finishing** = at the same time, or nearly: *Walking home, she met a friend.*
+- **Having finished** = the first action was **complete** before the second began.
+
+### This question, step by step
+1. Same person in both: *she*. Good, they can be joined.
+2. Which came first? The work. Was it over when she left? Yes.
+3. So ***Having + third form***: *Having **finished** her work, she went home.* Option **(B)**.
+
+### Why not the others
+- **(A) Finishing her work, she went home** makes the two actions go together, as if she was finishing it on the road. It is near, so it is the trap. When one action is clearly over first, *Having finished* is the exact form.
+- **(C) Finished her work, she went home** is wrong: *finished* alone here means *was finished* (by somebody).
+- **(D)** puts two main verbs, *went* and *finished*, with nothing to join them.
+
+```remember
+**-ing** = together. **Having + V3** = first one over, then the next. And the doer must be the same: *Having eaten, **he** slept.*
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-058', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Combine using a participle: She finished her work. She went home.'), stem_md = 'Combine using a participle: She finished her work. She went home.
-', solution_md = '**Idea:** *Having* + V3 shows the first action was complete before the second.
+', solution_md = '**Answer: (B) Having finished her work, she went home.**
+
+### The idea
+Two short sentences with the **same person** can be joined by turning one verb into a **participle**. English has two for this work:
+
+- **Finishing** = at the same time, or nearly: *Walking home, she met a friend.*
+- **Having finished** = the first action was **complete** before the second began.
+
+### This question, step by step
+1. Same person in both: *she*. Good, they can be joined.
+2. Which came first? The work. Was it over when she left? Yes.
+3. So ***Having + third form***: *Having **finished** her work, she went home.* Option **(B)**.
+
+### Why not the others
+- **(A) Finishing her work, she went home** makes the two actions go together, as if she was finishing it on the road. It is near, so it is the trap. When one action is clearly over first, *Having finished* is the exact form.
+- **(C) Finished her work, she went home** is wrong: *finished* alone here means *was finished* (by somebody).
+- **(D)** puts two main verbs, *went* and *finished*, with nothing to join them.
+
+```remember
+**-ing** = together. **Having + V3** = first one over, then the next. And the doer must be the same: *Having eaten, **he** slept.*
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-058', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29784,15 +30128,61 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Change to comparative degree: Mount Everest is the highest peak in the world.', 'Change to comparative degree: Mount Everest is the highest peak in the world.
-', '**Idea:** Comparative form keeps *other*: *higher than any other peak*. Without *other*, Everest is compared with itself.
+', '**Answer: (B) Mount Everest is higher than any other peak in the world.**
 
-**Trap:** Option C is the positive degree, not the comparative.
+### The idea
+The same fact can be said in three degrees.
+
+| Degree | How it speaks | Sentence |
+|---|---|---|
+| Positive | nobody else is **as ... as** | *No other peak is as high as Everest.* |
+| Comparative | more **than any other** | *Everest is higher than any other peak.* |
+| Superlative | **the ...-est** | *Everest is the highest peak.* |
+
+Why the little word ***other***? Everest is itself a peak in the world. If you say *higher than any peak in the world*, Everest is also in that group, so it must be higher than **itself**. *Other* takes it out of the group.
+
+### This question, step by step
+1. The question asks for the **comparative**: we need *higher than*.
+2. Everest belongs to the group of peaks, so *any **other** peak*, singular.
+3. Option **(B)**.
+
+### Why not the others
+- **(A)** has no *other*. Everest is compared with itself.
+- **(C)** has the right meaning, but it is the **positive** degree (*as high as*). This is the clever trap: read what the question asks for.
+- **(D) than all peak** needs *all other peaks*.
+
+```remember
+Same group → **any other** + singular: *He is taller than any other boy in his class.* Different group → no *other*: *He is taller than any girl in the class.*
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gse-p-059', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Change to comparative degree: Mount Everest is the highest peak in the world.'), stem_md = 'Change to comparative degree: Mount Everest is the highest peak in the world.
-', solution_md = '**Idea:** Comparative form keeps *other*: *higher than any other peak*. Without *other*, Everest is compared with itself.
+', solution_md = '**Answer: (B) Mount Everest is higher than any other peak in the world.**
 
-**Trap:** Option C is the positive degree, not the comparative.
+### The idea
+The same fact can be said in three degrees.
+
+| Degree | How it speaks | Sentence |
+|---|---|---|
+| Positive | nobody else is **as ... as** | *No other peak is as high as Everest.* |
+| Comparative | more **than any other** | *Everest is higher than any other peak.* |
+| Superlative | **the ...-est** | *Everest is the highest peak.* |
+
+Why the little word ***other***? Everest is itself a peak in the world. If you say *higher than any peak in the world*, Everest is also in that group, so it must be higher than **itself**. *Other* takes it out of the group.
+
+### This question, step by step
+1. The question asks for the **comparative**: we need *higher than*.
+2. Everest belongs to the group of peaks, so *any **other** peak*, singular.
+3. Option **(B)**.
+
+### Why not the others
+- **(A)** has no *other*. Everest is compared with itself.
+- **(C)** has the right meaning, but it is the **positive** degree (*as high as*). This is the clever trap: read what the question asks for.
+- **(D) than all peak** needs *all other peaks*.
+
+```remember
+Same group → **any other** + singular: *He is taller than any other boy in his class.* Different group → no *other*: *He is taller than any girl in the class.*
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gse-p-059', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29818,11 +30208,57 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Change to negative without changing the meaning: He is always punctual.', 'Change to negative without changing the meaning: He is always punctual.
-', '**Idea:** Put *not/never* in and use the opposite word: always punctual = never late.
+', '**Answer: (B) He is never late.**
+
+### The idea
+Two minuses make a plus, in English also. To make a sentence negative and still keep its meaning, you must change **two** things:
+
+1. put in a *not* word (*not, never, no*);
+2. change the main word to its **opposite**.
+
+If you do only one, the meaning turns around.
+
+### This question, step by step
+1. *He is **always punctual**.*
+2. Opposite of *punctual* (on time) = *late*.
+3. Negative of *always* = *never*.
+4. *He is **never late**.* Always on time = never late. Option **(B)**.
+
+### Why not the others
+- **(A) He is not always punctual** = sometimes he comes late. Only one change was made.
+- **(C) He is never punctual** = he is late every day. The exact opposite!
+- **(D) He is not late always** = on some days he is late, on some he is not.
+
+```remember
+Negative with the same meaning = **not + opposite word**. *He is rich* → *He is not poor*. *Everybody loves her* → *Nobody hates her*. *Only he can do it* → *None but he can do it*.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-060', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Change to negative without changing the meaning: He is always punctual.'), stem_md = 'Change to negative without changing the meaning: He is always punctual.
-', solution_md = '**Idea:** Put *not/never* in and use the opposite word: always punctual = never late.
+', solution_md = '**Answer: (B) He is never late.**
+
+### The idea
+Two minuses make a plus, in English also. To make a sentence negative and still keep its meaning, you must change **two** things:
+
+1. put in a *not* word (*not, never, no*);
+2. change the main word to its **opposite**.
+
+If you do only one, the meaning turns around.
+
+### This question, step by step
+1. *He is **always punctual**.*
+2. Opposite of *punctual* (on time) = *late*.
+3. Negative of *always* = *never*.
+4. *He is **never late**.* Always on time = never late. Option **(B)**.
+
+### Why not the others
+- **(A) He is not always punctual** = sometimes he comes late. Only one change was made.
+- **(C) He is never punctual** = he is late every day. The exact opposite!
+- **(D) He is not late always** = on some days he is late, on some he is not.
+
+```remember
+Negative with the same meaning = **not + opposite word**. *He is rich* → *He is not poor*. *Everybody loves her* → *Nobody hates her*. *Only he can do it* → *None but he can do it*.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-060', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29848,11 +30284,57 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Change to exclamatory: It is a very beautiful garden.', 'Change to exclamatory: It is a very beautiful garden.
-', '**Idea:** *What a* + adjective + noun + subject + verb in statement order.
+', '**Answer: (C) What a beautiful garden it is!**
+
+### The idea
+You step through a gate and see a hundred roses. You do not make a speech. You **exclaim**. English has two words for it:
+
+- ***What*** goes with a **noun**: *What **a garden**!* *What a beautiful **garden**!*
+- ***How*** goes with an **adjective or adverb** alone: *How **beautiful** it is!*
+
+After that comes the ordinary order: subject, then verb. It is a feeling, not a question.
+
+### This question, step by step
+1. *It is a very beautiful garden.* There is a noun, *garden*. So use *What a*.
+2. *Very* goes out: the *What* already carries that force.
+3. Statement order: *it is*.
+4. ***What a beautiful garden it is!*** Option **(C)**.
+
+### Why not the others
+- **(A) ... is it!** has question order.
+- **(B) How a beautiful garden** puts *How* before a noun group.
+- **(D) How beautiful garden it is** has a noun after *How beautiful*. *How beautiful **the garden is**!* would be right.
+
+```remember
+**What a** + (adjective) + noun + subject + verb! **How** + adjective + subject + verb! Never *is it* in the end.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-061', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Change to exclamatory: It is a very beautiful garden.'), stem_md = 'Change to exclamatory: It is a very beautiful garden.
-', solution_md = '**Idea:** *What a* + adjective + noun + subject + verb in statement order.
+', solution_md = '**Answer: (C) What a beautiful garden it is!**
+
+### The idea
+You step through a gate and see a hundred roses. You do not make a speech. You **exclaim**. English has two words for it:
+
+- ***What*** goes with a **noun**: *What **a garden**!* *What a beautiful **garden**!*
+- ***How*** goes with an **adjective or adverb** alone: *How **beautiful** it is!*
+
+After that comes the ordinary order: subject, then verb. It is a feeling, not a question.
+
+### This question, step by step
+1. *It is a very beautiful garden.* There is a noun, *garden*. So use *What a*.
+2. *Very* goes out: the *What* already carries that force.
+3. Statement order: *it is*.
+4. ***What a beautiful garden it is!*** Option **(C)**.
+
+### Why not the others
+- **(A) ... is it!** has question order.
+- **(B) How a beautiful garden** puts *How* before a noun group.
+- **(D) How beautiful garden it is** has a noun after *How beautiful*. *How beautiful **the garden is**!* would be right.
+
+```remember
+**What a** + (adjective) + noun + subject + verb! **How** + adjective + subject + verb! Never *is it* in the end.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-061', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29878,11 +30360,51 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Rearrange: The old man — P: who lived alone / Q: in a small hut / R: near the river / S: was found sick by the villagers', 'Rearrange: The old man — P: who lived alone / Q: in a small hut / R: near the river / S: was found sick by the villagers
-', '**Idea:** *who lived alone* must follow *The old man*; then *in a small hut near the river* tells where he lived; the main verb comes last.
+', '**Answer: (A) PQRS.**
+
+### The idea
+A jumbled sentence is like a train that was broken up in the yard. You do not try all 24 orders. You look for **two coaches that must be joined**, and then the engine: the **main verb**.
+
+A *who* part must stand right behind the person it tells about.
+
+### This question, step by step
+1. Start: *The old man*. Which part can follow at once? *who lived alone* (P). *Who* needs the man just before it.
+2. *lived alone* ... where? *in a small hut* (Q). Which hut? *near the river* (R). So **Q R**.
+3. Main verb: *was found sick by the villagers* (S). It closes the sentence.
+4. *The old man **who lived alone in a small hut near the river was found sick by the villagers**.* Order **PQRS**, option **(A)**.
+
+### Why not the others
+- **(B) QRPS**: *The old man in a small hut near the river who lived alone*. Now it seems the **river** lived alone.
+- **(C) PSQR**: *was found sick by the villagers in a small hut*. *Lived alone* loses its place, and it seems the villagers were in the hut.
+- **(D) SPQR** puts *who lived alone* behind the *villagers*.
+
+```remember
+Jumbled parts: (1) join *who/which/that* to its noun; (2) join place to its verb; (3) see where the main verb stands. Two sure joints are usually enough to pick the option.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gse-p-062', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Rearrange: The old man — P: who lived alone / Q: in a small hut / R: near the river / S: was found sick by the villagers'), stem_md = 'Rearrange: The old man — P: who lived alone / Q: in a small hut / R: near the river / S: was found sick by the villagers
-', solution_md = '**Idea:** *who lived alone* must follow *The old man*; then *in a small hut near the river* tells where he lived; the main verb comes last.
+', solution_md = '**Answer: (A) PQRS.**
+
+### The idea
+A jumbled sentence is like a train that was broken up in the yard. You do not try all 24 orders. You look for **two coaches that must be joined**, and then the engine: the **main verb**.
+
+A *who* part must stand right behind the person it tells about.
+
+### This question, step by step
+1. Start: *The old man*. Which part can follow at once? *who lived alone* (P). *Who* needs the man just before it.
+2. *lived alone* ... where? *in a small hut* (Q). Which hut? *near the river* (R). So **Q R**.
+3. Main verb: *was found sick by the villagers* (S). It closes the sentence.
+4. *The old man **who lived alone in a small hut near the river was found sick by the villagers**.* Order **PQRS**, option **(A)**.
+
+### Why not the others
+- **(B) QRPS**: *The old man in a small hut near the river who lived alone*. Now it seems the **river** lived alone.
+- **(C) PSQR**: *was found sick by the villagers in a small hut*. *Lived alone* loses its place, and it seems the villagers were in the hut.
+- **(D) SPQR** puts *who lived alone* behind the *villagers*.
+
+```remember
+Jumbled parts: (1) join *who/which/that* to its noun; (2) join place to its verb; (3) see where the main verb stands. Two sure joints are usually enough to pick the option.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gse-p-062', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29908,15 +30430,53 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the correct sentence:', 'Choose the correct sentence:
-', '**Idea:** *No sooner* + inverted verb (*did he see*) … *than*.
+', '**Answer: (C) No sooner did he see the police than he ran away.**
 
-**Trap:** *then* in place of *than*.
+### The idea
+*No sooner ... than* shows two things that happen almost together: he sees, he runs. There are two rules in it.
+
+**Rule 1, the flip.** When a negative word (*no sooner, hardly, never, seldom*) comes to the **front**, the helping verb jumps before the subject, as in a question: *No sooner **did he** see*.
+
+**Rule 2, the partner.** *Sooner* is a comparative, like *taller*. A comparative takes ***than***: *taller than, sooner **than***.
+
+### This question, step by step
+1. Flip: *did he see*. After *did* comes the first form: *see*.
+2. Partner: *than*, not *then*.
+3. Only **(C)** has both.
+
+### Why not the others
+- **(A)** has *then* (= after that). Just one letter is different, and that is the trap.
+- **(B) he saw** has no flip.
+- **(D) had he saw**: after *had* we need the third form, *had he **seen***.
+
+```remember
+**No sooner** did ... **than**. **Hardly / Scarcely** had ... **when**. **As soon as** ... (a comma, no partner word). *Than* has an **a**, like *compare*.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-063', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct sentence:'), stem_md = 'Choose the correct sentence:
-', solution_md = '**Idea:** *No sooner* + inverted verb (*did he see*) … *than*.
+', solution_md = '**Answer: (C) No sooner did he see the police than he ran away.**
 
-**Trap:** *then* in place of *than*.
+### The idea
+*No sooner ... than* shows two things that happen almost together: he sees, he runs. There are two rules in it.
+
+**Rule 1, the flip.** When a negative word (*no sooner, hardly, never, seldom*) comes to the **front**, the helping verb jumps before the subject, as in a question: *No sooner **did he** see*.
+
+**Rule 2, the partner.** *Sooner* is a comparative, like *taller*. A comparative takes ***than***: *taller than, sooner **than***.
+
+### This question, step by step
+1. Flip: *did he see*. After *did* comes the first form: *see*.
+2. Partner: *than*, not *then*.
+3. Only **(C)** has both.
+
+### Why not the others
+- **(A)** has *then* (= after that). Just one letter is different, and that is the trap.
+- **(B) he saw** has no flip.
+- **(D) had he saw**: after *had* we need the third form, *had he **seen***.
+
+```remember
+**No sooner** did ... **than**. **Hardly / Scarcely** had ... **when**. **As soon as** ... (a comma, no partner word). *Than* has an **a**, like *compare*.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-063', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29942,11 +30502,51 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Change the sentence using ''so … that'': He is too weak to walk.', 'Change the sentence using ''so … that'': He is too weak to walk.
-', '**Idea:** *too … to* has a negative meaning, so *so … that* needs *cannot*.
+', '**Answer: (B) He is so weak that he cannot walk.**
+
+### The idea
+*Too* and *very* look like brothers, but they are not. *This box is **very** heavy*: perhaps I can still lift it. *This box is **too** heavy to lift*: I **cannot**. So *too ... to* has a hidden *not* inside.
+
+When you change it to *so ... that*, the hidden *not* must come out into the open.
+
+$$\text{too} + \text{adjective} + \text{to do} = \text{so} + \text{adjective} + \text{that ... cannot do}$$
+
+### This question, step by step
+1. *He is **too weak to walk**.* Can he walk? No.
+2. *He is **so weak that** he **cannot walk**.* Option **(B)**.
+
+### Why not the others
+- **(A) that he can walk** loses the hidden *not*. So weak that he can walk? It makes no sense.
+- **(C) very weak that**: the partner of *that* is *so*, never *very*.
+- **(D) so weak to walk** mixes the two patterns. *so* needs *that*, *too* needs *to*.
+
+```remember
+**too ... to** = **so ... that ... not**. Past tense: *She was too tired to cook* = *She was so tired that she **could not** cook*. Never put *very* or *so* with *to* here.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-064', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Change the sentence using ''so … that'': He is too weak to walk.'), stem_md = 'Change the sentence using ''so … that'': He is too weak to walk.
-', solution_md = '**Idea:** *too … to* has a negative meaning, so *so … that* needs *cannot*.
+', solution_md = '**Answer: (B) He is so weak that he cannot walk.**
+
+### The idea
+*Too* and *very* look like brothers, but they are not. *This box is **very** heavy*: perhaps I can still lift it. *This box is **too** heavy to lift*: I **cannot**. So *too ... to* has a hidden *not* inside.
+
+When you change it to *so ... that*, the hidden *not* must come out into the open.
+
+$$\text{too} + \text{adjective} + \text{to do} = \text{so} + \text{adjective} + \text{that ... cannot do}$$
+
+### This question, step by step
+1. *He is **too weak to walk**.* Can he walk? No.
+2. *He is **so weak that** he **cannot walk**.* Option **(B)**.
+
+### Why not the others
+- **(A) that he can walk** loses the hidden *not*. So weak that he can walk? It makes no sense.
+- **(C) very weak that**: the partner of *that* is *so*, never *very*.
+- **(D) so weak to walk** mixes the two patterns. *so* needs *that*, *too* needs *to*.
+
+```remember
+**too ... to** = **so ... that ... not**. Past tense: *She was too tired to cook* = *She was so tired that she **could not** cook*. Never put *very* or *so* with *to* here.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-064', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -37598,15 +38198,47 @@ Only **bona fide** residents can apply for the card.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the correct meaning of the idiom: To burn one''s fingers', 'Choose the correct meaning of the idiom: To burn one''s fingers
-', '**The picture:** You put your hand into a fire that was not yours.
+', '**Answer: (B) To suffer because one meddled.**
 
-**The other options:** *To get burnt on the hands* is the literal meaning: strike it out first.
+### The idea, as a story
+Two neighbours are quarrelling over a drain. It is not your drain. But you go in to settle the matter. By evening both of them are angry with **you**. You put your hand into a fire that was not yours, and you came back with **burnt fingers**.
+
+To *meddle* = to put your hand into other people''s business. That is the heart of this idiom: the pain came from your **own** unwise step.
+
+### This question
+The person suffers, and suffers because of meddling. Option **(B)**.
+
+### Why not the others
+- **(C) To get burnt on the hands** is the picture itself, taken word for word. It is the trap in nearly every idiom question.
+- **(A) To cook carelessly** and **(D) To warm oneself** also stay beside the fire. They are parts of the picture, not the meaning.
+
+```remember
+**Burn your fingers** = suffer after meddling, or after a risky step: *He burnt his fingers in the share market.* Strike out the literal option first.
+```
+
+**Asked before (APSC):** this idiom came in the 2023 papers.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsv-p-093', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct meaning of the idiom: To burn one''s fingers'), stem_md = 'Choose the correct meaning of the idiom: To burn one''s fingers
-', solution_md = '**The picture:** You put your hand into a fire that was not yours.
+', solution_md = '**Answer: (B) To suffer because one meddled.**
 
-**The other options:** *To get burnt on the hands* is the literal meaning: strike it out first.
+### The idea, as a story
+Two neighbours are quarrelling over a drain. It is not your drain. But you go in to settle the matter. By evening both of them are angry with **you**. You put your hand into a fire that was not yours, and you came back with **burnt fingers**.
+
+To *meddle* = to put your hand into other people''s business. That is the heart of this idiom: the pain came from your **own** unwise step.
+
+### This question
+The person suffers, and suffers because of meddling. Option **(B)**.
+
+### Why not the others
+- **(C) To get burnt on the hands** is the picture itself, taken word for word. It is the trap in nearly every idiom question.
+- **(A) To cook carelessly** and **(D) To warm oneself** also stay beside the fire. They are parts of the picture, not the meaning.
+
+```remember
+**Burn your fingers** = suffer after meddling, or after a risky step: *He burnt his fingers in the share market.* Strike out the literal option first.
+```
+
+**Asked before (APSC):** this idiom came in the 2023 papers.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsv-p-093', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -37672,17 +38304,49 @@ My brother has left the city **for good**.
     VALUES (subj, tid, 'THEORY', 'Choose the correct meaning of the idiom in bold: Since the accounts clerk resigned, the office has been at sixes and sevens.', 'Choose the correct meaning of the idiom in bold:
 
 Since the accounts clerk resigned, the office has been **at sixes and sevens**.
-', '**The picture:** Nothing is in its right number or place.
+', '**Answer: (B) In confusion.**
 
-**The other options:** *In good health* is *fit as a fiddle*. *Open all day* is *round the clock*.
+### The idea, as a story
+The accounts clerk knew where each paper was. The day he resigns, the bill numbered 6 is in file 7, file 7 is on the floor, and nobody can find the salary sheet. Everything is at the wrong number. The office is **at sixes and sevens**.
+
+The saying is very old. Many people think it began with a **dice game**, where a man who bet on the high numbers was thought to be careless. The exact beginning is not certain, but the picture is easy to keep: numbers that are not in order.
+
+### This question
+1. Clue: ***Since** the accounts clerk resigned*. When the one who kept the order goes, what comes? **Confusion**.
+2. Option **(B)**.
+
+### Why not the others
+- **(A) In good health** is *as fit as a fiddle*.
+- **(C) Working overtime** could happen when a clerk leaves, so it tempts. But the idiom speaks of **disorder**, not of long hours.
+- **(D) Open all day** is *round the clock*.
+
+```remember
+6 and 7 mixed up = **at sixes and sevens** = confusion, disorder. Same family: *topsy-turvy*, *upside down*, *in a mess*.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-095', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct meaning of the idiom in bold: Since the accounts clerk resigned, the office has been at sixes and sevens.'), stem_md = 'Choose the correct meaning of the idiom in bold:
 
 Since the accounts clerk resigned, the office has been **at sixes and sevens**.
-', solution_md = '**The picture:** Nothing is in its right number or place.
+', solution_md = '**Answer: (B) In confusion.**
 
-**The other options:** *In good health* is *fit as a fiddle*. *Open all day* is *round the clock*.
+### The idea, as a story
+The accounts clerk knew where each paper was. The day he resigns, the bill numbered 6 is in file 7, file 7 is on the floor, and nobody can find the salary sheet. Everything is at the wrong number. The office is **at sixes and sevens**.
+
+The saying is very old. Many people think it began with a **dice game**, where a man who bet on the high numbers was thought to be careless. The exact beginning is not certain, but the picture is easy to keep: numbers that are not in order.
+
+### This question
+1. Clue: ***Since** the accounts clerk resigned*. When the one who kept the order goes, what comes? **Confusion**.
+2. Option **(B)**.
+
+### Why not the others
+- **(A) In good health** is *as fit as a fiddle*.
+- **(C) Working overtime** could happen when a clerk leaves, so it tempts. But the idiom speaks of **disorder**, not of long hours.
+- **(D) Open all day** is *round the clock*.
+
+```remember
+6 and 7 mixed up = **at sixes and sevens** = confusion, disorder. Same family: *topsy-turvy*, *upside down*, *in a mess*.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-095', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -37708,15 +38372,49 @@ Since the accounts clerk resigned, the office has been **at sixes and sevens**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the correct meaning of the idiom: Hobson''s choice', 'Choose the correct meaning of the idiom: Hobson''s choice
-', '**The picture:** The horse nearest the door, or no horse.
+', '**Answer: (A) No real choice.**
 
-**The other options:** *A choice between two bad things* is *between the devil and the deep sea*. With Hobson there is only one thing on offer.
+### The idea, as a story
+About four hundred years ago **Thomas Hobson** kept a stable in Cambridge, England, and gave horses on hire. The students always asked for the best ones, so the best horses became tired. Hobson made a rule: *You take the horse that stands **nearest the door**, or you take no horse.*
+
+A customer saw forty horses. But he could choose only one: that one, or nothing. This is **Hobson''s choice**: it looks like a choice, and it is not one.
+
+### This question
+One thing on offer, take it or leave it = **no real choice**. Option **(A)**.
+
+### Why not the others
+- **(C) A difficult choice between two** is the main trap. That is a **dilemma**: *between the devil and the deep sea*. There, two things are on offer. With Hobson, only one.
+- **(B) A wise choice** praises Hobson. The idiom does not.
+- **(D) The first choice** catches the reader who remembers "the first horse near the door". It is not your first choice, it is your only one.
+
+```remember
+**Hobson** = 1 horse, no choice. **Devil and deep sea** = 2 roads, both bad. Count the things on offer.
+```
+
+**Asked before (APSC):** this idiom came in the 2023 papers.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsv-p-096', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct meaning of the idiom: Hobson''s choice'), stem_md = 'Choose the correct meaning of the idiom: Hobson''s choice
-', solution_md = '**The picture:** The horse nearest the door, or no horse.
+', solution_md = '**Answer: (A) No real choice.**
 
-**The other options:** *A choice between two bad things* is *between the devil and the deep sea*. With Hobson there is only one thing on offer.
+### The idea, as a story
+About four hundred years ago **Thomas Hobson** kept a stable in Cambridge, England, and gave horses on hire. The students always asked for the best ones, so the best horses became tired. Hobson made a rule: *You take the horse that stands **nearest the door**, or you take no horse.*
+
+A customer saw forty horses. But he could choose only one: that one, or nothing. This is **Hobson''s choice**: it looks like a choice, and it is not one.
+
+### This question
+One thing on offer, take it or leave it = **no real choice**. Option **(A)**.
+
+### Why not the others
+- **(C) A difficult choice between two** is the main trap. That is a **dilemma**: *between the devil and the deep sea*. There, two things are on offer. With Hobson, only one.
+- **(B) A wise choice** praises Hobson. The idiom does not.
+- **(D) The first choice** catches the reader who remembers "the first horse near the door". It is not your first choice, it is your only one.
+
+```remember
+**Hobson** = 1 horse, no choice. **Devil and deep sea** = 2 roads, both bad. Count the things on offer.
+```
+
+**Asked before (APSC):** this idiom came in the 2023 papers.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsv-p-096', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -37818,15 +38516,49 @@ The leaders signed the paper, but **the rank and file** were unhappy.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the correct meaning of the idiom: To nail one''s colours to the mast', 'Choose the correct meaning of the idiom: To nail one''s colours to the mast
-', '**The picture:** The ship''s flag is nailed, so it cannot come down to surrender.
+', '**Answer: (B) To refuse to give in.**
 
-**The other options:** *To hide one''s opinion* is nearly the opposite.
+### The idea, as a story
+In the days of sailing ships, a ship''s flag was called her ***colours***. In a battle, a captain who wanted to surrender **pulled the flag down**. Now picture a sailor who climbs the mast with a hammer and **nails** the flag to the wood. It cannot come down any more, so the ship cannot surrender. In 1797, in the sea battle of Camperdown, a sailor named Jack Crawford is said to have done just this.
+
+So: *I have nailed my colours to the mast* = this is what I stand for, and I will not give in.
+
+### This question
+A flag that cannot come down = **refusing to give in**. Option **(B)**.
+
+### Why not the others
+- **(A) To paint a ship** takes *colours* as paint. It is the literal trap.
+- **(D) To decorate a house** is the same trap once more.
+- **(C) To hide one''s opinion** is nearly the opposite. A nailed flag is seen by all.
+
+```remember
+*Colours* = flag. Flag nailed = no surrender. The idiom has two close meanings: **to refuse to give in** and **to declare openly what you stand for**. Take the one that the options give.
+```
+
+**Asked before (APSC):** this idiom came in the 2023 papers.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-099', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct meaning of the idiom: To nail one''s colours to the mast'), stem_md = 'Choose the correct meaning of the idiom: To nail one''s colours to the mast
-', solution_md = '**The picture:** The ship''s flag is nailed, so it cannot come down to surrender.
+', solution_md = '**Answer: (B) To refuse to give in.**
 
-**The other options:** *To hide one''s opinion* is nearly the opposite.
+### The idea, as a story
+In the days of sailing ships, a ship''s flag was called her ***colours***. In a battle, a captain who wanted to surrender **pulled the flag down**. Now picture a sailor who climbs the mast with a hammer and **nails** the flag to the wood. It cannot come down any more, so the ship cannot surrender. In 1797, in the sea battle of Camperdown, a sailor named Jack Crawford is said to have done just this.
+
+So: *I have nailed my colours to the mast* = this is what I stand for, and I will not give in.
+
+### This question
+A flag that cannot come down = **refusing to give in**. Option **(B)**.
+
+### Why not the others
+- **(A) To paint a ship** takes *colours* as paint. It is the literal trap.
+- **(D) To decorate a house** is the same trap once more.
+- **(C) To hide one''s opinion** is nearly the opposite. A nailed flag is seen by all.
+
+```remember
+*Colours* = flag. Flag nailed = no surrender. The idiom has two close meanings: **to refuse to give in** and **to declare openly what you stand for**. Take the one that the options give.
+```
+
+**Asked before (APSC):** this idiom came in the 2023 papers.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-099', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -37886,15 +38618,49 @@ The leaders signed the paper, but **the rank and file** were unhappy.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the correct meaning of the idiom: To turn over a new leaf', 'Choose the correct meaning of the idiom: To turn over a new leaf
-', '**The picture:** *Leaf* = page: the spoilt page is turned and a clean one begins.
+', '**Answer: (A) To change for the better.**
 
-**The other options:** *Garden* and *book* are literal.
+### The idea, as a story
+A boy opens his exercise book. The page is full of ink spots and wrong sums. He could go on writing on the same dirty page. But he turns it over, and there is a clean white page. From today, neat work.
+
+In old English a page of a book was called a ***leaf*** (we still say *loose-leaf notebook*). So to **turn over a new leaf** = to leave the old bad habits and begin again, better.
+
+### This question
+Clean page = a better life from now. Option **(A)**.
+
+### Why not the others
+- **(B) To start a garden** takes *leaf* as the leaf of a plant. This is the trap for one who does not know that *leaf* means page.
+- **(C) To read a book** knows that *leaf* is a page, but stops at the picture.
+- **(D) To keep a secret** has no link with it.
+
+```remember
+Leaf = page. **New leaf = new page = new, better behaviour.** *After the accident he turned over a new leaf and gave up drinking.*
+```
+
+**Asked before (APSC):** this idiom came in the 2023 papers.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsv-p-101', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct meaning of the idiom: To turn over a new leaf'), stem_md = 'Choose the correct meaning of the idiom: To turn over a new leaf
-', solution_md = '**The picture:** *Leaf* = page: the spoilt page is turned and a clean one begins.
+', solution_md = '**Answer: (A) To change for the better.**
 
-**The other options:** *Garden* and *book* are literal.
+### The idea, as a story
+A boy opens his exercise book. The page is full of ink spots and wrong sums. He could go on writing on the same dirty page. But he turns it over, and there is a clean white page. From today, neat work.
+
+In old English a page of a book was called a ***leaf*** (we still say *loose-leaf notebook*). So to **turn over a new leaf** = to leave the old bad habits and begin again, better.
+
+### This question
+Clean page = a better life from now. Option **(A)**.
+
+### Why not the others
+- **(B) To start a garden** takes *leaf* as the leaf of a plant. This is the trap for one who does not know that *leaf* means page.
+- **(C) To read a book** knows that *leaf* is a page, but stops at the picture.
+- **(D) To keep a secret** has no link with it.
+
+```remember
+Leaf = page. **New leaf = new page = new, better behaviour.** *After the accident he turned over a new leaf and gave up drinking.*
+```
+
+**Asked before (APSC):** this idiom came in the 2023 papers.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsv-p-101', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -37920,15 +38686,53 @@ The leaders signed the paper, but **the rank and file** were unhappy.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the correct meaning of the idiom: To save one''s face', 'Choose the correct meaning of the idiom: To save one''s face
-', '**The picture:** Your *face* is your honour before others.
+', '**Answer: (C) To escape disgrace.**
 
-**The other options:** *To wash* and *to look young* are literal.
+### The idea, as a story
+In our villages also we say a man "cannot show his **face**" after a shameful thing. The face is the part people know you by. So *face* came to mean your **honour in front of others**.
+
+- You **lose face**: people laugh, your honour goes.
+- You **save your face**: you do something in time, and the honour stays.
+
+A contractor cannot finish the bridge. Before the minister can remove him, he resigns "because of his health". He has saved his face.
+
+### This question
+Honour kept, shame avoided = **to escape disgrace** (disgrace = loss of respect). Option **(C)**.
+
+### Why not the others
+- **(A) To wash carefully** and **(B) To look young** are about the real face, with soap and cream. The literal trap.
+- **(D) To tell the truth**: sometimes people do the opposite to save their face!
+
+```remember
+**Face = honour.** *save face* = keep it, *lose face* = be shamed. But *face the music* = accept the punishment.
+```
+
+**Asked before (APSC):** this idiom came in the 2023 papers.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-102', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct meaning of the idiom: To save one''s face'), stem_md = 'Choose the correct meaning of the idiom: To save one''s face
-', solution_md = '**The picture:** Your *face* is your honour before others.
+', solution_md = '**Answer: (C) To escape disgrace.**
 
-**The other options:** *To wash* and *to look young* are literal.
+### The idea, as a story
+In our villages also we say a man "cannot show his **face**" after a shameful thing. The face is the part people know you by. So *face* came to mean your **honour in front of others**.
+
+- You **lose face**: people laugh, your honour goes.
+- You **save your face**: you do something in time, and the honour stays.
+
+A contractor cannot finish the bridge. Before the minister can remove him, he resigns "because of his health". He has saved his face.
+
+### This question
+Honour kept, shame avoided = **to escape disgrace** (disgrace = loss of respect). Option **(C)**.
+
+### Why not the others
+- **(A) To wash carefully** and **(B) To look young** are about the real face, with soap and cream. The literal trap.
+- **(D) To tell the truth**: sometimes people do the opposite to save their face!
+
+```remember
+**Face = honour.** *save face* = keep it, *lose face* = be shamed. But *face the music* = accept the punishment.
+```
+
+**Asked before (APSC):** this idiom came in the 2023 papers.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-102', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38032,17 +38836,55 @@ The court let him **off the hook**.
     VALUES (subj, tid, 'THEORY', 'Which saying fits? He loves music, but his father put him in charge of the accounts. He is there.', 'Which saying fits?
 
 He loves music, but his father put him in charge of the accounts. He is ____ there.
-', '**The picture:** Nothing is wrong with the peg; it is only in the wrong hole.
+', '**Answer: (B) a square peg in a round hole.**
 
-**The other options:** *tip of the iceberg* = small visible part, *bolt from the blue* = sudden shock, *rank and file* = ordinary members.
+### The idea, as a story
+A carpenter has a board with round holes, and one square peg. He pushes, he hammers. It will not go in. Is the peg bad? No. Is the hole bad? No. They are only **wrong for each other**.
+
+So a *square peg in a round hole* = a person in a job that does not suit him.
+
+### This question, step by step
+1. What does he love? **Music**.
+2. Where is he put? In the **accounts**.
+3. A good man in the wrong place: ***a square peg in a round hole***. Option **(B)**.
+
+### Why not the others
+- **(A) the tip of the iceberg** = a small visible part of a big hidden problem. It is said of a problem, not of a man.
+- **(C) a bolt from the blue** = a sudden shock, like lightning (*bolt*) from a clear blue sky.
+- **(D) the rank and file** = the ordinary members of a group, the common soldiers, not the leaders.
+
+```remember
+Peg = the man, hole = the job. **Square peg, round hole = a misfit.** The question to ask yourself: is the person unsuited to the place?
+```
+
+**Asked before (APSC):** this idiom came in the 2023 papers.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsv-p-105', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which saying fits? He loves music, but his father put him in charge of the accounts. He is there.'), stem_md = 'Which saying fits?
 
 He loves music, but his father put him in charge of the accounts. He is ____ there.
-', solution_md = '**The picture:** Nothing is wrong with the peg; it is only in the wrong hole.
+', solution_md = '**Answer: (B) a square peg in a round hole.**
 
-**The other options:** *tip of the iceberg* = small visible part, *bolt from the blue* = sudden shock, *rank and file* = ordinary members.
+### The idea, as a story
+A carpenter has a board with round holes, and one square peg. He pushes, he hammers. It will not go in. Is the peg bad? No. Is the hole bad? No. They are only **wrong for each other**.
+
+So a *square peg in a round hole* = a person in a job that does not suit him.
+
+### This question, step by step
+1. What does he love? **Music**.
+2. Where is he put? In the **accounts**.
+3. A good man in the wrong place: ***a square peg in a round hole***. Option **(B)**.
+
+### Why not the others
+- **(A) the tip of the iceberg** = a small visible part of a big hidden problem. It is said of a problem, not of a man.
+- **(C) a bolt from the blue** = a sudden shock, like lightning (*bolt*) from a clear blue sky.
+- **(D) the rank and file** = the ordinary members of a group, the common soldiers, not the leaders.
+
+```remember
+Peg = the man, hole = the job. **Square peg, round hole = a misfit.** The question to ask yourself: is the person unsuited to the place?
+```
+
+**Asked before (APSC):** this idiom came in the 2023 papers.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsv-p-105', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38108,17 +38950,49 @@ Ask her any train time and she tells you without looking. She has the timetable 
     VALUES (subj, tid, 'THEORY', 'Choose the correct meaning of the idiom in bold: He came to praise the team, but he only blew his own trumpet.', 'Choose the correct meaning of the idiom in bold:
 
 He came to praise the team, but he only **blew his own trumpet**.
-', '**The picture:** A king has men to blow trumpets for him; this man blows his own.
+', '**Answer: (C) Praised himself.**
 
-**The other options:** *Played music* is literal.
+### The idea, as a story
+When a great king came to a town, men with **trumpets** walked in front and announced him. The king did not have to say *I am great*. Others blew the trumpet for him.
+
+Now imagine a man who walks in alone, takes out a trumpet and announces **himself**. That is *to blow one''s own trumpet*: to praise yourself, because you want everyone to know how good you are.
+
+### This question, step by step
+1. *He came to praise **the team**, **but** ...* The word *but* says: he did something else.
+2. Whom did he praise then? **Himself**. Option **(C)**.
+
+### Why not the others
+- **(A) Played music** is the literal trap: trumpet, so music.
+- **(B) Shouted at them**: a trumpet is loud, so this tempts. But the point is **own**, not loud.
+- **(D) Left early** has nothing to do with the picture.
+
+```remember
+The key word is **own**. *Blow one''s **own** trumpet* = praise oneself. If others praise you, it is their trumpet.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-107', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct meaning of the idiom in bold: He came to praise the team, but he only blew his own trumpet.'), stem_md = 'Choose the correct meaning of the idiom in bold:
 
 He came to praise the team, but he only **blew his own trumpet**.
-', solution_md = '**The picture:** A king has men to blow trumpets for him; this man blows his own.
+', solution_md = '**Answer: (C) Praised himself.**
 
-**The other options:** *Played music* is literal.
+### The idea, as a story
+When a great king came to a town, men with **trumpets** walked in front and announced him. The king did not have to say *I am great*. Others blew the trumpet for him.
+
+Now imagine a man who walks in alone, takes out a trumpet and announces **himself**. That is *to blow one''s own trumpet*: to praise yourself, because you want everyone to know how good you are.
+
+### This question, step by step
+1. *He came to praise **the team**, **but** ...* The word *but* says: he did something else.
+2. Whom did he praise then? **Himself**. Option **(C)**.
+
+### Why not the others
+- **(A) Played music** is the literal trap: trumpet, so music.
+- **(B) Shouted at them**: a trumpet is loud, so this tempts. But the point is **own**, not loud.
+- **(D) Left early** has nothing to do with the picture.
+
+```remember
+The key word is **own**. *Blow one''s **own** trumpet* = praise oneself. If others praise you, it is their trumpet.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-107', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38146,17 +39020,51 @@ He came to praise the team, but he only **blew his own trumpet**.
     VALUES (subj, tid, 'THEORY', 'Which saying fits? The shy scientist did all the work, but she never liked to be .', 'Which saying fits?
 
 The shy scientist did all the work, but she never liked to be ____.
-', '**The picture:** The glowing lime threw its light on the main actor: public attention.
+', '**Answer: (B) in the limelight.**
 
-**The other options:** *Shy* in the sentence points to what she avoids: being looked at by everybody.
+### The idea, as a story
+Before electric lamps, how did a theatre throw a strong light on the hero? They took a piece of **lime** (*chuna*, quicklime) and heated it in a very hot flame. It glowed with a bright white light, and a lens threw this light on the main actor. That was the **limelight**. Wherever the hero walked, the limelight followed.
+
+So *in the limelight* = where everyone is looking at you, in public attention.
+
+### This question, step by step
+1. She is **shy**. She does the work, *but she never liked to be* ... what?
+2. A shy person does not like to be **looked at by everybody**.
+3. ***in the limelight***. Option **(B)**.
+
+### Why not the others
+- **(A) round the clock** = all day and all night. She may well work like that, but it is not what a shy person avoids.
+- **(C) in a round hole** is only a broken piece of *a square peg in a round hole*.
+- **(D) out of the bag** is a broken piece of *let the cat out of the bag* (tell a secret).
+
+```remember
+Limelight has **no lemon** in it: it is the light of hot lime (calcium oxide, CaO). **In the limelight = the centre of attention.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-108', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which saying fits? The shy scientist did all the work, but she never liked to be .'), stem_md = 'Which saying fits?
 
 The shy scientist did all the work, but she never liked to be ____.
-', solution_md = '**The picture:** The glowing lime threw its light on the main actor: public attention.
+', solution_md = '**Answer: (B) in the limelight.**
 
-**The other options:** *Shy* in the sentence points to what she avoids: being looked at by everybody.
+### The idea, as a story
+Before electric lamps, how did a theatre throw a strong light on the hero? They took a piece of **lime** (*chuna*, quicklime) and heated it in a very hot flame. It glowed with a bright white light, and a lens threw this light on the main actor. That was the **limelight**. Wherever the hero walked, the limelight followed.
+
+So *in the limelight* = where everyone is looking at you, in public attention.
+
+### This question, step by step
+1. She is **shy**. She does the work, *but she never liked to be* ... what?
+2. A shy person does not like to be **looked at by everybody**.
+3. ***in the limelight***. Option **(B)**.
+
+### Why not the others
+- **(A) round the clock** = all day and all night. She may well work like that, but it is not what a shy person avoids.
+- **(C) in a round hole** is only a broken piece of *a square peg in a round hole*.
+- **(D) out of the bag** is a broken piece of *let the cat out of the bag* (tell a secret).
+
+```remember
+Limelight has **no lemon** in it: it is the light of hot lime (calcium oxide, CaO). **In the limelight = the centre of attention.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-108', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38260,17 +39168,57 @@ He had pushed his partner out of the firm. At the farewell he wiped his eyes. Ev
     VALUES (subj, tid, 'THEORY', 'Which saying fits? If she takes the transfer, she leaves her sick mother. If she refuses, she loses the job. She is .', 'Which saying fits?
 
 If she takes the transfer, she leaves her sick mother. If she refuses, she loses the job. She is ____.
-', '**The picture:** Left, the devil; right, the water: both ways are bad.
+', '**Answer: (C) between the devil and the deep sea.**
 
-**The other options:** Do not mix it with *Hobson''s choice*. There, only **one** thing is on offer; here there are two, both bad.
+### The idea, as a story
+You are on a narrow deck. On one side stands the **devil**. On the other side is the **deep sea**. Step left, and you are caught. Step right, and you drown. There are two ways, and **both are bad**. This is a *dilemma*.
+
+### This question, step by step
+1. Road one: take the transfer → she leaves her sick mother. Bad.
+2. Road two: refuse → she loses the job. Bad.
+3. Two roads, both bad: ***between the devil and the deep sea***. Option **(C)**.
+
+### Why not the others
+- **(A) on the tip of the iceberg**: *the tip of the iceberg* = the small part of a problem that can be seen.
+- **(B) in the limelight** = in public attention.
+- **(D) as fit as a fiddle** = in very good health.
+
+### Do not mix it with Hobson''s choice
+With **Hobson** only **one** thing is on offer. Here there are **two**. When a sentence says *if she does this ..., if she does that ...*, count: two roads = devil and deep sea.
+
+```remember
+Two roads, both bad = **between the devil and the deep sea** = *on the horns of a dilemma* = *between Scylla and Charybdis*.
+```
+
+**Asked before (APSC):** this idiom came in the 2023 papers.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-111', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which saying fits? If she takes the transfer, she leaves her sick mother. If she refuses, she loses the job. She is .'), stem_md = 'Which saying fits?
 
 If she takes the transfer, she leaves her sick mother. If she refuses, she loses the job. She is ____.
-', solution_md = '**The picture:** Left, the devil; right, the water: both ways are bad.
+', solution_md = '**Answer: (C) between the devil and the deep sea.**
 
-**The other options:** Do not mix it with *Hobson''s choice*. There, only **one** thing is on offer; here there are two, both bad.
+### The idea, as a story
+You are on a narrow deck. On one side stands the **devil**. On the other side is the **deep sea**. Step left, and you are caught. Step right, and you drown. There are two ways, and **both are bad**. This is a *dilemma*.
+
+### This question, step by step
+1. Road one: take the transfer → she leaves her sick mother. Bad.
+2. Road two: refuse → she loses the job. Bad.
+3. Two roads, both bad: ***between the devil and the deep sea***. Option **(C)**.
+
+### Why not the others
+- **(A) on the tip of the iceberg**: *the tip of the iceberg* = the small part of a problem that can be seen.
+- **(B) in the limelight** = in public attention.
+- **(D) as fit as a fiddle** = in very good health.
+
+### Do not mix it with Hobson''s choice
+With **Hobson** only **one** thing is on offer. Here there are **two**. When a sentence says *if she does this ..., if she does that ...*, count: two roads = devil and deep sea.
+
+```remember
+Two roads, both bad = **between the devil and the deep sea** = *on the horns of a dilemma* = *between Scylla and Charybdis*.
+```
+
+**Asked before (APSC):** this idiom came in the 2023 papers.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-111', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38298,17 +39246,49 @@ If she takes the transfer, she leaves her sick mother. If she refuses, she loses
     VALUES (subj, tid, 'THEORY', 'Choose the correct meaning of the idiom in bold: His letter says he is happy in the hostel, but his mother read between the lines.', 'Choose the correct meaning of the idiom in bold:
 
 His letter says he is happy in the hostel, but his mother **read between the lines**.
-', '**The picture:** The black lines say one thing; the white space says the rest.
+', '**Answer: (B) Found the hidden meaning.**
 
-**The other options:** *Slowly* and *half of it* are about the act of reading, not the meaning found.
+### The idea, as a story
+The son writes: *I am happy here. The food is fine. By the way, when are the holidays?* The black **lines** say *happy*. But a mother reads also the white space **between** the lines: why does he ask about the holidays in the first week? He is homesick. He did not write it. She read it all the same.
+
+### This question, step by step
+1. The letter **says** he is happy.
+2. ***But*** his mother ... The word *but* shows that she found something different from what was written.
+3. That is the **hidden meaning**. Option **(B)**.
+
+### Why not the others
+- **(A) Read it slowly** and **(D) Read only half of it** tell **how** she read. The idiom tells **what she found**.
+- **(C) Found the spelling mistakes**: those are **in** the lines, not between them.
+
+```remember
+On the lines = what is said. **Between the lines = what is meant.** A clue in the sentence is often *but*: he says one thing, *but* ...
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q84 asked this idiom.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-112', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct meaning of the idiom in bold: His letter says he is happy in the hostel, but his mother read between the lines.'), stem_md = 'Choose the correct meaning of the idiom in bold:
 
 His letter says he is happy in the hostel, but his mother **read between the lines**.
-', solution_md = '**The picture:** The black lines say one thing; the white space says the rest.
+', solution_md = '**Answer: (B) Found the hidden meaning.**
 
-**The other options:** *Slowly* and *half of it* are about the act of reading, not the meaning found.
+### The idea, as a story
+The son writes: *I am happy here. The food is fine. By the way, when are the holidays?* The black **lines** say *happy*. But a mother reads also the white space **between** the lines: why does he ask about the holidays in the first week? He is homesick. He did not write it. She read it all the same.
+
+### This question, step by step
+1. The letter **says** he is happy.
+2. ***But*** his mother ... The word *but* shows that she found something different from what was written.
+3. That is the **hidden meaning**. Option **(B)**.
+
+### Why not the others
+- **(A) Read it slowly** and **(D) Read only half of it** tell **how** she read. The idiom tells **what she found**.
+- **(C) Found the spelling mistakes**: those are **in** the lines, not between them.
+
+```remember
+On the lines = what is said. **Between the lines = what is meant.** A clue in the sentence is often *but*: he says one thing, *but* ...
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q84 asked this idiom.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-112', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38334,15 +39314,49 @@ His letter says he is happy in the hostel, but his mother **read between the lin
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the correct meaning of the idiom: To wear one''s heart on one''s sleeve', 'Choose the correct meaning of the idiom: To wear one''s heart on one''s sleeve
-', '**The picture:** The heart is outside the shirt, where all can see it.
+', '**Answer: (D) To show one''s feelings openly.**
 
-**The other options:** *To be hurt by someone''s words* is close to *to take to heart*: there the words go **in**; here the feeling comes **out**.
+### The idea, as a story
+Your heart is inside your chest, under the skin and the shirt. Nobody can see what is in it. Now imagine a man who takes it out and pins it on his **sleeve** (the arm of the shirt). Everyone who passes can see: today he is sad, today he is in love.
+
+It is said that knights in old Europe tied the ribbon of their lady on the arm, so that all could see whom they loved. Shakespeare used the line in *Othello*.
+
+### This question
+Heart = feelings. On the sleeve = outside, for all to see. So: **to show one''s feelings openly**. Option **(D)**.
+
+### Why not the others
+- **(A) To dress well** takes *wear* and *sleeve* as clothes. The literal trap.
+- **(C) To be hurt by someone** is near *to take something **to heart***. There the words go **in**. Here the feeling comes **out**.
+- **(B) To be brave** is *to be lion-hearted*. The heart is the same, the idiom is not.
+
+```remember
+**On the sleeve** = outside = feelings shown. **To take to heart** = inside = feel hurt. **To learn by heart** = to memorise.
+```
+
+**Asked before (APSC):** this idiom came in the 2023 papers.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-113', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct meaning of the idiom: To wear one''s heart on one''s sleeve'), stem_md = 'Choose the correct meaning of the idiom: To wear one''s heart on one''s sleeve
-', solution_md = '**The picture:** The heart is outside the shirt, where all can see it.
+', solution_md = '**Answer: (D) To show one''s feelings openly.**
 
-**The other options:** *To be hurt by someone''s words* is close to *to take to heart*: there the words go **in**; here the feeling comes **out**.
+### The idea, as a story
+Your heart is inside your chest, under the skin and the shirt. Nobody can see what is in it. Now imagine a man who takes it out and pins it on his **sleeve** (the arm of the shirt). Everyone who passes can see: today he is sad, today he is in love.
+
+It is said that knights in old Europe tied the ribbon of their lady on the arm, so that all could see whom they loved. Shakespeare used the line in *Othello*.
+
+### This question
+Heart = feelings. On the sleeve = outside, for all to see. So: **to show one''s feelings openly**. Option **(D)**.
+
+### Why not the others
+- **(A) To dress well** takes *wear* and *sleeve* as clothes. The literal trap.
+- **(C) To be hurt by someone** is near *to take something **to heart***. There the words go **in**. Here the feeling comes **out**.
+- **(B) To be brave** is *to be lion-hearted*. The heart is the same, the idiom is not.
+
+```remember
+**On the sleeve** = outside = feelings shown. **To take to heart** = inside = feel hurt. **To learn by heart** = to memorise.
+```
+
+**Asked before (APSC):** this idiom came in the 2023 papers.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-113', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38370,17 +39384,51 @@ His letter says he is happy in the hostel, but his mother **read between the lin
     VALUES (subj, tid, 'THEORY', 'Which saying fits? Tighten that loose terminal today, or next month you will replace the whole panel. .', 'Which saying fits?
 
 Tighten that loose terminal today, or next month you will replace the whole panel. ____.
-', '**The picture:** One small stitch now, or nine when the tear has grown.
+', '**Answer: (C) A stitch in time saves nine.**
 
-**The other options:** The panel may indeed cost *an arm and a leg*, but the advice in the sentence is to **repair early**.
+### The idea, as a story
+A small tear comes in your shirt. One **stitch** now, two minutes, and it is over. You are lazy. By next week the tear has grown to the elbow, and now it needs **nine** stitches. *A stitch in time saves nine*: a small repair at the right time saves a big repair later.
+
+An electrical engineer knows this better than a tailor. A loose terminal has a high contact resistance. The heat there is $I^2R$. The heat makes the joint looser, the resistance goes up, more heat comes, and one day the panel burns.
+
+### This question, step by step
+1. *Tighten today* = one small stitch.
+2. *or next month replace the whole panel* = nine stitches.
+3. Option **(C)**.
+
+### Why not the others
+- **(D) It costs an arm and a leg** = it is very costly. The new panel may cost that much, so this is the trap. But the sentence gives **advice**: repair early.
+- **(A) Every cloud has a silver lining** = in every bad thing there is something good.
+- **(B) The cat is out of the bag** = the secret is known.
+
+```remember
+**In time = early.** Small repair now or big repair later → *A stitch in time saves nine*. Its cousin: *Prevention is better than cure.*
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsv-p-114', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which saying fits? Tighten that loose terminal today, or next month you will replace the whole panel. .'), stem_md = 'Which saying fits?
 
 Tighten that loose terminal today, or next month you will replace the whole panel. ____.
-', solution_md = '**The picture:** One small stitch now, or nine when the tear has grown.
+', solution_md = '**Answer: (C) A stitch in time saves nine.**
 
-**The other options:** The panel may indeed cost *an arm and a leg*, but the advice in the sentence is to **repair early**.
+### The idea, as a story
+A small tear comes in your shirt. One **stitch** now, two minutes, and it is over. You are lazy. By next week the tear has grown to the elbow, and now it needs **nine** stitches. *A stitch in time saves nine*: a small repair at the right time saves a big repair later.
+
+An electrical engineer knows this better than a tailor. A loose terminal has a high contact resistance. The heat there is $I^2R$. The heat makes the joint looser, the resistance goes up, more heat comes, and one day the panel burns.
+
+### This question, step by step
+1. *Tighten today* = one small stitch.
+2. *or next month replace the whole panel* = nine stitches.
+3. Option **(C)**.
+
+### Why not the others
+- **(D) It costs an arm and a leg** = it is very costly. The new panel may cost that much, so this is the trap. But the sentence gives **advice**: repair early.
+- **(A) Every cloud has a silver lining** = in every bad thing there is something good.
+- **(B) The cat is out of the bag** = the secret is known.
+
+```remember
+**In time = early.** Small repair now or big repair later → *A stitch in time saves nine*. Its cousin: *Prevention is better than cure.*
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsv-p-114', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38484,17 +39532,47 @@ He missed the bus, and so he met the friend who later gave him a job. ____.
     VALUES (subj, tid, 'THEORY', 'Which saying fits? She cycles to the office: she saves the bus fare and gets her exercise. She .', 'Which saying fits?
 
 She cycles to the office: she saves the bus fare and gets her exercise. She ____.
-', '**The picture:** One effort, two results.
+', '**Answer: (D) kills two birds with one stone.**
 
-**The other options:** Count the results in the sentence: fare saved, exercise done.
+### The idea, as a story
+A boy has only one stone. He throws, and two birds fall. One effort, **two results**. We use it for any clever act that brings two gains together.
+
+### This question, step by step
+1. What does she do? One thing: she **cycles**.
+2. What does she get? (i) the bus fare saved, (ii) exercise.
+3. One act, two gains: ***kills two birds with one stone***. Option **(D)**.
+
+### Why not the others
+- **(B) turns over a new leaf** = begins better habits. Cycling **is** a good habit, so it tempts. But the sentence does not say that she was lazy before. It **counts two gains**.
+- **(A) burns her fingers** = suffers because of meddling. She suffers nothing.
+- **(C) reads between the lines** = finds the hidden meaning.
+
+```remember
+Count the results. **One act + two gains = two birds, one stone.** In Hindi: *ek teer se do nishaan*.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsv-p-117', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which saying fits? She cycles to the office: she saves the bus fare and gets her exercise. She .'), stem_md = 'Which saying fits?
 
 She cycles to the office: she saves the bus fare and gets her exercise. She ____.
-', solution_md = '**The picture:** One effort, two results.
+', solution_md = '**Answer: (D) kills two birds with one stone.**
 
-**The other options:** Count the results in the sentence: fare saved, exercise done.
+### The idea, as a story
+A boy has only one stone. He throws, and two birds fall. One effort, **two results**. We use it for any clever act that brings two gains together.
+
+### This question, step by step
+1. What does she do? One thing: she **cycles**.
+2. What does she get? (i) the bus fare saved, (ii) exercise.
+3. One act, two gains: ***kills two birds with one stone***. Option **(D)**.
+
+### Why not the others
+- **(B) turns over a new leaf** = begins better habits. Cycling **is** a good habit, so it tempts. But the sentence does not say that she was lazy before. It **counts two gains**.
+- **(A) burns her fingers** = suffers because of meddling. She suffers nothing.
+- **(C) reads between the lines** = finds the hidden meaning.
+
+```remember
+Count the results. **One act + two gains = two birds, one stone.** In Hindi: *ek teer se do nishaan*.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsv-p-117', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38522,17 +39600,57 @@ She cycles to the office: she saves the bus fare and gets her exercise. She ____
     VALUES (subj, tid, 'THEORY', 'Choose the correct meaning of the idiom in bold: The three fake bills are only the tip of the iceberg.', 'Choose the correct meaning of the idiom in bold:
 
 The three fake bills are only **the tip of the iceberg**.
-', '**The picture:** The small top is above the water; the great mass is below it.
+', '**Answer: (C) A small visible part of a big problem.**
 
-**The other options:** *Only* in the sentence tells you that much more is hidden.
+### The idea, as a story
+A mountain of ice floats in the sea. How much do you see above the water? Ice has a density of about 0.92, sea water about 1.03. A floating body sinks till it pushes away its own weight of water, so the part below is
+
+$$\frac{0.92}{1.03} \approx 0.89$$
+
+About **nine tenths is hidden**. Only one tenth, the **tip**, shows. The *Titanic* was lost in 1912 to such an iceberg.
+
+So *the tip of the iceberg* = the little that we can see, while the big part of the trouble is still hidden.
+
+### This question, step by step
+1. *The three fake bills are **only** ...* The word *only* warns: there is more.
+2. A small part seen, a big fraud below. Option **(C)**.
+
+### Why not the others
+- **(A) The coldest part** is about ice, not about bills. The literal trap.
+- **(B) The best proof** may tempt, since fake bills are a proof. But the idiom speaks of **how much more there is**.
+- **(D) The last of many** is wrong: they are the **first** ones to be seen.
+
+```remember
+Tip = 1 part seen, 9 parts hidden. *only the tip of the iceberg* = the real problem is **much bigger** than what we see.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-118', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct meaning of the idiom in bold: The three fake bills are only the tip of the iceberg.'), stem_md = 'Choose the correct meaning of the idiom in bold:
 
 The three fake bills are only **the tip of the iceberg**.
-', solution_md = '**The picture:** The small top is above the water; the great mass is below it.
+', solution_md = '**Answer: (C) A small visible part of a big problem.**
 
-**The other options:** *Only* in the sentence tells you that much more is hidden.
+### The idea, as a story
+A mountain of ice floats in the sea. How much do you see above the water? Ice has a density of about 0.92, sea water about 1.03. A floating body sinks till it pushes away its own weight of water, so the part below is
+
+$$\frac{0.92}{1.03} \approx 0.89$$
+
+About **nine tenths is hidden**. Only one tenth, the **tip**, shows. The *Titanic* was lost in 1912 to such an iceberg.
+
+So *the tip of the iceberg* = the little that we can see, while the big part of the trouble is still hidden.
+
+### This question, step by step
+1. *The three fake bills are **only** ...* The word *only* warns: there is more.
+2. A small part seen, a big fraud below. Option **(C)**.
+
+### Why not the others
+- **(A) The coldest part** is about ice, not about bills. The literal trap.
+- **(B) The best proof** may tempt, since fake bills are a proof. But the idiom speaks of **how much more there is**.
+- **(D) The last of many** is wrong: they are the **first** ones to be seen.
+
+```remember
+Tip = 1 part seen, 9 parts hidden. *only the tip of the iceberg* = the real problem is **much bigger** than what we see.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-118', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -76849,15 +77967,43 @@ Pig → cast → steel → **wrought**: carbon goes down, purity goes up. The Ir
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'National Science Day is celebrated on 28 February because on that day in 1928:', 'National Science Day is celebrated on 28 February because on that day in 1928:
-', '**Idea:** **28 February 1928** — C. V. Raman announced the **Raman effect** (Nobel 1930).
+', '**Answer: (B) C. V. Raman announced the Raman effect.**
 
-**Also remember:** **11 May** is National Technology Day (Pokhran II, 1998).
+### The idea, as a story
+In 1921 a young professor from Calcutta was on a ship in the Mediterranean Sea. He looked at the deep blue water and asked: *why is the sea blue?* The books said the water only reflects the sky. **C. V. Raman** did not believe it. Back home he began to pass light through clear liquids and look at what came out at the side.
+
+On **28 February 1928**, in Calcutta, he and his student K. S. Krishnan saw it for certain: most of the scattered light had the same colour as before, but a very small part had come out with a **changed colour** (a changed wavelength). The light had given a little energy to the molecule, or taken a little from it. This is the **Raman effect**. It won him the **Nobel Prize in Physics in 1930**, the first in science for an Asian.
+
+India keeps the date of the **discovery**, not his birthday, as **National Science Day**.
+
+### Why not the others
+- **(A)** The first nuclear test was at Pokhran on **18 May 1974**.
+- **(C)** Homi Bhabha founded TIFR in **1945**.
+- **(D)** ISRO was formed on **15 August 1969**. In 1928 India was not even free.
+
+```remember
+**28 February = Raman effect = National Science Day.** Do not mix it with **11 May = National Technology Day** (Pokhran II, 1998). *Science* = Raman, *Technology* = Pokhran.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-001', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'National Science Day is celebrated on 28 February because on that day in 1928:'), stem_md = 'National Science Day is celebrated on 28 February because on that day in 1928:
-', solution_md = '**Idea:** **28 February 1928** — C. V. Raman announced the **Raman effect** (Nobel 1930).
+', solution_md = '**Answer: (B) C. V. Raman announced the Raman effect.**
 
-**Also remember:** **11 May** is National Technology Day (Pokhran II, 1998).
+### The idea, as a story
+In 1921 a young professor from Calcutta was on a ship in the Mediterranean Sea. He looked at the deep blue water and asked: *why is the sea blue?* The books said the water only reflects the sky. **C. V. Raman** did not believe it. Back home he began to pass light through clear liquids and look at what came out at the side.
+
+On **28 February 1928**, in Calcutta, he and his student K. S. Krishnan saw it for certain: most of the scattered light had the same colour as before, but a very small part had come out with a **changed colour** (a changed wavelength). The light had given a little energy to the molecule, or taken a little from it. This is the **Raman effect**. It won him the **Nobel Prize in Physics in 1930**, the first in science for an Asian.
+
+India keeps the date of the **discovery**, not his birthday, as **National Science Day**.
+
+### Why not the others
+- **(A)** The first nuclear test was at Pokhran on **18 May 1974**.
+- **(C)** Homi Bhabha founded TIFR in **1945**.
+- **(D)** ISRO was formed on **15 August 1969**. In 1928 India was not even free.
+
+```remember
+**28 February = Raman effect = National Science Day.** Do not mix it with **11 May = National Technology Day** (Pokhran II, 1998). *Science* = Raman, *Technology* = Pokhran.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -76883,11 +78029,55 @@ Pig → cast → steel → **wrought**: carbon goes down, purity goes up. The Ir
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'World Environment Day falls on:', 'World Environment Day falls on:
-', '**Idea:** **5 June**. 22 April is Earth Day, 21 June Yoga Day, 22 March World Water Day.
+', '**Answer: (A) 5 June.**
+
+### The idea, as a story
+In the 1960s rivers were full of chemicals, and acid rain from one country killed the fish of another. One country alone could not solve it. So on **5 June 1972** the nations met in **Stockholm**, Sweden, for the first big UN conference on the human environment. Indira Gandhi spoke there too. The opening day of that meeting became **World Environment Day**, kept every year since 1973.
+
+### The four dates in the options
+Each is a real "green" day. That is why the question is not easy if you only half remember.
+
+| Date | Day | A hook |
+|---|---|---|
+| 22 March | World Water Day | March: before the summer thirst |
+| 22 April | Earth Day | began in the USA in 1970 |
+| **5 June** | **World Environment Day** | **Stockholm 1972** |
+| 21 June | International Yoga Day | the longest day of the year |
+
+So the answer is **(A)**.
+
+### Why not the others
+**(B) 22 April** is the main trap, because *Earth* and *Environment* sound alike. Remember that Earth Day began with American students, and Environment Day with the **UN**.
+
+```remember
+Going down the calendar: **22 March Water → 22 April Earth → 5 June Environment → 21 June Yoga**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-002', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'World Environment Day falls on:'), stem_md = 'World Environment Day falls on:
-', solution_md = '**Idea:** **5 June**. 22 April is Earth Day, 21 June Yoga Day, 22 March World Water Day.
+', solution_md = '**Answer: (A) 5 June.**
+
+### The idea, as a story
+In the 1960s rivers were full of chemicals, and acid rain from one country killed the fish of another. One country alone could not solve it. So on **5 June 1972** the nations met in **Stockholm**, Sweden, for the first big UN conference on the human environment. Indira Gandhi spoke there too. The opening day of that meeting became **World Environment Day**, kept every year since 1973.
+
+### The four dates in the options
+Each is a real "green" day. That is why the question is not easy if you only half remember.
+
+| Date | Day | A hook |
+|---|---|---|
+| 22 March | World Water Day | March: before the summer thirst |
+| 22 April | Earth Day | began in the USA in 1970 |
+| **5 June** | **World Environment Day** | **Stockholm 1972** |
+| 21 June | International Yoga Day | the longest day of the year |
+
+So the answer is **(A)**.
+
+### Why not the others
+**(B) 22 April** is the main trap, because *Earth* and *Environment* sound alike. Remember that Earth Day began with American students, and Environment Day with the **UN**.
+
+```remember
+Going down the calendar: **22 March Water → 22 April Earth → 5 June Environment → 21 June Yoga**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -76913,11 +78103,39 @@ Pig → cast → steel → **wrought**: carbon goes down, purity goes up. The Ir
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Vijay Diwas (16 December) marks:', 'Vijay Diwas (16 December) marks:
-', '**Idea:** **16 December 1971**, the end of the Bangladesh war. **Kargil Vijay Diwas** is **26 July**.
+', '**Answer: (D) The surrender of Pakistan''s army at Dhaka in 1971.**
+
+### The idea, as a story
+In 1971 East Pakistan wanted to be free. The army came down on its own people, and about one crore refugees walked into India. On 3 December Pakistan bombed Indian airfields, and the war began. In only **13 days** Indian soldiers and the *Mukti Bahini* reached Dhaka.
+
+On **16 December 1971** the Pakistani general **A. A. K. Niazi** signed the surrender before Lieutenant General **J. S. Aurora**. About **93,000** men laid down their arms. A new country, **Bangladesh**, was born. *Vijay* = victory. So 16 December is **Vijay Diwas**.
+
+### Why not the others
+- **(A) Kargil** is the big trap, because that day is also called *Vijay Diwas*. But its full name is **Kargil Vijay Diwas**, and the date is **26 July** (1999).
+- **(B) The 1965 war** ended with a ceasefire in September 1965, and the Tashkent agreement in January 1966.
+- **(C) Goa** was freed on **19 December 1961**. It is only three days away on the calendar, so read the date with care.
+
+```remember
+**16 December 1971** = Dhaka = Bangladesh = Vijay Diwas. **26 July 1999** = Kargil Vijay Diwas. **19 December 1961** = Goa. Winter = Dhaka, monsoon = Kargil.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-003', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Vijay Diwas (16 December) marks:'), stem_md = 'Vijay Diwas (16 December) marks:
-', solution_md = '**Idea:** **16 December 1971**, the end of the Bangladesh war. **Kargil Vijay Diwas** is **26 July**.
+', solution_md = '**Answer: (D) The surrender of Pakistan''s army at Dhaka in 1971.**
+
+### The idea, as a story
+In 1971 East Pakistan wanted to be free. The army came down on its own people, and about one crore refugees walked into India. On 3 December Pakistan bombed Indian airfields, and the war began. In only **13 days** Indian soldiers and the *Mukti Bahini* reached Dhaka.
+
+On **16 December 1971** the Pakistani general **A. A. K. Niazi** signed the surrender before Lieutenant General **J. S. Aurora**. About **93,000** men laid down their arms. A new country, **Bangladesh**, was born. *Vijay* = victory. So 16 December is **Vijay Diwas**.
+
+### Why not the others
+- **(A) Kargil** is the big trap, because that day is also called *Vijay Diwas*. But its full name is **Kargil Vijay Diwas**, and the date is **26 July** (1999).
+- **(B) The 1965 war** ended with a ceasefire in September 1965, and the Tashkent agreement in January 1966.
+- **(C) Goa** was freed on **19 December 1961**. It is only three days away on the calendar, so read the date with care.
+
+```remember
+**16 December 1971** = Dhaka = Bangladesh = Vijay Diwas. **26 July 1999** = Kargil Vijay Diwas. **19 December 1961** = Goa. Winter = Dhaka, monsoon = Kargil.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -76943,11 +78161,39 @@ Pig → cast → steel → **wrought**: carbon goes down, purity goes up. The Ir
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which day is celebrated in Assam on 24 November?', 'Which day is celebrated in Assam on 24 November?
-', '**Idea:** **24 November** — **Lachit Divas** (Lachit Barphukan, hero of Saraighat). **2 December** is **Asom Divas** (Sukaphaa Divas).
+', '**Answer: (C) Lachit Divas.**
+
+### The idea, as a story
+In 1671 a very big Mughal army under Ram Singh came up the Brahmaputra. The Ahom commander, **Lachit Barphukan**, was so ill with fever that he had to be carried to his boat. The soldiers were losing heart. Lachit got into a small boat and said that he would fight, even if the others wanted to run away. The men turned back with him, and at **Saraighat**, near Guwahati, the Mughal fleet was beaten on the river.
+
+Assam keeps his birthday, **24 November**, as **Lachit Divas**. The best cadet of the National Defence Academy gets the *Lachit Barphukan gold medal*.
+
+### Why not the others
+- **(D) Asom Divas** is the close trap: **2 December**, only eight days later. It is for **Sukapha**, the first Ahom king, who came over the Patkai and founded the kingdom in 1228. It is also called Sukapha Divas.
+- **(B) Sankardeva Tithi** follows the Assamese lunar calendar. It falls about August or September.
+- **(A) Bihu**: Bohag in mid April, Kati in mid October, Magh in mid January. None in November.
+
+```remember
+**24 November = Lachit** (the general, Saraighat 1671). **2 December = Sukapha** (the founder, 1228) = Asom Divas.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-004', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which day is celebrated in Assam on 24 November?'), stem_md = 'Which day is celebrated in Assam on 24 November?
-', solution_md = '**Idea:** **24 November** — **Lachit Divas** (Lachit Barphukan, hero of Saraighat). **2 December** is **Asom Divas** (Sukaphaa Divas).
+', solution_md = '**Answer: (C) Lachit Divas.**
+
+### The idea, as a story
+In 1671 a very big Mughal army under Ram Singh came up the Brahmaputra. The Ahom commander, **Lachit Barphukan**, was so ill with fever that he had to be carried to his boat. The soldiers were losing heart. Lachit got into a small boat and said that he would fight, even if the others wanted to run away. The men turned back with him, and at **Saraighat**, near Guwahati, the Mughal fleet was beaten on the river.
+
+Assam keeps his birthday, **24 November**, as **Lachit Divas**. The best cadet of the National Defence Academy gets the *Lachit Barphukan gold medal*.
+
+### Why not the others
+- **(D) Asom Divas** is the close trap: **2 December**, only eight days later. It is for **Sukapha**, the first Ahom king, who came over the Patkai and founded the kingdom in 1228. It is also called Sukapha Divas.
+- **(B) Sankardeva Tithi** follows the Assamese lunar calendar. It falls about August or September.
+- **(A) Bihu**: Bohag in mid April, Kati in mid October, Magh in mid January. None in November.
+
+```remember
+**24 November = Lachit** (the general, Saraighat 1671). **2 December = Sukapha** (the founder, 1228) = Asom Divas.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -76973,11 +78219,53 @@ Pig → cast → steel → **wrought**: carbon goes down, purity goes up. The Ir
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'World Children''s Day (20 November) recalls the UN Convention on the Rights of the Child, adopted in:', 'World Children''s Day (20 November) recalls the UN Convention on the Rights of the Child, adopted in:
-', '**Idea:** the UN **Declaration** of the Rights of the Child came in **1959**; the **Convention**, in **1989**, both on 20 November. India''s own Children''s Day is **14 November** (Nehru''s birthday).
+', '**Answer: (B) 1989.**
+
+### The idea, as a story
+A child cannot vote or go to court alone. So the world had to speak for the child, and it did so in two steps.
+
+**Step 1, a promise.** On 20 November **1959** the UN passed the ***Declaration*** of the Rights of the Child. A declaration is like a promise made in a meeting: good words, but no law.
+
+**Step 2, a binding agreement.** Many countries said nice things and did little. So after thirty years, on 20 November **1989**, came the ***Convention*** on the Rights of the Child. A convention is a treaty: a country that signs and ratifies it is **bound** by it. India joined in 1992.
+
+Both were on 20 November, so that became **World Children''s Day**.
+
+### This question
+It says ***Convention***. So **1989**, option **(B)**.
+
+### Why not the others
+- **(C) 1959** is the trap. It is the year of the *Declaration*. One word in the question changes the answer.
+- **(D) 1948** is the Universal Declaration of **Human** Rights (10 December).
+- **(A) 2000** is the year of the Millennium Declaration.
+
+```remember
+**Declaration 1959, Convention 1989: thirty years between them.** Promise, then law. India''s own Children''s Day is **14 November**, Nehru''s birthday.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-005', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'World Children''s Day (20 November) recalls the UN Convention on the Rights of the Child, adopted in:'), stem_md = 'World Children''s Day (20 November) recalls the UN Convention on the Rights of the Child, adopted in:
-', solution_md = '**Idea:** the UN **Declaration** of the Rights of the Child came in **1959**; the **Convention**, in **1989**, both on 20 November. India''s own Children''s Day is **14 November** (Nehru''s birthday).
+', solution_md = '**Answer: (B) 1989.**
+
+### The idea, as a story
+A child cannot vote or go to court alone. So the world had to speak for the child, and it did so in two steps.
+
+**Step 1, a promise.** On 20 November **1959** the UN passed the ***Declaration*** of the Rights of the Child. A declaration is like a promise made in a meeting: good words, but no law.
+
+**Step 2, a binding agreement.** Many countries said nice things and did little. So after thirty years, on 20 November **1989**, came the ***Convention*** on the Rights of the Child. A convention is a treaty: a country that signs and ratifies it is **bound** by it. India joined in 1992.
+
+Both were on 20 November, so that became **World Children''s Day**.
+
+### This question
+It says ***Convention***. So **1989**, option **(B)**.
+
+### Why not the others
+- **(C) 1959** is the trap. It is the year of the *Declaration*. One word in the question changes the answer.
+- **(D) 1948** is the Universal Declaration of **Human** Rights (10 December).
+- **(A) 2000** is the year of the Millennium Declaration.
+
+```remember
+**Declaration 1959, Convention 1989: thirty years between them.** Promise, then law. India''s own Children''s Day is **14 November**, Nehru''s birthday.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -77003,11 +78291,43 @@ Pig → cast → steel → **wrought**: carbon goes down, purity goes up. The Ir
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Fields Medal is given for:', 'The Fields Medal is given for:
-', '**Idea:** **Fields Medal** — mathematics, to people **under 40**, every **4 years**. The **Abel Prize** is also for mathematics.
+', '**Answer: (A) Mathematics.**
+
+### The idea, as a story
+Alfred Nobel gave prizes for physics, chemistry, medicine, literature and peace. He left out **mathematics**. A Canadian mathematician, **John Charles Fields**, felt this gap and gave money for a medal. It was first given in **1936**.
+
+He wanted it to push **young** people forward, not only to honour old ones. So the winner must be **under 40**. And it is given only **once in four years**, to two, three or four persons. That is why people call it "the Nobel of mathematics", though its rules are quite different.
+
+Two winners of Indian origin: **Manjul Bhargava** (2014) and **Akshay Venkatesh** (2018).
+
+### Why not the others
+- **(B) Physics** has the Nobel itself. The word *Fields* makes some think of *magnetic field*, so this is the trap. Here Fields is a man''s **name**.
+- **(C) Journalism** is the **Pulitzer** Prize (USA).
+- **(D) Science fiction** is the **Hugo** Award.
+
+```remember
+**Fields = maths, under 40, every 4 years** (the two 4s go together). **Abel Prize** = also maths, every year, no age limit, from Norway.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-006', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Fields Medal is given for:'), stem_md = 'The Fields Medal is given for:
-', solution_md = '**Idea:** **Fields Medal** — mathematics, to people **under 40**, every **4 years**. The **Abel Prize** is also for mathematics.
+', solution_md = '**Answer: (A) Mathematics.**
+
+### The idea, as a story
+Alfred Nobel gave prizes for physics, chemistry, medicine, literature and peace. He left out **mathematics**. A Canadian mathematician, **John Charles Fields**, felt this gap and gave money for a medal. It was first given in **1936**.
+
+He wanted it to push **young** people forward, not only to honour old ones. So the winner must be **under 40**. And it is given only **once in four years**, to two, three or four persons. That is why people call it "the Nobel of mathematics", though its rules are quite different.
+
+Two winners of Indian origin: **Manjul Bhargava** (2014) and **Akshay Venkatesh** (2018).
+
+### Why not the others
+- **(B) Physics** has the Nobel itself. The word *Fields* makes some think of *magnetic field*, so this is the trap. Here Fields is a man''s **name**.
+- **(C) Journalism** is the **Pulitzer** Prize (USA).
+- **(D) Science fiction** is the **Hugo** Award.
+
+```remember
+**Fields = maths, under 40, every 4 years** (the two 4s go together). **Abel Prize** = also maths, every year, no age limit, from Norway.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -77033,11 +78353,57 @@ Pig → cast → steel → **wrought**: carbon goes down, purity goes up. The Ir
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Hugo Award is given for:', 'The Hugo Award is given for:
-', '**Idea:** **Hugo** — science fiction. **Turing Award** — computer science. **Booker** — fiction in English. **Pulitzer** — journalism (USA).
+', '**Answer: (D) Science-fiction writing.**
+
+### The idea, as a story
+In 1926 a man in New York, **Hugo Gernsback**, began a magazine, *Amazing Stories*. It had only stories of rockets, robots and other worlds. Nobody had made such a magazine before. He had even been an electrical experimenter who sold radio parts! The readers who grew up on these stories later made a prize, first given in **1953**, and called it after him: the **Hugo**.
+
+So the Hugo is for **science fiction** (and fantasy).
+
+### Match each option with its own prize
+
+| Work | Prize |
+|---|---|
+| (A) Investigative journalism | **Pulitzer** (USA) |
+| (B) Computer science | **Turing** Award |
+| (C) Fiction in English from any country | **Booker** Prize |
+| **(D) Science fiction** | **Hugo** |
+
+Option **(D)**.
+
+### Where the trap is
+**(C)** has the word *fiction*, and Hugo sounds like *Victor Hugo*, the French novelist. Many students join the two and choose ordinary fiction. But the prize is named after Hugo **Gernsback**, not Victor Hugo.
+
+```remember
+**Hugo = rockets and robots.** Booker = novel in English. Pulitzer = newspaper. Turing = computer. Fields and Abel = maths.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-007', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Hugo Award is given for:'), stem_md = 'The Hugo Award is given for:
-', solution_md = '**Idea:** **Hugo** — science fiction. **Turing Award** — computer science. **Booker** — fiction in English. **Pulitzer** — journalism (USA).
+', solution_md = '**Answer: (D) Science-fiction writing.**
+
+### The idea, as a story
+In 1926 a man in New York, **Hugo Gernsback**, began a magazine, *Amazing Stories*. It had only stories of rockets, robots and other worlds. Nobody had made such a magazine before. He had even been an electrical experimenter who sold radio parts! The readers who grew up on these stories later made a prize, first given in **1953**, and called it after him: the **Hugo**.
+
+So the Hugo is for **science fiction** (and fantasy).
+
+### Match each option with its own prize
+
+| Work | Prize |
+|---|---|
+| (A) Investigative journalism | **Pulitzer** (USA) |
+| (B) Computer science | **Turing** Award |
+| (C) Fiction in English from any country | **Booker** Prize |
+| **(D) Science fiction** | **Hugo** |
+
+Option **(D)**.
+
+### Where the trap is
+**(C)** has the word *fiction*, and Hugo sounds like *Victor Hugo*, the French novelist. Many students join the two and choose ordinary fiction. But the prize is named after Hugo **Gernsback**, not Victor Hugo.
+
+```remember
+**Hugo = rockets and robots.** Booker = novel in English. Pulitzer = newspaper. Turing = computer. Fields and Abel = maths.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -77063,11 +78429,51 @@ Pig → cast → steel → **wrought**: carbon goes down, purity goes up. The Ir
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Who among these never won the Nobel Prize for Literature?', 'Who among these never won the Nobel Prize for Literature?
-', '**Idea:** **Tolstoy** was nominated but **never won**. Tagore (1913), Churchill (1953), Hemingway (1954) did.
+', '**Answer: (C) Leo Tolstoy.**
+
+### The idea, as a story
+The Nobel Prize began in **1901**. At that time **Leo Tolstoy**, the writer of *War and Peace*, was perhaps the most famous living writer in the world. Everyone expected his name. The first prize went to a French poet, Sully Prudhomme. Tolstoy was put forward again in the next years, but he was passed over each time. He died in **1910** without it. It is often called the biggest miss in the history of the prize.
+
+### The other three did win
+
+| Writer | Year | A thing to hold on to |
+|---|---|---|
+| **Rabindranath Tagore** | 1913 | *Gitanjali*; the first from Asia |
+| **Winston Churchill** | 1953 | the war-time Prime Minister of Britain, for his history books and speeches |
+| **Ernest Hemingway** | 1954 | *The Old Man and the Sea* |
+
+So the one who **never** won is **(C)**.
+
+### Where the trap is
+**(A) Churchill.** A politician with a *literature* prize looks impossible, so many choose him. But it is true, and it was not the Peace Prize.
+
+```remember
+**Never won:** Tolstoy (Literature) and **Mahatma Gandhi** (Peace). **Surprise winner:** Churchill, Literature 1953. Hemingway came just one year after him.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-008', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who among these never won the Nobel Prize for Literature?'), stem_md = 'Who among these never won the Nobel Prize for Literature?
-', solution_md = '**Idea:** **Tolstoy** was nominated but **never won**. Tagore (1913), Churchill (1953), Hemingway (1954) did.
+', solution_md = '**Answer: (C) Leo Tolstoy.**
+
+### The idea, as a story
+The Nobel Prize began in **1901**. At that time **Leo Tolstoy**, the writer of *War and Peace*, was perhaps the most famous living writer in the world. Everyone expected his name. The first prize went to a French poet, Sully Prudhomme. Tolstoy was put forward again in the next years, but he was passed over each time. He died in **1910** without it. It is often called the biggest miss in the history of the prize.
+
+### The other three did win
+
+| Writer | Year | A thing to hold on to |
+|---|---|---|
+| **Rabindranath Tagore** | 1913 | *Gitanjali*; the first from Asia |
+| **Winston Churchill** | 1953 | the war-time Prime Minister of Britain, for his history books and speeches |
+| **Ernest Hemingway** | 1954 | *The Old Man and the Sea* |
+
+So the one who **never** won is **(C)**.
+
+### Where the trap is
+**(A) Churchill.** A politician with a *literature* prize looks impossible, so many choose him. But it is true, and it was not the Peace Prize.
+
+```remember
+**Never won:** Tolstoy (Literature) and **Mahatma Gandhi** (Peace). **Surprise winner:** Churchill, Literature 1953. Hemingway came just one year after him.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -77093,11 +78499,43 @@ Pig → cast → steel → **wrought**: carbon goes down, purity goes up. The Ir
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which award is called ''Asia''s Nobel Prize''?', 'Which award is called ''Asia''s Nobel Prize''?
-', '**Idea:** the **Ramon Magsaysay Award** (Philippines) honours public service, leadership and governance in Asia.
+', '**Answer: (B) Ramon Magsaysay Award.**
+
+### The idea, as a story
+**Ramon Magsaysay** was a motor mechanic who became the President of the **Philippines**. He opened the gates of his palace to ordinary people and was loved for his honesty. In March 1957 he died in an air crash. In his memory a prize was started for people in Asia who serve others with the same spirit. It is given in Manila.
+
+People call it **Asia''s Nobel Prize**.
+
+Some Indian winners: **Vinoba Bhave** (1958, among the very first), Mother Teresa, Satyajit Ray, Kiran Bedi, Arvind Kejriwal, **Ravish Kumar** (2019), and **Dr. Ravi Kannan** of the Cachar Cancer Hospital, **Silchar, Assam** (2023).
+
+### Why not the others
+- **(A) Gandhi Peace Prize** is given by the Government of India, to people of any country.
+- **(C) Fukuoka Prize** is a Japanese prize for Asian **culture**. It is really about Asia, so it is the trap. But it is not the one called Asia''s Nobel.
+- **(D) Bharat Ratna** is India''s highest civilian award.
+
+```remember
+**Magsaysay = Manila = Asia''s Nobel**. Assam link: **Dr. Ravi Kannan, Silchar, 2023**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-009', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which award is called ''Asia''s Nobel Prize''?'), stem_md = 'Which award is called ''Asia''s Nobel Prize''?
-', solution_md = '**Idea:** the **Ramon Magsaysay Award** (Philippines) honours public service, leadership and governance in Asia.
+', solution_md = '**Answer: (B) Ramon Magsaysay Award.**
+
+### The idea, as a story
+**Ramon Magsaysay** was a motor mechanic who became the President of the **Philippines**. He opened the gates of his palace to ordinary people and was loved for his honesty. In March 1957 he died in an air crash. In his memory a prize was started for people in Asia who serve others with the same spirit. It is given in Manila.
+
+People call it **Asia''s Nobel Prize**.
+
+Some Indian winners: **Vinoba Bhave** (1958, among the very first), Mother Teresa, Satyajit Ray, Kiran Bedi, Arvind Kejriwal, **Ravish Kumar** (2019), and **Dr. Ravi Kannan** of the Cachar Cancer Hospital, **Silchar, Assam** (2023).
+
+### Why not the others
+- **(A) Gandhi Peace Prize** is given by the Government of India, to people of any country.
+- **(C) Fukuoka Prize** is a Japanese prize for Asian **culture**. It is really about Asia, so it is the trap. But it is not the one called Asia''s Nobel.
+- **(D) Bharat Ratna** is India''s highest civilian award.
+
+```remember
+**Magsaysay = Manila = Asia''s Nobel**. Assam link: **Dr. Ravi Kannan, Silchar, 2023**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -77123,11 +78561,57 @@ Pig → cast → steel → **wrought**: carbon goes down, purity goes up. The Ir
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The original Constitution of India had:', 'The original Constitution of India had:
-', '**Idea:** at the start: **395 articles, 22 parts, 8 schedules**. Today there are about 470 articles and **12 schedules**.
+', '**Answer: (A) 395 articles, 22 parts and 8 schedules.**
+
+### The idea
+Think of the Constitution as a big book.
+
+- **Part** = a chapter, on one subject (Part III: Fundamental Rights).
+- **Article** = one numbered rule inside a chapter.
+- **Schedule** = a table at the back of the book (lists of states, of languages, of subjects).
+
+On **26 November 1949**, when it was adopted, the book had **395 articles in 22 parts, with 8 schedules**.
+
+Then the amendments came. The clever thing is that new rules did not push the old numbers: they were put in between with letters, like **21A** (right to education) or **243A**. So the last number is still **395**, though the true count has gone up to about 470. The schedules grew from 8 to **12**.
+
+### This question
+The word is ***original***. So **395, 22, 8**: option **(A)**.
+
+### Why not the others
+- **(B) 448, 25, 12** is the size **today**, as many books give it. It is the trap for one who does not see the word *original*.
+- **(C) 395, 25, 12** mixes the old articles with the new parts and schedules.
+- **(D) 370** is only the number of one famous article (Jammu and Kashmir).
+
+```remember
+Original: **395, 22, 8**. Added schedules: **9th** (1951, land reforms), **10th** (1985, defection), **11th** (panchayats) and **12th** (municipalities), both by the 1992 amendments.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The original Constitution of India had:'), stem_md = 'The original Constitution of India had:
-', solution_md = '**Idea:** at the start: **395 articles, 22 parts, 8 schedules**. Today there are about 470 articles and **12 schedules**.
+', solution_md = '**Answer: (A) 395 articles, 22 parts and 8 schedules.**
+
+### The idea
+Think of the Constitution as a big book.
+
+- **Part** = a chapter, on one subject (Part III: Fundamental Rights).
+- **Article** = one numbered rule inside a chapter.
+- **Schedule** = a table at the back of the book (lists of states, of languages, of subjects).
+
+On **26 November 1949**, when it was adopted, the book had **395 articles in 22 parts, with 8 schedules**.
+
+Then the amendments came. The clever thing is that new rules did not push the old numbers: they were put in between with letters, like **21A** (right to education) or **243A**. So the last number is still **395**, though the true count has gone up to about 470. The schedules grew from 8 to **12**.
+
+### This question
+The word is ***original***. So **395, 22, 8**: option **(A)**.
+
+### Why not the others
+- **(B) 448, 25, 12** is the size **today**, as many books give it. It is the trap for one who does not see the word *original*.
+- **(C) 395, 25, 12** mixes the old articles with the new parts and schedules.
+- **(D) 370** is only the number of one famous article (Jammu and Kashmir).
+
+```remember
+Original: **395, 22, 8**. Added schedules: **9th** (1951, land reforms), **10th** (1985, defection), **11th** (panchayats) and **12th** (municipalities), both by the 1992 amendments.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -77153,11 +78637,45 @@ Pig → cast → steel → **wrought**: carbon goes down, purity goes up. The Ir
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The UN Sustainable Development Goals (2015) have:', 'The UN Sustainable Development Goals (2015) have:
-', '**Idea:** **17 goals, 169 targets**, for **Agenda 2030**. The older **Millennium Development Goals** (2000) had **8 goals**.
+', '**Answer: (D) 17 goals and 169 targets.**
+
+### The idea, as a story
+**First came the MDGs.** In 2000 the UN gave the world 8 *Millennium Development Goals*, to be reached by 2015: less hunger, more schools, fewer mothers dying. They did good work, but they had a limit. They were mostly for **poor** countries, and they said little about climate, cities or energy.
+
+**So in 2015 came the SDGs.** *Sustainable* = so that our children can also live. They are for **all** countries, rich and poor, to be reached by **2030**. More subjects, so more goals: **17 goals and 169 targets**. A goal is the big wish (*Goal 7: affordable and clean energy*), a target is a measurable piece of it.
+
+### This question
+SDG, 2015 → **17 and 169**. Option **(D)**.
+
+### Why not the others
+- **(A) 8 goals and 21 targets** are the old **MDGs**. This is the real trap.
+- **(B) 17 and 186**: the right goals, a wrong number of targets.
+- **(C) 15 and 169**: the other way round. The 15 comes from the year 2015.
+
+```remember
+MDG: **8** goals, 2000 to 2015. SDG: **17** goals, **169 = 13 × 13** targets, 2015 to **2030**. For a power engineer: **Goal 7 = clean energy**, Goal 13 = climate.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-011', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The UN Sustainable Development Goals (2015) have:'), stem_md = 'The UN Sustainable Development Goals (2015) have:
-', solution_md = '**Idea:** **17 goals, 169 targets**, for **Agenda 2030**. The older **Millennium Development Goals** (2000) had **8 goals**.
+', solution_md = '**Answer: (D) 17 goals and 169 targets.**
+
+### The idea, as a story
+**First came the MDGs.** In 2000 the UN gave the world 8 *Millennium Development Goals*, to be reached by 2015: less hunger, more schools, fewer mothers dying. They did good work, but they had a limit. They were mostly for **poor** countries, and they said little about climate, cities or energy.
+
+**So in 2015 came the SDGs.** *Sustainable* = so that our children can also live. They are for **all** countries, rich and poor, to be reached by **2030**. More subjects, so more goals: **17 goals and 169 targets**. A goal is the big wish (*Goal 7: affordable and clean energy*), a target is a measurable piece of it.
+
+### This question
+SDG, 2015 → **17 and 169**. Option **(D)**.
+
+### Why not the others
+- **(A) 8 goals and 21 targets** are the old **MDGs**. This is the real trap.
+- **(B) 17 and 186**: the right goals, a wrong number of targets.
+- **(C) 15 and 169**: the other way round. The 15 comes from the year 2015.
+
+```remember
+MDG: **8** goals, 2000 to 2015. SDG: **17** goals, **169 = 13 × 13** targets, 2015 to **2030**. For a power engineer: **Goal 7 = clean energy**, Goal 13 = climate.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -77183,11 +78701,59 @@ Pig → cast → steel → **wrought**: carbon goes down, purity goes up. The Ir
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of these countries is NOT a member of BRICS?', 'Which of these countries is NOT a member of BRICS?
-', '**Idea:** BRICS = Brazil, Russia, India, China, South Africa, plus **Egypt, Ethiopia, Iran, UAE** (2024) and **Indonesia** (January 2025). **Türkiye** has applied but is **not a member**.
+', '**Answer: (C) Türkiye.**
+
+### The idea, as a story
+The name began at a bank. In 2001 an economist of Goldman Sachs, Jim O''Neill, wrote that four big countries would grow fast: **B**razil, **R**ussia, **I**ndia, **C**hina. He called them **BRIC**. The four liked the idea and began to meet from 2009. **S**outh Africa joined at the end of 2010, and it became **BRICS**.
+
+Then the group opened its door:
+
+| When | Who joined |
+|---|---|
+| January 2024 | Egypt, Ethiopia, Iran, United Arab Emirates |
+| January 2025 | Indonesia |
+
+That makes the well-known count of 11 with Saudi Arabia, which was invited but has been slow to say a clear yes.
+
+**Türkiye** asked to join in 2024. It was offered only the lower place of a *partner country*, not of a member. It is also in **NATO**.
+
+### This question
+Ethiopia, Iran and Indonesia are all in the lists. **Türkiye** is not. Option **(C)**.
+
+### Why the others tempt
+**(A) Ethiopia** and **(D) Indonesia** are new, and a student with an old book does not find them there. Learn the two new rows.
+
+```remember
+BRICS + **"E, E, I, U"** (Egypt, Ethiopia, Iran, UAE) + **Indonesia**. Türkiye: NATO yes, BRICS no. Membership can change, so look at the news once before the exam.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-012', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of these countries is NOT a member of BRICS?'), stem_md = 'Which of these countries is NOT a member of BRICS?
-', solution_md = '**Idea:** BRICS = Brazil, Russia, India, China, South Africa, plus **Egypt, Ethiopia, Iran, UAE** (2024) and **Indonesia** (January 2025). **Türkiye** has applied but is **not a member**.
+', solution_md = '**Answer: (C) Türkiye.**
+
+### The idea, as a story
+The name began at a bank. In 2001 an economist of Goldman Sachs, Jim O''Neill, wrote that four big countries would grow fast: **B**razil, **R**ussia, **I**ndia, **C**hina. He called them **BRIC**. The four liked the idea and began to meet from 2009. **S**outh Africa joined at the end of 2010, and it became **BRICS**.
+
+Then the group opened its door:
+
+| When | Who joined |
+|---|---|
+| January 2024 | Egypt, Ethiopia, Iran, United Arab Emirates |
+| January 2025 | Indonesia |
+
+That makes the well-known count of 11 with Saudi Arabia, which was invited but has been slow to say a clear yes.
+
+**Türkiye** asked to join in 2024. It was offered only the lower place of a *partner country*, not of a member. It is also in **NATO**.
+
+### This question
+Ethiopia, Iran and Indonesia are all in the lists. **Türkiye** is not. Option **(C)**.
+
+### Why the others tempt
+**(A) Ethiopia** and **(D) Indonesia** are new, and a student with an old book does not find them there. Learn the two new rows.
+
+```remember
+BRICS + **"E, E, I, U"** (Egypt, Ethiopia, Iran, UAE) + **Indonesia**. Türkiye: NATO yes, BRICS no. Membership can change, so look at the news once before the exam.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -77213,11 +78779,57 @@ Pig → cast → steel → **wrought**: carbon goes down, purity goes up. The Ir
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In ''ChatGPT'', GPT stands for:', 'In ''ChatGPT'', GPT stands for:
-', '**Idea:** **Generative Pre-trained Transformer**. APGCL asked this in 2023.
+', '**Answer: (B) Generative Pre-trained Transformer.**
+
+### The idea
+Each of the three words tells one thing about how the machine works.
+
+- **Generative** = it *generates*, that is, it makes new text. A search engine only finds old pages.
+- **Pre-trained** = before you ask anything, it has already been trained on a huge amount of text. There it learnt one simple game: *guess the next word*.
+- **Transformer** = the design of the neural network inside. It was given in a paper of 2017 by Google researchers, *Attention Is All You Need*. It can look at all the words of a sentence together and see which word belongs to which.
+
+An electrical engineer should smile here: this *transformer* has no core and no windings. It transforms one row of words into another.
+
+### This question
+Generative, Pre-trained, Transformer. Option **(B)**.
+
+### Why not the others
+- **(A) Global Pre-trained Translator**: the middle word is right, the two outer ones are not. This is the trap.
+- **(C) General Purpose Technology** is a real term of economists (for steam, electricity, computers), but it is not this GPT.
+- **(D) Generative Programmed Text**: nobody programs the answers one by one. The machine **learns** them.
+
+```remember
+**G**enerates text, **P**re-trained on much text, **T**ransformer network. ChatGPT is made by **OpenAI**, and came in November **2022**.
+```
+
+**Asked before (APSC):** the full form of GPT was asked in the APGCL paper of 2023.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-013', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In ''ChatGPT'', GPT stands for:'), stem_md = 'In ''ChatGPT'', GPT stands for:
-', solution_md = '**Idea:** **Generative Pre-trained Transformer**. APGCL asked this in 2023.
+', solution_md = '**Answer: (B) Generative Pre-trained Transformer.**
+
+### The idea
+Each of the three words tells one thing about how the machine works.
+
+- **Generative** = it *generates*, that is, it makes new text. A search engine only finds old pages.
+- **Pre-trained** = before you ask anything, it has already been trained on a huge amount of text. There it learnt one simple game: *guess the next word*.
+- **Transformer** = the design of the neural network inside. It was given in a paper of 2017 by Google researchers, *Attention Is All You Need*. It can look at all the words of a sentence together and see which word belongs to which.
+
+An electrical engineer should smile here: this *transformer* has no core and no windings. It transforms one row of words into another.
+
+### This question
+Generative, Pre-trained, Transformer. Option **(B)**.
+
+### Why not the others
+- **(A) Global Pre-trained Translator**: the middle word is right, the two outer ones are not. This is the trap.
+- **(C) General Purpose Technology** is a real term of economists (for steam, electricity, computers), but it is not this GPT.
+- **(D) Generative Programmed Text**: nobody programs the answers one by one. The machine **learns** them.
+
+```remember
+**G**enerates text, **P**re-trained on much text, **T**ransformer network. ChatGPT is made by **OpenAI**, and came in November **2022**.
+```
+
+**Asked before (APSC):** the full form of GPT was asked in the APGCL paper of 2023.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
