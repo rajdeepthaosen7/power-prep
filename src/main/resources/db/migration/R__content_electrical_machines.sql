@@ -25181,11 +25181,73 @@ Option B is the ratio at 50 Hz; option C is the inverse.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The e.m.f. induced in a coil depends on', 'The e.m.f. induced in a coil depends on
-', '**Idea:** Faraday''s law, $e = N\dfrac{d\phi}{dt}$: the emf depends on the turns $N$, the change of flux $d\phi$ and the time $dt$ it takes. All three **(D)**.
+', '**Answer: (D) All of the above.**
+
+### The idea
+In 1831 Faraday pushed a magnet into a coil. The needle of his meter jumped. When the magnet lay still, nothing happened. He tried more and saw three things:
+
+1. **More turns** → a bigger jump.
+2. A **stronger** magnet (more change of flux) → a bigger jump.
+3. Pushing **faster** (less time) → a bigger jump.
+
+![Magnet moving into a coil: more turns, more flux or more speed gives more voltage](fig:sol-jmapgcl-2023-47)
+
+All three are in one formula:
+
+```formula
+$$e = N\,\frac{\Delta\phi}{\Delta t}$$
+$N$ = turns (A), $\Delta\phi$ = change of flux (B), $\Delta t$ = time taken (C)
+```
+
+So option **(D)**.
+
+**Example:** 100 turns, the flux changes by 0.02 Wb in 0.1 s: $e = 100 \times \dfrac{0.02}{0.1} = 20$ V. In 0.05 s it would be 40 V.
+
+### Why not the others
+**(A)**, **(B)** and **(C)** are each true, but none of them is the whole truth. In such a question, first check every statement. If all are right, "all of the above" is the answer. The trap is to tick the first true one and go on.
+
+**One warning:** the size of the flux itself does not count, only its **change**. A strong magnet at rest gives nothing.
+
+```remember
+Lenz adds the minus sign: the induced voltage always works **against** the change that makes it.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q47.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-47', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The e.m.f. induced in a coil depends on'), stem_md = 'The e.m.f. induced in a coil depends on
-', solution_md = '**Idea:** Faraday''s law, $e = N\dfrac{d\phi}{dt}$: the emf depends on the turns $N$, the change of flux $d\phi$ and the time $dt$ it takes. All three **(D)**.
+', solution_md = '**Answer: (D) All of the above.**
+
+### The idea
+In 1831 Faraday pushed a magnet into a coil. The needle of his meter jumped. When the magnet lay still, nothing happened. He tried more and saw three things:
+
+1. **More turns** → a bigger jump.
+2. A **stronger** magnet (more change of flux) → a bigger jump.
+3. Pushing **faster** (less time) → a bigger jump.
+
+![Magnet moving into a coil: more turns, more flux or more speed gives more voltage](fig:sol-jmapgcl-2023-47)
+
+All three are in one formula:
+
+```formula
+$$e = N\,\frac{\Delta\phi}{\Delta t}$$
+$N$ = turns (A), $\Delta\phi$ = change of flux (B), $\Delta t$ = time taken (C)
+```
+
+So option **(D)**.
+
+**Example:** 100 turns, the flux changes by 0.02 Wb in 0.1 s: $e = 100 \times \dfrac{0.02}{0.1} = 20$ V. In 0.05 s it would be 40 V.
+
+### Why not the others
+**(A)**, **(B)** and **(C)** are each true, but none of them is the whole truth. In such a question, first check every statement. If all are right, "all of the above" is the answer. The trap is to tick the first true one and go on.
+
+**One warning:** the size of the flux itself does not count, only its **change**. A strong magnet at rest gives nothing.
+
+```remember
+Lenz adds the minus sign: the induced voltage always works **against** the change that makes it.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q47.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '47', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25196,6 +25258,18 @@ Option B is the ratio at 50 Hz; option C is the inverse.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'the time taken to change the flux', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'All of the above', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jmapgcl-2023-47', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 130">
+<rect x="20" y="42" width="90" height="34" rx="2" fill="#e5484d" fill-opacity="0.14" stroke="#e5484d" stroke-width="1.8"/>
+<text x="42.0" y="59.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">S</text>
+<text x="92.0" y="59.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">N</text>
+<line x1="118.0" y1="59.0" x2="163.0" y2="59.0" stroke="#1f9d55" stroke-width="3.4"/><polygon points="172.0,59.0 163.0,63.0 163.0,55.0" fill="#1f9d55"/>
+<polyline points="190.0,28.0 193.5,32.2 196.3,43.5 198.0,59.0 198.3,74.5 197.5,85.8 196.0,90.0 194.5,85.8 193.7,74.5 194.0,59.0 195.7,43.5 198.5,32.2 202.0,28.0 205.5,32.2 208.3,43.5 210.0,59.0 210.3,74.5 209.5,85.8 208.0,90.0 206.5,85.8 205.7,74.5 206.0,59.0 207.7,43.5 210.5,32.2 214.0,28.0 217.5,32.2 220.3,43.5 222.0,59.0 222.3,74.5 221.5,85.8 220.0,90.0 218.5,85.8 217.7,74.5 218.0,59.0 219.7,43.5 222.5,32.2 226.0,28.0 229.5,32.2 232.3,43.5 234.0,59.0 234.3,74.5 233.5,85.8 232.0,90.0 230.5,85.8 229.7,74.5 230.0,59.0 231.7,43.5 234.5,32.2 238.0,28.0 241.5,32.2 244.3,43.5 246.0,59.0 246.3,74.5 245.5,85.8 244.0,90.0 242.5,85.8 241.7,74.5 242.0,59.0 243.7,43.5 246.5,32.2 250.0,28.0 253.5,32.2 256.3,43.5 258.0,59.0 258.3,74.5 257.5,85.8 256.0,90.0 254.5,85.8 253.7,74.5 254.0,59.0 255.7,43.5 258.5,32.2 262.0,28.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="146.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">faster</text>
+<text x="226.0" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">more turns</text>
+<text x="65.0" y="94.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">stronger</text>
+<text x="345.0" y="59.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">more volts</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em1-induced-emf');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
@@ -29646,19 +29720,69 @@ If a printed number gives no option, look for a likely misprint, and choose the 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The no-load voltage of a generator is 240 V and the rated load voltage is 220 V. The voltage regulation of the generator is', 'The no-load voltage of a generator is 240 V and the rated load voltage is 220 V. The voltage regulation of the generator is
-', '**Idea:** regulation $= \dfrac{V_{nl} - V_{fl}}{V_{fl}} \times 100$ (on the full-load voltage).
+', '**Answer: (D) 9.1%.**
 
-**Steps:** $\dfrac{240 - 220}{220} \times 100 = 9.09\%$ **(D)**.
+### The idea
+**Voltage regulation** asks: how much does the voltage sink when the machine is loaded? Without load it gives 240 V. With full load a part is lost inside (in the armature resistance and by the weakened field), and 220 V are left.
 
-**Trap:** dividing by 240 gives 8.3%, which is not an option.
+We compare this loss with the voltage that the customer really gets: the **full-load** voltage.
+
+![From no load to full load the voltage sinks from 240 V to 220 V](fig:sol-jmaegcl-2023-36)
+
+```formula
+$$\text{Regulation} = \frac{V_\text{no load} - V_\text{full load}}{V_\text{full load}} \times 100\%$$
+```
+
+### This question, step by step
+1. Drop: $240 - 220 = 20$ V.
+2. $\dfrac{20}{220} = 0.0909 = 9.1\%$. Option **(D)**.
+
+**Quick:** $\dfrac{20}{220} = \dfrac{1}{11}$, and one eleventh is 9.09%.
+
+### Why not the others
+- **(A) 4.5%** is half of it: $\dfrac{10}{220}$.
+- **(B) 11.3%** and **(C) 2.8%** fit nothing here.
+
+The usual slip is to divide by the no-load voltage: $\dfrac{20}{240} = 8.3\%$. It is not in the list, so if you find 8.3, you know that you divided by the wrong number.
+
+```remember
+Small regulation = a steady voltage = good. 0% is ideal. An over-compounded generator even has **negative** regulation: the voltage rises with load.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q36.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The no-load voltage of a generator is 240 V and the rated load voltage is 220 V. The voltage regulation of the generator is'), stem_md = 'The no-load voltage of a generator is 240 V and the rated load voltage is 220 V. The voltage regulation of the generator is
-', solution_md = '**Idea:** regulation $= \dfrac{V_{nl} - V_{fl}}{V_{fl}} \times 100$ (on the full-load voltage).
+', solution_md = '**Answer: (D) 9.1%.**
 
-**Steps:** $\dfrac{240 - 220}{220} \times 100 = 9.09\%$ **(D)**.
+### The idea
+**Voltage regulation** asks: how much does the voltage sink when the machine is loaded? Without load it gives 240 V. With full load a part is lost inside (in the armature resistance and by the weakened field), and 220 V are left.
 
-**Trap:** dividing by 240 gives 8.3%, which is not an option.
+We compare this loss with the voltage that the customer really gets: the **full-load** voltage.
+
+![From no load to full load the voltage sinks from 240 V to 220 V](fig:sol-jmaegcl-2023-36)
+
+```formula
+$$\text{Regulation} = \frac{V_\text{no load} - V_\text{full load}}{V_\text{full load}} \times 100\%$$
+```
+
+### This question, step by step
+1. Drop: $240 - 220 = 20$ V.
+2. $\dfrac{20}{220} = 0.0909 = 9.1\%$. Option **(D)**.
+
+**Quick:** $\dfrac{20}{220} = \dfrac{1}{11}$, and one eleventh is 9.09%.
+
+### Why not the others
+- **(A) 4.5%** is half of it: $\dfrac{10}{220}$.
+- **(B) 11.3%** and **(C) 2.8%** fit nothing here.
+
+The usual slip is to divide by the no-load voltage: $\dfrac{20}{240} = 8.3\%$. It is not in the list, so if you find 8.3, you know that you divided by the wrong number.
+
+```remember
+Small regulation = a steady voltage = good. 0% is ideal. An over-compounded generator even has **negative** regulation: the voltage rises with load.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q36.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '36', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -29669,6 +29793,25 @@ If a printed number gives no option, look for a likely misprint, and choose the 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '2.8%', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '9.1%', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jmaegcl-2023-36', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 185">
+<line x1="60.0" y1="145.0" x2="340.0" y2="145.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="342.0,145.0 336.0,142.0 336.0,148.0" fill="currentColor"/>
+<line x1="60.0" y1="145.0" x2="60.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,10.0 57.0,16.0 63.0,16.0" fill="currentColor"/>
+<text x="340.0" y="175.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">load</text>
+<text x="66.0" y="12.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">V</text>
+<polyline points="60.0,42.7 61.6,42.9 63.2,43.2 64.8,43.4 66.5,43.6 68.1,43.8 69.7,44.1 71.3,44.3 72.9,44.5 74.5,44.7 76.1,45.0 77.8,45.2 79.4,45.4 81.0,45.7 82.6,45.9 84.2,46.2 85.8,46.4 87.4,46.6 89.1,46.9 90.7,47.1 92.3,47.4 93.9,47.6 95.5,47.9 97.1,48.1 98.7,48.3 100.4,48.6 102.0,48.9 103.6,49.1 105.2,49.4 106.8,49.6 108.4,49.9 110.0,50.1 111.7,50.4 113.3,50.6 114.9,50.9 116.5,51.2 118.1,51.4 119.7,51.7 121.3,52.0 123.0,52.2 124.6,52.5 126.2,52.8 127.8,53.1 129.4,53.3 131.0,53.6 132.6,53.9 134.2,54.2 135.9,54.4 137.5,54.7 139.1,55.0 140.7,55.3 142.3,55.6 143.9,55.8 145.5,56.1 147.2,56.4 148.8,56.7 150.4,57.0 152.0,57.3 153.6,57.6 155.2,57.9 156.8,58.2 158.5,58.5 160.1,58.8 161.7,59.1 163.3,59.4 164.9,59.7 166.5,60.0 168.1,60.3 169.8,60.6 171.4,60.9 173.0,61.2 174.6,61.5 176.2,61.8 177.8,62.1 179.4,62.4 181.1,62.8 182.7,63.1 184.3,63.4 185.9,63.7 187.5,64.0 189.1,64.4 190.7,64.7 192.4,65.0 194.0,65.3 195.6,65.7 197.2,66.0 198.8,66.3 200.4,66.6 202.0,67.0 203.7,67.3 205.3,67.6 206.9,68.0 208.5,68.3 210.1,68.6 211.7,69.0 213.3,69.3 215.0,69.7 216.6,70.0 218.2,70.4 219.8,70.7 221.4,71.0 223.0,71.4 224.6,71.7 226.3,72.1 227.9,72.4 229.5,72.8 231.1,73.2 232.7,73.5 234.3,73.9 235.9,74.2 237.6,74.6 239.2,74.9 240.8,75.3 242.4,75.7 244.0,76.0 245.6,76.4 247.2,76.8 248.9,77.1 250.5,77.5 252.1,77.9 253.7,78.3 255.3,78.6 256.9,79.0 258.5,79.4 260.2,79.8 261.8,80.1 263.4,80.5 265.0,80.9 266.6,81.3 268.2,81.7 269.8,82.1 271.5,82.4 273.1,82.8 274.7,83.2 276.3,83.6 277.9,84.0 279.5,84.4 281.1,84.8 282.8,85.2 284.4,85.6 286.0,86.0 287.6,86.4 289.2,86.8 290.8,87.2 292.4,87.6 294.0,88.0 295.7,88.4 297.3,88.8 298.9,89.2 300.5,89.6 302.1,90.0 303.7,90.5 305.3,90.9 307.0,91.3 308.6,91.7 310.2,92.1 311.8,92.5 313.4,93.0 315.0,93.4 316.6,93.8 318.3,94.2" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="60.0,42.7 318.3,42.7" fill="none" stroke="#8a8f98" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<circle cx="60.0" cy="42.7" r="4.5" fill="#1f9d55"/>
+<circle cx="294.8" cy="88.2" r="4.5" fill="#e5484d"/>
+<polyline points="294.8,145.0 294.8,88.2" fill="none" stroke="#8a8f98" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<line x1="294.8" y1="585.2" x2="294.8" y2="591.2" stroke="currentColor" stroke-width="1.2"/><text x="294.8" y="603.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">full load</text>
+<text x="51.0" y="42.7" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">240</text>
+<text x="304.8" y="88.2" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">220</text>
+<line x1="280.7" y1="45.0" x2="280.7" y2="74.6" stroke="#d9822b" stroke-width="2.2"/><polygon points="280.7,83.6 276.6,74.6 284.7,74.6" fill="#d9822b"/>
+<text x="272.7" y="63.2" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#d9822b">20 V</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-generators');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
@@ -29726,15 +29869,63 @@ If a printed number gives no option, look for a likely misprint, and choose the 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The e.m.f. induced in the armature of a DC generator is alternating in nature but in the output circuit, DC is made available by', 'The e.m.f. induced in the armature of a DC generator is alternating in nature but in the output circuit, DC is made available by
-', '**Idea:** each armature coil''s emf reverses as it passes from one pole to the next. The commutator reverses the coil''s connection to the brushes at the same moment, so the brushes always see the same polarity: a mechanical rectifier **(B)**.
+', '**Answer: (B) brush and commutator arrangement.**
 
-**Trap:** slip rings (A) take AC out as AC; that is an alternator.
+### The idea
+A coil turns between a north and a south pole. One side of the coil passes first under N, then under S. So its voltage changes direction every half turn: **ac**. This is so in every dc machine too. The question is how to get dc out.
+
+The trick: change the **connection** at the same moment when the voltage changes its direction. Two "minus" together make a plus.
+
+![Slip rings give out the ac as it is; the commutator turns every second half over](fig:sol-aephe-2024-69)
+
+The **commutator** is a ring cut into pieces. It turns with the coil. The **brushes** stand still. Each time the coil''s voltage turns over, the brush slides onto the other piece. So one brush always touches the side that is plus.
+
+```formula
+Commutator = a mechanical rectifier
+```
+
+So option **(B)**.
+
+### Why not the others
+- **(A) slip rings** are whole rings. Each brush stays joined to the same coil end. The ac comes out as ac. That is an **alternator**. This is the main trap.
+- **(C) diodes** could do it too (a car alternator does so). But the classical dc generator uses the commutator.
+- **(D)** A converter circuit stands outside the machine.
+
+```remember
+Whole rings → ac. Split ring → dc. With many coils and many segments the dc becomes almost smooth. In a dc **motor** the commutator works the other way: dc in, ac inside the coils.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q69.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-69', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The e.m.f. induced in the armature of a DC generator is alternating in nature but in the output circuit, DC is made available by'), stem_md = 'The e.m.f. induced in the armature of a DC generator is alternating in nature but in the output circuit, DC is made available by
-', solution_md = '**Idea:** each armature coil''s emf reverses as it passes from one pole to the next. The commutator reverses the coil''s connection to the brushes at the same moment, so the brushes always see the same polarity: a mechanical rectifier **(B)**.
+', solution_md = '**Answer: (B) brush and commutator arrangement.**
 
-**Trap:** slip rings (A) take AC out as AC; that is an alternator.
+### The idea
+A coil turns between a north and a south pole. One side of the coil passes first under N, then under S. So its voltage changes direction every half turn: **ac**. This is so in every dc machine too. The question is how to get dc out.
+
+The trick: change the **connection** at the same moment when the voltage changes its direction. Two "minus" together make a plus.
+
+![Slip rings give out the ac as it is; the commutator turns every second half over](fig:sol-aephe-2024-69)
+
+The **commutator** is a ring cut into pieces. It turns with the coil. The **brushes** stand still. Each time the coil''s voltage turns over, the brush slides onto the other piece. So one brush always touches the side that is plus.
+
+```formula
+Commutator = a mechanical rectifier
+```
+
+So option **(B)**.
+
+### Why not the others
+- **(A) slip rings** are whole rings. Each brush stays joined to the same coil end. The ac comes out as ac. That is an **alternator**. This is the main trap.
+- **(C) diodes** could do it too (a car alternator does so). But the classical dc generator uses the commutator.
+- **(D)** A converter circuit stands outside the machine.
+
+```remember
+Whole rings → ac. Split ring → dc. With many coils and many segments the dc becomes almost smooth. In a dc **motor** the commutator works the other way: dc in, ac inside the coils.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q69.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-69', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '69', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -29745,6 +29936,18 @@ If a printed number gives no option, look for a likely misprint, and choose the 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'diode rectifiers', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'converter circuit', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aephe-2024-69', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 190">
+<line x1="30.0" y1="47.5" x2="240.0" y2="47.5" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="242.0,47.5 236.0,44.5 236.0,50.5" fill="currentColor"/>
+<line x1="30.0" y1="85.0" x2="30.0" y2="2.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="30.0,0.0 27.0,6.0 33.0,6.0" fill="currentColor"/>
+<polyline points="30.0,47.5 31.2,46.2 32.5,44.8 33.8,43.5 35.0,42.2 36.2,40.8 37.5,39.5 38.8,38.2 40.0,37.0 41.2,35.7 42.5,34.5 43.8,33.2 45.0,32.0 46.2,30.8 47.5,29.7 48.8,28.6 50.0,27.5 51.2,26.4 52.5,25.4 53.8,24.4 55.0,23.4 56.2,22.5 57.5,21.6 58.8,20.7 60.0,19.9 61.2,19.2 62.5,18.4 63.8,17.8 65.0,17.1 66.2,16.5 67.5,16.0 68.8,15.5 70.0,15.1 71.2,14.7 72.5,14.4 73.8,14.1 75.0,13.8 76.2,13.6 77.5,13.5 78.8,13.4 80.0,13.4 81.2,13.4 82.5,13.5 83.8,13.6 85.0,13.8 86.2,14.1 87.5,14.4 88.8,14.7 90.0,15.1 91.2,15.5 92.5,16.0 93.8,16.5 95.0,17.1 96.2,17.8 97.5,18.4 98.8,19.2 100.0,19.9 101.2,20.7 102.5,21.6 103.8,22.5 105.0,23.4 106.2,24.4 107.5,25.4 108.8,26.4 110.0,27.5 111.2,28.6 112.5,29.7 113.8,30.8 115.0,32.0 116.2,33.2 117.5,34.5 118.8,35.7 120.0,37.0 121.2,38.2 122.5,39.5 123.8,40.8 125.0,42.2 126.2,43.5 127.5,44.8 128.8,46.2 130.0,47.5 131.2,48.8 132.5,50.2 133.8,51.5 135.0,52.8 136.2,54.2 137.5,55.5 138.8,56.8 140.0,58.0 141.2,59.3 142.5,60.5 143.8,61.8 145.0,63.0 146.2,64.2 147.5,65.3 148.8,66.4 150.0,67.5 151.2,68.6 152.5,69.6 153.8,70.6 155.0,71.6 156.2,72.5 157.5,73.4 158.8,74.3 160.0,75.1 161.2,75.8 162.5,76.6 163.8,77.2 165.0,77.9 166.2,78.5 167.5,79.0 168.8,79.5 170.0,79.9 171.2,80.3 172.5,80.6 173.8,80.9 175.0,81.2 176.2,81.4 177.5,81.5 178.8,81.6 180.0,81.6 181.2,81.6 182.5,81.5 183.8,81.4 185.0,81.2 186.2,80.9 187.5,80.6 188.8,80.3 190.0,79.9 191.2,79.5 192.5,79.0 193.8,78.5 195.0,77.9 196.2,77.2 197.5,76.6 198.8,75.8 200.0,75.1 201.2,74.3 202.5,73.4 203.8,72.5 205.0,71.6 206.2,70.6 207.5,69.6 208.8,68.6 210.0,67.5 211.2,66.4 212.5,65.3 213.8,64.2 215.0,63.0 216.2,61.8 217.5,60.5 218.8,59.3 220.0,58.0 221.2,56.8 222.5,55.5 223.8,54.2 225.0,52.8 226.2,51.5 227.5,50.2 228.8,48.8 230.0,47.5" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="244.0" y="35.5" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">slip rings: ac</text>
+<line x1="30.0" y1="165.0" x2="235.0" y2="165.0" stroke="#8a8f98" stroke-width="1.3"/><polygon points="244.0,165.0 235.0,169.1 235.0,160.9" fill="#8a8f98"/>
+<polyline points="30.0,165.0 32.2,161.7 34.4,158.3 36.7,155.0 38.9,151.8 41.1,148.6 43.3,145.5 45.6,142.5 47.8,139.6 50.0,136.8 52.2,134.1 54.4,131.7 56.7,129.3 58.9,127.2 61.1,125.2 63.3,123.4 65.6,121.9 67.8,120.5 70.0,119.3 72.2,118.4 74.4,117.7 76.7,117.3 78.9,117.0 81.1,117.0 83.3,117.3 85.6,117.7 87.8,118.4 90.0,119.3 92.2,120.5 94.4,121.9 96.7,123.4 98.9,125.2 101.1,127.2 103.3,129.3 105.6,131.7 107.8,134.1 110.0,136.8 112.2,139.6 114.4,142.5 116.7,145.5 118.9,148.6 121.1,151.8 123.3,155.0 125.6,158.3 127.8,161.7 130.0,165.0 132.2,161.7 134.4,158.3 136.7,155.0 138.9,151.8 141.1,148.6 143.3,145.5 145.6,142.5 147.8,139.6 150.0,136.8 152.2,134.1 154.4,131.7 156.7,129.3 158.9,127.2 161.1,125.2 163.3,123.4 165.6,121.9 167.8,120.5 170.0,119.3 172.2,118.4 174.4,117.7 176.7,117.3 178.9,117.0 181.1,117.0 183.3,117.3 185.6,117.7 187.8,118.4 190.0,119.3 192.2,120.5 194.4,121.9 196.7,123.4 198.9,125.2 201.1,127.2 203.3,129.3 205.6,131.7 207.8,134.1 210.0,136.8 212.2,139.6 214.4,142.5 216.7,145.5 218.9,148.6 221.1,151.8 223.3,155.0 225.6,158.3 227.8,161.7 230.0,165.0" fill="none" stroke="#1f9d55" stroke-width="2.8" stroke-linejoin="round"/>
+<text x="244.0" y="145.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">commutator: dc</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-construction');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
@@ -30186,19 +30389,67 @@ A simplex wave winding: 2. Option **(C)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 6-pole lap wound generator has 300 conductors, the e.m.f. induced per conductor being 5 V. The generated voltage of the generator is', 'A 6-pole lap wound generator has 300 conductors, the e.m.f. induced per conductor being 5 V. The generated voltage of the generator is
-', '**Idea:** the terminal emf is the emf of one parallel path; a lap winding has $A = P = 6$ paths.
+', '**Answer: (D) 250 V.**
 
-**Steps:** conductors per path $= 300/6 = 50$; $E = 50 \times 5 = 250$ V **(D)**.
+### The idea
+The conductors of an armature are like small batteries of 5 V each. They are joined in rows. Inside one row the voltages add. Several rows stand side by side (parallel). Parallel rows do **not** add voltage, they add current.
 
-**Trap:** $300 \times 5 = 1500$ V (B) adds all conductors as if in one series string.
+So: voltage of the machine = voltage of **one** row.
+
+![300 conductors in 6 parallel rows: 50 in each row give 50 × 5 = 250 V](fig:sol-jephe-2025-57)
+
+```formula
+Lap winding: number of rows $A = P$.   $E = \dfrac ZA \times (\text{emf per conductor})$
+```
+
+### This question, step by step
+1. Lap, 6 poles: $A = 6$ rows.
+2. Conductors per row: $\dfrac{300}{6} = 50$.
+3. $50 \times 5 = 250$ V. Option **(D)**.
+
+### Why not the others
+- **(B) 1500 V** is $300 \times 5$: all conductors in one row. This is the main trap.
+- **(A) 60 V** and **(C) 360 V** come from wrong mixes of the numbers, like $\dfrac{300}{5} = 60$.
+
+**What if it were wave wound?** Then only 2 rows: $\dfrac{300}{2} \times 5 = 750$ V. Three times the voltage, a third of the current. The power stays the same.
+
+```remember
+Lap: many rows, low voltage, big current. Wave: 2 rows, high voltage, small current.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q57.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-57', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 6-pole lap wound generator has 300 conductors, the e.m.f. induced per conductor being 5 V. The generated voltage of the generator is'), stem_md = 'A 6-pole lap wound generator has 300 conductors, the e.m.f. induced per conductor being 5 V. The generated voltage of the generator is
-', solution_md = '**Idea:** the terminal emf is the emf of one parallel path; a lap winding has $A = P = 6$ paths.
+', solution_md = '**Answer: (D) 250 V.**
 
-**Steps:** conductors per path $= 300/6 = 50$; $E = 50 \times 5 = 250$ V **(D)**.
+### The idea
+The conductors of an armature are like small batteries of 5 V each. They are joined in rows. Inside one row the voltages add. Several rows stand side by side (parallel). Parallel rows do **not** add voltage, they add current.
 
-**Trap:** $300 \times 5 = 1500$ V (B) adds all conductors as if in one series string.
+So: voltage of the machine = voltage of **one** row.
+
+![300 conductors in 6 parallel rows: 50 in each row give 50 × 5 = 250 V](fig:sol-jephe-2025-57)
+
+```formula
+Lap winding: number of rows $A = P$.   $E = \dfrac ZA \times (\text{emf per conductor})$
+```
+
+### This question, step by step
+1. Lap, 6 poles: $A = 6$ rows.
+2. Conductors per row: $\dfrac{300}{6} = 50$.
+3. $50 \times 5 = 250$ V. Option **(D)**.
+
+### Why not the others
+- **(B) 1500 V** is $300 \times 5$: all conductors in one row. This is the main trap.
+- **(A) 60 V** and **(C) 360 V** come from wrong mixes of the numbers, like $\dfrac{300}{5} = 60$.
+
+**What if it were wave wound?** Then only 2 rows: $\dfrac{300}{2} \times 5 = 750$ V. Three times the voltage, a third of the current. The power stays the same.
+
+```remember
+Lap: many rows, low voltage, big current. Wave: 2 rows, high voltage, small current.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q57.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-57', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '57', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -30209,6 +30460,73 @@ A simplex wave winding: 2. Option **(C)**.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '360 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '250 V', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jephe-2025-57', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 165">
+<line x1="60.0" y1="20.0" x2="320.0" y2="20.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="85.0" cy="20.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="113.0" cy="20.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="141.0" cy="20.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="169.0" cy="20.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="197.0" cy="20.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="253.0" cy="20.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="281.0" cy="20.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="309.0" cy="20.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<text x="225.0" y="20.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">...</text>
+<line x1="60.0" y1="40.0" x2="320.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="85.0" cy="40.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="113.0" cy="40.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="141.0" cy="40.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="169.0" cy="40.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="197.0" cy="40.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="253.0" cy="40.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="281.0" cy="40.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="309.0" cy="40.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<text x="225.0" y="40.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">...</text>
+<line x1="60.0" y1="60.0" x2="320.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="85.0" cy="60.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="113.0" cy="60.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="141.0" cy="60.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="169.0" cy="60.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="197.0" cy="60.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="253.0" cy="60.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="281.0" cy="60.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="309.0" cy="60.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<text x="225.0" y="60.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">...</text>
+<line x1="60.0" y1="80.0" x2="320.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="85.0" cy="80.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="113.0" cy="80.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="141.0" cy="80.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="169.0" cy="80.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="197.0" cy="80.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="253.0" cy="80.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="281.0" cy="80.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="309.0" cy="80.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<text x="225.0" y="80.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">...</text>
+<line x1="60.0" y1="100.0" x2="320.0" y2="100.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="85.0" cy="100.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="113.0" cy="100.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="141.0" cy="100.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="169.0" cy="100.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="197.0" cy="100.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="253.0" cy="100.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="281.0" cy="100.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="309.0" cy="100.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<text x="225.0" y="100.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">...</text>
+<line x1="60.0" y1="120.0" x2="320.0" y2="120.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="85.0" cy="120.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="113.0" cy="120.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="141.0" cy="120.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="169.0" cy="120.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="197.0" cy="120.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="253.0" cy="120.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="281.0" cy="120.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="309.0" cy="120.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<text x="225.0" y="120.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">...</text>
+<line x1="60.0" y1="20.0" x2="60.0" y2="120.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="320.0" y1="20.0" x2="320.0" y2="120.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="190.0" y="145.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">one row: 50 conductors × 5 V = 250 V</text>
+<text x="332.0" y="70.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">6 rows</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-windings-emf');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
@@ -30386,15 +30704,59 @@ A simplex wave winding: 2. Option **(C)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The preferred machine used to charge batteries is', 'The preferred machine used to charge batteries is
-', '**Idea:** a battery charger needs a nearly constant voltage. A shunt generator gives that, and if the battery voltage rises above the generator''s, the current reverses without reversing the shunt field.
+', '**Answer: (B) a shunt generator.**
 
-**Steps:** a shunt generator **(B)**. A series generator''s field would reverse with the current, and its voltage changes greatly with load.
+### The idea
+To charge a battery, we need a voltage that is **steady** and a little above the battery''s own. And there is a danger: if the generator slows down, its voltage may fall below that of the battery. Then the current runs **backward**, from the battery into the generator. What happens then?
+
+- **Shunt generator:** the field winding lies across the terminals. The battery voltage keeps feeding it in the **same direction**. The magnet stays as it was. Nothing bad happens.
+- **Series generator:** the field winding carries the main current. When the current turns round, the **magnet turns round** too. Now the generator''s voltage adds to the battery''s: a short circuit with a huge current.
+
+![Backward current: in the shunt machine the field keeps its direction, in the series machine it reverses](fig:sol-uto-2025-99)
+
+```formula
+Shunt: field current from the **voltage** → direction safe. Series: field current = **load current** → turns round with it.
+```
+
+So option **(B)**.
+
+### Why not the others
+- **(A) series:** also its voltage rises with the current, so it is not steady at all.
+- **(C) compound** is the main trap, because it is the usual machine for lighting. But its series part would again be reversed by a backward current. (A differential compound may be used for special cases.)
+
+```remember
+Shunt → battery charging, exciter. Cumulative compound → lighting, long feeders. Series → booster on a line. Differential compound → arc welding.
+```
+
+**Asked before (APSC):** UTO 2025 Q99.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-99', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The preferred machine used to charge batteries is'), stem_md = 'The preferred machine used to charge batteries is
-', solution_md = '**Idea:** a battery charger needs a nearly constant voltage. A shunt generator gives that, and if the battery voltage rises above the generator''s, the current reverses without reversing the shunt field.
+', solution_md = '**Answer: (B) a shunt generator.**
 
-**Steps:** a shunt generator **(B)**. A series generator''s field would reverse with the current, and its voltage changes greatly with load.
+### The idea
+To charge a battery, we need a voltage that is **steady** and a little above the battery''s own. And there is a danger: if the generator slows down, its voltage may fall below that of the battery. Then the current runs **backward**, from the battery into the generator. What happens then?
+
+- **Shunt generator:** the field winding lies across the terminals. The battery voltage keeps feeding it in the **same direction**. The magnet stays as it was. Nothing bad happens.
+- **Series generator:** the field winding carries the main current. When the current turns round, the **magnet turns round** too. Now the generator''s voltage adds to the battery''s: a short circuit with a huge current.
+
+![Backward current: in the shunt machine the field keeps its direction, in the series machine it reverses](fig:sol-uto-2025-99)
+
+```formula
+Shunt: field current from the **voltage** → direction safe. Series: field current = **load current** → turns round with it.
+```
+
+So option **(B)**.
+
+### Why not the others
+- **(A) series:** also its voltage rises with the current, so it is not steady at all.
+- **(C) compound** is the main trap, because it is the usual machine for lighting. But its series part would again be reversed by a backward current. (A differential compound may be used for special cases.)
+
+```remember
+Shunt → battery charging, exciter. Cumulative compound → lighting, long feeders. Series → booster on a line. Differential compound → arc welding.
+```
+
+**Asked before (APSC):** UTO 2025 Q99.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-99', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '99', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -30405,6 +30767,21 @@ A simplex wave winding: 2. Option **(C)**.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'a compound generator', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'None of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-uto-2025-99', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 150">
+<text x="105.0" y="16.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">shunt</text>
+<rect x="45.0" y="40.0" width="120.0" height="40.0" rx="6" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="105.0" y="52.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">field across</text>
+<text x="105.0" y="67.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the battery</text>
+<text x="105.0" y="105.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">current turns back:</text>
+<text x="105.0" y="126.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">field keeps its way, safe</text>
+<text x="315.0" y="16.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">series</text>
+<rect x="255.0" y="40.0" width="120.0" height="40.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="315.0" y="52.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">field in the</text>
+<text x="315.0" y="67.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">main current</text>
+<text x="315.0" y="105.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">current turns back:</text>
+<text x="315.0" y="126.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">field turns too: danger</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-generators');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
@@ -33638,19 +34015,85 @@ Equal efficiency at loads $x_1$ and $x_2$ → the top is at $\sqrt{x_1x_2}$. Her
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following connections of transformer will give the highest secondary voltage?', 'Which of the following connections of transformer will give the highest secondary voltage?
-', '**Idea:** the turns ratio acts on *phase* voltages.
-- Delta primary: each primary winding gets the full line voltage (the most).
-- Star secondary: the line voltage is $\sqrt3$ times the winding voltage (a further boost).
+', '**Answer: (C) Delta primary, star secondary.**
 
-So delta-star gives $\sqrt3$ times the delta-delta output, the highest **(C)**. Star-delta gives the lowest (divided by $\sqrt3$).
+### The idea
+Take three equal single-phase transformers and a given supply. The turns do not change, only the way of joining. Two rules decide:
+
+- **Delta** gives a winding the **full** line voltage. **Star** gives it only $\dfrac{1}{\sqrt3}$.
+- On the output side, **star** makes the line voltage $\sqrt3$ times **bigger** than the winding voltage. **Delta** gives it as it is.
+
+To get the most: feed each winding with the most (delta), then stack the outputs (star).
+
+![Star and delta connections](fig:sol-jmaegcl-2023-37)
+
+```formula
+Line voltage 100 V, turns ratio 1 : 1
+```
+
+### Compare all four
+
+| Connection | Winding gets | Line output |
+|---|---|---|
+| Delta-delta (A) | 100 | 100 |
+| Star-star (B) | 57.7 | $57.7 \times \sqrt3 = 100$ |
+| **Delta-star (C)** | **100** | $100 \times \sqrt3 = $ **173** |
+| Star-delta (D) | 57.7 | 57.7 |
+
+So **(C)**.
+
+### Why not the others
+- **(D) star-delta** is just the opposite: the **lowest**. It is the main trap if you mix up the order "primary-secondary".
+- **(A)** and **(B)** give the same: what star-star loses at the input, it wins back at the output.
+
+**Used in practice:** delta-star at the power station steps **up** (11 kV to 220 kV). It is also the usual connection of a distribution transformer (11 kV/415 V), because the star gives a neutral.
+
+```remember
+Delta-star: up by √3. Star-delta: down by √3.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q37.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following connections of transformer will give the highest secondary voltage?'), stem_md = 'Which of the following connections of transformer will give the highest secondary voltage?
-', solution_md = '**Idea:** the turns ratio acts on *phase* voltages.
-- Delta primary: each primary winding gets the full line voltage (the most).
-- Star secondary: the line voltage is $\sqrt3$ times the winding voltage (a further boost).
+', solution_md = '**Answer: (C) Delta primary, star secondary.**
 
-So delta-star gives $\sqrt3$ times the delta-delta output, the highest **(C)**. Star-delta gives the lowest (divided by $\sqrt3$).
+### The idea
+Take three equal single-phase transformers and a given supply. The turns do not change, only the way of joining. Two rules decide:
+
+- **Delta** gives a winding the **full** line voltage. **Star** gives it only $\dfrac{1}{\sqrt3}$.
+- On the output side, **star** makes the line voltage $\sqrt3$ times **bigger** than the winding voltage. **Delta** gives it as it is.
+
+To get the most: feed each winding with the most (delta), then stack the outputs (star).
+
+![Star and delta connections](fig:sol-jmaegcl-2023-37)
+
+```formula
+Line voltage 100 V, turns ratio 1 : 1
+```
+
+### Compare all four
+
+| Connection | Winding gets | Line output |
+|---|---|---|
+| Delta-delta (A) | 100 | 100 |
+| Star-star (B) | 57.7 | $57.7 \times \sqrt3 = 100$ |
+| **Delta-star (C)** | **100** | $100 \times \sqrt3 = $ **173** |
+| Star-delta (D) | 57.7 | 57.7 |
+
+So **(C)**.
+
+### Why not the others
+- **(D) star-delta** is just the opposite: the **lowest**. It is the main trap if you mix up the order "primary-secondary".
+- **(A)** and **(B)** give the same: what star-star loses at the input, it wins back at the output.
+
+**Used in practice:** delta-star at the power station steps **up** (11 kV to 220 kV). It is also the usual connection of a distribution transformer (11 kV/415 V), because the star gives a neutral.
+
+```remember
+Delta-star: up by √3. Star-delta: down by √3.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q37.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '37', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33661,6 +34104,44 @@ So delta-star gives $\sqrt3$ times the delta-delta output, the highest **(C)**. 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Delta primary, star secondary', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Star primary, delta secondary', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jmaegcl-2023-37', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 340">
+<polyline points="150.0,132.9 156.0,125.1 144.0,117.3 156.0,109.5 144.0,101.7 156.0,94.0 144.0,86.2 156.0,78.4 144.0,70.6 156.0,62.8 150.0,55.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="150.0" y1="150.0" x2="150.0" y2="132.9" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="150.0" cy="55.0" r="3.0" fill="currentColor"/>
+<text x="150.0" y="33.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A</text>
+<polyline points="135.2,158.6 125.4,157.2 124.7,171.5 112.0,165.0 111.2,179.3 98.5,172.8 97.7,187.1 85.0,180.6 84.2,194.9 71.5,188.4 67.7,197.5" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="150.0" y1="150.0" x2="135.2" y2="158.6" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="67.7" cy="197.5" r="3.0" fill="currentColor"/>
+<text x="48.7" y="208.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">B</text>
+<polyline points="164.8,158.6 168.6,167.6 181.3,161.1 182.0,175.4 194.8,168.9 195.5,183.2 208.3,176.7 209.0,191.0 221.8,184.5 222.5,198.8 232.3,197.5" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="150.0" y1="150.0" x2="164.8" y2="158.6" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="232.3" cy="197.5" r="3.0" fill="currentColor"/>
+<text x="251.3" y="208.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">C</text>
+<circle cx="150.0" cy="150.0" r="3.5" fill="currentColor"/>
+<text x="168.0" y="154.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">N</text>
+<text x="150.0" y="290.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Star (Y): one end of each winding joined</text>
+<text x="150.0" y="310.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">line V = √3 × phase V;  line I = phase I</text>
+<text x="150.0" y="328.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">gives a neutral; needs fewer turns (less insulation)</text>
+<polyline points="459.1,73.9 448.1,80.9 452.8,96.8 436.6,100.8 441.2,116.8 425.1,120.8 429.7,136.8 413.6,140.7 418.2,156.7 402.1,160.7 406.7,176.7 390.5,180.6 390.0,193.6" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="470.0" y1="55.0" x2="459.1" y2="73.9" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="390.0" y1="193.6" x2="379.1" y2="212.5" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polyline points="400.9,212.5 412.4,218.5 423.9,206.5 435.4,218.5 447.0,206.5 458.5,218.5 470.0,206.5 481.5,218.5 493.0,206.5 504.6,218.5 516.1,206.5 527.6,218.5 539.1,212.5" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="379.1" y1="212.5" x2="400.9" y2="212.5" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="539.1" y1="212.5" x2="560.9" y2="212.5" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polyline points="550.0,193.6 549.5,180.6 533.3,176.7 537.9,160.7 521.8,156.7 526.4,140.7 510.3,136.8 514.9,120.8 498.8,116.8 503.4,100.8 487.2,96.9 491.9,80.9 480.9,73.9" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="560.9" y1="212.5" x2="550.0" y2="193.6" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="480.9" y1="73.9" x2="470.0" y2="55.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="470.0" cy="55.0" r="3.0" fill="currentColor"/>
+<text x="470.0" y="33.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A</text>
+<circle cx="379.1" cy="212.5" r="3.0" fill="currentColor"/>
+<text x="360.0" y="223.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">B</text>
+<circle cx="560.9" cy="212.5" r="3.0" fill="currentColor"/>
+<text x="580.0" y="223.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">C</text>
+<text x="470.0" y="290.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Delta (Δ): windings joined end to end in a loop</text>
+<text x="470.0" y="310.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">line V = phase V;  line I = √3 × phase I</text>
+<text x="470.0" y="328.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">no neutral; lets 3rd-harmonic current circulate</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em4-connections');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
@@ -34855,15 +35336,61 @@ coil b-b′ has its sides at the right and left.)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'For the same kVA rating, the leakage flux in an induction motor is that of a transformer.', 'For the same kVA rating, the leakage flux in an induction motor is ____ that of a transformer.
-', '**Idea:** an induction motor has an air gap between stator and rotor, and its windings sit in slots. Much more of the flux takes paths that do not link both windings, so the leakage flux (and leakage reactance) is larger than in a transformer with its closed iron core **(A)**.
+', '**Answer: (A) more than.**
 
-**Also remember:** the air gap also makes the magnetising current of an induction motor 30-50% of full-load current, against 2-5% for a transformer.
+### The idea
+**Leakage flux** is flux that goes round only one of the two windings. It does not help to pass on power. It behaves like a coil in series: it costs voltage.
+
+- In a **transformer** both windings sit close together on the same closed iron core. The flux has an easy way, all in iron. Little gets lost.
+- In an **induction motor** the rotor must be able to turn. So there is an **air gap** between stator and rotor. For flux, air is a very hard way. Moreover the windings lie in slots, some distance apart. So much more flux takes a wrong way round.
+
+![Transformer: closed iron. Motor: an air gap between the two windings, so more flux leaks](fig:sol-jmaegcl-2023-42)
+
+```formula
+More leakage flux → more leakage reactance $X$ → more voltage drop, less torque.
+```
+
+So for the same kVA it is **more**. Option **(A)**.
+
+### Why not the others
+- **(B)** and **(C)** forget the air gap. **(C)** is the trap: we often say "an induction motor is a rotating transformer", and that is true for the principle, but not for the size of the leakage.
+
+**The same reason explains another number:** the no-load current. Transformer: 2 to 5% of the full-load current. Induction motor: **30 to 50%**, because the air gap needs so much magnetising.
+
+```remember
+Air gap → more leakage, more magnetising current, lower power factor. So the gap is made as small as possible: 0.3 to 1 mm.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q42.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-42', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For the same kVA rating, the leakage flux in an induction motor is that of a transformer.'), stem_md = 'For the same kVA rating, the leakage flux in an induction motor is ____ that of a transformer.
-', solution_md = '**Idea:** an induction motor has an air gap between stator and rotor, and its windings sit in slots. Much more of the flux takes paths that do not link both windings, so the leakage flux (and leakage reactance) is larger than in a transformer with its closed iron core **(A)**.
+', solution_md = '**Answer: (A) more than.**
 
-**Also remember:** the air gap also makes the magnetising current of an induction motor 30-50% of full-load current, against 2-5% for a transformer.
+### The idea
+**Leakage flux** is flux that goes round only one of the two windings. It does not help to pass on power. It behaves like a coil in series: it costs voltage.
+
+- In a **transformer** both windings sit close together on the same closed iron core. The flux has an easy way, all in iron. Little gets lost.
+- In an **induction motor** the rotor must be able to turn. So there is an **air gap** between stator and rotor. For flux, air is a very hard way. Moreover the windings lie in slots, some distance apart. So much more flux takes a wrong way round.
+
+![Transformer: closed iron. Motor: an air gap between the two windings, so more flux leaks](fig:sol-jmaegcl-2023-42)
+
+```formula
+More leakage flux → more leakage reactance $X$ → more voltage drop, less torque.
+```
+
+So for the same kVA it is **more**. Option **(A)**.
+
+### Why not the others
+- **(B)** and **(C)** forget the air gap. **(C)** is the trap: we often say "an induction motor is a rotating transformer", and that is true for the principle, but not for the size of the leakage.
+
+**The same reason explains another number:** the no-load current. Transformer: 2 to 5% of the full-load current. Induction motor: **30 to 50%**, because the air gap needs so much magnetising.
+
+```remember
+Air gap → more leakage, more magnetising current, lower power factor. So the gap is made as small as possible: 0.3 to 1 mm.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q42.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '42', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -34874,6 +35401,21 @@ coil b-b′ has its sides at the right and left.)
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'about the same as', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'None of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jmaegcl-2023-42', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 165">
+<rect x="40" y="25" width="120" height="100" rx="2" fill="#2f6bff" fill-opacity="0.14" stroke="#2f6bff" stroke-width="1.8"/>
+<rect x="70" y="52" width="60" height="46" rx="2" fill="none" fill-opacity="0.14" stroke="#2f6bff" stroke-width="1.8"/>
+<rect x="34" y="55" width="42" height="40" rx="2" fill="#d9822b" fill-opacity="0.4" stroke="#d9822b" stroke-width="1.8"/>
+<rect x="124" y="55" width="42" height="40" rx="2" fill="#e5484d" fill-opacity="0.4" stroke="#e5484d" stroke-width="1.8"/>
+<text x="100.0" y="145.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">closed iron: little leaks</text>
+<circle cx="310.0" cy="75.0" r="58.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="310.0" cy="75.0" r="40.0" stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<circle cx="310.0" cy="75.0" r="33.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.18"/>
+<text x="310.0" y="75.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">rotor</text>
+<line x1="395.0" y1="30.0" x2="358.3" y2="56.7" stroke="#d9822b" stroke-width="2.2"/><polygon points="351.0,62.0 355.9,53.4 360.7,60.0" fill="#d9822b"/>
+<text x="398.0" y="20.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#d9822b">air gap</text>
+<text x="310.0" y="151.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">much more leaks</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em6-equivalent-torque');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';

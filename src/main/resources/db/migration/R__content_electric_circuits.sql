@@ -25763,23 +25763,73 @@ $M_\text{max}$ = geometric mean $\sqrt{L_1L_2}$. In series: helping $L_1 + L_2 +
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Two identical dimensions of metallic wires connected in series. If the conductivities of both the conductors are $\sigma1$ and $\sigma2$, what is the...', 'Two identical dimensions of metallic wires connected in series. If the conductivities of both the conductors are $\sigma_1$ and $\sigma_2$, what is the effective conductivity of the combination?
-', '**Idea:** each wire has $R = \dfrac{l}{\sigma A}$. In series the length doubles, so the combination is a wire of length $2l$ and area $A$.
+', '**Answer: (D) $\dfrac{2\sigma_1\sigma_2}{\sigma_1 + \sigma_2}$.**
 
-**Steps:**
-1. $R_{total} = \dfrac{l}{A}\left(\dfrac{1}{\sigma_1} + \dfrac{1}{\sigma_2}\right) = \dfrac{2l}{\sigma_e A}$.
-2. $\sigma_e = \dfrac{2}{1/\sigma_1 + 1/\sigma_2} = \dfrac{2\sigma_1\sigma_2}{\sigma_1 + \sigma_2}$ **(D)**.
+### The idea
+Two wires of the same length and thickness, but different metals, are joined end to end. We want **one** metal that would do the same job over the whole length.
 
-**Trap:** (C) forgets that the length doubled.
+In series **resistances** add. But we are given **conductivities**. So go from conductivity to resistance, add, and go back.
+
+![Two wires of length l in series act like one wire of length 2l](fig:sol-jephe-2025-2)
+
+```formula
+$$R = \frac{l}{\sigma A}$$
+```
+
+### This question, step by step
+1. $R_1 + R_2 = \dfrac{l}{\sigma_1A} + \dfrac{l}{\sigma_2A}$.
+2. The replacement has length **2l**: $R = \dfrac{2l}{\sigma A}$.
+3. Set them equal: $\dfrac{2}{\sigma} = \dfrac{1}{\sigma_1} + \dfrac{1}{\sigma_2} = \dfrac{\sigma_1 + \sigma_2}{\sigma_1\sigma_2}$.
+4. $\sigma = \dfrac{2\sigma_1\sigma_2}{\sigma_1 + \sigma_2}$. Option **(D)**.
+
+### Test with equal metals
+If $\sigma_1 = \sigma_2 = \sigma$, the result must be $\sigma$. (D): $\dfrac{2\sigma^2}{2\sigma} = \sigma$ ✓. (C): $\dfrac\sigma2$ ✗. (A): $2\sigma$ ✗.
+
+### Why not the others
+- **(C)** is the main trap. It has lost the 2: the length of the pair is $2l$, not $l$.
+- **(A)** adds the conductivities. (For wires side by side it would be the **mean**, $\dfrac{\sigma_1 + \sigma_2}{2}$.)
+- **(B)** has the unit of a resistivity, not of a conductivity.
+
+```remember
+It is the same formula as the average speed for two equal distances: $\dfrac{2v_1v_2}{v_1 + v_2}$. The harmonic mean.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q2.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'jephe-2025-2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two identical dimensions of metallic wires connected in series. If the conductivities of both the conductors are $\sigma1$ and $\sigma2$, what is the...'), stem_md = 'Two identical dimensions of metallic wires connected in series. If the conductivities of both the conductors are $\sigma_1$ and $\sigma_2$, what is the effective conductivity of the combination?
-', solution_md = '**Idea:** each wire has $R = \dfrac{l}{\sigma A}$. In series the length doubles, so the combination is a wire of length $2l$ and area $A$.
+', solution_md = '**Answer: (D) $\dfrac{2\sigma_1\sigma_2}{\sigma_1 + \sigma_2}$.**
 
-**Steps:**
-1. $R_{total} = \dfrac{l}{A}\left(\dfrac{1}{\sigma_1} + \dfrac{1}{\sigma_2}\right) = \dfrac{2l}{\sigma_e A}$.
-2. $\sigma_e = \dfrac{2}{1/\sigma_1 + 1/\sigma_2} = \dfrac{2\sigma_1\sigma_2}{\sigma_1 + \sigma_2}$ **(D)**.
+### The idea
+Two wires of the same length and thickness, but different metals, are joined end to end. We want **one** metal that would do the same job over the whole length.
 
-**Trap:** (C) forgets that the length doubled.
+In series **resistances** add. But we are given **conductivities**. So go from conductivity to resistance, add, and go back.
+
+![Two wires of length l in series act like one wire of length 2l](fig:sol-jephe-2025-2)
+
+```formula
+$$R = \frac{l}{\sigma A}$$
+```
+
+### This question, step by step
+1. $R_1 + R_2 = \dfrac{l}{\sigma_1A} + \dfrac{l}{\sigma_2A}$.
+2. The replacement has length **2l**: $R = \dfrac{2l}{\sigma A}$.
+3. Set them equal: $\dfrac{2}{\sigma} = \dfrac{1}{\sigma_1} + \dfrac{1}{\sigma_2} = \dfrac{\sigma_1 + \sigma_2}{\sigma_1\sigma_2}$.
+4. $\sigma = \dfrac{2\sigma_1\sigma_2}{\sigma_1 + \sigma_2}$. Option **(D)**.
+
+### Test with equal metals
+If $\sigma_1 = \sigma_2 = \sigma$, the result must be $\sigma$. (D): $\dfrac{2\sigma^2}{2\sigma} = \sigma$ ✓. (C): $\dfrac\sigma2$ ✗. (A): $2\sigma$ ✗.
+
+### Why not the others
+- **(C)** is the main trap. It has lost the 2: the length of the pair is $2l$, not $l$.
+- **(A)** adds the conductivities. (For wires side by side it would be the **mean**, $\dfrac{\sigma_1 + \sigma_2}{2}$.)
+- **(B)** has the unit of a resistivity, not of a conductivity.
+
+```remember
+It is the same formula as the average speed for two equal distances: $\dfrac{2v_1v_2}{v_1 + v_2}$. The harmonic mean.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q2.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25790,6 +25840,16 @@ $M_\text{max}$ = geometric mean $\sqrt{L_1L_2}$. In series: helping $L_1 + L_2 +
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{\sigma_1\sigma_2}{\sigma_1 + \sigma_2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{2\sigma_1\sigma_2}{\sigma_1 + \sigma_2}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jephe-2025-2', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 130">
+<rect x="40" y="25" width="160" height="26" rx="2" fill="#2f6bff" fill-opacity="0.25" stroke="#2f6bff" stroke-width="1.8"/>
+<rect x="200" y="25" width="160" height="26" rx="2" fill="#e5484d" fill-opacity="0.25" stroke="#e5484d" stroke-width="1.8"/>
+<text x="120.0" y="38.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">σ₁, length l</text>
+<text x="280.0" y="38.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">σ₂, length l</text>
+<text x="200.0" y="68.0" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="currentColor">=</text>
+<rect x="40" y="85" width="320" height="26" rx="2" fill="#1f9d55" fill-opacity="0.25" stroke="#1f9d55" stroke-width="1.8"/>
+<text x="200.0" y="98.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">σ, length 2l</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec1-resistor');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
@@ -38077,25 +38137,73 @@ For time $t < 0$, the circuit is at steady state with the switch K in closed con
     VALUES (subj, tid, 'NUMERICAL', 'In the circuit shown below, if the frequency $f = 50$ Hz, the current $i(t)$ is (Figure in words: four branches meet at one node. A current of $(3 + j4)$ A...', 'In the circuit shown below, if the frequency $f = 50$ Hz, the current $i(t)$ is
 
 *(Figure in words: four branches meet at one node. A current of $(3 + j4)$ A leaves the node along one branch, $(2 + j5)$ A enters along another, 2 A enters along a third, and $i(t)$ A leaves along the fourth. The currents are phasors in rms.)*
-', '**Idea:** KCL holds for phasors: the sum of the currents entering equals the sum leaving.
+', '**Answer: (C) $1.414\cos(100\pi t + 45°)$ A.**
 
-**Steps:**
-1. $(2 + j5) + 2 = (3 + j4) + I$, so $I = 1 + j1 = \sqrt2\angle 45°$ A.
-2. $\omega = 2\pi \times 50 = 100\pi$ rad/s, so $i(t) = 1.414\cos(100\pi t + 45°)$ A **(C)** (written with the phasor magnitude as the amplitude, as the options do).
+### The idea
+At a junction nothing is lost: what flows **in** must flow **out**. This is Kirchhoff''s current law. For ac it holds for the phasors, because they carry size and timing together.
 
-**Trap:** (A) uses $50\pi$ instead of $2\pi f = 100\pi$.
+![In: 2 + j5 and 2. Out: 3 + j4 and I](fig:sol-uto-2025-12)
+
+```formula
+Sum of currents in = sum of currents out
+```
+
+### This question, step by step
+1. In: $(2 + j5) + 2 = 4 + j5$.
+2. Out: $(3 + j4) + I$.
+3. $I = (4 + j5) - (3 + j4) = 1 + j1$.
+4. Size: $\sqrt{1^2 + 1^2} = 1.414$. Angle: 45°.
+5. Frequency: $\omega = 2\pi \times 50 = 100\pi$.
+6. $i(t) = 1.414\cos(100\pi t + 45°)$. Option **(C)**.
+
+### Why not the others
+- **(D)** has −45°. Both parts of $1 + j1$ are positive, so the angle is positive. This is the main trap.
+- **(A)** has $50\pi t$: that is 25 Hz. It is out at once.
+- **(B)** has a wrong size.
+
+**A fine point:** the question says that the phasors are r.m.s. values. Then, strictly, the peak in the time formula would be $1.414 \times \sqrt2 = 2$ A. No option has 2. The official answer takes the phasor size directly as the number in front of the cosine. Among the options only (C) has the right frequency and the right angle.
+
+```remember
+Check frequency first ($2\pi f$), then the sign of the angle. Often this alone decides.
+```
+
+**Asked before (APSC):** UTO 2025 Q12.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'uto-2025-12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown below, if the frequency $f = 50$ Hz, the current $i(t)$ is (Figure in words: four branches meet at one node. A current of $(3 + j4)$ A...'), stem_md = 'In the circuit shown below, if the frequency $f = 50$ Hz, the current $i(t)$ is
 
 *(Figure in words: four branches meet at one node. A current of $(3 + j4)$ A leaves the node along one branch, $(2 + j5)$ A enters along another, 2 A enters along a third, and $i(t)$ A leaves along the fourth. The currents are phasors in rms.)*
-', solution_md = '**Idea:** KCL holds for phasors: the sum of the currents entering equals the sum leaving.
+', solution_md = '**Answer: (C) $1.414\cos(100\pi t + 45°)$ A.**
 
-**Steps:**
-1. $(2 + j5) + 2 = (3 + j4) + I$, so $I = 1 + j1 = \sqrt2\angle 45°$ A.
-2. $\omega = 2\pi \times 50 = 100\pi$ rad/s, so $i(t) = 1.414\cos(100\pi t + 45°)$ A **(C)** (written with the phasor magnitude as the amplitude, as the options do).
+### The idea
+At a junction nothing is lost: what flows **in** must flow **out**. This is Kirchhoff''s current law. For ac it holds for the phasors, because they carry size and timing together.
 
-**Trap:** (A) uses $50\pi$ instead of $2\pi f = 100\pi$.
+![In: 2 + j5 and 2. Out: 3 + j4 and I](fig:sol-uto-2025-12)
+
+```formula
+Sum of currents in = sum of currents out
+```
+
+### This question, step by step
+1. In: $(2 + j5) + 2 = 4 + j5$.
+2. Out: $(3 + j4) + I$.
+3. $I = (4 + j5) - (3 + j4) = 1 + j1$.
+4. Size: $\sqrt{1^2 + 1^2} = 1.414$. Angle: 45°.
+5. Frequency: $\omega = 2\pi \times 50 = 100\pi$.
+6. $i(t) = 1.414\cos(100\pi t + 45°)$. Option **(C)**.
+
+### Why not the others
+- **(D)** has −45°. Both parts of $1 + j1$ are positive, so the angle is positive. This is the main trap.
+- **(A)** has $50\pi t$: that is 25 Hz. It is out at once.
+- **(B)** has a wrong size.
+
+**A fine point:** the question says that the phasors are r.m.s. values. Then, strictly, the peak in the time formula would be $1.414 \times \sqrt2 = 2$ A. No option has 2. The official answer takes the phasor size directly as the number in front of the cosine. Among the options only (C) has the right frequency and the right angle.
+
+```remember
+Check frequency first ($2\pi f$), then the sign of the angle. Often this alone decides.
+```
+
+**Asked before (APSC):** UTO 2025 Q12.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -38106,6 +38214,18 @@ For time $t < 0$, the circuit is at steady state with the switch K in closed con
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$1.414\cos(100\pi t + 45°)$ A', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$1.414\cos(100\pi t - 45°)$ A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-uto-2025-12', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 175">
+<circle cx="200.0" cy="88.0" r="7" fill="#d9822b"/>
+<line x1="70.0" y1="88.0" x2="181.0" y2="88.0" stroke="#2f6bff" stroke-width="2.8"/><polygon points="190.0,88.0 181.0,92.0 181.0,84.0" fill="#2f6bff"/>
+<line x1="200.0" y1="20.0" x2="200.0" y2="69.0" stroke="#2f6bff" stroke-width="2.8"/><polygon points="200.0,78.0 195.9,69.0 204.1,69.0" fill="#2f6bff"/>
+<line x1="210.0" y1="88.0" x2="321.0" y2="88.0" stroke="#e5484d" stroke-width="2.8"/><polygon points="330.0,88.0 321.0,92.0 321.0,84.0" fill="#e5484d"/>
+<line x1="200.0" y1="98.0" x2="200.0" y2="149.0" stroke="#1f9d55" stroke-width="3.2"/><polygon points="200.0,158.0 195.9,149.0 204.1,149.0" fill="#1f9d55"/>
+<text x="125.0" y="72.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">2 + j5 in</text>
+<text x="212.0" y="38.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">2 in</text>
+<text x="275.0" y="72.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">3 + j4 out</text>
+<text x="212.0" y="138.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">I = 1 + j1 out</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec6-phasors');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';

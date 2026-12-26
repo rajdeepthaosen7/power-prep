@@ -24993,23 +24993,63 @@ Only zeros **on the $j\omega$ axis** block a sine wave: a factor $(s^2 + a^2)$ o
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The transfer function of a system is $\dfrac{Vo(s)}{Vi(s)} = \dfrac{1 - s}{1 + s}$. Let the output be $vo(t) = Vm\sin(\omega t + \phi)$ for the input $vi(t)...', 'The transfer function of a system is $\dfrac{V_o(s)}{V_i(s)} = \dfrac{1 - s}{1 + s}$. Let the output be $v_o(t) = V_m\sin(\omega t + \phi)$ for the input $v_i(t) = V_m\sin(\omega t)$. Then the minimum and maximum values of $\phi$ (in radians) are respectively
-', '**Idea:** All-pass: magnitude 1; phase $= -2\tan^{-1}\omega$.
+', '**Answer: (D) $-\pi$ and 0.**
 
-**Steps:** $\omega = 0$: $\phi = 0$ (max). $\omega \to \infty$: $\phi \to -\pi$ (min). **$-\pi$ and 0.**
+### The idea
+This system lets every frequency pass with the **same size**. Only the timing changes. It is called an **all-pass**.
 
-**Trap:** Counting only the pole''s −90°; the RHP zero adds another −90°.
+Why the same size? Top: $|1 - j\omega| = \sqrt{1 + \omega^2}$. Bottom: $|1 + j\omega| = \sqrt{1 + \omega^2}$. Equal, so the ratio is 1.
 
-**Also remember:** a RHP zero makes a system **non-minimum phase**.
+And the phase? The top turns by $-\tan^{-1}\omega$. The bottom, being below, turns also by $-\tan^{-1}\omega$. They **add**.
+
+```formula
+$$\phi = -\tan^{-1}\omega - \tan^{-1}\omega = -2\tan^{-1}\omega$$
+```
+
+![The phase starts at 0 and sinks towards −180°](fig:sol-gate-2017-1-6)
+
+### This question, step by step
+1. Slowest, $\omega = 0$: $\phi = 0$. This is the **maximum**.
+2. Fastest, $\omega \to \infty$: $\tan^{-1}\omega \to 90°$, so $\phi \to -180° = -\pi$. This is the **minimum**.
+3. "Minimum and maximum": $-\pi$ and 0. Option **(D)**.
+
+### Why not the others
+- **(B)** $-\dfrac\pi2$ and 0 counts only the pole. This is the main trap. The zero at $+1$ does not give back its 90°, it takes another 90°.
+- **(A)** and **(C)** have positive angles. The output would come before the input. That does not happen here.
+
+```remember
+Zero in the **left** half: lifts the phase. Zero in the **right** half: lowers it, like a pole. Such systems are called non-minimum phase.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2017-1-6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The transfer function of a system is $\dfrac{Vo(s)}{Vi(s)} = \dfrac{1 - s}{1 + s}$. Let the output be $vo(t) = Vm\sin(\omega t + \phi)$ for the input $vi(t)...'), stem_md = 'The transfer function of a system is $\dfrac{V_o(s)}{V_i(s)} = \dfrac{1 - s}{1 + s}$. Let the output be $v_o(t) = V_m\sin(\omega t + \phi)$ for the input $v_i(t) = V_m\sin(\omega t)$. Then the minimum and maximum values of $\phi$ (in radians) are respectively
-', solution_md = '**Idea:** All-pass: magnitude 1; phase $= -2\tan^{-1}\omega$.
+', solution_md = '**Answer: (D) $-\pi$ and 0.**
 
-**Steps:** $\omega = 0$: $\phi = 0$ (max). $\omega \to \infty$: $\phi \to -\pi$ (min). **$-\pi$ and 0.**
+### The idea
+This system lets every frequency pass with the **same size**. Only the timing changes. It is called an **all-pass**.
 
-**Trap:** Counting only the pole''s −90°; the RHP zero adds another −90°.
+Why the same size? Top: $|1 - j\omega| = \sqrt{1 + \omega^2}$. Bottom: $|1 + j\omega| = \sqrt{1 + \omega^2}$. Equal, so the ratio is 1.
 
-**Also remember:** a RHP zero makes a system **non-minimum phase**.
+And the phase? The top turns by $-\tan^{-1}\omega$. The bottom, being below, turns also by $-\tan^{-1}\omega$. They **add**.
+
+```formula
+$$\phi = -\tan^{-1}\omega - \tan^{-1}\omega = -2\tan^{-1}\omega$$
+```
+
+![The phase starts at 0 and sinks towards −180°](fig:sol-gate-2017-1-6)
+
+### This question, step by step
+1. Slowest, $\omega = 0$: $\phi = 0$. This is the **maximum**.
+2. Fastest, $\omega \to \infty$: $\tan^{-1}\omega \to 90°$, so $\phi \to -180° = -\pi$. This is the **minimum**.
+3. "Minimum and maximum": $-\pi$ and 0. Option **(D)**.
+
+### Why not the others
+- **(B)** $-\dfrac\pi2$ and 0 counts only the pole. This is the main trap. The zero at $+1$ does not give back its 90°, it takes another 90°.
+- **(A)** and **(C)** have positive angles. The output would come before the input. That does not happen here.
+
+```remember
+Zero in the **left** half: lifts the phase. Zero in the **right** half: lowers it, like a pole. Such systems are called non-minimum phase.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017-1-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '6', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25020,6 +25060,22 @@ Only zeros **on the $j\omega$ axis** block a sine wave: a factor $(s^2 + a^2)$ o
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0 and $\dfrac{\pi}{2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$-\pi$ and 0', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2017-1-6', '<svg xmlns="http://www.w3.org/2000/svg" width="410" viewBox="0 0 410 185">
+<line x1="60.0" y1="32.4" x2="360.0" y2="32.4" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="362.0,32.4 356.0,29.4 356.0,35.4" fill="currentColor"/>
+<line x1="60.0" y1="150.0" x2="60.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,10.0 57.0,16.0 63.0,16.0" fill="currentColor"/>
+<text x="66.0" y="12.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">phase</text>
+<polyline points="60.0,32.4 61.8,35.9 63.6,39.5 65.4,42.9 67.2,46.4 69.1,49.8 70.9,53.1 72.7,56.3 74.5,59.4 76.3,62.4 78.1,65.3 79.9,68.1 81.8,70.7 83.6,73.3 85.4,75.7 87.2,78.0 89.0,80.2 90.8,82.4 92.6,84.4 94.4,86.3 96.2,88.1 98.1,89.8 99.9,91.5 101.7,93.0 103.5,94.5 105.3,95.9 107.1,97.3 108.9,98.6 110.8,99.8 112.6,101.0 114.4,102.1 116.2,103.2 118.0,104.2 119.8,105.2 121.6,106.1 123.4,107.0 125.2,107.8 127.1,108.7 128.9,109.4 130.7,110.2 132.5,110.9 134.3,111.6 136.1,112.3 137.9,112.9 139.8,113.5 141.6,114.1 143.4,114.7 145.2,115.3 147.0,115.8 148.8,116.3 150.6,116.8 152.4,117.3 154.2,117.8 156.1,118.2 157.9,118.6 159.7,119.1 161.5,119.5 163.3,119.9 165.1,120.3 166.9,120.6 168.8,121.0 170.6,121.3 172.4,121.7 174.2,122.0 176.0,122.3 177.8,122.6 179.6,122.9 181.4,123.2 183.2,123.5 185.1,123.8 186.9,124.1 188.7,124.3 190.5,124.6 192.3,124.8 194.1,125.1 195.9,125.3 197.8,125.6 199.6,125.8 201.4,126.0 203.2,126.2 205.0,126.4 206.8,126.6 208.6,126.8 210.4,127.0 212.2,127.2 214.1,127.4 215.9,127.6 217.7,127.8 219.5,128.0 221.3,128.1 223.1,128.3 224.9,128.5 226.8,128.6 228.6,128.8 230.4,128.9 232.2,129.1 234.0,129.2 235.8,129.4 237.6,129.5 239.4,129.7 241.2,129.8 243.1,129.9 244.9,130.1 246.7,130.2 248.5,130.3 250.3,130.5 252.1,130.6 253.9,130.7 255.8,130.8 257.6,130.9 259.4,131.1 261.2,131.2 263.0,131.3 264.8,131.4 266.6,131.5 268.4,131.6 270.2,131.7 272.1,131.8 273.9,131.9 275.7,132.0 277.5,132.1 279.3,132.2 281.1,132.3 282.9,132.4 284.8,132.5 286.6,132.6 288.4,132.6 290.2,132.7 292.0,132.8 293.8,132.9 295.6,133.0 297.4,133.1 299.2,133.1 301.1,133.2 302.9,133.3 304.7,133.4 306.5,133.5 308.3,133.5 310.1,133.6 311.9,133.7 313.8,133.7 315.6,133.8 317.4,133.9 319.2,134.0 321.0,134.0 322.8,134.1 324.6,134.2 326.4,134.2 328.2,134.3 330.1,134.3 331.9,134.4 333.7,134.5 335.5,134.5 337.3,134.6 339.1,134.6 340.9,134.7 342.8,134.8 344.6,134.8 346.4,134.9 348.2,134.9 350.0,135.0" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="60.0,143.8 350.0,143.8" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<circle cx="60.0" cy="32.4" r="4.5" fill="#1f9d55"/>
+<text x="54.0" y="143.8" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">−180°</text>
+<text x="50.0" y="32.4" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">0</text>
+<circle cx="96.2" cy="88.1" r="4.5" fill="#d9822b"/>
+<text x="106.2" y="88.1" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b">ω = 1: −90°</text>
+<text x="350.0" y="46.4" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ω</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct5-basics');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -25035,23 +25091,61 @@ Only zeros **on the $j\omega$ axis** block a sine wave: a factor $(s^2 + a^2)$ o
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Bode magnitude plot of a first order stable system is constant with frequency. The asymptotic value of the high frequency phase, for the system, is...', 'The Bode magnitude plot of a first order stable system is constant with frequency. The asymptotic value of the high frequency phase, for the system, is −180°. This system has
-', '**Idea:** Flat magnitude ⇒ a pole and a zero at the same corner (they cancel in magnitude).
+', '**Answer: (A) one LHP pole and one RHP zero at the same frequency.**
 
-**Steps:** Phase −180° at high frequency: the LHP pole gives −90° and the zero must also give −90° → it is a **RHP** zero: $\dfrac{1 - s/a}{1 + s/a}$ **(A)**.
+### The idea
+Two clues are given:
 
-**Trap:** (B) gives 0° phase (perfect cancellation).
+1. **The gain is flat** for all frequencies. A pole bends the gain down, a zero bends it up. To stay flat, a pole and a zero must sit at the **same** frequency and cancel each other''s bend.
+2. **The phase goes to −180°.** One pole in the left half (LHP) gives −90°. The other −90° must come from the zero.
 
-**Also remember:** first-order means one pole; stable means LHP.
+Does a zero not **lift** the phase? A normal one, in the left half, does: +90°. But a zero in the **right** half (RHP) lowers it by 90°.
+
+![Same size, but the phase: pole −90°, right-half zero another −90°](fig:sol-gate-2022-17)
+
+```formula
+$$G = \frac{1 - s/a}{1 + s/a}: \quad |G| = 1, \qquad \angle G = -2\tan^{-1}\frac\omega a \to -180°$$
+```
+
+So option **(A)**.
+
+### Why not the others
+- **(B)** With a left-half zero at the same place, pole and zero cancel completely. $G = 1$, phase 0° everywhere. This is the main trap.
+- **(C)** Two poles and one zero cannot give a flat gain. It would fall at the end. And it is not first order.
+- **(D)** Poles in the right half mean unstable. The question says "stable".
+
+```remember
+Flat gain + falling phase = **all-pass**. Right-half zero: gain like a zero, phase like a pole.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2022-17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Bode magnitude plot of a first order stable system is constant with frequency. The asymptotic value of the high frequency phase, for the system, is...'), stem_md = 'The Bode magnitude plot of a first order stable system is constant with frequency. The asymptotic value of the high frequency phase, for the system, is −180°. This system has
-', solution_md = '**Idea:** Flat magnitude ⇒ a pole and a zero at the same corner (they cancel in magnitude).
+', solution_md = '**Answer: (A) one LHP pole and one RHP zero at the same frequency.**
 
-**Steps:** Phase −180° at high frequency: the LHP pole gives −90° and the zero must also give −90° → it is a **RHP** zero: $\dfrac{1 - s/a}{1 + s/a}$ **(A)**.
+### The idea
+Two clues are given:
 
-**Trap:** (B) gives 0° phase (perfect cancellation).
+1. **The gain is flat** for all frequencies. A pole bends the gain down, a zero bends it up. To stay flat, a pole and a zero must sit at the **same** frequency and cancel each other''s bend.
+2. **The phase goes to −180°.** One pole in the left half (LHP) gives −90°. The other −90° must come from the zero.
 
-**Also remember:** first-order means one pole; stable means LHP.
+Does a zero not **lift** the phase? A normal one, in the left half, does: +90°. But a zero in the **right** half (RHP) lowers it by 90°.
+
+![Same size, but the phase: pole −90°, right-half zero another −90°](fig:sol-gate-2022-17)
+
+```formula
+$$G = \frac{1 - s/a}{1 + s/a}: \quad |G| = 1, \qquad \angle G = -2\tan^{-1}\frac\omega a \to -180°$$
+```
+
+So option **(A)**.
+
+### Why not the others
+- **(B)** With a left-half zero at the same place, pole and zero cancel completely. $G = 1$, phase 0° everywhere. This is the main trap.
+- **(C)** Two poles and one zero cannot give a flat gain. It would fall at the end. And it is not first order.
+- **(D)** Poles in the right half mean unstable. The question says "stable".
+
+```remember
+Flat gain + falling phase = **all-pass**. Right-half zero: gain like a zero, phase like a pole.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25062,6 +25156,22 @@ Only zeros **on the $j\omega$ axis** block a sine wave: a factor $(s^2 + a^2)$ o
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'two LHP poles and one RHP zero.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'two RHP poles and one LHP zero.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2022-17', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 195">
+<line x1="200.0" y1="68.3" x2="350.0" y2="68.3" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="352.0,68.3 346.0,65.3 346.0,71.3" fill="currentColor"/>
+<line x1="200.0" y1="160.0" x2="200.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="200.0,10.0 197.0,16.0 203.0,16.0" fill="currentColor"/>
+<text x="206.0" y="12.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">phase</text>
+<polyline points="60.0,68.6 61.7,68.6 63.5,68.6 65.2,68.6 67.0,68.6 68.8,68.6 70.5,68.7 72.2,68.7 74.0,68.7 75.8,68.7 77.5,68.8 79.2,68.8 81.0,68.8 82.8,68.9 84.5,68.9 86.2,68.9 88.0,69.0 89.8,69.0 91.5,69.1 93.2,69.1 95.0,69.2 96.8,69.2 98.5,69.3 100.2,69.3 102.0,69.4 103.8,69.4 105.5,69.5 107.2,69.6 109.0,69.7 110.8,69.7 112.5,69.8 114.2,69.9 116.0,70.0 117.8,70.1 119.5,70.2 121.2,70.3 123.0,70.5 124.8,70.6 126.5,70.7 128.2,70.9 130.0,71.0 131.8,71.2 133.5,71.4 135.2,71.5 137.0,71.7 138.8,71.9 140.5,72.2 142.2,72.4 144.0,72.6 145.8,72.9 147.5,73.1 149.2,73.4 151.0,73.7 152.8,74.0 154.5,74.4 156.2,74.7 158.0,75.1 159.8,75.5 161.5,75.9 163.2,76.3 165.0,76.7 166.8,77.2 168.5,77.7 170.2,78.2 172.0,78.8 173.8,79.3 175.5,79.9 177.2,80.5 179.0,81.1 180.8,81.8 182.5,82.4 184.2,83.1 186.0,83.8 187.8,84.6 189.5,85.3 191.2,86.1 193.0,86.8 194.8,87.6 196.5,88.4 198.2,89.2 200.0,90.0 201.8,90.8 203.5,91.6 205.2,92.4 207.0,93.2 208.8,93.9 210.5,94.7 212.2,95.4 214.0,96.2 215.8,96.9 217.5,97.6 219.2,98.2 221.0,98.9 222.8,99.5 224.5,100.1 226.2,100.7 228.0,101.2 229.8,101.8 231.5,102.3 233.2,102.8 235.0,103.3 236.8,103.7 238.5,104.1 240.2,104.5 242.0,104.9 243.8,105.3 245.5,105.6 247.2,106.0 249.0,106.3 250.8,106.6 252.5,106.9 254.2,107.1 256.0,107.4 257.8,107.6 259.5,107.8 261.2,108.1 263.0,108.3 264.8,108.5 266.5,108.6 268.2,108.8 270.0,109.0 271.8,109.1 273.5,109.3 275.2,109.4 277.0,109.5 278.8,109.7 280.5,109.8 282.2,109.9 284.0,110.0 285.8,110.1 287.5,110.2 289.2,110.3 291.0,110.3 292.8,110.4 294.5,110.5 296.2,110.6 298.0,110.6 299.8,110.7 301.5,110.7 303.2,110.8 305.0,110.8 306.8,110.9 308.5,110.9 310.2,111.0 312.0,111.0 313.8,111.1 315.5,111.1 317.2,111.1 319.0,111.2 320.8,111.2 322.5,111.2 324.2,111.3 326.0,111.3 327.8,111.3 329.5,111.3 331.2,111.4 333.0,111.4 334.8,111.4 336.5,111.4 338.2,111.4 340.0,111.4" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polyline points="60.0,68.8 61.7,68.9 63.5,68.9 65.2,68.9 67.0,69.0 68.8,69.0 70.5,69.1 72.2,69.1 74.0,69.2 75.8,69.2 77.5,69.3 79.2,69.3 81.0,69.4 82.8,69.4 84.5,69.5 86.2,69.6 88.0,69.7 89.8,69.7 91.5,69.8 93.2,69.9 95.0,70.0 96.8,70.1 98.5,70.2 100.2,70.4 102.0,70.5 103.8,70.6 105.5,70.7 107.2,70.9 109.0,71.0 110.8,71.2 112.5,71.4 114.2,71.6 116.0,71.8 117.8,72.0 119.5,72.2 121.2,72.4 123.0,72.7 124.8,72.9 126.5,73.2 128.2,73.5 130.0,73.8 131.8,74.1 133.5,74.5 135.2,74.8 137.0,75.2 138.8,75.6 140.5,76.0 142.2,76.5 144.0,77.0 145.8,77.5 147.5,78.0 149.2,78.6 151.0,79.2 152.8,79.8 154.5,80.5 156.2,81.2 158.0,81.9 159.8,82.7 161.5,83.5 163.2,84.3 165.0,85.2 166.8,86.2 168.5,87.1 170.2,88.2 172.0,89.2 173.8,90.4 175.5,91.5 177.2,92.7 179.0,94.0 180.8,95.3 182.5,96.6 184.2,98.0 186.0,99.4 187.8,100.9 189.5,102.4 191.2,103.9 193.0,105.4 194.8,107.0 196.5,108.5 198.2,110.1 200.0,111.7 201.8,113.3 203.5,114.9 205.2,116.5 207.0,118.0 208.8,119.6 210.5,121.1 212.2,122.6 214.0,124.0 215.8,125.5 217.5,126.8 219.2,128.2 221.0,129.5 222.8,130.7 224.5,131.9 226.2,133.1 228.0,134.2 229.8,135.3 231.5,136.3 233.2,137.3 235.0,138.2 236.8,139.1 238.5,140.0 240.2,140.8 242.0,141.6 243.8,142.3 245.5,143.0 247.2,143.7 249.0,144.3 250.8,144.9 252.5,145.4 254.2,146.0 256.0,146.5 257.8,147.0 259.5,147.4 261.2,147.8 263.0,148.2 264.8,148.6 266.5,149.0 268.2,149.3 270.0,149.7 271.8,150.0 273.5,150.3 275.2,150.5 277.0,150.8 278.8,151.0 280.5,151.3 282.2,151.5 284.0,151.7 285.8,151.9 287.5,152.1 289.2,152.2 291.0,152.4 292.8,152.6 294.5,152.7 296.2,152.8 298.0,153.0 299.8,153.1 301.5,153.2 303.2,153.3 305.0,153.4 306.8,153.5 308.5,153.6 310.2,153.7 312.0,153.8 313.8,153.9 315.5,153.9 317.2,154.0 319.0,154.1 320.8,154.1 322.5,154.2 324.2,154.2 326.0,154.3 327.8,154.3 329.5,154.4 331.2,154.4 333.0,154.5 334.8,154.5 336.5,154.6 338.2,154.6 340.0,154.6" fill="none" stroke="#e5484d" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="60.0,68.0 61.7,68.0 63.5,68.0 65.2,67.9 67.0,67.9 68.8,67.9 70.5,67.9 72.2,67.9 74.0,67.8 75.8,67.8 77.5,67.8 79.2,67.8 81.0,67.7 82.8,67.7 84.5,67.7 86.2,67.6 88.0,67.6 89.8,67.5 91.5,67.5 93.2,67.5 95.0,67.4 96.8,67.3 98.5,67.3 100.2,67.2 102.0,67.2 103.8,67.1 105.5,67.0 107.2,67.0 109.0,66.9 110.8,66.8 112.5,66.7 114.2,66.6 116.0,66.5 117.8,66.4 119.5,66.3 121.2,66.2 123.0,66.1 124.8,66.0 126.5,65.8 128.2,65.7 130.0,65.5 131.8,65.4 133.5,65.2 135.2,65.0 137.0,64.8 138.8,64.6 140.5,64.4 142.2,64.2 144.0,63.9 145.8,63.7 147.5,63.4 149.2,63.1 151.0,62.8 152.8,62.5 154.5,62.2 156.2,61.8 158.0,61.5 159.8,61.1 161.5,60.7 163.2,60.3 165.0,59.8 166.8,59.3 168.5,58.8 170.2,58.3 172.0,57.8 173.8,57.2 175.5,56.7 177.2,56.1 179.0,55.4 180.8,54.8 182.5,54.1 184.2,53.4 186.0,52.7 187.8,52.0 189.5,51.2 191.2,50.5 193.0,49.7 194.8,48.9 196.5,48.1 198.2,47.3 200.0,46.6 201.8,45.8 203.5,45.0 205.2,44.2 207.0,43.4 208.8,42.6 210.5,41.9 212.2,41.1 214.0,40.4 215.8,39.7 217.5,39.0 219.2,38.3 221.0,37.7 222.8,37.1 224.5,36.4 226.2,35.9 228.0,35.3 229.8,34.8 231.5,34.3 233.2,33.8 235.0,33.3 236.8,32.9 238.5,32.4 240.2,32.0 242.0,31.6 243.8,31.3 245.5,30.9 247.2,30.6 249.0,30.3 250.8,30.0 252.5,29.7 254.2,29.4 256.0,29.2 257.8,28.9 259.5,28.7 261.2,28.5 263.0,28.3 264.8,28.1 266.5,27.9 268.2,27.7 270.0,27.6 271.8,27.4 273.5,27.3 275.2,27.1 277.0,27.0 278.8,26.9 280.5,26.8 282.2,26.7 284.0,26.6 285.8,26.5 287.5,26.4 289.2,26.3 291.0,26.2 292.8,26.1 294.5,26.1 296.2,26.0 298.0,25.9 299.8,25.9 301.5,25.8 303.2,25.8 305.0,25.7 306.8,25.7 308.5,25.6 310.2,25.6 312.0,25.5 313.8,25.5 315.5,25.4 317.2,25.4 319.0,25.4 320.8,25.3 322.5,25.3 324.2,25.3 326.0,25.3 327.8,25.2 329.5,25.2 331.2,25.2 333.0,25.2 334.8,25.2 336.5,25.1 338.2,25.1 340.0,25.1" fill="none" stroke="#8a8f98" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="3 3"/>
+<text x="346.0" y="111.7" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">pole</text>
+<text x="346.0" y="154.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">with RHP zero</text>
+<text x="346.0" y="25.8" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">LHP zero</text>
+<text x="56.0" y="155.2" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">−180°</text>
+<text x="54.0" y="68.3" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">0</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct5-bode');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -25690,30 +25800,72 @@ At $-180°$ the gain is 0.5, less than 1. So the danger has not been reached: th
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Consider an LTI system with transfer function $H(s) = \dfrac{1}{s(s+4)}$. If the input to the system is $\cos(3t)$ and the steady state output is $A\sin(3t...', 'Consider an LTI system with transfer function $H(s) = \dfrac{1}{s(s+4)}$. If the input to the system is $\cos(3t)$ and
 the steady state output is $A\sin(3t + \alpha)$, then the value of $A$ is
-', '**Idea:** Steady-state amplitude = input amplitude × $|H(j\omega)|$.
+', '**Answer: (B) $\dfrac{1}{15}$.**
 
-**Steps:**
-1. $\omega = 3$: $|j3| = 3$, $|j3 + 4| = \sqrt{9 + 16} = 5$ (the 3-4-5 triangle).
-2. $|H(j3)| = \dfrac{1}{3 \times 5} = \dfrac{1}{15}$.
-3. $A = 1 \times \dfrac1{15} = $ **1/15**.
+### The idea
+Send a sine or cosine through a linear system. The steady output has the same frequency. Its size is multiplied by $|H(j\omega)|$. That is all we need here.
 
-**Trap:** The "sin" in the output is only a phase change ($\cos$ becomes $\sin$ with a shift); it does not change $A$.
+![The number 4 + j3 is the diagonal of a 4-3-5 triangle](fig:sol-gate-2014-s2-9)
 
-**Also remember:** GATE likes 3-4-5 and 5-12-13 numbers so $|a + jb|$ comes out whole; spot them for no-calculator work.
+```formula
+$$A = (\text{input size}) \times |H(j\omega)|$$
+Size of a product = product of the sizes.
+```
+
+### This question, step by step
+1. Input $\cos 3t$: size 1, $\omega = 3$.
+2. Put $s = j3$: $H = \dfrac{1}{j3\,(j3 + 4)}$.
+3. $|j3| = 3$.
+4. $|4 + j3| = \sqrt{16 + 9} = 5$.
+5. $A = \dfrac{1}{3 \times 5} = \dfrac{1}{15}$. Option **(B)**.
+
+**About sin and cos:** the output is written with sin, the input with cos. That only shifts the angle $\alpha$. The size $A$ does not care.
+
+### Why not the others
+- **(A) $\dfrac{1}{30}$** has a needless factor 2 at the bottom.
+- **(C) $\dfrac34$** is $\dfrac{3}{4}$, the ratio of the two sides of the triangle: that belongs to the **angle**.
+- **(D) $\dfrac43$** is the same, upside down.
+
+A typical slip: $|4 + j3| = 7$, giving $\dfrac{1}{21}$. A real and an imaginary part do not add directly.
+
+```remember
+Watch for 3-4-5, 6-8-10 and 5-12-13. Examiners love them because no calculator is needed.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s2-9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider an LTI system with transfer function $H(s) = \dfrac{1}{s(s+4)}$. If the input to the system is $\cos(3t)$ and the steady state output is $A\sin(3t...'), stem_md = 'Consider an LTI system with transfer function $H(s) = \dfrac{1}{s(s+4)}$. If the input to the system is $\cos(3t)$ and
 the steady state output is $A\sin(3t + \alpha)$, then the value of $A$ is
-', solution_md = '**Idea:** Steady-state amplitude = input amplitude × $|H(j\omega)|$.
+', solution_md = '**Answer: (B) $\dfrac{1}{15}$.**
 
-**Steps:**
-1. $\omega = 3$: $|j3| = 3$, $|j3 + 4| = \sqrt{9 + 16} = 5$ (the 3-4-5 triangle).
-2. $|H(j3)| = \dfrac{1}{3 \times 5} = \dfrac{1}{15}$.
-3. $A = 1 \times \dfrac1{15} = $ **1/15**.
+### The idea
+Send a sine or cosine through a linear system. The steady output has the same frequency. Its size is multiplied by $|H(j\omega)|$. That is all we need here.
 
-**Trap:** The "sin" in the output is only a phase change ($\cos$ becomes $\sin$ with a shift); it does not change $A$.
+![The number 4 + j3 is the diagonal of a 4-3-5 triangle](fig:sol-gate-2014-s2-9)
 
-**Also remember:** GATE likes 3-4-5 and 5-12-13 numbers so $|a + jb|$ comes out whole; spot them for no-calculator work.
+```formula
+$$A = (\text{input size}) \times |H(j\omega)|$$
+Size of a product = product of the sizes.
+```
+
+### This question, step by step
+1. Input $\cos 3t$: size 1, $\omega = 3$.
+2. Put $s = j3$: $H = \dfrac{1}{j3\,(j3 + 4)}$.
+3. $|j3| = 3$.
+4. $|4 + j3| = \sqrt{16 + 9} = 5$.
+5. $A = \dfrac{1}{3 \times 5} = \dfrac{1}{15}$. Option **(B)**.
+
+**About sin and cos:** the output is written with sin, the input with cos. That only shifts the angle $\alpha$. The size $A$ does not care.
+
+### Why not the others
+- **(A) $\dfrac{1}{30}$** has a needless factor 2 at the bottom.
+- **(C) $\dfrac34$** is $\dfrac{3}{4}$, the ratio of the two sides of the triangle: that belongs to the **angle**.
+- **(D) $\dfrac43$** is the same, upside down.
+
+A typical slip: $|4 + j3| = 7$, giving $\dfrac{1}{21}$. A real and an imaginary part do not add directly.
+
+```remember
+Watch for 3-4-5, 6-8-10 and 5-12-13. Examiners love them because no calculator is needed.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s2-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25724,6 +25876,15 @@ the steady state output is $A\sin(3t + \alpha)$, then the value of $A$ is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac34$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac43$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2014-s2-9', '<svg xmlns="http://www.w3.org/2000/svg" width="380" viewBox="0 0 380 165">
+<line x1="110.0" y1="135.0" x2="221.0" y2="135.0" stroke="#2f6bff" stroke-width="3"/><polygon points="230.0,135.0 221.0,139.1 221.0,130.9" fill="#2f6bff"/>
+<line x1="230.0" y1="135.0" x2="230.0" y2="54.0" stroke="#e5484d" stroke-width="3"/><polygon points="230.0,45.0 234.1,54.0 225.9,54.0" fill="#e5484d"/>
+<line x1="110.0" y1="135.0" x2="220.8" y2="52.4" stroke="#8e4ec6" stroke-width="2.8"/><polygon points="228.0,47.0 223.2,55.6 218.4,49.1" fill="#8e4ec6"/>
+<text x="170.0" y="153.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">4</text>
+<text x="243.0" y="90.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">j3</text>
+<text x="160.0" y="80.0" font-size="17" text-anchor="end" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">5</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct5-basics');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -25932,16 +26093,34 @@ Nyquist plot of the product of $G_1(s)$ and $G_2(s)$ is
 ![The magnitude falls at −20 dB/decade at low frequency, reaches 0 dB at omega_0, and stays flat at 0 dB for all omega > omega_0.](fig:q-gate2026-29)
 
 Which one of the following options best represents the transfer function of the system?
-', '**Idea:** −20 dB/decade from the start → a pole at the origin. The slope becomes 0 at $\omega_0$ → a zero at $\omega_0$ cancels it.
+', '**Answer: (A) $G(s) = \dfrac{1 + \dfrac{s}{\omega_0}}{\dfrac{s}{\omega_0}}$.**
 
-**Steps:**
-1. Low $\omega$ for A: $G \approx \dfrac{1}{s/\omega_0}$ → −20 dB/dec, crossing 0 dB at $\omega = \omega_0$ ✓.
-2. High $\omega$ for A: $G \approx \dfrac{s/\omega_0}{s/\omega_0} = 1$ → 0 dB flat ✓. Option **A**.
-3. B rises at +20 dB/dec first; C and D have magnitude 1 at **every** frequency (flat 0 dB, all-pass type).
+### The idea
+Read the Bode plot from left to right like a road:
 
-**Trap:** C and D look like they have a corner, but $|1 + j x| = |1 - jx|$, so their magnitude never changes.
+- Already at the very beginning it goes **down** with −20 dB per decade. That means an integrator, a single $s$ at the **bottom**.
+- At $\omega_0$ it becomes flat. Something has added +20. That is a **zero** at $\omega_0$: $\left(1 + \dfrac{s}{\omega_0}\right)$ on **top**.
+- The flat part lies at 0 dB: the gain is 1.
 
-**Also remember:** this is a PI controller, $K_p + \dfrac{K_i}{s}$ with $K_p = 1$, $K_i = \omega_0$.
+![Falling line from the integrator, flat from the zero at ω₀](fig:sol-gate-2026-29)
+
+```formula
+$s$ at the bottom: −20 from the start.  $\left(1 + \dfrac{s}{\omega_0}\right)$ on top: +20 from $\omega_0$ on.
+```
+
+So $G = \dfrac{1 + s/\omega_0}{s/\omega_0}$. Option **(A)**.
+
+### Check both ends
+- Very small $s$: $G \approx \dfrac{1}{s/\omega_0}$: large, falling ✓
+- Very large $s$: $G \approx \dfrac{s/\omega_0}{s/\omega_0} = 1$, that is 0 dB ✓
+
+### Why not the others
+- **(B)** is (A) upside down: it **rises** at first and then becomes flat. A high pass. This is the main trap.
+- **(C)** and **(D)** have the same size on top and at the bottom: flat at 0 dB everywhere (all-pass).
+
+```remember
+Test only the two ends: $s \to 0$ and $s \to \infty$. (A) is a PI controller: $1 + \dfrac{\omega_0}{s}$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2026-29', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The asymptotic Bode magnitude plot of a system is shown. Which one of the following options best represents the transfer function of the system?'), stem_md = 'The asymptotic Bode magnitude plot of a system is shown.
@@ -25949,16 +26128,34 @@ Which one of the following options best represents the transfer function of the 
 ![The magnitude falls at −20 dB/decade at low frequency, reaches 0 dB at omega_0, and stays flat at 0 dB for all omega > omega_0.](fig:q-gate2026-29)
 
 Which one of the following options best represents the transfer function of the system?
-', solution_md = '**Idea:** −20 dB/decade from the start → a pole at the origin. The slope becomes 0 at $\omega_0$ → a zero at $\omega_0$ cancels it.
+', solution_md = '**Answer: (A) $G(s) = \dfrac{1 + \dfrac{s}{\omega_0}}{\dfrac{s}{\omega_0}}$.**
 
-**Steps:**
-1. Low $\omega$ for A: $G \approx \dfrac{1}{s/\omega_0}$ → −20 dB/dec, crossing 0 dB at $\omega = \omega_0$ ✓.
-2. High $\omega$ for A: $G \approx \dfrac{s/\omega_0}{s/\omega_0} = 1$ → 0 dB flat ✓. Option **A**.
-3. B rises at +20 dB/dec first; C and D have magnitude 1 at **every** frequency (flat 0 dB, all-pass type).
+### The idea
+Read the Bode plot from left to right like a road:
 
-**Trap:** C and D look like they have a corner, but $|1 + j x| = |1 - jx|$, so their magnitude never changes.
+- Already at the very beginning it goes **down** with −20 dB per decade. That means an integrator, a single $s$ at the **bottom**.
+- At $\omega_0$ it becomes flat. Something has added +20. That is a **zero** at $\omega_0$: $\left(1 + \dfrac{s}{\omega_0}\right)$ on **top**.
+- The flat part lies at 0 dB: the gain is 1.
 
-**Also remember:** this is a PI controller, $K_p + \dfrac{K_i}{s}$ with $K_p = 1$, $K_i = \omega_0$.
+![Falling line from the integrator, flat from the zero at ω₀](fig:sol-gate-2026-29)
+
+```formula
+$s$ at the bottom: −20 from the start.  $\left(1 + \dfrac{s}{\omega_0}\right)$ on top: +20 from $\omega_0$ on.
+```
+
+So $G = \dfrac{1 + s/\omega_0}{s/\omega_0}$. Option **(A)**.
+
+### Check both ends
+- Very small $s$: $G \approx \dfrac{1}{s/\omega_0}$: large, falling ✓
+- Very large $s$: $G \approx \dfrac{s/\omega_0}{s/\omega_0} = 1$, that is 0 dB ✓
+
+### Why not the others
+- **(B)** is (A) upside down: it **rises** at first and then becomes flat. A high pass. This is the main trap.
+- **(C)** and **(D)** have the same size on top and at the bottom: flat at 0 dB everywhere (all-pass).
+
+```remember
+Test only the two ends: $s \to 0$ and $s \to \infty$. (A) is a PI controller: $1 + \dfrac{\omega_0}{s}$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2026-29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '29', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25982,6 +26179,19 @@ Which one of the following options best represents the transfer function of the 
 <text x="160.0" y="62.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">−20 dB/decade</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2026-29', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 180">
+<line x1="190.0" y1="114.7" x2="340.0" y2="114.7" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="342.0,114.7 336.0,111.7 336.0,117.7" fill="currentColor"/>
+<line x1="190.0" y1="140.0" x2="190.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="190.0,10.0 187.0,16.0 193.0,16.0" fill="currentColor"/>
+<text x="196.0" y="12.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">dB</text>
+<polyline points="50.0,30.5 190.0,114.7 330.0,114.7" fill="none" stroke="#2f6bff" stroke-width="3.2" stroke-linejoin="round"/>
+<circle cx="190.0" cy="114.7" r="4.5" fill="#e5484d"/>
+<text x="119.0" y="57.9" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">integrator: −20</text>
+<text x="260.0" y="100.7" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">zero: flat, gain 1</text>
+<text x="204.0" y="129.7" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">ω₀</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct5-bode');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
