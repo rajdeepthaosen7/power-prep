@@ -11,6 +11,9 @@ class JdbcStudiedMockRepository implements StudiedMockRepository {
     /** Code prefix of these tests (kind PYQ_SET, owned by the user): "own:<user>:studied:<hash>". */
     static final String CODE_PREFIX = "own:";
 
+    /** A full solution (content/solutions) always has this part; the short ones never do. */
+    private static final String EXPLAINED = "(coalesce(q.solution_md, '') LIKE '%### The idea%')";
+
     /**
      * A question a mock may ask: written, in a chapter, and either a past question of GATE or a state exam
      * (ESE-only and bank-only ones left out, as on the Office tab, and old current affairs that are over) or one of our own mock questions.
@@ -131,7 +134,7 @@ class JdbcStudiedMockRepository implements StudiedMockRepository {
     public List<MockCandidate> apgclCandidates(long userId) {
         return jdbc.sql("""
                 WITH pool AS (
-                  SELECT q.id, q.topic_id, q.subject_id, q.difficulty, q.answer_type, q.stem_md FROM question q JOIN subject sb ON sb.id = q.subject_id
+                  SELECT q.id, q.topic_id, q.subject_id, q.difficulty, q.answer_type, q.stem_md, (%s) AS explained FROM question q JOIN subject sb ON sb.id = q.subject_id
                   WHERE q.status = 'READY' AND q.stem_md IS NOT NULL AND q.origin = 'PYQ' AND q.topic_id IS NOT NULL
                     AND q.answer_type IN ('MCQ', 'NAT') AND sb.slug NOT IN ('engineering-maths', 'general-studies')),
                 asked AS (
@@ -164,10 +167,10 @@ class JdbcStudiedMockRepository implements StudiedMockRepository {
                        coalesce(ta.papers, 0) AS topic_papers, coalesce(ta.apgcl, 0) AS topic_apgcl, coalesce(ta.most, 0) AS topic_most,
                        coalesce(p.difficulty, 2)::int AS difficulty, length(p.stem_md) AS stem_length,
                        (f.question_id IS NOT NULL) AS figure,
-                       (p.answer_type = 'MCQ' AND coalesce(o.n, 0) >= 4) AS four_options, src.one_mark, l.knew AS last_correct, l.at AS last_at
+                       (p.answer_type = 'MCQ' AND coalesce(o.n, 0) >= 4) AS four_options, src.one_mark, l.knew AS last_correct, l.at AS last_at, p.explained
                 FROM pool p JOIN src ON src.id = p.id JOIN subject sb ON sb.id = p.subject_id
                 LEFT JOIN topic_ask ta ON ta.topic_id = p.topic_id LEFT JOIN last l ON l.question_id = p.id
-                LEFT JOIN opts o ON o.question_id = p.id LEFT JOIN figs f ON f.question_id = p.id""")
+                LEFT JOIN opts o ON o.question_id = p.id LEFT JOIN figs f ON f.question_id = p.id""".replace("(%s)", EXPLAINED))
             .param("uid", userId).query(Rows.of(MockCandidate.class)).list();
     }
 
@@ -195,14 +198,14 @@ class JdbcStudiedMockRepository implements StudiedMockRepository {
                        (src.apgcl2023 AND NOT EXISTS (SELECT 1 FROM test_attempt ta JOIN test x ON x.id = ta.test_id
                           WHERE ta.user_id = :uid AND ta.status = 'SUBMITTED' AND x.code = 'gs-paper-apgcl-2023')) AS kept,
                        coalesce(ask.n, 0) AS topic_asked, coalesce(q.difficulty, 2)::int AS difficulty,
-                       l.is_correct AS last_correct, l.attempted_at AS last_at
+                       l.is_correct AS last_correct, l.attempted_at AS last_at, (%s) AS explained
                 FROM question q JOIN src ON src.question_id = q.id JOIN subject sb ON sb.id = q.subject_id
                 JOIN topic t ON t.id = q.topic_id JOIN chapter c ON c.id = t.chapter_id
                 LEFT JOIN last l ON l.question_id = q.id LEFT JOIN asked ask ON ask.topic_id = q.topic_id
                 LEFT JOIN opts o ON o.question_id = q.id
                 WHERE sb.slug = 'general-studies' AND q.status = 'READY' AND q.stem_md IS NOT NULL AND q.answer_type = 'MCQ'
                   AND q.origin = 'PYQ' AND NOT q.news_over
-                  AND (src.apsc OR (ask.n > 0 AND o.n = 4 AND length(q.stem_md) <= :longest))""")
+                  AND (src.apsc OR (ask.n > 0 AND o.n = 4 AND length(q.stem_md) <= :longest))""".replace("(%s)", EXPLAINED))
             .param("uid", userId).param("longest", MockCandidate.LONGEST_STEM).query(Rows.of(GsCandidate.class)).list();
     }
 

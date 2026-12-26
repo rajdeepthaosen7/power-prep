@@ -24,6 +24,9 @@ import java.util.Set;
  * GATE gave 1 mark come first. Among equals, topics that come back in the APSC papers, most of all in APGCL 2023, tend to come first: a
  * weighted draw, so every likely question still gets its turn over several mocks. A place with no likely question left
  * stays empty, so a mock can be shorter than planned.
+ *
+ * <p>Among equals, a question with a full solution always comes before one with only a short one (owner, 27 Dec 2026: every
+ * question of a mock must be explained); the others are used only when a place cannot be filled otherwise.
  */
 final class ApgclMockPicker {
     /**
@@ -52,9 +55,10 @@ final class ApgclMockPicker {
         Places places = new Places(cells);
         int part = half ? 2 : 1;
         Comparator<MockCandidate> byDraw = Comparator.comparing(c -> draw.get(c.id()));
+        Comparator<MockCandidate> explainedFirst = Comparator.comparing(c -> !c.explained());
         Comparator<MockCandidate> oldestFirst = Comparator.comparing(MockCandidate::lastAt, Comparator.nullsFirst(Comparator.naturalOrder()));
-        again(picked, places, pool.stream().filter(c -> c.weak(now)).sorted(byDraw).toList(), WEAK / part);
-        again(picked, places, pool.stream().filter(c -> c.known(now)).sorted(oldestFirst.thenComparing(byDraw)).toList(), KNOWN / part);
+        again(picked, places, pool.stream().filter(c -> c.weak(now)).sorted(explainedFirst.thenComparing(byDraw)).toList(), WEAK / part);
+        again(picked, places, pool.stream().filter(c -> c.known(now)).sorted(explainedFirst.thenComparing(oldestFirst).thenComparing(byDraw)).toList(), KNOWN / part);
 
         Map<String, Integer> missing = new LinkedHashMap<>();
         for (ApgclMix.Cell cell : cells) {
@@ -85,7 +89,7 @@ final class ApgclMockPicker {
     private static int fill(Picked picked, List<MockCandidate> from, Map<Integer, Double> draw, int level, int n, int lastRank) {
         if (n == 0) return 0;
         List<MockCandidate> order = from.stream().filter(c -> rank(c, level) <= lastRank)
-            .sorted(Comparator.<MockCandidate>comparingInt(c -> rank(c, level)).thenComparing(c -> draw.get(c.id())))
+            .sorted(Comparator.<MockCandidate>comparingInt(c -> rank(c, level)).thenComparing(c -> !c.explained()).thenComparing(c -> draw.get(c.id())))
             .toList();
         int left = n;
         for (MockCandidate c : order) {

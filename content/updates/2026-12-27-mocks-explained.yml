@@ -1,0 +1,9 @@
+title: "Mocks now open with a full explanation for each question"
+lines:
+  - "The 19 questions of the last electrical mock that had only a short solution now have the full one: the idea, the steps, and why the other options are wrong."
+  - "When a new mock is made, questions with a full solution come first. The subjects, the level and the share of new questions stay as they were."
+  - "Another 41 likely questions got their full solution too, with the last ones of the real APGCL 2023 General Studies paper."
+links:
+  - page: /plan
+    label: Week plan
+prs: [166]

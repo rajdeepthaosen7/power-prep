@@ -17,11 +17,12 @@ import java.util.stream.Collectors;
  * had on it; {@code topicMost}: the most questions one APSC paper had on it; {@code stemLength}: characters of the question;
  * {@code fourOptions}: a single-answer MCQ with 4 options; {@code oneMark}: an APSC paper asked it, or GATE gave it 1 mark;
  * {@code lastCorrect}: how it went the last time the user saw it (null = never seen). Only a right answer that was no guess
- * is true: a wrong one, a guess and one left blank in a mock that was handed in are false. {@code lastAt}: when that was.
+ * is true: a wrong one, a guess and one left blank in a mock that was handed in are false. {@code lastAt}: when that was;
+ * {@code explained}: it has a full solution (the idea, the steps, why not the others), not only a short one.
  */
 record MockCandidate(int id, String subject, int topicId, Integer gateYear, boolean apgcl2023, int otherApsc,
                      int topicPapers, int topicApgcl, int topicMost, int difficulty, int stemLength, boolean figure,
-                     boolean fourOptions, boolean oneMark, Boolean lastCorrect, Instant lastAt) {
+                     boolean fourOptions, boolean oneMark, Boolean lastCorrect, Instant lastAt, boolean explained) {
     /** An earlier question comes back after at least this long. */
     static final Duration REST = Duration.ofDays(1);
     static final int OLD_GATE_LAST = 2006;
@@ -58,7 +59,7 @@ record MockCandidate(int id, String subject, int topicId, Integer gateYear, bool
                 copies.stream().map(MockCandidate::gateYear).filter(Objects::nonNull).min(Integer::compare).orElse(null),
                 copies.stream().anyMatch(MockCandidate::apgcl2023), copies.stream().mapToInt(MockCandidate::otherApsc).sum(),
                 c.topicPapers, c.topicApgcl, c.topicMost, c.difficulty, c.stemLength, c.figure, c.fourOptions,
-                copies.stream().anyMatch(MockCandidate::oneMark), last.lastCorrect, last.lastAt));
+                copies.stream().anyMatch(MockCandidate::oneMark), last.lastCorrect, last.lastAt, c.explained));
         }
         return out;
     }

@@ -25370,23 +25370,61 @@ $x(t) * x(-t)$: even, highest at $t = 0$, and that height is the energy.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A continuous-time input signal $x(t)$ is an eigenfunction of an LTI system, if the output is', 'A continuous-time input signal $x(t)$ is an eigenfunction of an LTI system, if the output is
-', '**Idea:** Definition: the output is the **same signal scaled** by a constant.
+', '**Answer: (A) $kx(t)$, where $k$ is an eigenvalue.**
 
-**Steps:** Output $= kx(t)$ **(A)**. For LTI systems $e^{st}$ is such a signal with $k = H(s)$.
+### The idea
+Most signals change their **shape** when they go through a system. A square wave goes into an RC circuit and comes out with round corners. But for every linear time-invariant (LTI) system there are a few special signals that keep their shape. The system can only make them **bigger or smaller**. Such a signal is called an **eigenfunction** (German *eigen* = own). The number by which it is multiplied is the **eigenvalue** $k$.
 
-**Trap:** Multiplying by $e^{j\omega t}$ changes the signal''s shape.
+It is the same idea as an eigenvector of a matrix: $A\vec v = \lambda\vec v$. The vector keeps its direction and only its length changes.
 
-**Also remember:** $\cos\omega t$ alone is **not** an eigenfunction unless $H$ is real (it gets a phase shift).
+```formula
+$$x(t) \;\to\; \boxed{\text{LTI}} \;\to\; k\,x(t)$$
+Which signals are they? The exponentials. Put $x = e^{st}$ into the convolution:
+$$y(t) = \int h(\tau)\,e^{s(t-\tau)}d\tau = e^{st}\underbrace{\int h(\tau)e^{-s\tau}d\tau}_{H(s)}$$
+So $k = H(s)$.
+```
+
+### This question, step by step
+1. Eigenfunction = the output has the **same shape** as the input.
+2. So the output is the input times a **constant**: $kx(t)$.
+3. Option **(A)**.
+
+### Why not the others
+- **(B)** $ke^{j\omega t}x(t)$ and **(C)** $x(t)e^{j\omega t}$: here $x(t)$ is multiplied by something that **changes with time**. The shape is changed (this is modulation). These are the traps, because one remembers that *$e^{j\omega t}$ is somehow in it*. It is the **input** that is $e^{j\omega t}$, not the multiplier.
+- **(D)** $kH(\omega)$ has no $x(t)$ and no time in it at all. An output must be a signal in time.
+
+```remember
+**Eigen = own shape.** Output = constant × input. For LTI systems: $e^{st}$ with $k = H(s)$. This is why we use phasors and the Laplace transform. A plain $\cos\omega t$ usually also gets a phase shift, so it is not an eigenfunction in general.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2018-16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A continuous-time input signal $x(t)$ is an eigenfunction of an LTI system, if the output is'), stem_md = 'A continuous-time input signal $x(t)$ is an eigenfunction of an LTI system, if the output is
-', solution_md = '**Idea:** Definition: the output is the **same signal scaled** by a constant.
+', solution_md = '**Answer: (A) $kx(t)$, where $k$ is an eigenvalue.**
 
-**Steps:** Output $= kx(t)$ **(A)**. For LTI systems $e^{st}$ is such a signal with $k = H(s)$.
+### The idea
+Most signals change their **shape** when they go through a system. A square wave goes into an RC circuit and comes out with round corners. But for every linear time-invariant (LTI) system there are a few special signals that keep their shape. The system can only make them **bigger or smaller**. Such a signal is called an **eigenfunction** (German *eigen* = own). The number by which it is multiplied is the **eigenvalue** $k$.
 
-**Trap:** Multiplying by $e^{j\omega t}$ changes the signal''s shape.
+It is the same idea as an eigenvector of a matrix: $A\vec v = \lambda\vec v$. The vector keeps its direction and only its length changes.
 
-**Also remember:** $\cos\omega t$ alone is **not** an eigenfunction unless $H$ is real (it gets a phase shift).
+```formula
+$$x(t) \;\to\; \boxed{\text{LTI}} \;\to\; k\,x(t)$$
+Which signals are they? The exponentials. Put $x = e^{st}$ into the convolution:
+$$y(t) = \int h(\tau)\,e^{s(t-\tau)}d\tau = e^{st}\underbrace{\int h(\tau)e^{-s\tau}d\tau}_{H(s)}$$
+So $k = H(s)$.
+```
+
+### This question, step by step
+1. Eigenfunction = the output has the **same shape** as the input.
+2. So the output is the input times a **constant**: $kx(t)$.
+3. Option **(A)**.
+
+### Why not the others
+- **(B)** $ke^{j\omega t}x(t)$ and **(C)** $x(t)e^{j\omega t}$: here $x(t)$ is multiplied by something that **changes with time**. The shape is changed (this is modulation). These are the traps, because one remembers that *$e^{j\omega t}$ is somehow in it*. It is the **input** that is $e^{j\omega t}$, not the multiplier.
+- **(D)** $kH(\omega)$ has no $x(t)$ and no time in it at all. An output must be a signal in time.
+
+```remember
+**Eigen = own shape.** Output = constant × input. For LTI systems: $e^{st}$ with $k = H(s)$. This is why we use phasors and the Laplace transform. A plain $\cos\omega t$ usually also gets a phase shift, so it is not an eigenfunction in general.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2018-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28802,27 +28840,75 @@ Shift in **time** → multiply by $e^{-s\tau}$. Shift in **s** → multiply by $
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The unit step response of an LTI system has a Laplace transform $\dfrac{1}{s^2+4s}$. Then the impulse response of the system is', 'The unit step response of an LTI system has a Laplace transform $\dfrac{1}{s^2+4s}$. Then the impulse response of the system is
-', '**Idea:** Impulse response = derivative of step response, i.e. $H(s) = s\,Y_{step}(s)$.
+', '**Answer: (B) $e^{-4t}u(t)$.**
 
-**Steps:** $H = \dfrac{s}{s(s+4)} = \dfrac{1}{s+4}$: **$e^{-4t}u(t)$**.
+### The idea
+What is an **impulse**? It is the **slope** of a step: the step stands still everywhere, but at $t = 0$ it jumps, and there the slope is an endless spike. Now the system is linear. If the input is changed into its slope, the output changes into **its** slope too.
 
-**Trap:** Option (D) is the step response itself; (A) is its negative.
+So: **impulse response = derivative of the step response.** In the Laplace world a derivative is just a multiplication by $s$.
 
-**Also remember:** step response = integral of impulse response.
+```formula
+$$h(t) = \frac{d}{dt}\,y_{step}(t) \quad\Longleftrightarrow\quad H(s) = s\,Y_{step}(s)$$
+The same thing from the other side: the step has the transform $\frac1s$, so $Y_{step} = H\cdot\frac1s$.
+```
 
-**Official key:** APSC''s provisional key gives (C) $-e^{-4t}u(t)$. The minus sign has no basis: $1/(s+4)$ is $e^{-4t}u(t)$. We keep (B).
+### This question, step by step
+1. $Y_{step} = \dfrac{1}{s^2+4s} = \dfrac{1}{s(s+4)}$
+2. $H(s) = s\times\dfrac{1}{s(s+4)} = \dfrac{1}{s+4}$
+3. $h(t) = e^{-4t}u(t)$. Option **(B)**.
+
+**Check in time:** the step response is $\tfrac14(1-e^{-4t})$. Its slope is $\tfrac14\times4e^{-4t} = e^{-4t}$ ✓
+
+### Why not the others
+- **(D)** $\tfrac14(1-e^{-4t})$ is the **step** response itself. The trap: you invert the given transform and forget to multiply by $s$.
+- **(A)** is the same with a minus sign.
+- **(C)** $-e^{-4t}$ has a minus sign that comes from nowhere. A step response that **rises** must have a **positive** slope.
+
+```watchout
+APSC''s provisional key gives (C), $-e^{-4t}u(t)$. The working above gives (B): $\frac{1}{s+4}$ has no minus sign. So the portal keeps (B).
+```
+
+```remember
+Step → impulse: **differentiate (× s)**. Impulse → step: **integrate (÷ s)**. Ramp → step → impulse: one × s each time.
+```
+
+**Asked before (APSC):** APGCL 2023 Q20.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'apgcl-2023-20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The unit step response of an LTI system has a Laplace transform $\dfrac{1}{s^2+4s}$. Then the impulse response of the system is'), stem_md = 'The unit step response of an LTI system has a Laplace transform $\dfrac{1}{s^2+4s}$. Then the impulse response of the system is
-', solution_md = '**Idea:** Impulse response = derivative of step response, i.e. $H(s) = s\,Y_{step}(s)$.
+', solution_md = '**Answer: (B) $e^{-4t}u(t)$.**
 
-**Steps:** $H = \dfrac{s}{s(s+4)} = \dfrac{1}{s+4}$: **$e^{-4t}u(t)$**.
+### The idea
+What is an **impulse**? It is the **slope** of a step: the step stands still everywhere, but at $t = 0$ it jumps, and there the slope is an endless spike. Now the system is linear. If the input is changed into its slope, the output changes into **its** slope too.
 
-**Trap:** Option (D) is the step response itself; (A) is its negative.
+So: **impulse response = derivative of the step response.** In the Laplace world a derivative is just a multiplication by $s$.
 
-**Also remember:** step response = integral of impulse response.
+```formula
+$$h(t) = \frac{d}{dt}\,y_{step}(t) \quad\Longleftrightarrow\quad H(s) = s\,Y_{step}(s)$$
+The same thing from the other side: the step has the transform $\frac1s$, so $Y_{step} = H\cdot\frac1s$.
+```
 
-**Official key:** APSC''s provisional key gives (C) $-e^{-4t}u(t)$. The minus sign has no basis: $1/(s+4)$ is $e^{-4t}u(t)$. We keep (B).
+### This question, step by step
+1. $Y_{step} = \dfrac{1}{s^2+4s} = \dfrac{1}{s(s+4)}$
+2. $H(s) = s\times\dfrac{1}{s(s+4)} = \dfrac{1}{s+4}$
+3. $h(t) = e^{-4t}u(t)$. Option **(B)**.
+
+**Check in time:** the step response is $\tfrac14(1-e^{-4t})$. Its slope is $\tfrac14\times4e^{-4t} = e^{-4t}$ ✓
+
+### Why not the others
+- **(D)** $\tfrac14(1-e^{-4t})$ is the **step** response itself. The trap: you invert the given transform and forget to multiply by $s$.
+- **(A)** is the same with a minus sign.
+- **(C)** $-e^{-4t}$ has a minus sign that comes from nowhere. A step response that **rises** must have a **positive** slope.
+
+```watchout
+APSC''s provisional key gives (C), $-e^{-4t}u(t)$. The working above gives (B): $\frac{1}{s+4}$ has no minus sign. So the portal keeps (B).
+```
+
+```remember
+Step → impulse: **differentiate (× s)**. Impulse → step: **integrate (÷ s)**. Ramp → step → impulse: one × s each time.
+```
+
+**Asked before (APSC):** APGCL 2023 Q20.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'apgcl-2023-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '20', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;

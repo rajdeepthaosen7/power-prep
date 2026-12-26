@@ -19641,19 +19641,59 @@ For the same kW, a higher power factor means fewer kVA, so a smaller bill.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Whenever the conductors are dead-ended or there is a change in the direction of the transmission line, the insulators used are of', 'Whenever the conductors are dead-ended or there is a change in the direction of the transmission line, the insulators used are of
-', '**Idea used:** at a dead end or a sharp turn the insulator must take the full pull of the conductor (see *Insulator types and materials → Types of insulators*).
+', '**Answer: (C) strain type.**
 
-A strain insulator is a suspension-type string turned horizontal to carry that pull. Shackle insulators are for low-voltage lines.
+### The idea
+On a straight run of line, the tower only has to **carry the weight** of the conductor. The pull from the left and the pull from the right cancel each other. It is like two equal teams in a tug of war.
 
-**Answer: (C).** *(Our solution; APSC key not yet in the dump.)*
+Now take a **dead end**, or a sharp turn. One team is gone, or it pulls in another direction. The full pull of the conductor, some tonnes, comes on the insulator. It must work not as a hanger, but as a **rope in a tug of war**. So the string is laid **along the line**, nearly flat. This is the **strain** (tension) insulator. *Strain* = to be stretched.
+
+![On the straight the string hangs down and carries the weight. At the end it lies along the line and takes the whole pull](fig:sol-apgcl-2023-50)
+
+### This question
+*Dead-ended* or *change in the direction* → the full pull → **strain type**. Option **(C)**.
+
+### Why not the others
+- **(B) suspension type** is the trap. It is made of the **same discs**. But it hangs straight down, for straight runs. The name tells the duty and not the shape of the disc.
+- **(A) pin type** stands on the cross-arm, up to about 33 kV. A strong side pull would bend the pin.
+- **(D) shackle type** is also used at ends and at bends, but for **low-voltage** distribution lines on poles. The question speaks of a **transmission** line.
+
+### And if one string is too weak?
+At a long river crossing two or more strain strings are put side by side.
+
+```remember
+Straight run → **suspension** (hangs, carries weight). End, bend, river crossing → **strain** (lies flat, takes pull). Low voltage end → **shackle**. Stay wire → **egg** insulator.
+```
+
+**Asked before (APSC):** APGCL 2023 Q50.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-50', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Whenever the conductors are dead-ended or there is a change in the direction of the transmission line, the insulators used are of'), stem_md = 'Whenever the conductors are dead-ended or there is a change in the direction of the transmission line, the insulators used are of
-', solution_md = '**Idea used:** at a dead end or a sharp turn the insulator must take the full pull of the conductor (see *Insulator types and materials → Types of insulators*).
+', solution_md = '**Answer: (C) strain type.**
 
-A strain insulator is a suspension-type string turned horizontal to carry that pull. Shackle insulators are for low-voltage lines.
+### The idea
+On a straight run of line, the tower only has to **carry the weight** of the conductor. The pull from the left and the pull from the right cancel each other. It is like two equal teams in a tug of war.
 
-**Answer: (C).** *(Our solution; APSC key not yet in the dump.)*
+Now take a **dead end**, or a sharp turn. One team is gone, or it pulls in another direction. The full pull of the conductor, some tonnes, comes on the insulator. It must work not as a hanger, but as a **rope in a tug of war**. So the string is laid **along the line**, nearly flat. This is the **strain** (tension) insulator. *Strain* = to be stretched.
+
+![On the straight the string hangs down and carries the weight. At the end it lies along the line and takes the whole pull](fig:sol-apgcl-2023-50)
+
+### This question
+*Dead-ended* or *change in the direction* → the full pull → **strain type**. Option **(C)**.
+
+### Why not the others
+- **(B) suspension type** is the trap. It is made of the **same discs**. But it hangs straight down, for straight runs. The name tells the duty and not the shape of the disc.
+- **(A) pin type** stands on the cross-arm, up to about 33 kV. A strong side pull would bend the pin.
+- **(D) shackle type** is also used at ends and at bends, but for **low-voltage** distribution lines on poles. The question speaks of a **transmission** line.
+
+### And if one string is too weak?
+At a long river crossing two or more strain strings are put side by side.
+
+```remember
+Straight run → **suspension** (hangs, carries weight). End, bend, river crossing → **strain** (lies flat, takes pull). Low voltage end → **shackle**. Stay wire → **egg** insulator.
+```
+
+**Asked before (APSC):** APGCL 2023 Q50.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '50', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -19664,6 +19704,30 @@ A strain insulator is a suspension-type string turned horizontal to carry that p
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'strain type', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'shackle type', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apgcl-2023-50', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 185">
+<line x1="110.0" y1="28.0" x2="110.0" y2="160.0" stroke="#8a8f98" stroke-width="5"/>
+<line x1="72.0" y1="28.0" x2="148.0" y2="28.0" stroke="#8a8f98" stroke-width="4"/>
+<line x1="330.0" y1="28.0" x2="330.0" y2="160.0" stroke="#8a8f98" stroke-width="5"/>
+<line x1="292.0" y1="28.0" x2="368.0" y2="28.0" stroke="#8a8f98" stroke-width="4"/>
+<rect x="76" y="32" width="16" height="6" rx="2" fill="#2f6bff" fill-opacity="0.5" stroke="#2f6bff" stroke-width="1.8"/>
+<rect x="76" y="41" width="16" height="6" rx="2" fill="#2f6bff" fill-opacity="0.5" stroke="#2f6bff" stroke-width="1.8"/>
+<rect x="76" y="50" width="16" height="6" rx="2" fill="#2f6bff" fill-opacity="0.5" stroke="#2f6bff" stroke-width="1.8"/>
+<rect x="76" y="59" width="16" height="6" rx="2" fill="#2f6bff" fill-opacity="0.5" stroke="#2f6bff" stroke-width="1.8"/>
+<rect x="76" y="68" width="16" height="6" rx="2" fill="#2f6bff" fill-opacity="0.5" stroke="#2f6bff" stroke-width="1.8"/>
+<polyline points="14.0,86.0 84.0,78.0 206.0,88.0" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="110.0" y="176.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">straight: suspension</text>
+<rect x="296" y="40" width="7" height="16" rx="2" fill="#1f9d55" fill-opacity="0.5" stroke="#1f9d55" stroke-width="1.8"/>
+<rect x="283" y="40" width="7" height="16" rx="2" fill="#1f9d55" fill-opacity="0.5" stroke="#1f9d55" stroke-width="1.8"/>
+<rect x="270" y="40" width="7" height="16" rx="2" fill="#1f9d55" fill-opacity="0.5" stroke="#1f9d55" stroke-width="1.8"/>
+<rect x="257" y="40" width="7" height="16" rx="2" fill="#1f9d55" fill-opacity="0.5" stroke="#1f9d55" stroke-width="1.8"/>
+<rect x="244" y="40" width="7" height="16" rx="2" fill="#1f9d55" fill-opacity="0.5" stroke="#1f9d55" stroke-width="1.8"/>
+<line x1="304.0" y1="48.0" x2="328.0" y2="48.0" stroke="currentColor" stroke-width="2"/>
+<polyline points="240.0,48.0 222.0,52.0" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="286.0" y1="78.0" x2="245.0" y2="78.0" stroke="#e5484d" stroke-width="3"/><polygon points="236.0,78.0 245.0,74.0 245.0,82.0" fill="#e5484d"/>
+<text x="262.0" y="96.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">full pull</text>
+<text x="330.0" y="176.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">dead end: strain</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps2-insulators');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -20041,19 +20105,55 @@ Which of the above statements are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Corona losses are minimized when', 'Corona losses are minimized when
-', '**Idea used:** a smooth surface (irregularity factor $m_0$ near 1) raises the critical disruptive voltage (see *Corona → Ways to reduce corona*).
+', '**Answer: (B) smooth conductor is reduced** (it means: a smooth conductor is **used**).
 
-Option (B) is printed this way in the source paper; it means "a smooth conductor is used". (A) and (C) increase corona; (D) does not matter, because corona depends on voltage, not current.
+### The idea
+Corona begins where the electric field at the surface is so strong that the air breaks down, at about **30 kV/cm (peak)**. So to reduce corona, keep the field at the surface **low**. The field is a crowd of field lines. It is thick at **sharp points** and scratches, and thin on wide, smooth, round surfaces. This is why a lightning rod is pointed, and why the metal fittings of a 400 kV line are round balls and rings.
 
-**Answer: (B).** *(Our solution; GATE 1999 key not in the dump.)*
+```formula
+Critical disruptive voltage (above it corona begins):
+$$V_c = 21.1\,m_0\,\delta\,r\,\ln\frac{d}{r}\ \text{kV per phase (rms)}$$
+$m_0$ is the smoothness: 1 for a polished conductor, 0.98 to 0.93 for a rough one, less for a stranded one. The higher $V_c$, the less corona.
+```
+
+### This question, step by step
+1. Smooth surface → $m_0$ near 1 → high $V_c$ → **less corona**. This is what (B) wants to say.
+2. The words in the source paper are printed *smooth conductor is reduced*. It is a printing mistake. No other option helps, so **(B)** is meant.
+
+### Why not the others
+- **(A) smaller conductor**: a small $r$ means a stronger field, so **more** corona. This is why we use thick, hollow or **bundled** conductors.
+- **(C) sharp points** make it much worse.
+- **(D) current density** is the trap, because *less current, less loss* is true for $I^2R$. But corona comes from the **voltage**. It is there even when the line carries no load.
+
+```remember
+Less corona: **thicker, smoother, bundled, farther apart**. More corona: **thin, rough, sharp, rain and fog, high altitude**. Corona looks at the voltage, not at the current.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1999-1-16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Corona losses are minimized when'), stem_md = 'Corona losses are minimized when
-', solution_md = '**Idea used:** a smooth surface (irregularity factor $m_0$ near 1) raises the critical disruptive voltage (see *Corona → Ways to reduce corona*).
+', solution_md = '**Answer: (B) smooth conductor is reduced** (it means: a smooth conductor is **used**).
 
-Option (B) is printed this way in the source paper; it means "a smooth conductor is used". (A) and (C) increase corona; (D) does not matter, because corona depends on voltage, not current.
+### The idea
+Corona begins where the electric field at the surface is so strong that the air breaks down, at about **30 kV/cm (peak)**. So to reduce corona, keep the field at the surface **low**. The field is a crowd of field lines. It is thick at **sharp points** and scratches, and thin on wide, smooth, round surfaces. This is why a lightning rod is pointed, and why the metal fittings of a 400 kV line are round balls and rings.
 
-**Answer: (B).** *(Our solution; GATE 1999 key not in the dump.)*
+```formula
+Critical disruptive voltage (above it corona begins):
+$$V_c = 21.1\,m_0\,\delta\,r\,\ln\frac{d}{r}\ \text{kV per phase (rms)}$$
+$m_0$ is the smoothness: 1 for a polished conductor, 0.98 to 0.93 for a rough one, less for a stranded one. The higher $V_c$, the less corona.
+```
+
+### This question, step by step
+1. Smooth surface → $m_0$ near 1 → high $V_c$ → **less corona**. This is what (B) wants to say.
+2. The words in the source paper are printed *smooth conductor is reduced*. It is a printing mistake. No other option helps, so **(B)** is meant.
+
+### Why not the others
+- **(A) smaller conductor**: a small $r$ means a stronger field, so **more** corona. This is why we use thick, hollow or **bundled** conductors.
+- **(C) sharp points** make it much worse.
+- **(D) current density** is the trap, because *less current, less loss* is true for $I^2R$. But corona comes from the **voltage**. It is there even when the line carries no load.
+
+```remember
+Less corona: **thicker, smoother, bundled, farther apart**. More corona: **thin, rough, sharp, rain and fog, high altitude**. Corona looks at the voltage, not at the current.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1999-1-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1999'), '1.16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20079,23 +20179,71 @@ Option (B) is printed this way in the source paper; it means "a smooth conductor
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The corona loss on a particular system at 50 Hz is 1 kW/km per phase. The corona loss at 60 Hz would be', 'The corona loss on a particular system at 50 Hz is 1 kW/km per phase. The corona loss at 60 Hz would be
-', '**Idea used:** Peek''s formula: loss $\propto (f + 25)$ (see *Corona → Critical voltages*).
+', '**Answer: (D) 1.13 kW/km per phase.**
 
-$\dfrac{60 + 25}{50 + 25} = \dfrac{85}{75} = 1.13$. (C) wrongly takes loss ∝ $f$.
+### The idea
+When the electric field at a conductor''s surface is too strong, the air around it breaks down. It glows, hisses and eats power. This is **corona**. In each half cycle the charged air is pushed out and pulled back, so more cycles in a second means more loss.
 
-**Asked before (APSC):** APSC Range Forest Officer 2025 Q44, the same question.
+But the loss is **not** simply proportional to the frequency. **Peek** measured it, and found that some loss is left even if you go down to zero frequency (DC lines have corona too). So a constant stands beside $f$.
 
-**Answer: (D).** *(Our solution; GATE 2000 key not in the dump.)*
+```formula
+Peek''s formula, for each phase and km:
+$$P = \frac{241\times10^{-5}}{\delta}\,(f+25)\sqrt{\frac{r}{d}}\,(V - V_c)^2$$
+Everything but $f$ is the same here, so
+$$\frac{P_2}{P_1} = \frac{f_2+25}{f_1+25}$$
+```
+
+### This question, step by step
+1. At 50 Hz: $50 + 25 = 75$.
+2. At 60 Hz: $60 + 25 = 85$.
+3. $P_2 = 1\times\dfrac{85}{75} = 1.133$ kW/km per phase. Option **(D)**.
+
+### Why not the others
+- **(C) 1.2** is $60/50$. This is the great trap: it takes the loss as proportional to $f$ and forgets the 25.
+- **(B) 0.83** is $50/60$, turned upside down. The loss must go **up** with frequency.
+- **(A) 1** says that frequency does not matter.
+
+**A quick way:** the answer must be more than 1, but less than 1.2, because the constant 25 softens the change. Only 1.13 is there.
+
+```remember
+Corona loss goes as **$(f+25)$**, not as $f$. 50 → 60 Hz means 75 → 85, that is 13% more. And it goes as $(V - V_c)^2$: below the critical voltage there is nearly none.
+```
+
+**Asked before (APSC):** Forest 2025 Q44, the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2000-2-16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The corona loss on a particular system at 50 Hz is 1 kW/km per phase. The corona loss at 60 Hz would be'), stem_md = 'The corona loss on a particular system at 50 Hz is 1 kW/km per phase. The corona loss at 60 Hz would be
-', solution_md = '**Idea used:** Peek''s formula: loss $\propto (f + 25)$ (see *Corona → Critical voltages*).
+', solution_md = '**Answer: (D) 1.13 kW/km per phase.**
 
-$\dfrac{60 + 25}{50 + 25} = \dfrac{85}{75} = 1.13$. (C) wrongly takes loss ∝ $f$.
+### The idea
+When the electric field at a conductor''s surface is too strong, the air around it breaks down. It glows, hisses and eats power. This is **corona**. In each half cycle the charged air is pushed out and pulled back, so more cycles in a second means more loss.
 
-**Asked before (APSC):** APSC Range Forest Officer 2025 Q44, the same question.
+But the loss is **not** simply proportional to the frequency. **Peek** measured it, and found that some loss is left even if you go down to zero frequency (DC lines have corona too). So a constant stands beside $f$.
 
-**Answer: (D).** *(Our solution; GATE 2000 key not in the dump.)*
+```formula
+Peek''s formula, for each phase and km:
+$$P = \frac{241\times10^{-5}}{\delta}\,(f+25)\sqrt{\frac{r}{d}}\,(V - V_c)^2$$
+Everything but $f$ is the same here, so
+$$\frac{P_2}{P_1} = \frac{f_2+25}{f_1+25}$$
+```
+
+### This question, step by step
+1. At 50 Hz: $50 + 25 = 75$.
+2. At 60 Hz: $60 + 25 = 85$.
+3. $P_2 = 1\times\dfrac{85}{75} = 1.133$ kW/km per phase. Option **(D)**.
+
+### Why not the others
+- **(C) 1.2** is $60/50$. This is the great trap: it takes the loss as proportional to $f$ and forgets the 25.
+- **(B) 0.83** is $50/60$, turned upside down. The loss must go **up** with frequency.
+- **(A) 1** says that frequency does not matter.
+
+**A quick way:** the answer must be more than 1, but less than 1.2, because the constant 25 softens the change. Only 1.13 is there.
+
+```remember
+Corona loss goes as **$(f+25)$**, not as $f$. 50 → 60 Hz means 75 → 85, that is 13% more. And it goes as $(V - V_c)^2$: below the critical voltage there is nearly none.
+```
+
+**Asked before (APSC):** Forest 2025 Q44, the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2000-2-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '2.16', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20121,19 +20269,59 @@ $\dfrac{60 + 25}{50 + 25} = \dfrac{85}{75} = 1.13$. (C) wrongly takes loss ∝ $
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Bundled conductors are mainly used in high voltage overhead transmission lines to', 'Bundled conductors are mainly used in high voltage overhead transmission lines to
-', '**Idea used:** a bundle acts like one conductor of large radius, so the surface gradient falls (see *Corona → Ways to reduce corona*).
+', '**Answer: (C) reduce corona.**
 
-**Asked before (APSC):** APSC UTO (Electrical) 2025 Q31 and APSC EI/PED 2024 Q94, the same question.
+### The idea
+At 400 kV the electric field at the surface of a **thin** wire is so strong that the air breaks down. It glows, hisses, loses power and disturbs radios. This is **corona**. The cure is a **thick** conductor, because a thick one has a weaker field at its surface.
 
-**Answer: (C).** *(Our solution; GATE 2003 key not in the dump.)*
+But one very thick conductor is heavy, stiff, and most of its metal is not needed for the current. So the clever way: take **2, 3 or 4 thinner ones** and hold them about 45 cm apart with spacers. For the electric field the group looks like **one very fat conductor**.
+
+![Four thin conductors act on the field like one very thick one](fig:sol-gate-2003-11)
+
+### This question
+Bundled → a big *effective* radius → weak surface field → **less corona**. Option **(C)**.
+
+### Why not the others
+- **(A) reduce losses** is the trap. Corona loss is a loss, so (A) is partly true. But *line losses* means mainly $I^2R$, and for that you only need more aluminium, bundled or not. The word ***mainly*** points to corona.
+- **(B) mechanical strength** comes from the steel core of the ACSR.
+- **(D) sag** depends on weight, span and tension.
+
+### A second gift
+A larger effective radius also makes the **inductance** smaller. So the line can carry **more power**, and its surge impedance falls.
+
+```remember
+**Bundle = fat conductor for the field.** First reason: corona. Second: lower L, higher C, more power. Used from about **220 to 400 kV** upwards.
+```
+
+**Asked before (APSC):** UTO 2025 Q31 and EI / PED 2024 Q94, the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2003-11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Bundled conductors are mainly used in high voltage overhead transmission lines to'), stem_md = 'Bundled conductors are mainly used in high voltage overhead transmission lines to
-', solution_md = '**Idea used:** a bundle acts like one conductor of large radius, so the surface gradient falls (see *Corona → Ways to reduce corona*).
+', solution_md = '**Answer: (C) reduce corona.**
 
-**Asked before (APSC):** APSC UTO (Electrical) 2025 Q31 and APSC EI/PED 2024 Q94, the same question.
+### The idea
+At 400 kV the electric field at the surface of a **thin** wire is so strong that the air breaks down. It glows, hisses, loses power and disturbs radios. This is **corona**. The cure is a **thick** conductor, because a thick one has a weaker field at its surface.
 
-**Answer: (C).** *(Our solution; GATE 2003 key not in the dump.)*
+But one very thick conductor is heavy, stiff, and most of its metal is not needed for the current. So the clever way: take **2, 3 or 4 thinner ones** and hold them about 45 cm apart with spacers. For the electric field the group looks like **one very fat conductor**.
+
+![Four thin conductors act on the field like one very thick one](fig:sol-gate-2003-11)
+
+### This question
+Bundled → a big *effective* radius → weak surface field → **less corona**. Option **(C)**.
+
+### Why not the others
+- **(A) reduce losses** is the trap. Corona loss is a loss, so (A) is partly true. But *line losses* means mainly $I^2R$, and for that you only need more aluminium, bundled or not. The word ***mainly*** points to corona.
+- **(B) mechanical strength** comes from the steel core of the ACSR.
+- **(D) sag** depends on weight, span and tension.
+
+### A second gift
+A larger effective radius also makes the **inductance** smaller. So the line can carry **more power**, and its surge impedance falls.
+
+```remember
+**Bundle = fat conductor for the field.** First reason: corona. Second: lower L, higher C, more power. Used from about **220 to 400 kV** upwards.
+```
+
+**Asked before (APSC):** UTO 2025 Q31 and EI / PED 2024 Q94, the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2003-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '11', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20146,6 +20334,41 @@ $\dfrac{60 + 25}{50 + 25} = \dfrac{85}{75} = 1.13$. (C) wrongly takes loss ∝ $
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'reduce corona', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'reduce sag', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2003-11', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 178">
+<circle cx="95.0" cy="80.0" r="12.0" stroke="#e5484d" stroke-width="2.2" fill="#e5484d" fill-opacity="0.3"/>
+<line x1="109.0" y1="80.0" x2="134.0" y2="80.0" stroke="#e5484d" stroke-width="1.6"/><polygon points="143.0,80.0 134.0,84.0 134.0,76.0" fill="#e5484d"/>
+<line x1="107.1" y1="73.0" x2="128.8" y2="60.5" stroke="#e5484d" stroke-width="1.6"/><polygon points="136.6,56.0 130.8,64.0 126.7,57.0" fill="#e5484d"/>
+<line x1="102.0" y1="67.9" x2="114.5" y2="46.2" stroke="#e5484d" stroke-width="1.6"/><polygon points="119.0,38.4 118.0,48.3 111.0,44.2" fill="#e5484d"/>
+<line x1="95.0" y1="66.0" x2="95.0" y2="41.0" stroke="#e5484d" stroke-width="1.6"/><polygon points="95.0,32.0 99.0,41.0 91.0,41.0" fill="#e5484d"/>
+<line x1="88.0" y1="67.9" x2="75.5" y2="46.2" stroke="#e5484d" stroke-width="1.6"/><polygon points="71.0,38.4 79.0,44.2 72.0,48.3" fill="#e5484d"/>
+<line x1="82.9" y1="73.0" x2="61.2" y2="60.5" stroke="#e5484d" stroke-width="1.6"/><polygon points="53.4,56.0 63.3,57.0 59.2,64.0" fill="#e5484d"/>
+<line x1="81.0" y1="80.0" x2="56.0" y2="80.0" stroke="#e5484d" stroke-width="1.6"/><polygon points="47.0,80.0 56.0,76.0 56.0,84.0" fill="#e5484d"/>
+<line x1="82.9" y1="87.0" x2="61.2" y2="99.5" stroke="#e5484d" stroke-width="1.6"/><polygon points="53.4,104.0 59.2,96.0 63.3,103.0" fill="#e5484d"/>
+<line x1="88.0" y1="92.1" x2="75.5" y2="113.8" stroke="#e5484d" stroke-width="1.6"/><polygon points="71.0,121.6 72.0,111.7 79.0,115.8" fill="#e5484d"/>
+<line x1="95.0" y1="94.0" x2="95.0" y2="119.0" stroke="#e5484d" stroke-width="1.6"/><polygon points="95.0,128.0 90.9,119.0 99.0,119.0" fill="#e5484d"/>
+<line x1="102.0" y1="92.1" x2="114.5" y2="113.8" stroke="#e5484d" stroke-width="1.6"/><polygon points="119.0,121.6 111.0,115.8 118.0,111.7" fill="#e5484d"/>
+<line x1="107.1" y1="87.0" x2="128.8" y2="99.5" stroke="#e5484d" stroke-width="1.6"/><polygon points="136.6,104.0 126.7,103.0 130.8,96.0" fill="#e5484d"/>
+<text x="95.0" y="152.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">one thin: field crowded</text>
+<circle cx="271.0" cy="56.0" r="9.0" stroke="#2f6bff" stroke-width="2.2" fill="#2f6bff" fill-opacity="0.3"/>
+<circle cx="271.0" cy="104.0" r="9.0" stroke="#2f6bff" stroke-width="2.2" fill="#2f6bff" fill-opacity="0.3"/>
+<circle cx="319.0" cy="56.0" r="9.0" stroke="#2f6bff" stroke-width="2.2" fill="#2f6bff" fill-opacity="0.3"/>
+<circle cx="319.0" cy="104.0" r="9.0" stroke="#2f6bff" stroke-width="2.2" fill="#2f6bff" fill-opacity="0.3"/>
+<circle cx="295.0" cy="80.0" r="40.0" stroke="#1f9d55" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+<line x1="338.0" y1="80.0" x2="352.0" y2="80.0" stroke="#2f6bff" stroke-width="1.6"/><polygon points="361.0,80.0 352.0,84.0 352.0,76.0" fill="#2f6bff"/>
+<line x1="332.2" y1="58.5" x2="344.4" y2="51.5" stroke="#2f6bff" stroke-width="1.6"/><polygon points="352.2,47.0 346.4,55.0 342.3,48.0" fill="#2f6bff"/>
+<line x1="316.5" y1="42.8" x2="323.5" y2="30.6" stroke="#2f6bff" stroke-width="1.6"/><polygon points="328.0,22.8 327.0,32.7 320.0,28.6" fill="#2f6bff"/>
+<line x1="295.0" y1="37.0" x2="295.0" y2="23.0" stroke="#2f6bff" stroke-width="1.6"/><polygon points="295.0,14.0 299.1,23.0 290.9,23.0" fill="#2f6bff"/>
+<line x1="273.5" y1="42.8" x2="266.5" y2="30.6" stroke="#2f6bff" stroke-width="1.6"/><polygon points="262.0,22.8 270.0,28.6 263.0,32.7" fill="#2f6bff"/>
+<line x1="257.8" y1="58.5" x2="245.6" y2="51.5" stroke="#2f6bff" stroke-width="1.6"/><polygon points="237.8,47.0 247.7,48.0 243.6,55.0" fill="#2f6bff"/>
+<line x1="252.0" y1="80.0" x2="238.0" y2="80.0" stroke="#2f6bff" stroke-width="1.6"/><polygon points="229.0,80.0 238.0,75.9 238.0,84.0" fill="#2f6bff"/>
+<line x1="257.8" y1="101.5" x2="245.6" y2="108.5" stroke="#2f6bff" stroke-width="1.6"/><polygon points="237.8,113.0 243.6,105.0 247.7,112.0" fill="#2f6bff"/>
+<line x1="273.5" y1="117.2" x2="266.5" y2="129.4" stroke="#2f6bff" stroke-width="1.6"/><polygon points="262.0,137.2 263.0,127.3 270.0,131.4" fill="#2f6bff"/>
+<line x1="295.0" y1="123.0" x2="295.0" y2="137.0" stroke="#2f6bff" stroke-width="1.6"/><polygon points="295.0,146.0 290.9,137.0 299.1,137.0" fill="#2f6bff"/>
+<line x1="316.5" y1="117.2" x2="323.5" y2="129.4" stroke="#2f6bff" stroke-width="1.6"/><polygon points="328.0,137.2 320.0,131.4 327.0,127.3" fill="#2f6bff"/>
+<line x1="332.2" y1="101.5" x2="344.4" y2="108.5" stroke="#2f6bff" stroke-width="1.6"/><polygon points="352.2,113.0 342.3,112.0 346.4,105.0" fill="#2f6bff"/>
+<text x="295.0" y="162.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">bundle: like one fat one</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps2-corona');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -39596,27 +39819,63 @@ Capacitor bank → fear of **restrike** → **vacuum**. Small inductive current 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which protective device will not operate due to overcurrent?', 'Which protective device will not operate due to overcurrent?
-', '**Idea:** An **earth leakage** circuit breaker senses only current leaking to earth (imbalance between phase and neutral).
+', '**Answer: (D) ELCB.**
 
-**Steps:** Pure overcurrent with no leakage leaves the currents balanced → **ELCB** does not trip.
+### The idea
+Two very different things can go wrong in a house.
 
-**Trap:** MCB and MCCB have thermal–magnetic overcurrent trips.
+1. **Overcurrent.** Too many heaters, or a short circuit. The **wires** get hot. The current is too big, but it goes out by the phase wire and comes back by the neutral. Nothing is lost.
+2. **Leakage.** The body of the washing machine is live. A small current goes through a **person** to the earth. It may be only 0.05 A, far too small for any fuse to notice, but it can kill.
 
-**Also remember:** RCCB = residual current device (30 mA for human protection).
+The **ELCB** (Earth Leakage Circuit Breaker) was made for the second danger only. The modern type puts phase and neutral through one ring and compares them. If what goes out is equal to what comes back, it is quiet.
 
-**Asked before (APSC):** JM APGCL 2023 Q8 and UTO 2025 Q51 (fuse rating is in amperes)
+![In an overload 40 A goes out and 40 A comes back, so the ring feels nothing. With a leak the two are not equal, and it trips](fig:sol-jmapgcl-2023-68)
+
+### This question, step by step
+1. Overcurrent: say 40 A in a 16 A circuit. Out 40 A, back 40 A.
+2. Difference = 0. The ELCB feels nothing and does **not** operate.
+3. Option **(D)**.
+
+### Why not the others
+- **(A) Fuse**: the thin wire melts by $I^2Rt$. Overcurrent is its only job.
+- **(B) MCB** (miniature): a bimetal strip for overload and a small magnet for short circuit.
+- **(C) MCCB** (moulded case): the same work for bigger currents, up to some hundreds of amperes and more.
+
+```remember
+Fuse, MCB, MCCB protect the **wire**. ELCB / RCCB protects the **person** (often 30 mA). That is why a house needs **both**: an ELCB alone will let the wires burn.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q68.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-68', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which protective device will not operate due to overcurrent?'), stem_md = 'Which protective device will not operate due to overcurrent?
-', solution_md = '**Idea:** An **earth leakage** circuit breaker senses only current leaking to earth (imbalance between phase and neutral).
+', solution_md = '**Answer: (D) ELCB.**
 
-**Steps:** Pure overcurrent with no leakage leaves the currents balanced → **ELCB** does not trip.
+### The idea
+Two very different things can go wrong in a house.
 
-**Trap:** MCB and MCCB have thermal–magnetic overcurrent trips.
+1. **Overcurrent.** Too many heaters, or a short circuit. The **wires** get hot. The current is too big, but it goes out by the phase wire and comes back by the neutral. Nothing is lost.
+2. **Leakage.** The body of the washing machine is live. A small current goes through a **person** to the earth. It may be only 0.05 A, far too small for any fuse to notice, but it can kill.
 
-**Also remember:** RCCB = residual current device (30 mA for human protection).
+The **ELCB** (Earth Leakage Circuit Breaker) was made for the second danger only. The modern type puts phase and neutral through one ring and compares them. If what goes out is equal to what comes back, it is quiet.
 
-**Asked before (APSC):** JM APGCL 2023 Q8 and UTO 2025 Q51 (fuse rating is in amperes)
+![In an overload 40 A goes out and 40 A comes back, so the ring feels nothing. With a leak the two are not equal, and it trips](fig:sol-jmapgcl-2023-68)
+
+### This question, step by step
+1. Overcurrent: say 40 A in a 16 A circuit. Out 40 A, back 40 A.
+2. Difference = 0. The ELCB feels nothing and does **not** operate.
+3. Option **(D)**.
+
+### Why not the others
+- **(A) Fuse**: the thin wire melts by $I^2Rt$. Overcurrent is its only job.
+- **(B) MCB** (miniature): a bimetal strip for overload and a small magnet for short circuit.
+- **(C) MCCB** (moulded case): the same work for bigger currents, up to some hundreds of amperes and more.
+
+```remember
+Fuse, MCB, MCCB protect the **wire**. ELCB / RCCB protects the **person** (often 30 mA). That is why a house needs **both**: an ELCB alone will let the wires burn.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q68.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-68', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '68', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -39627,6 +39886,23 @@ Capacitor bank → fear of **restrike** → **vacuum**. Small inductive current 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'MCCB', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'ELCB', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jmapgcl-2023-68', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 165">
+<circle cx="110.0" cy="80.0" r="24.0" stroke="#8e4ec6" stroke-width="3" fill="#8e4ec6" fill-opacity="0.12"/>
+<line x1="35.0" y1="70.0" x2="176.0" y2="70.0" stroke="#e5484d" stroke-width="2.6"/><polygon points="185.0,70.0 176.0,74.0 176.0,66.0" fill="#e5484d"/>
+<line x1="185.0" y1="90.0" x2="44.0" y2="90.0" stroke="#2f6bff" stroke-width="2.6"/><polygon points="35.0,90.0 44.0,86.0 44.0,94.0" fill="#2f6bff"/>
+<text x="60.0" y="56.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">40 A out</text>
+<text x="60.0" y="107.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">40 A back</text>
+<text x="110.0" y="24.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">overload</text>
+<text x="110.0" y="145.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">difference 0: quiet</text>
+<circle cx="330.0" cy="80.0" r="24.0" stroke="#8e4ec6" stroke-width="3" fill="#8e4ec6" fill-opacity="0.12"/>
+<line x1="255.0" y1="70.0" x2="396.0" y2="70.0" stroke="#e5484d" stroke-width="2.6"/><polygon points="405.0,70.0 396.0,74.0 396.0,66.0" fill="#e5484d"/>
+<line x1="405.0" y1="90.0" x2="264.0" y2="90.0" stroke="#2f6bff" stroke-width="2.6"/><polygon points="255.0,90.0 264.0,86.0 264.0,94.0" fill="#2f6bff"/>
+<text x="280.0" y="56.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">40 A out</text>
+<text x="280.0" y="107.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">39.95 A back</text>
+<text x="330.0" y="24.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">leak through a person</text>
+<text x="330.0" y="145.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">0.05 A is lost: trips</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps16-types');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';

@@ -26,13 +26,13 @@ class GsMixTest {
             for (int i = 0; i < perChapter; i++) {
                 boolean seen = chapter.startsWith("emotional");
                 pool.add(new GsCandidate(id++, CHAPTERS.indexOf(chapter) * 10 + i % 4, chapter, i % 3 != 0, false, i % 4, 1 + i % 3,
-                    seen ? i % 5 != 0 : null, seen ? T0.plusSeconds(i) : null));
+                    seen ? i % 5 != 0 : null, seen ? T0.plusSeconds(i) : null, i % 2 == 0));
             }
         return pool;
     }
 
     private static GsCandidate q(int id, boolean apsc, boolean kept, int topicAsked, Boolean correct, int day) {
-        return new GsCandidate(id, topicAsked, "reasoning", apsc, kept, topicAsked, 1, correct, correct == null ? null : T0.plusSeconds(86_400L * day));
+        return new GsCandidate(id, topicAsked, "reasoning", apsc, kept, topicAsked, 1, correct, correct == null ? null : T0.plusSeconds(86_400L * day), true);
     }
 
     private static Set<Integer> ids(List<Section> sections) {
