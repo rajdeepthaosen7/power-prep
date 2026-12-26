@@ -26,12 +26,12 @@ public final class BoardView {
      * One card in a column or a list row. milestones: the exams it counts for, soonest first; milestone is the first
      * of them (kept for older pages). kind: CHAPTER (a chapter's own card, moves by itself), MOCK (a "take this
      * mock" card, moves to Done when the mock is finished) or null (your own card). blockedBy: numbers of open cards
-     * that block this one.
+     * that block this one. tasks: how many check boxes its text has; tasksDone: how many of them are ticked.
      */
     public record Card(int num, String title, String state, Long status, String priority, int weight, LocalDate iteration,
                        int carriedOver, String milestone, List<String> milestones, LocalDate dueDate, String itemCode,
-                       String kind, List<Long> labelIds, List<Integer> blockedBy, int comments, Instant doneAt,
-                       Instant updatedAt) {}
+                       String kind, List<Long> labelIds, List<Integer> blockedBy, int comments, int tasks,
+                       int tasksDone, Instant doneAt, Instant updatedAt) {}
 
     /**
      * priority: the place of a starred label in the priority order (1 first), null when not starred. archived labels
