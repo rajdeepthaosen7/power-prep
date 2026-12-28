@@ -1236,37 +1236,43 @@ Field = slope of the potential. Slope along x and slope along y stand at a right
     VALUES (subj, tid, 'A separately excited dc motor has an armature resistance of 0.5 ohm. It runs off a 250 V dc supply drawing an armature current of 20 A at 1,500 rpm. The...', 'A separately excited dc motor has an armature resistance of 0.5 ohm. It runs off a 250 V dc supply drawing an
 armature current of 20 A at 1,500 rpm. The torque developed for an armature current of 10 A will be ______ N m
 for the same field current.
-', '**Idea used:** with the same field current, the flux is the same, so the torque is $T = K\phi\, I_a$: it is
-simply proportional to the armature current.
+', '**Answer: (B) 15.28.**
 
-1. Back emf at 20 A: $E_b = V - I_a R_a = 250 - 20 \times 0.5 = 240$ V.
-2. Speed: $\omega = \dfrac{2\pi \times 1500}{60} = 157.08$ rad/s.
-3. $K\phi = \dfrac{E_b}{\omega} = \dfrac{240}{157.08} = 1.528$ V s/rad (the same as N m/A).
-4. At 10 A: $T = 1.528 \times 10 = 15.28$ N m.
-5. Using 250 V in place of $E_b$ gives 15.92 N m, which is the trap. 30.56 N m is the torque at 20 A.
+### The idea
+First $K$ from the run at 20 A. The torque then goes simply with the current.
 
-**Note:** the first digit of "20 A" is under the watermark in our scan; 20 A is the value this well-known
-question uses.
+### This question, step by step
+1. $E = 250-10 = 240$ V, $\omega = 157$ rad/s: $K = 1.528$
+2. $1.528\cdot10 = 15.28$ Nm. Option **(B)**.
 
-**Answer: about 15.28 N m.**
+### Why not the others
+- **(A) 15.92** with 250 V: forgets the drop. The great trap.
+- **(C) 30.56** at 20 A. **(D)** half.
+
+```remember
+**Torque: from E, not from V.**
+```
 ', 'READY', 'NAT', 15.2, 15.4, 2, 'REVIEWED', 'gate1992-q2.10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A separately excited dc motor has an armature resistance of 0.5 ohm. It runs off a 250 V dc supply drawing an armature current of 20 A at 1,500 rpm. The...'), stem_md = 'A separately excited dc motor has an armature resistance of 0.5 ohm. It runs off a 250 V dc supply drawing an
 armature current of 20 A at 1,500 rpm. The torque developed for an armature current of 10 A will be ______ N m
 for the same field current.
-', solution_md = '**Idea used:** with the same field current, the flux is the same, so the torque is $T = K\phi\, I_a$: it is
-simply proportional to the armature current.
+', solution_md = '**Answer: (B) 15.28.**
 
-1. Back emf at 20 A: $E_b = V - I_a R_a = 250 - 20 \times 0.5 = 240$ V.
-2. Speed: $\omega = \dfrac{2\pi \times 1500}{60} = 157.08$ rad/s.
-3. $K\phi = \dfrac{E_b}{\omega} = \dfrac{240}{157.08} = 1.528$ V s/rad (the same as N m/A).
-4. At 10 A: $T = 1.528 \times 10 = 15.28$ N m.
-5. Using 250 V in place of $E_b$ gives 15.92 N m, which is the trap. 30.56 N m is the torque at 20 A.
+### The idea
+First $K$ from the run at 20 A. The torque then goes simply with the current.
 
-**Note:** the first digit of "20 A" is under the watermark in our scan; 20 A is the value this well-known
-question uses.
+### This question, step by step
+1. $E = 250-10 = 240$ V, $\omega = 157$ rad/s: $K = 1.528$
+2. $1.528\cdot10 = 15.28$ Nm. Option **(B)**.
 
-**Answer: about 15.28 N m.**
+### Why not the others
+- **(A) 15.92** with 250 V: forgets the drop. The great trap.
+- **(C) 30.56** at 20 A. **(D)** half.
+
+```remember
+**Torque: from E, not from V.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 15.2, nat_max = 15.4, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1992-q2.10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1992'), '2.10', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -4149,19 +4155,39 @@ Same direction → attract. Opposite → repel. $F\propto I^2$. One winding: squ
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Skew is used in induction motors in order to reduce torque due to', 'Skew is used in induction motors in order to reduce torque due to
-', '**Idea used:** skewing the rotor bars by about one slot pitch averages out the field ripple caused by the slot openings.
+', '**Answer: (C) slot harmonics.**
 
-1. This reduces the **slot harmonic** torques, which cause cogging (magnetic locking), crawling and noise.
+### The idea
+Teeth and slots make the field bumpy. If rotor bars lie parallel to the slots, all of a bar feels the bump at once. Lay it slanting and the bumps even out along it.
 
-**Answer: (C).**
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(B) space harmonics** as a whole: fought by shortened and spread windings. The great trap.
+- **(A)** from the supply. **(D)** no.
+
+```remember
+**Skew by about one slot:** less humming, no sticking.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1994-q1.6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Skew is used in induction motors in order to reduce torque due to'), stem_md = 'Skew is used in induction motors in order to reduce torque due to
-', solution_md = '**Idea used:** skewing the rotor bars by about one slot pitch averages out the field ripple caused by the slot openings.
+', solution_md = '**Answer: (C) slot harmonics.**
 
-1. This reduces the **slot harmonic** torques, which cause cogging (magnetic locking), crawling and noise.
+### The idea
+Teeth and slots make the field bumpy. If rotor bars lie parallel to the slots, all of a bar feels the bump at once. Lay it slanting and the bumps even out along it.
 
-**Answer: (C).**
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(B) space harmonics** as a whole: fought by shortened and spread windings. The great trap.
+- **(A)** from the supply. **(D)** no.
+
+```remember
+**Skew by about one slot:** less humming, no sticking.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q1.6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '1.6', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -6709,31 +6735,39 @@ Static field, loop at rest: nothing. False: option **(B)**.
     VALUES (subj, tid, 'True or false? A 3-phase induction motor coupled to a pump is operating at normal speed. If one line gets disconnected, the motor stops.', 'True or false?
 
 A 3-phase induction motor coupled to a pump is operating at normal speed. If one line gets disconnected, the motor stops.
-', '**Idea used:** with one line open, the motor runs on the other two lines as a **single-phase** motor. This is called **single phasing**.
+', '**Answer: (B) False.**
 
-1. A single-phase supply gives a pulsating field, which is two fields turning in opposite directions.
-2. At rest the two torques cancel, so the motor cannot **start**.
-3. When it is already running, the forward torque is much larger than the backward torque. So the motor **keeps running**, at a slightly lower speed.
-4. It takes more current from the two healthy lines and gets hot. The overload relay should trip it.
+### The idea
+One line gone: the motor becomes a single-phase one. Such a motor cannot **start**, but it can **go on running**.
 
-**Trap:** "cannot start" is not the same as "stops". It stalls only when the load is more than the reduced maximum torque.
+### This question
+It keeps turning, a little slower, humming, with about √3 times the current or more. So false: option **(B)**.
 
-**Answer: False.**
+### Why not the others
+**(A)** true only if it stood still or was heavily loaded. The great trap.
+
+```remember
+**Single phasing burns many motors, just because they do not stop.** Hence the overload relay.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1994-q2.4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'True or false? A 3-phase induction motor coupled to a pump is operating at normal speed. If one line gets disconnected, the motor stops.'), stem_md = 'True or false?
 
 A 3-phase induction motor coupled to a pump is operating at normal speed. If one line gets disconnected, the motor stops.
-', solution_md = '**Idea used:** with one line open, the motor runs on the other two lines as a **single-phase** motor. This is called **single phasing**.
+', solution_md = '**Answer: (B) False.**
 
-1. A single-phase supply gives a pulsating field, which is two fields turning in opposite directions.
-2. At rest the two torques cancel, so the motor cannot **start**.
-3. When it is already running, the forward torque is much larger than the backward torque. So the motor **keeps running**, at a slightly lower speed.
-4. It takes more current from the two healthy lines and gets hot. The overload relay should trip it.
+### The idea
+One line gone: the motor becomes a single-phase one. Such a motor cannot **start**, but it can **go on running**.
 
-**Trap:** "cannot start" is not the same as "stops". It stalls only when the load is more than the reduced maximum torque.
+### This question
+It keeps turning, a little slower, humming, with about √3 times the current or more. So false: option **(B)**.
 
-**Answer: False.**
+### Why not the others
+**(A)** true only if it stood still or was heavily loaded. The great trap.
+
+```remember
+**Single phasing burns many motors, just because they do not stop.** Hence the overload relay.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1994-q2.4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '2.4', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -7425,22 +7459,40 @@ Vacuum: E and H **in phase**, at right angles, $E/H = 377$ Ω. In a good conduct
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Supply to one terminal of a delta-wye connected three-phase core type transformer which is on no-load, fails. Assuming magnetic circuit symmetry, voltages...', 'Supply to one terminal of a delta-wye connected three-phase core type transformer which is on no-load, fails.
 Assuming magnetic circuit symmetry, voltages on the secondary side (phase windings, normally 230 V each) will be
-', '**Idea used:** with one line open, the delta primary still has one winding directly across the two healthy lines; the other two windings are in series across the same voltage.
+', '**Answer: (B) 230, 115, 115.**
 
-1. The winding across the healthy lines gets full voltage: its secondary gives **230 V**.
-2. The other two windings, in series across that same voltage, share it equally (symmetry): half each, so their secondaries give **115 V** each.
+### The idea
+One line gone. The winding between the two healthy lines still has full voltage. The other two lie in series between the same two lines: each gets half.
 
-**Answer: (B).**
+### This question
+230, 115, 115: option **(B)**.
+
+### Why not the others
+- **(A)** only one halved. The great trap.
+- **(C)**, **(D)** 345: more than normal: from where?
+
+```remember
+**Delta, one line open: 1, ½, ½.** The flux agrees: up in one limb, back by halves in the other two.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate1995-q1.8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Supply to one terminal of a delta-wye connected three-phase core type transformer which is on no-load, fails. Assuming magnetic circuit symmetry, voltages...'), stem_md = 'Supply to one terminal of a delta-wye connected three-phase core type transformer which is on no-load, fails.
 Assuming magnetic circuit symmetry, voltages on the secondary side (phase windings, normally 230 V each) will be
-', solution_md = '**Idea used:** with one line open, the delta primary still has one winding directly across the two healthy lines; the other two windings are in series across the same voltage.
+', solution_md = '**Answer: (B) 230, 115, 115.**
 
-1. The winding across the healthy lines gets full voltage: its secondary gives **230 V**.
-2. The other two windings, in series across that same voltage, share it equally (symmetry): half each, so their secondaries give **115 V** each.
+### The idea
+One line gone. The winding between the two healthy lines still has full voltage. The other two lie in series between the same two lines: each gets half.
 
-**Answer: (B).**
+### This question
+230, 115, 115: option **(B)**.
+
+### Why not the others
+- **(A)** only one halved. The great trap.
+- **(C)**, **(D)** 345: more than normal: from where?
+
+```remember
+**Delta, one line open: 1, ½, ½.** The flux agrees: up in one limb, back by halves in the other two.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate1995-q1.8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '1.8', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -8456,22 +8508,40 @@ Series RLC: the bottom is **always the same**. Above: over C → 1, over R → s
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'An induction motor runs stably under constant torque load at 1250 rpm off a 50 Hz supply. Its number of poles is', 'An induction motor runs stably under constant torque load at 1250 rpm off a 50 Hz supply. Its number of poles is
 ______
-', '**Idea used:** in stable running the speed is a little **below** synchronous speed $N_s = 120f/P$.
+', '**Answer: (B) 4.**
 
-1. 50 Hz synchronous speeds: 3000 (2 poles), 1500 (4), 1000 (6).
-2. 1250 rpm is below 1500 and above 1000, so $N_s = 1500$: **4 poles** (slip 16.7%).
+### The idea
+An induction motor runs a bit **below** a synchronous speed: 3000, 1500, 1000, 750. The next one above 1250 counts.
 
-**Answer: 4.**
+### This question
+1500: 4 poles. Option **(B)**.
+
+### Why not the others
+- **(C)** 1000 rpm: it would run **faster** than the field. The trap: 1250 lies just in the middle.
+- **(A)** slip 58%: not stable. **(D)** no.
+
+```remember
+**Always the next higher synchronous speed.**
+```
 ', 'READY', 'NAT', 4, 4, 1, 'REVIEWED', 'gate1995-q2.7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An induction motor runs stably under constant torque load at 1250 rpm off a 50 Hz supply. Its number of poles is'), stem_md = 'An induction motor runs stably under constant torque load at 1250 rpm off a 50 Hz supply. Its number of poles is
 ______
-', solution_md = '**Idea used:** in stable running the speed is a little **below** synchronous speed $N_s = 120f/P$.
+', solution_md = '**Answer: (B) 4.**
 
-1. 50 Hz synchronous speeds: 3000 (2 poles), 1500 (4), 1000 (6).
-2. 1250 rpm is below 1500 and above 1000, so $N_s = 1500$: **4 poles** (slip 16.7%).
+### The idea
+An induction motor runs a bit **below** a synchronous speed: 3000, 1500, 1000, 750. The next one above 1250 counts.
 
-**Answer: 4.**
+### This question
+1500: 4 poles. Option **(B)**.
+
+### Why not the others
+- **(C)** 1000 rpm: it would run **faster** than the field. The trap: 1250 lies just in the middle.
+- **(A)** slip 58%: not stable. **(D)** no.
+
+```remember
+**Always the next higher synchronous speed.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 4, nat_max = 4, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1995-q2.7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '2.7', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -8495,23 +8565,43 @@ ______
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The distribution factor for a 36 slot stator with three-phase, 8-pole winding, having 120° phase spread, is', 'The distribution factor for a 36 slot stator with three-phase, 8-pole winding, having 120° phase spread, is ______
-', '**Idea used:** $k_d = \dfrac{\sin(q\gamma/2)}{q\sin(\gamma/2)}$, with γ the slot angle and $q\gamma$ the phase spread.
+', '**Answer: (B) 0.844.**
 
-1. Slot angle $\gamma = \dfrac{180° \times 8}{36} = 40°$.
-2. Phase spread 120°, so $q = 120/40 = 3$ slots.
-3. $k_d = \dfrac{\sin60°}{3\sin20°} = \dfrac{0.866}{3 \times 0.342} = \dfrac{0.866}{1.026} = 0.844$.
+### The idea
+The coils of a phase lie in several slots, so their voltages add as short arrows in a bow. The distribution factor = straight line ÷ length of the bow.
 
-**Answer: 0.844.**
+### This question, step by step
+1. Slot angle: $\dfrac{180\cdot8}{36} = 40°$
+2. 120° spread: 3 slots
+3. $\dfrac{\sin60°}{3\sin20°} = 0.844$. Option **(B)**.
+
+### Why not the others
+- **(A)**, **(D)** are the values for 60° spread. The great trap.
+- **(C)** $\sin60°$ alone.
+
+```remember
+$k_d = \dfrac{\sin(q\gamma/2)}{q\sin(\gamma/2)}$. **60° spread: about 0.96; 120°: about 0.84.**
+```
 ', 'READY', 'NAT', 0.83, 0.85, 2, 'REVIEWED', 'gate1995-q2.8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The distribution factor for a 36 slot stator with three-phase, 8-pole winding, having 120° phase spread, is'), stem_md = 'The distribution factor for a 36 slot stator with three-phase, 8-pole winding, having 120° phase spread, is ______
-', solution_md = '**Idea used:** $k_d = \dfrac{\sin(q\gamma/2)}{q\sin(\gamma/2)}$, with γ the slot angle and $q\gamma$ the phase spread.
+', solution_md = '**Answer: (B) 0.844.**
 
-1. Slot angle $\gamma = \dfrac{180° \times 8}{36} = 40°$.
-2. Phase spread 120°, so $q = 120/40 = 3$ slots.
-3. $k_d = \dfrac{\sin60°}{3\sin20°} = \dfrac{0.866}{3 \times 0.342} = \dfrac{0.866}{1.026} = 0.844$.
+### The idea
+The coils of a phase lie in several slots, so their voltages add as short arrows in a bow. The distribution factor = straight line ÷ length of the bow.
 
-**Answer: 0.844.**
+### This question, step by step
+1. Slot angle: $\dfrac{180\cdot8}{36} = 40°$
+2. 120° spread: 3 slots
+3. $\dfrac{\sin60°}{3\sin20°} = 0.844$. Option **(B)**.
+
+### Why not the others
+- **(A)**, **(D)** are the values for 60° spread. The great trap.
+- **(C)** $\sin60°$ alone.
+
+```remember
+$k_d = \dfrac{\sin(q\gamma/2)}{q\sin(\gamma/2)}$. **60° spread: about 0.96; 120°: about 0.84.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.83, nat_max = 0.85, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1995-q2.8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '2.8', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -8579,23 +8669,41 @@ reduced to ______ (as a fraction) of that when started by means of a star-delta 
     VALUES (subj, tid, 'The percentage impedance of a 100 kVA, 11 kV/400 V, delta/wye, 50 Hz transformer is 4.5%. For the circulation of half the full load current during short...', 'The percentage impedance of a 100 kVA, 11 kV/400 V, delta/wye, 50 Hz transformer is 4.5%. For the circulation of
 half the full load current during short circuit test, with low voltage terminals shorted, the applied voltage (in V)
 on the high voltage side will be ______
-', '**Idea used:** % impedance = the % of rated voltage that drives full-load current with the other side shorted.
+', '**Answer: (B) 247.5.**
 
-1. Full current needs $4.5\%$ of 11 kV $= 495$ V.
-2. Half the current needs half: **247.5 V**.
+### The idea
+4.5% impedance says: with 4.5% of the rated voltage the full current flows through the shorted transformer.
 
-**Answer: 247.5 V.**
+### This question
+$0.045\cdot11\,000 = 495$ V; half the current: 247.5 V. Option **(B)**.
+
+### Why not the others
+- **(A) 495** at full current. The great trap: *half*.
+- **(C)** divides by √3 too. **(D)** from the 400 V side.
+
+```remember
+**% impedance = short-circuit voltage in %.** Line voltage in, line voltage out: no √3.
+```
 ', 'READY', 'NAT', 247, 248, 1, 'REVIEWED', 'gate1995-q2.10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The percentage impedance of a 100 kVA, 11 kV/400 V, delta/wye, 50 Hz transformer is 4.5%. For the circulation of half the full load current during short...'), stem_md = 'The percentage impedance of a 100 kVA, 11 kV/400 V, delta/wye, 50 Hz transformer is 4.5%. For the circulation of
 half the full load current during short circuit test, with low voltage terminals shorted, the applied voltage (in V)
 on the high voltage side will be ______
-', solution_md = '**Idea used:** % impedance = the % of rated voltage that drives full-load current with the other side shorted.
+', solution_md = '**Answer: (B) 247.5.**
 
-1. Full current needs $4.5\%$ of 11 kV $= 495$ V.
-2. Half the current needs half: **247.5 V**.
+### The idea
+4.5% impedance says: with 4.5% of the rated voltage the full current flows through the shorted transformer.
 
-**Answer: 247.5 V.**
+### This question
+$0.045\cdot11\,000 = 495$ V; half the current: 247.5 V. Option **(B)**.
+
+### Why not the others
+- **(A) 495** at full current. The great trap: *half*.
+- **(C)** divides by √3 too. **(D)** from the 400 V side.
+
+```remember
+**% impedance = short-circuit voltage in %.** Line voltage in, line voltage out: no √3.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 247, nat_max = 248, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1995-q2.10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '2.10', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -11335,19 +11443,39 @@ the same supply voltage, if the motor is changed to star-connection, the startin
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The torque speed characteristic of a repulsion motor resembles which of the following dc motor characteristic?', 'The torque speed characteristic of a repulsion motor resembles which of the following dc motor characteristic?
-', '**Idea used:** in a repulsion motor the rotor current is induced by the same stator current that makes the field.
+', '**Answer: (C) Series.**
 
-1. So torque ∝ (current)², high at low speed and falling as speed rises: a **series** characteristic (high starting torque, speed varies a lot with load).
+### The idea
+In a repulsion motor the rotor current is induced by the same stator current that makes the field. So torque goes with the current **squared**: strong at start, light at speed. That is a series motor.
 
-**Answer: (C).**
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(B) Shunt** nearly constant speed. The trap, since *induction* is involved.
+- **(A)**, **(D)** no.
+
+```remember
+**One current makes both field and torque → series character.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1996-q1.24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The torque speed characteristic of a repulsion motor resembles which of the following dc motor characteristic?'), stem_md = 'The torque speed characteristic of a repulsion motor resembles which of the following dc motor characteristic?
-', solution_md = '**Idea used:** in a repulsion motor the rotor current is induced by the same stator current that makes the field.
+', solution_md = '**Answer: (C) Series.**
 
-1. So torque ∝ (current)², high at low speed and falling as speed rises: a **series** characteristic (high starting torque, speed varies a lot with load).
+### The idea
+In a repulsion motor the rotor current is induced by the same stator current that makes the field. So torque goes with the current **squared**: strong at start, light at speed. That is a series motor.
 
-**Answer: (C).**
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(B) Shunt** nearly constant speed. The trap, since *induction* is involved.
+- **(A)**, **(D)** no.
+
+```remember
+**One current makes both field and torque → series character.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1996-q1.24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '1.24', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -11409,21 +11537,39 @@ the same supply voltage, if the motor is changed to star-connection, the startin
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'In case of a split phase motor, the phase shift between currents in the two windings is around', 'In case of a split phase motor, the phase shift between currents in the two windings is around
-', '**Idea used:** a resistance split-phase motor gets its phase shift only from the different R/X ratios of the two windings.
+', '**Answer: (A) 30 degrees.**
 
-1. The main winding (high X/R) lags by about 50–60°, the auxiliary (high R/X) by about 25–30°: the difference is only about **30°**.
-2. (A capacitor-start motor gets close to 90°.)
+### The idea
+Both windings hang on the same supply. One is thin (much resistance), the other thick (much reactance). So their currents lag differently, but only by about 30°.
 
-**Answer: (A).**
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(C) 90** the ideal, only near with a **capacitor**. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**Small angle, small starting torque: for fans, not for compressors.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1996-q1.26', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In case of a split phase motor, the phase shift between currents in the two windings is around'), stem_md = 'In case of a split phase motor, the phase shift between currents in the two windings is around
-', solution_md = '**Idea used:** a resistance split-phase motor gets its phase shift only from the different R/X ratios of the two windings.
+', solution_md = '**Answer: (A) 30 degrees.**
 
-1. The main winding (high X/R) lags by about 50–60°, the auxiliary (high R/X) by about 25–30°: the difference is only about **30°**.
-2. (A capacitor-start motor gets close to 90°.)
+### The idea
+Both windings hang on the same supply. One is thin (much resistance), the other thick (much reactance). So their currents lag differently, but only by about 30°.
 
-**Answer: (A).**
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(C) 90** the ideal, only near with a **capacitor**. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**Small angle, small starting torque: for fans, not for compressors.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1996-q1.26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '1.26', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -13226,15 +13372,25 @@ Two equal resistors into one point: take the **average**. Non-inverting gain: $1
 (b) x-axis: speed, y-axis: current
 
 (c) x-axis: speed, y-axis: power factor
-', '**Idea used:** check each curve at its two ends. The ends are easy to know without any formula.
+', '**Answer: (C) a-II, b-III, c-V.**
 
-1. **Efficiency against load.** At no load the output is zero, so the efficiency is **zero**. It rises, reaches its maximum near full load, and then falls a little. The curve that starts at zero and has a peak is **II**.
-2. **Current against speed.** At standstill the slip is 1 and the motor draws its large starting current. The current stays high over most of the speed range and falls quickly near synchronous speed. This is **III**.
-3. **Power factor against speed.** At standstill the power factor is low but **not zero** (the motor still has resistance). It rises with speed, has a maximum near full-load speed, and falls again close to synchronous speed, where only the magnetising current is left. This is **V**.
+### The idea
+Look only at the **ends** of each curve.
 
-**Trap:** II and V look alike. Look at the left end: efficiency must start from zero, power factor does not.
+### This question, step by step
+1. **Efficiency over load:** nothing out at no load: begins at 0, peak: II
+2. **Current over speed:** large from the start, stays high for long, falls steeply near full speed: III
+3. **Power factor over speed:** at start not zero (about 0.3), peak, then falls: V
 
-**Answer: (C).**
+Option **(C)**.
+
+### Why not the others
+- **I** for the current falls at once: the great trap.
+- **IV** never ends (like the losses).
+
+```remember
+**Begins at zero or not? That tells II from V.** (The combined options are ours.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1996-q3.2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Out of the several characteristics shown in the figure, identify the appropriate ones for a 3-phase induction motor. (The paper asked for matched pairs; the...'), stem_md = 'Out of the several characteristics shown in the figure, identify the appropriate ones for a 3-phase induction motor. (The paper asked for matched pairs; the four combined options are ours.)
@@ -13246,15 +13402,25 @@ Two equal resistors into one point: take the **average**. Non-inverting gain: $1
 (b) x-axis: speed, y-axis: current
 
 (c) x-axis: speed, y-axis: power factor
-', solution_md = '**Idea used:** check each curve at its two ends. The ends are easy to know without any formula.
+', solution_md = '**Answer: (C) a-II, b-III, c-V.**
 
-1. **Efficiency against load.** At no load the output is zero, so the efficiency is **zero**. It rises, reaches its maximum near full load, and then falls a little. The curve that starts at zero and has a peak is **II**.
-2. **Current against speed.** At standstill the slip is 1 and the motor draws its large starting current. The current stays high over most of the speed range and falls quickly near synchronous speed. This is **III**.
-3. **Power factor against speed.** At standstill the power factor is low but **not zero** (the motor still has resistance). It rises with speed, has a maximum near full-load speed, and falls again close to synchronous speed, where only the magnetising current is left. This is **V**.
+### The idea
+Look only at the **ends** of each curve.
 
-**Trap:** II and V look alike. Look at the left end: efficiency must start from zero, power factor does not.
+### This question, step by step
+1. **Efficiency over load:** nothing out at no load: begins at 0, peak: II
+2. **Current over speed:** large from the start, stays high for long, falls steeply near full speed: III
+3. **Power factor over speed:** at start not zero (about 0.3), peak, then falls: V
 
-**Answer: (C).**
+Option **(C)**.
+
+### Why not the others
+- **I** for the current falls at once: the great trap.
+- **IV** never ends (like the losses).
+
+```remember
+**Begins at zero or not? That tells II from V.** (The combined options are ours.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1996-q3.2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '3.2', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -14630,31 +14796,45 @@ Gain margin: by how much may the gain grow until it swings? Routh tells that at 
     VALUES (subj, tid, 'A 5 kW, 200 V d.c. shunt motor has an armature resistance of 1 ohm and shunt field resistance of 100 ohms. At no-load, the motor draws 6 A from a 200 V...', 'A 5 kW, 200 V d.c. shunt motor has an armature resistance of 1 ohm and shunt field resistance of 100 ohms. At
 no-load, the motor draws 6 A from a 200 V supply and runs at 1000 rpm. The rotational loss of the machine is ______ W
 and the no load torque is ______ N-m. (The paper gave no options; these four are ours.)
-', '**Idea used:** at no load, all the developed power $E_bI_a$ goes into rotational loss.
+', '**Answer: (A) 784 W, 7.49 N-m.**
 
-1. Field current $= 200/100 = 2$ A, so $I_a = 6 - 2 = 4$ A.
-2. $E_b = 200 - 4 \times 1 = 196$ V.
-3. Rotational loss $= 196 \times 4 = 784$ W.
-4. $\omega = 2\pi \times 1000/60 = 104.7$ rad/s; torque $= 784/104.7 = 7.49$ N-m.
+### The idea
+At no load the motor only turns itself: what reaches the rotor ($EI_a$) goes into friction and iron.
 
-**Trap:** 800 W (C) forgets the armature drop; 1200 W (B) is the whole input.
+### This question, step by step
+1. Field 2 A, armature 4 A
+2. $E = 200-4 = 196$ V: $196\cdot4 = 784$ W
+3. ÷ 104.7 rad/s: 7.49 Nm. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(C) 800** forgets the $I^2R$ in the armature. The great trap.
+- **(B)** the whole input. **(D)** no.
+
+```remember
+**Input 1200 = field 400 + copper 16 + rotation 784.** (The paper gave no options; these are ours.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1997-q2.17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 5 kW, 200 V d.c. shunt motor has an armature resistance of 1 ohm and shunt field resistance of 100 ohms. At no-load, the motor draws 6 A from a 200 V...'), stem_md = 'A 5 kW, 200 V d.c. shunt motor has an armature resistance of 1 ohm and shunt field resistance of 100 ohms. At
 no-load, the motor draws 6 A from a 200 V supply and runs at 1000 rpm. The rotational loss of the machine is ______ W
 and the no load torque is ______ N-m. (The paper gave no options; these four are ours.)
-', solution_md = '**Idea used:** at no load, all the developed power $E_bI_a$ goes into rotational loss.
+', solution_md = '**Answer: (A) 784 W, 7.49 N-m.**
 
-1. Field current $= 200/100 = 2$ A, so $I_a = 6 - 2 = 4$ A.
-2. $E_b = 200 - 4 \times 1 = 196$ V.
-3. Rotational loss $= 196 \times 4 = 784$ W.
-4. $\omega = 2\pi \times 1000/60 = 104.7$ rad/s; torque $= 784/104.7 = 7.49$ N-m.
+### The idea
+At no load the motor only turns itself: what reaches the rotor ($EI_a$) goes into friction and iron.
 
-**Trap:** 800 W (C) forgets the armature drop; 1200 W (B) is the whole input.
+### This question, step by step
+1. Field 2 A, armature 4 A
+2. $E = 200-4 = 196$ V: $196\cdot4 = 784$ W
+3. ÷ 104.7 rad/s: 7.49 Nm. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(C) 800** forgets the $I^2R$ in the armature. The great trap.
+- **(B)** the whole input. **(D)** no.
+
+```remember
+**Input 1200 = field 400 + copper 16 + rotation 784.** (The paper gave no options; these are ours.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1997-q2.17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '2.17', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -14728,15 +14908,21 @@ sections of the field coil are connected in series, and in another case (ii) the
 parallel. If the motor takes the rated current in both the cases, then torque (i) : torque (ii) is ______ and speed
 (i) : speed (ii) is ______. (Neglect the effect of magnetic saturation.) (The paper gave no options; these four are
 ours.)
-', '**Idea used:** without saturation, flux ∝ field mmf; $T \propto \phi I$ and $N \propto E/\phi$.
+', '**Answer: (A) 2 : 1 and 1 : 2.**
 
-1. Let each section have N turns and the motor current be I.
-2. Series: both sections carry I, mmf $= 2NI$.
-3. Parallel: each section carries $I/2$, mmf $= 2 \times N \times I/2 = NI$.
-4. Flux ratio (i) : (ii) $= 2 : 1$. Same current, so torque ratio $= 2 : 1$.
-5. Back emf is nearly the same (same current, small drops), so speed ratio $= 1 : 2$.
+### The idea
+In series both halves carry the whole current: full field. In parallel each carries half: half the field. Torque goes with the field, speed against it.
 
-**Answer: (A).**
+### This question
+Torque 2 : 1, speed 1 : 2. Option **(A)**.
+
+### Why not the others
+- **(C) 4 : 1** thinks of $T\propto I^2$; but the current is the same here. The great trap.
+- **(B)** turned. **(D)** no.
+
+```remember
+**Weaker field → faster, less torque.** (The paper gave no options; these are ours.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate1997-q2.20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The field coil of a two-pole d.c. series motor is made up of two identical sections. In one case (i) the two sections of the field coil are connected in...'), stem_md = 'The field coil of a two-pole d.c. series motor is made up of two identical sections. In one case (i) the two
@@ -14744,15 +14930,21 @@ sections of the field coil are connected in series, and in another case (ii) the
 parallel. If the motor takes the rated current in both the cases, then torque (i) : torque (ii) is ______ and speed
 (i) : speed (ii) is ______. (Neglect the effect of magnetic saturation.) (The paper gave no options; these four are
 ours.)
-', solution_md = '**Idea used:** without saturation, flux ∝ field mmf; $T \propto \phi I$ and $N \propto E/\phi$.
+', solution_md = '**Answer: (A) 2 : 1 and 1 : 2.**
 
-1. Let each section have N turns and the motor current be I.
-2. Series: both sections carry I, mmf $= 2NI$.
-3. Parallel: each section carries $I/2$, mmf $= 2 \times N \times I/2 = NI$.
-4. Flux ratio (i) : (ii) $= 2 : 1$. Same current, so torque ratio $= 2 : 1$.
-5. Back emf is nearly the same (same current, small drops), so speed ratio $= 1 : 2$.
+### The idea
+In series both halves carry the whole current: full field. In parallel each carries half: half the field. Torque goes with the field, speed against it.
 
-**Answer: (A).**
+### This question
+Torque 2 : 1, speed 1 : 2. Option **(A)**.
+
+### Why not the others
+- **(C) 4 : 1** thinks of $T\propto I^2$; but the current is the same here. The great trap.
+- **(B)** turned. **(D)** no.
+
+```remember
+**Weaker field → faster, less torque.** (The paper gave no options; these are ours.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate1997-q2.20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '2.20', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -14920,25 +15112,41 @@ paper gave no options; these four are ours.)
     VALUES (subj, tid, 'A 3-phase transformer bank consists of three identical 2300/230 V, 15 kVA single-phase transformers connected in delta/delta. The bank supplies a 20 kVA,...', 'A 3-phase transformer bank consists of three identical 2300/230 V, 15 kVA single-phase transformers connected in
 delta/delta. The bank supplies a 20 kVA, unity p.f. 3-phase load. If one of the single-phase transformers develops a
 fault, and is removed, the load carried by each of the two transformers now operating in open delta will be ______ kVA.
-', '**Idea used:** in open delta, each transformer carries the full line current at its phase voltage, so each takes $S/\sqrt3$.
+', '**Answer: (B) 11.55.**
 
-1. Each: $20/\sqrt3 = 11.55$ kVA (within its 15 kVA rating).
+### The idea
+Two transformers instead of three (open delta). Each now carries the **line** current at full voltage. So each has $\dfrac{S}{\sqrt3}$.
 
-**Trap:** $20/2 = 10$ kVA (A) assumes equal sharing of the kVA, but the two units also carry reactive kVA between them.
+### This question
+$\dfrac{20}{1.732} = 11.55$ kVA, below 15 ✓. Option **(B)**.
 
-**Answer: 11.55 kVA.**
+### Why not the others
+- **(A) 10** simply half. The great trap: the two work at a bad angle, so together 23.1 kVA for 20.
+- **(D)** as with three. **(C)** the rating.
+
+```remember
+**Open delta can carry 57.7% of the full bank.**
+```
 ', 'READY', 'NAT', 11.5, 11.6, 2, 'REVIEWED', 'gate1997-q2.25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 3-phase transformer bank consists of three identical 2300/230 V, 15 kVA single-phase transformers connected in delta/delta. The bank supplies a 20 kVA,...'), stem_md = 'A 3-phase transformer bank consists of three identical 2300/230 V, 15 kVA single-phase transformers connected in
 delta/delta. The bank supplies a 20 kVA, unity p.f. 3-phase load. If one of the single-phase transformers develops a
 fault, and is removed, the load carried by each of the two transformers now operating in open delta will be ______ kVA.
-', solution_md = '**Idea used:** in open delta, each transformer carries the full line current at its phase voltage, so each takes $S/\sqrt3$.
+', solution_md = '**Answer: (B) 11.55.**
 
-1. Each: $20/\sqrt3 = 11.55$ kVA (within its 15 kVA rating).
+### The idea
+Two transformers instead of three (open delta). Each now carries the **line** current at full voltage. So each has $\dfrac{S}{\sqrt3}$.
 
-**Trap:** $20/2 = 10$ kVA (A) assumes equal sharing of the kVA, but the two units also carry reactive kVA between them.
+### This question
+$\dfrac{20}{1.732} = 11.55$ kVA, below 15 ✓. Option **(B)**.
 
-**Answer: 11.55 kVA.**
+### Why not the others
+- **(A) 10** simply half. The great trap: the two work at a bad angle, so together 23.1 kVA for 20.
+- **(D)** as with three. **(C)** the rating.
+
+```remember
+**Open delta can carry 57.7% of the full bank.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 11.5, nat_max = 11.6, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1997-q2.25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '2.25', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -16411,26 +16619,40 @@ Overhead: near **300 m/µs**. Cable: **150 to 200 m/µs**, since $v = \dfrac{c}{
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The armature of a single phase alternator is completely wound with T single turn coils distributed uniformly. The induced voltage in each turn is 2 V (rms)....', 'The armature of a single phase alternator is completely wound with T single turn coils distributed uniformly. The
 induced voltage in each turn is 2 V (rms). The emf of the whole winding is
-', '**Idea used:** a winding spread uniformly over the whole pole pitch (180° electrical) has distribution factor $k_d = \dfrac{\sin(\sigma/2)}{\sigma/2}$ with $\sigma = \pi$.
+', '**Answer: (D) 1.273T volt.**
 
-1. $k_d = \dfrac{\sin 90°}{\pi/2} = \dfrac{2}{\pi} = 0.637$.
-2. EMF $= 2T \times 0.637 = $ **1.273T volt**.
+### The idea
+The turns are spread over the whole half circle. Their arrows form a half circle, and the sum is only its **diameter**.
 
-**Why:** the turns'' emfs are out of phase with each other, so they add as phasors (an arc), not arithmetically.
+### This question
+Diameter ÷ half circle = $\dfrac2\pi = 0.637$: $2T\cdot0.637 = 1.273T$. Option **(D)**.
 
-**Answer: (D) 1.273T volt.**
+### Why not the others
+- **(A) 2T** as if all were in step. The great trap.
+- **(C)**, **(B)** other factors.
+
+```remember
+**Full spread: 2/π.** That is why single-phase machines leave a third of the slots empty.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1998-q2.7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The armature of a single phase alternator is completely wound with T single turn coils distributed uniformly. The induced voltage in each turn is 2 V (rms)....'), stem_md = 'The armature of a single phase alternator is completely wound with T single turn coils distributed uniformly. The
 induced voltage in each turn is 2 V (rms). The emf of the whole winding is
-', solution_md = '**Idea used:** a winding spread uniformly over the whole pole pitch (180° electrical) has distribution factor $k_d = \dfrac{\sin(\sigma/2)}{\sigma/2}$ with $\sigma = \pi$.
+', solution_md = '**Answer: (D) 1.273T volt.**
 
-1. $k_d = \dfrac{\sin 90°}{\pi/2} = \dfrac{2}{\pi} = 0.637$.
-2. EMF $= 2T \times 0.637 = $ **1.273T volt**.
+### The idea
+The turns are spread over the whole half circle. Their arrows form a half circle, and the sum is only its **diameter**.
 
-**Why:** the turns'' emfs are out of phase with each other, so they add as phasors (an arc), not arithmetically.
+### This question
+Diameter ÷ half circle = $\dfrac2\pi = 0.637$: $2T\cdot0.637 = 1.273T$. Option **(D)**.
 
-**Answer: (D) 1.273T volt.**
+### Why not the others
+- **(A) 2T** as if all were in step. The great trap.
+- **(C)**, **(B)** other factors.
+
+```remember
+**Full spread: 2/π.** That is why single-phase machines leave a third of the slots empty.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1998-q2.7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '2.7', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -19029,22 +19251,40 @@ Lap: brushes = poles, paths = poles. **Remove a pair: voltage stays, power halve
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Starting torque can be obtained in a single phase induction motor with identical main and auxiliary windings by connecting', 'Starting torque can be obtained in a single phase induction motor with identical main and auxiliary windings by
 connecting
-', '**Idea used:** starting torque needs two winding currents with a phase difference.
+', '**Answer: (C) a capacitor in series with the auxiliary winding.**
 
-1. Identical windings carry identical (in-phase) currents unless one branch is changed.
-2. A capacitor in series with the auxiliary winding makes its current **lead**, giving a phase difference and a rotating field.
+### The idea
+Two equal windings draw equal currents, both in step: no turning field. One of them must be shifted in time. A capacitor in **its** path does that.
 
-**Answer: (C).**
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(B)** in front of the whole machine: shifts both alike. The great trap.
+- **(A)** across the mains: changes nothing inside. **(D)** one current for both.
+
+```remember
+**Turning field needs: apart in space AND apart in time.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1999-q1.21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Starting torque can be obtained in a single phase induction motor with identical main and auxiliary windings by connecting'), stem_md = 'Starting torque can be obtained in a single phase induction motor with identical main and auxiliary windings by
 connecting
-', solution_md = '**Idea used:** starting torque needs two winding currents with a phase difference.
+', solution_md = '**Answer: (C) a capacitor in series with the auxiliary winding.**
 
-1. Identical windings carry identical (in-phase) currents unless one branch is changed.
-2. A capacitor in series with the auxiliary winding makes its current **lead**, giving a phase difference and a rotating field.
+### The idea
+Two equal windings draw equal currents, both in step: no turning field. One of them must be shifted in time. A capacitor in **its** path does that.
 
-**Answer: (C).**
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(B)** in front of the whole machine: shifts both alike. The great trap.
+- **(A)** across the mains: changes nothing inside. **(D)** one current for both.
+
+```remember
+**Turning field needs: apart in space AND apart in time.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1999-q1.21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1999'), '1.21', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -19069,22 +19309,40 @@ connecting
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The windings of a Q kVA, $V1/V2$ volt, three-phase, delta connected, core type transformer are reconnected to work as a single phase transformer. The...', 'The windings of a Q kVA, $V_1/V_2$ volt, three-phase, delta connected, core type transformer are reconnected to work as
 a single phase transformer. The maximum voltage and the power ratings of the new configuration are
-', '**Idea used:** in a three-limb core with a single-phase supply, one limb must carry the return flux, so only two limbs'' windings can be used usefully.
+', '**Answer: (D) $\dfrac{2V_1}{2V_2}$, $\dfrac{2Q}{3}$.**
 
-1. Two phase windings in series on two limbs (fluxes in opposite senses round the core): voltage $2V_1/2V_2$.
-2. Each winding carries its own rated current, so the rating is two of the three phase ratings: $2 \times Q/3 = 2Q/3$.
+### The idea
+Single phase in a three-limb core: the flux goes up in one limb and must come down in another. So two limbs can work; the third has nothing sensible to do.
 
-**Answer: (D).**
+### This question
+Two windings in series: double voltage; two of three thirds of the power. Option **(D)**.
+
+### Why not the others
+- **(A)** three in series: their fluxes would have to add to zero. The great trap.
+- **(B)** only one winding. **(C)** more power than copper allows.
+
+```remember
+**Three limbs: the three fluxes always sum to zero.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate1999-q1.22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The windings of a Q kVA, $V1/V2$ volt, three-phase, delta connected, core type transformer are reconnected to work as a single phase transformer. The...'), stem_md = 'The windings of a Q kVA, $V_1/V_2$ volt, three-phase, delta connected, core type transformer are reconnected to work as
 a single phase transformer. The maximum voltage and the power ratings of the new configuration are
-', solution_md = '**Idea used:** in a three-limb core with a single-phase supply, one limb must carry the return flux, so only two limbs'' windings can be used usefully.
+', solution_md = '**Answer: (D) $\dfrac{2V_1}{2V_2}$, $\dfrac{2Q}{3}$.**
 
-1. Two phase windings in series on two limbs (fluxes in opposite senses round the core): voltage $2V_1/2V_2$.
-2. Each winding carries its own rated current, so the rating is two of the three phase ratings: $2 \times Q/3 = 2Q/3$.
+### The idea
+Single phase in a three-limb core: the flux goes up in one limb and must come down in another. So two limbs can work; the third has nothing sensible to do.
 
-**Answer: (D).**
+### This question
+Two windings in series: double voltage; two of three thirds of the power. Option **(D)**.
+
+### Why not the others
+- **(A)** three in series: their fluxes would have to add to zero. The great trap.
+- **(B)** only one winding. **(C)** more power than copper allows.
+
+```remember
+**Three limbs: the three fluxes always sum to zero.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate1999-q1.22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1999'), '1.22', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -19732,22 +19990,38 @@ Full correction: the capacitors give **all** reactive power of the load. In delt
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A 10 kVA, 400 V/200 V single-phase transformer with 10% impedance draws a steady short circuit line current (on the 400 V side, with rated voltage applied) of', 'A 10 kVA, 400 V/200 V single-phase transformer with 10% impedance draws a steady short circuit line current (on the
 400 V side, with rated voltage applied) of
-', '**Idea used:** $I_{sc} = \dfrac{I_{rated}}{Z_{pu}}$.
+', '**Answer: (C) 250 A.**
 
-1. Rated current on 400 V side $= 10000/400 = 25$ A.
-2. $I_{sc} = 25/0.1 = $ **250 A**.
+### The idea
+10% impedance: at full voltage ten times the rated current.
 
-**Answer: (C).**
+### This question
+Rated $\dfrac{10\,000}{400} = 25$ A; $\cdot10 = 250$ A. Option **(C)**.
+
+### Why not the others
+500 A would be the low side: the trap (not offered). **(A)**, **(B)**, **(D)** no.
+
+```remember
+**I_sc = I_rated ÷ Z_pu.** 5% → 20 times.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1999-q2.13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 10 kVA, 400 V/200 V single-phase transformer with 10% impedance draws a steady short circuit line current (on the 400 V side, with rated voltage applied) of'), stem_md = 'A 10 kVA, 400 V/200 V single-phase transformer with 10% impedance draws a steady short circuit line current (on the
 400 V side, with rated voltage applied) of
-', solution_md = '**Idea used:** $I_{sc} = \dfrac{I_{rated}}{Z_{pu}}$.
+', solution_md = '**Answer: (C) 250 A.**
 
-1. Rated current on 400 V side $= 10000/400 = 25$ A.
-2. $I_{sc} = 25/0.1 = $ **250 A**.
+### The idea
+10% impedance: at full voltage ten times the rated current.
 
-**Answer: (C).**
+### This question
+Rated $\dfrac{10\,000}{400} = 25$ A; $\cdot10 = 250$ A. Option **(C)**.
+
+### Why not the others
+500 A would be the low side: the trap (not offered). **(A)**, **(B)**, **(D)** no.
+
+```remember
+**I_sc = I_rated ÷ Z_pu.** 5% → 20 times.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1999-q2.13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1999'), '2.13', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -19773,25 +20047,43 @@ Full correction: the capacitors give **all** reactive power of the load. In delt
     VALUES (subj, tid, 'The percentage resistance and percentage reactance of a 10 kVA, 400 V/200 V, 3-phase transformer are 2% and 10% respectively. If the constant losses in the...', 'The percentage resistance and percentage reactance of a 10 kVA, 400 V/200 V, 3-phase transformer are 2% and 10%
 respectively. If the constant losses in the machine are 1%, the maximum possible percentage efficiency of the
 transformer is
-', '**Idea used:** full-load copper loss = % resistance = 2%; maximum efficiency when copper loss = constant loss (1%), at unity pf.
+', '**Answer: (B) 97.25.**
 
-1. Load fraction $x = \sqrt{1/2} = 0.707$.
-2. Losses $= 1\% + 1\% = 2\%$ of rating; output $= 70.7\%$.
-3. $\eta = \dfrac{0.707}{0.707 + 0.02} = $ **97.25%**.
+### The idea
+% resistance = full-load copper loss in %. Best point: copper = iron = 1%.
 
-**Answer: (B).**
+### This question, step by step
+1. $x = \sqrt{\tfrac12} = 0.707$
+2. $\dfrac{70.7}{70.7+2} = 97.25\%$. Option **(B)**.
+
+### Why not the others
+- 98 (2% off 100) would be the trap: the losses are set against 70.7, not 100.
+- **(A)**, **(C)**, **(D)** no.
+
+```remember
+**The reactance causes no loss:** the 10% are not needed.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1999-q2.14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The percentage resistance and percentage reactance of a 10 kVA, 400 V/200 V, 3-phase transformer are 2% and 10% respectively. If the constant losses in the...'), stem_md = 'The percentage resistance and percentage reactance of a 10 kVA, 400 V/200 V, 3-phase transformer are 2% and 10%
 respectively. If the constant losses in the machine are 1%, the maximum possible percentage efficiency of the
 transformer is
-', solution_md = '**Idea used:** full-load copper loss = % resistance = 2%; maximum efficiency when copper loss = constant loss (1%), at unity pf.
+', solution_md = '**Answer: (B) 97.25.**
 
-1. Load fraction $x = \sqrt{1/2} = 0.707$.
-2. Losses $= 1\% + 1\% = 2\%$ of rating; output $= 70.7\%$.
-3. $\eta = \dfrac{0.707}{0.707 + 0.02} = $ **97.25%**.
+### The idea
+% resistance = full-load copper loss in %. Best point: copper = iron = 1%.
 
-**Answer: (B).**
+### This question, step by step
+1. $x = \sqrt{\tfrac12} = 0.707$
+2. $\dfrac{70.7}{70.7+2} = 97.25\%$. Option **(B)**.
+
+### Why not the others
+- 98 (2% off 100) would be the trap: the losses are set against 70.7, not 100.
+- **(A)**, **(C)**, **(D)** no.
+
+```remember
+**The reactance causes no loss:** the 10% are not needed.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1999-q2.14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1999'), '2.14', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -20009,24 +20301,40 @@ Shunt, no saturation: **speed does not follow the voltage**. In a real, saturate
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A three phase alternator is wound with 60° phase-spread armature windings and develops 300 kVA. If the armature is reconnected using all the coils for...', 'A three phase alternator is wound with 60° phase-spread armature windings and develops 300 kVA. If the armature is
 reconnected using all the coils for single phase operation with a phase spread of 180°, the new rating of the machine is
-', '**Idea used:** the conductors keep their current rating; the voltage depends on the distribution factor $k_d = \dfrac{\sin(\sigma/2)}{\sigma/2}$.
+', '**Answer: (B) 200 kVA.**
 
-1. 60° spread: $k_d = \dfrac{\sin30°}{\pi/6} = 0.955$. 180° spread: $k_d = \dfrac{\sin90°}{\pi/2} = 0.637$.
-2. All 3 phase groups in series: voltage $= 3 \times \dfrac{0.637}{0.955}E_{ph} = 2E_{ph}$.
-3. Rating $= 2E_{ph}I$, against $3E_{ph}I$ before: $\dfrac23 \times 300 = $ **200 kVA**.
+### The idea
+Same copper, same current. Only the arrows add less well: from a narrow bow (60°) to a half circle (180°).
 
-**Answer: (B).**
+### This question
+$300\cdot\dfrac{0.637}{0.955} = 200$. Option **(B)**.
+
+### Why not the others
+- **(D) 300** all coils in use, so same power. The great trap.
+- **(A)** one phase alone. **(C)** no.
+
+```remember
+**That is why power is made in three phases: 50% more from the same machine.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate1999-q2.17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A three phase alternator is wound with 60° phase-spread armature windings and develops 300 kVA. If the armature is reconnected using all the coils for...'), stem_md = 'A three phase alternator is wound with 60° phase-spread armature windings and develops 300 kVA. If the armature is
 reconnected using all the coils for single phase operation with a phase spread of 180°, the new rating of the machine is
-', solution_md = '**Idea used:** the conductors keep their current rating; the voltage depends on the distribution factor $k_d = \dfrac{\sin(\sigma/2)}{\sigma/2}$.
+', solution_md = '**Answer: (B) 200 kVA.**
 
-1. 60° spread: $k_d = \dfrac{\sin30°}{\pi/6} = 0.955$. 180° spread: $k_d = \dfrac{\sin90°}{\pi/2} = 0.637$.
-2. All 3 phase groups in series: voltage $= 3 \times \dfrac{0.637}{0.955}E_{ph} = 2E_{ph}$.
-3. Rating $= 2E_{ph}I$, against $3E_{ph}I$ before: $\dfrac23 \times 300 = $ **200 kVA**.
+### The idea
+Same copper, same current. Only the arrows add less well: from a narrow bow (60°) to a half circle (180°).
 
-**Answer: (B).**
+### This question
+$300\cdot\dfrac{0.637}{0.955} = 200$. Option **(B)**.
+
+### Why not the others
+- **(D) 300** all coils in use, so same power. The great trap.
+- **(A)** one phase alone. **(C)** no.
+
+```remember
+**That is why power is made in three phases: 50% more from the same machine.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate1999-q2.17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1999'), '2.17', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -20051,22 +20359,40 @@ reconnected using all the coils for single phase operation with a phase spread o
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A 10 kVA, 400 V/200 V, single phase transformer with a percentage resistance of 3% and percentage reactance of 6% is supplying a current of 50 A to a...', 'A 10 kVA, 400 V/200 V, single phase transformer with a percentage resistance of 3% and percentage reactance of 6% is
 supplying a current of 50 A to a resistive load. The value of the load voltage is
-', '**Idea used:** 50 A is full-load current on the 200 V side; regulation at unity pf $\approx \varepsilon_r$ (plus a small $\varepsilon_x^2/2$).
+', '**Answer: (A) 194 V.**
 
-1. Regulation $\approx 3\% + \dfrac{6^2}{200}\% = 3\% + 0.18\% = 3.18\%$.
-2. $V = 200 \times (1 - 0.032) = 193.6 \approx $ **194 V**.
+### The idea
+50 A is full load on the 200 V side. With a resistor as load the reactance stands crosswise and hardly counts: only the 3% resistance.
 
-**Answer: (A).**
+### This question
+3% of 200 = 6 V: 194 V (exactly 193.6). Option **(A)**.
+
+### Why not the others
+- **(C) 192** or 188 take the 6% too. The great trap.
+- **(B)** the 400 V side: 50 A would be double load. **(D)** no.
+
+```remember
+**Unity pf: regulation ≈ % R.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1999-q2.18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 10 kVA, 400 V/200 V, single phase transformer with a percentage resistance of 3% and percentage reactance of 6% is supplying a current of 50 A to a...'), stem_md = 'A 10 kVA, 400 V/200 V, single phase transformer with a percentage resistance of 3% and percentage reactance of 6% is
 supplying a current of 50 A to a resistive load. The value of the load voltage is
-', solution_md = '**Idea used:** 50 A is full-load current on the 200 V side; regulation at unity pf $\approx \varepsilon_r$ (plus a small $\varepsilon_x^2/2$).
+', solution_md = '**Answer: (A) 194 V.**
 
-1. Regulation $\approx 3\% + \dfrac{6^2}{200}\% = 3\% + 0.18\% = 3.18\%$.
-2. $V = 200 \times (1 - 0.032) = 193.6 \approx $ **194 V**.
+### The idea
+50 A is full load on the 200 V side. With a resistor as load the reactance stands crosswise and hardly counts: only the 3% resistance.
 
-**Answer: (A).**
+### This question
+3% of 200 = 6 V: 194 V (exactly 193.6). Option **(A)**.
+
+### Why not the others
+- **(C) 192** or 188 take the 6% too. The great trap.
+- **(B)** the 400 V side: 50 A would be double load. **(D)** no.
+
+```remember
+**Unity pf: regulation ≈ % R.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1999-q2.18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1999'), '2.18', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -21025,24 +21351,40 @@ To reverse the sequence of an alternator: turn it the other way (or change two t
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A 1.8° step, 4-phase stepper motor has a total of 40 teeth on 8 poles of the stator. The number of rotor teeth for this motor will be', 'A 1.8° step, 4-phase stepper motor has a total of 40 teeth on 8 poles of the stator. The number of rotor teeth for
 this motor will be
-', '**Idea used:** step angle $\beta = \dfrac{360°}{m N_r}$, with $m$ phases and $N_r$ rotor teeth.
+', '**Answer: (B) 50.**
 
-1. $1.8 = \dfrac{360}{4N_r}$, so $N_r = \dfrac{360}{7.2} = $ **50**.
+### The idea
+With each pulse the rotor moves on by one phase. After all 4 phases it has gone **one tooth**.
 
-**Check:** in a stepper the rotor and stator tooth numbers must differ (40 vs 50) so that only some teeth line up at a time.
+### This question
+One tooth = $4\cdot1.8° = 7.2°$; $\dfrac{360}{7.2} = 50$ teeth. Option **(B)**.
 
-**Answer: (B) 50.**
+### Why not the others
+- **(A) 40** as on the stator. The great trap: with equal numbers all would line up and nothing would move.
+- **(C)**, **(D)** no.
+
+```remember
+**Step = 360° ÷ (phases × rotor teeth).** 1.8° = 200 steps per turn: the usual one.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2000-q1.11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 1.8° step, 4-phase stepper motor has a total of 40 teeth on 8 poles of the stator. The number of rotor teeth for this motor will be'), stem_md = 'A 1.8° step, 4-phase stepper motor has a total of 40 teeth on 8 poles of the stator. The number of rotor teeth for
 this motor will be
-', solution_md = '**Idea used:** step angle $\beta = \dfrac{360°}{m N_r}$, with $m$ phases and $N_r$ rotor teeth.
+', solution_md = '**Answer: (B) 50.**
 
-1. $1.8 = \dfrac{360}{4N_r}$, so $N_r = \dfrac{360}{7.2} = $ **50**.
+### The idea
+With each pulse the rotor moves on by one phase. After all 4 phases it has gone **one tooth**.
 
-**Check:** in a stepper the rotor and stator tooth numbers must differ (40 vs 50) so that only some teeth line up at a time.
+### This question
+One tooth = $4\cdot1.8° = 7.2°$; $\dfrac{360}{7.2} = 50$ teeth. Option **(B)**.
 
-**Answer: (B) 50.**
+### Why not the others
+- **(A) 40** as on the stator. The great trap: with equal numbers all would line up and nothing would move.
+- **(C)**, **(D)** no.
+
+```remember
+**Step = 360° ÷ (phases × rotor teeth).** 1.8° = 200 steps per turn: the usual one.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2000-q1.11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '1.11', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -22000,31 +22342,45 @@ counter is allowed to count up to a value
     VALUES (subj, tid, 'A 3-phase delta/star transformer is supplied at 6000 V on the delta-connected side. The terminal voltage on the secondary side when supplying full load at...', 'A 3-phase delta/star transformer is supplied at 6000 V on the delta-connected side. The terminal voltage on the
 secondary side when supplying full load at 0.8 lagging power factor is 415 V. The equivalent resistance and reactance
 drops for the transformer are 1% and 5% respectively. The turns ratio of the transformer is
-', '**Idea used:** regulation $\approx \varepsilon_r\cos\phi + \varepsilon_x\sin\phi$; the turns ratio compares **phase** voltages (no-load secondary phase voltage).
+', '**Answer: (B) 24.**
 
-1. Regulation $= 1 \times 0.8 + 5 \times 0.6 = 3.8\%$.
-2. No-load secondary line voltage $= 415 \times 1.038 = 430.8$ V; phase (star) $= 430.8/\sqrt3 = 248.7$ V.
-3. Primary phase (delta) $= 6000$ V.
-4. Turns ratio $= 6000/248.7 = 24.1 \approx $ **24**.
+### The idea
+Turns ratio = **phase** voltage ÷ phase voltage, and at **no load**. So first find how much higher the secondary would be without load.
 
-**Trap:** $6000/(415/\sqrt3) = 25$ ignores the regulation; $6000/430.8 = 14$ forgets the star phase voltage.
+### This question, step by step
+1. Regulation: $0.8+3 = 3.8\%$
+2. No load: $\dfrac{415}{\sqrt3}\cdot1.038 = 249$ V
+3. $\dfrac{6000}{249} = 24$. Option **(B)**.
 
-**Answer: (B) 24.**
+### Why not the others
+- **(A) 14** $= \dfrac{6000}{415}$: line to line. The great trap.
+- **(C)** √3 the wrong way. **(D)** no.
+
+```remember
+**Delta: line = phase. Star: ÷ √3.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2000-q2.8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 3-phase delta/star transformer is supplied at 6000 V on the delta-connected side. The terminal voltage on the secondary side when supplying full load at...'), stem_md = 'A 3-phase delta/star transformer is supplied at 6000 V on the delta-connected side. The terminal voltage on the
 secondary side when supplying full load at 0.8 lagging power factor is 415 V. The equivalent resistance and reactance
 drops for the transformer are 1% and 5% respectively. The turns ratio of the transformer is
-', solution_md = '**Idea used:** regulation $\approx \varepsilon_r\cos\phi + \varepsilon_x\sin\phi$; the turns ratio compares **phase** voltages (no-load secondary phase voltage).
+', solution_md = '**Answer: (B) 24.**
 
-1. Regulation $= 1 \times 0.8 + 5 \times 0.6 = 3.8\%$.
-2. No-load secondary line voltage $= 415 \times 1.038 = 430.8$ V; phase (star) $= 430.8/\sqrt3 = 248.7$ V.
-3. Primary phase (delta) $= 6000$ V.
-4. Turns ratio $= 6000/248.7 = 24.1 \approx $ **24**.
+### The idea
+Turns ratio = **phase** voltage ÷ phase voltage, and at **no load**. So first find how much higher the secondary would be without load.
 
-**Trap:** $6000/(415/\sqrt3) = 25$ ignores the regulation; $6000/430.8 = 14$ forgets the star phase voltage.
+### This question, step by step
+1. Regulation: $0.8+3 = 3.8\%$
+2. No load: $\dfrac{415}{\sqrt3}\cdot1.038 = 249$ V
+3. $\dfrac{6000}{249} = 24$. Option **(B)**.
 
-**Answer: (B) 24.**
+### Why not the others
+- **(A) 14** $= \dfrac{6000}{415}$: line to line. The great trap.
+- **(C)** √3 the wrong way. **(D)** no.
+
+```remember
+**Delta: line = phase. Star: ÷ √3.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2000-q2.8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '2.8', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -22049,28 +22405,44 @@ drops for the transformer are 1% and 5% respectively. The turns ratio of the tra
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A 240 V dc series motor takes 40 A when giving its rated output at 1500 rpm. Its resistance is 0.3 ohms. The value of resistance which must be added to...', 'A 240 V dc series motor takes 40 A when giving its rated output at 1500 rpm. Its resistance is 0.3 ohms. The value of
 resistance which must be added to obtain rated torque at 1000 rpm is
-', '**Idea used:** in a series motor, the same torque means the same current (and flux), so the back emf is proportional to speed.
+', '**Answer: (D) 1.9 ohms.**
 
-1. At 1500 rpm: $E = 240 - 40 \times 0.3 = 228$ V.
-2. At 1000 rpm: $E = 228 \times \dfrac{1000}{1500} = 152$ V.
-3. $240 - 40(0.3 + R) = 152$, so $0.3 + R = 2.2$ and $R = $ **1.9 Ω**.
+### The idea
+Same torque in a series motor means same current. Then the back EMF goes with speed, and the resistor must take the rest.
 
-**Trap:** 2.2 Ω (option C) is the total resistance, not the added part.
+### This question, step by step
+1. $E = 228$ V; at 1000 rpm: 152 V
+2. $\dfrac{240-152}{40} = 2.2\ \Omega$
+3. Minus own 0.3: 1.9. Option **(D)**.
 
-**Answer: (D) 1.9 ohms.**
+### Why not the others
+- **(C) 2.2** the whole resistance. The great trap: *added* is asked.
+- **(A)**, **(B)** at standstill.
+
+```remember
+**Heat in it: 40² × 1.9 = 3 kW.** Simple, but wasteful.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2000-q2.9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 240 V dc series motor takes 40 A when giving its rated output at 1500 rpm. Its resistance is 0.3 ohms. The value of resistance which must be added to...'), stem_md = 'A 240 V dc series motor takes 40 A when giving its rated output at 1500 rpm. Its resistance is 0.3 ohms. The value of
 resistance which must be added to obtain rated torque at 1000 rpm is
-', solution_md = '**Idea used:** in a series motor, the same torque means the same current (and flux), so the back emf is proportional to speed.
+', solution_md = '**Answer: (D) 1.9 ohms.**
 
-1. At 1500 rpm: $E = 240 - 40 \times 0.3 = 228$ V.
-2. At 1000 rpm: $E = 228 \times \dfrac{1000}{1500} = 152$ V.
-3. $240 - 40(0.3 + R) = 152$, so $0.3 + R = 2.2$ and $R = $ **1.9 Ω**.
+### The idea
+Same torque in a series motor means same current. Then the back EMF goes with speed, and the resistor must take the rest.
 
-**Trap:** 2.2 Ω (option C) is the total resistance, not the added part.
+### This question, step by step
+1. $E = 228$ V; at 1000 rpm: 152 V
+2. $\dfrac{240-152}{40} = 2.2\ \Omega$
+3. Minus own 0.3: 1.9. Option **(D)**.
 
-**Answer: (D) 1.9 ohms.**
+### Why not the others
+- **(C) 2.2** the whole resistance. The great trap: *added* is asked.
+- **(A)**, **(B)** at standstill.
+
+```remember
+**Heat in it: 40² × 1.9 = 3 kW.** Simple, but wasteful.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2000-q2.9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '2.9', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -22095,30 +22467,44 @@ resistance which must be added to obtain rated torque at 1000 rpm is
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The power input to a 415 V, 50 Hz, 6 pole, 3-phase induction motor running at 975 rpm is 40 kW. The stator losses are 1 kW and friction and windage losses...', 'The power input to a 415 V, 50 Hz, 6 pole, 3-phase induction motor running at 975 rpm is 40 kW. The stator losses are
 1 kW and friction and windage losses total 2 kW. The efficiency of the motor is
-', '**Idea used:** power flow: input → minus stator loss → air-gap power → minus $s \times$ air-gap power → mechanical power → minus friction → output.
+', '**Answer: (B) 90%.**
 
-1. $N_s = 1000$ rpm, $s = 0.025$.
-2. Air-gap power $= 40 - 1 = 39$ kW.
-3. Mechanical power $= 39 \times 0.975 = 38.03$ kW.
-4. Output $= 38.03 - 2 = 36.03$ kW; efficiency $= 36.03/40 = $ **90%**.
+### The idea
+Follow the power: stator loss off, then the slip part, then friction.
 
-**Trap:** forgetting the rotor copper loss gives 92.5% (option A).
+### This question, step by step
+1. $40-1 = 39$
+2. $\cdot0.975 = 38.03$
+3. $-2 = 36.03$: 90%. Option **(B)**.
 
-**Answer: (B) 90%.**
+### Why not the others
+- **(A) 92.5** forgets the rotor copper loss. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**2.5% of 39 = 1 kW: the third loss, hidden in the speed.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2000-q2.10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The power input to a 415 V, 50 Hz, 6 pole, 3-phase induction motor running at 975 rpm is 40 kW. The stator losses are 1 kW and friction and windage losses...'), stem_md = 'The power input to a 415 V, 50 Hz, 6 pole, 3-phase induction motor running at 975 rpm is 40 kW. The stator losses are
 1 kW and friction and windage losses total 2 kW. The efficiency of the motor is
-', solution_md = '**Idea used:** power flow: input → minus stator loss → air-gap power → minus $s \times$ air-gap power → mechanical power → minus friction → output.
+', solution_md = '**Answer: (B) 90%.**
 
-1. $N_s = 1000$ rpm, $s = 0.025$.
-2. Air-gap power $= 40 - 1 = 39$ kW.
-3. Mechanical power $= 39 \times 0.975 = 38.03$ kW.
-4. Output $= 38.03 - 2 = 36.03$ kW; efficiency $= 36.03/40 = $ **90%**.
+### The idea
+Follow the power: stator loss off, then the slip part, then friction.
 
-**Trap:** forgetting the rotor copper loss gives 92.5% (option A).
+### This question, step by step
+1. $40-1 = 39$
+2. $\cdot0.975 = 38.03$
+3. $-2 = 36.03$: 90%. Option **(B)**.
 
-**Answer: (B) 90%.**
+### Why not the others
+- **(A) 92.5** forgets the rotor copper loss. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**2.5% of 39 = 1 kW: the third loss, hidden in the speed.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2000-q2.10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '2.10', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -22192,31 +22578,45 @@ voltage regulation of the alternator at 100 A load at 0.8 leading power factor i
     VALUES (subj, tid, 'A permanent magnet dc commutator motor has a no load speed of 6000 rpm when connected to a 120 V dc supply. The armature resistance is 2.5 ohms and other...', 'A permanent magnet dc commutator motor has a no load speed of 6000 rpm when connected to a 120 V dc supply. The
 armature resistance is 2.5 ohms and other losses may be neglected. The speed of the motor with a supply voltage of
 60 V developing a torque of 0.5 Nm is
-', '**Idea used:** with no losses, no-load current is zero, so $E = V$ at no load; and $T = KI$ with the same K (in V·s/rad) as $E = K\omega$.
+', '**Answer: (B) 2673 rpm.**
 
-1. $\omega_0 = 6000 \times 2\pi/60 = 628.3$ rad/s, so $K = 120/628.3 = 0.191$ V·s/rad.
-2. $I = T/K = 0.5/0.191 = 2.62$ A.
-3. $E = 60 - 2.62 \times 2.5 = 53.45$ V.
-4. Speed $= 6000 \times \dfrac{53.45}{120} = $ **2673 rpm**.
+### The idea
+$K$ from no load, current from the torque, then take off the drop.
 
-**Trap:** 3000 rpm (option A) ignores the armature drop.
+### This question, step by step
+1. $K = \dfrac{120}{628.3} = 0.191$
+2. $I = \dfrac{0.5}{0.191} = 2.62$ A, drop 6.5 V
+3. $E = 53.5$ V: $6000\cdot\dfrac{53.5}{120} = 2673$. Option **(B)**.
 
-**Answer: (B) 2673 rpm.**
+### Why not the others
+- **(A) 3000** forgets the load. The great trap.
+- **(D)** at 120 V nearly. **(C)** half the drop.
+
+```remember
+**50 rpm per volt here.** So 53.45 V: 2673.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2000-q2.12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A permanent magnet dc commutator motor has a no load speed of 6000 rpm when connected to a 120 V dc supply. The armature resistance is 2.5 ohms and other...'), stem_md = 'A permanent magnet dc commutator motor has a no load speed of 6000 rpm when connected to a 120 V dc supply. The
 armature resistance is 2.5 ohms and other losses may be neglected. The speed of the motor with a supply voltage of
 60 V developing a torque of 0.5 Nm is
-', solution_md = '**Idea used:** with no losses, no-load current is zero, so $E = V$ at no load; and $T = KI$ with the same K (in V·s/rad) as $E = K\omega$.
+', solution_md = '**Answer: (B) 2673 rpm.**
 
-1. $\omega_0 = 6000 \times 2\pi/60 = 628.3$ rad/s, so $K = 120/628.3 = 0.191$ V·s/rad.
-2. $I = T/K = 0.5/0.191 = 2.62$ A.
-3. $E = 60 - 2.62 \times 2.5 = 53.45$ V.
-4. Speed $= 6000 \times \dfrac{53.45}{120} = $ **2673 rpm**.
+### The idea
+$K$ from no load, current from the torque, then take off the drop.
 
-**Trap:** 3000 rpm (option A) ignores the armature drop.
+### This question, step by step
+1. $K = \dfrac{120}{628.3} = 0.191$
+2. $I = \dfrac{0.5}{0.191} = 2.62$ A, drop 6.5 V
+3. $E = 53.5$ V: $6000\cdot\dfrac{53.5}{120} = 2673$. Option **(B)**.
 
-**Answer: (B) 2673 rpm.**
+### Why not the others
+- **(A) 3000** forgets the load. The great trap.
+- **(D)** at 120 V nearly. **(C)** half the drop.
+
+```remember
+**50 rpm per volt here.** So 53.45 V: 2673.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2000-q2.12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '2.12', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -25680,34 +26080,42 @@ A, B, D all contain sines. Only **(C)** is left.
 characteristic of this motor will be approximately represented by which curve of Fig. 1.7?
 
 ![Fig. 1.7: speed on the vertical axis, torque on the horizontal axis; all four curves start from the same point. Curve A: speed rises steeply as torque increases. Curve B: a straight line, speed falls slightly as torque increases. Curve C: speed falls along a curve as torque increases. Curve D: a vertical line (torque fixed, speed falls to zero).](fig:q-gate2002-1-7)
-', '**Idea used:** a series motor''s shape comes from its flux. Unsaturated: $\phi \propto I$, so $T \propto I^2$ and
-$N \propto 1/\sqrt T$ (steep falling curve C). Saturated: $\phi \approx$ constant, so it behaves like a **shunt** motor.
+', '**Answer: (B) Curve B.**
 
-1. Overloaded → large current → iron saturated → flux nearly constant.
-2. Then $T = k\phi I \propto I$ and $N = \dfrac{V - I(R_a + R_{se})}{k\phi}$.
-3. As torque (and current) rises, only the small $IR$ drop grows: speed falls **slightly and linearly**.
-4. That is curve **B**.
+### The idea
+Overloaded: much current, iron is full. Then the flux no longer grows: the series motor behaves like a **shunt** motor.
 
-**Trap:** Curve C is the series motor at light/normal load (unsaturated); the question says saturated.
+### This question
+Speed falls only slightly, in a straight line: option **(B)**.
 
-**Answer: (b) Curve B.**
+### Why not the others
+- **(C)** the usual series curve, unsaturated. The great trap: read *saturated*.
+- **(A)**, **(D)** nonsense.
+
+```remember
+**Series: small load → $N\propto\dfrac{1}{\sqrt T}$; large load → straight line.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2002-q1.7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A dc series motor fed from rated supply voltage is overloaded and its magnetic circuit is saturated. The torque-speed characteristic of this motor will be...'), stem_md = 'A dc series motor fed from rated supply voltage is overloaded and its magnetic circuit is saturated. The torque-speed
 characteristic of this motor will be approximately represented by which curve of Fig. 1.7?
 
 ![Fig. 1.7: speed on the vertical axis, torque on the horizontal axis; all four curves start from the same point. Curve A: speed rises steeply as torque increases. Curve B: a straight line, speed falls slightly as torque increases. Curve C: speed falls along a curve as torque increases. Curve D: a vertical line (torque fixed, speed falls to zero).](fig:q-gate2002-1-7)
-', solution_md = '**Idea used:** a series motor''s shape comes from its flux. Unsaturated: $\phi \propto I$, so $T \propto I^2$ and
-$N \propto 1/\sqrt T$ (steep falling curve C). Saturated: $\phi \approx$ constant, so it behaves like a **shunt** motor.
+', solution_md = '**Answer: (B) Curve B.**
 
-1. Overloaded → large current → iron saturated → flux nearly constant.
-2. Then $T = k\phi I \propto I$ and $N = \dfrac{V - I(R_a + R_{se})}{k\phi}$.
-3. As torque (and current) rises, only the small $IR$ drop grows: speed falls **slightly and linearly**.
-4. That is curve **B**.
+### The idea
+Overloaded: much current, iron is full. Then the flux no longer grows: the series motor behaves like a **shunt** motor.
 
-**Trap:** Curve C is the series motor at light/normal load (unsaturated); the question says saturated.
+### This question
+Speed falls only slightly, in a straight line: option **(B)**.
 
-**Answer: (b) Curve B.**
+### Why not the others
+- **(C)** the usual series curve, unsaturated. The great trap: read *saturated*.
+- **(A)**, **(D)** nonsense.
+
+```remember
+**Series: small load → $N\propto\dfrac{1}{\sqrt T}$; large load → straight line.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2002-q1.7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '1.7', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -25751,36 +26159,48 @@ $N \propto 1/\sqrt T$ (steep falling curve C). Saturated: $\phi \approx$ constan
 will be
 
 ![One core with three windings side by side, all wound the same way as drawn (no polarity dots): the 400 V winding, then two 200 V windings. The 400 V, 50 Hz source is across the 400 V winding. The top of the source also goes to the top of the first 200 V winding; the bottoms of the two 200 V windings are joined; the voltmeter V is between the top of the second 200 V winding and the bottom of the 400 V winding](fig:q-gate2002-1-9)
-', '**Idea used:** walk round the loop and add each winding''s voltage with its sign; windings wound the same way have
-their tops in phase.
+', '**Answer: (B) 400 V.**
 
-1. Start at the bottom of the 400 V winding and go up through it: +400 V.
-2. From its top, go down through the first 200 V winding (top to bottom): −200 V.
-3. Across the joined bottoms and up the second 200 V winding: +200 V.
-4. Voltmeter reading = 400 − 200 + 200 = **400 V**.
+### The idea
+Walk round the loop with your finger and add each winding with its sign.
 
-**Note:** the figure has no polarity dots, so all three windings are taken as wound the same way, as drawn. (The two
-200 V windings are in series opposition, so they cancel and the meter sees just the 400 V.)
+### This question, step by step
+1. Up the 400 V winding: +400
+2. Down the first 200 V winding: −200
+3. Up the second: +200
+4. 400 V. Option **(B)**.
 
-**Answer: (B) 400 V.**
+### Why not the others
+- **(D) 800** adds all. The great trap.
+- **(C)**, **(A)** one or both with the wrong sign.
+
+```remember
+**Wound the same way: all tops are plus together.** Down = minus.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2002-q1.9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 400V/200V/200V, 50 Hz three winding transformer is connected as shown in Fig.1.9. The reading of the voltmeter, V, will be'), stem_md = 'A 400V/200V/200V, 50 Hz three winding transformer is connected as shown in Fig.1.9. The reading of the voltmeter, V,
 will be
 
 ![One core with three windings side by side, all wound the same way as drawn (no polarity dots): the 400 V winding, then two 200 V windings. The 400 V, 50 Hz source is across the 400 V winding. The top of the source also goes to the top of the first 200 V winding; the bottoms of the two 200 V windings are joined; the voltmeter V is between the top of the second 200 V winding and the bottom of the 400 V winding](fig:q-gate2002-1-9)
-', solution_md = '**Idea used:** walk round the loop and add each winding''s voltage with its sign; windings wound the same way have
-their tops in phase.
+', solution_md = '**Answer: (B) 400 V.**
 
-1. Start at the bottom of the 400 V winding and go up through it: +400 V.
-2. From its top, go down through the first 200 V winding (top to bottom): −200 V.
-3. Across the joined bottoms and up the second 200 V winding: +200 V.
-4. Voltmeter reading = 400 − 200 + 200 = **400 V**.
+### The idea
+Walk round the loop with your finger and add each winding with its sign.
 
-**Note:** the figure has no polarity dots, so all three windings are taken as wound the same way, as drawn. (The two
-200 V windings are in series opposition, so they cancel and the meter sees just the 400 V.)
+### This question, step by step
+1. Up the 400 V winding: +400
+2. Down the first 200 V winding: −200
+3. Up the second: +200
+4. 400 V. Option **(B)**.
 
-**Answer: (B) 400 V.**
+### Why not the others
+- **(D) 800** adds all. The great trap.
+- **(C)**, **(A)** one or both with the wrong sign.
+
+```remember
+**Wound the same way: all tops are plus together.** Down = minus.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2002-q1.9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '1.9', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -27158,27 +27578,41 @@ $K$ from the **back emf** and **rad/s**. rpm → rad/s: divide by 9.55.
     VALUES (subj, tid, 'The rotor of a three phase, 5 kW, 400 V, 50 Hz, slip ring induction motor is wound for 6 poles while its stator is wound for 4 poles. The approximate...', 'The rotor of a three phase, 5 kW, 400 V, 50 Hz, slip ring induction motor is wound for 6 poles while its stator is
 wound for 4 poles. The approximate average no load steady state speed when this motor is connected to a 400 V, 50 Hz
 supply is
-', '**Idea used:** steady torque needs the stator and rotor fields to have the **same number of poles**.
+', '**Answer: (C) 0 rpm.**
 
-1. A 4-pole field and a 6-pole rotor winding give a torque that averages to zero.
-2. So the motor does not start: speed $= $ **0 rpm**.
+### The idea
+Torque needs two fields with the **same** number of poles. Four against six: at some places they pull, at others they push. Together nothing.
 
-**Also remember:** a cage rotor has no fixed poles, so it always matches the stator; a wound rotor does not.
+### This question
+It does not start: 0 rpm. Option **(C)**.
 
-**Answer: (C) 0 rpm.**
+### Why not the others
+- **(A) 1500**, **(D) 1000** the synchronous speeds of 4 and 6 poles. The great trap.
+- **(B)** the difference.
+
+```remember
+**A cage has no fixed poles:** it takes on those of the stator. A wound rotor cannot.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2002-q2.6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The rotor of a three phase, 5 kW, 400 V, 50 Hz, slip ring induction motor is wound for 6 poles while its stator is wound for 4 poles. The approximate...'), stem_md = 'The rotor of a three phase, 5 kW, 400 V, 50 Hz, slip ring induction motor is wound for 6 poles while its stator is
 wound for 4 poles. The approximate average no load steady state speed when this motor is connected to a 400 V, 50 Hz
 supply is
-', solution_md = '**Idea used:** steady torque needs the stator and rotor fields to have the **same number of poles**.
+', solution_md = '**Answer: (C) 0 rpm.**
 
-1. A 4-pole field and a 6-pole rotor winding give a torque that averages to zero.
-2. So the motor does not start: speed $= $ **0 rpm**.
+### The idea
+Torque needs two fields with the **same** number of poles. Four against six: at some places they pull, at others they push. Together nothing.
 
-**Also remember:** a cage rotor has no fixed poles, so it always matches the stator; a wound rotor does not.
+### This question
+It does not start: 0 rpm. Option **(C)**.
 
-**Answer: (C) 0 rpm.**
+### Why not the others
+- **(A) 1500**, **(D) 1000** the synchronous speeds of 4 and 6 poles. The great trap.
+- **(B)** the difference.
+
+```remember
+**A cage has no fixed poles:** it takes on those of the stator. A wound rotor cannot.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2002-q2.6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '2.6', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -29903,13 +30337,21 @@ generator is connected to the same supply as the motor, and the generator armatu
 armature resistance is 0.02 p.u.; armature reaction and mechanical losses can be neglected. With rated voltage across
 the motor, the load resistance is adjusted to obtain rated armature current in both machines. The p.u. value of this
 load resistance is
-', '**Idea used:** same field and same speed mean the same emf in both machines.
+', '**Answer: (C) 0.96.**
 
-1. Motor: $E = 1 - 1 \times 0.02 = 0.98$ p.u.
-2. Generator: $E = 0.98$, terminal voltage $= 0.98 - 0.02 = 0.96$ p.u. at 1 p.u. current.
-3. $R_L = 0.96/1 = $ **0.96 p.u.**
+### The idea
+Same field, same shaft: both machines have the **same** EMF. The motor loses 0.02 on the way in, the generator another 0.02 on the way out.
 
-**Answer: (C) 0.96.**
+### This question
+$1-0.02 = 0.98$; $0.98-0.02 = 0.96$; at current 1: $R = 0.96$. Option **(C)**.
+
+### Why not the others
+- **(B) 0.98** forgets the generator''s own drop. The great trap.
+- **(A)**, **(D)** no or three drops.
+
+```remember
+**Back-to-back: line → −IR → EMF → −IR → load.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q42', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'To conduct a load test on a dc shunt motor, it is coupled to a generator identical to the motor. The field of the generator is connected to the same supply...'), stem_md = 'To conduct a load test on a dc shunt motor, it is coupled to a generator identical to the motor. The field of the
@@ -29917,13 +30359,21 @@ generator is connected to the same supply as the motor, and the generator armatu
 armature resistance is 0.02 p.u.; armature reaction and mechanical losses can be neglected. With rated voltage across
 the motor, the load resistance is adjusted to obtain rated armature current in both machines. The p.u. value of this
 load resistance is
-', solution_md = '**Idea used:** same field and same speed mean the same emf in both machines.
+', solution_md = '**Answer: (C) 0.96.**
 
-1. Motor: $E = 1 - 1 \times 0.02 = 0.98$ p.u.
-2. Generator: $E = 0.98$, terminal voltage $= 0.98 - 0.02 = 0.96$ p.u. at 1 p.u. current.
-3. $R_L = 0.96/1 = $ **0.96 p.u.**
+### The idea
+Same field, same shaft: both machines have the **same** EMF. The motor loses 0.02 on the way in, the generator another 0.02 on the way out.
 
-**Answer: (C) 0.96.**
+### This question
+$1-0.02 = 0.98$; $0.98-0.02 = 0.96$; at current 1: $R = 0.96$. Option **(C)**.
+
+### Why not the others
+- **(B) 0.98** forgets the generator''s own drop. The great trap.
+- **(A)**, **(D)** no or three drops.
+
+```remember
+**Back-to-back: line → −IR → EMF → −IR → load.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '42', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -29952,12 +30402,23 @@ A capacitor of reactance 2.5 Ω is connected across winding 3. Winding 1 is conn
 supply voltage phasor $V_1 = 400\angle0°$, the supply current phasor $I_1$ is given by
 
 ![One core: winding 1 (N1) on the left limb across the supply V1, winding 2 (N2) on the right limb across R = 10 ohm, winding 3 (N3) on the bottom yoke across a capacitor of reactance 2.5 ohm](fig:q-gate2003-44)
-', '**Idea used:** in an ideal transformer the ampere-turns balance: $N_1I_1 = N_2I_2 + N_3I_3$.
+', '**Answer: (C) $(10 + j10)$ A.**
 
-1. $V_2 = 200$ V, so $I_2 = 20$ A (in phase). $V_3 = 100$ V, so $I_3 = \dfrac{100}{-j2.5} = j40$ A (leading).
-2. $I_1 = \dfrac{2}{4}(20) + \dfrac{1}{4}(j40) = 10 + j10$ A.
+### The idea
+The primary must cancel the ampere-turns of **both** other windings. Each with its own angle.
 
-**Answer: (C).**
+### This question, step by step
+1. $I_2 = \dfrac{200}{10} = 20$ A; carried over ÷ 2: 10
+2. $I_3 = \dfrac{100}{-j2.5} = j40$; carried over ÷ 4: $j10$
+3. $10+j10$. Option **(C)**.
+
+### Why not the others
+- **(D)** minus j: takes the capacitor for a coil. The great trap.
+- **(A)**, **(B)** minus 10: would give power back.
+
+```remember
+$\dfrac{1}{-j} = +j$. **Capacitor: current ahead.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q44', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The figure shows an ideal three-winding transformer. The three windings 1, 2, 3 of the transformer are wound on the same core as shown. The turns ratio $N1...'), stem_md = 'The figure shows an ideal three-winding transformer. The three windings 1, 2, 3 of the transformer are wound on the
@@ -29966,12 +30427,23 @@ A capacitor of reactance 2.5 Ω is connected across winding 3. Winding 1 is conn
 supply voltage phasor $V_1 = 400\angle0°$, the supply current phasor $I_1$ is given by
 
 ![One core: winding 1 (N1) on the left limb across the supply V1, winding 2 (N2) on the right limb across R = 10 ohm, winding 3 (N3) on the bottom yoke across a capacitor of reactance 2.5 ohm](fig:q-gate2003-44)
-', solution_md = '**Idea used:** in an ideal transformer the ampere-turns balance: $N_1I_1 = N_2I_2 + N_3I_3$.
+', solution_md = '**Answer: (C) $(10 + j10)$ A.**
 
-1. $V_2 = 200$ V, so $I_2 = 20$ A (in phase). $V_3 = 100$ V, so $I_3 = \dfrac{100}{-j2.5} = j40$ A (leading).
-2. $I_1 = \dfrac{2}{4}(20) + \dfrac{1}{4}(j40) = 10 + j10$ A.
+### The idea
+The primary must cancel the ampere-turns of **both** other windings. Each with its own angle.
 
-**Answer: (C).**
+### This question, step by step
+1. $I_2 = \dfrac{200}{10} = 20$ A; carried over ÷ 2: 10
+2. $I_3 = \dfrac{100}{-j2.5} = j40$; carried over ÷ 4: $j10$
+3. $10+j10$. Option **(C)**.
+
+### Why not the others
+- **(D)** minus j: takes the capacitor for a coil. The great trap.
+- **(A)**, **(B)** minus 10: would give power back.
+
+```remember
+$\dfrac{1}{-j} = +j$. **Capacitor: current ahead.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '44', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -30034,26 +30506,40 @@ supply voltage phasor $V_1 = 400\angle0°$, the supply current phasor $I_1$ is g
 (R) stator current ac, rotor current ac; (S) stator has salient poles and rotor has a commutator; (T) rotor has salient
 poles and slip rings and stator is cylindrical; (U) both stator and rotor have poly-phase windings. Which combination
 is correct for DC machines, synchronous machines and induction machines respectively?
-', '**Idea used:** where each machine has its dc and ac windings.
+', '**Answer: (A) P, S; Q, T; R, U.**
 
-1. DC machine: dc field on salient stator poles; the armature (rotor) current is ac inside the winding, switched by the commutator: **P, S**.
-2. Synchronous machine: ac armature on a cylindrical stator; dc field on a salient-pole rotor fed by slip rings: **Q, T**.
-3. Induction machine: ac in both, both polyphase (wound or cage): **R, U**.
+### The idea
+Ask of each machine: where is DC, where AC? **DC machine:** poles outside with DC, AC inside the rotor (the commutator turns it round). **Synchronous:** AC outside, DC on the rotor by slip rings. **Induction:** AC in both.
 
-**Answer: (A).**
+### This question
+P, S; Q, T; R, U: option **(A)**.
+
+### Why not the others
+- **(B)**, **(C)**, **(D)** mix. The trap: *rotor current AC* in a DC machine sounds odd but is right.
+
+```remember
+**The commutator is a rotating switch: AC inside, DC outside.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2003-q45', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Properties of rotating machines: (P) stator current dc, rotor current ac; (Q) stator current ac, rotor current dc; (R) stator current ac, rotor current ac;...'), stem_md = 'Properties of rotating machines: (P) stator current dc, rotor current ac; (Q) stator current ac, rotor current dc;
 (R) stator current ac, rotor current ac; (S) stator has salient poles and rotor has a commutator; (T) rotor has salient
 poles and slip rings and stator is cylindrical; (U) both stator and rotor have poly-phase windings. Which combination
 is correct for DC machines, synchronous machines and induction machines respectively?
-', solution_md = '**Idea used:** where each machine has its dc and ac windings.
+', solution_md = '**Answer: (A) P, S; Q, T; R, U.**
 
-1. DC machine: dc field on salient stator poles; the armature (rotor) current is ac inside the winding, switched by the commutator: **P, S**.
-2. Synchronous machine: ac armature on a cylindrical stator; dc field on a salient-pole rotor fed by slip rings: **Q, T**.
-3. Induction machine: ac in both, both polyphase (wound or cage): **R, U**.
+### The idea
+Ask of each machine: where is DC, where AC? **DC machine:** poles outside with DC, AC inside the rotor (the commutator turns it round). **Synchronous:** AC outside, DC on the rotor by slip rings. **Induction:** AC in both.
 
-**Answer: (A).**
+### This question
+P, S; Q, T; R, U: option **(A)**.
+
+### Why not the others
+- **(B)**, **(C)**, **(D)** mix. The trap: *rotor current AC* in a DC machine sounds odd but is right.
+
+```remember
+**The commutator is a rotating switch: AC inside, DC outside.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2003-q45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '45', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -30078,24 +30564,44 @@ is correct for DC machines, synchronous machines and induction machines respecti
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A 4-pole, 3-phase, double layer winding is housed in a 36-slot stator of an ac machine with 60° phase spread. The coil span is 7 slot pitches. The number of...', 'A 4-pole, 3-phase, double layer winding is housed in a 36-slot stator of an ac machine with 60° phase spread. The coil
 span is 7 slot pitches. The number of slots in which the top and bottom layers belong to different phases is
-', '**Idea used:** short-pitching shifts the bottom layer against the top layer by the number of slots cut off; at every phase-band boundary that many slots get mixed phases.
+', '**Answer: (A) 24.**
 
-1. Pole pitch $= 36/4 = 9$ slots; coil span 7, so the coils are short by **2** slots.
-2. Phase bands (60° each): $3 \text{ phases} \times 4 \text{ poles} = 12$ bands, so 12 boundaries.
-3. Mixed slots $= 12 \times 2 = $ **24**.
+### The idea
+Two layers per slot. With full pitch both layers of a slot belong to the same phase. Shorten the coils by 2 slots, and the lower layer slides by 2: at every border 2 slots are mixed.
 
-**Answer: (A) 24.**
+### This question, step by step
+1. Pole pitch 9, span 7: slid by 2
+2. Borders: 3 phases × 4 poles = 12
+3. $12\cdot2 = 24$. Option **(A)**.
+
+### Why not the others
+- **(C) 12** one slot per border. The trap.
+- **(D)** full pitch. **(B)** no.
+
+```remember
+**Mixed slots = phase belts × shortening.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate2003-q47', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 4-pole, 3-phase, double layer winding is housed in a 36-slot stator of an ac machine with 60° phase spread. The coil span is 7 slot pitches. The number of...'), stem_md = 'A 4-pole, 3-phase, double layer winding is housed in a 36-slot stator of an ac machine with 60° phase spread. The coil
 span is 7 slot pitches. The number of slots in which the top and bottom layers belong to different phases is
-', solution_md = '**Idea used:** short-pitching shifts the bottom layer against the top layer by the number of slots cut off; at every phase-band boundary that many slots get mixed phases.
+', solution_md = '**Answer: (A) 24.**
 
-1. Pole pitch $= 36/4 = 9$ slots; coil span 7, so the coils are short by **2** slots.
-2. Phase bands (60° each): $3 \text{ phases} \times 4 \text{ poles} = 12$ bands, so 12 boundaries.
-3. Mixed slots $= 12 \times 2 = $ **24**.
+### The idea
+Two layers per slot. With full pitch both layers of a slot belong to the same phase. Shorten the coils by 2 slots, and the lower layer slides by 2: at every border 2 slots are mixed.
 
-**Answer: (A) 24.**
+### This question, step by step
+1. Pole pitch 9, span 7: slid by 2
+2. Borders: 3 phases × 4 poles = 12
+3. $12\cdot2 = 24$. Option **(A)**.
+
+### Why not the others
+- **(C) 12** one slot per border. The trap.
+- **(D)** full pitch. **(B)** no.
+
+```remember
+**Mixed slots = phase belts × shortening.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate2003-q47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '47', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -30208,24 +30714,40 @@ speed
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A dc series motor driving an electric train faces a constant power load. It is running at rated speed and rated voltage. If the speed has to be brought down...', 'A dc series motor driving an electric train faces a constant power load. It is running at rated speed and rated
 voltage. If the speed has to be brought down to 0.25 p.u., the supply voltage has to be approximately brought down to
-', '**Idea used:** series motor (unsaturated): $\phi \propto I$, $T \propto I^2$, $E \propto I\omega$; constant power means $T\omega$ constant.
+', '**Answer: (B) 0.5 p.u.**
 
-1. $I^2\omega = $ constant, so $I \propto 1/\sqrt\omega$.
-2. $V \approx E \propto I\omega \propto \sqrt\omega$ (resistance drop neglected).
-3. $V = \sqrt{0.25} = $ **0.5 p.u.**
+### The idea
+Constant power: a quarter of the speed means four times the torque. In a series motor that means twice the current. And back EMF = current × speed.
 
-**Answer: (B) 0.5 p.u.**
+### This question
+$2\times\dfrac14 = 0.5$. Option **(B)**.
+
+### Why not the others
+- **(C) 0.25** voltage ∝ speed: true for constant current. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**Constant power, series motor: V ∝ √speed.** Current then 2 p.u. ✓ (V·I = 1).
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q50', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A dc series motor driving an electric train faces a constant power load. It is running at rated speed and rated voltage. If the speed has to be brought down...'), stem_md = 'A dc series motor driving an electric train faces a constant power load. It is running at rated speed and rated
 voltage. If the speed has to be brought down to 0.25 p.u., the supply voltage has to be approximately brought down to
-', solution_md = '**Idea used:** series motor (unsaturated): $\phi \propto I$, $T \propto I^2$, $E \propto I\omega$; constant power means $T\omega$ constant.
+', solution_md = '**Answer: (B) 0.5 p.u.**
 
-1. $I^2\omega = $ constant, so $I \propto 1/\sqrt\omega$.
-2. $V \approx E \propto I\omega \propto \sqrt\omega$ (resistance drop neglected).
-3. $V = \sqrt{0.25} = $ **0.5 p.u.**
+### The idea
+Constant power: a quarter of the speed means four times the torque. In a series motor that means twice the current. And back EMF = current × speed.
 
-**Answer: (B) 0.5 p.u.**
+### This question
+$2\times\dfrac14 = 0.5$. Option **(B)**.
+
+### Why not the others
+- **(C) 0.25** voltage ∝ speed: true for constant current. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**Constant power, series motor: V ∝ √speed.** Current then 2 p.u. ✓ (V·I = 1).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '50', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -32549,20 +33071,21 @@ $h_{12} = \dfrac{E_1}{E_2}$ with port 1 **open**. So put voltage on port 2 and s
 ![A core with coil N1 on the left limb and coil N2 on the right limb. I1 enters the top of N1 and passes over the front of the limb first. I2 leaves the top of N2 to the load. The flux is marked clockwise](fig:q-gate2003-q41)
 
 ![Four phasor diagrams. A: E1, E2, I1, I2 all upwards, flux to the right. B: E1, E2, I1, I2 all upwards, flux to the left. C: E1 and I1 up, E2 and I2 down, flux to the left. D: E1 and I1 up, E2 and I2 down, flux to the right](fig:q-gate2003-q41-2)
-', '**Idea used:** two separate facts decide the figure. First, $e = N\dfrac{d\phi}{dt}$: the voltage that drives the flux **leads** the flux by 90°. Second, the winding directions tell us whether $E_2$ is in phase with $E_1$ or opposite.
+', '**Answer: (A) Fig. A.**
 
-1. **Flux and $E_1$.** With $E_1$ marked as in the figure (the applied voltage), $e_1 = N_1\dfrac{d\phi}{dt}$. The derivative of a sine wave is 90° ahead. So $E_1$ leads $\Phi$ by 90°. If $E_1$ is drawn upwards, $\Phi$ is to the **right**. This removes B and C.
-2. **$E_2$ against $E_1$.** $I_1$ enters N1 at the top and makes the flux go up in the left limb, that is clockwise round the core.
-3. By Lenz''s law, $I_2$ must make a flux against this one. With the winding shown, a current that leaves N2 at its **top** terminal does exactly that.
-4. So the top terminal of N2 is positive at the same time as the top terminal of N1. $E_2$ is **in phase** with $E_1$.
-5. The load is a resistor, so $I_2$ is in phase with $E_2$. In an ideal transformer $I_1$ balances $I_2$, so $I_1$ is also in phase.
-6. Sizes: $E_2 = \dfrac{E_1}{2}$ and $I_2 = 2I_1$. Fig. A shows this.
+### The idea
+Two questions. 1. Voltage is the slope of the flux: so $E_1$ is **90° ahead** of Φ. 2. Do the two windings run round the core in the same sense? By the drawing yes: $E_2$ has the same direction as $E_1$.
 
-**Quick elimination:** the flux must **lag** $E_1$ by 90°. Only A and D have this. Then the directions of the windings give A.
+### This question
+E''s upwards, flux 90° behind: to the **right**: A or D. Both E''s together: **A**.
 
-**Trap:** many books draw $E_1$ and $E_2$ opposite to $V_1$ (with $e = -N\,d\phi/dt$). Here $E_1$ is marked as the applied voltage, so it leads the flux.
+### Why not the others
+- **(B)** flux to the left: ahead. The great trap: phasors turn anticlockwise, so *behind* is clockwise.
+- **(C)**, **(D)** E''s opposite: windings of opposite sense.
 
-**Answer: (A).**
+```remember
+**Flux lags the voltage by 90°.** Currents in step with E: resistive load in the figure.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate2003-q41', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The figure shows an ideal single-phase transformer. The primary and secondary coils are wound on the core as shown. Turns ratio $\left(\dfrac{N1}{N2}\right)...'), stem_md = 'The figure shows an ideal single-phase transformer. The primary and secondary coils are wound on the core as shown. Turns ratio $\left(\dfrac{N_1}{N_2}\right) = 2$. The correct phasors of voltages $E_1$, $E_2$, currents $I_1$, $I_2$ and core flux $\Phi$ are as shown in
@@ -32570,20 +33093,21 @@ $h_{12} = \dfrac{E_1}{E_2}$ with port 1 **open**. So put voltage on port 2 and s
 ![A core with coil N1 on the left limb and coil N2 on the right limb. I1 enters the top of N1 and passes over the front of the limb first. I2 leaves the top of N2 to the load. The flux is marked clockwise](fig:q-gate2003-q41)
 
 ![Four phasor diagrams. A: E1, E2, I1, I2 all upwards, flux to the right. B: E1, E2, I1, I2 all upwards, flux to the left. C: E1 and I1 up, E2 and I2 down, flux to the left. D: E1 and I1 up, E2 and I2 down, flux to the right](fig:q-gate2003-q41-2)
-', solution_md = '**Idea used:** two separate facts decide the figure. First, $e = N\dfrac{d\phi}{dt}$: the voltage that drives the flux **leads** the flux by 90°. Second, the winding directions tell us whether $E_2$ is in phase with $E_1$ or opposite.
+', solution_md = '**Answer: (A) Fig. A.**
 
-1. **Flux and $E_1$.** With $E_1$ marked as in the figure (the applied voltage), $e_1 = N_1\dfrac{d\phi}{dt}$. The derivative of a sine wave is 90° ahead. So $E_1$ leads $\Phi$ by 90°. If $E_1$ is drawn upwards, $\Phi$ is to the **right**. This removes B and C.
-2. **$E_2$ against $E_1$.** $I_1$ enters N1 at the top and makes the flux go up in the left limb, that is clockwise round the core.
-3. By Lenz''s law, $I_2$ must make a flux against this one. With the winding shown, a current that leaves N2 at its **top** terminal does exactly that.
-4. So the top terminal of N2 is positive at the same time as the top terminal of N1. $E_2$ is **in phase** with $E_1$.
-5. The load is a resistor, so $I_2$ is in phase with $E_2$. In an ideal transformer $I_1$ balances $I_2$, so $I_1$ is also in phase.
-6. Sizes: $E_2 = \dfrac{E_1}{2}$ and $I_2 = 2I_1$. Fig. A shows this.
+### The idea
+Two questions. 1. Voltage is the slope of the flux: so $E_1$ is **90° ahead** of Φ. 2. Do the two windings run round the core in the same sense? By the drawing yes: $E_2$ has the same direction as $E_1$.
 
-**Quick elimination:** the flux must **lag** $E_1$ by 90°. Only A and D have this. Then the directions of the windings give A.
+### This question
+E''s upwards, flux 90° behind: to the **right**: A or D. Both E''s together: **A**.
 
-**Trap:** many books draw $E_1$ and $E_2$ opposite to $V_1$ (with $e = -N\,d\phi/dt$). Here $E_1$ is marked as the applied voltage, so it leads the flux.
+### Why not the others
+- **(B)** flux to the left: ahead. The great trap: phasors turn anticlockwise, so *behind* is clockwise.
+- **(C)**, **(D)** E''s opposite: windings of opposite sense.
 
-**Answer: (A).**
+```remember
+**Flux lags the voltage by 90°.** Currents in step with E: resistive load in the figure.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate2003-q41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '41', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -32719,41 +33243,45 @@ $h_{12} = \dfrac{E_1}{E_2}$ with port 1 **open**. So put voltage on port 2 and s
     VALUES (subj, tid, 'The figure shows a Δ-Y connected 3-phase distribution transformer used to step down the voltage from 11000 V to 415 V line-to-line. It has two switches $S1$...', 'The figure shows a Δ-Y connected 3-phase distribution transformer used to step down the voltage from 11000 V to 415 V line-to-line. It has two switches $S_1$ and $S_2$. Under normal conditions $S_1$ is closed and $S_2$ is open. Under certain special conditions $S_1$ is open and $S_2$ is closed. In such a case the magnitude of the voltage across the LV terminals $a$ and $c$ is
 
 ![HV side: three windings in delta, between A and B, B and C, C and A. Supply line C comes through switch S1. Switch S2 joins the transformer terminal C to line B. LV side: three windings in star with terminals a, b, c](fig:q-gate2003-q43)
-', '**Idea used:** find the voltage of each HV winding first. Each LV winding then has the same phase and $\dfrac{1}{45.8}$ of the size (11000 V across an HV winding gives 240 V in its LV winding).
+', '**Answer: (B) 480 V.**
 
-1. Normal LV phase voltage: $\dfrac{415}{\sqrt3} = 240$ V.
-2. $S_1$ open and $S_2$ closed: the transformer terminal C is now tied to line B. So only the voltage $V_{AB}$ is left.
-3. Winding A–B: full voltage, $V_{AB} = 11000$ V.
-4. Winding B–C: both ends are at B, so 0 V.
-5. Winding C–A: this is now B–A, so its voltage is $-V_{AB}$: full size, **opposite** phase.
-6. LV side: $V_a = 240$ V, $V_b = 0$, $V_c = -240$ V.
-7. $V_{ac} = V_a - V_c = 240 - (-240) = 480$ V.
+### The idea
+Line C is cut off, and its terminal is tied to line B. So what voltage is left at each high-voltage winding?
 
-**Why it matters:** a consumer connected between $a$ and $c$ gets 480 V in place of 415 V. This is a real danger of running a delta–star transformer with one HV line lost.
+### This question, step by step
+1. A–B: full. B–C: both ends at B: **zero**. C–A: between B and A: full, but turned round
+2. Low side: $a$: +240, $b$: 0, $c$: −240
+3. $a$ to $c$: 480 V. Option **(B)**.
 
-**Trap:** taking the two phase voltages at 120° gives 415 V. After switching, they are at 180°.
+### Why not the others
+- **(D) 0** thinks they cancel. The great trap: opposite signs **add** when one takes the difference.
+- **(C)** the normal value. **(A)** one phase.
 
-**Answer: (B).**
+```remember
+**First the voltage on each winding, then the way from terminal to terminal.** (A split-phase supply arises.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate2003-q43', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The figure shows a Δ-Y connected 3-phase distribution transformer used to step down the voltage from 11000 V to 415 V line-to-line. It has two switches $S1$...'), stem_md = 'The figure shows a Δ-Y connected 3-phase distribution transformer used to step down the voltage from 11000 V to 415 V line-to-line. It has two switches $S_1$ and $S_2$. Under normal conditions $S_1$ is closed and $S_2$ is open. Under certain special conditions $S_1$ is open and $S_2$ is closed. In such a case the magnitude of the voltage across the LV terminals $a$ and $c$ is
 
 ![HV side: three windings in delta, between A and B, B and C, C and A. Supply line C comes through switch S1. Switch S2 joins the transformer terminal C to line B. LV side: three windings in star with terminals a, b, c](fig:q-gate2003-q43)
-', solution_md = '**Idea used:** find the voltage of each HV winding first. Each LV winding then has the same phase and $\dfrac{1}{45.8}$ of the size (11000 V across an HV winding gives 240 V in its LV winding).
+', solution_md = '**Answer: (B) 480 V.**
 
-1. Normal LV phase voltage: $\dfrac{415}{\sqrt3} = 240$ V.
-2. $S_1$ open and $S_2$ closed: the transformer terminal C is now tied to line B. So only the voltage $V_{AB}$ is left.
-3. Winding A–B: full voltage, $V_{AB} = 11000$ V.
-4. Winding B–C: both ends are at B, so 0 V.
-5. Winding C–A: this is now B–A, so its voltage is $-V_{AB}$: full size, **opposite** phase.
-6. LV side: $V_a = 240$ V, $V_b = 0$, $V_c = -240$ V.
-7. $V_{ac} = V_a - V_c = 240 - (-240) = 480$ V.
+### The idea
+Line C is cut off, and its terminal is tied to line B. So what voltage is left at each high-voltage winding?
 
-**Why it matters:** a consumer connected between $a$ and $c$ gets 480 V in place of 415 V. This is a real danger of running a delta–star transformer with one HV line lost.
+### This question, step by step
+1. A–B: full. B–C: both ends at B: **zero**. C–A: between B and A: full, but turned round
+2. Low side: $a$: +240, $b$: 0, $c$: −240
+3. $a$ to $c$: 480 V. Option **(B)**.
 
-**Trap:** taking the two phase voltages at 120° gives 415 V. After switching, they are at 180°.
+### Why not the others
+- **(D) 0** thinks they cancel. The great trap: opposite signs **add** when one takes the difference.
+- **(C)** the normal value. **(A)** one phase.
 
-**Answer: (B).**
+```remember
+**First the voltage on each winding, then the way from terminal to terminal.** (A split-phase supply arises.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate2003-q43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '43', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -32858,20 +33386,23 @@ The following table gives four sets of statements as regards poles and torque. S
 | (b) | South pole | North pole | North pole | South pole | Counter-clockwise |
 | (c) | North pole | South pole | South pole | North pole | Counter-clockwise |
 | (d) | South pole | North pole | South pole | North pole | Clockwise |
-', '**Idea used:** a surface that flux **leaves** (into the air gap) is a north pole. A surface that flux **enters** is a south pole. And the rotor always turns so as to line up its mmf with the stator mmf.
+', '**Answer: (C) Set (c).**
 
-1. **Stator.** $F_s$ points to the right. So the stator flux leaves the stator on the left, crosses the rotor, and enters the stator on the right.
-2. The left half of the stator is ABC: it is a **north** pole. The right half is CDA: it is a **south** pole.
-3. **Rotor.** $F_r$ points to the lower right. So the rotor flux leaves the rotor surface on that side.
-4. That half of the rotor is cda: it is a **north** pole. The other half, abc, is a **south** pole.
-5. **Torque.** $F_r$ lies clockwise from $F_s$. To line up with $F_s$, the rotor must turn **counter-clockwise**.
-6. This is set (c).
+### The idea
+Where flux comes **out** into the gap is north; where it goes in is south. And the rotor turns to bring its arrow onto the stator''s.
 
-**Quick check with poles:** the rotor north pole (lower right) is attracted by the stator south pole (right). So it moves up, that is counter-clockwise.
+### This question, step by step
+1. Stator arrow to the right: flux leaves the stator on the left (ABC: **north**) and enters on the right (CDA: south)
+2. Rotor arrow to the lower right: comes out there (cda: north), so abc: **south**
+3. Rotor arrow stands clockwise of the stator''s: must turn back: **counter-clockwise**. Option **(C)**.
 
-**Trap:** for the stator, the flux direction in the air gap and the pole name look "reversed": $F_s$ points **towards** the stator south pole.
+### Why not the others
+- **(b)**, **(d)** stator poles exchanged. The great trap: inside the gap the arrow points **away** from north, so north lies on the left.
+- **(a)** no.
 
-**Answer: (C).**
+```remember
+**The torque always tries to make the angle δ zero.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q46', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'When stator and rotor windings of a 2-pole rotating electrical machine are excited, each would produce a sinusoidal mmf distribution in the air gap with...'), stem_md = 'When stator and rotor windings of a 2-pole rotating electrical machine are excited, each would produce a sinusoidal mmf distribution in the air gap with peak values $F_s$ and $F_r$ respectively. The rotor mmf lags the stator mmf by a space angle $\delta$ at any instant as shown in the figure. Thus, half of the stator and rotor surfaces will form one pole with the other half forming the second pole. Further, the direction of torque acting on the rotor can be clockwise or counter-clockwise.
@@ -32886,20 +33417,23 @@ The following table gives four sets of statements as regards poles and torque. S
 | (b) | South pole | North pole | North pole | South pole | Counter-clockwise |
 | (c) | North pole | South pole | South pole | North pole | Counter-clockwise |
 | (d) | South pole | North pole | South pole | North pole | Clockwise |
-', solution_md = '**Idea used:** a surface that flux **leaves** (into the air gap) is a north pole. A surface that flux **enters** is a south pole. And the rotor always turns so as to line up its mmf with the stator mmf.
+', solution_md = '**Answer: (C) Set (c).**
 
-1. **Stator.** $F_s$ points to the right. So the stator flux leaves the stator on the left, crosses the rotor, and enters the stator on the right.
-2. The left half of the stator is ABC: it is a **north** pole. The right half is CDA: it is a **south** pole.
-3. **Rotor.** $F_r$ points to the lower right. So the rotor flux leaves the rotor surface on that side.
-4. That half of the rotor is cda: it is a **north** pole. The other half, abc, is a **south** pole.
-5. **Torque.** $F_r$ lies clockwise from $F_s$. To line up with $F_s$, the rotor must turn **counter-clockwise**.
-6. This is set (c).
+### The idea
+Where flux comes **out** into the gap is north; where it goes in is south. And the rotor turns to bring its arrow onto the stator''s.
 
-**Quick check with poles:** the rotor north pole (lower right) is attracted by the stator south pole (right). So it moves up, that is counter-clockwise.
+### This question, step by step
+1. Stator arrow to the right: flux leaves the stator on the left (ABC: **north**) and enters on the right (CDA: south)
+2. Rotor arrow to the lower right: comes out there (cda: north), so abc: **south**
+3. Rotor arrow stands clockwise of the stator''s: must turn back: **counter-clockwise**. Option **(C)**.
 
-**Trap:** for the stator, the flux direction in the air gap and the pole name look "reversed": $F_s$ points **towards** the stator south pole.
+### Why not the others
+- **(b)**, **(d)** stator poles exchanged. The great trap: inside the gap the arrow points **away** from north, so north lies on the left.
+- **(a)** no.
 
-**Answer: (C).**
+```remember
+**The torque always tries to make the angle δ zero.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '46', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -34281,25 +34815,39 @@ Cap-**start**: best **starting torque**. Cap-**run**: best **power factor** and 
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'For a linear electromagnetic circuit, the following statement is true.', 'For a linear electromagnetic circuit, the following statement is true.
-', '**Idea used:** on the $\lambda$–$i$ curve, field energy is the area to the left of the curve and co-energy the area below it.
+', '**Answer: (A) Field energy is equal to the co-energy.**
 
-1. For a linear circuit the curve is a straight line through the origin.
-2. The two triangles then have the same area: $W_f = W_f'' = \tfrac12 \lambda i = \tfrac12 L i^2$.
+### The idea
+Draw flux linkage over current. Energy is the area on the left of the curve, co-energy the area below. With a straight line both are equal triangles.
 
-**Also remember:** with saturation (curve bending over), co-energy is **greater** than field energy.
+### This question
+Linear: equal: option **(A)**.
 
-**Answer: (A) Field energy is equal to the co-energy.**
+### Why not the others
+- **(C)** true for saturated iron: the curve bends, co-energy is larger. The great trap.
+- **(B)**, **(D)** never.
+
+```remember
+**Linear: both ½LI². Saturated: co-energy larger.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For a linear electromagnetic circuit, the following statement is true.'), stem_md = 'For a linear electromagnetic circuit, the following statement is true.
-', solution_md = '**Idea used:** on the $\lambda$–$i$ curve, field energy is the area to the left of the curve and co-energy the area below it.
+', solution_md = '**Answer: (A) Field energy is equal to the co-energy.**
 
-1. For a linear circuit the curve is a straight line through the origin.
-2. The two triangles then have the same area: $W_f = W_f'' = \tfrac12 \lambda i = \tfrac12 L i^2$.
+### The idea
+Draw flux linkage over current. Energy is the area on the left of the curve, co-energy the area below. With a straight line both are equal triangles.
 
-**Also remember:** with saturation (curve bending over), co-energy is **greater** than field energy.
+### This question
+Linear: equal: option **(A)**.
 
-**Answer: (A) Field energy is equal to the co-energy.**
+### Why not the others
+- **(C)** true for saturated iron: the curve bends, co-energy is larger. The great trap.
+- **(B)**, **(D)** never.
+
+```remember
+**Linear: both ½LI². Saturated: co-energy larger.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '10', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -35091,24 +35639,38 @@ $Y$ is the inverse of $Z$. In the inverse of a 2×2 matrix the two on the diagon
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A rotating electrical machine having its self-inductances of both the stator and the rotor windings independent of the rotor position will definitely not...', 'A rotating electrical machine having its self-inductances of both the stator and the rotor windings independent of
 the rotor position will definitely not develop
-', '**Idea used:** torque $= \tfrac12 i_s^2 \dfrac{dL_s}{d\theta} + \tfrac12 i_r^2 \dfrac{dL_r}{d\theta} + i_s i_r \dfrac{dM}{d\theta}$.
+', '**Answer: (D) reluctance torque.**
 
-1. The first two terms are **reluctance torque**; they need self-inductances that change with rotor position (saliency).
-2. Here $L_s$ and $L_r$ do not change, so these terms are zero: no reluctance torque.
-3. The mutual term can still give torque (a cylindrical-rotor machine works this way).
+### The idea
+Reluctance torque arises when the iron path gets better or worse with the angle, so when the **self**-inductance changes. Here it does not.
 
-**Answer: (D) reluctance torque.**
+### This question
+Constant self-inductance: no reluctance torque: option **(D)**.
+
+### Why not the others
+**(A)**, **(B)** can come from the **mutual** inductance, which still changes with the angle. The great trap. **(C)** comes from the rotor iron''s lag.
+
+```remember
+$T = \tfrac12i^2\dfrac{dL}{d\theta}+i_1i_2\dfrac{dM}{d\theta}$. **L: reluctance. M: all the rest.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q40', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A rotating electrical machine having its self-inductances of both the stator and the rotor windings independent of the rotor position will definitely not...'), stem_md = 'A rotating electrical machine having its self-inductances of both the stator and the rotor windings independent of
 the rotor position will definitely not develop
-', solution_md = '**Idea used:** torque $= \tfrac12 i_s^2 \dfrac{dL_s}{d\theta} + \tfrac12 i_r^2 \dfrac{dL_r}{d\theta} + i_s i_r \dfrac{dM}{d\theta}$.
+', solution_md = '**Answer: (D) reluctance torque.**
 
-1. The first two terms are **reluctance torque**; they need self-inductances that change with rotor position (saliency).
-2. Here $L_s$ and $L_r$ do not change, so these terms are zero: no reluctance torque.
-3. The mutual term can still give torque (a cylindrical-rotor machine works this way).
+### The idea
+Reluctance torque arises when the iron path gets better or worse with the angle, so when the **self**-inductance changes. Here it does not.
 
-**Answer: (D) reluctance torque.**
+### This question
+Constant self-inductance: no reluctance torque: option **(D)**.
+
+### Why not the others
+**(A)**, **(B)** can come from the **mutual** inductance, which still changes with the angle. The great trap. **(C)** comes from the rotor iron''s lag.
+
+```remember
+$T = \tfrac12i^2\dfrac{dL}{d\theta}+i_1i_2\dfrac{dM}{d\theta}$. **L: reluctance. M: all the rest.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '40', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -35134,33 +35696,45 @@ the rotor position will definitely not develop
     VALUES (subj, tid, 'The armature resistance of a permanent magnet dc motor is 0.8 Ω. At no load, the motor draws 1.5 A from a supply voltage of 25 V and runs at 1500 rpm. The...', 'The armature resistance of a permanent magnet dc motor is 0.8 Ω. At no load, the motor draws 1.5 A from a supply
 voltage of 25 V and runs at 1500 rpm. The efficiency of the motor while it is operating on load at 1500 rpm drawing a
 current of 3.5 A from the same source will be
-', '**Idea used:** no-load input minus no-load copper loss = rotational (mechanical + iron) loss; it stays the same at the same speed.
+', '**Answer: (A) 48.0%.**
 
-1. No load: copper loss $= 1.5^2 \times 0.8 = 1.8$ W; input $= 25 \times 1.5 = 37.5$ W.
-2. Rotational loss $= 37.5 - 1.8 = 35.7$ W.
-3. On load: input $= 25 \times 3.5 = 87.5$ W; copper loss $= 3.5^2 \times 0.8 = 9.8$ W.
-4. Output $= 87.5 - 9.8 - 35.7 = 42.0$ W.
-5. Efficiency $= 42/87.5 = $ **48.0%**.
+### The idea
+From no load get the friction loss. It stays the same at the same speed.
 
-**Note:** strictly, the same supply with more current cannot give exactly the same speed; the paper asks us to take rotational loss as equal, which is the usual assumption.
+### This question, step by step
+1. No load: $37.5-1.5^2\cdot0.8 = 35.7$ W
+2. Load: in 87.5 W, copper $3.5^2\cdot0.8 = 9.8$ W
+3. Out $87.5-9.8-35.7 = 42$ W: 48%. Option **(A)**.
 
-**Answer: (A) 48.0%.**
+### Why not the others
+- **(D) 88.8** only copper. **(C) 59.2** only friction. The great traps.
+- **(B) 57.1** $= \dfrac{2}{3.5}$.
+
+```remember
+**Small motors have poor efficiency: friction eats 41%.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2004-q41', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The armature resistance of a permanent magnet dc motor is 0.8 Ω. At no load, the motor draws 1.5 A from a supply voltage of 25 V and runs at 1500 rpm. The...'), stem_md = 'The armature resistance of a permanent magnet dc motor is 0.8 Ω. At no load, the motor draws 1.5 A from a supply
 voltage of 25 V and runs at 1500 rpm. The efficiency of the motor while it is operating on load at 1500 rpm drawing a
 current of 3.5 A from the same source will be
-', solution_md = '**Idea used:** no-load input minus no-load copper loss = rotational (mechanical + iron) loss; it stays the same at the same speed.
+', solution_md = '**Answer: (A) 48.0%.**
 
-1. No load: copper loss $= 1.5^2 \times 0.8 = 1.8$ W; input $= 25 \times 1.5 = 37.5$ W.
-2. Rotational loss $= 37.5 - 1.8 = 35.7$ W.
-3. On load: input $= 25 \times 3.5 = 87.5$ W; copper loss $= 3.5^2 \times 0.8 = 9.8$ W.
-4. Output $= 87.5 - 9.8 - 35.7 = 42.0$ W.
-5. Efficiency $= 42/87.5 = $ **48.0%**.
+### The idea
+From no load get the friction loss. It stays the same at the same speed.
 
-**Note:** strictly, the same supply with more current cannot give exactly the same speed; the paper asks us to take rotational loss as equal, which is the usual assumption.
+### This question, step by step
+1. No load: $37.5-1.5^2\cdot0.8 = 35.7$ W
+2. Load: in 87.5 W, copper $3.5^2\cdot0.8 = 9.8$ W
+3. Out $87.5-9.8-35.7 = 42$ W: 48%. Option **(A)**.
 
-**Answer: (A) 48.0%.**
+### Why not the others
+- **(D) 88.8** only copper. **(C) 59.2** only friction. The great traps.
+- **(B) 57.1** $= \dfrac{2}{3.5}$.
+
+```remember
+**Small motors have poor efficiency: friction eats 41%.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2004-q41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '41', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -35187,30 +35761,42 @@ current of 3.5 A from the same source will be
 rating of the autotransformer will be
 
 ![The 3300 V winding N1 is connected across the 3300 V input, and the 230 V winding N2 is in series with it so the two voltages add at the output](fig:q-gate2004-42)
-', '**Idea used:** each winding may carry its own rated current; the series (230 V) winding carries the full output current.
+', '**Answer: (D) 767.4 kVA.**
 
-1. Rated current of the 230 V winding $= 50000/230 = 217.4$ A.
-2. Output voltage $= 3300 + 230 = 3530$ V.
-3. Rating $= 3530 \times 217.4 = 767.4$ kVA.
+### The idea
+Only the small 230 V winding is in the way of the load current. It may carry 217 A. All this goes out at 3530 V.
 
-**Without a calculator:** rating $= 50 \times 3530/230 = 50 \times 15.35 \approx 767$ kVA.
+### This question
+$50\cdot\dfrac{3530}{230} = 767$ kVA. Option **(D)**.
 
-**Answer: (D) 767.4 kVA.**
+### Why not the others
+- **(C) 717.4** with 3300 V. The great trap: only the part passed on straight.
+- **(A)** unchanged. **(B)** $50\cdot\dfrac{3530}{3300}$: the wrong winding.
+
+```remember
+**15 times the power from the same iron:** only 50 kVA go over the core, the rest straight through the wire.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q42', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 50 kVA, 3300/230 V single-phase transformer is connected as an autotransformer as shown in the figure. The nominal rating of the autotransformer will be'), stem_md = 'A 50 kVA, 3300/230 V single-phase transformer is connected as an autotransformer as shown in the figure. The nominal
 rating of the autotransformer will be
 
 ![The 3300 V winding N1 is connected across the 3300 V input, and the 230 V winding N2 is in series with it so the two voltages add at the output](fig:q-gate2004-42)
-', solution_md = '**Idea used:** each winding may carry its own rated current; the series (230 V) winding carries the full output current.
+', solution_md = '**Answer: (D) 767.4 kVA.**
 
-1. Rated current of the 230 V winding $= 50000/230 = 217.4$ A.
-2. Output voltage $= 3300 + 230 = 3530$ V.
-3. Rating $= 3530 \times 217.4 = 767.4$ kVA.
+### The idea
+Only the small 230 V winding is in the way of the load current. It may carry 217 A. All this goes out at 3530 V.
 
-**Without a calculator:** rating $= 50 \times 3530/230 = 50 \times 15.35 \approx 767$ kVA.
+### This question
+$50\cdot\dfrac{3530}{230} = 767$ kVA. Option **(D)**.
 
-**Answer: (D) 767.4 kVA.**
+### Why not the others
+- **(C) 717.4** with 3300 V. The great trap: only the part passed on straight.
+- **(A)** unchanged. **(B)** $50\cdot\dfrac{3530}{3300}$: the wrong winding.
+
+```remember
+**15 times the power from the same iron:** only 50 kVA go over the core, the rest straight through the wire.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '42', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -35407,28 +35993,40 @@ are paralleled. Under this condition, the synchronizing current per phase will b
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A 400 V, 15 kW, 4 pole, 50 Hz, Y-connected induction motor has full load slip of 4%. The output torque of the machine at full load is', 'A 400 V, 15 kW, 4 pole, 50 Hz, Y-connected induction motor has full load slip of 4%. The output torque of the machine
 at full load is
-', '**Idea used:** output torque $= P_{out}/\omega_r$ with the **rotor** speed.
+', '**Answer: (C) 99.47 Nm.**
 
-1. $N_s = 120 \times 50/4 = 1500$ rpm; $N_r = 1500(1 - 0.04) = 1440$ rpm.
-2. $\omega_r = 2\pi \times 1440/60 = 150.8$ rad/s.
-3. $T = 15000/150.8 = $ **99.47 N·m**.
+### The idea
+Output torque = output power ÷ the **real** speed of the shaft.
 
-**Trap:** using synchronous speed gives 95.5 N·m (option B).
+### This question
+1440 rpm = 150.8 rad/s: $\dfrac{15\,000}{150.8} = 99.5$ Nm. Option **(C)**.
 
-**Answer: (C) 99.47 N·m.**
+### Why not the others
+- **(B) 95.5** with 1500 rpm. The great trap.
+- **(A)** in turns without 60: $\cdot\dfrac{1}{60}$. **(D)** 24 per second without 2π.
+
+```remember
+**Air-gap power ÷ synchronous speed = shaft power ÷ rotor speed.** Never mix.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q46', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 400 V, 15 kW, 4 pole, 50 Hz, Y-connected induction motor has full load slip of 4%. The output torque of the machine at full load is'), stem_md = 'A 400 V, 15 kW, 4 pole, 50 Hz, Y-connected induction motor has full load slip of 4%. The output torque of the machine
 at full load is
-', solution_md = '**Idea used:** output torque $= P_{out}/\omega_r$ with the **rotor** speed.
+', solution_md = '**Answer: (C) 99.47 Nm.**
 
-1. $N_s = 120 \times 50/4 = 1500$ rpm; $N_r = 1500(1 - 0.04) = 1440$ rpm.
-2. $\omega_r = 2\pi \times 1440/60 = 150.8$ rad/s.
-3. $T = 15000/150.8 = $ **99.47 N·m**.
+### The idea
+Output torque = output power ÷ the **real** speed of the shaft.
 
-**Trap:** using synchronous speed gives 95.5 N·m (option B).
+### This question
+1440 rpm = 150.8 rad/s: $\dfrac{15\,000}{150.8} = 99.5$ Nm. Option **(C)**.
 
-**Answer: (C) 99.47 N·m.**
+### Why not the others
+- **(B) 95.5** with 1500 rpm. The great trap.
+- **(A)** in turns without 60: $\cdot\dfrac{1}{60}$. **(D)** 24 per second without 2π.
+
+```remember
+**Air-gap power ÷ synchronous speed = shaft power ÷ rotor speed.** Never mix.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '46', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -38315,22 +38913,40 @@ Second-order loops never reach −180° at a finite frequency (without delay): G
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The equivalent circuit of a transformer has leakage reactances $X1$, $X2''$ and magnetizing reactance $XM$. Their magnitudes satisfy', 'The equivalent circuit of a transformer has leakage reactances $X_1$, $X_2''$ and magnetizing reactance $X_M$. Their
 magnitudes satisfy
-', '**Idea used:** leakage flux is small and the magnetizing current is small.
+', '**Answer: (D) $X_1 \approx X_2'' \ll X_M$.**
 
-1. Primary and secondary leakage reactances, referred to one side, are about equal (each a few per cent).
-2. The magnetizing current is only 2–5% of rated current, so $X_M$ is very large (tens of per unit).
+### The idea
+Leakage flux is little: small reactances, on both sides about alike (when referred to one side). The core flux is large and needs little current: a **huge** $X_M$.
 
-**Answer: (D) $X_1 \approx X_2'' \ll X_M$.**
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(C)** the wrong way: $X_M$ small. The great trap: large current would flow at no load.
+- **(A)**, **(B)** $X_1$ and $X_2''$ quite unlike.
+
+```remember
+**In p.u.: leakage about 0.05, magnetising about 50.** So the shunt branch is often left out.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The equivalent circuit of a transformer has leakage reactances $X1$, $X2''$ and magnetizing reactance $XM$. Their magnitudes satisfy'), stem_md = 'The equivalent circuit of a transformer has leakage reactances $X_1$, $X_2''$ and magnetizing reactance $X_M$. Their
 magnitudes satisfy
-', solution_md = '**Idea used:** leakage flux is small and the magnetizing current is small.
+', solution_md = '**Answer: (D) $X_1 \approx X_2'' \ll X_M$.**
 
-1. Primary and secondary leakage reactances, referred to one side, are about equal (each a few per cent).
-2. The magnetizing current is only 2–5% of rated current, so $X_M$ is very large (tens of per unit).
+### The idea
+Leakage flux is little: small reactances, on both sides about alike (when referred to one side). The core flux is large and needs little current: a **huge** $X_M$.
 
-**Answer: (D) $X_1 \approx X_2'' \ll X_M$.**
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(C)** the wrong way: $X_M$ small. The great trap: large current would flow at no load.
+- **(A)**, **(B)** $X_1$ and $X_2''$ quite unlike.
+
+```remember
+**In p.u.: leakage about 0.05, magnetising about 50.** So the shunt branch is often left out.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '13', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -38357,26 +38973,42 @@ magnitudes satisfy
 and Z. Which one of them represents the operation at a slip greater than 1?
 
 ![Induction motor torque against speed: W at a negative speed with positive torque, X before and Y after the peak torque at positive speeds, Z just above synchronous speed with negative torque](fig:q-gate2005-15)
-', '**Idea used:** $s = (N_s - N)/N_s$; $s > 1$ means $N < 0$ (the rotor turns against the field: braking/plugging).
+', '**Answer: (A) W.**
 
-1. W: negative speed, so $s > 1$.
-2. X and Y: $0 < N < N_s$, so $0 < s < 1$ (motoring).
-3. Z: $N > N_s$, so $s < 0$ (generating).
+### The idea
+Slip over 1 means: the rotor turns **against** the field: negative speed.
 
-**Answer: (A) W.**
+### This question
+Only W lies left of zero. Option **(A)**.
+
+### Why not the others
+- **(D) Z** above synchronous speed: slip below 0. The great trap.
+- **(B)**, **(C)** between 0 and 1.
+
+```remember
+**From left to right: brake, motor, generator.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'On the torque/speed curve of the induction motor shown in the figure four points of operation are marked as W, X, Y and Z. Which one of them represents the...'), stem_md = 'On the torque/speed curve of the induction motor shown in the figure four points of operation are marked as W, X, Y
 and Z. Which one of them represents the operation at a slip greater than 1?
 
 ![Induction motor torque against speed: W at a negative speed with positive torque, X before and Y after the peak torque at positive speeds, Z just above synchronous speed with negative torque](fig:q-gate2005-15)
-', solution_md = '**Idea used:** $s = (N_s - N)/N_s$; $s > 1$ means $N < 0$ (the rotor turns against the field: braking/plugging).
+', solution_md = '**Answer: (A) W.**
 
-1. W: negative speed, so $s > 1$.
-2. X and Y: $0 < N < N_s$, so $0 < s < 1$ (motoring).
-3. Z: $N > N_s$, so $s < 0$ (generating).
+### The idea
+Slip over 1 means: the rotor turns **against** the field: negative speed.
 
-**Answer: (A) W.**
+### This question
+Only W lies left of zero. Option **(A)**.
+
+### Why not the others
+- **(D) Z** above synchronous speed: slip below 0. The great trap.
+- **(B)**, **(C)** between 0 and 1.
+
+```remember
+**From left to right: brake, motor, generator.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '15', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -40513,11 +41145,21 @@ Group 1: (P) Armature emf (E); (Q) Developed torque (T); (R) Developed power (P)
 
 Group 2: (1) flux $\phi$, speed $\omega$ and armature current $I_a$; (2) $\phi$ and $\omega$ only; (3) $\phi$ and $I_a$
 only; (4) $I_a$ and $\omega$ only; (5) $I_a$ only.
-', '**Idea used:** $E = k\phi\omega$, $T = k\phi I_a$, $P = EI_a = T\omega = k\phi\omega I_a$.
+', '**Answer: (D) P-2, Q-3, R-1.**
 
-1. E: $\phi$ and $\omega$ → 2. T: $\phi$ and $I_a$ → 3. P: all three → 1.
+### The idea
+Voltage comes from cutting flux: φ and ω. Torque from current in the field: φ and $I_a$. Power = voltage × current: all three.
 
-**Answer: (D) P-2, Q-3, R-1.**
+### This question
+P-2, Q-3, R-1: option **(D)**.
+
+### Why not the others
+- **(B)** torque only from $I_a$: true for a constant field, but φ belongs to it. The great trap.
+- **(A)**, **(C)** no.
+
+```remember
+**E = kφω, T = kφI, P = kφωI.** The same k.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q52', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In relation to DC machines, match the performance variables with what they are proportional to. Group 1: (P) Armature emf (E); (Q) Developed torque (T); (R)...'), stem_md = 'In relation to DC machines, match the performance variables with what they are proportional to.
@@ -40526,11 +41168,21 @@ Group 1: (P) Armature emf (E); (Q) Developed torque (T); (R) Developed power (P)
 
 Group 2: (1) flux $\phi$, speed $\omega$ and armature current $I_a$; (2) $\phi$ and $\omega$ only; (3) $\phi$ and $I_a$
 only; (4) $I_a$ and $\omega$ only; (5) $I_a$ only.
-', solution_md = '**Idea used:** $E = k\phi\omega$, $T = k\phi I_a$, $P = EI_a = T\omega = k\phi\omega I_a$.
+', solution_md = '**Answer: (D) P-2, Q-3, R-1.**
 
-1. E: $\phi$ and $\omega$ → 2. T: $\phi$ and $I_a$ → 3. P: all three → 1.
+### The idea
+Voltage comes from cutting flux: φ and ω. Torque from current in the field: φ and $I_a$. Power = voltage × current: all three.
 
-**Answer: (D) P-2, Q-3, R-1.**
+### This question
+P-2, Q-3, R-1: option **(D)**.
+
+### Why not the others
+- **(B)** torque only from $I_a$: true for a constant field, but φ belongs to it. The great trap.
+- **(A)**, **(C)** no.
+
+```remember
+**E = kφω, T = kφI, P = kφωI.** The same k.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '52', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -40597,26 +41249,40 @@ only; (4) $I_a$ and $\omega$ only; (5) $I_a$ only.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Under no load condition, if the applied voltage to an induction motor is reduced from the rated voltage to half the rated value,', 'Under no load condition, if the applied voltage to an induction motor is reduced from the rated voltage to half the
 rated value,
-', '**Idea used:** at no load the stator current is mostly magnetizing current, which is proportional to voltage.
+', '**Answer: (D) there is negligible change in the speed but the stator current decreases.**
 
-1. No-load torque needed is tiny (friction only), so even at half voltage (torque ÷ 4) the motor runs very close to synchronous speed: speed hardly changes.
-2. Magnetizing current $\approx V/X_M$ halves, so the stator current **decreases**.
+### The idea
+Without load the motor only needs to magnetise its iron and overcome friction. Half voltage: half flux: about half the magnetising current. The speed still sticks close to synchronous.
 
-**Trap:** on **load**, lower voltage raises the current (option A); at no load it does not.
+### This question
+Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(A)** true **under load**: less voltage, more slip, more current. The great trap.
+- **(B)**, **(C)** half right.
+
+```remember
+**Hence energy savers for idling motors.** With load the same trick burns the motor.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q54', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Under no load condition, if the applied voltage to an induction motor is reduced from the rated voltage to half the rated value,'), stem_md = 'Under no load condition, if the applied voltage to an induction motor is reduced from the rated voltage to half the
 rated value,
-', solution_md = '**Idea used:** at no load the stator current is mostly magnetizing current, which is proportional to voltage.
+', solution_md = '**Answer: (D) there is negligible change in the speed but the stator current decreases.**
 
-1. No-load torque needed is tiny (friction only), so even at half voltage (torque ÷ 4) the motor runs very close to synchronous speed: speed hardly changes.
-2. Magnetizing current $\approx V/X_M$ halves, so the stator current **decreases**.
+### The idea
+Without load the motor only needs to magnetise its iron and overcome friction. Half voltage: half flux: about half the magnetising current. The speed still sticks close to synchronous.
 
-**Trap:** on **load**, lower voltage raises the current (option A); at no load it does not.
+### This question
+Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(A)** true **under load**: less voltage, more slip, more current. The great trap.
+- **(B)**, **(C)** half right.
+
+```remember
+**Hence energy savers for idling motors.** With load the same trick burns the motor.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '54', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -45487,31 +46153,41 @@ The 220 V is the rating. It is not needed: the machine works at 200 V.
     VALUES (subj, tid, 'Two transformers are to be operated in parallel such that they share load in proportion to their kVA ratings. The rating of the first transformer is 500 kVA...', 'Two transformers are to be operated in parallel such that they share load in proportion to their kVA ratings. The
 rating of the first transformer is 500 kVA and its pu leakage impedance is 0.05 pu. If the rating of second
 transformer is 250 kVA, then its pu leakage impedance is
-', '**Idea used:** transformers share load in proportion to their ratings when their **per-unit** impedances (each on its own rating) are equal.
+', '**Answer: (C) 0.05.**
 
-1. Ohmic impedances must be in the inverse ratio of the ratings; in per unit on own base, that means equal values.
-2. So the second transformer needs **0.05 pu** too.
+### The idea
+The per-unit impedance says how much voltage is lost at **full** load. In parallel both must lose the same. If both are to be full together, their p.u. values must be equal.
 
-**Trap:** 0.10 pu (B) is the first transformer''s impedance moved to a 250 kVA base, which is a different question.
+### This question
+Same: 0.05 pu. Option **(C)**.
 
-**Note:** the answer list in our copy says (B).
+### Why not the others
+- **(B) 0.10** half the size, double the impedance: true in **ohms**. The great trap.
+- **(D)**, **(A)** no.
 
-**Answer: (C).**
+```remember
+**Good sharing: equal p.u. on own ratings; ohms opposite to the kVA.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2006-q38', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Two transformers are to be operated in parallel such that they share load in proportion to their kVA ratings. The rating of the first transformer is 500 kVA...'), stem_md = 'Two transformers are to be operated in parallel such that they share load in proportion to their kVA ratings. The
 rating of the first transformer is 500 kVA and its pu leakage impedance is 0.05 pu. If the rating of second
 transformer is 250 kVA, then its pu leakage impedance is
-', solution_md = '**Idea used:** transformers share load in proportion to their ratings when their **per-unit** impedances (each on its own rating) are equal.
+', solution_md = '**Answer: (C) 0.05.**
 
-1. Ohmic impedances must be in the inverse ratio of the ratings; in per unit on own base, that means equal values.
-2. So the second transformer needs **0.05 pu** too.
+### The idea
+The per-unit impedance says how much voltage is lost at **full** load. In parallel both must lose the same. If both are to be full together, their p.u. values must be equal.
 
-**Trap:** 0.10 pu (B) is the first transformer''s impedance moved to a 250 kVA base, which is a different question.
+### This question
+Same: 0.05 pu. Option **(C)**.
 
-**Note:** the answer list in our copy says (B).
+### Why not the others
+- **(B) 0.10** half the size, double the impedance: true in **ohms**. The great trap.
+- **(D)**, **(A)** no.
 
-**Answer: (C).**
+```remember
+**Good sharing: equal p.u. on own ratings; ohms opposite to the kVA.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2006-q38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '38', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -45583,25 +46259,43 @@ supply voltage to supply frequency (V/f) constant. At rated frequency of 50 Hz a
     VALUES (subj, tid, 'A 3 phase, 4 pole, 400 V, 50 Hz, star connected induction motor has following circuit parameters: $r1 = 1.0$ Ω, $r2'' = 0.5$ Ω, $x1 = x2'' = 1.2$ Ω, $xm = 35$...', 'A 3 phase, 4 pole, 400 V, 50 Hz, star connected induction motor has following circuit parameters:
 $r_1 = 1.0$ Ω, $r_2'' = 0.5$ Ω, $x_1 = x_2'' = 1.2$ Ω, $x_m = 35$ Ω. The starting torque when the motor is started
 direct-on-line is (use approximate equivalent circuit model)
-', '**Idea used:** $T = \dfrac{3I_2''^2r_2''}{\omega_s}$ with s = 1.
+', '**Answer: (A) 63.6 Nm.**
 
-1. $V_{ph} = 400/\sqrt3 = 230.9$ V; $Z = \sqrt{1.5^2 + 2.4^2} = 2.83$ Ω; $I_2'' = 81.6$ A.
-2. $\omega_s = 2\pi \times 1500/60 = 157.1$ rad/s.
-3. $T = \dfrac{3 \times 81.6^2 \times 0.5}{157.1} = \dfrac{9986}{157.1} = 63.6$ Nm.
+### The idea
+At start slip 1: current from the whole impedance. Torque = heat in the rotor ÷ synchronous speed.
 
-**Answer: (A).**
+### This question, step by step
+1. $Z = \sqrt{1.5^2+2.4^2} = 2.83$; $I = \dfrac{231}{2.83} = 81.6$ A
+2. $\dfrac{3\cdot81.6^2\cdot0.5}{157} = 63.6$ Nm. Option **(A)**.
+
+### Why not the others
+- **(C) 190.8** with 400 V per phase: three times. The great trap: *star*.
+- **(B)**, **(D)** without the stator''s resistance.
+
+```remember
+**Starting torque ∝ rotor resistance × current².** So a big current alone does not help.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q40', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 3 phase, 4 pole, 400 V, 50 Hz, star connected induction motor has following circuit parameters: $r1 = 1.0$ Ω, $r2'' = 0.5$ Ω, $x1 = x2'' = 1.2$ Ω, $xm = 35$...'), stem_md = 'A 3 phase, 4 pole, 400 V, 50 Hz, star connected induction motor has following circuit parameters:
 $r_1 = 1.0$ Ω, $r_2'' = 0.5$ Ω, $x_1 = x_2'' = 1.2$ Ω, $x_m = 35$ Ω. The starting torque when the motor is started
 direct-on-line is (use approximate equivalent circuit model)
-', solution_md = '**Idea used:** $T = \dfrac{3I_2''^2r_2''}{\omega_s}$ with s = 1.
+', solution_md = '**Answer: (A) 63.6 Nm.**
 
-1. $V_{ph} = 400/\sqrt3 = 230.9$ V; $Z = \sqrt{1.5^2 + 2.4^2} = 2.83$ Ω; $I_2'' = 81.6$ A.
-2. $\omega_s = 2\pi \times 1500/60 = 157.1$ rad/s.
-3. $T = \dfrac{3 \times 81.6^2 \times 0.5}{157.1} = \dfrac{9986}{157.1} = 63.6$ Nm.
+### The idea
+At start slip 1: current from the whole impedance. Torque = heat in the rotor ÷ synchronous speed.
 
-**Answer: (A).**
+### This question, step by step
+1. $Z = \sqrt{1.5^2+2.4^2} = 2.83$; $I = \dfrac{231}{2.83} = 81.6$ A
+2. $\dfrac{3\cdot81.6^2\cdot0.5}{157} = 63.6$ Nm. Option **(A)**.
+
+### Why not the others
+- **(C) 190.8** with 400 V per phase: three times. The great trap: *star*.
+- **(B)**, **(D)** without the stator''s resistance.
+
+```remember
+**Starting torque ∝ rotor resistance × current².** So a big current alone does not help.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '40', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -45627,25 +46321,43 @@ direct-on-line is (use approximate equivalent circuit model)
     VALUES (subj, tid, 'A 3 phase, 10 kW, 400 V, 4 pole, 50 Hz, star connected induction motor draws 20 A on full load. Its no load and blocked rotor test data are: no load test...', 'A 3 phase, 10 kW, 400 V, 4 pole, 50 Hz, star connected induction motor draws 20 A on full load. Its no load and blocked
 rotor test data are: no load test 400 V, 6 A, 1002 W; blocked rotor test 90 V, 15 A, 762 W. Neglecting copper loss in
 no load test and core loss in blocked rotor test, estimate motor''s full load efficiency.
-', '**Idea used:** no-load test gives the fixed loss; blocked-rotor test gives copper loss, which goes as $I^2$.
+', '**Answer: (B) 81%.**
 
-1. Fixed loss $= 1002$ W.
-2. Copper loss at 20 A $= 762 \times (20/15)^2 = 1355$ W.
-3. $\eta = \dfrac{10000}{10000 + 1002 + 1355} = \dfrac{10000}{12357} = 80.9\% \approx 81\%$.
+### The idea
+No-load test: the fixed losses. Blocked rotor: the copper loss, but at 15 A. Bring it to 20 A with the square.
 
-**Answer: (B).**
+### This question, step by step
+1. $762\cdot\left(\dfrac{20}{15}\right)^2 = 1355$ W
+2. $\dfrac{10\,000}{10\,000+1002+1355} = 81\%$. Option **(B)**.
+
+### Why not the others
+- **(D) 85** with 762 W. The great trap.
+- **(A)**, **(C)** no.
+
+```remember
+**(4/3)² = 1.78.** Always look at which current the test ran.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q41', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 3 phase, 10 kW, 400 V, 4 pole, 50 Hz, star connected induction motor draws 20 A on full load. Its no load and blocked rotor test data are: no load test...'), stem_md = 'A 3 phase, 10 kW, 400 V, 4 pole, 50 Hz, star connected induction motor draws 20 A on full load. Its no load and blocked
 rotor test data are: no load test 400 V, 6 A, 1002 W; blocked rotor test 90 V, 15 A, 762 W. Neglecting copper loss in
 no load test and core loss in blocked rotor test, estimate motor''s full load efficiency.
-', solution_md = '**Idea used:** no-load test gives the fixed loss; blocked-rotor test gives copper loss, which goes as $I^2$.
+', solution_md = '**Answer: (B) 81%.**
 
-1. Fixed loss $= 1002$ W.
-2. Copper loss at 20 A $= 762 \times (20/15)^2 = 1355$ W.
-3. $\eta = \dfrac{10000}{10000 + 1002 + 1355} = \dfrac{10000}{12357} = 80.9\% \approx 81\%$.
+### The idea
+No-load test: the fixed losses. Blocked rotor: the copper loss, but at 15 A. Bring it to 20 A with the square.
 
-**Answer: (B).**
+### This question, step by step
+1. $762\cdot\left(\dfrac{20}{15}\right)^2 = 1355$ W
+2. $\dfrac{10\,000}{10\,000+1002+1355} = 81\%$. Option **(B)**.
+
+### Why not the others
+- **(D) 85** with 762 W. The great trap.
+- **(A)**, **(C)** no.
+
+```remember
+**(4/3)² = 1.78.** Always look at which current the test ran.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '41', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -47981,27 +48693,45 @@ will be
     VALUES (subj, tid, 'A 4 pole, 50 Hz synchronous generator has 48 slots in which a double layer winding is housed. Each coil has 10 turns and is short pitched by an angle of 36°...', 'A 4 pole, 50 Hz synchronous generator has 48 slots in which a double layer winding is housed. Each coil has 10 turns
 and is short pitched by an angle of 36° electrical. The fundamental flux per pole is 0.025 Wb. The line-to-line
 induced emf (in volts), for a three phase star connection is approximately
-', '**Idea used:** $E_{ph} = 4.44fN_{ph}\phi k_dk_p$.
+', '**Answer: (C) 1400.**
 
-1. Slots per pole per phase $q = 48/(4 \times 3) = 4$; slot angle $= 180° \times 4/48 = 15°$.
-2. $k_d = \dfrac{\sin(4 \times 7.5°)}{4\sin7.5°} = \dfrac{0.5}{0.522} = 0.958$; $k_p = \cos18° = 0.951$.
-3. Double layer: 48 coils × 10 turns = 480 turns, so $N_{ph} = 160$.
-4. $E_{ph} = 4.44 \times 50 \times 160 \times 0.025 \times 0.958 \times 0.951 = 809$ V; $E_L = \sqrt3 \times 809 = 1401$ V.
+### The idea
+EMF formula with the two correcting factors: spread and shortening. At the end √3 for the line.
 
-**Answer: (C) 1400.**
+### This question, step by step
+1. 160 turns per phase; without factors: $4.44\cdot50\cdot0.025\cdot160 = 888$ V
+2. $k_d = 0.958$ (4 slots of 15°), $k_p = \cos18° = 0.951$: 809 V
+3. $\cdot\sqrt3 = 1400$. Option **(C)**.
+
+### Why not the others
+- **(A) 808** the phase value. The great trap.
+- **(D) 1538** without the factors. **(B)** neither.
+
+```remember
+**Double layer: coils = slots.** 48 coils ÷ 3 × 10 = 160 turns.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q71', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 4 pole, 50 Hz synchronous generator has 48 slots in which a double layer winding is housed. Each coil has 10 turns and is short pitched by an angle of 36°...'), stem_md = 'A 4 pole, 50 Hz synchronous generator has 48 slots in which a double layer winding is housed. Each coil has 10 turns
 and is short pitched by an angle of 36° electrical. The fundamental flux per pole is 0.025 Wb. The line-to-line
 induced emf (in volts), for a three phase star connection is approximately
-', solution_md = '**Idea used:** $E_{ph} = 4.44fN_{ph}\phi k_dk_p$.
+', solution_md = '**Answer: (C) 1400.**
 
-1. Slots per pole per phase $q = 48/(4 \times 3) = 4$; slot angle $= 180° \times 4/48 = 15°$.
-2. $k_d = \dfrac{\sin(4 \times 7.5°)}{4\sin7.5°} = \dfrac{0.5}{0.522} = 0.958$; $k_p = \cos18° = 0.951$.
-3. Double layer: 48 coils × 10 turns = 480 turns, so $N_{ph} = 160$.
-4. $E_{ph} = 4.44 \times 50 \times 160 \times 0.025 \times 0.958 \times 0.951 = 809$ V; $E_L = \sqrt3 \times 809 = 1401$ V.
+### The idea
+EMF formula with the two correcting factors: spread and shortening. At the end √3 for the line.
 
-**Answer: (C) 1400.**
+### This question, step by step
+1. 160 turns per phase; without factors: $4.44\cdot50\cdot0.025\cdot160 = 888$ V
+2. $k_d = 0.958$ (4 slots of 15°), $k_p = \cos18° = 0.951$: 809 V
+3. $\cdot\sqrt3 = 1400$. Option **(C)**.
+
+### Why not the others
+- **(A) 808** the phase value. The great trap.
+- **(D) 1538** without the factors. **(B)** neither.
+
+```remember
+**Double layer: coils = slots.** 48 coils ÷ 3 × 10 = 160 turns.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q71', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '71', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -48027,33 +48757,47 @@ induced emf (in volts), for a three phase star connection is approximately
     VALUES (subj, tid, 'A 4 pole, 50 Hz synchronous generator has 48 slots in which a double layer winding is housed. Each coil has 10 turns and is short pitched by an angle of 36°...', 'A 4 pole, 50 Hz synchronous generator has 48 slots in which a double layer winding is housed. Each coil has 10 turns
 and is short pitched by an angle of 36° electrical. The fundamental flux per pole is 0.025 Wb. The line-to-line
 induced emf (in volts), for a two phase connection is approximately
-', '**Idea used:** same machine as Q71, but now the 48 coils are shared between 2 phases.
+', '**Answer: (C) 1617.**
 
-1. Slots per pole per phase $q = 48/(4 \times 2) = 6$; slot angle $= 180° \times 4/48 = 15°$.
-2. $k_d = \dfrac{\sin(6 \times 7.5°)}{6\sin7.5°} = \dfrac{0.707}{0.783} = 0.903$; $k_p = \cos18° = 0.951$.
-3. Double layer: 48 coils × 10 turns = 480 turns, so $N_{ph} = 480/2 = 240$.
-4. $E_{ph} = 4.44 \times 50 \times 240 \times 0.025 \times 0.903 \times 0.951 = 1144$ V. That is option (A), a phase value.
-5. In a two-phase system the two phase voltages are 90° apart, so line-to-line $= \sqrt2 \times 1144 = 1617$ V.
+### The idea
+Now only two phases share the coils: more turns each, but spread wider. And two phases stand 90° apart: line = **√2** × phase.
 
-**Note:** the wording of the connection type is not clear in our copies; Q71 already asks the three-phase value (1400 V), and only a two-phase connection gives any of these options. Some answer lists give (A) 1143, which is the phase emf, not the line-to-line emf.
+### This question, step by step
+1. 240 turns: 1332 V without factors
+2. 6 slots per group: $k_d = 0.903$; $k_p = 0.951$: 1143 V
+3. $\cdot\sqrt2 = 1617$. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(A) 1143** the phase. The great trap; with √3 it would be 1980.
+- **(B)** without factors.
+- **(D)** no.
+
+```remember
+**90° apart: √2. 120° apart: √3.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate2006-q72', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 4 pole, 50 Hz synchronous generator has 48 slots in which a double layer winding is housed. Each coil has 10 turns and is short pitched by an angle of 36°...'), stem_md = 'A 4 pole, 50 Hz synchronous generator has 48 slots in which a double layer winding is housed. Each coil has 10 turns
 and is short pitched by an angle of 36° electrical. The fundamental flux per pole is 0.025 Wb. The line-to-line
 induced emf (in volts), for a two phase connection is approximately
-', solution_md = '**Idea used:** same machine as Q71, but now the 48 coils are shared between 2 phases.
+', solution_md = '**Answer: (C) 1617.**
 
-1. Slots per pole per phase $q = 48/(4 \times 2) = 6$; slot angle $= 180° \times 4/48 = 15°$.
-2. $k_d = \dfrac{\sin(6 \times 7.5°)}{6\sin7.5°} = \dfrac{0.707}{0.783} = 0.903$; $k_p = \cos18° = 0.951$.
-3. Double layer: 48 coils × 10 turns = 480 turns, so $N_{ph} = 480/2 = 240$.
-4. $E_{ph} = 4.44 \times 50 \times 240 \times 0.025 \times 0.903 \times 0.951 = 1144$ V. That is option (A), a phase value.
-5. In a two-phase system the two phase voltages are 90° apart, so line-to-line $= \sqrt2 \times 1144 = 1617$ V.
+### The idea
+Now only two phases share the coils: more turns each, but spread wider. And two phases stand 90° apart: line = **√2** × phase.
 
-**Note:** the wording of the connection type is not clear in our copies; Q71 already asks the three-phase value (1400 V), and only a two-phase connection gives any of these options. Some answer lists give (A) 1143, which is the phase emf, not the line-to-line emf.
+### This question, step by step
+1. 240 turns: 1332 V without factors
+2. 6 slots per group: $k_d = 0.903$; $k_p = 0.951$: 1143 V
+3. $\cdot\sqrt2 = 1617$. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(A) 1143** the phase. The great trap; with √3 it would be 1980.
+- **(B)** without factors.
+- **(D)** no.
+
+```remember
+**90° apart: √2. 120° apart: √3.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate2006-q72', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '72', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -48079,23 +48823,39 @@ induced emf (in volts), for a two phase connection is approximately
     VALUES (subj, tid, 'A 4 pole, 50 Hz synchronous generator has 48 slots in which a double layer winding is housed. Each coil has 10 turns and is short pitched by an angle of 36°...', 'A 4 pole, 50 Hz synchronous generator has 48 slots in which a double layer winding is housed. Each coil has 10 turns
 and is short pitched by an angle of 36° electrical. The fundamental flux per pole is 0.025 Wb. The fifth harmonic
 component of phase emf (in volts), for a three phase star connection is
-', '**Idea used:** pitch factor for the nth harmonic is $\cos(n\beta/2)$, with β the short-pitch angle.
+', '**Answer: (A) 0.**
 
-1. $k_{p5} = \cos(5 \times 18°) = \cos90° = 0$.
-2. So the 5th harmonic emf is **zero**, whatever the 5th harmonic flux. (A short pitch of $180°/n$ removes the nth harmonic.)
+### The idea
+For the fifth harmonic every angle counts fivefold. The coil is shortened by 36°, that is 180° for the fifth: both coil sides then see the same, and the voltages cancel.
 
-**Answer: (A).**
+### This question
+$\cos(5\cdot18°) = \cos90° = 0$. Option **(A)**.
+
+### Why not the others
+**(B)**, **(C)**, **(D)** values: the trap: to look for the flux of the fifth. It is not given and not needed.
+
+```remember
+**Shorten by $\dfrac{180°}{n}$ and the nth harmonic is gone:** 36° kills the 5th.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q73', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 4 pole, 50 Hz synchronous generator has 48 slots in which a double layer winding is housed. Each coil has 10 turns and is short pitched by an angle of 36°...'), stem_md = 'A 4 pole, 50 Hz synchronous generator has 48 slots in which a double layer winding is housed. Each coil has 10 turns
 and is short pitched by an angle of 36° electrical. The fundamental flux per pole is 0.025 Wb. The fifth harmonic
 component of phase emf (in volts), for a three phase star connection is
-', solution_md = '**Idea used:** pitch factor for the nth harmonic is $\cos(n\beta/2)$, with β the short-pitch angle.
+', solution_md = '**Answer: (A) 0.**
 
-1. $k_{p5} = \cos(5 \times 18°) = \cos90° = 0$.
-2. So the 5th harmonic emf is **zero**, whatever the 5th harmonic flux. (A short pitch of $180°/n$ removes the nth harmonic.)
+### The idea
+For the fifth harmonic every angle counts fivefold. The coil is shortened by 36°, that is 180° for the fifth: both coil sides then see the same, and the voltages cancel.
 
-**Answer: (A).**
+### This question
+$\cos(5\cdot18°) = \cos90° = 0$. Option **(A)**.
+
+### Why not the others
+**(B)**, **(C)**, **(D)** values: the trap: to look for the flux of the fifth. It is not given and not needed.
+
+```remember
+**Shorten by $\dfrac{180°}{n}$ and the nth harmonic is gone:** 36° kills the 5th.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q73', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '73', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -48314,24 +49074,44 @@ filter output at which the filter attenuation just exceeds the SNR of the ADC.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A 300 kVA transformer has 95% efficiency at full load 0.8 pf lagging and 96% efficiency at half load, unity pf. The iron loss ($Pi$) and copper loss ($Pc$)...', 'A 300 kVA transformer has 95% efficiency at full load 0.8 pf lagging and 96% efficiency at half load, unity pf. The
 iron loss ($P_i$) and copper loss ($P_c$) in kW, under full load operation are
-', '**Idea used:** losses = input − output; copper loss goes as (load)².
+', '**Answer: (C) $P_c = 8.51$, $P_i = 4.12$.**
 
-1. Full load: output 240 kW, losses $= 240/0.95 - 240 = 12.63$ kW $= P_i + P_c$.
-2. Half load: output 150 kW, losses $= 150/0.96 - 150 = 6.25$ kW $= P_i + P_c/4$.
-3. Subtract: $0.75P_c = 6.38$, so $P_c = 8.51$ kW and $P_i = 4.12$ kW.
+### The idea
+Two runs, two unknowns. Iron loss stays, copper loss goes with the square of the load.
 
-**Answer: (C).**
+### This question, step by step
+1. Full: $\dfrac{240}{0.95}-240 = 12.63 = P_i+P_c$
+2. Half: $\dfrac{150}{0.96}-150 = 6.25 = P_i+\dfrac{P_c}4$
+3. $\tfrac34P_c = 6.38$: 8.51; $P_i = 4.12$. Option **(C)**.
+
+### Why not the others
+- **(A)** exchanged. The great trap.
+- **(B)**, **(D)** sum wrong (must be 12.63).
+
+```remember
+**Loss = out/η − out.** Not (1 − η) × out!
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q80', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 300 kVA transformer has 95% efficiency at full load 0.8 pf lagging and 96% efficiency at half load, unity pf. The iron loss ($Pi$) and copper loss ($Pc$)...'), stem_md = 'A 300 kVA transformer has 95% efficiency at full load 0.8 pf lagging and 96% efficiency at half load, unity pf. The
 iron loss ($P_i$) and copper loss ($P_c$) in kW, under full load operation are
-', solution_md = '**Idea used:** losses = input − output; copper loss goes as (load)².
+', solution_md = '**Answer: (C) $P_c = 8.51$, $P_i = 4.12$.**
 
-1. Full load: output 240 kW, losses $= 240/0.95 - 240 = 12.63$ kW $= P_i + P_c$.
-2. Half load: output 150 kW, losses $= 150/0.96 - 150 = 6.25$ kW $= P_i + P_c/4$.
-3. Subtract: $0.75P_c = 6.38$, so $P_c = 8.51$ kW and $P_i = 4.12$ kW.
+### The idea
+Two runs, two unknowns. Iron loss stays, copper loss goes with the square of the load.
 
-**Answer: (C).**
+### This question, step by step
+1. Full: $\dfrac{240}{0.95}-240 = 12.63 = P_i+P_c$
+2. Half: $\dfrac{150}{0.96}-150 = 6.25 = P_i+\dfrac{P_c}4$
+3. $\tfrac34P_c = 6.38$: 8.51; $P_i = 4.12$. Option **(C)**.
+
+### Why not the others
+- **(A)** exchanged. The great trap.
+- **(B)**, **(D)** sum wrong (must be 12.63).
+
+```remember
+**Loss = out/η − out.** Not (1 − η) × out!
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q80', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '80', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -48356,24 +49136,42 @@ iron loss ($P_i$) and copper loss ($P_c$) in kW, under full load operation are
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'For the 300 kVA transformer of the previous question (iron loss 4.12 kW, full-load copper loss 8.51 kW), what is the maximum efficiency (in %) at unity pf load?', 'For the 300 kVA transformer of the previous question (iron loss 4.12 kW, full-load copper loss 8.51 kW), what is the
 maximum efficiency (in %) at unity pf load?
-', '**Idea used:** maximum efficiency when copper loss = iron loss, at load fraction $x = \sqrt{P_i/P_c}$.
+', '**Answer: (B) 96.2.**
 
-1. $x = \sqrt{4.12/8.51} = 0.696$; output $= 0.696 \times 300 = 208.7$ kW.
-2. Losses $= 2 \times 4.12 = 8.24$ kW.
-3. $\eta = \dfrac{208.7}{216.9} = 96.2\%$.
+### The idea
+Best where copper = iron. So whole loss = 2 × iron loss.
 
-**Answer: (B).**
+### This question, step by step
+1. $x = \sqrt{\dfrac{4.12}{8.51}} = 0.696$: 208.7 kW
+2. $\dfrac{208.7}{208.7+8.24} = 96.2\%$. Option **(B)**.
+
+### Why not the others
+**(C) 96.4**, **(A) 95.1** near misses. The trap: at half load it already had 96%: the best must lie a bit above.
+**(D)** too good.
+
+```remember
+**Load for best efficiency = √(iron ÷ copper).**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q81', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For the 300 kVA transformer of the previous question (iron loss 4.12 kW, full-load copper loss 8.51 kW), what is the maximum efficiency (in %) at unity pf load?'), stem_md = 'For the 300 kVA transformer of the previous question (iron loss 4.12 kW, full-load copper loss 8.51 kW), what is the
 maximum efficiency (in %) at unity pf load?
-', solution_md = '**Idea used:** maximum efficiency when copper loss = iron loss, at load fraction $x = \sqrt{P_i/P_c}$.
+', solution_md = '**Answer: (B) 96.2.**
 
-1. $x = \sqrt{4.12/8.51} = 0.696$; output $= 0.696 \times 300 = 208.7$ kW.
-2. Losses $= 2 \times 4.12 = 8.24$ kW.
-3. $\eta = \dfrac{208.7}{216.9} = 96.2\%$.
+### The idea
+Best where copper = iron. So whole loss = 2 × iron loss.
 
-**Answer: (B).**
+### This question, step by step
+1. $x = \sqrt{\dfrac{4.12}{8.51}} = 0.696$: 208.7 kW
+2. $\dfrac{208.7}{208.7+8.24} = 96.2\%$. Option **(B)**.
+
+### Why not the others
+**(C) 96.4**, **(A) 95.1** near misses. The trap: at half load it already had 96%: the best must lie a bit above.
+**(D)** too good.
+
+```remember
+**Load for best efficiency = √(iron ÷ copper).**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q81', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '81', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -50099,34 +50897,44 @@ One step moves the rotor by tooth pitch ÷ number of stacks.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A single-phase 50 kVA, 250V/500V two winding transformer has an efficiency of 95% at full load, unity power factor. If it is reconfigured as a 500V/750V...', 'A single-phase 50 kVA, 250V/500V two winding transformer has an efficiency of 95% at full load, unity power factor. If it is
 reconfigured as a 500V/750V autotransformer, its efficiency at its new rated load at unity power factor will be
-', '**Idea used:** as an autotransformer each winding still carries its own rated voltage and current, so the losses stay the same. Only the
-kVA delivered goes up.
+', '**Answer: (C) 98.276%.**
 
-1. Losses as a two-winding transformer: $\dfrac{50}{0.95} - 50 = 52.632 - 50 = 2.632$ kW.
-2. For 500/750 V the 250 V winding is in series with the 750 V output. Its rated current is $\dfrac{50000}{250} = 200$ A.
-3. New output: $750 \times 200 = 150$ kVA, which is 150 kW at unity power factor.
-4. Efficiency $= \dfrac{150}{150 + 2.632} = \dfrac{150}{152.632} = 98.276\%$.
+### The idea
+Each winding keeps its voltage and current: so the same losses. But the power passed on is three times as large.
 
-**Without a calculator:** losses were about $5\%$ of the output. The output is now 3 times bigger, so losses are about $\tfrac{5.26}{3} \approx 1.75\%$.
-$100 - 1.75 \approx 98.25\%$, so (C).
+### This question, step by step
+1. Loss: $\dfrac{50}{0.95}-50 = 2.63$ kW
+2. New rating: $50\cdot\dfrac{750}{250} = 150$ kVA
+3. $\dfrac{150}{152.63} = 98.28\%$. Option **(C)**.
 
-**Answer: (C) 98.276%.**
+### Why not the others
+- 97.4 with 100 kVA would be the trap; **(B)** is near that.
+- **(A)**, **(D)** no.
+
+```remember
+**5% loss shared by three times the power: about 1.7%.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q48', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A single-phase 50 kVA, 250V/500V two winding transformer has an efficiency of 95% at full load, unity power factor. If it is reconfigured as a 500V/750V...'), stem_md = 'A single-phase 50 kVA, 250V/500V two winding transformer has an efficiency of 95% at full load, unity power factor. If it is
 reconfigured as a 500V/750V autotransformer, its efficiency at its new rated load at unity power factor will be
-', solution_md = '**Idea used:** as an autotransformer each winding still carries its own rated voltage and current, so the losses stay the same. Only the
-kVA delivered goes up.
+', solution_md = '**Answer: (C) 98.276%.**
 
-1. Losses as a two-winding transformer: $\dfrac{50}{0.95} - 50 = 52.632 - 50 = 2.632$ kW.
-2. For 500/750 V the 250 V winding is in series with the 750 V output. Its rated current is $\dfrac{50000}{250} = 200$ A.
-3. New output: $750 \times 200 = 150$ kVA, which is 150 kW at unity power factor.
-4. Efficiency $= \dfrac{150}{150 + 2.632} = \dfrac{150}{152.632} = 98.276\%$.
+### The idea
+Each winding keeps its voltage and current: so the same losses. But the power passed on is three times as large.
 
-**Without a calculator:** losses were about $5\%$ of the output. The output is now 3 times bigger, so losses are about $\tfrac{5.26}{3} \approx 1.75\%$.
-$100 - 1.75 \approx 98.25\%$, so (C).
+### This question, step by step
+1. Loss: $\dfrac{50}{0.95}-50 = 2.63$ kW
+2. New rating: $50\cdot\dfrac{750}{250} = 150$ kVA
+3. $\dfrac{150}{152.63} = 98.28\%$. Option **(C)**.
 
-**Answer: (C) 98.276%.**
+### Why not the others
+- 97.4 with 100 kVA would be the trap; **(B)** is near that.
+- **(A)**, **(D)** no.
+
+```remember
+**5% loss shared by three times the power: about 1.7%.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '48', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -51220,34 +52028,50 @@ Plant gain at DC: $\dfrac{\omega^2}{\omega^2} = 1$. So $z = 1$. Option **(A)**.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A three-phase squirrel cage induction motor has a starting torque of 150% and a maximum torque of 300% with respect to rated torque at rated voltage and...', 'A three-phase squirrel cage induction motor has a starting torque of 150% and a maximum torque of 300% with respect to rated torque at rated
 voltage and rated frequency. Neglect the stator resistance and rotational losses. The value of slip for maximum torque is
-', '**Idea used:** with stator resistance neglected, $\dfrac{T}{T_{max}} = \dfrac{2}{\frac{s}{s_m} + \frac{s_m}{s}}$. At starting $s = 1$.
+', '**Answer: (D) 26.79%.**
 
-1. $\dfrac{T_{st}}{T_{max}} = \dfrac{150}{300} = 0.5$.
-2. $\dfrac{2 s_m}{1 + s_m^2} = 0.5$.
-3. $s_m^2 - 4s_m + 1 = 0$.
-4. $s_m = 2 - \sqrt{4 - 1} = 2 - 1.732 = 0.268$. (The other root, 3.73, is more than 1, not a normal motor.)
+### The idea
+Without stator resistance the torque depends only on how slip stands to the slip at the peak.
 
-So $s_m = 26.79\%$.
+```formula
+$$\frac{T}{T_{max}} = \frac{2}{\frac{s}{s_m}+\frac{s_m}{s}}$$
+```
 
-**Without a calculator:** the ratio 0.5 gives $s_m = 2 - \sqrt3$, a standard value ($\tan15^\circ = 0.268$).
+### This question, step by step
+1. Start: $s = 1$, ratio $\dfrac{150}{300} = \dfrac12$
+2. $\dfrac1{s_m}+s_m = 4$
+3. $s_m = 2-\sqrt3 = 0.268$. Option **(D)**.
 
-**Answer: (D) 26.79%.**
+### Why not the others
+**(A)** about half. **(B)**, **(C)** no. Trap: the second root 3.73 lies above 1.
+
+```remember
+**Kloss''s formula: needs only ratios.** Check: 3.73 + 0.27 = 4 ✓.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q66', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A three-phase squirrel cage induction motor has a starting torque of 150% and a maximum torque of 300% with respect to rated torque at rated voltage and...'), stem_md = 'A three-phase squirrel cage induction motor has a starting torque of 150% and a maximum torque of 300% with respect to rated torque at rated
 voltage and rated frequency. Neglect the stator resistance and rotational losses. The value of slip for maximum torque is
-', solution_md = '**Idea used:** with stator resistance neglected, $\dfrac{T}{T_{max}} = \dfrac{2}{\frac{s}{s_m} + \frac{s_m}{s}}$. At starting $s = 1$.
+', solution_md = '**Answer: (D) 26.79%.**
 
-1. $\dfrac{T_{st}}{T_{max}} = \dfrac{150}{300} = 0.5$.
-2. $\dfrac{2 s_m}{1 + s_m^2} = 0.5$.
-3. $s_m^2 - 4s_m + 1 = 0$.
-4. $s_m = 2 - \sqrt{4 - 1} = 2 - 1.732 = 0.268$. (The other root, 3.73, is more than 1, not a normal motor.)
+### The idea
+Without stator resistance the torque depends only on how slip stands to the slip at the peak.
 
-So $s_m = 26.79\%$.
+```formula
+$$\frac{T}{T_{max}} = \frac{2}{\frac{s}{s_m}+\frac{s_m}{s}}$$
+```
 
-**Without a calculator:** the ratio 0.5 gives $s_m = 2 - \sqrt3$, a standard value ($\tan15^\circ = 0.268$).
+### This question, step by step
+1. Start: $s = 1$, ratio $\dfrac{150}{300} = \dfrac12$
+2. $\dfrac1{s_m}+s_m = 4$
+3. $s_m = 2-\sqrt3 = 0.268$. Option **(D)**.
 
-**Answer: (D) 26.79%.**
+### Why not the others
+**(A)** about half. **(B)**, **(C)** no. Trap: the second root 3.73 lies above 1.
+
+```remember
+**Kloss''s formula: needs only ratios.** Check: 3.73 + 0.27 = 4 ✓.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q66', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '66', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -53778,31 +54602,43 @@ circuit gets half of the rotor resistance, divided by the slip for that field.
     VALUES (subj, tid, 'A 400 V, 50 Hz, 30 hp, three-phase induction motor is drawing 50 A current at 0.8 power factor lagging. The stator and rotor copper losses are 1.5 kW and...', 'A 400 V, 50 Hz, 30 hp, three-phase induction motor is drawing 50 A current at 0.8 power factor lagging. The stator and rotor copper
 losses are 1.5 kW and 900 W respectively. The friction and windage losses are 1050 W and the core losses are 1200 W. The air-gap power
 of the motor will be
-', '**Idea used:** walk along the power flow. Input − stator copper loss − core (stator iron) loss = air-gap power. Rotor copper loss and
-friction come **after** the air gap.
+', '**Answer: (C) 25.01 kW.**
 
-1. Input: $\sqrt3 \times 400 \times 50 \times 0.8 = 1.732 \times 16000 = 27713$ W.
-2. Take away the stator copper loss: $27713 - 1500 = 26213$ W.
-3. Take away the core loss: $26213 - 1200 = 25013$ W $= 25.01$ kW.
+### The idea
+Air-gap power = what is left after the **stator** has taken its share: its copper and its iron. Rotor copper and friction come only behind the gap.
 
-**Traps:** (D) forgets the core loss. (B) goes on to subtract the rotor copper loss, and (A) the friction as well.
+### This question, step by step
+1. In: $\sqrt3\cdot400\cdot50\cdot0.8 = 27.71$ kW
+2. $-1.5-1.2 = 25.01$. Option **(C)**.
 
-**Answer: (C) 25.01 kW.**
+### Why not the others
+- **(B) 24.11** rotor copper taken off too. The great trap.
+- **(D) 26.21** forgets the iron. **(A)** friction too.
+
+```remember
+**Stator copper + iron | GAP | rotor copper + friction.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q48', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 400 V, 50 Hz, 30 hp, three-phase induction motor is drawing 50 A current at 0.8 power factor lagging. The stator and rotor copper losses are 1.5 kW and...'), stem_md = 'A 400 V, 50 Hz, 30 hp, three-phase induction motor is drawing 50 A current at 0.8 power factor lagging. The stator and rotor copper
 losses are 1.5 kW and 900 W respectively. The friction and windage losses are 1050 W and the core losses are 1200 W. The air-gap power
 of the motor will be
-', solution_md = '**Idea used:** walk along the power flow. Input − stator copper loss − core (stator iron) loss = air-gap power. Rotor copper loss and
-friction come **after** the air gap.
+', solution_md = '**Answer: (C) 25.01 kW.**
 
-1. Input: $\sqrt3 \times 400 \times 50 \times 0.8 = 1.732 \times 16000 = 27713$ W.
-2. Take away the stator copper loss: $27713 - 1500 = 26213$ W.
-3. Take away the core loss: $26213 - 1200 = 25013$ W $= 25.01$ kW.
+### The idea
+Air-gap power = what is left after the **stator** has taken its share: its copper and its iron. Rotor copper and friction come only behind the gap.
 
-**Traps:** (D) forgets the core loss. (B) goes on to subtract the rotor copper loss, and (A) the friction as well.
+### This question, step by step
+1. In: $\sqrt3\cdot400\cdot50\cdot0.8 = 27.71$ kW
+2. $-1.5-1.2 = 25.01$. Option **(C)**.
 
-**Answer: (C) 25.01 kW.**
+### Why not the others
+- **(B) 24.11** rotor copper taken off too. The great trap.
+- **(D) 26.21** forgets the iron. **(A)** friction too.
+
+```remember
+**Stator copper + iron | GAP | rotor copper + friction.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '48', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -55009,20 +55845,21 @@ to measure the input power to induction motor. The variable resistance is adjust
 readings were recorded: $W_1 = 1800$ W, $W_2 = -200$ W.
 
 The speed of rotation of stator magnetic field with respect to rotor structure will be
-', '**Idea used:** in any induction motor the stator field and the rotor field stand still with respect to each other. Otherwise there would
-be no steady torque.
+', '**Answer: (D) 1500 rpm in the opposite direction of rotation.**
 
-1. Synchronous speed: $\dfrac{120 \times 50}{4} = 1500$ rpm.
-2. The 50 Hz supply is on the **rotor**. So the rotor''s field turns at 1500 rpm **with respect to the rotor**.
-3. The stator field moves together with the rotor field, so it also turns at 1500 rpm with respect to the rotor.
-4. Direction: the motor turns at 1410 rpm. The field must pass the stator at only the slip speed, $1500 - 1410 = 90$ rpm. This is possible only
-   if the rotor turns **against** its own field: $1500 - 1410 = 90$.
+### The idea
+A machine fed from the **inside**: the 50 Hz go into the rotor. So the field runs at 1500 rpm on the rotor. In a steady state stator field and rotor field always stand still to each other. So the stator field also runs at 1500 rpm as seen from the rotor.
 
-So with respect to the rotor, the field moves at 1500 rpm opposite to the direction of rotation.
+### This question
+The field drives the stator one way, and as this is fixed, the rotor turns the other way. Option **(D)**.
 
-**Trap:** 90 rpm is the speed of the field with respect to the **stator**, not the rotor.
+### Why not the others
+- **(A)**, **(B) 90 rpm** the slip speed: seen from the **stator**. The great trap.
+- **(C)** right size, wrong direction.
 
-**Answer: (D).**
+```remember
+**The fed side sees the field at 1500, the other side at slip speed.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q74', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Common data for Questions 74 and 75. A 3-phase, 440 V, 50 Hz, 4-pole, slip ring induction motor is fed from the rotor side through an auto-transformer and...'), stem_md = '**Common data for Questions 74 and 75.** A 3-phase, 440 V, 50 Hz, 4-pole, slip ring induction motor is fed from the rotor side through an
@@ -55035,20 +55872,21 @@ to measure the input power to induction motor. The variable resistance is adjust
 readings were recorded: $W_1 = 1800$ W, $W_2 = -200$ W.
 
 The speed of rotation of stator magnetic field with respect to rotor structure will be
-', solution_md = '**Idea used:** in any induction motor the stator field and the rotor field stand still with respect to each other. Otherwise there would
-be no steady torque.
+', solution_md = '**Answer: (D) 1500 rpm in the opposite direction of rotation.**
 
-1. Synchronous speed: $\dfrac{120 \times 50}{4} = 1500$ rpm.
-2. The 50 Hz supply is on the **rotor**. So the rotor''s field turns at 1500 rpm **with respect to the rotor**.
-3. The stator field moves together with the rotor field, so it also turns at 1500 rpm with respect to the rotor.
-4. Direction: the motor turns at 1410 rpm. The field must pass the stator at only the slip speed, $1500 - 1410 = 90$ rpm. This is possible only
-   if the rotor turns **against** its own field: $1500 - 1410 = 90$.
+### The idea
+A machine fed from the **inside**: the 50 Hz go into the rotor. So the field runs at 1500 rpm on the rotor. In a steady state stator field and rotor field always stand still to each other. So the stator field also runs at 1500 rpm as seen from the rotor.
 
-So with respect to the rotor, the field moves at 1500 rpm opposite to the direction of rotation.
+### This question
+The field drives the stator one way, and as this is fixed, the rotor turns the other way. Option **(D)**.
 
-**Trap:** 90 rpm is the speed of the field with respect to the **stator**, not the rotor.
+### Why not the others
+- **(A)**, **(B) 90 rpm** the slip speed: seen from the **stator**. The great trap.
+- **(C)** right size, wrong direction.
 
-**Answer: (D).**
+```remember
+**The fed side sees the field at 1500, the other side at slip speed.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q74', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '74', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -55133,19 +55971,23 @@ to measure the input power to induction motor. The variable resistance is adjust
 readings were recorded: $W_1 = 1800$ W, $W_2 = -200$ W.
 
 Neglecting all losses of both the machines, the dc generator power output and the current through resistance ($R_{ex}$) will respectively be
-', '**Idea used:** of the air-gap power, the fraction $s$ goes to the resistance (here in the stator circuit) and the fraction $(1 - s)$
-goes to the shaft.
+', '**Answer: (C) 1504 W, 12.26 A.**
 
-1. Input power: $W_1 + W_2 = 1800 + (-200) = 1600$ W. Losses are neglected, so this is the air-gap power.
-2. Slip: $s = \dfrac{1500 - 1410}{1500} = 0.06$.
-3. Shaft power: $(1 - 0.06) \times 1600 = 1504$ W. This is also the generator output.
-4. $I^2 \times 10 = 1504$, so $I^2 = 150.4$ and $I = 12.26$ A.
+### The idea
+The two wattmeters added give the input; one may be negative. The slip part burns in the resistor of the machine, the rest goes to the shaft.
 
-**Traps:** (A) 96 W is the slip power ($0.06 \times 1600$). (D) adds the wattmeter readings as if both were positive ($2000 \times 0.94$).
+### This question, step by step
+1. $1800-200 = 1600$ W
+2. Slip $\dfrac{90}{1500} = 0.06$: shaft $0.94\cdot1600 = 1504$ W
+3. $\sqrt{\dfrac{1504}{10}} = 12.26$ A. Option **(C)**.
 
-**Without a calculator:** $12^2 = 144$, so the current is a little over 12 A.
+### Why not the others
+- **(D) 1880** adds 1800 + 200. The great trap.
+- **(A) 96** the slip part. **(B)** both slips.
 
-**Answer: (C) 1504 W, 12.26 A.**
+```remember
+**Negative wattmeter: power factor below 0.5, still add with its sign.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q75', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Common data for Questions 74 and 75. A 3-phase, 440 V, 50 Hz, 4-pole, slip ring induction motor is fed from the rotor side through an auto-transformer and...'), stem_md = '**Common data for Questions 74 and 75.** A 3-phase, 440 V, 50 Hz, 4-pole, slip ring induction motor is fed from the rotor side through an
@@ -55158,19 +56000,23 @@ to measure the input power to induction motor. The variable resistance is adjust
 readings were recorded: $W_1 = 1800$ W, $W_2 = -200$ W.
 
 Neglecting all losses of both the machines, the dc generator power output and the current through resistance ($R_{ex}$) will respectively be
-', solution_md = '**Idea used:** of the air-gap power, the fraction $s$ goes to the resistance (here in the stator circuit) and the fraction $(1 - s)$
-goes to the shaft.
+', solution_md = '**Answer: (C) 1504 W, 12.26 A.**
 
-1. Input power: $W_1 + W_2 = 1800 + (-200) = 1600$ W. Losses are neglected, so this is the air-gap power.
-2. Slip: $s = \dfrac{1500 - 1410}{1500} = 0.06$.
-3. Shaft power: $(1 - 0.06) \times 1600 = 1504$ W. This is also the generator output.
-4. $I^2 \times 10 = 1504$, so $I^2 = 150.4$ and $I = 12.26$ A.
+### The idea
+The two wattmeters added give the input; one may be negative. The slip part burns in the resistor of the machine, the rest goes to the shaft.
 
-**Traps:** (A) 96 W is the slip power ($0.06 \times 1600$). (D) adds the wattmeter readings as if both were positive ($2000 \times 0.94$).
+### This question, step by step
+1. $1800-200 = 1600$ W
+2. Slip $\dfrac{90}{1500} = 0.06$: shaft $0.94\cdot1600 = 1504$ W
+3. $\sqrt{\dfrac{1504}{10}} = 12.26$ A. Option **(C)**.
 
-**Without a calculator:** $12^2 = 144$, so the current is a little over 12 A.
+### Why not the others
+- **(D) 1880** adds 1800 + 200. The great trap.
+- **(A) 96** the slip part. **(B)** both slips.
 
-**Answer: (C) 1504 W, 12.26 A.**
+```remember
+**Negative wattmeter: power factor below 0.5, still add with its sign.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q75', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '75', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -55813,36 +56659,44 @@ zero) is the same for any values of $R_A$ and $R_B$.
 80 rad/s. The armature resistance is 0.5 Ω and the field winding resistance is 80 Ω.
 
 The net voltage across the armature resistance at the time of plugging will be
-', '**Idea used:** plugging means reversing the supply to the armature while it is still running. The back emf then **adds** to the supply
-instead of opposing it.
+', '**Answer: (D) 474 V.**
 
-1. Field current: $240/80 = 3$ A.
-2. Armature current: $15 - 3 = 12$ A.
-3. Back emf: $E_b = 240 - 12 \times 0.5 = 240 - 6 = 234$ V.
-4. At the instant of plugging the speed has not yet changed, so $E_b$ is still 234 V.
-5. Net voltage: $240 + 234 = 474$ V.
+### The idea
+**Plugging** = the supply is turned round while the motor still runs. Normally back EMF and supply work against each other. Now they pull together.
 
-**Without a calculator:** it must be nearly twice the supply voltage. Only (D) is.
+### This question, step by step
+1. Armature 12 A: $E = 234$ V
+2. $240+234 = 474$ V. Option **(D)**.
 
-**Answer: (D) 474 V.**
+### Why not the others
+- **(A) 6 V** the normal state. The great trap.
+- **(B)**, **(C)** only one of the two.
+
+```remember
+**Almost double voltage on a tiny R: without a resistor nearly 1000 A.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q82', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Statement for Linked Answer Questions 82 and 83: A 240 V, dc shunt motor draws 15 A while supplying the rated load at a speed of 80 rad/s. The armature...'), stem_md = '**Statement for Linked Answer Questions 82 and 83:** A 240 V, dc shunt motor draws 15 A while supplying the rated load at a speed of
 80 rad/s. The armature resistance is 0.5 Ω and the field winding resistance is 80 Ω.
 
 The net voltage across the armature resistance at the time of plugging will be
-', solution_md = '**Idea used:** plugging means reversing the supply to the armature while it is still running. The back emf then **adds** to the supply
-instead of opposing it.
+', solution_md = '**Answer: (D) 474 V.**
 
-1. Field current: $240/80 = 3$ A.
-2. Armature current: $15 - 3 = 12$ A.
-3. Back emf: $E_b = 240 - 12 \times 0.5 = 240 - 6 = 234$ V.
-4. At the instant of plugging the speed has not yet changed, so $E_b$ is still 234 V.
-5. Net voltage: $240 + 234 = 474$ V.
+### The idea
+**Plugging** = the supply is turned round while the motor still runs. Normally back EMF and supply work against each other. Now they pull together.
 
-**Without a calculator:** it must be nearly twice the supply voltage. Only (D) is.
+### This question, step by step
+1. Armature 12 A: $E = 234$ V
+2. $240+234 = 474$ V. Option **(D)**.
 
-**Answer: (D) 474 V.**
+### Why not the others
+- **(A) 6 V** the normal state. The great trap.
+- **(B)**, **(C)** only one of the two.
+
+```remember
+**Almost double voltage on a tiny R: without a resistor nearly 1000 A.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q82', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '82', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -55869,36 +56723,46 @@ instead of opposing it.
 80 rad/s. The armature resistance is 0.5 Ω and the field winding resistance is 80 Ω. The motor is stopped by plugging.
 
 The external resistance to be added in the armature circuit to limit the armature current to 125% of its rated value is
-', '**Idea used:** at plugging the supply voltage and the back emf act together, so (total resistance) = (240 + back emf) / (allowed current).
+', '**Answer: (A) 31.1 Ω.**
 
-1. Field current: $240/80 = 3$ A. Rated armature current: $15 - 3 = 12$ A.
-2. Back emf: $240 - 12 \times 0.5 = 234$ V.
-3. Voltage at plugging: $240 + 234 = 474$ V.
-4. Allowed armature current: $1.25 \times 12 = 15$ A.
-5. Total resistance needed: $474/15 = 31.6$ Ω.
-6. The armature already has 0.5 Ω, so add $31.6 - 0.5 = 31.1$ Ω.
+### The idea
+474 V push. Allowed is 125% of the **armature** current.
 
-**Trap:** 125% is taken on the **armature** current (12 A), not on the line current (15 A).
+### This question, step by step
+1. $1.25\cdot12 = 15$ A
+2. $\dfrac{474}{15} = 31.6\ \Omega$
+3. Minus own 0.5: 31.1. Option **(A)**.
 
-**Answer: (A) 31.1 Ω.**
+### Why not the others
+- **(B) 31.9** adds instead of taking off nearly. The trap.
+- **(C)**, **(D)** with only 240 V.
+
+```remember
+**At a stop: switch off in time, else it runs backwards.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q83', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Statement for Linked Answer Questions 82 and 83: A 240 V, dc shunt motor draws 15 A while supplying the rated load at a speed of 80 rad/s. The armature...'), stem_md = '**Statement for Linked Answer Questions 82 and 83:** A 240 V, dc shunt motor draws 15 A while supplying the rated load at a speed of
 80 rad/s. The armature resistance is 0.5 Ω and the field winding resistance is 80 Ω. The motor is stopped by plugging.
 
 The external resistance to be added in the armature circuit to limit the armature current to 125% of its rated value is
-', solution_md = '**Idea used:** at plugging the supply voltage and the back emf act together, so (total resistance) = (240 + back emf) / (allowed current).
+', solution_md = '**Answer: (A) 31.1 Ω.**
 
-1. Field current: $240/80 = 3$ A. Rated armature current: $15 - 3 = 12$ A.
-2. Back emf: $240 - 12 \times 0.5 = 234$ V.
-3. Voltage at plugging: $240 + 234 = 474$ V.
-4. Allowed armature current: $1.25 \times 12 = 15$ A.
-5. Total resistance needed: $474/15 = 31.6$ Ω.
-6. The armature already has 0.5 Ω, so add $31.6 - 0.5 = 31.1$ Ω.
+### The idea
+474 V push. Allowed is 125% of the **armature** current.
 
-**Trap:** 125% is taken on the **armature** current (12 A), not on the line current (15 A).
+### This question, step by step
+1. $1.25\cdot12 = 15$ A
+2. $\dfrac{474}{15} = 31.6\ \Omega$
+3. Minus own 0.5: 31.1. Option **(A)**.
 
-**Answer: (A) 31.1 Ω.**
+### Why not the others
+- **(B) 31.9** adds instead of taking off nearly. The trap.
+- **(C)**, **(D)** with only 240 V.
+
+```remember
+**At a stop: switch off in time, else it runs backwards.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q83', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '83', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -57494,23 +58358,21 @@ interpolar axis. If the brushes are now shifted, in the direction of rotation, t
 ![Extended view: conductors 1 to 5 and 1'' to 5'' in a row moving to the right. The N pole is over conductors 2 to 4 and the S pole over 2'' to 4''. Brush B (−) is just before conductor 1 and A (+) just after conductor 5. B'' and A'' are one conductor further to the right](fig:q-gate2009-q50)
 
 ![Four voltage waves over 0 to π with steps every 0.2π. A: the voltage falls in each interval and jumps up at its end. B: small symmetrical ripple. C: the voltage rises in each interval and drops at its end. D: constant](fig:q-gate2009-q50-2)
-', '**Idea used:** the brush voltage is the sum of the emfs of the 5 conductors between the brushes. This sum is largest when the group of 5 sits exactly under
-the pole, and gets smaller as the group moves away from the pole centre.
+', '**Answer: (A) Waveform (A): it falls in each interval and jumps up at its end.**
 
-**Normal brushes (A, B)**
-1. In each interval of $0.2\pi$ (one conductor pitch, 36°) the group of 5 moves from 18° before the pole centre to 18° after it.
-2. The voltage rises a little and falls a little: a small, **symmetrical** ripple. This is waveform (B).
+### The idea
+The brush voltage is the sum of the five conductors between the brushes. Normally this group swings evenly about the pole centre: small ripple. With shifted brushes the group begins **at** the pole centre (highest) and then only moves away from it, until the commutator hands over to the next one.
 
-**Shifted brushes (A'', B'')**
-3. The brushes have moved one conductor (36°) in the direction of rotation. Now the group starts 18° **past** the pole centre.
-4. It keeps moving away from the pole centre until it is 54° past. So the voltage **falls** during the interval.
-5. Then the commutator changes over: the last conductor leaves the group and a new one joins at the back. The group is again 18° past the centre, so the
-   voltage **jumps up**.
-6. Falling in each interval, with a jump up at the end: waveform (A).
+### This question
+High, falling, jump up, falling: option **(A)**.
 
-**Why not (C):** it has a slow rise and a sudden drop. That is what a shift **against** the rotation gives.
+### Why not the others
+- **(C)** rises and drops: brushes shifted **against** the rotation. The great trap.
+- **(B)** normal position. **(D)** endless many conductors.
 
-**Answer: (A).**
+```remember
+**Shift with the rotation: past the best point, so falling.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2009-q50', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Figure shows the extended view of a 2 pole dc machine with 10 armature conductors. Normal brush positions are shown by A and B, placed at the interpolar...'), stem_md = 'Figure shows the extended view of a 2 pole dc machine with 10 armature conductors. Normal brush positions are shown by A and B, placed at the
@@ -57519,23 +58381,21 @@ interpolar axis. If the brushes are now shifted, in the direction of rotation, t
 ![Extended view: conductors 1 to 5 and 1'' to 5'' in a row moving to the right. The N pole is over conductors 2 to 4 and the S pole over 2'' to 4''. Brush B (−) is just before conductor 1 and A (+) just after conductor 5. B'' and A'' are one conductor further to the right](fig:q-gate2009-q50)
 
 ![Four voltage waves over 0 to π with steps every 0.2π. A: the voltage falls in each interval and jumps up at its end. B: small symmetrical ripple. C: the voltage rises in each interval and drops at its end. D: constant](fig:q-gate2009-q50-2)
-', solution_md = '**Idea used:** the brush voltage is the sum of the emfs of the 5 conductors between the brushes. This sum is largest when the group of 5 sits exactly under
-the pole, and gets smaller as the group moves away from the pole centre.
+', solution_md = '**Answer: (A) Waveform (A): it falls in each interval and jumps up at its end.**
 
-**Normal brushes (A, B)**
-1. In each interval of $0.2\pi$ (one conductor pitch, 36°) the group of 5 moves from 18° before the pole centre to 18° after it.
-2. The voltage rises a little and falls a little: a small, **symmetrical** ripple. This is waveform (B).
+### The idea
+The brush voltage is the sum of the five conductors between the brushes. Normally this group swings evenly about the pole centre: small ripple. With shifted brushes the group begins **at** the pole centre (highest) and then only moves away from it, until the commutator hands over to the next one.
 
-**Shifted brushes (A'', B'')**
-3. The brushes have moved one conductor (36°) in the direction of rotation. Now the group starts 18° **past** the pole centre.
-4. It keeps moving away from the pole centre until it is 54° past. So the voltage **falls** during the interval.
-5. Then the commutator changes over: the last conductor leaves the group and a new one joins at the back. The group is again 18° past the centre, so the
-   voltage **jumps up**.
-6. Falling in each interval, with a jump up at the end: waveform (A).
+### This question
+High, falling, jump up, falling: option **(A)**.
 
-**Why not (C):** it has a slow rise and a sudden drop. That is what a shift **against** the rotation gives.
+### Why not the others
+- **(C)** rises and drops: brushes shifted **against** the rotation. The great trap.
+- **(B)** normal position. **(D)** endless many conductors.
 
-**Answer: (A).**
+```remember
+**Shift with the rotation: past the best point, so falling.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2009-q50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '50', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -57674,16 +58534,21 @@ supply of rated magnitude. The transformer is under no load condition.
 ![Star winding on lines A, B, C with its star point joined to N through switch S1. Delta winding on a, b, c with one corner closed through switch S2](fig:q-gate2009-q51)
 
 With both S1 and S2 open, the core flux waveform will be
-', '**Idea used:** because the core saturates, flux and magnetising current cannot both be sinusoidal. A sinusoidal flux needs a peaky current, which contains a
-third harmonic. If the third harmonic current has no path, the flux must take the distortion.
+', '**Answer: (B) flat-topped with third harmonic.**
 
-1. Third harmonic currents are equal and **in phase** in the three phases. In a star they need a neutral wire to return. S1 is open, so there is no path.
-2. In a delta they can circulate around the closed loop. S2 is open, so there is no path here either.
-3. So the magnetising current has no third harmonic: it is nearly sinusoidal.
-4. A sinusoidal current pushes a saturating core: near the current peak the flux hardly rises any more. The flux wave is therefore **flat-topped**, and a
-   flat-topped wave contains a third harmonic.
+### The idea
+Iron that saturates needs a peaky current for a sine flux. The peak is made by the **third** harmonic. If the third cannot flow anywhere, the current stays without a peak, and the flux gets flat on top.
 
-**Answer: (B).**
+### This question
+S1 open: no neutral. S2 open: no ring in the delta. No way: flux flat: option **(B)**.
+
+### Why not the others
+- **(C)** peaky is the **current** (or the voltage). The great trap.
+- **(A)** if one switch were closed.
+
+```remember
+**Third may flow: current peaky, flux sine. Third may not: current sine, flux flat, voltage peaky.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2009-q51', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Common Data for Questions 51 and 52: The star-delta transformer shown below is excited on the star side with a balanced, 4-wire, 3-phase, sinusoidal voltage...'), stem_md = '**Common Data for Questions 51 and 52:** The star-delta transformer shown below is excited on the star side with a balanced, 4-wire, 3-phase, sinusoidal voltage
@@ -57692,16 +58557,21 @@ supply of rated magnitude. The transformer is under no load condition.
 ![Star winding on lines A, B, C with its star point joined to N through switch S1. Delta winding on a, b, c with one corner closed through switch S2](fig:q-gate2009-q51)
 
 With both S1 and S2 open, the core flux waveform will be
-', solution_md = '**Idea used:** because the core saturates, flux and magnetising current cannot both be sinusoidal. A sinusoidal flux needs a peaky current, which contains a
-third harmonic. If the third harmonic current has no path, the flux must take the distortion.
+', solution_md = '**Answer: (B) flat-topped with third harmonic.**
 
-1. Third harmonic currents are equal and **in phase** in the three phases. In a star they need a neutral wire to return. S1 is open, so there is no path.
-2. In a delta they can circulate around the closed loop. S2 is open, so there is no path here either.
-3. So the magnetising current has no third harmonic: it is nearly sinusoidal.
-4. A sinusoidal current pushes a saturating core: near the current peak the flux hardly rises any more. The flux wave is therefore **flat-topped**, and a
-   flat-topped wave contains a third harmonic.
+### The idea
+Iron that saturates needs a peaky current for a sine flux. The peak is made by the **third** harmonic. If the third cannot flow anywhere, the current stays without a peak, and the flux gets flat on top.
 
-**Answer: (B).**
+### This question
+S1 open: no neutral. S2 open: no ring in the delta. No way: flux flat: option **(B)**.
+
+### Why not the others
+- **(C)** peaky is the **current** (or the voltage). The great trap.
+- **(A)** if one switch were closed.
+
+```remember
+**Third may flow: current peaky, flux sine. Third may not: current sine, flux flat, voltage peaky.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2009-q51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '51', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -57797,16 +58667,21 @@ supply of rated magnitude. The transformer is under no load condition.
 ![Star winding on lines A, B, C with its star point joined to N through switch S1. Delta winding on a, b, c with one corner closed through switch S2](fig:q-gate2009-q52-s)
 
 With S2 closed and S1 open, the current waveform in the delta winding will be
-', '**Idea used:** find which currents can flow in an unloaded closed delta. Only a current that goes round the loop is possible, because no line carries a load.
+', '**Answer: (C) only third-harmonic.**
 
-1. The three **fundamental** emfs in the delta are 120° apart. Their sum around the loop is zero, so they drive no current.
-2. The three **third harmonic** emfs are in phase ($3 \times 120^\circ = 360^\circ$). They add up around the loop and drive a circulating current.
-3. The transformer is on no load, so there is no other current in the delta.
-4. So the delta carries only third harmonic current. This current also helps to keep the flux nearly sinusoidal.
+### The idea
+No load outside: only what runs in a circle can flow in the delta. The three fundamentals cancel round the ring (120° apart). The three thirds are all in step: they add and drive a ring current.
 
-**Remember:** this is why large star-star transformers get a delta (tertiary) winding.
+### This question
+Only third harmonic: option **(C)**.
 
-**Answer: (C) only third-harmonic.**
+### Why not the others
+- **(B)** fundamental with third: the great trap. For the fundamental there is no drive.
+- **(A)** no.
+
+```remember
+**The closed delta is a short circuit for the thirds:** so the flux stays nearly sine.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2009-q52', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Common Data for Questions 51 and 52: The star-delta transformer shown below is excited on the star side with a balanced, 4-wire, 3-phase, sinusoidal voltage...'), stem_md = '**Common Data for Questions 51 and 52:** The star-delta transformer shown below is excited on the star side with a balanced, 4-wire, 3-phase, sinusoidal voltage
@@ -57815,16 +58690,21 @@ supply of rated magnitude. The transformer is under no load condition.
 ![Star winding on lines A, B, C with its star point joined to N through switch S1. Delta winding on a, b, c with one corner closed through switch S2](fig:q-gate2009-q52-s)
 
 With S2 closed and S1 open, the current waveform in the delta winding will be
-', solution_md = '**Idea used:** find which currents can flow in an unloaded closed delta. Only a current that goes round the loop is possible, because no line carries a load.
+', solution_md = '**Answer: (C) only third-harmonic.**
 
-1. The three **fundamental** emfs in the delta are 120° apart. Their sum around the loop is zero, so they drive no current.
-2. The three **third harmonic** emfs are in phase ($3 \times 120^\circ = 360^\circ$). They add up around the loop and drive a circulating current.
-3. The transformer is on no load, so there is no other current in the delta.
-4. So the delta carries only third harmonic current. This current also helps to keep the flux nearly sinusoidal.
+### The idea
+No load outside: only what runs in a circle can flow in the delta. The three fundamentals cancel round the ring (120° apart). The three thirds are all in step: they add and drive a ring current.
 
-**Remember:** this is why large star-star transformers get a delta (tertiary) winding.
+### This question
+Only third harmonic: option **(C)**.
 
-**Answer: (C) only third-harmonic.**
+### Why not the others
+- **(B)** fundamental with third: the great trap. For the fundamental there is no drive.
+- **(A)** no.
+
+```remember
+**The closed delta is a short circuit for the thirds:** so the flux stays nearly sine.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2009-q52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '52', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -58181,18 +59061,23 @@ rated current of 25 A. Coil 1 is excited with single phase, 400 V, 50 Hz supply.
 
 The coils are to be connected to obtain a single phase, 400/1000 V, auto-transformer to drive a load of 10 kVA. Which of the options given should be exercised to
 realize the required auto-transformer?
-', '**Idea used:** 1000 V = 400 V + 600 V. So the two coils must be in series with their voltages **adding**. That happens when a dotted end meets an undotted end.
+', '**Answer: (A) Connect A and D; Common B.**
 
-1. Voltage of coil 2: $400 \times \dfrac{6000}{4000} = 600$ V.
-2. To add, join the dotted end of one coil to the undotted end of the other: A (dot) to D (no dot).
-3. The chain is then B – coil 1 – A = D – coil 2 – C. From B to A there are 400 V, from B to C there are $400 + 600 = 1000$ V.
-4. The input is across A and B, the output across C and B. The terminal common to both is **B**.
+### The idea
+400 + 600 = 1000: the coils must **add**. For that a dotted end meets an undotted one, like batteries plus to minus.
 
-**Why not (C) or (D):** joining A and C joins the two dots, so the voltages subtract: $600 - 400 = 200$ V.
+### This question, step by step
+1. Coil 2: $400\cdot\dfrac{6000}{4000} = 600$ V
+2. A (dot) to D (no dot). From B up to A: 400, up to C: 1000
+3. Common to both sides: B. Option **(A)**.
 
-**Why not (B):** joining B and D joins the two undotted ends, which again subtracts.
+### Why not the others
+- **(C)** dot to dot: 600 − 400 = 200 V. The great trap.
+- **(B)** adds, but common C gives 600 V in. **(D)** no.
 
-**Answer: (A).**
+```remember
+**Dot to undot: sum. Dot to dot: difference.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2009-q57', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Statement for Linked Answer Questions 57 and 58: The figure shows coils 1 and 2, with dot markings as shown, having 4000 and 6000 turns respectively. Both...'), stem_md = '**Statement for Linked Answer Questions 57 and 58:** The figure shows coils 1 and 2, with dot markings as shown, having 4000 and 6000 turns respectively. Both the coils have a
@@ -58202,18 +59087,23 @@ rated current of 25 A. Coil 1 is excited with single phase, 400 V, 50 Hz supply.
 
 The coils are to be connected to obtain a single phase, 400/1000 V, auto-transformer to drive a load of 10 kVA. Which of the options given should be exercised to
 realize the required auto-transformer?
-', solution_md = '**Idea used:** 1000 V = 400 V + 600 V. So the two coils must be in series with their voltages **adding**. That happens when a dotted end meets an undotted end.
+', solution_md = '**Answer: (A) Connect A and D; Common B.**
 
-1. Voltage of coil 2: $400 \times \dfrac{6000}{4000} = 600$ V.
-2. To add, join the dotted end of one coil to the undotted end of the other: A (dot) to D (no dot).
-3. The chain is then B – coil 1 – A = D – coil 2 – C. From B to A there are 400 V, from B to C there are $400 + 600 = 1000$ V.
-4. The input is across A and B, the output across C and B. The terminal common to both is **B**.
+### The idea
+400 + 600 = 1000: the coils must **add**. For that a dotted end meets an undotted one, like batteries plus to minus.
 
-**Why not (C) or (D):** joining A and C joins the two dots, so the voltages subtract: $600 - 400 = 200$ V.
+### This question, step by step
+1. Coil 2: $400\cdot\dfrac{6000}{4000} = 600$ V
+2. A (dot) to D (no dot). From B up to A: 400, up to C: 1000
+3. Common to both sides: B. Option **(A)**.
 
-**Why not (B):** joining B and D joins the two undotted ends, which again subtracts.
+### Why not the others
+- **(C)** dot to dot: 600 − 400 = 200 V. The great trap.
+- **(B)** adds, but common C gives 600 V in. **(D)** no.
 
-**Answer: (A).**
+```remember
+**Dot to undot: sum. Dot to dot: difference.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2009-q57', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '57', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -58269,15 +59159,22 @@ rated current of 25 A. Coil 1 is excited with single phase, 400 V, 50 Hz supply.
 ![Coil 1 between terminals A (dotted) and B; coil 2 between terminals C (dotted) and D, on the same core](fig:q-gate2009-q58-s)
 
 In the autotransformer obtained in Question 57, the current in each coil is
-', '**Idea used:** coil 2 is in series with the load, so it carries the load current. Coil 1 (the common part) carries the **difference** of the input and output currents.
+', '**Answer: (D) Coil-1 is 15 A and Coil-2 is 10 A.**
 
-1. Load current: $\dfrac{10000}{1000} = 10$ A. This is the current in coil 2.
-2. Input current: $\dfrac{10000}{400} = 25$ A.
-3. Current in coil 1: $25 - 10 = 15$ A.
+### The idea
+Coil 2 lies in the way to the load: load current. Coil 1 is shared by both sides: it carries only the **difference**.
 
-**Quick check:** the ampere-turns of the two coils must balance: $4000 \times 15 = 60000$ and $6000 \times 10 = 60000$. Correct.
+### This question, step by step
+1. Out: $\dfrac{10\,000}{1000} = 10$ A. In: 25 A
+2. Coil 1: $25-10 = 15$ A. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(A)** coil 1 with 25 A: the whole input. The great trap.
+- **(C)** exchanged. **(B)** no.
+
+```remember
+**Check by ampere-turns: 4000·15 = 6000·10 ✓.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2009-q58', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Statement for Linked Answer Questions 57 and 58: The figure shows coils 1 and 2, with dot markings as shown, having 4000 and 6000 turns respectively. Both...'), stem_md = '**Statement for Linked Answer Questions 57 and 58:** The figure shows coils 1 and 2, with dot markings as shown, having 4000 and 6000 turns respectively. Both the coils have a
@@ -58286,15 +59183,22 @@ rated current of 25 A. Coil 1 is excited with single phase, 400 V, 50 Hz supply.
 ![Coil 1 between terminals A (dotted) and B; coil 2 between terminals C (dotted) and D, on the same core](fig:q-gate2009-q58-s)
 
 In the autotransformer obtained in Question 57, the current in each coil is
-', solution_md = '**Idea used:** coil 2 is in series with the load, so it carries the load current. Coil 1 (the common part) carries the **difference** of the input and output currents.
+', solution_md = '**Answer: (D) Coil-1 is 15 A and Coil-2 is 10 A.**
 
-1. Load current: $\dfrac{10000}{1000} = 10$ A. This is the current in coil 2.
-2. Input current: $\dfrac{10000}{400} = 25$ A.
-3. Current in coil 1: $25 - 10 = 15$ A.
+### The idea
+Coil 2 lies in the way to the load: load current. Coil 1 is shared by both sides: it carries only the **difference**.
 
-**Quick check:** the ampere-turns of the two coils must balance: $4000 \times 15 = 60000$ and $6000 \times 10 = 60000$. Correct.
+### This question, step by step
+1. Out: $\dfrac{10\,000}{1000} = 10$ A. In: 25 A
+2. Coil 1: $25-10 = 15$ A. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(A)** coil 1 with 25 A: the whole input. The great trap.
+- **(C)** exchanged. **(B)** no.
+
+```remember
+**Check by ampere-turns: 4000·15 = 6000·10 ✓.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2009-q58', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '58', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -59286,30 +60190,42 @@ no-load voltage.
 the induction machine is also connected to a 50 Hz, three-phase source, the phase sequence being consistent with the direction of rotation. In steady state,
 
 ![DC machine with a battery and a separate field, coupled by a shaft to a 4-pole, 50 Hz induction machine, which is connected through a three pole switch to a 50 Hz balanced three phase supply](fig:q-gate2010-q40)
-', '**Idea used:** compare the speed with the synchronous speed. An induction machine driven faster than synchronous speed has negative slip and works as a generator.
+', '**Answer: (C) the dc machine acts as a motor, and the induction machine acts as a generator.**
 
-1. Synchronous speed: $\dfrac{120 \times 50}{4} = 1500$ rpm.
-2. The dc machine drives the set at 1600 rpm, above 1500 rpm.
-3. Slip: $\dfrac{1500 - 1600}{1500} = -0.067$. Negative, so the induction machine is a **generator** and takes mechanical power.
-4. That mechanical power comes from the dc machine, which is therefore a **motor**. As it is loaded, the speed falls a little, but it settles between 1500 and 1600 rpm, still above
-   synchronous speed.
+### The idea
+Compare with 1500 rpm. The set runs at 1600: faster than the field. So the induction machine is pushed and gives power back.
 
-**Answer: (C).**
+### This question
+Someone must push: the DC machine is the motor. Option **(C)**.
+
+### Why not the others
+- **(B)** below 1500 rpm. The great trap.
+- **(A)**, **(D)** both alike: who would drive, who take?
+
+```remember
+**Above the field speed: generator.** Like a train downhill feeding back.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2010-q40', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A separately excited dc machine is coupled to a 50 Hz, three-phase, 4-pole induction machine as shown in the figure. The dc machine is energized first and...'), stem_md = 'A separately excited dc machine is coupled to a 50 Hz, three-phase, 4-pole induction machine as shown in the figure. The dc machine is energized first and the machines rotate at 1600 rpm. Subsequently
 the induction machine is also connected to a 50 Hz, three-phase source, the phase sequence being consistent with the direction of rotation. In steady state,
 
 ![DC machine with a battery and a separate field, coupled by a shaft to a 4-pole, 50 Hz induction machine, which is connected through a three pole switch to a 50 Hz balanced three phase supply](fig:q-gate2010-q40)
-', solution_md = '**Idea used:** compare the speed with the synchronous speed. An induction machine driven faster than synchronous speed has negative slip and works as a generator.
+', solution_md = '**Answer: (C) the dc machine acts as a motor, and the induction machine acts as a generator.**
 
-1. Synchronous speed: $\dfrac{120 \times 50}{4} = 1500$ rpm.
-2. The dc machine drives the set at 1600 rpm, above 1500 rpm.
-3. Slip: $\dfrac{1500 - 1600}{1500} = -0.067$. Negative, so the induction machine is a **generator** and takes mechanical power.
-4. That mechanical power comes from the dc machine, which is therefore a **motor**. As it is loaded, the speed falls a little, but it settles between 1500 and 1600 rpm, still above
-   synchronous speed.
+### The idea
+Compare with 1500 rpm. The set runs at 1600: faster than the field. So the induction machine is pushed and gives power back.
 
-**Answer: (C).**
+### This question
+Someone must push: the DC machine is the motor. Option **(C)**.
+
+### Why not the others
+- **(B)** below 1500 rpm. The great trap.
+- **(A)**, **(D)** both alike: who would drive, who take?
+
+```remember
+**Above the field speed: generator.** Like a train downhill feeding back.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2010-q40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '40', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -59387,34 +60303,42 @@ the induction machine is also connected to a 50 Hz, three-phase source, the phas
 110 V / 220 V. Neglecting the non-idealities of the transformer, the impedance ''Z'' of the equivalent star-connected load, referred to the primary side of the transformer, is:
 
 ![Star primary R, Y, B at 110 V and delta secondary r, y, b at 220 V feeding a star of three 4 Ω resistors. Below: the equivalent star of three impedances Z on R, Y, B](fig:q-gate2010-q41)
-', '**Idea used:** the power is the same on both sides. For a star load $P = \dfrac{V_L^2}{Z}$, so the impedance changes with the square of the **line voltage** ratio, whatever the winding connection.
+', '**Answer: (D) $(1 + j0)$ Ω.**
 
-1. Ratio of line voltages (primary to secondary): $\dfrac{110}{220} = \dfrac{1}{2}$.
-2. Referred impedance: $Z = 4 \times \left(\dfrac{1}{2}\right)^2 = 1$ Ω.
-3. The star-delta connection shifts voltage **and** current by the same 30°. The angle of $V/I$ does not change, so a resistance stays a resistance: $1 + j0$ Ω.
+### The idea
+Star or delta does not matter: a star load of 4 Ω on 220 V lines must appear as a star with the **same power** on 110 V lines. Half the voltage, a quarter of the impedance.
 
-**Quick check:** secondary power $= 220^2/4 = 12100$ W. Primary: $110^2/1 = 12100$ W. Equal.
+### This question
+$4\cdot\left(\dfrac{110}{220}\right)^2 = 1\ \Omega$. Option **(D)**.
 
-**Trap:** (B) and (C) put the 30° shift into the impedance. Both have size 1 Ω but the wrong angle.
+### Why not the others
+- **(B)**, **(C)** turn by 30°. The great trap: voltage and current turn **both**, so the angle between them stays.
+- **(A)** a √3 too many.
 
-**Answer: (D) $(1 + j0)$ Ω.**
+```remember
+**Star to star: ratio of the line voltages, squared.** A resistor stays a resistor.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2010-q41', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A balanced star-connected and purely resistive load is connected at the secondary of a star-delta transformer as shown in the figure. The line-to-line...'), stem_md = 'A balanced star-connected and purely resistive load is connected at the secondary of a star-delta transformer as shown in the figure. The line-to-line voltage rating of the transformer is
 110 V / 220 V. Neglecting the non-idealities of the transformer, the impedance ''Z'' of the equivalent star-connected load, referred to the primary side of the transformer, is:
 
 ![Star primary R, Y, B at 110 V and delta secondary r, y, b at 220 V feeding a star of three 4 Ω resistors. Below: the equivalent star of three impedances Z on R, Y, B](fig:q-gate2010-q41)
-', solution_md = '**Idea used:** the power is the same on both sides. For a star load $P = \dfrac{V_L^2}{Z}$, so the impedance changes with the square of the **line voltage** ratio, whatever the winding connection.
+', solution_md = '**Answer: (D) $(1 + j0)$ Ω.**
 
-1. Ratio of line voltages (primary to secondary): $\dfrac{110}{220} = \dfrac{1}{2}$.
-2. Referred impedance: $Z = 4 \times \left(\dfrac{1}{2}\right)^2 = 1$ Ω.
-3. The star-delta connection shifts voltage **and** current by the same 30°. The angle of $V/I$ does not change, so a resistance stays a resistance: $1 + j0$ Ω.
+### The idea
+Star or delta does not matter: a star load of 4 Ω on 220 V lines must appear as a star with the **same power** on 110 V lines. Half the voltage, a quarter of the impedance.
 
-**Quick check:** secondary power $= 220^2/4 = 12100$ W. Primary: $110^2/1 = 12100$ W. Equal.
+### This question
+$4\cdot\left(\dfrac{110}{220}\right)^2 = 1\ \Omega$. Option **(D)**.
 
-**Trap:** (B) and (C) put the 30° shift into the impedance. Both have size 1 Ω but the wrong angle.
+### Why not the others
+- **(B)**, **(C)** turn by 30°. The great trap: voltage and current turn **both**, so the angle between them stays.
+- **(A)** a √3 too many.
 
-**Answer: (D) $(1 + j0)$ Ω.**
+```remember
+**Star to star: ratio of the line voltages, squared.** A resistor stays a resistor.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2010-q41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '41', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -59873,18 +60797,22 @@ motor, when it delivers a torque of 5 Nm, is 1400 rpm as shown in the figure. Th
 ![Speed against torque: a straight line falling from 1500 rpm at zero torque to 1400 rpm at 5 Nm](fig:q-gate2010-q48)
 
 The armature resistance of the motor is,
-', '**Idea used:** in SI units the constant $K$ is the same in $E = K\omega$ and $T = KI_a$ (field constant).
+', '**Answer: (B) 3.4 Ω.**
 
-1. At no load the armature current is zero, so $E = 200$ V at 1500 rpm.
-2. $\omega_0 = \dfrac{2\pi \times 1500}{60} = 157.1$ rad/s. So $K = \dfrac{200}{157.1} = 1.273$ V·s/rad.
-3. Armature current at 5 Nm: $I_a = \dfrac{5}{1.273} = 3.93$ A.
-4. Back emf at 1400 rpm: $200 \times \dfrac{1400}{1500} = 186.7$ V.
-5. Voltage lost in the armature: $200 - 186.7 = 13.3$ V.
-6. $R_a = \dfrac{13.3}{3.93} = 3.4$ Ω.
+### The idea
+The motor falls by 100 rpm. This fall is the voltage lost in $R_a$.
 
-**Without a calculator:** $K = \dfrac{200}{50\pi} = \dfrac{4}{\pi}$, so $I_a = \dfrac{5\pi}{4} \approx 3.9$ A, and $R_a \approx \dfrac{13.3}{3.9} \approx 3.4$ Ω.
+### This question, step by step
+1. $K = \dfrac{200}{157.1} = 1.273$; $I = \dfrac{5}{1.273} = 3.93$ A
+2. 100 of 1500 rpm: $\dfrac{200}{15} = 13.3$ V
+3. $\dfrac{13.3}{3.93} = 3.4\ \Omega$. Option **(B)**.
 
-**Answer: (B) 3.4 Ω.**
+### Why not the others
+**(D)**, **(C)**, **(A)** slips with rpm or current. The trap: K in V per rpm gives a wrong current.
+
+```remember
+**Fall in speed ∝ drop in volts.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2010-q48', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Common Data for Questions 48 and 49: A separately excited DC motor runs at 1500 rpm under no-load with 200 V applied to the armature. The field voltage is...'), stem_md = '**Common Data for Questions 48 and 49:** A separately excited DC motor runs at 1500 rpm under no-load with 200 V applied to the armature. The field voltage is maintained at its rated value. The speed of the
@@ -59893,18 +60821,22 @@ motor, when it delivers a torque of 5 Nm, is 1400 rpm as shown in the figure. Th
 ![Speed against torque: a straight line falling from 1500 rpm at zero torque to 1400 rpm at 5 Nm](fig:q-gate2010-q48)
 
 The armature resistance of the motor is,
-', solution_md = '**Idea used:** in SI units the constant $K$ is the same in $E = K\omega$ and $T = KI_a$ (field constant).
+', solution_md = '**Answer: (B) 3.4 Ω.**
 
-1. At no load the armature current is zero, so $E = 200$ V at 1500 rpm.
-2. $\omega_0 = \dfrac{2\pi \times 1500}{60} = 157.1$ rad/s. So $K = \dfrac{200}{157.1} = 1.273$ V·s/rad.
-3. Armature current at 5 Nm: $I_a = \dfrac{5}{1.273} = 3.93$ A.
-4. Back emf at 1400 rpm: $200 \times \dfrac{1400}{1500} = 186.7$ V.
-5. Voltage lost in the armature: $200 - 186.7 = 13.3$ V.
-6. $R_a = \dfrac{13.3}{3.93} = 3.4$ Ω.
+### The idea
+The motor falls by 100 rpm. This fall is the voltage lost in $R_a$.
 
-**Without a calculator:** $K = \dfrac{200}{50\pi} = \dfrac{4}{\pi}$, so $I_a = \dfrac{5\pi}{4} \approx 3.9$ A, and $R_a \approx \dfrac{13.3}{3.9} \approx 3.4$ Ω.
+### This question, step by step
+1. $K = \dfrac{200}{157.1} = 1.273$; $I = \dfrac{5}{1.273} = 3.93$ A
+2. 100 of 1500 rpm: $\dfrac{200}{15} = 13.3$ V
+3. $\dfrac{13.3}{3.93} = 3.4\ \Omega$. Option **(B)**.
 
-**Answer: (B) 3.4 Ω.**
+### Why not the others
+**(D)**, **(C)**, **(A)** slips with rpm or current. The trap: K in V per rpm gives a wrong current.
+
+```remember
+**Fall in speed ∝ drop in volts.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2010-q48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '48', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -59948,18 +60880,23 @@ motor, when it delivers a torque of 5 Nm, is 1400 rpm as shown in the figure. Th
 ![Speed against torque: a straight line falling from 1500 rpm at zero torque to 1400 rpm at 5 Nm](fig:q-gate2010-q49-s)
 
 For the motor to deliver a torque of 2.5 Nm at 1400 rpm, the armature voltage to be applied is
-', '**Idea used:** $V = E + I_aR_a$. The speed fixes $E$ and the torque fixes $I_a$.
+', '**Answer: (B) 193.3 V.**
 
-1. Speed is 1400 rpm, so $E = 200 \times \dfrac{1400}{1500} = 186.7$ V, as before.
-2. At 5 Nm the armature drop was $200 - 186.7 = 13.3$ V.
-3. Torque is halved (2.5 Nm), so the current is halved and the drop is halved: $13.3/2 = 6.67$ V.
-4. $V = 186.7 + 6.67 = 193.3$ V.
+### The idea
+Speed fixes the back EMF, torque fixes the drop. No resistance needed.
 
-**No resistance needed:** this way we never have to know $R_a$.
+### This question, step by step
+1. 1400 rpm: 186.7 V
+2. 5 Nm: 13.3 V drop, 2.5 Nm: 6.67 V
+3. $193.3$ V. Option **(B)**.
 
-**Quick check:** the voltage must be between 186.7 V (no torque) and 200 V (5 Nm). Exactly in the middle is 193.3 V.
+### Why not the others
+- **(C) 200** would give 5 Nm at this speed. The great trap.
+- **(A)**, **(D)** far off.
 
-**Answer: (B) 193.3 V.**
+```remember
+**Between 186.7 (no torque) and 200 (5 Nm), just in the middle.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2010-q49', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Common Data for Questions 48 and 49: A separately excited DC motor runs at 1500 rpm under no-load with 200 V applied to the armature. The field voltage is...'), stem_md = '**Common Data for Questions 48 and 49:** A separately excited DC motor runs at 1500 rpm under no-load with 200 V applied to the armature. The field voltage is maintained at its rated value. The speed of the
@@ -59968,18 +60905,23 @@ motor, when it delivers a torque of 5 Nm, is 1400 rpm as shown in the figure. Th
 ![Speed against torque: a straight line falling from 1500 rpm at zero torque to 1400 rpm at 5 Nm](fig:q-gate2010-q49-s)
 
 For the motor to deliver a torque of 2.5 Nm at 1400 rpm, the armature voltage to be applied is
-', solution_md = '**Idea used:** $V = E + I_aR_a$. The speed fixes $E$ and the torque fixes $I_a$.
+', solution_md = '**Answer: (B) 193.3 V.**
 
-1. Speed is 1400 rpm, so $E = 200 \times \dfrac{1400}{1500} = 186.7$ V, as before.
-2. At 5 Nm the armature drop was $200 - 186.7 = 13.3$ V.
-3. Torque is halved (2.5 Nm), so the current is halved and the drop is halved: $13.3/2 = 6.67$ V.
-4. $V = 186.7 + 6.67 = 193.3$ V.
+### The idea
+Speed fixes the back EMF, torque fixes the drop. No resistance needed.
 
-**No resistance needed:** this way we never have to know $R_a$.
+### This question, step by step
+1. 1400 rpm: 186.7 V
+2. 5 Nm: 13.3 V drop, 2.5 Nm: 6.67 V
+3. $193.3$ V. Option **(B)**.
 
-**Quick check:** the voltage must be between 186.7 V (no torque) and 200 V (5 Nm). Exactly in the middle is 193.3 V.
+### Why not the others
+- **(C) 200** would give 5 Nm at this speed. The great trap.
+- **(A)**, **(D)** far off.
 
-**Answer: (B) 193.3 V.**
+```remember
+**Between 186.7 (no torque) and 200 (5 Nm), just in the middle.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2010-q49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '49', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -61149,34 +62091,44 @@ $G = e^{-s\tau}$: option **(B)**.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A 220 V, DC shunt motor is operating at a speed of 1440 rpm. The armature resistance is 1.0 Ω and armature current is 10 A. If the excitation of the machine...', 'A 220 V, DC shunt motor is operating at a speed of 1440 rpm. The armature resistance is 1.0 Ω and armature current is 10 A. If the excitation of the machine is reduced by 10%, the extra resistance to be put in the armature circuit to
 maintain the same speed and torque will be
-', '**Idea used:** torque $\propto \phi I_a$ and back emf $\propto \phi N$. Follow what 10% less flux does to each.
+', '**Answer: (A) 1.79 Ω.**
 
-1. Back emf at first: $E_1 = 220 - 10 \times 1 = 210$ V.
-2. Same torque with $0.9\phi$: $I_{a2} = \dfrac{10}{0.9} = 11.11$ A.
-3. Same speed with $0.9\phi$: $E_2 = 0.9 \times 210 = 189$ V.
-4. Voltage left for the resistances: $220 - 189 = 31$ V.
-5. Total resistance: $\dfrac{31}{11.11} = 31 \times 0.09 = 2.79$ Ω.
-6. Extra resistance: $2.79 - 1 = 1.79$ Ω.
+### The idea
+Weaker field: for the same torque **more** current. And at the same speed **less** back EMF. The rest of the voltage must fall on resistance.
 
-**Trap:** forgetting that the current rises gives $31/10 = 3.1$ Ω (C) or $2.1$ Ω (B).
+### This question, step by step
+1. $I = \dfrac{10}{0.9} = 11.1$ A
+2. $E = 0.9\cdot210 = 189$ V
+3. $\dfrac{31}{11.1} = 2.79$; minus 1: 1.79 Ω. Option **(A)**.
 
-**Answer: (A) 1.79 Ω.**
+### Why not the others
+- 2.79 (whole) would be the trap; **(B)**, **(C)** with the old current: $3.1-1 = 2.1$.
+- **(D)** no.
+
+```remember
+**Flux −10%: I +11%, E −10%.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2011-q31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 220 V, DC shunt motor is operating at a speed of 1440 rpm. The armature resistance is 1.0 Ω and armature current is 10 A. If the excitation of the machine...'), stem_md = 'A 220 V, DC shunt motor is operating at a speed of 1440 rpm. The armature resistance is 1.0 Ω and armature current is 10 A. If the excitation of the machine is reduced by 10%, the extra resistance to be put in the armature circuit to
 maintain the same speed and torque will be
-', solution_md = '**Idea used:** torque $\propto \phi I_a$ and back emf $\propto \phi N$. Follow what 10% less flux does to each.
+', solution_md = '**Answer: (A) 1.79 Ω.**
 
-1. Back emf at first: $E_1 = 220 - 10 \times 1 = 210$ V.
-2. Same torque with $0.9\phi$: $I_{a2} = \dfrac{10}{0.9} = 11.11$ A.
-3. Same speed with $0.9\phi$: $E_2 = 0.9 \times 210 = 189$ V.
-4. Voltage left for the resistances: $220 - 189 = 31$ V.
-5. Total resistance: $\dfrac{31}{11.11} = 31 \times 0.09 = 2.79$ Ω.
-6. Extra resistance: $2.79 - 1 = 1.79$ Ω.
+### The idea
+Weaker field: for the same torque **more** current. And at the same speed **less** back EMF. The rest of the voltage must fall on resistance.
 
-**Trap:** forgetting that the current rises gives $31/10 = 3.1$ Ω (C) or $2.1$ Ω (B).
+### This question, step by step
+1. $I = \dfrac{10}{0.9} = 11.1$ A
+2. $E = 0.9\cdot210 = 189$ V
+3. $\dfrac{31}{11.1} = 2.79$; minus 1: 1.79 Ω. Option **(A)**.
 
-**Answer: (A) 1.79 Ω.**
+### Why not the others
+- 2.79 (whole) would be the trap; **(B)**, **(C)** with the old current: $3.1-1 = 2.1$.
+- **(D)** no.
+
+```remember
+**Flux −10%: I +11%, E −10%.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2011-q31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '31', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -63728,34 +64680,44 @@ $\cos\delta_c = (\pi - 2\delta_0)\sin\delta_0 - \cos\delta_0$.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A 220 V, 15 kW, 1000 rpm shunt motor with armature resistance of 0.25 Ω has a rated line current of 68 A and a rated field current of 2.2 A. The change in...', 'A 220 V, 15 kW, 1000 rpm shunt motor with armature resistance of 0.25 Ω has a rated line current of 68 A and a rated field current of 2.2 A. The change in field flux required to obtain a speed of 1600 rpm while drawing a line current of 52.8 A and a
 field current of 1.8 A is
-', '**Idea used:** back emf $E \propto \phi N$, so $\phi \propto E/N$. In a shunt motor, armature current = line current − field current.
+', '**Answer: (D) 36.36% decrease.**
 
-1. First case: $I_a = 68 - 2.2 = 65.8$ A. $E_1 = 220 - 65.8 \times 0.25 = 220 - 16.45 = 203.55$ V.
-2. Second case: $I_a = 52.8 - 1.8 = 51$ A. $E_2 = 220 - 51 \times 0.25 = 220 - 12.75 = 207.25$ V.
-3. $\dfrac{\phi_2}{\phi_1} = \dfrac{E_2}{E_1} \times \dfrac{N_1}{N_2} = \dfrac{207.25}{203.55} \times \dfrac{1000}{1600} = 1.018 \times 0.625 = 0.636$.
-4. The flux falls by $1 - 0.636 = 0.364$, that is 36.36%.
+### The idea
+Faster by 60% at nearly the same EMF: the flux must be weaker. $\phi\propto\dfrac EN$.
 
-**Without a calculator:** a higher speed needs a weaker field, so it is a decrease. $1000/1600 = 0.625$, a fall of about 37%: (D).
+### This question, step by step
+1. $I_a = 65.8$: $E_1 = 203.55$ V
+2. $I_a = 51$: $E_2 = 207.25$ V
+3. $\dfrac{207.25}{203.55}\cdot\dfrac{1000}{1600} = 0.636$: −36.4%. Option **(D)**.
 
-**Trap:** the field current falls by 18.18% (2.2 → 1.8). The flux does not follow it, because of saturation. That is why (B) is offered.
+### Why not the others
+- **(B) 18.18** = $\dfrac{2.2-1.8}{2.2}$: the field **current**. The great trap: iron is not linear.
+- **(A)**, **(C)** increase: would be slower.
 
-**Answer: (D) 36.36% decrease.**
+```remember
+**Field weakening: less flux, more speed.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2012-q36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 220 V, 15 kW, 1000 rpm shunt motor with armature resistance of 0.25 Ω has a rated line current of 68 A and a rated field current of 2.2 A. The change in...'), stem_md = 'A 220 V, 15 kW, 1000 rpm shunt motor with armature resistance of 0.25 Ω has a rated line current of 68 A and a rated field current of 2.2 A. The change in field flux required to obtain a speed of 1600 rpm while drawing a line current of 52.8 A and a
 field current of 1.8 A is
-', solution_md = '**Idea used:** back emf $E \propto \phi N$, so $\phi \propto E/N$. In a shunt motor, armature current = line current − field current.
+', solution_md = '**Answer: (D) 36.36% decrease.**
 
-1. First case: $I_a = 68 - 2.2 = 65.8$ A. $E_1 = 220 - 65.8 \times 0.25 = 220 - 16.45 = 203.55$ V.
-2. Second case: $I_a = 52.8 - 1.8 = 51$ A. $E_2 = 220 - 51 \times 0.25 = 220 - 12.75 = 207.25$ V.
-3. $\dfrac{\phi_2}{\phi_1} = \dfrac{E_2}{E_1} \times \dfrac{N_1}{N_2} = \dfrac{207.25}{203.55} \times \dfrac{1000}{1600} = 1.018 \times 0.625 = 0.636$.
-4. The flux falls by $1 - 0.636 = 0.364$, that is 36.36%.
+### The idea
+Faster by 60% at nearly the same EMF: the flux must be weaker. $\phi\propto\dfrac EN$.
 
-**Without a calculator:** a higher speed needs a weaker field, so it is a decrease. $1000/1600 = 0.625$, a fall of about 37%: (D).
+### This question, step by step
+1. $I_a = 65.8$: $E_1 = 203.55$ V
+2. $I_a = 51$: $E_2 = 207.25$ V
+3. $\dfrac{207.25}{203.55}\cdot\dfrac{1000}{1600} = 0.636$: −36.4%. Option **(D)**.
 
-**Trap:** the field current falls by 18.18% (2.2 → 1.8). The flux does not follow it, because of saturation. That is why (B) is offered.
+### Why not the others
+- **(B) 18.18** = $\dfrac{2.2-1.8}{2.2}$: the field **current**. The great trap: iron is not linear.
+- **(A)**, **(C)** increase: would be slower.
 
-**Answer: (D) 36.36% decrease.**
+```remember
+**Field weakening: less flux, more speed.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2012-q36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '36', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -64088,31 +65050,43 @@ On the edge of stability inner = outer product, and the swinging frequency squar
     VALUES (subj, tid, 'A single phase 10 kVA, 50 Hz transformer with 1 kV primary winding draws 0.5 A and 55 W, at rated voltage and frequency, on no load. A second transformer...', 'A single phase 10 kVA, 50 Hz transformer with 1 kV primary winding draws 0.5 A and 55 W, at rated voltage and frequency, on no load. A second transformer has a core with all its linear dimensions $\sqrt2$ times the corresponding dimensions of the first
 transformer. The core material and lamination thickness are the same in both transformers. The primary windings of both the transformers have the same number of turns. If a rated voltage of 2 kV at 50 Hz is applied to the primary of the second
 transformer, then the no load current and power, respectively, are
-', '**Idea used:** first compare the flux density. Then loss goes with the core **volume**, and no-load current goes with the core **length**.
+', '**Answer: (B) 0.7 A, 155.6 W.**
 
-1. Core area: $(\sqrt2)^2 = 2$ times. Voltage: 2 times. Turns and frequency are the same.
-2. $V = 4.44fNB_mA$, so $B_m \propto \dfrac{V}{A} = \dfrac{2}{2} = 1$. The flux density is the same, so H and the loss per kg are also the same.
-3. Volume: $(\sqrt2)^3 = 2.828$ times. Loss: $55 \times 2.828 = 155.6$ W.
-4. Current: $NI = H \times l$. The length is $\sqrt2$ times, so $I = 0.5 \times 1.414 = 0.707$ A.
+### The idea
+Bigger core, all lengths × √2. First the flux density: voltage × 2, area × 2: **unchanged**. Then: loss goes with the volume, magnetising current with the length.
 
-**Check:** loss $= V \times (\text{loss part of current})$. The voltage is 2 times and the current 1.414 times, so the loss is 2.828 times. It agrees.
+### This question, step by step
+1. Volume: $(\sqrt2)^3 = 2.83$: $55\cdot2.83 = 155.6$ W
+2. Length: √2: $0.5\cdot1.41 = 0.7$ A. Option **(B)**.
 
-**Answer: (B) 0.7 A, 155.6 W.**
+### Why not the others
+- **(A) 77.8** loss with the length. The trap.
+- **(C)**, **(D)** current doubled.
+
+```remember
+**Same B: loss ∝ volume, ampere-turns ∝ length.** So larger transformers lose less per kVA.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2012-q47', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A single phase 10 kVA, 50 Hz transformer with 1 kV primary winding draws 0.5 A and 55 W, at rated voltage and frequency, on no load. A second transformer...'), stem_md = 'A single phase 10 kVA, 50 Hz transformer with 1 kV primary winding draws 0.5 A and 55 W, at rated voltage and frequency, on no load. A second transformer has a core with all its linear dimensions $\sqrt2$ times the corresponding dimensions of the first
 transformer. The core material and lamination thickness are the same in both transformers. The primary windings of both the transformers have the same number of turns. If a rated voltage of 2 kV at 50 Hz is applied to the primary of the second
 transformer, then the no load current and power, respectively, are
-', solution_md = '**Idea used:** first compare the flux density. Then loss goes with the core **volume**, and no-load current goes with the core **length**.
+', solution_md = '**Answer: (B) 0.7 A, 155.6 W.**
 
-1. Core area: $(\sqrt2)^2 = 2$ times. Voltage: 2 times. Turns and frequency are the same.
-2. $V = 4.44fNB_mA$, so $B_m \propto \dfrac{V}{A} = \dfrac{2}{2} = 1$. The flux density is the same, so H and the loss per kg are also the same.
-3. Volume: $(\sqrt2)^3 = 2.828$ times. Loss: $55 \times 2.828 = 155.6$ W.
-4. Current: $NI = H \times l$. The length is $\sqrt2$ times, so $I = 0.5 \times 1.414 = 0.707$ A.
+### The idea
+Bigger core, all lengths × √2. First the flux density: voltage × 2, area × 2: **unchanged**. Then: loss goes with the volume, magnetising current with the length.
 
-**Check:** loss $= V \times (\text{loss part of current})$. The voltage is 2 times and the current 1.414 times, so the loss is 2.828 times. It agrees.
+### This question, step by step
+1. Volume: $(\sqrt2)^3 = 2.83$: $55\cdot2.83 = 155.6$ W
+2. Length: √2: $0.5\cdot1.41 = 0.7$ A. Option **(B)**.
 
-**Answer: (B) 0.7 A, 155.6 W.**
+### Why not the others
+- **(A) 77.8** loss with the length. The trap.
+- **(C)**, **(D)** current doubled.
+
+```remember
+**Same B: loss ∝ volume, ampere-turns ∝ length.** So larger transformers lose less per kVA.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2012-q47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '47', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -66245,27 +67219,39 @@ $Q$ has no unit. (A), (D) are ohms, (B) is one per ohm. So only (C) is possible 
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A 4-pole induction motor, supplied by a slightly unbalanced three-phase 50 Hz source, is rotating at 1440 rpm. The electrical frequency in Hz of the induced...', 'A 4-pole induction motor, supplied by a slightly unbalanced three-phase 50 Hz source, is rotating at 1440 rpm. The electrical frequency in Hz of the induced negative sequence current in the rotor is
-', '**Idea used:** the negative sequence field turns **backwards** at synchronous speed. The rotor goes forward, so their speeds add.
+', '**Answer: (B) 98.**
 
-1. Synchronous speed: $\dfrac{120 \times 50}{4} = 1500$ rpm.
-2. Relative speed of the rotor and the backward field: $1500 + 1440 = 2940$ rpm.
-3. Frequency: $\dfrac{P \times N}{120} = \dfrac{4 \times 2940}{120} = 98$ Hz.
+### The idea
+The negative sequence makes a field that runs **backwards**. The rotor meets it head-on.
 
-**With slip:** $s = 0.04$, and the frequency is $(2 - s)f = 1.96 \times 50 = 98$ Hz.
+### This question
+$1500+1440 = 2940$ rpm; $\dfrac{2940\cdot4}{120} = 98$ Hz. Option **(B)**.
 
-**Answer: (B) 98 Hz.**
+### Why not the others
+- **(A) 100** forgets the slip. The trap.
+- **(D) 48** the rotor alone. **(C)** no.
+
+```remember
+**Backward slip = 2 − s.** Nearly 100 Hz in the rotor: heats it badly, hence protection against unbalance.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2013-q45', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 4-pole induction motor, supplied by a slightly unbalanced three-phase 50 Hz source, is rotating at 1440 rpm. The electrical frequency in Hz of the induced...'), stem_md = 'A 4-pole induction motor, supplied by a slightly unbalanced three-phase 50 Hz source, is rotating at 1440 rpm. The electrical frequency in Hz of the induced negative sequence current in the rotor is
-', solution_md = '**Idea used:** the negative sequence field turns **backwards** at synchronous speed. The rotor goes forward, so their speeds add.
+', solution_md = '**Answer: (B) 98.**
 
-1. Synchronous speed: $\dfrac{120 \times 50}{4} = 1500$ rpm.
-2. Relative speed of the rotor and the backward field: $1500 + 1440 = 2940$ rpm.
-3. Frequency: $\dfrac{P \times N}{120} = \dfrac{4 \times 2940}{120} = 98$ Hz.
+### The idea
+The negative sequence makes a field that runs **backwards**. The rotor meets it head-on.
 
-**With slip:** $s = 0.04$, and the frequency is $(2 - s)f = 1.96 \times 50 = 98$ Hz.
+### This question
+$1500+1440 = 2940$ rpm; $\dfrac{2940\cdot4}{120} = 98$ Hz. Option **(B)**.
 
-**Answer: (B) 98 Hz.**
+### Why not the others
+- **(A) 100** forgets the slip. The trap.
+- **(D) 48** the rotor alone. **(C)** no.
+
+```remember
+**Backward slip = 2 − s.** Nearly 100 Hz in the rotor: heats it badly, hence protection against unbalance.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2013-q45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '45', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -67448,30 +68434,42 @@ $\dfrac{1}{1-z^{-N}}$: **a beat every N samples.**
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A 15 kW, 230 V dc shunt motor has armature circuit resistance of 0.4 Ω and field circuit resistance of 230 Ω. At no load and rated voltage, the motor runs...', 'A 15 kW, 230 V dc shunt motor has armature circuit resistance of 0.4 Ω and field circuit resistance of 230 Ω. At no load and rated voltage, the motor runs at 1400 rpm and the line current drawn by the motor is 5 A. At full load, the motor draws a line
 current of 70 A. Neglect armature reaction. The full load speed of the motor in rpm is __________.
-', '**Idea used:** the field current is the same in both cases, so the speed is proportional to the back emf.
+', '**Answer: (C) 1240.**
 
-1. Field current: $\dfrac{230}{230} = 1$ A.
-2. No load: $I_a = 5 - 1 = 4$ A, $E_0 = 230 - 4 \times 0.4 = 228.4$ V.
-3. Full load: $I_a = 70 - 1 = 69$ A, $E = 230 - 69 \times 0.4 = 230 - 27.6 = 202.4$ V.
-4. $N = 1400 \times \dfrac{202.4}{228.4} = 1240.6$ rpm.
+### The idea
+Same field: speed goes with the back EMF. First take the field current off the line current.
 
-**Without a calculator:** the emf falls by 26 V out of 228.4, about 11.4%. $11.4\%$ of 1400 is 160, so the speed is about 1240 rpm.
+### This question, step by step
+1. No load 4 A: 228.4 V
+2. Full load 69 A: $230-27.6 = 202.4$ V
+3. $1400\cdot\dfrac{202.4}{228.4} = 1240$. Option **(C)**.
 
-**Answer: 1240.6 rpm** (official range 1239 to 1242).
+### Why not the others
+**(D)** unchanged; **(B)**, **(A)** too low. The trap: 70 instead of 69 A gives 1238: near, so here harmless.
+
+```remember
+**Shunt motor: speed falls only by the drop, here 11%.**
+```
 ', 'READY', 'NAT', 1239, 1242, 2, 'OFFICIAL_KEY', 'gate2014-s1-q37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 15 kW, 230 V dc shunt motor has armature circuit resistance of 0.4 Ω and field circuit resistance of 230 Ω. At no load and rated voltage, the motor runs...'), stem_md = 'A 15 kW, 230 V dc shunt motor has armature circuit resistance of 0.4 Ω and field circuit resistance of 230 Ω. At no load and rated voltage, the motor runs at 1400 rpm and the line current drawn by the motor is 5 A. At full load, the motor draws a line
 current of 70 A. Neglect armature reaction. The full load speed of the motor in rpm is __________.
-', solution_md = '**Idea used:** the field current is the same in both cases, so the speed is proportional to the back emf.
+', solution_md = '**Answer: (C) 1240.**
 
-1. Field current: $\dfrac{230}{230} = 1$ A.
-2. No load: $I_a = 5 - 1 = 4$ A, $E_0 = 230 - 4 \times 0.4 = 228.4$ V.
-3. Full load: $I_a = 70 - 1 = 69$ A, $E = 230 - 69 \times 0.4 = 230 - 27.6 = 202.4$ V.
-4. $N = 1400 \times \dfrac{202.4}{228.4} = 1240.6$ rpm.
+### The idea
+Same field: speed goes with the back EMF. First take the field current off the line current.
 
-**Without a calculator:** the emf falls by 26 V out of 228.4, about 11.4%. $11.4\%$ of 1400 is 160, so the speed is about 1240 rpm.
+### This question, step by step
+1. No load 4 A: 228.4 V
+2. Full load 69 A: $230-27.6 = 202.4$ V
+3. $1400\cdot\dfrac{202.4}{228.4} = 1240$. Option **(C)**.
 
-**Answer: 1240.6 rpm** (official range 1239 to 1242).
+### Why not the others
+**(D)** unchanged; **(B)**, **(A)** too low. The trap: 70 instead of 69 A gives 1238: near, so here harmless.
+
+```remember
+**Shunt motor: speed falls only by the drop, here 11%.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1239, nat_max = 1242, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s1-q37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q37', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -67496,30 +68494,44 @@ current of 70 A. Neglect armature reaction. The full load speed of the motor in 
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A 3 phase, 50 Hz, six pole induction motor has a rotor resistance of 0.1 Ω and reactance of 0.92 Ω. Neglect the voltage drop in stator and assume that the...', 'A 3 phase, 50 Hz, six pole induction motor has a rotor resistance of 0.1 Ω and reactance of 0.92 Ω. Neglect the voltage drop in stator and assume that the rotor resistance is constant. Given that the full load slip is 3%, the ratio of maximum torque to
 full load torque is
-', '**Idea used:** $\dfrac{T_{max}}{T} = \dfrac{s_m^2 + s^2}{2s_ms}$, where $s_m = R_2/X_2$ is the slip at maximum torque.
+', '**Answer: (C) 1.948.**
 
-1. $s_m = \dfrac{0.1}{0.92} = 0.1087$.
-2. Write it as $\dfrac{1}{2}\left(\dfrac{s_m}{s} + \dfrac{s}{s_m}\right)$.
-3. $\dfrac{s_m}{s} = \dfrac{0.1087}{0.03} = 3.623$ and $\dfrac{s}{s_m} = 0.276$.
-4. $\dfrac{T_{max}}{T} = \dfrac{3.623 + 0.276}{2} = 1.95$.
+### The idea
+Slip at the peak = resistance ÷ reactance. Then the formula with the ratios.
 
-The nearest option is 1.948.
+### This question, step by step
+1. $s_m = \dfrac{0.1}{0.92} = 0.1087$
+2. $\dfrac{s_m}{s} = 3.62$
+3. $\tfrac12(3.62+0.28) = 1.95$. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- 1.81 (forgets the small term) would be the trap.
+- **(A)**, **(B)**, **(D)** no.
+
+```remember
+$\dfrac{T_{max}}{T} = \tfrac12\left(\dfrac{s_m}{s}+\dfrac{s}{s_m}\right)$. **Typical motors: about 2.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s1-q38', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 3 phase, 50 Hz, six pole induction motor has a rotor resistance of 0.1 Ω and reactance of 0.92 Ω. Neglect the voltage drop in stator and assume that the...'), stem_md = 'A 3 phase, 50 Hz, six pole induction motor has a rotor resistance of 0.1 Ω and reactance of 0.92 Ω. Neglect the voltage drop in stator and assume that the rotor resistance is constant. Given that the full load slip is 3%, the ratio of maximum torque to
 full load torque is
-', solution_md = '**Idea used:** $\dfrac{T_{max}}{T} = \dfrac{s_m^2 + s^2}{2s_ms}$, where $s_m = R_2/X_2$ is the slip at maximum torque.
+', solution_md = '**Answer: (C) 1.948.**
 
-1. $s_m = \dfrac{0.1}{0.92} = 0.1087$.
-2. Write it as $\dfrac{1}{2}\left(\dfrac{s_m}{s} + \dfrac{s}{s_m}\right)$.
-3. $\dfrac{s_m}{s} = \dfrac{0.1087}{0.03} = 3.623$ and $\dfrac{s}{s_m} = 0.276$.
-4. $\dfrac{T_{max}}{T} = \dfrac{3.623 + 0.276}{2} = 1.95$.
+### The idea
+Slip at the peak = resistance ÷ reactance. Then the formula with the ratios.
 
-The nearest option is 1.948.
+### This question, step by step
+1. $s_m = \dfrac{0.1}{0.92} = 0.1087$
+2. $\dfrac{s_m}{s} = 3.62$
+3. $\tfrac12(3.62+0.28) = 1.95$. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- 1.81 (forgets the small term) would be the trap.
+- **(A)**, **(B)**, **(D)** no.
+
+```remember
+$\dfrac{T_{max}}{T} = \tfrac12\left(\dfrac{s_m}{s}+\dfrac{s}{s_m}\right)$. **Typical motors: about 2.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s1-q38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q38', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -69199,34 +70211,42 @@ round-trip tickets will be charged Rs _________.
 figure. The kVA rating of the autotransformer is _______.
 
 ![The 100 V winding is joined in series above the 1000 V winding so that the voltages add (dots at the top of both). 1000 V is applied across the lower winding and 1100 V is taken across both](fig:q-gate2014-s2-q12)
-', '**Idea used:** in an autotransformer each winding still carries its own rated current. The output current is the
-rated current of the series (100 V) winding.
+', '**Answer: (C) 550.**
 
-1. Rated current of the 100 V winding: $I = \dfrac{50\,000}{100} = 500$ A.
-2. This winding is in series with the load, so the load current is 500 A.
-3. Output voltage $= 1000 + 100 = 1100$ V (the windings add).
-4. kVA rating $= 1100 \times 500 = 550\,000$ VA $= 550$ kVA.
-5. Quick check: only 50 kVA passes by transformer action; the other 500 kVA is passed straight through by
-   conduction.
+### The idea
+The load current goes through the 100 V winding: it may carry 500 A. The voltage at the output is 1100 V.
 
-**Answer: 550 kVA.**
+### This question
+$1100\cdot500 = 550$ kVA. Option **(C)**.
+
+### Why not the others
+- **(B) 500** with 1000 V. The great trap.
+- **(A)** unchanged. **(D)** no.
+
+```remember
+**50 × 1100/100 = 550.** One line.
+```
 ', 'READY', 'NAT', 545, 555, 2, 'OFFICIAL_KEY', 'gate2014-s2-q12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A single phase, 50 kVA, 1000 V/100 V two winding transformer is connected as an autotransformer as shown in the figure. The kVA rating of the...'), stem_md = 'A single phase, 50 kVA, 1000 V/100 V two winding transformer is connected as an autotransformer as shown in the
 figure. The kVA rating of the autotransformer is _______.
 
 ![The 100 V winding is joined in series above the 1000 V winding so that the voltages add (dots at the top of both). 1000 V is applied across the lower winding and 1100 V is taken across both](fig:q-gate2014-s2-q12)
-', solution_md = '**Idea used:** in an autotransformer each winding still carries its own rated current. The output current is the
-rated current of the series (100 V) winding.
+', solution_md = '**Answer: (C) 550.**
 
-1. Rated current of the 100 V winding: $I = \dfrac{50\,000}{100} = 500$ A.
-2. This winding is in series with the load, so the load current is 500 A.
-3. Output voltage $= 1000 + 100 = 1100$ V (the windings add).
-4. kVA rating $= 1100 \times 500 = 550\,000$ VA $= 550$ kVA.
-5. Quick check: only 50 kVA passes by transformer action; the other 500 kVA is passed straight through by
-   conduction.
+### The idea
+The load current goes through the 100 V winding: it may carry 500 A. The voltage at the output is 1100 V.
 
-**Answer: 550 kVA.**
+### This question
+$1100\cdot500 = 550$ kVA. Option **(C)**.
+
+### Why not the others
+- **(B) 500** with 1000 V. The great trap.
+- **(A)** unchanged. **(D)** no.
+
+```remember
+**50 × 1100/100 = 550.** One line.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 545, nat_max = 555, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s2-q12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q12', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -69870,30 +70890,46 @@ A square wave of 10 kHz is a choir: 10, 30, 50, 70 kHz. The filter lets through 
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A 250 V dc shunt machine has armature circuit resistance of 0.6 Ω and field circuit resistance of 125 Ω. The machine is connected to 250 V supply mains. The...', 'A 250 V dc shunt machine has armature circuit resistance of 0.6 Ω and field circuit resistance of 125 Ω. The machine is connected to 250 V supply mains. The motor is operated as a generator and then as a motor separately. The line current of the machine in
 both the cases is 50 A. The ratio of the speed as a generator to the speed as a motor is ____________.
-', '**Idea used:** the field current is the same, so speed $\propto$ emf. A generator has $E = V + I_aR_a$, a motor has $E = V - I_aR_a$.
+', '**Answer: (B) 1.27.**
 
-1. Field current: $\dfrac{250}{125} = 2$ A.
-2. Generator: the armature feeds the line **and** the field: $I_a = 50 + 2 = 52$ A. $E_g = 250 + 52 \times 0.6 = 281.2$ V.
-3. Motor: the line feeds both: $I_a = 50 - 2 = 48$ A. $E_m = 250 - 48 \times 0.6 = 221.2$ V.
-4. Ratio: $\dfrac{281.2}{221.2} = 1.271$.
+### The idea
+Same field, so speed goes with the EMF. A generator must make **more** than the line, a motor less. And mind the field current: added in the generator, taken off in the motor.
 
-**Without a calculator:** about $\dfrac{250 + 30}{250 - 30} = \dfrac{28}{22} = 1.27$.
+### This question, step by step
+1. Field 2 A
+2. Generator: 52 A, $250+31.2 = 281.2$ V
+3. Motor: 48 A, $250-28.8 = 221.2$ V
+4. $\dfrac{281.2}{221.2} = 1.27$. Option **(B)**.
 
-**Answer: 1.27** (official range 1.22 to 1.32).
+### Why not the others
+- **(D)** upside down. The trap.
+- **(A)**, **(C)** no.
+
+```remember
+**Same machine: as generator faster, as motor slower.**
+```
 ', 'READY', 'NAT', 1.22, 1.32, 2, 'OFFICIAL_KEY', 'gate2014-s2-q36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 250 V dc shunt machine has armature circuit resistance of 0.6 Ω and field circuit resistance of 125 Ω. The machine is connected to 250 V supply mains. The...'), stem_md = 'A 250 V dc shunt machine has armature circuit resistance of 0.6 Ω and field circuit resistance of 125 Ω. The machine is connected to 250 V supply mains. The motor is operated as a generator and then as a motor separately. The line current of the machine in
 both the cases is 50 A. The ratio of the speed as a generator to the speed as a motor is ____________.
-', solution_md = '**Idea used:** the field current is the same, so speed $\propto$ emf. A generator has $E = V + I_aR_a$, a motor has $E = V - I_aR_a$.
+', solution_md = '**Answer: (B) 1.27.**
 
-1. Field current: $\dfrac{250}{125} = 2$ A.
-2. Generator: the armature feeds the line **and** the field: $I_a = 50 + 2 = 52$ A. $E_g = 250 + 52 \times 0.6 = 281.2$ V.
-3. Motor: the line feeds both: $I_a = 50 - 2 = 48$ A. $E_m = 250 - 48 \times 0.6 = 221.2$ V.
-4. Ratio: $\dfrac{281.2}{221.2} = 1.271$.
+### The idea
+Same field, so speed goes with the EMF. A generator must make **more** than the line, a motor less. And mind the field current: added in the generator, taken off in the motor.
 
-**Without a calculator:** about $\dfrac{250 + 30}{250 - 30} = \dfrac{28}{22} = 1.27$.
+### This question, step by step
+1. Field 2 A
+2. Generator: 52 A, $250+31.2 = 281.2$ V
+3. Motor: 48 A, $250-28.8 = 221.2$ V
+4. $\dfrac{281.2}{221.2} = 1.27$. Option **(B)**.
 
-**Answer: 1.27** (official range 1.22 to 1.32).
+### Why not the others
+- **(D)** upside down. The trap.
+- **(A)**, **(C)** no.
+
+```remember
+**Same machine: as generator faster, as motor slower.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.22, nat_max = 1.32, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s2-q36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q36', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -69922,14 +70958,21 @@ both the cases is 50 A. The ratio of the speed as a generator to the speed as a 
 
 If the rotor winding is open circuited and the system is made to run at rotational speed $f_r$ with the help of prime-mover in anti-clockwise direction, then the frequency of voltage across slip rings is $f_1$ and frequency of voltage across commutator
 brushes is $f_2$. The values of $f_1$ and $f_2$ respectively are
-', '**Idea used:** slip rings turn with the rotor, so they show the frequency **as the rotor sees it**. Commutator brushes stand still, so they show the frequency **as a person standing outside sees it**.
+', '**Answer: (A) $f + f_r$ and $f$.**
 
-1. With closed rotor windings the motor follows the stator field. It turned clockwise, so the stator field turns clockwise with speed $f$.
-2. Now the rotor is driven anti-clockwise with speed $f_r$, against the field.
-3. The rotor windings are cut by the field at the sum of the two speeds: $f_1 = f + f_r$.
-4. The brushes are fixed in space. The commutator always joins them to the conductors which are at that place, so they show the speed of the field in space: $f_2 = f$.
+### The idea
+Slip rings turn with the rotor: they show what the **rotor** sees. Brushes on the commutator stand still: they show what someone **outside** sees.
 
-**Answer: (A).**
+### This question
+The motor would run clockwise, so the field goes clockwise. Driven anticlockwise, the rotor meets it head-on: $f+f_r$. Outside: still $f$. Option **(A)**.
+
+### Why not the others
+- **(B)** turning with the field. The great trap.
+- **(C)**, **(D)** change the frequency at the brushes.
+
+```remember
+**Commutator = frequency changer: always shows the outside frequency.** Like walking up a moving stairway.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2014-s2-q37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A three-phase slip-ring induction motor, provided with a commutator winding, is shown in the figure. The motor rotates in clockwise direction when the rotor...'), stem_md = 'A three-phase slip-ring induction motor, provided with a commutator winding, is shown in the figure. The motor rotates in clockwise direction when the rotor windings are closed.
@@ -69938,14 +70981,21 @@ brushes is $f_2$. The values of $f_1$ and $f_2$ respectively are
 
 If the rotor winding is open circuited and the system is made to run at rotational speed $f_r$ with the help of prime-mover in anti-clockwise direction, then the frequency of voltage across slip rings is $f_1$ and frequency of voltage across commutator
 brushes is $f_2$. The values of $f_1$ and $f_2$ respectively are
-', solution_md = '**Idea used:** slip rings turn with the rotor, so they show the frequency **as the rotor sees it**. Commutator brushes stand still, so they show the frequency **as a person standing outside sees it**.
+', solution_md = '**Answer: (A) $f + f_r$ and $f$.**
 
-1. With closed rotor windings the motor follows the stator field. It turned clockwise, so the stator field turns clockwise with speed $f$.
-2. Now the rotor is driven anti-clockwise with speed $f_r$, against the field.
-3. The rotor windings are cut by the field at the sum of the two speeds: $f_1 = f + f_r$.
-4. The brushes are fixed in space. The commutator always joins them to the conductors which are at that place, so they show the speed of the field in space: $f_2 = f$.
+### The idea
+Slip rings turn with the rotor: they show what the **rotor** sees. Brushes on the commutator stand still: they show what someone **outside** sees.
 
-**Answer: (A).**
+### This question
+The motor would run clockwise, so the field goes clockwise. Driven anticlockwise, the rotor meets it head-on: $f+f_r$. Outside: still $f$. Option **(A)**.
+
+### Why not the others
+- **(B)** turning with the field. The great trap.
+- **(C)**, **(D)** change the frequency at the brushes.
+
+```remember
+**Commutator = frequency changer: always shows the outside frequency.** Like walking up a moving stairway.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s2-q37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q37', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -71881,27 +72931,39 @@ reactance with respect to the angle of the terminal voltage in degrees is ______
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A separately excited 300 V DC shunt motor under no load runs at 900 rpm drawing an armature current of 2 A. The armature resistance is 0.5 Ω and leakage...', 'A separately excited 300 V DC shunt motor under no load runs at 900 rpm drawing an armature current of 2 A. The armature resistance is 0.5 Ω and leakage inductance is 0.01 H. When loaded, the armature current is 15 A. Then the speed in rpm is _____
-', '**Idea used:** separate excitation, so the flux is constant and speed $\propto$ back emf. In steady state the inductance has no effect.
+', '**Answer: (B) 880.**
 
-1. No load: $E_0 = 300 - 2 \times 0.5 = 299$ V.
-2. Loaded: $E = 300 - 15 \times 0.5 = 292.5$ V.
-3. $N = 900 \times \dfrac{292.5}{299} = 880.4$ rpm.
+### The idea
+Constant field: speed ∝ back EMF. The inductance 0.01 H matters only while the current changes.
 
-**Without a calculator:** the emf falls by 6.5 V out of 299, about 2.2%. 2.2% of 900 is about 20 rpm.
+### This question
+$\dfrac{292.5}{299}\cdot900 = 880$. Option **(B)**.
 
-**Answer: 880.4 rpm** (official range 879 to 881).
+### Why not the others
+- **(C)** no fall. **(D)** rises: upside down. The trap.
+- **(A)** no.
+
+```remember
+**In steady DC a coil is a wire.**
+```
 ', 'READY', 'NAT', 879, 881, 2, 'OFFICIAL_KEY', 'gate2014-s3-q38', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A separately excited 300 V DC shunt motor under no load runs at 900 rpm drawing an armature current of 2 A. The armature resistance is 0.5 Ω and leakage...'), stem_md = 'A separately excited 300 V DC shunt motor under no load runs at 900 rpm drawing an armature current of 2 A. The armature resistance is 0.5 Ω and leakage inductance is 0.01 H. When loaded, the armature current is 15 A. Then the speed in rpm is _____
-', solution_md = '**Idea used:** separate excitation, so the flux is constant and speed $\propto$ back emf. In steady state the inductance has no effect.
+', solution_md = '**Answer: (B) 880.**
 
-1. No load: $E_0 = 300 - 2 \times 0.5 = 299$ V.
-2. Loaded: $E = 300 - 15 \times 0.5 = 292.5$ V.
-3. $N = 900 \times \dfrac{292.5}{299} = 880.4$ rpm.
+### The idea
+Constant field: speed ∝ back EMF. The inductance 0.01 H matters only while the current changes.
 
-**Without a calculator:** the emf falls by 6.5 V out of 299, about 2.2%. 2.2% of 900 is about 20 rpm.
+### This question
+$\dfrac{292.5}{299}\cdot900 = 880$. Option **(B)**.
 
-**Answer: 880.4 rpm** (official range 879 to 881).
+### Why not the others
+- **(C)** no fall. **(D)** rises: upside down. The trap.
+- **(A)** no.
+
+```remember
+**In steady DC a coil is a wire.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 879, nat_max = 881, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-q38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q38', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -72040,17 +73102,22 @@ Self inductance of secondary winding = 30 mH
 Mutual inductance between primary and secondary windings = 20 mH
 
 Using the above parameters, the leakage ($L_{l1}$, $L_{l2}$) and magnetizing ($L_m$) inductances as referred to primary side in the equivalent circuit respectively, are
-', '**Idea used:** self inductance = leakage + magnetizing part. With turns ratio $a = N_1/N_2$, the magnetizing inductance on the primary side is $aM$. Secondary values are referred by $a^2$.
+', '**Answer: (B) 5 mH, 80 mH and 40 mH.**
 
-1. $a = \dfrac{220}{110} = 2$.
-2. $L_m = aM = 2 \times 20 = 40$ mH.
-3. $L_{l1} = L_1 - L_m = 45 - 40 = 5$ mH.
-4. Secondary self inductance referred to the primary: $a^2L_2 = 4 \times 30 = 120$ mH.
-5. $L_{l2} = 120 - 40 = 80$ mH.
+### The idea
+Self-inductance = leakage + shared part. The shared part seen from the primary is $aM$, from the secondary $\dfrac Ma$.
 
-**Trap:** (A) gives 20 mH, the secondary leakage **not** referred to the primary ($30 - 10$).
+### This question, step by step
+1. $a = 2$: $L_m = 40$ mH; $45-40 = 5$
+2. Secondary: $30-\dfrac{20}2 = 20$ mH; referred: $\cdot4 = 80$. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A) 20** not referred. The great trap: *as referred to primary*.
+- **(C)** subtracts M without the ratio. **(D)** raw values.
+
+```remember
+**L_m = aM.** Without *a* it is wrong, except for 1:1.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2014-s3-q40', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The parameters measured for a 220V/110V, 50 Hz, single-phase transformer are: Self inductance of primary winding = 45 mH Self inductance of secondary...'), stem_md = 'The parameters measured for a 220V/110V, 50 Hz, single-phase transformer are:
@@ -72062,17 +73129,22 @@ Self inductance of secondary winding = 30 mH
 Mutual inductance between primary and secondary windings = 20 mH
 
 Using the above parameters, the leakage ($L_{l1}$, $L_{l2}$) and magnetizing ($L_m$) inductances as referred to primary side in the equivalent circuit respectively, are
-', solution_md = '**Idea used:** self inductance = leakage + magnetizing part. With turns ratio $a = N_1/N_2$, the magnetizing inductance on the primary side is $aM$. Secondary values are referred by $a^2$.
+', solution_md = '**Answer: (B) 5 mH, 80 mH and 40 mH.**
 
-1. $a = \dfrac{220}{110} = 2$.
-2. $L_m = aM = 2 \times 20 = 40$ mH.
-3. $L_{l1} = L_1 - L_m = 45 - 40 = 5$ mH.
-4. Secondary self inductance referred to the primary: $a^2L_2 = 4 \times 30 = 120$ mH.
-5. $L_{l2} = 120 - 40 = 80$ mH.
+### The idea
+Self-inductance = leakage + shared part. The shared part seen from the primary is $aM$, from the secondary $\dfrac Ma$.
 
-**Trap:** (A) gives 20 mH, the secondary leakage **not** referred to the primary ($30 - 10$).
+### This question, step by step
+1. $a = 2$: $L_m = 40$ mH; $45-40 = 5$
+2. Secondary: $30-\dfrac{20}2 = 20$ mH; referred: $\cdot4 = 80$. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A) 20** not referred. The great trap: *as referred to primary*.
+- **(C)** subtracts M without the ratio. **(D)** raw values.
+
+```remember
+**L_m = aM.** Without *a* it is wrong, except for 1:1.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-q40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q40', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -73818,13 +74890,21 @@ field current and rated rotor speed, its open-circuit voltage is 200 V. When thi
 rated speed, with half the rated field current, an un-charged 1000 μF capacitor is suddenly connected across the
 armature terminals. Assume that the speed remains unchanged during the transient. At what time (in microsecond)
 after the capacitor is connected will the voltage across it reach 25 V?
-', '**Idea used:** the generated emf is $E \propto \phi N$, and the capacitor charges through $R_a$ like an RC circuit.
+', '**Answer: (B) 69.3.**
 
-1. Half speed and half field (flux taken in proportion to field current): $E = 200 \times \dfrac12 \times \dfrac12 = 50$ V.
-2. $\tau = R_a C = 0.1 \times 1000 \times 10^{-6} = 100$ μs.
-3. $v_C = 50\left(1 - e^{-t/\tau}\right) = 25$ gives $e^{-t/\tau} = \dfrac12$, so $t = \tau \ln 2 = 100 \times 0.693 = 69.3$ μs.
+### The idea
+EMF = flux × speed: both halved, so a **quarter**. Then the capacitor fills through the armature resistance like any RC circuit.
 
-**Answer: (B).**
+### This question, step by step
+1. $E = \dfrac{200}4 = 50$ V
+2. 25 V is just half: $t = RC\ln2 = 0.1\cdot10^{-3}\cdot0.693 = 69.3\ \mu$s. Option **(B)**.
+
+### Why not the others
+With 100 V (only one halving) it would be 28.8 µs: the great trap. **(A)**, **(C)**, **(D)** decoys.
+
+```remember
+**Half the end value: 0.693 RC.** The numbers were made for that.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2015-s1-q31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A separately excited DC generator has an armature resistance of 0.1 Ω and negligible armature inductance. At rated field current and rated rotor speed, its...'), stem_md = 'A separately excited DC generator has an armature resistance of 0.1 Ω and negligible armature inductance. At rated
@@ -73832,13 +74912,21 @@ field current and rated rotor speed, its open-circuit voltage is 200 V. When thi
 rated speed, with half the rated field current, an un-charged 1000 μF capacitor is suddenly connected across the
 armature terminals. Assume that the speed remains unchanged during the transient. At what time (in microsecond)
 after the capacitor is connected will the voltage across it reach 25 V?
-', solution_md = '**Idea used:** the generated emf is $E \propto \phi N$, and the capacitor charges through $R_a$ like an RC circuit.
+', solution_md = '**Answer: (B) 69.3.**
 
-1. Half speed and half field (flux taken in proportion to field current): $E = 200 \times \dfrac12 \times \dfrac12 = 50$ V.
-2. $\tau = R_a C = 0.1 \times 1000 \times 10^{-6} = 100$ μs.
-3. $v_C = 50\left(1 - e^{-t/\tau}\right) = 25$ gives $e^{-t/\tau} = \dfrac12$, so $t = \tau \ln 2 = 100 \times 0.693 = 69.3$ μs.
+### The idea
+EMF = flux × speed: both halved, so a **quarter**. Then the capacitor fills through the armature resistance like any RC circuit.
 
-**Answer: (B).**
+### This question, step by step
+1. $E = \dfrac{200}4 = 50$ V
+2. 25 V is just half: $t = RC\ln2 = 0.1\cdot10^{-3}\cdot0.693 = 69.3\ \mu$s. Option **(B)**.
+
+### Why not the others
+With 100 V (only one halving) it would be 28.8 µs: the great trap. **(A)**, **(C)**, **(D)** decoys.
+
+```remember
+**Half the end value: 0.693 RC.** The numbers were made for that.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q31', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -75492,31 +76580,45 @@ The power tells the voltage $V_0$. Then one node equation tells $k$. The 5 Ω an
     VALUES (subj, tid, 'A separately excited DC motor runs at 1000 rpm on no load when its armature terminals are connected to a 200 V DC source and the rated voltage is applied to...', 'A separately excited DC motor runs at 1000 rpm on no load when its armature terminals are connected to a 200 V DC source and the rated voltage is applied to the field winding. The armature resistance of this motor is 1 Ω. The no-load armature current is
 negligible. With the motor developing its full load torque, the armature voltage is set so that the rotor speed is 500 rpm. When the load torque is reduced to 50% of the full load value under the same armature voltage conditions, the speed rises to 520 rpm.
 Neglecting the rotational losses, the full load armature current (in Ampere) is _______.
-', '**Idea used:** constant flux, so back emf $\propto$ speed and current $\propto$ torque. The armature voltage is the same in both cases.
+', '**Answer: (B) 8.**
 
-1. No load: $E = 200$ V at 1000 rpm, so 0.2 V per rpm.
-2. At 500 rpm: $E_1 = 100$ V. At 520 rpm: $E_2 = 104$ V.
-3. Full load: $V = 100 + I \times 1$. Half load: $V = 104 + \dfrac{I}{2} \times 1$.
-4. Equal: $100 + I = 104 + 0.5I$, so $0.5I = 4$ and $I = 8$ A.
+### The idea
+The voltage at the motor is the same in both cases, but unknown. Write it down twice and set equal.
 
-**In words:** half the current gives 4 V less drop, so the full current gives 8 V drop in 1 Ω.
+### This question, step by step
+1. 0.2 V per rpm: 500 rpm: 100 V, 520 rpm: 104 V
+2. $100+I = 104+\dfrac I2$
+3. $I = 8$ A. Option **(B)**.
 
-**Answer: 8 A.**
+### Why not the others
+- **(A) 4** the half-load current. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Half the torque = half the current.** The 4 V more back EMF are just the drop saved.
+```
 ', 'READY', 'NAT', 8, 8, 3, 'OFFICIAL_KEY', 'gate2015-s1-q58', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A separately excited DC motor runs at 1000 rpm on no load when its armature terminals are connected to a 200 V DC source and the rated voltage is applied to...'), stem_md = 'A separately excited DC motor runs at 1000 rpm on no load when its armature terminals are connected to a 200 V DC source and the rated voltage is applied to the field winding. The armature resistance of this motor is 1 Ω. The no-load armature current is
 negligible. With the motor developing its full load torque, the armature voltage is set so that the rotor speed is 500 rpm. When the load torque is reduced to 50% of the full load value under the same armature voltage conditions, the speed rises to 520 rpm.
 Neglecting the rotational losses, the full load armature current (in Ampere) is _______.
-', solution_md = '**Idea used:** constant flux, so back emf $\propto$ speed and current $\propto$ torque. The armature voltage is the same in both cases.
+', solution_md = '**Answer: (B) 8.**
 
-1. No load: $E = 200$ V at 1000 rpm, so 0.2 V per rpm.
-2. At 500 rpm: $E_1 = 100$ V. At 520 rpm: $E_2 = 104$ V.
-3. Full load: $V = 100 + I \times 1$. Half load: $V = 104 + \dfrac{I}{2} \times 1$.
-4. Equal: $100 + I = 104 + 0.5I$, so $0.5I = 4$ and $I = 8$ A.
+### The idea
+The voltage at the motor is the same in both cases, but unknown. Write it down twice and set equal.
 
-**In words:** half the current gives 4 V less drop, so the full current gives 8 V drop in 1 Ω.
+### This question, step by step
+1. 0.2 V per rpm: 500 rpm: 100 V, 520 rpm: 104 V
+2. $100+I = 104+\dfrac I2$
+3. $I = 8$ A. Option **(B)**.
 
-**Answer: 8 A.**
+### Why not the others
+- **(A) 4** the half-load current. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Half the torque = half the current.** The 4 V more back EMF are just the drop saved.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 8, nat_max = 8, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q58', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q58', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -75541,34 +76643,44 @@ Neglecting the rotational losses, the full load armature current (in Ampere) is 
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A DC motor has the following specifications: 10 hp, 37.5 A, 230 V; flux/pole = 0.01 Wb, number of poles = 4, number of conductors = 666, number of parallel...', 'A DC motor has the following specifications: 10 hp, 37.5 A, 230 V; flux/pole = 0.01 Wb, number of poles = 4, number of conductors = 666, number of parallel paths = 2. Armature resistance = 0.267 Ω. The armature reaction is negligible and rotational losses are
 600 W. The motor operates from a 230 V DC supply. If the motor runs at 1000 rpm, the output torque produced (in Nm) is ___________.
-', '**Idea used:** the speed is given (1000 rpm), so the back emf is fixed by the machine: $E_b = \dfrac{\phi ZNP}{60A}$. Then find the current for this speed.
+', '**Answer: (A) 57.8.**
 
-1. $E_b = \dfrac{0.01 \times 666 \times 1000 \times 4}{60 \times 2} = \dfrac{26640}{120} = 222$ V.
-2. $I_a = \dfrac{230 - 222}{0.267} = 29.96$ A.
-3. Power developed: $222 \times 29.96 = 6652$ W.
-4. Output: $6652 - 600 = 6052$ W.
-5. $\omega = \dfrac{2\pi \times 1000}{60} = 104.7$ rad/s.
-6. Torque: $\dfrac{6052}{104.7} = 57.8$ Nm.
+### The idea
+Not the rated current, but the current **at 1000 rpm** counts. So first the back EMF from the machine''s data.
 
-**Trap:** do not use the rated current 37.5 A. The motor is not at its rated load at 1000 rpm. (B) 63.5 forgets the rotational losses.
+### This question, step by step
+1. $E = \dfrac{0.01\cdot666\cdot1000\cdot4}{60\cdot2} = 222$ V
+2. $I = \dfrac{8}{0.267} = 30$ A
+3. $222\cdot30-600 = 6050$ W; ÷ 104.7 = 57.8 Nm. Option **(A)**.
 
-**Answer: 57.8 Nm** (official range 57 to 58).
+### Why not the others
+- **(B) 63.5** forgets the 600 W. The great trap.
+- **(C)**, **(D)** with 37.5 A.
+
+```remember
+$E = \dfrac{\phi ZN}{60}\cdot\dfrac PA$. **Output torque: after friction.**
+```
 ', 'READY', 'NAT', 57, 58, 3, 'OFFICIAL_KEY', 'gate2015-s1-q59', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A DC motor has the following specifications: 10 hp, 37.5 A, 230 V; flux/pole = 0.01 Wb, number of poles = 4, number of conductors = 666, number of parallel...'), stem_md = 'A DC motor has the following specifications: 10 hp, 37.5 A, 230 V; flux/pole = 0.01 Wb, number of poles = 4, number of conductors = 666, number of parallel paths = 2. Armature resistance = 0.267 Ω. The armature reaction is negligible and rotational losses are
 600 W. The motor operates from a 230 V DC supply. If the motor runs at 1000 rpm, the output torque produced (in Nm) is ___________.
-', solution_md = '**Idea used:** the speed is given (1000 rpm), so the back emf is fixed by the machine: $E_b = \dfrac{\phi ZNP}{60A}$. Then find the current for this speed.
+', solution_md = '**Answer: (A) 57.8.**
 
-1. $E_b = \dfrac{0.01 \times 666 \times 1000 \times 4}{60 \times 2} = \dfrac{26640}{120} = 222$ V.
-2. $I_a = \dfrac{230 - 222}{0.267} = 29.96$ A.
-3. Power developed: $222 \times 29.96 = 6652$ W.
-4. Output: $6652 - 600 = 6052$ W.
-5. $\omega = \dfrac{2\pi \times 1000}{60} = 104.7$ rad/s.
-6. Torque: $\dfrac{6052}{104.7} = 57.8$ Nm.
+### The idea
+Not the rated current, but the current **at 1000 rpm** counts. So first the back EMF from the machine''s data.
 
-**Trap:** do not use the rated current 37.5 A. The motor is not at its rated load at 1000 rpm. (B) 63.5 forgets the rotational losses.
+### This question, step by step
+1. $E = \dfrac{0.01\cdot666\cdot1000\cdot4}{60\cdot2} = 222$ V
+2. $I = \dfrac{8}{0.267} = 30$ A
+3. $222\cdot30-600 = 6050$ W; ÷ 104.7 = 57.8 Nm. Option **(A)**.
 
-**Answer: 57.8 Nm** (official range 57 to 58).
+### Why not the others
+- **(B) 63.5** forgets the 600 W. The great trap.
+- **(C)**, **(D)** with 37.5 A.
+
+```remember
+$E = \dfrac{\phi ZN}{60}\cdot\dfrac PA$. **Output torque: after friction.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 57, nat_max = 58, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q59', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q59', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -75593,30 +76705,40 @@ Neglecting the rotational losses, the full load armature current (in Ampere) is 
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A 200/400 V, 50 Hz, two-winding transformer is rated at 20 kVA. Its windings are connected as an auto-transformer of rating 200/600 V. A resistive load of...', 'A 200/400 V, 50 Hz, two-winding transformer is rated at 20 kVA. Its windings are connected as an auto-transformer of rating 200/600 V. A resistive load of 12 Ω is connected to the high voltage (600 V) side of the auto-transformer. The value of equivalent load
 resistance (in Ohm) as seen from low voltage side is _____.
-', '**Idea used:** a resistance is referred by the square of the voltage ratio. Use the ratio of the **auto-transformer**.
+', '**Answer: (B) 1.33.**
 
-1. Ratio: $\dfrac{600}{200} = 3$.
-2. $R'' = \dfrac{12}{3^2} = \dfrac{12}{9} = 1.33$ Ω.
+### The idea
+Seen through a transformer, a resistance shrinks by the square of the ratio. And the ratio is now 600 : 200 = 3.
 
-**Check by power:** $\dfrac{600^2}{12} = 30$ kW, and $\dfrac{200^2}{1.333} = 30$ kW.
+### This question
+$\dfrac{12}{9} = 1.33\ \Omega$. Option **(B)**.
 
-**Trap:** (C) uses the two-winding ratio 2 ($12/4$). (D) forgets the square.
+### Why not the others
+- **(C) 3** with the old ratio 2. The great trap.
+- **(D) 4** without the square. **(A)** with 4².
 
-**Answer: 1.33 Ω** (official range 1.3 to 1.4).
+```remember
+**Check: 600²/12 = 30 kW = 200²/1.33 ✓.**
+```
 ', 'READY', 'NAT', 1.3, 1.4, 2, 'OFFICIAL_KEY', 'gate2015-s1-q60', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 200/400 V, 50 Hz, two-winding transformer is rated at 20 kVA. Its windings are connected as an auto-transformer of rating 200/600 V. A resistive load of...'), stem_md = 'A 200/400 V, 50 Hz, two-winding transformer is rated at 20 kVA. Its windings are connected as an auto-transformer of rating 200/600 V. A resistive load of 12 Ω is connected to the high voltage (600 V) side of the auto-transformer. The value of equivalent load
 resistance (in Ohm) as seen from low voltage side is _____.
-', solution_md = '**Idea used:** a resistance is referred by the square of the voltage ratio. Use the ratio of the **auto-transformer**.
+', solution_md = '**Answer: (B) 1.33.**
 
-1. Ratio: $\dfrac{600}{200} = 3$.
-2. $R'' = \dfrac{12}{3^2} = \dfrac{12}{9} = 1.33$ Ω.
+### The idea
+Seen through a transformer, a resistance shrinks by the square of the ratio. And the ratio is now 600 : 200 = 3.
 
-**Check by power:** $\dfrac{600^2}{12} = 30$ kW, and $\dfrac{200^2}{1.333} = 30$ kW.
+### This question
+$\dfrac{12}{9} = 1.33\ \Omega$. Option **(B)**.
 
-**Trap:** (C) uses the two-winding ratio 2 ($12/4$). (D) forgets the square.
+### Why not the others
+- **(C) 3** with the old ratio 2. The great trap.
+- **(D) 4** without the square. **(A)** with 4².
 
-**Answer: 1.33 Ω** (official range 1.3 to 1.4).
+```remember
+**Check: 600²/12 = 30 kW = 200²/1.33 ✓.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.3, nat_max = 1.4, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q60', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q60', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -75641,26 +76763,42 @@ resistance (in Ohm) as seen from low voltage side is _____.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Two single-phase transformers T₁ and T₂ each rated at 500 kVA are operated in parallel. Percentage impedances of T₁ and T₂ are $(1 + j6)$ and $(0.8 +...', 'Two single-phase transformers T₁ and T₂ each rated at 500 kVA are operated in parallel. Percentage impedances of T₁ and T₂ are $(1 + j6)$ and $(0.8 + j4.8)$, respectively. To share a load of 1000 kVA at 0.8 lagging power factor, the contribution of T₂ (in
 kVA) is _______.
-', '**Idea used:** in parallel, the load divides in the opposite ratio of the impedances: $S_2 = S\,\dfrac{Z_1}{Z_1 + Z_2}$.
+', '**Answer: (C) 555.6.**
 
-1. Notice: $0.8 + j4.8 = 0.8 \times (1 + j6)$. So $Z_2 = 0.8Z_1$, with the same angle.
-2. $S_2 = 1000 \times \dfrac{Z_1}{Z_1 + 0.8Z_1} = \dfrac{1000}{1.8} = 555.6$ kVA.
+### The idea
+Side by side, the one with **less** impedance takes more: load divides the other way round.
 
-**Trap:** (A) 444.4 is the share of T₁. The transformer with the **smaller** impedance takes the larger share. (T₂ is overloaded here.)
+### This question, step by step
+1. $0.8+j4.8 = 0.8\,(1+j6)$: same angle, ratio 1 : 0.8
+2. $S_2 = 1000\cdot\dfrac{1}{1.8} = 555.6$ kVA. Option **(C)**.
 
-**Answer: 555.6 kVA** (official range 554 to 556).
+### Why not the others
+- **(A) 444.4** the share of T₁. The great trap.
+- **(B)** equal shares. **(D)** no.
+
+```remember
+**T₂ is overloaded by 11%:** so together they can carry only 900 kVA.
+```
 ', 'READY', 'NAT', 554, 556, 2, 'OFFICIAL_KEY', 'gate2015-s1-q61', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Two single-phase transformers T₁ and T₂ each rated at 500 kVA are operated in parallel. Percentage impedances of T₁ and T₂ are $(1 + j6)$ and $(0.8 +...'), stem_md = 'Two single-phase transformers T₁ and T₂ each rated at 500 kVA are operated in parallel. Percentage impedances of T₁ and T₂ are $(1 + j6)$ and $(0.8 + j4.8)$, respectively. To share a load of 1000 kVA at 0.8 lagging power factor, the contribution of T₂ (in
 kVA) is _______.
-', solution_md = '**Idea used:** in parallel, the load divides in the opposite ratio of the impedances: $S_2 = S\,\dfrac{Z_1}{Z_1 + Z_2}$.
+', solution_md = '**Answer: (C) 555.6.**
 
-1. Notice: $0.8 + j4.8 = 0.8 \times (1 + j6)$. So $Z_2 = 0.8Z_1$, with the same angle.
-2. $S_2 = 1000 \times \dfrac{Z_1}{Z_1 + 0.8Z_1} = \dfrac{1000}{1.8} = 555.6$ kVA.
+### The idea
+Side by side, the one with **less** impedance takes more: load divides the other way round.
 
-**Trap:** (A) 444.4 is the share of T₁. The transformer with the **smaller** impedance takes the larger share. (T₂ is overloaded here.)
+### This question, step by step
+1. $0.8+j4.8 = 0.8\,(1+j6)$: same angle, ratio 1 : 0.8
+2. $S_2 = 1000\cdot\dfrac{1}{1.8} = 555.6$ kVA. Option **(C)**.
 
-**Answer: 555.6 kVA** (official range 554 to 556).
+### Why not the others
+- **(A) 444.4** the share of T₁. The great trap.
+- **(B)** equal shares. **(D)** no.
+
+```remember
+**T₂ is overloaded by 11%:** so together they can carry only 900 kVA.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 554, nat_max = 556, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q61', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -76097,26 +77235,40 @@ A zero on the left pulls the branches to the left. Is it enough? Ask Routh.
 rated torque of 500 Nm, its speed is 180 radian/second. The motor is used to directly drive a load whose load torque
 $T_L$ depends on its rotational speed $\omega_r$ (in radian/second), such that $T_L = 2.78 \times \omega_r$. Neglecting
 rotational losses, the steady-state speed (in radian/second) of the motor, when it drives this load, is _______.
-', '**Idea used:** a shunt motor''s speed falls in a straight line with torque; the steady speed is where the motor
-line meets the load line.
+', '**Answer: (C) 180.**
 
-1. Motor line: the speed falls 20 rad/s for 500 Nm, so $\omega = 200 - 0.04\,T$.
-2. Put $T = 2.78\,\omega$: $\omega = 200 - 0.1112\,\omega$, so $\omega = \dfrac{200}{1.1112} \approx 180$ rad/s.
+### The idea
+Motor and load meet where both want the same torque. So draw two lines and find the crossing, or just try the given points.
 
-**Answer: about 180 rad/s.**
+### This question
+At 180 the motor gives 500 Nm. Load: $2.78\cdot180 = 500$ ✓. Option **(C)**.
+
+### Why not the others
+**(D) 190**: motor 250, load 528. **(B) 170**: motor 750, load 473. They do not meet.
+
+```remember
+**Try the rated point first.** By line: $\omega = 200-0.04\cdot2.78\,\omega$.
+```
 ', 'READY', 'NAT', 177, 183, 2, 'OFFICIAL_KEY', 'gate2015-s2-q31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A shunt-connected DC motor operates at its rated terminal voltage. Its no-load speed is 200 radian/second. At its rated torque of 500 Nm, its speed is 180...'), stem_md = 'A shunt-connected DC motor operates at its rated terminal voltage. Its no-load speed is 200 radian/second. At its
 rated torque of 500 Nm, its speed is 180 radian/second. The motor is used to directly drive a load whose load torque
 $T_L$ depends on its rotational speed $\omega_r$ (in radian/second), such that $T_L = 2.78 \times \omega_r$. Neglecting
 rotational losses, the steady-state speed (in radian/second) of the motor, when it drives this load, is _______.
-', solution_md = '**Idea used:** a shunt motor''s speed falls in a straight line with torque; the steady speed is where the motor
-line meets the load line.
+', solution_md = '**Answer: (C) 180.**
 
-1. Motor line: the speed falls 20 rad/s for 500 Nm, so $\omega = 200 - 0.04\,T$.
-2. Put $T = 2.78\,\omega$: $\omega = 200 - 0.1112\,\omega$, so $\omega = \dfrac{200}{1.1112} \approx 180$ rad/s.
+### The idea
+Motor and load meet where both want the same torque. So draw two lines and find the crossing, or just try the given points.
 
-**Answer: about 180 rad/s.**
+### This question
+At 180 the motor gives 500 Nm. Load: $2.78\cdot180 = 500$ ✓. Option **(C)**.
+
+### Why not the others
+**(D) 190**: motor 250, load 528. **(B) 170**: motor 750, load 473. They do not meet.
+
+```remember
+**Try the rated point first.** By line: $\omega = 200-0.04\cdot2.78\,\omega$.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 177, nat_max = 183, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q31', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -76219,28 +77371,42 @@ Nm) produced by the motor is _______.
 at a speed of 1200 rpm. If the same armature coils are reconnected to form a lap winding, what is the rated voltage
 (in volts) and power (in kW) respectively at 1200 rpm of the reconnected machine if the field circuit is left
 unchanged?
-', '**Idea used:** $E = \dfrac{\phi Z N P}{60A}$. Wave winding has $A = 2$ parallel paths; lap winding has $A = P = 4$.
+', '**Answer: (B) 115 and 5.**
 
-1. Going from 2 paths to 4 paths halves the emf: $230/2 = 115$ V.
-2. Each conductor still carries its rated current, but there are now twice as many paths, so the armature current
-   doubles.
-3. Power $= \dfrac{V}{2} \times 2I$ stays 5 kW.
+### The idea
+Wave: two parallel paths, long chains, much voltage. Lap with 4 poles: four paths, half as long, twice as many. Voltage half, current double. The copper is the same, so the power too.
 
-**Answer: (B).**
+### This question
+115 V, 5 kW: option **(B)**.
+
+### Why not the others
+- **(C)** half the power. The great trap: each conductor still carries its full current.
+- **(A)**, **(D)** voltage unchanged.
+
+```remember
+**Wave: 2 paths, high voltage. Lap: P paths, high current. Power same.** Like cells in series or parallel.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2015-s2-q33', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 4-pole, separately excited, wave wound DC machine with negligible armature resistance is rated for 230 V and 5 kW at a speed of 1200 rpm. If the same...'), stem_md = 'A 4-pole, separately excited, wave wound DC machine with negligible armature resistance is rated for 230 V and 5 kW
 at a speed of 1200 rpm. If the same armature coils are reconnected to form a lap winding, what is the rated voltage
 (in volts) and power (in kW) respectively at 1200 rpm of the reconnected machine if the field circuit is left
 unchanged?
-', solution_md = '**Idea used:** $E = \dfrac{\phi Z N P}{60A}$. Wave winding has $A = 2$ parallel paths; lap winding has $A = P = 4$.
+', solution_md = '**Answer: (B) 115 and 5.**
 
-1. Going from 2 paths to 4 paths halves the emf: $230/2 = 115$ V.
-2. Each conductor still carries its rated current, but there are now twice as many paths, so the armature current
-   doubles.
-3. Power $= \dfrac{V}{2} \times 2I$ stays 5 kW.
+### The idea
+Wave: two parallel paths, long chains, much voltage. Lap with 4 poles: four paths, half as long, twice as many. Voltage half, current double. The copper is the same, so the power too.
 
-**Answer: (B).**
+### This question
+115 V, 5 kW: option **(B)**.
+
+### Why not the others
+- **(C)** half the power. The great trap: each conductor still carries its full current.
+- **(A)**, **(D)** voltage unchanged.
+
+```remember
+**Wave: 2 paths, high voltage. Lap: P paths, high current. Power same.** Like cells in series or parallel.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q33', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -77602,33 +78768,45 @@ For a certain load demand, $P_1$ and $P_2$ have been chosen such that $dC_1/dP_1
     VALUES (subj, tid, 'A 3-phase transformer rated for 33 kV/11 kV is connected in delta/star as shown in figure. The current transformers (CTs) on low and high voltage sides have...', 'A 3-phase transformer rated for 33 kV/11 kV is connected in delta/star as shown in figure. The current transformers (CTs) on low and high voltage sides have a ratio of 500/5. Find the currents $i_1$ and $i_2$, if the fault current is 300 A as shown in figure.
 
 ![Delta/star transformer. Lines a, b, c on the left go to the delta: winding 1 from line a to line b, winding 2 from b to c, winding 3 from c to a. The star side is on the right, with its neutral earthed. A CT is on line a on each side; the CT leads only cross lines b and c. The CT currents i1 (left) and i2 (right) flow into a relay coil. The third line on the star side has an earth fault of 300 A](fig:q-gate2015-s2-q52)
-', '**Idea used:** the fault is only on one star phase. So only the delta winding on the same core carries current. Then see which lines feed that winding.
+', '**Answer: (A) $i_1 = 1/\sqrt3$ A, $i_2 = 0$ A.**
 
-1. **Star side:** the current is only in the third line. The CT is on line a, which has no current. So $i_2 = 0$.
-2. Turns ratio (phase to phase): $\dfrac{33}{11/\sqrt3} = 3\sqrt3$.
-3. Current in the third delta winding: $\dfrac{300}{3\sqrt3} = \dfrac{100}{\sqrt3}$ A.
-4. This winding is joined between lines c and a. So the current comes in on one of these lines and goes back on the other. Line a carries $\dfrac{100}{\sqrt3}$ A.
-5. CT ratio $\dfrac{500}{5} = 100$: $i_1 = \dfrac{100/\sqrt3}{100} = \dfrac{1}{\sqrt3}$ A.
+### The idea
+Fault on the third star phase. Only the delta winding on the **same limb** answers. Then see which lines feed that winding.
 
-**Remember:** an earth fault on the star side of a delta/star transformer looks like a line-to-line fault on the delta side.
+### This question, step by step
+1. Star side: CT sits on line a: no current there: $i_2 = 0$
+2. Turns ratio $\dfrac{33}{11/\sqrt3} = 3\sqrt3$: $\dfrac{300}{3\sqrt3} = 57.7$ A in winding 3 (from c to a)
+3. So line a carries it: ÷ 100: $\dfrac1{\sqrt3}$ A. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(B)** *healthy phase, so nothing on either side*: the great trap: the delta winding ends at **two** lines.
+- **(C)**, **(D)** no.
+
+```remember
+**Earth fault on one star phase → current in two delta lines.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2015-s2-q52', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 3-phase transformer rated for 33 kV/11 kV is connected in delta/star as shown in figure. The current transformers (CTs) on low and high voltage sides have...'), stem_md = 'A 3-phase transformer rated for 33 kV/11 kV is connected in delta/star as shown in figure. The current transformers (CTs) on low and high voltage sides have a ratio of 500/5. Find the currents $i_1$ and $i_2$, if the fault current is 300 A as shown in figure.
 
 ![Delta/star transformer. Lines a, b, c on the left go to the delta: winding 1 from line a to line b, winding 2 from b to c, winding 3 from c to a. The star side is on the right, with its neutral earthed. A CT is on line a on each side; the CT leads only cross lines b and c. The CT currents i1 (left) and i2 (right) flow into a relay coil. The third line on the star side has an earth fault of 300 A](fig:q-gate2015-s2-q52)
-', solution_md = '**Idea used:** the fault is only on one star phase. So only the delta winding on the same core carries current. Then see which lines feed that winding.
+', solution_md = '**Answer: (A) $i_1 = 1/\sqrt3$ A, $i_2 = 0$ A.**
 
-1. **Star side:** the current is only in the third line. The CT is on line a, which has no current. So $i_2 = 0$.
-2. Turns ratio (phase to phase): $\dfrac{33}{11/\sqrt3} = 3\sqrt3$.
-3. Current in the third delta winding: $\dfrac{300}{3\sqrt3} = \dfrac{100}{\sqrt3}$ A.
-4. This winding is joined between lines c and a. So the current comes in on one of these lines and goes back on the other. Line a carries $\dfrac{100}{\sqrt3}$ A.
-5. CT ratio $\dfrac{500}{5} = 100$: $i_1 = \dfrac{100/\sqrt3}{100} = \dfrac{1}{\sqrt3}$ A.
+### The idea
+Fault on the third star phase. Only the delta winding on the **same limb** answers. Then see which lines feed that winding.
 
-**Remember:** an earth fault on the star side of a delta/star transformer looks like a line-to-line fault on the delta side.
+### This question, step by step
+1. Star side: CT sits on line a: no current there: $i_2 = 0$
+2. Turns ratio $\dfrac{33}{11/\sqrt3} = 3\sqrt3$: $\dfrac{300}{3\sqrt3} = 57.7$ A in winding 3 (from c to a)
+3. So line a carries it: ÷ 100: $\dfrac1{\sqrt3}$ A. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(B)** *healthy phase, so nothing on either side*: the great trap: the delta winding ends at **two** lines.
+- **(C)**, **(D)** no.
+
+```remember
+**Earth fault on one star phase → current in two delta lines.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q52', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -77722,34 +78900,46 @@ For a certain load demand, $P_1$ and $P_2$ have been chosen such that $dC_1/dP_1
 magnetizing current is neglected and $\bar I_s = 100\angle0^\circ$ A, then what is the value of $\bar I_p$ in Ampere?
 
 ![Star-delta transformer. Star side: the dotted ends of the three windings go to a, b, c, the other ends are joined. Delta side: the first winding has its dot at A and its other end at B; the second has its dot at B and its other end at C; the third has its dot at C and its other end at A. Ip flows into a, Is flows out of A to the star connected load R](fig:q-gate2015-s2-q53)
-', '**Idea used:** the size follows from equal power on both sides. The angle follows from the star-delta connection. In a transformer that carries balanced positive sequence, line currents shift by the same angle as phase voltages.
+', '**Answer: (A) $50\angle30^\circ$.**
 
-1. **Size:** $\sqrt3 \times 230 \times I_p = \sqrt3 \times 115 \times 100$, so $I_p = 50$ A. Only (A) and (B) are left.
-2. **Angle:** the first pair of windings (dots at a and A) says: $V_{an}$ (star) is in phase with $V_{AB}$ (delta).
-3. In a positive sequence system $V_{AB}$ leads the phase voltage $V_A$ by 30°.
-4. So the star side phase voltage $V_{an}$ leads $V_A$ by 30°. The currents shift in the same way: $I_p$ leads $I_s$ by 30°.
-5. $\bar I_p = 50\angle30^\circ$ A.
+### The idea
+Size: same power on both sides, so half the voltage means double the current. Angle: read from the dots which star voltage stands parallel to which delta voltage.
 
-**Direct check with currents:** star current ∝ delta winding current $I_{AB}$, and $I_{AB}$ leads the line current by 30°.
+### This question, step by step
+1. $100\cdot\dfrac{115}{230} = 50$ A
+2. Winding a (star phase) is in step with winding A–B (delta **line** voltage). A line voltage runs 30° ahead of its phase voltage
+3. So the star side is 30° ahead, current too: $+30°$. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(B)** the wrong way round. The great trap.
+- **(C)** a √3 too many. **(D)** ratio upside down.
+
+```remember
+**Current turns by the same angle as the voltage.** Size from line voltages only.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2015-s2-q53', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A balanced (positive sequence) three-phase AC voltage source is connected to a balanced, star connected load through a star-delta transformer as shown in...'), stem_md = 'A balanced (positive sequence) three-phase AC voltage source is connected to a balanced, star connected load through a star-delta transformer as shown in the figure. The line-to-line voltage rating is 230 V on the star side, and 115 V on the delta side. If the
 magnetizing current is neglected and $\bar I_s = 100\angle0^\circ$ A, then what is the value of $\bar I_p$ in Ampere?
 
 ![Star-delta transformer. Star side: the dotted ends of the three windings go to a, b, c, the other ends are joined. Delta side: the first winding has its dot at A and its other end at B; the second has its dot at B and its other end at C; the third has its dot at C and its other end at A. Ip flows into a, Is flows out of A to the star connected load R](fig:q-gate2015-s2-q53)
-', solution_md = '**Idea used:** the size follows from equal power on both sides. The angle follows from the star-delta connection. In a transformer that carries balanced positive sequence, line currents shift by the same angle as phase voltages.
+', solution_md = '**Answer: (A) $50\angle30^\circ$.**
 
-1. **Size:** $\sqrt3 \times 230 \times I_p = \sqrt3 \times 115 \times 100$, so $I_p = 50$ A. Only (A) and (B) are left.
-2. **Angle:** the first pair of windings (dots at a and A) says: $V_{an}$ (star) is in phase with $V_{AB}$ (delta).
-3. In a positive sequence system $V_{AB}$ leads the phase voltage $V_A$ by 30°.
-4. So the star side phase voltage $V_{an}$ leads $V_A$ by 30°. The currents shift in the same way: $I_p$ leads $I_s$ by 30°.
-5. $\bar I_p = 50\angle30^\circ$ A.
+### The idea
+Size: same power on both sides, so half the voltage means double the current. Angle: read from the dots which star voltage stands parallel to which delta voltage.
 
-**Direct check with currents:** star current ∝ delta winding current $I_{AB}$, and $I_{AB}$ leads the line current by 30°.
+### This question, step by step
+1. $100\cdot\dfrac{115}{230} = 50$ A
+2. Winding a (star phase) is in step with winding A–B (delta **line** voltage). A line voltage runs 30° ahead of its phase voltage
+3. So the star side is 30° ahead, current too: $+30°$. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(B)** the wrong way round. The great trap.
+- **(C)** a √3 too many. **(D)** ratio upside down.
+
+```remember
+**Current turns by the same angle as the voltage.** Size from line voltages only.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q53', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -78088,30 +79278,44 @@ $L+L-2L = 0$. Option **(A)**.
 2\angle30^\circ$ A and $\bar I_3 = 2\angle150^\circ$ A, then what is the value of the current $\bar I_1$ in Ampere?
 
 ![Primary N1 fed by an AC source with I1 into the dot. Two secondaries N2 and N3, each with its own load; I2 and I3 leave the dotted ends](fig:q-gate2015-s2-q57)
-', '**Idea used:** without magnetizing current, the ampere-turns balance: $N_1I_1 = N_2I_2 + N_3I_3$.
+', '**Answer: (A) $1\angle90^\circ$.**
 
-1. $100I_1 = 50(2\angle30^\circ + 2\angle150^\circ)$.
-2. Add the phasors: the horizontal parts cancel ($\cos30^\circ$ and $\cos150^\circ$). The vertical parts: $2 \times 0.5 + 2 \times 0.5 = 2$. Sum $= 2\angle90^\circ$.
-3. $I_1 = \dfrac{50 \times 2\angle90^\circ}{100} = 1\angle90^\circ$ A.
+### The idea
+Ampere-turns must balance. The two secondary currents are phasors: first add them as arrows.
 
-**Directions:** $I_1$ enters a dot, $I_2$ and $I_3$ leave the dots. So there is no minus sign.
+### This question, step by step
+1. $2\angle30°+2\angle150° = 2\angle90°$ (sideways cancels)
+2. $\dfrac{50}{100}\cdot2 = 1\angle90°$. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(C)**, **(D) 4** add the sizes. The trap.
+- **(B)** opposite sign: but $I_1$ goes into the dot and the others come out.
+
+```remember
+**Two equal arrows 120° apart: sum equals one of them, in the middle.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2015-s2-q57', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A three-winding transformer is connected to an AC voltage source as shown in the figure. The number of turns are as follows: $N1 = 100$, $N2 = 50$, $N3 =...'), stem_md = 'A three-winding transformer is connected to an AC voltage source as shown in the figure. The number of turns are as follows: $N_1 = 100$, $N_2 = 50$, $N_3 = 50$. If the magnetizing current is neglected, and the currents in two windings are $\bar I_2 =
 2\angle30^\circ$ A and $\bar I_3 = 2\angle150^\circ$ A, then what is the value of the current $\bar I_1$ in Ampere?
 
 ![Primary N1 fed by an AC source with I1 into the dot. Two secondaries N2 and N3, each with its own load; I2 and I3 leave the dotted ends](fig:q-gate2015-s2-q57)
-', solution_md = '**Idea used:** without magnetizing current, the ampere-turns balance: $N_1I_1 = N_2I_2 + N_3I_3$.
+', solution_md = '**Answer: (A) $1\angle90^\circ$.**
 
-1. $100I_1 = 50(2\angle30^\circ + 2\angle150^\circ)$.
-2. Add the phasors: the horizontal parts cancel ($\cos30^\circ$ and $\cos150^\circ$). The vertical parts: $2 \times 0.5 + 2 \times 0.5 = 2$. Sum $= 2\angle90^\circ$.
-3. $I_1 = \dfrac{50 \times 2\angle90^\circ}{100} = 1\angle90^\circ$ A.
+### The idea
+Ampere-turns must balance. The two secondary currents are phasors: first add them as arrows.
 
-**Directions:** $I_1$ enters a dot, $I_2$ and $I_3$ leave the dots. So there is no minus sign.
+### This question, step by step
+1. $2\angle30°+2\angle150° = 2\angle90°$ (sideways cancels)
+2. $\dfrac{50}{100}\cdot2 = 1\angle90°$. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(C)**, **(D) 4** add the sizes. The trap.
+- **(B)** opposite sign: but $I_1$ goes into the dot and the others come out.
+
+```remember
+**Two equal arrows 120° apart: sum equals one of them, in the middle.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q57', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q57', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -78179,30 +79383,44 @@ $L+L-2L = 0$. Option **(A)**.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'With an armature voltage of 100 V and rated field winding voltage, the speed of a separately excited DC motor driving a fan is 1000 rpm, and its armature...', 'With an armature voltage of 100 V and rated field winding voltage, the speed of a separately excited DC motor driving a fan is 1000 rpm, and its armature current is 10 A. The armature resistance is 1 Ω. The load torque of the fan load is proportional to the
 square of the rotor speed. Neglecting rotational losses, the value of the armature voltage (in Volt) which will reduce the rotor speed to 500 rpm is ______.
-', '**Idea used:** constant flux: $E_b \propto N$ and $I_a \propto T$. For the fan, $T \propto N^2$.
+', '**Answer: (B) 47.5.**
 
-1. At 1000 rpm: $E_b = 100 - 10 \times 1 = 90$ V.
-2. At 500 rpm: $E_b = 45$ V.
-3. Torque: $\left(\dfrac{1}{2}\right)^2 = \dfrac{1}{4}$. Current: $\dfrac{10}{4} = 2.5$ A.
-4. $V = 45 + 2.5 \times 1 = 47.5$ V.
+### The idea
+A fan: half the speed needs only a quarter of the torque, so a quarter of the current.
 
-**Trap:** (D) 55 V keeps the current at 10 A. (C) 50 V just halves the voltage.
+### This question, step by step
+1. Back EMF: 90 → 45 V
+2. Current: 10 → 2.5 A
+3. $45+2.5 = 47.5$ V. Option **(B)**.
 
-**Answer: 47.5 V.**
+### Why not the others
+- **(C) 50** just half. The great trap.
+- **(D) 55** old current. **(A)** forgets the drop.
+
+```remember
+**Fan and pump: torque ∝ speed², power ∝ speed³.** That is why a drive saves so much.
+```
 ', 'READY', 'NAT', 47.5, 47.5, 2, 'OFFICIAL_KEY', 'gate2015-s2-q58', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'With an armature voltage of 100 V and rated field winding voltage, the speed of a separately excited DC motor driving a fan is 1000 rpm, and its armature...'), stem_md = 'With an armature voltage of 100 V and rated field winding voltage, the speed of a separately excited DC motor driving a fan is 1000 rpm, and its armature current is 10 A. The armature resistance is 1 Ω. The load torque of the fan load is proportional to the
 square of the rotor speed. Neglecting rotational losses, the value of the armature voltage (in Volt) which will reduce the rotor speed to 500 rpm is ______.
-', solution_md = '**Idea used:** constant flux: $E_b \propto N$ and $I_a \propto T$. For the fan, $T \propto N^2$.
+', solution_md = '**Answer: (B) 47.5.**
 
-1. At 1000 rpm: $E_b = 100 - 10 \times 1 = 90$ V.
-2. At 500 rpm: $E_b = 45$ V.
-3. Torque: $\left(\dfrac{1}{2}\right)^2 = \dfrac{1}{4}$. Current: $\dfrac{10}{4} = 2.5$ A.
-4. $V = 45 + 2.5 \times 1 = 47.5$ V.
+### The idea
+A fan: half the speed needs only a quarter of the torque, so a quarter of the current.
 
-**Trap:** (D) 55 V keeps the current at 10 A. (C) 50 V just halves the voltage.
+### This question, step by step
+1. Back EMF: 90 → 45 V
+2. Current: 10 → 2.5 A
+3. $45+2.5 = 47.5$ V. Option **(B)**.
 
-**Answer: 47.5 V.**
+### Why not the others
+- **(C) 50** just half. The great trap.
+- **(D) 55** old current. **(A)** forgets the drop.
+
+```remember
+**Fan and pump: torque ∝ speed², power ∝ speed³.** That is why a drive saves so much.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 47.5, nat_max = 47.5, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q58', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q58', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -78326,18 +79544,21 @@ it occurs at 15% slip. The actual rotor resistance is 0.03 Ω/phase. The value o
 ![Two transformer banks on the same supply. In both, the primaries A, B, C are in delta. Upper bank: secondaries a, b, c also in delta, with line voltage V1. Lower bank: secondaries in star (a1, b1, c1 joined), with line voltage V2](fig:q-gate2015-s2-q61)
 
 The phase difference (in degree) between voltages $V_1$ and $V_2$ is _______.
-', '**Idea used:** the voltage in each secondary **winding** is in phase with its primary winding. Then see how the line voltage is made from the windings.
+', '**Answer: (B) 30.**
 
-1. Both primaries are in delta on the same supply. So the windings of both banks have the same voltages.
-2. Upper bank, delta secondary: line voltage = one winding voltage. No shift.
-3. Lower bank, star secondary: line voltage = difference of two winding voltages. This is $\sqrt3$ times larger and shifted by 30°.
-4. So $V_1$ and $V_2$ differ by 30°.
+### The idea
+All windings of both banks have the same voltages. Only the way they are joined differs. Delta: line = one winding. Star: line = difference of two windings.
 
-**Remember:** delta-delta and star-star: 0° (or 180°). Delta-star and star-delta: 30°. So these two banks can never run in parallel.
+### This question
+The difference of two phasors stands 30° away from each: option **(B)**.
 
-(The paper draws every winding. Here each group is a box with its connection written in it.)
+### Why not the others
+- **(A) 0** same supply, so same angle. The great trap.
+- **(C)**, **(D)** no.
 
-**Answer: 30°.**
+```remember
+**That is how a 12-pulse rectifier is fed:** one bank Dd, one Dy, 30° apart.
+```
 ', 'READY', 'NAT', 30, 30, 2, 'OFFICIAL_KEY', 'gate2015-s2-q61', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Two three-phase transformers are realized using single-phase transformers as shown in the figure. The phase difference (in degree) between voltages $V1$ and...'), stem_md = 'Two three-phase transformers are realized using single-phase transformers as shown in the figure.
@@ -78345,18 +79566,21 @@ The phase difference (in degree) between voltages $V_1$ and $V_2$ is _______.
 ![Two transformer banks on the same supply. In both, the primaries A, B, C are in delta. Upper bank: secondaries a, b, c also in delta, with line voltage V1. Lower bank: secondaries in star (a1, b1, c1 joined), with line voltage V2](fig:q-gate2015-s2-q61)
 
 The phase difference (in degree) between voltages $V_1$ and $V_2$ is _______.
-', solution_md = '**Idea used:** the voltage in each secondary **winding** is in phase with its primary winding. Then see how the line voltage is made from the windings.
+', solution_md = '**Answer: (B) 30.**
 
-1. Both primaries are in delta on the same supply. So the windings of both banks have the same voltages.
-2. Upper bank, delta secondary: line voltage = one winding voltage. No shift.
-3. Lower bank, star secondary: line voltage = difference of two winding voltages. This is $\sqrt3$ times larger and shifted by 30°.
-4. So $V_1$ and $V_2$ differ by 30°.
+### The idea
+All windings of both banks have the same voltages. Only the way they are joined differs. Delta: line = one winding. Star: line = difference of two windings.
 
-**Remember:** delta-delta and star-star: 0° (or 180°). Delta-star and star-delta: 30°. So these two banks can never run in parallel.
+### This question
+The difference of two phasors stands 30° away from each: option **(B)**.
 
-(The paper draws every winding. Here each group is a box with its connection written in it.)
+### Why not the others
+- **(A) 0** same supply, so same angle. The great trap.
+- **(C)**, **(D)** no.
 
-**Answer: 30°.**
+```remember
+**That is how a 12-pulse rectifier is fed:** one bank Dd, one Dy, 30° apart.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 30, nat_max = 30, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q61', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -80688,39 +81912,41 @@ the answer a lot. Option B forgets to divide $3X_n$ by 3; option C leaves out th
     VALUES (subj, tid, 'If the star side of the star-delta transformer shown in the figure is excited by a negative sequence voltage, then', 'If the star side of the star-delta transformer shown in the figure is excited by a negative sequence voltage, then
 
 ![Star-delta transformer. Star windings A-N, B-N, C-N with dots at the A, B, C ends. Delta windings: a-b parallel to the A winding with its dot at the a end, b-c parallel to the B winding with its dot at the b end, c-a parallel to the C winding with its dot at the c end](fig:q-gate2016-s1-q42)
-', '**Idea used:** windings drawn parallel are on the same limb, and the dots say which ends are in phase. Then compare a line
-voltage of the star side with the matching delta-side voltage.
+', '**Answer: (D) $V_{AB}$ lags $V_{ab}$ by 30°.**
 
-1. **Read the dots:** the delta winding between a and b lies parallel to the A winding, with dots at the A end and the a end.
-   So $V_{ab}$ is in phase with the star **phase** voltage $V_{AN}$.
-2. **Star side:** $V_{AB} = V_{AN} - V_{BN}$.
-   - For **positive** sequence ($V_{BN}$ lags $V_{AN}$ by 120°), $V_{AB} = \sqrt3\,V_{AN}\angle{+30^\circ}$: it leads $V_{AN}$ by 30°.
-   - For **negative** sequence ($V_{BN}$ leads $V_{AN}$ by 120°), $V_{AB} = \sqrt3\,V_{AN}\angle{-30^\circ}$: it **lags** $V_{AN}$ by 30°.
-3. Since $V_{ab}$ is in phase with $V_{AN}$, under negative sequence $V_{AB}$ **lags** $V_{ab}$ by 30°.
+### The idea
+By the dots $V_{ab}$ is in step with the star **phase** voltage $V_{AN}$. How does the star line voltage $V_{AB}$ stand to $V_{AN}$? With the usual sequence 30° ahead, with the negative one 30° **behind**.
 
-**Rule worth remembering:** a star-delta transformer shifts positive-sequence voltages by $+30^\circ$ one way and
-negative-sequence voltages by the same 30° the **other** way. It can never be 60° (A and B are out at once).
+### This question
+Negative: behind: option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(C)** for positive sequence. The great trap: read *negative*.
+- **(A)**, **(B)** 60° never with star-delta.
+
+```remember
+**Negative sequence turns the sign of the shift:** +30° ↔ −30°. Important for fault studies.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2016-s1-q42', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'If the star side of the star-delta transformer shown in the figure is excited by a negative sequence voltage, then'), stem_md = 'If the star side of the star-delta transformer shown in the figure is excited by a negative sequence voltage, then
 
 ![Star-delta transformer. Star windings A-N, B-N, C-N with dots at the A, B, C ends. Delta windings: a-b parallel to the A winding with its dot at the a end, b-c parallel to the B winding with its dot at the b end, c-a parallel to the C winding with its dot at the c end](fig:q-gate2016-s1-q42)
-', solution_md = '**Idea used:** windings drawn parallel are on the same limb, and the dots say which ends are in phase. Then compare a line
-voltage of the star side with the matching delta-side voltage.
+', solution_md = '**Answer: (D) $V_{AB}$ lags $V_{ab}$ by 30°.**
 
-1. **Read the dots:** the delta winding between a and b lies parallel to the A winding, with dots at the A end and the a end.
-   So $V_{ab}$ is in phase with the star **phase** voltage $V_{AN}$.
-2. **Star side:** $V_{AB} = V_{AN} - V_{BN}$.
-   - For **positive** sequence ($V_{BN}$ lags $V_{AN}$ by 120°), $V_{AB} = \sqrt3\,V_{AN}\angle{+30^\circ}$: it leads $V_{AN}$ by 30°.
-   - For **negative** sequence ($V_{BN}$ leads $V_{AN}$ by 120°), $V_{AB} = \sqrt3\,V_{AN}\angle{-30^\circ}$: it **lags** $V_{AN}$ by 30°.
-3. Since $V_{ab}$ is in phase with $V_{AN}$, under negative sequence $V_{AB}$ **lags** $V_{ab}$ by 30°.
+### The idea
+By the dots $V_{ab}$ is in step with the star **phase** voltage $V_{AN}$. How does the star line voltage $V_{AB}$ stand to $V_{AN}$? With the usual sequence 30° ahead, with the negative one 30° **behind**.
 
-**Rule worth remembering:** a star-delta transformer shifts positive-sequence voltages by $+30^\circ$ one way and
-negative-sequence voltages by the same 30° the **other** way. It can never be 60° (A and B are out at once).
+### This question
+Negative: behind: option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(C)** for positive sequence. The great trap: read *negative*.
+- **(A)**, **(B)** 60° never with star-delta.
+
+```remember
+**Negative sequence turns the sign of the shift:** +30° ↔ −30°. Important for fault studies.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q42', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -80964,38 +82190,44 @@ $m_a \times V_{dc} = 400$ V (20 A).
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A DC shunt generator delivers 45 A at a terminal voltage of 220 V. The armature and the shunt field resistances are 0.01 Ω and 44 Ω respectively. The stray...', 'A DC shunt generator delivers 45 A at a terminal voltage of 220 V. The armature and the shunt field resistances are 0.01 Ω and 44 Ω
 respectively. The stray losses are 375 W. The percentage efficiency of the DC generator is ____________.
-', '**Idea used:** efficiency $= \dfrac{\text{output}}{\text{output} + \text{losses}}$. In a shunt generator the armature supplies the load
-**and** the field.
+', '**Answer: (A) 86.8.**
 
-1. Field current $I_{sh} = 220 \div 44 = 5$ A. Armature current $I_a = 45 + 5 = 50$ A.
-2. Armature copper loss $= 50^2 \times 0.01 = 25$ W.
-3. Field copper loss $= 220 \times 5 = 1100$ W.
-4. Stray loss $= 375$ W. Total loss $= 25 + 1100 + 375 = 1500$ W.
-5. Output $= 220 \times 45 = 9900$ W.
-6. Efficiency $= \dfrac{9900}{9900 + 1500} = \dfrac{9900}{11\,400} \approx 86.8\%$.
+### The idea
+A shunt generator feeds its own field too. So the armature carries more than the load. Then add all losses.
 
-**Without a calculator:** $\dfrac{9900}{11\,400} = \dfrac{99}{114} \approx 0.87$. The big loss is the field (1100 W); forgetting it gives
-about 96% (option B).
+### This question, step by step
+1. Field 5 A, armature 50 A
+2. Losses: $50^2\cdot0.01 = 25$; $220\cdot5 = 1100$; stray 375: 1500 W
+3. $\dfrac{9900}{11400} = 86.8\%$. Option **(A)**.
 
-**Answer: about 86.8%.**
+### Why not the others
+- **(B) 96.1** forgets the field loss. The great trap: it is the largest.
+- **(C)** forgets the stray losses. **(D)** divides 1500 by the output.
+
+```remember
+**Efficiency = out ÷ (out + losses).** 1500 of 11 400 = 13.2% lost.
+```
 ', 'READY', 'NAT', 86, 88, 2, 'OFFICIAL_KEY', 'gate2016-s1-q47', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A DC shunt generator delivers 45 A at a terminal voltage of 220 V. The armature and the shunt field resistances are 0.01 Ω and 44 Ω respectively. The stray...'), stem_md = 'A DC shunt generator delivers 45 A at a terminal voltage of 220 V. The armature and the shunt field resistances are 0.01 Ω and 44 Ω
 respectively. The stray losses are 375 W. The percentage efficiency of the DC generator is ____________.
-', solution_md = '**Idea used:** efficiency $= \dfrac{\text{output}}{\text{output} + \text{losses}}$. In a shunt generator the armature supplies the load
-**and** the field.
+', solution_md = '**Answer: (A) 86.8.**
 
-1. Field current $I_{sh} = 220 \div 44 = 5$ A. Armature current $I_a = 45 + 5 = 50$ A.
-2. Armature copper loss $= 50^2 \times 0.01 = 25$ W.
-3. Field copper loss $= 220 \times 5 = 1100$ W.
-4. Stray loss $= 375$ W. Total loss $= 25 + 1100 + 375 = 1500$ W.
-5. Output $= 220 \times 45 = 9900$ W.
-6. Efficiency $= \dfrac{9900}{9900 + 1500} = \dfrac{9900}{11\,400} \approx 86.8\%$.
+### The idea
+A shunt generator feeds its own field too. So the armature carries more than the load. Then add all losses.
 
-**Without a calculator:** $\dfrac{9900}{11\,400} = \dfrac{99}{114} \approx 0.87$. The big loss is the field (1100 W); forgetting it gives
-about 96% (option B).
+### This question, step by step
+1. Field 5 A, armature 50 A
+2. Losses: $50^2\cdot0.01 = 25$; $220\cdot5 = 1100$; stray 375: 1500 W
+3. $\dfrac{9900}{11400} = 86.8\%$. Option **(A)**.
 
-**Answer: about 86.8%.**
+### Why not the others
+- **(B) 96.1** forgets the field loss. The great trap: it is the largest.
+- **(C)** forgets the stray losses. **(D)** divides 1500 by the output.
+
+```remember
+**Efficiency = out ÷ (out + losses).** 1500 of 11 400 = 13.2% lost.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 86, nat_max = 88, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q47', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -83790,34 +85022,40 @@ uses $V^2$; 18.4 A and 55.1 A bring in a $\sqrt 3$ that is not needed (both curr
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A single-phase, 2 kVA, 100/200 V transformer is reconnected as an auto-transformer such that its kVA rating is maximum. The new rating, in kVA, is .', 'A single-phase, 2 kVA, 100/200 V transformer is reconnected as an auto-transformer such that its kVA rating is maximum. The new
 rating, in kVA, is ______.
-', '**Idea used:** as an auto-transformer, each winding still carries only its own rated current. Connect the two windings in series
-(additive). The output side carries the current of the **series** winding.
+', '**Answer: (A) 6.**
 
-1. Rated currents: 100 V winding $= 2000/100 = 20$ A; 200 V winding $= 2000/200 = 10$ A.
-2. Best choice: the 100 V winding is the series part (carries 20 A), the 200 V winding is common. That gives 200/300 V.
-3. Rating $= 300\ \text{V} \times 20\ \text{A} = 6$ kVA.
-4. The other way (100 V common, 200 V series): $300 \times 10 = 3$ kVA. Smaller.
+### The idea
+There are two ways: put the 100 V or the 200 V winding in series. The series one gives the current. The 100 V winding carries more current (20 A), so take that.
 
-**Without a calculator:** auto rating $= \text{two-winding rating} \times \dfrac{V_{HV}}{V_{series}} = 2 \times \dfrac{300}{100} = 6$.
-Option B is the other connection.
+### This question
+$300\cdot20 = 6$ kVA. Option **(A)**.
 
-**Answer: 6 kVA.**
+### Why not the others
+- **(B) 3** with the 200 V winding in series (10 A). The great trap: *maximum*.
+- **(C)** $200\cdot20$. **(D)** old.
+
+```remember
+**Most kVA: the low-voltage winding in series.** Rating = 2·300/100.
+```
 ', 'READY', 'NAT', 5.9, 6.1, 2, 'OFFICIAL_KEY', 'gate2016-s2-q44', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A single-phase, 2 kVA, 100/200 V transformer is reconnected as an auto-transformer such that its kVA rating is maximum. The new rating, in kVA, is .'), stem_md = 'A single-phase, 2 kVA, 100/200 V transformer is reconnected as an auto-transformer such that its kVA rating is maximum. The new
 rating, in kVA, is ______.
-', solution_md = '**Idea used:** as an auto-transformer, each winding still carries only its own rated current. Connect the two windings in series
-(additive). The output side carries the current of the **series** winding.
+', solution_md = '**Answer: (A) 6.**
 
-1. Rated currents: 100 V winding $= 2000/100 = 20$ A; 200 V winding $= 2000/200 = 10$ A.
-2. Best choice: the 100 V winding is the series part (carries 20 A), the 200 V winding is common. That gives 200/300 V.
-3. Rating $= 300\ \text{V} \times 20\ \text{A} = 6$ kVA.
-4. The other way (100 V common, 200 V series): $300 \times 10 = 3$ kVA. Smaller.
+### The idea
+There are two ways: put the 100 V or the 200 V winding in series. The series one gives the current. The 100 V winding carries more current (20 A), so take that.
 
-**Without a calculator:** auto rating $= \text{two-winding rating} \times \dfrac{V_{HV}}{V_{series}} = 2 \times \dfrac{300}{100} = 6$.
-Option B is the other connection.
+### This question
+$300\cdot20 = 6$ kVA. Option **(A)**.
 
-**Answer: 6 kVA.**
+### Why not the others
+- **(B) 3** with the 200 V winding in series (10 A). The great trap: *maximum*.
+- **(C)** $200\cdot20$. **(D)** old.
+
+```remember
+**Most kVA: the low-voltage winding in series.** Rating = 2·300/100.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 5.9, nat_max = 6.1, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q44', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -84287,35 +85525,43 @@ Bottom from ζ and $\omega_n$. Top such that at $s = 0$ just the end value comes
     VALUES (subj, tid, 'Three single-phase transformers are connected to form a delta-star three-phase transformer of 110 kV/11 kV. The transformer supplies at 11 kV a load of 8 MW...', 'Three single-phase transformers are connected to form a delta-star three-phase transformer of 110 kV/11 kV. The transformer supplies
 at 11 kV a load of 8 MW at 0.8 p.f. lagging to a nearby plant. Neglect the transformer losses. The ratio of phase currents in delta
 side to star side is
-', '**Idea used:** each single-phase unit sees its own **phase** voltage on each side. Its currents are in the inverse ratio of those
-voltages. The load details (8 MW, 0.8 p.f.) are not needed.
+', '**Answer: (A) $1 : 10\sqrt3$.**
 
-1. Delta side: phase voltage = line voltage = 110 kV.
-2. Star side: phase voltage $= \dfrac{11}{\sqrt3}$ kV.
-3. Turns ratio per unit $= \dfrac{110}{11/\sqrt3} = 10\sqrt3$.
-4. Currents go the other way: $I_{\Delta\,ph} : I_{Y\,ph} = 1 : 10\sqrt3$.
+### The idea
+Each single unit knows only its own two voltages. Currents stand the other way round to them. The load data are not needed.
 
-**Without a calculator:** high voltage side, low current. Option C uses the line-voltage ratio (10) and forgets the delta-star
-$\sqrt3$; option B turns the ratio upside down.
+### This question, step by step
+1. Delta phase: 110 kV. Star phase: $\dfrac{11}{\sqrt3}$ kV
+2. Voltage $10\sqrt3:1$, so current $1:10\sqrt3$. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(B)** the voltages. The trap.
+- **(C)** line values without √3. **(D)** no.
+
+```remember
+**Phase to phase = turns ratio.** Always the first step.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s2-q51', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Three single-phase transformers are connected to form a delta-star three-phase transformer of 110 kV/11 kV. The transformer supplies at 11 kV a load of 8 MW...'), stem_md = 'Three single-phase transformers are connected to form a delta-star three-phase transformer of 110 kV/11 kV. The transformer supplies
 at 11 kV a load of 8 MW at 0.8 p.f. lagging to a nearby plant. Neglect the transformer losses. The ratio of phase currents in delta
 side to star side is
-', solution_md = '**Idea used:** each single-phase unit sees its own **phase** voltage on each side. Its currents are in the inverse ratio of those
-voltages. The load details (8 MW, 0.8 p.f.) are not needed.
+', solution_md = '**Answer: (A) $1 : 10\sqrt3$.**
 
-1. Delta side: phase voltage = line voltage = 110 kV.
-2. Star side: phase voltage $= \dfrac{11}{\sqrt3}$ kV.
-3. Turns ratio per unit $= \dfrac{110}{11/\sqrt3} = 10\sqrt3$.
-4. Currents go the other way: $I_{\Delta\,ph} : I_{Y\,ph} = 1 : 10\sqrt3$.
+### The idea
+Each single unit knows only its own two voltages. Currents stand the other way round to them. The load data are not needed.
 
-**Without a calculator:** high voltage side, low current. Option C uses the line-voltage ratio (10) and forgets the delta-star
-$\sqrt3$; option B turns the ratio upside down.
+### This question, step by step
+1. Delta phase: 110 kV. Star phase: $\dfrac{11}{\sqrt3}$ kV
+2. Voltage $10\sqrt3:1$, so current $1:10\sqrt3$. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(B)** the voltages. The trap.
+- **(C)** line values without √3. **(D)** no.
+
+```remember
+**Phase to phase = turns ratio.** Always the first step.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q51', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -86471,32 +87717,44 @@ machine A and machine B are 1 Ω and 3 Ω, respectively. Assuming the magnetic c
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A 220 V DC series motor runs drawing a current of 30 A from the supply. Armature and field circuit resistances are 0.4 Ω and 0.1 Ω, respectively. The load...', 'A 220 V DC series motor runs drawing a current of 30 A from the supply. Armature and field circuit resistances are 0.4 Ω and 0.1 Ω, respectively. The load torque varies as the square of the speed. The flux in the motor may be taken as being proportional to the
 armature current. To reduce the speed of the motor by 50%, the resistance in ohms that should be added in series with the armature is _______. (Give the answer up to two decimal places.)
-', '**Idea used:** series motor: $\phi \propto I$, so $T \propto I^2$ and $E_b \propto IN$. The load: $T \propto N^2$. So $I \propto N$.
+', '**Answer: (B) 10.75.**
 
-1. Half speed: $I_2 = 15$ A.
-2. First case: $E_1 = 220 - 30 \times 0.5 = 205$ V.
-3. $\dfrac{E_2}{E_1} = \dfrac{I_2N_2}{I_1N_1} = \dfrac{1}{2} \times \dfrac{1}{2} = \dfrac{1}{4}$, so $E_2 = 51.25$ V.
-4. Total resistance: $\dfrac{220 - 51.25}{15} = \dfrac{168.75}{15} = 11.25$ Ω.
-5. Added: $11.25 - 0.5 = 10.75$ Ω.
+### The idea
+Series motor: $T\propto I^2$. Load: $T\propto N^2$. So current goes just like speed: half and half.
 
-**Trap:** (C) is the total, not the added resistance.
+### This question, step by step
+1. $I = 15$ A; $E_1 = 220-15 = 205$ V
+2. $E\propto IN$: a quarter: 51.25 V
+3. $\dfrac{168.75}{15} = 11.25$; minus 0.5: 10.75. Option **(B)**.
 
-**Answer: 10.75 Ω** (official range 9.5 to 12).
+### Why not the others
+- **(C) 11.25** forgets the own 0.5. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**In the series motor E falls twice: by speed and by current.**
+```
 ', 'READY', 'NAT', 9.5, 12, 3, 'OFFICIAL_KEY', 'gate2017-s1-q47', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 220 V DC series motor runs drawing a current of 30 A from the supply. Armature and field circuit resistances are 0.4 Ω and 0.1 Ω, respectively. The load...'), stem_md = 'A 220 V DC series motor runs drawing a current of 30 A from the supply. Armature and field circuit resistances are 0.4 Ω and 0.1 Ω, respectively. The load torque varies as the square of the speed. The flux in the motor may be taken as being proportional to the
 armature current. To reduce the speed of the motor by 50%, the resistance in ohms that should be added in series with the armature is _______. (Give the answer up to two decimal places.)
-', solution_md = '**Idea used:** series motor: $\phi \propto I$, so $T \propto I^2$ and $E_b \propto IN$. The load: $T \propto N^2$. So $I \propto N$.
+', solution_md = '**Answer: (B) 10.75.**
 
-1. Half speed: $I_2 = 15$ A.
-2. First case: $E_1 = 220 - 30 \times 0.5 = 205$ V.
-3. $\dfrac{E_2}{E_1} = \dfrac{I_2N_2}{I_1N_1} = \dfrac{1}{2} \times \dfrac{1}{2} = \dfrac{1}{4}$, so $E_2 = 51.25$ V.
-4. Total resistance: $\dfrac{220 - 51.25}{15} = \dfrac{168.75}{15} = 11.25$ Ω.
-5. Added: $11.25 - 0.5 = 10.75$ Ω.
+### The idea
+Series motor: $T\propto I^2$. Load: $T\propto N^2$. So current goes just like speed: half and half.
 
-**Trap:** (C) is the total, not the added resistance.
+### This question, step by step
+1. $I = 15$ A; $E_1 = 220-15 = 205$ V
+2. $E\propto IN$: a quarter: 51.25 V
+3. $\dfrac{168.75}{15} = 11.25$; minus 0.5: 10.75. Option **(B)**.
 
-**Answer: 10.75 Ω** (official range 9.5 to 12).
+### Why not the others
+- **(C) 11.25** forgets the own 0.5. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**In the series motor E falls twice: by speed and by current.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 9.5, nat_max = 12, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '47', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -86521,30 +87779,44 @@ armature current. To reduce the speed of the motor by 50%, the resistance in ohm
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A three-phase, three winding Δ/Δ/Y (1.1 kV/6.6 kV/400 V) transformer is energized from AC mains at the 1.1 kV side. It supplies 900 kVA load at 0.8 power...', 'A three-phase, three winding Δ/Δ/Y (1.1 kV/6.6 kV/400 V) transformer is energized from AC mains at the 1.1 kV side. It supplies 900 kVA load at 0.8 power factor lag from the 6.6 kV winding and 300 kVA load at 0.6 power factor lag from the 400 V winding. The
 RMS line current in ampere drawn by the 1.1 kV winding from the mains is _______. (Give the answer up to one decimal place.)
-', '**Idea used:** kVA with different power factors cannot be added directly. Add kW and kVAR separately.
+', '**Answer: (C) 625.1.**
 
-1. kW: $900 \times 0.8 + 300 \times 0.6 = 720 + 180 = 900$.
-2. kVAR: $900 \times 0.6 + 300 \times 0.8 = 540 + 240 = 780$.
-3. kVA: $\sqrt{900^2 + 780^2} = 1191$.
-4. $I = \dfrac{1191}{\sqrt3 \times 1.1} = 625.1$ A.
+### The idea
+Two loads with different angles: kVA must not be added. Add kW with kW and kVAR with kVAR.
 
-**Trap:** (D) 629.8 A adds 900 + 300 = 1200 kVA directly.
+### This question, step by step
+1. kW: $720+180 = 900$
+2. kVAR: $540+240 = 780$
+3. kVA: 1191; $\dfrac{1191}{\sqrt3\cdot1.1} = 625.1$ A. Option **(C)**.
 
-**Answer: 625.1 A** (official range 620 to 630).
+### Why not the others
+- **(D) 629.8** from 900 + 300 = 1200. The great trap.
+- **(A) 472.4** only the 900 kW. **(B)** no.
+
+```remember
+**Three windings: the primary carries the sum of both, as arrows.**
+```
 ', 'READY', 'NAT', 620, 630, 2, 'OFFICIAL_KEY', 'gate2017-s1-q48', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A three-phase, three winding Δ/Δ/Y (1.1 kV/6.6 kV/400 V) transformer is energized from AC mains at the 1.1 kV side. It supplies 900 kVA load at 0.8 power...'), stem_md = 'A three-phase, three winding Δ/Δ/Y (1.1 kV/6.6 kV/400 V) transformer is energized from AC mains at the 1.1 kV side. It supplies 900 kVA load at 0.8 power factor lag from the 6.6 kV winding and 300 kVA load at 0.6 power factor lag from the 400 V winding. The
 RMS line current in ampere drawn by the 1.1 kV winding from the mains is _______. (Give the answer up to one decimal place.)
-', solution_md = '**Idea used:** kVA with different power factors cannot be added directly. Add kW and kVAR separately.
+', solution_md = '**Answer: (C) 625.1.**
 
-1. kW: $900 \times 0.8 + 300 \times 0.6 = 720 + 180 = 900$.
-2. kVAR: $900 \times 0.6 + 300 \times 0.8 = 540 + 240 = 780$.
-3. kVA: $\sqrt{900^2 + 780^2} = 1191$.
-4. $I = \dfrac{1191}{\sqrt3 \times 1.1} = 625.1$ A.
+### The idea
+Two loads with different angles: kVA must not be added. Add kW with kW and kVAR with kVAR.
 
-**Trap:** (D) 629.8 A adds 900 + 300 = 1200 kVA directly.
+### This question, step by step
+1. kW: $720+180 = 900$
+2. kVAR: $540+240 = 780$
+3. kVA: 1191; $\dfrac{1191}{\sqrt3\cdot1.1} = 625.1$ A. Option **(C)**.
 
-**Answer: 625.1 A** (official range 620 to 630).
+### Why not the others
+- **(D) 629.8** from 900 + 300 = 1200. The great trap.
+- **(A) 472.4** only the 900 kW. **(B)** no.
+
+```remember
+**Three windings: the primary carries the sum of both, as arrows.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 620, nat_max = 630, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '48', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -86569,28 +87841,44 @@ RMS line current in ampere drawn by the 1.1 kV winding from the mains is _______
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A separately excited DC generator supplies 150 A to a 145 V DC grid. The generator is running at 800 RPM. The armature resistance of the generator is 0.1 Ω....', 'A separately excited DC generator supplies 150 A to a 145 V DC grid. The generator is running at 800 RPM. The armature resistance of the generator is 0.1 Ω. If the speed of the generator is increased to 1000 RPM, the current in amperes supplied by the generator
 to the DC grid is _______. (Give the answer up to one decimal place.)
-', '**Idea used:** the grid keeps the terminal voltage at 145 V. The emf rises with speed. The current is $\dfrac{E - V}{R_a}$.
+', '**Answer: (C) 550.0.**
 
-1. At 800 rpm: $E_1 = 145 + 150 \times 0.1 = 160$ V.
-2. At 1000 rpm: $E_2 = 160 \times \dfrac{1000}{800} = 200$ V.
-3. $I = \dfrac{200 - 145}{0.1} = 550$ A.
+### The idea
+The grid holds 145 V fast. If the EMF rises by 40 V, the whole 40 V fall on the tiny 0.1 Ω: a huge current.
 
-**Trap:** the current is not proportional to speed (187.5). A small rise of E over the grid voltage makes a big change of current.
+### This question, step by step
+1. $E = 145+15 = 160$ V
+2. At 1000 rpm: 200 V
+3. $\dfrac{55}{0.1} = 550$ A. Option **(C)**.
 
-**Answer: 550 A** (official range 548 to 552).
+### Why not the others
+- **(A) 187.5** simply in proportion to speed. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**A stiff grid + small R: small change of E, large change of I.** 25% speed → 3.7 times the current.
+```
 ', 'READY', 'NAT', 548, 552, 2, 'OFFICIAL_KEY', 'gate2017-s1-q49', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A separately excited DC generator supplies 150 A to a 145 V DC grid. The generator is running at 800 RPM. The armature resistance of the generator is 0.1 Ω....'), stem_md = 'A separately excited DC generator supplies 150 A to a 145 V DC grid. The generator is running at 800 RPM. The armature resistance of the generator is 0.1 Ω. If the speed of the generator is increased to 1000 RPM, the current in amperes supplied by the generator
 to the DC grid is _______. (Give the answer up to one decimal place.)
-', solution_md = '**Idea used:** the grid keeps the terminal voltage at 145 V. The emf rises with speed. The current is $\dfrac{E - V}{R_a}$.
+', solution_md = '**Answer: (C) 550.0.**
 
-1. At 800 rpm: $E_1 = 145 + 150 \times 0.1 = 160$ V.
-2. At 1000 rpm: $E_2 = 160 \times \dfrac{1000}{800} = 200$ V.
-3. $I = \dfrac{200 - 145}{0.1} = 550$ A.
+### The idea
+The grid holds 145 V fast. If the EMF rises by 40 V, the whole 40 V fall on the tiny 0.1 Ω: a huge current.
 
-**Trap:** the current is not proportional to speed (187.5). A small rise of E over the grid voltage makes a big change of current.
+### This question, step by step
+1. $E = 145+15 = 160$ V
+2. At 1000 rpm: 200 V
+3. $\dfrac{55}{0.1} = 550$ A. Option **(C)**.
 
-**Answer: 550 A** (official range 548 to 552).
+### Why not the others
+- **(A) 187.5** simply in proportion to speed. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**A stiff grid + small R: small change of E, large change of I.** 25% speed → 3.7 times the current.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 548, nat_max = 552, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '49', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -87951,28 +89239,40 @@ First melt the two systems into one: $(1-z^{-1})(1+z^{-1}) = 1-z^{-2}$. So $y(n)
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A 220 V, 10 kW, 900 rpm separately excited DC motor has an armature resistance $Ra$ = 0.02 Ω. When the motor operates at rated speed and with rated terminal...', 'A 220 V, 10 kW, 900 rpm separately excited DC motor has an armature resistance $R_a$ = 0.02 Ω. When the motor operates at rated speed and with rated terminal voltage, the electromagnetic torque developed by the motor is 70 Nm. Neglecting the rotational losses of
 the machine, the current drawn by the motor from the 220 V supply is
-', '**Idea used:** developed power $E_bI_a = T\omega$.
+', '**Answer: (B) 30 A.**
 
-1. $\omega = \dfrac{2\pi \times 900}{60} = 30\pi = 94.25$ rad/s.
-2. $E_bI_a = 70 \times 94.25 = 6597$ W.
-3. The drop $0.02I_a$ is below 1 V, so $E_b \approx 220$ V.
-4. $I_a \approx \dfrac{6597}{220} = 30$ A.
-5. Check: drop $= 30 \times 0.02 = 0.6$ V. $E_b = 219.4$ V, and $\dfrac{6597}{219.4} = 30.07$ A. Correct.
+### The idea
+Torque × speed = electric power in the rotor = $E\cdot I$. And with 0.02 Ω, $E$ is nearly 220 V.
 
-**Answer: (B) 30 A.**
+### This question
+$\dfrac{70\cdot94.2}{220} = 30$ A. Option **(B)**.
+
+### Why not the others
+- 45 A from the 10 kW would be the trap: it is not running at rated load.
+- **(A)**, **(C)**, **(D)** slips.
+
+```remember
+**The rating plate says what it can, not what it does.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2017-s2-q33', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 220 V, 10 kW, 900 rpm separately excited DC motor has an armature resistance $Ra$ = 0.02 Ω. When the motor operates at rated speed and with rated terminal...'), stem_md = 'A 220 V, 10 kW, 900 rpm separately excited DC motor has an armature resistance $R_a$ = 0.02 Ω. When the motor operates at rated speed and with rated terminal voltage, the electromagnetic torque developed by the motor is 70 Nm. Neglecting the rotational losses of
 the machine, the current drawn by the motor from the 220 V supply is
-', solution_md = '**Idea used:** developed power $E_bI_a = T\omega$.
+', solution_md = '**Answer: (B) 30 A.**
 
-1. $\omega = \dfrac{2\pi \times 900}{60} = 30\pi = 94.25$ rad/s.
-2. $E_bI_a = 70 \times 94.25 = 6597$ W.
-3. The drop $0.02I_a$ is below 1 V, so $E_b \approx 220$ V.
-4. $I_a \approx \dfrac{6597}{220} = 30$ A.
-5. Check: drop $= 30 \times 0.02 = 0.6$ V. $E_b = 219.4$ V, and $\dfrac{6597}{219.4} = 30.07$ A. Correct.
+### The idea
+Torque × speed = electric power in the rotor = $E\cdot I$. And with 0.02 Ω, $E$ is nearly 220 V.
 
-**Answer: (B) 30 A.**
+### This question
+$\dfrac{70\cdot94.2}{220} = 30$ A. Option **(B)**.
+
+### Why not the others
+- 45 A from the 10 kW would be the trap: it is not running at rated load.
+- **(A)**, **(C)**, **(D)** slips.
+
+```remember
+**The rating plate says what it can, not what it does.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '33', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -88436,29 +89736,43 @@ Three branches meet at a. Turn the current source into a voltage source, then Mi
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A 120 V DC shunt motor takes 2 A at no load. It takes 7 A on full load while running at 1200 rpm. The armature resistance is 0.8 Ω, and the shunt field...', 'A 120 V DC shunt motor takes 2 A at no load. It takes 7 A on full load while running at 1200 rpm. The armature resistance is 0.8 Ω, and the shunt field resistance is 240 Ω. The no load speed, in rpm, is _______________.
-', '**Idea used:** the flux of a shunt motor is constant, so the speed is proportional to the back emf.
+', '**Answer: (C) 1242.**
 
-1. Field current: $\dfrac{120}{240} = 0.5$ A.
-2. No load: $I_a = 2 - 0.5 = 1.5$ A. $E_0 = 120 - 1.5 \times 0.8 = 118.8$ V.
-3. Full load: $I_a = 7 - 0.5 = 6.5$ A. $E = 120 - 6.5 \times 0.8 = 114.8$ V.
-4. $N_0 = 1200 \times \dfrac{118.8}{114.8} = 1241.8$ rpm.
+### The idea
+Speed ∝ back EMF. Here one goes from full load **up** to no load.
 
-**Without a calculator:** the emf rises by 4 V in 114.8 V, that is 3.5%. $1200 \times 1.035 = 1242$.
+### This question, step by step
+1. Field 0.5 A
+2. No load: 1.5 A: 118.8 V. Full load: 6.5 A: 114.8 V
+3. $1200\cdot\dfrac{118.8}{114.8} = 1242$. Option **(C)**.
 
-**Answer: 1242 rpm** (official range 1235 to 1250).
+### Why not the others
+- **(A)** upside down. The great trap.
+- **(D)** compares with 120 V. **(B)** no.
+
+```remember
+**No load is always the faster one.** That strikes out half.
+```
 ', 'READY', 'NAT', 1235, 1250, 2, 'OFFICIAL_KEY', 'gate2017-s2-q42', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 120 V DC shunt motor takes 2 A at no load. It takes 7 A on full load while running at 1200 rpm. The armature resistance is 0.8 Ω, and the shunt field...'), stem_md = 'A 120 V DC shunt motor takes 2 A at no load. It takes 7 A on full load while running at 1200 rpm. The armature resistance is 0.8 Ω, and the shunt field resistance is 240 Ω. The no load speed, in rpm, is _______________.
-', solution_md = '**Idea used:** the flux of a shunt motor is constant, so the speed is proportional to the back emf.
+', solution_md = '**Answer: (C) 1242.**
 
-1. Field current: $\dfrac{120}{240} = 0.5$ A.
-2. No load: $I_a = 2 - 0.5 = 1.5$ A. $E_0 = 120 - 1.5 \times 0.8 = 118.8$ V.
-3. Full load: $I_a = 7 - 0.5 = 6.5$ A. $E = 120 - 6.5 \times 0.8 = 114.8$ V.
-4. $N_0 = 1200 \times \dfrac{118.8}{114.8} = 1241.8$ rpm.
+### The idea
+Speed ∝ back EMF. Here one goes from full load **up** to no load.
 
-**Without a calculator:** the emf rises by 4 V in 114.8 V, that is 3.5%. $1200 \times 1.035 = 1242$.
+### This question, step by step
+1. Field 0.5 A
+2. No load: 1.5 A: 118.8 V. Full load: 6.5 A: 114.8 V
+3. $1200\cdot\dfrac{118.8}{114.8} = 1242$. Option **(C)**.
 
-**Answer: 1242 rpm** (official range 1235 to 1250).
+### Why not the others
+- **(A)** upside down. The great trap.
+- **(D)** compares with 120 V. **(B)** no.
+
+```remember
+**No load is always the faster one.** That strikes out half.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1235, nat_max = 1250, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '42', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -88586,31 +89900,41 @@ armature resistance and magnetic saturation, its voltage regulation (in % with r
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'If the primary line voltage rating is 3.3 kV (Y side) of a 25 kVA, Y-Δ transformer (the per phase turns ratio is 5:1), then the line current rating of the...', 'If the primary line voltage rating is 3.3 kV (Y side) of a 25 kVA, Y-Δ transformer (the per phase turns ratio is 5:1), then the line current rating of the secondary side (in Ampere) is _____.
-', '**Idea used:** the turns ratio is between the **phase** voltages.
+', '**Answer: (B) 37.9.**
 
-1. Primary phase voltage: $\dfrac{3300}{\sqrt3} = 1905$ V.
-2. Secondary phase voltage: $\dfrac{1905}{5} = 381$ V. In delta this is also the line voltage.
-3. Line current: $\dfrac{25000}{\sqrt3 \times 381} = \dfrac{25000}{660} = 37.9$ A.
+### The idea
+The turns ratio 5:1 stands between the **phase** voltages. In the star that is line ÷ √3, in the delta it is the line voltage itself.
 
-**Without a calculator:** $\sqrt3 \times \dfrac{3300}{5\sqrt3} = 660$. The $\sqrt3$ cancels.
+### This question, step by step
+1. $\dfrac{3300}{\sqrt3} = 1905$ V; ÷ 5: 381 V
+2. $\dfrac{25\,000}{\sqrt3\cdot381} = 37.9$ A. Option **(B)**.
 
-**Trap:** (A) 21.9 A is the current inside the delta.
+### Why not the others
+- **(A) 21.9** the current in one winding. The great trap: *line* current.
+- **(C)** without √3. **(D)** no.
 
-**Answer: 37.9 A** (official range 37 to 39).
+```remember
+**Delta: line current = √3 × winding current.** 21.9·1.732 = 37.9.
+```
 ', 'READY', 'NAT', 37, 39, 2, 'OFFICIAL_KEY', 'gate2017-s2-q45', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'If the primary line voltage rating is 3.3 kV (Y side) of a 25 kVA, Y-Δ transformer (the per phase turns ratio is 5:1), then the line current rating of the...'), stem_md = 'If the primary line voltage rating is 3.3 kV (Y side) of a 25 kVA, Y-Δ transformer (the per phase turns ratio is 5:1), then the line current rating of the secondary side (in Ampere) is _____.
-', solution_md = '**Idea used:** the turns ratio is between the **phase** voltages.
+', solution_md = '**Answer: (B) 37.9.**
 
-1. Primary phase voltage: $\dfrac{3300}{\sqrt3} = 1905$ V.
-2. Secondary phase voltage: $\dfrac{1905}{5} = 381$ V. In delta this is also the line voltage.
-3. Line current: $\dfrac{25000}{\sqrt3 \times 381} = \dfrac{25000}{660} = 37.9$ A.
+### The idea
+The turns ratio 5:1 stands between the **phase** voltages. In the star that is line ÷ √3, in the delta it is the line voltage itself.
 
-**Without a calculator:** $\sqrt3 \times \dfrac{3300}{5\sqrt3} = 660$. The $\sqrt3$ cancels.
+### This question, step by step
+1. $\dfrac{3300}{\sqrt3} = 1905$ V; ÷ 5: 381 V
+2. $\dfrac{25\,000}{\sqrt3\cdot381} = 37.9$ A. Option **(B)**.
 
-**Trap:** (A) 21.9 A is the current inside the delta.
+### Why not the others
+- **(A) 21.9** the current in one winding. The great trap: *line* current.
+- **(C)** without √3. **(D)** no.
 
-**Answer: 37.9 A** (official range 37 to 39).
+```remember
+**Delta: line current = √3 × winding current.** 21.9·1.732 = 37.9.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 37, nat_max = 39, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '45', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -90805,36 +92129,44 @@ DC makes power only with DC. A wave makes power only with a wave of the **same**
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A 3-phase 900 kVA, 3 kV/√3 kV (Δ/Y), 50 Hz transformer has primary (high voltage side) resistance per phase of 0.3 Ω and secondary (low voltage side)...', 'A 3-phase 900 kVA, 3 kV/√3 kV (Δ/Y), 50 Hz transformer has primary (high voltage side) resistance per phase of 0.3 Ω and secondary (low voltage side) resistance per phase of 0.02 Ω. Iron loss of the transformer is 10 kW. The full load % efficiency of the
 transformer operated at unity power factor is ________ (up to 2 decimal places).
-', '**Idea used:** the copper loss needs the **phase** currents: in the delta and in the star.
+', '**Answer: (C) 97.36.**
 
-1. Per phase: 300 kVA.
-2. HV (delta): phase voltage 3 kV. Phase current: $\dfrac{300}{3} = 100$ A.
-3. LV (star): phase voltage $\dfrac{\sqrt3}{\sqrt3} = 1$ kV. Phase current: 300 A.
-4. HV loss: $3 \times 100^2 \times 0.3 = 9000$ W.
-5. LV loss: $3 \times 300^2 \times 0.02 = 5400$ W.
-6. All losses: $10 + 9 + 5.4 = 24.4$ kW.
-7. Efficiency: $\dfrac{900}{924.4} = 97.36\%$.
+### The idea
+Resistances are given **per phase**, so use phase currents: in the delta voltage 3 kV, in the star $\dfrac{\sqrt3}{\sqrt3} = 1$ kV.
 
-**Without a calculator:** the loss is $\dfrac{24.4}{924.4} \approx 2.64\%$, so 97.36%.
+### This question, step by step
+1. Per phase 300 kVA: 100 A and 300 A
+2. $3\cdot100^2\cdot0.3 = 9$ kW; $3\cdot300^2\cdot0.02 = 5.4$ kW; iron 10
+3. $\dfrac{900}{924.4} = 97.36\%$. Option **(C)**.
 
-**Answer: 97.36%** (official range 97.20 to 97.55).
+### Why not the others
+- **(B)** uses the line current in the delta. The great trap.
+- **(D)** forgets copper parts. **(A)** no.
+
+```remember
+**Resistance per phase → current per phase.** Three times at the end.
+```
 ', 'READY', 'NAT', 97.2, 97.55, 3, 'OFFICIAL_KEY', 'gate2018-q51', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 3-phase 900 kVA, 3 kV/√3 kV (Δ/Y), 50 Hz transformer has primary (high voltage side) resistance per phase of 0.3 Ω and secondary (low voltage side)...'), stem_md = 'A 3-phase 900 kVA, 3 kV/√3 kV (Δ/Y), 50 Hz transformer has primary (high voltage side) resistance per phase of 0.3 Ω and secondary (low voltage side) resistance per phase of 0.02 Ω. Iron loss of the transformer is 10 kW. The full load % efficiency of the
 transformer operated at unity power factor is ________ (up to 2 decimal places).
-', solution_md = '**Idea used:** the copper loss needs the **phase** currents: in the delta and in the star.
+', solution_md = '**Answer: (C) 97.36.**
 
-1. Per phase: 300 kVA.
-2. HV (delta): phase voltage 3 kV. Phase current: $\dfrac{300}{3} = 100$ A.
-3. LV (star): phase voltage $\dfrac{\sqrt3}{\sqrt3} = 1$ kV. Phase current: 300 A.
-4. HV loss: $3 \times 100^2 \times 0.3 = 9000$ W.
-5. LV loss: $3 \times 300^2 \times 0.02 = 5400$ W.
-6. All losses: $10 + 9 + 5.4 = 24.4$ kW.
-7. Efficiency: $\dfrac{900}{924.4} = 97.36\%$.
+### The idea
+Resistances are given **per phase**, so use phase currents: in the delta voltage 3 kV, in the star $\dfrac{\sqrt3}{\sqrt3} = 1$ kV.
 
-**Without a calculator:** the loss is $\dfrac{24.4}{924.4} \approx 2.64\%$, so 97.36%.
+### This question, step by step
+1. Per phase 300 kVA: 100 A and 300 A
+2. $3\cdot100^2\cdot0.3 = 9$ kW; $3\cdot300^2\cdot0.02 = 5.4$ kW; iron 10
+3. $\dfrac{900}{924.4} = 97.36\%$. Option **(C)**.
 
-**Answer: 97.36%** (official range 97.20 to 97.55).
+### Why not the others
+- **(B)** uses the line current in the delta. The great trap.
+- **(D)** forgets copper parts. **(A)** no.
+
+```remember
+**Resistance per phase → current per phase.** Three times at the end.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 97.2, nat_max = 97.55, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2018-q51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '51', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -90859,32 +92191,44 @@ transformer operated at unity power factor is ________ (up to 2 decimal places).
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A 200 V DC series motor, when operating from rated voltage while driving a certain load, draws 10 A current and runs at 1000 r.p.m. The total series...', 'A 200 V DC series motor, when operating from rated voltage while driving a certain load, draws 10 A current and runs at 1000 r.p.m. The total series resistance is 1 Ω. The magnetic circuit is assumed to be linear. At the same supply voltage, the load torque is
 increased by 44%. The speed of the motor in r.p.m. (rounded to the nearest integer) is _________.
-', '**Idea used:** series motor with linear magnetics: $T \propto I^2$ and $E_b \propto IN$.
+', '**Answer: (B) 825.**
 
-1. $\dfrac{I_2}{I_1} = \sqrt{1.44} = 1.2$, so $I_2 = 12$ A.
-2. $E_1 = 200 - 10 = 190$ V. $E_2 = 200 - 12 = 188$ V.
-3. $N_2 = 1000 \times \dfrac{188}{190} \times \dfrac{10}{12} = 824.6$ rpm.
+### The idea
+Series motor: the current also makes the field. So torque ∝ $I^2$, back EMF ∝ $I\cdot N$.
 
-**Without a calculator:** $\dfrac{1000}{1.2} = 833$, less about 1% = 825.
+### This question, step by step
+1. $\sqrt{1.44} = 1.2$: 12 A
+2. 190 V → 188 V
+3. $1000\cdot\dfrac{188}{190}\cdot\dfrac1{1.2} = 825$. Option **(B)**.
 
-**Trap:** (C) 833 forgets the change of the back emf.
+### Why not the others
+- **(C) 833** forgets the drop. The great trap.
+- **(A) 694** divides by 1.44. **(D)** forgets the field.
 
-**Answer: 825 rpm** (official range 823 to 827).
+```remember
+**More load: the series motor gives way.** So it never tears a coupling.
+```
 ', 'READY', 'NAT', 823, 827, 2, 'OFFICIAL_KEY', 'gate2018-q52', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 200 V DC series motor, when operating from rated voltage while driving a certain load, draws 10 A current and runs at 1000 r.p.m. The total series...'), stem_md = 'A 200 V DC series motor, when operating from rated voltage while driving a certain load, draws 10 A current and runs at 1000 r.p.m. The total series resistance is 1 Ω. The magnetic circuit is assumed to be linear. At the same supply voltage, the load torque is
 increased by 44%. The speed of the motor in r.p.m. (rounded to the nearest integer) is _________.
-', solution_md = '**Idea used:** series motor with linear magnetics: $T \propto I^2$ and $E_b \propto IN$.
+', solution_md = '**Answer: (B) 825.**
 
-1. $\dfrac{I_2}{I_1} = \sqrt{1.44} = 1.2$, so $I_2 = 12$ A.
-2. $E_1 = 200 - 10 = 190$ V. $E_2 = 200 - 12 = 188$ V.
-3. $N_2 = 1000 \times \dfrac{188}{190} \times \dfrac{10}{12} = 824.6$ rpm.
+### The idea
+Series motor: the current also makes the field. So torque ∝ $I^2$, back EMF ∝ $I\cdot N$.
 
-**Without a calculator:** $\dfrac{1000}{1.2} = 833$, less about 1% = 825.
+### This question, step by step
+1. $\sqrt{1.44} = 1.2$: 12 A
+2. 190 V → 188 V
+3. $1000\cdot\dfrac{188}{190}\cdot\dfrac1{1.2} = 825$. Option **(B)**.
 
-**Trap:** (C) 833 forgets the change of the back emf.
+### Why not the others
+- **(C) 833** forgets the drop. The great trap.
+- **(A) 694** divides by 1.44. **(D)** forgets the field.
 
-**Answer: 825 rpm** (official range 823 to 827).
+```remember
+**More load: the series motor gives way.** So it never tears a coupling.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 823, nat_max = 827, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2018-q52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '52', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -92262,27 +93606,43 @@ One is a sine with a minus, the other a cosine. First bring both into the same c
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A single-phase transformer of rating 25 kVA, supplies a 12 kW load at power factor of 0.6 lagging. The additional load at unity power factor in kW (round...', 'A single-phase transformer of rating 25 kVA, supplies a 12 kW load at power factor of 0.6 lagging. The additional load at unity power factor in kW (round off to two decimal places) that may be added before this transformer exceeds its rated kVA is ________.
-', '**Idea used:** a unity power factor load adds only kW. The kVAR stays the same.
+', '**Answer: (B) 7.21.**
 
-1. Load now: $S = \dfrac{12}{0.6} = 20$ kVA. $Q = \sqrt{20^2 - 12^2} = 16$ kVAR.
-2. At the limit: $P = \sqrt{25^2 - 16^2} = \sqrt{625 - 256} = \sqrt{369} = 19.21$ kW.
-3. Additional: $19.21 - 12 = 7.21$ kW.
+### The idea
+A load with power factor 1 lengthens only the P side of the triangle. Q stays. The slanted side may become 25.
 
-**Traps:** (A) 5 is $25 - 20$ in kVA. (D) is the total kW.
+### This question, step by step
+1. Now 20 kVA, $Q = 16$
+2. $P = \sqrt{625-256} = 19.21$ kW
+3. $19.21-12 = 7.21$. Option **(B)**.
 
-**Answer: 7.21 kW** (official range 7.10 to 7.30).
+### Why not the others
+- **(A) 5** $= 25-20$: adds kVA straight. The great trap.
+- **(D) 19.21** the whole. **(C)** $25-12$.
+
+```remember
+**First Q, then the new P, then the difference.**
+```
 ', 'READY', 'NAT', 7.1, 7.3, 2, 'OFFICIAL_KEY', 'gate2019-q45', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A single-phase transformer of rating 25 kVA, supplies a 12 kW load at power factor of 0.6 lagging. The additional load at unity power factor in kW (round...'), stem_md = 'A single-phase transformer of rating 25 kVA, supplies a 12 kW load at power factor of 0.6 lagging. The additional load at unity power factor in kW (round off to two decimal places) that may be added before this transformer exceeds its rated kVA is ________.
-', solution_md = '**Idea used:** a unity power factor load adds only kW. The kVAR stays the same.
+', solution_md = '**Answer: (B) 7.21.**
 
-1. Load now: $S = \dfrac{12}{0.6} = 20$ kVA. $Q = \sqrt{20^2 - 12^2} = 16$ kVAR.
-2. At the limit: $P = \sqrt{25^2 - 16^2} = \sqrt{625 - 256} = \sqrt{369} = 19.21$ kW.
-3. Additional: $19.21 - 12 = 7.21$ kW.
+### The idea
+A load with power factor 1 lengthens only the P side of the triangle. Q stays. The slanted side may become 25.
 
-**Traps:** (A) 5 is $25 - 20$ in kVA. (D) is the total kW.
+### This question, step by step
+1. Now 20 kVA, $Q = 16$
+2. $P = \sqrt{625-256} = 19.21$ kW
+3. $19.21-12 = 7.21$. Option **(B)**.
 
-**Answer: 7.21 kW** (official range 7.10 to 7.30).
+### Why not the others
+- **(A) 5** $= 25-20$: adds kVA straight. The great trap.
+- **(D) 19.21** the whole. **(C)** $25-12$.
+
+```remember
+**First Q, then the new P, then the difference.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 7.1, nat_max = 7.3, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2019-q45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '45', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -92306,29 +93666,41 @@ One is a sine with a minus, the other a cosine. First bring both into the same c
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A 220 V DC shunt motor takes 3 A at no-load. It draws 25 A when running at full-load at 1500 rpm. The armature and shunt resistances are 0.5 Ω and 220 Ω,...', 'A 220 V DC shunt motor takes 3 A at no-load. It draws 25 A when running at full-load at 1500 rpm. The armature and shunt resistances are 0.5 Ω and 220 Ω, respectively. The no-load speed in rpm (round off to two decimal places) is ________.
-', '**Idea used:** constant flux: speed is proportional to the back emf.
+', '**Answer: (C) 1579.**
 
-1. Field current: $\dfrac{220}{220} = 1$ A.
-2. No load: $I_a = 2$ A, $E_0 = 220 - 1 = 219$ V.
-3. Full load: $I_a = 24$ A, $E = 220 - 12 = 208$ V.
-4. $N_0 = 1500 \times \dfrac{219}{208} = 1579.3$ rpm.
+### The idea
+Speed ∝ back EMF; full load is known, no load sought: it must be more than 1500.
 
-**Without a calculator:** $\dfrac{11}{208} \approx 5.3\%$, and 5.3% of 1500 is 79.
+### This question, step by step
+1. Field 1 A. No load 2 A: 219 V. Full load 24 A: 208 V
+2. $1500\cdot\dfrac{219}{208} = 1579$. Option **(C)**.
 
-**Answer: 1579.33 rpm** (official range 1564 to 1596).
+### Why not the others
+- **(D) 1587** compares with 220 V. The great trap.
+- **(A)** upside down. **(B)** no.
+
+```remember
+**First take off the field current, both times.**
+```
 ', 'READY', 'NAT', 1564, 1596, 2, 'OFFICIAL_KEY', 'gate2019-q46', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 220 V DC shunt motor takes 3 A at no-load. It draws 25 A when running at full-load at 1500 rpm. The armature and shunt resistances are 0.5 Ω and 220 Ω,...'), stem_md = 'A 220 V DC shunt motor takes 3 A at no-load. It draws 25 A when running at full-load at 1500 rpm. The armature and shunt resistances are 0.5 Ω and 220 Ω, respectively. The no-load speed in rpm (round off to two decimal places) is ________.
-', solution_md = '**Idea used:** constant flux: speed is proportional to the back emf.
+', solution_md = '**Answer: (C) 1579.**
 
-1. Field current: $\dfrac{220}{220} = 1$ A.
-2. No load: $I_a = 2$ A, $E_0 = 220 - 1 = 219$ V.
-3. Full load: $I_a = 24$ A, $E = 220 - 12 = 208$ V.
-4. $N_0 = 1500 \times \dfrac{219}{208} = 1579.3$ rpm.
+### The idea
+Speed ∝ back EMF; full load is known, no load sought: it must be more than 1500.
 
-**Without a calculator:** $\dfrac{11}{208} \approx 5.3\%$, and 5.3% of 1500 is 79.
+### This question, step by step
+1. Field 1 A. No load 2 A: 219 V. Full load 24 A: 208 V
+2. $1500\cdot\dfrac{219}{208} = 1579$. Option **(C)**.
 
-**Answer: 1579.33 rpm** (official range 1564 to 1596).
+### Why not the others
+- **(D) 1587** compares with 220 V. The great trap.
+- **(A)** upside down. **(B)** no.
+
+```remember
+**First take off the field current, both times.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1564, nat_max = 1596, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2019-q46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '46', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -93159,31 +94531,45 @@ $2\times1\times\cos30° = 1.732$ A. Option **(C)**.
     VALUES (subj, tid, 'A 250 V dc shunt motor has an armature resistance of 0.2 Ω and a field resistance of 100 Ω. When the motor is operated on no-load at rated voltage, it draws...', 'A 250 V dc shunt motor has an armature resistance of 0.2 Ω and a field resistance of 100 Ω. When the motor is operated on no-load at rated voltage, it draws an armature current of 5 A and runs at 1200 rpm. When a load is coupled to the motor, it draws total line
 current of 50 A at rated voltage, with a 5% reduction in the air-gap flux due to armature reaction. Voltage drop across the brushes can be taken as 1 V per brush under all operating conditions. The speed of the motor, in rpm, under this loaded condition, is
 closest to:
-', '**Idea used:** $N \propto \dfrac{E_b}{\phi}$. Take away also the drop of both brushes (2 V).
+', '**Answer: (C) 1220.**
 
-1. No load: $E_0 = 250 - 5 \times 0.2 - 2 = 247$ V.
-2. Load: field current $\dfrac{250}{100} = 2.5$ A, so $I_a = 47.5$ A.
-3. $E = 250 - 47.5 \times 0.2 - 2 = 238.5$ V.
-4. $N = 1200 \times \dfrac{238.5}{247} \times \dfrac{1}{0.95} = 1220$ rpm.
+### The idea
+Two things pull against each other: the drop makes it slower, the weaker flux (armature reaction) makes it faster.
 
-**Without a calculator:** the emf falls by about 3.5% and the flux by 5%. So the speed **rises** by about 1.5%: 1218. Only (C) is above 1200.
+### This question, step by step
+1. No load: $250-1-2 = 247$ V
+2. Load 47.5 A: $250-9.5-2 = 238.5$ V
+3. $1200\cdot\dfrac{238.5}{247}\cdot\dfrac1{0.95} = 1220$. Option **(C)**.
 
-**Answer: (C) 1220.**
+### Why not the others
+- **(A) 1200** *about the same*. The trap.
+- **(B)**, **(D)** forget the flux.
+
+```remember
+$N\propto\dfrac{E}{\phi}$. **A motor that gets faster under load is dangerous:** hence compensating windings.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2020-q28', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 250 V dc shunt motor has an armature resistance of 0.2 Ω and a field resistance of 100 Ω. When the motor is operated on no-load at rated voltage, it draws...'), stem_md = 'A 250 V dc shunt motor has an armature resistance of 0.2 Ω and a field resistance of 100 Ω. When the motor is operated on no-load at rated voltage, it draws an armature current of 5 A and runs at 1200 rpm. When a load is coupled to the motor, it draws total line
 current of 50 A at rated voltage, with a 5% reduction in the air-gap flux due to armature reaction. Voltage drop across the brushes can be taken as 1 V per brush under all operating conditions. The speed of the motor, in rpm, under this loaded condition, is
 closest to:
-', solution_md = '**Idea used:** $N \propto \dfrac{E_b}{\phi}$. Take away also the drop of both brushes (2 V).
+', solution_md = '**Answer: (C) 1220.**
 
-1. No load: $E_0 = 250 - 5 \times 0.2 - 2 = 247$ V.
-2. Load: field current $\dfrac{250}{100} = 2.5$ A, so $I_a = 47.5$ A.
-3. $E = 250 - 47.5 \times 0.2 - 2 = 238.5$ V.
-4. $N = 1200 \times \dfrac{238.5}{247} \times \dfrac{1}{0.95} = 1220$ rpm.
+### The idea
+Two things pull against each other: the drop makes it slower, the weaker flux (armature reaction) makes it faster.
 
-**Without a calculator:** the emf falls by about 3.5% and the flux by 5%. So the speed **rises** by about 1.5%: 1218. Only (C) is above 1200.
+### This question, step by step
+1. No load: $250-1-2 = 247$ V
+2. Load 47.5 A: $250-9.5-2 = 238.5$ V
+3. $1200\cdot\dfrac{238.5}{247}\cdot\dfrac1{0.95} = 1220$. Option **(C)**.
 
-**Answer: (C) 1220.**
+### Why not the others
+- **(A) 1200** *about the same*. The trap.
+- **(B)**, **(D)** forget the flux.
+
+```remember
+$N\propto\dfrac{E}{\phi}$. **A motor that gets faster under load is dangerous:** hence compensating windings.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2020-q28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '28', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -95954,30 +97340,44 @@ $X(0) = \int x\,dt$. For $\omega\ne0$ the parts turn and partly cancel.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A belt-driven DC shunt generator running at 300 RPM delivers 100 kW to a 200 V DC grid. It continues to run as a motor when the belt breaks, taking 10 kW...', 'A belt-driven DC shunt generator running at 300 RPM delivers 100 kW to a 200 V DC grid. It continues to run as a motor when the belt breaks, taking 10 kW from the DC grid. The armature resistance is 0.025 Ω, field resistance is 50 Ω, and brush drop is 2 V.
 Ignoring armature reaction, the speed of the motor is ___________ RPM. (Round off to 2 decimal places.)
-', '**Idea used:** the grid keeps V and the field current constant. So speed ∝ emf. Generator: $E = V + \text{drops}$. Motor: $E = V - \text{drops}$.
+', '**Answer: (C) 275.2.**
 
-1. Field current: $\dfrac{200}{50} = 4$ A.
-2. **Generator:** line current $\dfrac{100000}{200} = 500$ A, $I_a = 504$ A. $E_g = 200 + 504 \times 0.025 + 2 = 214.6$ V.
-3. **Motor:** line current $\dfrac{10000}{200} = 50$ A, $I_a = 46$ A. $E_m = 200 - 46 \times 0.025 - 2 = 196.85$ V.
-4. $N = 300 \times \dfrac{196.85}{214.6} = 275.2$ rpm.
+### The idea
+The grid keeps field and voltage. So speed goes with the EMF: generator above the line, motor below. Now also with 2 V for the brushes.
 
-**Remember:** the field current is added for the generator and taken away for the motor.
+### This question, step by step
+1. Generator: 500 + 4 = 504 A: $200+12.6+2 = 214.6$ V
+2. Motor: 50 − 4 = 46 A: $200-1.15-2 = 196.85$ V
+3. $300\cdot\dfrac{196.85}{214.6} = 275.2$. Option **(C)**.
 
-**Answer: 275.19 rpm** (official range 273 to 277).
+### Why not the others
+- **(D) 327** upside down. The great trap: a motor on the same grid runs **slower**.
+- **(A)**, **(B)** no.
+
+```remember
+**The brush drop always goes against the current:** plus in the generator, minus in the motor.
+```
 ', 'READY', 'NAT', 273, 277, 3, 'OFFICIAL_KEY', 'gate2021-q44', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A belt-driven DC shunt generator running at 300 RPM delivers 100 kW to a 200 V DC grid. It continues to run as a motor when the belt breaks, taking 10 kW...'), stem_md = 'A belt-driven DC shunt generator running at 300 RPM delivers 100 kW to a 200 V DC grid. It continues to run as a motor when the belt breaks, taking 10 kW from the DC grid. The armature resistance is 0.025 Ω, field resistance is 50 Ω, and brush drop is 2 V.
 Ignoring armature reaction, the speed of the motor is ___________ RPM. (Round off to 2 decimal places.)
-', solution_md = '**Idea used:** the grid keeps V and the field current constant. So speed ∝ emf. Generator: $E = V + \text{drops}$. Motor: $E = V - \text{drops}$.
+', solution_md = '**Answer: (C) 275.2.**
 
-1. Field current: $\dfrac{200}{50} = 4$ A.
-2. **Generator:** line current $\dfrac{100000}{200} = 500$ A, $I_a = 504$ A. $E_g = 200 + 504 \times 0.025 + 2 = 214.6$ V.
-3. **Motor:** line current $\dfrac{10000}{200} = 50$ A, $I_a = 46$ A. $E_m = 200 - 46 \times 0.025 - 2 = 196.85$ V.
-4. $N = 300 \times \dfrac{196.85}{214.6} = 275.2$ rpm.
+### The idea
+The grid keeps field and voltage. So speed goes with the EMF: generator above the line, motor below. Now also with 2 V for the brushes.
 
-**Remember:** the field current is added for the generator and taken away for the motor.
+### This question, step by step
+1. Generator: 500 + 4 = 504 A: $200+12.6+2 = 214.6$ V
+2. Motor: 50 − 4 = 46 A: $200-1.15-2 = 196.85$ V
+3. $300\cdot\dfrac{196.85}{214.6} = 275.2$. Option **(C)**.
 
-**Answer: 275.19 rpm** (official range 273 to 277).
+### Why not the others
+- **(D) 327** upside down. The great trap: a motor on the same grid runs **slower**.
+- **(A)**, **(B)** no.
+
+```remember
+**The brush drop always goes against the current:** plus in the generator, minus in the motor.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 273, nat_max = 277, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-q44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '44', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -96002,30 +97402,44 @@ Ignoring armature reaction, the speed of the motor is ___________ RPM. (Round of
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'An 8-pole, 50 Hz, three-phase, slip-ring induction motor has an effective rotor resistance of 0.08 Ω per phase. Its speed at maximum torque is 650 RPM. The...', 'An 8-pole, 50 Hz, three-phase, slip-ring induction motor has an effective rotor resistance of 0.08 Ω per phase. Its speed at maximum torque is 650 RPM. The additional resistance per phase that must be inserted in the rotor to achieve maximum torque at start is
 ________ Ω. (Round off to 2 decimal places.) Neglect magnetizing current and stator leakage impedance. Consider equivalent circuit parameters referred to stator.
-', '**Idea used:** maximum torque at slip $s_m = \dfrac{R_2}{X_2}$. For maximum torque at start: $R_2 + R_{ext} = X_2$.
+', '**Answer: (B) 0.52.**
 
-1. $N_s = \dfrac{120 \times 50}{8} = 750$ rpm.
-2. $s_m = \dfrac{750 - 650}{750} = \dfrac{2}{15}$.
-3. $X_2 = \dfrac{0.08 \times 15}{2} = 0.6$ Ω.
-4. $R_{ext} = 0.6 - 0.08 = 0.52$ Ω.
+### The idea
+Most torque where rotor resistance = slip × reactance. At start the slip is 1, so the resistance must be as large as the reactance.
 
-**Trap:** (C) 0.60 is the total.
+### This question, step by step
+1. $s_m = \dfrac{100}{750} = \dfrac2{15}$
+2. $X = \dfrac{0.08}{2/15} = 0.6\ \Omega$
+3. Add $0.6-0.08 = 0.52$. Option **(B)**.
 
-**Answer: 0.52 Ω** (official range 0.50 to 0.54).
+### Why not the others
+- **(C) 0.60** the whole. The great trap: *additional*.
+- **(D)** adds. **(A)** no.
+
+```remember
+**More rotor resistance moves the peak, but does not raise it.**
+```
 ', 'READY', 'NAT', 0.5, 0.54, 2, 'OFFICIAL_KEY', 'gate2021-q45', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An 8-pole, 50 Hz, three-phase, slip-ring induction motor has an effective rotor resistance of 0.08 Ω per phase. Its speed at maximum torque is 650 RPM. The...'), stem_md = 'An 8-pole, 50 Hz, three-phase, slip-ring induction motor has an effective rotor resistance of 0.08 Ω per phase. Its speed at maximum torque is 650 RPM. The additional resistance per phase that must be inserted in the rotor to achieve maximum torque at start is
 ________ Ω. (Round off to 2 decimal places.) Neglect magnetizing current and stator leakage impedance. Consider equivalent circuit parameters referred to stator.
-', solution_md = '**Idea used:** maximum torque at slip $s_m = \dfrac{R_2}{X_2}$. For maximum torque at start: $R_2 + R_{ext} = X_2$.
+', solution_md = '**Answer: (B) 0.52.**
 
-1. $N_s = \dfrac{120 \times 50}{8} = 750$ rpm.
-2. $s_m = \dfrac{750 - 650}{750} = \dfrac{2}{15}$.
-3. $X_2 = \dfrac{0.08 \times 15}{2} = 0.6$ Ω.
-4. $R_{ext} = 0.6 - 0.08 = 0.52$ Ω.
+### The idea
+Most torque where rotor resistance = slip × reactance. At start the slip is 1, so the resistance must be as large as the reactance.
 
-**Trap:** (C) 0.60 is the total.
+### This question, step by step
+1. $s_m = \dfrac{100}{750} = \dfrac2{15}$
+2. $X = \dfrac{0.08}{2/15} = 0.6\ \Omega$
+3. Add $0.6-0.08 = 0.52$. Option **(B)**.
 
-**Answer: 0.52 Ω** (official range 0.50 to 0.54).
+### Why not the others
+- **(C) 0.60** the whole. The great trap: *additional*.
+- **(D)** adds. **(A)** no.
+
+```remember
+**More rotor resistance moves the peak, but does not raise it.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.5, nat_max = 0.54, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-q45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '45', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -98131,32 +99545,44 @@ shared in MW, by the 250 MW generating unit is _________. (round off to nearest 
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A 280 V, separately excited DC motor with armature resistance of 1 Ω and constant field excitation drives a load. The load torque is proportional to the...', 'A 280 V, separately excited DC motor with armature resistance of 1 Ω and constant field excitation drives a load. The load torque is proportional to the speed. The motor draws a current of 30 A when running at a speed of 1000 rpm. Neglect frictional losses in
 the motor. The speed, in rpm, at which the motor will run, if an additional resistance of value 10 Ω is connected in series with the armature, is __________. (round off to nearest integer)
-', '**Idea used:** constant field: torque ∝ $I_a$ and emf ∝ speed. Load torque ∝ speed. So $I_a$ ∝ speed too.
+', '**Answer: (B) 483.**
 
-1. At 1000 rpm: $E = 280 - 30 \times 1 = 250$ V.
-2. Let the new speed be $1000n$ rpm. Then $E = 250n$ and $I_a = 30n$.
-3. New resistance: $1 + 10 = 11$ Ω.
-4. $280 = 250n + 30n \times 11 = 580n$.
-5. $n = \dfrac{280}{580} = 0.483$. Speed: 483 rpm.
+### The idea
+Load ∝ speed, field constant: so current ∝ speed and back EMF ∝ speed. All goes with one number $n$.
 
-**Trap:** the current does not stay at 30 A. (With 30 A the emf would be negative.)
+### This question, step by step
+1. $E = 250n$, $I = 30n$
+2. $280 = 250n+30n\cdot11 = 580n$
+3. $n = 0.483$: 483 rpm. Option **(B)**.
 
-**Answer: 483 rpm** (official range 480 to 485).
+### Why not the others
+Keeping 30 A gives 280 − 330 V, less than nothing. The great trap: the current falls too.
+**(A)**, **(C)**, **(D)** no.
+
+```remember
+**Load that gives way: always set up with one unknown n.**
+```
 ', 'READY', 'NAT', 480, 485, 2, 'OFFICIAL_KEY', 'gate2022-q62', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 280 V, separately excited DC motor with armature resistance of 1 Ω and constant field excitation drives a load. The load torque is proportional to the...'), stem_md = 'A 280 V, separately excited DC motor with armature resistance of 1 Ω and constant field excitation drives a load. The load torque is proportional to the speed. The motor draws a current of 30 A when running at a speed of 1000 rpm. Neglect frictional losses in
 the motor. The speed, in rpm, at which the motor will run, if an additional resistance of value 10 Ω is connected in series with the armature, is __________. (round off to nearest integer)
-', solution_md = '**Idea used:** constant field: torque ∝ $I_a$ and emf ∝ speed. Load torque ∝ speed. So $I_a$ ∝ speed too.
+', solution_md = '**Answer: (B) 483.**
 
-1. At 1000 rpm: $E = 280 - 30 \times 1 = 250$ V.
-2. Let the new speed be $1000n$ rpm. Then $E = 250n$ and $I_a = 30n$.
-3. New resistance: $1 + 10 = 11$ Ω.
-4. $280 = 250n + 30n \times 11 = 580n$.
-5. $n = \dfrac{280}{580} = 0.483$. Speed: 483 rpm.
+### The idea
+Load ∝ speed, field constant: so current ∝ speed and back EMF ∝ speed. All goes with one number $n$.
 
-**Trap:** the current does not stay at 30 A. (With 30 A the emf would be negative.)
+### This question, step by step
+1. $E = 250n$, $I = 30n$
+2. $280 = 250n+30n\cdot11 = 580n$
+3. $n = 0.483$: 483 rpm. Option **(B)**.
 
-**Answer: 483 rpm** (official range 480 to 485).
+### Why not the others
+Keeping 30 A gives 280 − 330 V, less than nothing. The great trap: the current falls too.
+**(A)**, **(C)**, **(D)** no.
+
+```remember
+**Load that gives way: always set up with one unknown n.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 480, nat_max = 485, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2022-q62', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '62', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -102196,15 +103622,23 @@ $R_s = 3$ Ω, $X_s = 2$ Ω, $X_r'' = 2$ Ω, $R_r'' = 2.5$ Ω
 
 The per phase stator to rotor effective turns ratio is 3:1. The rotor winding is also star connected. The magnetizing reactance and core loss of the motor can be neglected. To have maximum torque at starting, the value of the extra resistance in ohms (referred to the rotor side) to be
 connected in series with each phase of the rotor winding is __________ (rounded off to 2 decimal places).
-', '**Idea used:** maximum torque at slip 1 needs total rotor resistance (referred to the stator) $= \sqrt{R_s^2 + (X_s + X_r'')^2}$.
+', '**Answer: (A) 0.28.**
 
-1. $\sqrt{3^2 + 4^2} = 5$ Ω.
-2. Extra resistance on the stator side: $5 - 2.5 = 2.5$ Ω.
-3. On the rotor side divide by (turns ratio)²: $\dfrac{2.5}{3^2} = 0.278$ Ω.
+### The idea
+Peak torque at start: the rotor resistance (seen from the stator) must be as large as **all the rest**: stator resistance and both reactances. Then carry the added part over to the rotor side.
 
-**Trap:** (B) 0.83 divides by 3 only. (C) 2.50 is still on the stator side.
+### This question, step by step
+1. $\sqrt{3^2+4^2} = 5\ \Omega$
+2. To add: $5-2.5 = 2.5$
+3. ÷ 3²: 0.28 Ω. Option **(A)**.
 
-**Answer: 0.28 Ω** (official range 0.26 to 0.29).
+### Why not the others
+- **(C) 2.5** on the stator side. The great trap.
+- **(B)** divided by 3. **(D)** the whole.
+
+```remember
+**Impedance goes with the turns ratio squared.**
+```
 ', 'READY', 'NAT', 0.26, 0.29, 2, 'OFFICIAL_KEY', 'gate2024-q54', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 3-phase star connected slip ring induction motor has the following parameters referred to the stator: $Rs = 3$ Ω, $Xs = 2$ Ω, $Xr'' = 2$ Ω, $Rr'' = 2.5$ Ω...'), stem_md = 'A 3-phase star connected slip ring induction motor has the following parameters referred to the stator:
@@ -102213,15 +103647,23 @@ $R_s = 3$ Ω, $X_s = 2$ Ω, $X_r'' = 2$ Ω, $R_r'' = 2.5$ Ω
 
 The per phase stator to rotor effective turns ratio is 3:1. The rotor winding is also star connected. The magnetizing reactance and core loss of the motor can be neglected. To have maximum torque at starting, the value of the extra resistance in ohms (referred to the rotor side) to be
 connected in series with each phase of the rotor winding is __________ (rounded off to 2 decimal places).
-', solution_md = '**Idea used:** maximum torque at slip 1 needs total rotor resistance (referred to the stator) $= \sqrt{R_s^2 + (X_s + X_r'')^2}$.
+', solution_md = '**Answer: (A) 0.28.**
 
-1. $\sqrt{3^2 + 4^2} = 5$ Ω.
-2. Extra resistance on the stator side: $5 - 2.5 = 2.5$ Ω.
-3. On the rotor side divide by (turns ratio)²: $\dfrac{2.5}{3^2} = 0.278$ Ω.
+### The idea
+Peak torque at start: the rotor resistance (seen from the stator) must be as large as **all the rest**: stator resistance and both reactances. Then carry the added part over to the rotor side.
 
-**Trap:** (B) 0.83 divides by 3 only. (C) 2.50 is still on the stator side.
+### This question, step by step
+1. $\sqrt{3^2+4^2} = 5\ \Omega$
+2. To add: $5-2.5 = 2.5$
+3. ÷ 3²: 0.28 Ω. Option **(A)**.
 
-**Answer: 0.28 Ω** (official range 0.26 to 0.29).
+### Why not the others
+- **(C) 2.5** on the stator side. The great trap.
+- **(B)** divided by 3. **(D)** the whole.
+
+```remember
+**Impedance goes with the turns ratio squared.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.26, nat_max = 0.29, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2024-q54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '54', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -102246,32 +103688,46 @@ connected in series with each phase of the rotor winding is __________ (rounded 
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A 5 kW, 220 V DC shunt motor has 0.5 Ω armature resistance including brushes. The motor draws a no-load current of 3 A. The field current is constant at 1...', 'A 5 kW, 220 V DC shunt motor has 0.5 Ω armature resistance including brushes. The motor draws a no-load current of 3 A. The field current is constant at 1 A. Assuming that the core and rotational losses are constant and independent of the load, the current (in amperes) drawn by the
 motor while delivering the rated load, for the best possible efficiency, is _________ (rounded off to 2 decimal places).
-', '**Idea used:** the output is fixed at 5 kW. The equation for the current is quadratic. "Best possible efficiency" means: take the smaller current.
+', '**Answer: (B) 27.29.**
 
-1. **No load:** armature current $3 - 1 = 2$ A. Core and rotational loss: $220 \times 2 - 2^2 \times 0.5 = 438$ W.
-2. **Full load:** power developed $= 5000 + 438 = 5438$ W.
-3. $(220 - 0.5I_a)I_a = 5438$.
-4. $0.5I_a^2 - 220I_a + 5438 = 0$. So $I_a = 220 - \sqrt{220^2 - 2 \times 5438} = 220 - \sqrt{37524} = 220 - 193.7 = 26.29$ A.
-5. Line current: $26.29 + 1 = 27.29$ A.
+### The idea
+Known is the output (5 kW), sought the current. What the rotor makes must cover output **and** rotational loss. The equation gives two currents; the small one is the good one.
 
-**Trap:** (C) 37.28 A is the current at maximum efficiency (constant loss = copper loss). But at that current the output is not 5 kW.
+### This question, step by step
+1. Rotational loss: $220\cdot2-0.5\cdot4 = 438$ W
+2. $(220-0.5I)I = 5438$
+3. $I = 220-\sqrt{48400-10876} = 26.29$ A
+4. Plus field 1 A: 27.29. Option **(B)**.
 
-**Answer: 27.29 A** (official range 27.19 to 27.39).
+### Why not the others
+- **(A) 22.73** $= \dfrac{5000}{220}$: no losses. The great trap.
+- 26.29 forgets the field. **(C)**, **(D)** no.
+
+```remember
+**The other root (414 A) would burn all in the resistance.** That is what *best efficiency* hints at.
+```
 ', 'READY', 'NAT', 27.19, 27.39, 3, 'OFFICIAL_KEY', 'gate2024-q55', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 5 kW, 220 V DC shunt motor has 0.5 Ω armature resistance including brushes. The motor draws a no-load current of 3 A. The field current is constant at 1...'), stem_md = 'A 5 kW, 220 V DC shunt motor has 0.5 Ω armature resistance including brushes. The motor draws a no-load current of 3 A. The field current is constant at 1 A. Assuming that the core and rotational losses are constant and independent of the load, the current (in amperes) drawn by the
 motor while delivering the rated load, for the best possible efficiency, is _________ (rounded off to 2 decimal places).
-', solution_md = '**Idea used:** the output is fixed at 5 kW. The equation for the current is quadratic. "Best possible efficiency" means: take the smaller current.
+', solution_md = '**Answer: (B) 27.29.**
 
-1. **No load:** armature current $3 - 1 = 2$ A. Core and rotational loss: $220 \times 2 - 2^2 \times 0.5 = 438$ W.
-2. **Full load:** power developed $= 5000 + 438 = 5438$ W.
-3. $(220 - 0.5I_a)I_a = 5438$.
-4. $0.5I_a^2 - 220I_a + 5438 = 0$. So $I_a = 220 - \sqrt{220^2 - 2 \times 5438} = 220 - \sqrt{37524} = 220 - 193.7 = 26.29$ A.
-5. Line current: $26.29 + 1 = 27.29$ A.
+### The idea
+Known is the output (5 kW), sought the current. What the rotor makes must cover output **and** rotational loss. The equation gives two currents; the small one is the good one.
 
-**Trap:** (C) 37.28 A is the current at maximum efficiency (constant loss = copper loss). But at that current the output is not 5 kW.
+### This question, step by step
+1. Rotational loss: $220\cdot2-0.5\cdot4 = 438$ W
+2. $(220-0.5I)I = 5438$
+3. $I = 220-\sqrt{48400-10876} = 26.29$ A
+4. Plus field 1 A: 27.29. Option **(B)**.
 
-**Answer: 27.29 A** (official range 27.19 to 27.39).
+### Why not the others
+- **(A) 22.73** $= \dfrac{5000}{220}$: no losses. The great trap.
+- 26.29 forgets the field. **(C)**, **(D)** no.
+
+```remember
+**The other root (414 A) would burn all in the resistance.** That is what *best efficiency* hints at.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 27.19, nat_max = 27.39, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2024-q55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '55', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -103994,67 +105450,45 @@ Second degree: stable only if all three coefficients have the same sign.
     VALUES (subj, tid, 'The transformer connection given in the figure is part of a balanced 3-phase circuit where the phase sequence is "$abc$". The primary to secondary turns...', 'The transformer connection given in the figure is part of a balanced 3-phase circuit where the phase sequence is "$abc$". The primary to secondary turns ratio is 2:1. If $(I_a + I_b + I_c = 0)$, then the relationship between $I_A$ and $I_{ad}$ will be
 
 ![Primary in star with line currents I_A, I_B, I_C. Secondary in delta with corners a, b, c: winding current I_a flows from b up to a, I_c flows from a to c, and I_b flows from c to b. The line currents I_ad, I_cd and I_bd leave at a, c and b](fig:q-gate2025-q43)
-', '**Idea used:** the two windings on one leg have equal ampere-turns, so winding currents are related by the turns ratio and are in phase. The line current of a delta is the difference of two winding currents (KCL at the corner).
+', '**Answer: (A) $\dfrac{|I_A|}{|I_{ad}|} = \dfrac{1}{2\sqrt{3}}$ and $I_{ad}$ lags $I_A$ by 30°.**
 
-**Step 1: winding currents**
+### The idea
+On one limb: ampere-turns equal, so the winding current is $2I_A$, same angle. The line current leaves the corner as the **difference** of two winding currents.
 
-1. Turns ratio is 2:1, so $2 I_A = 1 \times I_a$.
-2. $I_a = 2I_A$. In the same way $I_b = 2I_B$ and $I_c = 2I_C$.
+### This question, step by step
+1. Corner a: $I_{ad} = I_a-I_c = 2(I_A-I_C)$
+2. $I_A$ at 0°, $I_C$ at +120°: $1-(-0.5+j0.87) = 1.5-j0.87 = \sqrt3\angle{-30°}$
+3. $I_{ad} = 2\sqrt3\,I_A\angle{-30°}$. Option **(A)**.
 
-**Step 2: KCL at corner a**
+### Why not the others
+- **(B)** leads: with $I_a-I_b$. The great trap: read the arrows at the corner.
+- **(C)**, **(D)** ratio upside down.
 
-3. $I_a$ comes into corner a. $I_c$ and $I_{ad}$ leave it.
-4. So $I_{ad} = I_a - I_c$.
-5. $I_{ad} = 2(I_A - I_C)$.
-
-**Step 3: phasors (sequence abc)**
-
-6. Take $I_A = I\angle 0^\circ$. Then $I_C = I\angle +120^\circ = I(-0.5 + j0.866)$.
-7. $I_A - I_C = I(1 + 0.5 - j0.866) = I(1.5 - j0.866)$.
-8. Magnitude: $\sqrt{1.5^2 + 0.866^2} = \sqrt{2.25 + 0.75} = \sqrt{3}$.
-9. Angle: $\tan^{-1}\dfrac{-0.866}{1.5} = -30^\circ$.
-10. $I_{ad} = 2\sqrt{3}\, I\angle -30^\circ$.
-
-So $\dfrac{|I_A|}{|I_{ad}|} = \dfrac{1}{2\sqrt{3}}$ and $I_{ad}$ lags $I_A$ by 30°.
-
-**Quick check:** the secondary has fewer turns, so its current must be larger. $|I_A|/|I_{ad}|$ must be below 1. This removes (C) and (D).
-
-**Trap:** the direction depends on which current is subtracted. $I_a - I_c$ lags by 30°. $I_a - I_b$ would lead by 30°. Read the arrows at the corner.
-
-**Answer: (A).**
+```remember
+**a − b: +30°. a − c: −30°.** (Sequence abc.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2025-q43', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The transformer connection given in the figure is part of a balanced 3-phase circuit where the phase sequence is "$abc$". The primary to secondary turns...'), stem_md = 'The transformer connection given in the figure is part of a balanced 3-phase circuit where the phase sequence is "$abc$". The primary to secondary turns ratio is 2:1. If $(I_a + I_b + I_c = 0)$, then the relationship between $I_A$ and $I_{ad}$ will be
 
 ![Primary in star with line currents I_A, I_B, I_C. Secondary in delta with corners a, b, c: winding current I_a flows from b up to a, I_c flows from a to c, and I_b flows from c to b. The line currents I_ad, I_cd and I_bd leave at a, c and b](fig:q-gate2025-q43)
-', solution_md = '**Idea used:** the two windings on one leg have equal ampere-turns, so winding currents are related by the turns ratio and are in phase. The line current of a delta is the difference of two winding currents (KCL at the corner).
+', solution_md = '**Answer: (A) $\dfrac{|I_A|}{|I_{ad}|} = \dfrac{1}{2\sqrt{3}}$ and $I_{ad}$ lags $I_A$ by 30°.**
 
-**Step 1: winding currents**
+### The idea
+On one limb: ampere-turns equal, so the winding current is $2I_A$, same angle. The line current leaves the corner as the **difference** of two winding currents.
 
-1. Turns ratio is 2:1, so $2 I_A = 1 \times I_a$.
-2. $I_a = 2I_A$. In the same way $I_b = 2I_B$ and $I_c = 2I_C$.
+### This question, step by step
+1. Corner a: $I_{ad} = I_a-I_c = 2(I_A-I_C)$
+2. $I_A$ at 0°, $I_C$ at +120°: $1-(-0.5+j0.87) = 1.5-j0.87 = \sqrt3\angle{-30°}$
+3. $I_{ad} = 2\sqrt3\,I_A\angle{-30°}$. Option **(A)**.
 
-**Step 2: KCL at corner a**
+### Why not the others
+- **(B)** leads: with $I_a-I_b$. The great trap: read the arrows at the corner.
+- **(C)**, **(D)** ratio upside down.
 
-3. $I_a$ comes into corner a. $I_c$ and $I_{ad}$ leave it.
-4. So $I_{ad} = I_a - I_c$.
-5. $I_{ad} = 2(I_A - I_C)$.
-
-**Step 3: phasors (sequence abc)**
-
-6. Take $I_A = I\angle 0^\circ$. Then $I_C = I\angle +120^\circ = I(-0.5 + j0.866)$.
-7. $I_A - I_C = I(1 + 0.5 - j0.866) = I(1.5 - j0.866)$.
-8. Magnitude: $\sqrt{1.5^2 + 0.866^2} = \sqrt{2.25 + 0.75} = \sqrt{3}$.
-9. Angle: $\tan^{-1}\dfrac{-0.866}{1.5} = -30^\circ$.
-10. $I_{ad} = 2\sqrt{3}\, I\angle -30^\circ$.
-
-So $\dfrac{|I_A|}{|I_{ad}|} = \dfrac{1}{2\sqrt{3}}$ and $I_{ad}$ lags $I_A$ by 30°.
-
-**Quick check:** the secondary has fewer turns, so its current must be larger. $|I_A|/|I_{ad}|$ must be below 1. This removes (C) and (D).
-
-**Trap:** the direction depends on which current is subtracted. $I_a - I_c$ lags by 30°. $I_a - I_b$ would lead by 30°. Read the arrows at the corner.
-
-**Answer: (A).**
+```remember
+**a − b: +30°. a − c: −30°.** (Sequence abc.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2025-q43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '43', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -104146,57 +105580,43 @@ So $\dfrac{|I_A|}{|I_{ad}|} = \dfrac{1}{2\sqrt{3}}$ and $I_{ad}$ lags $I_A$ by 3
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A DC series motor with negligible series resistance is running at a certain speed driving a load, where the load torque varies as cube of the speed. The...', 'A DC series motor with negligible series resistance is running at a certain speed driving a load, where the load torque varies as cube of the speed. The motor is fed from a 400 V DC source and draws 40 A armature current. Assume linear magnetic circuit. The external resistance, in Ω, that must be connected in series with the armature to reduce the speed of the motor by half, is closest to
-', '**Idea used:** in a series motor with a linear magnetic circuit, flux ∝ current. So torque $T \propto I^2$ and back EMF $E \propto I N$.
+', '**Answer: (A) 23.28.**
 
-**Step 1: new current**
+### The idea
+Load ∝ speed³, motor torque ∝ $I^2$. Half speed: an eighth of the torque.
 
-1. The load torque varies as $N^3$. At half speed: $\left(\dfrac{1}{2}\right)^3 = \dfrac{1}{8}$ of the old torque.
-2. $T \propto I^2$, so $I_2^2 = \dfrac{40^2}{8} = \dfrac{1600}{8} = 200$.
-3. $I_2 = \sqrt{200} = 14.14$ A.
+### This question, step by step
+1. $I = \dfrac{40}{\sqrt8} = 14.14$ A
+2. $E = 400\cdot\dfrac{1}{\sqrt8}\cdot\dfrac12 = 70.7$ V
+3. $\dfrac{329.3}{14.14} = 23.28\ \Omega$. Option **(A)**.
 
-**Step 2: new back EMF**
+### Why not the others
+- **(B) 4.82** keeps 40 A or so. The trap.
+- **(C)** double. **(D)** no.
 
-4. The motor resistance is negligible, so at first $E_1 = 400$ V.
-5. $\dfrac{E_2}{E_1} = \dfrac{I_2 N_2}{I_1 N_1} = \dfrac{14.14}{40} \times \dfrac{1}{2} = 0.1768$.
-6. $E_2 = 0.1768 \times 400 = 70.7$ V.
-
-**Step 3: resistance**
-
-7. The resistance must drop the rest: $400 - 70.7 = 329.3$ V.
-8. $R = \dfrac{329.3}{14.14} = 23.28\ \Omega$.
-
-**Without a calculator:** $I_2 = 10\sqrt{2}$. $\dfrac{400}{10\sqrt{2}} = 28.28$, and $\dfrac{E_2}{I_2} = \dfrac{400}{40} \times \dfrac{1}{2} = 5$. So $R = 28.28 - 5 = 23.28\ \Omega$. (For a series motor $E/I$ depends only on speed, so it halves from 10 to 5.)
-
-**Trap:** do not keep the current at 40 A. The load torque falls with speed, so the current falls too.
-
-**Answer: (A).**
+```remember
+**Chain: speed → torque → current → back EMF → resistor.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2025-q44', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A DC series motor with negligible series resistance is running at a certain speed driving a load, where the load torque varies as cube of the speed. The...'), stem_md = 'A DC series motor with negligible series resistance is running at a certain speed driving a load, where the load torque varies as cube of the speed. The motor is fed from a 400 V DC source and draws 40 A armature current. Assume linear magnetic circuit. The external resistance, in Ω, that must be connected in series with the armature to reduce the speed of the motor by half, is closest to
-', solution_md = '**Idea used:** in a series motor with a linear magnetic circuit, flux ∝ current. So torque $T \propto I^2$ and back EMF $E \propto I N$.
+', solution_md = '**Answer: (A) 23.28.**
 
-**Step 1: new current**
+### The idea
+Load ∝ speed³, motor torque ∝ $I^2$. Half speed: an eighth of the torque.
 
-1. The load torque varies as $N^3$. At half speed: $\left(\dfrac{1}{2}\right)^3 = \dfrac{1}{8}$ of the old torque.
-2. $T \propto I^2$, so $I_2^2 = \dfrac{40^2}{8} = \dfrac{1600}{8} = 200$.
-3. $I_2 = \sqrt{200} = 14.14$ A.
+### This question, step by step
+1. $I = \dfrac{40}{\sqrt8} = 14.14$ A
+2. $E = 400\cdot\dfrac{1}{\sqrt8}\cdot\dfrac12 = 70.7$ V
+3. $\dfrac{329.3}{14.14} = 23.28\ \Omega$. Option **(A)**.
 
-**Step 2: new back EMF**
+### Why not the others
+- **(B) 4.82** keeps 40 A or so. The trap.
+- **(C)** double. **(D)** no.
 
-4. The motor resistance is negligible, so at first $E_1 = 400$ V.
-5. $\dfrac{E_2}{E_1} = \dfrac{I_2 N_2}{I_1 N_1} = \dfrac{14.14}{40} \times \dfrac{1}{2} = 0.1768$.
-6. $E_2 = 0.1768 \times 400 = 70.7$ V.
-
-**Step 3: resistance**
-
-7. The resistance must drop the rest: $400 - 70.7 = 329.3$ V.
-8. $R = \dfrac{329.3}{14.14} = 23.28\ \Omega$.
-
-**Without a calculator:** $I_2 = 10\sqrt{2}$. $\dfrac{400}{10\sqrt{2}} = 28.28$, and $\dfrac{E_2}{I_2} = \dfrac{400}{40} \times \dfrac{1}{2} = 5$. So $R = 28.28 - 5 = 23.28\ \Omega$. (For a series motor $E/I$ depends only on speed, so it halves from 10 to 5.)
-
-**Trap:** do not keep the current at 40 A. The load torque falls with speed, so the current falls too.
-
-**Answer: (A).**
+```remember
+**Chain: speed → torque → current → back EMF → resistor.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2025-q44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '44', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -106184,39 +107604,24 @@ Let the voltage at the inverting input be $v_x$.
 ![HV side: winding 1 from A (dot) to B, winding 2 from B (dot) to C, winding 3 from C (dot) to A. LV side: winding 1 has its dot end at a and its other end at c, winding 2 has its dot end at b and its other end at a, winding 3 has its dot end at c and its other end at b. Windings in the same row are on the same core](fig:q-gate2026-q38)
 
 Considering ABC phase sequence, the vector group of the transformer is:
-', '**Idea used:** the voltages of two windings on the same core are in phase when both are read from the dot end to the other end. So read which two terminals each winding joins, then compare the phasors of A and a. In the clock number, the HV phasor points to 12 and each hour is 30°. A lead of 30° moves the LV hand back by one hour.
+', '**Answer: (D) Dd10.**
 
-**Step 1: read the windings (dot end minus other end)**
+### The idea
+Windings on the same core have the same direction, read from the dot to the other end. Then see where phasor $a$ stands if $A$ is at 12.
 
-| Core | HV winding | LV winding |
-|---|---|---|
-| 1 | $V_A - V_B$ | $V_a - V_c$ |
-| 2 | $V_B - V_C$ | $V_b - V_a$ |
-| 3 | $V_C - V_A$ | $V_c - V_b$ |
+### This question, step by step
+1. Core 1: $V_{ac}$ is in step with $V_{AB}$
+2. $A$ at 0°: $V_{AB}$ is at +30°
+3. $V_{ac}$ is always 30° behind $a$. So $a$ is at +60°
+4. 60° ahead = 2 hours **back** from 12: 10. Option **(D)**.
 
-So $V_{ac}$ is in phase with $V_{AB}$.
+### Why not the others
+- 2 o''clock would be the great trap; **(B) Dd4** is just opposite (dots changed).
+- **(A)** if $a$–$b$ lay on core 1. **(C)** the opposite of it.
 
-**Step 2: angles on the HV side**
-
-1. Take $V_A$ at $0^\circ$ (sequence ABC, so $V_B$ is at $-120^\circ$).
-2. The line voltage $V_{AB}$ leads $V_A$ by 30°: it is at $+30^\circ$.
-
-**Step 3: angles on the LV side**
-
-3. $V_{ac}$ is also at $+30^\circ$.
-4. $V_{ac} = V_a - V_c$ **lags** $V_a$ by 30°. (Here $V_c$ is at $+120^\circ$ from $V_a$: $1 - 1\angle120^\circ = \sqrt{3}\angle-30^\circ$.)
-5. So $V_a$ is at $30^\circ + 30^\circ = +60^\circ$.
-
-**Step 4: clock number**
-
-6. The LV phasor leads the HV phasor by 60°, which is $60/30 = 2$ hours before 12.
-7. $12 - 2 = 10$ o''clock: **Dd10**.
-
-**Quick check:** a Dd connection can only have an even clock number, and all options are even. If the LV winding 1 were joined from a to b, we would get Dd0.
-
-**Trap:** the LV winding 1 ends at **c**, not at b. If you miss this you choose Dd0.
-
-**Answer: (D).**
+```remember
+**Clock: ahead = earlier hour, behind = later hour.** Each hour 30°.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2026-q38', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Three single-phase 11 kV/3.3 kV transformers are connected to form a three-phase transformer bank with connections as shown. Considering ABC phase sequence,...'), stem_md = 'Three single-phase 11 kV/3.3 kV transformers are connected to form a three-phase transformer bank with connections as shown.
@@ -106224,39 +107629,24 @@ So $V_{ac}$ is in phase with $V_{AB}$.
 ![HV side: winding 1 from A (dot) to B, winding 2 from B (dot) to C, winding 3 from C (dot) to A. LV side: winding 1 has its dot end at a and its other end at c, winding 2 has its dot end at b and its other end at a, winding 3 has its dot end at c and its other end at b. Windings in the same row are on the same core](fig:q-gate2026-q38)
 
 Considering ABC phase sequence, the vector group of the transformer is:
-', solution_md = '**Idea used:** the voltages of two windings on the same core are in phase when both are read from the dot end to the other end. So read which two terminals each winding joins, then compare the phasors of A and a. In the clock number, the HV phasor points to 12 and each hour is 30°. A lead of 30° moves the LV hand back by one hour.
+', solution_md = '**Answer: (D) Dd10.**
 
-**Step 1: read the windings (dot end minus other end)**
+### The idea
+Windings on the same core have the same direction, read from the dot to the other end. Then see where phasor $a$ stands if $A$ is at 12.
 
-| Core | HV winding | LV winding |
-|---|---|---|
-| 1 | $V_A - V_B$ | $V_a - V_c$ |
-| 2 | $V_B - V_C$ | $V_b - V_a$ |
-| 3 | $V_C - V_A$ | $V_c - V_b$ |
+### This question, step by step
+1. Core 1: $V_{ac}$ is in step with $V_{AB}$
+2. $A$ at 0°: $V_{AB}$ is at +30°
+3. $V_{ac}$ is always 30° behind $a$. So $a$ is at +60°
+4. 60° ahead = 2 hours **back** from 12: 10. Option **(D)**.
 
-So $V_{ac}$ is in phase with $V_{AB}$.
+### Why not the others
+- 2 o''clock would be the great trap; **(B) Dd4** is just opposite (dots changed).
+- **(A)** if $a$–$b$ lay on core 1. **(C)** the opposite of it.
 
-**Step 2: angles on the HV side**
-
-1. Take $V_A$ at $0^\circ$ (sequence ABC, so $V_B$ is at $-120^\circ$).
-2. The line voltage $V_{AB}$ leads $V_A$ by 30°: it is at $+30^\circ$.
-
-**Step 3: angles on the LV side**
-
-3. $V_{ac}$ is also at $+30^\circ$.
-4. $V_{ac} = V_a - V_c$ **lags** $V_a$ by 30°. (Here $V_c$ is at $+120^\circ$ from $V_a$: $1 - 1\angle120^\circ = \sqrt{3}\angle-30^\circ$.)
-5. So $V_a$ is at $30^\circ + 30^\circ = +60^\circ$.
-
-**Step 4: clock number**
-
-6. The LV phasor leads the HV phasor by 60°, which is $60/30 = 2$ hours before 12.
-7. $12 - 2 = 10$ o''clock: **Dd10**.
-
-**Quick check:** a Dd connection can only have an even clock number, and all options are even. If the LV winding 1 were joined from a to b, we would get Dd0.
-
-**Trap:** the LV winding 1 ends at **c**, not at b. If you miss this you choose Dd0.
-
-**Answer: (D).**
+```remember
+**Clock: ahead = earlier hour, behind = later hour.** Each hour 30°.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2026-q38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '38', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;

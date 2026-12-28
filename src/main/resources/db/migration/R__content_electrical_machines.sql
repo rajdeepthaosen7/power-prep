@@ -22307,57 +22307,43 @@ Torque is largest at $\delta = 90°$, zero when the fields are in line. The two 
     VALUES (subj, tid, 'NUMERICAL', 'Statement for Linked Answer Questions 76 & 77: An inductor designed with 400 turns coil wound on an iron core of 16 cm² cross sectional area and with a cut...', '**Statement for Linked Answer Questions 76 & 77:** An inductor designed with 400 turns coil wound on an iron core of 16 cm² cross sectional area and with a cut of an air gap length of 1 mm. The coil is connected to a 230 V, 50 Hz ac supply. Neglect coil resistance, core loss, iron reluctance and leakage inductance. ($\mu_0 = 4\pi \times 10^{-7}$ H/m)
 
 The average force on the core to reduce the air gap will be
-', '**Idea used:** pull across an air gap $F = \dfrac{B^2 A}{2\mu_0}$; with AC the **average** force is half the peak: $\dfrac{B_m^2 A}{4\mu_0}$ (see *Force, torque and stored energy → The pull of an electromagnet*). $B_m$ comes from the EMF equation.
+', '**Answer: (A) 832.29 N.**
 
-```example Working
-:::given $N = \given{400}$, $A = \given{16\ \text{cm}^2}$, $V = \given{230\ \text{V}}$, $f = \given{50\ \text{Hz}}$
-:::find average force $F$
-:::step Peak flux from the supply. $\fx{\Phi_m = V / (4.44 f N)}$
-$4.44 \times 50 \times 400 = 88\,800$
-$\Phi_m = 230 \div 88\,800 = 2.59 \times 10^{-3}\ \text{Wb}$
-:::step Peak flux density. $\fx{B_m = \Phi_m / A}$
-$B_m = 2.59 \times 10^{-3} \div (16 \times 10^{-4}) = 1.619\ \text{T}$
-:::step Average force. $\fx{F = B_m^2 A / (4\mu_0)}$
-$B_m^2 = 1.619^2 = 2.621$
-$B_m^2 A = 2.621 \times 16 \times 10^{-4} = 4.194 \times 10^{-3}$
-$4\mu_0 = 4 \times 12.566 \times 10^{-7} = 5.027 \times 10^{-6}$
-$F = 4.194 \times 10^{-3} \div (5.027 \times 10^{-6}) = 834\ \text{N}$
-:::answer $\ans{F \approx 832\ \text{N}}$ (834 with these roundings)
+### The idea
+The pull goes with $B^2$, so with AC it swings between 0 and a peak, 100 times a second. The **average** is half the peak.
+
+### This question, step by step
+1. $B_m = \dfrac{230}{4.44\cdot50\cdot400\cdot16\times10^{-4}} = 1.62$ T
+2. Average: $\dfrac{B_m^2A}{4\mu_0} = \dfrac{2.62\cdot16\times10^{-4}}{4\cdot4\pi\times10^{-7}}\approx832$ N. Option **(A)**.
+
+### Why not the others
+- **(B) 1666** the peak. The great trap: *average* is asked.
+- **(C)**, **(D)** further factors of 2.
+
+```remember
+**DC: B²A/2μ₀. AC average: B_m²A/4μ₀.** So AC contactors hum and need a shading ring.
 ```
-
-**Second way (co-energy):** $F = \tfrac12 I_{rms}^2 \dfrac{L}{l_g}$ with $L = 0.3217$ H and $I = 2.28$ A from Q.76: $0.5 \times 5.18 \times 321.7 \approx 833$ N.
-
-**Trap:** using the peak $B_m^2/(2\mu_0)$ without halving gives 1666 N (option B).
-
-**Answer: (A).** *(Our solution.)*
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2007-77', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Statement for Linked Answer Questions 76 & 77: An inductor designed with 400 turns coil wound on an iron core of 16 cm² cross sectional area and with a cut...'), stem_md = '**Statement for Linked Answer Questions 76 & 77:** An inductor designed with 400 turns coil wound on an iron core of 16 cm² cross sectional area and with a cut of an air gap length of 1 mm. The coil is connected to a 230 V, 50 Hz ac supply. Neglect coil resistance, core loss, iron reluctance and leakage inductance. ($\mu_0 = 4\pi \times 10^{-7}$ H/m)
 
 The average force on the core to reduce the air gap will be
-', solution_md = '**Idea used:** pull across an air gap $F = \dfrac{B^2 A}{2\mu_0}$; with AC the **average** force is half the peak: $\dfrac{B_m^2 A}{4\mu_0}$ (see *Force, torque and stored energy → The pull of an electromagnet*). $B_m$ comes from the EMF equation.
+', solution_md = '**Answer: (A) 832.29 N.**
 
-```example Working
-:::given $N = \given{400}$, $A = \given{16\ \text{cm}^2}$, $V = \given{230\ \text{V}}$, $f = \given{50\ \text{Hz}}$
-:::find average force $F$
-:::step Peak flux from the supply. $\fx{\Phi_m = V / (4.44 f N)}$
-$4.44 \times 50 \times 400 = 88\,800$
-$\Phi_m = 230 \div 88\,800 = 2.59 \times 10^{-3}\ \text{Wb}$
-:::step Peak flux density. $\fx{B_m = \Phi_m / A}$
-$B_m = 2.59 \times 10^{-3} \div (16 \times 10^{-4}) = 1.619\ \text{T}$
-:::step Average force. $\fx{F = B_m^2 A / (4\mu_0)}$
-$B_m^2 = 1.619^2 = 2.621$
-$B_m^2 A = 2.621 \times 16 \times 10^{-4} = 4.194 \times 10^{-3}$
-$4\mu_0 = 4 \times 12.566 \times 10^{-7} = 5.027 \times 10^{-6}$
-$F = 4.194 \times 10^{-3} \div (5.027 \times 10^{-6}) = 834\ \text{N}$
-:::answer $\ans{F \approx 832\ \text{N}}$ (834 with these roundings)
+### The idea
+The pull goes with $B^2$, so with AC it swings between 0 and a peak, 100 times a second. The **average** is half the peak.
+
+### This question, step by step
+1. $B_m = \dfrac{230}{4.44\cdot50\cdot400\cdot16\times10^{-4}} = 1.62$ T
+2. Average: $\dfrac{B_m^2A}{4\mu_0} = \dfrac{2.62\cdot16\times10^{-4}}{4\cdot4\pi\times10^{-7}}\approx832$ N. Option **(A)**.
+
+### Why not the others
+- **(B) 1666** the peak. The great trap: *average* is asked.
+- **(C)**, **(D)** further factors of 2.
+
+```remember
+**DC: B²A/2μ₀. AC average: B_m²A/4μ₀.** So AC contactors hum and need a shading ring.
 ```
-
-**Second way (co-energy):** $F = \tfrac12 I_{rms}^2 \dfrac{L}{l_g}$ with $L = 0.3217$ H and $I = 2.28$ A from Q.76: $0.5 \times 5.18 \times 321.7 \approx 833$ N.
-
-**Trap:** using the peak $B_m^2/(2\mu_0)$ without halving gives 1666 N (option B).
-
-**Answer: (A).** *(Our solution.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2007-77', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '77', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22441,47 +22427,39 @@ Option **(A)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The magnetic flux density on the surface of an iron face is 1.6 T, which is a typical saturation level value for ferromagnetic material. If the value of...', 'The magnetic flux density on the surface of an iron face is 1.6 T, which is a typical saturation level value for ferromagnetic material. If the value of $\mu_0$ is $4\pi \times 10^{-7}$ H/m, the force density on the iron face will be nearly
-', '**Idea used:** force per m² on an iron face $= \dfrac{B^2}{2\mu_0}$ (see *Force, torque and stored energy → The pull of an electromagnet*, Worked example 2).
+', '**Answer: (B) $1.0 \times 10^{6}$ N/m².**
 
-```example Working
-:::given $B = \given{1.6\ \text{T}}$
-:::find force density
-:::step Square B.
-$1.6^2 = 2.56$
-:::step $\fx{2\mu_0}$
-$2 \times 4\pi \times 10^{-7} = 8\pi \times 10^{-7} = 25.13 \times 10^{-7}$
-:::step Divide.
-$2.56 \div (25.13 \times 10^{-7}) = (2.56 \div 25.13) \times 10^{7}$
-$2.56 \div 25.13 = 0.102$
-$= 0.102 \times 10^{7} = 1.02 \times 10^{6}\ \text{N/m}^2$
-:::answer $\ans{\approx 1.0 \times 10^{6}\ \text{N/m}^2}$
+### The idea
+In the air gap energy is stored: $\dfrac{B^2}{2\mu_0}$ per cubic metre. Closing the gap by a bit frees this energy: so the same number is the pull per square metre.
+
+### This question
+$\dfrac{1.6^2}{2\cdot4\pi\times10^{-7}} = \dfrac{2.56}{25.1\times10^{-7}} = 1.02\times10^6$ N/m². Option **(B)**.
+
+### Why not the others
+- **(C) 2.0** forgets the 2 below. The great trap.
+- **(A)**, **(D)** other factors.
+
+```remember
+**About 1 N per mm², 10 kg per cm².** Iron cannot do more, for it saturates at 1.6 T.
 ```
-
-**Without a calculator:** $25.13 \approx 10 \times 2.56$, so the answer is almost exactly $10^{-1} \times 10^{7} = 10^{6}$. Option C forgets the 2 in $2\mu_0$.
-
-**Answer: (B).** *(Our solution; check with the UPSC key when available.)*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2025-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The magnetic flux density on the surface of an iron face is 1.6 T, which is a typical saturation level value for ferromagnetic material. If the value of...'), stem_md = 'The magnetic flux density on the surface of an iron face is 1.6 T, which is a typical saturation level value for ferromagnetic material. If the value of $\mu_0$ is $4\pi \times 10^{-7}$ H/m, the force density on the iron face will be nearly
-', solution_md = '**Idea used:** force per m² on an iron face $= \dfrac{B^2}{2\mu_0}$ (see *Force, torque and stored energy → The pull of an electromagnet*, Worked example 2).
+', solution_md = '**Answer: (B) $1.0 \times 10^{6}$ N/m².**
 
-```example Working
-:::given $B = \given{1.6\ \text{T}}$
-:::find force density
-:::step Square B.
-$1.6^2 = 2.56$
-:::step $\fx{2\mu_0}$
-$2 \times 4\pi \times 10^{-7} = 8\pi \times 10^{-7} = 25.13 \times 10^{-7}$
-:::step Divide.
-$2.56 \div (25.13 \times 10^{-7}) = (2.56 \div 25.13) \times 10^{7}$
-$2.56 \div 25.13 = 0.102$
-$= 0.102 \times 10^{7} = 1.02 \times 10^{6}\ \text{N/m}^2$
-:::answer $\ans{\approx 1.0 \times 10^{6}\ \text{N/m}^2}$
+### The idea
+In the air gap energy is stored: $\dfrac{B^2}{2\mu_0}$ per cubic metre. Closing the gap by a bit frees this energy: so the same number is the pull per square metre.
+
+### This question
+$\dfrac{1.6^2}{2\cdot4\pi\times10^{-7}} = \dfrac{2.56}{25.1\times10^{-7}} = 1.02\times10^6$ N/m². Option **(B)**.
+
+### Why not the others
+- **(C) 2.0** forgets the 2 below. The great trap.
+- **(A)**, **(D)** other factors.
+
+```remember
+**About 1 N per mm², 10 kg per cm².** Iron cannot do more, for it saturates at 1.6 T.
 ```
-
-**Without a calculator:** $25.13 \approx 10 \times 2.56$, so the answer is almost exactly $10^{-1} \times 10^{7} = 10^{6}$. Option C forgets the 2 in $2\mu_0$.
-
-**Answer: (B).** *(Our solution; check with the UPSC key when available.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2025-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2025'), '18', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22507,19 +22485,39 @@ $= 0.102 \times 10^{7} = 1.02 \times 10^{6}\ \text{N/m}^2$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The magnetic flux density on the surface of an iron face is 1.6 T, which is a typical saturation level value for ferromagnetic material. What is the force...', 'The magnetic flux density on the surface of an iron face is 1.6 T, which is a typical saturation level value for ferromagnetic material. What is the force density on the iron face?
-', '**Idea used:** force density $= \dfrac{B^2}{2\mu_0}$ (see *Force, torque and stored energy → The pull of an electromagnet*). The same numbers as ESE 2025 Q18.
+', '**Answer: (B) $1.02 \times 10^{6}$ N/m².**
 
-$\dfrac{1.6^2}{2 \times 4\pi \times 10^{-7}} = \dfrac{2.56}{25.13 \times 10^{-7}} \approx 1.02 \times 10^{6}$ N/m².
+### The idea
+Pull per square metre = energy per cubic metre in the gap: $\dfrac{B^2}{2\mu_0}$.
 
-**Answer: (B).** *(Our solution; check with the UPSC key when available.)*
+### This question
+$\dfrac{2.56}{25.13\times10^{-7}} = 1.02\times10^6$. Option **(B)**.
+
+### Why not the others
+- **(C)** a power of ten too many. The great trap.
+- **(A)**, **(D)** just write the 1.6 again.
+
+```remember
+**The same question came in ESE 2025.** Old questions really come back.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2026-43', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The magnetic flux density on the surface of an iron face is 1.6 T, which is a typical saturation level value for ferromagnetic material. What is the force...'), stem_md = 'The magnetic flux density on the surface of an iron face is 1.6 T, which is a typical saturation level value for ferromagnetic material. What is the force density on the iron face?
-', solution_md = '**Idea used:** force density $= \dfrac{B^2}{2\mu_0}$ (see *Force, torque and stored energy → The pull of an electromagnet*). The same numbers as ESE 2025 Q18.
+', solution_md = '**Answer: (B) $1.02 \times 10^{6}$ N/m².**
 
-$\dfrac{1.6^2}{2 \times 4\pi \times 10^{-7}} = \dfrac{2.56}{25.13 \times 10^{-7}} \approx 1.02 \times 10^{6}$ N/m².
+### The idea
+Pull per square metre = energy per cubic metre in the gap: $\dfrac{B^2}{2\mu_0}$.
 
-**Answer: (B).** *(Our solution; check with the UPSC key when available.)*
+### This question
+$\dfrac{2.56}{25.13\times10^{-7}} = 1.02\times10^6$. Option **(B)**.
+
+### Why not the others
+- **(C)** a power of ten too many. The great trap.
+- **(A)**, **(D)** just write the 1.6 again.
+
+```remember
+**The same question came in ESE 2025.** Old questions really come back.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2026-43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2026'), '43', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22546,34 +22544,42 @@ $\dfrac{1.6^2}{2 \times 4\pi \times 10^{-7}} = \dfrac{2.56}{25.13 \times 10^{-7}
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The flux linkage ($\lambda$) and current ($i$) relation for an electromagnetic system is $\lambda = (\sqrt{i})/g$. When $i = 2$ A and $g$ (air-gap length)...', 'The flux linkage ($\lambda$) and current ($i$) relation for an electromagnetic system is $\lambda = (\sqrt{i})/g$. When $i = 2$ A and
 $g$ (air-gap length) $= 10$ cm, the magnitude of mechanical force on the moving part, in N, is ________.
-', '**Idea used:** for a **non-linear** $\lambda$-$i$ relation, use co-energy $W'' = \displaystyle\int_0^i \lambda\,di$ and
-$F = \dfrac{\partial W''}{\partial g}$ at constant current. (Do not use $\tfrac12 Li^2$; that is only for linear systems.)
+', '**Answer: (A) 188.6.**
 
-1. $W'' = \displaystyle\int_0^i \frac{\sqrt{i}}{g}\,di = \frac{2}{3}\,\frac{i^{3/2}}{g}$.
-2. $F = \dfrac{\partial W''}{\partial g} = -\dfrac{2}{3}\,\dfrac{i^{3/2}}{g^2}$ (the minus sign means it pulls to close the gap).
-3. $i^{3/2} = 2\sqrt 2 \approx 2.828$; $g = 0.1$ m, $g^2 = 0.01$.
-4. $|F| = \dfrac{2}{3} \times \dfrac{2.828}{0.01} \approx 188.6$ N.
+### The idea
+λ grows with $\sqrt i$: not a straight line. So $\tfrac12Li^2$ is forbidden. Take the **co-energy**: area under λ against $i$; its slope over the gap is the force.
 
-**Without a calculator:** $\dfrac{2}{3} \times 282.8 \approx 188.6$. Slips: 282.8 N forgets the $2/3$; 94.3 N uses a linear-style
-factor $1/2$ on top; 0.019 N keeps $g = 10$ (cm) instead of 0.1 m.
+### This question, step by step
+1. $W'' = \int_0^i\dfrac{\sqrt i}{g}di = \dfrac23\cdot\dfrac{i^{1.5}}{g}$
+2. $|F| = \dfrac23\cdot\dfrac{i^{1.5}}{g^2} = \dfrac23\cdot\dfrac{2.828}{0.01} = 188.6$ N. Option **(A)**.
 
-**Answer: about 188.6 N.**
+### Why not the others
+- **(B) 282.8** forgets the ⅔. The great trap.
+- **(C)** uses the energy (⅓). **(D)** $g$ left in cm.
+
+```remember
+**Force: co-energy at fixed current.** The sign (minus) says: it wants to close the gap.
+```
 ', 'READY', 'NAT', 186, 190, 3, 'OFFICIAL_KEY', 'gate2016-s2-q42', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The flux linkage ($\lambda$) and current ($i$) relation for an electromagnetic system is $\lambda = (\sqrt{i})/g$. When $i = 2$ A and $g$ (air-gap length)...'), stem_md = 'The flux linkage ($\lambda$) and current ($i$) relation for an electromagnetic system is $\lambda = (\sqrt{i})/g$. When $i = 2$ A and
 $g$ (air-gap length) $= 10$ cm, the magnitude of mechanical force on the moving part, in N, is ________.
-', solution_md = '**Idea used:** for a **non-linear** $\lambda$-$i$ relation, use co-energy $W'' = \displaystyle\int_0^i \lambda\,di$ and
-$F = \dfrac{\partial W''}{\partial g}$ at constant current. (Do not use $\tfrac12 Li^2$; that is only for linear systems.)
+', solution_md = '**Answer: (A) 188.6.**
 
-1. $W'' = \displaystyle\int_0^i \frac{\sqrt{i}}{g}\,di = \frac{2}{3}\,\frac{i^{3/2}}{g}$.
-2. $F = \dfrac{\partial W''}{\partial g} = -\dfrac{2}{3}\,\dfrac{i^{3/2}}{g^2}$ (the minus sign means it pulls to close the gap).
-3. $i^{3/2} = 2\sqrt 2 \approx 2.828$; $g = 0.1$ m, $g^2 = 0.01$.
-4. $|F| = \dfrac{2}{3} \times \dfrac{2.828}{0.01} \approx 188.6$ N.
+### The idea
+λ grows with $\sqrt i$: not a straight line. So $\tfrac12Li^2$ is forbidden. Take the **co-energy**: area under λ against $i$; its slope over the gap is the force.
 
-**Without a calculator:** $\dfrac{2}{3} \times 282.8 \approx 188.6$. Slips: 282.8 N forgets the $2/3$; 94.3 N uses a linear-style
-factor $1/2$ on top; 0.019 N keeps $g = 10$ (cm) instead of 0.1 m.
+### This question, step by step
+1. $W'' = \int_0^i\dfrac{\sqrt i}{g}di = \dfrac23\cdot\dfrac{i^{1.5}}{g}$
+2. $|F| = \dfrac23\cdot\dfrac{i^{1.5}}{g^2} = \dfrac23\cdot\dfrac{2.828}{0.01} = 188.6$ N. Option **(A)**.
 
-**Answer: about 188.6 N.**
+### Why not the others
+- **(B) 282.8** forgets the ⅔. The great trap.
+- **(C)** uses the energy (⅓). **(D)** $g$ left in cm.
+
+```remember
+**Force: co-energy at fixed current.** The sign (minus) says: it wants to close the gap.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 186, nat_max = 190, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q42', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22772,13 +22778,20 @@ Enemies of the oil: **moisture** and air. So: conservator, breather with silica 
 3. Reducing eddy-current loss
 
 Which of the above statements are true?
-', '**Idea used:** joints in the core (see *The transformer: principle and construction → Joints in the core*).
+', '**Answer: (A) 1 and 2 only.**
 
-1. True: if all joints lined up, there would be one continuous air gap across the core, raising the reluctance and the magnetising current.
-2. True: overlapping (staggered) joints bind the layers together, so the core stays strong.
-3. False: eddy loss is cut by thin, insulated laminations and silicon steel, not by where the joints sit.
+### The idea
+Lay bricks: the joints of one row are covered by the next. So the wall holds. In a core likewise: and there is no gap going right through, which the flux would have to jump.
 
-**Answer: (A).** *(Our solution; check with the UPSC key when available.)*
+### This question
+1 ✓, 2 ✓. 3 ✗: eddy currents are fought by **thin** sheets with varnish, not by the way of joining. Option **(A)**.
+
+### Why not the others
+All others hold 3. The trap: *laminations* always make one think of eddy currents.
+
+```remember
+**Air gap → large magnetising current.** So: overlap the joints.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2018-88', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a core-type single-phase transformer the steel-core is assembled by staggering butt-joints in adjacent layers of laminations. The purpose served is said...'), stem_md = 'In a core-type single-phase transformer the steel-core is assembled by staggering butt-joints in adjacent layers of laminations. The purpose served is said to be
@@ -22788,13 +22801,20 @@ Which of the above statements are true?
 3. Reducing eddy-current loss
 
 Which of the above statements are true?
-', solution_md = '**Idea used:** joints in the core (see *The transformer: principle and construction → Joints in the core*).
+', solution_md = '**Answer: (A) 1 and 2 only.**
 
-1. True: if all joints lined up, there would be one continuous air gap across the core, raising the reluctance and the magnetising current.
-2. True: overlapping (staggered) joints bind the layers together, so the core stays strong.
-3. False: eddy loss is cut by thin, insulated laminations and silicon steel, not by where the joints sit.
+### The idea
+Lay bricks: the joints of one row are covered by the next. So the wall holds. In a core likewise: and there is no gap going right through, which the flux would have to jump.
 
-**Answer: (A).** *(Our solution; check with the UPSC key when available.)*
+### This question
+1 ✓, 2 ✓. 3 ✗: eddy currents are fought by **thin** sheets with varnish, not by the way of joining. Option **(A)**.
+
+### Why not the others
+All others hold 3. The trap: *laminations* always make one think of eddy currents.
+
+```remember
+**Air gap → large magnetising current.** So: overlap the joints.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2018-88', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2018'), '88', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22820,19 +22840,37 @@ Which of the above statements are true?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The magnetic cores of large transformers are built in stepped cores to', 'The magnetic cores of large transformers are built in stepped cores to
-', '**Idea used:** stepped core (see *The transformer: principle and construction → Stepped core*).
+', '**Answer: (C) minimize the use of copper and decrease copper loss.**
 
-A stepped core fills the round coil better than a square one. For the same iron area, the coil diameter (and so the mean length of each turn) is smaller: less copper, less copper loss. The core losses are not what it aims at.
+### The idea
+Coils are round (strong and easy to wind). A square core in a round hole leaves much empty. With steps the core becomes nearly round and fills it. So for the same iron the coil may be smaller: shorter turns, less copper.
 
-**Answer: (C).** *(Our solution; check with the UPSC key when available.)*
+### This question
+Option **(C)**.
+
+### Why not the others
+**(A)**, **(B)**, **(D)** speak of iron losses: they depend on flux, sheet and steel, not on the outline. The great trap.
+
+```remember
+**Steps: iron area same, turn shorter.** Filling: square 64%, 2 steps 79%, 3 steps 84%.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2023-91', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The magnetic cores of large transformers are built in stepped cores to'), stem_md = 'The magnetic cores of large transformers are built in stepped cores to
-', solution_md = '**Idea used:** stepped core (see *The transformer: principle and construction → Stepped core*).
+', solution_md = '**Answer: (C) minimize the use of copper and decrease copper loss.**
 
-A stepped core fills the round coil better than a square one. For the same iron area, the coil diameter (and so the mean length of each turn) is smaller: less copper, less copper loss. The core losses are not what it aims at.
+### The idea
+Coils are round (strong and easy to wind). A square core in a round hole leaves much empty. With steps the core becomes nearly round and fills it. So for the same iron the coil may be smaller: shorter turns, less copper.
 
-**Answer: (C).** *(Our solution; check with the UPSC key when available.)*
+### This question
+Option **(C)**.
+
+### Why not the others
+**(A)**, **(B)**, **(D)** speak of iron losses: they depend on flux, sheet and steel, not on the outline. The great trap.
+
+```remember
+**Steps: iron area same, turn shorter.** Filling: square 64%, 2 steps 79%, 3 steps 84%.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2023-91', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2023'), '91', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22858,39 +22896,37 @@ A stepped core fills the round coil better than a square one. For the same iron 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A sinusoidal flux 0.02 Wb links with 55 turns of a transformer secondary. What is the rms value of the induced emf in the secondary, if the supply frequency...', 'A sinusoidal flux 0.02 Wb links with 55 turns of a transformer secondary. What is the rms value of the induced emf in the secondary, if the supply frequency is 50 Hz?
-', '**Idea used:** $E = 4.44 f N \Phi_m$ (see *EMF equation of a transformer*, Worked example 1).
+', '**Answer: (A) 244.2 V.**
 
-```example Working
-:::given $\Phi_m = \given{0.02\ \text{Wb}}$, $N = \given{55}$, $f = \given{50\ \text{Hz}}$
-:::find rms EMF $E$
-:::step $\fx{E = 4.44 f N \Phi_m}$. First $f \times \Phi_m$.
-$50 \times 0.02 = 1$
-:::step Multiply by 4.44 and by N.
-$E = 4.44 \times 55 = 244.2\ \text{V}$
-:::answer $\ans{E = 244.2\ \text{V}}$
+### The idea
+Voltage of a winding = how fast the flux swings × turns: $E = 4.44fN\Phi_m$.
+
+### This question
+$4.44\cdot50 = 222$; $\cdot55\cdot0.02 = 1.1$: $244.2$ V. Option **(A)**.
+
+### Why not the others
+**(B)**, **(C)**, **(D)** each 80 to 90 more: only decoys. Peak would be 345.
+
+```remember
+**4.44 = 2π ÷ √2.** At 50 Hz: 222 × N × Φ.
 ```
-
-**Without a calculator:** $50 \times 0.02 = 1$, so $E = 4.44 \times 55 = 222 + 22.2 = 244.2$ V.
-
-**Answer: (A).** *(Our solution; check with the UPSC key when available.)*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2021-89', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A sinusoidal flux 0.02 Wb links with 55 turns of a transformer secondary. What is the rms value of the induced emf in the secondary, if the supply frequency...'), stem_md = 'A sinusoidal flux 0.02 Wb links with 55 turns of a transformer secondary. What is the rms value of the induced emf in the secondary, if the supply frequency is 50 Hz?
-', solution_md = '**Idea used:** $E = 4.44 f N \Phi_m$ (see *EMF equation of a transformer*, Worked example 1).
+', solution_md = '**Answer: (A) 244.2 V.**
 
-```example Working
-:::given $\Phi_m = \given{0.02\ \text{Wb}}$, $N = \given{55}$, $f = \given{50\ \text{Hz}}$
-:::find rms EMF $E$
-:::step $\fx{E = 4.44 f N \Phi_m}$. First $f \times \Phi_m$.
-$50 \times 0.02 = 1$
-:::step Multiply by 4.44 and by N.
-$E = 4.44 \times 55 = 244.2\ \text{V}$
-:::answer $\ans{E = 244.2\ \text{V}}$
+### The idea
+Voltage of a winding = how fast the flux swings × turns: $E = 4.44fN\Phi_m$.
+
+### This question
+$4.44\cdot50 = 222$; $\cdot55\cdot0.02 = 1.1$: $244.2$ V. Option **(A)**.
+
+### Why not the others
+**(B)**, **(C)**, **(D)** each 80 to 90 more: only decoys. Peak would be 345.
+
+```remember
+**4.44 = 2π ÷ √2.** At 50 Hz: 222 × N × Φ.
 ```
-
-**Without a calculator:** $50 \times 0.02 = 1$, so $E = 4.44 \times 55 = 222 + 22.2 = 244.2$ V.
-
-**Answer: (A).** *(Our solution; check with the UPSC key when available.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2021-89', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2021'), '89', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22922,25 +22958,23 @@ $E = 4.44 \times 55 = 244.2\ \text{V}$
 ![Flux: rises in a straight line from 0 to 0.12 Wb in 1 s, stays at 0.12 Wb up to 2 s, falls to 0 at 2.5 s](fig:q-gate2008-q49-flux)
 
 The induced emf ($e_{rs}$) in the secondary winding as a function of time will be of the form
-', '**Idea used:** EMF = N × slope of the flux (see *EMF equation of a transformer → When the flux is not a sine wave*, Worked example 3).
+', '**Answer: (A) 24 V from 0 to 1 s, 0 from 1 to 2 s, −48 V from 2 to 2.5 s.**
 
-```example Working
-:::given $N_2 = \given{200}$; flux 0 → 0.12 Wb in 0–1 s; flat 1–2 s; 0.12 → 0 Wb in 2–2.5 s
-:::find $e_{rs}$ in each part
-:::step 0 to 1 s: slope of the flux.
-$0.12 \div 1 = 0.12\ \text{Wb/s}$
-$e = 200 \times 0.12 = 24\ \text{V}$
-:::step 1 to 2 s: flux constant.
-$e = 0$
-:::step 2 to 2.5 s: slope of the flux.
-$-0.12 \div 0.5 = -0.24\ \text{Wb/s}$
-$e = 200 \times (-0.24) = -48\ \text{V}$
-:::answer $\ans{+24\ \text{V},\ 0,\ -48\ \text{V}}$
+### The idea
+Voltage = turns × **slope** of the flux. Up: plus; level: nothing; down twice as fast: minus, twice as much.
+
+### This question, step by step
+1. $200\cdot0.12 = 24$ V
+2. 0
+3. $200\cdot\dfrac{-0.12}{0.5} = -48$ V. Option **(A)**.
+
+### Why not the others
+- **(B)** all turned: by the minus of Lenz. The great trap: the dot at $r$ and the winding sense fix the sign, $e = +N\dfrac{d\phi}{dt}$.
+- **(C)**, **(D)** the same sign up and down: impossible.
+
+```remember
+**The areas must cancel:** $24\cdot1 = 48\cdot0.5$ ✓ (flux returns to 0).
 ```
-
-**Sign:** the dotted end r has the same polarity as the dotted primary end p; a rising flux makes the dotted ends positive, so $e_{rs}$ is positive while the flux rises. Only (A) has +24 V and then −48 V. (C) forgets that a falling flux reverses the EMF.
-
-**Answer: (A).** *(Our solution.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2008-49', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The core of a two-winding transformer is subjected to a magnetic flux variation as indicated in the figure. The induced emf ($e{rs}$) in the secondary...'), stem_md = 'The core of a two-winding transformer is subjected to a magnetic flux variation as indicated in the figure.
@@ -22950,25 +22984,23 @@ $e = 200 \times (-0.24) = -48\ \text{V}$
 ![Flux: rises in a straight line from 0 to 0.12 Wb in 1 s, stays at 0.12 Wb up to 2 s, falls to 0 at 2.5 s](fig:q-gate2008-q49-flux)
 
 The induced emf ($e_{rs}$) in the secondary winding as a function of time will be of the form
-', solution_md = '**Idea used:** EMF = N × slope of the flux (see *EMF equation of a transformer → When the flux is not a sine wave*, Worked example 3).
+', solution_md = '**Answer: (A) 24 V from 0 to 1 s, 0 from 1 to 2 s, −48 V from 2 to 2.5 s.**
 
-```example Working
-:::given $N_2 = \given{200}$; flux 0 → 0.12 Wb in 0–1 s; flat 1–2 s; 0.12 → 0 Wb in 2–2.5 s
-:::find $e_{rs}$ in each part
-:::step 0 to 1 s: slope of the flux.
-$0.12 \div 1 = 0.12\ \text{Wb/s}$
-$e = 200 \times 0.12 = 24\ \text{V}$
-:::step 1 to 2 s: flux constant.
-$e = 0$
-:::step 2 to 2.5 s: slope of the flux.
-$-0.12 \div 0.5 = -0.24\ \text{Wb/s}$
-$e = 200 \times (-0.24) = -48\ \text{V}$
-:::answer $\ans{+24\ \text{V},\ 0,\ -48\ \text{V}}$
+### The idea
+Voltage = turns × **slope** of the flux. Up: plus; level: nothing; down twice as fast: minus, twice as much.
+
+### This question, step by step
+1. $200\cdot0.12 = 24$ V
+2. 0
+3. $200\cdot\dfrac{-0.12}{0.5} = -48$ V. Option **(A)**.
+
+### Why not the others
+- **(B)** all turned: by the minus of Lenz. The great trap: the dot at $r$ and the winding sense fix the sign, $e = +N\dfrac{d\phi}{dt}$.
+- **(C)**, **(D)** the same sign up and down: impossible.
+
+```remember
+**The areas must cancel:** $24\cdot1 = 48\cdot0.5$ ✓ (flux returns to 0).
 ```
-
-**Sign:** the dotted end r has the same polarity as the dotted primary end p; a rising flux makes the dotted ends positive, so $e_{rs}$ is positive while the flux rises. Only (A) has +24 V and then −48 V. (C) forgets that a falling flux reverses the EMF.
-
-**Answer: (A).** *(Our solution.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2008-49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '49', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23126,43 +23158,39 @@ $e = 200 \times (-0.24) = -48\ \text{V}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The low voltage winding of a 400/230 V, 1-phase, 50 Hz transformer is to be connected to a 25 Hz supply. In order to keep the magnetization current at the...', 'The low voltage winding of a 400/230 V, 1-phase, 50 Hz transformer is to be connected to a 25 Hz supply. In order to keep the magnetization current at the same level as that for normal operation at 50 Hz, the supply voltage should be
-', '**Idea used:** $B_m \propto V/f$; to keep the flux (and so the magnetising current) the same, keep V/f constant (see *EMF equation of a transformer → The core flux is set by the supply*).
+', '**Answer: (C) 115 V.**
 
-```example Working
-:::given LV winding: 230 V at 50 Hz; new frequency 25 Hz
-:::find voltage for the same flux
-:::step V/f at rated condition.
-$230 \div 50 = 4.6\ \text{V/Hz}$
-:::step Same V/f at 25 Hz.
-$V = 4.6 \times 25 = 115\ \text{V}$
-:::answer $\ans{115\ \text{V}}$
+### The idea
+Same flux means: same V/f. At half the frequency the flux has twice the time to grow, so only half the voltage is allowed.
+
+### This question
+$230\cdot\dfrac{25}{50} = 115$ V. Option **(C)**.
+
+### Why not the others
+- **(A) 230** the flux would double: saturation, the winding burns. The great trap.
+- **(B)** turned round. **(D)** no.
+
+```remember
+**Flux ∝ V/f.** The same rule in the V/f control of motors.
 ```
-
-Applying the full 230 V at 25 Hz would double the flux density, push the core deep into saturation and draw a very large magnetising current.
-
-*The printed paper reads "... is to be connected to a 25 Hz supply at 25 Hz, the supply voltage should be": a line seems lost in print. The words "In order to keep the magnetization current at the same level as that for normal operation at 50 Hz" are ours, to make the intended question clear. The options are the paper''s.*
-
-**Answer: (C).** *(Our solution; GATE 1997 key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1997-half-frequency', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The low voltage winding of a 400/230 V, 1-phase, 50 Hz transformer is to be connected to a 25 Hz supply. In order to keep the magnetization current at the...'), stem_md = 'The low voltage winding of a 400/230 V, 1-phase, 50 Hz transformer is to be connected to a 25 Hz supply. In order to keep the magnetization current at the same level as that for normal operation at 50 Hz, the supply voltage should be
-', solution_md = '**Idea used:** $B_m \propto V/f$; to keep the flux (and so the magnetising current) the same, keep V/f constant (see *EMF equation of a transformer → The core flux is set by the supply*).
+', solution_md = '**Answer: (C) 115 V.**
 
-```example Working
-:::given LV winding: 230 V at 50 Hz; new frequency 25 Hz
-:::find voltage for the same flux
-:::step V/f at rated condition.
-$230 \div 50 = 4.6\ \text{V/Hz}$
-:::step Same V/f at 25 Hz.
-$V = 4.6 \times 25 = 115\ \text{V}$
-:::answer $\ans{115\ \text{V}}$
+### The idea
+Same flux means: same V/f. At half the frequency the flux has twice the time to grow, so only half the voltage is allowed.
+
+### This question
+$230\cdot\dfrac{25}{50} = 115$ V. Option **(C)**.
+
+### Why not the others
+- **(A) 230** the flux would double: saturation, the winding burns. The great trap.
+- **(B)** turned round. **(D)** no.
+
+```remember
+**Flux ∝ V/f.** The same rule in the V/f control of motors.
 ```
-
-Applying the full 230 V at 25 Hz would double the flux density, push the core deep into saturation and draw a very large magnetising current.
-
-*The printed paper reads "... is to be connected to a 25 Hz supply at 25 Hz, the supply voltage should be": a line seems lost in print. The words "In order to keep the magnetization current at the same level as that for normal operation at 50 Hz" are ours, to make the intended question clear. The options are the paper''s.*
-
-**Answer: (C).** *(Our solution; GATE 1997 key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1997-half-frequency', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '1.19', qid, 1, TRUE, 'https://questions.examside.com/past-years/gate/question/the-low-voltage-winding-of-a-400230v-1-phase-50-1997-marks-1-p3fiz0xujmaibcjo.htm') ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23188,23 +23216,39 @@ Applying the full 230 V at 25 Hz would double the flux density, push the core de
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The core flux of a practical transformer with a resistive load', 'The core flux of a practical transformer with a resistive load
-', '**Idea used:** the core flux is set by $E_1 \approx V_1$; in a **practical** transformer the load current causes a small drop in the primary winding, so $E_1$ and the flux fall slightly (see *EMF equation of a transformer → The core flux is set by the supply, not by the load*).
+', '**Answer: (D) decreases with increased load.**
 
-$\Phi_m = \dfrac{E_1}{4.44 f N_1}$ and $E_1 = V_1 - (\text{drop in primary resistance and leakage reactance})$. More load → more primary current → more drop → slightly smaller $E_1$ → slightly smaller flux.
+### The idea
+The flux is ruled by $E_1$. In an ideal transformer $E_1 = V_1$, always. In a real one the load current loses a few volts in the primary winding: $E_1$ sinks a bit, and the flux with it.
 
-"Strictly constant" (A) is true only of an **ideal** transformer. The flux never rises with load (B, C).
+### This question
+*Practical* transformer: option **(D)**.
 
-**Answer: (D).** *(Our solution.)*
+### Why not the others
+- **(A)** *strictly constant*: right for the ideal one. The great trap: the words *practical* and *strictly*.
+- **(B)**, **(C)** no: the load ampere-turns cancel each other.
+
+```remember
+**Nearly constant (1 to 3% less at full load).** So iron loss counts as constant.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2001-core-flux-load', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The core flux of a practical transformer with a resistive load'), stem_md = 'The core flux of a practical transformer with a resistive load
-', solution_md = '**Idea used:** the core flux is set by $E_1 \approx V_1$; in a **practical** transformer the load current causes a small drop in the primary winding, so $E_1$ and the flux fall slightly (see *EMF equation of a transformer → The core flux is set by the supply, not by the load*).
+', solution_md = '**Answer: (D) decreases with increased load.**
 
-$\Phi_m = \dfrac{E_1}{4.44 f N_1}$ and $E_1 = V_1 - (\text{drop in primary resistance and leakage reactance})$. More load → more primary current → more drop → slightly smaller $E_1$ → slightly smaller flux.
+### The idea
+The flux is ruled by $E_1$. In an ideal transformer $E_1 = V_1$, always. In a real one the load current loses a few volts in the primary winding: $E_1$ sinks a bit, and the flux with it.
 
-"Strictly constant" (A) is true only of an **ideal** transformer. The flux never rises with load (B, C).
+### This question
+*Practical* transformer: option **(D)**.
 
-**Answer: (D).** *(Our solution.)*
+### Why not the others
+- **(A)** *strictly constant*: right for the ideal one. The great trap: the words *practical* and *strictly*.
+- **(B)**, **(C)** no: the load ampere-turns cancel each other.
+
+```remember
+**Nearly constant (1 to 3% less at full load).** So iron loss counts as constant.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2001-core-flux-load', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '1.9', qid, 1, TRUE, 'https://questions.examside.com/past-years/gate/question/the-core-flux-of-a-practical-transformer-with-a-resistive-lo-gate-ee-2001-marks-1-5a9dc686b955d.htm') ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23230,49 +23274,41 @@ $\Phi_m = \dfrac{E_1}{4.44 f N_1}$ and $E_1 = V_1 - (\text{drop in primary resis
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'For a specified input voltage and frequency, if the equivalent radius of the core of a transformer is reduced by half, the factor by which the number of...', 'For a specified input voltage and frequency, if the equivalent radius of the core of a transformer is reduced by half, the factor by which the number of turns in the primary should change to maintain the same no load current is
-', '**Idea used:** flux from the supply, $\Phi_m = \dfrac{V}{4.44 f N}$; magnetising current from the magnetic circuit, $I = \dfrac{\Phi_m S}{N}$, with $S = \dfrac{l}{\mu A}$ (see *EMF equation of a transformer* and *The magnetic circuit and reluctance*).
+', '**Answer: (C) 2.**
 
-```example Working
-:::given V and f fixed; core radius halved, so area $A$ becomes $A/4$ (path length unchanged); turns change by a factor $k$
-:::find $k$ for the same no-load (magnetising) current
-:::step Write the current in terms of N and A.
-$\Phi_m = V/(4.44 f N) \propto 1/N$
-$S = l/(\mu A) \propto 1/A$
-$I = \Phi_m S / N \propto \dfrac{1}{N} \times \dfrac{1}{A} \times \dfrac{1}{N} = \dfrac{1}{N^2 A}$
-:::step Keep $N^2 A$ the same.
-New $A = A/4$, new $N = kN$
-$(kN)^2 \times A/4 = N^2 A$
-$k^2 / 4 = 1$, so $k^2 = 4$
-$k = 2$
-:::answer $\ans{\text{turns} \times 2}$
+### The idea
+Magnetising current = voltage ÷ (ωL), and $L\propto N^2A$. To keep it, $N^2A$ must stay.
+
+### This question, step by step
+1. Radius half: area a quarter
+2. So $N^2$ four times: $N$ twice. Option **(C)**.
+
+### Why not the others
+- **(D) 4** forgets the square: that keeps $B$, not the current. The great trap.
+- **(A)**, **(B)** fewer turns: wrong way.
+
+```remember
+**Smaller core → more turns.** L ∝ N²A/l.
 ```
-
-**Sense check:** $I \propto 1/(N^2 A)$ is the same as saying the magnetising inductance $L = N^2/S \propto N^2 A$ must stay the same (the same voltage across the same inductance draws the same current).
-
-**Answer: (C).**
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate-2014-s1-q12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For a specified input voltage and frequency, if the equivalent radius of the core of a transformer is reduced by half, the factor by which the number of...'), stem_md = 'For a specified input voltage and frequency, if the equivalent radius of the core of a transformer is reduced by half, the factor by which the number of turns in the primary should change to maintain the same no load current is
-', solution_md = '**Idea used:** flux from the supply, $\Phi_m = \dfrac{V}{4.44 f N}$; magnetising current from the magnetic circuit, $I = \dfrac{\Phi_m S}{N}$, with $S = \dfrac{l}{\mu A}$ (see *EMF equation of a transformer* and *The magnetic circuit and reluctance*).
+', solution_md = '**Answer: (C) 2.**
 
-```example Working
-:::given V and f fixed; core radius halved, so area $A$ becomes $A/4$ (path length unchanged); turns change by a factor $k$
-:::find $k$ for the same no-load (magnetising) current
-:::step Write the current in terms of N and A.
-$\Phi_m = V/(4.44 f N) \propto 1/N$
-$S = l/(\mu A) \propto 1/A$
-$I = \Phi_m S / N \propto \dfrac{1}{N} \times \dfrac{1}{A} \times \dfrac{1}{N} = \dfrac{1}{N^2 A}$
-:::step Keep $N^2 A$ the same.
-New $A = A/4$, new $N = kN$
-$(kN)^2 \times A/4 = N^2 A$
-$k^2 / 4 = 1$, so $k^2 = 4$
-$k = 2$
-:::answer $\ans{\text{turns} \times 2}$
+### The idea
+Magnetising current = voltage ÷ (ωL), and $L\propto N^2A$. To keep it, $N^2A$ must stay.
+
+### This question, step by step
+1. Radius half: area a quarter
+2. So $N^2$ four times: $N$ twice. Option **(C)**.
+
+### Why not the others
+- **(D) 4** forgets the square: that keeps $B$, not the current. The great trap.
+- **(A)**, **(B)** fewer turns: wrong way.
+
+```remember
+**Smaller core → more turns.** L ∝ N²A/l.
 ```
-
-**Sense check:** $I \propto 1/(N^2 A)$ is the same as saying the magnetising inductance $L = N^2/S \propto N^2 A$ must stay the same (the same voltage across the same inductance draws the same current).
-
-**Answer: (C).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s1-q12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23298,19 +23334,37 @@ $k = 2$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The magnetizing current in a transformer is rich in', 'The magnetizing current in a transformer is rich in
-', '**Idea used:** saturation makes the magnetising current peaky (see *EMF equation of a transformer → Why the magnetising current is not a sine wave*).
+', '**Answer: (A) 3rd harmonic.**
 
-To make a sinusoidal flux in iron that saturates near the peaks, the current must be peaky. A peaky, half-wave-symmetric wave contains odd harmonics, and the biggest of them by far is the third.
+### The idea
+The flux must be a sine. But near the top iron saturates and demands much more current: so the current gets a sharp peak. A peaky wave contains above all the third.
 
-**Answer: (A).** *(Our solution.)*
+### This question
+Option **(A)**.
+
+### Why not the others
+**(B)**, **(C)**, **(D)** are there too, but smaller and smaller. The trap: *rich* asks for the largest.
+
+```remember
+**Delta winding: lets the third run in a circle,** so that flux and voltage stay sine.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1998-magnetising-harmonic', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The magnetizing current in a transformer is rich in'), stem_md = 'The magnetizing current in a transformer is rich in
-', solution_md = '**Idea used:** saturation makes the magnetising current peaky (see *EMF equation of a transformer → Why the magnetising current is not a sine wave*).
+', solution_md = '**Answer: (A) 3rd harmonic.**
 
-To make a sinusoidal flux in iron that saturates near the peaks, the current must be peaky. A peaky, half-wave-symmetric wave contains odd harmonics, and the biggest of them by far is the third.
+### The idea
+The flux must be a sine. But near the top iron saturates and demands much more current: so the current gets a sharp peak. A peaky wave contains above all the third.
 
-**Answer: (A).** *(Our solution.)*
+### This question
+Option **(A)**.
+
+### Why not the others
+**(B)**, **(C)**, **(D)** are there too, but smaller and smaller. The trap: *rich* asks for the largest.
+
+```remember
+**Delta winding: lets the third run in a circle,** so that flux and voltage stay sine.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1998-magnetising-harmonic', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '1.9', qid, 1, TRUE, 'https://questions.examside.com/past-years/gate/question/the-magnetizing-current-in-a-transformer-is-rich-in-gate-ee-1998-marks-1-5a9d8de2c4f81.htm') ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23336,25 +23390,37 @@ To make a sinusoidal flux in iron that saturates near the peaks, the current mus
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A 1 kVA, 230 V/100 V, single phase, 50 Hz transformer having negligible winding resistance and leakage inductance is operating under saturation, while 250...', 'A 1 kVA, 230 V/100 V, single phase, 50 Hz transformer having negligible winding resistance and leakage inductance is operating under saturation, while 250 V, 50 Hz sinusoidal supply is connected to the high voltage winding. A resistive load is connected to the low voltage winding which draws rated current. Which one of the following quantities will not be sinusoidal?
-', '**Idea used:** a sinusoidal voltage forces a sinusoidal flux; saturation distorts only the magnetising current (see *EMF equation of a transformer → Why the magnetising current is not a sine wave*).
+', '**Answer: (D) Current drawn from the source.**
 
-1. No winding resistance or leakage: the induced voltage equals the sinusoidal supply, so the **flux** (its integral) is sinusoidal. (B) is sinusoidal.
-2. The LV induced voltage is proportional to the flux''s rate of change: sinusoidal. (A) is sinusoidal.
-3. A resistor on a sinusoidal voltage draws a sinusoidal **load current**. (C) is sinusoidal.
-4. The source current = (load current referred to the primary) + (magnetising current). Under saturation the magnetising current is peaky, so the **source current** is not sinusoidal.
+### The idea
+Who commands? The supply: a pure sine **voltage**. Without drops the flux must be a sine too, and so all voltages, and the current of a resistor. Only the magnetising current must do whatever the iron demands: it is distorted, and the source delivers it.
 
-**Answer: (D).** *(Our solution.)*
+### This question
+Option **(D)**.
+
+### Why not the others
+**(B)** *saturation, so the flux is flat*: the great trap. That would be so with a sine **current**. **(A)**, **(C)** follow the flux.
+
+```remember
+**Voltage forced: flux sine, current peaky. Current forced: current sine, flux flat.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2002-saturation-waveform', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A 1 kVA, 230 V/100 V, single phase, 50 Hz transformer having negligible winding resistance and leakage inductance is operating under saturation, while 250...'), stem_md = 'A 1 kVA, 230 V/100 V, single phase, 50 Hz transformer having negligible winding resistance and leakage inductance is operating under saturation, while 250 V, 50 Hz sinusoidal supply is connected to the high voltage winding. A resistive load is connected to the low voltage winding which draws rated current. Which one of the following quantities will not be sinusoidal?
-', solution_md = '**Idea used:** a sinusoidal voltage forces a sinusoidal flux; saturation distorts only the magnetising current (see *EMF equation of a transformer → Why the magnetising current is not a sine wave*).
+', solution_md = '**Answer: (D) Current drawn from the source.**
 
-1. No winding resistance or leakage: the induced voltage equals the sinusoidal supply, so the **flux** (its integral) is sinusoidal. (B) is sinusoidal.
-2. The LV induced voltage is proportional to the flux''s rate of change: sinusoidal. (A) is sinusoidal.
-3. A resistor on a sinusoidal voltage draws a sinusoidal **load current**. (C) is sinusoidal.
-4. The source current = (load current referred to the primary) + (magnetising current). Under saturation the magnetising current is peaky, so the **source current** is not sinusoidal.
+### The idea
+Who commands? The supply: a pure sine **voltage**. Without drops the flux must be a sine too, and so all voltages, and the current of a resistor. Only the magnetising current must do whatever the iron demands: it is distorted, and the source delivers it.
 
-**Answer: (D).** *(Our solution.)*
+### This question
+Option **(D)**.
+
+### Why not the others
+**(B)** *saturation, so the flux is flat*: the great trap. That would be so with a sine **current**. **(A)**, **(C)** follow the flux.
+
+```remember
+**Voltage forced: flux sine, current peaky. Current forced: current sine, flux flat.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2002-saturation-waveform', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '1.8', qid, 1, TRUE, 'https://questions.examside.com/past-years/gate/question/a-1-kva-230v100v-single-phase-50-hz-transformer-having-negli-gate-ee-2002-marks-1-5a9dc70a2aaa0.htm') ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23380,19 +23446,37 @@ To make a sinusoidal flux in iron that saturates near the peaks, the current mus
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A single-phase air core transformer, fed from a rated sinusoidal supply, is operating at no load. The steady state magnetizing current drawn by the...', 'A single-phase air core transformer, fed from a rated sinusoidal supply, is operating at no load. The steady state magnetizing current drawn by the transformer from the supply will have the waveform
-', '**Idea used:** an air core has a straight-line B-H graph: no saturation, no hysteresis (see *EMF equation of a transformer → Why the magnetising current is not a sine wave*).
+', '**Answer: (C) A pure sine wave.**
 
-With $B \propto H$, the current is simply proportional to the flux. A sinusoidal supply gives a sinusoidal flux, so the magnetising current is a pure sine wave (C). The peaky (D) and tilted (A, B) shapes belong to an iron core that saturates and has hysteresis.
+### The idea
+**Air** core: air never saturates and has no memory. Double flux, double current: a straight line. So a sine stays a sine.
 
-**Answer: (C).** *(Our solution.)*
+### This question
+Option **(C)**.
+
+### Why not the others
+**(D)** the peaky wave belongs to **iron**. The great trap: one reads only *magnetizing current*. **(A)**, **(B)** likewise with hysteresis.
+
+```remember
+**The waveform is spoilt by the iron.** Price of air: much larger current.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2011-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A single-phase air core transformer, fed from a rated sinusoidal supply, is operating at no load. The steady state magnetizing current drawn by the...'), stem_md = 'A single-phase air core transformer, fed from a rated sinusoidal supply, is operating at no load. The steady state magnetizing current drawn by the transformer from the supply will have the waveform
-', solution_md = '**Idea used:** an air core has a straight-line B-H graph: no saturation, no hysteresis (see *EMF equation of a transformer → Why the magnetising current is not a sine wave*).
+', solution_md = '**Answer: (C) A pure sine wave.**
 
-With $B \propto H$, the current is simply proportional to the flux. A sinusoidal supply gives a sinusoidal flux, so the magnetising current is a pure sine wave (C). The peaky (D) and tilted (A, B) shapes belong to an iron core that saturates and has hysteresis.
+### The idea
+**Air** core: air never saturates and has no memory. Double flux, double current: a straight line. So a sine stays a sine.
 
-**Answer: (C).** *(Our solution.)*
+### This question
+Option **(C)**.
+
+### Why not the others
+**(D)** the peaky wave belongs to **iron**. The great trap: one reads only *magnetizing current*. **(A)**, **(B)** likewise with hysteresis.
+
+```remember
+**The waveform is spoilt by the iron.** Price of air: much larger current.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2011-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23460,29 +23544,39 @@ With $B \propto H$, the current is simply proportional to the flux. A sinusoidal
     VALUES (subj, tid, 'THEORY', 'Statement (I): Transformers take advantage of the high magnetic energy density of ferromagnetic material to allow economical device design, however, the...', '**Statement (I):** Transformers take advantage of the high magnetic energy density of ferromagnetic material to allow economical device design, however, the non-linear nature of ferromagnetic material leads to introduction of harmonics in current or voltage.
 
 **Statement (II):** The non-linear nature of the transformer magnetizing inductance can lead to a transient inrush current significantly greater than the rated value of current upon energizing a transformer.
-', '**Idea used:** saturation causes harmonics (steady state) and inrush (switching on) (see *EMF equation of a transformer → Why the magnetising current is not a sine wave* and *Inrush current when switching on*).
+', '**Answer: (B) Both true, but (II) is not the explanation of (I).**
 
-**Statement (I):** true: iron makes a compact transformer, and its non-linear B-H curve puts harmonics (mainly the third) into the magnetising current.
+### The idea
+Iron is not honest: with much flux it saturates. That has two effects, at different times. **Always**: a bit of harmonics in the magnetising current. **At switching on**: for a moment double flux, and a giant inrush.
 
-**Statement (II):** true: at switching on, the flux can swing to about $2\Phi_m$, the core saturates and a large inrush current flows.
+### This question
+I ✓, II ✓. But inrush is no reason for harmonics; both are children of the same mother. Option **(B)**.
 
-**Is (II) the reason for (I)?** No. Both come from the same non-linearity, but inrush (a switching transient) does not explain the harmonics of normal running.
+### Why not the others
+**(A)** the great trap: both say *non-linear nature*. **(C)**, **(D)** no.
 
-**Answer: (B).** *(Our solution; check with the UPSC key when available.)*
+```remember
+**Common cause is not explanation.** Inrush: up to 10 times rated current, rich in 2nd harmonic (used to block the relay).
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2023-150', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Statement (I): Transformers take advantage of the high magnetic energy density of ferromagnetic material to allow economical device design, however, the...'), stem_md = '**Statement (I):** Transformers take advantage of the high magnetic energy density of ferromagnetic material to allow economical device design, however, the non-linear nature of ferromagnetic material leads to introduction of harmonics in current or voltage.
 
 **Statement (II):** The non-linear nature of the transformer magnetizing inductance can lead to a transient inrush current significantly greater than the rated value of current upon energizing a transformer.
-', solution_md = '**Idea used:** saturation causes harmonics (steady state) and inrush (switching on) (see *EMF equation of a transformer → Why the magnetising current is not a sine wave* and *Inrush current when switching on*).
+', solution_md = '**Answer: (B) Both true, but (II) is not the explanation of (I).**
 
-**Statement (I):** true: iron makes a compact transformer, and its non-linear B-H curve puts harmonics (mainly the third) into the magnetising current.
+### The idea
+Iron is not honest: with much flux it saturates. That has two effects, at different times. **Always**: a bit of harmonics in the magnetising current. **At switching on**: for a moment double flux, and a giant inrush.
 
-**Statement (II):** true: at switching on, the flux can swing to about $2\Phi_m$, the core saturates and a large inrush current flows.
+### This question
+I ✓, II ✓. But inrush is no reason for harmonics; both are children of the same mother. Option **(B)**.
 
-**Is (II) the reason for (I)?** No. Both come from the same non-linearity, but inrush (a switching transient) does not explain the harmonics of normal running.
+### Why not the others
+**(A)** the great trap: both say *non-linear nature*. **(C)**, **(D)** no.
 
-**Answer: (B).** *(Our solution; check with the UPSC key when available.)*
+```remember
+**Common cause is not explanation.** Inrush: up to 10 times rated current, rich in 2nd harmonic (used to block the relay).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2023-150', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2023'), '150', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23510,59 +23604,39 @@ With $B \propto H$, the current is simply proportional to the flux. A sinusoidal
     VALUES (subj, tid, 'THEORY', 'A 220V/12V single-phase transformer is designed for use in India and rated 100 VA at 50 Hz. Later, this unit is shipped to the USA where it is used as a...', 'A 220V/12V single-phase transformer is designed for use in India and rated 100 VA at 50 Hz. Later, this unit is shipped to the USA where it is used as a 110V/6V transformer at 60 Hz.
 
 Which of the following statements is/are correct?
-', '**Idea used:** $B_m \propto V/f$; eddy loss $\propto V^2$ (see *EMF equation of a transformer → The core flux is set by the supply* and *Core losses → How the core loss changes with voltage and frequency*).
+', '**Answer: (A) No-load current drawn would be smaller for operation in the USA.**
 
-```example Working
-:::given India: 220 V, 50 Hz. USA: 110 V, 60 Hz. Same transformer.
-:::find which statements are true
-:::step Ratio of flux densities. $\fx{B_m \propto V/f}$
-India: $220 \div 50 = 4.4$
-USA: $110 \div 60 = 1.83$
-$B_{USA} \div B_{India} = 1.83 \div 4.4 = 0.42$
-:::step (C): $B_m$ is lower in the USA, not higher.
-(C) false
-:::step (A): lower flux density needs less magnetising current.
-(A) true
-:::step (D): eddy loss $\propto V^2$.
-$(110 \div 220)^2 = 0.25$: the eddy loss falls to a quarter
-(D) false
-:::step (B): same load current, so the same copper loss; the core loss is lower.
-total losses lower, (B) false
-:::answer $\ans{\text{only (A) is correct}}$
+### The idea
+Flux ∝ V/f. India: $\dfrac{220}{50} = 4.4$. USA: $\dfrac{110}{60} = 1.83$. Much less flux, so much less magnetising current.
+
+### This question
+(A) ✓. (B) ✗: copper loss the same, iron loss smaller. (C) ✗: smaller. (D) ✗: eddy loss ∝ V²: only a **quarter**. Option **(A)**.
+
+### Why not the others
+**(D) 44%** = $\left(\frac{60}{50}\right)^2$: true only at the same flux density. The great trap.
+
+```remember
+**Eddy loss ∝ (B f)² ∝ V².** The frequency drops out.
 ```
-
-**Trap in (D):** 44 % is $1.2^2 - 1$, the change for the frequency alone (60/50 = 1.2) at **constant** flux density. Here the voltage halves too.
-
-**Answer: (A) only.** *(Our solution; the official key is not in our dump.)*
 ', 'READY', 'MSQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2026-31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A 220V/12V single-phase transformer is designed for use in India and rated 100 VA at 50 Hz. Later, this unit is shipped to the USA where it is used as a...'), stem_md = 'A 220V/12V single-phase transformer is designed for use in India and rated 100 VA at 50 Hz. Later, this unit is shipped to the USA where it is used as a 110V/6V transformer at 60 Hz.
 
 Which of the following statements is/are correct?
-', solution_md = '**Idea used:** $B_m \propto V/f$; eddy loss $\propto V^2$ (see *EMF equation of a transformer → The core flux is set by the supply* and *Core losses → How the core loss changes with voltage and frequency*).
+', solution_md = '**Answer: (A) No-load current drawn would be smaller for operation in the USA.**
 
-```example Working
-:::given India: 220 V, 50 Hz. USA: 110 V, 60 Hz. Same transformer.
-:::find which statements are true
-:::step Ratio of flux densities. $\fx{B_m \propto V/f}$
-India: $220 \div 50 = 4.4$
-USA: $110 \div 60 = 1.83$
-$B_{USA} \div B_{India} = 1.83 \div 4.4 = 0.42$
-:::step (C): $B_m$ is lower in the USA, not higher.
-(C) false
-:::step (A): lower flux density needs less magnetising current.
-(A) true
-:::step (D): eddy loss $\propto V^2$.
-$(110 \div 220)^2 = 0.25$: the eddy loss falls to a quarter
-(D) false
-:::step (B): same load current, so the same copper loss; the core loss is lower.
-total losses lower, (B) false
-:::answer $\ans{\text{only (A) is correct}}$
+### The idea
+Flux ∝ V/f. India: $\dfrac{220}{50} = 4.4$. USA: $\dfrac{110}{60} = 1.83$. Much less flux, so much less magnetising current.
+
+### This question
+(A) ✓. (B) ✗: copper loss the same, iron loss smaller. (C) ✗: smaller. (D) ✗: eddy loss ∝ V²: only a **quarter**. Option **(A)**.
+
+### Why not the others
+**(D) 44%** = $\left(\frac{60}{50}\right)^2$: true only at the same flux density. The great trap.
+
+```remember
+**Eddy loss ∝ (B f)² ∝ V².** The frequency drops out.
 ```
-
-**Trap in (D):** 44 % is $1.2^2 - 1$, the change for the frequency alone (60/50 = 1.2) at **constant** flux density. Here the voltage halves too.
-
-**Answer: (A) only.** *(Our solution; the official key is not in our dump.)*
 ', status = 'READY', answer_type = 'MSQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2026-31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '31', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23592,39 +23666,41 @@ total losses lower, (B) false
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The hysteresis loop of a magnetic material has an area of 5 cm² with the scales given as 1 cm = 2 AT and 1 cm = 50 mWb. At 50 Hz, the total hysteresis loss is', 'The hysteresis loop of a magnetic material has an area of 5 cm² with the scales given as 1 cm = 2 AT and 1 cm = 50 mWb. At 50 Hz, the total hysteresis loss is
-', '**Idea used:** loop area on Φ-MMF axes = joule per cycle for the whole core (see *Core losses: hysteresis and eddy current → Worked example 2*).
+', '**Answer: (C) 25 W.**
 
-```example Working
-:::given area $= \given{5\ \text{cm}^2}$; 1 cm = 2 AT; 1 cm = 50 mWb; $f = \given{50\ \text{Hz}}$
-:::find hysteresis loss
-:::step Value of 1 cm².
-$2\ \text{AT} \times 0.05\ \text{Wb} = 0.1\ \text{J}$
-:::step Energy per cycle.
-$5 \times 0.1 = 0.5\ \text{J}$
-:::step Power.
-$0.5 \times 50 = 25\ \text{W}$
-:::answer $\ans{25\ \text{W}}$
+### The idea
+Here the axes are flux and ampere-turns (not B and H): the area is at once the energy per cycle of the **whole** core. No volume needed.
+
+### This question, step by step
+1. 1 cm² $= 2\cdot0.05 = 0.1$ J
+2. 5 cm²: 0.5 J
+3. $\cdot50 = 25$ W. Option **(C)**.
+
+### Why not the others
+**(D) 50** a factor 2. **(A)**, **(B)** slips. The trap: looking for a volume that is not given.
+
+```remember
+**B-H loop: per m³. Φ-AT loop: whole core.**
 ```
-
-**Answer: (C).** *(Our solution.)*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2001-hysteresis-loop', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The hysteresis loop of a magnetic material has an area of 5 cm² with the scales given as 1 cm = 2 AT and 1 cm = 50 mWb. At 50 Hz, the total hysteresis loss is'), stem_md = 'The hysteresis loop of a magnetic material has an area of 5 cm² with the scales given as 1 cm = 2 AT and 1 cm = 50 mWb. At 50 Hz, the total hysteresis loss is
-', solution_md = '**Idea used:** loop area on Φ-MMF axes = joule per cycle for the whole core (see *Core losses: hysteresis and eddy current → Worked example 2*).
+', solution_md = '**Answer: (C) 25 W.**
 
-```example Working
-:::given area $= \given{5\ \text{cm}^2}$; 1 cm = 2 AT; 1 cm = 50 mWb; $f = \given{50\ \text{Hz}}$
-:::find hysteresis loss
-:::step Value of 1 cm².
-$2\ \text{AT} \times 0.05\ \text{Wb} = 0.1\ \text{J}$
-:::step Energy per cycle.
-$5 \times 0.1 = 0.5\ \text{J}$
-:::step Power.
-$0.5 \times 50 = 25\ \text{W}$
-:::answer $\ans{25\ \text{W}}$
+### The idea
+Here the axes are flux and ampere-turns (not B and H): the area is at once the energy per cycle of the **whole** core. No volume needed.
+
+### This question, step by step
+1. 1 cm² $= 2\cdot0.05 = 0.1$ J
+2. 5 cm²: 0.5 J
+3. $\cdot50 = 25$ W. Option **(C)**.
+
+### Why not the others
+**(D) 50** a factor 2. **(A)**, **(B)** slips. The trap: looking for a volume that is not given.
+
+```remember
+**B-H loop: per m³. Φ-AT loop: whole core.**
 ```
-
-**Answer: (C).** *(Our solution.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2001-hysteresis-loop', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '2.5', qid, 2, TRUE, 'https://questions.examside.com/past-years/gate/question/the-hysteresis-loop-of-a-magnetic-material-has-an-area-of-5-gate-ee-2001-marks-2-5aa060ec343c1.htm') ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23650,43 +23726,41 @@ $0.5 \times 50 = 25\ \text{W}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A transformer core is wound with a coil carrying an alternating current at a frequency of 50 Hz. The hysteresis loop has an area of 60,000 units when the...', 'A transformer core is wound with a coil carrying an alternating current at a frequency of 50 Hz. The hysteresis loop has an area of 60,000 units when the axes are drawn in units of $10^{-4}$ Wb m⁻² and $10^{2}$ A m⁻¹. If the magnetization is uniform throughout the core volume of 0.01 m³, the power loss due to hysteresis will be
-', '**Idea used:** loop area on B-H axes = J/m³ per cycle (see *Core losses: hysteresis and eddy current → Worked example 1*).
+', '**Answer: (A) 300 W.**
 
-```example Working
-:::given area $= 60\,000$ units; 1 unit $= 10^{-4}\ \text{T} \times 10^{2}\ \text{A/m}$; $V = 0.01\ \text{m}^3$; $f = 50\ \text{Hz}$
-:::find hysteresis loss
-:::step Value of one unit.
-$10^{-4} \times 10^{2} = 10^{-2}\ \text{J/m}^3$
-:::step Energy per m³ per cycle.
-$60\,000 \times 0.01 = 600\ \text{J/m}^3$
-:::step Whole core, per cycle.
-$600 \times 0.01 = 6\ \text{J}$
-:::step Power.
-$6 \times 50 = 300\ \text{W}$
-:::answer $\ans{300\ \text{W}}$
+### The idea
+The area of the loop is the energy lost in one cycle by one cubic metre. Only the units must be made right.
+
+### This question, step by step
+1. 1 unit $= 10^{-4}\cdot10^2 = 0.01$ J/m³
+2. $60\,000\cdot0.01 = 600$ J/m³
+3. $\cdot0.01$ m³ $\cdot50 = 300$ W. Option **(A)**.
+
+### Why not the others
+**(B)**, **(C)**, **(D)** only decoys. The usual slip: forgetting the scale of the axes.
+
+```remember
+**Loss = loop area × volume × frequency.**
 ```
-
-**Answer: (A).** *(Our solution; check with the UPSC key when available.)*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2020-16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A transformer core is wound with a coil carrying an alternating current at a frequency of 50 Hz. The hysteresis loop has an area of 60,000 units when the...'), stem_md = 'A transformer core is wound with a coil carrying an alternating current at a frequency of 50 Hz. The hysteresis loop has an area of 60,000 units when the axes are drawn in units of $10^{-4}$ Wb m⁻² and $10^{2}$ A m⁻¹. If the magnetization is uniform throughout the core volume of 0.01 m³, the power loss due to hysteresis will be
-', solution_md = '**Idea used:** loop area on B-H axes = J/m³ per cycle (see *Core losses: hysteresis and eddy current → Worked example 1*).
+', solution_md = '**Answer: (A) 300 W.**
 
-```example Working
-:::given area $= 60\,000$ units; 1 unit $= 10^{-4}\ \text{T} \times 10^{2}\ \text{A/m}$; $V = 0.01\ \text{m}^3$; $f = 50\ \text{Hz}$
-:::find hysteresis loss
-:::step Value of one unit.
-$10^{-4} \times 10^{2} = 10^{-2}\ \text{J/m}^3$
-:::step Energy per m³ per cycle.
-$60\,000 \times 0.01 = 600\ \text{J/m}^3$
-:::step Whole core, per cycle.
-$600 \times 0.01 = 6\ \text{J}$
-:::step Power.
-$6 \times 50 = 300\ \text{W}$
-:::answer $\ans{300\ \text{W}}$
+### The idea
+The area of the loop is the energy lost in one cycle by one cubic metre. Only the units must be made right.
+
+### This question, step by step
+1. 1 unit $= 10^{-4}\cdot10^2 = 0.01$ J/m³
+2. $60\,000\cdot0.01 = 600$ J/m³
+3. $\cdot0.01$ m³ $\cdot50 = 300$ W. Option **(A)**.
+
+### Why not the others
+**(B)**, **(C)**, **(D)** only decoys. The usual slip: forgetting the scale of the axes.
+
+```remember
+**Loss = loop area × volume × frequency.**
 ```
-
-**Answer: (A).** *(Our solution; check with the UPSC key when available.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2020-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2020'), '16', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23712,19 +23786,39 @@ $6 \times 50 = 300\ \text{W}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A transformer core is wound with a coil carrying an alternating current at a frequency of 50 Hz. The hysteresis loop has an area of 70000 units, when the...', 'A transformer core is wound with a coil carrying an alternating current at a frequency of 50 Hz. The hysteresis loop has an area of 70000 units, when the axes are drawn in units of $10^{-4}$ Wb-m⁻² and $10^{2}$ A-m⁻¹. What is the hysteresis loss by assuming the magnetization to be uniform throughout the core volume of 0.02 m³?
-', '**Idea used:** the same as ESE 2020 Q16 (see *Core losses: hysteresis and eddy current → Worked example 1*).
+', '**Answer: (B) 700 W.**
 
-One unit $= 10^{-4} \times 10^{2} = 0.01$ J/m³. Loop $= 70\,000 \times 0.01 = 700$ J/m³ per cycle. Core: $700 \times 0.02 = 14$ J per cycle. Power: $14 \times 50 = 700$ W.
+### The idea
+Loop area (in the right units) × volume × frequency.
 
-**Answer: (B).** *(Our solution; check with the UPSC key when available.)*
+### This question
+$70\,000\cdot0.01 = 700$ J/m³; $\cdot0.02 = 14$ J; $\cdot50 = 700$ W. Option **(B)**.
+
+### Why not the others
+- **(A) 350** volume 0.01: from the older question. The trap.
+- **(C)**, **(D)** a zero too many.
+
+```remember
+**1 T × 1 A/m = 1 J/m³.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2026-95', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A transformer core is wound with a coil carrying an alternating current at a frequency of 50 Hz. The hysteresis loop has an area of 70000 units, when the...'), stem_md = 'A transformer core is wound with a coil carrying an alternating current at a frequency of 50 Hz. The hysteresis loop has an area of 70000 units, when the axes are drawn in units of $10^{-4}$ Wb-m⁻² and $10^{2}$ A-m⁻¹. What is the hysteresis loss by assuming the magnetization to be uniform throughout the core volume of 0.02 m³?
-', solution_md = '**Idea used:** the same as ESE 2020 Q16 (see *Core losses: hysteresis and eddy current → Worked example 1*).
+', solution_md = '**Answer: (B) 700 W.**
 
-One unit $= 10^{-4} \times 10^{2} = 0.01$ J/m³. Loop $= 70\,000 \times 0.01 = 700$ J/m³ per cycle. Core: $700 \times 0.02 = 14$ J per cycle. Power: $14 \times 50 = 700$ W.
+### The idea
+Loop area (in the right units) × volume × frequency.
 
-**Answer: (B).** *(Our solution; check with the UPSC key when available.)*
+### This question
+$70\,000\cdot0.01 = 700$ J/m³; $\cdot0.02 = 14$ J; $\cdot50 = 700$ W. Option **(B)**.
+
+### Why not the others
+- **(A) 350** volume 0.01: from the older question. The trap.
+- **(C)**, **(D)** a zero too many.
+
+```remember
+**1 T × 1 A/m = 1 J/m³.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2026-95', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2026'), '95', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23750,43 +23844,41 @@ One unit $= 10^{-4} \times 10^{2} = 0.01$ J/m³. Loop $= 70\,000 \times 0.01 = 7
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'What is the loss of energy per hour in a ferromagnetic specimen when it is subjected to 50 Hz magnetisation, if the specimen weighs 50 kg, area of...', 'What is the loss of energy per hour in a ferromagnetic specimen when it is subjected to 50 Hz magnetisation, if the specimen weighs 50 kg, area of hysteresis loop is 200 joules per m³ and density of iron is 7500 kg/m³?
-', '**Idea used:** volume = mass ÷ density; energy = loop area × volume × cycles (see *Core losses: hysteresis and eddy current → Worked example 3*).
+', '**Answer: (A) $2.4 \times 10^{5}$ J.**
 
-```example Working
-:::given $m = \given{50\ \text{kg}}$, density $= \given{7500\ \text{kg/m}^3}$, loop $= \given{200\ \text{J/m}^3}$, $f = \given{50\ \text{Hz}}$, time 1 h
-:::find energy lost in one hour
-:::step Volume.
-$50 \div 7500 = 1 \div 150\ \text{m}^3$
-:::step Energy per cycle.
-$200 \div 150 = 4/3\ \text{J}$
-:::step Cycles in one hour.
-$50 \times 3600 = 180\,000$
-:::step Energy per hour.
-$(4/3) \times 180\,000 = 240\,000\ \text{J}$
-:::answer $\ans{2.4 \times 10^{5}\ \text{J}}$
+### The idea
+Each cycle costs *loop area × volume*. How many cycles in an hour?
+
+### This question, step by step
+1. Volume $\dfrac{50}{7500} = \dfrac{1}{150}$ m³
+2. Per cycle $\dfrac{200}{150} = 1.33$ J
+3. $50\cdot3600 = 180\,000$ cycles: $2.4\times10^5$ J. Option **(A)**.
+
+### Why not the others
+**(B)**, **(C)**, **(D)** slips. The trap: taking the weight for the volume.
+
+```remember
+**Volume = mass ÷ density.** That is 67 W, only over an hour.
 ```
-
-**Answer: (A).** *(Our solution; check with the UPSC key when available.)*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2021-64', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'What is the loss of energy per hour in a ferromagnetic specimen when it is subjected to 50 Hz magnetisation, if the specimen weighs 50 kg, area of...'), stem_md = 'What is the loss of energy per hour in a ferromagnetic specimen when it is subjected to 50 Hz magnetisation, if the specimen weighs 50 kg, area of hysteresis loop is 200 joules per m³ and density of iron is 7500 kg/m³?
-', solution_md = '**Idea used:** volume = mass ÷ density; energy = loop area × volume × cycles (see *Core losses: hysteresis and eddy current → Worked example 3*).
+', solution_md = '**Answer: (A) $2.4 \times 10^{5}$ J.**
 
-```example Working
-:::given $m = \given{50\ \text{kg}}$, density $= \given{7500\ \text{kg/m}^3}$, loop $= \given{200\ \text{J/m}^3}$, $f = \given{50\ \text{Hz}}$, time 1 h
-:::find energy lost in one hour
-:::step Volume.
-$50 \div 7500 = 1 \div 150\ \text{m}^3$
-:::step Energy per cycle.
-$200 \div 150 = 4/3\ \text{J}$
-:::step Cycles in one hour.
-$50 \times 3600 = 180\,000$
-:::step Energy per hour.
-$(4/3) \times 180\,000 = 240\,000\ \text{J}$
-:::answer $\ans{2.4 \times 10^{5}\ \text{J}}$
+### The idea
+Each cycle costs *loop area × volume*. How many cycles in an hour?
+
+### This question, step by step
+1. Volume $\dfrac{50}{7500} = \dfrac{1}{150}$ m³
+2. Per cycle $\dfrac{200}{150} = 1.33$ J
+3. $50\cdot3600 = 180\,000$ cycles: $2.4\times10^5$ J. Option **(A)**.
+
+### Why not the others
+**(B)**, **(C)**, **(D)** slips. The trap: taking the weight for the volume.
+
+```remember
+**Volume = mass ÷ density.** That is 67 W, only over an hour.
 ```
-
-**Answer: (A).** *(Our solution; check with the UPSC key when available.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2021-64', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2021'), '64', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23812,19 +23904,39 @@ $(4/3) \times 180\,000 = 240\,000\ \text{J}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'What is the energy lost per hour in a specimen of iron subjected to magnetization at 50 c/s, if the specimen weighs 50 kg and the hysteresis loop is...', 'What is the energy lost per hour in a specimen of iron subjected to magnetization at 50 c/s, if the specimen weighs 50 kg and the hysteresis loop is equivalent in area to 250 J/m³ and the density of iron is 7500 kg/m³?
-', '**Idea used:** as in ESE 2021 Q64 (see *Core losses: hysteresis and eddy current → Worked example 3*).
+', '**Answer: (A) $3 \times 10^{5}$ J.**
 
-Volume $= 50/7500 = 1/150$ m³. Energy per cycle $= 250/150 = 5/3$ J. Cycles per hour $= 50 \times 3600 = 180\,000$. Energy per hour $= (5/3) \times 180\,000 = 300\,000$ J.
+### The idea
+Loop area × volume × number of cycles in an hour.
 
-**Answer: (A).** *(Our solution; check with the UPSC key when available.)*
+### This question, step by step
+1. $\dfrac{50}{7500} = \dfrac{1}{150}$ m³
+2. $\dfrac{250}{150}\cdot180\,000 = 3\times10^5$ J. Option **(A)**.
+
+### Why not the others
+**(B)**, **(C)**, **(D)** decoys.
+
+```remember
+**The same as ESE 2021 Q64, with 250 instead of 200:** 2.4 × 1.25 = 3.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2022-57', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'What is the energy lost per hour in a specimen of iron subjected to magnetization at 50 c/s, if the specimen weighs 50 kg and the hysteresis loop is...'), stem_md = 'What is the energy lost per hour in a specimen of iron subjected to magnetization at 50 c/s, if the specimen weighs 50 kg and the hysteresis loop is equivalent in area to 250 J/m³ and the density of iron is 7500 kg/m³?
-', solution_md = '**Idea used:** as in ESE 2021 Q64 (see *Core losses: hysteresis and eddy current → Worked example 3*).
+', solution_md = '**Answer: (A) $3 \times 10^{5}$ J.**
 
-Volume $= 50/7500 = 1/150$ m³. Energy per cycle $= 250/150 = 5/3$ J. Cycles per hour $= 50 \times 3600 = 180\,000$. Energy per hour $= (5/3) \times 180\,000 = 300\,000$ J.
+### The idea
+Loop area × volume × number of cycles in an hour.
 
-**Answer: (A).** *(Our solution; check with the UPSC key when available.)*
+### This question, step by step
+1. $\dfrac{50}{7500} = \dfrac{1}{150}$ m³
+2. $\dfrac{250}{150}\cdot180\,000 = 3\times10^5$ J. Option **(A)**.
+
+### Why not the others
+**(B)**, **(C)**, **(D)** decoys.
+
+```remember
+**The same as ESE 2021 Q64, with 250 instead of 200:** 2.4 × 1.25 = 3.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2022-57', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2022'), '57', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23850,19 +23962,39 @@ Volume $= 50/7500 = 1/150$ m³. Energy per cycle $= 250/150 = 5/3$ J. Cycles per
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a ferromagnetic material, the losses due to hysteresis are', 'In a ferromagnetic material, the losses due to hysteresis are
-', '**Idea used:** $P_h = \eta B_m^{1.6} f V$ (see *Core losses: hysteresis and eddy current → Steinmetz''s formula*).
+', '**Answer: (A) directly proportional to the supply frequency.**
 
-The same loop is traced $f$ times a second, so at a given flux density the hysteresis loss is proportional to $f$. (Proportional to $f^2$ is the **eddy** loss.)
+### The idea
+In each cycle the little magnets are turned over once and back: a fixed amount of heat. Twice as many cycles, twice the heat.
 
-**Answer: (A).** *(Our solution; check with the UPSC key when available.)*
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(D)** square: that is the **eddy** loss. The great trap.
+- **(B)**, **(C)** less with more frequency: only if the voltage is held (then B falls).
+
+```remember
+**Hysteresis: f. Eddy: f².** Both at the same flux density.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2021-69', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a ferromagnetic material, the losses due to hysteresis are'), stem_md = 'In a ferromagnetic material, the losses due to hysteresis are
-', solution_md = '**Idea used:** $P_h = \eta B_m^{1.6} f V$ (see *Core losses: hysteresis and eddy current → Steinmetz''s formula*).
+', solution_md = '**Answer: (A) directly proportional to the supply frequency.**
 
-The same loop is traced $f$ times a second, so at a given flux density the hysteresis loss is proportional to $f$. (Proportional to $f^2$ is the **eddy** loss.)
+### The idea
+In each cycle the little magnets are turned over once and back: a fixed amount of heat. Twice as many cycles, twice the heat.
 
-**Answer: (A).** *(Our solution; check with the UPSC key when available.)*
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(D)** square: that is the **eddy** loss. The great trap.
+- **(B)**, **(C)** less with more frequency: only if the voltage is held (then B falls).
+
+```remember
+**Hysteresis: f. Eddy: f².** Both at the same flux density.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2021-69', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2021'), '69', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23894,11 +24026,20 @@ The same loop is traced $f$ times a second, so at a given flux density the hyste
 3. Ferrites
 
 Select the correct answer using the codes given below:
-', '**Idea used:** how to reduce eddy loss (see *Core losses: hysteresis and eddy current → 2. Eddy current loss*).
+', '**Answer: (A) 2 and 3 only.**
 
-Laminations break up the eddy paths; ferrites have very high resistivity. A **solid** core gives the **largest** eddy loss, so statement 1 is out.
+### The idea
+Eddy currents run in circles in the iron. Cut the iron into thin sheets, and the circles get small. Or take a material that hardly conducts: ferrite.
 
-**Answer: (A).** *(Our solution; check with the UPSC key when available.)*
+### This question
+2 ✓, 3 ✓. 1 ✗: solid iron is the **worst**. Option **(A)**.
+
+### Why not the others
+All others hold 1.
+
+```remember
+**Eddy loss ∝ (thickness)².** Half the thickness: a quarter.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2017-31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Eddy current losses in transformer cores can be reduced by the use of 1. Solid cores 2. Laminated cores 3. Ferrites Select the correct answer using the...'), stem_md = 'Eddy current losses in transformer cores can be reduced by the use of
@@ -23908,11 +24049,20 @@ Laminations break up the eddy paths; ferrites have very high resistivity. A **so
 3. Ferrites
 
 Select the correct answer using the codes given below:
-', solution_md = '**Idea used:** how to reduce eddy loss (see *Core losses: hysteresis and eddy current → 2. Eddy current loss*).
+', solution_md = '**Answer: (A) 2 and 3 only.**
 
-Laminations break up the eddy paths; ferrites have very high resistivity. A **solid** core gives the **largest** eddy loss, so statement 1 is out.
+### The idea
+Eddy currents run in circles in the iron. Cut the iron into thin sheets, and the circles get small. Or take a material that hardly conducts: ferrite.
 
-**Answer: (A).** *(Our solution; check with the UPSC key when available.)*
+### This question
+2 ✓, 3 ✓. 1 ✗: solid iron is the **worst**. Option **(A)**.
+
+### Why not the others
+All others hold 1.
+
+```remember
+**Eddy loss ∝ (thickness)².** Half the thickness: a quarter.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2017-31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2017'), '31', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24305,57 +24455,41 @@ First compare $V/f$. If it is unchanged: hysteresis $\propto f$, eddy $\propto f
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The core loss of a single phase, 230/115 V, 50 Hz power transformer is measured from 230 V side by feeding the primary (230 V side) from a variable voltage...', 'The core loss of a single phase, 230/115 V, 50 Hz power transformer is measured from 230 V side by feeding the primary (230 V side) from a variable voltage variable frequency source while keeping the secondary open circuited. The core loss is measured to be 1050 W for 230 V, 50 Hz input. The core loss is again measured to be 500 W for 138 V, 30 Hz input. The hysteresis and eddy current losses of the transformer for 230 V, 50 Hz input are respectively,
-', '**Idea used:** separation of losses at constant V/f: $P_i/f = A + Bf$ (see *Core losses: hysteresis and eddy current → Separating the two losses*, Worked example 6).
+', '**Answer: (A) 508 W and 542 W.**
 
-```example Working
-:::given 1050 W at 230 V, 50 Hz; 500 W at 138 V, 30 Hz
-:::find $P_h$ and $P_e$ at 50 Hz
-:::step Check V/f.
-$230 \div 50 = 4.6$ and $138 \div 30 = 4.6$: constant, so $B_m$ is the same
-:::step Divide each loss by its frequency.
-$1050 \div 50 = 21$, so $21 = A + 50B$
-$500 \div 30 = 16.667$, so $16.667 = A + 30B$
-:::step Subtract.
-$21 - 16.667 = 20B$
-$4.333 = 20B$, so $B = 0.2167$
-:::step Find A.
-$A = 21 - 50 \times 0.2167 = 21 - 10.833 = 10.167$
-:::step Losses at 50 Hz.
-$P_h = A f = 10.167 \times 50 = 508\ \text{W}$
-$P_e = B f^2 = 0.2167 \times 2500 = 542\ \text{W}$
-:::answer $\ans{P_h = 508\ \text{W},\ P_e = 542\ \text{W}}$
+### The idea
+Check V/f first: $\dfrac{230}{50} = \dfrac{138}{30} = 4.6$: same flux. So loss ÷ f is a straight line.
+
+### This question, step by step
+1. $21 = A+50B$; $16.67 = A+30B$
+2. $B = 0.2167$, $A = 10.17$
+3. Hysteresis $50A = 508$ W, eddy 542 W. Option **(A)**.
+
+### Why not the others
+All sum to 1050. The trap: they can only be told apart by reckoning exactly.
+
+```remember
+**Order in the question: hysteresis first.** Eddy = 2500 × B.
 ```
-
-**Without a calculator:** all four options add up to 1050 W, so find only the eddy part: $B = \dfrac{21 - 16\tfrac23}{20} = \dfrac{13}{60}$, and $P_e = \dfrac{13}{60} \times 2500 \approx 542$ W.
-
-**Answer: (A).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2014-s1-q36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The core loss of a single phase, 230/115 V, 50 Hz power transformer is measured from 230 V side by feeding the primary (230 V side) from a variable voltage...'), stem_md = 'The core loss of a single phase, 230/115 V, 50 Hz power transformer is measured from 230 V side by feeding the primary (230 V side) from a variable voltage variable frequency source while keeping the secondary open circuited. The core loss is measured to be 1050 W for 230 V, 50 Hz input. The core loss is again measured to be 500 W for 138 V, 30 Hz input. The hysteresis and eddy current losses of the transformer for 230 V, 50 Hz input are respectively,
-', solution_md = '**Idea used:** separation of losses at constant V/f: $P_i/f = A + Bf$ (see *Core losses: hysteresis and eddy current → Separating the two losses*, Worked example 6).
+', solution_md = '**Answer: (A) 508 W and 542 W.**
 
-```example Working
-:::given 1050 W at 230 V, 50 Hz; 500 W at 138 V, 30 Hz
-:::find $P_h$ and $P_e$ at 50 Hz
-:::step Check V/f.
-$230 \div 50 = 4.6$ and $138 \div 30 = 4.6$: constant, so $B_m$ is the same
-:::step Divide each loss by its frequency.
-$1050 \div 50 = 21$, so $21 = A + 50B$
-$500 \div 30 = 16.667$, so $16.667 = A + 30B$
-:::step Subtract.
-$21 - 16.667 = 20B$
-$4.333 = 20B$, so $B = 0.2167$
-:::step Find A.
-$A = 21 - 50 \times 0.2167 = 21 - 10.833 = 10.167$
-:::step Losses at 50 Hz.
-$P_h = A f = 10.167 \times 50 = 508\ \text{W}$
-$P_e = B f^2 = 0.2167 \times 2500 = 542\ \text{W}$
-:::answer $\ans{P_h = 508\ \text{W},\ P_e = 542\ \text{W}}$
+### The idea
+Check V/f first: $\dfrac{230}{50} = \dfrac{138}{30} = 4.6$: same flux. So loss ÷ f is a straight line.
+
+### This question, step by step
+1. $21 = A+50B$; $16.67 = A+30B$
+2. $B = 0.2167$, $A = 10.17$
+3. Hysteresis $50A = 508$ W, eddy 542 W. Option **(A)**.
+
+### Why not the others
+All sum to 1050. The trap: they can only be told apart by reckoning exactly.
+
+```remember
+**Order in the question: hysteresis first.** Eddy = 2500 × B.
 ```
-
-**Without a calculator:** all four options add up to 1050 W, so find only the eddy part: $B = \dfrac{21 - 16\tfrac23}{20} = \dfrac{13}{60}$, and $P_e = \dfrac{13}{60} \times 2500 \approx 542$ W.
-
-**Answer: (A).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s1-q36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q36', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24381,19 +24515,39 @@ $P_e = B f^2 = 0.2167 \times 2500 = 542\ \text{W}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'For a single phase, two winding transformer, the supply frequency and voltage are both increased by 10%. The percentage changes in the hysteresis loss and...', 'For a single phase, two winding transformer, the supply frequency and voltage are both increased by 10%. The percentage changes in the hysteresis loss and eddy current loss, respectively, are
-', '**Idea used:** V/f constant → $B_m$ constant → $P_h \propto f$, $P_e \propto f^2$ (see *Core losses: hysteresis and eddy current → Worked example 5*).
+', '**Answer: (A) 10 and 21.**
 
-$P_h$: × 1.1 → +10 %. $P_e$: × $1.1^2 = 1.21$ → +21 %.
+### The idea
+Voltage and frequency both +10%: V/f stays, so the flux stays. Then hysteresis grows with $f$, eddy with $f^2$.
 
-**Answer: (A).**
+### This question
+1.1 and 1.21: +10% and +21%. Option **(A)**.
+
+### Why not the others
+- **(C)** exchanged. The great trap.
+- **(B)**, **(D)** a minus: no.
+
+```remember
+**First look at V/f. If it stays, all is simple.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2014-s2-q39', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For a single phase, two winding transformer, the supply frequency and voltage are both increased by 10%. The percentage changes in the hysteresis loss and...'), stem_md = 'For a single phase, two winding transformer, the supply frequency and voltage are both increased by 10%. The percentage changes in the hysteresis loss and eddy current loss, respectively, are
-', solution_md = '**Idea used:** V/f constant → $B_m$ constant → $P_h \propto f$, $P_e \propto f^2$ (see *Core losses: hysteresis and eddy current → Worked example 5*).
+', solution_md = '**Answer: (A) 10 and 21.**
 
-$P_h$: × 1.1 → +10 %. $P_e$: × $1.1^2 = 1.21$ → +21 %.
+### The idea
+Voltage and frequency both +10%: V/f stays, so the flux stays. Then hysteresis grows with $f$, eddy with $f^2$.
 
-**Answer: (A).**
+### This question
+1.1 and 1.21: +10% and +21%. Option **(A)**.
+
+### Why not the others
+- **(C)** exchanged. The great trap.
+- **(B)**, **(D)** a minus: no.
+
+```remember
+**First look at V/f. If it stays, all is simple.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s2-q39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q39', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24423,24 +24577,22 @@ $P_h$: × 1.1 → +10 %. $P_e$: × $1.1^2 = 1.21$ → +21 %.
 ![Graph of Pc/f (W/Hz) against f (Hz): a straight line from 10 W/Hz at f = 0 to 15 W/Hz at 50 Hz](fig:q-gate2014-s3-q36)
 
 The hysteresis and eddy current losses of the transformer at 25 Hz respectively are
-', '**Idea used:** $P_c/f = A + Bf$: the intercept is $A$, the slope is $B$ (see *Core losses: hysteresis and eddy current → Separating the two losses*).
+', '**Answer: (B) 250 W and 62.5 W.**
 
-```example Working
-:::given line: 10 W/Hz at $f = 0$, 15 W/Hz at 50 Hz
-:::find $P_h$ and $P_e$ at 25 Hz
-:::step Intercept and slope.
-$A = 10\ \text{W/Hz}$
-$B = (15 - 10) \div 50 = 0.1\ \text{W/Hz}^2$
-:::step Hysteresis at 25 Hz. $\fx{P_h = Af}$
-$P_h = 10 \times 25 = 250\ \text{W}$
-:::step Eddy at 25 Hz. $\fx{P_e = Bf^2}$
-$P_e = 0.1 \times 625 = 62.5\ \text{W}$
-:::answer $\ans{250\ \text{W and } 62.5\ \text{W}}$
+### The idea
+The line of *loss per hertz*: where it starts is hysteresis, what it climbs is eddy.
+
+### This question, step by step
+1. Start 10, climb $\dfrac{5}{50} = 0.1$ per Hz
+2. At 25 Hz: $10\cdot25 = 250$ W; $0.1\cdot25^2 = 62.5$ W. Option **(B)**.
+
+### Why not the others
+- **(A) 2.5 W**: forgets to multiply by f once more. The great trap.
+- **(C)** 312.5 is the sum. **(D)** no.
+
+```remember
+**The graph shows W/Hz: always × f at the end.** At 25 Hz it stands at 12.5: × 25 = 312.5 ✓.
 ```
-
-**Check:** $P_c/f$ at 25 Hz $= (250 + 62.5)/25 = 12.5$, which is on the line. Option C puts the whole 312.5 W as hysteresis.
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2014-s3-q36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An open circuit test is performed on 50 Hz transformer, using variable frequency source and keeping V/f ratio constant, to separate its eddy current and...'), stem_md = 'An open circuit test is performed on 50 Hz transformer, using variable frequency source and keeping V/f ratio constant, to separate its eddy current and hysteresis losses. The variation of core loss/frequency as function of frequency is shown in the figure
@@ -24448,24 +24600,22 @@ $P_e = 0.1 \times 625 = 62.5\ \text{W}$
 ![Graph of Pc/f (W/Hz) against f (Hz): a straight line from 10 W/Hz at f = 0 to 15 W/Hz at 50 Hz](fig:q-gate2014-s3-q36)
 
 The hysteresis and eddy current losses of the transformer at 25 Hz respectively are
-', solution_md = '**Idea used:** $P_c/f = A + Bf$: the intercept is $A$, the slope is $B$ (see *Core losses: hysteresis and eddy current → Separating the two losses*).
+', solution_md = '**Answer: (B) 250 W and 62.5 W.**
 
-```example Working
-:::given line: 10 W/Hz at $f = 0$, 15 W/Hz at 50 Hz
-:::find $P_h$ and $P_e$ at 25 Hz
-:::step Intercept and slope.
-$A = 10\ \text{W/Hz}$
-$B = (15 - 10) \div 50 = 0.1\ \text{W/Hz}^2$
-:::step Hysteresis at 25 Hz. $\fx{P_h = Af}$
-$P_h = 10 \times 25 = 250\ \text{W}$
-:::step Eddy at 25 Hz. $\fx{P_e = Bf^2}$
-$P_e = 0.1 \times 625 = 62.5\ \text{W}$
-:::answer $\ans{250\ \text{W and } 62.5\ \text{W}}$
+### The idea
+The line of *loss per hertz*: where it starts is hysteresis, what it climbs is eddy.
+
+### This question, step by step
+1. Start 10, climb $\dfrac{5}{50} = 0.1$ per Hz
+2. At 25 Hz: $10\cdot25 = 250$ W; $0.1\cdot25^2 = 62.5$ W. Option **(B)**.
+
+### Why not the others
+- **(A) 2.5 W**: forgets to multiply by f once more. The great trap.
+- **(C)** 312.5 is the sum. **(D)** no.
+
+```remember
+**The graph shows W/Hz: always × f at the end.** At 25 Hz it stands at 12.5: × 25 = 312.5 ✓.
 ```
-
-**Check:** $P_c/f$ at 25 Hz $= (250 + 62.5)/25 = 12.5$, which is on the line. Option C puts the whole 312.5 W as hysteresis.
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s3-q36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q36', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24516,53 +24666,41 @@ $P_e = 0.1 \times 625 = 62.5\ \text{W}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A single-phase, 4 kVA, 200 V/100 V, 50 Hz transformer with laminated CRGO steel core has rated no-load loss of 450 W. When the high-voltage winding is...', 'A single-phase, 4 kVA, 200 V/100 V, 50 Hz transformer with laminated CRGO steel core has rated no-load loss of 450 W. When the high-voltage winding is excited with 160 V, 40 Hz sinusoidal ac supply, the no-load losses are found to be 320 W. When the high-voltage winding of the same transformer is supplied from a 100 V, 25 Hz sinusoidal ac source, the no-load losses will be ______ W (rounded off to 2 decimal places).
-', '**Idea used:** all three tests have V/f = 4, so $P = Af + Bf^2$ (see *Core losses: hysteresis and eddy current → Separating the two losses*).
+', '**Answer: (A) 162.50.**
 
-```example Working
-:::given 450 W at 200 V, 50 Hz; 320 W at 160 V, 40 Hz; find loss at 100 V, 25 Hz
-:::find no-load loss at 25 Hz
-:::step Check V/f.
-$200/50 = 160/40 = 100/25 = 4$: $B_m$ the same in all three
-:::step Divide by f.
-$450 \div 50 = 9$, so $9 = A + 50B$
-$320 \div 40 = 8$, so $8 = A + 40B$
-:::step Subtract.
-$1 = 10B$, so $B = 0.1$
-$A = 9 - 5 = 4$
-:::step Loss at 25 Hz.
-$P = 4 \times 25 + 0.1 \times 625$
-$= 100 + 62.5 = 162.5\ \text{W}$
-:::answer $\ans{162.50\ \text{W}}$
+### The idea
+All three have V/f = 4: same flux. So two measurements give A and B, and with them the third.
+
+### This question, step by step
+1. $9 = A+50B$, $8 = A+40B$: $B = 0.1$, $A = 4$
+2. At 25 Hz: $100+62.5 = 162.5$ W. Option **(A)**.
+
+### Why not the others
+- **(B) 225** half of 450: as if all were hysteresis. The great trap.
+- **(D) 112.5** as if all were eddy. The truth lies between.
+
+```remember
+**Fence: between half and a quarter.** Copper loss at no load: neglected.
 ```
-
-Option B scales the whole loss in proportion to $f$ ($450 \times 25/50$); D scales it as $f^2$ ($450 \times (25/50)^2$). Neither is right: the two parts change differently.
-
-**Answer: 162.50 W.** *(Our solution.)*
 ', 'READY', 'NAT', 162.4, 162.6, 2, 'UNVERIFIED', 'gate-2020-21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase, 4 kVA, 200 V/100 V, 50 Hz transformer with laminated CRGO steel core has rated no-load loss of 450 W. When the high-voltage winding is...'), stem_md = 'A single-phase, 4 kVA, 200 V/100 V, 50 Hz transformer with laminated CRGO steel core has rated no-load loss of 450 W. When the high-voltage winding is excited with 160 V, 40 Hz sinusoidal ac supply, the no-load losses are found to be 320 W. When the high-voltage winding of the same transformer is supplied from a 100 V, 25 Hz sinusoidal ac source, the no-load losses will be ______ W (rounded off to 2 decimal places).
-', solution_md = '**Idea used:** all three tests have V/f = 4, so $P = Af + Bf^2$ (see *Core losses: hysteresis and eddy current → Separating the two losses*).
+', solution_md = '**Answer: (A) 162.50.**
 
-```example Working
-:::given 450 W at 200 V, 50 Hz; 320 W at 160 V, 40 Hz; find loss at 100 V, 25 Hz
-:::find no-load loss at 25 Hz
-:::step Check V/f.
-$200/50 = 160/40 = 100/25 = 4$: $B_m$ the same in all three
-:::step Divide by f.
-$450 \div 50 = 9$, so $9 = A + 50B$
-$320 \div 40 = 8$, so $8 = A + 40B$
-:::step Subtract.
-$1 = 10B$, so $B = 0.1$
-$A = 9 - 5 = 4$
-:::step Loss at 25 Hz.
-$P = 4 \times 25 + 0.1 \times 625$
-$= 100 + 62.5 = 162.5\ \text{W}$
-:::answer $\ans{162.50\ \text{W}}$
+### The idea
+All three have V/f = 4: same flux. So two measurements give A and B, and with them the third.
+
+### This question, step by step
+1. $9 = A+50B$, $8 = A+40B$: $B = 0.1$, $A = 4$
+2. At 25 Hz: $100+62.5 = 162.5$ W. Option **(A)**.
+
+### Why not the others
+- **(B) 225** half of 450: as if all were hysteresis. The great trap.
+- **(D) 112.5** as if all were eddy. The truth lies between.
+
+```remember
+**Fence: between half and a quarter.** Copper loss at no load: neglected.
 ```
-
-Option B scales the whole loss in proportion to $f$ ($450 \times 25/50$); D scales it as $f^2$ ($450 \times (25/50)^2$). Neither is right: the two parts change differently.
-
-**Answer: 162.50 W.** *(Our solution.)*
 ', status = 'READY', answer_type = 'NAT', nat_min = 162.4, nat_max = 162.6, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2020-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '21', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24588,49 +24726,43 @@ Option B scales the whole loss in proportion to $f$ ($450 \times 25/50$); D scal
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'In a single-phase transformer, the total iron loss is 2500 W at nominal voltage of 440 V and frequency 50 Hz. The total iron loss is 850 W at 220 V and 25...', 'In a single-phase transformer, the total iron loss is 2500 W at nominal voltage of 440 V and frequency 50 Hz. The total iron loss is 850 W at 220 V and 25 Hz. Then, at nominal voltage and frequency, the hysteresis loss and eddy current loss respectively are
-', '**Idea used:** V/f constant (440/50 = 220/25 = 8.8): $P_i/f = A + Bf$ (see *Core losses: hysteresis and eddy current → Separating the two losses*).
+', '**Answer: (B) 900 W and 1600 W.**
 
-```example Working
-:::given 2500 W at 440 V, 50 Hz; 850 W at 220 V, 25 Hz
-:::find $P_h$ and $P_e$ at 50 Hz
-:::step Divide by f.
-$2500 \div 50 = 50$, so $50 = A + 50B$
-$850 \div 25 = 34$, so $34 = A + 25B$
-:::step Subtract.
-$16 = 25B$, so $B = 0.64$
-$A = 34 - 25 \times 0.64 = 34 - 16 = 18$
-:::step Losses at 50 Hz.
-$P_h = 18 \times 50 = 900\ \text{W}$
-$P_e = 0.64 \times 2500 = 1600\ \text{W}$
-:::answer $\ans{900\ \text{W and } 1600\ \text{W}}$
+### The idea
+V/f the same ($8.8$). Loss ÷ f: a straight line.
+
+### This question, step by step
+1. $50 = A+50B$; $34 = A+25B$
+2. $B = 0.64$, $A = 18$
+3. $900$ W and $1600$ W. Option **(B)**.
+
+### Why not the others
+- **(A)** exchanged. The great trap.
+- **(C)**, **(D)** sum 850: the values at 25 Hz.
+
+```remember
+**At half f: hysteresis ½, eddy ¼.** $450+400 = 850$ ✓.
 ```
-
-Options C and D are the 25 Hz values (or mixed up); A swaps the two.
-
-**Answer: (B).** *(Our solution.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2021-33', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a single-phase transformer, the total iron loss is 2500 W at nominal voltage of 440 V and frequency 50 Hz. The total iron loss is 850 W at 220 V and 25...'), stem_md = 'In a single-phase transformer, the total iron loss is 2500 W at nominal voltage of 440 V and frequency 50 Hz. The total iron loss is 850 W at 220 V and 25 Hz. Then, at nominal voltage and frequency, the hysteresis loss and eddy current loss respectively are
-', solution_md = '**Idea used:** V/f constant (440/50 = 220/25 = 8.8): $P_i/f = A + Bf$ (see *Core losses: hysteresis and eddy current → Separating the two losses*).
+', solution_md = '**Answer: (B) 900 W and 1600 W.**
 
-```example Working
-:::given 2500 W at 440 V, 50 Hz; 850 W at 220 V, 25 Hz
-:::find $P_h$ and $P_e$ at 50 Hz
-:::step Divide by f.
-$2500 \div 50 = 50$, so $50 = A + 50B$
-$850 \div 25 = 34$, so $34 = A + 25B$
-:::step Subtract.
-$16 = 25B$, so $B = 0.64$
-$A = 34 - 25 \times 0.64 = 34 - 16 = 18$
-:::step Losses at 50 Hz.
-$P_h = 18 \times 50 = 900\ \text{W}$
-$P_e = 0.64 \times 2500 = 1600\ \text{W}$
-:::answer $\ans{900\ \text{W and } 1600\ \text{W}}$
+### The idea
+V/f the same ($8.8$). Loss ÷ f: a straight line.
+
+### This question, step by step
+1. $50 = A+50B$; $34 = A+25B$
+2. $B = 0.64$, $A = 18$
+3. $900$ W and $1600$ W. Option **(B)**.
+
+### Why not the others
+- **(A)** exchanged. The great trap.
+- **(C)**, **(D)** sum 850: the values at 25 Hz.
+
+```remember
+**At half f: hysteresis ½, eddy ¼.** $450+400 = 850$ ✓.
 ```
-
-Options C and D are the 25 Hz values (or mixed up); A swaps the two.
-
-**Answer: (B).** *(Our solution.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2021-33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '33', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24656,45 +24788,43 @@ Options C and D are the 25 Hz values (or mixed up); A swaps the two.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The total core loss of a specimen of silicon steel is found to be 1500 W at 50 Hz. Keeping the flux density constant, the loss becomes 3000 W, when the...', 'The total core loss of a specimen of silicon steel is found to be 1500 W at 50 Hz. Keeping the flux density constant, the loss becomes 3000 W, when the frequency is raised to 75 Hz. The eddy current loss at 75 Hz will be
-', '**Idea used:** constant flux density → $P = Af + Bf^2$ (see *Core losses: hysteresis and eddy current → Separating the two losses*).
+', '**Answer: (D) 2.25 kW.**
 
-```example Working
-:::given 1500 W at 50 Hz; 3000 W at 75 Hz; $B_m$ constant
-:::find eddy loss at 75 Hz
-:::step Divide by f.
-$1500 \div 50 = 30$, so $30 = A + 50B$
-$3000 \div 75 = 40$, so $40 = A + 75B$
-:::step Subtract.
-$10 = 25B$, so $B = 0.4$
-:::step Eddy loss at 75 Hz. $\fx{P_e = Bf^2}$
-$0.4 \times 75^2 = 0.4 \times 5625 = 2250\ \text{W}$
-:::answer $\ans{2.25\ \text{kW}}$
+### The idea
+Same flux density: loss $= Af+Bf^2$. Divide by $f$, and it is a straight line.
+
+### This question, step by step
+1. $\dfrac{1500}{50} = 30 = A+50B$; $\dfrac{3000}{75} = 40 = A+75B$
+2. $B = 0.4$
+3. $0.4\cdot75^2 = 2250$ W. Option **(D)**.
+
+### Why not the others
+- 1.0 kW (at 50 Hz) would be the great trap.
+- **(A)**, **(B)**, **(C)** no.
+
+```remember
+**Loss per hertz: constant part = hysteresis, growing part = eddy.** Check: A = 10: 750 + 2250 = 3000 ✓.
 ```
-
-**Check:** $A = 30 - 20 = 10$; hysteresis at 75 Hz $= 750$ W; $750 + 2250 = 3000$ W ✓.
-
-**Answer: (D).** *(Our solution; check with the UPSC key when available.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2025-15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The total core loss of a specimen of silicon steel is found to be 1500 W at 50 Hz. Keeping the flux density constant, the loss becomes 3000 W, when the...'), stem_md = 'The total core loss of a specimen of silicon steel is found to be 1500 W at 50 Hz. Keeping the flux density constant, the loss becomes 3000 W, when the frequency is raised to 75 Hz. The eddy current loss at 75 Hz will be
-', solution_md = '**Idea used:** constant flux density → $P = Af + Bf^2$ (see *Core losses: hysteresis and eddy current → Separating the two losses*).
+', solution_md = '**Answer: (D) 2.25 kW.**
 
-```example Working
-:::given 1500 W at 50 Hz; 3000 W at 75 Hz; $B_m$ constant
-:::find eddy loss at 75 Hz
-:::step Divide by f.
-$1500 \div 50 = 30$, so $30 = A + 50B$
-$3000 \div 75 = 40$, so $40 = A + 75B$
-:::step Subtract.
-$10 = 25B$, so $B = 0.4$
-:::step Eddy loss at 75 Hz. $\fx{P_e = Bf^2}$
-$0.4 \times 75^2 = 0.4 \times 5625 = 2250\ \text{W}$
-:::answer $\ans{2.25\ \text{kW}}$
+### The idea
+Same flux density: loss $= Af+Bf^2$. Divide by $f$, and it is a straight line.
+
+### This question, step by step
+1. $\dfrac{1500}{50} = 30 = A+50B$; $\dfrac{3000}{75} = 40 = A+75B$
+2. $B = 0.4$
+3. $0.4\cdot75^2 = 2250$ W. Option **(D)**.
+
+### Why not the others
+- 1.0 kW (at 50 Hz) would be the great trap.
+- **(A)**, **(B)**, **(C)** no.
+
+```remember
+**Loss per hertz: constant part = hysteresis, growing part = eddy.** Check: A = 10: 750 + 2250 = 3000 ✓.
 ```
-
-**Check:** $A = 30 - 20 = 10$; hysteresis at 75 Hz $= 750$ W; $750 + 2250 = 3000$ W ✓.
-
-**Answer: (D).** *(Our solution; check with the UPSC key when available.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2025-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2025'), '15', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24831,43 +24961,41 @@ $V$ fixed: $P_e$ does not care about $f$; $P_h \propto f^{-0.6}$. If $\dfrac Vf$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'An ideal transformer is having 150 turns primary and 750 turns secondary. The primary coil is connected to a 240 V, 50 Hz source. The secondary winding...', 'An ideal transformer is having 150 turns primary and 750 turns secondary. The primary coil is connected to a 240 V, 50 Hz source. The secondary winding supplies a load of 4 A at lagging power factor of 0.8. What is the power supplied by the transformer to the load?
-', '**Idea used:** $V_2 = V_1 N_2/N_1$; $P = V_2 I_2 \cos\phi$ (see *The ideal transformer*, Worked example 1).
+', '**Answer: (B) 3840 W.**
 
-```example Working
-:::given $N_1 = 150$, $N_2 = 750$, $V_1 = 240\ \text{V}$, $I_2 = 4\ \text{A}$, pf $= 0.8$
-:::find power to the load
-:::step Secondary voltage.
-$750 \div 150 = 5$
-$V_2 = 240 \times 5 = 1200\ \text{V}$
-:::step Power. $\fx{P = V_2 I_2 \cos\phi}$
-$1200 \times 4 = 4800\ \text{VA}$
-$4800 \times 0.8 = 3840\ \text{W}$
-:::answer $\ans{3840\ \text{W}}$
+### The idea
+First the secondary voltage by the turns, then $VI\cos\phi$.
+
+### This question, step by step
+1. $240\cdot\dfrac{750}{150} = 1200$ V
+2. $1200\cdot4\cdot0.8 = 3840$ W. Option **(B)**.
+
+### Why not the others
+- 4800 (without 0.8) would be the trap.
+- **(D)** half. **(A)**, **(C)** no.
+
+```remember
+**5 times the turns, 5 times the voltage, a fifth of the current** (primary: 20 A).
 ```
-
-Option D is half the answer (a slip of using a turns ratio of 2.5 instead of 5).
-
-**Answer: (B).** *(Our solution; check with the UPSC key when available.)*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2018-86', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An ideal transformer is having 150 turns primary and 750 turns secondary. The primary coil is connected to a 240 V, 50 Hz source. The secondary winding...'), stem_md = 'An ideal transformer is having 150 turns primary and 750 turns secondary. The primary coil is connected to a 240 V, 50 Hz source. The secondary winding supplies a load of 4 A at lagging power factor of 0.8. What is the power supplied by the transformer to the load?
-', solution_md = '**Idea used:** $V_2 = V_1 N_2/N_1$; $P = V_2 I_2 \cos\phi$ (see *The ideal transformer*, Worked example 1).
+', solution_md = '**Answer: (B) 3840 W.**
 
-```example Working
-:::given $N_1 = 150$, $N_2 = 750$, $V_1 = 240\ \text{V}$, $I_2 = 4\ \text{A}$, pf $= 0.8$
-:::find power to the load
-:::step Secondary voltage.
-$750 \div 150 = 5$
-$V_2 = 240 \times 5 = 1200\ \text{V}$
-:::step Power. $\fx{P = V_2 I_2 \cos\phi}$
-$1200 \times 4 = 4800\ \text{VA}$
-$4800 \times 0.8 = 3840\ \text{W}$
-:::answer $\ans{3840\ \text{W}}$
+### The idea
+First the secondary voltage by the turns, then $VI\cos\phi$.
+
+### This question, step by step
+1. $240\cdot\dfrac{750}{150} = 1200$ V
+2. $1200\cdot4\cdot0.8 = 3840$ W. Option **(B)**.
+
+### Why not the others
+- 4800 (without 0.8) would be the trap.
+- **(D)** half. **(A)**, **(C)** no.
+
+```remember
+**5 times the turns, 5 times the voltage, a fifth of the current** (primary: 20 A).
 ```
-
-Option D is half the answer (a slip of using a turns ratio of 2.5 instead of 5).
-
-**Answer: (B).** *(Our solution; check with the UPSC key when available.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2018-86', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2018'), '86', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24898,11 +25026,20 @@ Option D is half the answer (a slip of using a turns ratio of 2.5 instead of 5).
 2. Leakage-fluxes are included
 3. Core-losses are negligible
 4. Magnetization characteristic is linear
-', '**Idea used:** the assumptions of an ideal transformer (see *The ideal transformer → Why study an "ideal" transformer*).
+', '**Answer: (B) 1, 3 and 4 only.**
 
-An ideal transformer has no winding resistance (1 ✓), **no** leakage flux (2 ✗), no core loss (3 ✓) and a linear magnetisation characteristic with infinite permeability (4 ✓).
+### The idea
+Ideal = nothing gets lost: no resistance, no leakage, no iron loss, and iron that obeys in a straight line.
 
-**Answer: (B).** *(Our solution; check with the UPSC key when available.)*
+### This question
+2 says leakage is **included**: ✗. The rest ✓. Option **(B)**.
+
+### Why not the others
+All others hold 2. The trap: the word *included* among all the *negligible*.
+
+```remember
+**Ideal: R = 0, leakage 0, losses 0, μ = ∞ (no magnetising current).**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2018-89', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following would refer to an ideal transformer? 1. Winding-resistances are negligible 2. Leakage-fluxes are included 3. Core-losses are...'), stem_md = 'Which of the following would refer to an ideal transformer?
@@ -24911,11 +25048,20 @@ An ideal transformer has no winding resistance (1 ✓), **no** leakage flux (2 �
 2. Leakage-fluxes are included
 3. Core-losses are negligible
 4. Magnetization characteristic is linear
-', solution_md = '**Idea used:** the assumptions of an ideal transformer (see *The ideal transformer → Why study an "ideal" transformer*).
+', solution_md = '**Answer: (B) 1, 3 and 4 only.**
 
-An ideal transformer has no winding resistance (1 ✓), **no** leakage flux (2 ✗), no core loss (3 ✓) and a linear magnetisation characteristic with infinite permeability (4 ✓).
+### The idea
+Ideal = nothing gets lost: no resistance, no leakage, no iron loss, and iron that obeys in a straight line.
 
-**Answer: (B).** *(Our solution; check with the UPSC key when available.)*
+### This question
+2 says leakage is **included**: ✗. The rest ✓. Option **(B)**.
+
+### Why not the others
+All others hold 2. The trap: the word *included* among all the *negligible*.
+
+```remember
+**Ideal: R = 0, leakage 0, losses 0, μ = ∞ (no magnetising current).**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2018-89', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2018'), '89', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24947,13 +25093,21 @@ An ideal transformer has no winding resistance (1 ✓), **no** leakage flux (2 �
 3. The core of the transformer is having a finite permeability.
 
 Which of the above statements is/are not correct?
-', '**Idea used:** the ideal transformer (see *The ideal transformer*).
+', '**Answer: (C) 3 only.**
 
-1 is correct (zero resistance). 2 is correct (no core loss at all). 3 is **not** correct: an ideal core has **infinite** permeability (zero reluctance, zero magnetising current).
+### The idea
+*Not correct* is asked. The ideal core lets flux through without any effort: **infinite** permeability, not finite.
 
-Read the question carefully: it asks for the statement that is **not** correct.
+### This question
+1 ✓, 2 ✓, 3 ✗: option **(C)**.
 
-**Answer: (C).** *(Our solution; check with the UPSC key when available.)*
+### Why not the others
+**(D) 1 and 2** marks the right ones. The great trap: the little *not*.
+**(A)**, **(B)** no.
+
+```remember
+**Finite μ → magnetising current → not ideal.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2024-100', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following statements regarding ideal transformer: 1. The winding resistances of the primary and secondary of the transformer are zero. 2. The...'), stem_md = 'Consider the following statements regarding ideal transformer:
@@ -24963,13 +25117,21 @@ Read the question carefully: it asks for the statement that is **not** correct.
 3. The core of the transformer is having a finite permeability.
 
 Which of the above statements is/are not correct?
-', solution_md = '**Idea used:** the ideal transformer (see *The ideal transformer*).
+', solution_md = '**Answer: (C) 3 only.**
 
-1 is correct (zero resistance). 2 is correct (no core loss at all). 3 is **not** correct: an ideal core has **infinite** permeability (zero reluctance, zero magnetising current).
+### The idea
+*Not correct* is asked. The ideal core lets flux through without any effort: **infinite** permeability, not finite.
 
-Read the question carefully: it asks for the statement that is **not** correct.
+### This question
+1 ✓, 2 ✓, 3 ✗: option **(C)**.
 
-**Answer: (C).** *(Our solution; check with the UPSC key when available.)*
+### Why not the others
+**(D) 1 and 2** marks the right ones. The great trap: the little *not*.
+**(A)**, **(B)** no.
+
+```remember
+**Finite μ → magnetising current → not ideal.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2024-100', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2024'), '100', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24995,39 +25157,37 @@ Read the question carefully: it asks for the statement that is **not** correct.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A transformer with a 10 : 1 ratio and rated at 50 kVA, 2400/240 V, 50 Hz is used to step down the voltage of a distribution system. The low tension voltage...', 'A transformer with a 10 : 1 ratio and rated at 50 kVA, 2400/240 V, 50 Hz is used to step down the voltage of a distribution system. The low tension voltage is to be kept constant at 240 V. If the transformer is fully loaded at 0.8 power factor (lag), the load impedance connected to low-tension side will be nearly
-', '**Idea used:** rated-load impedance $= V^2/S$ on that side, whatever the power factor (see *The ideal transformer → Load impedance from the rating*).
+', '**Answer: (C) 1.15 Ω.**
 
-```example Working
-:::given $S = \given{50\ \text{kVA}}$, $V_2 = \given{240\ \text{V}}$
-:::find load impedance on the LT side
-:::step Rated LT current.
-$I_2 = 50\,000 \div 240 = 208.3\ \text{A}$
-:::step Impedance.
-$Z = 240 \div 208.3 = 1.152\ \Omega$
-:::answer $\ans{Z \approx 1.15\ \Omega}$
+### The idea
+At rated load: impedance = rated voltage ÷ rated current. The power factor only tells the angle, not the size.
+
+### This question
+$\dfrac{V^2}{S} = \dfrac{57\,600}{50\,000} = 1.15\ \Omega$. Option **(C)**.
+
+### Why not the others
+**(D)**, **(B)**, **(A)** use the 0.8 or the 2400. The great trap: 0.92 is only the resistance part.
+
+```remember
+**V²/S = base impedance.** Seen from the high side: × 100: 115 Ω.
 ```
-
-**Without a calculator:** $240^2 = 57\,600$; $57\,600 \div 50\,000 = 1.152$. The 0.8 pf is not needed for the **size** of the impedance.
-
-**Answer: (C).** *(Our solution; check with the UPSC key when available.)*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2020-110', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A transformer with a 10 : 1 ratio and rated at 50 kVA, 2400/240 V, 50 Hz is used to step down the voltage of a distribution system. The low tension voltage...'), stem_md = 'A transformer with a 10 : 1 ratio and rated at 50 kVA, 2400/240 V, 50 Hz is used to step down the voltage of a distribution system. The low tension voltage is to be kept constant at 240 V. If the transformer is fully loaded at 0.8 power factor (lag), the load impedance connected to low-tension side will be nearly
-', solution_md = '**Idea used:** rated-load impedance $= V^2/S$ on that side, whatever the power factor (see *The ideal transformer → Load impedance from the rating*).
+', solution_md = '**Answer: (C) 1.15 Ω.**
 
-```example Working
-:::given $S = \given{50\ \text{kVA}}$, $V_2 = \given{240\ \text{V}}$
-:::find load impedance on the LT side
-:::step Rated LT current.
-$I_2 = 50\,000 \div 240 = 208.3\ \text{A}$
-:::step Impedance.
-$Z = 240 \div 208.3 = 1.152\ \Omega$
-:::answer $\ans{Z \approx 1.15\ \Omega}$
+### The idea
+At rated load: impedance = rated voltage ÷ rated current. The power factor only tells the angle, not the size.
+
+### This question
+$\dfrac{V^2}{S} = \dfrac{57\,600}{50\,000} = 1.15\ \Omega$. Option **(C)**.
+
+### Why not the others
+**(D)**, **(B)**, **(A)** use the 0.8 or the 2400. The great trap: 0.92 is only the resistance part.
+
+```remember
+**V²/S = base impedance.** Seen from the high side: × 100: 115 Ω.
 ```
-
-**Without a calculator:** $240^2 = 57\,600$; $57\,600 \div 50\,000 = 1.152$. The 0.8 pf is not needed for the **size** of the impedance.
-
-**Answer: (C).** *(Our solution; check with the UPSC key when available.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2020-110', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2020'), '110', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25055,51 +25215,43 @@ $Z = 240 \div 208.3 = 1.152\ \Omega$
     VALUES (subj, tid, 'NUMERICAL', 'The following arrangement consists of an ideal transformer and an attenuator which attenuates by a factor of 0.8. An ac voltage $V{WX1} = 100$ V is applied...', 'The following arrangement consists of an ideal transformer and an attenuator which attenuates by a factor of 0.8. An ac voltage $V_{WX1} = 100$ V is applied across WX to get an open circuit voltage $V_{YZ1}$ across YZ. Next, an ac voltage $V_{YZ2} = 100$ V is applied across YZ to get an open circuit voltage $V_{WX2}$ across WX. Then, $V_{YZ1}/V_{WX1}$, $V_{WX2}/V_{YZ2}$ are respectively,
 
 ![W-X is the primary of an ideal 1:1.25 transformer; its secondary is across a potentiometer; Y is the wiper and Z the bottom end](fig:q-gate2013-q43)
-', '**Idea used:** an ideal transformer works the same both ways; a potentiometer divides only when the source is across the **whole** of it (see *The ideal transformer → Voltage ratio*).
+', '**Answer: (B) 100/100 and 80/100.**
 
-```example Working
-:::given ratio $N_1 : N_2 = 1 : 1.25$; attenuator ratio 0.8
-:::find $V_{YZ1}/V_{WX1}$ and $V_{WX2}/V_{YZ2}$
-:::step Forward: 100 V on W-X.
-secondary $= 100 \times 1.25 = 125\ \text{V}$ across the whole pot
-wiper takes 0.8 of it: $V_{YZ1} = 125 \times 0.8 = 100\ \text{V}$
-ratio $= 100/100$
-:::step Reverse: 100 V on Y-Z (wiper and bottom).
-W-X is open, so the ideal transformer draws no current; no current flows in the top part of the pot either
-no drop in the top part: the whole secondary is at 100 V
-$V_{WX2} = 100 \div 1.25 = 80\ \text{V}$
-ratio $= 80/100$
-:::answer $\ans{100/100\ \text{and}\ 80/100}$
+### The idea
+The transformer works both ways. The potentiometer does not: fed from the ends it divides; fed at the **wiper**, with nothing connected at the far end, it passes the voltage on unchanged.
+
+### This question, step by step
+1. Forwards: $100\cdot1.25 = 125$, wiper takes 0.8: 100 V: ratio 1
+2. Backwards: 100 V at Y-Z. No current flows in the upper part (open end, no load), so the winding also gets 100 V. $\dfrac{100}{1.25} = 80$: ratio 0.8. Option **(B)**.
+
+### Why not the others
+- **(C)** thinks it works back like forth. The great trap.
+- **(A)** forgets the divider. **(D)** no.
+
+```remember
+**A resistor without current has no voltage.** So the upper piece only passes on.
 ```
-
-**Trap:** the pot does not "attenuate" in the reverse direction (no current, no divider action), so the answer is not 80/100 × 80/100.
-
-**Answer: (B).** *(Our solution.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2013-43', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The following arrangement consists of an ideal transformer and an attenuator which attenuates by a factor of 0.8. An ac voltage $V{WX1} = 100$ V is applied...'), stem_md = 'The following arrangement consists of an ideal transformer and an attenuator which attenuates by a factor of 0.8. An ac voltage $V_{WX1} = 100$ V is applied across WX to get an open circuit voltage $V_{YZ1}$ across YZ. Next, an ac voltage $V_{YZ2} = 100$ V is applied across YZ to get an open circuit voltage $V_{WX2}$ across WX. Then, $V_{YZ1}/V_{WX1}$, $V_{WX2}/V_{YZ2}$ are respectively,
 
 ![W-X is the primary of an ideal 1:1.25 transformer; its secondary is across a potentiometer; Y is the wiper and Z the bottom end](fig:q-gate2013-q43)
-', solution_md = '**Idea used:** an ideal transformer works the same both ways; a potentiometer divides only when the source is across the **whole** of it (see *The ideal transformer → Voltage ratio*).
+', solution_md = '**Answer: (B) 100/100 and 80/100.**
 
-```example Working
-:::given ratio $N_1 : N_2 = 1 : 1.25$; attenuator ratio 0.8
-:::find $V_{YZ1}/V_{WX1}$ and $V_{WX2}/V_{YZ2}$
-:::step Forward: 100 V on W-X.
-secondary $= 100 \times 1.25 = 125\ \text{V}$ across the whole pot
-wiper takes 0.8 of it: $V_{YZ1} = 125 \times 0.8 = 100\ \text{V}$
-ratio $= 100/100$
-:::step Reverse: 100 V on Y-Z (wiper and bottom).
-W-X is open, so the ideal transformer draws no current; no current flows in the top part of the pot either
-no drop in the top part: the whole secondary is at 100 V
-$V_{WX2} = 100 \div 1.25 = 80\ \text{V}$
-ratio $= 80/100$
-:::answer $\ans{100/100\ \text{and}\ 80/100}$
+### The idea
+The transformer works both ways. The potentiometer does not: fed from the ends it divides; fed at the **wiper**, with nothing connected at the far end, it passes the voltage on unchanged.
+
+### This question, step by step
+1. Forwards: $100\cdot1.25 = 125$, wiper takes 0.8: 100 V: ratio 1
+2. Backwards: 100 V at Y-Z. No current flows in the upper part (open end, no load), so the winding also gets 100 V. $\dfrac{100}{1.25} = 80$: ratio 0.8. Option **(B)**.
+
+### Why not the others
+- **(C)** thinks it works back like forth. The great trap.
+- **(A)** forgets the divider. **(D)** no.
+
+```remember
+**A resistor without current has no voltage.** So the upper piece only passes on.
 ```
-
-**Trap:** the pot does not "attenuate" in the reverse direction (no current, no divider action), so the answer is not 80/100 × 80/100.
-
-**Answer: (B).** *(Our solution.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2013-43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '43', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25129,27 +25281,41 @@ ratio $= 80/100$
     VALUES (subj, tid, 'NUMERICAL', 'Assuming an ideal transformer, the Thevenin''s equivalent voltage and impedance as seen from the terminals x and y for the circuit in figure are', 'Assuming an ideal transformer, the Thevenin''s equivalent voltage and impedance as seen from the terminals x and y for the circuit in figure are
 
 ![A source sin(ωt) with 1 ohm in series on the primary of an ideal 1:2 transformer; terminals x and y on the secondary](fig:q-gate2014-s2-q11)
-', '**Idea used:** voltage moves across with the turns ratio, impedance with its square (see *The ideal transformer*, Worked example 3).
+', '**Answer: (A) $2\sin(\omega t)$, 4 Ω.**
 
-1. Open-circuit voltage: $1 \times 2 = 2\sin(\omega t)$.
-2. Impedance seen from the secondary: $1\ \Omega \times 2^2 = 4\ \Omega$.
+### The idea
+Carry all to the other side: voltage times the ratio, impedance times the ratio **squared**.
 
-Option D divides by the square instead of multiplying.
+### This question
+$1\cdot2 = 2$ V; $1\cdot2^2 = 4\ \Omega$. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(D)** 0.5: divides. The great trap: towards **more** turns the impedance grows.
+- **(C)** without the square. **(B)** nothing carried over.
+
+```remember
+**More volts, fewer amperes: so more ohms, twice over.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2014-s2-q11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Assuming an ideal transformer, the Thevenin''s equivalent voltage and impedance as seen from the terminals x and y for the circuit in figure are'), stem_md = 'Assuming an ideal transformer, the Thevenin''s equivalent voltage and impedance as seen from the terminals x and y for the circuit in figure are
 
 ![A source sin(ωt) with 1 ohm in series on the primary of an ideal 1:2 transformer; terminals x and y on the secondary](fig:q-gate2014-s2-q11)
-', solution_md = '**Idea used:** voltage moves across with the turns ratio, impedance with its square (see *The ideal transformer*, Worked example 3).
+', solution_md = '**Answer: (A) $2\sin(\omega t)$, 4 Ω.**
 
-1. Open-circuit voltage: $1 \times 2 = 2\sin(\omega t)$.
-2. Impedance seen from the secondary: $1\ \Omega \times 2^2 = 4\ \Omega$.
+### The idea
+Carry all to the other side: voltage times the ratio, impedance times the ratio **squared**.
 
-Option D divides by the square instead of multiplying.
+### This question
+$1\cdot2 = 2$ V; $1\cdot2^2 = 4\ \Omega$. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(D)** 0.5: divides. The great trap: towards **more** turns the impedance grows.
+- **(C)** without the square. **(B)** nothing carried over.
+
+```remember
+**More volts, fewer amperes: so more ohms, twice over.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s2-q11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25186,17 +25352,23 @@ In every option the primary is on the left with its **dot at the bottom terminal
 | (B) | − top, + bottom | − top, + bottom | + top, − bottom | + top, − bottom |
 | (C) | + top, − bottom | − top, + bottom | − top, + bottom | + top, − bottom |
 | (D) | + top, − bottom | − top, + bottom | − top, + bottom | − top, + bottom |
-', '**Idea used:** dotted ends have the same polarity at the same instant; the induced EMF of the primary has the same terminal polarity as the applied voltage (it is a back EMF equal to it); on open circuit $V_s = E_s$ (see *The ideal transformer → Polarity and the dot convention*).
+', '**Answer: (B) (primary: − top, + bottom; secondary: + top, − bottom).**
 
-Check each option against three rules:
+### The idea
+Dot rule: at the same moment all dotted ends have the **same** sign. Here the dot is below on the left and above on the right.
 
-1. $E_p$ marked the same way as $V_p$: (A) ✓, (B) ✓, (C) ✗, (D) ✗.
-2. $V_s$ marked the same way as $E_s$: (A) ✓, (B) ✓.
-3. Dots: the primary''s **dotted (bottom)** end and the secondary''s **dotted (top)** end must be positive together.
-   - (A): primary bottom is − but secondary top is + ✗.
-   - (B): primary bottom is + and secondary top is + ✓.
+### This question, step by step
+1. $E_p$ has the sign of $V_p$ (they stand against each other over the same terminals)
+2. Primary dot (below) plus → secondary dot (above) plus
+3. $V_s = E_s$ (open). Only **(B)** fits.
 
-**Answer: (B).** *(Our solution; the official key is not in our dump.)*
+### Why not the others
+- **(A)** left dot minus, right dot plus. The great trap: *both top plus* looks good.
+- **(C)**, **(D)** $E_p$ against $V_p$.
+
+```remember
+**Dots: plus together, minus together.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2024-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following options represents possible voltage polarities in a single phase two winding transformer? Here, $Vp$ is the applied primary...'), stem_md = 'Which one of the following options represents possible voltage polarities in a single phase two winding transformer? Here, $V_p$ is the applied primary voltage, $E_p$ is the induced primary voltage, $V_s$ is the open circuit secondary voltage, and $E_s$ is the induced secondary voltage.
@@ -25209,17 +25381,23 @@ In every option the primary is on the left with its **dot at the bottom terminal
 | (B) | − top, + bottom | − top, + bottom | + top, − bottom | + top, − bottom |
 | (C) | + top, − bottom | − top, + bottom | − top, + bottom | + top, − bottom |
 | (D) | + top, − bottom | − top, + bottom | − top, + bottom | − top, + bottom |
-', solution_md = '**Idea used:** dotted ends have the same polarity at the same instant; the induced EMF of the primary has the same terminal polarity as the applied voltage (it is a back EMF equal to it); on open circuit $V_s = E_s$ (see *The ideal transformer → Polarity and the dot convention*).
+', solution_md = '**Answer: (B) (primary: − top, + bottom; secondary: + top, − bottom).**
 
-Check each option against three rules:
+### The idea
+Dot rule: at the same moment all dotted ends have the **same** sign. Here the dot is below on the left and above on the right.
 
-1. $E_p$ marked the same way as $V_p$: (A) ✓, (B) ✓, (C) ✗, (D) ✗.
-2. $V_s$ marked the same way as $E_s$: (A) ✓, (B) ✓.
-3. Dots: the primary''s **dotted (bottom)** end and the secondary''s **dotted (top)** end must be positive together.
-   - (A): primary bottom is − but secondary top is + ✗.
-   - (B): primary bottom is + and secondary top is + ✓.
+### This question, step by step
+1. $E_p$ has the sign of $V_p$ (they stand against each other over the same terminals)
+2. Primary dot (below) plus → secondary dot (above) plus
+3. $V_s = E_s$ (open). Only **(B)** fits.
 
-**Answer: (B).** *(Our solution; the official key is not in our dump.)*
+### Why not the others
+- **(A)** left dot minus, right dot plus. The great trap: *both top plus* looks good.
+- **(C)**, **(D)** $E_p$ against $V_p$.
+
+```remember
+**Dots: plus together, minus together.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25247,35 +25425,41 @@ Check each option against three rules:
     VALUES (subj, tid, 'NUMERICAL', 'If an ideal transformer has an inductive load element at port 2 as shown in the figure below, the equivalent inductance at port 1 is', 'If an ideal transformer has an inductive load element at port 2 as shown in the figure below, the equivalent inductance at port 1 is
 
 ![Ideal transformer with turns ratio n:1; port 1 on the n side, an inductor L across port 2](fig:q-gate2016-s1-q25)
-', '**Idea used:** an ideal transformer with ratio $n : 1$ makes any impedance on the "1" side look $n^2$ times larger from the "$n$" side.
+', '**Answer: (B) $n^2L$.**
 
-1. On port 2 the impedance is $Z_2 = j\omega L$.
-2. Seen from port 1: $Z_1 = n^2 Z_2 = j\omega (n^2 L)$.
-3. That is an inductor of value $n^2 L$.
+### The idea
+Seen through a transformer an impedance changes with the **square** of the ratio. An inductor is an impedance $\omega L$.
 
-**Why $n^2$:** voltage goes up $n$ times and current goes down $n$ times, so $V/I$ goes up $n \times n$.
+### This question
+Port 1 has $n$ turns to 1: $n^2L$. Option **(B)**.
 
-**Without a calculator:** (C) and (D) are not even inductances (wrong units). Between (A) and (B), impedance always scales with
-the **square** of the turns ratio.
+### Why not the others
+- **(A) nL** without the square. The great trap.
+- **(C)**, **(D)** L below: that would be a capacitor''s fate.
 
-**Answer: (B) $n^2L$.**
+```remember
+**L and R: × n². C: ÷ n²** (seen from the side with more turns).
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2016-s1-q25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If an ideal transformer has an inductive load element at port 2 as shown in the figure below, the equivalent inductance at port 1 is'), stem_md = 'If an ideal transformer has an inductive load element at port 2 as shown in the figure below, the equivalent inductance at port 1 is
 
 ![Ideal transformer with turns ratio n:1; port 1 on the n side, an inductor L across port 2](fig:q-gate2016-s1-q25)
-', solution_md = '**Idea used:** an ideal transformer with ratio $n : 1$ makes any impedance on the "1" side look $n^2$ times larger from the "$n$" side.
+', solution_md = '**Answer: (B) $n^2L$.**
 
-1. On port 2 the impedance is $Z_2 = j\omega L$.
-2. Seen from port 1: $Z_1 = n^2 Z_2 = j\omega (n^2 L)$.
-3. That is an inductor of value $n^2 L$.
+### The idea
+Seen through a transformer an impedance changes with the **square** of the ratio. An inductor is an impedance $\omega L$.
 
-**Why $n^2$:** voltage goes up $n$ times and current goes down $n$ times, so $V/I$ goes up $n \times n$.
+### This question
+Port 1 has $n$ turns to 1: $n^2L$. Option **(B)**.
 
-**Without a calculator:** (C) and (D) are not even inductances (wrong units). Between (A) and (B), impedance always scales with
-the **square** of the turns ratio.
+### Why not the others
+- **(A) nL** without the square. The great trap.
+- **(C)**, **(D)** L below: that would be a capacitor''s fate.
 
-**Answer: (B) $n^2L$.**
+```remember
+**L and R: × n². C: ÷ n²** (seen from the side with more turns).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25306,34 +25490,46 @@ the **square** of the turns ratio.
 primary voltage is 100 V (rms), 50 Hz, AC. The rms value of the current $I$, in ampere, is __________.
 
 ![100 V source and XL = 10 ohm (current I) on the primary of an ideal 1:100 transformer; secondary load R = 80 kilo-ohm in series with XC = 40 kilo-ohm](fig:q-gate2016-s2-q3)
-', '**Idea used:** move the secondary load to the primary side by dividing by (turns ratio)$^2$, then solve one series circuit.
+', '**Answer: (A) 10.**
 
-1. Secondary load: $Z_2 = 80 - j40$ kΩ.
-2. Referred to the primary: $\dfrac{Z_2}{100^2} = \dfrac{80\,000 - j40\,000}{10\,000} = 8 - j4\ \Omega$.
-3. Total: $j10 + 8 - j4 = 8 + j6\ \Omega$, so $|Z| = \sqrt{64 + 36} = 10\ \Omega$.
-4. $I = 100 \div 10 = 10$ A.
+### The idea
+Bring all to one side. From the side with 100 turns to that with 1 the impedance shrinks by $100^2 = 10\,000$.
 
-**Without a calculator:** 6-8-10 is the 3-4-5 triangle. Slips: ignoring the capacitor ($|8 + j10| \approx 12.8$, about 7.8 A), or
-referring by 100 instead of $100^2$, or mixing up the side the current is on (0.1 A is the secondary current).
+### This question, step by step
+1. $\dfrac{80\,000-j40\,000}{10\,000} = 8-j4$
+2. Plus $j10$: $8+j6$, size 10
+3. $\dfrac{100}{10} = 10$ A. Option **(A)**.
 
-**Answer: 10 A.**
+### Why not the others
+- **(B) 12.5** forgets the reactances. **(C)** adds $j14$: sign of the capacitor. The great trap.
+- **(D)** the secondary current.
+
+```remember
+**6, 8, 10 again.** Coil and capacitor partly cancel: 10 − 4 = 6.
+```
 ', 'READY', 'NAT', 9.5, 10.5, 2, 'OFFICIAL_KEY', 'gate2016-s2-q3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The following figure shows the connection of an ideal transformer with primary to secondary turns ratio of 1:100. The applied primary voltage is 100 V...'), stem_md = 'The following figure shows the connection of an ideal transformer with primary to secondary turns ratio of 1:100. The applied
 primary voltage is 100 V (rms), 50 Hz, AC. The rms value of the current $I$, in ampere, is __________.
 
 ![100 V source and XL = 10 ohm (current I) on the primary of an ideal 1:100 transformer; secondary load R = 80 kilo-ohm in series with XC = 40 kilo-ohm](fig:q-gate2016-s2-q3)
-', solution_md = '**Idea used:** move the secondary load to the primary side by dividing by (turns ratio)$^2$, then solve one series circuit.
+', solution_md = '**Answer: (A) 10.**
 
-1. Secondary load: $Z_2 = 80 - j40$ kΩ.
-2. Referred to the primary: $\dfrac{Z_2}{100^2} = \dfrac{80\,000 - j40\,000}{10\,000} = 8 - j4\ \Omega$.
-3. Total: $j10 + 8 - j4 = 8 + j6\ \Omega$, so $|Z| = \sqrt{64 + 36} = 10\ \Omega$.
-4. $I = 100 \div 10 = 10$ A.
+### The idea
+Bring all to one side. From the side with 100 turns to that with 1 the impedance shrinks by $100^2 = 10\,000$.
 
-**Without a calculator:** 6-8-10 is the 3-4-5 triangle. Slips: ignoring the capacitor ($|8 + j10| \approx 12.8$, about 7.8 A), or
-referring by 100 instead of $100^2$, or mixing up the side the current is on (0.1 A is the secondary current).
+### This question, step by step
+1. $\dfrac{80\,000-j40\,000}{10\,000} = 8-j4$
+2. Plus $j10$: $8+j6$, size 10
+3. $\dfrac{100}{10} = 10$ A. Option **(A)**.
 
-**Answer: 10 A.**
+### Why not the others
+- **(B) 12.5** forgets the reactances. **(C)** adds $j14$: sign of the capacitor. The great trap.
+- **(D)** the secondary current.
+
+```remember
+**6, 8, 10 again.** Coil and capacitor partly cancel: 10 − 4 = 6.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 9.5, nat_max = 10.5, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q3', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25362,40 +25558,42 @@ referring by 100 instead of $100^2$, or mixing up the side the current is on (0.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A single-phase 400 V, 50 Hz transformer has an iron loss of 5000 W at the rated condition. When operated at 200 V, 25 Hz, the iron loss is 2000 W. When...', 'A single-phase 400 V, 50 Hz transformer has an iron loss of 5000 W at the rated condition. When operated at 200 V, 25 Hz, the iron
 loss is 2000 W. When operated at 416 V, 52 Hz, the value of the hysteresis loss divided by the eddy current loss is ______.
-', '**Idea used:** at constant $V/f$ the flux density is constant, so hysteresis loss $P_h = Af$ and eddy current loss $P_e = Bf^2$
-(A and B are constants). All three conditions have $V/f = 8$, so this holds for all of them.
+', '**Answer: (A) 1.44.**
 
-1. At 50 Hz: $50A + 2500B = 5000$.
-2. At 25 Hz: $25A + 625B = 2000$. Double it: $50A + 1250B = 4000$.
-3. Subtract: $1250B = 1000$, so $B = 0.8$. Then $50A = 5000 - 2000 = 3000$, so $A = 60$.
-4. At 52 Hz: $P_h = 60 \times 52 = 3120$ W; $P_e = 0.8 \times 52^2 = 0.8 \times 2704 = 2163$ W.
-5. Ratio $= 3120 \div 2163 \approx 1.44$.
+### The idea
+V/f = 8 in all three cases. So hysteresis ÷ eddy $= \dfrac{Af}{Bf^2} = \dfrac{A}{Bf}$.
 
-**Check:** at 50 Hz, $P_h = 3000$ and $P_e = 2000$, total 5000 W. ✔
+### This question, step by step
+1. $100 = A+50B$; $80 = A+25B$: $B = 0.8$, $A = 60$
+2. $\dfrac{60}{0.8\cdot52} = 1.44$. Option **(A)**.
 
-**Without a calculator:** the ratio $P_h/P_e = \dfrac{A}{Bf} = \dfrac{60}{0.8 f} = \dfrac{75}{f}$. At 52 Hz: $75/52 \approx 1.44$.
-Option B is the ratio at 50 Hz; option C is the inverse.
+### Why not the others
+- **(B) 1.5** at 50 Hz. The great trap.
+- **(C)** upside down. **(D)** no.
 
-**Answer: about 1.44.**
+```remember
+**The higher the frequency, the more the eddies rule.**
+```
 ', 'READY', 'NAT', 1.4, 1.5, 2, 'OFFICIAL_KEY', 'gate2016-s1-q46', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase 400 V, 50 Hz transformer has an iron loss of 5000 W at the rated condition. When operated at 200 V, 25 Hz, the iron loss is 2000 W. When...'), stem_md = 'A single-phase 400 V, 50 Hz transformer has an iron loss of 5000 W at the rated condition. When operated at 200 V, 25 Hz, the iron
 loss is 2000 W. When operated at 416 V, 52 Hz, the value of the hysteresis loss divided by the eddy current loss is ______.
-', solution_md = '**Idea used:** at constant $V/f$ the flux density is constant, so hysteresis loss $P_h = Af$ and eddy current loss $P_e = Bf^2$
-(A and B are constants). All three conditions have $V/f = 8$, so this holds for all of them.
+', solution_md = '**Answer: (A) 1.44.**
 
-1. At 50 Hz: $50A + 2500B = 5000$.
-2. At 25 Hz: $25A + 625B = 2000$. Double it: $50A + 1250B = 4000$.
-3. Subtract: $1250B = 1000$, so $B = 0.8$. Then $50A = 5000 - 2000 = 3000$, so $A = 60$.
-4. At 52 Hz: $P_h = 60 \times 52 = 3120$ W; $P_e = 0.8 \times 52^2 = 0.8 \times 2704 = 2163$ W.
-5. Ratio $= 3120 \div 2163 \approx 1.44$.
+### The idea
+V/f = 8 in all three cases. So hysteresis ÷ eddy $= \dfrac{Af}{Bf^2} = \dfrac{A}{Bf}$.
 
-**Check:** at 50 Hz, $P_h = 3000$ and $P_e = 2000$, total 5000 W. ✔
+### This question, step by step
+1. $100 = A+50B$; $80 = A+25B$: $B = 0.8$, $A = 60$
+2. $\dfrac{60}{0.8\cdot52} = 1.44$. Option **(A)**.
 
-**Without a calculator:** the ratio $P_h/P_e = \dfrac{A}{Bf} = \dfrac{60}{0.8 f} = \dfrac{75}{f}$. At 52 Hz: $75/52 \approx 1.44$.
-Option B is the ratio at 50 Hz; option C is the inverse.
+### Why not the others
+- **(B) 1.5** at 50 Hz. The great trap.
+- **(C)** upside down. **(D)** no.
 
-**Answer: about 1.44.**
+```remember
+**The higher the frequency, the more the eddies rule.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.4, nat_max = 1.5, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q46', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33645,23 +33843,41 @@ The **4-point** starter gives the magnet its **own way** across the supply, thro
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The no-load speed of a 230 V separately excited dc motor is 1400 rpm. The armature resistance drop and the brush drop are neglected. The field current is...', 'The no-load speed of a 230 V separately excited dc motor is 1400 rpm. The armature resistance drop and the brush drop are neglected. The field current is kept constant at rated value. The torque of the motor in N·m for an armature current of 8 A is
-', '**Idea:** $E = K\omega$ and $T = KI_a$ with the same $K$ (SI units).
+', '**Answer: (B) 12.55.**
 
-**Steps:** $\omega = 1400\times2\pi/60 = 146.6$ rad/s, $K = 230/146.6 = 1.569$ V·s/rad. $T = 1.569\times8 = $ **12.55 N·m**.
+### The idea
+In SI units one and the same number $K$ serves twice: volts per rad/s and newton metres per ampere.
 
-**Trap:** Using rpm instead of rad/s.
+### This question, step by step
+1. $\omega = 146.6$ rad/s, $K = \dfrac{230}{146.6} = 1.57$
+2. $T = 1.57\cdot8 = 12.55$ Nm. Option **(B)**.
 
-**Also remember:** shortcut $T = P/\omega = (230\times8)/146.6$.
+### Why not the others
+- 1.3 with rpm would be the great trap.
+- **(C)**, **(D)**, **(A)** no.
+
+```remember
+**Or by power:** $\dfrac{230\cdot8}{146.6}$. Same thing.
+```
 ', 'READY', 'NAT', 12.4, 12.7, 2, 'UNVERIFIED', 'gate-2014-s3-13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The no-load speed of a 230 V separately excited dc motor is 1400 rpm. The armature resistance drop and the brush drop are neglected. The field current is...'), stem_md = 'The no-load speed of a 230 V separately excited dc motor is 1400 rpm. The armature resistance drop and the brush drop are neglected. The field current is kept constant at rated value. The torque of the motor in N·m for an armature current of 8 A is
-', solution_md = '**Idea:** $E = K\omega$ and $T = KI_a$ with the same $K$ (SI units).
+', solution_md = '**Answer: (B) 12.55.**
 
-**Steps:** $\omega = 1400\times2\pi/60 = 146.6$ rad/s, $K = 230/146.6 = 1.569$ V·s/rad. $T = 1.569\times8 = $ **12.55 N·m**.
+### The idea
+In SI units one and the same number $K$ serves twice: volts per rad/s and newton metres per ampere.
 
-**Trap:** Using rpm instead of rad/s.
+### This question, step by step
+1. $\omega = 146.6$ rad/s, $K = \dfrac{230}{146.6} = 1.57$
+2. $T = 1.57\cdot8 = 12.55$ Nm. Option **(B)**.
 
-**Also remember:** shortcut $T = P/\omega = (230\times8)/146.6$.
+### Why not the others
+- 1.3 with rpm would be the great trap.
+- **(C)**, **(D)**, **(A)** no.
+
+```remember
+**Or by power:** $\dfrac{230\cdot8}{146.6}$. Same thing.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 12.4, nat_max = 12.7, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s3-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33687,23 +33903,41 @@ The **4-point** starter gives the magnet its **own way** across the supply, thro
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A separately excited dc motor has an armature resistance $Ra = 0.05\ \Omega$. The field excitation is kept constant. At an armature voltage of 100 V, the...', 'A separately excited dc motor has an armature resistance $R_a = 0.05\ \Omega$. The field excitation is kept constant. At an armature voltage of 100 V, the motor produces a torque of 500 N·m at zero speed. Neglecting all mechanical losses, the no-load speed of the motor (in rad/s) for an armature voltage of 150 V is
-', '**Idea:** At zero speed $E = 0$, so $I_a = V/R_a$; then $K = T/I_a$.
+', '**Answer: (B) 600.**
 
-**Steps:** $I_a = 100/0.05 = 2000$ A, $K = 500/2000 = 0.25$. No load: $E = V$, so $\omega = 150/0.25 = $ **600 rad/s**.
+### The idea
+At standstill there is no back EMF: only $R$ limits the current. That gives $K$. At no load there is no current: $E = V$.
 
-**Trap:** 400 rad/s uses 100 V.
+### This question, step by step
+1. $I = \dfrac{100}{0.05} = 2000$ A, $K = \dfrac{500}{2000} = 0.25$
+2. $\omega = \dfrac{150}{0.25} = 600$. Option **(B)**.
 
-**Also remember:** no-load speed of a separately excited motor $\approx V/K$.
+### Why not the others
+- **(A) 400** with 100 V. The great trap: the voltage changed.
+- **(C)**, **(D)** no.
+
+```remember
+**Standstill gives torque per ampere, no load gives volts per speed: the same K.**
+```
 ', 'READY', 'NAT', 599, 601, 2, 'UNVERIFIED', 'gate-2018-24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A separately excited dc motor has an armature resistance $Ra = 0.05\ \Omega$. The field excitation is kept constant. At an armature voltage of 100 V, the...'), stem_md = 'A separately excited dc motor has an armature resistance $R_a = 0.05\ \Omega$. The field excitation is kept constant. At an armature voltage of 100 V, the motor produces a torque of 500 N·m at zero speed. Neglecting all mechanical losses, the no-load speed of the motor (in rad/s) for an armature voltage of 150 V is
-', solution_md = '**Idea:** At zero speed $E = 0$, so $I_a = V/R_a$; then $K = T/I_a$.
+', solution_md = '**Answer: (B) 600.**
 
-**Steps:** $I_a = 100/0.05 = 2000$ A, $K = 500/2000 = 0.25$. No load: $E = V$, so $\omega = 150/0.25 = $ **600 rad/s**.
+### The idea
+At standstill there is no back EMF: only $R$ limits the current. That gives $K$. At no load there is no current: $E = V$.
 
-**Trap:** 400 rad/s uses 100 V.
+### This question, step by step
+1. $I = \dfrac{100}{0.05} = 2000$ A, $K = \dfrac{500}{2000} = 0.25$
+2. $\omega = \dfrac{150}{0.25} = 600$. Option **(B)**.
 
-**Also remember:** no-load speed of a separately excited motor $\approx V/K$.
+### Why not the others
+- **(A) 400** with 100 V. The great trap: the voltage changed.
+- **(C)**, **(D)** no.
+
+```remember
+**Standstill gives torque per ampere, no load gives volts per speed: the same K.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 599, nat_max = 601, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2018-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33729,23 +33963,41 @@ The **4-point** starter gives the magnet its **own way** across the supply, thro
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A separately excited DC motor rated 400 V, 15 A, 1500 RPM drives a constant torque load at rated speed operating from 400 V DC supply drawing rated current....', 'A separately excited DC motor rated 400 V, 15 A, 1500 RPM drives a constant torque load at rated speed operating from 400 V DC supply drawing rated current. The armature resistance is 1.2 Ω. If the supply voltage drops by 10 % with field current unaltered, then the resultant speed of the motor in RPM is (round off to the nearest integer)
-', '**Idea:** Constant torque and constant field means the same armature current; speed $\propto E$.
+', '**Answer: (B) 1343.**
 
-**Steps:** $E_1 = 400 - 15\times1.2 = 382$ V. $E_2 = 360 - 18 = 342$ V. $N_2 = 1500\times342/382 = $ **1343 rpm**.
+### The idea
+Torque and field the same, so the **current** stays, and with it the drop. Speed goes with the back EMF, not with the supply.
 
-**Trap:** 1350 rpm just scales speed with supply voltage (ignores $I_aR_a$).
+### This question, step by step
+1. Before: $400-18 = 382$. After: $360-18 = 342$
+2. $1500\cdot\dfrac{342}{382} = 1343$. Option **(B)**.
 
-**Also remember:** $N \propto E/\phi$.
+### Why not the others
+- **(C) 1350** simply 10% less. The great trap, very near.
+- **(A)**, **(D)** no.
+
+```remember
+**The drop does not shrink with the voltage:** so the speed falls a bit more than 10%.
+```
 ', 'READY', 'NAT', 1342, 1344, 2, 'UNVERIFIED', 'gate-2023-30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A separately excited DC motor rated 400 V, 15 A, 1500 RPM drives a constant torque load at rated speed operating from 400 V DC supply drawing rated current....'), stem_md = 'A separately excited DC motor rated 400 V, 15 A, 1500 RPM drives a constant torque load at rated speed operating from 400 V DC supply drawing rated current. The armature resistance is 1.2 Ω. If the supply voltage drops by 10 % with field current unaltered, then the resultant speed of the motor in RPM is (round off to the nearest integer)
-', solution_md = '**Idea:** Constant torque and constant field means the same armature current; speed $\propto E$.
+', solution_md = '**Answer: (B) 1343.**
 
-**Steps:** $E_1 = 400 - 15\times1.2 = 382$ V. $E_2 = 360 - 18 = 342$ V. $N_2 = 1500\times342/382 = $ **1343 rpm**.
+### The idea
+Torque and field the same, so the **current** stays, and with it the drop. Speed goes with the back EMF, not with the supply.
 
-**Trap:** 1350 rpm just scales speed with supply voltage (ignores $I_aR_a$).
+### This question, step by step
+1. Before: $400-18 = 382$. After: $360-18 = 342$
+2. $1500\cdot\dfrac{342}{382} = 1343$. Option **(B)**.
 
-**Also remember:** $N \propto E/\phi$.
+### Why not the others
+- **(C) 1350** simply 10% less. The great trap, very near.
+- **(A)**, **(D)** no.
+
+```remember
+**The drop does not shrink with the voltage:** so the speed falls a bit more than 10%.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1342, nat_max = 1344, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2023-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '30', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -37405,23 +37657,41 @@ Transformer, coil: switch at the voltage **peak**. Capacitor: at voltage **zero*
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A single-phase transformer has a turns ratio of 1:2 and is connected to a purely resistive load. The magnetizing current drawn is 1 A, and the secondary...', 'A single-phase transformer has a turns ratio of 1:2 and is connected to a purely resistive load. The magnetizing current drawn is 1 A, and the secondary current is 1 A. If core losses and leakage reactances are neglected, the primary current is
-', '**Idea:** Primary current = load component (referred secondary current) + magnetising current, added as phasors.
+', '**Answer: (C) 2.24 A.**
 
-**Steps:** Load component $= 1\times\dfrac{2}{1} = 2$ A, in phase with $V$ (resistive load). Magnetising current 1 A lags by 90°. $I_1 = \sqrt{2^2 + 1^2} = $ **2.24 A**.
+### The idea
+The load part is in step with the voltage, the magnetising part 90° behind. So Pythagoras.
 
-**Trap:** 3 A adds the two arithmetically.
+### This question, step by step
+1. Load: $1\cdot2 = 2$ A (1:2 raises the voltage, so the primary carries more)
+2. $\sqrt{4+1} = 2.24$ A. Option **(C)**.
 
-**Also remember:** with turns ratio 1:2 (step-up) the primary current is **twice** the secondary.
+### Why not the others
+- **(D) 3** adds straight. The great trap.
+- **(B)** forgets the magnetising. **(A)** forgets the ratio.
+
+```remember
+**Load current resistive, magnetising current inductive: right angle.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase transformer has a turns ratio of 1:2 and is connected to a purely resistive load. The magnetizing current drawn is 1 A, and the secondary...'), stem_md = 'A single-phase transformer has a turns ratio of 1:2 and is connected to a purely resistive load. The magnetizing current drawn is 1 A, and the secondary current is 1 A. If core losses and leakage reactances are neglected, the primary current is
-', solution_md = '**Idea:** Primary current = load component (referred secondary current) + magnetising current, added as phasors.
+', solution_md = '**Answer: (C) 2.24 A.**
 
-**Steps:** Load component $= 1\times\dfrac{2}{1} = 2$ A, in phase with $V$ (resistive load). Magnetising current 1 A lags by 90°. $I_1 = \sqrt{2^2 + 1^2} = $ **2.24 A**.
+### The idea
+The load part is in step with the voltage, the magnetising part 90° behind. So Pythagoras.
 
-**Trap:** 3 A adds the two arithmetically.
+### This question, step by step
+1. Load: $1\cdot2 = 2$ A (1:2 raises the voltage, so the primary carries more)
+2. $\sqrt{4+1} = 2.24$ A. Option **(C)**.
 
-**Also remember:** with turns ratio 1:2 (step-up) the primary current is **twice** the secondary.
+### Why not the others
+- **(D) 3** adds straight. The great trap.
+- **(B)** forgets the magnetising. **(A)** forgets the ratio.
+
+```remember
+**Load current resistive, magnetising current inductive: right angle.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -37447,23 +37717,47 @@ Transformer, coil: switch at the voltage **peak**. Capacitor: at voltage **zero*
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The self inductance of the primary winding of a single phase, 50 Hz transformer is 800 mH, and that of the secondary winding is 600 mH. The mutual...', 'The self inductance of the primary winding of a single phase, 50 Hz transformer is 800 mH, and that of the secondary winding is 600 mH. The mutual inductance between these two windings is 480 mH. The secondary winding is short circuited and the primary winding is connected to a 50 Hz sinusoidal voltage source. The resistance of both windings can be neglected. The effective inductance (in mH) seen by the source is
-', '**Idea:** With the secondary shorted, $0 = j\omega L_2I_2 + j\omega MI_1$, so $I_2 = -\dfrac{M}{L_2}I_1$. Then $V_1 = j\omega\left(L_1 - \dfrac{M^2}{L_2}\right)I_1$.
+', '**Answer: (A) 416.**
 
-**Steps:** $\dfrac{M^2}{L_2} = \dfrac{480^2}{600} = \dfrac{230400}{600} = 384$. $L_{eff} = 800 - 384 = $ **416 mH**.
+### The idea
+A shorted secondary pushes back against the flux: the source sees **less** inductance.
 
-**Trap:** 920 or 200 come from adding or subtracting $M$ directly.
+```formula
+$$L_{eff} = L_1-\frac{M^2}{L_2}$$
+```
 
-**Also remember:** $L_1 - M^2/L_2 = L_1(1 - k^2)$, the leakage inductance seen from the primary in an SC test.
+### This question
+$800-\dfrac{480^2}{600} = 800-384 = 416$ mH. Option **(A)**.
+
+### Why not the others
+- **(D)** and all above 800 are impossible.
+- **(B)**, **(C)** simple differences ($800-600$). The trap.
+
+```remember
+**Open: L₁. Shorted: L₁(1 − k²).** This is the leakage as seen by the short-circuit test.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2015-s1-32', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The self inductance of the primary winding of a single phase, 50 Hz transformer is 800 mH, and that of the secondary winding is 600 mH. The mutual...'), stem_md = 'The self inductance of the primary winding of a single phase, 50 Hz transformer is 800 mH, and that of the secondary winding is 600 mH. The mutual inductance between these two windings is 480 mH. The secondary winding is short circuited and the primary winding is connected to a 50 Hz sinusoidal voltage source. The resistance of both windings can be neglected. The effective inductance (in mH) seen by the source is
-', solution_md = '**Idea:** With the secondary shorted, $0 = j\omega L_2I_2 + j\omega MI_1$, so $I_2 = -\dfrac{M}{L_2}I_1$. Then $V_1 = j\omega\left(L_1 - \dfrac{M^2}{L_2}\right)I_1$.
+', solution_md = '**Answer: (A) 416.**
 
-**Steps:** $\dfrac{M^2}{L_2} = \dfrac{480^2}{600} = \dfrac{230400}{600} = 384$. $L_{eff} = 800 - 384 = $ **416 mH**.
+### The idea
+A shorted secondary pushes back against the flux: the source sees **less** inductance.
 
-**Trap:** 920 or 200 come from adding or subtracting $M$ directly.
+```formula
+$$L_{eff} = L_1-\frac{M^2}{L_2}$$
+```
 
-**Also remember:** $L_1 - M^2/L_2 = L_1(1 - k^2)$, the leakage inductance seen from the primary in an SC test.
+### This question
+$800-\dfrac{480^2}{600} = 800-384 = 416$ mH. Option **(A)**.
+
+### Why not the others
+- **(D)** and all above 800 are impossible.
+- **(B)**, **(C)** simple differences ($800-600$). The trap.
+
+```remember
+**Open: L₁. Shorted: L₁(1 − k²).** This is the leakage as seen by the short-circuit test.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2015-s1-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q32', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -37655,25 +37949,43 @@ Always where the numbers are easy.
     VALUES (subj, tid, 'THEORY', 'It is desired to measure parameters of a 230 V / 115 V, 2 kVA, single-phase transformer. The following wattmeters are available: W1: 250 V, 10 A, low power...', 'It is desired to measure parameters of a 230 V / 115 V, 2 kVA, single-phase transformer. The following wattmeters are available:
 W1: 250 V, 10 A, low power factor; W2: 250 V, 5 A, low power factor; W3: 150 V, 10 A, high power factor; W4: 150 V, 5 A, high power factor.
 The wattmeters used in the open-circuit test and the short-circuit test will respectively be
-', '**Idea:** OC test: rated voltage, very small current, very low pf. SC test: rated current, small voltage, higher pf.
+', '**Answer: (D) W2 and W3.**
 
-**Steps:** OC on the 115 V side: needs a voltage range above 115 V (150 or 250 V) and a **low-pf** meter with a small current range → W2 (W1 also fits but 5 A suits the tiny current better). SC on the 230 V side: rated current $2000/230 = 8.7$ A → 10 A range; small voltage; pf not low → **W3**. Answer **W2 and W3**.
+### The idea
+**Open circuit:** full voltage, tiny current, very low power factor. **Short circuit:** full current, small voltage, better power factor.
 
-**Trap:** Using a 5 A coil for the SC test (8.7 A would overload it).
+### This question, step by step
+1. OC: low pf type with the small current range: W2 (5 A)
+2. SC on the high side: $\dfrac{2000}{230} = 8.7$ A: needs 10 A, high pf: W3. Option **(D)**.
 
-**Also remember:** LPF wattmeters exist exactly for no-load tests.
+### Why not the others
+- **(B)** W4 with 5 A would burn. The great trap.
+- **(A)** low pf for both. **(C)** W1: 10 A for a tiny current: reads hardly anything.
+
+```remember
+**OC: low side, low pf meter. SC: high side, normal meter.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2008-20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'It is desired to measure parameters of a 230 V / 115 V, 2 kVA, single-phase transformer. The following wattmeters are available: W1: 250 V, 10 A, low power...'), stem_md = 'It is desired to measure parameters of a 230 V / 115 V, 2 kVA, single-phase transformer. The following wattmeters are available:
 W1: 250 V, 10 A, low power factor; W2: 250 V, 5 A, low power factor; W3: 150 V, 10 A, high power factor; W4: 150 V, 5 A, high power factor.
 The wattmeters used in the open-circuit test and the short-circuit test will respectively be
-', solution_md = '**Idea:** OC test: rated voltage, very small current, very low pf. SC test: rated current, small voltage, higher pf.
+', solution_md = '**Answer: (D) W2 and W3.**
 
-**Steps:** OC on the 115 V side: needs a voltage range above 115 V (150 or 250 V) and a **low-pf** meter with a small current range → W2 (W1 also fits but 5 A suits the tiny current better). SC on the 230 V side: rated current $2000/230 = 8.7$ A → 10 A range; small voltage; pf not low → **W3**. Answer **W2 and W3**.
+### The idea
+**Open circuit:** full voltage, tiny current, very low power factor. **Short circuit:** full current, small voltage, better power factor.
 
-**Trap:** Using a 5 A coil for the SC test (8.7 A would overload it).
+### This question, step by step
+1. OC: low pf type with the small current range: W2 (5 A)
+2. SC on the high side: $\dfrac{2000}{230} = 8.7$ A: needs 10 A, high pf: W3. Option **(D)**.
 
-**Also remember:** LPF wattmeters exist exactly for no-load tests.
+### Why not the others
+- **(B)** W4 with 5 A would burn. The great trap.
+- **(A)** low pf for both. **(C)** W1: 10 A for a tiny current: reads hardly anything.
+
+```remember
+**OC: low side, low pf meter. SC: high side, normal meter.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2008-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -37699,23 +38011,39 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a transformer, zero voltage regulation at full load is', 'In a transformer, zero voltage regulation at full load is
-', '**Idea:** Regulation $\approx \varepsilon_r\cos\phi \pm \varepsilon_x\sin\phi$ (+ lagging, − leading).
+', '**Answer: (C) possible at leading power factor load.**
 
-**Steps:** It can be zero only when the second term is subtracted: **leading pf**, with $\tan\phi = \varepsilon_r/\varepsilon_x$.
+### The idea
+With a leading load the drop over the reactance turns and **lifts** the voltage. At some angle it just makes up for the drop in the resistance: zero regulation.
 
-**Trap:** At unity pf the regulation is $\varepsilon_r$, small but not zero.
+### This question
+Option **(C)**.
 
-**Also remember:** at leading pf the regulation can even be negative.
+### Why not the others
+- **(D)** lagging: both drops add. The great trap.
+- **(B)** at unity the resistance part stays. **(A)** no.
+
+```remember
+**Zero at $\tan\phi = \dfrac{\varepsilon_r}{\varepsilon_x}$, leading.** Beyond that the voltage even rises.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2007-15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a transformer, zero voltage regulation at full load is'), stem_md = 'In a transformer, zero voltage regulation at full load is
-', solution_md = '**Idea:** Regulation $\approx \varepsilon_r\cos\phi \pm \varepsilon_x\sin\phi$ (+ lagging, − leading).
+', solution_md = '**Answer: (C) possible at leading power factor load.**
 
-**Steps:** It can be zero only when the second term is subtracted: **leading pf**, with $\tan\phi = \varepsilon_r/\varepsilon_x$.
+### The idea
+With a leading load the drop over the reactance turns and **lifts** the voltage. At some angle it just makes up for the drop in the resistance: zero regulation.
 
-**Trap:** At unity pf the regulation is $\varepsilon_r$, small but not zero.
+### This question
+Option **(C)**.
 
-**Also remember:** at leading pf the regulation can even be negative.
+### Why not the others
+- **(D)** lagging: both drops add. The great trap.
+- **(B)** at unity the resistance part stays. **(A)** no.
+
+```remember
+**Zero at $\tan\phi = \dfrac{\varepsilon_r}{\varepsilon_x}$, leading.** Beyond that the voltage even rises.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2007-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -37741,23 +38069,37 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A single-phase 100 kVA, 1000 V / 100 V, 50 Hz transformer has a voltage drop of 5 % across its series impedance at full load. Of this, 3 % is due to...', 'A single-phase 100 kVA, 1000 V / 100 V, 50 Hz transformer has a voltage drop of 5 % across its series impedance at full load. Of this, 3 % is due to resistance. The percentage regulation of the transformer at full load with 0.8 lagging power factor is
-', '**Idea:** $\varepsilon_z = 5\%$, $\varepsilon_r = 3\%$, so $\varepsilon_x = \sqrt{25 - 9} = 4\%$. Regulation $= \varepsilon_r\cos\phi + \varepsilon_x\sin\phi$.
+', '**Answer: (A) 4.8.**
 
-**Steps:** $3\times0.8 + 4\times0.6 = 2.4 + 2.4 = $ **4.8 %**.
+### The idea
+3 - 4 - 5: the whole 5%, resistance 3%, so reactance 4%. Each counts with its share of the angle.
 
-**Trap:** 6.8 uses 5 % instead of 4 % for the reactance part.
+### This question
+$3\cdot0.8+4\cdot0.6 = 4.8\%$. Option **(A)**.
 
-**Also remember:** maximum regulation equals $\varepsilon_z$ (5 %), at a pf of $\varepsilon_r/\varepsilon_z = 0.6$ lagging.
+### Why not the others
+**(B)**, **(C)**, **(D)** are above 5%: impossible, for 5% is the largest there can be. The trap: taking x = 2 or 5.
+
+```remember
+**Regulation never exceeds the % impedance.** The largest at tan φ = x/r.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2018-1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase 100 kVA, 1000 V / 100 V, 50 Hz transformer has a voltage drop of 5 % across its series impedance at full load. Of this, 3 % is due to...'), stem_md = 'A single-phase 100 kVA, 1000 V / 100 V, 50 Hz transformer has a voltage drop of 5 % across its series impedance at full load. Of this, 3 % is due to resistance. The percentage regulation of the transformer at full load with 0.8 lagging power factor is
-', solution_md = '**Idea:** $\varepsilon_z = 5\%$, $\varepsilon_r = 3\%$, so $\varepsilon_x = \sqrt{25 - 9} = 4\%$. Regulation $= \varepsilon_r\cos\phi + \varepsilon_x\sin\phi$.
+', solution_md = '**Answer: (A) 4.8.**
 
-**Steps:** $3\times0.8 + 4\times0.6 = 2.4 + 2.4 = $ **4.8 %**.
+### The idea
+3 - 4 - 5: the whole 5%, resistance 3%, so reactance 4%. Each counts with its share of the angle.
 
-**Trap:** 6.8 uses 5 % instead of 4 % for the reactance part.
+### This question
+$3\cdot0.8+4\cdot0.6 = 4.8\%$. Option **(A)**.
 
-**Also remember:** maximum regulation equals $\varepsilon_z$ (5 %), at a pf of $\varepsilon_r/\varepsilon_z = 0.6$ lagging.
+### Why not the others
+**(B)**, **(C)**, **(D)** are above 5%: impossible, for 5% is the largest there can be. The trap: taking x = 2 or 5.
+
+```remember
+**Regulation never exceeds the % impedance.** The largest at tan φ = x/r.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2018-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '1', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -37783,23 +38125,37 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 5 kVA, 50 V / 100 V, single-phase transformer has a secondary terminal voltage of 95 V when loaded. The regulation of the transformer is', 'A 5 kVA, 50 V / 100 V, single-phase transformer has a secondary terminal voltage of 95 V when loaded. The regulation of the transformer is
-', '**Idea:** Regulation $= \dfrac{V_{no-load} - V_{full-load}}{V_{rated}}$; the no-load secondary voltage is the rated 100 V.
+', '**Answer: (C) 5 %.**
 
-**Steps:** $\dfrac{100 - 95}{100} = $ **5 %**.
+### The idea
+How much does the voltage sink from no load to load, compared with the no-load value?
 
-**Trap:** Dividing by 95 V gives 5.26 % (not offered).
+### This question
+$\dfrac{100-95}{100} = 5\%$. Option **(C)**.
 
-**Also remember:** a good transformer has 2–5 % regulation.
+### Why not the others
+5.26 (divided by 95) would be the trap. **(A)**, **(B)**, **(D)** no.
+
+```remember
+**The ratio 50/100 tells the no-load voltage: 100 V.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2019-8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 5 kVA, 50 V / 100 V, single-phase transformer has a secondary terminal voltage of 95 V when loaded. The regulation of the transformer is'), stem_md = 'A 5 kVA, 50 V / 100 V, single-phase transformer has a secondary terminal voltage of 95 V when loaded. The regulation of the transformer is
-', solution_md = '**Idea:** Regulation $= \dfrac{V_{no-load} - V_{full-load}}{V_{rated}}$; the no-load secondary voltage is the rated 100 V.
+', solution_md = '**Answer: (C) 5 %.**
 
-**Steps:** $\dfrac{100 - 95}{100} = $ **5 %**.
+### The idea
+How much does the voltage sink from no load to load, compared with the no-load value?
 
-**Trap:** Dividing by 95 V gives 5.26 % (not offered).
+### This question
+$\dfrac{100-95}{100} = 5\%$. Option **(C)**.
 
-**Also remember:** a good transformer has 2–5 % regulation.
+### Why not the others
+5.26 (divided by 95) would be the trap. **(A)**, **(B)**, **(D)** no.
+
+```remember
+**The ratio 50/100 tells the no-load voltage: 100 V.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '8', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -38007,23 +38363,41 @@ Half load → **¼** of the copper loss. A third → 1/9. Double → 4 times. Ir
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A single-phase transformer has no-load loss of 64 W, as obtained from an open-circuit test. When a short-circuit test is performed on it with 90 % of the...', 'A single-phase transformer has no-load loss of 64 W, as obtained from an open-circuit test. When a short-circuit test is performed on it with 90 % of the rated currents flowing in its both LV and HV windings, the measured loss is 81 W. The transformer has maximum efficiency when operated at
-', '**Idea:** First get full-load copper loss, then $x = \sqrt{P_i/P_{cu,FL}}$.
+', '**Answer: (C) 80.0 % of the rated current.**
 
-**Steps:** $P_{cu,FL} = 81/0.9^2 = 81/0.81 = 100$ W. $x = \sqrt{64/100} = 0.8$: **80 % of rated current**.
+### The idea
+Best efficiency: copper loss = iron loss. But the 81 W were measured at 90% current, so first bring them to full load.
 
-**Trap:** Using 81 W directly gives 88.9 %.
+### This question, step by step
+1. $\dfrac{81}{0.81} = 100$ W
+2. $\sqrt{\dfrac{64}{100}} = 0.8$. Option **(C)**.
 
-**Also remember:** the numbers 64, 81, 100 are chosen as perfect squares; expect such clean numbers.
+### Why not the others
+- **(D) 88.8** uses 81 W directly. The great trap.
+- **(B) 64** forgets the root. **(A)** no.
+
+```remember
+**Copper loss ∝ current².** So always ask: at which current was it measured?
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase transformer has no-load loss of 64 W, as obtained from an open-circuit test. When a short-circuit test is performed on it with 90 % of the...'), stem_md = 'A single-phase transformer has no-load loss of 64 W, as obtained from an open-circuit test. When a short-circuit test is performed on it with 90 % of the rated currents flowing in its both LV and HV windings, the measured loss is 81 W. The transformer has maximum efficiency when operated at
-', solution_md = '**Idea:** First get full-load copper loss, then $x = \sqrt{P_i/P_{cu,FL}}$.
+', solution_md = '**Answer: (C) 80.0 % of the rated current.**
 
-**Steps:** $P_{cu,FL} = 81/0.9^2 = 81/0.81 = 100$ W. $x = \sqrt{64/100} = 0.8$: **80 % of rated current**.
+### The idea
+Best efficiency: copper loss = iron loss. But the 81 W were measured at 90% current, so first bring them to full load.
 
-**Trap:** Using 81 W directly gives 88.9 %.
+### This question, step by step
+1. $\dfrac{81}{0.81} = 100$ W
+2. $\sqrt{\dfrac{64}{100}} = 0.8$. Option **(C)**.
 
-**Also remember:** the numbers 64, 81, 100 are chosen as perfect squares; expect such clean numbers.
+### Why not the others
+- **(D) 88.8** uses 81 W directly. The great trap.
+- **(B) 64** forgets the root. **(A)** no.
+
+```remember
+**Copper loss ∝ current².** So always ask: at which current was it measured?
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -38909,25 +39283,41 @@ Parallel: the **other''s** X on top. Smaller X, larger share. Check: is the larg
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 15 kVA, 1100 V/220 V, single-phase two-winding transformer is configured as a 1.32 kV/1.1 kV autotransformer. What will be the rating of the autotransformer?', 'A 15 kVA, 1100 V/220 V, single-phase two-winding transformer is configured as a 1.32 kV/1.1 kV autotransformer. What will be the rating of the autotransformer?
-', '**Idea:** The 220 V winding goes in series; it can carry its own rated current.
+', '**Answer: (C) 90 kVA.**
 
-**Steps:** $I_{220} = 15000/220 = 68.18$ A. This is the line current on the 1.32 kV side: $S = 1320\times68.18 = $ **90 kVA**.
+### The idea
+The 220 V winding is put on top of the 1100 V one. The output current flows **through** it, so it limits. The voltage at the output is the sum.
 
-**Trap:** 75 kVA uses 1100 V.
+### This question
+$\dfrac{15\,000}{220} = 68.2$ A; $1320\cdot68.2 = 90$ kVA. Option **(C)**.
 
-**Also remember:** shortcut: $S_{auto} = S_{2w}\times\dfrac{V_{high}}{V_{series}} = 15\times\dfrac{1320}{220} = 90$.
+### Why not the others
+- **(B) 75** with 1100 V. The great trap: at the low side the current is higher.
+- **(A)**, **(D)** no.
+
+```remember
+**Auto rating = own rating × high voltage ÷ added voltage:** 15·1320/220 = 90.
+```
 
 **Asked before (APSC):** JM AEGCL 2023 Q41 (15 kVA 600/120 V → 720 V auto: 90 kVA)
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2026-17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 15 kVA, 1100 V/220 V, single-phase two-winding transformer is configured as a 1.32 kV/1.1 kV autotransformer. What will be the rating of the autotransformer?'), stem_md = 'A 15 kVA, 1100 V/220 V, single-phase two-winding transformer is configured as a 1.32 kV/1.1 kV autotransformer. What will be the rating of the autotransformer?
-', solution_md = '**Idea:** The 220 V winding goes in series; it can carry its own rated current.
+', solution_md = '**Answer: (C) 90 kVA.**
 
-**Steps:** $I_{220} = 15000/220 = 68.18$ A. This is the line current on the 1.32 kV side: $S = 1320\times68.18 = $ **90 kVA**.
+### The idea
+The 220 V winding is put on top of the 1100 V one. The output current flows **through** it, so it limits. The voltage at the output is the sum.
 
-**Trap:** 75 kVA uses 1100 V.
+### This question
+$\dfrac{15\,000}{220} = 68.2$ A; $1320\cdot68.2 = 90$ kVA. Option **(C)**.
 
-**Also remember:** shortcut: $S_{auto} = S_{2w}\times\dfrac{V_{high}}{V_{series}} = 15\times\dfrac{1320}{220} = 90$.
+### Why not the others
+- **(B) 75** with 1100 V. The great trap: at the low side the current is higher.
+- **(A)**, **(D)** no.
+
+```remember
+**Auto rating = own rating × high voltage ÷ added voltage:** 15·1320/220 = 90.
+```
 
 **Asked before (APSC):** JM AEGCL 2023 Q41 (15 kVA 600/120 V → 720 V auto: 90 kVA)
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2026-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
@@ -39033,17 +39423,20 @@ four transformers form one closed loop.)
 
 Which of the following connections, and the corresponding phase shift $\theta$, should be used for the transformer
 between A and B?
-', '**Idea:** Around a closed loop of transformers the phase shifts must add up to zero; otherwise a large circulating current flows.
+', '**Answer: (A) Star - Star ($\theta = 0°$).**
 
-**Steps:**
-1. Path one way from 400 kV to 220 kV: through the autotransformer, $0°$.
-2. Path the other way: 400 kV → 15 kV ($30°$) → bus A ($-30°$) → bus B ($\theta$).
-3. Both paths must give the same shift: $30° - 30° + \theta = 0°$.
-4. $\theta = 0°$ → a **star-star** transformer: option **A**.
+### The idea
+Four transformers in a ring. Going once round, one must come back to the same angle. Otherwise a voltage is left over and drives a huge ring current.
 
-**Trap:** Choosing a $\pm30°$ transformer because the other two transformers have $30°$; their shifts already cancel each other.
+### This question
+$+30° - 30° + \theta + 0° = 0$: $\theta = 0$: star-star. Option **(A)**.
 
-**Also remember:** an autotransformer (star-star) gives no phase shift; star-delta and delta-star give $\pm 30°$. Transformers in parallel must have the same phase shift.
+### Why not the others
+- **(B)**, **(C)**, **(D)** leave ±30°: about 52% of the voltage would drive the ring current. The trap: continuing the pattern delta-star.
+
+```remember
+**Same rule for paralleling transformers: the same clock number.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider the transformer connections in a part of a power system shown in the figure. The nature of transformer connections and phase shifts are indicated...'), stem_md = 'Consider the transformer connections in a part of a power system shown in the figure. The nature of transformer
@@ -39058,17 +39451,20 @@ four transformers form one closed loop.)
 
 Which of the following connections, and the corresponding phase shift $\theta$, should be used for the transformer
 between A and B?
-', solution_md = '**Idea:** Around a closed loop of transformers the phase shifts must add up to zero; otherwise a large circulating current flows.
+', solution_md = '**Answer: (A) Star - Star ($\theta = 0°$).**
 
-**Steps:**
-1. Path one way from 400 kV to 220 kV: through the autotransformer, $0°$.
-2. Path the other way: 400 kV → 15 kV ($30°$) → bus A ($-30°$) → bus B ($\theta$).
-3. Both paths must give the same shift: $30° - 30° + \theta = 0°$.
-4. $\theta = 0°$ → a **star-star** transformer: option **A**.
+### The idea
+Four transformers in a ring. Going once round, one must come back to the same angle. Otherwise a voltage is left over and drives a huge ring current.
 
-**Trap:** Choosing a $\pm30°$ transformer because the other two transformers have $30°$; their shifts already cancel each other.
+### This question
+$+30° - 30° + \theta + 0° = 0$: $\theta = 0$: star-star. Option **(A)**.
 
-**Also remember:** an autotransformer (star-star) gives no phase shift; star-delta and delta-star give $\pm 30°$. Transformers in parallel must have the same phase shift.
+### Why not the others
+- **(B)**, **(C)**, **(D)** leave ±30°: about 52% of the voltage would drive the ring current. The trap: continuing the pattern delta-star.
+
+```remember
+**Same rule for paralleling transformers: the same clock number.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '3', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -39105,17 +39501,23 @@ $A_2$, $B_2$, $C_2$. Secondary windings $a_2a_1$, $b_2b_1$, $c_2c_1$ joined in d
 $c_1$ to $a_2$; line terminals $a_2$, $b_2$, $c_2$. Ends with the same number have the same polarity.)
 
 The transformer connection will be represented by
-', '**Idea:** Write each secondary line voltage as one winding voltage, then compare it with the primary **line** voltage. The clock number = lag of the LV line voltage behind the HV line voltage, in steps of $30°$.
+', '**Answer: (B) Yd1.**
 
-**Steps:**
-1. Winding $a$ carries $V_{a_2a_1} = kV_A$ (in phase with the primary phase voltage $V_A$), and so on for $b$ and $c$.
-2. Secondary line voltage $V_{ab} = V_{a_2} - V_{b_2}$. Since $b_2$ is joined to $a_1$: $V_{ab} = V_{a_2} - V_{a_1} = kV_A$.
-3. Primary line voltage $V_{AB} = V_A - V_B = \sqrt3\,V_A\angle{+30°}$ (it leads $V_A$ by $30°$).
-4. So $V_{ab}$ (in phase with $V_A$) **lags** $V_{AB}$ by $30°$ → clock position 1: **Yd1**.
+### The idea
+The clock: high side stands at 12, look where the low side points. One hour = 30° behind.
 
-**Trap:** Answering Yd11 (secondary leading by $30°$). That needs the other delta order ($a_1$ to $c_2$).
+### This question, step by step
+1. Winding $a$ is in step with phase $A$
+2. $V_{ab} = V_{a_2}-V_{b_2}$; $b_2$ is joined to $a_1$: $V_{ab}$ = winding a = in step with $V_A$
+3. The line voltage $V_{AB}$ is 30° ahead of $V_A$. So the low side is 30° behind: 1 o''clock. Option **(B)**.
 
-**Also remember:** Yd1 = $-30°$ (LV lags), Yd11 = $+30°$ (LV leads), Yd0/Yy0 = $0°$, Yy6 = $180°$. Transformers with different clock groups (1 and 11) cannot run in parallel.
+### Why not the others
+- **(D) Yd11** if $a_2$ were joined to $b_1$. The great trap: look closely which ends meet.
+- **(A)**, **(C)** never with star-delta (always odd).
+
+```remember
+**Star-delta: odd numbers. Star-star, delta-delta: even.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2008-12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Three single-phase transformers are connected to form a 3-phase transformer bank. The transformers are connected in the following manner: (In words: primary...'), stem_md = 'Three single-phase transformers are connected to form a 3-phase transformer bank. The transformers are connected in the
@@ -39128,17 +39530,23 @@ $A_2$, $B_2$, $C_2$. Secondary windings $a_2a_1$, $b_2b_1$, $c_2c_1$ joined in d
 $c_1$ to $a_2$; line terminals $a_2$, $b_2$, $c_2$. Ends with the same number have the same polarity.)
 
 The transformer connection will be represented by
-', solution_md = '**Idea:** Write each secondary line voltage as one winding voltage, then compare it with the primary **line** voltage. The clock number = lag of the LV line voltage behind the HV line voltage, in steps of $30°$.
+', solution_md = '**Answer: (B) Yd1.**
 
-**Steps:**
-1. Winding $a$ carries $V_{a_2a_1} = kV_A$ (in phase with the primary phase voltage $V_A$), and so on for $b$ and $c$.
-2. Secondary line voltage $V_{ab} = V_{a_2} - V_{b_2}$. Since $b_2$ is joined to $a_1$: $V_{ab} = V_{a_2} - V_{a_1} = kV_A$.
-3. Primary line voltage $V_{AB} = V_A - V_B = \sqrt3\,V_A\angle{+30°}$ (it leads $V_A$ by $30°$).
-4. So $V_{ab}$ (in phase with $V_A$) **lags** $V_{AB}$ by $30°$ → clock position 1: **Yd1**.
+### The idea
+The clock: high side stands at 12, look where the low side points. One hour = 30° behind.
 
-**Trap:** Answering Yd11 (secondary leading by $30°$). That needs the other delta order ($a_1$ to $c_2$).
+### This question, step by step
+1. Winding $a$ is in step with phase $A$
+2. $V_{ab} = V_{a_2}-V_{b_2}$; $b_2$ is joined to $a_1$: $V_{ab}$ = winding a = in step with $V_A$
+3. The line voltage $V_{AB}$ is 30° ahead of $V_A$. So the low side is 30° behind: 1 o''clock. Option **(B)**.
 
-**Also remember:** Yd1 = $-30°$ (LV lags), Yd11 = $+30°$ (LV leads), Yd0/Yy0 = $0°$, Yy6 = $180°$. Transformers with different clock groups (1 and 11) cannot run in parallel.
+### Why not the others
+- **(D) Yd11** if $a_2$ were joined to $b_1$. The great trap: look closely which ends meet.
+- **(A)**, **(C)** never with star-delta (always odd).
+
+```remember
+**Star-delta: odd numbers. Star-star, delta-delta: even.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2008-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -39608,23 +40016,39 @@ Shorten by $\dfrac1n$ of a pole pitch to kill harmonic $n$: 3rd → 60°, 5th �
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Match each constructional feature with its machine type and the problem it reduces. Features: (P) damper bars, (Q) skewed rotor slots, (R) compensating...', 'Match each constructional feature with its machine type and the problem it reduces. Features: (P) damper bars, (Q) skewed rotor slots, (R) compensating winding. Machines: (S) induction motor, (U) synchronous machine, (V) DC machine. Problems: (X) hunting, (Y) magnetic locking, (Z) armature reaction.
-', '**Idea:** Recall where each feature is used.
+', '**Answer: (A) P-U-X, Q-S-Y, R-V-Z.**
 
-**Steps:** Damper bars → synchronous machine → **hunting**. Skewed slots → induction motor → **magnetic locking (cogging)**. Compensating winding → DC machine → **armature reaction** (under the pole faces). **P-U-X, Q-S-Y, R-V-Z.**
+### The idea
+Each part cures one illness. **Damper bars:** the synchronous machine swings (hunting). **Skewed slots:** rotor teeth stick to stator teeth (locking). **Compensating winding:** the armature field of a DC machine bends the main field.
 
-**Trap:** Interpoles also help commutation in DC machines, but the compensating winding is the one in the pole faces.
+### This question
+Option **(A)**.
 
-**Also remember:** damper bars also help a synchronous motor **start**.
+### Why not the others
+- **(B)** exchanges P and Q. The trap: both sit in the rotor.
+- **(C)**, **(D)** wrong illnesses.
+
+```remember
+**Damper: swinging. Skew: sticking. Compensating: armature reaction.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2021-8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match each constructional feature with its machine type and the problem it reduces. Features: (P) damper bars, (Q) skewed rotor slots, (R) compensating...'), stem_md = 'Match each constructional feature with its machine type and the problem it reduces. Features: (P) damper bars, (Q) skewed rotor slots, (R) compensating winding. Machines: (S) induction motor, (U) synchronous machine, (V) DC machine. Problems: (X) hunting, (Y) magnetic locking, (Z) armature reaction.
-', solution_md = '**Idea:** Recall where each feature is used.
+', solution_md = '**Answer: (A) P-U-X, Q-S-Y, R-V-Z.**
 
-**Steps:** Damper bars → synchronous machine → **hunting**. Skewed slots → induction motor → **magnetic locking (cogging)**. Compensating winding → DC machine → **armature reaction** (under the pole faces). **P-U-X, Q-S-Y, R-V-Z.**
+### The idea
+Each part cures one illness. **Damper bars:** the synchronous machine swings (hunting). **Skewed slots:** rotor teeth stick to stator teeth (locking). **Compensating winding:** the armature field of a DC machine bends the main field.
 
-**Trap:** Interpoles also help commutation in DC machines, but the compensating winding is the one in the pole faces.
+### This question
+Option **(A)**.
 
-**Also remember:** damper bars also help a synchronous motor **start**.
+### Why not the others
+- **(B)** exchanges P and Q. The trap: both sit in the rotor.
+- **(C)**, **(D)** wrong illnesses.
+
+```remember
+**Damper: swinging. Skew: sticking. Compensating: armature reaction.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2021-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '8', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -39650,25 +40074,41 @@ Shorten by $\dfrac1n$ of a pole pitch to kill harmonic $n$: 3rd → 60°, 5th �
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A certain application requires power at a frequency of 16.67 Hz, while the available grid frequency is 50 Hz. A 3-phase synchronous motor connected to the...', 'A certain application requires power at a frequency of 16.67 Hz, while the available grid frequency is 50 Hz. A 3-phase synchronous motor connected to the 50 Hz grid, driving a synchronous generator, is used for this application. Which one of the following combinations is a suitable choice for the number of poles in the motor and generator, respectively?
-', '**Idea:** Both machines share one shaft speed: $\dfrac{120f_m}{P_m} = \dfrac{120f_g}{P_g}$.
+', '**Answer: (B) 6, 2.**
 
-**Steps:** $\dfrac{P_g}{P_m} = \dfrac{16.67}{50} = \dfrac13$ → motor **6** poles (1000 rpm), generator **2** poles (1000 rpm → 16.67 Hz).
+### The idea
+One shaft, one speed. Frequency then goes with the number of poles. A third of the frequency: a third of the poles.
 
-**Trap:** (A) gives 50 × 3 = 150 Hz.
+### This question
+Motor 6, generator 2: both 1000 rpm. Option **(B)**.
 
-**Also remember:** $f = \dfrac{PN}{120}$ for any synchronous machine.
+### Why not the others
+- **(A)** exchanged: gives 150 Hz. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**16.67 Hz = the old railway frequency of Germany and its neighbours.**
+```
 
 **Asked before (APSC):** JM AEGCL 2023 Q56 (6-pole alternator for 50 Hz runs at 1000 rpm)
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2026-20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A certain application requires power at a frequency of 16.67 Hz, while the available grid frequency is 50 Hz. A 3-phase synchronous motor connected to the...'), stem_md = 'A certain application requires power at a frequency of 16.67 Hz, while the available grid frequency is 50 Hz. A 3-phase synchronous motor connected to the 50 Hz grid, driving a synchronous generator, is used for this application. Which one of the following combinations is a suitable choice for the number of poles in the motor and generator, respectively?
-', solution_md = '**Idea:** Both machines share one shaft speed: $\dfrac{120f_m}{P_m} = \dfrac{120f_g}{P_g}$.
+', solution_md = '**Answer: (B) 6, 2.**
 
-**Steps:** $\dfrac{P_g}{P_m} = \dfrac{16.67}{50} = \dfrac13$ → motor **6** poles (1000 rpm), generator **2** poles (1000 rpm → 16.67 Hz).
+### The idea
+One shaft, one speed. Frequency then goes with the number of poles. A third of the frequency: a third of the poles.
 
-**Trap:** (A) gives 50 × 3 = 150 Hz.
+### This question
+Motor 6, generator 2: both 1000 rpm. Option **(B)**.
 
-**Also remember:** $f = \dfrac{PN}{120}$ for any synchronous machine.
+### Why not the others
+- **(A)** exchanged: gives 150 Hz. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**16.67 Hz = the old railway frequency of Germany and its neighbours.**
+```
 
 **Asked before (APSC):** JM AEGCL 2023 Q56 (6-pole alternator for 50 Hz runs at 1000 rpm)
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2026-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
@@ -39696,29 +40136,39 @@ Shorten by $\dfrac1n$ of a pole pitch to kill harmonic $n$: 3rd → 60°, 5th �
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Distributed winding and short chording employed in AC machines will result in', 'Distributed winding and short chording employed in AC machines will result in
-', '**Idea:** Distribution factor $k_d$ and pitch factor $k_p$ are both **less than 1** for the fundamental, and **much smaller** for the harmonics.
+', '**Answer: (D) reduction in both emf and harmonics.**
 
-**Steps:**
-1. Emf $E = 4.44 f \phi N k_d k_p$: with $k_d, k_p < 1$ the emf falls a little.
-2. For the $n$-th harmonic, $k_{pn} = \cos(n\alpha/2)$ and $k_{dn}$ are much smaller, so the harmonics fall a lot.
-3. Both reduce: option **D**.
+### The idea
+The coil sides are spread and shortened: their voltages no longer peak all together. So the sum is a little smaller. But for the harmonics the misfit is many times larger: they nearly vanish.
 
-**Trap:** Thinking a "better" winding gives more emf. It gives a better **waveform**, at the cost of a slightly lower emf.
+### This question
+Both fall: option **(D)**.
 
-**Also remember:** a coil short-pitched by $1/5$ of a pole pitch ($\alpha = 36°$) removes the 5th harmonic; $k_p = \cos(\alpha/2)$.
+### Why not the others
+- **(A)** more emf: one would like it. The great trap.
+- **(B)**, **(C)** more harmonics: the opposite of the aim.
+
+```remember
+**Lose 4% of the fundamental, gain a clean sine.** A good bargain.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2008-11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Distributed winding and short chording employed in AC machines will result in'), stem_md = 'Distributed winding and short chording employed in AC machines will result in
-', solution_md = '**Idea:** Distribution factor $k_d$ and pitch factor $k_p$ are both **less than 1** for the fundamental, and **much smaller** for the harmonics.
+', solution_md = '**Answer: (D) reduction in both emf and harmonics.**
 
-**Steps:**
-1. Emf $E = 4.44 f \phi N k_d k_p$: with $k_d, k_p < 1$ the emf falls a little.
-2. For the $n$-th harmonic, $k_{pn} = \cos(n\alpha/2)$ and $k_{dn}$ are much smaller, so the harmonics fall a lot.
-3. Both reduce: option **D**.
+### The idea
+The coil sides are spread and shortened: their voltages no longer peak all together. So the sum is a little smaller. But for the harmonics the misfit is many times larger: they nearly vanish.
 
-**Trap:** Thinking a "better" winding gives more emf. It gives a better **waveform**, at the cost of a slightly lower emf.
+### This question
+Both fall: option **(D)**.
 
-**Also remember:** a coil short-pitched by $1/5$ of a pole pitch ($\alpha = 36°$) removes the 5th harmonic; $k_p = \cos(\alpha/2)$.
+### Why not the others
+- **(A)** more emf: one would like it. The great trap.
+- **(B)**, **(C)** more harmonics: the opposite of the aim.
+
+```remember
+**Lose 4% of the fundamental, gain a clean sine.** A good bargain.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2008-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -39755,17 +40205,21 @@ $E_{b\text{-}b''}$?
 (In words: stator conductor A at the top and B at the bottom both carry current **into** the page; A′ on the right and B′
 on the left both carry current **out of** the page. Rotor coil a-a′ has its sides at the top and bottom (180° apart);
 coil b-b′ has its sides at the right and left.)
-', '**Idea:** Count the poles of the stator field. Currents go in-out-in-out around the circle (top in, right out, bottom in, left out): that is **four** current zones, so a **4-pole** field. One pole pitch is 90°.
+', '**Answer: (D) $E_{a\text{-}a''} = E_{b\text{-}b''} = 0$.**
 
-**Steps:**
-1. Rotor coil a-a′ spans 180° = **two** pole pitches.
-2. Its two sides always sit under poles of the **same** polarity (for example both under N), so their emfs are equal and in the same direction along the conductors.
-3. Joined at the back ends as a coil, the two emfs oppose round the loop and cancel: $E_{a\text{-}a''} = 0$.
-4. The same holds for b-b′. Option **D**.
+### The idea
+Go round the stator: in, out, in, out. That makes **four** poles. The rotor coils, however, span 180° in space: from a north to the next **north**.
 
-**Trap:** Seeing two "coils" of the stator (A-A′, B-B′) and assuming a 2-pole field; the current pattern decides the poles.
+### This question
+Both sides of a coil see the same field: their voltages cancel in the loop. Both coils zero: option **(D)**.
 
-**Also remember:** a full-pitch coil spans one pole pitch ($180°$ electrical); a coil spanning $360°$ electrical links no net flux change and gets zero emf.
+### Why not the others
+- **(B)**, **(C)** take a two-pole field, then the coils would be 90° apart. The great trap: count the poles.
+- **(A)** no.
+
+```remember
+**Coil span = one pole pitch gives full voltage, two pole pitches give nothing.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2023-22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The four stator conductors (A, A′, B and B′) of a rotating machine are carrying DC currents of the same value, the directions of which are shown in the...'), stem_md = 'The four stator conductors (A, A′, B and B′) of a rotating machine are carrying DC currents of the same value, the
@@ -39780,17 +40234,21 @@ $E_{b\text{-}b''}$?
 (In words: stator conductor A at the top and B at the bottom both carry current **into** the page; A′ on the right and B′
 on the left both carry current **out of** the page. Rotor coil a-a′ has its sides at the top and bottom (180° apart);
 coil b-b′ has its sides at the right and left.)
-', solution_md = '**Idea:** Count the poles of the stator field. Currents go in-out-in-out around the circle (top in, right out, bottom in, left out): that is **four** current zones, so a **4-pole** field. One pole pitch is 90°.
+', solution_md = '**Answer: (D) $E_{a\text{-}a''} = E_{b\text{-}b''} = 0$.**
 
-**Steps:**
-1. Rotor coil a-a′ spans 180° = **two** pole pitches.
-2. Its two sides always sit under poles of the **same** polarity (for example both under N), so their emfs are equal and in the same direction along the conductors.
-3. Joined at the back ends as a coil, the two emfs oppose round the loop and cancel: $E_{a\text{-}a''} = 0$.
-4. The same holds for b-b′. Option **D**.
+### The idea
+Go round the stator: in, out, in, out. That makes **four** poles. The rotor coils, however, span 180° in space: from a north to the next **north**.
 
-**Trap:** Seeing two "coils" of the stator (A-A′, B-B′) and assuming a 2-pole field; the current pattern decides the poles.
+### This question
+Both sides of a coil see the same field: their voltages cancel in the loop. Both coils zero: option **(D)**.
 
-**Also remember:** a full-pitch coil spans one pole pitch ($180°$ electrical); a coil spanning $360°$ electrical links no net flux change and gets zero emf.
+### Why not the others
+- **(B)**, **(C)** take a two-pole field, then the coils would be 90° apart. The great trap: count the poles.
+- **(A)** no.
+
+```remember
+**Coil span = one pole pitch gives full voltage, two pole pitches give nothing.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2023-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '22', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -41815,23 +42273,39 @@ $$f_r = s\,f \qquad\qquad s = \frac{N_s - N}{N_s}$$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'An 8-pole, 3-phase, 50 Hz induction motor is operating at a speed of 700 rpm. The frequency of the rotor current of the motor in Hz is', 'An 8-pole, 3-phase, 50 Hz induction motor is operating at a speed of 700 rpm. The frequency of the rotor current of the motor in Hz is
-', '**Idea:** $f_r = sf$.
+', '**Answer: (B) 3.33.**
 
-**Steps:** $N_s = 750$; $s = 50/750 = 0.0667$; $f_r = 0.0667\times50 = $ **3.33 Hz**.
+### The idea
+The rotor feels only how much the field runs ahead of it: slip × 50 Hz.
 
-**Trap:** Using 4 poles in the synchronous speed.
+### This question
+8 poles: 750 rpm; slip $\dfrac{50}{750} = \dfrac1{15}$; $\dfrac{50}{15} = 3.33$ Hz. Option **(B)**.
 
-**Also remember:** a slip-ring rotor shows this frequency on an ammeter needle swinging.
+### Why not the others
+- **(A)**, **(C)** half and double: pole **pairs** mixed with poles. The trap.
+- **(D)** at standstill.
+
+```remember
+**Direct: missing rpm × poles ÷ 120** = 50·8/120.
+```
 ', 'READY', 'NAT', 3.3, 3.4, 1, 'UNVERIFIED', 'gate-2014-s1-11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An 8-pole, 3-phase, 50 Hz induction motor is operating at a speed of 700 rpm. The frequency of the rotor current of the motor in Hz is'), stem_md = 'An 8-pole, 3-phase, 50 Hz induction motor is operating at a speed of 700 rpm. The frequency of the rotor current of the motor in Hz is
-', solution_md = '**Idea:** $f_r = sf$.
+', solution_md = '**Answer: (B) 3.33.**
 
-**Steps:** $N_s = 750$; $s = 50/750 = 0.0667$; $f_r = 0.0667\times50 = $ **3.33 Hz**.
+### The idea
+The rotor feels only how much the field runs ahead of it: slip × 50 Hz.
 
-**Trap:** Using 4 poles in the synchronous speed.
+### This question
+8 poles: 750 rpm; slip $\dfrac{50}{750} = \dfrac1{15}$; $\dfrac{50}{15} = 3.33$ Hz. Option **(B)**.
 
-**Also remember:** a slip-ring rotor shows this frequency on an ammeter needle swinging.
+### Why not the others
+- **(A)**, **(C)** half and double: pole **pairs** mixed with poles. The trap.
+- **(D)** at standstill.
+
+```remember
+**Direct: missing rpm × poles ÷ 120** = 50·8/120.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 3.3, nat_max = 3.4, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s1-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -41857,23 +42331,39 @@ $$f_r = s\,f \qquad\qquad s = \frac{N_s - N}{N_s}$$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The frequencies of the stator and rotor currents flowing in a three-phase 8-pole induction motor are 40 Hz and 1 Hz, respectively. The motor speed, in rpm,...', 'The frequencies of the stator and rotor currents flowing in a three-phase 8-pole induction motor are 40 Hz and 1 Hz, respectively. The motor speed, in rpm, is (round off to nearest integer)
-', '**Idea:** $N_s$ from the **stator** frequency; slip from the ratio.
+', '**Answer: (B) 585.**
 
-**Steps:** $N_s = 120\times40/8 = 600$ rpm. $s = 1/40 = 0.025$. $N = 600\times0.975 = $ **585 rpm**.
+### The idea
+Rotor frequency ÷ stator frequency = slip. And the synchronous speed comes from 40 Hz.
 
-**Trap:** Taking 50 Hz out of habit.
+### This question
+$\dfrac{120\cdot40}8 = 600$; slip $\dfrac1{40}$: 585 rpm. Option **(B)**.
 
-**Also remember:** a VFD changes the stator frequency, so $N_s$ changes too.
+### Why not the others
+- **(D) 615** generator. The trap.
+- **(C)** the field. **(A)** double slip.
+
+```remember
+**1 Hz with 8 poles = 15 rpm.**
+```
 ', 'READY', 'NAT', 585, 585, 1, 'UNVERIFIED', 'gate-2022-35', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The frequencies of the stator and rotor currents flowing in a three-phase 8-pole induction motor are 40 Hz and 1 Hz, respectively. The motor speed, in rpm,...'), stem_md = 'The frequencies of the stator and rotor currents flowing in a three-phase 8-pole induction motor are 40 Hz and 1 Hz, respectively. The motor speed, in rpm, is (round off to nearest integer)
-', solution_md = '**Idea:** $N_s$ from the **stator** frequency; slip from the ratio.
+', solution_md = '**Answer: (B) 585.**
 
-**Steps:** $N_s = 120\times40/8 = 600$ rpm. $s = 1/40 = 0.025$. $N = 600\times0.975 = $ **585 rpm**.
+### The idea
+Rotor frequency ÷ stator frequency = slip. And the synchronous speed comes from 40 Hz.
 
-**Trap:** Taking 50 Hz out of habit.
+### This question
+$\dfrac{120\cdot40}8 = 600$; slip $\dfrac1{40}$: 585 rpm. Option **(B)**.
 
-**Also remember:** a VFD changes the stator frequency, so $N_s$ changes too.
+### Why not the others
+- **(D) 615** generator. The trap.
+- **(C)** the field. **(A)** double slip.
+
+```remember
+**1 Hz with 8 poles = 15 rpm.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 585, nat_max = 585, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '35', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -41899,23 +42389,39 @@ $$f_r = s\,f \qquad\qquad s = \frac{N_s - N}{N_s}$$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 4 pole induction machine is working as an induction generator. The generator supply frequency is 60 Hz. The rotor current frequency is 5 Hz. The...', 'A 4 pole induction machine is working as an induction generator. The generator supply frequency is 60 Hz. The rotor current frequency is 5 Hz. The mechanical speed of the rotor in RPM is
-', '**Idea:** As a generator, slip is **negative**: rotor runs faster than $N_s$.
+', '**Answer: (C) 1950.**
 
-**Steps:** $N_s = 120\times60/4 = 1800$. $|s| = 5/60$; $N = 1800(1 + 1/12) = $ **1950 rpm**.
+### The idea
+Generator: the rotor is faster than the field. By how much? 5 Hz with 4 poles = 150 rpm.
 
-**Trap:** 1650 is the motor case.
+### This question
+$1800+150 = 1950$ rpm. Option **(C)**.
 
-**Also remember:** slip ranges: motor 0–1, generator < 0, braking (plugging) 1–2.
+### Why not the others
+- **(B) 1650** as a motor. The great trap.
+- **(A)** $1500-150$. **(D)** no.
+
+```remember
+**Watch the frequency: here 60 Hz, so 1800.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2017-1-8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 4 pole induction machine is working as an induction generator. The generator supply frequency is 60 Hz. The rotor current frequency is 5 Hz. The...'), stem_md = 'A 4 pole induction machine is working as an induction generator. The generator supply frequency is 60 Hz. The rotor current frequency is 5 Hz. The mechanical speed of the rotor in RPM is
-', solution_md = '**Idea:** As a generator, slip is **negative**: rotor runs faster than $N_s$.
+', solution_md = '**Answer: (C) 1950.**
 
-**Steps:** $N_s = 120\times60/4 = 1800$. $|s| = 5/60$; $N = 1800(1 + 1/12) = $ **1950 rpm**.
+### The idea
+Generator: the rotor is faster than the field. By how much? 5 Hz with 4 poles = 150 rpm.
 
-**Trap:** 1650 is the motor case.
+### This question
+$1800+150 = 1950$ rpm. Option **(C)**.
 
-**Also remember:** slip ranges: motor 0–1, generator < 0, braking (plugging) 1–2.
+### Why not the others
+- **(B) 1650** as a motor. The great trap.
+- **(A)** $1500-150$. **(D)** no.
+
+```remember
+**Watch the frequency: here 60 Hz, so 1800.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017-1-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '8', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -41941,23 +42447,39 @@ $$f_r = s\,f \qquad\qquad s = \frac{N_s - N}{N_s}$$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Match the modes of induction machine operation with the ranges of slip. Modes: (a) running in generator mode, (b) running in motor mode, (c) plugging in...', 'Match the modes of induction machine operation with the ranges of slip. Modes: (a) running in generator mode, (b) running in motor mode, (c) plugging in motor mode. Slip ranges: (p) from 0.0 to 1.0, (q) from 1.0 to 2.0, (r) from −1.0 to 0.0.
-', '**Idea:** $s = (N_s - N)/N_s$.
+', '**Answer: (A) a-r, b-p, c-q.**
 
-**Steps:** Generator: $N > N_s$ → $s < 0$ (r). Motor: $0 < N < N_s$ → $0 < s < 1$ (p). Plugging: rotor turns against the field, $N < 0$ → $s > 1$ (q). **a-r, b-p, c-q.**
+### The idea
+Slip = how much the rotor lags the field. **Motor:** a little behind: 0 to 1. **Generator:** ahead: negative. **Plugging:** turns against the field: more than 1.
 
-**Trap:** Mixing up generator and plugging.
+### This question
+Option **(A)**.
 
-**Also remember:** plugging is the fastest way to stop the motor, but it heats the rotor heavily.
+### Why not the others
+- **(C)** motor and generator exchanged. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**s = 0 with the field, s = 1 standing still, s = 2 full speed backwards.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2023-15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the modes of induction machine operation with the ranges of slip. Modes: (a) running in generator mode, (b) running in motor mode, (c) plugging in...'), stem_md = 'Match the modes of induction machine operation with the ranges of slip. Modes: (a) running in generator mode, (b) running in motor mode, (c) plugging in motor mode. Slip ranges: (p) from 0.0 to 1.0, (q) from 1.0 to 2.0, (r) from −1.0 to 0.0.
-', solution_md = '**Idea:** $s = (N_s - N)/N_s$.
+', solution_md = '**Answer: (A) a-r, b-p, c-q.**
 
-**Steps:** Generator: $N > N_s$ → $s < 0$ (r). Motor: $0 < N < N_s$ → $0 < s < 1$ (p). Plugging: rotor turns against the field, $N < 0$ → $s > 1$ (q). **a-r, b-p, c-q.**
+### The idea
+Slip = how much the rotor lags the field. **Motor:** a little behind: 0 to 1. **Generator:** ahead: negative. **Plugging:** turns against the field: more than 1.
 
-**Trap:** Mixing up generator and plugging.
+### This question
+Option **(A)**.
 
-**Also remember:** plugging is the fastest way to stop the motor, but it heats the rotor heavily.
+### Why not the others
+- **(C)** motor and generator exchanged. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**s = 0 with the field, s = 1 standing still, s = 2 full speed backwards.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2023-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -41983,23 +42505,39 @@ $$f_r = s\,f \qquad\qquad s = \frac{N_s - N}{N_s}$$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 3-phase, 4-pole, 400 V, 50 Hz squirrel-cage induction motor is operating at a slip of 0.02. The speed of the rotor flux in mechanical rad/sec, sensed by a...', 'A 3-phase, 4-pole, 400 V, 50 Hz squirrel-cage induction motor is operating at a slip of 0.02. The speed of the rotor flux in mechanical rad/sec, sensed by a stationary observer, is closest to
-', '**Idea:** Rotor flux moves at $sN_s$ relative to the rotor, and the rotor moves at $(1 - s)N_s$: together $N_s$.
+', '**Answer: (C) 157.**
 
-**Steps:** $N_s = 1500$ rpm $= 1500\times2\pi/60 = $ **157 rad/s**.
+### The idea
+The rotor itself runs a bit slow. But its field runs on the rotor by just the missing bit. Seen from outside: always **synchronous** speed.
 
-**Trap:** 1500 is in rpm, not rad/s; 154 rad/s is the rotor speed.
+### This question
+1500 rpm = $1500\cdot\dfrac{2\pi}{60} = 157$ rad/s. Option **(C)**.
 
-**Also remember:** stator and rotor fields are always stationary with respect to each other: that is why steady torque exists.
+### Why not the others
+- **(D) 154** the rotor''s own speed. The great trap: *rotor flux* is asked.
+- **(A)**, **(B)** in rpm.
+
+```remember
+**Rotor field: (1 − s) + s = 1.** Stator and rotor field always stand still to each other.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2017-2-14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 3-phase, 4-pole, 400 V, 50 Hz squirrel-cage induction motor is operating at a slip of 0.02. The speed of the rotor flux in mechanical rad/sec, sensed by a...'), stem_md = 'A 3-phase, 4-pole, 400 V, 50 Hz squirrel-cage induction motor is operating at a slip of 0.02. The speed of the rotor flux in mechanical rad/sec, sensed by a stationary observer, is closest to
-', solution_md = '**Idea:** Rotor flux moves at $sN_s$ relative to the rotor, and the rotor moves at $(1 - s)N_s$: together $N_s$.
+', solution_md = '**Answer: (C) 157.**
 
-**Steps:** $N_s = 1500$ rpm $= 1500\times2\pi/60 = $ **157 rad/s**.
+### The idea
+The rotor itself runs a bit slow. But its field runs on the rotor by just the missing bit. Seen from outside: always **synchronous** speed.
 
-**Trap:** 1500 is in rpm, not rad/s; 154 rad/s is the rotor speed.
+### This question
+1500 rpm = $1500\cdot\dfrac{2\pi}{60} = 157$ rad/s. Option **(C)**.
 
-**Also remember:** stator and rotor fields are always stationary with respect to each other: that is why steady torque exists.
+### Why not the others
+- **(D) 154** the rotor''s own speed. The great trap: *rotor flux* is asked.
+- **(A)**, **(B)** in rpm.
+
+```remember
+**Rotor field: (1 − s) + s = 1.** Stator and rotor field always stand still to each other.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017-2-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -42154,25 +42692,39 @@ Option **(D)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A three phase, 50 Hz, 6 pole induction motor runs at 960 rpm. The stator copper loss, core loss, and the rotational loss of the motor can be neglected. The...', 'A three phase, 50 Hz, 6 pole induction motor runs at 960 rpm. The stator copper loss, core loss, and the rotational loss of the motor can be neglected. The percentage efficiency of the motor is
-', '**Idea:** Power split: air gap power $P_g$ → rotor copper loss $sP_g$ + mechanical $(1 - s)P_g$.
+', '**Answer: (C) 96.**
 
-**Steps:** $N_s = 1000$; $s = 0.04$. With other losses zero, $\eta = 1 - s = $ **96 %**.
+### The idea
+Of the power crossing the gap the slip part becomes heat in the rotor. If there is no other loss, efficiency = 1 − slip.
 
-**Trap:** Using rotor speed / 1500.
+### This question
+1000 rpm, slip 4%: 96%. Option **(C)**.
 
-**Also remember:** $P_g : P_{cu2} : P_m = 1 : s : (1 - s)$.
+### Why not the others
+**(D) 98**, **(B)**, **(A)** guesses. The trap: to look for data on power; none is needed.
+
+```remember
+**An induction motor is never better than 1 − s.** So a large slip is always waste.
+```
 
 **Asked before (APSC):** GATE 2005 Q16 (gross output / air-gap power = 1 − s)
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2024-17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A three phase, 50 Hz, 6 pole induction motor runs at 960 rpm. The stator copper loss, core loss, and the rotational loss of the motor can be neglected. The...'), stem_md = 'A three phase, 50 Hz, 6 pole induction motor runs at 960 rpm. The stator copper loss, core loss, and the rotational loss of the motor can be neglected. The percentage efficiency of the motor is
-', solution_md = '**Idea:** Power split: air gap power $P_g$ → rotor copper loss $sP_g$ + mechanical $(1 - s)P_g$.
+', solution_md = '**Answer: (C) 96.**
 
-**Steps:** $N_s = 1000$; $s = 0.04$. With other losses zero, $\eta = 1 - s = $ **96 %**.
+### The idea
+Of the power crossing the gap the slip part becomes heat in the rotor. If there is no other loss, efficiency = 1 − slip.
 
-**Trap:** Using rotor speed / 1500.
+### This question
+1000 rpm, slip 4%: 96%. Option **(C)**.
 
-**Also remember:** $P_g : P_{cu2} : P_m = 1 : s : (1 - s)$.
+### Why not the others
+**(D) 98**, **(B)**, **(A)** guesses. The trap: to look for data on power; none is needed.
+
+```remember
+**An induction motor is never better than 1 − s.** So a large slip is always waste.
+```
 
 **Asked before (APSC):** GATE 2005 Q16 (gross output / air-gap power = 1 − s)
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2024-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
@@ -42200,23 +42752,43 @@ Option **(D)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The power input to a 500 V, 50 Hz, 6-pole, 3-phase induction motor running at 975 RPM is 40 kW. The total stator losses are 1 kW. If the total friction and...', 'The power input to a 500 V, 50 Hz, 6-pole, 3-phase induction motor running at 975 RPM is 40 kW. The total stator losses are 1 kW. If the total friction and windage losses are 2.025 kW, then the efficiency is ____ %.
-', '**Idea:** Follow the power flow step by step.
+', '**Answer: (B) 90.**
 
-**Steps:** $s = 25/1000 = 0.025$. $P_g = 40 - 1 = 39$ kW. $P_m = 0.975\times39 = 38.025$ kW. Output $= 38.025 - 2.025 = 36$ kW. $\eta = 36/40 = $ **90 %**.
+### The idea
+Follow the power on its way: input, minus stator loss, crosses the gap; the slip part stays as heat in the rotor; then friction.
 
-**Trap:** Forgetting the rotor copper loss ($sP_g = 0.975$ kW).
+### This question, step by step
+1. $40-1 = 39$ kW
+2. Slip 2.5%: $39\cdot0.975 = 38.025$
+3. $38.025-2.025 = 36$: 90%. Option **(B)**.
 
-**Also remember:** friction & windage come out of mechanical power, not air-gap power.
+### Why not the others
+- **(C) 92.5** forgets the rotor''s loss. The great trap: it is not written, only hidden in the speed.
+- **(A)**, **(D)** no.
+
+```remember
+**The speed tells the rotor copper loss: s × air-gap power.**
+```
 ', 'READY', 'NAT', 90, 90, 1, 'UNVERIFIED', 'gate-2021-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The power input to a 500 V, 50 Hz, 6-pole, 3-phase induction motor running at 975 RPM is 40 kW. The total stator losses are 1 kW. If the total friction and...'), stem_md = 'The power input to a 500 V, 50 Hz, 6-pole, 3-phase induction motor running at 975 RPM is 40 kW. The total stator losses are 1 kW. If the total friction and windage losses are 2.025 kW, then the efficiency is ____ %.
-', solution_md = '**Idea:** Follow the power flow step by step.
+', solution_md = '**Answer: (B) 90.**
 
-**Steps:** $s = 25/1000 = 0.025$. $P_g = 40 - 1 = 39$ kW. $P_m = 0.975\times39 = 38.025$ kW. Output $= 38.025 - 2.025 = 36$ kW. $\eta = 36/40 = $ **90 %**.
+### The idea
+Follow the power on its way: input, minus stator loss, crosses the gap; the slip part stays as heat in the rotor; then friction.
 
-**Trap:** Forgetting the rotor copper loss ($sP_g = 0.975$ kW).
+### This question, step by step
+1. $40-1 = 39$ kW
+2. Slip 2.5%: $39\cdot0.975 = 38.025$
+3. $38.025-2.025 = 36$: 90%. Option **(B)**.
 
-**Also remember:** friction & windage come out of mechanical power, not air-gap power.
+### Why not the others
+- **(C) 92.5** forgets the rotor''s loss. The great trap: it is not written, only hidden in the speed.
+- **(A)**, **(D)** no.
+
+```remember
+**The speed tells the rotor copper loss: s × air-gap power.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 90, nat_max = 90, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2021-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -42336,23 +42908,39 @@ Shaft torque → **real** speed N. Air-gap torque → **synchronous** speed. And
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A three-phase, 50 Hz, 4-pole induction motor runs at no-load with a slip of 1 %. With full load, the slip increases to 5 %. The % speed regulation of the...', 'A three-phase, 50 Hz, 4-pole induction motor runs at no-load with a slip of 1 %. With full load, the slip increases to 5 %. The % speed regulation of the motor (rounded off to 2 decimal places) is
-', '**Idea:** Speed regulation $= \dfrac{N_{nl} - N_{fl}}{N_{fl}}\times100$.
+', '**Answer: (B) 4.21.**
 
-**Steps:** $N_{nl} = 1485$, $N_{fl} = 1425$. $\dfrac{60}{1425}\times100 = $ **4.21 %**.
+### The idea
+Speed regulation: how far does the speed fall from no load to full load, compared with the **full-load** speed.
 
-**Trap:** Dividing by no-load speed gives 4.04 %.
+### This question
+1485 and 1425 rpm: $\dfrac{60}{1425} = 4.21\%$. Option **(B)**.
 
-**Also remember:** regulation is always over the **full-load** value.
+### Why not the others
+- **(C) 4.04** divided by the no-load speed. The great trap.
+- **(A) 4** difference of the slips. **(D)** the slip itself.
+
+```remember
+**Regulation divides by the full-load value**, like for a line''s voltage.
+```
 ', 'READY', 'NAT', 4.2, 4.22, 1, 'UNVERIFIED', 'gate-2020-17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A three-phase, 50 Hz, 4-pole induction motor runs at no-load with a slip of 1 %. With full load, the slip increases to 5 %. The % speed regulation of the...'), stem_md = 'A three-phase, 50 Hz, 4-pole induction motor runs at no-load with a slip of 1 %. With full load, the slip increases to 5 %. The % speed regulation of the motor (rounded off to 2 decimal places) is
-', solution_md = '**Idea:** Speed regulation $= \dfrac{N_{nl} - N_{fl}}{N_{fl}}\times100$.
+', solution_md = '**Answer: (B) 4.21.**
 
-**Steps:** $N_{nl} = 1485$, $N_{fl} = 1425$. $\dfrac{60}{1425}\times100 = $ **4.21 %**.
+### The idea
+Speed regulation: how far does the speed fall from no load to full load, compared with the **full-load** speed.
 
-**Trap:** Dividing by no-load speed gives 4.04 %.
+### This question
+1485 and 1425 rpm: $\dfrac{60}{1425} = 4.21\%$. Option **(B)**.
 
-**Also remember:** regulation is always over the **full-load** value.
+### Why not the others
+- **(C) 4.04** divided by the no-load speed. The great trap.
+- **(A) 4** difference of the slips. **(D)** the slip itself.
+
+```remember
+**Regulation divides by the full-load value**, like for a line''s voltage.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 4.2, nat_max = 4.22, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2020-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -42378,23 +42966,37 @@ Shaft torque → **real** speed N. Air-gap torque → **synchronous** speed. And
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The slip of an induction motor normally does not depend on', 'The slip of an induction motor normally does not depend on
-', '**Idea:** $s = (N_s - N)/N_s$, and $N$ depends on the load torque.
+', '**Answer: (D) core-loss component.**
 
-**Steps:** Rotor speed, synchronous speed and shaft torque all set the slip. The **core-loss** branch is on the stator side; it does not change it.
+### The idea
+Slip compares rotor speed and synchronous speed. The load on the shaft sets how far the rotor falls back. What the iron of the stator eats does not touch that.
 
-**Trap:** Shaft torque does matter: more load → more slip.
+### This question
+Option **(D)**.
 
-**Also remember:** in the normal range, $T \propto s$.
+### Why not the others
+**(A)**, **(B)** stand in the formula. **(C)** more load, more slip: the trap, because it is not in the formula.
+
+```remember
+$s = \dfrac{N_s-N}{N_s}$. **And N is set by the torque.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2012-10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The slip of an induction motor normally does not depend on'), stem_md = 'The slip of an induction motor normally does not depend on
-', solution_md = '**Idea:** $s = (N_s - N)/N_s$, and $N$ depends on the load torque.
+', solution_md = '**Answer: (D) core-loss component.**
 
-**Steps:** Rotor speed, synchronous speed and shaft torque all set the slip. The **core-loss** branch is on the stator side; it does not change it.
+### The idea
+Slip compares rotor speed and synchronous speed. The load on the shaft sets how far the rotor falls back. What the iron of the stator eats does not touch that.
 
-**Trap:** Shaft torque does matter: more load → more slip.
+### This question
+Option **(D)**.
 
-**Also remember:** in the normal range, $T \propto s$.
+### Why not the others
+**(A)**, **(B)** stand in the formula. **(C)** more load, more slip: the trap, because it is not in the formula.
+
+```remember
+$s = \dfrac{N_s-N}{N_s}$. **And N is set by the torque.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2012-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '10', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -42420,25 +43022,41 @@ Shaft torque → **real** speed N. Air-gap torque → **synchronous** speed. And
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Leakage flux in an induction motor is', 'Leakage flux in an induction motor is
-', '**Idea:** Mutual flux links both windings and transfers power; leakage flux links only one.
+', '**Answer: (D) flux that links the stator winding or the rotor winding but not both.**
 
-**Steps:** **Links the stator or the rotor winding, but not both.** It shows up as $X_1$ and $X_2$ in the equivalent circuit.
+### The idea
+Useful flux crosses the gap and links **both** windings. Leakage flux closes round one winding only: it carries no power across, it just makes a voltage drop.
 
-**Trap:** (B) is the useful mutual flux.
+### This question
+Option **(D)**.
 
-**Also remember:** because of the air gap, an induction motor has more leakage than a transformer of the same rating.
+### Why not the others
+- **(B)** the useful one. The great trap.
+- **(C)** links nothing: would have no effect. **(A)** plays with the word.
+
+```remember
+**More leakage than in a transformer:** air gap and slots.
+```
 
 **Asked before (APSC):** JM AEGCL 2023 Q45 (leakage flux more than in a transformer)
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Leakage flux in an induction motor is'), stem_md = 'Leakage flux in an induction motor is
-', solution_md = '**Idea:** Mutual flux links both windings and transfers power; leakage flux links only one.
+', solution_md = '**Answer: (D) flux that links the stator winding or the rotor winding but not both.**
 
-**Steps:** **Links the stator or the rotor winding, but not both.** It shows up as $X_1$ and $X_2$ in the equivalent circuit.
+### The idea
+Useful flux crosses the gap and links **both** windings. Leakage flux closes round one winding only: it carries no power across, it just makes a voltage drop.
 
-**Trap:** (B) is the useful mutual flux.
+### This question
+Option **(D)**.
 
-**Also remember:** because of the air gap, an induction motor has more leakage than a transformer of the same rating.
+### Why not the others
+- **(B)** the useful one. The great trap.
+- **(C)** links nothing: would have no effect. **(A)** plays with the word.
+
+```remember
+**More leakage than in a transformer:** air gap and slots.
+```
 
 **Asked before (APSC):** JM AEGCL 2023 Q45 (leakage flux more than in a transformer)
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
@@ -42567,23 +43185,39 @@ Fixed **voltage** → fixed flux. Bigger gap → **more magnetising current → 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The parameter of an equivalent circuit of a three-phase induction motor affected by reducing the rms value of the supply voltage at the rated frequency is', 'The parameter of an equivalent circuit of a three-phase induction motor affected by reducing the rms value of the supply voltage at the rated frequency is
-', '**Idea:** Lower $V/f$ → lower flux → less saturation of the iron.
+', '**Answer: (C) magnetizing reactance.**
 
-**Steps:** Less saturation → permeability changes → **magnetizing reactance** changes. Resistances and leakage (air paths) do not.
+### The idea
+Less voltage at the same frequency: less flux: the iron comes out of saturation and conducts flux better. So the reactance that belongs to the **iron** path changes.
 
-**Trap:** Leakage reactance depends on frequency, not voltage.
+### This question
+Option **(C)**.
 
-**Also remember:** $X_m$ is non-linear; the others are almost constant.
+### Why not the others
+- **(B)** leakage goes mostly through air: hardly changes. The great trap.
+- **(A)**, **(D)** resistance: wire and temperature.
+
+```remember
+**Only what lies in iron depends on the voltage.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2019-10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The parameter of an equivalent circuit of a three-phase induction motor affected by reducing the rms value of the supply voltage at the rated frequency is'), stem_md = 'The parameter of an equivalent circuit of a three-phase induction motor affected by reducing the rms value of the supply voltage at the rated frequency is
-', solution_md = '**Idea:** Lower $V/f$ → lower flux → less saturation of the iron.
+', solution_md = '**Answer: (C) magnetizing reactance.**
 
-**Steps:** Less saturation → permeability changes → **magnetizing reactance** changes. Resistances and leakage (air paths) do not.
+### The idea
+Less voltage at the same frequency: less flux: the iron comes out of saturation and conducts flux better. So the reactance that belongs to the **iron** path changes.
 
-**Trap:** Leakage reactance depends on frequency, not voltage.
+### This question
+Option **(C)**.
 
-**Also remember:** $X_m$ is non-linear; the others are almost constant.
+### Why not the others
+- **(B)** leakage goes mostly through air: hardly changes. The great trap.
+- **(A)**, **(D)** resistance: wire and temperature.
+
+```remember
+**Only what lies in iron depends on the voltage.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '10', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -42609,23 +43243,39 @@ Fixed **voltage** → fixed flux. Bigger gap → **more magnetising current → 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which one of the following options is correct regarding the typical double-squirrel-cage structure used in induction motors?', 'Which one of the following options is correct regarding the typical double-squirrel-cage structure used in induction motors?
-', '**Idea:** Outer cage: high R, low X. Inner cage: low R, high X (deep in iron).
+', '**Answer: (A) At starting, a larger portion of the rotor current flows in the outer cage.**
 
-**Steps:** At start $f_r = 50$ Hz, the inner cage''s reactance is large → current goes to the **outer cage** (high R → high starting torque). At run $f_r$ is small → current moves to the inner, low-R cage.
+### The idea
+Two cages. **Outer:** thin, much resistance, little reactance. **Inner:** thick, deep in iron: little resistance, much reactance. At start the rotor has 50 Hz: reactance decides, so the current keeps to the outer. Running: 2 Hz: resistance decides, the current goes inside.
 
-**Trap:** (D) is backwards: it **raises** starting resistance.
+### This question
+Option **(A)**.
 
-**Also remember:** deep-bar rotors use the same skin effect.
+### Why not the others
+- **(B)**, **(C)** just the wrong way.
+- **(D)** *lower* resistance: the great trap: the aim is a **higher** one at start.
+
+```remember
+**Good starting torque AND good efficiency:** like a slip-ring motor without rings.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2026-21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following options is correct regarding the typical double-squirrel-cage structure used in induction motors?'), stem_md = 'Which one of the following options is correct regarding the typical double-squirrel-cage structure used in induction motors?
-', solution_md = '**Idea:** Outer cage: high R, low X. Inner cage: low R, high X (deep in iron).
+', solution_md = '**Answer: (A) At starting, a larger portion of the rotor current flows in the outer cage.**
 
-**Steps:** At start $f_r = 50$ Hz, the inner cage''s reactance is large → current goes to the **outer cage** (high R → high starting torque). At run $f_r$ is small → current moves to the inner, low-R cage.
+### The idea
+Two cages. **Outer:** thin, much resistance, little reactance. **Inner:** thick, deep in iron: little resistance, much reactance. At start the rotor has 50 Hz: reactance decides, so the current keeps to the outer. Running: 2 Hz: resistance decides, the current goes inside.
 
-**Trap:** (D) is backwards: it **raises** starting resistance.
+### This question
+Option **(A)**.
 
-**Also remember:** deep-bar rotors use the same skin effect.
+### Why not the others
+- **(B)**, **(C)** just the wrong way.
+- **(D)** *lower* resistance: the great trap: the aim is a **higher** one at start.
+
+```remember
+**Good starting torque AND good efficiency:** like a slip-ring motor without rings.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2026-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '21', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -42755,23 +43405,39 @@ No-load test: what remains at **V = 0** = mechanical. What rises with V² = iron
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A three-phase, 4-pole, self excited induction generator is feeding power to a load at a frequency $f1$. If the load is partially removed, the frequency...', 'A three-phase, 4-pole, self excited induction generator is feeding power to a load at a frequency $f_1$. If the load is partially removed, the frequency becomes $f_2$. If the speed of the generator is maintained at 1500 rpm in both the cases, then
-', '**Idea:** A generator runs **above** synchronous speed, so its synchronous speed must be below 1500 rpm.
+', '**Answer: (C) $f_1, f_2 < 50$ Hz and $f_2 > f_1$.**
 
-**Steps:** $N_s < 1500$ → $f < 50$ Hz in both cases. Less load → smaller |slip| → $N_s$ nearer 1500 → $f_2 > f_1$. **(C)**.
+### The idea
+As a generator the rotor runs **ahead** of its field. The rotor turns at 1500, so the field is slower: below 50 Hz. More load, more lead.
 
-**Trap:** Assuming frequency is fixed by the speed alone (true only for synchronous generators).
+### This question
+Less load: the field comes nearer to 1500: the frequency rises a bit, but stays below 50. Option **(C)**.
 
-**Also remember:** self-excitation needs capacitors and residual magnetism.
+### Why not the others
+- **(A)** above 50: would be a motor. The great trap.
+- **(B)**, **(D)** cross 50 Hz.
+
+```remember
+**Generator: rotor faster than field. Motor: slower.** No load: equal.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s2-13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A three-phase, 4-pole, self excited induction generator is feeding power to a load at a frequency $f1$. If the load is partially removed, the frequency...'), stem_md = 'A three-phase, 4-pole, self excited induction generator is feeding power to a load at a frequency $f_1$. If the load is partially removed, the frequency becomes $f_2$. If the speed of the generator is maintained at 1500 rpm in both the cases, then
-', solution_md = '**Idea:** A generator runs **above** synchronous speed, so its synchronous speed must be below 1500 rpm.
+', solution_md = '**Answer: (C) $f_1, f_2 < 50$ Hz and $f_2 > f_1$.**
 
-**Steps:** $N_s < 1500$ → $f < 50$ Hz in both cases. Less load → smaller |slip| → $N_s$ nearer 1500 → $f_2 > f_1$. **(C)**.
+### The idea
+As a generator the rotor runs **ahead** of its field. The rotor turns at 1500, so the field is slower: below 50 Hz. More load, more lead.
 
-**Trap:** Assuming frequency is fixed by the speed alone (true only for synchronous generators).
+### This question
+Less load: the field comes nearer to 1500: the frequency rises a bit, but stays below 50. Option **(C)**.
 
-**Also remember:** self-excitation needs capacitors and residual magnetism.
+### Why not the others
+- **(A)** above 50: would be a motor. The great trap.
+- **(B)**, **(D)** cross 50 Hz.
+
+```remember
+**Generator: rotor faster than field. Motor: slower.** No load: equal.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s2-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -42797,23 +43463,39 @@ No-load test: what remains at **V = 0** = mechanical. What rises with V² = iron
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 10-pole, 50 Hz, 240 V, single phase induction motor runs at 540 RPM while driving rated load. The frequency of induced rotor currents due to backward field is', 'A 10-pole, 50 Hz, 240 V, single phase induction motor runs at 540 RPM while driving rated load. The frequency of induced rotor currents due to backward field is
-', '**Idea:** Slip with respect to the backward field is $2 - s$.
+', '**Answer: (B) 95 Hz.**
 
-**Steps:** $N_s = 600$; $s = 0.1$. Backward: $(2 - 0.1)\times50 = $ **95 Hz**.
+### The idea
+A single-phase field = two half fields turning opposite ways. The rotor runs along with one and against the other.
 
-**Trap:** 5 Hz is the forward-field frequency.
+### This question
+$600+540 = 1140$ rpm; $\dfrac{1140\cdot10}{120} = 95$ Hz. Option **(B)**.
 
-**Also remember:** double revolving field theory: two half-strength fields turning opposite ways.
+### Why not the others
+- **(D) 5** the **forward** field. The great trap.
+- **(A)** forgets the slip. **(C)** no.
+
+```remember
+**Forward s·f, backward (2 − s)·f. Together always 100 Hz.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2023-16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 10-pole, 50 Hz, 240 V, single phase induction motor runs at 540 RPM while driving rated load. The frequency of induced rotor currents due to backward field is'), stem_md = 'A 10-pole, 50 Hz, 240 V, single phase induction motor runs at 540 RPM while driving rated load. The frequency of induced rotor currents due to backward field is
-', solution_md = '**Idea:** Slip with respect to the backward field is $2 - s$.
+', solution_md = '**Answer: (B) 95 Hz.**
 
-**Steps:** $N_s = 600$; $s = 0.1$. Backward: $(2 - 0.1)\times50 = $ **95 Hz**.
+### The idea
+A single-phase field = two half fields turning opposite ways. The rotor runs along with one and against the other.
 
-**Trap:** 5 Hz is the forward-field frequency.
+### This question
+$600+540 = 1140$ rpm; $\dfrac{1140\cdot10}{120} = 95$ Hz. Option **(B)**.
 
-**Also remember:** double revolving field theory: two half-strength fields turning opposite ways.
+### Why not the others
+- **(D) 5** the **forward** field. The great trap.
+- **(A)** forgets the slip. **(C)** no.
+
+```remember
+**Forward s·f, backward (2 − s)·f. Together always 100 Hz.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2023-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -42839,25 +43521,41 @@ No-load test: what remains at **V = 0** = mechanical. What rises with V² = iron
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The type of single-phase induction motor, expected to have the maximum power factor during steady state running condition, is', 'The type of single-phase induction motor, expected to have the maximum power factor during steady state running condition, is
-', '**Idea:** A capacitor kept in circuit while running supplies reactive power.
+', '**Answer: (D) capacitor start, capacitor run.**
 
-**Steps:** **Capacitor-start capacitor-run** keeps a run capacitor → best running power factor (and quieter, more efficient).
+### The idea
+A motor needs reactive power. A capacitor that **stays** in the circuit supplies it on the spot.
 
-**Trap:** Capacitor-start drops its capacitor after starting.
+### This question
+Only one keeps its capacitor while running: option **(D)**.
 
-**Also remember:** shaded-pole motors are the cheapest and least efficient.
+### Why not the others
+- **(C) capacitor start** throws it out at 70% speed. The great trap.
+- **(A)** has none. **(B)** the worst of all.
+
+```remember
+**Ceiling fan: a capacitor that always stays in.** Quiet too.
+```
 
 **Asked before (APSC):** GATE 2004 Q8 and UTO 2025 Q29 (highest pf at full load: capacitor run)
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2022-24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The type of single-phase induction motor, expected to have the maximum power factor during steady state running condition, is'), stem_md = 'The type of single-phase induction motor, expected to have the maximum power factor during steady state running condition, is
-', solution_md = '**Idea:** A capacitor kept in circuit while running supplies reactive power.
+', solution_md = '**Answer: (D) capacitor start, capacitor run.**
 
-**Steps:** **Capacitor-start capacitor-run** keeps a run capacitor → best running power factor (and quieter, more efficient).
+### The idea
+A motor needs reactive power. A capacitor that **stays** in the circuit supplies it on the spot.
 
-**Trap:** Capacitor-start drops its capacitor after starting.
+### This question
+Only one keeps its capacitor while running: option **(D)**.
 
-**Also remember:** shaded-pole motors are the cheapest and least efficient.
+### Why not the others
+- **(C) capacitor start** throws it out at 70% speed. The great trap.
+- **(A)** has none. **(B)** the worst of all.
+
+```remember
+**Ceiling fan: a capacitor that always stays in.** Quiet too.
+```
 
 **Asked before (APSC):** GATE 2004 Q8 and UTO 2025 Q29 (highest pf at full load: capacitor run)
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
@@ -43056,34 +43754,42 @@ Order of starting torque: shaded pole < capacitor run < split phase < capacitor 
 The stator resistance, rotor resistance referred to the stator, stator leakage reactance, rotor leakage reactance referred
 to the stator, and the magnetizing reactance are denoted by $r_s$, $r_r''$, $x_s$, $x_r''$ and $X_m$, respectively. The
 magnitude of the starting current of the motor is given by
-', '**Idea:** At start the rotor is still, so slip $s = 1$ and the rotor branch is just $r_r'' + jx_r''$ (the load resistance $r_r''(1-s)/s$ is zero). This small rotor branch is in parallel with the large $X_m$, so $X_m$ carries very little current and can be left out.
+', '**Answer: (A) $\dfrac{V}{\sqrt{(r_s + r_r'')^2 + (x_s + x_r'')^2}}$.**
 
-**Steps:**
-1. $s = 1$ → rotor branch $= r_r''/1 + jx_r'' = r_r'' + jx_r''$.
-2. Neglect $X_m$ (it is much larger than the rotor branch).
-3. Series path: $(r_s + r_r'') + j(x_s + x_r'')$.
-4. $I_{st} = \dfrac{V}{\sqrt{(r_s + r_r'')^2 + (x_s + x_r'')^2}}$: option **A**.
+### The idea
+At start the rotor stands: it is like a **shorted transformer**. The magnetising path has a high reactance and takes hardly anything. So the current passes both windings one after the other.
 
-**Trap:** Options B and D are the no-load current (rotor branch open, current through $X_m$); C mixes $X_m$ into the series path.
+### This question
+Both resistances, both leakages: option **(A)**.
 
-**Also remember:** starting current is 5 to 7 times full-load current, which is why star-delta (1/3) or auto-transformer starters are used.
+### Why not the others
+- **(B)** only stator and $X_m$: the **no-load** current. The great trap.
+- **(C)**, **(D)** $X_m$ in the rotor path.
+
+```remember
+**Start = short circuit, no load = open circuit.** So the start draws 5 to 7 times.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A balanced three-phase voltage is applied to a star-connected induction motor, the phase to neutral voltage being $V$. The stator resistance, rotor...'), stem_md = 'A balanced three-phase voltage is applied to a star-connected induction motor, the phase to neutral voltage being $V$.
 The stator resistance, rotor resistance referred to the stator, stator leakage reactance, rotor leakage reactance referred
 to the stator, and the magnetizing reactance are denoted by $r_s$, $r_r''$, $x_s$, $x_r''$ and $X_m$, respectively. The
 magnitude of the starting current of the motor is given by
-', solution_md = '**Idea:** At start the rotor is still, so slip $s = 1$ and the rotor branch is just $r_r'' + jx_r''$ (the load resistance $r_r''(1-s)/s$ is zero). This small rotor branch is in parallel with the large $X_m$, so $X_m$ carries very little current and can be left out.
+', solution_md = '**Answer: (A) $\dfrac{V}{\sqrt{(r_s + r_r'')^2 + (x_s + x_r'')^2}}$.**
 
-**Steps:**
-1. $s = 1$ → rotor branch $= r_r''/1 + jx_r'' = r_r'' + jx_r''$.
-2. Neglect $X_m$ (it is much larger than the rotor branch).
-3. Series path: $(r_s + r_r'') + j(x_s + x_r'')$.
-4. $I_{st} = \dfrac{V}{\sqrt{(r_s + r_r'')^2 + (x_s + x_r'')^2}}$: option **A**.
+### The idea
+At start the rotor stands: it is like a **shorted transformer**. The magnetising path has a high reactance and takes hardly anything. So the current passes both windings one after the other.
 
-**Trap:** Options B and D are the no-load current (rotor branch open, current through $X_m$); C mixes $X_m$ into the series path.
+### This question
+Both resistances, both leakages: option **(A)**.
 
-**Also remember:** starting current is 5 to 7 times full-load current, which is why star-delta (1/3) or auto-transformer starters are used.
+### Why not the others
+- **(B)** only stator and $X_m$: the **no-load** current. The great trap.
+- **(C)**, **(D)** $X_m$ in the rotor path.
+
+```remember
+**Start = short circuit, no load = open circuit.** So the start draws 5 to 7 times.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -43113,16 +43819,21 @@ switch is expected to operate at a speed of $0.7N_s$, but due to malfunctioning 
 torque-speed characteristic of the motor is represented by
 
 ![Four torque-speed curves](fig:q-gate2014-s3-12)
-', '**Idea:** If the centrifugal switch never opens, the capacitor and auxiliary winding stay in circuit at all speeds. The motor simply works as a capacitor (two-winding) motor on **one** smooth characteristic.
+', '**Answer: (C) One smooth curve: good starting torque that rises steadily to a peak near $N_s$ and then falls; no jump at $0.7N_s$.**
 
-**Steps:**
-1. Standstill: both windings carry currents displaced in time → a rotating field → **non-zero starting torque** (rules out D).
-2. At $0.7N_s$ nothing is switched → **no jump** in the curve (rules out A and B).
-3. The torque keeps the single smooth shape up to near $N_s$: option **C**.
+### The idea
+The switch should throw out the auxiliary winding at 70% speed: then the curve jumps down. But it is **stuck**: nothing is ever switched.
 
-**Trap:** Option A is the **healthy** motor (the switch opens at $0.7N_s$ and the torque drops to the main-winding-only curve). D is a motor with only the main winding: zero starting torque.
+### This question
+One curve, with starting torque: option **(C)**.
 
-**Also remember:** a single-phase motor with only one winding has zero starting torque (two equal and opposite rotating fields, double-revolving field theory).
+### Why not the others
+- **(A)** a healthy switch. The great trap: read *fails*.
+- **(D)** no starting torque: without auxiliary winding. **(B)** no.
+
+```remember
+**It still runs, but the starting capacitor will soon burn out:** it is made for seconds only.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2014-s3-12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A single phase induction motor is provided with capacitor and centrifugal switch in series with auxiliary winding. The switch is expected to operate at a...'), stem_md = 'A single phase induction motor is provided with capacitor and centrifugal switch in series with auxiliary winding. The
@@ -43130,16 +43841,21 @@ switch is expected to operate at a speed of $0.7N_s$, but due to malfunctioning 
 torque-speed characteristic of the motor is represented by
 
 ![Four torque-speed curves](fig:q-gate2014-s3-12)
-', solution_md = '**Idea:** If the centrifugal switch never opens, the capacitor and auxiliary winding stay in circuit at all speeds. The motor simply works as a capacitor (two-winding) motor on **one** smooth characteristic.
+', solution_md = '**Answer: (C) One smooth curve: good starting torque that rises steadily to a peak near $N_s$ and then falls; no jump at $0.7N_s$.**
 
-**Steps:**
-1. Standstill: both windings carry currents displaced in time → a rotating field → **non-zero starting torque** (rules out D).
-2. At $0.7N_s$ nothing is switched → **no jump** in the curve (rules out A and B).
-3. The torque keeps the single smooth shape up to near $N_s$: option **C**.
+### The idea
+The switch should throw out the auxiliary winding at 70% speed: then the curve jumps down. But it is **stuck**: nothing is ever switched.
 
-**Trap:** Option A is the **healthy** motor (the switch opens at $0.7N_s$ and the torque drops to the main-winding-only curve). D is a motor with only the main winding: zero starting torque.
+### This question
+One curve, with starting torque: option **(C)**.
 
-**Also remember:** a single-phase motor with only one winding has zero starting torque (two equal and opposite rotating fields, double-revolving field theory).
+### Why not the others
+- **(A)** a healthy switch. The great trap: read *fails*.
+- **(D)** no starting torque: without auxiliary winding. **(B)** no.
+
+```remember
+**It still runs, but the starting capacitor will soon burn out:** it is made for seconds only.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s3-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
