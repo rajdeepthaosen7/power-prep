@@ -12,92 +12,175 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 import java.util.Set;
+import java.util.function.Function;
 import java.util.function.Predicate;
+import java.util.function.ToDoubleFunction;
 import java.util.stream.Collectors;
 
 /**
- * Sets one growing mock as a full GATE EE paper: 65 questions, 100 marks. Aptitude 10 (15 marks), maths 9 (13), the new part 23 (36)
- * and the parts before it 23 (36); the first mock has nothing before it, so its new part takes both. In the maths, 5 are of the new
- * chapter and 4 of the earlier ones.
+ * Sets one growing mock as a full GATE EE paper: 65 questions, 100 marks. Aptitude is 15 marks. The chapters of the mocks before get
+ * 0, 10 and then 20 marks, never more, so the new chapters keep 85, 75 and then 65 (owner, 29 Dec 2026).
  *
- * <p>Inside a part the chapters share the places by the square root of what GATE asked from them: a big chapter gets more, a small one
- * still comes. No question comes in two growing mocks. New ones first, then those that went wrong, then those known, the oldest first.
+ * <p><b>New chapters</b>: they share the places by the square root of what GATE asked from them, so a big chapter gets more and a small
+ * one still comes. New questions first, then those that went wrong, then those known, the oldest first. The maths chapter has its own
+ * places. <b>Old chapters</b>: about half are questions that went wrong or were left blank, the rest questions not asked yet, more of
+ * them from the weak chapters; their few places are drawn by lot, or the biggest chapters would take them every time. Only a question
+ * that went wrong can come in a second growing mock.
+ *
+ * <p>Linked questions (one figure or data for both) are taken together, in their order, or not at all.
  */
 final class GrowingMockPicker {
     static final String APTITUDE = "General Aptitude", TECHNICAL = "Electrical Engineering";
-    private static final String GS = "general-studies", MATHS = "engineering-maths";
+    private static final String GS = "general-studies";
 
     /** How many of 1 and of 2 marks. */
     private record Places(int one, int two) {
+        int marks() { return one + 2 * two; }
         Places plus(Places p) { return new Places(one + p.one, two + p.two); }
+        Places minus(Places p) { return new Places(one - p.one, two - p.two); }
     }
 
-    private static final Places GA = new Places(5, 5), NEW_MATHS = new Places(3, 2), OLD_MATHS = new Places(2, 2),
-        NEW_PART = new Places(10, 13), OLD_PARTS = new Places(10, 13);
+    private static final Places GA = new Places(5, 5), TECH = new Places(25, 30);
 
+    /** The marks of one mock: {@code again} = questions that went wrong, {@code weak} = new questions of old chapters. */
+    private record Mix(Places maths, Places again, Places weak) {
+        Places old() { return again.plus(weak); }
+        Places chapters() { return TECH.minus(maths).minus(old()); }
+
+        static Mix of(int no) {
+            return switch (no) {
+                case 1 -> new Mix(new Places(5, 4), new Places(0, 0), new Places(0, 0));
+                case 2 -> new Mix(new Places(3, 4), new Places(2, 2), new Places(2, 1));
+                default -> new Mix(new Places(3, 4), new Places(3, 4), new Places(3, 3));
+            };
+        }
+    }
+
+    /** One question, or linked ones in their order. */
+    private record Unit(List<Candidate> questions) {
+        Places places() {
+            int two = (int) questions.stream().filter(c -> c.marks() == 2).count();
+            return new Places(questions.size() - two, two);
+        }
+        boolean any(Predicate<Candidate> p) { return questions.stream().anyMatch(p); }
+        boolean all(Predicate<Candidate> p) { return questions.stream().allMatch(p); }
+        <T extends Comparable<T>> T most(Function<Candidate, T> of) { return questions.stream().map(of).max(Comparator.naturalOrder()).orElseThrow(); }
+    }
+
+    private final GrowingMock mock;
+    private final Set<String> earlier;
     private final SameQuestions same;
     private final Random random;
-    private final List<Candidate> pool;
-    private final Set<Integer> taken = new HashSet<>();
+    private final List<Unit> units = new ArrayList<>();
+    /** Asked in another growing mock, and taken for this one. */
+    private final Set<Integer> used, taken = new HashSet<>();
+    /** By chapter: how sure it is that a question of it goes wrong, from 0 to 1. */
+    private final Map<String, Double> weakness;
 
-    private GrowingMockPicker(List<Candidate> all, SameQuestions same, Random random) {
+    private GrowingMockPicker(GrowingMock mock, List<Candidate> all, List<List<Integer>> linked, SameQuestions same, Random random) {
+        this.mock = mock;
+        this.earlier = mock.earlier();
         this.same = same;
         this.random = random;
-        this.pool = new ArrayList<>(all.stream().filter(c -> !c.used()).toList());
-        all.stream().filter(Candidate::used).forEach(c -> taken.add(c.id()));
-        Collections.shuffle(pool, random);
-        pool.sort(Comparator.comparingInt(GrowingMockPicker::rank).thenComparing(c -> !c.explained())
-            .thenComparing(c -> Boolean.TRUE.equals(c.knew()) ? c.lastAt() : null, Comparator.nullsFirst(Comparator.naturalOrder())));
+        this.used = all.stream().filter(Candidate::used).map(Candidate::id).collect(Collectors.toSet());
+        this.weakness = all.stream().collect(Collectors.groupingBy(Candidate::key, Collectors.collectingAndThen(Collectors.toList(), GrowingMockPicker::weakness)));
+        Map<Integer, Candidate> byId = all.stream().collect(Collectors.toMap(Candidate::id, c -> c));
+        Set<Integer> inPair = new HashSet<>();
+        for (List<Integer> ids : linked) {
+            inPair.addAll(ids);
+            if (byId.keySet().containsAll(ids)) units.add(new Unit(ids.stream().map(byId::get).toList()));
+        }
+        all.stream().filter(c -> !inPair.contains(c.id())).forEach(c -> units.add(new Unit(List.of(c))));
+        Collections.shuffle(units, random);
+        units.sort(Comparator.comparing((Unit u) -> u.most(GrowingMockPicker::rank)).thenComparing(u -> !u.all(Candidate::explained))
+            .thenComparing(u -> u.all(c -> Boolean.TRUE.equals(c.knew())) ? u.most(Candidate::lastAt) : null, Comparator.nullsFirst(Comparator.naturalOrder())));
     }
 
-    static List<Section> pick(GrowingMock mock, List<Candidate> all, SameQuestions same, Random random) {
-        GrowingMockPicker p = new GrowingMockPicker(all, same, random);
-        boolean first = mock.no() == 1;
-        List<Candidate> aptitude = p.take(GA, c -> c.subject().equals(GS));
-        List<Candidate> technical = new ArrayList<>();
-        technical.addAll(p.take(first ? NEW_MATHS.plus(OLD_MATHS) : NEW_MATHS, c -> c.subject().equals(MATHS) && c.chapter().equals(mock.maths())));
-        technical.addAll(p.take(first ? NEW_PART.plus(OLD_PARTS) : NEW_PART, c -> mock.subjects().contains(c.subject())));
-        if (!first) {
-            technical.addAll(p.take(OLD_MATHS, c -> c.subject().equals(MATHS) && mock.earlierMaths().contains(c.chapter())));
-            technical.addAll(p.take(OLD_PARTS, c -> mock.earlierSubjects().contains(c.subject())));
-        }
+    /** {@code linked}: the ids of questions that belong together, in their order. */
+    static List<Section> pick(GrowingMock mock, List<Candidate> all, List<List<Integer>> linked, SameQuestions same, Random random) {
+        GrowingMockPicker p = new GrowingMockPicker(mock, all, linked, same, random);
+        Mix mix = Mix.of(mock.no());
+        String maths = GrowingMock.MATHS + "/" + mock.maths();
+        Predicate<Unit> fresh = u -> !u.any(Candidate::used);
+        List<Unit> aptitude = p.take(GA, u -> fresh.test(u) && u.all(c -> c.subject().equals(GS)), null);
+        List<Unit> technical = new ArrayList<>(p.take(mix.maths(), u -> fresh.test(u) && u.any(c -> c.key().equals(maths)) && p.isNew(u), null));
+        technical.addAll(p.take(mix.chapters(), u -> fresh.test(u) && p.isNew(u) && !u.any(c -> c.key().equals(maths)), null));
+        List<Unit> again = p.take(mix.again(), u -> p.isOld(u) && u.any(c -> Boolean.FALSE.equals(c.knew())), k -> 1);
+        technical.addAll(again);
+        technical.addAll(p.take(mix.old().minus(total(again)), u -> fresh.test(u) && p.isOld(u), p.weakness::get));
         return List.of(p.section(APTITUDE, aptitude), p.section(TECHNICAL, technical));
     }
 
-    private static int rank(Candidate c) { return c.knew() == null ? 0 : c.knew() ? 2 : 1; }
-
-    /** Like the paper: the 1-mark questions first, then the 2-mark ones, subjects mixed. */
-    private Section section(String name, List<Candidate> questions) {
-        List<Candidate> order = new ArrayList<>(questions);
-        Collections.shuffle(order, random);
-        order.sort(Comparator.comparingInt(Candidate::marks));
-        return new Section(name, order.stream().map(c -> new Marked(c.id(), c.marks())).toList());
+    /** "85 marks of new chapters, 15 aptitude" */
+    static String mix(int no) {
+        int old = Mix.of(no).old().marks();
+        return (TECH.marks() - old) + " marks of new chapters, " + (old == 0 ? "" : old + " of the chapters before, ") + GA.marks() + " aptitude";
     }
 
-    private List<Candidate> take(Places places, Predicate<Candidate> of) {
-        Map<String, List<Candidate>> byChapter = pool.stream().filter(of).collect(Collectors.groupingBy(c -> c.subject() + "/" + c.chapter()));
-        Map<String, Double> weight = new HashMap<>();
-        byChapter.forEach((k, list) -> weight.put(k, Math.sqrt(list.size())));
+    /** Linked questions of two chapters are new when the later of the two is. */
+    private boolean isNew(Unit u) { return u.any(c -> mock.chapters().contains(c.key())) && u.all(c -> mock.chapters().contains(c.key()) || earlier.contains(c.key())); }
+
+    private boolean isOld(Unit u) { return u.all(c -> earlier.contains(c.key())); }
+
+    private static int rank(Candidate c) { return c.knew() == null ? 0 : c.knew() ? 2 : 1; }
+
+    private static double weakness(List<Candidate> chapter) {
+        long seen = chapter.stream().filter(c -> c.knew() != null).count(), wrong = chapter.stream().filter(c -> Boolean.FALSE.equals(c.knew())).count();
+        return (wrong + 1.0) / (seen + 2.0);
+    }
+
+    private static Places total(List<Unit> units) { return units.stream().map(Unit::places).reduce(new Places(0, 0), Places::plus); }
+
+    /** Like the paper: the 1-mark questions first, then the 2-mark ones, subjects mixed. */
+    private Section section(String name, List<Unit> units) {
+        List<Unit> order = new ArrayList<>(units);
+        Collections.shuffle(order, random);
+        order.sort(Comparator.comparing(u -> u.most(Candidate::marks)));
+        return new Section(name, order.stream().flatMap(u -> u.questions().stream()).map(c -> new Marked(c.id(), c.marks())).toList());
+    }
+
+    /** Fills the places from the chapters of {@code of}, by their size; with {@code lot}, by a draw where a chapter's chance is its size times this. */
+    private List<Unit> take(Places places, Predicate<Unit> of, ToDoubleFunction<String> lot) {
+        Map<String, List<Unit>> byChapter = units.stream().filter(of).collect(Collectors.groupingBy(this::chapterOf));
+        Map<String, Double> share = new HashMap<>();
+        byChapter.forEach((k, list) -> share.put(k, Math.sqrt(list.size()) * (lot == null ? 1 : lot.applyAsDouble(k))));
         Map<String, Integer> has = new HashMap<>();
-        List<Candidate> out = new ArrayList<>();
-        for (int i = 0; i < places.two() + places.one(); i++) {
-            int marks = i < places.two() ? 2 : 1;
-            List<String> chapters = new ArrayList<>(byChapter.keySet());
-            Collections.shuffle(chapters, random);
-            chapters.sort(Comparator.comparingDouble(k -> -weight.get(k) / (has.getOrDefault(k, 0) + 0.5)));
-            for (String k : chapters) {
-                Candidate c = byChapter.get(k).stream().filter(x -> x.marks() == marks && isFree(x)).findFirst().orElse(null);
-                if (c == null) continue;
-                taken.add(c.id());
-                has.merge(k, 1, Integer::sum);
-                out.add(c);
-                break;
-            }
+        List<Unit> out = new ArrayList<>();
+        Places left = places;
+        // the 2-mark ones first: some chapters have no other
+        for (int marks = 2; marks > 0; ) {
+            Unit next = next(byChapter, k -> share.get(k) / (has.getOrDefault(k, 0) + 0.5), lot != null, left, marks);
+            if (next == null) { marks--; continue; }
+            left = left.minus(next.places());
+            next.questions().forEach(c -> taken.add(c.id()));
+            has.merge(chapterOf(next), next.questions().size(), Integer::sum);
+            out.add(next);
         }
         return out;
     }
 
-    private boolean isFree(Candidate c) {
-        return !taken.contains(c.id()) && taken.stream().noneMatch(id -> same.alike(id, c.id()));
+    private Unit next(Map<String, List<Unit>> byChapter, ToDoubleFunction<String> turn, boolean lot, Places left, int marks) {
+        List<String> chapters = new ArrayList<>(byChapter.keySet());
+        Collections.shuffle(chapters, random);
+        Map<String, Double> order = new HashMap<>();
+        chapters.forEach(k -> order.put(k, lot ? Math.log(1 - random.nextDouble()) / turn.applyAsDouble(k) : turn.applyAsDouble(k)));
+        chapters.sort(Comparator.comparingDouble((String k) -> order.get(k)).reversed());
+        for (String k : chapters)
+            for (Unit u : byChapter.get(k)) {
+                Places p = u.places();
+                if (p.one() <= left.one() && p.two() <= left.two() && u.any(c -> c.marks() == marks) && isFree(u)) return u;
+            }
+        return null;
+    }
+
+    /** Where it counts: its new chapter, when it has one. */
+    private String chapterOf(Unit u) {
+        return u.questions().stream().map(Candidate::key).filter(mock.chapters()::contains).findFirst().orElse(u.questions().get(0).key());
+    }
+
+    /** Nothing nearly the same is in this mock, nor, for a question that is not asked again, in another growing one. */
+    private boolean isFree(Unit u) {
+        return u.all(c -> !taken.contains(c.id()) && taken.stream().noneMatch(id -> same.alike(id, c.id()))
+            && (c.used() || used.stream().noneMatch(id -> same.alike(id, c.id()))));
     }
 }

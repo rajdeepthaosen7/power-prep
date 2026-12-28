@@ -1,0 +1,8 @@
+title: Growing GATE mocks take the next chapters of every subject
+lines:
+  - "Mock 1 has the first chapters of all subjects, and each later mock has the next ones: 85, 75 and then 65 marks of new chapters."
+  - "The chapters before get 10 marks in mock 2 and 20 in the later ones, and questions you got wrong come first."
+links:
+  - page: /gate
+    label: GATE plan
+prs: [188]
