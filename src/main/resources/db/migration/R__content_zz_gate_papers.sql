@@ -6374,16 +6374,24 @@ Two questions for each graph: **When** does it start (this is in the step)? **At
 (T) All dc voltages normal, overall gain of the amplifier increases, $v_o$ increases
 
 (U) No change
-', '**Idea used:** capacitors block dc. So an open capacitor never changes the dc voltages; it only changes the signal path. A shorted resistor does change the dc voltages.
+', '**Answer: (D) a-S, b-R, c-T, d-Q.**
 
-1. (a) $C_1$ open: the signal cannot reach the first transistor. DC is normal and $v_o = 0$: **S**.
-2. (b) $C_3$ open: $C_3$ is the emitter bypass capacitor of the second stage. Without it, $R_{e2}$ gives negative feedback in that stage, its gain falls and $v_o$ falls: **R**.
-3. (c) $C_4$ open: $C_4$ and $R_f$ form the overall negative feedback path. If the path opens, there is no overall feedback, so the overall gain rises and $v_o$ rises: **T**.
-4. (d) $R_{C2}$ shorted: the collector of TR2 is tied to $V_{CC}$. $V_{CC}$ is a fixed voltage, so no signal can appear there: $v_o = 0$, **Q**.
+### The idea
+Capacitors block DC. So an open capacitor leaves all DC voltages normal and only changes the signal. A shorted resistor changes the DC.
 
-**Trap:** (a) and (d) both give $v_o = 0$. The difference is the dc voltage: normal in (a), collector at $V_{CC}$ in (d). In (c), P says only "marginally". Removing the overall feedback raises the gain a lot, so T is right.
+### This question, step by step
+1. C₁ open: no signal in: S
+2. C₃ (bypass) open: second stage weaker: R
+3. C₄ open: **negative feedback** gone: gain rises: T
+4. R_C2 shorted: collector at the supply, no output: Q. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(C)** "marginally": without feedback the gain rises a lot. The great trap.
+- **(B)**, **(A)** pairs swapped.
+
+```remember
+**Coupling C: signal dead. Bypass C: gain drops. Feedback C: gain rises.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate1994-q3.4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The figure shows a two-stage small signal transistor feedback amplifier. Match the defective component (a to d) with its probable effect on the circuit (P...'), stem_md = 'The figure shows a two-stage small signal transistor feedback amplifier. Match the defective component (a to d) with its probable effect on the circuit (P to U). (The paper asked for matched pairs; the four combined options are ours.)
@@ -6409,16 +6417,24 @@ Two questions for each graph: **When** does it start (this is in the step)? **At
 (T) All dc voltages normal, overall gain of the amplifier increases, $v_o$ increases
 
 (U) No change
-', solution_md = '**Idea used:** capacitors block dc. So an open capacitor never changes the dc voltages; it only changes the signal path. A shorted resistor does change the dc voltages.
+', solution_md = '**Answer: (D) a-S, b-R, c-T, d-Q.**
 
-1. (a) $C_1$ open: the signal cannot reach the first transistor. DC is normal and $v_o = 0$: **S**.
-2. (b) $C_3$ open: $C_3$ is the emitter bypass capacitor of the second stage. Without it, $R_{e2}$ gives negative feedback in that stage, its gain falls and $v_o$ falls: **R**.
-3. (c) $C_4$ open: $C_4$ and $R_f$ form the overall negative feedback path. If the path opens, there is no overall feedback, so the overall gain rises and $v_o$ rises: **T**.
-4. (d) $R_{C2}$ shorted: the collector of TR2 is tied to $V_{CC}$. $V_{CC}$ is a fixed voltage, so no signal can appear there: $v_o = 0$, **Q**.
+### The idea
+Capacitors block DC. So an open capacitor leaves all DC voltages normal and only changes the signal. A shorted resistor changes the DC.
 
-**Trap:** (a) and (d) both give $v_o = 0$. The difference is the dc voltage: normal in (a), collector at $V_{CC}$ in (d). In (c), P says only "marginally". Removing the overall feedback raises the gain a lot, so T is right.
+### This question, step by step
+1. C₁ open: no signal in: S
+2. C₃ (bypass) open: second stage weaker: R
+3. C₄ open: **negative feedback** gone: gain rises: T
+4. R_C2 shorted: collector at the supply, no output: Q. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(C)** "marginally": without feedback the gain rises a lot. The great trap.
+- **(B)**, **(A)** pairs swapped.
+
+```remember
+**Coupling C: signal dead. Bypass C: gain drops. Feedback C: gain rises.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate1994-q3.4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '3.4', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -6572,37 +6588,41 @@ Two questions for each graph: **When** does it start (this is in the step)? **At
     VALUES (subj, tid, 'The figure shows a non-inverting op-amp summer with $V1 = 2$ V and $V2 = -1$ V. The output voltage $V0 =$ V. (The paper gave no options; the four options...', 'The figure shows a non-inverting op-amp summer with $V_1 = 2$ V and $V_2 = -1$ V. The output voltage $V_0 =$ ______ V. (The paper gave no options; the four options are ours.)
 
 ![The inverting input is connected to ground through R and to the output through 2R. The non-inverting input is connected through R to +2 V, through R to −1 V, and through R to ground](fig:q-gate1994-4-15)
-', '**Idea used:** first find the voltage at the + input with a node equation. Then multiply it by the non-inverting gain $1 + \dfrac{R_f}{R_1}$.
+', '**Answer: (A) 1.**
 
-1. No current enters the op-amp. At the + input: $\dfrac{2 - V_+}{R} + \dfrac{-1 - V_+}{R} + \dfrac{0 - V_+}{R} = 0$.
-2. Multiply by $R$: $2 - 1 - 3V_+ = 0$.
-3. $V_+ = \dfrac{1}{3}$ V.
-4. Gain $= 1 + \dfrac{2R}{R} = 3$.
-5. $V_0 = 3 \times \dfrac{1}{3} = 1$ V.
+### The idea
+At the plus input three equal resistors meet: the mean of 2, −1 and 0. Then amplify.
 
-**Without a calculator:** three equal resistors meet at the + input, so $V_+$ is the average of 2, −1 and 0. A gain of 3 cancels the 3 of the average, so the output is just the sum $V_1 + V_2 = 1$ V.
+### This question
+$\dfrac13\cdot(1+2) = 1$ V. Option **(A)**.
 
-**Trap:** if you miss the resistor to ground, you average only two voltages and get 1.5 V.
+### Why not the others
+- **(B) 1.5** mean of only two. The great trap: the resistor to ground counts.
+- **(C)**, **(D)** no.
 
-**Answer: 1 V.**
+```remember
+**Equal resistors: mean value.**
+```
 ', 'READY', 'NAT', 1, 1, 2, 'REVIEWED', 'gate1994-q4.15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The figure shows a non-inverting op-amp summer with $V1 = 2$ V and $V2 = -1$ V. The output voltage $V0 =$ V. (The paper gave no options; the four options...'), stem_md = 'The figure shows a non-inverting op-amp summer with $V_1 = 2$ V and $V_2 = -1$ V. The output voltage $V_0 =$ ______ V. (The paper gave no options; the four options are ours.)
 
 ![The inverting input is connected to ground through R and to the output through 2R. The non-inverting input is connected through R to +2 V, through R to −1 V, and through R to ground](fig:q-gate1994-4-15)
-', solution_md = '**Idea used:** first find the voltage at the + input with a node equation. Then multiply it by the non-inverting gain $1 + \dfrac{R_f}{R_1}$.
+', solution_md = '**Answer: (A) 1.**
 
-1. No current enters the op-amp. At the + input: $\dfrac{2 - V_+}{R} + \dfrac{-1 - V_+}{R} + \dfrac{0 - V_+}{R} = 0$.
-2. Multiply by $R$: $2 - 1 - 3V_+ = 0$.
-3. $V_+ = \dfrac{1}{3}$ V.
-4. Gain $= 1 + \dfrac{2R}{R} = 3$.
-5. $V_0 = 3 \times \dfrac{1}{3} = 1$ V.
+### The idea
+At the plus input three equal resistors meet: the mean of 2, −1 and 0. Then amplify.
 
-**Without a calculator:** three equal resistors meet at the + input, so $V_+$ is the average of 2, −1 and 0. A gain of 3 cancels the 3 of the average, so the output is just the sum $V_1 + V_2 = 1$ V.
+### This question
+$\dfrac13\cdot(1+2) = 1$ V. Option **(A)**.
 
-**Trap:** if you miss the resistor to ground, you average only two voltages and get 1.5 V.
+### Why not the others
+- **(B) 1.5** mean of only two. The great trap: the resistor to ground counts.
+- **(C)**, **(D)** no.
 
-**Answer: 1 V.**
+```remember
+**Equal resistors: mean value.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1, nat_max = 1, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1994-q4.15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '4.15', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -7101,29 +7121,39 @@ Example: $G = \dfrac{s-2}{s+1}$, $H = \dfrac1{s-2}$: $T = \dfrac{s-2}{s+2}$ look
     VALUES (subj, tid, 'True or false? If two vectors $u$ and $v$ in a plane are linearly independent, then they cannot be collinear.', 'True or false?
 
 If two vectors $u$ and $v$ in a plane are linearly independent, then they cannot be collinear.
-', '**Idea used:** two vectors are collinear when one is a number times the other: $u = k\,v$.
+', '**Answer: (A) True.**
 
-1. If $u = k\,v$, then $u - k\,v = 0$ with a coefficient that is not zero.
-2. That is exactly the meaning of linearly **dependent**.
-3. So independent vectors cannot be collinear.
+### The idea
+Collinear = one is a multiple of the other = dependent.
 
-**Example:** $(1, 2)$ and $(2, 4)$ lie on one line and are dependent. $(1, 2)$ and $(2, 1)$ are independent; their determinant is $1\times1 - 2\times2 = -3 \ne 0$.
+### This question
+Independent, so not collinear: true. Option **(A)**.
 
-**Answer: True.**
+### Why not the others
+**(B)** the great trap: mixing up "independent" and "perpendicular". Not needed.
+
+```remember
+**Two vectors: dependent = in one line.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1994-q2.8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'True or false? If two vectors $u$ and $v$ in a plane are linearly independent, then they cannot be collinear.'), stem_md = 'True or false?
 
 If two vectors $u$ and $v$ in a plane are linearly independent, then they cannot be collinear.
-', solution_md = '**Idea used:** two vectors are collinear when one is a number times the other: $u = k\,v$.
+', solution_md = '**Answer: (A) True.**
 
-1. If $u = k\,v$, then $u - k\,v = 0$ with a coefficient that is not zero.
-2. That is exactly the meaning of linearly **dependent**.
-3. So independent vectors cannot be collinear.
+### The idea
+Collinear = one is a multiple of the other = dependent.
 
-**Example:** $(1, 2)$ and $(2, 4)$ lie on one line and are dependent. $(1, 2)$ and $(2, 1)$ are independent; their determinant is $1\times1 - 2\times2 = -3 \ne 0$.
+### This question
+Independent, so not collinear: true. Option **(A)**.
 
-**Answer: True.**
+### Why not the others
+**(B)** the great trap: mixing up "independent" and "perpendicular". Not needed.
+
+```remember
+**Two vectors: dependent = in one line.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q2.8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '2.8', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -7259,33 +7289,39 @@ Press a piezo crystal: charge appears by itself. A gas lighter sparks just so. A
     VALUES (subj, tid, 'True or false? A practical R-C sinusoidal oscillator is built using a positive feedback amplifier with a closed loop-gain slightly less than unity.', 'True or false?
 
 A practical R-C sinusoidal oscillator is built using a positive feedback amplifier with a closed loop-gain slightly less than unity.
-', '**Idea used:** Barkhausen''s condition. For steady oscillation the gain once round the loop is $A\beta = 1$ and the phase shift is $0°$.
+', '**Answer: (B) False.**
 
-1. If $A\beta < 1$, the signal is smaller after each trip round the loop, so the oscillation **dies out**.
-2. If $A\beta = 1$ exactly, it just continues. But parts drift, so this cannot be held.
-3. A practical oscillator makes $A\beta$ **slightly more than 1**. The oscillation starts from noise and grows, and the non-linearity of the amplifier then limits it.
+### The idea
+Slightly less than 1: each round the wave gets smaller and dies. A practical oscillator takes slightly **more** than 1; the amplifier''s own limits then hold it.
 
-**Example:** a Wien bridge has $\beta = \dfrac13$, so the amplifier gain is set a little above 3.
+### This question
+False. Option **(B)**.
 
-**Trap:** the statement is right except for one word: "less" should be "more".
+### Why not the others
+**(A)** the great trap: "exactly 1" is the ideal, so "slightly less" sounds near enough.
 
-**Answer: False.**
+```remember
+**Start above 1, settle at 1.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1994-q2.12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'True or false? A practical R-C sinusoidal oscillator is built using a positive feedback amplifier with a closed loop-gain slightly less than unity.'), stem_md = 'True or false?
 
 A practical R-C sinusoidal oscillator is built using a positive feedback amplifier with a closed loop-gain slightly less than unity.
-', solution_md = '**Idea used:** Barkhausen''s condition. For steady oscillation the gain once round the loop is $A\beta = 1$ and the phase shift is $0°$.
+', solution_md = '**Answer: (B) False.**
 
-1. If $A\beta < 1$, the signal is smaller after each trip round the loop, so the oscillation **dies out**.
-2. If $A\beta = 1$ exactly, it just continues. But parts drift, so this cannot be held.
-3. A practical oscillator makes $A\beta$ **slightly more than 1**. The oscillation starts from noise and grows, and the non-linearity of the amplifier then limits it.
+### The idea
+Slightly less than 1: each round the wave gets smaller and dies. A practical oscillator takes slightly **more** than 1; the amplifier''s own limits then hold it.
 
-**Example:** a Wien bridge has $\beta = \dfrac13$, so the amplifier gain is set a little above 3.
+### This question
+False. Option **(B)**.
 
-**Trap:** the statement is right except for one word: "less" should be "more".
+### Why not the others
+**(A)** the great trap: "exactly 1" is the ideal, so "slightly less" sounds near enough.
 
-**Answer: False.**
+```remember
+**Start above 1, settle at 1.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1994-q2.12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '2.12', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -7309,29 +7345,39 @@ A practical R-C sinusoidal oscillator is built using a positive feedback amplifi
     VALUES (subj, tid, 'True or false? An analog comparator is a high-gain amplifier whose output is always either in positive or in negative saturation.', 'True or false?
 
 An analog comparator is a high-gain amplifier whose output is always either in positive or in negative saturation.
-', '**Idea used:** a comparator is an op-amp used without negative feedback, so its full open-loop gain works on the input difference.
+', '**Answer: (A) True.**
 
-1. Take a gain of $10^5$ and a supply of $\pm15$ V.
-2. The output saturates when the difference is only $\dfrac{15}{10^5} = 0.15$ mV.
-3. Any real difference is larger than this. So the output is at $+V_{sat}$ when $v_+ > v_-$ and at $-V_{sat}$ when $v_+ < v_-$.
+### The idea
+With a gain of 100 000, a tenth of a millivolt already drives the output to its end.
 
-**Remember:** it only passes through the values in between for a moment, while it switches.
+### This question
+Without feedback nothing holds it in between: true. Option **(A)**.
 
-**Answer: True.**
+### Why not the others
+**(B)** in theory at exact equality; the great trap: in practice it never stays there.
+
+```remember
+**Comparator: a 1-bit ADC.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1994-q2.13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'True or false? An analog comparator is a high-gain amplifier whose output is always either in positive or in negative saturation.'), stem_md = 'True or false?
 
 An analog comparator is a high-gain amplifier whose output is always either in positive or in negative saturation.
-', solution_md = '**Idea used:** a comparator is an op-amp used without negative feedback, so its full open-loop gain works on the input difference.
+', solution_md = '**Answer: (A) True.**
 
-1. Take a gain of $10^5$ and a supply of $\pm15$ V.
-2. The output saturates when the difference is only $\dfrac{15}{10^5} = 0.15$ mV.
-3. Any real difference is larger than this. So the output is at $+V_{sat}$ when $v_+ > v_-$ and at $-V_{sat}$ when $v_+ < v_-$.
+### The idea
+With a gain of 100 000, a tenth of a millivolt already drives the output to its end.
 
-**Remember:** it only passes through the values in between for a moment, while it switches.
+### This question
+Without feedback nothing holds it in between: true. Option **(A)**.
 
-**Answer: True.**
+### Why not the others
+**(B)** in theory at exact equality; the great trap: in practice it never stays there.
+
+```remember
+**Comparator: a 1-bit ADC.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q2.13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '2.13', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -13038,26 +13084,42 @@ Depleted of **free** charges, full of **fixed** charges. n side: plus. p side: m
 resistor $R_e$ with a bypass capacitor $C_e$), the ratio of small signal voltage gain when the emitter resistor $R_e$
 is bypassed by the capacitor $C_e$ to when it is not bypassed (assuming simplified approximate h-parameter model for
 the transistor) is
-', '**Idea used:** an unbypassed $R_e$ appears in the base circuit as $(1 + h_{fe})R_e$.
+', '**Answer: (D) $1 + \dfrac{(1 + h_{fe})R_e}{h_{ie}}$.**
 
-1. Bypassed: $A_1 = -\dfrac{h_{fe}R_C}{h_{ie}}$.
-2. Not bypassed: $A_2 = -\dfrac{h_{fe}R_C}{h_{ie} + (1 + h_{fe})R_e}$.
-3. $\dfrac{A_1}{A_2} = \dfrac{h_{ie} + (1 + h_{fe})R_e}{h_{ie}} = 1 + \dfrac{(1 + h_{fe})R_e}{h_{ie}}$.
+### The idea
+Seen from the base, a free $R_e$ looks $(1+h_{fe})$ times larger, in series with $h_{ie}$.
 
-**Answer: (D).**
+### This question
+$\dfrac{h_{ie}+(1+h_{fe})R_e}{h_{ie}}$: option **(D)**.
+
+### Why not the others
+- **(C)** without the 1. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**R_e free: less gain, but steadier and a higher input resistance.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1996-q1.46', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In a common-emitter transistor amplifier (voltage divider bias $R1$, $R2$; collector resistor $RC$; emitter resistor $Re$ with a bypass capacitor $Ce$), the...'), stem_md = 'In a common-emitter transistor amplifier (voltage divider bias $R_1$, $R_2$; collector resistor $R_C$; emitter
 resistor $R_e$ with a bypass capacitor $C_e$), the ratio of small signal voltage gain when the emitter resistor $R_e$
 is bypassed by the capacitor $C_e$ to when it is not bypassed (assuming simplified approximate h-parameter model for
 the transistor) is
-', solution_md = '**Idea used:** an unbypassed $R_e$ appears in the base circuit as $(1 + h_{fe})R_e$.
+', solution_md = '**Answer: (D) $1 + \dfrac{(1 + h_{fe})R_e}{h_{ie}}$.**
 
-1. Bypassed: $A_1 = -\dfrac{h_{fe}R_C}{h_{ie}}$.
-2. Not bypassed: $A_2 = -\dfrac{h_{fe}R_C}{h_{ie} + (1 + h_{fe})R_e}$.
-3. $\dfrac{A_1}{A_2} = \dfrac{h_{ie} + (1 + h_{fe})R_e}{h_{ie}} = 1 + \dfrac{(1 + h_{fe})R_e}{h_{ie}}$.
+### The idea
+Seen from the base, a free $R_e$ looks $(1+h_{fe})$ times larger, in series with $h_{ie}$.
 
-**Answer: (D).**
+### This question
+$\dfrac{h_{ie}+(1+h_{fe})R_e}{h_{ie}}$: option **(D)**.
+
+### Why not the others
+- **(C)** without the 1. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**R_e free: less gain, but steadier and a higher input resistance.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1996-q1.46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '1.46', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -13382,21 +13444,39 @@ Balanced drops, and the three currents'' fields cancel far away. Option **(A)**.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The voltage series feedback in a feedback amplifier leads to', 'The voltage series feedback in a feedback amplifier leads to
-', '**Idea used:** negative feedback trades gain for better behaviour. Voltage-series feedback raises input resistance and lowers output resistance.
+', '**Answer: (A) increase in band width, while the voltage gain becomes less sensitive to variations in components and device characteristics.**
 
-1. Bandwidth rises by $(1 + A\beta)$, and the gain becomes about $1/\beta$, so it hardly depends on the device.
-2. (B) and (D) have the input resistance going the wrong way; (C) has distortion going the wrong way.
+### The idea
+Negative feedback: give away gain, get everything else better.
 
-**Answer: (A).**
+### This question
+Voltage series: input resistance up, output resistance down, wider band, steadier. Option **(A)**.
+
+### Why not the others
+- **(B)** the gain falls, right, but input resistance rises. The great trap.
+- **(C)** distortion falls. **(D)** both wrong.
+
+```remember
+**Series at the input: up. Shunt: down.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1996-q2.6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The voltage series feedback in a feedback amplifier leads to'), stem_md = 'The voltage series feedback in a feedback amplifier leads to
-', solution_md = '**Idea used:** negative feedback trades gain for better behaviour. Voltage-series feedback raises input resistance and lowers output resistance.
+', solution_md = '**Answer: (A) increase in band width, while the voltage gain becomes less sensitive to variations in components and device characteristics.**
 
-1. Bandwidth rises by $(1 + A\beta)$, and the gain becomes about $1/\beta$, so it hardly depends on the device.
-2. (B) and (D) have the input resistance going the wrong way; (C) has distortion going the wrong way.
+### The idea
+Negative feedback: give away gain, get everything else better.
 
-**Answer: (A).**
+### This question
+Voltage series: input resistance up, output resistance down, wider band, steadier. Option **(A)**.
+
+### Why not the others
+- **(B)** the gain falls, right, but input resistance rises. The great trap.
+- **(C)** distortion falls. **(D)** both wrong.
+
+```remember
+**Series at the input: up. Shunt: down.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1996-q2.6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '2.6', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -13644,31 +13724,41 @@ Two equal resistors into one point: take the **average**. Non-inverting gain: $1
     VALUES (subj, tid, 'Let the magnitude of the gain in the inverting op-amp amplifier circuit shown be $x$ with switch S1 open. When the switch S1 is closed, the magnitude of...', 'Let the magnitude of the gain in the inverting op-amp amplifier circuit shown be $x$ with switch S1 open. When the switch S1 is closed, the magnitude of gain becomes
 
 ![Inverting amplifier with input resistor R. The feedback path is two resistors R in series; switch S1 is across the second one](fig:q-gate1996-1-47)
-', '**Idea used:** the inverting gain has the magnitude $\dfrac{R_f}{R_1}$, where $R_f$ is the total resistance in the feedback path.
+', '**Answer: (A) $x/2$.**
 
-1. S1 open: $R_f = R + R = 2R$. Gain $x = \dfrac{2R}{R} = 2$.
-2. S1 closed: the second resistor is shorted. $R_f = R$.
-3. New gain $= \dfrac{R}{R} = 1$.
-4. $1 = \dfrac{x}{2}$.
+### The idea
+Gain = feedback resistor ÷ input resistor. The switch takes away half of the feedback.
 
-**Quick elimination:** a **magnitude** cannot be negative, so (B) and (D) are out. Closing the switch lowers $R_f$, so the gain falls: (A).
+### This question
+From 2 to 1: half. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(C)** the wrong way. The great trap.
+- **(B)**, **(D)** a size is never negative.
+
+```remember
+**Less feedback resistance = more feedback = less gain.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1996-q1.47', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Let the magnitude of the gain in the inverting op-amp amplifier circuit shown be $x$ with switch S1 open. When the switch S1 is closed, the magnitude of...'), stem_md = 'Let the magnitude of the gain in the inverting op-amp amplifier circuit shown be $x$ with switch S1 open. When the switch S1 is closed, the magnitude of gain becomes
 
 ![Inverting amplifier with input resistor R. The feedback path is two resistors R in series; switch S1 is across the second one](fig:q-gate1996-1-47)
-', solution_md = '**Idea used:** the inverting gain has the magnitude $\dfrac{R_f}{R_1}$, where $R_f$ is the total resistance in the feedback path.
+', solution_md = '**Answer: (A) $x/2$.**
 
-1. S1 open: $R_f = R + R = 2R$. Gain $x = \dfrac{2R}{R} = 2$.
-2. S1 closed: the second resistor is shorted. $R_f = R$.
-3. New gain $= \dfrac{R}{R} = 1$.
-4. $1 = \dfrac{x}{2}$.
+### The idea
+Gain = feedback resistor ÷ input resistor. The switch takes away half of the feedback.
 
-**Quick elimination:** a **magnitude** cannot be negative, so (B) and (D) are out. Closing the switch lowers $R_f$, so the gain falls: (A).
+### This question
+From 2 to 1: half. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(C)** the wrong way. The great trap.
+- **(B)**, **(D)** a size is never negative.
+
+```remember
+**Less feedback resistance = more feedback = less gain.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1996-q1.47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '1.47', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -13941,17 +14031,21 @@ Instructions: (a) ANA r, (b) XRA r, (c) CMP r
 | (R) | unchanged | SET | RESET |
 | (S) | may change | RESET | RESET |
 | (T) | may change | RESET | SET |
-', '**Idea used:** ANA and XRA put their result in the accumulator. CMP only compares: it subtracts inside, sets the flags and throws the result away.
+', '**Answer: (A) a-T, b-S, c-P.**
 
-1. **ANA r** (AND with the accumulator): the accumulator may change. CY is always reset. In the 8085, AC is always **set**. This is **T**.
-2. **XRA r** (XOR with the accumulator): the accumulator may change. CY and AC are both reset. This is **S**.
-3. **CMP r** (compare): the accumulator is unchanged. CY is set only when A is less than r, so it **may be** set. This is **P**.
+### The idea
+AND and XOR write into the accumulator; there is never a carry: CY = 0. CMP only looks: the accumulator stays.
 
-**Memory aid:** in the 8085, **A**ND sets **A**C. OR and XOR clear both flags.
+### This question
+In the 8085 ANA sets AC, XRA clears it. Option **(A)**.
 
-**Trap:** rows Q and R say that CY is always SET. A comparison can go either way, so they cannot be right for CMP.
+### Why not the others
+- **(B)** AC swapped. The great trap.
+- **(C)**, **(D)** CMP does not always set CY.
 
-**Answer: (A).**
+```remember
+**ANA: AC = 1. XRA, ORA: AC = 0. CMP: CY = 1 if A is smaller.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1996-q3.4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In an 8085 microprocessor, the following instructions may result in a change of accumulator contents and a change in status flags. Choose the correct match...'), stem_md = 'In an 8085 microprocessor, the following instructions may result in a change of accumulator contents and a change in status flags. Choose the correct match for each instruction. (The paper asked for matched pairs; the four combined options are ours.)
@@ -13965,17 +14059,21 @@ Instructions: (a) ANA r, (b) XRA r, (c) CMP r
 | (R) | unchanged | SET | RESET |
 | (S) | may change | RESET | RESET |
 | (T) | may change | RESET | SET |
-', solution_md = '**Idea used:** ANA and XRA put their result in the accumulator. CMP only compares: it subtracts inside, sets the flags and throws the result away.
+', solution_md = '**Answer: (A) a-T, b-S, c-P.**
 
-1. **ANA r** (AND with the accumulator): the accumulator may change. CY is always reset. In the 8085, AC is always **set**. This is **T**.
-2. **XRA r** (XOR with the accumulator): the accumulator may change. CY and AC are both reset. This is **S**.
-3. **CMP r** (compare): the accumulator is unchanged. CY is set only when A is less than r, so it **may be** set. This is **P**.
+### The idea
+AND and XOR write into the accumulator; there is never a carry: CY = 0. CMP only looks: the accumulator stays.
 
-**Memory aid:** in the 8085, **A**ND sets **A**C. OR and XOR clear both flags.
+### This question
+In the 8085 ANA sets AC, XRA clears it. Option **(A)**.
 
-**Trap:** rows Q and R say that CY is always SET. A comparison can go either way, so they cannot be right for CMP.
+### Why not the others
+- **(B)** AC swapped. The great trap.
+- **(C)**, **(D)** CMP does not always set CY.
 
-**Answer: (A).**
+```remember
+**ANA: AC = 1. XRA, ORA: AC = 0. CMP: CY = 1 if A is smaller.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1996-q3.4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '3.4', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -14962,22 +15060,42 @@ $\dfrac{0.1}{9\times10^9} = 11.1$ pF. Option **(B)**.
 paper gave no options; these four are ours.)
 
 ![An op-amp with its non-inverting input grounded; inputs of 1 V and 2 V go to the inverting input, each through 1 kilo-ohm, and 1 kilo-ohm is connected from the output to the inverting input](fig:q-gate1997-2-12)
-', '**Idea used:** inverting summer: $V_o = -R_f\left(\dfrac{V_1}{R_1} + \dfrac{V_2}{R_2}\right)$.
+', '**Answer: (A) summing amplifier (adder); −3 V.**
 
-1. All resistors are 1 kΩ: $V_o = -(1 + 2) = -3$ V.
+### The idea
+Both currents meet at the 0 V point and go on together through the feedback resistor.
 
-**Answer: (A).**
+### This question
+$1+2 = 3$ mA: −3 V. Option **(A)**.
+
+### Why not the others
+- **(B)** the sign. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**The virtual ground keeps the inputs apart.** As in a sound mixer.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1997-q2.12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The circuit shown in the figure acts as a and for the given inputs, its output voltage is V. (The paper gave no options; these four are ours.)'), stem_md = 'The circuit shown in the figure acts as a ______ and for the given inputs, its output voltage is ______ V. (The
 paper gave no options; these four are ours.)
 
 ![An op-amp with its non-inverting input grounded; inputs of 1 V and 2 V go to the inverting input, each through 1 kilo-ohm, and 1 kilo-ohm is connected from the output to the inverting input](fig:q-gate1997-2-12)
-', solution_md = '**Idea used:** inverting summer: $V_o = -R_f\left(\dfrac{V_1}{R_1} + \dfrac{V_2}{R_2}\right)$.
+', solution_md = '**Answer: (A) summing amplifier (adder); −3 V.**
 
-1. All resistors are 1 kΩ: $V_o = -(1 + 2) = -3$ V.
+### The idea
+Both currents meet at the 0 V point and go on together through the feedback resistor.
 
-**Answer: (A).**
+### This question
+$1+2 = 3$ mA: −3 V. Option **(A)**.
+
+### Why not the others
+- **(B)** the sign. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**The virtual ground keeps the inputs apart.** As in a sound mixer.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1997-q2.12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '2.12', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -16194,37 +16312,41 @@ A capacitor divider: 1 pF above, 1 µF below. Nearly all voltage lies on the tin
     VALUES (subj, tid, 'The range of addresses for which the memory chip shown in the figure will be selected is to . (The paper gave no options; these four are ours.)', 'The range of addresses for which the memory chip shown in the figure will be selected is ______ to ______. (The paper gave no options; these four are ours.)
 
 ![Address lines A0 to A10 go to a static RAM chip. A11 and A12 feed one AND gate; A13, A14 and A15 feed another AND gate. The two outputs feed a third gate that drives the chip select CS](fig:q-gate1997-2-14)
-', '**Idea used:** the lines that go to the chip choose a cell **inside** the chip. The other lines go through gates and decide **when** the chip is selected.
+', '**Answer: (C) F800H to FFFFH.**
 
-1. The chip gets A0 to A10: 11 lines. So it has $2^{11} = 2048$ cells (2K).
-2. The gates need A11, A12, A13, A14 and A15 all equal to 1.
-3. Lowest address: A15 to A11 $= 11111$ and A10 to A0 all 0.
-4. In groups of four: $1111\ 1000\ 0000\ 0000 =$ F800H.
-5. Highest address: all sixteen bits 1: $1111\ 1111\ 1111\ 1111 =$ FFFFH.
+### The idea
+A0 to A10 choose the cell inside. A11 to A15 must all be 1 to wake the chip.
 
-**Quick check:** FFFFH − F800H + 1 = 800H = 2048 cells. This matches 11 address lines.
+### This question
+1111 1**000** 0000 0000 to all ones. Option **(C)**.
 
-**Trap:** option (D) covers only 1K. Count the lines from A**0**: A0 to A10 is 11 lines, not 10.
+### Why not the others
+- **(B)** A11 = 0. The great trap.
+- **(D)** only 1K; 11 lines make 2K. **(A)** no.
 
-**Answer: (C).**
+```remember
+**11 lines: 2048 = 0800H places.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1997-q2.14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The range of addresses for which the memory chip shown in the figure will be selected is to . (The paper gave no options; these four are ours.)'), stem_md = 'The range of addresses for which the memory chip shown in the figure will be selected is ______ to ______. (The paper gave no options; these four are ours.)
 
 ![Address lines A0 to A10 go to a static RAM chip. A11 and A12 feed one AND gate; A13, A14 and A15 feed another AND gate. The two outputs feed a third gate that drives the chip select CS](fig:q-gate1997-2-14)
-', solution_md = '**Idea used:** the lines that go to the chip choose a cell **inside** the chip. The other lines go through gates and decide **when** the chip is selected.
+', solution_md = '**Answer: (C) F800H to FFFFH.**
 
-1. The chip gets A0 to A10: 11 lines. So it has $2^{11} = 2048$ cells (2K).
-2. The gates need A11, A12, A13, A14 and A15 all equal to 1.
-3. Lowest address: A15 to A11 $= 11111$ and A10 to A0 all 0.
-4. In groups of four: $1111\ 1000\ 0000\ 0000 =$ F800H.
-5. Highest address: all sixteen bits 1: $1111\ 1111\ 1111\ 1111 =$ FFFFH.
+### The idea
+A0 to A10 choose the cell inside. A11 to A15 must all be 1 to wake the chip.
 
-**Quick check:** FFFFH − F800H + 1 = 800H = 2048 cells. This matches 11 address lines.
+### This question
+1111 1**000** 0000 0000 to all ones. Option **(C)**.
 
-**Trap:** option (D) covers only 1K. Count the lines from A**0**: A0 to A10 is 11 lines, not 10.
+### Why not the others
+- **(B)** A11 = 0. The great trap.
+- **(D)** only 1K; 11 lines make 2K. **(A)** no.
 
-**Answer: (C).**
+```remember
+**11 lines: 2048 = 0800H places.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1997-q2.14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '2.14', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -18020,13 +18142,21 @@ Blocked rotor: induction motor. Sumpner (back to back): transformer. Swinburne (
 Functions: (P) High-pass filter; (Q) Amplifier; (R) Comparator; (S) Low-pass filter.
 
 ![(a) The input goes through a resistor to the inverting input; the non-inverting input is held at a fixed voltage by a resistor divider from Vcc; there is no feedback. (b) The input goes through a resistor to the inverting input; a resistor and a capacitor in parallel are connected from the output back to the inverting input. (c) The input goes through two capacitors in series to the non-inverting input, which goes to ground through a resistor; a resistor goes from the junction of the capacitors to the output; the output is tied to the inverting input](fig:q-gate1998-2-23)
-', '**Idea used:** no feedback = comparator; capacitor in the feedback path = low-pass; capacitors in the signal path = high-pass.
+', '**Answer: (C) a-R, b-S, c-P.**
 
-1. (a) Open loop, compared with a fixed reference: **comparator** (R).
-2. (b) Inverting amplifier with C across $R_f$: at high frequency C shorts the feedback and the gain falls: **low-pass filter** (S).
-3. (c) Series capacitors block low frequencies, and the op-amp is a voltage follower (Sallen-Key form): **high-pass filter** (P).
+### The idea
+No feedback: comparator. Capacitor across the feedback: high tones are lost: low-pass. Capacitors in the way of the signal: low tones are blocked: high-pass.
 
-**Answer: (C) a-R, b-S, c-P.**
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(B)** low and high swapped. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**Ask: what is C at 0 Hz (open) and at very high (wire)?**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1998-q2.23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Match each op-amp circuit (a), (b), (c) in the figure with its function. Functions: (P) High-pass filter; (Q) Amplifier; (R) Comparator; (S) Low-pass filter.'), stem_md = 'Match each op-amp circuit (a), (b), (c) in the figure with its function.
@@ -18034,13 +18164,21 @@ Functions: (P) High-pass filter; (Q) Amplifier; (R) Comparator; (S) Low-pass fil
 Functions: (P) High-pass filter; (Q) Amplifier; (R) Comparator; (S) Low-pass filter.
 
 ![(a) The input goes through a resistor to the inverting input; the non-inverting input is held at a fixed voltage by a resistor divider from Vcc; there is no feedback. (b) The input goes through a resistor to the inverting input; a resistor and a capacitor in parallel are connected from the output back to the inverting input. (c) The input goes through two capacitors in series to the non-inverting input, which goes to ground through a resistor; a resistor goes from the junction of the capacitors to the output; the output is tied to the inverting input](fig:q-gate1998-2-23)
-', solution_md = '**Idea used:** no feedback = comparator; capacitor in the feedback path = low-pass; capacitors in the signal path = high-pass.
+', solution_md = '**Answer: (C) a-R, b-S, c-P.**
 
-1. (a) Open loop, compared with a fixed reference: **comparator** (R).
-2. (b) Inverting amplifier with C across $R_f$: at high frequency C shorts the feedback and the gain falls: **low-pass filter** (S).
-3. (c) Series capacitors block low frequencies, and the op-amp is a voltage follower (Sallen-Key form): **high-pass filter** (P).
+### The idea
+No feedback: comparator. Capacitor across the feedback: high tones are lost: low-pass. Capacitors in the way of the signal: low tones are blocked: high-pass.
 
-**Answer: (C) a-R, b-S, c-P.**
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(B)** low and high swapped. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**Ask: what is C at 0 Hz (open) and at very high (wire)?**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1998-q2.23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '2.23', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -18253,14 +18391,21 @@ $\bar X+\bar Y$ = NAND. $XY$ = carry of a half adder. $\bar X\bar Y$ = NOR. Opti
 Characteristics: (A) $V_{EB,max}$; (B) $V_{CB,max}$; (C) $V_{CE,sat}$.
 
 Values: (P) 0.7 V; (Q) 0.2 V; (R) 6 V; (S) 50 V.
-', '**Idea used:** typical small-signal transistor ratings.
+', '**Answer: (C) A-R, B-S, C-Q.**
 
-1. The emitter is heavily doped, so the emitter-base junction breaks down at a low reverse voltage: $V_{EB,max} \approx$ **6 V** (R).
-2. The collector-base junction is lightly doped on the collector side and withstands much more: $V_{CB,max} \approx$ **50 V** (S).
-3. In saturation $V_{CE} \approx$ **0.2 V** (Q).
-4. 0.7 V is $V_{BE}$ when conducting, not asked.
+### The idea
+The emitter is strongly doped: its junction breaks down early, at about 6 V. The collector is lightly doped: it holds 50.
 
-**Answer: (C) A-R, B-S, C-Q.**
+### This question
+Saturated: 0.2 V. Option **(C)**.
+
+### Why not the others
+- **(A)** 0.7 V: forward, not the reverse limit. The great trap.
+- **(B)** swapped. **(D)** no.
+
+```remember
+**That is why emitter and collector must not be exchanged.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1998-q2.25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An NPN silicon transistor is meant for low-current audio amplification. Match its characteristics with their values. Characteristics: (A) $V{EB,max}$; (B)...'), stem_md = 'An NPN silicon transistor is meant for low-current audio amplification. Match its characteristics with their values.
@@ -18268,14 +18413,21 @@ Values: (P) 0.7 V; (Q) 0.2 V; (R) 6 V; (S) 50 V.
 Characteristics: (A) $V_{EB,max}$; (B) $V_{CB,max}$; (C) $V_{CE,sat}$.
 
 Values: (P) 0.7 V; (Q) 0.2 V; (R) 6 V; (S) 50 V.
-', solution_md = '**Idea used:** typical small-signal transistor ratings.
+', solution_md = '**Answer: (C) A-R, B-S, C-Q.**
 
-1. The emitter is heavily doped, so the emitter-base junction breaks down at a low reverse voltage: $V_{EB,max} \approx$ **6 V** (R).
-2. The collector-base junction is lightly doped on the collector side and withstands much more: $V_{CB,max} \approx$ **50 V** (S).
-3. In saturation $V_{CE} \approx$ **0.2 V** (Q).
-4. 0.7 V is $V_{BE}$ when conducting, not asked.
+### The idea
+The emitter is strongly doped: its junction breaks down early, at about 6 V. The collector is lightly doped: it holds 50.
 
-**Answer: (C) A-R, B-S, C-Q.**
+### This question
+Saturated: 0.2 V. Option **(C)**.
+
+### Why not the others
+- **(A)** 0.7 V: forward, not the reverse limit. The great trap.
+- **(B)** swapped. **(D)** no.
+
+```remember
+**That is why emitter and collector must not be exchanged.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1998-q2.25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '2.25', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -18495,33 +18647,39 @@ Only 11 is in the list. Option **(C)**.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, '$A = \begin{bmatrix} 5 & 0 & 2 \\ 0 & 3 & 0 \\ 2 & 0 & 1 \end{bmatrix}$. The inverse of $A$ is', '$A = \begin{bmatrix} 5 & 0 & 2 \\ 0 & 3 & 0 \\ 2 & 0 & 1 \end{bmatrix}$. The inverse of $A$ is
-', '**Idea used:** the middle row and column stand alone (all other entries are zero). So the matrix splits into a single number 3 and the 2 × 2 matrix $\begin{bmatrix} 5 & 2 \\ 2 & 1 \end{bmatrix}$. Invert each part separately.
+', '**Answer: (A) $\begin{bmatrix} 1 & 0 & -2 \\ 0 & \frac{1}{3} & 0 \\ -2 & 0 & 5 \end{bmatrix}$.**
 
-1. Inverse of 3: $\dfrac{1}{3}$.
-2. Determinant of the 2 × 2 part: $5 \times 1 - 2 \times 2 = 1$.
-3. Its inverse: exchange the diagonal entries, change the sign of the others, divide by the determinant: $\begin{bmatrix} 1 & -2 \\ -2 & 5 \end{bmatrix}$.
-4. Put the parts back in their places: $\begin{bmatrix} 1 & 0 & -2 \\ 0 & \frac{1}{3} & 0 \\ -2 & 0 & 5 \end{bmatrix}$.
+### The idea
+The 3 stands alone: ⅓. The rest is a 2 × 2: swap the diagonal, change the signs, divide by the determinant $5-4 = 1$.
 
-**Quick check:** first row of $A$ times first column of the answer: $5 \times 1 + 0 + 2 \times (-2) = 1$. Good.
+### This question
+Option **(A)**.
 
-**Trap:** you cannot invert a matrix by inverting each entry. That gives (C) or (D).
+### Why not the others
+- **(C)**, **(D)** each element turned over. The great trap.
+- **(B)** no.
 
-**Answer: (A).**
+```remember
+$\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1} = \dfrac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1998-q2.15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), '$A = \begin{bmatrix} 5 & 0 & 2 \\ 0 & 3 & 0 \\ 2 & 0 & 1 \end{bmatrix}$. The inverse of $A$ is'), stem_md = '$A = \begin{bmatrix} 5 & 0 & 2 \\ 0 & 3 & 0 \\ 2 & 0 & 1 \end{bmatrix}$. The inverse of $A$ is
-', solution_md = '**Idea used:** the middle row and column stand alone (all other entries are zero). So the matrix splits into a single number 3 and the 2 × 2 matrix $\begin{bmatrix} 5 & 2 \\ 2 & 1 \end{bmatrix}$. Invert each part separately.
+', solution_md = '**Answer: (A) $\begin{bmatrix} 1 & 0 & -2 \\ 0 & \frac{1}{3} & 0 \\ -2 & 0 & 5 \end{bmatrix}$.**
 
-1. Inverse of 3: $\dfrac{1}{3}$.
-2. Determinant of the 2 × 2 part: $5 \times 1 - 2 \times 2 = 1$.
-3. Its inverse: exchange the diagonal entries, change the sign of the others, divide by the determinant: $\begin{bmatrix} 1 & -2 \\ -2 & 5 \end{bmatrix}$.
-4. Put the parts back in their places: $\begin{bmatrix} 1 & 0 & -2 \\ 0 & \frac{1}{3} & 0 \\ -2 & 0 & 5 \end{bmatrix}$.
+### The idea
+The 3 stands alone: ⅓. The rest is a 2 × 2: swap the diagonal, change the signs, divide by the determinant $5-4 = 1$.
 
-**Quick check:** first row of $A$ times first column of the answer: $5 \times 1 + 0 + 2 \times (-2) = 1$. Good.
+### This question
+Option **(A)**.
 
-**Trap:** you cannot invert a matrix by inverting each entry. That gives (C) or (D).
+### Why not the others
+- **(C)**, **(D)** each element turned over. The great trap.
+- **(B)** no.
 
-**Answer: (A).**
+```remember
+$\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1} = \dfrac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1998-q2.15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '2.15', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -19041,31 +19199,41 @@ Unit questions: write the definition, then put in the units. No learning by hear
     VALUES (subj, tid, 'An enhancement type n-channel MOSFET is represented by the symbol', 'An enhancement type n-channel MOSFET is represented by the symbol
 
 ![Four FET symbols. (a) gate plate, channel drawn as three broken pieces, arrow on the middle (substrate) lead pointing in towards the channel. (b) the same broken channel, arrow on the substrate lead pointing out, away from the channel. (c) gate plate, channel drawn as one solid line, arrow on the source lead pointing in towards the channel. (d) a JFET: gate lead with an arrow pointing into a solid channel](fig:q-gate1999-1-5)
-', '**Idea used:** in a MOSFET symbol the channel line tells the type and the arrow tells the channel.
+', '**Answer: (A) broken channel, substrate arrow pointing in.**
 
-1. **Broken** channel line = **enhancement** type (no channel until the gate makes one). A **solid** line = depletion
-   type (the channel is already there).
-2. The arrow is on the p-n junction between substrate and channel and points from p to n. Arrow **in** = n-channel;
-   arrow out = p-channel.
-3. (a) is broken with the arrow in: enhancement, n-channel. (b) is enhancement p-channel; (c) has a solid channel,
-   so it is a depletion type; (d) has the arrow on the gate with no insulating gap, so it is a JFET.
+### The idea
+Broken line: no channel yet, the gate must make it: enhancement. Arrow from p to n: inwards = the channel is n.
 
-**Answer: (A).**
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B)** p-channel. The great trap.
+- **(C)** solid: depletion. **(D)** JFET.
+
+```remember
+**Broken = enhancement. Arrow iN = N.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1999-q1.5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An enhancement type n-channel MOSFET is represented by the symbol'), stem_md = 'An enhancement type n-channel MOSFET is represented by the symbol
 
 ![Four FET symbols. (a) gate plate, channel drawn as three broken pieces, arrow on the middle (substrate) lead pointing in towards the channel. (b) the same broken channel, arrow on the substrate lead pointing out, away from the channel. (c) gate plate, channel drawn as one solid line, arrow on the source lead pointing in towards the channel. (d) a JFET: gate lead with an arrow pointing into a solid channel](fig:q-gate1999-1-5)
-', solution_md = '**Idea used:** in a MOSFET symbol the channel line tells the type and the arrow tells the channel.
+', solution_md = '**Answer: (A) broken channel, substrate arrow pointing in.**
 
-1. **Broken** channel line = **enhancement** type (no channel until the gate makes one). A **solid** line = depletion
-   type (the channel is already there).
-2. The arrow is on the p-n junction between substrate and channel and points from p to n. Arrow **in** = n-channel;
-   arrow out = p-channel.
-3. (a) is broken with the arrow in: enhancement, n-channel. (b) is enhancement p-channel; (c) has a solid channel,
-   so it is a depletion type; (d) has the arrow on the gate with no insulating gap, so it is a JFET.
+### The idea
+Broken line: no channel yet, the gate must make it: enhancement. Arrow from p to n: inwards = the channel is n.
 
-**Answer: (A).**
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B)** p-channel. The great trap.
+- **(C)** solid: depletion. **(D)** JFET.
+
+```remember
+**Broken = enhancement. Arrow iN = N.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1999-q1.5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1999'), '1.5', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -21384,23 +21552,41 @@ Flat then **up** = zero = $(1 + jf/f_1)$. Flat then **down** = pole = $1/(1 + jf
     VALUES (subj, tid, 'The output voltage $V0$ of the ideal op-amp circuit in the figure is equal to', 'The output voltage $V_0$ of the ideal op-amp circuit in the figure is equal to
 
 ![An ideal op-amp works from +5 V and -5 V supplies. Its non-inverting input is grounded, a 1 mA current source pushes current into the inverting input node, and a 1 kohm resistor is connected from the inverting input to the output, where V0 is taken](fig:q-gate2000-1-3)
-', '**Idea used:** the inverting input is a virtual ground and takes no current, so all of the 1 mA flows through the feedback resistor.
+', '**Answer: (D) −1 V.**
 
-1. Current flows from the inverting input (0 V) through 1 kΩ to the output.
-2. $V_0 = 0 - 1\text{ mA} \times 1\text{ kΩ} = $ **−1 V** (within the ±5 V supply, so no saturation).
+### The idea
+The op-amp takes no current. So 1 mA must go on through the resistor, from 0 V down to the output.
 
-**Answer: (D) −1 V.**
+### This question
+$0-1 = -1$ V. Option **(D)**.
+
+### Why not the others
+- **(C) +1** the sign. The great trap.
+- **(A)**, **(B)** only when overloaded.
+
+```remember
+**Current to voltage: V = −I·R.** For photo diodes.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2000-q1.3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The output voltage $V0$ of the ideal op-amp circuit in the figure is equal to'), stem_md = 'The output voltage $V_0$ of the ideal op-amp circuit in the figure is equal to
 
 ![An ideal op-amp works from +5 V and -5 V supplies. Its non-inverting input is grounded, a 1 mA current source pushes current into the inverting input node, and a 1 kohm resistor is connected from the inverting input to the output, where V0 is taken](fig:q-gate2000-1-3)
-', solution_md = '**Idea used:** the inverting input is a virtual ground and takes no current, so all of the 1 mA flows through the feedback resistor.
+', solution_md = '**Answer: (D) −1 V.**
 
-1. Current flows from the inverting input (0 V) through 1 kΩ to the output.
-2. $V_0 = 0 - 1\text{ mA} \times 1\text{ kΩ} = $ **−1 V** (within the ±5 V supply, so no saturation).
+### The idea
+The op-amp takes no current. So 1 mA must go on through the resistor, from 0 V down to the output.
 
-**Answer: (D) −1 V.**
+### This question
+$0-1 = -1$ V. Option **(D)**.
+
+### Why not the others
+- **(C) +1** the sign. The great trap.
+- **(A)**, **(B)** only when overloaded.
+
+```remember
+**Current to voltage: V = −I·R.** For photo diodes.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2000-q1.3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '1.3', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -21524,23 +21710,41 @@ Conducts: A 360°, AB a bit over 180°, **B 180°**, C below 180°. Best efficie
     VALUES (subj, tid, 'The feedback factor for the op-amp amplifier circuit in the figure is', 'The feedback factor for the op-amp amplifier circuit in the figure is
 
 ![A non-inverting op-amp amplifier: the source Vs feeds the non-inverting input through 100 ohm. The output feeds a 1 kohm load, and a divider of 900 ohm from the output and 100 ohm to ground feeds its middle point back to the inverting input](fig:q-gate2000-1-6)
-', '**Idea used:** the feedback factor is the fraction of the output fed back: $\beta = \dfrac{R_1}{R_1 + R_f}$.
+', '**Answer: (D) $\dfrac{1}{10}$.**
 
-1. $\beta = \dfrac{10}{10 + 90} = $ **1/10** (closed-loop gain about 10).
-2. The 100 Ω source resistor and the 1 kΩ load do not change β (the op-amp input takes no current; the output is a voltage source).
+### The idea
+Which part of the output comes back? The divider says it.
 
-**Answer: (D) 1/10.**
+### This question
+$\dfrac{100}{100+900} = \dfrac1{10}$. Option **(D)**.
+
+### Why not the others
+- **(C) 1/9** ratio of the two resistors. The great trap.
+- **(B)** the other part. **(A)** no.
+
+```remember
+**Gain ≈ 1 ÷ β = 10.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2000-q1.6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The feedback factor for the op-amp amplifier circuit in the figure is'), stem_md = 'The feedback factor for the op-amp amplifier circuit in the figure is
 
 ![A non-inverting op-amp amplifier: the source Vs feeds the non-inverting input through 100 ohm. The output feeds a 1 kohm load, and a divider of 900 ohm from the output and 100 ohm to ground feeds its middle point back to the inverting input](fig:q-gate2000-1-6)
-', solution_md = '**Idea used:** the feedback factor is the fraction of the output fed back: $\beta = \dfrac{R_1}{R_1 + R_f}$.
+', solution_md = '**Answer: (D) $\dfrac{1}{10}$.**
 
-1. $\beta = \dfrac{10}{10 + 90} = $ **1/10** (closed-loop gain about 10).
-2. The 100 Ω source resistor and the 1 kΩ load do not change β (the op-amp input takes no current; the output is a voltage source).
+### The idea
+Which part of the output comes back? The divider says it.
 
-**Answer: (D) 1/10.**
+### This question
+$\dfrac{100}{100+900} = \dfrac1{10}$. Option **(D)**.
+
+### Why not the others
+- **(C) 1/9** ratio of the two resistors. The great trap.
+- **(B)** the other part. **(A)** no.
+
+```remember
+**Gain ≈ 1 ÷ β = 10.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2000-q1.6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '1.6', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -22833,20 +23037,40 @@ Row C = 1: factor $C''$. A = 1: factor $A''$. Together $A''C''$. Option **(A)**.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A diode whose terminal characteristic is $iD = IS\left(e^{v/VT} - 1\right)$, where $IS$ is the reverse saturation current and $VT$ is the thermal voltage (=...', 'A diode whose terminal characteristic is $i_D = I_S\left(e^{v/V_T} - 1\right)$, where $I_S$ is the reverse saturation
 current and $V_T$ is the thermal voltage (= 25 mV), is biased at $I_D = 2$ mA. Its dynamic resistance is
-', '**Idea used:** $r_d = \dfrac{dv}{di} = \dfrac{V_T}{I_D}$ (for $I_D \gg I_S$).
+', '**Answer: (B) 12.5 ohms.**
 
-1. $r_d = 25\text{ mV}/2\text{ mA} = $ **12.5 Ω**.
+### The idea
+For small wobbles a diode is a small resistor: thermal voltage ÷ current. More current, smaller resistor.
 
-**Answer: (B) 12.5 ohms.**
+### This question
+$\dfrac{25\ \text{mV}}{2\ \text{mA}} = 12.5\ \Omega$. Option **(B)**.
+
+### Why not the others
+- **(C) 50** multiplied. The great trap.
+- **(A)** at 1 mA. **(D)** no.
+
+```remember
+**r = 25 mV ÷ I. Same rule gives the r_e of a transistor.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2000-q2.5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A diode whose terminal characteristic is $iD = IS\left(e^{v/VT} - 1\right)$, where $IS$ is the reverse saturation current and $VT$ is the thermal voltage (=...'), stem_md = 'A diode whose terminal characteristic is $i_D = I_S\left(e^{v/V_T} - 1\right)$, where $I_S$ is the reverse saturation
 current and $V_T$ is the thermal voltage (= 25 mV), is biased at $I_D = 2$ mA. Its dynamic resistance is
-', solution_md = '**Idea used:** $r_d = \dfrac{dv}{di} = \dfrac{V_T}{I_D}$ (for $I_D \gg I_S$).
+', solution_md = '**Answer: (B) 12.5 ohms.**
 
-1. $r_d = 25\text{ mV}/2\text{ mA} = $ **12.5 Ω**.
+### The idea
+For small wobbles a diode is a small resistor: thermal voltage ÷ current. More current, smaller resistor.
 
-**Answer: (B) 12.5 ohms.**
+### This question
+$\dfrac{25\ \text{mV}}{2\ \text{mA}} = 12.5\ \Omega$. Option **(B)**.
+
+### Why not the others
+- **(C) 50** multiplied. The great trap.
+- **(A)** at 1 mA. **(D)** no.
+
+```remember
+**r = 25 mV ÷ I. Same rule gives the r_e of a transistor.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2000-q2.5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '2.5', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -22871,22 +23095,40 @@ current and $V_T$ is the thermal voltage (= 25 mV), is biased at $I_D = 2$ mA. I
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A dual slope analog-to-digital converter uses an N-bit counter. When the input signal $Va$ is being integrated, the counter is allowed to count up to a value', 'A dual slope analog-to-digital converter uses an N-bit counter. When the input signal $V_a$ is being integrated, the
 counter is allowed to count up to a value
-', '**Idea used:** in a dual-slope ADC the **input** is integrated for a fixed time; the **reference** de-integration time is what depends on $V_a$.
+', '**Answer: (B) equal to $2^N - 1$.**
 
-1. The fixed time is set by letting the counter run through its full count, $2^N - 1$ (then it overflows to 0 and the second slope starts).
-2. The count during the second slope is proportional to $V_a$ (that is option C''s idea, but for the other phase).
+### The idea
+First slope: the **input**, for a fixed time: the counter runs full. Second slope: the reference, down to zero: that time tells the input.
 
-**Answer: (B) $2^N - 1$.**
+### This question
+Full count: $2^N-1$. Option **(B)**.
+
+### Why not the others
+- **(C)** that is the second slope. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**Slow but very exact; hum of 50 Hz averages out.** In multimeters.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2000-q2.7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A dual slope analog-to-digital converter uses an N-bit counter. When the input signal $Va$ is being integrated, the counter is allowed to count up to a value'), stem_md = 'A dual slope analog-to-digital converter uses an N-bit counter. When the input signal $V_a$ is being integrated, the
 counter is allowed to count up to a value
-', solution_md = '**Idea used:** in a dual-slope ADC the **input** is integrated for a fixed time; the **reference** de-integration time is what depends on $V_a$.
+', solution_md = '**Answer: (B) equal to $2^N - 1$.**
 
-1. The fixed time is set by letting the counter run through its full count, $2^N - 1$ (then it overflows to 0 and the second slope starts).
-2. The count during the second slope is proportional to $V_a$ (that is option C''s idea, but for the other phase).
+### The idea
+First slope: the **input**, for a fixed time: the counter runs full. Second slope: the reference, down to zero: that time tells the input.
 
-**Answer: (B) $2^N - 1$.**
+### This question
+Full count: $2^N-1$. Option **(B)**.
+
+### Why not the others
+- **(C)** that is the second slope. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**Slow but very exact; hum of 50 Hz averages out.** In multimeters.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2000-q2.7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '2.7', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -26402,26 +26644,40 @@ $T = 2RC\ln\dfrac{1 + \beta}{1 - \beta}$. With $\beta = \frac12$: $2RC\ln3 = 2.2
 time of the ADC is 1 μs, and during this time, the capacitor should not lose more than 0.5% of the charge put across
 it during the sampling time. The maximum value of the input signal to the S/H circuit is 5 V. The leakage current of
 the S/H circuit should be less than
-', '**Idea used:** charge lost $= I \times t$.
+', '**Answer: (D) 2.5 μA.**
 
-1. Charge held $= CV = 0.1\times10^{-9} \times 5 = 5\times10^{-10}$ C.
-2. Allowed loss $= 0.5\% \times 5\times10^{-10} = 2.5\times10^{-12}$ C.
-3. $I = 2.5\times10^{-12}/10^{-6} = 2.5\times10^{-6}$ A $= $ **2.5 μA**.
+### The idea
+Leaking is current × time. It may only take 0.5% of the charge.
 
-**Answer: (D) 2.5 μA.**
+### This question
+$0.005\cdot0.1\ \text{nF}\cdot5 = 2.5\cdot10^{-12}$ C in 1 µs: 2.5 µA. Option **(D)**.
+
+### Why not the others
+**(C)**, **(B)**, **(A)** powers of ten: the great trap.
+
+```remember
+**I = C·ΔV ÷ t: here ΔV = 25 mV.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2001-q2.21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A sample-and-hold (S/H) circuit, having a holding capacitor of 0.1 nF, is used at the input of an ADC. The conversion time of the ADC is 1 μs, and during...'), stem_md = 'A sample-and-hold (S/H) circuit, having a holding capacitor of 0.1 nF, is used at the input of an ADC. The conversion
 time of the ADC is 1 μs, and during this time, the capacitor should not lose more than 0.5% of the charge put across
 it during the sampling time. The maximum value of the input signal to the S/H circuit is 5 V. The leakage current of
 the S/H circuit should be less than
-', solution_md = '**Idea used:** charge lost $= I \times t$.
+', solution_md = '**Answer: (D) 2.5 μA.**
 
-1. Charge held $= CV = 0.1\times10^{-9} \times 5 = 5\times10^{-10}$ C.
-2. Allowed loss $= 0.5\% \times 5\times10^{-10} = 2.5\times10^{-12}$ C.
-3. $I = 2.5\times10^{-12}/10^{-6} = 2.5\times10^{-6}$ A $= $ **2.5 μA**.
+### The idea
+Leaking is current × time. It may only take 0.5% of the charge.
 
-**Answer: (D) 2.5 μA.**
+### This question
+$0.005\cdot0.1\ \text{nF}\cdot5 = 2.5\cdot10^{-12}$ C in 1 µs: 2.5 µA. Option **(D)**.
+
+### Why not the others
+**(C)**, **(B)**, **(A)** powers of ten: the great trap.
+
+```remember
+**I = C·ΔV ÷ t: here ΔV = 25 mV.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2001-q2.21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '2.21', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -26447,21 +26703,41 @@ the S/H circuit should be less than
     VALUES (subj, tid, 'An op-amp, having a slew rate of 62.8 V/μs, is connected in a voltage follower configuration. If the maximum amplitude of the input sinusoid is 10 V, then...', 'An op-amp, having a slew rate of 62.8 V/μs, is connected in a voltage follower configuration. If the maximum amplitude
 of the input sinusoid is 10 V, then the minimum frequency at which slew-rate-limited distortion would set in at the
 output is
-', '**Idea used:** the fastest rate of change of $V_m\sin2\pi ft$ is $2\pi fV_m$; distortion starts when this reaches the slew rate.
+', '**Answer: (A) 1.0 MHz.**
 
-1. $f = \dfrac{SR}{2\pi V_m} = \dfrac{62.8\times10^6}{6.28 \times 10} = $ **1 MHz**.
+### The idea
+A sine is steepest at zero: $2\pi fV$. The op-amp cannot follow faster than its slew rate.
 
-**Answer: (A) 1.0 MHz.**
+### This question
+$\dfrac{62.8}{2\pi\cdot10} = 1$ MHz. Option **(A)**.
+
+### Why not the others
+- **(B) 6.28** without 2π. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**f = SR ÷ (2πV). Small signals may be faster.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2001-q2.22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An op-amp, having a slew rate of 62.8 V/μs, is connected in a voltage follower configuration. If the maximum amplitude of the input sinusoid is 10 V, then...'), stem_md = 'An op-amp, having a slew rate of 62.8 V/μs, is connected in a voltage follower configuration. If the maximum amplitude
 of the input sinusoid is 10 V, then the minimum frequency at which slew-rate-limited distortion would set in at the
 output is
-', solution_md = '**Idea used:** the fastest rate of change of $V_m\sin2\pi ft$ is $2\pi fV_m$; distortion starts when this reaches the slew rate.
+', solution_md = '**Answer: (A) 1.0 MHz.**
 
-1. $f = \dfrac{SR}{2\pi V_m} = \dfrac{62.8\times10^6}{6.28 \times 10} = $ **1 MHz**.
+### The idea
+A sine is steepest at zero: $2\pi fV$. The op-amp cannot follow faster than its slew rate.
 
-**Answer: (A) 1.0 MHz.**
+### This question
+$\dfrac{62.8}{2\pi\cdot10} = 1$ MHz. Option **(A)**.
+
+### Why not the others
+- **(B) 6.28** without 2π. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**f = SR ÷ (2πV). Small signals may be faster.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2001-q2.22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '2.22', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -26486,22 +26762,40 @@ output is
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'An n-channel JFET, having a pinch-off voltage ($VP$) of −5 V, shows a transconductance ($gm$) of 1 mA/V when the applied gate-to-source voltage ($V{GS}$) is...', 'An n-channel JFET, having a pinch-off voltage ($V_P$) of −5 V, shows a transconductance ($g_m$) of 1 mA/V when the
 applied gate-to-source voltage ($V_{GS}$) is −3 V. Its maximum transconductance (in mA/V) is
-', '**Idea used:** $g_m = g_{m0}\left(1 - \dfrac{V_{GS}}{V_P}\right)$; the maximum $g_{m0}$ is at $V_{GS} = 0$.
+', '**Answer: (C) 2.5.**
 
-1. $1 - \dfrac{-3}{-5} = 1 - 0.6 = 0.4$.
-2. $g_{m0} = 1/0.4 = $ **2.5 mA/V**.
+### The idea
+The transconductance falls in a straight line from its largest value (at 0 V) to zero (at pinch-off).
 
-**Answer: (C) 2.5.**
+### This question
+At −3 of −5: 40% left: $\dfrac{1}{0.4} = 2.5$. Option **(C)**.
+
+### Why not the others
+- **(A)** or 1.67 (÷ 0.6): the great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**g_m straight line, I_D its square.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2001-q2.23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An n-channel JFET, having a pinch-off voltage ($VP$) of −5 V, shows a transconductance ($gm$) of 1 mA/V when the applied gate-to-source voltage ($V{GS}$) is...'), stem_md = 'An n-channel JFET, having a pinch-off voltage ($V_P$) of −5 V, shows a transconductance ($g_m$) of 1 mA/V when the
 applied gate-to-source voltage ($V_{GS}$) is −3 V. Its maximum transconductance (in mA/V) is
-', solution_md = '**Idea used:** $g_m = g_{m0}\left(1 - \dfrac{V_{GS}}{V_P}\right)$; the maximum $g_{m0}$ is at $V_{GS} = 0$.
+', solution_md = '**Answer: (C) 2.5.**
 
-1. $1 - \dfrac{-3}{-5} = 1 - 0.6 = 0.4$.
-2. $g_{m0} = 1/0.4 = $ **2.5 mA/V**.
+### The idea
+The transconductance falls in a straight line from its largest value (at 0 V) to zero (at pinch-off).
 
-**Answer: (C) 2.5.**
+### This question
+At −3 of −5: 40% left: $\dfrac{1}{0.4} = 2.5$. Option **(C)**.
+
+### Why not the others
+- **(A)** or 1.67 (÷ 0.6): the great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**g_m straight line, I_D its square.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2001-q2.23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '2.23', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -27136,18 +27430,21 @@ Half wave: average $I_m/\pi$, rms $I_m/2$. Full wave: average $2I_m/\pi$, rms $I
 ideal diode. The values of the peak output voltage (V0) are
 
 ![A source 10 sin(ωt), ω = 314 rad/s, feeds a series 1 kΩ resistor. Across the output are: the Zener Dz (cathode at the top) in series with diode D (anode at the top, cathode at the bottom), and a 1 kΩ load resistor. V0 is the voltage across the load, top positive](fig:q-gate2002-1-12)
-', '**Idea used:** check each half cycle: which diodes conduct, and is the open-circuit output bigger than the clamp?
+', '**Answer: (B) 4 V in the positive half cycle and 5 V in the negative half cycle.**
 
-1. Without the diodes, the two 1 kΩ resistors halve the input: peak $10 \times \tfrac{1}{2} = 5$ V.
-2. **Positive half:** the top is positive. Dz is reverse biased and breaks down at 3.3 V; D is forward biased (0.7 V).
-   The branch holds the output at $3.3 + 0.7 = 4$ V, which is below 5 V, so the peak is **4 V**.
-3. **Negative half:** D is reverse biased and needs 50 V to break down, so the branch carries no current (Dz''s forward
-   drop cannot help with D blocking). The output is the plain divider: peak **5 V**.
+### The idea
+First the divider: at most 5 V. Then: does the Zener branch open?
 
-**Note:** the load''s label is cut off in our copy (it shows only "I"); it is taken as 1 kΩ, the value that gives
-one of the options.
+### This question
+Plus: $3.3+0.7 = 4$ V < 5: held at 4. Minus: D is shut (up to 50 V): nothing holds: 5 V. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A)** as if D conducted in reverse. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Zener + diode in series: works one way only.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2002-q1.12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The cut-in voltage of both Zener diode Dz and diode D shown in Fig.1.12 is 0.7 V, while break down voltage of Dz is 3.3 V and reverse breakdown voltage of D...'), stem_md = 'The cut-in voltage of both Zener diode Dz and diode D shown in Fig.1.12 is 0.7 V, while break down voltage of Dz is
@@ -27155,18 +27452,21 @@ one of the options.
 ideal diode. The values of the peak output voltage (V0) are
 
 ![A source 10 sin(ωt), ω = 314 rad/s, feeds a series 1 kΩ resistor. Across the output are: the Zener Dz (cathode at the top) in series with diode D (anode at the top, cathode at the bottom), and a 1 kΩ load resistor. V0 is the voltage across the load, top positive](fig:q-gate2002-1-12)
-', solution_md = '**Idea used:** check each half cycle: which diodes conduct, and is the open-circuit output bigger than the clamp?
+', solution_md = '**Answer: (B) 4 V in the positive half cycle and 5 V in the negative half cycle.**
 
-1. Without the diodes, the two 1 kΩ resistors halve the input: peak $10 \times \tfrac{1}{2} = 5$ V.
-2. **Positive half:** the top is positive. Dz is reverse biased and breaks down at 3.3 V; D is forward biased (0.7 V).
-   The branch holds the output at $3.3 + 0.7 = 4$ V, which is below 5 V, so the peak is **4 V**.
-3. **Negative half:** D is reverse biased and needs 50 V to break down, so the branch carries no current (Dz''s forward
-   drop cannot help with D blocking). The output is the plain divider: peak **5 V**.
+### The idea
+First the divider: at most 5 V. Then: does the Zener branch open?
 
-**Note:** the load''s label is cut off in our copy (it shows only "I"); it is taken as 1 kΩ, the value that gives
-one of the options.
+### This question
+Plus: $3.3+0.7 = 4$ V < 5: held at 4. Minus: D is shut (up to 50 V): nothing holds: 5 V. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A)** as if D conducted in reverse. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Zener + diode in series: works one way only.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2002-q1.12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '1.12', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -28579,13 +28879,21 @@ that the operational amplifier is ideal. The output will change from +15 V to �
 of the input sine wave is
 
 ![Input 10 sin of omega t through 10 kilo-ohm to the inverting input of an op-amp; the non-inverting input is joined to the output through 10 kilo-ohm and to a +2 V source through 3 kilo-ohm](fig:q-gate2002-2-9)
-', '**Idea used:** the output flips when the inverting input crosses the non-inverting input''s voltage, which depends on the present output.
+', '**Answer: (A) 5 V in the positive slope only.**
 
-1. With $V_o = +15$ V, by superposition: $V_+ = \dfrac{15 \times 3 + 2 \times 10}{3 + 10} = \dfrac{65}{13} = 5$ V.
-2. The output goes from +15 to −15 when the input **rises** past 5 V, i.e. on the positive slope.
-3. (On the way back it needs the input to fall below the lower threshold, $\dfrac{-45 + 20}{13} = -1.9$ V.)
+### The idea
+The limit hangs on the present output. At +15 it is higher; there the input must come from below.
 
-**Answer: (A).**
+### This question
+$\dfrac{15\cdot3+2\cdot10}{13} = 5$ V, on the way **up**. Option **(A)**.
+
+### Why not the others
+- **(C)** a comparator without memory. The great trap: on the way down the limit is −1.9 V.
+- **(B)**, **(D)** no.
+
+```remember
+**Schmitt trigger: two limits, so noise cannot make it chatter.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2002-q2.9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The output voltage ($v0$) of the Schmitt trigger shown in the figure swings between +15 V and −15 V. Assume that the operational amplifier is ideal. The...'), stem_md = 'The output voltage ($v_0$) of the Schmitt trigger shown in the figure swings between +15 V and −15 V. Assume
@@ -28593,13 +28901,21 @@ that the operational amplifier is ideal. The output will change from +15 V to �
 of the input sine wave is
 
 ![Input 10 sin of omega t through 10 kilo-ohm to the inverting input of an op-amp; the non-inverting input is joined to the output through 10 kilo-ohm and to a +2 V source through 3 kilo-ohm](fig:q-gate2002-2-9)
-', solution_md = '**Idea used:** the output flips when the inverting input crosses the non-inverting input''s voltage, which depends on the present output.
+', solution_md = '**Answer: (A) 5 V in the positive slope only.**
 
-1. With $V_o = +15$ V, by superposition: $V_+ = \dfrac{15 \times 3 + 2 \times 10}{3 + 10} = \dfrac{65}{13} = 5$ V.
-2. The output goes from +15 to −15 when the input **rises** past 5 V, i.e. on the positive slope.
-3. (On the way back it needs the input to fall below the lower threshold, $\dfrac{-45 + 20}{13} = -1.9$ V.)
+### The idea
+The limit hangs on the present output. At +15 it is higher; there the input must come from below.
 
-**Answer: (A).**
+### This question
+$\dfrac{15\cdot3+2\cdot10}{13} = 5$ V, on the way **up**. Option **(A)**.
+
+### Why not the others
+- **(C)** a comparator without memory. The great trap: on the way down the limit is −1.9 V.
+- **(B)**, **(D)** no.
+
+```remember
+**Schmitt trigger: two limits, so noise cannot make it chatter.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2002-q2.9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '2.9', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -32503,13 +32819,22 @@ $I_D$ of the MOSFET is 4 mA when the drain resistance $R_D$ is 1 kΩ. If the val
 the drain current $I_D$ will become
 
 ![n-channel enhancement MOSFET with its gate joined to its drain, source grounded, drain fed from 10 V through R_D](fig:q-gate2003-61)
-', '**Idea used:** gate joined to drain keeps the MOSFET in saturation: $I_D = k(V_{GS} - V_{tn})^2$ with $V_{GS} = V_D$.
+', '**Answer: (C) 1.4 mA.**
 
-1. $R_D = 1$ kΩ: $V_D = 10 - 4 = 6$ V, so $4 = k(6 - 2)^2$ and $k = 0.25$ mA/V².
-2. $R_D = 4$ kΩ: $V_D = 10 - 4I_D$, so $I_D = 0.25(8 - 4I_D)^2 = 4(2 - I_D)^2$.
-3. $4I_D^2 - 17I_D + 16 = 0$: $I_D = \dfrac{17 - \sqrt{33}}{8} = \dfrac{17 - 5.745}{8} = $ **1.41 mA** (the other root makes $V_D$ below $V_{tn}$).
+### The idea
+Gate tied to drain: always saturated. More resistance: less current, and less gate voltage too: so not simply a quarter.
 
-**Answer: (C) 1.4 mA.**
+### This question, step by step
+1. $V = 6$: $4 = k\cdot16$: $k = 0.25$
+2. $I = 0.25(8-4I)^2$. Test 1.4: $0.25\cdot2.4^2 = 1.44$ ✓. Option **(C)**.
+
+### Why not the others
+- **(D) 1.0** a quarter. The great trap.
+- **(A)**, **(B)** (2 mA → 0) no.
+
+```remember
+**Put the options in instead of solving the square.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate2003-q61', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For the n-channel enhancement MOSFET shown in the figure, the threshold voltage $V{th} = 2$ V. The drain current $ID$ of the MOSFET is 4 mA when the drain...'), stem_md = 'For the n-channel enhancement MOSFET shown in the figure, the threshold voltage $V_{th} = 2$ V. The drain current
@@ -32517,13 +32842,22 @@ $I_D$ of the MOSFET is 4 mA when the drain resistance $R_D$ is 1 kΩ. If the val
 the drain current $I_D$ will become
 
 ![n-channel enhancement MOSFET with its gate joined to its drain, source grounded, drain fed from 10 V through R_D](fig:q-gate2003-61)
-', solution_md = '**Idea used:** gate joined to drain keeps the MOSFET in saturation: $I_D = k(V_{GS} - V_{tn})^2$ with $V_{GS} = V_D$.
+', solution_md = '**Answer: (C) 1.4 mA.**
 
-1. $R_D = 1$ kΩ: $V_D = 10 - 4 = 6$ V, so $4 = k(6 - 2)^2$ and $k = 0.25$ mA/V².
-2. $R_D = 4$ kΩ: $V_D = 10 - 4I_D$, so $I_D = 0.25(8 - 4I_D)^2 = 4(2 - I_D)^2$.
-3. $4I_D^2 - 17I_D + 16 = 0$: $I_D = \dfrac{17 - \sqrt{33}}{8} = \dfrac{17 - 5.745}{8} = $ **1.41 mA** (the other root makes $V_D$ below $V_{tn}$).
+### The idea
+Gate tied to drain: always saturated. More resistance: less current, and less gate voltage too: so not simply a quarter.
 
-**Answer: (C) 1.4 mA.**
+### This question, step by step
+1. $V = 6$: $4 = k\cdot16$: $k = 0.25$
+2. $I = 0.25(8-4I)^2$. Test 1.4: $0.25\cdot2.4^2 = 1.44$ ✓. Option **(C)**.
+
+### Why not the others
+- **(D) 1.0** a quarter. The great trap.
+- **(A)**, **(B)** (2 mA → 0) no.
+
+```remember
+**Put the options in instead of solving the square.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate2003-q61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '61', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -32551,29 +32885,45 @@ the drain current $I_D$ will become
     VALUES (subj, tid, 'Assuming the operational amplifier to be ideal, the gain $v{out}/v{in}$ for the circuit shown in the figure is', 'Assuming the operational amplifier to be ideal, the gain $v_{out}/v_{in}$ for the circuit shown in the figure is
 
 ![Inverting amplifier with a 1 kilo-ohm input resistor; feedback is a T network: 10 kilo-ohm from the inverting input to a node, 10 kilo-ohm from that node to the output, and 1 kilo-ohm from that node to ground](fig:q-gate2003-62)
-', '**Idea used:** follow the current from the virtual ground through the T.
+', '**Answer: (D) −120.**
 
-1. $I = V_{in}/1\text{ k}$ flows through the first 10 kΩ, so the T node is at $V_m = -10V_{in}$.
-2. Current into the 1 kΩ to ground $= -10V_{in}/1\text{ k}$; total current into the second 10 kΩ $= -11V_{in}/1\text{ k}$.
-3. $V_{out} = V_m - 10 \times 11V_{in} = -10V_{in} - 110V_{in} = -120V_{in}$.
+### The idea
+A T in the feedback gives large gain with small resistors. Walk through with the current.
 
-**Check:** formula $-\dfrac{R_2 + R_3 + R_2R_3/R_4}{R_1} = -(10 + 10 + 100)/1 = -120$.
+### This question, step by step
+1. Input 1 V: 1 mA; middle node −10 V
+2. From ground 10 mA more: 11 mA in the last 10 kΩ
+3. $-10-110 = -120$. Option **(D)**.
 
-**Answer: (D) −120.**
+### Why not the others
+- **(B) −20** just the two in series. The great trap.
+- **(C)** product only. **(A)** no.
+
+```remember
+$10+10+\dfrac{10\cdot10}{1} = 120$ kΩ: **the T as one resistor.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q62', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Assuming the operational amplifier to be ideal, the gain $v{out}/v{in}$ for the circuit shown in the figure is'), stem_md = 'Assuming the operational amplifier to be ideal, the gain $v_{out}/v_{in}$ for the circuit shown in the figure is
 
 ![Inverting amplifier with a 1 kilo-ohm input resistor; feedback is a T network: 10 kilo-ohm from the inverting input to a node, 10 kilo-ohm from that node to the output, and 1 kilo-ohm from that node to ground](fig:q-gate2003-62)
-', solution_md = '**Idea used:** follow the current from the virtual ground through the T.
+', solution_md = '**Answer: (D) −120.**
 
-1. $I = V_{in}/1\text{ k}$ flows through the first 10 kΩ, so the T node is at $V_m = -10V_{in}$.
-2. Current into the 1 kΩ to ground $= -10V_{in}/1\text{ k}$; total current into the second 10 kΩ $= -11V_{in}/1\text{ k}$.
-3. $V_{out} = V_m - 10 \times 11V_{in} = -10V_{in} - 110V_{in} = -120V_{in}$.
+### The idea
+A T in the feedback gives large gain with small resistors. Walk through with the current.
 
-**Check:** formula $-\dfrac{R_2 + R_3 + R_2R_3/R_4}{R_1} = -(10 + 10 + 100)/1 = -120$.
+### This question, step by step
+1. Input 1 V: 1 mA; middle node −10 V
+2. From ground 10 mA more: 11 mA in the last 10 kΩ
+3. $-10-110 = -120$. Option **(D)**.
 
-**Answer: (D) −120.**
+### Why not the others
+- **(B) −20** just the two in series. The great trap.
+- **(C)** product only. **(A)** no.
+
+```remember
+$10+10+\dfrac{10\cdot10}{1} = 120$ kΩ: **the T as one resistor.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q62', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '62', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -32603,13 +32953,21 @@ is 10 nF. The values of the resistors $R_A$ and $R_B$ for a frequency of 10 kHz 
 output voltage waveform are
 
 ![Standard 555 astable: R_A from the supply to the discharge pin, R_B from the discharge pin to the capacitor, whose top is joined to the threshold and trigger pins](fig:q-gate2003-64)
-', '**Idea used:** $f = \dfrac{1.44}{(R_A + 2R_B)C}$, duty $= \dfrac{R_A + R_B}{R_A + 2R_B}$.
+', '**Answer: (C) $R_A = 7.25$ kΩ, $R_B = 3.62$ kΩ.**
 
-1. Duty 0.75: $R_A + R_B = 0.75R_A + 1.5R_B$, so $R_A = 2R_B$.
-2. $R_A + 2R_B = 4R_B = \dfrac{1.44}{10^4 \times 10^{-8}} = 14.4$ kΩ, so $R_B = 3.6$ kΩ and $R_A = 7.2$ kΩ.
-3. Closest: (C), $R_A = 7.25$ kΩ and $R_B = 3.62$ kΩ (the small gap is rounding).
+### The idea
+Charging goes through both, discharging only through $R_B$. Three to one in time: so three to one in resistance.
 
-**Answer: (C).**
+### This question
+$R_A+R_B = 3R_B$: $R_A = 2R_B$. Only option **(C)**.
+
+### Why not the others
+- **(B)** swapped. The great trap.
+- **(A)**, **(D)** equal: duty 2/3.
+
+```remember
+**555: duty always above ½ (without a diode).**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q64', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The circuit of the figure shows a 555 timer IC connected as an astable multivibrator. The value of the capacitor C is 10 nF. The values of the resistors...'), stem_md = 'The circuit of the figure shows a 555 timer IC connected as an astable multivibrator. The value of the capacitor C
@@ -32617,13 +32975,21 @@ is 10 nF. The values of the resistors $R_A$ and $R_B$ for a frequency of 10 kHz 
 output voltage waveform are
 
 ![Standard 555 astable: R_A from the supply to the discharge pin, R_B from the discharge pin to the capacitor, whose top is joined to the threshold and trigger pins](fig:q-gate2003-64)
-', solution_md = '**Idea used:** $f = \dfrac{1.44}{(R_A + 2R_B)C}$, duty $= \dfrac{R_A + R_B}{R_A + 2R_B}$.
+', solution_md = '**Answer: (C) $R_A = 7.25$ kΩ, $R_B = 3.62$ kΩ.**
 
-1. Duty 0.75: $R_A + R_B = 0.75R_A + 1.5R_B$, so $R_A = 2R_B$.
-2. $R_A + 2R_B = 4R_B = \dfrac{1.44}{10^4 \times 10^{-8}} = 14.4$ kΩ, so $R_B = 3.6$ kΩ and $R_A = 7.2$ kΩ.
-3. Closest: (C), $R_A = 7.25$ kΩ and $R_B = 3.62$ kΩ (the small gap is rounding).
+### The idea
+Charging goes through both, discharging only through $R_B$. Three to one in time: so three to one in resistance.
 
-**Answer: (C).**
+### This question
+$R_A+R_B = 3R_B$: $R_A = 2R_B$. Only option **(C)**.
+
+### Why not the others
+- **(B)** swapped. The great trap.
+- **(A)**, **(D)** equal: duty 2/3.
+
+```remember
+**555: duty always above ½ (without a diode).**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q64', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '64', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -34648,51 +35014,43 @@ Where flux comes **out** into the gap is north; where it goes in is south. And t
     VALUES (subj, tid, 'A voltage signal $10\sin\omega t$ is applied to the circuit with ideal diodes, as shown in the figure. The maximum and minimum values of the output waveform...', 'A voltage signal $10\sin\omega t$ is applied to the circuit with ideal diodes, as shown in the figure. The maximum and minimum values of the output waveform $V_{out}$ of the circuit are respectively
 
 ![The input v_in feeds the output node through 10 kilo-ohm. Branch 1: a diode pointing up to the output node, in series with a 4 V battery (positive at the bottom) and 10 kilo-ohm. Branch 2: a diode pointing down from the output node, in series with a 4 V battery (positive at the top)](fig:q-gate2003-q63)
-', '**Idea used:** take the two half cycles one by one. In each, see which diode conducts and draw the small circuit that is left.
+', '**Answer: (D) +4 V and −7 V.**
 
-**Positive half cycle**
+### The idea
+A branch without a resistor holds hard; a branch with one only shares.
 
-1. The right diode conducts when the output tries to go above +4 V.
-2. There is no resistor in that branch, so the output is held at exactly **+4 V**.
+### This question, step by step
+1. Plus: right branch: exactly +4 V
+2. Minus: −10 and −4 V joined by two equal resistors: in the middle: −7 V. Option **(D)**.
 
-**Negative half cycle**
+### Why not the others
+- **(B)** overlooks the 10 kΩ in the left branch. The great trap.
+- **(C)** sides swapped. **(A)** no clipping.
 
-1. The left diode conducts when the output goes below −4 V.
-2. That branch has a 10 kΩ. So the output is **not** held; it follows a divider.
-3. At the negative peak, $v_{in} = -10$ V. The loop has 10 V and 4 V in opposition and 20 kΩ in total.
-4. Current: $\dfrac{10 - 4}{20\ \text{k}\Omega} = 0.3$ mA.
-5. Output: $-10 + 0.3 \times 10 = -7$ V.
-
-**Without a calculator:** two equal resistors give the middle of −10 V and −4 V, which is −7 V.
-
-**Trap:** (B) forgets the 10 kΩ in the left branch.
-
-**Answer: (D).**
+```remember
+**Two equal resistors: the mean of both ends.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q63', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A voltage signal $10\sin\omega t$ is applied to the circuit with ideal diodes, as shown in the figure. The maximum and minimum values of the output waveform...'), stem_md = 'A voltage signal $10\sin\omega t$ is applied to the circuit with ideal diodes, as shown in the figure. The maximum and minimum values of the output waveform $V_{out}$ of the circuit are respectively
 
 ![The input v_in feeds the output node through 10 kilo-ohm. Branch 1: a diode pointing up to the output node, in series with a 4 V battery (positive at the bottom) and 10 kilo-ohm. Branch 2: a diode pointing down from the output node, in series with a 4 V battery (positive at the top)](fig:q-gate2003-q63)
-', solution_md = '**Idea used:** take the two half cycles one by one. In each, see which diode conducts and draw the small circuit that is left.
+', solution_md = '**Answer: (D) +4 V and −7 V.**
 
-**Positive half cycle**
+### The idea
+A branch without a resistor holds hard; a branch with one only shares.
 
-1. The right diode conducts when the output tries to go above +4 V.
-2. There is no resistor in that branch, so the output is held at exactly **+4 V**.
+### This question, step by step
+1. Plus: right branch: exactly +4 V
+2. Minus: −10 and −4 V joined by two equal resistors: in the middle: −7 V. Option **(D)**.
 
-**Negative half cycle**
+### Why not the others
+- **(B)** overlooks the 10 kΩ in the left branch. The great trap.
+- **(C)** sides swapped. **(A)** no clipping.
 
-1. The left diode conducts when the output goes below −4 V.
-2. That branch has a 10 kΩ. So the output is **not** held; it follows a divider.
-3. At the negative peak, $v_{in} = -10$ V. The loop has 10 V and 4 V in opposition and 20 kΩ in total.
-4. Current: $\dfrac{10 - 4}{20\ \text{k}\Omega} = 0.3$ mA.
-5. Output: $-10 + 0.3 \times 10 = -7$ V.
-
-**Without a calculator:** two equal resistors give the middle of −10 V and −4 V, which is −7 V.
-
-**Trap:** (B) forgets the 10 kΩ in the left branch.
-
-**Answer: (D).**
+```remember
+**Two equal resistors: the mean of both ends.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '63', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -34898,47 +35256,41 @@ In "simplify" questions **test a zero** instead of calculating: choose a number 
     VALUES (subj, tid, 'The shift register shown in the figure is initially loaded with the bit pattern 1010. Subsequently the shift register is clocked, and with each clock pulse...', 'The shift register shown in the figure is initially loaded with the bit pattern 1010. Subsequently the shift register is clocked, and with each clock pulse the pattern gets shifted by one bit position to the right. With each shift, the bit at the serial input is pushed to the left most position (msb). After how many clock pulses will the content of the shift register become 1010 again?
 
 ![A 4-bit shift register holding 1, 0, 1, 0. The third and fourth bits go to one XOR gate. Its output and the second bit go to another XOR gate, whose output is the serial input](fig:q-gate2003-q67)
-', '**Idea used:** new left bit = (2nd bit) XOR (3rd bit) XOR (4th bit). XOR of three bits is 1 when the number of 1s is **odd**. Then write the states one after another.
+', '**Answer: (B) 7.**
 
-| Clock pulse | 2nd, 3rd, 4th bits before | New bit | Register |
-|---|---|---|---|
-| start | | | 1010 |
-| 1 | 0, 1, 0 | 1 | 1101 |
-| 2 | 1, 0, 1 | 0 | 0110 |
-| 3 | 1, 1, 0 | 0 | 0011 |
-| 4 | 0, 1, 1 | 0 | 0001 |
-| 5 | 0, 0, 1 | 1 | 1000 |
-| 6 | 0, 0, 0 | 0 | 0100 |
-| 7 | 1, 0, 0 | 1 | 1010 |
+### The idea
+Just walk. New left bit = odd number of ones among the last three.
 
-After 7 pulses the pattern 1010 is back.
+### This question
+1010 → 1101 → 0110 → 0011 → 0001 → 1000 → 0100 → 1010: 7. Option **(B)**.
 
-**Trap:** 15 is the longest possible cycle of a 4-bit register of this kind, but only some tap positions give it. Always count.
+### Why not the others
+- **(D) 15** the longest a 4-bit register can run. The great trap: not with every connection.
+- **(A)**, **(C)** no.
 
-**Answer: (B).**
+```remember
+**Few states: write them out. Safer than thinking.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q67', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The shift register shown in the figure is initially loaded with the bit pattern 1010. Subsequently the shift register is clocked, and with each clock pulse...'), stem_md = 'The shift register shown in the figure is initially loaded with the bit pattern 1010. Subsequently the shift register is clocked, and with each clock pulse the pattern gets shifted by one bit position to the right. With each shift, the bit at the serial input is pushed to the left most position (msb). After how many clock pulses will the content of the shift register become 1010 again?
 
 ![A 4-bit shift register holding 1, 0, 1, 0. The third and fourth bits go to one XOR gate. Its output and the second bit go to another XOR gate, whose output is the serial input](fig:q-gate2003-q67)
-', solution_md = '**Idea used:** new left bit = (2nd bit) XOR (3rd bit) XOR (4th bit). XOR of three bits is 1 when the number of 1s is **odd**. Then write the states one after another.
+', solution_md = '**Answer: (B) 7.**
 
-| Clock pulse | 2nd, 3rd, 4th bits before | New bit | Register |
-|---|---|---|---|
-| start | | | 1010 |
-| 1 | 0, 1, 0 | 1 | 1101 |
-| 2 | 1, 0, 1 | 0 | 0110 |
-| 3 | 1, 1, 0 | 0 | 0011 |
-| 4 | 0, 1, 1 | 0 | 0001 |
-| 5 | 0, 0, 1 | 1 | 1000 |
-| 6 | 0, 0, 0 | 0 | 0100 |
-| 7 | 1, 0, 0 | 1 | 1010 |
+### The idea
+Just walk. New left bit = odd number of ones among the last three.
 
-After 7 pulses the pattern 1010 is back.
+### This question
+1010 → 1101 → 0110 → 0011 → 0001 → 1000 → 0100 → 1010: 7. Option **(B)**.
 
-**Trap:** 15 is the longest possible cycle of a 4-bit register of this kind, but only some tap positions give it. Always count.
+### Why not the others
+- **(D) 15** the longest a 4-bit register can run. The great trap: not with every connection.
+- **(A)**, **(C)** no.
 
-**Answer: (B).**
+```remember
+**Few states: write them out. Safer than thinking.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q67', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '67', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -35362,37 +35714,41 @@ Two equal frequencies draw a line or an ellipse. The **tilt** tells the size of 
     VALUES (subj, tid, 'In the circuit shown in the figure, the current gain ($\beta$) of the ideal transistor is 10. The operating point of the transistor ($V{CE}$, $IC$) is', 'In the circuit shown in the figure, the current gain ($\beta$) of the ideal transistor is 10. The operating point of the transistor ($V_{CE}$, $I_C$) is
 
 ![The base is fed from a 15 V battery through a resistor with 0.5 A. The collector goes to a 40 V battery through 10 ohm. The emitter is on the common wire](fig:q-gate2003-q85)
-', '**Idea used:** first assume the active region, $I_C = \beta I_B$. Then check whether the collector circuit can really give this current.
+', '**Answer: (C) (0 V, 4 A).**
 
-1. If active: $I_C = 10 \times 0.5 = 5$ A.
-2. Drop in the 10 Ω: $5 \times 10 = 50$ V. But the supply is only 40 V. This is not possible.
-3. So the transistor is **saturated**. For an ideal transistor, $V_{CE} = 0$ V.
-4. The collector current is fixed by the circuit: $I_C = \dfrac{40 - 0}{10} = 4$ A.
-5. Operating point: (0 V, 4 A).
+### The idea
+The transistor would like 5 A. But 10 Ω at 40 V lets through at most 4. So it is full on: saturated.
 
-**Check:** $\beta I_B = 5$ A is more than 4 A, so there is enough base current for saturation.
+### This question
+Ideal: 0 V, 4 A. Option **(C)**.
 
-**Trap:** (B) uses $I_C = \beta I_B$ without the check. Also, 40 V across the transistor together with 4 A cannot be true: with 4 A the resistor already takes all 40 V.
+### Why not the others
+- **(B)** 5 A: the supply would need 50 V. The great trap.
+- **(A)**, **(D)** no.
 
-**Answer: (C).**
+```remember
+**β·I_B > I_max → saturated.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q85', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown in the figure, the current gain ($\beta$) of the ideal transistor is 10. The operating point of the transistor ($V{CE}$, $IC$) is'), stem_md = 'In the circuit shown in the figure, the current gain ($\beta$) of the ideal transistor is 10. The operating point of the transistor ($V_{CE}$, $I_C$) is
 
 ![The base is fed from a 15 V battery through a resistor with 0.5 A. The collector goes to a 40 V battery through 10 ohm. The emitter is on the common wire](fig:q-gate2003-q85)
-', solution_md = '**Idea used:** first assume the active region, $I_C = \beta I_B$. Then check whether the collector circuit can really give this current.
+', solution_md = '**Answer: (C) (0 V, 4 A).**
 
-1. If active: $I_C = 10 \times 0.5 = 5$ A.
-2. Drop in the 10 Ω: $5 \times 10 = 50$ V. But the supply is only 40 V. This is not possible.
-3. So the transistor is **saturated**. For an ideal transistor, $V_{CE} = 0$ V.
-4. The collector current is fixed by the circuit: $I_C = \dfrac{40 - 0}{10} = 4$ A.
-5. Operating point: (0 V, 4 A).
+### The idea
+The transistor would like 5 A. But 10 Ω at 40 V lets through at most 4. So it is full on: saturated.
 
-**Check:** $\beta I_B = 5$ A is more than 4 A, so there is enough base current for saturation.
+### This question
+Ideal: 0 V, 4 A. Option **(C)**.
 
-**Trap:** (B) uses $I_C = \beta I_B$ without the check. Also, 40 V across the transistor together with 4 A cannot be true: with 4 A the resistor already takes all 40 V.
+### Why not the others
+- **(B)** 5 A: the supply would need 50 V. The great trap.
+- **(A)**, **(D)** no.
 
-**Answer: (C).**
+```remember
+**β·I_B > I_max → saturated.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q85', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '85', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -36287,25 +36643,41 @@ kΩ and V give mA. Write each Zener as battery + resistance, then it is an ordin
     VALUES (subj, tid, 'Two perfectly matched silicon transistors ($\beta = 1000$) form a current mirror. Both emitters go to −5 V and the two bases are joined. The first...', 'Two perfectly matched silicon transistors ($\beta = 1000$) form a current mirror. Both emitters go to −5 V and the
 two bases are joined. The first transistor''s collector is joined to its base and goes through 1 kΩ to ground
 (0 V); $V_{BE} = 0.7$ V. The second transistor''s collector draws current $I$ from +3 V. The value of $I$ is
-', '**Idea used:** in a current mirror the output current copies the reference current (base currents are negligible with $\beta = 1000$).
+', '**Answer: (C) 4.3 mA.**
 
-1. Base (and first collector) voltage $= -5 + 0.7 = -4.3$ V.
-2. Reference current through 1 kΩ $= (0 - (-4.3))/1\text{ kΩ} = 4.3$ mA.
-3. Matched transistors with the same $V_{BE}$ carry the same current, so $I = $ **4.3 mA**.
+### The idea
+A mirror: same transistors, same base voltage, same current.
 
-**Answer: (C) 4.3 mA.**
+### This question
+Left: $\dfrac{0-(-5+0.7)}{1\text{k}} = 4.3$ mA. The right one copies it. Option **(C)**.
+
+### Why not the others
+- **(D) 7.3** takes +3 V as well. The great trap: the output voltage does not matter.
+- **(B)**, **(A)** no.
+
+```remember
+**The reference side sets the current.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2004-q17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Two perfectly matched silicon transistors ($\beta = 1000$) form a current mirror. Both emitters go to −5 V and the two bases are joined. The first...'), stem_md = 'Two perfectly matched silicon transistors ($\beta = 1000$) form a current mirror. Both emitters go to −5 V and the
 two bases are joined. The first transistor''s collector is joined to its base and goes through 1 kΩ to ground
 (0 V); $V_{BE} = 0.7$ V. The second transistor''s collector draws current $I$ from +3 V. The value of $I$ is
-', solution_md = '**Idea used:** in a current mirror the output current copies the reference current (base currents are negligible with $\beta = 1000$).
+', solution_md = '**Answer: (C) 4.3 mA.**
 
-1. Base (and first collector) voltage $= -5 + 0.7 = -4.3$ V.
-2. Reference current through 1 kΩ $= (0 - (-4.3))/1\text{ kΩ} = 4.3$ mA.
-3. Matched transistors with the same $V_{BE}$ carry the same current, so $I = $ **4.3 mA**.
+### The idea
+A mirror: same transistors, same base voltage, same current.
 
-**Answer: (C) 4.3 mA.**
+### This question
+Left: $\dfrac{0-(-5+0.7)}{1\text{k}} = 4.3$ mA. The right one copies it. Option **(C)**.
+
+### Why not the others
+- **(D) 7.3** takes +3 V as well. The great trap: the output voltage does not matter.
+- **(B)**, **(A)** no.
+
+```remember
+**The reference side sets the current.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2004-q17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '17', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -36331,29 +36703,41 @@ two bases are joined. The first transistor''s collector is joined to its base an
     VALUES (subj, tid, 'The feedback used in the circuit shown in the figure can be classified as', 'The feedback used in the circuit shown in the figure can be classified as
 
 ![Common-emitter amplifier driven by a current source with source resistance R_S; R_F from collector to base, R_B base to ground, R_C to Vcc, emitter resistor R_E bypassed by a large capacitor, load R1 capacitor-coupled to the collector](fig:q-gate2004-18)
-', '**Idea used:** look at how the feedback network touches the output and the input.
+', '**Answer: (B) shunt-shunt feedback.**
 
-1. Output side: $R_F$ is joined to the collector, the output node itself, so it samples the output **voltage**: shunt sampling.
-2. Input side: $R_F$ feeds a current into the base node, the same node the input current enters: shunt mixing.
-3. So it is **shunt-shunt** (voltage-shunt) feedback.
+### The idea
+$R_F$ sits directly at the output node (takes voltage) and directly at the base (gives current).
 
-**Trap:** $R_E$ would give series-series feedback, but here it is bypassed, so it gives none at signal frequencies.
+### This question
+Both side by side: option **(B)**.
 
-**Answer: (B) shunt-shunt feedback.**
+### Why not the others
+- **(D)** $R_E$ would do that, but it is bypassed. The great trap.
+- **(A)**, **(C)** no.
+
+```remember
+**Same node: shunt. In the way of the current: series.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The feedback used in the circuit shown in the figure can be classified as'), stem_md = 'The feedback used in the circuit shown in the figure can be classified as
 
 ![Common-emitter amplifier driven by a current source with source resistance R_S; R_F from collector to base, R_B base to ground, R_C to Vcc, emitter resistor R_E bypassed by a large capacitor, load R1 capacitor-coupled to the collector](fig:q-gate2004-18)
-', solution_md = '**Idea used:** look at how the feedback network touches the output and the input.
+', solution_md = '**Answer: (B) shunt-shunt feedback.**
 
-1. Output side: $R_F$ is joined to the collector, the output node itself, so it samples the output **voltage**: shunt sampling.
-2. Input side: $R_F$ feeds a current into the base node, the same node the input current enters: shunt mixing.
-3. So it is **shunt-shunt** (voltage-shunt) feedback.
+### The idea
+$R_F$ sits directly at the output node (takes voltage) and directly at the base (gives current).
 
-**Trap:** $R_E$ would give series-series feedback, but here it is bypassed, so it gives none at signal frequencies.
+### This question
+Both side by side: option **(B)**.
 
-**Answer: (B) shunt-shunt feedback.**
+### Why not the others
+- **(D)** $R_E$ would do that, but it is bypassed. The great trap.
+- **(A)**, **(C)** no.
+
+```remember
+**Same node: shunt. In the way of the current: series.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '18', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -38051,31 +38435,41 @@ At 50 Hz: **poles × rpm = 6000**. Always an even number. Hydro: many poles, sal
     VALUES (subj, tid, 'Assuming that the diodes are ideal in the figure, the current in diode $D1$ is', 'Assuming that the diodes are ideal in the figure, the current in diode $D_1$ is
 
 ![A 5 V source (positive at the top) feeds node X through 1 kilo-ohm; D1 from X (anode) to ground; from X another 1 kilo-ohm to the anode of D2, whose cathode goes to the negative terminal of an 8 V battery with its positive terminal grounded](fig:q-gate2004-61)
-', '**Idea used:** guess the diode states, then check that the guess makes sense.
+', '**Answer: (C) 0 mA.**
 
-1. Guess $D_1$ ON: X is held at 0 V. Current in from the 5 V side $= 5/1 = 5$ mA. Current out to the −8 V side through $D_2$ $= (0 + 8)/1 = 8$ mA.
-2. Then $D_1$ would have to carry $5 - 8 = -3$ mA, a reverse current. An ideal diode cannot do that, so $D_1$ is **OFF**.
-3. With $D_1$ off: $I = (5 + 8)/(1 + 1) = 6.5$ mA, and $V_X = 5 - 6.5 = -1.5$ V. So $D_1$ is reverse biased (−1.5 V): the guess is confirmed.
-4. Current in $D_1$ $= $ **0 mA**.
+### The idea
+Guess, then test. D₁ on: X at 0 V: 5 mA come, but −8 V sucks away 8 mA. D₁ would have to run backwards.
 
-**Trap:** option (D) −3 mA is what you get if you forget to check the diode direction.
+### This question
+It cannot: D₁ is off. Option **(C)**. Test: X = −1.5 V: shut ✓.
 
-**Answer: (C) 0 mA.**
+### Why not the others
+- **(D) −3** the wrong guess believed. The great trap.
+- **(B)**, **(A)** single branches.
+
+```remember
+**A negative diode current = the guess was wrong.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2004-q61', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Assuming that the diodes are ideal in the figure, the current in diode $D1$ is'), stem_md = 'Assuming that the diodes are ideal in the figure, the current in diode $D_1$ is
 
 ![A 5 V source (positive at the top) feeds node X through 1 kilo-ohm; D1 from X (anode) to ground; from X another 1 kilo-ohm to the anode of D2, whose cathode goes to the negative terminal of an 8 V battery with its positive terminal grounded](fig:q-gate2004-61)
-', solution_md = '**Idea used:** guess the diode states, then check that the guess makes sense.
+', solution_md = '**Answer: (C) 0 mA.**
 
-1. Guess $D_1$ ON: X is held at 0 V. Current in from the 5 V side $= 5/1 = 5$ mA. Current out to the −8 V side through $D_2$ $= (0 + 8)/1 = 8$ mA.
-2. Then $D_1$ would have to carry $5 - 8 = -3$ mA, a reverse current. An ideal diode cannot do that, so $D_1$ is **OFF**.
-3. With $D_1$ off: $I = (5 + 8)/(1 + 1) = 6.5$ mA, and $V_X = 5 - 6.5 = -1.5$ V. So $D_1$ is reverse biased (−1.5 V): the guess is confirmed.
-4. Current in $D_1$ $= $ **0 mA**.
+### The idea
+Guess, then test. D₁ on: X at 0 V: 5 mA come, but −8 V sucks away 8 mA. D₁ would have to run backwards.
 
-**Trap:** option (D) −3 mA is what you get if you forget to check the diode direction.
+### This question
+It cannot: D₁ is off. Option **(C)**. Test: X = −1.5 V: shut ✓.
 
-**Answer: (C) 0 mA.**
+### Why not the others
+- **(D) −3** the wrong guess believed. The great trap.
+- **(B)**, **(A)** single branches.
+
+```remember
+**A negative diode current = the guess was wrong.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2004-q61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '61', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -38104,30 +38498,42 @@ At 50 Hz: **poles × rpm = 6000**. Always an even number. Hydro: many poles, sal
 the 1 kΩ emitter resistor is fully bypassed by a large capacitor, $\beta = 50$, and the input $V_S$ is coupled to the
 base through a large capacitor. The transconductance $g_m$ of the transistor is 10 mS. The value of the input
 resistance $R_{IN}$ is
-', '**Idea used:** with the emitter bypassed, $R_{IN} = R_1 \parallel R_2 \parallel r_\pi$ and $r_\pi = \beta/g_m$.
+', '**Answer: (D) 2.5 kΩ.**
 
-1. $r_\pi = 50/0.01 = 5$ kΩ.
-2. $10 \parallel 10 = 5$ kΩ.
-3. $R_{IN} = 5 \parallel 5 = $ **2.5 kΩ**.
+### The idea
+For the signal the supply is ground too. So both bias resistors and the base stand side by side.
 
-**Trap:** 5.0 kΩ (option C) is $r_\pi$ alone, forgetting the bias resistors.
+### This question
+$r_\pi = \dfrac{50}{10\ \text{mS}} = 5$ kΩ; $10\parallel10\parallel5 = 2.5$ kΩ. Option **(D)**.
 
-**Answer: (D) 2.5 kΩ.**
+### Why not the others
+- **(C) 5** only one part of it. The great trap.
+- **(B)** $R_e$ not bypassed. **(A)** no.
+
+```remember
+**r_π = β ÷ g_m.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q62', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In a common-emitter amplifier, the base is biased by a 10 kΩ resistor from $V{CC}$ and a 10 kΩ resistor to ground, the 1 kΩ emitter resistor is fully...'), stem_md = 'In a common-emitter amplifier, the base is biased by a 10 kΩ resistor from $V_{CC}$ and a 10 kΩ resistor to ground,
 the 1 kΩ emitter resistor is fully bypassed by a large capacitor, $\beta = 50$, and the input $V_S$ is coupled to the
 base through a large capacitor. The transconductance $g_m$ of the transistor is 10 mS. The value of the input
 resistance $R_{IN}$ is
-', solution_md = '**Idea used:** with the emitter bypassed, $R_{IN} = R_1 \parallel R_2 \parallel r_\pi$ and $r_\pi = \beta/g_m$.
+', solution_md = '**Answer: (D) 2.5 kΩ.**
 
-1. $r_\pi = 50/0.01 = 5$ kΩ.
-2. $10 \parallel 10 = 5$ kΩ.
-3. $R_{IN} = 5 \parallel 5 = $ **2.5 kΩ**.
+### The idea
+For the signal the supply is ground too. So both bias resistors and the base stand side by side.
 
-**Trap:** 5.0 kΩ (option C) is $r_\pi$ alone, forgetting the bias resistors.
+### This question
+$r_\pi = \dfrac{50}{10\ \text{mS}} = 5$ kΩ; $10\parallel10\parallel5 = 2.5$ kΩ. Option **(D)**.
 
-**Answer: (D) 2.5 kΩ.**
+### Why not the others
+- **(C) 5** only one part of it. The great trap.
+- **(B)** $R_e$ not bypassed. **(A)** no.
+
+```remember
+**r_π = β ÷ g_m.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q62', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '62', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -38153,27 +38559,39 @@ resistance $R_{IN}$ is
     VALUES (subj, tid, 'The value of R for which the PMOS transistor in the figure will be biased in the linear region is', 'The value of R for which the PMOS transistor in the figure will be biased in the linear region is
 
 ![PMOS transistor with V_T = -1 V, source at +4 V, gate grounded, drain to ground through R; drain current 1 mA](fig:q-gate2004-63)
-', '**Idea used:** a PMOS is in the linear (triode) region when $V_{SD} < V_{SG} - |V_T|$.
+', '**Answer: (D) 1200 Ω.**
 
-1. $V_{SG} = 4 - 0 = 4$ V, so $V_{SG} - |V_T| = 3$ V.
-2. Drain voltage $= 1\text{ mA} \times R$, so $V_{SD} = 4 - R \times 1\text{ mA}$.
-3. Linear needs $4 - R(1\text{ mA}) < 3$, so $R > 1$ kΩ.
-4. Only **1200 Ω** is above 1 kΩ.
+### The idea
+Linear = little voltage left across the transistor: less than $4-1 = 3$ V. So the resistor must take more than 1 V.
 
-**Answer: (D) 1200 Ω.**
+### This question
+1 mA: more than 1 kΩ: option **(D)**.
+
+### Why not the others
+**(A)**, **(B)**, **(C)** drain too low: saturated. The great trap is to mix the names: "saturation" in a MOSFET is the active part.
+
+```remember
+**Linear: V_SD < V_SG − |V_T|.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2004-q63', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The value of R for which the PMOS transistor in the figure will be biased in the linear region is'), stem_md = 'The value of R for which the PMOS transistor in the figure will be biased in the linear region is
 
 ![PMOS transistor with V_T = -1 V, source at +4 V, gate grounded, drain to ground through R; drain current 1 mA](fig:q-gate2004-63)
-', solution_md = '**Idea used:** a PMOS is in the linear (triode) region when $V_{SD} < V_{SG} - |V_T|$.
+', solution_md = '**Answer: (D) 1200 Ω.**
 
-1. $V_{SG} = 4 - 0 = 4$ V, so $V_{SG} - |V_T| = 3$ V.
-2. Drain voltage $= 1\text{ mA} \times R$, so $V_{SD} = 4 - R \times 1\text{ mA}$.
-3. Linear needs $4 - R(1\text{ mA}) < 3$, so $R > 1$ kΩ.
-4. Only **1200 Ω** is above 1 kΩ.
+### The idea
+Linear = little voltage left across the transistor: less than $4-1 = 3$ V. So the resistor must take more than 1 V.
 
-**Answer: (D) 1200 Ω.**
+### This question
+1 mA: more than 1 kΩ: option **(D)**.
+
+### Why not the others
+**(A)**, **(B)**, **(C)** drain too low: saturated. The great trap is to mix the names: "saturation" in a MOSFET is the active part.
+
+```remember
+**Linear: V_SD < V_SG − |V_T|.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2004-q63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '63', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -38201,33 +38619,39 @@ resistance $R_{IN}$ is
     VALUES (subj, tid, 'In the active filter circuit shown in the figure, if Q = 1, a pair of poles will be realized with $\omega0$ equal to', 'In the active filter circuit shown in the figure, if Q = 1, a pair of poles will be realized with $\omega_0$ equal to
 
 ![Op-amp with the non-inverting input grounded; two 1 nF capacitors in series from the inverting input to the output, their junction to ground through R2; R1 = 200 kilo-ohm from the inverting input to the output](fig:q-gate2004-64)
-', '**Idea used:** write KCL at the inverting input (a virtual ground) and at the junction $V_m$ of the capacitors.
+', '**Answer: (A) 10000 rad/s.**
 
-1. At the inverting input (0 V): $\dfrac{V_o}{R_1} + sC V_m = 0$, so $V_m = -\dfrac{V_o}{sCR_1}$.
-2. At the junction: $sC(0 - V_m) + sC(V_o - V_m) - \dfrac{V_m}{R_2} = 0$, so $sCV_o = V_m\left(2sC + \dfrac{1}{R_2}\right)$.
-3. Put in $V_m$: $s^2 + \dfrac{2}{CR_1}s + \dfrac{1}{C^2R_1R_2} = 0$.
-4. Compare with $s^2 + \dfrac{\omega_0}{Q}s + \omega_0^2$: $\dfrac{\omega_0}{Q} = \dfrac{2}{CR_1}$.
-5. With $Q = 1$: $\omega_0 = \dfrac{2}{10^{-9} \times 2\times10^5} = $ **$10^4$ rad/s** (and $R_2 = 50$ kΩ).
+### The idea
+Compare with $s^2+\dfrac{\omega_0}{Q}s+\omega_0^2$. The middle term here is $\dfrac{2}{CR_1}$.
 
-**Note:** some printed copies of the paper show option (A) as 1000 rad/s; the paper''s value is 10000 rad/s.
+### This question
+Q = 1: $\omega_0 = \dfrac{2}{10^{-9}\cdot2\cdot10^5} = 10^4$. Option **(A)**.
 
-**Answer: (A) 10000 rad/s.**
+### Why not the others
+**(B)**, **(C)**, **(D)** powers of ten: the great trap is n = $10^{-9}$.
+
+```remember
+**R₂ need not be known: Q gives it.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate2004-q64', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the active filter circuit shown in the figure, if Q = 1, a pair of poles will be realized with $\omega0$ equal to'), stem_md = 'In the active filter circuit shown in the figure, if Q = 1, a pair of poles will be realized with $\omega_0$ equal to
 
 ![Op-amp with the non-inverting input grounded; two 1 nF capacitors in series from the inverting input to the output, their junction to ground through R2; R1 = 200 kilo-ohm from the inverting input to the output](fig:q-gate2004-64)
-', solution_md = '**Idea used:** write KCL at the inverting input (a virtual ground) and at the junction $V_m$ of the capacitors.
+', solution_md = '**Answer: (A) 10000 rad/s.**
 
-1. At the inverting input (0 V): $\dfrac{V_o}{R_1} + sC V_m = 0$, so $V_m = -\dfrac{V_o}{sCR_1}$.
-2. At the junction: $sC(0 - V_m) + sC(V_o - V_m) - \dfrac{V_m}{R_2} = 0$, so $sCV_o = V_m\left(2sC + \dfrac{1}{R_2}\right)$.
-3. Put in $V_m$: $s^2 + \dfrac{2}{CR_1}s + \dfrac{1}{C^2R_1R_2} = 0$.
-4. Compare with $s^2 + \dfrac{\omega_0}{Q}s + \omega_0^2$: $\dfrac{\omega_0}{Q} = \dfrac{2}{CR_1}$.
-5. With $Q = 1$: $\omega_0 = \dfrac{2}{10^{-9} \times 2\times10^5} = $ **$10^4$ rad/s** (and $R_2 = 50$ kΩ).
+### The idea
+Compare with $s^2+\dfrac{\omega_0}{Q}s+\omega_0^2$. The middle term here is $\dfrac{2}{CR_1}$.
 
-**Note:** some printed copies of the paper show option (A) as 1000 rad/s; the paper''s value is 10000 rad/s.
+### This question
+Q = 1: $\omega_0 = \dfrac{2}{10^{-9}\cdot2\cdot10^5} = 10^4$. Option **(A)**.
 
-**Answer: (A) 10000 rad/s.**
+### Why not the others
+**(B)**, **(C)**, **(D)** powers of ten: the great trap is n = $10^{-9}$.
+
+```remember
+**R₂ need not be known: Q gives it.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate2004-q64', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '64', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -38255,25 +38679,41 @@ resistance $R_{IN}$ is
     VALUES (subj, tid, 'The input resistance $R{IN} = vx/ix$ of the circuit in the figure is', 'The input resistance $R_{IN} = v_x/i_x$ of the circuit in the figure is
 
 ![Non-inverting op-amp amplifier: 10 kilo-ohm from the inverting input to ground, 100 kilo-ohm from the output to the inverting input; v_x drives the non-inverting input, which is also joined to the output through 1 mega-ohm; i_x flows into that input](fig:q-gate2004-65)
-', '**Idea used:** the op-amp takes no input current, so all of $I_x$ goes through $R_3$.
+', '**Answer: (B) -100 kΩ.**
 
-1. Output $V_o = (1 + R_2/R_1)V_x = 11V_x$.
-2. $I_x = \dfrac{V_x - V_o}{R_3} = \dfrac{V_x - 11V_x}{1\text{ MΩ}} = -\dfrac{10V_x}{1\text{ MΩ}}$.
-3. $R_{IN} = V_x/I_x = -1\text{ MΩ}/10 = $ **−100 kΩ** (a negative resistance).
+### The idea
+The output is 11 times the input. So through the 1 MΩ current flows **back** to the source.
 
-**Answer: (B) −100 kΩ.**
+### This question
+$\dfrac{1-11}{1\ \text{M}} = -10\ \mu$A per volt: −100 kΩ. Option **(B)**.
+
+### Why not the others
+- **(A)** the sign. The great trap.
+- **(C)**, **(D)** without the factor 10.
+
+```remember
+**R ÷ (1 − gain).**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2004-q65', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The input resistance $R{IN} = vx/ix$ of the circuit in the figure is'), stem_md = 'The input resistance $R_{IN} = v_x/i_x$ of the circuit in the figure is
 
 ![Non-inverting op-amp amplifier: 10 kilo-ohm from the inverting input to ground, 100 kilo-ohm from the output to the inverting input; v_x drives the non-inverting input, which is also joined to the output through 1 mega-ohm; i_x flows into that input](fig:q-gate2004-65)
-', solution_md = '**Idea used:** the op-amp takes no input current, so all of $I_x$ goes through $R_3$.
+', solution_md = '**Answer: (B) -100 kΩ.**
 
-1. Output $V_o = (1 + R_2/R_1)V_x = 11V_x$.
-2. $I_x = \dfrac{V_x - V_o}{R_3} = \dfrac{V_x - 11V_x}{1\text{ MΩ}} = -\dfrac{10V_x}{1\text{ MΩ}}$.
-3. $R_{IN} = V_x/I_x = -1\text{ MΩ}/10 = $ **−100 kΩ** (a negative resistance).
+### The idea
+The output is 11 times the input. So through the 1 MΩ current flows **back** to the source.
 
-**Answer: (B) −100 kΩ.**
+### This question
+$\dfrac{1-11}{1\ \text{M}} = -10\ \mu$A per volt: −100 kΩ. Option **(B)**.
+
+### Why not the others
+- **(A)** the sign. The great trap.
+- **(C)**, **(D)** without the factor 10.
+
+```remember
+**R ÷ (1 − gain).**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2004-q65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '65', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -38397,28 +38837,42 @@ Y = 0: unequal: option **(D)**.
 transistor''s collector goes through 200 Ω to +5 V and gives the output $V_O$. With $V_i = 0$ the first transistor is
 off, the second is saturated, and the current in the emitter resistor is 1.25 mA. If $V_{CE(sat)} = 0.1$ V, the
 output logic low level ($V_{OL}$) is
-', '**Idea used:** in saturation the collector sits $V_{CE(sat)}$ above the emitter.
+', '**Answer: (B) 1.35 V.**
 
-1. Emitter voltage $= 1.25\text{ mA} \times 1\text{ kΩ} = 1.25$ V.
-2. $V_{OL} = V_E + V_{CE(sat)} = 1.25 + 0.1 = $ **1.35 V**.
+### The idea
+"Low" here is not zero: the common emitter resistor lifts the emitter.
 
-**Trap:** 1.25 V (option A) forgets $V_{CE(sat)}$.
+### This question
+$1.25\ \text{mA}\cdot1\text{k} = 1.25$; $+0.1 = 1.35$ V. Option **(B)**.
 
-**Answer: (B) 1.35 V.**
+### Why not the others
+- **(A) 1.25** only the emitter. The great trap.
+- **(D)** the high level. **(C)** no.
+
+```remember
+**Collector = emitter + V_CE.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2004-q69', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In an emitter-coupled Schmitt trigger, two NPN transistors share a 1 kΩ emitter resistor to ground. The second transistor''s collector goes through 200 Ω to...'), stem_md = 'In an emitter-coupled Schmitt trigger, two NPN transistors share a 1 kΩ emitter resistor to ground. The second
 transistor''s collector goes through 200 Ω to +5 V and gives the output $V_O$. With $V_i = 0$ the first transistor is
 off, the second is saturated, and the current in the emitter resistor is 1.25 mA. If $V_{CE(sat)} = 0.1$ V, the
 output logic low level ($V_{OL}$) is
-', solution_md = '**Idea used:** in saturation the collector sits $V_{CE(sat)}$ above the emitter.
+', solution_md = '**Answer: (B) 1.35 V.**
 
-1. Emitter voltage $= 1.25\text{ mA} \times 1\text{ kΩ} = 1.25$ V.
-2. $V_{OL} = V_E + V_{CE(sat)} = 1.25 + 0.1 = $ **1.35 V**.
+### The idea
+"Low" here is not zero: the common emitter resistor lifts the emitter.
 
-**Trap:** 1.25 V (option A) forgets $V_{CE(sat)}$.
+### This question
+$1.25\ \text{mA}\cdot1\text{k} = 1.25$; $+0.1 = 1.35$ V. Option **(B)**.
 
-**Answer: (B) 1.35 V.**
+### Why not the others
+- **(A) 1.25** only the emitter. The great trap.
+- **(D)** the high level. **(C)** no.
+
+```remember
+**Collector = emitter + V_CE.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2004-q69', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '69', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -41051,27 +41505,41 @@ PMMC → average. Moving iron, dynamometer, thermocouple, electrostatic → r.m.
     VALUES (subj, tid, 'Assume that $D1$ and $D2$ in figure are ideal diodes. The value of current $I$ is', 'Assume that $D_1$ and $D_2$ in figure are ideal diodes. The value of current $I$ is
 
 ![A 1 mA source pushes current up into the top node. Between the top and bottom nodes are two 2 kilo-ohm resistors in series with a middle node. Diode D1 goes from the top node (anode) to the middle node; diode D2 goes from the bottom node (anode) to the middle node, and I is the current in the D2 branch](fig:q-gate2005-23)
-', '**Idea used:** guess the diode states and check the guess.
+', '**Answer: (A) 0 mA.**
 
-1. $D_1$ ON shorts the upper 2 kΩ, so the 1 mA goes T → $D_1$ → M → lower 2 kΩ → G.
-2. Then $V_M - V_G = 1\text{ mA} \times 2\text{ kΩ} = 2$ V.
-3. $D_2$ has anode at G and cathode at M, so it sees −2 V: reverse biased, OFF.
-4. So $I = $ **0 mA**.
+### The idea
+The current enters at the top: D₁ is an easy way to the middle. Then it goes down the lower 2 kΩ. The middle is at +2 V.
 
-**Answer: (A) 0 mA.**
+### This question
+D₂ points up from 0 V to +2 V: shut. Option **(A)**.
+
+### Why not the others
+- **(C)**, **(B)** the great trap: "it shares with D₂". But D₂ points the wrong way.
+- **(D)** no.
+
+```remember
+**A diode never carries current uphill.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Assume that $D1$ and $D2$ in figure are ideal diodes. The value of current $I$ is'), stem_md = 'Assume that $D_1$ and $D_2$ in figure are ideal diodes. The value of current $I$ is
 
 ![A 1 mA source pushes current up into the top node. Between the top and bottom nodes are two 2 kilo-ohm resistors in series with a middle node. Diode D1 goes from the top node (anode) to the middle node; diode D2 goes from the bottom node (anode) to the middle node, and I is the current in the D2 branch](fig:q-gate2005-23)
-', solution_md = '**Idea used:** guess the diode states and check the guess.
+', solution_md = '**Answer: (A) 0 mA.**
 
-1. $D_1$ ON shorts the upper 2 kΩ, so the 1 mA goes T → $D_1$ → M → lower 2 kΩ → G.
-2. Then $V_M - V_G = 1\text{ mA} \times 2\text{ kΩ} = 2$ V.
-3. $D_2$ has anode at G and cathode at M, so it sees −2 V: reverse biased, OFF.
-4. So $I = $ **0 mA**.
+### The idea
+The current enters at the top: D₁ is an easy way to the middle. Then it goes down the lower 2 kΩ. The middle is at +2 V.
 
-**Answer: (A) 0 mA.**
+### This question
+D₂ points up from 0 V to +2 V: shut. Option **(A)**.
+
+### Why not the others
+- **(C)**, **(B)** the great trap: "it shares with D₂". But D₂ points the wrong way.
+- **(D)** no.
+
+```remember
+**A diode never carries current uphill.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '23', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -41127,30 +41595,42 @@ PMMC → average. Moving iron, dynamometer, thermocouple, electrostatic → r.m.
 $V_{ab}$ between nodes a and b is
 
 ![A 10 V source feeds node D through 1 kilo-ohm. An ideal N-channel MOSFET has its drain at D, source on the bottom rail (node b) and gate held 2 V above the source by a 2 V cell. From D a further 1 kilo-ohm goes to node a, and 2 kilo-ohm is connected from a to b](fig:q-gate2005-25)
-', '**Idea used:** an **ideal** MOSFET switched ON is a short circuit from drain to source.
+', '**Answer: (D) 0 V.**
 
-1. $V_{GS} = 2$ V $> V_T = 1$ V, so the MOSFET is ON.
-2. It shorts node D to node b, so no voltage reaches the 1 kΩ + 2 kΩ branch.
-3. $V_{ab} = $ **0 V**.
+### The idea
+Gate at 2 V, threshold 1: on. An ideal one is then a wire.
 
-**Trap:** with the MOSFET off, $V_{ab} = 10 \times 2/4 = 5$ V (option A).
+### This question
+Node D at ground: nothing for the rest. Option **(D)**.
 
-**Answer: (D) 0 V.**
+### Why not the others
+- **(A) 5** as if it were off. The great trap.
+- **(B)**, **(C)** no.
+
+```remember
+**Switch on: short. Off: open. "Ideal" says no more.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Assume that the N-channel MOSFET shown in the figure is ideal, and that its threshold voltage is +1.0 V. The voltage $V{ab}$ between nodes a and b is'), stem_md = 'Assume that the N-channel MOSFET shown in the figure is ideal, and that its threshold voltage is +1.0 V. The voltage
 $V_{ab}$ between nodes a and b is
 
 ![A 10 V source feeds node D through 1 kilo-ohm. An ideal N-channel MOSFET has its drain at D, source on the bottom rail (node b) and gate held 2 V above the source by a 2 V cell. From D a further 1 kilo-ohm goes to node a, and 2 kilo-ohm is connected from a to b](fig:q-gate2005-25)
-', solution_md = '**Idea used:** an **ideal** MOSFET switched ON is a short circuit from drain to source.
+', solution_md = '**Answer: (D) 0 V.**
 
-1. $V_{GS} = 2$ V $> V_T = 1$ V, so the MOSFET is ON.
-2. It shorts node D to node b, so no voltage reaches the 1 kΩ + 2 kΩ branch.
-3. $V_{ab} = $ **0 V**.
+### The idea
+Gate at 2 V, threshold 1: on. An ideal one is then a wire.
 
-**Trap:** with the MOSFET off, $V_{ab} = 10 \times 2/4 = 5$ V (option A).
+### This question
+Node D at ground: nothing for the rest. Option **(D)**.
 
-**Answer: (D) 0 V.**
+### Why not the others
+- **(A) 5** as if it were off. The great trap.
+- **(B)**, **(C)** no.
+
+```remember
+**Switch on: short. Off: open. "Ideal" says no more.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '25', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -43622,20 +44102,40 @@ Equal readings: pf = 1. One reads zero: pf = 0.5. One negative: pf below 0.5. On
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A common emitter amplifier ($\beta = 100$, $RC = 1$ kΩ to $V{CC} = 5$ V) is biased by an ideal 1 mA current source in its emitter. The approximate base...', 'A common emitter amplifier ($\beta = 100$, $R_C = 1$ kΩ to $V_{CC} = 5$ V) is biased by an ideal 1 mA current source in
 its emitter. The approximate base current is
-', '**Idea used:** $I_B = I_E/(\beta + 1)$.
+', '**Answer: (B) 10 μA.**
 
-1. $I_B = 1\text{ mA}/101 \approx $ **10 μA**.
+### The idea
+Of the emitter''s current about one part in a hundred comes through the base.
 
-**Answer: (B) 10 μA.**
+### This question
+$\dfrac{1000}{101} \approx 10\ \mu$A. Option **(B)**.
+
+### Why not the others
+- **(C)**, **(D)** powers of ten. The great trap.
+- **(A)** no.
+
+```remember
+**I_B = I_E ÷ (β + 1).**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q69', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A common emitter amplifier ($\beta = 100$, $RC = 1$ kΩ to $V{CC} = 5$ V) is biased by an ideal 1 mA current source in its emitter. The approximate base...'), stem_md = 'A common emitter amplifier ($\beta = 100$, $R_C = 1$ kΩ to $V_{CC} = 5$ V) is biased by an ideal 1 mA current source in
 its emitter. The approximate base current is
-', solution_md = '**Idea used:** $I_B = I_E/(\beta + 1)$.
+', solution_md = '**Answer: (B) 10 μA.**
 
-1. $I_B = 1\text{ mA}/101 \approx $ **10 μA**.
+### The idea
+Of the emitter''s current about one part in a hundred comes through the base.
 
-**Answer: (B) 10 μA.**
+### This question
+$\dfrac{1000}{101} \approx 10\ \mu$A. Option **(B)**.
+
+### Why not the others
+- **(C)**, **(D)** powers of ten. The great trap.
+- **(A)** no.
+
+```remember
+**I_B = I_E ÷ (β + 1).**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q69', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '69', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -43661,27 +44161,41 @@ its emitter. The approximate base current is
     VALUES (subj, tid, 'In an inverting amplifier using an ideal op-amp (input resistor $R1$, feedback resistor $RF$), the designer wants the input resistance seen by the source to...', 'In an inverting amplifier using an ideal op-amp (input resistor $R_1$, feedback resistor $R_F$), the designer wants
 the input resistance seen by the source to be as large as possible, while keeping the voltage gain between −10 and −25.
 The upper limit on $R_F$ is 1 MΩ. The value of $R_1$ should be
-', '**Idea used:** input resistance $= R_1$; gain $= -R_F/R_1$.
+', '**Answer: (C) 100 kΩ.**
 
-1. Largest $R_1$ with $|{\rm gain}| \ge 10$: $R_1 = R_F/10$.
-2. Largest $R_F = 1$ MΩ, so $R_1 = $ **100 kΩ** (gain −10).
+### The idea
+Input resistance = $R_1$. As large as possible: so the largest $R_F$ and the **smallest** allowed gain.
 
-**Trap:** 40 kΩ gives gain −25, the other end, with a smaller input resistance.
+### This question
+$\dfrac{1\ \text{M}}{10} = 100$ kΩ. Option **(C)**.
 
-**Answer: (C) 100 kΩ.**
+### Why not the others
+- **(D) 40** with gain 25. The great trap.
+- **(B)** gain 1. **(A)** no.
+
+```remember
+**The minus input is at 0 V: the source sees only R₁.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q70', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In an inverting amplifier using an ideal op-amp (input resistor $R1$, feedback resistor $RF$), the designer wants the input resistance seen by the source to...'), stem_md = 'In an inverting amplifier using an ideal op-amp (input resistor $R_1$, feedback resistor $R_F$), the designer wants
 the input resistance seen by the source to be as large as possible, while keeping the voltage gain between −10 and −25.
 The upper limit on $R_F$ is 1 MΩ. The value of $R_1$ should be
-', solution_md = '**Idea used:** input resistance $= R_1$; gain $= -R_F/R_1$.
+', solution_md = '**Answer: (C) 100 kΩ.**
 
-1. Largest $R_1$ with $|{\rm gain}| \ge 10$: $R_1 = R_F/10$.
-2. Largest $R_F = 1$ MΩ, so $R_1 = $ **100 kΩ** (gain −10).
+### The idea
+Input resistance = $R_1$. As large as possible: so the largest $R_F$ and the **smallest** allowed gain.
 
-**Trap:** 40 kΩ gives gain −25, the other end, with a smaller input resistance.
+### This question
+$\dfrac{1\ \text{M}}{10} = 100$ kΩ. Option **(C)**.
 
-**Answer: (C) 100 kΩ.**
+### Why not the others
+- **(D) 40** with gain 25. The great trap.
+- **(B)** gain 1. **(A)** no.
+
+```remember
+**The minus input is at 0 V: the source sees only R₁.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q70', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '70', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -43705,25 +44219,39 @@ The upper limit on $R_F$ is 1 MΩ. The value of $R_1$ should be
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The typical frequency response (gain against frequency) of a two-stage direct coupled voltage amplifier is', 'The typical frequency response (gain against frequency) of a two-stage direct coupled voltage amplifier is
-', '**Idea used:** low-frequency fall-off comes from coupling and bypass capacitors; high-frequency fall-off from device and stray capacitances.
+', '**Answer: (B) gain flat from zero frequency (dc), falling only at high frequencies.**
 
-1. Direct coupling has no coupling capacitors, so the gain holds down to **dc**.
-2. Transistor capacitances still cut the gain at high frequencies.
+### The idea
+Coupling capacitors block low frequencies. Directly coupled: there are none. Above, the tiny capacitances inside the transistor always slow it down.
 
-**Trap:** (A) is the RC-coupled amplifier.
+### This question
+Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A)** an RC-coupled amplifier. The great trap.
+- **(C)**, **(D)** no real amplifier goes on for ever.
+
+```remember
+**Low end: outer capacitors. High end: inner ones.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q71', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The typical frequency response (gain against frequency) of a two-stage direct coupled voltage amplifier is'), stem_md = 'The typical frequency response (gain against frequency) of a two-stage direct coupled voltage amplifier is
-', solution_md = '**Idea used:** low-frequency fall-off comes from coupling and bypass capacitors; high-frequency fall-off from device and stray capacitances.
+', solution_md = '**Answer: (B) gain flat from zero frequency (dc), falling only at high frequencies.**
 
-1. Direct coupling has no coupling capacitors, so the gain holds down to **dc**.
-2. Transistor capacitances still cut the gain at high frequencies.
+### The idea
+Coupling capacitors block low frequencies. Directly coupled: there are none. Above, the tiny capacitances inside the transistor always slow it down.
 
-**Trap:** (A) is the RC-coupled amplifier.
+### This question
+Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A)** an RC-coupled amplifier. The great trap.
+- **(C)**, **(D)** no real amplifier goes on for ever.
+
+```remember
+**Low end: outer capacitors. High end: inner ones.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q71', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '71', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -43749,25 +44277,41 @@ The upper limit on $R_F$ is 1 MΩ. The value of $R_1$ should be
     VALUES (subj, tid, 'In the given figure, if the input is a sinusoidal signal, the output will appear as shown', 'In the given figure, if the input is a sinusoidal signal, the output will appear as shown
 
 ![A sinusoidal input goes through R to the inverting input of an op-amp with no feedback (supply plus and minus V); the non-inverting input goes to ground through R; two diodes in antiparallel are connected between the two inputs; the output is taken across RL](fig:q-gate2005-72)
-', '**Idea used:** an op-amp with no feedback is a comparator; the antiparallel diodes only protect the inputs.
+', '**Answer: (D) a square wave in antiphase with the input (negative while the input is positive).**
 
-1. When $v_{in} > 0$, the inverting input is above the non-inverting input, so the output swings to **−V**.
-2. When $v_{in} < 0$, the output swings to **+V**.
-3. So the output is a square wave, opposite in phase to the input.
+### The idea
+No feedback: a comparator. The smallest difference throws the output to one end.
 
-**Answer: (D).**
+### This question
+The input is at the minus side: plus in, minus out. Option **(D)**. The diodes only protect the input.
+
+### Why not the others
+- **(C)** the sign. The great trap.
+- **(B)** needs feedback. **(A)** no.
+
+```remember
+**No feedback → only two outputs.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q72', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the given figure, if the input is a sinusoidal signal, the output will appear as shown'), stem_md = 'In the given figure, if the input is a sinusoidal signal, the output will appear as shown
 
 ![A sinusoidal input goes through R to the inverting input of an op-amp with no feedback (supply plus and minus V); the non-inverting input goes to ground through R; two diodes in antiparallel are connected between the two inputs; the output is taken across RL](fig:q-gate2005-72)
-', solution_md = '**Idea used:** an op-amp with no feedback is a comparator; the antiparallel diodes only protect the inputs.
+', solution_md = '**Answer: (D) a square wave in antiphase with the input (negative while the input is positive).**
 
-1. When $v_{in} > 0$, the inverting input is above the non-inverting input, so the output swings to **−V**.
-2. When $v_{in} < 0$, the output swings to **+V**.
-3. So the output is a square wave, opposite in phase to the input.
+### The idea
+No feedback: a comparator. The smallest difference throws the output to one end.
 
-**Answer: (D).**
+### This question
+The input is at the minus side: plus in, minus out. Option **(D)**. The diodes only protect the input.
+
+### Why not the others
+- **(C)** the sign. The great trap.
+- **(B)** needs feedback. **(A)** no.
+
+```remember
+**No feedback → only two outputs.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q72', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '72', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -43846,25 +44390,41 @@ The upper limit on $R_F$ is 1 MΩ. The value of $R_1$ should be
     VALUES (subj, tid, 'If $X1$ and $X2$ are the inputs to the circuit shown in the figure, the output $Q$ is', 'If $X_1$ and $X_2$ are the inputs to the circuit shown in the figure, the output $Q$ is
 
 ![NMOS logic: X1 drives a transistor with a load transistor to VDD; its drain drives a second transistor. That transistor and a third transistor driven by X2 are in parallel from the output Q to ground, with one load transistor from Q to VDD](fig:q-gate2005-74)
-', '**Idea used:** NMOS pull-downs in parallel make a NOR.
+', '**Answer: (D) $X_1 \cdot \overline{X_2}$.**
 
-1. First stage is an inverter: $A = \overline{X_1}$.
-2. Second stage is a 2-input NOR of A and $X_2$: $Q = \overline{A + X_2} = \overline{\overline{X_1} + X_2}$.
-3. De Morgan: $Q = X_1 \cdot \overline{X_2}$.
+### The idea
+NMOS: transistors side by side towards ground: any 1 pulls down: NOR.
 
-**Answer: (D).**
+### This question
+First $\bar X_1$; then NOR with $X_2$: $\overline{\bar X_1+X_2} = X_1\bar X_2$. Option **(D)**.
+
+### Why not the others
+- **(A)** forgets the first inverter. The great trap.
+- **(C)**, **(B)** no.
+
+```remember
+**Parallel to ground: NOR. In series: NAND.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q74', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'If $X1$ and $X2$ are the inputs to the circuit shown in the figure, the output $Q$ is'), stem_md = 'If $X_1$ and $X_2$ are the inputs to the circuit shown in the figure, the output $Q$ is
 
 ![NMOS logic: X1 drives a transistor with a load transistor to VDD; its drain drives a second transistor. That transistor and a third transistor driven by X2 are in parallel from the output Q to ground, with one load transistor from Q to VDD](fig:q-gate2005-74)
-', solution_md = '**Idea used:** NMOS pull-downs in parallel make a NOR.
+', solution_md = '**Answer: (D) $X_1 \cdot \overline{X_2}$.**
 
-1. First stage is an inverter: $A = \overline{X_1}$.
-2. Second stage is a 2-input NOR of A and $X_2$: $Q = \overline{A + X_2} = \overline{\overline{X_1} + X_2}$.
-3. De Morgan: $Q = X_1 \cdot \overline{X_2}$.
+### The idea
+NMOS: transistors side by side towards ground: any 1 pulls down: NOR.
 
-**Answer: (D).**
+### This question
+First $\bar X_1$; then NOR with $X_2$: $\overline{\bar X_1+X_2} = X_1\bar X_2$. Option **(D)**.
+
+### Why not the others
+- **(A)** forgets the first inverter. The great trap.
+- **(C)**, **(B)** no.
+
+```remember
+**Parallel to ground: NOR. In series: NAND.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q74', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '74', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -44867,23 +45427,41 @@ From the earth-fault level get the sum $2X_1+X_0$, then take off what is known.
     VALUES (subj, tid, 'An N-channel MOSFET amplifier has $V{DD} = 25$ V, drain resistor $R = 10$ kΩ, and gate bias 2 V plus a small signal $v{in}$ = 2 mV. From its output...', 'An N-channel MOSFET amplifier has $V_{DD} = 25$ V, drain resistor $R = 10$ kΩ, and gate bias 2 V plus a small signal
 $v_{in}$ = 2 mV. From its output characteristics (saturation region), the drain current is 1, 2, 3 and 4 mA for
 $V_{GS}$ = 1, 2, 3 and 4 V respectively. The transconductance of the MOSFET is
-', '**Idea used:** $g_m = \Delta I_D/\Delta V_{GS}$ at the operating point.
+', '**Answer: (B) 1 mS.**
 
-1. Each 1 V step in $V_{GS}$ adds 1 mA of drain current.
-2. $g_m = 1\text{ mA}/1\text{ V} = $ **1 mS**.
+### The idea
+How much more current per volt at the gate?
 
-**Answer: (B) 1 mS.**
+### This question
+1 mA per 1 V. Option **(B)**.
+
+### Why not the others
+- **(C) 2** the current at 2 V. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**g_m: slope, change by change.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q85a', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An N-channel MOSFET amplifier has $V{DD} = 25$ V, drain resistor $R = 10$ kΩ, and gate bias 2 V plus a small signal $v{in}$ = 2 mV. From its output...'), stem_md = 'An N-channel MOSFET amplifier has $V_{DD} = 25$ V, drain resistor $R = 10$ kΩ, and gate bias 2 V plus a small signal
 $v_{in}$ = 2 mV. From its output characteristics (saturation region), the drain current is 1, 2, 3 and 4 mA for
 $V_{GS}$ = 1, 2, 3 and 4 V respectively. The transconductance of the MOSFET is
-', solution_md = '**Idea used:** $g_m = \Delta I_D/\Delta V_{GS}$ at the operating point.
+', solution_md = '**Answer: (B) 1 mS.**
 
-1. Each 1 V step in $V_{GS}$ adds 1 mA of drain current.
-2. $g_m = 1\text{ mA}/1\text{ V} = $ **1 mS**.
+### The idea
+How much more current per volt at the gate?
 
-**Answer: (B) 1 mS.**
+### This question
+1 mA per 1 V. Option **(B)**.
+
+### Why not the others
+- **(C) 2** the current at 2 V. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**g_m: slope, change by change.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q85a', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '85a', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -44908,24 +45486,40 @@ $V_{GS}$ = 1, 2, 3 and 4 V respectively. The transconductance of the MOSFET is
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, '(Continuing the previous question: common-source amplifier, $gm = 1$ mS, drain resistor 10 kΩ.) The voltage gain of the amplifier is', '(Continuing the previous question: common-source amplifier, $g_m = 1$ mS, drain resistor 10 kΩ.) The voltage gain of
 the amplifier is
-', '**Idea used:** common-source gain $A_v = -g_mR_D$ (drain resistance of the MOSFET taken as very large).
+', '**Answer: (D) -10.**
 
-1. $A_v = -1\text{ mS} \times 10\text{ kΩ} = $ **−10**.
+### The idea
+Gate up, current up, drain down: minus.
 
-**Check:** a common-source stage inverts, so the gain must be negative: (B) or (D).
+### This question
+$1\ \text{mS}\cdot10\ \text{k} = 10$. Option **(D)**.
 
-**Answer: (D) −10.**
+### Why not the others
+- **(C) +10** the sign. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**mS · kΩ = plain number.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q85b', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), '(Continuing the previous question: common-source amplifier, $gm = 1$ mS, drain resistor 10 kΩ.) The voltage gain of the amplifier is'), stem_md = '(Continuing the previous question: common-source amplifier, $g_m = 1$ mS, drain resistor 10 kΩ.) The voltage gain of
 the amplifier is
-', solution_md = '**Idea used:** common-source gain $A_v = -g_mR_D$ (drain resistance of the MOSFET taken as very large).
+', solution_md = '**Answer: (D) -10.**
 
-1. $A_v = -1\text{ mS} \times 10\text{ kΩ} = $ **−10**.
+### The idea
+Gate up, current up, drain down: minus.
 
-**Check:** a common-source stage inverts, so the gain must be negative: (B) or (D).
+### This question
+$1\ \text{mS}\cdot10\ \text{k} = 10$. Option **(D)**.
 
-**Answer: (D) −10.**
+### Why not the others
+- **(C) +10** the sign. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**mS · kΩ = plain number.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q85b', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '85b', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -46288,29 +46882,45 @@ The triangle rises in one half and falls the same way in the other. Its average 
     VALUES (subj, tid, 'What are the states of the three ideal diodes of the circuit shown in figure?', 'What are the states of the three ideal diodes of the circuit shown in figure?
 
 ![A 10 V source with 1 Ω in series feeds node A. D1 goes from A down to ground (anode at A). D2 goes from A to node B (anode at A), with a 1 Ω resistor across D2. At node B: 1 Ω to ground, D3 from ground up to B (anode at ground), and a 5 A current source pushing current into B](fig:q-gate2006-17)
-', '**Idea used:** guess the states, solve, then check every diode.
+', '**Answer: (A) D1 ON, D2 OFF, D3 OFF.**
 
-1. Guess D1 ON. Then node A is at 0 V, and the 10 V source pushes $10/1 = 10$ A into A.
-2. Node B (D2, D3 off): the 5 A source feeds two 1 Ω paths, one to ground and one back to A (at 0 V). So $V_B = 5 \times (1 \parallel 1) = 2.5$ V.
-3. Check D2: anode A = 0 V, cathode B = 2.5 V, reverse biased, so OFF. ✓
-4. Check D3: anode at ground, cathode B = 2.5 V, reverse biased, so OFF. ✓
-5. Check D1: it carries $10 + 2.5 = 12.5$ A in its forward direction, so ON. ✓
+### The idea
+Guess D₁ on: A at 0 V. Then see what B does.
 
-**Answer: (A).**
+### This question, step by step
+1. B: 5 A into two 1 Ω side by side: 2.5 V
+2. D₂: 0 V to 2.5 V: shut. D₃: 0 to 2.5 V: shut
+3. D₁: gets $10+2.5 = 12.5$ A ✓. Option **(A)**.
+
+### Why not the others
+- **(B)**, **(D)** D₁ off: then A would be positive: D₁ would turn on. The great trap.
+- **(C)** B is not negative.
+
+```remember
+**Always test every diode at the end.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'What are the states of the three ideal diodes of the circuit shown in figure?'), stem_md = 'What are the states of the three ideal diodes of the circuit shown in figure?
 
 ![A 10 V source with 1 Ω in series feeds node A. D1 goes from A down to ground (anode at A). D2 goes from A to node B (anode at A), with a 1 Ω resistor across D2. At node B: 1 Ω to ground, D3 from ground up to B (anode at ground), and a 5 A current source pushing current into B](fig:q-gate2006-17)
-', solution_md = '**Idea used:** guess the states, solve, then check every diode.
+', solution_md = '**Answer: (A) D1 ON, D2 OFF, D3 OFF.**
 
-1. Guess D1 ON. Then node A is at 0 V, and the 10 V source pushes $10/1 = 10$ A into A.
-2. Node B (D2, D3 off): the 5 A source feeds two 1 Ω paths, one to ground and one back to A (at 0 V). So $V_B = 5 \times (1 \parallel 1) = 2.5$ V.
-3. Check D2: anode A = 0 V, cathode B = 2.5 V, reverse biased, so OFF. ✓
-4. Check D3: anode at ground, cathode B = 2.5 V, reverse biased, so OFF. ✓
-5. Check D1: it carries $10 + 2.5 = 12.5$ A in its forward direction, so ON. ✓
+### The idea
+Guess D₁ on: A at 0 V. Then see what B does.
 
-**Answer: (A).**
+### This question, step by step
+1. B: 5 A into two 1 Ω side by side: 2.5 V
+2. D₂: 0 V to 2.5 V: shut. D₃: 0 to 2.5 V: shut
+3. D₁: gets $10+2.5 = 12.5$ A ✓. Option **(A)**.
+
+### Why not the others
+- **(B)**, **(D)** D₁ off: then A would be positive: D₁ would turn on. The great trap.
+- **(C)** B is not negative.
+
+```remember
+**Always test every diode at the end.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '17', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -46489,28 +47099,42 @@ Line, then flat: option **(D)**.
 (the options are drawn in the figure)
 
 ![Top: V_in in series with C goes to node X, which is the op-amp''s inverting input and is also joined to the top line. The non-inverting input is grounded. A diode goes from the op-amp output P (anode) up to the top line. R_L goes from the top line to ground. Supplies +12 V and -12 V. The input is a sine wave. Below, four options for the voltage at P: (A) the sine shifted up so its lowest point touches 0; (B) the sine shifted down so its highest point touches 0; (C) +12 V with short dips to -0.7 V; (D) -12 V with short pulses up to +0.7 V](fig:q-gate2006-19)
-', '**Idea used:** this is a precision (op-amp) clamper. Look at the op-amp **output** P, not the load voltage.
+', '**Answer: (D) −12 V, with short pulses up to +0.7 V.**
 
-1. The op-amp compares node X (− input) with 0 V (+ input). Whenever X is above 0, the output swings to −12 V. The diode then has its anode at −12 V and its cathode at X > 0, so it is OFF.
-2. Near each negative peak of the input, X tries to go below 0. The output rises until the diode just conducts and tops up C, holding X at 0. At that moment $P = X + 0.7 \approx +0.7$ V.
-3. So P sits at −12 V for most of the cycle, with short pulses up to +0.7 V at the negative peaks.
-4. The load voltage (node X) is the sine shifted up with its lowest point at 0, which is drawing (A); that is not point P.
+### The idea
+P is the output of the **op-amp**, not of the clamper. Most of the time X is above 0: the op-amp lies at −12 V. Only at each lowest point it briefly refills the capacitor through the diode.
 
-**Answer: (D).**
+### This question
+Then P = 0.7 V. Option **(D)**.
+
+### Why not the others
+- **(A)** the voltage at the load. The great trap.
+- **(C)** other direction. **(B)** no.
+
+```remember
+**Which point is asked? Look for the letter.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For a given sinusoidal input voltage, the voltage waveform at point P of the clamper circuit shown in figure will be (the options are drawn in the figure)'), stem_md = 'For a given sinusoidal input voltage, the voltage waveform at point P of the clamper circuit shown in figure will be
 (the options are drawn in the figure)
 
 ![Top: V_in in series with C goes to node X, which is the op-amp''s inverting input and is also joined to the top line. The non-inverting input is grounded. A diode goes from the op-amp output P (anode) up to the top line. R_L goes from the top line to ground. Supplies +12 V and -12 V. The input is a sine wave. Below, four options for the voltage at P: (A) the sine shifted up so its lowest point touches 0; (B) the sine shifted down so its highest point touches 0; (C) +12 V with short dips to -0.7 V; (D) -12 V with short pulses up to +0.7 V](fig:q-gate2006-19)
-', solution_md = '**Idea used:** this is a precision (op-amp) clamper. Look at the op-amp **output** P, not the load voltage.
+', solution_md = '**Answer: (D) −12 V, with short pulses up to +0.7 V.**
 
-1. The op-amp compares node X (− input) with 0 V (+ input). Whenever X is above 0, the output swings to −12 V. The diode then has its anode at −12 V and its cathode at X > 0, so it is OFF.
-2. Near each negative peak of the input, X tries to go below 0. The output rises until the diode just conducts and tops up C, holding X at 0. At that moment $P = X + 0.7 \approx +0.7$ V.
-3. So P sits at −12 V for most of the cycle, with short pulses up to +0.7 V at the negative peaks.
-4. The load voltage (node X) is the sine shifted up with its lowest point at 0, which is drawing (A); that is not point P.
+### The idea
+P is the output of the **op-amp**, not of the clamper. Most of the time X is above 0: the op-amp lies at −12 V. Only at each lowest point it briefly refills the capacitor through the diode.
 
-**Answer: (D).**
+### This question
+Then P = 0.7 V. Option **(D)**.
+
+### Why not the others
+- **(A)** the voltage at the load. The great trap.
+- **(C)** other direction. **(B)** no.
+
+```remember
+**Which point is asked? Look for the letter.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '19', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -49514,30 +50138,42 @@ The two neighbours go on top, the opposite arm goes below: $R_x = \dfrac{\text{p
 of the circuit will be (the options are drawn in the figure)
 
 ![Top: V_i feeds D1 (anode at V_i) to the output line V_o. From V_o to the bottom line: 2 Ω in series with a 10 V cell (+ at the top); and D2 with its anode on a 5 V cell (+ at the top) and its cathode at V_o. R_L = ∞. Below, four graphs of V_o against V_i: (A) flat at 10 up to V_i = 10, then rising with slope 1; (B) flat at 5 up to 5, then rising; (C) flat at 5 up to 5, rising, then flat at 10 from V_i = 10; (D) a line through the origin up to 10 at V_i = 10, then flat at 10](fig:q-gate2006-57)
-', '**Idea used:** with $R_L = \infty$, the output node is set by whichever source can push current into it.
+', '**Answer: (A) $V_o = 10$ V for $V_i < 10$ V, and $V_o = V_i$ above.**
 
-1. With D1 off, no current flows in the 2 Ω, so $V_o$ = the 10 V cell = 10 V.
-2. D2 then has 5 V on its anode and 10 V on its cathode: OFF. It never conducts, because $V_o$ never falls below 10 V.
-3. D1 stays off while $V_i < 10$ V, so $V_o = 10$ V.
-4. For $V_i > 10$ V, D1 conducts (ideal), so $V_o = V_i$ (current flows through 2 Ω into the 10 V cell).
-5. That is flat at 10 V, then slope 1: drawing (A).
+### The idea
+No load: the 10 V cell alone sets the output. The 5 V cell can never win against it.
 
-**Answer: (A).**
+### This question
+Only when the input exceeds 10 V does D₁ open: then the output follows. Option **(A)**.
+
+### Why not the others
+- **(C)** both cells at work. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**The highest voltage wins (diodes towards the output).**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q57', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Assuming the diodes $D1$ and $D2$ of the circuit shown in figure to be ideal ones, the transfer characteristics of the circuit will be (the options are...'), stem_md = 'Assuming the diodes $D_1$ and $D_2$ of the circuit shown in figure to be ideal ones, the transfer characteristics
 of the circuit will be (the options are drawn in the figure)
 
 ![Top: V_i feeds D1 (anode at V_i) to the output line V_o. From V_o to the bottom line: 2 Ω in series with a 10 V cell (+ at the top); and D2 with its anode on a 5 V cell (+ at the top) and its cathode at V_o. R_L = ∞. Below, four graphs of V_o against V_i: (A) flat at 10 up to V_i = 10, then rising with slope 1; (B) flat at 5 up to 5, then rising; (C) flat at 5 up to 5, rising, then flat at 10 from V_i = 10; (D) a line through the origin up to 10 at V_i = 10, then flat at 10](fig:q-gate2006-57)
-', solution_md = '**Idea used:** with $R_L = \infty$, the output node is set by whichever source can push current into it.
+', solution_md = '**Answer: (A) $V_o = 10$ V for $V_i < 10$ V, and $V_o = V_i$ above.**
 
-1. With D1 off, no current flows in the 2 Ω, so $V_o$ = the 10 V cell = 10 V.
-2. D2 then has 5 V on its anode and 10 V on its cathode: OFF. It never conducts, because $V_o$ never falls below 10 V.
-3. D1 stays off while $V_i < 10$ V, so $V_o = 10$ V.
-4. For $V_i > 10$ V, D1 conducts (ideal), so $V_o = V_i$ (current flows through 2 Ω into the 10 V cell).
-5. That is flat at 10 V, then slope 1: drawing (A).
+### The idea
+No load: the 10 V cell alone sets the output. The 5 V cell can never win against it.
 
-**Answer: (A).**
+### This question
+Only when the input exceeds 10 V does D₁ open: then the output follows. Option **(A)**.
+
+### Why not the others
+- **(C)** both cells at work. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**The highest voltage wins (diodes towards the output).**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q57', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '57', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -49638,32 +50274,44 @@ of the circuit will be (the options are drawn in the figure)
 voltage is +5 V, then transistor would be operating in
 
 ![V_i goes through 15 kΩ to the base of transistor Q; 100 kΩ goes from the base to -12 V; the collector goes through 2.2 kΩ to +12 V; the emitter is grounded](fig:q-gate2006-58)
-', '**Idea used:** compare the base current with the base current needed to saturate.
+', '**Answer: (B) active region.**
 
-1. Thevenin at the base: $V_{th} = 5 - \dfrac{15}{115}(5 + 12) = 2.78$ V, $R_{th} = 15 \parallel 100 = 13.0$ kΩ.
-2. With $V_{BE} = 0.7$ V: $I_B = \dfrac{2.78 - 0.7}{13.0\text{ k}} = 0.16$ mA. ($I_{CBO}$ adds only $(\beta + 1) \times 20$ nA ≈ 0.6 μA.)
-3. Saturation needs $I_{C,sat} = \dfrac{12 - 0.2}{2.2\text{ k}} = 5.36$ mA, so $I_{B,sat} = 5.36/30 = 0.18$ mA.
-4. $0.16 < 0.18$ mA, so the transistor is in the active region: $I_C = 4.8$ mA, $V_{CE} \approx 1.5$ V.
+### The idea
+Compare the base current you have with the one that saturation needs.
 
-**Note:** some answer lists give (A) saturation; that comes from ignoring $V_{BE}$ ($I_B = 2.78/13.0 = 0.21$ mA). With the usual 0.7 V it is active, but only just.
+### This question, step by step
+1. In: $\dfrac{5-0.7}{15} = 0.287$ mA; away to −12 V: $\dfrac{12.7}{100} = 0.127$. Left: 0.16 mA
+2. Needed: $\dfrac{11.8}{2.2\cdot30} = 0.18$ mA. Not enough: active. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A)** forgets the 100 kΩ to −12 V. The great trap.
+- **(D)**, **(C)** no.
+
+```remember
+**The negative supply is there to switch it off fast.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q58', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider the circuit shown in figure. If the β of the transistor is 30 and $I{CBO}$ is 20 nA and the input voltage is +5 V, then transistor would be...'), stem_md = 'Consider the circuit shown in figure. If the β of the transistor is 30 and $I_{CBO}$ is 20 nA and the input
 voltage is +5 V, then transistor would be operating in
 
 ![V_i goes through 15 kΩ to the base of transistor Q; 100 kΩ goes from the base to -12 V; the collector goes through 2.2 kΩ to +12 V; the emitter is grounded](fig:q-gate2006-58)
-', solution_md = '**Idea used:** compare the base current with the base current needed to saturate.
+', solution_md = '**Answer: (B) active region.**
 
-1. Thevenin at the base: $V_{th} = 5 - \dfrac{15}{115}(5 + 12) = 2.78$ V, $R_{th} = 15 \parallel 100 = 13.0$ kΩ.
-2. With $V_{BE} = 0.7$ V: $I_B = \dfrac{2.78 - 0.7}{13.0\text{ k}} = 0.16$ mA. ($I_{CBO}$ adds only $(\beta + 1) \times 20$ nA ≈ 0.6 μA.)
-3. Saturation needs $I_{C,sat} = \dfrac{12 - 0.2}{2.2\text{ k}} = 5.36$ mA, so $I_{B,sat} = 5.36/30 = 0.18$ mA.
-4. $0.16 < 0.18$ mA, so the transistor is in the active region: $I_C = 4.8$ mA, $V_{CE} \approx 1.5$ V.
+### The idea
+Compare the base current you have with the one that saturation needs.
 
-**Note:** some answer lists give (A) saturation; that comes from ignoring $V_{BE}$ ($I_B = 2.78/13.0 = 0.21$ mA). With the usual 0.7 V it is active, but only just.
+### This question, step by step
+1. In: $\dfrac{5-0.7}{15} = 0.287$ mA; away to −12 V: $\dfrac{12.7}{100} = 0.127$. Left: 0.16 mA
+2. Needed: $\dfrac{11.8}{2.2\cdot30} = 0.18$ mA. Not enough: active. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A)** forgets the 100 kΩ to −12 V. The great trap.
+- **(D)**, **(C)** no.
+
+```remember
+**The negative supply is there to switch it off fast.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q58', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '58', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -49725,32 +50373,42 @@ voltage is +5 V, then transistor would be operating in
 voltage waveform at point P will be (the options are drawn in the figure)
 
 ![Top: C goes from the inverting input to ground. Between the output and the inverting input are R1 with a diode and R2 with a diode facing the other way. P is the non-inverting input, with 10 kΩ to ground. Between the output and P: 2 kΩ with a diode that conducts when the output is negative, and 10 kΩ with a diode that conducts when the output is positive. Below, four options for the voltage at P: (A) a square wave between +6 V and -10 V; (B) a square wave between +10 V and -6 V; (C) rising and falling exponential curves between +6 V and -10 V; (D) the same curves between +10 V and -6 V](fig:q-gate2006-59)
-', '**Idea used:** P is the feedback (threshold) point. It follows the op-amp output through a divider, so it jumps when the output jumps.
+', '**Answer: (A) a square wave between +6 V and −10 V.**
 
-1. Output at +12 V: only the diode with the 10 kΩ conducts. Divider 10 kΩ and 10 kΩ: $V_P = 12 \times \tfrac{10}{20} = +6$ V.
-2. Output at −12 V: only the diode with the 2 kΩ conducts. Divider 2 kΩ and 10 kΩ: $V_P = -12 \times \tfrac{10}{12} = -10$ V.
-3. The output is a square wave, so P is a square wave between +6 V and −10 V.
-4. The capacitor voltage (− input) is the one that rises and falls exponentially between these two levels; that is drawing (C), but it is not point P.
+### The idea
+P hangs on the output through resistors only: it jumps with it. Which diode conducts, decides the divider.
 
-**Note:** some answer lists give (C); that describes the capacitor, not point P.
+### This question
++12: through 10 kΩ: +6. −12: through 2 kΩ: −10. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(C)** the curve at the capacitor. The great trap.
+- **(B)**, **(D)** diodes swapped.
+
+```remember
+**Capacitor pin: curves. Divider pin: jumps.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q59', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A relaxation oscillator is made using OPAMP as shown in figure. The supply voltages of the OPAMP are ±12 V. The voltage waveform at point P will be (the...'), stem_md = 'A relaxation oscillator is made using OPAMP as shown in figure. The supply voltages of the OPAMP are ±12 V. The
 voltage waveform at point P will be (the options are drawn in the figure)
 
 ![Top: C goes from the inverting input to ground. Between the output and the inverting input are R1 with a diode and R2 with a diode facing the other way. P is the non-inverting input, with 10 kΩ to ground. Between the output and P: 2 kΩ with a diode that conducts when the output is negative, and 10 kΩ with a diode that conducts when the output is positive. Below, four options for the voltage at P: (A) a square wave between +6 V and -10 V; (B) a square wave between +10 V and -6 V; (C) rising and falling exponential curves between +6 V and -10 V; (D) the same curves between +10 V and -6 V](fig:q-gate2006-59)
-', solution_md = '**Idea used:** P is the feedback (threshold) point. It follows the op-amp output through a divider, so it jumps when the output jumps.
+', solution_md = '**Answer: (A) a square wave between +6 V and −10 V.**
 
-1. Output at +12 V: only the diode with the 10 kΩ conducts. Divider 10 kΩ and 10 kΩ: $V_P = 12 \times \tfrac{10}{20} = +6$ V.
-2. Output at −12 V: only the diode with the 2 kΩ conducts. Divider 2 kΩ and 10 kΩ: $V_P = -12 \times \tfrac{10}{12} = -10$ V.
-3. The output is a square wave, so P is a square wave between +6 V and −10 V.
-4. The capacitor voltage (− input) is the one that rises and falls exponentially between these two levels; that is drawing (C), but it is not point P.
+### The idea
+P hangs on the output through resistors only: it jumps with it. Which diode conducts, decides the divider.
 
-**Note:** some answer lists give (C); that describes the capacitor, not point P.
+### This question
++12: through 10 kΩ: +6. −12: through 2 kΩ: −10. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(C)** the curve at the capacitor. The great trap.
+- **(B)**, **(D)** diodes swapped.
+
+```remember
+**Capacitor pin: curves. Divider pin: jumps.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q59', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '59', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -49876,24 +50534,42 @@ voltage waveform at point P will be (the options are drawn in the figure)
 then the states of the two transistors will be
 
 ![Transistor Q1 has its emitter at the input Vi, its base taken to +5 V through 4 kilo-ohm, and its collector driving the base of Q2. Q2 has its emitter grounded and its collector taken to +5 V through 1.6 kilo-ohm](fig:q-gate2006-60)
-', '**Idea used:** in TTL, a HIGH input reverse-biases $Q_1$''s base-emitter junction, and its base current flows out through the collector into $Q_2$.
+', '**Answer: (C) $Q_1$ reverse ON and $Q_2$ ON.**
 
-1. $Q_1$''s base sits at about $0.7 + 0.7 = 1.4$ V (two junctions to ground), below the 3 V emitter: base-emitter reverse biased, base-collector forward biased. This is **reverse active**.
-2. The current through 4 kΩ goes into $Q_2$''s base, so $Q_2$ is **ON** (saturated) and the output is LOW, as a NOT gate should be.
+### The idea
+Input high: the emitter of Q₁ is higher than its base: shut. The current then flows from the base **through the collector** into Q₂.
 
-**Answer: (C).**
+### This question
+Q₁ works backwards, Q₂ gets base current: on. Output low. Option **(C)**.
+
+### Why not the others
+- **(A)** that is for a low input. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**TTL input high: Q₁ reverse, Q₂ on. Low: Q₁ on, Q₂ off.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q60', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A TTL NOT gate circuit is shown in figure. Assuming $V{BE} = 0.7$ V of both the transistors, if $Vi = 3.0$ V, then the states of the two transistors will be'), stem_md = 'A TTL NOT gate circuit is shown in figure. Assuming $V_{BE} = 0.7$ V of both the transistors, if $V_i = 3.0$ V,
 then the states of the two transistors will be
 
 ![Transistor Q1 has its emitter at the input Vi, its base taken to +5 V through 4 kilo-ohm, and its collector driving the base of Q2. Q2 has its emitter grounded and its collector taken to +5 V through 1.6 kilo-ohm](fig:q-gate2006-60)
-', solution_md = '**Idea used:** in TTL, a HIGH input reverse-biases $Q_1$''s base-emitter junction, and its base current flows out through the collector into $Q_2$.
+', solution_md = '**Answer: (C) $Q_1$ reverse ON and $Q_2$ ON.**
 
-1. $Q_1$''s base sits at about $0.7 + 0.7 = 1.4$ V (two junctions to ground), below the 3 V emitter: base-emitter reverse biased, base-collector forward biased. This is **reverse active**.
-2. The current through 4 kΩ goes into $Q_2$''s base, so $Q_2$ is **ON** (saturated) and the output is LOW, as a NOT gate should be.
+### The idea
+Input high: the emitter of Q₁ is higher than its base: shut. The current then flows from the base **through the collector** into Q₂.
 
-**Answer: (C).**
+### This question
+Q₁ works backwards, Q₂ gets base current: on. Output low. Option **(C)**.
+
+### Why not the others
+- **(A)** that is for a low input. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**TTL input high: Q₁ reverse, Q₂ on. Low: Q₁ on, Q₂ off.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q60', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '60', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -49955,14 +50631,21 @@ shown in figure to generate a staircase waveform. The output achieved is differe
 be the possible cause of this error?
 
 ![Top: a 1 kHz clock drives a 3-bit counter whose three outputs go to the three 2R legs of an R-2R ladder; the ladder feeds an op-amp with 1 kΩ feedback (non-inverting input to ground through 10 kΩ), output V_o. Below: the output seen, in 1 ms steps: 7, 3, 5, 1, 6, 2, 4, 0, then again 7, 3, 5, 1, 6, 2, 4](fig:q-gate2006-61)
-', '**Idea used:** write the expected and the seen outputs in binary and compare.
+', '**Answer: (C) The connection from the counter to DAC is not proper.**
 
-1. A down counter should give 7, 6, 5, 4, 3, 2, 1, 0.
-2. The output seen is 7, 3, 5, 1, 6, 2, 4, 0.
-3. In binary: 6 = 110 shows as 011 = 3; 4 = 100 shows as 001 = 1; 3 = 011 shows as 110 = 6; 1 = 001 shows as 100 = 4. Each value is the right count with its **bits in reverse order**.
-4. The counter is counting correctly and the ladder gives clean levels 0 to 7; only the MSB and LSB wires are swapped. So the connection from the counter to the DAC is wrong.
+### The idea
+Write what is seen in bits beside what should be: 6 = 110 shows as 011 = 3. The bits are in **reverse order**.
 
-**Answer: (C).**
+### This question
+Wires swapped, highest with lowest. Option **(C)**.
+
+### Why not the others
+- **(B)** then values would be missing; all 8 come. The great trap.
+- **(A)**, **(D)** steps of odd size.
+
+```remember
+**7, 5, 2, 0 look the same backwards: these stay right.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q61', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A student has made a 3-bit binary down counter and connected to the R-2R ladder type DAC [Gain = (−1 kΩ/2R)] as shown in figure to generate a staircase...'), stem_md = 'A student has made a 3-bit binary down counter and connected to the R-2R ladder type DAC [Gain = (−1 kΩ/2R)] as
@@ -49970,14 +50653,21 @@ shown in figure to generate a staircase waveform. The output achieved is differe
 be the possible cause of this error?
 
 ![Top: a 1 kHz clock drives a 3-bit counter whose three outputs go to the three 2R legs of an R-2R ladder; the ladder feeds an op-amp with 1 kΩ feedback (non-inverting input to ground through 10 kΩ), output V_o. Below: the output seen, in 1 ms steps: 7, 3, 5, 1, 6, 2, 4, 0, then again 7, 3, 5, 1, 6, 2, 4](fig:q-gate2006-61)
-', solution_md = '**Idea used:** write the expected and the seen outputs in binary and compare.
+', solution_md = '**Answer: (C) The connection from the counter to DAC is not proper.**
 
-1. A down counter should give 7, 6, 5, 4, 3, 2, 1, 0.
-2. The output seen is 7, 3, 5, 1, 6, 2, 4, 0.
-3. In binary: 6 = 110 shows as 011 = 3; 4 = 100 shows as 001 = 1; 3 = 011 shows as 110 = 6; 1 = 001 shows as 100 = 4. Each value is the right count with its **bits in reverse order**.
-4. The counter is counting correctly and the ladder gives clean levels 0 to 7; only the MSB and LSB wires are swapped. So the connection from the counter to the DAC is wrong.
+### The idea
+Write what is seen in bits beside what should be: 6 = 110 shows as 011 = 3. The bits are in **reverse order**.
 
-**Answer: (C).**
+### This question
+Wires swapped, highest with lowest. Option **(C)**.
+
+### Why not the others
+- **(B)** then values would be missing; all 8 come. The great trap.
+- **(A)**, **(D)** steps of odd size.
+
+```remember
+**7, 5, 2, 0 look the same backwards: these stay right.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '61', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -50935,23 +51625,41 @@ $\dfrac{1/sC}{R+1/sC} = \dfrac{1}{1+RCs}$. Option **(A)**.
     VALUES (subj, tid, 'For the 8 bit ADC with the first order RC anti-aliasing filter of the previous question (full-scale sinusoidal input), what is the SNR (in dB) of the ADC?...', 'For the 8 bit ADC with the first order RC anti-aliasing filter of the previous question (full-scale sinusoidal
 input), what is the SNR (in dB) of the ADC? Also find the frequency (in decades, above the filter corner) at the
 filter output at which the filter attenuation just exceeds the SNR of the ADC.
-', '**Idea used:** quantisation SNR for a full-scale sine $= 6.02N + 1.76$ dB.
+', '**Answer: (B) 50 dB, 2.5 decades.**
 
-1. $N = 8$: SNR $= 48.2 + 1.8 = 49.9 \approx 50$ dB.
-2. The filter falls 20 dB per decade: 50 dB takes **2.5 decades**.
+### The idea
+Each bit gives about 6 dB. A simple RC falls 20 dB per decade.
 
-**Answer: (B).**
+### This question
+$6.02\cdot8+1.76 = 50$ dB; $\dfrac{50}{20} = 2.5$. Option **(B)**.
+
+### Why not the others
+- **(A)** 2 decades only give 40. The great trap.
+- **(C)**, **(D)** ten bits.
+
+```remember
+**6N + 2 dB.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q79', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For the 8 bit ADC with the first order RC anti-aliasing filter of the previous question (full-scale sinusoidal input), what is the SNR (in dB) of the ADC?...'), stem_md = 'For the 8 bit ADC with the first order RC anti-aliasing filter of the previous question (full-scale sinusoidal
 input), what is the SNR (in dB) of the ADC? Also find the frequency (in decades, above the filter corner) at the
 filter output at which the filter attenuation just exceeds the SNR of the ADC.
-', solution_md = '**Idea used:** quantisation SNR for a full-scale sine $= 6.02N + 1.76$ dB.
+', solution_md = '**Answer: (B) 50 dB, 2.5 decades.**
 
-1. $N = 8$: SNR $= 48.2 + 1.8 = 49.9 \approx 50$ dB.
-2. The filter falls 20 dB per decade: 50 dB takes **2.5 decades**.
+### The idea
+Each bit gives about 6 dB. A simple RC falls 20 dB per decade.
 
-**Answer: (B).**
+### This question
+$6.02\cdot8+1.76 = 50$ dB; $\dfrac{50}{20} = 2.5$. Option **(B)**.
+
+### Why not the others
+- **(A)** 2 decades only give 40. The great trap.
+- **(C)**, **(D)** ten bits.
+
+```remember
+**6N + 2 dB.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q79', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '79', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -51377,18 +52085,21 @@ Outer surface: Y: option **(B)**.
 $R_L$. What is the efficiency of this circuit for the given input? Choose the closest answer.
 
 ![Complementary push-pull emitter follower on +10 V and −10 V supplies, input Vin to both bases, both emitters joined to RL = 10 Ω to ground](fig:q-gate2007-q21)
-', '**Idea used:** in this push-pull (class B) stage one transistor conducts at a time and works as an emitter follower, so the
-output is the input less one $V_{BE}$ drop (0.7 V). The load current comes straight from the supply.
+', '**Answer: (C) 63%.**
 
-1. Output voltage: $7 - 0.7 = 6.3$ V in the positive half, $-6.3$ V in the negative half.
-2. Load current: $I = \dfrac{6.3}{10} = 0.63$ A, all the time (only its direction changes).
-3. Load power: $6.3 \times 0.63$ W.
-4. Supply power: the same 0.63 A is drawn from a 10 V supply: $10 \times 0.63$ W. (Base current is neglected, the gain is large.)
-5. Efficiency $= \dfrac{6.3 \times 0.63}{10 \times 0.63} = \dfrac{6.3}{10} = 63\%$.
+### The idea
+A follower: the output is 0.7 V less than the input. The same current runs from the supply (10 V) and through the load (6.3 V).
 
-**Without a calculator:** for a square wave the current cancels, so the efficiency is just $V_o/V_{CC} = 6.3/10$.
+### This question
+$\dfrac{6.3}{10} = 63\%$. Option **(C)**.
 
-**Answer: (C) 63%.**
+### Why not the others
+- **(B) 55** a sine: $\tfrac\pi4\cdot0.7$. The great trap: here it is a square wave.
+- **(A)**, **(D)** no.
+
+```remember
+**Square wave: V_out ÷ V_supply.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The input signal $V{in}$ shown in the figure is a 1 kHz square wave voltage that alternates between +7 V and −7 V with a 50% duty cycle. Both transistors...'), stem_md = 'The input signal $V_{in}$ shown in the figure is a 1 kHz square wave voltage that alternates between +7 V and −7 V with a
@@ -51396,18 +52107,21 @@ output is the input less one $V_{BE}$ drop (0.7 V). The load current comes strai
 $R_L$. What is the efficiency of this circuit for the given input? Choose the closest answer.
 
 ![Complementary push-pull emitter follower on +10 V and −10 V supplies, input Vin to both bases, both emitters joined to RL = 10 Ω to ground](fig:q-gate2007-q21)
-', solution_md = '**Idea used:** in this push-pull (class B) stage one transistor conducts at a time and works as an emitter follower, so the
-output is the input less one $V_{BE}$ drop (0.7 V). The load current comes straight from the supply.
+', solution_md = '**Answer: (C) 63%.**
 
-1. Output voltage: $7 - 0.7 = 6.3$ V in the positive half, $-6.3$ V in the negative half.
-2. Load current: $I = \dfrac{6.3}{10} = 0.63$ A, all the time (only its direction changes).
-3. Load power: $6.3 \times 0.63$ W.
-4. Supply power: the same 0.63 A is drawn from a 10 V supply: $10 \times 0.63$ W. (Base current is neglected, the gain is large.)
-5. Efficiency $= \dfrac{6.3 \times 0.63}{10 \times 0.63} = \dfrac{6.3}{10} = 63\%$.
+### The idea
+A follower: the output is 0.7 V less than the input. The same current runs from the supply (10 V) and through the load (6.3 V).
 
-**Without a calculator:** for a square wave the current cancels, so the efficiency is just $V_o/V_{CC} = 6.3/10$.
+### This question
+$\dfrac{6.3}{10} = 63\%$. Option **(C)**.
 
-**Answer: (C) 63%.**
+### Why not the others
+- **(B) 55** a sine: $\tfrac\pi4\cdot0.7$. The great trap: here it is a square wave.
+- **(A)**, **(D)** no.
+
+```remember
+**Square wave: V_out ÷ V_supply.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '21', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -51469,40 +52183,44 @@ output is the input less one $V_{BE}$ drop (0.7 V). The load current comes strai
 forward voltage drops. What is the behaviour of $V_{OUT}$ for $t > 0$?
 
 ![Op-amp comparator on ±10 V. The inverting input goes to a node fed from +10 V through 1 kΩ, with 0.01 μF and switch S in parallel from that node to −10 V. The output, through a resistor, feeds 10 kΩ and 100 kΩ in series to ground; their junction goes to the + input. Two back-to-back 5.0 V Zeners clamp VOUT](fig:q-gate2007-q24)
-', '**Idea used:** the op-amp only compares. The output is +5 V while the "+" input is above the "−" input, and −5 V once the
-capacitor voltage at the "−" input climbs past it.
+', '**Answer: (C) from +5 V to −5 V at $t = 12.98$ μs.**
 
-1. With S closed the capacitor is shorted, so the "−" input sits at $-10$ V. The "+" input is higher, so $V_{OUT} = +5$ V.
-2. Voltage at the "+" input: $V_+ = 5 \times \dfrac{100}{10 + 100} = 4.545$ V.
-3. After S opens, the "−" input charges from $-10$ V towards $+10$ V with $\tau = 1\ \text{k}\Omega \times 0.01\ \mu\text{F} = 10$ μs:
-   $v_- = 10 - 20e^{-t/\tau}$.
-4. The output flips when $v_- = 4.545$: $20e^{-t/\tau} = 5.455$, so $e^{-t/\tau} = 0.2727$.
-5. $t = 10 \ln\dfrac{1}{0.2727} = 10 \times 1.299 = 12.99$ μs. The output then goes from $+5$ V to $-5$ V.
+### The idea
+The capacitor starts at −10 V and climbs towards +10. When it passes the other input, the output flips.
 
-**Without a calculator:** the output must start at +5 V, so only (C) and (D) are left. The capacitor has to cover about 73% of its
-20 V swing, which takes a little over one time constant ($63\%$ in 10 μs), so 12.98 μs and not 2.57 μs.
+### This question, step by step
+1. Start: minus input low: output +5; limit $5\cdot\dfrac{100}{110} = 4.55$ V
+2. $t = 10\ln\dfrac{20}{5.45} = 13\ \mu$s. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(A)** right time, wrong direction. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**t = RC · ln(way at the start ÷ way still left).**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The switch S in the circuit of the figure is initially closed. It is opened at time $t = 0$. You may neglect the Zener diode forward voltage drops. What is...'), stem_md = 'The switch S in the circuit of the figure is initially closed. It is opened at time $t = 0$. You may neglect the Zener diode
 forward voltage drops. What is the behaviour of $V_{OUT}$ for $t > 0$?
 
 ![Op-amp comparator on ±10 V. The inverting input goes to a node fed from +10 V through 1 kΩ, with 0.01 μF and switch S in parallel from that node to −10 V. The output, through a resistor, feeds 10 kΩ and 100 kΩ in series to ground; their junction goes to the + input. Two back-to-back 5.0 V Zeners clamp VOUT](fig:q-gate2007-q24)
-', solution_md = '**Idea used:** the op-amp only compares. The output is +5 V while the "+" input is above the "−" input, and −5 V once the
-capacitor voltage at the "−" input climbs past it.
+', solution_md = '**Answer: (C) from +5 V to −5 V at $t = 12.98$ μs.**
 
-1. With S closed the capacitor is shorted, so the "−" input sits at $-10$ V. The "+" input is higher, so $V_{OUT} = +5$ V.
-2. Voltage at the "+" input: $V_+ = 5 \times \dfrac{100}{10 + 100} = 4.545$ V.
-3. After S opens, the "−" input charges from $-10$ V towards $+10$ V with $\tau = 1\ \text{k}\Omega \times 0.01\ \mu\text{F} = 10$ μs:
-   $v_- = 10 - 20e^{-t/\tau}$.
-4. The output flips when $v_- = 4.545$: $20e^{-t/\tau} = 5.455$, so $e^{-t/\tau} = 0.2727$.
-5. $t = 10 \ln\dfrac{1}{0.2727} = 10 \times 1.299 = 12.99$ μs. The output then goes from $+5$ V to $-5$ V.
+### The idea
+The capacitor starts at −10 V and climbs towards +10. When it passes the other input, the output flips.
 
-**Without a calculator:** the output must start at +5 V, so only (C) and (D) are left. The capacitor has to cover about 73% of its
-20 V swing, which takes a little over one time constant ($63\%$ in 10 μs), so 12.98 μs and not 2.57 μs.
+### This question, step by step
+1. Start: minus input low: output +5; limit $5\cdot\dfrac{100}{110} = 4.55$ V
+2. $t = 10\ln\dfrac{20}{5.45} = 13\ \mu$s. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(A)** right time, wrong direction. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**t = RC · ln(way at the start ÷ way still left).**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '24', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -53398,19 +54116,21 @@ capacitor starting from $t = 0$, as observed on a storage CRO is
 ![IC 555: 10 K from the supply to pin 7; from pin 7 to pins 2 and 6 another 10 K with a diode in parallel pointing down; C from pins 2, 6 to ground; a step input is applied to pin 4](fig:q-gate2007-q58)
 
 ![Four screens. A starts at zero, rises to a peak at 3 divisions, falls to a trough at 5, peak at 7, trough at 9. B starts above zero with equal rises and falls. C starts at zero, peak at 2, trough at 5, peak at 7. D starts above zero, rising in 3 divisions and falling in 2](fig:q-gate2007-q58-2)
-', '**Idea used:** the capacitor swings between $\tfrac13V_{CC}$ (trigger) and $\tfrac23V_{CC}$ (threshold). But before $t = 0$ the reset holds
-the discharge pin low, so the capacitor starts from **zero**.
+', '**Answer: (A) Screen (A).**
 
-1. Starting from 0 V: (B) and (D), which start above zero, are out.
-2. Charging path: the supply, the upper 10 K, then the diode (it bypasses the lower 10 K). Time constant $10\text{K} \times C$.
-3. Discharging path: the lower 10 K into pin 7 (the diode is reverse biased). Time constant also $10\text{K} \times C$.
-4. In the steady state the rise ($\tfrac13 \to \tfrac23$) and the fall ($\tfrac23 \to \tfrac13$) take the same time, $0.693RC$.
-5. The first rise, from 0 to $\tfrac23V_{CC}$, takes $RC\ln3 = 1.1RC$, longer than the later ones.
+### The idea
+Before the start the reset empties the capacitor: it begins at **zero**. Later it swings between a third and two thirds.
 
-So: start at zero, a longer first rise, then equal rises and falls. That is (A). In (C) the fall takes longer than the rise, which
-happens only without the diode''s equal paths.
+### This question
+The diode bypasses the lower 10 K while charging: both ways 10 K: equal times; the first rise is longer. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(C)** unequal times: without the diode. The great trap.
+- **(B)**, **(D)** do not start at zero.
+
+```remember
+**555 with a diode: 50% possible.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate2007-q58', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'IC 555 in the adjacent figure is configured as an astable multivibrator. It is enabled to oscillate at $t = 0$ by applying a high input to pin 4. The pin...'), stem_md = 'IC 555 in the adjacent figure is configured as an astable multivibrator. It is enabled to oscillate at $t = 0$ by applying a high input to
@@ -53420,19 +54140,21 @@ capacitor starting from $t = 0$, as observed on a storage CRO is
 ![IC 555: 10 K from the supply to pin 7; from pin 7 to pins 2 and 6 another 10 K with a diode in parallel pointing down; C from pins 2, 6 to ground; a step input is applied to pin 4](fig:q-gate2007-q58)
 
 ![Four screens. A starts at zero, rises to a peak at 3 divisions, falls to a trough at 5, peak at 7, trough at 9. B starts above zero with equal rises and falls. C starts at zero, peak at 2, trough at 5, peak at 7. D starts above zero, rising in 3 divisions and falling in 2](fig:q-gate2007-q58-2)
-', solution_md = '**Idea used:** the capacitor swings between $\tfrac13V_{CC}$ (trigger) and $\tfrac23V_{CC}$ (threshold). But before $t = 0$ the reset holds
-the discharge pin low, so the capacitor starts from **zero**.
+', solution_md = '**Answer: (A) Screen (A).**
 
-1. Starting from 0 V: (B) and (D), which start above zero, are out.
-2. Charging path: the supply, the upper 10 K, then the diode (it bypasses the lower 10 K). Time constant $10\text{K} \times C$.
-3. Discharging path: the lower 10 K into pin 7 (the diode is reverse biased). Time constant also $10\text{K} \times C$.
-4. In the steady state the rise ($\tfrac13 \to \tfrac23$) and the fall ($\tfrac23 \to \tfrac13$) take the same time, $0.693RC$.
-5. The first rise, from 0 to $\tfrac23V_{CC}$, takes $RC\ln3 = 1.1RC$, longer than the later ones.
+### The idea
+Before the start the reset empties the capacitor: it begins at **zero**. Later it swings between a third and two thirds.
 
-So: start at zero, a longer first rise, then equal rises and falls. That is (A). In (C) the fall takes longer than the rise, which
-happens only without the diode''s equal paths.
+### This question
+The diode bypasses the lower 10 K while charging: both ways 10 K: equal times; the first rise is longer. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(C)** unequal times: without the diode. The great trap.
+- **(B)**, **(D)** do not start at zero.
+
+```remember
+**555 with a diode: 50% possible.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate2007-q58', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '58', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -54545,38 +55267,50 @@ $I^2 = \dfrac{0.5}{0.05} = 10$: 3.16. Option **(C)**.
 $A = \begin{bmatrix} -3 & 2 \\ -1 & 0 \end{bmatrix}$
 
 $A$ satisfies the relation
-', '**Idea used:** find the characteristic equation $\lambda^2 - (\text{trace})\lambda + \det = 0$ and put $A$ in place of $\lambda$.
+', '**Answer: (A, C) the paper meant $A + 3I + 2A^{-1} = 0$.**
 
-1. Trace $= -3 + 0 = -3$. Determinant $= (-3)(0) - (2)(-1) = 2$.
-2. $\lambda^2 + 3\lambda + 2 = 0$, so $A^2 + 3A + 2I = 0$.
-3. Factor it: $(A + I)(A + 2I) = 0$. This is (C).
-4. Multiply step 2 by $A^{-1}$ (it exists, since $\det = 2 \ne 0$): $A + 3I + 2A^{-1} = 0$. This is (A).
+### The idea
+Trace −3, determinant 2: $A^2+3A+2I = 0$. This can be written in several ways.
 
-So (A) and (C) are two ways to write the same true relation. (B) has $2A$ instead of $3A$. (D) is never true: $\exp(A)$ always has an inverse, so
-it cannot be zero.
+### This question
+Times $A^{-1}$: (A) ✓. As factors $(A+I)(A+2I)$: (C) ✓.
 
-**In the exam:** a single answer was expected. Our copy of the paper has no key, so we accept both.
+### Why not the others
+- **(B)** 2 and 2: wrong. The great trap: trace misread.
+- **(D)** $e^A$ is never 0.
 
-**Answer: (A) and (C) are both true.**
+```watchout
+(A) and (C) are the same equation in two forms, so both are true. Our answer list marks both.
+```
+
+```remember
+**Same equation: divided, or in factors.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q78', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Statement for Q78 and Q79: Cayley-Hamilton Theorem states that a square matrix satisfies its own characteristic equation. Consider a matrix $A =...'), stem_md = '**Statement for Q78 and Q79:** Cayley-Hamilton Theorem states that a square matrix satisfies its own characteristic equation. Consider a matrix
 $A = \begin{bmatrix} -3 & 2 \\ -1 & 0 \end{bmatrix}$
 
 $A$ satisfies the relation
-', solution_md = '**Idea used:** find the characteristic equation $\lambda^2 - (\text{trace})\lambda + \det = 0$ and put $A$ in place of $\lambda$.
+', solution_md = '**Answer: (A, C) the paper meant $A + 3I + 2A^{-1} = 0$.**
 
-1. Trace $= -3 + 0 = -3$. Determinant $= (-3)(0) - (2)(-1) = 2$.
-2. $\lambda^2 + 3\lambda + 2 = 0$, so $A^2 + 3A + 2I = 0$.
-3. Factor it: $(A + I)(A + 2I) = 0$. This is (C).
-4. Multiply step 2 by $A^{-1}$ (it exists, since $\det = 2 \ne 0$): $A + 3I + 2A^{-1} = 0$. This is (A).
+### The idea
+Trace −3, determinant 2: $A^2+3A+2I = 0$. This can be written in several ways.
 
-So (A) and (C) are two ways to write the same true relation. (B) has $2A$ instead of $3A$. (D) is never true: $\exp(A)$ always has an inverse, so
-it cannot be zero.
+### This question
+Times $A^{-1}$: (A) ✓. As factors $(A+I)(A+2I)$: (C) ✓.
 
-**In the exam:** a single answer was expected. Our copy of the paper has no key, so we accept both.
+### Why not the others
+- **(B)** 2 and 2: wrong. The great trap: trace misread.
+- **(D)** $e^A$ is never 0.
 
-**Answer: (A) and (C) are both true.**
+```watchout
+(A) and (C) are the same equation in two forms, so both are true. Our answer list marks both.
+```
+
+```remember
+**Same equation: divided, or in factors.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q78', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '78', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -55717,38 +56451,42 @@ Option **(C)**.
 high and the forward voltage drop in diodes to be 0.7 V, the value of current $I$ is
 
 ![Ground, 1 kΩ and a diode in series feed the collector and base of Q1, which are joined together. Q2 has its base joined to that of Q1 and its collector to +5 V, carrying current I. Both emitters go to −5 V](fig:q-gate2008-q40)
-', '**Idea used:** this is a current mirror. The two transistors have the same $V_{BE}$, so they carry the same collector current.
-With very high $\beta$ the base currents are neglected.
+', '**Answer: (B) 3.6 mA.**
 
-1. Path of the reference current: ground → 1 kΩ → diode → Q1 (collector tied to base, so it acts as a diode) → −5 V.
-2. Total voltage in this path: $0 - (-5) = 5$ V.
-3. Two junction drops: $0.7 + 0.7 = 1.4$ V.
-4. Voltage left for the resistor: $5 - 1.4 = 3.6$ V.
-5. Reference current: $3.6\ \text{V} / 1\ \text{k}\Omega = 3.6$ mA.
-6. Q2 copies it: $I = 3.6$ mA.
+### The idea
+A current mirror. In the reference path there are **two** drops: the diode and Q₁.
 
-**Trap:** 4.3 mA comes from counting only one 0.7 V drop.
+### This question
+$\dfrac{5-1.4}{1} = 3.6$ mA. Option **(B)**.
 
-**Answer: (B) 3.6 mA.**
+### Why not the others
+- **(C) 4.3** only one drop. The great trap (that was GATE 2004 Q17).
+- **(D)**, **(A)** no.
+
+```remember
+**Count the junctions in the reference path.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q40', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Two perfectly matched silicon transistors are connected as shown in the figure. Assuming the $\beta$ of the transistors to be very high and the forward...'), stem_md = 'Two perfectly matched silicon transistors are connected as shown in the figure. Assuming the $\beta$ of the transistors to be very
 high and the forward voltage drop in diodes to be 0.7 V, the value of current $I$ is
 
 ![Ground, 1 kΩ and a diode in series feed the collector and base of Q1, which are joined together. Q2 has its base joined to that of Q1 and its collector to +5 V, carrying current I. Both emitters go to −5 V](fig:q-gate2008-q40)
-', solution_md = '**Idea used:** this is a current mirror. The two transistors have the same $V_{BE}$, so they carry the same collector current.
-With very high $\beta$ the base currents are neglected.
+', solution_md = '**Answer: (B) 3.6 mA.**
 
-1. Path of the reference current: ground → 1 kΩ → diode → Q1 (collector tied to base, so it acts as a diode) → −5 V.
-2. Total voltage in this path: $0 - (-5) = 5$ V.
-3. Two junction drops: $0.7 + 0.7 = 1.4$ V.
-4. Voltage left for the resistor: $5 - 1.4 = 3.6$ V.
-5. Reference current: $3.6\ \text{V} / 1\ \text{k}\Omega = 3.6$ mA.
-6. Q2 copies it: $I = 3.6$ mA.
+### The idea
+A current mirror. In the reference path there are **two** drops: the diode and Q₁.
 
-**Trap:** 4.3 mA comes from counting only one 0.7 V drop.
+### This question
+$\dfrac{5-1.4}{1} = 3.6$ mA. Option **(B)**.
 
-**Answer: (B) 3.6 mA.**
+### Why not the others
+- **(C) 4.3** only one drop. The great trap (that was GATE 2004 Q17).
+- **(D)**, **(A)** no.
+
+```remember
+**Count the junctions in the reference path.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '40', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -55820,23 +56558,21 @@ With very high $\beta$ the base currents are neglected.
 $C_2$ will be
 
 ![Source 5 sin ωt with switch S and series capacitor C1 (+ on the source side). From the node after C1, diode D1 conducts down to the bottom wire. Diode D2 conducts from the output towards that node. C2 (+ marked at the top) and Rload are across the output](fig:q-gate2008-q41)
-', '**Idea used:** with ideal diodes and no load, a capacitor charges to the highest voltage offered to it and then has no path to
-discharge.
+', '**Answer: (D) $v_{c1} = 5$ V, $v_{c2} = -10$ V.**
 
-**Positive half cycle**
-1. $D_1$ conducts and connects the node after $C_1$ to the bottom wire.
-2. $C_1$ is then directly across the source. It charges to the peak: $v_{c1} = 5$ V, positive on the source side, as marked.
+### The idea
+C₁ is filled to the peak. In the other half the source and C₁ add up, and fill C₂ with twice the peak, but from below.
 
-**Negative half cycle**
-3. The voltage of the node after $C_1$ is $v_s - v_{c1} = 5\sin\omega t - 5$.
-4. Its lowest value is $-5 - 5 = -10$ V.
-5. $D_2$ points towards this node, so it conducts when the node is below the output. It pulls the output down to −10 V.
-6. $C_2$ has its + mark at the top, so $v_{c2} = -10$ V.
+### This question
+C₂: 10 V, top negative; marked plus at the top: −10. Option **(D)**.
 
-**Without working it all out:** the first capacitor of a doubler always charges to one peak (5 V), the second to two peaks (10 V).
-The direction of $D_2$ makes the output negative. Only (D) fits.
+### Why not the others
+- **(C)** the right size, wrong sign. The great trap.
+- **(A)**, **(B)** swapped.
 
-**Answer: (D).**
+```remember
+**Clamper + peak detector = doubler. Watch the marked polarity.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q41', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the voltage doubler circuit shown in the figure, the switch S is closed at $t = 0$. Assuming diodes $D1$ and $D2$ to be ideal, load resistance to be...'), stem_md = 'In the voltage doubler circuit shown in the figure, the switch S is closed at $t = 0$. Assuming diodes $D_1$ and $D_2$ to be ideal,
@@ -55844,23 +56580,21 @@ The direction of $D_2$ makes the output negative. Only (D) fits.
 $C_2$ will be
 
 ![Source 5 sin ωt with switch S and series capacitor C1 (+ on the source side). From the node after C1, diode D1 conducts down to the bottom wire. Diode D2 conducts from the output towards that node. C2 (+ marked at the top) and Rload are across the output](fig:q-gate2008-q41)
-', solution_md = '**Idea used:** with ideal diodes and no load, a capacitor charges to the highest voltage offered to it and then has no path to
-discharge.
+', solution_md = '**Answer: (D) $v_{c1} = 5$ V, $v_{c2} = -10$ V.**
 
-**Positive half cycle**
-1. $D_1$ conducts and connects the node after $C_1$ to the bottom wire.
-2. $C_1$ is then directly across the source. It charges to the peak: $v_{c1} = 5$ V, positive on the source side, as marked.
+### The idea
+C₁ is filled to the peak. In the other half the source and C₁ add up, and fill C₂ with twice the peak, but from below.
 
-**Negative half cycle**
-3. The voltage of the node after $C_1$ is $v_s - v_{c1} = 5\sin\omega t - 5$.
-4. Its lowest value is $-5 - 5 = -10$ V.
-5. $D_2$ points towards this node, so it conducts when the node is below the output. It pulls the output down to −10 V.
-6. $C_2$ has its + mark at the top, so $v_{c2} = -10$ V.
+### This question
+C₂: 10 V, top negative; marked plus at the top: −10. Option **(D)**.
 
-**Without working it all out:** the first capacitor of a doubler always charges to one peak (5 V), the second to two peaks (10 V).
-The direction of $D_2$ makes the output negative. Only (D) fits.
+### Why not the others
+- **(C)** the right size, wrong sign. The great trap.
+- **(A)**, **(B)** swapped.
 
-**Answer: (D).**
+```remember
+**Clamper + peak detector = doubler. Watch the marked polarity.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '41', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -55939,20 +56673,21 @@ will be
 ![Block P: output zero for negative input, and a falling line (slope −1) for positive input. Block Q: a falling line (positive output) for negative input and zero for positive input](fig:q-gate2008-q42)
 
 ![Four op-amp circuits. A: P and Q both through R to the inverting input, + input grounded, feedback R. B: P through R to the inverting input with feedback R, Q through R to the + input which has R to ground. C: Q through R to the inverting input with feedback R, P through R to the + input which has R to ground. D: P and Q both through R to the + input, inverting input with R to ground and feedback R](fig:q-gate2008-q42-2)
-', '**Idea used:** a full wave rectifier must give $V_o = |V_{in}|$ (or $-|V_{in}|$): the same sign for both halves.
+', '**Answer: (B) Circuit (B).**
 
-1. Read the blocks. For $V_{in} > 0$: P gives $-V_{in}$ (negative) and Q gives 0.
-2. For $V_{in} < 0$: P gives 0 and Q gives $-V_{in}$, which is positive.
-3. P and Q have opposite signs, so one of them must be inverted: we need $V_o = Q - P$, a **difference amplifier**.
-4. So one block goes to the "−" input and the other to the "+" input. This leaves (B) and (C).
-5. Circuit (B): P goes through R to the "−" input with feedback R, so it gets a gain of −1. Q is halved by the two R''s at the "+"
-   input and then multiplied by $1 + \frac{R}{R} = 2$, so its gain is +1. $V_o = Q - P$.
-6. For $V_{in} > 0$: $V_o = 0 + V_{in}$. For $V_{in} < 0$: $V_o = -V_{in}$. Both are positive, so $V_o = |V_{in}|$.
+### The idea
+P gives minus for the plus half, Q gives plus for the minus half. For a full wave both must have the same sign: so turn **one** of them over.
 
-**Why not (C):** it gives $P - Q = -|V_{in}|$. That is also full wave, but negative. The usual full wave rectifier has a positive output, so
-(B) is the answer meant. In (A) and (D) P and Q are simply added, giving $\pm V_{in}$ again, with no rectification.
+### This question
+Q − P: P to the minus input, Q to the plus input. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(C)** P − Q: all negative: also a full wave, but upside down. The great trap.
+- **(A)**, **(D)** just add: a straight line.
+
+```remember
+**Test with +1 V: P = −1, Q = 0: Q − P = +1 ✓. With −1: 1 ✓.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q42', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The block diagrams of two types of half wave rectifiers are shown in the figure. The transfer characteristics of the rectifiers are also shown within the...'), stem_md = 'The block diagrams of two types of half wave rectifiers are shown in the figure. The transfer characteristics of the rectifiers are
@@ -55962,20 +56697,21 @@ will be
 ![Block P: output zero for negative input, and a falling line (slope −1) for positive input. Block Q: a falling line (positive output) for negative input and zero for positive input](fig:q-gate2008-q42)
 
 ![Four op-amp circuits. A: P and Q both through R to the inverting input, + input grounded, feedback R. B: P through R to the inverting input with feedback R, Q through R to the + input which has R to ground. C: Q through R to the inverting input with feedback R, P through R to the + input which has R to ground. D: P and Q both through R to the + input, inverting input with R to ground and feedback R](fig:q-gate2008-q42-2)
-', solution_md = '**Idea used:** a full wave rectifier must give $V_o = |V_{in}|$ (or $-|V_{in}|$): the same sign for both halves.
+', solution_md = '**Answer: (B) Circuit (B).**
 
-1. Read the blocks. For $V_{in} > 0$: P gives $-V_{in}$ (negative) and Q gives 0.
-2. For $V_{in} < 0$: P gives 0 and Q gives $-V_{in}$, which is positive.
-3. P and Q have opposite signs, so one of them must be inverted: we need $V_o = Q - P$, a **difference amplifier**.
-4. So one block goes to the "−" input and the other to the "+" input. This leaves (B) and (C).
-5. Circuit (B): P goes through R to the "−" input with feedback R, so it gets a gain of −1. Q is halved by the two R''s at the "+"
-   input and then multiplied by $1 + \frac{R}{R} = 2$, so its gain is +1. $V_o = Q - P$.
-6. For $V_{in} > 0$: $V_o = 0 + V_{in}$. For $V_{in} < 0$: $V_o = -V_{in}$. Both are positive, so $V_o = |V_{in}|$.
+### The idea
+P gives minus for the plus half, Q gives plus for the minus half. For a full wave both must have the same sign: so turn **one** of them over.
 
-**Why not (C):** it gives $P - Q = -|V_{in}|$. That is also full wave, but negative. The usual full wave rectifier has a positive output, so
-(B) is the answer meant. In (A) and (D) P and Q are simply added, giving $\pm V_{in}$ again, with no rectification.
+### This question
+Q − P: P to the minus input, Q to the plus input. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(C)** P − Q: all negative: also a full wave, but upside down. The great trap.
+- **(A)**, **(D)** just add: a straight line.
+
+```remember
+**Test with +1 V: P = −1, Q = 0: Q − P = +1 ✓. With −1: 1 ✓.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '42', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -56457,24 +57193,25 @@ voltage of 5 V for $v_i = 0$ V. If the voltage $v_i$ is made +2.5 V, the voltage
 ![First op-amp: inverting input grounded, + input with R1 to its own output and R1 to point P (a Schmitt trigger), output clamped by back-to-back Zeners. The output drives an integrator (R into the inverting input, C feedback, + input at vi from a potentiometer between +12 V and −12 V) whose output is P](fig:q-gate2008-q46)
 
 ![Four waves at P. A: equal slopes between 0 and 5 V. B: equal slopes between −5 V and 0. C: between −5 V and 5 V, slow rise and fast fall. D: between −5 V and 5 V, fast rise and slow fall](fig:q-gate2008-q46-2)
-', '**Idea used:** the Schmitt trigger (first op-amp) fixes the **peaks**. The integrator (second op-amp) fixes the **slopes**. The voltage
-$v_i$ is only in the integrator, so it can change the slopes but not the peaks.
+', '**Answer: (D) Waveform (D): between −5 V and 5 V, fast rise and slow fall.**
 
-**Peaks**
-1. The first op-amp switches when its "+" input crosses 0. That input is the average of P and the Zener voltage $\pm V_Z$ (equal
-   resistors $R_1$).
-2. So it switches at $P = +V_Z$ and $P = -V_Z$, whatever $v_i$ is. The wave stays symmetrical about zero. (A) and (B) are out.
+### The idea
+The Schmitt trigger sets the **peaks**, the integrator the **slopes**. $v_i$ is only in the integrator.
 
-**Slopes** (the options have peaks of ±5 V, so $V_Z = 5$ V)
-3. The "−" input of the integrator follows $v_i = 2.5$ V.
-4. Zener voltage at +5 V: the current through R is $\dfrac{5 - 2.5}{R} = \dfrac{2.5}{R}$. P **falls**, slowly.
-5. Zener voltage at −5 V: the current is $\dfrac{2.5 - (-5)}{R} = \dfrac{7.5}{R}$, the other way. P **rises**, three times as fast.
-6. Fast rise and slow fall: waveform (D).
+### This question
+So the peaks stay, the slopes become unequal: with a positive $v_i$ up is faster. Option **(D)**.
 
-**Note:** the stem says 5 V peak to peak, but the drawn options have 5 V **peak**. With 5 V peak to peak the Zener voltage would
-be 2.5 V, and the wave would stop when $v_i = 2.5$ V. The shape asked for is the same: fast rise, slow fall.
+### Why not the others
+- **(A)**, **(B)** the whole wave shifted. The great trap.
+- **(C)** the wrong slope.
 
-**Answer: (D).**
+```watchout
+The question says "5 V peak to peak", but the drawings of (C) and (D) run from −5 to +5 V. The answer rests on the slopes.
+```
+
+```remember
+**A way to change the duty cycle.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q46', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A waveform generator circuit using OPAMPs is shown in the figure. It produces a triangular wave at point ''P'' with a peak to peak voltage of 5 V for $vi = 0$...'), stem_md = 'A waveform generator circuit using OPAMPs is shown in the figure. It produces a triangular wave at point ''P'' with a peak to peak
@@ -56483,24 +57220,25 @@ voltage of 5 V for $v_i = 0$ V. If the voltage $v_i$ is made +2.5 V, the voltage
 ![First op-amp: inverting input grounded, + input with R1 to its own output and R1 to point P (a Schmitt trigger), output clamped by back-to-back Zeners. The output drives an integrator (R into the inverting input, C feedback, + input at vi from a potentiometer between +12 V and −12 V) whose output is P](fig:q-gate2008-q46)
 
 ![Four waves at P. A: equal slopes between 0 and 5 V. B: equal slopes between −5 V and 0. C: between −5 V and 5 V, slow rise and fast fall. D: between −5 V and 5 V, fast rise and slow fall](fig:q-gate2008-q46-2)
-', solution_md = '**Idea used:** the Schmitt trigger (first op-amp) fixes the **peaks**. The integrator (second op-amp) fixes the **slopes**. The voltage
-$v_i$ is only in the integrator, so it can change the slopes but not the peaks.
+', solution_md = '**Answer: (D) Waveform (D): between −5 V and 5 V, fast rise and slow fall.**
 
-**Peaks**
-1. The first op-amp switches when its "+" input crosses 0. That input is the average of P and the Zener voltage $\pm V_Z$ (equal
-   resistors $R_1$).
-2. So it switches at $P = +V_Z$ and $P = -V_Z$, whatever $v_i$ is. The wave stays symmetrical about zero. (A) and (B) are out.
+### The idea
+The Schmitt trigger sets the **peaks**, the integrator the **slopes**. $v_i$ is only in the integrator.
 
-**Slopes** (the options have peaks of ±5 V, so $V_Z = 5$ V)
-3. The "−" input of the integrator follows $v_i = 2.5$ V.
-4. Zener voltage at +5 V: the current through R is $\dfrac{5 - 2.5}{R} = \dfrac{2.5}{R}$. P **falls**, slowly.
-5. Zener voltage at −5 V: the current is $\dfrac{2.5 - (-5)}{R} = \dfrac{7.5}{R}$, the other way. P **rises**, three times as fast.
-6. Fast rise and slow fall: waveform (D).
+### This question
+So the peaks stay, the slopes become unequal: with a positive $v_i$ up is faster. Option **(D)**.
 
-**Note:** the stem says 5 V peak to peak, but the drawn options have 5 V **peak**. With 5 V peak to peak the Zener voltage would
-be 2.5 V, and the wave would stop when $v_i = 2.5$ V. The shape asked for is the same: fast rise, slow fall.
+### Why not the others
+- **(A)**, **(B)** the whole wave shifted. The great trap.
+- **(C)** the wrong slope.
 
-**Answer: (D).**
+```watchout
+The question says "5 V peak to peak", but the drawings of (C) and (D) run from −5 to +5 V. The answer rests on the slopes.
+```
+
+```remember
+**A way to change the duty cycle.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '46', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -58507,21 +59245,21 @@ Find $G$: $x_1$ is the integral of $x_2$. So an integrator stands in the loop. T
 ![Op-amp with vi through R1 to the inverting input and through R2 to the + input; R4 from the + input to ground; R3 in parallel with C as feedback](fig:q-gate2008-q80)
 
 If $R_1 = R_2 = R_A$ and $R_3 = R_4 = R_B$, the circuit acts as a
-', '**Idea used:** to name a filter, find the gain at the two ends: $\omega = 0$ (capacitor open) and $\omega = \infty$ (capacitor shorted).
+', '**Answer: (C) high pass filter.**
 
-The "+" input is at $v_+ = v_i\dfrac{R_B}{R_A + R_B}$ at every frequency.
+### The idea
+Test the two ends. C open: a difference amplifier with the **same** input twice: nothing. C a wire: a follower of the plus input.
 
-**At $\omega = 0$ (C open)**
-1. This is a difference amplifier with the same input on both sides: $v_o = v_+\left(1 + \dfrac{R_B}{R_A}\right) - v_i\dfrac{R_B}{R_A}$.
-2. The first term is $v_i\dfrac{R_B}{R_A + R_B} \times \dfrac{R_A + R_B}{R_A} = v_i\dfrac{R_B}{R_A}$.
-3. The two terms cancel: $v_o = 0$. Low frequencies are blocked.
+### This question
+Low: 0. High: $\dfrac{R_B}{R_A+R_B}$. Option **(C)**.
 
-**At $\omega = \infty$ (C shorted)**
-4. The output is tied to the "−" input, which is at $v_+$. So $v_o = v_i\dfrac{R_B}{R_A + R_B}$. High frequencies pass.
+### Why not the others
+- **(D)** "C in the feedback = low-pass". The great trap: here there is a second way in.
+- **(A)**, **(B)** no.
 
-Low blocked, high passed: a high pass filter.
-
-**Answer: (C) high pass filter.**
+```remember
+**Never by looks: 0 and ∞.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q80', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Statement for Linked Answer Questions 80 and 81: A general filter circuit is shown in the figure: If $R1 = R2 = RA$ and $R3 = R4 = RB$, the circuit acts as a'), stem_md = '**Statement for Linked Answer Questions 80 and 81:** A general filter circuit is shown in the figure:
@@ -58529,21 +59267,21 @@ Low blocked, high passed: a high pass filter.
 ![Op-amp with vi through R1 to the inverting input and through R2 to the + input; R4 from the + input to ground; R3 in parallel with C as feedback](fig:q-gate2008-q80)
 
 If $R_1 = R_2 = R_A$ and $R_3 = R_4 = R_B$, the circuit acts as a
-', solution_md = '**Idea used:** to name a filter, find the gain at the two ends: $\omega = 0$ (capacitor open) and $\omega = \infty$ (capacitor shorted).
+', solution_md = '**Answer: (C) high pass filter.**
 
-The "+" input is at $v_+ = v_i\dfrac{R_B}{R_A + R_B}$ at every frequency.
+### The idea
+Test the two ends. C open: a difference amplifier with the **same** input twice: nothing. C a wire: a follower of the plus input.
 
-**At $\omega = 0$ (C open)**
-1. This is a difference amplifier with the same input on both sides: $v_o = v_+\left(1 + \dfrac{R_B}{R_A}\right) - v_i\dfrac{R_B}{R_A}$.
-2. The first term is $v_i\dfrac{R_B}{R_A + R_B} \times \dfrac{R_A + R_B}{R_A} = v_i\dfrac{R_B}{R_A}$.
-3. The two terms cancel: $v_o = 0$. Low frequencies are blocked.
+### This question
+Low: 0. High: $\dfrac{R_B}{R_A+R_B}$. Option **(C)**.
 
-**At $\omega = \infty$ (C shorted)**
-4. The output is tied to the "−" input, which is at $v_+$. So $v_o = v_i\dfrac{R_B}{R_A + R_B}$. High frequencies pass.
+### Why not the others
+- **(D)** "C in the feedback = low-pass". The great trap: here there is a second way in.
+- **(A)**, **(B)** no.
 
-Low blocked, high passed: a high pass filter.
-
-**Answer: (C) high pass filter.**
+```remember
+**Never by looks: 0 and ∞.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q80', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '80', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -58628,18 +59366,21 @@ The output of this filter (the filter in Q.80) is given to the circuit shown in 
 The gain vs frequency characteristic of the output ($v_o$) will be
 
 ![Four gain curves against ω. A: zero at low frequency, rising to a flat level (high pass). B: flat then falling to zero (low pass). C: flat with a notch in the middle (band stop). D: a single hump in the middle, zero at both ends (band pass)](fig:q-gate2008-q81-2)
-', '**Idea used:** when two stages follow each other, a frequency must pass **both** to reach the output.
+', '**Answer: (D) Curve (D).**
 
-1. The first stage is a high pass filter. At $\omega = 0$ (C open) the same input reaches both op-amp inputs with cancelling gains, so its
-   output is zero. At high frequency the feedback capacitor is a short, and the output is $v_i\dfrac{R_B}{R_A + R_B}$.
-2. The second stage is a series R and shunt C: a low pass filter. At high frequency its capacitor shorts the output.
-3. At $\omega = 0$ the first stage gives zero. At $\omega = \infty$ the second stage gives zero.
-4. So the gain is zero at both ends and has a hump in between: a band pass filter.
+### The idea
+In series a tone must get through both. First a high-pass, then a low-pass.
 
-**Quick check of the two corners:** the high pass corner is $\dfrac{1}{R_BC}$ and the low pass corner is $\dfrac{2}{R_AC}$. The shape (zero, hump,
-zero) is the same for any values of $R_A$ and $R_B$.
+### This question
+Low tones die in the first, high ones in the second: a hump. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(C)** the notch: side by side. The great trap.
+- **(A)**, **(B)** only one stage.
+
+```remember
+**High-pass × low-pass = band-pass.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q81', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Statement for Linked Answer Questions 80 and 81: A general filter circuit is shown in the figure, with $R1 = R2 = RA$ and $R3 = R4 = RB$: The output of this...'), stem_md = '**Statement for Linked Answer Questions 80 and 81:** A general filter circuit is shown in the figure, with $R_1 = R_2 = R_A$ and
@@ -58654,18 +59395,21 @@ The output of this filter (the filter in Q.80) is given to the circuit shown in 
 The gain vs frequency characteristic of the output ($v_o$) will be
 
 ![Four gain curves against ω. A: zero at low frequency, rising to a flat level (high pass). B: flat then falling to zero (low pass). C: flat with a notch in the middle (band stop). D: a single hump in the middle, zero at both ends (band pass)](fig:q-gate2008-q81-2)
-', solution_md = '**Idea used:** when two stages follow each other, a frequency must pass **both** to reach the output.
+', solution_md = '**Answer: (D) Curve (D).**
 
-1. The first stage is a high pass filter. At $\omega = 0$ (C open) the same input reaches both op-amp inputs with cancelling gains, so its
-   output is zero. At high frequency the feedback capacitor is a short, and the output is $v_i\dfrac{R_B}{R_A + R_B}$.
-2. The second stage is a series R and shunt C: a low pass filter. At high frequency its capacitor shorts the output.
-3. At $\omega = 0$ the first stage gives zero. At $\omega = \infty$ the second stage gives zero.
-4. So the gain is zero at both ends and has a hump in between: a band pass filter.
+### The idea
+In series a tone must get through both. First a high-pass, then a low-pass.
 
-**Quick check of the two corners:** the high pass corner is $\dfrac{1}{R_BC}$ and the low pass corner is $\dfrac{2}{R_AC}$. The shape (zero, hump,
-zero) is the same for any values of $R_A$ and $R_B$.
+### This question
+Low tones die in the first, high ones in the second: a hump. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(C)** the notch: side by side. The great trap.
+- **(A)**, **(B)** only one stage.
+
+```remember
+**High-pass × low-pass = band-pass.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q81', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '81', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -59063,38 +59807,42 @@ More load at the same field: now under-excited, so **lagging**. The amount follo
 conditions, the current $i_s$ from the source is
 
 ![Op-amp with the source Vs (10 V rms, 50 Hz) on the + input. A 10 kΩ resistor R joins the output to the + input. Another 10 kΩ resistor R joins the output to the inverting input, which has C = 10 μF to ground](fig:q-gate2009-q21)
-', '**Idea used:** ideal op-amp: no current into its inputs, and both inputs are at the same voltage. So the "−" input is also at $V_s$.
+', '**Answer: (D) $10\pi$ mA lagging by 90°.**
 
-1. The capacitor has $V_s$ across it. Its current is $I_C = j\omega CV_s$, flowing down to ground.
-2. This current can only come from the output through the lower R. So the output is higher than $V_s$ by $I_CR$: $V_o - V_s = j\omega CRV_s$.
-3. The upper R has the same two voltages at its ends: $V_o$ at one end and $V_s$ at the other. So it carries the same current, flowing from
-   the output **into** the source node.
-4. So the source current is $I_s = \dfrac{V_s - V_o}{R} = -j\omega CV_s$.
-5. Size: $\omega CV_s = 100\pi \times 10 \times 10^{-6} \times 10 = 0.01\pi$ A $= 10\pi$ mA.
-6. The factor $-j$ means the current **lags** the voltage by 90°.
+### The idea
+The op-amp drives the capacitor''s current through one R and by that also pushes the same current **back** through the other. Capacitor turned over = coil.
 
-**What it means:** this circuit makes a capacitor look like an inductor to the source (its input current lags).
+### This question
+$\omega CV = 314\cdot10^{-5}\cdot10 = 31.4$ mA, the wrong way round: lagging. Option **(D)**.
 
-**Answer: (D) $10\pi$ mA lagging by 90°.**
+### Why not the others
+- **(A)** a plain capacitor. The great trap.
+- **(B)**, **(C)** no.
+
+```remember
+**An op-amp makes a coil from a capacitor (gyrator idea).**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2009-q21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The following circuit has $R = 10$ kΩ, $C = 10$ μF. The input voltage is a sinusoid at 50 Hz with an rms value of 10 V. Under ideal conditions, the current...'), stem_md = 'The following circuit has $R = 10$ kΩ, $C = 10$ μF. The input voltage is a sinusoid at 50 Hz with an rms value of 10 V. Under ideal
 conditions, the current $i_s$ from the source is
 
 ![Op-amp with the source Vs (10 V rms, 50 Hz) on the + input. A 10 kΩ resistor R joins the output to the + input. Another 10 kΩ resistor R joins the output to the inverting input, which has C = 10 μF to ground](fig:q-gate2009-q21)
-', solution_md = '**Idea used:** ideal op-amp: no current into its inputs, and both inputs are at the same voltage. So the "−" input is also at $V_s$.
+', solution_md = '**Answer: (D) $10\pi$ mA lagging by 90°.**
 
-1. The capacitor has $V_s$ across it. Its current is $I_C = j\omega CV_s$, flowing down to ground.
-2. This current can only come from the output through the lower R. So the output is higher than $V_s$ by $I_CR$: $V_o - V_s = j\omega CRV_s$.
-3. The upper R has the same two voltages at its ends: $V_o$ at one end and $V_s$ at the other. So it carries the same current, flowing from
-   the output **into** the source node.
-4. So the source current is $I_s = \dfrac{V_s - V_o}{R} = -j\omega CV_s$.
-5. Size: $\omega CV_s = 100\pi \times 10 \times 10^{-6} \times 10 = 0.01\pi$ A $= 10\pi$ mA.
-6. The factor $-j$ means the current **lags** the voltage by 90°.
+### The idea
+The op-amp drives the capacitor''s current through one R and by that also pushes the same current **back** through the other. Capacitor turned over = coil.
 
-**What it means:** this circuit makes a capacitor look like an inductor to the source (its input current lags).
+### This question
+$\omega CV = 314\cdot10^{-5}\cdot10 = 31.4$ mA, the wrong way round: lagging. Option **(D)**.
 
-**Answer: (D) $10\pi$ mA lagging by 90°.**
+### Why not the others
+- **(A)** a plain capacitor. The great trap.
+- **(B)**, **(C)** no.
+
+```remember
+**An op-amp makes a coil from a capacitor (gyrator idea).**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2009-q21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '21', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -59166,26 +59914,40 @@ conditions, the current $i_s$ from the source is
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Transformer and emitter follower can both be used for impedance matching at the output of an audio amplifier. The basic relationship between the input power...', 'Transformer and emitter follower can both be used for impedance matching at the output of an audio amplifier. The basic relationship
 between the input power $P_{in}$ and output power $P_{out}$ in both the cases is
-', '**Idea used:** a transformer is passive, a transistor is active. Only an active device can give out more signal power than it takes in.
+', '**Answer: (D) $P_{in} = P_{out}$ for transformer and $P_{in} < P_{out}$ for emitter follower.**
 
-1. **Transformer (ideal):** if the voltage goes down, the current goes up in the same ratio. The product stays the same: $P_{in} = P_{out}$.
-2. **Emitter follower:** the voltage gain is about 1, but the emitter current is $(\beta + 1)$ times the base current. So the signal power
-   at the output is about $(\beta + 1)$ times the input power: $P_{in} < P_{out}$.
-3. The extra power comes from the dc supply, not from the signal source.
+### The idea
+A transformer only trades volts for amps. A transistor adds power from its supply.
 
-**Answer: (D).**
+### This question
+Follower: same voltage, much more current: more power. Option **(D)**.
+
+### Why not the others
+- **(A)** the great trap: "voltage gain 1, so power gain 1".
+- **(B)**, **(C)** no.
+
+```remember
+**Follower: voltage gain 1, current gain β + 1.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2009-q23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Transformer and emitter follower can both be used for impedance matching at the output of an audio amplifier. The basic relationship between the input power...'), stem_md = 'Transformer and emitter follower can both be used for impedance matching at the output of an audio amplifier. The basic relationship
 between the input power $P_{in}$ and output power $P_{out}$ in both the cases is
-', solution_md = '**Idea used:** a transformer is passive, a transistor is active. Only an active device can give out more signal power than it takes in.
+', solution_md = '**Answer: (D) $P_{in} = P_{out}$ for transformer and $P_{in} < P_{out}$ for emitter follower.**
 
-1. **Transformer (ideal):** if the voltage goes down, the current goes up in the same ratio. The product stays the same: $P_{in} = P_{out}$.
-2. **Emitter follower:** the voltage gain is about 1, but the emitter current is $(\beta + 1)$ times the base current. So the signal power
-   at the output is about $(\beta + 1)$ times the input power: $P_{in} < P_{out}$.
-3. The extra power comes from the dc supply, not from the signal source.
+### The idea
+A transformer only trades volts for amps. A transistor adds power from its supply.
 
-**Answer: (D).**
+### This question
+Follower: same voltage, much more current: more power. Option **(D)**.
+
+### Why not the others
+- **(A)** the great trap: "voltage gain 1, so power gain 1".
+- **(B)**, **(C)** no.
+
+```remember
+**Follower: voltage gain 1, current gain β + 1.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2009-q23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '23', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -60086,19 +60848,21 @@ Highest: $2z^3\cdot(-2)$: at $n=-3$. Lowest: $4z^{-3}\cdot3z^{-1}$: at $n = 4$. 
 ![Input sine wave of peak 3 V. It passes 1 V at t1, 2 V at t2, zero at t3, −1 V at t4, −2 V at t5 and zero again at t6. Op-amp on +6 V and −3 V: Vin through 1 kΩ to the inverting input, output to a 2 kΩ and 1 kΩ divider to ground, whose tap goes to the + input](fig:q-gate2009-q41)
 
 ![Four outputs. A: sine wave between 6 and −3 V. B: sine wave between 6 and −3 V with the negative part flat. C: −3 V until t2, 6 V from t2 to t4, then −3 V. D: 6 V until t2, −3 V from t2 to t4, then 6 V until t6](fig:q-gate2009-q41-2)
-', '**Idea used:** the feedback goes to the "+" input (positive feedback), so the op-amp is a Schmitt trigger. Its output is only +6 V or −3 V,
-never a sine wave. This removes (A) and (B).
+', '**Answer: (D) Waveform (D): 6 V until $t_2$, −3 V from $t_2$ to $t_4$, then 6 V.**
 
-1. The "+" input gets one third of the output: $\dfrac{1}{1 + 2}V_{out}$.
-2. When $V_{out} = +6$ V, the "+" input is at $+2$ V. The output falls when $V_{in}$ goes above $+2$ V.
-3. When $V_{out} = -3$ V, the "+" input is at $-1$ V. The output rises when $V_{in}$ goes below $-1$ V.
-4. The input is on the "−" side, so the output is high while the input is low. It starts at +6 V.
-5. At $t_2$ the input reaches +2 V: the output jumps to −3 V.
-6. At $t_4$ the input reaches −1 V: the output jumps back to +6 V and stays there up to $t_6$.
+### The idea
+Feedback to the plus input: Schmitt trigger. The limit is a third of the output: +2 V or −1 V.
 
-This is waveform (D).
+### This question
+Up past 2 V ($t_2$): falls. Down past −1 V ($t_4$): rises. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(C)** not inverted. The great trap.
+- **(A)**, **(B)** sines: no.
+
+```remember
+**Unequal supplies: unequal limits.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2009-q41', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An ideal opamp circuit and its input waveform are shown in the figures. The output waveform of this circuit will be'), stem_md = 'An ideal opamp circuit and its input waveform are shown in the figures. The output waveform of this circuit will be
@@ -60106,19 +60870,21 @@ This is waveform (D).
 ![Input sine wave of peak 3 V. It passes 1 V at t1, 2 V at t2, zero at t3, −1 V at t4, −2 V at t5 and zero again at t6. Op-amp on +6 V and −3 V: Vin through 1 kΩ to the inverting input, output to a 2 kΩ and 1 kΩ divider to ground, whose tap goes to the + input](fig:q-gate2009-q41)
 
 ![Four outputs. A: sine wave between 6 and −3 V. B: sine wave between 6 and −3 V with the negative part flat. C: −3 V until t2, 6 V from t2 to t4, then −3 V. D: 6 V until t2, −3 V from t2 to t4, then 6 V until t6](fig:q-gate2009-q41-2)
-', solution_md = '**Idea used:** the feedback goes to the "+" input (positive feedback), so the op-amp is a Schmitt trigger. Its output is only +6 V or −3 V,
-never a sine wave. This removes (A) and (B).
+', solution_md = '**Answer: (D) Waveform (D): 6 V until $t_2$, −3 V from $t_2$ to $t_4$, then 6 V.**
 
-1. The "+" input gets one third of the output: $\dfrac{1}{1 + 2}V_{out}$.
-2. When $V_{out} = +6$ V, the "+" input is at $+2$ V. The output falls when $V_{in}$ goes above $+2$ V.
-3. When $V_{out} = -3$ V, the "+" input is at $-1$ V. The output rises when $V_{in}$ goes below $-1$ V.
-4. The input is on the "−" side, so the output is high while the input is low. It starts at +6 V.
-5. At $t_2$ the input reaches +2 V: the output jumps to −3 V.
-6. At $t_4$ the input reaches −1 V: the output jumps back to +6 V and stays there up to $t_6$.
+### The idea
+Feedback to the plus input: Schmitt trigger. The limit is a third of the output: +2 V or −1 V.
 
-This is waveform (D).
+### This question
+Up past 2 V ($t_2$): falls. Down past −1 V ($t_4$): rises. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(C)** not inverted. The great trap.
+- **(A)**, **(B)** sines: no.
+
+```remember
+**Unequal supplies: unequal limits.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2009-q41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '41', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -62785,37 +63551,41 @@ Machines: only the MVA changes: scale up. Line: ohms ÷ base ohms.
     VALUES (subj, tid, 'The transistor circuit shown uses a silicon transistor with $V{BE} = 0.7$ V, $IC \approx IE$ and a dc current gain of 100. The value of $V0$ is', 'The transistor circuit shown uses a silicon transistor with $V_{BE} = 0.7$ V, $I_C \approx I_E$ and a dc current gain of 100. The value of $V_0$ is
 
 ![+10 V supply: 10 kΩ to the base and 50 Ω to the collector of an NPN transistor; 100 Ω from the emitter to ground; V0 is taken at the emitter](fig:q-gate2010-q45)
-', '**Idea used:** go round the base loop: 10 V → 10 kΩ → base-emitter → 100 Ω → ground.
+', '**Answer: (A) 4.65 V.**
 
-1. $I_E \approx I_C = 100I_B$.
-2. Loop equation: $10 = 10000I_B + 0.7 + 100 \times 100I_B$.
-3. $9.3 = 20000I_B$, so $I_B = 0.465$ mA.
-4. $I_E = 100 \times 0.465 = 46.5$ mA.
-5. $V_0 = 46.5\ \text{mA} \times 100\ \Omega = 4.65$ V.
+### The idea
+From the base, 100 Ω in the emitter look like 10 kΩ. So 9.3 V fall on two equal parts.
 
-**Quick way:** the 100 Ω in the emitter looks like $100 \times 100 = 10$ kΩ from the base. It is equal to the base resistor, so the 9.3 V is shared equally: $9.3/2 = 4.65$ V.
+### This question
+Half: 4.65 V. Option **(A)**.
 
-**Check:** collector voltage $= 10 - 50 \times 0.0465 = 7.7$ V, above the base, so the transistor is in the active region.
+### Why not the others
+- **(B) 5** forgets 0.7 V. The great trap.
+- **(C)**, **(D)** no.
 
-**Answer: (A) 4.65 V.**
+```remember
+**Emitter resistor · β, seen from the base.** Collector: $10-2.3 = 7.7$ V: active ✓.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2010-q45', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The transistor circuit shown uses a silicon transistor with $V{BE} = 0.7$ V, $IC \approx IE$ and a dc current gain of 100. The value of $V0$ is'), stem_md = 'The transistor circuit shown uses a silicon transistor with $V_{BE} = 0.7$ V, $I_C \approx I_E$ and a dc current gain of 100. The value of $V_0$ is
 
 ![+10 V supply: 10 kΩ to the base and 50 Ω to the collector of an NPN transistor; 100 Ω from the emitter to ground; V0 is taken at the emitter](fig:q-gate2010-q45)
-', solution_md = '**Idea used:** go round the base loop: 10 V → 10 kΩ → base-emitter → 100 Ω → ground.
+', solution_md = '**Answer: (A) 4.65 V.**
 
-1. $I_E \approx I_C = 100I_B$.
-2. Loop equation: $10 = 10000I_B + 0.7 + 100 \times 100I_B$.
-3. $9.3 = 20000I_B$, so $I_B = 0.465$ mA.
-4. $I_E = 100 \times 0.465 = 46.5$ mA.
-5. $V_0 = 46.5\ \text{mA} \times 100\ \Omega = 4.65$ V.
+### The idea
+From the base, 100 Ω in the emitter look like 10 kΩ. So 9.3 V fall on two equal parts.
 
-**Quick way:** the 100 Ω in the emitter looks like $100 \times 100 = 10$ kΩ from the base. It is equal to the base resistor, so the 9.3 V is shared equally: $9.3/2 = 4.65$ V.
+### This question
+Half: 4.65 V. Option **(A)**.
 
-**Check:** collector voltage $= 10 - 50 \times 0.0465 = 7.7$ V, above the base, so the transistor is in the active region.
+### Why not the others
+- **(B) 5** forgets 0.7 V. The great trap.
+- **(C)**, **(D)** no.
 
-**Answer: (A) 4.65 V.**
+```remember
+**Emitter resistor · β, seen from the base.** Collector: $10-2.3 = 7.7$ V: active ✓.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2010-q45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '45', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -64560,18 +65330,22 @@ $n-m = 2$ → asymptotes vertical (±90°). With $n-m = 2$ the **sum of the real
 ![Ground at the top and −12 V at the bottom. 15 kΩ in series with a 5 V Zener from ground to −12 V. From their junction, 1 kΩ and diode D lead to the base of an NPN transistor whose emitter is at −12 V and whose collector goes through 2.2 kΩ to ground](fig:q-gate2011-q35)
 
 If the forward voltage drop of diode is 0.7 V, then the current through collector will be ($V_{BE} = 0.7$ V, $V_{CE(sat)} = 0.2$ V)
-', '**Idea used:** find the base current first. Then check whether the collector can really carry $\beta I_B$, or whether the transistor is saturated.
+', '**Answer: (D) 5.36 mA.**
 
-1. Take −12 V as the reference. The Zener holds the junction at 5 V above it.
-2. Base loop: $5 = I_B \times 1\ \text{k} + 0.7\ (\text{diode}) + 0.7\ (V_{BE})$.
-3. $I_B = \dfrac{5 - 1.4}{1} = 3.6$ mA.
-4. If the transistor were active: $I_C = 30 \times 3.6 = 108$ mA.
-5. The largest current the collector resistor allows: $\dfrac{12 - 0.2}{2.2\ \text{k}} = 5.36$ mA.
-6. 108 mA is far more than 5.36 mA, so the transistor is **saturated** and $I_C = 5.36$ mA.
+### The idea
+Base current first; then ask whether the collector resistor lets β times as much through.
 
-**Trap:** (B) 108 mA is $\beta I_B$, which is not possible here. Always compare it with $V_{CC}/R_C$.
+### This question, step by step
+1. $\dfrac{5-1.4}{1} = 3.6$ mA: would like 108 mA
+2. At most $\dfrac{12-0.2}{2.2} = 5.36$ mA: saturated. Option **(D)**.
 
-**Answer: (D) 5.36 mA.**
+### Why not the others
+- **(B) 108** β times, untested. The great trap.
+- **(A)**, **(C)** no.
+
+```remember
+**The smaller of the two wins.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2011-q35', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The transistor used in the circuit shown below has a $\beta$ of 30 and $I{CBO}$ is negligible. If the forward voltage drop of diode is 0.7 V, then the...'), stem_md = 'The transistor used in the circuit shown below has a $\beta$ of 30 and $I_{CBO}$ is negligible.
@@ -64579,18 +65353,22 @@ If the forward voltage drop of diode is 0.7 V, then the current through collecto
 ![Ground at the top and −12 V at the bottom. 15 kΩ in series with a 5 V Zener from ground to −12 V. From their junction, 1 kΩ and diode D lead to the base of an NPN transistor whose emitter is at −12 V and whose collector goes through 2.2 kΩ to ground](fig:q-gate2011-q35)
 
 If the forward voltage drop of diode is 0.7 V, then the current through collector will be ($V_{BE} = 0.7$ V, $V_{CE(sat)} = 0.2$ V)
-', solution_md = '**Idea used:** find the base current first. Then check whether the collector can really carry $\beta I_B$, or whether the transistor is saturated.
+', solution_md = '**Answer: (D) 5.36 mA.**
 
-1. Take −12 V as the reference. The Zener holds the junction at 5 V above it.
-2. Base loop: $5 = I_B \times 1\ \text{k} + 0.7\ (\text{diode}) + 0.7\ (V_{BE})$.
-3. $I_B = \dfrac{5 - 1.4}{1} = 3.6$ mA.
-4. If the transistor were active: $I_C = 30 \times 3.6 = 108$ mA.
-5. The largest current the collector resistor allows: $\dfrac{12 - 0.2}{2.2\ \text{k}} = 5.36$ mA.
-6. 108 mA is far more than 5.36 mA, so the transistor is **saturated** and $I_C = 5.36$ mA.
+### The idea
+Base current first; then ask whether the collector resistor lets β times as much through.
 
-**Trap:** (B) 108 mA is $\beta I_B$, which is not possible here. Always compare it with $V_{CC}/R_C$.
+### This question, step by step
+1. $\dfrac{5-1.4}{1} = 3.6$ mA: would like 108 mA
+2. At most $\dfrac{12-0.2}{2.2} = 5.36$ mA: saturated. Option **(D)**.
 
-**Answer: (D) 5.36 mA.**
+### Why not the others
+- **(B) 108** β times, untested. The great trap.
+- **(A)**, **(C)** no.
+
+```remember
+**The smaller of the two wins.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2011-q35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '35', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -65114,19 +65892,21 @@ $s^2+(1+k)s+1$: $\omega_n = 1$ stays, $\zeta = \dfrac{1+k}2$. Damping decides th
 ![JK flip-flop A with J fed from Q-bar of B and K fed from Q of B. Its output QA drives the T input of flip-flop B. Both are clocked by the same CLK (falling edge)](fig:q-gate2011-q46)
 
 If the state $Q_AQ_B$ of the counter at the clock time $t_n$ is "10" then the state $Q_AQ_B$ of the counter at $t_n + 3$ (after three clock cycles) will be
-', '**Idea used:** both flip-flops change at the same clock edge, using the values **before** the edge. Write the input rules, then step three times.
+', '**Answer: (C) 10.**
 
-Rules: $J = \bar Q_B$, $K = Q_B$, so after the clock $Q_A$ becomes $\bar Q_B$. Flip-flop B has $T = Q_A$, so $Q_B$ toggles when $Q_A = 1$.
+### The idea
+A takes the opposite of B. B toggles when A was 1. Both look at the old values.
 
-| Clock | $Q_A$ before | $Q_B$ before | New $Q_A = \bar Q_B$ | New $Q_B$ |
-|---|---|---|---|---|
-| 1 | 1 | 0 | 1 | 1 (toggles) |
-| 2 | 1 | 1 | 0 | 0 (toggles) |
-| 3 | 0 | 0 | 1 | 0 (holds) |
+### This question
+10 → 11 → 00 → 10. Option **(C)**.
 
-After three clocks the state is 10 again. The counter counts 10 → 11 → 00 → 10: a mod-3 counter.
+### Why not the others
+- **(A) 00** after two clocks. The great trap: miscounted.
+- **(D)** after one. **(B)** never comes by this path.
 
-**Answer: (C) 10.**
+```remember
+**J = x̄, K = x: the flip-flop simply copies J.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2011-q46', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A two-bit counter circuit is shown below. If the state $QAQB$ of the counter at the clock time $tn$ is "10" then the state $QAQB$ of the counter at $tn + 3$...'), stem_md = 'A two-bit counter circuit is shown below.
@@ -65134,19 +65914,21 @@ After three clocks the state is 10 again. The counter counts 10 → 11 → 00 �
 ![JK flip-flop A with J fed from Q-bar of B and K fed from Q of B. Its output QA drives the T input of flip-flop B. Both are clocked by the same CLK (falling edge)](fig:q-gate2011-q46)
 
 If the state $Q_AQ_B$ of the counter at the clock time $t_n$ is "10" then the state $Q_AQ_B$ of the counter at $t_n + 3$ (after three clock cycles) will be
-', solution_md = '**Idea used:** both flip-flops change at the same clock edge, using the values **before** the edge. Write the input rules, then step three times.
+', solution_md = '**Answer: (C) 10.**
 
-Rules: $J = \bar Q_B$, $K = Q_B$, so after the clock $Q_A$ becomes $\bar Q_B$. Flip-flop B has $T = Q_A$, so $Q_B$ toggles when $Q_A = 1$.
+### The idea
+A takes the opposite of B. B toggles when A was 1. Both look at the old values.
 
-| Clock | $Q_A$ before | $Q_B$ before | New $Q_A = \bar Q_B$ | New $Q_B$ |
-|---|---|---|---|---|
-| 1 | 1 | 0 | 1 | 1 (toggles) |
-| 2 | 1 | 1 | 0 | 0 (toggles) |
-| 3 | 0 | 0 | 1 | 0 (holds) |
+### This question
+10 → 11 → 00 → 10. Option **(C)**.
 
-After three clocks the state is 10 again. The counter counts 10 → 11 → 00 → 10: a mod-3 counter.
+### Why not the others
+- **(A) 00** after two clocks. The great trap: miscounted.
+- **(D)** after one. **(B)** never comes by this path.
 
-**Answer: (C) 10.**
+```remember
+**J = x̄, K = x: the flip-flop simply copies J.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2011-q46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '46', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -65207,16 +65989,21 @@ After three clocks the state is 10 again. The counter counts 10 → 11 → 00 �
 Assuming forward voltage drops of the diodes to be 0.7 V, the input-output transfer characteristics of the circuit is
 
 ![Four Vo against Vi graphs. A: 0 for negative input, slope 1 up to 4.3 V, then flat at 4.3 V. B: flat at 4.3 V, slope 1 from 4.3 to 10 V, then flat at 10 V. C: flat at −0.7 V, slope 1 from −0.7 to 5.7 V, then flat at 5.7 V. D: flat at −5.7 V, slope 1 from −5.7 to 10 V, then flat at 10 V](fig:q-gate2011-q47-2)
-', '**Idea used:** find the output level at which each branch starts to conduct. Between these levels nothing conducts, there is no drop in the 1 kΩ, and $V_o = V_i$.
+', '**Answer: (C) flat at −0.7 V, slope 1 up to 5.7 V, then flat at 5.7 V.**
 
-1. **Positive side, diode D:** it conducts when the output reaches $5 + 0.7 = 5.7$ V. It then holds the output at 5.7 V.
-2. **Positive side, Zener:** it would break down at 10 V, but the output never gets there because D has already clamped it at 5.7 V.
-3. **Negative side, Zener:** its cathode is at the top, so for a negative output it is forward biased and conducts at $-0.7$ V. The output is held at −0.7 V.
-4. So: flat at −0.7 V, slope 1 from −0.7 to 5.7 V, flat at 5.7 V.
+### The idea
+Who opens first on each side? Above: diode with 5 V: 5.7. Below: the Zener as a plain diode: −0.7.
 
-This is characteristic (C).
+### This question
+Option **(C)**. The Zener''s 10 V is never reached.
 
-**Answer: (C).**
+### Why not the others
+- **(D)** the Zener''s 10 V. The great trap.
+- **(A)**, **(B)** 4.3: the 0.7 taken away.
+
+```remember
+**The first one to open rules.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2011-q47', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A clipper circuit is shown below. Assuming forward voltage drops of the diodes to be 0.7 V, the input-output transfer characteristics of the circuit is'), stem_md = 'A clipper circuit is shown below.
@@ -65226,16 +66013,21 @@ This is characteristic (C).
 Assuming forward voltage drops of the diodes to be 0.7 V, the input-output transfer characteristics of the circuit is
 
 ![Four Vo against Vi graphs. A: 0 for negative input, slope 1 up to 4.3 V, then flat at 4.3 V. B: flat at 4.3 V, slope 1 from 4.3 to 10 V, then flat at 10 V. C: flat at −0.7 V, slope 1 from −0.7 to 5.7 V, then flat at 5.7 V. D: flat at −5.7 V, slope 1 from −5.7 to 10 V, then flat at 10 V](fig:q-gate2011-q47-2)
-', solution_md = '**Idea used:** find the output level at which each branch starts to conduct. Between these levels nothing conducts, there is no drop in the 1 kΩ, and $V_o = V_i$.
+', solution_md = '**Answer: (C) flat at −0.7 V, slope 1 up to 5.7 V, then flat at 5.7 V.**
 
-1. **Positive side, diode D:** it conducts when the output reaches $5 + 0.7 = 5.7$ V. It then holds the output at 5.7 V.
-2. **Positive side, Zener:** it would break down at 10 V, but the output never gets there because D has already clamped it at 5.7 V.
-3. **Negative side, Zener:** its cathode is at the top, so for a negative output it is forward biased and conducts at $-0.7$ V. The output is held at −0.7 V.
-4. So: flat at −0.7 V, slope 1 from −0.7 to 5.7 V, flat at 5.7 V.
+### The idea
+Who opens first on each side? Above: diode with 5 V: 5.7. Below: the Zener as a plain diode: −0.7.
 
-This is characteristic (C).
+### This question
+Option **(C)**. The Zener''s 10 V is never reached.
 
-**Answer: (C).**
+### Why not the others
+- **(D)** the Zener''s 10 V. The great trap.
+- **(A)**, **(B)** 4.3: the 0.7 taken away.
+
+```remember
+**The first one to open rules.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2011-q47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '47', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -66446,29 +67238,41 @@ Choose the centre as zero. The two voltage sources then fix the left and the rig
     VALUES (subj, tid, 'The voltage gain $Av$ of the circuit shown below is', 'The voltage gain $A_v$ of the circuit shown below is
 
 ![NPN transistor with β = 100, emitter grounded, 12 kΩ from the collector to 13.7 V, 100 kΩ from collector to base. The source vi drives the base through a capacitor C and 10 kΩ. The output vo is taken from the collector through a capacitor C](fig:q-gate2012-q29)
-', '**Idea used:** the 100 kΩ from collector to base feeds the output back to the input. With a high-gain transistor this works like an inverting op-amp: gain ≈ $R_F/R_S$.
+', '**Answer: (D) $|A_v| \approx 10$.**
 
-1. First see that the transistor itself has a high gain. DC: $13.7 = (I_C + I_B) \times 12 + I_B \times 100 + 0.7$ (in mA and kΩ).
-2. $13 = I_B(101 \times 12 + 100) = 1312\,I_B$, so $I_B \approx 0.01$ mA and $I_C \approx 1$ mA.
-3. $r_e = \dfrac{26\ \text{mV}}{1\ \text{mA}} = 26$ Ω. The gain without feedback is about $\dfrac{12000}{26} \approx 460$. This is large.
-4. So the base stays almost still (a virtual ground), and the input current $v_i/10\text{k}$ flows through the 100 kΩ.
-5. $|A_v| \approx \dfrac{R_F}{R_S} = \dfrac{100}{10} = 10$.
+### The idea
+A resistor from collector back to base: this is an inverting amplifier like with an op-amp: $R_F\div R_S$.
 
-**Answer: (D).**
+### This question
+$\dfrac{100}{10} = 10$. Option **(D)**.
+
+### Why not the others
+- **(B)**, **(A)** the gain of the bare transistor. The great trap.
+- **(C)** no.
+
+```remember
+**Strong feedback: only the resistors count.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2012-q29', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The voltage gain $Av$ of the circuit shown below is'), stem_md = 'The voltage gain $A_v$ of the circuit shown below is
 
 ![NPN transistor with β = 100, emitter grounded, 12 kΩ from the collector to 13.7 V, 100 kΩ from collector to base. The source vi drives the base through a capacitor C and 10 kΩ. The output vo is taken from the collector through a capacitor C](fig:q-gate2012-q29)
-', solution_md = '**Idea used:** the 100 kΩ from collector to base feeds the output back to the input. With a high-gain transistor this works like an inverting op-amp: gain ≈ $R_F/R_S$.
+', solution_md = '**Answer: (D) $|A_v| \approx 10$.**
 
-1. First see that the transistor itself has a high gain. DC: $13.7 = (I_C + I_B) \times 12 + I_B \times 100 + 0.7$ (in mA and kΩ).
-2. $13 = I_B(101 \times 12 + 100) = 1312\,I_B$, so $I_B \approx 0.01$ mA and $I_C \approx 1$ mA.
-3. $r_e = \dfrac{26\ \text{mV}}{1\ \text{mA}} = 26$ Ω. The gain without feedback is about $\dfrac{12000}{26} \approx 460$. This is large.
-4. So the base stays almost still (a virtual ground), and the input current $v_i/10\text{k}$ flows through the 100 kΩ.
-5. $|A_v| \approx \dfrac{R_F}{R_S} = \dfrac{100}{10} = 10$.
+### The idea
+A resistor from collector back to base: this is an inverting amplifier like with an op-amp: $R_F\div R_S$.
 
-**Answer: (D).**
+### This question
+$\dfrac{100}{10} = 10$. Option **(D)**.
+
+### Why not the others
+- **(B)**, **(A)** the gain of the bare transistor. The great trap.
+- **(C)** no.
+
+```remember
+**Strong feedback: only the resistors count.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2012-q29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '29', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -66760,29 +67564,41 @@ $y[1] = h[0]g[1]+h[1]g[0]$: **the indices always add to 1.**
     VALUES (subj, tid, 'The circuit shown is a', 'The circuit shown is a
 
 ![Inverting op-amp: the input goes through C and R1 in series to the inverting input, R2 is the feedback resistor, the non-inverting input is grounded](fig:q-gate2012-q32)
-', '**Idea used:** test the circuit at very low and very high frequency. Then find the corner from the part that contains C.
+', '**Answer: (B) high pass filter with $f_{3dB} = \dfrac{1}{R_1C}$ rad/s.**
 
-1. Low frequency: C is open, no input current, output zero. High frequency: C is a short, gain $-R_2/R_1$. So it is a **high pass** filter. (A) and (C) are out.
-2. Gain: $-\dfrac{R_2}{R_1 + \frac{1}{sC}} = -\dfrac{sR_2C}{1 + sR_1C}$.
-3. The corner is where $\omega R_1C = 1$: $\omega = \dfrac{1}{R_1C}$ rad/s.
+### The idea
+C in the way: low tones blocked. The corner is made by C and what is in series with it: $R_1$. The other end is at 0 V.
 
-**Why not $R_1 + R_2$?** The inverting input is a virtual ground. So C sees only $R_1$ to ground; $R_2$ does not add to its time constant.
+### This question
+Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(D)** with $R_2$. The great trap: the virtual ground separates it.
+- **(A)**, **(C)** low-pass: no.
+
+```remember
+**High-frequency gain: −R₂/R₁.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2012-q32', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The circuit shown is a'), stem_md = 'The circuit shown is a
 
 ![Inverting op-amp: the input goes through C and R1 in series to the inverting input, R2 is the feedback resistor, the non-inverting input is grounded](fig:q-gate2012-q32)
-', solution_md = '**Idea used:** test the circuit at very low and very high frequency. Then find the corner from the part that contains C.
+', solution_md = '**Answer: (B) high pass filter with $f_{3dB} = \dfrac{1}{R_1C}$ rad/s.**
 
-1. Low frequency: C is open, no input current, output zero. High frequency: C is a short, gain $-R_2/R_1$. So it is a **high pass** filter. (A) and (C) are out.
-2. Gain: $-\dfrac{R_2}{R_1 + \frac{1}{sC}} = -\dfrac{sR_2C}{1 + sR_1C}$.
-3. The corner is where $\omega R_1C = 1$: $\omega = \dfrac{1}{R_1C}$ rad/s.
+### The idea
+C in the way: low tones blocked. The corner is made by C and what is in series with it: $R_1$. The other end is at 0 V.
 
-**Why not $R_1 + R_2$?** The inverting input is a virtual ground. So C sees only $R_1$ to ground; $R_2$ does not add to its time constant.
+### This question
+Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(D)** with $R_2$. The great trap: the virtual ground separates it.
+- **(A)**, **(C)** low-pass: no.
+
+```remember
+**High-frequency gain: −R₂/R₁.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2012-q32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '32', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -68705,27 +69521,43 @@ $V_0\approx\dfrac{V_i}{4}\times\dfrac{\Delta R}{R}$: $3\times0.01 = 30$ mV. Two 
     VALUES (subj, tid, 'In the circuit shown below, the knee current of the ideal Zener diode is 10 mA. To maintain 5 V across $RL$, the minimum value of $RL$ in Ω and the minimum...', 'In the circuit shown below, the knee current of the ideal Zener diode is 10 mA. To maintain 5 V across $R_L$, the minimum value of $R_L$ in Ω and the minimum power rating of the Zener diode in mW respectively are
 
 ![10 V source, 100 Ω in series, a 5 V Zener with its cathode at the top, and the load RL in parallel with the Zener](fig:q-gate2013-q27)
-', '**Idea used:** the current through the 100 Ω is fixed, because both of its end voltages are fixed. It divides between the Zener and the load.
+', '**Answer: (B) 125 and 250.**
 
-1. Total current: $\dfrac{10 - 5}{100} = 50$ mA.
-2. The Zener needs at least 10 mA. So the load can take at most $50 - 10 = 40$ mA.
-3. Smallest load: $R_L = \dfrac{5}{40\ \text{mA}} = 125$ Ω.
-4. The Zener carries most when the load is **disconnected**: all 50 mA. Its power is $5 \times 50 = 250$ mW.
+### The idea
+The series resistor always carries 50 mA. They share: Zener and load.
 
-**Answer: (B) 125 and 250.**
+### This question, step by step
+1. Zener needs 10: load at most 40 mA: $\dfrac{5}{0.04} = 125\ \Omega$
+2. No load: all 50 mA in the Zener: 250 mW. Option **(B)**.
+
+### Why not the others
+- **(A)** half the power. The great trap: think of no load.
+- **(C)**, **(D)** no.
+
+```remember
+**Two worst cases: full load for R, no load for P.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2013-q27', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown below, the knee current of the ideal Zener diode is 10 mA. To maintain 5 V across $RL$, the minimum value of $RL$ in Ω and the minimum...'), stem_md = 'In the circuit shown below, the knee current of the ideal Zener diode is 10 mA. To maintain 5 V across $R_L$, the minimum value of $R_L$ in Ω and the minimum power rating of the Zener diode in mW respectively are
 
 ![10 V source, 100 Ω in series, a 5 V Zener with its cathode at the top, and the load RL in parallel with the Zener](fig:q-gate2013-q27)
-', solution_md = '**Idea used:** the current through the 100 Ω is fixed, because both of its end voltages are fixed. It divides between the Zener and the load.
+', solution_md = '**Answer: (B) 125 and 250.**
 
-1. Total current: $\dfrac{10 - 5}{100} = 50$ mA.
-2. The Zener needs at least 10 mA. So the load can take at most $50 - 10 = 40$ mA.
-3. Smallest load: $R_L = \dfrac{5}{40\ \text{mA}} = 125$ Ω.
-4. The Zener carries most when the load is **disconnected**: all 50 mA. Its power is $5 \times 50 = 250$ mW.
+### The idea
+The series resistor always carries 50 mA. They share: Zener and load.
 
-**Answer: (B) 125 and 250.**
+### This question, step by step
+1. Zener needs 10: load at most 40 mA: $\dfrac{5}{0.04} = 125\ \Omega$
+2. No load: all 50 mA in the Zener: 250 mW. Option **(B)**.
+
+### Why not the others
+- **(A)** half the power. The great trap: think of no load.
+- **(C)**, **(D)** no.
+
+```remember
+**Two worst cases: full load for R, no load for P.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2013-q27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '27', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -68988,29 +69820,41 @@ Thevenin voltage: take the load **off**. Then $I_2 = 0$. With it the first diamo
     VALUES (subj, tid, 'A voltage $1000\sin\omega t$ Volts is applied across YZ. Assuming ideal diodes, the voltage measured across WX in Volts is', 'A voltage $1000\sin\omega t$ Volts is applied across YZ. Assuming ideal diodes, the voltage measured across WX in Volts is
 
 ![Nodes W on the left and X on the right. Top: diodes from W and from X both point to a middle node which goes to Y through 1 kΩ. Bottom: from Z, one diode points to W and one points to X. A 1 kΩ resistor joins W (+) and X (−)](fig:q-gate2013-q31)
-', '**Idea used:** look at which diodes conduct in each half cycle, and use the symmetry of W and X.
+', '**Answer: (D) 0 for all $t$.**
 
-1. **Y positive, Z negative:** the top diodes point towards Y and the bottom ones away from Z. All four are reverse biased. No current flows, so the WX resistor has 0 V.
-2. **Z positive, Y negative:** current goes from Z through both bottom diodes to W and to X, and from W and X through both top diodes to Y. All four conduct.
-3. With ideal diodes, W and X are then both at the voltage of Z. So the voltage between them is 0.
+### The idea
+W and X stand exactly alike: same diodes above, same below. So they always have the same voltage.
 
-In both half cycles the voltage across WX is 0.
+### This question
+No difference, no current in the 1 kΩ: 0. Option **(D)**.
 
-**Answer: (D) 0 for all $t$.**
+### Why not the others
+- **(B)**, **(C)** half waves: the great trap: it looks like a bridge rectifier, but the diodes point otherwise.
+- **(A)** no.
+
+```remember
+**Symmetry first, calculation after.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2013-q31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A voltage $1000\sin\omega t$ Volts is applied across YZ. Assuming ideal diodes, the voltage measured across WX in Volts is'), stem_md = 'A voltage $1000\sin\omega t$ Volts is applied across YZ. Assuming ideal diodes, the voltage measured across WX in Volts is
 
 ![Nodes W on the left and X on the right. Top: diodes from W and from X both point to a middle node which goes to Y through 1 kΩ. Bottom: from Z, one diode points to W and one points to X. A 1 kΩ resistor joins W (+) and X (−)](fig:q-gate2013-q31)
-', solution_md = '**Idea used:** look at which diodes conduct in each half cycle, and use the symmetry of W and X.
+', solution_md = '**Answer: (D) 0 for all $t$.**
 
-1. **Y positive, Z negative:** the top diodes point towards Y and the bottom ones away from Z. All four are reverse biased. No current flows, so the WX resistor has 0 V.
-2. **Z positive, Y negative:** current goes from Z through both bottom diodes to W and to X, and from W and X through both top diodes to Y. All four conduct.
-3. With ideal diodes, W and X are then both at the voltage of Z. So the voltage between them is 0.
+### The idea
+W and X stand exactly alike: same diodes above, same below. So they always have the same voltage.
 
-In both half cycles the voltage across WX is 0.
+### This question
+No difference, no current in the 1 kΩ: 0. Option **(D)**.
 
-**Answer: (D) 0 for all $t$.**
+### Why not the others
+- **(B)**, **(C)** half waves: the great trap: it looks like a bridge rectifier, but the diodes point otherwise.
+- **(A)** no.
+
+```remember
+**Symmetry first, calculation after.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2013-q31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '31', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -69202,29 +70046,41 @@ Energy per cubic metre $\tfrac12\varepsilon E^2$, times the volume. The two fiel
     VALUES (subj, tid, 'The clock frequency applied to the digital circuit shown in the figure below is 1 kHz. If the initial state of the output Q of the flip-flop is ''0'', then...', 'The clock frequency applied to the digital circuit shown in the figure below is 1 kHz. If the initial state of the output Q of the flip-flop is ''0'', then the frequency of the output waveform Q in kHz is
 
 ![Q and Q-bar both feed an XOR gate and an XNOR gate. The two gate outputs go to a NAND gate whose output X is the T input of a clocked T flip-flop](fig:q-gate2013-q37)
-', '**Idea used:** $Q$ and $\bar Q$ are always different. So the outputs of the first two gates never change.
+', '**Answer: (B) 0.5.**
 
-1. XOR of two different values: 1.
-2. XNOR of two different values: 0.
-3. NAND of 1 and 0: $X = 1$. So $T = 1$ always.
-4. With $T = 1$ the output toggles at every clock pulse. One full cycle of Q needs two clocks.
-5. Frequency of Q: $\dfrac{1}{2} = 0.5$ kHz.
+### The idea
+Q and its opposite always differ. So the XOR always says 1, the XNOR always 0. Nothing in front of T ever changes.
 
-**Answer: (B) 0.5 kHz.**
+### This question
+NAND(1, 0) = 1: T = 1: it toggles at every clock: half the frequency. Option **(B)**.
+
+### Why not the others
+- **(C)** once per clock would need two changes. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**T = 1: divide by 2.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2013-q37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The clock frequency applied to the digital circuit shown in the figure below is 1 kHz. If the initial state of the output Q of the flip-flop is ''0'', then...'), stem_md = 'The clock frequency applied to the digital circuit shown in the figure below is 1 kHz. If the initial state of the output Q of the flip-flop is ''0'', then the frequency of the output waveform Q in kHz is
 
 ![Q and Q-bar both feed an XOR gate and an XNOR gate. The two gate outputs go to a NAND gate whose output X is the T input of a clocked T flip-flop](fig:q-gate2013-q37)
-', solution_md = '**Idea used:** $Q$ and $\bar Q$ are always different. So the outputs of the first two gates never change.
+', solution_md = '**Answer: (B) 0.5.**
 
-1. XOR of two different values: 1.
-2. XNOR of two different values: 0.
-3. NAND of 1 and 0: $X = 1$. So $T = 1$ always.
-4. With $T = 1$ the output toggles at every clock pulse. One full cycle of Q needs two clocks.
-5. Frequency of Q: $\dfrac{1}{2} = 0.5$ kHz.
+### The idea
+Q and its opposite always differ. So the XOR always says 1, the XNOR always 0. Nothing in front of T ever changes.
 
-**Answer: (B) 0.5 kHz.**
+### This question
+NAND(1, 0) = 1: T = 1: it toggles at every clock: half the frequency. Option **(B)**.
+
+### Why not the others
+- **(C)** once per clock would need two changes. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**T = 1: divide by 2.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2013-q37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '37', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -69296,36 +70152,42 @@ Energy per cubic metre $\tfrac12\varepsilon E^2$, times the volume. The two fiel
 then the Boolean expression for Z is
 
 ![NPN transistor Q1 with input X through R2, emitter grounded, collector to +Vcc through R1. The collector is the output Z. A diode has its anode at Z and its cathode at Y](fig:q-gate2013-q38)
-', '**Idea used:** Z is pulled up by $R_1$. Two things can pull it down to 0 V: the transistor (when X = 1) and the diode (when Y = 0).
+', '**Answer: (B) $\overline{X}Y$.**
 
-| X | Y | Transistor | Diode | Z |
-|---|---|---|---|---|
-| 0 | 0 | off | conducts to Y = 0 V | 0 |
-| 0 | 1 | off | no current | 1 |
-| 1 | 0 | on | – | 0 |
-| 1 | 1 | on | reverse biased | 0 |
+### The idea
+The resistor pulls Z up. Two hands can pull it down: the transistor (X = 1) and the diode (Y = 0).
 
-Z is 1 only when X = 0 and Y = 1: $Z = \overline{X}Y$.
+### This question
+Z is 1 only if neither pulls: X = 0 and Y = 1. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(D)** treats the diode as if Y = 1 pulled. The great trap.
+- **(A)**, **(C)** no.
+
+```remember
+**Diode pointing to the input: AND.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2013-q38', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown below, $Q1$ has negligible collector-to-emitter saturation voltage and the diode drops negligible voltage across it under forward bias....'), stem_md = 'In the circuit shown below, $Q_1$ has negligible collector-to-emitter saturation voltage and the diode drops negligible voltage across it under forward bias. If $V_{cc}$ is +5 V, X and Y are digital signals with 0 V as logic 0 and $V_{cc}$ as logic 1,
 then the Boolean expression for Z is
 
 ![NPN transistor Q1 with input X through R2, emitter grounded, collector to +Vcc through R1. The collector is the output Z. A diode has its anode at Z and its cathode at Y](fig:q-gate2013-q38)
-', solution_md = '**Idea used:** Z is pulled up by $R_1$. Two things can pull it down to 0 V: the transistor (when X = 1) and the diode (when Y = 0).
+', solution_md = '**Answer: (B) $\overline{X}Y$.**
 
-| X | Y | Transistor | Diode | Z |
-|---|---|---|---|---|
-| 0 | 0 | off | conducts to Y = 0 V | 0 |
-| 0 | 1 | off | no current | 1 |
-| 1 | 0 | on | – | 0 |
-| 1 | 1 | on | reverse biased | 0 |
+### The idea
+The resistor pulls Z up. Two hands can pull it down: the transistor (X = 1) and the diode (Y = 0).
 
-Z is 1 only when X = 0 and Y = 1: $Z = \overline{X}Y$.
+### This question
+Z is 1 only if neither pulls: X = 0 and Y = 1. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(D)** treats the diode as if Y = 1 pulled. The great trap.
+- **(A)**, **(C)** no.
+
+```remember
+**Diode pointing to the input: AND.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2013-q38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '38', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -69390,33 +70252,43 @@ Z is 1 only when X = 0 and Y = 1: $Z = \overline{X}Y$.
     VALUES (subj, tid, 'In the circuit shown below the op-amps are ideal. Then $V{out}$ in Volts is', 'In the circuit shown below the op-amps are ideal. Then $V_{out}$ in Volts is
 
 ![First op-amp: −2 V through 1 kΩ to the inverting input, 1 kΩ feedback, +1 V through 1 kΩ to the non-inverting input. Its output goes to the non-inverting input of a second op-amp, which has 1 kΩ feedback and 1 kΩ from the inverting input to ground](fig:q-gate2013-q39)
-', '**Idea used:** solve one stage at a time. No current enters an op-amp input.
+', '**Answer: (C) 8.**
 
-1. First op-amp: no current in the 1 kΩ at the + input, so $V_+ = +1$ V. The − input is also at 1 V.
-2. Current through the input 1 kΩ, from the −2 V side towards the node: $\dfrac{-2 - 1}{1\text{k}} = -3$ mA.
-3. The same current flows through the feedback resistor: $V_{o1} = 1 - (-3 \times 1) = 4$ V.
-4. Second op-amp: non-inverting, gain $1 + \dfrac{1}{1} = 2$.
-5. $V_{out} = 2 \times 4 = 8$ V.
+### The idea
+One stage after the other. First: two inputs, so two parts.
 
-**By superposition:** $V_{o1} = -1 \times (-2) + 2 \times 1 = 4$ V. The same.
+### This question, step by step
+1. $-1\cdot(-2)+2\cdot1 = 4$ V
+2. $\cdot(1+1) = 8$ V. Option **(C)**.
 
-**Answer: (C) 8.**
+### Why not the others
+- **(B) 6** +1 not doubled. The great trap.
+- **(A)** only the first stage. **(D)** no.
+
+```remember
+**Plus input: gain 1 + R_f/R₁. Minus input: −R_f/R₁.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2013-q39', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown below the op-amps are ideal. Then $V{out}$ in Volts is'), stem_md = 'In the circuit shown below the op-amps are ideal. Then $V_{out}$ in Volts is
 
 ![First op-amp: −2 V through 1 kΩ to the inverting input, 1 kΩ feedback, +1 V through 1 kΩ to the non-inverting input. Its output goes to the non-inverting input of a second op-amp, which has 1 kΩ feedback and 1 kΩ from the inverting input to ground](fig:q-gate2013-q39)
-', solution_md = '**Idea used:** solve one stage at a time. No current enters an op-amp input.
+', solution_md = '**Answer: (C) 8.**
 
-1. First op-amp: no current in the 1 kΩ at the + input, so $V_+ = +1$ V. The − input is also at 1 V.
-2. Current through the input 1 kΩ, from the −2 V side towards the node: $\dfrac{-2 - 1}{1\text{k}} = -3$ mA.
-3. The same current flows through the feedback resistor: $V_{o1} = 1 - (-3 \times 1) = 4$ V.
-4. Second op-amp: non-inverting, gain $1 + \dfrac{1}{1} = 2$.
-5. $V_{out} = 2 \times 4 = 8$ V.
+### The idea
+One stage after the other. First: two inputs, so two parts.
 
-**By superposition:** $V_{o1} = -1 \times (-2) + 2 \times 1 = 4$ V. The same.
+### This question, step by step
+1. $-1\cdot(-2)+2\cdot1 = 4$ V
+2. $\cdot(1+1) = 8$ V. Option **(C)**.
 
-**Answer: (C) 8.**
+### Why not the others
+- **(B) 6** +1 not doubled. The great trap.
+- **(A)** only the first stage. **(D)** no.
+
+```remember
+**Plus input: gain 1 + R_f/R₁. Minus input: −R_f/R₁.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2013-q39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '39', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -70457,35 +71329,41 @@ Formula in $n$ in the options? **Put $n = 1$, and then $n = 2$.** You need not d
     VALUES (subj, tid, 'The magnitude of the mid-band voltage gain of the circuit shown in figure is (assuming $h{fe}$ of the transistor to be 100)', 'The magnitude of the mid-band voltage gain of the circuit shown in figure is (assuming $h_{fe}$ of the transistor to be 100)
 
 ![Common emitter amplifier: source vi, capacitor C and 10 kΩ to the base, 10 kΩ from the collector to +Vcc, 1 kΩ in the emitter with a bypass capacitor C, output vo through a capacitor C from the collector](fig:q-gate2014-s1-q23)
-', '**Idea used:** in the mid band every capacitor is a short. So the 1 kΩ in the emitter is by-passed and the emitter is at ground for the signal.
+', '**Answer: (D) 100.**
 
-1. Base current: $i_b = \dfrac{v_i}{10\text{k} + h_{ie}} \approx \dfrac{v_i}{10\text{k}}$ (we neglect $h_{ie}$, which the paper does not give).
-2. Collector current: $i_c = h_{fe}i_b = 100\,i_b$.
-3. Output: $v_o = -i_c \times 10\text{k}$.
-4. Gain: $\left|\dfrac{v_o}{v_i}\right| = \dfrac{100 \times 10\text{k}}{10\text{k}} = 100$.
+### The idea
+In the mid band the capacitors are wires: the emitter is at ground. The base resistor of 10 kΩ sets the current.
 
-**Be careful:** with a real $h_{ie}$ of 1 or 2 kΩ the gain would be about 85 to 90. The nearest option is still 100.
+### This question
+$100\cdot\dfrac{10}{10} = 100$. Option **(D)**.
 
-**Trap:** (B) 10 is $R_C/R_E$. It holds only when the emitter resistor is **not** by-passed (and the base has no series resistor).
+### Why not the others
+- **(B) 10** $R_C\div R_E$: without the bypass. The great trap.
+- **(A)**, **(C)** no.
 
-**Answer: (D) 100.**
+```remember
+**First look: is R_E bypassed?**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s1-q23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The magnitude of the mid-band voltage gain of the circuit shown in figure is (assuming $h{fe}$ of the transistor to be 100)'), stem_md = 'The magnitude of the mid-band voltage gain of the circuit shown in figure is (assuming $h_{fe}$ of the transistor to be 100)
 
 ![Common emitter amplifier: source vi, capacitor C and 10 kΩ to the base, 10 kΩ from the collector to +Vcc, 1 kΩ in the emitter with a bypass capacitor C, output vo through a capacitor C from the collector](fig:q-gate2014-s1-q23)
-', solution_md = '**Idea used:** in the mid band every capacitor is a short. So the 1 kΩ in the emitter is by-passed and the emitter is at ground for the signal.
+', solution_md = '**Answer: (D) 100.**
 
-1. Base current: $i_b = \dfrac{v_i}{10\text{k} + h_{ie}} \approx \dfrac{v_i}{10\text{k}}$ (we neglect $h_{ie}$, which the paper does not give).
-2. Collector current: $i_c = h_{fe}i_b = 100\,i_b$.
-3. Output: $v_o = -i_c \times 10\text{k}$.
-4. Gain: $\left|\dfrac{v_o}{v_i}\right| = \dfrac{100 \times 10\text{k}}{10\text{k}} = 100$.
+### The idea
+In the mid band the capacitors are wires: the emitter is at ground. The base resistor of 10 kΩ sets the current.
 
-**Be careful:** with a real $h_{ie}$ of 1 or 2 kΩ the gain would be about 85 to 90. The nearest option is still 100.
+### This question
+$100\cdot\dfrac{10}{10} = 100$. Option **(D)**.
 
-**Trap:** (B) 10 is $R_C/R_E$. It holds only when the emitter resistor is **not** by-passed (and the base has no series resistor).
+### Why not the others
+- **(B) 10** $R_C\div R_E$: without the bypass. The great trap.
+- **(A)**, **(C)** no.
 
-**Answer: (D) 100.**
+```remember
+**First look: is R_E bypassed?**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s1-q23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q23', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -71758,33 +72636,41 @@ Each branch has a coil and a capacitor of 1 Ω: together zero, a wire. So a gian
     VALUES (subj, tid, 'Given that the op-amps in the figure are ideal, the output voltage $V0$ is', 'Given that the op-amps in the figure are ideal, the output voltage $V_0$ is
 
 ![Instrumentation amplifier. V2 goes to the + input of the upper op-amp and V1 to the + input of the lower op-amp. Their − inputs are joined by 2R, and each has a feedback resistor R. The outputs go through R to a difference amplifier with all resistors R: the upper one to its − input, the lower one to its + input](fig:q-gate2014-s1-q49)
-', '**Idea used:** this is the instrumentation amplifier. The first two op-amps multiply the difference, the last one subtracts.
+', '**Answer: (B) $2(V_1 - V_2)$.**
 
-1. No voltage between the inputs of an ideal op-amp. So the top of 2R is at $V_2$ and the bottom at $V_1$.
-2. Current down through 2R: $I = \dfrac{V_2 - V_1}{2R}$.
-3. The same current flows in both feedback resistors R. So the difference of the two outputs is $I(R + 2R + R) = \dfrac{V_2 - V_1}{2R} \times 4R = 2(V_2 - V_1)$.
-4. The last stage has all resistors equal: it gives (lower output) − (upper output).
-5. $V_0 = -2(V_2 - V_1) = 2(V_1 - V_2)$.
+### The idea
+The input voltages stand over 2R. The same current runs through R, 2R, R: so twice the difference.
 
-**Formula:** gain $= 1 + \dfrac{2R_{feedback}}{R_{middle}} = 1 + \dfrac{2R}{2R} = 2$.
+### This question
+The last stage takes lower minus upper: $2(V_1-V_2)$. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A)** only the last stage. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Instrumentation amplifier: 1 + 2R/R_G, here R_G = 2R.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s1-q49', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Given that the op-amps in the figure are ideal, the output voltage $V0$ is'), stem_md = 'Given that the op-amps in the figure are ideal, the output voltage $V_0$ is
 
 ![Instrumentation amplifier. V2 goes to the + input of the upper op-amp and V1 to the + input of the lower op-amp. Their − inputs are joined by 2R, and each has a feedback resistor R. The outputs go through R to a difference amplifier with all resistors R: the upper one to its − input, the lower one to its + input](fig:q-gate2014-s1-q49)
-', solution_md = '**Idea used:** this is the instrumentation amplifier. The first two op-amps multiply the difference, the last one subtracts.
+', solution_md = '**Answer: (B) $2(V_1 - V_2)$.**
 
-1. No voltage between the inputs of an ideal op-amp. So the top of 2R is at $V_2$ and the bottom at $V_1$.
-2. Current down through 2R: $I = \dfrac{V_2 - V_1}{2R}$.
-3. The same current flows in both feedback resistors R. So the difference of the two outputs is $I(R + 2R + R) = \dfrac{V_2 - V_1}{2R} \times 4R = 2(V_2 - V_1)$.
-4. The last stage has all resistors equal: it gives (lower output) − (upper output).
-5. $V_0 = -2(V_2 - V_1) = 2(V_1 - V_2)$.
+### The idea
+The input voltages stand over 2R. The same current runs through R, 2R, R: so twice the difference.
 
-**Formula:** gain $= 1 + \dfrac{2R_{feedback}}{R_{middle}} = 1 + \dfrac{2R}{2R} = 2$.
+### This question
+The last stage takes lower minus upper: $2(V_1-V_2)$. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A)** only the last stage. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Instrumentation amplifier: 1 + 2R/R_G, here R_G = 2R.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s1-q49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q49', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -72084,18 +72970,21 @@ C = 0, A = 0: $\bar A\bar C$. C = 1, B = 1: $BC$. Option **(C)**.
 | (B) | 0 dB up to $\omega = 10^3$, then falling | from $+\pi/4$ to $-\pi/4$, zero at $10^3$ |
 | (C) | 0 dB up to $\omega = 10^2$, then falling | from 0 to $-\pi/2$ |
 | (D) | 0 dB up to $\omega = 10^2$, then rising | from $+\pi/2$ to 0 |
-', '**Idea used:** the op-amp is a voltage follower: no current flows in $R_f$, so $V_o$ = voltage at the + input. What is left is a simple RC low pass filter.
+', '**Answer: (A) 0 dB up to $\omega = 10^3$, then falling; phase from 0 to $-\pi/2$.**
 
-1. $\dfrac{V_o}{V_i} = \dfrac{1}{1 + j\omega RC}$.
-2. Corner: $\omega = \dfrac{1}{RC} = \dfrac{1}{10^3 \times 10^{-6}} = 10^3$ rad/s.
-3. Magnitude: 0 dB up to $10^3$, then it falls at 20 dB/decade.
-4. Phase: $-\tan^{-1}(\omega RC)$: from 0 to $-\dfrac{\pi}{2}$, and $-\dfrac{\pi}{4}$ at $10^3$.
+### The idea
+The op-amp only follows. What works is the RC in front: a low-pass.
 
-This is (A). (C) has the corner at the wrong place, (B) has the wrong phase, and (D) rises.
+### This question
+$\dfrac{1}{10^3\cdot10^{-6}} = 10^3$. Option **(A)**.
 
-(In the paper the four options are drawn as graphs. Here each graph is described in the table.)
+### Why not the others
+- **(B)** phase from +45°. The great trap: look at the second plot too.
+- **(C)**, **(D)** $10^2$.
 
-**Answer: (A).**
+```remember
+**R_f in a follower does nothing: no current.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s1-q51', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the figure shown, assume the op-amp to be ideal. Which of the alternatives gives the correct Bode plots for the transfer function...'), stem_md = 'In the figure shown, assume the op-amp to be ideal. Which of the alternatives gives the correct Bode plots for the transfer function $\dfrac{V_o(\omega)}{V_i(\omega)}$?
@@ -72108,18 +72997,21 @@ This is (A). (C) has the corner at the wrong place, (B) has the wrong phase, and
 | (B) | 0 dB up to $\omega = 10^3$, then falling | from $+\pi/4$ to $-\pi/4$, zero at $10^3$ |
 | (C) | 0 dB up to $\omega = 10^2$, then falling | from 0 to $-\pi/2$ |
 | (D) | 0 dB up to $\omega = 10^2$, then rising | from $+\pi/2$ to 0 |
-', solution_md = '**Idea used:** the op-amp is a voltage follower: no current flows in $R_f$, so $V_o$ = voltage at the + input. What is left is a simple RC low pass filter.
+', solution_md = '**Answer: (A) 0 dB up to $\omega = 10^3$, then falling; phase from 0 to $-\pi/2$.**
 
-1. $\dfrac{V_o}{V_i} = \dfrac{1}{1 + j\omega RC}$.
-2. Corner: $\omega = \dfrac{1}{RC} = \dfrac{1}{10^3 \times 10^{-6}} = 10^3$ rad/s.
-3. Magnitude: 0 dB up to $10^3$, then it falls at 20 dB/decade.
-4. Phase: $-\tan^{-1}(\omega RC)$: from 0 to $-\dfrac{\pi}{2}$, and $-\dfrac{\pi}{4}$ at $10^3$.
+### The idea
+The op-amp only follows. What works is the RC in front: a low-pass.
 
-This is (A). (C) has the corner at the wrong place, (B) has the wrong phase, and (D) rises.
+### This question
+$\dfrac{1}{10^3\cdot10^{-6}} = 10^3$. Option **(A)**.
 
-(In the paper the four options are drawn as graphs. Here each graph is described in the table.)
+### Why not the others
+- **(B)** phase from +45°. The great trap: look at the second plot too.
+- **(C)**, **(D)** $10^2$.
 
-**Answer: (A).**
+```remember
+**R_f in a follower does nothing: no current.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s1-q51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q51', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -72718,33 +73610,41 @@ $1100\cdot500 = 550$ kVA. Option **(C)**.
     VALUES (subj, tid, 'Assuming the diodes to be ideal in the figure, for the output to be clipped, the input voltage $vi$ must be outside the range', 'Assuming the diodes to be ideal in the figure, for the output to be clipped, the input voltage $v_i$ must be outside the range
 
 ![Source vi with 10 kΩ in series and a 10 kΩ load across the output. Across the output: a diode pointing down in series with a 1 V battery whose + is at the bottom, and a diode pointing up in series with a 2 V battery whose + is also at the bottom](fig:q-gate2014-s2-q29)
-', '**Idea used:** find the output range in which both diodes are off. Then the circuit is only a divider with two equal resistors, so $v_o = v_i/2$.
+', '**Answer: (B) −2 V to −4 V.**
 
-1. Look at the batteries: in both, the longer plate (+) is at the **bottom**. So the cathode of the first diode is at −1 V, and the anode of the second is at −2 V.
-2. First diode (pointing down) conducts when $v_o > -1$ V.
-3. Second diode (pointing up) conducts when $v_o < -2$ V.
-4. Both are off, and the output is **not** clipped, for $-2 < v_o < -1$ V.
-5. $v_i = 2v_o$, so this is $v_i$ from −4 V to −2 V. Outside this range the output is clipped.
+### The idea
+Both batteries have the plus at the bottom: so the limits are −1 V and −2 V at the **output**. The input is twice that.
 
-**Trap:** (D) would be right if the 1 V battery were turned the other way. Always look at the plates. (A) forgets the divider.
+### This question
+Between: no diode conducts, output = half: input −2 to −4 V. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A)** forgets the divider. The great trap.
+- **(C)**, **(D)** a battery turned round.
+
+```remember
+**Asked: input or output? Read twice.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2014-s2-q29', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Assuming the diodes to be ideal in the figure, for the output to be clipped, the input voltage $vi$ must be outside the range'), stem_md = 'Assuming the diodes to be ideal in the figure, for the output to be clipped, the input voltage $v_i$ must be outside the range
 
 ![Source vi with 10 kΩ in series and a 10 kΩ load across the output. Across the output: a diode pointing down in series with a 1 V battery whose + is at the bottom, and a diode pointing up in series with a 2 V battery whose + is also at the bottom](fig:q-gate2014-s2-q29)
-', solution_md = '**Idea used:** find the output range in which both diodes are off. Then the circuit is only a divider with two equal resistors, so $v_o = v_i/2$.
+', solution_md = '**Answer: (B) −2 V to −4 V.**
 
-1. Look at the batteries: in both, the longer plate (+) is at the **bottom**. So the cathode of the first diode is at −1 V, and the anode of the second is at −2 V.
-2. First diode (pointing down) conducts when $v_o > -1$ V.
-3. Second diode (pointing up) conducts when $v_o < -2$ V.
-4. Both are off, and the output is **not** clipped, for $-2 < v_o < -1$ V.
-5. $v_i = 2v_o$, so this is $v_i$ from −4 V to −2 V. Outside this range the output is clipped.
+### The idea
+Both batteries have the plus at the bottom: so the limits are −1 V and −2 V at the **output**. The input is twice that.
 
-**Trap:** (D) would be right if the 1 V battery were turned the other way. Always look at the plates. (A) forgets the divider.
+### This question
+Between: no diode conducts, output = half: input −2 to −4 V. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A)** forgets the divider. The great trap.
+- **(C)**, **(D)** a battery turned round.
+
+```remember
+**Asked: input or output? Read twice.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s2-q29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q29', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -74009,17 +74909,23 @@ Option **(C)**.
 ![Op-amp with ±5 V supply. R from the output to the inverting input, and C from the inverting input to ground. From the output to the + input: 3 kΩ with a diode that conducts towards the + input, in parallel with 1 kΩ with a diode that conducts towards the output. 1 kΩ from the + input to ground](fig:q-gate2014-s2-q49)
 
 The time duration for +ve part of the cycle is $\Delta t_1$ and for −ve part is $\Delta t_2$. The value of $e^{\frac{\Delta t_1 - \Delta t_2}{RC}}$ will be ______________.
-', '**Idea used:** the + input sets a switching level. It is different for the two output levels, because a different diode conducts. The capacitor moves between the two levels.
+', '**Answer: (A) 0.8.**
 
-1. Output +5 V: the 3 kΩ branch conducts. Level at the + input: $5 \times \dfrac{1}{1 + 3} = +1.25$ V.
-2. Output −5 V: the 1 kΩ branch conducts. Level: $-5 \times \dfrac{1}{1 + 1} = -2.5$ V.
-3. **Positive part:** C goes from −2.5 V to +1.25 V, aiming at +5 V. The distance to the aim falls from 7.5 V to 3.75 V. $e^{\Delta t_1/RC} = \dfrac{7.5}{3.75} = 2$.
-4. **Negative part:** C goes from +1.25 V to −2.5 V, aiming at −5 V. The distance falls from 6.25 V to 2.5 V. $e^{\Delta t_2/RC} = \dfrac{6.25}{2.5} = 2.5$.
-5. $e^{(\Delta t_1 - \Delta t_2)/RC} = \dfrac{2}{2.5} = 0.8$.
+### The idea
+Two different limits, because two different diodes conduct: +1.25 V and −2.5 V.
 
-**About the official key:** it gives 1.2 to 1.3. This is $\dfrac{2.5}{2} = 1.25$, the value with $\Delta t_2 - \Delta t_1$ in the exponent. The working is the same; only the exponent in the paper is printed the other way round.
+### This question, step by step
+1. Up towards 5: $\ln\dfrac{7.5}{3.75} = \ln2$
+2. Down towards −5: $\ln\dfrac{6.25}{2.5} = \ln2.5$
+3. $\dfrac{2}{2.5} = 0.8$. Option **(A)**.
 
-**Answer: 0.8 as printed** (1.25 in the official key).
+### Why not the others
+- **(B)** equal times. The great trap.
+- **(C)**, **(D)** single parts.
+
+```remember
+**e to a difference of logs = a quotient.**
+```
 ', 'READY', 'NAT', 0.79, 0.81, 3, 'UNVERIFIED', 'gate2014-s2-q49', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An oscillator circuit using ideal op-amp and diodes is shown in the figure. The time duration for +ve part of the cycle is $\Delta t1$ and for −ve part is...'), stem_md = 'An oscillator circuit using ideal op-amp and diodes is shown in the figure.
@@ -74027,17 +74933,23 @@ The time duration for +ve part of the cycle is $\Delta t_1$ and for −ve part i
 ![Op-amp with ±5 V supply. R from the output to the inverting input, and C from the inverting input to ground. From the output to the + input: 3 kΩ with a diode that conducts towards the + input, in parallel with 1 kΩ with a diode that conducts towards the output. 1 kΩ from the + input to ground](fig:q-gate2014-s2-q49)
 
 The time duration for +ve part of the cycle is $\Delta t_1$ and for −ve part is $\Delta t_2$. The value of $e^{\frac{\Delta t_1 - \Delta t_2}{RC}}$ will be ______________.
-', solution_md = '**Idea used:** the + input sets a switching level. It is different for the two output levels, because a different diode conducts. The capacitor moves between the two levels.
+', solution_md = '**Answer: (A) 0.8.**
 
-1. Output +5 V: the 3 kΩ branch conducts. Level at the + input: $5 \times \dfrac{1}{1 + 3} = +1.25$ V.
-2. Output −5 V: the 1 kΩ branch conducts. Level: $-5 \times \dfrac{1}{1 + 1} = -2.5$ V.
-3. **Positive part:** C goes from −2.5 V to +1.25 V, aiming at +5 V. The distance to the aim falls from 7.5 V to 3.75 V. $e^{\Delta t_1/RC} = \dfrac{7.5}{3.75} = 2$.
-4. **Negative part:** C goes from +1.25 V to −2.5 V, aiming at −5 V. The distance falls from 6.25 V to 2.5 V. $e^{\Delta t_2/RC} = \dfrac{6.25}{2.5} = 2.5$.
-5. $e^{(\Delta t_1 - \Delta t_2)/RC} = \dfrac{2}{2.5} = 0.8$.
+### The idea
+Two different limits, because two different diodes conduct: +1.25 V and −2.5 V.
 
-**About the official key:** it gives 1.2 to 1.3. This is $\dfrac{2.5}{2} = 1.25$, the value with $\Delta t_2 - \Delta t_1$ in the exponent. The working is the same; only the exponent in the paper is printed the other way round.
+### This question, step by step
+1. Up towards 5: $\ln\dfrac{7.5}{3.75} = \ln2$
+2. Down towards −5: $\ln\dfrac{6.25}{2.5} = \ln2.5$
+3. $\dfrac{2}{2.5} = 0.8$. Option **(A)**.
 
-**Answer: 0.8 as printed** (1.25 in the official key).
+### Why not the others
+- **(B)** equal times. The great trap.
+- **(C)**, **(D)** single parts.
+
+```remember
+**e to a difference of logs = a quotient.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.79, nat_max = 0.81, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate2014-s2-q49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q49', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -74124,35 +75036,41 @@ The time duration for +ve part of the cycle is $\Delta t_1$ and for −ve part i
     VALUES (subj, tid, 'A JK flip flop can be implemented by T flip-flops. Identify the correct implementation.', 'A JK flip flop can be implemented by T flip-flops. Identify the correct implementation.
 
 ![Four gate circuits that make the T input of a T flip-flop from J, K and the outputs. A: (J AND Q-bar) NOR (K AND Q). B: (J OR Q) AND (K OR Q-bar). C: (J AND Q) OR (K AND Q-bar). D: (J OR Q-bar) AND (K OR Q)](fig:q-gate2014-s2-q51)
-', '**Idea used:** a T flip-flop toggles when T = 1. So ask: when must a JK flip-flop change its state?
+', '**Answer: (B) Circuit (B).**
 
-1. If $Q = 0$, it must change when $J = 1$. If $Q = 1$, it must change when $K = 1$.
-2. So $T = J\overline{Q} + KQ$.
-3. (B): $(J + Q)(K + \overline{Q}) = JK + J\overline{Q} + KQ + 0$. The term $JK$ adds nothing new (when J = K = 1, one of the other two terms is already 1). So it equals $J\overline{Q} + KQ$. Correct.
-4. (A) has this expression but then **inverts** it (NOR). (C) is $JQ + K\overline{Q}$. (D) is $JK + JQ + K\overline{Q}$, the same as (C). They toggle at the wrong times.
+### The idea
+A T flip-flop needs one answer: "change or not?" The JK changes when Q = 0 and J = 1, or Q = 1 and K = 1.
 
-**Test one case:** $Q = 0$, $J = 1$, $K = 0$ must toggle. (A): 0. (B): $1 \cdot 1 = 1$. (C): 0. (D): $1 \cdot 0 = 0$. Only (B) works.
+### This question
+$T = J\bar Q+KQ$. And $(J+Q)(K+\bar Q)$ gives just this. Option **(B)**.
 
-(In the paper each circuit also shows the T flip-flop. Here we show the gates and name the feedback signals.)
+### Why not the others
+- **(C)**, **(D)** Q and $\bar Q$ swapped. The great trap.
+- **(A)** a NOR: the opposite.
 
-**Answer: (B).**
+```remember
+**Test: Q = 0, J = 1, K = 0 must give T = 1.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s2-q51', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A JK flip flop can be implemented by T flip-flops. Identify the correct implementation.'), stem_md = 'A JK flip flop can be implemented by T flip-flops. Identify the correct implementation.
 
 ![Four gate circuits that make the T input of a T flip-flop from J, K and the outputs. A: (J AND Q-bar) NOR (K AND Q). B: (J OR Q) AND (K OR Q-bar). C: (J AND Q) OR (K AND Q-bar). D: (J OR Q-bar) AND (K OR Q)](fig:q-gate2014-s2-q51)
-', solution_md = '**Idea used:** a T flip-flop toggles when T = 1. So ask: when must a JK flip-flop change its state?
+', solution_md = '**Answer: (B) Circuit (B).**
 
-1. If $Q = 0$, it must change when $J = 1$. If $Q = 1$, it must change when $K = 1$.
-2. So $T = J\overline{Q} + KQ$.
-3. (B): $(J + Q)(K + \overline{Q}) = JK + J\overline{Q} + KQ + 0$. The term $JK$ adds nothing new (when J = K = 1, one of the other two terms is already 1). So it equals $J\overline{Q} + KQ$. Correct.
-4. (A) has this expression but then **inverts** it (NOR). (C) is $JQ + K\overline{Q}$. (D) is $JK + JQ + K\overline{Q}$, the same as (C). They toggle at the wrong times.
+### The idea
+A T flip-flop needs one answer: "change or not?" The JK changes when Q = 0 and J = 1, or Q = 1 and K = 1.
 
-**Test one case:** $Q = 0$, $J = 1$, $K = 0$ must toggle. (A): 0. (B): $1 \cdot 1 = 1$. (C): 0. (D): $1 \cdot 0 = 0$. Only (B) works.
+### This question
+$T = J\bar Q+KQ$. And $(J+Q)(K+\bar Q)$ gives just this. Option **(B)**.
 
-(In the paper each circuit also shows the T flip-flop. Here we show the gates and name the feedback signals.)
+### Why not the others
+- **(C)**, **(D)** Q and $\bar Q$ swapped. The great trap.
+- **(A)** a NOR: the opposite.
 
-**Answer: (B).**
+```remember
+**Test: Q = 0, J = 1, K = 0 must give T = 1.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s2-q51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q51', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -76228,18 +77146,21 @@ $\dfrac{R_1}{R_2} = \dfrac{C_2}{C_1}$: **turned round.** De Sauty''s bridge.
 ![A 10 kΩ and 10 μF network from +5 V feeds one input of an AND gate. The AND output triggers M1. Q1 of M1 triggers M2 on its falling edge. The output vo is Q2, and Q2-bar goes back to the other input of the AND gate](fig:q-gate2014-s3-q49)
 
 The monoshots $M_1$ and $M_2$ when triggered produce pulses of width $T_1$ and $T_2$ respectively, where $T_1 > T_2$. The steady state output voltage $v_o$ of the circuit is
-', '**Idea used:** follow the signal round the loop. Each monoshot starts when the other one ends.
+', '**Answer: (C) high for $T_2$, low for $T_1$.**
 
-1. After switching on, the capacitor charges to 5 V and stays there. This input of the AND gate is then always 1. So the AND output follows $\bar Q_2$.
-2. $\bar Q_2$ goes high (M2 has finished): a positive edge triggers M1. $Q_1$ is high for $T_1$.
-3. $Q_1$ falls after $T_1$: this negative edge triggers M2. $Q_2$ is high for $T_2$.
-4. After $T_2$, $\bar Q_2$ goes high again, and step 2 starts again.
+### The idea
+A baton race: M₁ ends → M₂ starts; M₂ ends → M₁ starts. The capacitor only gives the first start.
 
-So $v_o = Q_2$ is **high for $T_2$** (while M2 runs) and **low for $T_1$** (while M1 runs).
+### This question
+The output is Q₂: high for its own time $T_2$, low while M₁ runs. Option **(C)**.
 
-(In the paper the options are drawn as waveforms.)
+### Why not the others
+- **(A)** that is Q₁. The great trap.
+- **(B)**, **(D)** use one time twice.
 
-**Answer: (C).**
+```remember
+**Same as GATE 2008 Q44, only the other output.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2014-s3-q49', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Two monoshot multivibrators, one positive edge triggered ($M1$) and another negative edge triggered ($M2$), are connected as shown in figure The monoshots...'), stem_md = 'Two monoshot multivibrators, one positive edge triggered ($M_1$) and another negative edge triggered ($M_2$), are connected as shown in figure
@@ -76247,18 +77168,21 @@ So $v_o = Q_2$ is **high for $T_2$** (while M2 runs) and **low for $T_1$** (whil
 ![A 10 kΩ and 10 μF network from +5 V feeds one input of an AND gate. The AND output triggers M1. Q1 of M1 triggers M2 on its falling edge. The output vo is Q2, and Q2-bar goes back to the other input of the AND gate](fig:q-gate2014-s3-q49)
 
 The monoshots $M_1$ and $M_2$ when triggered produce pulses of width $T_1$ and $T_2$ respectively, where $T_1 > T_2$. The steady state output voltage $v_o$ of the circuit is
-', solution_md = '**Idea used:** follow the signal round the loop. Each monoshot starts when the other one ends.
+', solution_md = '**Answer: (C) high for $T_2$, low for $T_1$.**
 
-1. After switching on, the capacitor charges to 5 V and stays there. This input of the AND gate is then always 1. So the AND output follows $\bar Q_2$.
-2. $\bar Q_2$ goes high (M2 has finished): a positive edge triggers M1. $Q_1$ is high for $T_1$.
-3. $Q_1$ falls after $T_1$: this negative edge triggers M2. $Q_2$ is high for $T_2$.
-4. After $T_2$, $\bar Q_2$ goes high again, and step 2 starts again.
+### The idea
+A baton race: M₁ ends → M₂ starts; M₂ ends → M₁ starts. The capacitor only gives the first start.
 
-So $v_o = Q_2$ is **high for $T_2$** (while M2 runs) and **low for $T_1$** (while M1 runs).
+### This question
+The output is Q₂: high for its own time $T_2$, low while M₁ runs. Option **(C)**.
 
-(In the paper the options are drawn as waveforms.)
+### Why not the others
+- **(A)** that is Q₁. The great trap.
+- **(B)**, **(D)** use one time twice.
 
-**Answer: (C).**
+```remember
+**Same as GATE 2008 Q44, only the other output.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-q49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q49', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -76332,16 +77256,21 @@ So $v_o = Q_2$ is **high for $T_2$** (while M2 runs) and **low for $T_1$** (whil
 | (B) | $v_o = 0$ | line of slope +1 ($v_o$ positive) |
 | (C) | line of slope +1 ($v_o$ negative) | $v_o = 0$ |
 | (D) | $v_o = 0$ | line of slope −1 ($v_o$ negative) |
-', '**Idea used:** the first stage is a precision half-wave rectifier which also inverts. The second stage is an inverter with gain −1.
+', '**Answer: (C) for $v_i < 0$ a line of slope +1 ($v_o$ negative); for $v_i > 0$ zero.**
 
-1. **$v_i > 0$:** the first op-amp output wants to go negative. The diode from the inverting input to the output conducts, and the diode to P is off. No current flows in the feedback R, so P is at 0 V. $v_o = 0$.
-2. **$v_i < 0$:** the output goes positive. The diode to P conducts. P $= -\dfrac{R}{R}v_i = -v_i$ (positive).
-3. The second stage inverts: $v_o = -(-v_i) = v_i$ (negative).
-4. So: slope +1 for negative inputs, zero for positive inputs.
+### The idea
+First stage: rectifier that also turns over. Second: turns over again.
 
-(In the paper the options are drawn as graphs. Here each graph is described in the table.)
+### This question
+Minus in → P plus → out minus: slope +1. Plus in: the diode to P is shut: 0. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(A)** forgets the second stage. The great trap.
+- **(B)**, **(D)** the other half.
+
+```remember
+**Follow −1 V through: +1, then −1.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2014-s3-q50', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The transfer characteristic of the Op-amp circuit shown in figure is | Option | For $vi < 0$ | For $vi 0$ | |---|---|---| | (A) | line of slope −1 ($vo$...'), stem_md = 'The transfer characteristic of the Op-amp circuit shown in figure is
@@ -76354,16 +77283,21 @@ So $v_o = Q_2$ is **high for $T_2$** (while M2 runs) and **low for $T_1$** (whil
 | (B) | $v_o = 0$ | line of slope +1 ($v_o$ positive) |
 | (C) | line of slope +1 ($v_o$ negative) | $v_o = 0$ |
 | (D) | $v_o = 0$ | line of slope −1 ($v_o$ negative) |
-', solution_md = '**Idea used:** the first stage is a precision half-wave rectifier which also inverts. The second stage is an inverter with gain −1.
+', solution_md = '**Answer: (C) for $v_i < 0$ a line of slope +1 ($v_o$ negative); for $v_i > 0$ zero.**
 
-1. **$v_i > 0$:** the first op-amp output wants to go negative. The diode from the inverting input to the output conducts, and the diode to P is off. No current flows in the feedback R, so P is at 0 V. $v_o = 0$.
-2. **$v_i < 0$:** the output goes positive. The diode to P conducts. P $= -\dfrac{R}{R}v_i = -v_i$ (positive).
-3. The second stage inverts: $v_o = -(-v_i) = v_i$ (negative).
-4. So: slope +1 for negative inputs, zero for positive inputs.
+### The idea
+First stage: rectifier that also turns over. Second: turns over again.
 
-(In the paper the options are drawn as graphs. Here each graph is described in the table.)
+### This question
+Minus in → P plus → out minus: slope +1. Plus in: the diode to P is shut: 0. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(A)** forgets the second stage. The great trap.
+- **(B)**, **(D)** the other half.
+
+```remember
+**Follow −1 V through: +1, then −1.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-q50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q50', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -76566,17 +77500,21 @@ Gray: 00**0**, 00**1**, 01**1**, 01**0**, 11**0**, 11**1**, 10**1**, 10**0**: $I
 ![Schmitt inverter with a 10 kΩ resistor from output to input and 0.1 μF from the input to ground. Supply +5 V](fig:q-gate2014-s3-q52)
 
 If the lower and upper trigger level voltages are 0.9 V and 1.7 V, the period (in ms), for which output is LOW, is __________.
-', '**Idea used:** when the output is LOW (0 V), the capacitor discharges through the 10 kΩ from the upper level to the lower level.
+', '**Answer: (B) 0.64.**
 
-1. Time constant: $RC = 10^4 \times 0.1 \times 10^{-6} = 10^{-3}$ s = 1 ms.
-2. Discharge towards 0: $0.9 = 1.7e^{-t/RC}$.
-3. $t = RC\ln\dfrac{1.7}{0.9} = 1 \times \ln 1.889 = 0.636$ ms.
+### The idea
+Output low: the capacitor empties from the upper to the lower limit, aiming at 0.
 
-**Without a calculator:** $\ln 2 = 0.693$, and 1.889 is a little below 2. So the time is a little below 0.69 ms.
+### This question
+$1\ \text{ms}\cdot\ln\dfrac{1.7}{0.9} = 0.64$ ms. Option **(B)**.
 
-**Trap:** (A) is the HIGH time: $\ln\dfrac{5 - 0.9}{5 - 1.7} = 0.217$ ms.
+### Why not the others
+- **(A) 0.22** the rise. The great trap: high and low swapped.
+- **(C)**, **(D)** no.
 
-**Answer: 0.636 ms** (official range 0.62 to 0.66).
+```remember
+**Output LOW → discharging.**
+```
 ', 'READY', 'NAT', 0.62, 0.66, 2, 'OFFICIAL_KEY', 'gate2014-s3-q52', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A hysteresis type TTL inverter is used to realize an oscillator in the circuit shown in the figure. If the lower and upper trigger level voltages are 0.9 V...'), stem_md = 'A hysteresis type TTL inverter is used to realize an oscillator in the circuit shown in the figure.
@@ -76584,17 +77522,21 @@ If the lower and upper trigger level voltages are 0.9 V and 1.7 V, the period (i
 ![Schmitt inverter with a 10 kΩ resistor from output to input and 0.1 μF from the input to ground. Supply +5 V](fig:q-gate2014-s3-q52)
 
 If the lower and upper trigger level voltages are 0.9 V and 1.7 V, the period (in ms), for which output is LOW, is __________.
-', solution_md = '**Idea used:** when the output is LOW (0 V), the capacitor discharges through the 10 kΩ from the upper level to the lower level.
+', solution_md = '**Answer: (B) 0.64.**
 
-1. Time constant: $RC = 10^4 \times 0.1 \times 10^{-6} = 10^{-3}$ s = 1 ms.
-2. Discharge towards 0: $0.9 = 1.7e^{-t/RC}$.
-3. $t = RC\ln\dfrac{1.7}{0.9} = 1 \times \ln 1.889 = 0.636$ ms.
+### The idea
+Output low: the capacitor empties from the upper to the lower limit, aiming at 0.
 
-**Without a calculator:** $\ln 2 = 0.693$, and 1.889 is a little below 2. So the time is a little below 0.69 ms.
+### This question
+$1\ \text{ms}\cdot\ln\dfrac{1.7}{0.9} = 0.64$ ms. Option **(B)**.
 
-**Trap:** (A) is the HIGH time: $\ln\dfrac{5 - 0.9}{5 - 1.7} = 0.217$ ms.
+### Why not the others
+- **(A) 0.22** the rise. The great trap: high and low swapped.
+- **(C)**, **(D)** no.
 
-**Answer: 0.636 ms** (official range 0.62 to 0.66).
+```remember
+**Output LOW → discharging.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.62, nat_max = 0.66, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-q52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q52', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -78349,35 +79291,45 @@ Air and glass in a row: $D$ is the same, so the air gets **four times** the fiel
     VALUES (subj, tid, 'The figure shows a digital circuit constructed using negative edge triggered J-K flip flops. Assume a starting state of $Q2Q1Q0 = 000$. This state $Q2Q1Q0 =...', 'The figure shows a digital circuit constructed using negative edge triggered J-K flip flops. Assume a starting state of $Q_2Q_1Q_0 = 000$. This state $Q_2Q_1Q_0 = 000$ will repeat after _______ number of cycles of the clock CLK.
 
 ![FF0 has J0 = K0 = 1 and the clock CLK. Q0 is the clock of FF1 and of FF2. J1 is Q2-bar, K1 = 1. J2 is Q1, K2 = 1](fig:q-gate2015-s1-q47)
-', '**Idea used:** split the counter into two parts and multiply their numbers of states.
+', '**Answer: (C) 6.**
 
-1. **FF0:** J = K = 1, so it toggles at every clock pulse. It divides by 2. $Q_0$ falls once in every 2 clock cycles.
-2. **FF1 and FF2** both take their clock from the falling edge of $Q_0$. $J_1 = \bar Q_2$, $K_1 = 1$; $J_2 = Q_1$, $K_2 = 1$.
-3. Follow $(Q_2Q_1)$:
-   - 00: $J_1 = 1, K_1 = 1$ → toggles to 1. $J_2 = 0, K_2 = 1$ → 0. New state 01.
-   - 01: $J_1 = 1, K_1 = 1$ → toggles to 0. $J_2 = 1, K_2 = 1$ → toggles to 1. New state 10.
-   - 10: $J_1 = 0, K_1 = 1$ → 0. $J_2 = 0, K_2 = 1$ → 0. New state 00.
-4. This part has 3 states.
-5. Total: $2 \times 3 = 6$ clock cycles.
+### The idea
+Cut it in two: FF0 halves the clock. The other two run on Q₀ and have their own little round.
 
-**Answer: 6.**
+### This question, step by step
+1. FF0: · 2
+2. (Q₂Q₁): 00 → 01 → 10 → 00: · 3
+3. 6. Option **(C)**.
+
+### Why not the others
+- **(D) 8** all states. The great trap: 11 is skipped.
+- **(A)**, **(B)** no.
+
+```remember
+**K = 1 always: it can never stay at 1.**
+```
 ', 'READY', 'NAT', 6, 6, 3, 'OFFICIAL_KEY', 'gate2015-s1-q47', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The figure shows a digital circuit constructed using negative edge triggered J-K flip flops. Assume a starting state of $Q2Q1Q0 = 000$. This state $Q2Q1Q0 =...'), stem_md = 'The figure shows a digital circuit constructed using negative edge triggered J-K flip flops. Assume a starting state of $Q_2Q_1Q_0 = 000$. This state $Q_2Q_1Q_0 = 000$ will repeat after _______ number of cycles of the clock CLK.
 
 ![FF0 has J0 = K0 = 1 and the clock CLK. Q0 is the clock of FF1 and of FF2. J1 is Q2-bar, K1 = 1. J2 is Q1, K2 = 1](fig:q-gate2015-s1-q47)
-', solution_md = '**Idea used:** split the counter into two parts and multiply their numbers of states.
+', solution_md = '**Answer: (C) 6.**
 
-1. **FF0:** J = K = 1, so it toggles at every clock pulse. It divides by 2. $Q_0$ falls once in every 2 clock cycles.
-2. **FF1 and FF2** both take their clock from the falling edge of $Q_0$. $J_1 = \bar Q_2$, $K_1 = 1$; $J_2 = Q_1$, $K_2 = 1$.
-3. Follow $(Q_2Q_1)$:
-   - 00: $J_1 = 1, K_1 = 1$ → toggles to 1. $J_2 = 0, K_2 = 1$ → 0. New state 01.
-   - 01: $J_1 = 1, K_1 = 1$ → toggles to 0. $J_2 = 1, K_2 = 1$ → toggles to 1. New state 10.
-   - 10: $J_1 = 0, K_1 = 1$ → 0. $J_2 = 0, K_2 = 1$ → 0. New state 00.
-4. This part has 3 states.
-5. Total: $2 \times 3 = 6$ clock cycles.
+### The idea
+Cut it in two: FF0 halves the clock. The other two run on Q₀ and have their own little round.
 
-**Answer: 6.**
+### This question, step by step
+1. FF0: · 2
+2. (Q₂Q₁): 00 → 01 → 10 → 00: · 3
+3. 6. Option **(C)**.
+
+### Why not the others
+- **(D) 8** all states. The great trap: 11 is skipped.
+- **(A)**, **(B)** no.
+
+```remember
+**K = 1 always: it can never stay at 1.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 6, nat_max = 6, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q47', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -78497,30 +79449,42 @@ Ones: 2, 6, 8, 10. 2 and 6: $\bar AC\bar D$. 8: $A\bar B\bar C\bar D$. 10: $A\ba
 millisecond) of the output voltage $V_o$ is
 
 ![Integrator: 1 mV step source, R = 1 kΩ to the inverting input, C = 1 μF from the inverting input to the output, the + input to ground, op-amp gain A = 1000](fig:q-gate2015-s1-q49)
-', '**Idea used:** Miller effect. A capacitor between the input and output of an inverting amplifier of gain $A$ looks like $C(1 + A)$ from the input to ground.
+', '**Answer: (A) 1001.**
 
-1. Voltage across C: $V_- - V_o = V_- + AV_- = (1 + A)V_-$. So it takes $(1 + A)$ times the current of a capacitor to ground.
-2. Effective capacitor: $1001 \times 1\ \mu\text{F} = 1001$ μF.
-3. The rest is a simple RC circuit: $\tau = RC(1 + A) = 1\ \text{k}\Omega \times 1001\ \mu\text{F} = 1001$ ms.
+### The idea
+Miller: a capacitor across an inverting amplifier looks $(1+A)$ times larger from the input.
 
-**Trap:** (D) 1 ms is plain RC, without the amplifier.
+### This question
+$1\ \text{k}\cdot1\ \mu\cdot1001 = 1001$ ms. Option **(A)**.
 
-**Answer: (A) 1001.**
+### Why not the others
+- **(D) 1** the plain RC. The great trap.
+- **(B)**, **(C)** no.
+
+```remember
+**The larger A, the longer it stays a straight ramp.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2015-s1-q49', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The op-amp shown in the figure has a finite gain A = 1000 and an infinite input resistance. A step-voltage $Vi = 1$ mV is applied at the input at time t = 0...'), stem_md = 'The op-amp shown in the figure has a finite gain A = 1000 and an infinite input resistance. A step-voltage $V_i = 1$ mV is applied at the input at time t = 0 as shown. Assuming that the operational amplifier is not saturated, the time constant (in
 millisecond) of the output voltage $V_o$ is
 
 ![Integrator: 1 mV step source, R = 1 kΩ to the inverting input, C = 1 μF from the inverting input to the output, the + input to ground, op-amp gain A = 1000](fig:q-gate2015-s1-q49)
-', solution_md = '**Idea used:** Miller effect. A capacitor between the input and output of an inverting amplifier of gain $A$ looks like $C(1 + A)$ from the input to ground.
+', solution_md = '**Answer: (A) 1001.**
 
-1. Voltage across C: $V_- - V_o = V_- + AV_- = (1 + A)V_-$. So it takes $(1 + A)$ times the current of a capacitor to ground.
-2. Effective capacitor: $1001 \times 1\ \mu\text{F} = 1001$ μF.
-3. The rest is a simple RC circuit: $\tau = RC(1 + A) = 1\ \text{k}\Omega \times 1001\ \mu\text{F} = 1001$ ms.
+### The idea
+Miller: a capacitor across an inverting amplifier looks $(1+A)$ times larger from the input.
 
-**Trap:** (D) 1 ms is plain RC, without the amplifier.
+### This question
+$1\ \text{k}\cdot1\ \mu\cdot1001 = 1001$ ms. Option **(A)**.
 
-**Answer: (A) 1001.**
+### Why not the others
+- **(D) 1** the plain RC. The great trap.
+- **(B)**, **(C)** no.
+
+```remember
+**The larger A, the longer it stays a straight ramp.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q49', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -80964,27 +81928,41 @@ Two mirrors in a corner: three images. Two with minus beside and below, and one 
     VALUES (subj, tid, 'In the following sequential circuit, the initial state (before the first clock pulse) of the circuit is $Q1Q0 = 00$. The state $(Q1Q0)$, immediately after...', 'In the following sequential circuit, the initial state (before the first clock pulse) of the circuit is $Q_1Q_0 = 00$. The state $(Q_1Q_0)$, immediately after the 333rd clock pulse is
 
 ![Two JK flip-flops with a common clock. J1 is Q0 and K1 is Q0-bar. J0 is Q1-bar and K0 is Q1](fig:q-gate2015-s2-q47)
-', '**Idea used:** when K is the opposite of J, a JK flip-flop simply copies J at the clock (like a D flip-flop).
+', '**Answer: (B) 01.**
 
-1. $J_1 = Q_0$, $K_1 = \bar Q_0$: so $Q_1^+ = Q_0$.
-2. $J_0 = \bar Q_1$, $K_0 = Q_1$: so $Q_0^+ = \bar Q_1$. This is a Johnson counter.
-3. States ($Q_1Q_0$): 00 → 01 → 11 → 10 → 00. It repeats after 4 pulses.
-4. $333 = 4 \times 83 + 1$. So it is the same as after 1 pulse: 01.
+### The idea
+K is the opposite of J: so each copies its J. That is a Johnson counter with 4 states.
 
-**Answer: (B) 01.**
+### This question
+00 → 01 → 11 → 10 → 00. $333 = 4\cdot83+1$: one step: 01. Option **(B)**.
+
+### Why not the others
+- **(C) 10** the order of the bits swapped. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**Big number of clocks: only the remainder counts.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2015-s2-q47', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the following sequential circuit, the initial state (before the first clock pulse) of the circuit is $Q1Q0 = 00$. The state $(Q1Q0)$, immediately after...'), stem_md = 'In the following sequential circuit, the initial state (before the first clock pulse) of the circuit is $Q_1Q_0 = 00$. The state $(Q_1Q_0)$, immediately after the 333rd clock pulse is
 
 ![Two JK flip-flops with a common clock. J1 is Q0 and K1 is Q0-bar. J0 is Q1-bar and K0 is Q1](fig:q-gate2015-s2-q47)
-', solution_md = '**Idea used:** when K is the opposite of J, a JK flip-flop simply copies J at the clock (like a D flip-flop).
+', solution_md = '**Answer: (B) 01.**
 
-1. $J_1 = Q_0$, $K_1 = \bar Q_0$: so $Q_1^+ = Q_0$.
-2. $J_0 = \bar Q_1$, $K_0 = Q_1$: so $Q_0^+ = \bar Q_1$. This is a Johnson counter.
-3. States ($Q_1Q_0$): 00 → 01 → 11 → 10 → 00. It repeats after 4 pulses.
-4. $333 = 4 \times 83 + 1$. So it is the same as after 1 pulse: 01.
+### The idea
+K is the opposite of J: so each copies its J. That is a Johnson counter with 4 states.
 
-**Answer: (B) 01.**
+### This question
+00 → 01 → 11 → 10 → 00. $333 = 4\cdot83+1$: one step: 01. Option **(B)**.
+
+### Why not the others
+- **(C) 10** the order of the bits swapped. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**Big number of clocks: only the remainder counts.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q47', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -81132,31 +82110,41 @@ Zeros 1, 5, 12, 15. Pin 0: 0 is 1, 1 is 0: $\bar D$. Pin 6: 12 is 0, 13 is 1: $D
     VALUES (subj, tid, 'The saturation voltage of the ideal op-amp shown below is ±10 V. The output voltage $v0$ of the following circuit in the steady-state is', 'The saturation voltage of the ideal op-amp shown below is ±10 V. The output voltage $v_0$ of the following circuit in the steady-state is
 
 ![Op-amp with ±10 V supply. 1 kΩ from the output to the inverting input, 0.25 μF from the inverting input to ground. Output through 2 kΩ and 2 kΩ to ground, with their middle point to the + input](fig:q-gate2015-s2-q49)
-', '**Idea used:** this is the op-amp square wave generator (astable). Its period is $T = 2RC\ln\dfrac{1 + \beta}{1 - \beta}$, where $\beta$ is the fraction fed back to the + input.
+', '**Answer: (A) square wave of period 0.55 ms.**
 
-1. $\beta = \dfrac{2}{2 + 2} = 0.5$.
-2. $RC = 10^3 \times 0.25 \times 10^{-6} = 0.25$ ms.
-3. $T = 2 \times 0.25 \times \ln\dfrac{1.5}{0.5} = 0.5 \times \ln 3 = 0.5 \times 1.1 = 0.55$ ms.
-4. The op-amp output is always at +10 V or −10 V: a **square** wave. (The capacitor voltage is the nearly triangular one.)
+### The idea
+The output of an op-amp in this circuit only knows two values: square. Only the capacitor shows a curve.
 
-**Remember:** with two equal resistors, $T = 2.2RC$.
+### This question
+$2\cdot0.25\cdot\ln3 = 0.55$ ms. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(B)** the capacitor (roughly). The great trap.
+- **(C)**, **(D)** plain RC.
+
+```remember
+**Half fed back: T = 2.2 RC.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2015-s2-q49', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The saturation voltage of the ideal op-amp shown below is ±10 V. The output voltage $v0$ of the following circuit in the steady-state is'), stem_md = 'The saturation voltage of the ideal op-amp shown below is ±10 V. The output voltage $v_0$ of the following circuit in the steady-state is
 
 ![Op-amp with ±10 V supply. 1 kΩ from the output to the inverting input, 0.25 μF from the inverting input to ground. Output through 2 kΩ and 2 kΩ to ground, with their middle point to the + input](fig:q-gate2015-s2-q49)
-', solution_md = '**Idea used:** this is the op-amp square wave generator (astable). Its period is $T = 2RC\ln\dfrac{1 + \beta}{1 - \beta}$, where $\beta$ is the fraction fed back to the + input.
+', solution_md = '**Answer: (A) square wave of period 0.55 ms.**
 
-1. $\beta = \dfrac{2}{2 + 2} = 0.5$.
-2. $RC = 10^3 \times 0.25 \times 10^{-6} = 0.25$ ms.
-3. $T = 2 \times 0.25 \times \ln\dfrac{1.5}{0.5} = 0.5 \times \ln 3 = 0.5 \times 1.1 = 0.55$ ms.
-4. The op-amp output is always at +10 V or −10 V: a **square** wave. (The capacitor voltage is the nearly triangular one.)
+### The idea
+The output of an op-amp in this circuit only knows two values: square. Only the capacitor shows a curve.
 
-**Remember:** with two equal resistors, $T = 2.2RC$.
+### This question
+$2\cdot0.25\cdot\ln3 = 0.55$ ms. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(B)** the capacitor (roughly). The great trap.
+- **(C)**, **(D)** plain RC.
+
+```remember
+**Half fed back: T = 2.2 RC.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q49', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -83075,46 +84063,46 @@ XOR = **different**, XNOR = **equal**. MUX: write one line for each select value
 0.6 V. The value of the current gain $\beta$ is _________.
 
 ![BJT with 220 ohm collector and 470 ohm emitter resistors; base held by a 5.3 V Zener fed from 10 V through 4.7 kilo-ohm; Zener current 0.5 mA](fig:q-gate2016-s1-q12)
-', '**Idea used:** the Zener fixes the base voltage; from it get the emitter current, and from the 4.7 kΩ current get the base current.
-Then $\beta = I_C / I_B$.
+', '**Answer: (B) 19.**
 
-1. Base voltage $= 5.3$ V (the Zener holds it).
-2. Emitter voltage $= 5.3 - 0.6 = 4.7$ V.
-3. $I_E = 4.7 \text{ V} \div 470\ \Omega = 0.01$ A $= 10$ mA.
-4. Current in the 4.7 kΩ: $(10 - 5.3) \text{ V} \div 4.7 \text{ k}\Omega = 4.7 \div 4.7 = 1$ mA.
-5. At the base node this 1 mA splits: 0.5 mA goes into the Zener, so $I_B = 1 - 0.5 = 0.5$ mA.
-6. $I_C = I_E - I_B = 10 - 0.5 = 9.5$ mA.
-7. $\beta = 9.5 \div 0.5 = 19$.
+### The idea
+The Zener holds the base. From there go to the emitter; the base current is what the Zener does not take.
 
-**Check:** $I_E / I_B = 10 / 0.5 = 20 = \beta + 1$. ✔
+### This question, step by step
+1. Emitter 4.7 V: 10 mA
+2. 4.7 kΩ: 1 mA; Zener 0.5: base 0.5 mA
+3. $\dfrac{9.5}{0.5} = 19$. Option **(B)**.
 
-**Without a calculator:** the numbers are set up to be easy: $4.7/470$ and $4.7/4.7$. Common slips: forgetting the 0.5 mA Zener
-current (then $I_B = 1$ mA and $\beta = 9$), or forgetting the 0.6 V drop (then $\beta \approx 22$).
+### Why not the others
+- **(A) 9** forgets the Zener. The great trap. (20 = $I_E/I_B$.)
+- **(C)**, **(D)** no.
 
-**Answer: 19** (GATE accepted 18 to 20).
+```remember
+**β = I_C ÷ I_B, and I_C = I_E − I_B.**
+```
 ', 'READY', 'NAT', 18, 20, 2, 'OFFICIAL_KEY', 'gate2016-s1-q12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A transistor circuit is given below. The Zener diode breakdown voltage is 5.3 V as shown. Take base to emitter voltage drop to be 0.6 V. The value of the...'), stem_md = 'A transistor circuit is given below. The Zener diode breakdown voltage is 5.3 V as shown. Take base to emitter voltage drop to be
 0.6 V. The value of the current gain $\beta$ is _________.
 
 ![BJT with 220 ohm collector and 470 ohm emitter resistors; base held by a 5.3 V Zener fed from 10 V through 4.7 kilo-ohm; Zener current 0.5 mA](fig:q-gate2016-s1-q12)
-', solution_md = '**Idea used:** the Zener fixes the base voltage; from it get the emitter current, and from the 4.7 kΩ current get the base current.
-Then $\beta = I_C / I_B$.
+', solution_md = '**Answer: (B) 19.**
 
-1. Base voltage $= 5.3$ V (the Zener holds it).
-2. Emitter voltage $= 5.3 - 0.6 = 4.7$ V.
-3. $I_E = 4.7 \text{ V} \div 470\ \Omega = 0.01$ A $= 10$ mA.
-4. Current in the 4.7 kΩ: $(10 - 5.3) \text{ V} \div 4.7 \text{ k}\Omega = 4.7 \div 4.7 = 1$ mA.
-5. At the base node this 1 mA splits: 0.5 mA goes into the Zener, so $I_B = 1 - 0.5 = 0.5$ mA.
-6. $I_C = I_E - I_B = 10 - 0.5 = 9.5$ mA.
-7. $\beta = 9.5 \div 0.5 = 19$.
+### The idea
+The Zener holds the base. From there go to the emitter; the base current is what the Zener does not take.
 
-**Check:** $I_E / I_B = 10 / 0.5 = 20 = \beta + 1$. ✔
+### This question, step by step
+1. Emitter 4.7 V: 10 mA
+2. 4.7 kΩ: 1 mA; Zener 0.5: base 0.5 mA
+3. $\dfrac{9.5}{0.5} = 19$. Option **(B)**.
 
-**Without a calculator:** the numbers are set up to be easy: $4.7/470$ and $4.7/4.7$. Common slips: forgetting the 0.5 mA Zener
-current (then $I_B = 1$ mA and $\beta = 9$), or forgetting the 0.6 V drop (then $\beta \approx 22$).
+### Why not the others
+- **(A) 9** forgets the Zener. The great trap. (20 = $I_E/I_B$.)
+- **(C)**, **(D)** no.
 
-**Answer: 19** (GATE accepted 18 to 20).
+```remember
+**β = I_C ÷ I_B, and I_C = I_E − I_B.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 18, nat_max = 20, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q12', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -84215,34 +85203,42 @@ Both have the frequency 1, so both get the same number $H(j1)$. Option **(D)**.
 the JK flip-flop. The next state of the system is
 
 ![Two JK flip-flops on a common clock CLK. Flip-flop A has J and K tied to 5 V. Flip-flop B has J and K both tied to Q'' (Q-bar) of A](fig:q-gate2016-s1-q36)
-', '**Idea used:** a JK flip-flop with $J = K = 1$ toggles; with $J = K = 0$ it holds. Both flip-flops see the clock at the same
-instant, and because the flip-flop delay is longer than the clock edge, B reacts to the **old** value of $\overline{Q_A}$.
+', '**Answer: (C) 11.**
 
-1. Flip-flop A: $J = K = 1$ (5 V), so it toggles: $Q_A$ goes $0 \to 1$.
-2. Flip-flop B: $J = K = \overline{Q_A}$. Before the clock, $Q_A = 0$, so $\overline{Q_A} = 1$: B toggles, $Q_B$ goes $0 \to 1$.
-3. Next state $Q_A Q_B = 11$.
+### The idea
+One clock for both: each looks at the values **before** the edge.
 
-**Trap:** using the *new* $Q_A = 1$ for B would make B hold and give 10 (option D). The note about the clock rise-time is there to
-rule that out.
+### This question
+A: J = K = 1: 0 → 1. B sees the old $\bar Q_A = 1$: also toggles: 1. So 11. Option **(C)**.
 
-**Answer: (C) 11.**
+### Why not the others
+- **(D) 10** B sees the new value. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**Synchronous: everyone looks first, then all jump.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s1-q36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The current state $QA\,QB$ of a two JK flip-flop system is 00. Assume that the clock rise-time is much smaller than the delay of the JK flip-flop. The next...'), stem_md = 'The current state $Q_A\,Q_B$ of a two JK flip-flop system is 00. Assume that the clock rise-time is much smaller than the delay of
 the JK flip-flop. The next state of the system is
 
 ![Two JK flip-flops on a common clock CLK. Flip-flop A has J and K tied to 5 V. Flip-flop B has J and K both tied to Q'' (Q-bar) of A](fig:q-gate2016-s1-q36)
-', solution_md = '**Idea used:** a JK flip-flop with $J = K = 1$ toggles; with $J = K = 0$ it holds. Both flip-flops see the clock at the same
-instant, and because the flip-flop delay is longer than the clock edge, B reacts to the **old** value of $\overline{Q_A}$.
+', solution_md = '**Answer: (C) 11.**
 
-1. Flip-flop A: $J = K = 1$ (5 V), so it toggles: $Q_A$ goes $0 \to 1$.
-2. Flip-flop B: $J = K = \overline{Q_A}$. Before the clock, $Q_A = 0$, so $\overline{Q_A} = 1$: B toggles, $Q_B$ goes $0 \to 1$.
-3. Next state $Q_A Q_B = 11$.
+### The idea
+One clock for both: each looks at the values **before** the edge.
 
-**Trap:** using the *new* $Q_A = 1$ for B would make B hold and give 10 (option D). The note about the clock rise-time is there to
-rule that out.
+### This question
+A: J = K = 1: 0 → 1. B sees the old $\bar Q_A = 1$: also toggles: 1. So 11. Option **(C)**.
 
-**Answer: (C) 11.**
+### Why not the others
+- **(D) 10** B sees the new value. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**Synchronous: everyone looks first, then all jump.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q36', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -84271,60 +85267,42 @@ rule that out.
 the output $B_0$ as a Boolean function of $X_2$, $X_1$, and $X_0$ is
 
 ![Flash ADC: 3 V across 100, 200, 200, 100 ohm in series; the three taps go to three comparators whose other inputs are VIN; outputs X2, X1, X0 feed a digital circuit giving B1 B0](fig:q-gate2016-s1-q37)
-', '**Idea used:** a flash ADC''s comparators give a "thermometer code": each output is 1 when $V_{IN}$ is above that comparator''s tap
-voltage. The digital circuit turns the thermometer code into binary.
+', '**Answer: (A) $X_0\left[\overline{X_2 \oplus X_1}\right]$.**
 
-1. Tap voltages (total resistance $= 100 + 200 + 200 + 100 = 600\ \Omega$, current $= 3/600 = 5$ mA):
-   - $X_0$ tap: $5 \text{ mA} \times 100\ \Omega = 0.5$ V
-   - $X_1$ tap: $5 \text{ mA} \times 300\ \Omega = 1.5$ V
-   - $X_2$ tap: $5 \text{ mA} \times 500\ \Omega = 2.5$ V
-2. Possible outputs and the binary code they mean:
+### The idea
+A thermometer: from below, one comparator after the other goes to 1. Count the ones and write the count in binary.
 
-   | $V_{IN}$ | $X_2X_1X_0$ | $B_1B_0$ |
-   |---|---|---|
-   | below 0.5 V | 000 | 00 |
-   | 0.5 to 1.5 V | 001 | 01 |
-   | 1.5 to 2.5 V | 011 | 10 |
-   | above 2.5 V | 111 | 11 |
-3. $B_0 = 1$ for 001 and 111. In both, $X_0 = 1$ and $X_2 = X_1$ (both 0 or both 1). "$X_2$ equals $X_1$" is XNOR:
-   $\overline{X_2 \oplus X_1}$. So $B_0 = X_0\,\overline{X_2 \oplus X_1}$.
+### This question
+Count 0, 1, 2, 3: $B_0$ = 0, 1, 0, 1. So $B_0 = 1$ for $X_2X_1X_0$ = 001 and 111: X₀ = 1 and X₂ = X₁. Option **(A)**.
 
-**Check:** 011 gives $X_0 = 1$ but $X_2 \ne X_1$, so $B_0 = 0$. ✔
+### Why not the others
+- **(C)** gives 1 for 011: count 2. The great trap.
+- **(B)**, **(D)** $\bar X_0$: only at zero.
 
-**Without a calculator:** $B_0$ must be 0 when $V_{IN}$ is lowest (000), so the expression needs $X_0$, not $\overline{X_0}$:
-out go (B) and (D). At full scale (111) $B_0 = 1$, but $X_2 \oplus X_1 = 0$ there, so (C) fails.
-
-**Answer: (A).**
+```remember
+**Flash: 2ⁿ − 1 comparators. Fast, but big.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s1-q37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 2-bit flash Analog to Digital Converter (ADC) is given below. The input is $0 \le V{IN} \le 3$ Volts. The expression for the LSB of the output $B0$ as a...'), stem_md = 'A 2-bit flash Analog to Digital Converter (ADC) is given below. The input is $0 \le V_{IN} \le 3$ Volts. The expression for the LSB of
 the output $B_0$ as a Boolean function of $X_2$, $X_1$, and $X_0$ is
 
 ![Flash ADC: 3 V across 100, 200, 200, 100 ohm in series; the three taps go to three comparators whose other inputs are VIN; outputs X2, X1, X0 feed a digital circuit giving B1 B0](fig:q-gate2016-s1-q37)
-', solution_md = '**Idea used:** a flash ADC''s comparators give a "thermometer code": each output is 1 when $V_{IN}$ is above that comparator''s tap
-voltage. The digital circuit turns the thermometer code into binary.
+', solution_md = '**Answer: (A) $X_0\left[\overline{X_2 \oplus X_1}\right]$.**
 
-1. Tap voltages (total resistance $= 100 + 200 + 200 + 100 = 600\ \Omega$, current $= 3/600 = 5$ mA):
-   - $X_0$ tap: $5 \text{ mA} \times 100\ \Omega = 0.5$ V
-   - $X_1$ tap: $5 \text{ mA} \times 300\ \Omega = 1.5$ V
-   - $X_2$ tap: $5 \text{ mA} \times 500\ \Omega = 2.5$ V
-2. Possible outputs and the binary code they mean:
+### The idea
+A thermometer: from below, one comparator after the other goes to 1. Count the ones and write the count in binary.
 
-   | $V_{IN}$ | $X_2X_1X_0$ | $B_1B_0$ |
-   |---|---|---|
-   | below 0.5 V | 000 | 00 |
-   | 0.5 to 1.5 V | 001 | 01 |
-   | 1.5 to 2.5 V | 011 | 10 |
-   | above 2.5 V | 111 | 11 |
-3. $B_0 = 1$ for 001 and 111. In both, $X_0 = 1$ and $X_2 = X_1$ (both 0 or both 1). "$X_2$ equals $X_1$" is XNOR:
-   $\overline{X_2 \oplus X_1}$. So $B_0 = X_0\,\overline{X_2 \oplus X_1}$.
+### This question
+Count 0, 1, 2, 3: $B_0$ = 0, 1, 0, 1. So $B_0 = 1$ for $X_2X_1X_0$ = 001 and 111: X₀ = 1 and X₂ = X₁. Option **(A)**.
 
-**Check:** 011 gives $X_0 = 1$ but $X_2 \ne X_1$, so $B_0 = 0$. ✔
+### Why not the others
+- **(C)** gives 1 for 011: count 2. The great trap.
+- **(B)**, **(D)** $\bar X_0$: only at zero.
 
-**Without a calculator:** $B_0$ must be 0 when $V_{IN}$ is lowest (000), so the expression needs $X_0$, not $\overline{X_0}$:
-out go (B) and (D). At full scale (111) $B_0 = 1$, but $X_2 \oplus X_1 = 0$ there, so (C) fails.
-
-**Answer: (A).**
+```remember
+**Flash: 2ⁿ − 1 comparators. Fast, but big.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q37', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -86935,38 +87913,44 @@ The two numbers must add up to the branches (7). All options do that here, so th
 and $V_3$ is
 
 ![Op-amp: V3 through 1 ohm to the inverting input, 9 ohm from output back to the inverting input; V1 through 1 ohm and V2 through 4 ohm both to the non-inverting input](fig:q-gate2016-s2-q27)
-', '**Idea used (superposition):** the $V_3$ side is an inverting amplifier; the $V_1, V_2$ side is a non-inverting amplifier fed
-from a resistor mixer.
+', '**Answer: (D) $8V_1 + 2V_2 - 9V_3$.**
 
-1. Inverting part ($V_1 = V_2 = 0$): gain $= -\dfrac{9}{1} = -9$, giving $-9V_3$.
-2. Voltage at the (+) input (no current flows into it, so use Millman):
-   $V_+ = \dfrac{V_1/1 + V_2/4}{1/1 + 1/4} = \dfrac{4V_1 + V_2}{5} = 0.8V_1 + 0.2V_2$.
-3. Non-inverting gain $= 1 + \dfrac{9}{1} = 10$, giving $8V_1 + 2V_2$.
-4. Add: $V_{out} = 8V_1 + 2V_2 - 9V_3$.
+### The idea
+Each input alone. At the plus side 1 Ω and 4 Ω mix: the nearer one (1 Ω) counts more.
 
-**Without a calculator:** each input reaches (+) in inverse ratio to its own resistor: $V_1$ gets $4/5$, $V_2$ gets $1/5$.
-Times 10 gives 8 and 2. Option B swaps the 4/5 and 1/5.
+### This question, step by step
+1. $V_+ = 0.8V_1+0.2V_2$; · 10
+2. $V_3$: −9. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(B)** the weights swapped. The great trap.
+- **(A)**, **(C)** · 9.
+
+```remember
+**Test V₁ = V₂ = V₃ = 1: 8 + 2 − 9 = 1 ✓.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s2-q27', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For the circuit shown below, taking the opamp as ideal, the output voltage $V{out}$ in terms of the input voltages $V1$, $V2$ and $V3$ is'), stem_md = 'For the circuit shown below, taking the opamp as ideal, the output voltage $V_{out}$ in terms of the input voltages $V_1$, $V_2$
 and $V_3$ is
 
 ![Op-amp: V3 through 1 ohm to the inverting input, 9 ohm from output back to the inverting input; V1 through 1 ohm and V2 through 4 ohm both to the non-inverting input](fig:q-gate2016-s2-q27)
-', solution_md = '**Idea used (superposition):** the $V_3$ side is an inverting amplifier; the $V_1, V_2$ side is a non-inverting amplifier fed
-from a resistor mixer.
+', solution_md = '**Answer: (D) $8V_1 + 2V_2 - 9V_3$.**
 
-1. Inverting part ($V_1 = V_2 = 0$): gain $= -\dfrac{9}{1} = -9$, giving $-9V_3$.
-2. Voltage at the (+) input (no current flows into it, so use Millman):
-   $V_+ = \dfrac{V_1/1 + V_2/4}{1/1 + 1/4} = \dfrac{4V_1 + V_2}{5} = 0.8V_1 + 0.2V_2$.
-3. Non-inverting gain $= 1 + \dfrac{9}{1} = 10$, giving $8V_1 + 2V_2$.
-4. Add: $V_{out} = 8V_1 + 2V_2 - 9V_3$.
+### The idea
+Each input alone. At the plus side 1 Ω and 4 Ω mix: the nearer one (1 Ω) counts more.
 
-**Without a calculator:** each input reaches (+) in inverse ratio to its own resistor: $V_1$ gets $4/5$, $V_2$ gets $1/5$.
-Times 10 gives 8 and 2. Option B swaps the 4/5 and 1/5.
+### This question, step by step
+1. $V_+ = 0.8V_1+0.2V_2$; · 10
+2. $V_3$: −9. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(B)** the weights swapped. The great trap.
+- **(A)**, **(C)** · 9.
+
+```remember
+**Test V₁ = V₂ = V₃ = 1: 8 + 2 − 9 = 1 ✓.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q27', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -89711,14 +90695,21 @@ With the switch at Y, all pressure coils end at line Y. $W_2$ starts and ends th
 | (B) | line of slope −1 ($V_o$ positive) | $V_o = 0$ |
 | (C) | line of slope −1 ($V_o$ positive) | line of slope +1 |
 | (D) | constant positive $V_o$ | constant positive $V_o$ |
-', '**Idea used:** the diode is inside the feedback loop. This is a **precision half-wave rectifier**.
+', '**Answer: (A) zero for $V_{in} < 0$, a line of slope +1 for $V_{in} > 0$.**
 
-1. $V_{in} > 0$: the op-amp output goes positive and the diode conducts. The loop is closed, so $V_o = V_{in}$ (a follower). Slope +1. The 0.7 V of the diode does not appear.
-2. $V_{in} < 0$: the op-amp output goes negative and the diode is off. No current in R, so $V_o = 0$.
+### The idea
+The diode sits inside the loop: the op-amp makes up for its 0.7 V. A perfect half-wave rectifier.
 
-(In the paper the options are drawn as graphs. Here each graph is described in the table.)
+### This question
+Plus: follower. Minus: diode shut, R pulls to 0. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(C)** a full wave. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**Precision rectifier: works even for millivolts.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2017-s1-q35', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The approximate transfer characteristic for the circuit shown below with an ideal operational amplifier and diode will be | Option | For $V{in} < 0$ | For...'), stem_md = 'The approximate transfer characteristic for the circuit shown below with an ideal operational amplifier and diode will be
@@ -89731,14 +90722,21 @@ With the switch at Y, all pressure coils end at line Y. $W_2$ starts and ends th
 | (B) | line of slope −1 ($V_o$ positive) | $V_o = 0$ |
 | (C) | line of slope −1 ($V_o$ positive) | line of slope +1 |
 | (D) | constant positive $V_o$ | constant positive $V_o$ |
-', solution_md = '**Idea used:** the diode is inside the feedback loop. This is a **precision half-wave rectifier**.
+', solution_md = '**Answer: (A) zero for $V_{in} < 0$, a line of slope +1 for $V_{in} > 0$.**
 
-1. $V_{in} > 0$: the op-amp output goes positive and the diode conducts. The loop is closed, so $V_o = V_{in}$ (a follower). Slope +1. The 0.7 V of the diode does not appear.
-2. $V_{in} < 0$: the op-amp output goes negative and the diode is off. No current in R, so $V_o = 0$.
+### The idea
+The diode sits inside the loop: the op-amp makes up for its 0.7 V. A perfect half-wave rectifier.
 
-(In the paper the options are drawn as graphs. Here each graph is described in the table.)
+### This question
+Plus: follower. Minus: diode shut, R pulls to 0. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(C)** a full wave. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**Precision rectifier: works even for millivolts.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '35', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -89794,39 +90792,41 @@ With the switch at Y, all pressure coils end at line Y. $W_2$ starts and ends th
     VALUES (subj, tid, 'The logical gate implemented using the circuit shown below where, V₁ and V₂ are inputs (with 0 V as digital 0 and 5 V as digital 1) and VOUT is the output, is', 'The logical gate implemented using the circuit shown below where, V₁ and V₂ are inputs (with 0 V as digital 0 and 5 V as digital 1) and V_OUT is the output, is
 
 ![Two npn transistors with grounded emitters and joined collectors. 1 kΩ from 5 V to the collectors, which are VOUT. V1 and V2 drive the bases through 1 kΩ each](fig:q-gate2017-s1-q37)
-', '**Idea used:** a high input switches its transistor on. Then it pulls the output to ground.
+', '**Answer: (B) NOR.**
 
-| V₁ | V₂ | Transistors | V_OUT |
-|---|---|---|---|
-| 0 | 0 | both off | 1 |
-| 0 | 1 | Q₂ on | 0 |
-| 1 | 0 | Q₁ on | 0 |
-| 1 | 1 | both on | 0 |
+### The idea
+Two transistors side by side: either of them is enough to pull the output down.
 
-The output is 1 only when both inputs are 0: **NOR**.
+### This question
+1 only for 00: NOR. Option **(B)**.
 
-**Remember:** transistors in parallel → NOR. Transistors in series → NAND.
+### Why not the others
+- **(C) NAND** in series. The great trap.
+- **(A)**, **(D)** no.
 
-**Answer: (B).**
+```remember
+**Parallel NOR, series NAND.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2017-s1-q37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The logical gate implemented using the circuit shown below where, V₁ and V₂ are inputs (with 0 V as digital 0 and 5 V as digital 1) and VOUT is the output, is'), stem_md = 'The logical gate implemented using the circuit shown below where, V₁ and V₂ are inputs (with 0 V as digital 0 and 5 V as digital 1) and V_OUT is the output, is
 
 ![Two npn transistors with grounded emitters and joined collectors. 1 kΩ from 5 V to the collectors, which are VOUT. V1 and V2 drive the bases through 1 kΩ each](fig:q-gate2017-s1-q37)
-', solution_md = '**Idea used:** a high input switches its transistor on. Then it pulls the output to ground.
+', solution_md = '**Answer: (B) NOR.**
 
-| V₁ | V₂ | Transistors | V_OUT |
-|---|---|---|---|
-| 0 | 0 | both off | 1 |
-| 0 | 1 | Q₂ on | 0 |
-| 1 | 0 | Q₁ on | 0 |
-| 1 | 1 | both on | 0 |
+### The idea
+Two transistors side by side: either of them is enough to pull the output down.
 
-The output is 1 only when both inputs are 0: **NOR**.
+### This question
+1 only for 00: NOR. Option **(B)**.
 
-**Remember:** transistors in parallel → NOR. Transistors in series → NAND.
+### Why not the others
+- **(C) NAND** in series. The great trap.
+- **(A)**, **(D)** no.
 
-**Answer: (B).**
+```remember
+**Parallel NOR, series NAND.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '37', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -90803,32 +91803,42 @@ Four poles, evenly spread on a circle: they are the four roots of **one** simple
 block shown is _______. (Give the answer up to one decimal place.)
 
 ![Current source: left transistor with collector joined to its base carries 1 mA, its emitter goes to −12 V. The right transistor has the same base voltage, and its emitter goes to −12 V through R. Its collector current is 1 μA from the differential amplifier](fig:q-gate2017-s1-q52)
-', '**Idea used:** this is a **Widlar current source**. The drop across R is the difference of the two base-emitter voltages.
+', '**Answer: (C) 172.7.**
 
-1. $V_{BE1} = V_{BE2} + I_2R$.
-2. $V_{BE1} - V_{BE2} = V_T\ln\dfrac{I_1}{I_2} = 25\ \text{mV} \times \ln\dfrac{1\ \text{mA}}{1\ \mu\text{A}} = 25 \times \ln1000$.
-3. $\ln1000 = 6.908$, so the drop is 172.7 mV.
-4. $R = \dfrac{172.7\ \text{mV}}{1\ \mu\text{A}} = 172.7$ kΩ.
+### The idea
+How to make 1 µA from 1 mA without giant resistors: put R in one emitter. It takes the small difference of the two base voltages. (Widlar.)
 
-**Without a calculator:** $\ln10 = 2.303$, so $\ln1000 = 6.9$, and $25 \times 6.9 = 172.5$.
+### This question
+$25\ln1000 = 172.7$ mV; ÷ 1 µA = 172.7 kΩ. Option **(C)**.
 
-**Answer: 172.7 kΩ** (official range 170 to 174).
+### Why not the others
+- **(D) 700** 0.7 V over it. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**Every factor 10 in current: 58 mV.** Three tens: 173.
+```
 ', 'READY', 'NAT', 170, 174, 2, 'OFFICIAL_KEY', 'gate2017-s1-q52', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The circuit shown in the figure uses matched transistors with a thermal voltage $VT = 25$ mV. The base currents of the transistors are negligible. The value...'), stem_md = 'The circuit shown in the figure uses matched transistors with a thermal voltage $V_T = 25$ mV. The base currents of the transistors are negligible. The value of the resistance R in kΩ that is required to provide 1 μA bias current for the differential amplifier
 block shown is _______. (Give the answer up to one decimal place.)
 
 ![Current source: left transistor with collector joined to its base carries 1 mA, its emitter goes to −12 V. The right transistor has the same base voltage, and its emitter goes to −12 V through R. Its collector current is 1 μA from the differential amplifier](fig:q-gate2017-s1-q52)
-', solution_md = '**Idea used:** this is a **Widlar current source**. The drop across R is the difference of the two base-emitter voltages.
+', solution_md = '**Answer: (C) 172.7.**
 
-1. $V_{BE1} = V_{BE2} + I_2R$.
-2. $V_{BE1} - V_{BE2} = V_T\ln\dfrac{I_1}{I_2} = 25\ \text{mV} \times \ln\dfrac{1\ \text{mA}}{1\ \mu\text{A}} = 25 \times \ln1000$.
-3. $\ln1000 = 6.908$, so the drop is 172.7 mV.
-4. $R = \dfrac{172.7\ \text{mV}}{1\ \mu\text{A}} = 172.7$ kΩ.
+### The idea
+How to make 1 µA from 1 mA without giant resistors: put R in one emitter. It takes the small difference of the two base voltages. (Widlar.)
 
-**Without a calculator:** $\ln10 = 2.303$, so $\ln1000 = 6.9$, and $25 \times 6.9 = 172.5$.
+### This question
+$25\ln1000 = 172.7$ mV; ÷ 1 µA = 172.7 kΩ. Option **(C)**.
 
-**Answer: 172.7 kΩ** (official range 170 to 174).
+### Why not the others
+- **(D) 700** 0.7 V over it. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**Every factor 10 in current: 58 mV.** Three tens: 173.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 170, nat_max = 174, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '52', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -92234,15 +93244,23 @@ Small $\zeta$, big overshoot. Values worth knowing: $\zeta = 0.5$ gives 16%, $\z
 ![npn transistor, VCC = 10 V, 4R from VCC to the collector, RB from collector to base, R from emitter to ground](fig:q-gate2017-s2-q37)
 
 For this circuit, the value of $\dfrac{R_B}{R}$ is
-', '**Idea used:** the 4R carries $I_C + I_B = I_E$, the same current as R.
+', '**Answer: (D) 129.**
 
-1. $V_{CE} = 5$ V. Loop: $10 = 4RI_E + 5 + RI_E$.
-2. $5RI_E = 5$, so $RI_E = 1$ V.
-3. $R_B$ is between collector and base: $I_BR_B = V_{CE} - V_{BE} = 5 - 0.7 = 4.3$ V.
-4. $I_B = \dfrac{I_E}{\beta + 1} = \dfrac{I_E}{30}$.
-5. $R_B = \dfrac{4.3 \times 30}{I_E} = \dfrac{129}{I_E}$ and $R = \dfrac{1}{I_E}$. Ratio: 129.
+### The idea
+4R carries collector **and** base current: the same as R. So both see the emitter current.
 
-**Answer: (D) 129.**
+### This question, step by step
+1. $5R\cdot I_E = 5$ V: $RI_E = 1$
+2. $R_BI_B = 5-0.7 = 4.3$
+3. $\dfrac{R_B}{R} = 4.3\cdot30 = 129$. Option **(D)**.
+
+### Why not the others
+- **(C) 121** or **(B)**: mix-ups; 124.7 with β = 29 is the great trap.
+- **(A)** no.
+
+```remember
+**I_E = (β + 1) I_B: here 30.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2017-s2-q37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For the circuit shown in the figure below, it is given that $V{CE} = \dfrac{V{CC}}{2}$. The transistor has β = 29 and $V{BE}$ = 0.7 V when the B-E junction...'), stem_md = 'For the circuit shown in the figure below, it is given that $V_{CE} = \dfrac{V_{CC}}{2}$. The transistor has β = 29 and $V_{BE}$ = 0.7 V when the B-E junction is forward biased.
@@ -92250,15 +93268,23 @@ For this circuit, the value of $\dfrac{R_B}{R}$ is
 ![npn transistor, VCC = 10 V, 4R from VCC to the collector, RB from collector to base, R from emitter to ground](fig:q-gate2017-s2-q37)
 
 For this circuit, the value of $\dfrac{R_B}{R}$ is
-', solution_md = '**Idea used:** the 4R carries $I_C + I_B = I_E$, the same current as R.
+', solution_md = '**Answer: (D) 129.**
 
-1. $V_{CE} = 5$ V. Loop: $10 = 4RI_E + 5 + RI_E$.
-2. $5RI_E = 5$, so $RI_E = 1$ V.
-3. $R_B$ is between collector and base: $I_BR_B = V_{CE} - V_{BE} = 5 - 0.7 = 4.3$ V.
-4. $I_B = \dfrac{I_E}{\beta + 1} = \dfrac{I_E}{30}$.
-5. $R_B = \dfrac{4.3 \times 30}{I_E} = \dfrac{129}{I_E}$ and $R = \dfrac{1}{I_E}$. Ratio: 129.
+### The idea
+4R carries collector **and** base current: the same as R. So both see the emitter current.
 
-**Answer: (D) 129.**
+### This question, step by step
+1. $5R\cdot I_E = 5$ V: $RI_E = 1$
+2. $R_BI_B = 5-0.7 = 4.3$
+3. $\dfrac{R_B}{R} = 4.3\cdot30 = 129$. Option **(D)**.
+
+### Why not the others
+- **(C) 121** or **(B)**: mix-ups; 124.7 with β = 29 is the great trap.
+- **(A)** no.
+
+```remember
+**I_E = (β + 1) I_B: here 30.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '37', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -92319,15 +93345,23 @@ For this circuit, the value of $\dfrac{R_B}{R}$ is
 ![Op-amp. The + input is joined to ground through 2R and to vS through 2R. The − input is joined to ground through R and to node T through R. Node T is joined to ground through R and to the output through R](fig:q-gate2017-s2-q38)
 
 Which one of the following is TRUE?
-', '**Idea used:** no current goes into the inputs and $v_- = v_+$. Then go from the − input to the output, node by node.
+', '**Answer: (C) $v_o = 2.5v_s$.**
 
-1. The two 2R divide $v_s$: $v_+ = \dfrac{v_s}{2}$. So $v_- = \dfrac{v_s}{2}$.
-2. Current in R from the − input to ground: $\dfrac{v_s}{2R}$. It comes from T through the next R.
-3. $v_T = \dfrac{v_s}{2} + \dfrac{v_s}{2R} \times R = v_s$.
-4. Current from T to ground: $\dfrac{v_s}{R}$. Current from the output to T: $\dfrac{v_s}{2R} + \dfrac{v_s}{R} = \dfrac{1.5v_s}{R}$.
-5. $v_o = v_T + 1.5v_s = 2.5v_s$.
+### The idea
+Half of $v_s$ stands at both inputs. Then climb the ladder resistor by resistor.
 
-**Answer: (C).**
+### This question, step by step
+1. Take $v_s = 2$: input 1 V, 1 mA through R
+2. T: 2 V; to ground 2 mA more: 3 mA
+3. Out: $2+3 = 5 = 2.5v_s$. Option **(C)**.
+
+### Why not the others
+- **(D) 5** forgets the half at the input. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**Choose easy numbers and walk.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2017-s2-q38', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For the circuit shown below, assume that the OPAMP is ideal. Which one of the following is TRUE?'), stem_md = 'For the circuit shown below, assume that the OPAMP is ideal.
@@ -92335,15 +93369,23 @@ Which one of the following is TRUE?
 ![Op-amp. The + input is joined to ground through 2R and to vS through 2R. The − input is joined to ground through R and to node T through R. Node T is joined to ground through R and to the output through R](fig:q-gate2017-s2-q38)
 
 Which one of the following is TRUE?
-', solution_md = '**Idea used:** no current goes into the inputs and $v_- = v_+$. Then go from the − input to the output, node by node.
+', solution_md = '**Answer: (C) $v_o = 2.5v_s$.**
 
-1. The two 2R divide $v_s$: $v_+ = \dfrac{v_s}{2}$. So $v_- = \dfrac{v_s}{2}$.
-2. Current in R from the − input to ground: $\dfrac{v_s}{2R}$. It comes from T through the next R.
-3. $v_T = \dfrac{v_s}{2} + \dfrac{v_s}{2R} \times R = v_s$.
-4. Current from T to ground: $\dfrac{v_s}{R}$. Current from the output to T: $\dfrac{v_s}{2R} + \dfrac{v_s}{R} = \dfrac{1.5v_s}{R}$.
-5. $v_o = v_T + 1.5v_s = 2.5v_s$.
+### The idea
+Half of $v_s$ stands at both inputs. Then climb the ladder resistor by resistor.
 
-**Answer: (C).**
+### This question, step by step
+1. Take $v_s = 2$: input 1 V, 1 mA through R
+2. T: 2 V; to ground 2 mA more: 3 mA
+3. Out: $2+3 = 5 = 2.5v_s$. Option **(C)**.
+
+### Why not the others
+- **(D) 5** forgets the half at the input. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**Choose easy numbers and walk.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '38', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -92908,21 +93950,21 @@ $f = \dfrac{10^8}{f}\Rightarrow f^2 = 10^8\Rightarrow f = 10^4$ Hz. Option **(B)
 ![Two shift registers with three D flip-flops each and a common clock. Upper one: QC goes back to the first D. Lower one: the inverted output of the last flip-flop goes back to the first D. Three XOR gates compare QA with Q''A, QB with Q''B, QC with Q''C. An OR gate joins them to Z](fig:q-gate2017-s2-q49)
 
 The minimum number of clock cycles after which the output Z would again become zero is ________
-', '**Idea used:** Z = 0 only when both registers hold the same word. Upper = **ring counter** (repeats after 3). Lower = **Johnson counter** (repeats after 6).
+', '**Answer: (C) 6.**
 
-| Clock | $Q_AQ_BQ_C$ | $Q''_AQ''_BQ''_C$ | Same? |
-|---|---|---|---|
-| 0 | 100 | 100 | yes |
-| 1 | 010 | 110 | no |
-| 2 | 001 | 111 | no |
-| 3 | 100 | 011 | no |
-| 4 | 010 | 001 | no |
-| 5 | 001 | 000 | no |
-| 6 | 100 | 100 | **yes** |
+### The idea
+Upper: a ring, round of 3. Lower: Johnson, round of 6. They meet again at the common multiple, if not before.
 
-**Remember:** with $n$ flip-flops, a ring counter has $n$ states and a Johnson counter has $2n$ states.
+### This question
+Lower: 100, 110, 111, 011, 001, 000. At step 3: 100 and 011: no. First at 6. Option **(C)**.
 
-**Answer: 6.**
+### Why not the others
+- **(A) 3** only the ring is back. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**n flip-flops: ring n states, Johnson 2n.**
+```
 ', 'READY', 'NAT', 6, 6, 3, 'OFFICIAL_KEY', 'gate2017-s2-q49', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For the synchronous sequential circuit shown below, the output Z is zero for the initial conditions $QAQBQC = Q''AQ''BQ''C = 100$. The minimum number of clock...'), stem_md = 'For the synchronous sequential circuit shown below, the output Z is zero for the initial conditions $Q_AQ_BQ_C = Q''_AQ''_BQ''_C = 100$.
@@ -92930,21 +93972,21 @@ The minimum number of clock cycles after which the output Z would again become z
 ![Two shift registers with three D flip-flops each and a common clock. Upper one: QC goes back to the first D. Lower one: the inverted output of the last flip-flop goes back to the first D. Three XOR gates compare QA with Q''A, QB with Q''B, QC with Q''C. An OR gate joins them to Z](fig:q-gate2017-s2-q49)
 
 The minimum number of clock cycles after which the output Z would again become zero is ________
-', solution_md = '**Idea used:** Z = 0 only when both registers hold the same word. Upper = **ring counter** (repeats after 3). Lower = **Johnson counter** (repeats after 6).
+', solution_md = '**Answer: (C) 6.**
 
-| Clock | $Q_AQ_BQ_C$ | $Q''_AQ''_BQ''_C$ | Same? |
-|---|---|---|---|
-| 0 | 100 | 100 | yes |
-| 1 | 010 | 110 | no |
-| 2 | 001 | 111 | no |
-| 3 | 100 | 011 | no |
-| 4 | 010 | 001 | no |
-| 5 | 001 | 000 | no |
-| 6 | 100 | 100 | **yes** |
+### The idea
+Upper: a ring, round of 3. Lower: Johnson, round of 6. They meet again at the common multiple, if not before.
 
-**Remember:** with $n$ flip-flops, a ring counter has $n$ states and a Johnson counter has $2n$ states.
+### This question
+Lower: 100, 110, 111, 011, 001, 000. At step 3: 100 and 011: no. First at 6. Option **(C)**.
 
-**Answer: 6.**
+### Why not the others
+- **(A) 3** only the ring is back. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**n flip-flops: ring n states, Johnson 2n.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 6, nat_max = 6, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '49', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -94431,43 +95473,41 @@ Routh counts the roots on the **right** by changes of sign. Here a whole row bec
     VALUES (subj, tid, 'Which one of the following statements is true about the digital circuit shown in the figure', 'Which one of the following statements is true about the digital circuit shown in the figure
 
 ![Three D flip-flops in a chain with common clock fIN. The outputs of the second and third flip-flops go to a NAND gate, and its output goes to the first D. fOUT is the third output](fig:q-gate2018-q36)
-', '**Idea used:** write the states one by one. $D_1 = \overline{Q_2Q_3}$, $D_2 = Q_1$, $D_3 = Q_2$.
+', '**Answer: (B) dividing the input frequency by 5.**
 
-| Now $Q_1Q_2Q_3$ | $D_1$ | Next |
-|---|---|---|
-| 000 | 1 | 100 |
-| 100 | 1 | 110 |
-| 110 | 1 | 111 |
-| 111 | 0 | 011 |
-| 011 | 0 | 001 |
-| 001 | 1 | 100 |
+### The idea
+Write the states; then also check that the unused ones find their way in.
 
-1. The cycle is 100 → 110 → 111 → 011 → 001 → 100: 5 states.
-2. The other states: 000 → 100, 010 → 101 → 110. All go into the same cycle. So there is no second cycle, and (D) is wrong.
-3. The output repeats after 5 clock pulses: divide by 5.
+### This question
+100 → 110 → 111 → 011 → 001 → 100: 5. And 000 → 100, 010 → 101 → 110: they come in. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(D)** if they had their own circle. The great trap: check it.
+- **(A)**, **(C)** no.
+
+```remember
+**An odd Johnson counter: 2n − 1.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2018-q36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Which one of the following statements is true about the digital circuit shown in the figure'), stem_md = 'Which one of the following statements is true about the digital circuit shown in the figure
 
 ![Three D flip-flops in a chain with common clock fIN. The outputs of the second and third flip-flops go to a NAND gate, and its output goes to the first D. fOUT is the third output](fig:q-gate2018-q36)
-', solution_md = '**Idea used:** write the states one by one. $D_1 = \overline{Q_2Q_3}$, $D_2 = Q_1$, $D_3 = Q_2$.
+', solution_md = '**Answer: (B) dividing the input frequency by 5.**
 
-| Now $Q_1Q_2Q_3$ | $D_1$ | Next |
-|---|---|---|
-| 000 | 1 | 100 |
-| 100 | 1 | 110 |
-| 110 | 1 | 111 |
-| 111 | 0 | 011 |
-| 011 | 0 | 001 |
-| 001 | 1 | 100 |
+### The idea
+Write the states; then also check that the unused ones find their way in.
 
-1. The cycle is 100 → 110 → 111 → 011 → 001 → 100: 5 states.
-2. The other states: 000 → 100, 010 → 101 → 110. All go into the same cycle. So there is no second cycle, and (D) is wrong.
-3. The output repeats after 5 clock pulses: divide by 5.
+### This question
+100 → 110 → 111 → 011 → 001 → 100: 5. And 000 → 100, 010 → 101 → 110: they come in. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(D)** if they had their own circle. The great trap: check it.
+- **(A)**, **(C)** no.
+
+```remember
+**An odd Johnson counter: 2n − 1.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2018-q36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '36', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -94586,32 +95626,42 @@ $\dfrac{1}{(a+j\omega)^2}\leftrightarrow te^{-at}u(t)$. At $t=1$ the factor $t$ 
 to 2 decimal places).
 
 ![npn transistor: collector to 15 V through 10 Ω, base to 10.7 V through 10 kΩ, emitter to terminal a. 1 kΩ between a and b](fig:q-gate2018-q41)
-', '**Idea used:** looking into the emitter, a resistance in the base looks $(\beta + 1)$ times smaller. For $R_{Th}$ short the DC sources.
+', '**Answer: (B) 90.09.**
 
-1. The drop $V_{BE}$ is constant: it is like a battery, so a short for changes.
-2. The transistor is active: $V_a$ is about 9.1 V and the collector is near 14.9 V. So the 10 Ω in the collector does not matter.
-3. Emitter side: $\dfrac{10000}{101} = 99.01$ Ω.
-4. In parallel with 1 kΩ: $\dfrac{99.01 \times 1000}{1099.01} = 90.09$ Ω.
+### The idea
+Looking into the emitter, a resistor at the base appears $(\beta+1)$ times **smaller**.
 
-**Trap:** (C) forgets the 1 kΩ.
+### This question
+$\dfrac{10000}{101} = 99$; beside 1000: 90.09 Ω. Option **(B)**.
 
-**Answer: 90.09 Ω** (official range 89.0 to 91.5).
+### Why not the others
+- **(C) 99.01** forgets the 1 kΩ. The great trap.
+- **(A)** 1 kΩ in the base. **(D)** no.
+
+```remember
+**Base → emitter: ÷ (β+1). Emitter → base: · (β+1).**
+```
 ', 'READY', 'NAT', 89, 91.5, 3, 'OFFICIAL_KEY', 'gate2018-q41', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown in the figure, the bipolar junction transistor (BJT) has a current gain β = 100. The base-emitter voltage drop is a constant, $V{BE}$ =...'), stem_md = 'In the circuit shown in the figure, the bipolar junction transistor (BJT) has a current gain β = 100. The base-emitter voltage drop is a constant, $V_{BE}$ = 0.7 V. The value of the Thevenin equivalent resistance $R_{Th}$ (in Ω) as shown in the figure is ______ (up
 to 2 decimal places).
 
 ![npn transistor: collector to 15 V through 10 Ω, base to 10.7 V through 10 kΩ, emitter to terminal a. 1 kΩ between a and b](fig:q-gate2018-q41)
-', solution_md = '**Idea used:** looking into the emitter, a resistance in the base looks $(\beta + 1)$ times smaller. For $R_{Th}$ short the DC sources.
+', solution_md = '**Answer: (B) 90.09.**
 
-1. The drop $V_{BE}$ is constant: it is like a battery, so a short for changes.
-2. The transistor is active: $V_a$ is about 9.1 V and the collector is near 14.9 V. So the 10 Ω in the collector does not matter.
-3. Emitter side: $\dfrac{10000}{101} = 99.01$ Ω.
-4. In parallel with 1 kΩ: $\dfrac{99.01 \times 1000}{1099.01} = 90.09$ Ω.
+### The idea
+Looking into the emitter, a resistor at the base appears $(\beta+1)$ times **smaller**.
 
-**Trap:** (C) forgets the 1 kΩ.
+### This question
+$\dfrac{10000}{101} = 99$; beside 1000: 90.09 Ω. Option **(B)**.
 
-**Answer: 90.09 Ω** (official range 89.0 to 91.5).
+### Why not the others
+- **(C) 99.01** forgets the 1 kΩ. The great trap.
+- **(A)** 1 kΩ in the base. **(D)** no.
+
+```remember
+**Base → emitter: ÷ (β+1). Emitter → base: · (β+1).**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 89, nat_max = 91.5, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2018-q41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '41', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -96133,31 +97183,41 @@ $\omega_n = \sqrt\alpha$, $2\xi\sqrt\alpha = 2\beta$. Option **(A)**.
     VALUES (subj, tid, 'The enhancement type MOSFET in the circuit below operates according to the square law. $\munC{ox}$ = 100 μA/V², the threshold voltage ($VT$) is 500 mV....', 'The enhancement type MOSFET in the circuit below operates according to the square law. $\mu_nC_{ox}$ = 100 μA/V², the threshold voltage ($V_T$) is 500 mV. Ignore channel length modulation. The output voltage $V_{out}$ is
 
 ![5 μA source from VDD = 2 V into the drain of an NMOS. Gate joined to drain. Source grounded. W/L = 10 μm/1 μm. Vout at the drain](fig:q-gate2019-q33)
-', '**Idea used:** gate joined to drain → always in saturation. $I_D = \dfrac{1}{2}\mu_nC_{ox}\dfrac{W}{L}(V_{GS} - V_T)^2$, and $V_{out} = V_{GS}$.
+', '**Answer: (C) 600 mV.**
 
-1. $\dfrac{1}{2} \times 100 \times 10 = 500$ μA/V².
-2. $5 = 500(V_{GS} - V_T)^2$, so $(V_{GS} - V_T)^2 = 0.01$.
-3. $V_{GS} - V_T = 0.1$ V.
-4. $V_{out} = 0.5 + 0.1 = 0.6$ V.
+### The idea
+Gate tied to drain: saturated. The current fixes how far it is above the threshold.
 
-**Trap:** (A) 100 mV is only the overdrive.
+### This question
+$5 = 500\,x^2$: $x = 0.1$; $0.5+0.1 = 0.6$ V. Option **(C)**.
 
-**Answer: (C) 600 mV.**
+### Why not the others
+- **(A) 100** only the excess. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**½ · µC · W/L: do not forget the half.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2019-q33', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The enhancement type MOSFET in the circuit below operates according to the square law. $\munC{ox}$ = 100 μA/V², the threshold voltage ($VT$) is 500 mV....'), stem_md = 'The enhancement type MOSFET in the circuit below operates according to the square law. $\mu_nC_{ox}$ = 100 μA/V², the threshold voltage ($V_T$) is 500 mV. Ignore channel length modulation. The output voltage $V_{out}$ is
 
 ![5 μA source from VDD = 2 V into the drain of an NMOS. Gate joined to drain. Source grounded. W/L = 10 μm/1 μm. Vout at the drain](fig:q-gate2019-q33)
-', solution_md = '**Idea used:** gate joined to drain → always in saturation. $I_D = \dfrac{1}{2}\mu_nC_{ox}\dfrac{W}{L}(V_{GS} - V_T)^2$, and $V_{out} = V_{GS}$.
+', solution_md = '**Answer: (C) 600 mV.**
 
-1. $\dfrac{1}{2} \times 100 \times 10 = 500$ μA/V².
-2. $5 = 500(V_{GS} - V_T)^2$, so $(V_{GS} - V_T)^2 = 0.01$.
-3. $V_{GS} - V_T = 0.1$ V.
-4. $V_{out} = 0.5 + 0.1 = 0.6$ V.
+### The idea
+Gate tied to drain: saturated. The current fixes how far it is above the threshold.
 
-**Trap:** (A) 100 mV is only the overdrive.
+### This question
+$5 = 500\,x^2$: $x = 0.1$; $0.5+0.1 = 0.6$ V. Option **(C)**.
 
-**Answer: (C) 600 mV.**
+### Why not the others
+- **(A) 100** only the excess. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**½ · µC · W/L: do not forget the half.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2019-q33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '33', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -96212,27 +97272,41 @@ $\omega_n = \sqrt\alpha$, $2\xi\sqrt\alpha = 2\beta$. Option **(A)**.
     VALUES (subj, tid, 'In the circuit below, the operational amplifier is ideal. If $V1$ = 10 mV and $V2$ = 50 mV, the output voltage ($V{out}$) is', 'In the circuit below, the operational amplifier is ideal. If $V_1$ = 10 mV and $V_2$ = 50 mV, the output voltage ($V_{out}$) is
 
 ![Difference amplifier: V1 through 10 kΩ to the − input, 100 kΩ feedback, V2 through 10 kΩ to the + input, 100 kΩ from the + input to ground](fig:q-gate2019-q34)
-', '**Idea used:** both sides have the same resistor ratio. So it is a difference amplifier: $V_{out} = \dfrac{R_f}{R_1}(V_2 - V_1)$.
+', '**Answer: (B) 400 mV.**
 
-1. $\dfrac{R_f}{R_1} = \dfrac{100}{10} = 10$.
-2. $V_{out} = 10 \times (50 - 10) = 400$ mV.
+### The idea
+Same resistor pairs on both sides: it amplifies only the **difference**.
 
-**Trap:** (D) 600 mV adds the voltages.
+### This question
+$10\cdot(50-10) = 400$ mV. Option **(B)**.
 
-**Answer: (B) 400 mV.**
+### Why not the others
+- **(D) 600** added. The great trap.
+- **(C)**, **(A)** one input alone.
+
+```remember
+**What is common to both (hum), drops out.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2019-q34', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the circuit below, the operational amplifier is ideal. If $V1$ = 10 mV and $V2$ = 50 mV, the output voltage ($V{out}$) is'), stem_md = 'In the circuit below, the operational amplifier is ideal. If $V_1$ = 10 mV and $V_2$ = 50 mV, the output voltage ($V_{out}$) is
 
 ![Difference amplifier: V1 through 10 kΩ to the − input, 100 kΩ feedback, V2 through 10 kΩ to the + input, 100 kΩ from the + input to ground](fig:q-gate2019-q34)
-', solution_md = '**Idea used:** both sides have the same resistor ratio. So it is a difference amplifier: $V_{out} = \dfrac{R_f}{R_1}(V_2 - V_1)$.
+', solution_md = '**Answer: (B) 400 mV.**
 
-1. $\dfrac{R_f}{R_1} = \dfrac{100}{10} = 10$.
-2. $V_{out} = 10 \times (50 - 10) = 400$ mV.
+### The idea
+Same resistor pairs on both sides: it amplifies only the **difference**.
 
-**Trap:** (D) 600 mV adds the voltages.
+### This question
+$10\cdot(50-10) = 400$ mV. Option **(B)**.
 
-**Answer: (B) 400 mV.**
+### Why not the others
+- **(D) 600** added. The great trap.
+- **(C)**, **(A)** one input alone.
+
+```remember
+**What is common to both (hum), drops out.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2019-q34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '34', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -97619,28 +98693,42 @@ Option **(C)**.
 circuit is biased so that voltage, $V > 0$ and current, $I < 0$. If you had to design this circuit to transfer maximum power from the current source ($I_1$) to a resistive load (not shown) at the output, what values of $R_1$ and $R_2$ would you choose?
 
 ![Current source I1, diode D and R2 in parallel, then R1 in series to the output terminals with voltage V and current I](fig:q-gate2020-q30)
-', '**Idea used:** this is the equivalent circuit of a **solar cell**. The two resistors only waste power, so make their loss small.
+', '**Answer: (D) Small $R_1$ and large $R_2$.**
 
-1. $R_1$ is in series with the load. Its loss is $I^2R_1$. So $R_1$ must be small.
-2. $R_2$ is in parallel. Its loss is $\dfrac{V^2}{R_2}$. So $R_2$ must be large.
+### The idea
+It is a **solar cell**. The series resistor is in the way: small. The one across it leaks: large.
 
-**Remember:** a good solar cell has a small series resistance and a large shunt resistance.
+### This question
+Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(C)** just the opposite. The great trap.
+- **(A)**, **(B)** one of them wrong.
+
+```remember
+**In the way: small. Beside: large.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2020-q30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider the diode circuit shown below. The diode, D, obeys the current-voltage characteristic $ID = IS\left(\exp\left(\dfrac{VD}{nVT}\right) - 1\right)$,...'), stem_md = 'Consider the diode circuit shown below. The diode, D, obeys the current-voltage characteristic $I_D = I_S\left(\exp\left(\dfrac{V_D}{nV_T}\right) - 1\right)$, where $n > 1$, $V_T > 0$, $V_D$ is the voltage across the diode and $I_D$ is the current through it. The
 circuit is biased so that voltage, $V > 0$ and current, $I < 0$. If you had to design this circuit to transfer maximum power from the current source ($I_1$) to a resistive load (not shown) at the output, what values of $R_1$ and $R_2$ would you choose?
 
 ![Current source I1, diode D and R2 in parallel, then R1 in series to the output terminals with voltage V and current I](fig:q-gate2020-q30)
-', solution_md = '**Idea used:** this is the equivalent circuit of a **solar cell**. The two resistors only waste power, so make their loss small.
+', solution_md = '**Answer: (D) Small $R_1$ and large $R_2$.**
 
-1. $R_1$ is in series with the load. Its loss is $I^2R_1$. So $R_1$ must be small.
-2. $R_2$ is in parallel. Its loss is $\dfrac{V^2}{R_2}$. So $R_2$ must be large.
+### The idea
+It is a **solar cell**. The series resistor is in the way: small. The one across it leaks: large.
 
-**Remember:** a good solar cell has a small series resistance and a large shunt resistance.
+### This question
+Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(C)** just the opposite. The great trap.
+- **(A)**, **(B)** one of them wrong.
+
+```remember
+**In the way: small. Beside: large.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2020-q30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '30', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -97700,31 +98788,43 @@ circuit is biased so that voltage, $V > 0$ and current, $I < 0$. If you had to d
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A non-ideal diode is biased with a voltage of −0.03 V, and a diode current of $I1$ is measured. The thermal voltage is 26 mV and the ideality factor for the...', 'A non-ideal diode is biased with a voltage of −0.03 V, and a diode current of $I_1$ is measured. The thermal voltage is 26 mV and the ideality factor for the diode is 15/13. The voltage, in V, at which the measured current increases to $1.5I_1$ is closest to:
-', '**Idea used:** $I = I_S\left(e^{V/nV_T} - 1\right)$ with $nV_T = \dfrac{15}{13} \times 26 = 30$ mV.
+', '**Answer: (B) −0.09.**
 
-1. At $-0.03$ V: $I_1 = I_S(e^{-1} - 1) = -0.632I_S$.
-2. $1.5I_1 = -0.948I_S$.
-3. $e^{V/0.03} = 1 - 0.948 = 0.052$.
-4. $\dfrac{V}{0.03} = \ln0.052 = -2.96$.
-5. $V = -0.089$ V.
+### The idea
+In reverse the current runs towards a ceiling, $I_S$. At −0.03 V it has 63% of it. 1.5 times is 95%.
 
-**Without a calculator:** $e^{-3} = 0.05$, so $V \approx -3 \times 0.03 = -0.09$ V.
+### This question, step by step
+1. $nV_T = 30$ mV
+2. $1-e^{-x} = 1.5\cdot0.632 = 0.948$: $x \approx 3$
+3. $-3\cdot0.03 = -0.09$ V. Option **(B)**.
 
-**Answer: (B) −0.09.**
+### Why not the others
+- **(A) −0.02** less voltage, less current. The great trap.
+- **(C)**, **(D)** far beyond.
+
+```remember
+**63%, 86%, 95%: 1, 2, 3 steps.** As with RC.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2020-q31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A non-ideal diode is biased with a voltage of −0.03 V, and a diode current of $I1$ is measured. The thermal voltage is 26 mV and the ideality factor for the...'), stem_md = 'A non-ideal diode is biased with a voltage of −0.03 V, and a diode current of $I_1$ is measured. The thermal voltage is 26 mV and the ideality factor for the diode is 15/13. The voltage, in V, at which the measured current increases to $1.5I_1$ is closest to:
-', solution_md = '**Idea used:** $I = I_S\left(e^{V/nV_T} - 1\right)$ with $nV_T = \dfrac{15}{13} \times 26 = 30$ mV.
+', solution_md = '**Answer: (B) −0.09.**
 
-1. At $-0.03$ V: $I_1 = I_S(e^{-1} - 1) = -0.632I_S$.
-2. $1.5I_1 = -0.948I_S$.
-3. $e^{V/0.03} = 1 - 0.948 = 0.052$.
-4. $\dfrac{V}{0.03} = \ln0.052 = -2.96$.
-5. $V = -0.089$ V.
+### The idea
+In reverse the current runs towards a ceiling, $I_S$. At −0.03 V it has 63% of it. 1.5 times is 95%.
 
-**Without a calculator:** $e^{-3} = 0.05$, so $V \approx -3 \times 0.03 = -0.09$ V.
+### This question, step by step
+1. $nV_T = 30$ mV
+2. $1-e^{-x} = 1.5\cdot0.632 = 0.948$: $x \approx 3$
+3. $-3\cdot0.03 = -0.09$ V. Option **(B)**.
 
-**Answer: (B) −0.09.**
+### Why not the others
+- **(A) −0.02** less voltage, less current. The great trap.
+- **(C)**, **(D)** far beyond.
+
+```remember
+**63%, 86%, 95%: 1, 2, 3 steps.** As with RC.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2020-q31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '31', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -99282,36 +100382,44 @@ $P = \dfrac{E_1E_2}{X}\sin\delta$. **The 0.85 cancels: made to come out.**
 will be 5 V when $R_2$ is _______ kΩ. (Round off to 2 decimal places.)
 
 ![A 12 V supply. R1 = 4.7 kΩ from the 12 V line to the base, R2 from the base to ground. PNP transistor: emitter through RE = 1.2 kΩ to the 12 V line, collector through RC = 3.3 kΩ to ground](fig:q-gate2021-q23)
-', '**Idea used:** start from the current you know (through $R_C$), work up to the emitter and base voltages, then use
-KCL at the base node.
+', '**Answer: (C) 17.06.**
 
-1. $I_C = \dfrac{5}{3.3} = 1.515$ mA. $I_B = \dfrac{I_C}{\beta} = 0.01515$ mA. $I_E = I_C + I_B = 1.530$ mA.
-2. Emitter voltage: $V_E = 12 - 1.2 \times 1.530 = 10.164$ V.
-3. Base voltage (PNP, the base is 0.7 V below the emitter): $V_B = 10.164 - 0.7 = 9.464$ V.
-4. Current down $R_1$: $\dfrac{12 - 9.464}{4.7} = 0.5397$ mA.
-5. In a PNP transistor the base current flows out of the base, so it joins the $R_1$ current going into $R_2$:
-   $I_{R_2} = 0.5397 + 0.0152 = 0.5548$ mA.
-6. $R_2 = \dfrac{9.464}{0.5548} = 17.06$ kΩ.
+### The idea
+Start from what is known: the collector current. Climb to the emitter, over to the base, then add currents.
 
-**Answer: 17.06 kΩ.**
+### This question, step by step
+1. $I_C = 1.515$, $I_E = 1.53$ mA; emitter 10.16 V, base 9.46 V
+2. $R_1$: 0.540 mA; the base (pnp) adds 0.015
+3. $\dfrac{9.46}{0.555} = 17.06$ kΩ. Option **(C)**.
+
+### Why not the others
+17.5 (base current neglected) is the great trap. **(A)**, **(B)**, **(D)** no.
+
+```remember
+**pnp: base current flows OUT, so into R₂.**
+```
 ', 'READY', 'NAT', 16.7, 17.7, 2, 'OFFICIAL_KEY', 'gate2021-q23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the BJT circuit shown, beta of the PNP transistor is 100. Assume $V{BE} = -0.7$ V. The voltage across $RC$ will be 5 V when $R2$ is kΩ. (Round off to 2...'), stem_md = 'In the BJT circuit shown, beta of the PNP transistor is 100. Assume $V_{BE} = -0.7$ V. The voltage across $R_C$
 will be 5 V when $R_2$ is _______ kΩ. (Round off to 2 decimal places.)
 
 ![A 12 V supply. R1 = 4.7 kΩ from the 12 V line to the base, R2 from the base to ground. PNP transistor: emitter through RE = 1.2 kΩ to the 12 V line, collector through RC = 3.3 kΩ to ground](fig:q-gate2021-q23)
-', solution_md = '**Idea used:** start from the current you know (through $R_C$), work up to the emitter and base voltages, then use
-KCL at the base node.
+', solution_md = '**Answer: (C) 17.06.**
 
-1. $I_C = \dfrac{5}{3.3} = 1.515$ mA. $I_B = \dfrac{I_C}{\beta} = 0.01515$ mA. $I_E = I_C + I_B = 1.530$ mA.
-2. Emitter voltage: $V_E = 12 - 1.2 \times 1.530 = 10.164$ V.
-3. Base voltage (PNP, the base is 0.7 V below the emitter): $V_B = 10.164 - 0.7 = 9.464$ V.
-4. Current down $R_1$: $\dfrac{12 - 9.464}{4.7} = 0.5397$ mA.
-5. In a PNP transistor the base current flows out of the base, so it joins the $R_1$ current going into $R_2$:
-   $I_{R_2} = 0.5397 + 0.0152 = 0.5548$ mA.
-6. $R_2 = \dfrac{9.464}{0.5548} = 17.06$ kΩ.
+### The idea
+Start from what is known: the collector current. Climb to the emitter, over to the base, then add currents.
 
-**Answer: 17.06 kΩ.**
+### This question, step by step
+1. $I_C = 1.515$, $I_E = 1.53$ mA; emitter 10.16 V, base 9.46 V
+2. $R_1$: 0.540 mA; the base (pnp) adds 0.015
+3. $\dfrac{9.46}{0.555} = 17.06$ kΩ. Option **(C)**.
+
+### Why not the others
+17.5 (base current neglected) is the great trap. **(A)**, **(B)**, **(D)** no.
+
+```remember
+**pnp: base current flows OUT, so into R₂.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 16.7, nat_max = 17.7, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-q23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '23', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -99963,52 +101071,40 @@ $1\angle-120°+0.1$. Option **(D)**.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A counter is constructed with three D flip-flops. The input-output pairs are named (D₀, Q₀), (D₁, Q₁), and (D₂, Q₂), where the subscript 0 denotes the least...', 'A counter is constructed with three D flip-flops. The input-output pairs are named (D₀, Q₀), (D₁, Q₁), and (D₂, Q₂), where the subscript 0 denotes the least significant bit. The output sequence is desired to be the Gray-code sequence 000, 001, 011, 010, 110, 111,
 101, and 100, repeating periodically. Note that the bits are listed in the Q₂ Q₁ Q₀ format. The combinational logic expression for D₁ is
-', '**Idea used:** for a D flip-flop, D = the next value of Q. Write the next value of the middle bit.
+', '**Answer: (C) $\bar Q_2Q_0 + Q_1\bar Q_0$.**
 
-| $Q_2Q_1Q_0$ | Next | $D_1$ |
-|---|---|---|
-| 000 | 001 | 0 |
-| 001 | 011 | 1 |
-| 011 | 010 | 1 |
-| 010 | 110 | 1 |
-| 110 | 111 | 1 |
-| 111 | 101 | 0 |
-| 101 | 100 | 0 |
-| 100 | 000 | 0 |
+### The idea
+D = what the bit shall be **next**. So look one row down.
 
-1. $D_1 = 1$ for 001, 011, 010, 110.
-2. 001 and 011: $\bar Q_2Q_0$.
-3. 010 and 110: $Q_1\bar Q_0$.
-4. $D_1 = \bar Q_2Q_0 + Q_1\bar Q_0$.
+### This question
+The middle bit is next 1 after 001, 011, 010, 110. First two: $\bar Q_2Q_0$. Last two: $Q_1\bar Q_0$. Option **(C)**.
 
-**Quick test:** state 101 must give 0. (B) gives $1 \cdot 1 = 1$, wrong. State 000 must give 0. (D) gives 1, wrong.
+### Why not the others
+- **(B)** $Q_2$ without the bar. The great trap.
+- **(A)**, **(D)** no.
 
-**Answer: (C).**
+```remember
+**Gray: only one bit changes. Used for position discs.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2021-q37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A counter is constructed with three D flip-flops. The input-output pairs are named (D₀, Q₀), (D₁, Q₁), and (D₂, Q₂), where the subscript 0 denotes the least...'), stem_md = 'A counter is constructed with three D flip-flops. The input-output pairs are named (D₀, Q₀), (D₁, Q₁), and (D₂, Q₂), where the subscript 0 denotes the least significant bit. The output sequence is desired to be the Gray-code sequence 000, 001, 011, 010, 110, 111,
 101, and 100, repeating periodically. Note that the bits are listed in the Q₂ Q₁ Q₀ format. The combinational logic expression for D₁ is
-', solution_md = '**Idea used:** for a D flip-flop, D = the next value of Q. Write the next value of the middle bit.
+', solution_md = '**Answer: (C) $\bar Q_2Q_0 + Q_1\bar Q_0$.**
 
-| $Q_2Q_1Q_0$ | Next | $D_1$ |
-|---|---|---|
-| 000 | 001 | 0 |
-| 001 | 011 | 1 |
-| 011 | 010 | 1 |
-| 010 | 110 | 1 |
-| 110 | 111 | 1 |
-| 111 | 101 | 0 |
-| 101 | 100 | 0 |
-| 100 | 000 | 0 |
+### The idea
+D = what the bit shall be **next**. So look one row down.
 
-1. $D_1 = 1$ for 001, 011, 010, 110.
-2. 001 and 011: $\bar Q_2Q_0$.
-3. 010 and 110: $Q_1\bar Q_0$.
-4. $D_1 = \bar Q_2Q_0 + Q_1\bar Q_0$.
+### This question
+The middle bit is next 1 after 001, 011, 010, 110. First two: $\bar Q_2Q_0$. Last two: $Q_1\bar Q_0$. Option **(C)**.
 
-**Quick test:** state 101 must give 0. (B) gives $1 \cdot 1 = 1$, wrong. State 000 must give 0. (D) gives 1, wrong.
+### Why not the others
+- **(B)** $Q_2$ without the bar. The great trap.
+- **(A)**, **(D)** no.
 
-**Answer: (C).**
+```remember
+**Gray: only one bit changes. Used for position discs.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-q37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '37', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -100965,34 +102061,42 @@ A capacitor cannot jump. So every jump of 5 V at the input goes fully through to
 ________ Hz. (Round off to 2 decimal places.)
 
 ![Schmitt-trigger inverter with 10 kΩ from the output to the input, and 47 nF from the input to ground](fig:q-gate2021-q52)
-', '**Idea used:** the capacitor goes up and down between 1.6 V and 2.4 V. Time for an RC change: $t = RC\ln\dfrac{V_{final} - V_{start}}{V_{final} - V_{end}}$.
+', '**Answer: (C) 3158.**
 
-1. $RC = 10^4 \times 47 \times 10^{-9} = 0.47$ ms.
-2. **Up** (towards 5 V): $\ln\dfrac{5 - 1.6}{5 - 2.4} = \ln\dfrac{3.4}{2.6} = 0.268$.
-3. **Down** (towards 0 V): $\ln\dfrac{2.4}{1.6} = 0.405$.
-4. $T = 0.47 \times (0.268 + 0.405) = 0.3167$ ms.
-5. $f = \dfrac{1}{0.3167\ \text{ms}} = 3158$ Hz.
+### The idea
+Up towards 5 V, down towards 0: two logs. The limits are not in the middle, so the times differ.
 
-**Trap:** (D) 5247 Hz counts only the falling part.
+### This question
+$0.47\left(\ln\dfrac{3.4}{2.6}+\ln\dfrac{2.4}{1.6}\right) = 0.317$ ms: 3158 Hz. Option **(C)**.
 
-**Answer: 3158 Hz** (official range 3150 to 3170).
+### Why not the others
+- **(D) 5247** only down, once. The great trap.
+- **(B)** 1/RC. **(A)** half.
+
+```remember
+**Up: (5 − start)/(5 − end). Down: start/end.**
+```
 ', 'READY', 'NAT', 3150, 3170, 3, 'OFFICIAL_KEY', 'gate2021-q52', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A CMOS Schmitt-trigger inverter has a low output level of 0 V and a high output level of 5 V. It has input thresholds of 1.6 V and 2.4 V. The input...'), stem_md = 'A CMOS Schmitt-trigger inverter has a low output level of 0 V and a high output level of 5 V. It has input thresholds of 1.6 V and 2.4 V. The input capacitance and output resistance of the Schmitt-trigger are negligible. The frequency of the oscillator shown is
 ________ Hz. (Round off to 2 decimal places.)
 
 ![Schmitt-trigger inverter with 10 kΩ from the output to the input, and 47 nF from the input to ground](fig:q-gate2021-q52)
-', solution_md = '**Idea used:** the capacitor goes up and down between 1.6 V and 2.4 V. Time for an RC change: $t = RC\ln\dfrac{V_{final} - V_{start}}{V_{final} - V_{end}}$.
+', solution_md = '**Answer: (C) 3158.**
 
-1. $RC = 10^4 \times 47 \times 10^{-9} = 0.47$ ms.
-2. **Up** (towards 5 V): $\ln\dfrac{5 - 1.6}{5 - 2.4} = \ln\dfrac{3.4}{2.6} = 0.268$.
-3. **Down** (towards 0 V): $\ln\dfrac{2.4}{1.6} = 0.405$.
-4. $T = 0.47 \times (0.268 + 0.405) = 0.3167$ ms.
-5. $f = \dfrac{1}{0.3167\ \text{ms}} = 3158$ Hz.
+### The idea
+Up towards 5 V, down towards 0: two logs. The limits are not in the middle, so the times differ.
 
-**Trap:** (D) 5247 Hz counts only the falling part.
+### This question
+$0.47\left(\ln\dfrac{3.4}{2.6}+\ln\dfrac{2.4}{1.6}\right) = 0.317$ ms: 3158 Hz. Option **(C)**.
 
-**Answer: 3158 Hz** (official range 3150 to 3170).
+### Why not the others
+- **(D) 5247** only down, once. The great trap.
+- **(B)** 1/RC. **(A)** half.
+
+```remember
+**Up: (5 − start)/(5 − end). Down: start/end.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 3150, nat_max = 3170, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-q52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '52', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -101570,13 +102674,21 @@ Based on the above statements, the only INCORRECT option given below is:
 ![Voltage follower: Vin at the + input, output tied to the − input](fig:q-gate2022-q36)
 
 ![Four plots of log|Zout| against log f](fig:q-gate2022-q36-2)
-', '**Idea used:** voltage feedback divides the output impedance by $1 + A\beta$. Here $\beta = 1$: $Z_{out} = \dfrac{Z_o}{1 + A(f)}$.
+', '**Answer: (C) low and constant, then rising, then constant at a higher value.**
 
-1. **Low frequency:** A is very large and constant. $Z_{out}$ is very small and constant.
-2. **Middle:** A falls by 20 dB per decade above its corner frequency. So $Z_{out}$ rises.
-3. **Very high frequency:** A is almost 0. No feedback is left. $Z_{out} = Z_o$, constant again.
+### The idea
+Feedback makes the output impedance small: $\dfrac{Z_o}{1+A}$. But the gain A fades with frequency, and with it the help.
 
-**Answer: (C).**
+### This question
+A large: low. A falling: rises. A gone: $Z_o$ itself. Option **(C)**.
+
+### Why not the others
+- **(B)** never ends. The great trap.
+- **(D)** upside down. **(A)** no.
+
+```remember
+**All that feedback gives, ends where the gain ends.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2022-q36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The output impedance of a non-ideal operational amplifier is denoted by $Z{out}$. The variation in the magnitude of $Z{out}$ with increasing frequency, f,...'), stem_md = 'The output impedance of a non-ideal operational amplifier is denoted by $Z_{out}$. The variation in the magnitude of $Z_{out}$ with increasing frequency, f, in the circuit shown below, is best represented by
@@ -101584,13 +102696,21 @@ Based on the above statements, the only INCORRECT option given below is:
 ![Voltage follower: Vin at the + input, output tied to the − input](fig:q-gate2022-q36)
 
 ![Four plots of log|Zout| against log f](fig:q-gate2022-q36-2)
-', solution_md = '**Idea used:** voltage feedback divides the output impedance by $1 + A\beta$. Here $\beta = 1$: $Z_{out} = \dfrac{Z_o}{1 + A(f)}$.
+', solution_md = '**Answer: (C) low and constant, then rising, then constant at a higher value.**
 
-1. **Low frequency:** A is very large and constant. $Z_{out}$ is very small and constant.
-2. **Middle:** A falls by 20 dB per decade above its corner frequency. So $Z_{out}$ rises.
-3. **Very high frequency:** A is almost 0. No feedback is left. $Z_{out} = Z_o$, constant again.
+### The idea
+Feedback makes the output impedance small: $\dfrac{Z_o}{1+A}$. But the gain A fades with frequency, and with it the help.
 
-**Answer: (C).**
+### This question
+A large: low. A falling: rises. A gone: $Z_o$ itself. Option **(C)**.
+
+### Why not the others
+- **(B)** never ends. The great trap.
+- **(D)** upside down. **(A)** no.
+
+```remember
+**All that feedback gives, ends where the gain ends.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2022-q36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '36', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -102010,29 +103130,41 @@ $6+0.008P_1 = 8$: 250; $550-250 = 300$. Option **(B)**.
     VALUES (subj, tid, 'The current gain ($I{out}/I{in}$) in the circuit with an ideal current amplifier given below is', 'The current gain ($I_{out}/I_{in}$) in the circuit with an ideal current amplifier given below is
 
 ![Current source Iin takes current from the − input to ground. Cf from the output to the − input. The output drives Cc to ground with the current Iout](fig:q-gate2022-q44)
-', '**Idea used:** the − input is at 0 V and takes no current. So $I_{in}$ must come through $C_f$ from the output.
+', '**Answer: (C) $\dfrac{C_c}{C_f}$.**
 
-1. $I_{in}$ flows from the output, through $C_f$, to the − input: $V_{out} - 0 = \dfrac{I_{in}}{sC_f}$. It is positive.
-2. $C_c$ is between the output and ground: $I_{out} = sC_cV_{out}$.
-3. $I_{out} = sC_c \times \dfrac{I_{in}}{sC_f} = \dfrac{C_c}{C_f}I_{in}$.
+### The idea
+The same voltage drives both: over $C_f$ it brings the input current, over $C_c$ the output current. The bigger capacitor draws more.
 
-**Trap:** look at the arrow of $I_{in}$. It goes **down** to ground. If it pushed current into the − input, the sign would be minus: (D).
+### This question
+$I_{in}$ is drawn **out** of the input: so the output is positive: plus. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(D)** minus out of habit. The great trap: look at the arrow.
+- **(A)**, **(B)** upside down.
+
+```remember
+**Capacitor current ∝ C at the same voltage.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2022-q44', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The current gain ($I{out}/I{in}$) in the circuit with an ideal current amplifier given below is'), stem_md = 'The current gain ($I_{out}/I_{in}$) in the circuit with an ideal current amplifier given below is
 
 ![Current source Iin takes current from the − input to ground. Cf from the output to the − input. The output drives Cc to ground with the current Iout](fig:q-gate2022-q44)
-', solution_md = '**Idea used:** the − input is at 0 V and takes no current. So $I_{in}$ must come through $C_f$ from the output.
+', solution_md = '**Answer: (C) $\dfrac{C_c}{C_f}$.**
 
-1. $I_{in}$ flows from the output, through $C_f$, to the − input: $V_{out} - 0 = \dfrac{I_{in}}{sC_f}$. It is positive.
-2. $C_c$ is between the output and ground: $I_{out} = sC_cV_{out}$.
-3. $I_{out} = sC_c \times \dfrac{I_{in}}{sC_f} = \dfrac{C_c}{C_f}I_{in}$.
+### The idea
+The same voltage drives both: over $C_f$ it brings the input current, over $C_c$ the output current. The bigger capacitor draws more.
 
-**Trap:** look at the arrow of $I_{in}$. It goes **down** to ground. If it pushed current into the − input, the sign would be minus: (D).
+### This question
+$I_{in}$ is drawn **out** of the input: so the output is positive: plus. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(D)** minus out of habit. The great trap: look at the arrow.
+- **(A)**, **(B)** upside down.
+
+```remember
+**Capacitor current ∝ C at the same voltage.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2022-q44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '44', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -103709,25 +104841,41 @@ $e^{-sT}$: **size 1, phase −ωT (radian).**
     VALUES (subj, tid, 'Consider the OP AMP based circuit shown in the figure. Ignore the conduction drops of diodes D₁ and D₂. All the components are ideal and the breakdown...', 'Consider the OP AMP based circuit shown in the figure. Ignore the conduction drops of diodes D₁ and D₂. All the components are ideal and the breakdown voltage of the Zener is 5 V. Which of the following statements is true?
 
 ![Inverting amplifier with 1 kΩ at the input. Feedback path 1: 1 kΩ and D1 pointing to the output. Feedback path 2: D2 pointing from the output, in series with the Zener DZ](fig:q-gate2023-q37)
-', '**Idea used:** the − input stays at 0 V as long as one of the feedback paths conducts. Take the two half cycles separately.
+', '**Answer: (D) +5 V and −10 V.**
 
-1. **$V_{in}$ positive:** the current goes from the − input to the output. D₁ allows this. The gain is $-\dfrac{1\ \text{k}}{1\ \text{k}} = -1$. The lowest output is $-10$ V.
-2. **$V_{in}$ negative:** the current comes from the output to the − input. D₁ blocks. It goes through D₂ and the Zener in breakdown.
-3. The − input is at 0 V, so $V_O = +5$ V (Zener voltage).
+### The idea
+Two ways back, one for each direction. Plus in: resistor way, gain −1. Minus in: only through the Zener: it holds 5 V.
 
-**Answer: (D).**
+### This question
+Lowest −10 V, highest +5 V. Option **(D)**.
+
+### Why not the others
+- **(C)** signs swapped. The great trap: the amplifier inverts.
+- **(A)**, **(B)** 15 V: never at the end.
+
+```remember
+**The Zener in the feedback limits the output.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2023-q37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider the OP AMP based circuit shown in the figure. Ignore the conduction drops of diodes D₁ and D₂. All the components are ideal and the breakdown...'), stem_md = 'Consider the OP AMP based circuit shown in the figure. Ignore the conduction drops of diodes D₁ and D₂. All the components are ideal and the breakdown voltage of the Zener is 5 V. Which of the following statements is true?
 
 ![Inverting amplifier with 1 kΩ at the input. Feedback path 1: 1 kΩ and D1 pointing to the output. Feedback path 2: D2 pointing from the output, in series with the Zener DZ](fig:q-gate2023-q37)
-', solution_md = '**Idea used:** the − input stays at 0 V as long as one of the feedback paths conducts. Take the two half cycles separately.
+', solution_md = '**Answer: (D) +5 V and −10 V.**
 
-1. **$V_{in}$ positive:** the current goes from the − input to the output. D₁ allows this. The gain is $-\dfrac{1\ \text{k}}{1\ \text{k}} = -1$. The lowest output is $-10$ V.
-2. **$V_{in}$ negative:** the current comes from the output to the − input. D₁ blocks. It goes through D₂ and the Zener in breakdown.
-3. The − input is at 0 V, so $V_O = +5$ V (Zener voltage).
+### The idea
+Two ways back, one for each direction. Plus in: resistor way, gain −1. Minus in: only through the Zener: it holds 5 V.
 
-**Answer: (D).**
+### This question
+Lowest −10 V, highest +5 V. Option **(D)**.
+
+### Why not the others
+- **(C)** signs swapped. The great trap: the amplifier inverts.
+- **(A)**, **(B)** 15 V: never at the end.
+
+```remember
+**The Zener in the feedback limits the output.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '37', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -104875,37 +106023,45 @@ The capacitor cannot jump. If at the moment of switching it already **has** the 
     VALUES (subj, tid, 'Neglecting the delays due to the logic gates in the circuit shown in figure, the decimal equivalent of the binary sequence [ABCD] of initial logic states,...', 'Neglecting the delays due to the logic gates in the circuit shown in figure, the decimal equivalent of the binary sequence [ABCD] of initial logic states, which will not change with clock, is _____________.
 
 ![A drives both inputs of a NOR gate, output B. X-OR of B and C gives D. Right flip-flop: data input D, output Q = C. Left flip-flop: data input C, its Q̄ output is A](fig:q-gate2023-q56)
-', '**Idea used:** the state does not change if each flip-flop already has at its output what it will load.
+', '**Answer: (C) 8.**
 
-1. NOR gate with both inputs tied = NOT: $B = \bar A$.
-2. $D = B \oplus C$.
-3. Right flip-flop: its output is C and it loads D. No change needs $C = D$.
-4. $C = B \oplus C$ is possible only if $B = 0$. Then $A = 1$.
-5. Left flip-flop: it loads C, and its $\bar Q$ output is A. No change needs $A = \bar C$. With $A = 1$: $C = 0$.
-6. $D = C = 0$.
-7. $[ABCD] = 1000$ = 8.
+### The idea
+Nothing changes when every flip-flop is already holding what it would load.
 
-**Check:** $B = \bar1 = 0$. $D = 0 \oplus 0 = 0$. Correct.
+### This question, step by step
+1. C = D and D = B ⊕ C: so B = 0
+2. B is the opposite of A: A = 1
+3. A = $\bar C$: C = 0, D = 0: 1000 = 8. Option **(C)**.
 
-**Answer: 8.**
+### Why not the others
+- **(B) 7** every bit turned over. The great trap.
+- **(A)**, **(D)** break one of the rules.
+
+```remember
+**X ⊕ B = X only for B = 0.**
+```
 ', 'READY', 'NAT', 8, 8, 3, 'OFFICIAL_KEY', 'gate2023-q56', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Neglecting the delays due to the logic gates in the circuit shown in figure, the decimal equivalent of the binary sequence [ABCD] of initial logic states,...'), stem_md = 'Neglecting the delays due to the logic gates in the circuit shown in figure, the decimal equivalent of the binary sequence [ABCD] of initial logic states, which will not change with clock, is _____________.
 
 ![A drives both inputs of a NOR gate, output B. X-OR of B and C gives D. Right flip-flop: data input D, output Q = C. Left flip-flop: data input C, its Q̄ output is A](fig:q-gate2023-q56)
-', solution_md = '**Idea used:** the state does not change if each flip-flop already has at its output what it will load.
+', solution_md = '**Answer: (C) 8.**
 
-1. NOR gate with both inputs tied = NOT: $B = \bar A$.
-2. $D = B \oplus C$.
-3. Right flip-flop: its output is C and it loads D. No change needs $C = D$.
-4. $C = B \oplus C$ is possible only if $B = 0$. Then $A = 1$.
-5. Left flip-flop: it loads C, and its $\bar Q$ output is A. No change needs $A = \bar C$. With $A = 1$: $C = 0$.
-6. $D = C = 0$.
-7. $[ABCD] = 1000$ = 8.
+### The idea
+Nothing changes when every flip-flop is already holding what it would load.
 
-**Check:** $B = \bar1 = 0$. $D = 0 \oplus 0 = 0$. Correct.
+### This question, step by step
+1. C = D and D = B ⊕ C: so B = 0
+2. B is the opposite of A: A = 1
+3. A = $\bar C$: C = 0, D = 0: 1000 = 8. Option **(C)**.
 
-**Answer: 8.**
+### Why not the others
+- **(B) 7** every bit turned over. The great trap.
+- **(A)**, **(D)** break one of the rules.
+
+```remember
+**X ⊕ B = X only for B = 0.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 8, nat_max = 8, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q56', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '56', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -104977,33 +106133,41 @@ The capacitor cannot jump. If at the moment of switching it already **has** the 
     VALUES (subj, tid, 'The Zener diode in circuit has a breakdown voltage of 5 V. The current gain β of the transistor in the active region in 99. Ignore base-emitter voltage drop...', 'The Zener diode in circuit has a breakdown voltage of 5 V. The current gain β of the transistor in the active region in 99. Ignore base-emitter voltage drop $V_{BE}$. The current through the 20 Ω resistance in milliamperes is ________ (Round off to 2 decimal places).
 
 ![25 V feeds the collector, and the base through 7 kΩ. Emitter through 10 Ω to the output node with 20 Ω to ground. The 5 V Zener goes from the base to the output node](fig:q-gate2023-q59)
-', '**Idea used:** do not believe at once that the Zener is in breakdown. Test it.
+', '**Answer: (C) 250.**
 
-1. **Suppose it is in breakdown.** Then 10 Ω has 5 V: $I_E = 500$ mA. The base needs $I_B = \dfrac{500}{100} = 5$ mA.
-2. The 20 Ω would have 10 V, and the base would be at 15 V. The 7 kΩ gives only $\dfrac{25 - 15}{7} = 1.4$ mA. This is less than 5 mA. So the Zener is **off**.
-3. **Zener off:** $25 = 7000I_B + (10 + 20) \times 100I_B = 10000I_B$.
-4. $I_B = 2.5$ mA. $I_E = 100 \times 2.5 = 250$ mA. All of it goes through 20 Ω.
-5. Check: the voltage across the Zener is $0.25 \times 10 = 2.5$ V, below 5 V. It is off. Correct.
+### The idea
+Do not believe the Zener. Suppose it works: then 500 mA would flow and the base would need 5 mA. But the 7 kΩ brings only 1.4. So it is **off**.
 
-**Trap:** (D) 500 mA comes from the wrong guess.
+### This question
+$25 = I_B(7000+100\cdot30)$: 2.5 mA; $I_E = 250$ mA. Option **(C)**.
 
-**Answer: 250 mA** (official range 245 to 255).
+### Why not the others
+- **(D) 500** Zener believed. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**Test: 2.5 V over 10 Ω: less than 5: Zener off ✓.**
+```
 ', 'READY', 'NAT', 245, 255, 3, 'OFFICIAL_KEY', 'gate2023-q59', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The Zener diode in circuit has a breakdown voltage of 5 V. The current gain β of the transistor in the active region in 99. Ignore base-emitter voltage drop...'), stem_md = 'The Zener diode in circuit has a breakdown voltage of 5 V. The current gain β of the transistor in the active region in 99. Ignore base-emitter voltage drop $V_{BE}$. The current through the 20 Ω resistance in milliamperes is ________ (Round off to 2 decimal places).
 
 ![25 V feeds the collector, and the base through 7 kΩ. Emitter through 10 Ω to the output node with 20 Ω to ground. The 5 V Zener goes from the base to the output node](fig:q-gate2023-q59)
-', solution_md = '**Idea used:** do not believe at once that the Zener is in breakdown. Test it.
+', solution_md = '**Answer: (C) 250.**
 
-1. **Suppose it is in breakdown.** Then 10 Ω has 5 V: $I_E = 500$ mA. The base needs $I_B = \dfrac{500}{100} = 5$ mA.
-2. The 20 Ω would have 10 V, and the base would be at 15 V. The 7 kΩ gives only $\dfrac{25 - 15}{7} = 1.4$ mA. This is less than 5 mA. So the Zener is **off**.
-3. **Zener off:** $25 = 7000I_B + (10 + 20) \times 100I_B = 10000I_B$.
-4. $I_B = 2.5$ mA. $I_E = 100 \times 2.5 = 250$ mA. All of it goes through 20 Ω.
-5. Check: the voltage across the Zener is $0.25 \times 10 = 2.5$ V, below 5 V. It is off. Correct.
+### The idea
+Do not believe the Zener. Suppose it works: then 500 mA would flow and the base would need 5 mA. But the 7 kΩ brings only 1.4. So it is **off**.
 
-**Trap:** (D) 500 mA comes from the wrong guess.
+### This question
+$25 = I_B(7000+100\cdot30)$: 2.5 mA; $I_E = 250$ mA. Option **(C)**.
 
-**Answer: 250 mA** (official range 245 to 255).
+### Why not the others
+- **(D) 500** Zener believed. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**Test: 2.5 V over 10 Ω: less than 5: Zener off ✓.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 245, nat_max = 255, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q59', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '59', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -106225,31 +107389,43 @@ $P_1 = \dfrac{\Delta}{\beta x}$, $P_2 = \dfrac{\Delta}{\gamma x}$: $m = \dfrac\g
     VALUES (subj, tid, 'A BJT biasing circuit is shown in the figure, where $V{BE}$ = 0.7 V and β = 100. The Quiescent Point values of $V{CE}$ and $IC$ are respectively', 'A BJT biasing circuit is shown in the figure, where $V_{BE}$ = 0.7 V and β = 100. The Quiescent Point values of $V_{CE}$ and $I_C$ are respectively
 
 ![Voltage divider bias: R1 = 100 kΩ and R2 = 50 kΩ to the base, RC = 2 kΩ, RE = 1 kΩ, supply 12 V](fig:q-gate2024-q42)
-', '**Idea used:** change the divider to its Thevenin circuit. Do not neglect the base current: the divider resistors are large.
+', '**Answer: (A) 4.6 V and 2.46 mA.**
 
-1. $V_{th} = 12 \times \dfrac{50}{150} = 4$ V. $R_{th} = 100 \parallel 50 = 33.3$ kΩ.
-2. $I_B = \dfrac{4 - 0.7}{33.3 + 101 \times 1} = \dfrac{3.3}{134.3} = 0.0246$ mA.
-3. $I_C = 100 \times 0.0246 = 2.46$ mA. $I_E = 2.48$ mA.
-4. $V_{CE} = 12 - 2 \times 2.46 - 1 \times 2.48 = 4.6$ V.
+### The idea
+Divider with large resistors: do not neglect the base current. Take Thevenin.
 
-**Quick test of the options:** $V_{CE} \approx 12 - 3I_C$. For 2.46 mA: 4.6 V. Fits (A).
+### This question, step by step
+1. 4 V behind 33.3 kΩ
+2. $I_B = \dfrac{3.3}{33.3+101} = 24.6\ \mu$A; $I_C = 2.46$ mA
+3. $12-4.92-2.48 = 4.6$ V. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(B)** the right current, wrong voltage. **(C)**, **(D)** base current neglected or part of it. The great trap.
+
+```remember
+**Neglect only if the divider is much smaller than β·R_E.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2024-q42', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A BJT biasing circuit is shown in the figure, where $V{BE}$ = 0.7 V and β = 100. The Quiescent Point values of $V{CE}$ and $IC$ are respectively'), stem_md = 'A BJT biasing circuit is shown in the figure, where $V_{BE}$ = 0.7 V and β = 100. The Quiescent Point values of $V_{CE}$ and $I_C$ are respectively
 
 ![Voltage divider bias: R1 = 100 kΩ and R2 = 50 kΩ to the base, RC = 2 kΩ, RE = 1 kΩ, supply 12 V](fig:q-gate2024-q42)
-', solution_md = '**Idea used:** change the divider to its Thevenin circuit. Do not neglect the base current: the divider resistors are large.
+', solution_md = '**Answer: (A) 4.6 V and 2.46 mA.**
 
-1. $V_{th} = 12 \times \dfrac{50}{150} = 4$ V. $R_{th} = 100 \parallel 50 = 33.3$ kΩ.
-2. $I_B = \dfrac{4 - 0.7}{33.3 + 101 \times 1} = \dfrac{3.3}{134.3} = 0.0246$ mA.
-3. $I_C = 100 \times 0.0246 = 2.46$ mA. $I_E = 2.48$ mA.
-4. $V_{CE} = 12 - 2 \times 2.46 - 1 \times 2.48 = 4.6$ V.
+### The idea
+Divider with large resistors: do not neglect the base current. Take Thevenin.
 
-**Quick test of the options:** $V_{CE} \approx 12 - 3I_C$. For 2.46 mA: 4.6 V. Fits (A).
+### This question, step by step
+1. 4 V behind 33.3 kΩ
+2. $I_B = \dfrac{3.3}{33.3+101} = 24.6\ \mu$A; $I_C = 2.46$ mA
+3. $12-4.92-2.48 = 4.6$ V. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(B)** the right current, wrong voltage. **(C)**, **(D)** base current neglected or part of it. The great trap.
+
+```remember
+**Neglect only if the divider is much smaller than β·R_E.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2024-q42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '42', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -107312,33 +108488,43 @@ Margin 50°: the whole phase must be −130° where the whole gain is 1. The int
     VALUES (subj, tid, 'In the given circuit, the diodes are ideal. The current $I$ through the diode D1 in milliamperes is (rounded off to two decimal places).', 'In the given circuit, the diodes are ideal. The current $I$ through the diode D1 in milliamperes is ____________ (rounded off to two decimal places).
 
 ![10 V through a divider of two 1 kΩ. From its middle: D2 and 1 kΩ to a node. The node has 1 kΩ to ground and D1 from +3 V](fig:q-gate2024-q60)
-', '**Idea used:** suppose that both diodes conduct. Then check the directions of the currents.
+', '**Answer: (B) 1.67.**
 
-1. D1 on: the right node is at 3 V.
-2. Current in the right 1 kΩ to ground: 3 mA.
-3. Left divider as a Thevenin source: 5 V with $1 \parallel 1 = 0.5$ kΩ.
-4. Current through D2: $\dfrac{5 - 3}{0.5 + 1} = 1.33$ mA (positive: D2 conducts).
-5. $I = 3 - 1.33 = 1.67$ mA (positive: D1 conducts).
+### The idea
+D₁ holds the node at 3 V. The resistor to ground wants 3 mA. D₂ brings a part; D₁ gives the rest.
 
-**Trap:** (A) 1.00 uses $\dfrac{5 - 3}{1} = 2$ mA and forgets the 0.5 kΩ of the divider.
+### This question, step by step
+1. Left: 5 V behind 0.5 kΩ, then 1 kΩ: $\dfrac{5-3}{1.5} = 1.33$ mA
+2. $3-1.33 = 1.67$ mA. Option **(B)**.
 
-**Answer: 1.67 mA** (official range 1.64 to 1.70).
+### Why not the others
+- **(C) 3** without D₂. **(D)** added. The great traps.
+- **(A)** forgets the divider''s own 0.5 kΩ.
+
+```remember
+**Positive answers in both diodes ✓.**
+```
 ', 'READY', 'NAT', 1.64, 1.7, 2, 'OFFICIAL_KEY', 'gate2024-q60', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the given circuit, the diodes are ideal. The current $I$ through the diode D1 in milliamperes is (rounded off to two decimal places).'), stem_md = 'In the given circuit, the diodes are ideal. The current $I$ through the diode D1 in milliamperes is ____________ (rounded off to two decimal places).
 
 ![10 V through a divider of two 1 kΩ. From its middle: D2 and 1 kΩ to a node. The node has 1 kΩ to ground and D1 from +3 V](fig:q-gate2024-q60)
-', solution_md = '**Idea used:** suppose that both diodes conduct. Then check the directions of the currents.
+', solution_md = '**Answer: (B) 1.67.**
 
-1. D1 on: the right node is at 3 V.
-2. Current in the right 1 kΩ to ground: 3 mA.
-3. Left divider as a Thevenin source: 5 V with $1 \parallel 1 = 0.5$ kΩ.
-4. Current through D2: $\dfrac{5 - 3}{0.5 + 1} = 1.33$ mA (positive: D2 conducts).
-5. $I = 3 - 1.33 = 1.67$ mA (positive: D1 conducts).
+### The idea
+D₁ holds the node at 3 V. The resistor to ground wants 3 mA. D₂ brings a part; D₁ gives the rest.
 
-**Trap:** (A) 1.00 uses $\dfrac{5 - 3}{1} = 2$ mA and forgets the 0.5 kΩ of the divider.
+### This question, step by step
+1. Left: 5 V behind 0.5 kΩ, then 1 kΩ: $\dfrac{5-3}{1.5} = 1.33$ mA
+2. $3-1.33 = 1.67$ mA. Option **(B)**.
 
-**Answer: 1.67 mA** (official range 1.64 to 1.70).
+### Why not the others
+- **(C) 3** without D₂. **(D)** added. The great traps.
+- **(A)** forgets the divider''s own 0.5 kΩ.
+
+```remember
+**Positive answers in both diodes ✓.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.64, nat_max = 1.7, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2024-q60', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '60', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -107410,33 +108596,45 @@ Margin 50°: the whole phase must be −130° where the whole gain is 1. The int
     VALUES (subj, tid, 'A difference amplifier is shown in the figure. Assume the op-amp to be ideal. The CMRR (in dB) of the difference amplifier is (rounded off to 2 decimal places).', 'A difference amplifier is shown in the figure. Assume the op-amp to be ideal. The CMRR (in dB) of the difference amplifier is __________ (rounded off to 2 decimal places).
 
 ![vin1 through 10.5 kΩ to the − input, feedback 101 kΩ. vin2 through 9.5 kΩ to the + input, 101.5 kΩ from the + input to ground](fig:q-gate2024-q61)
-', '**Idea used:** find the gains $a_1$ and $a_2$ for the two inputs. Then $A_d = \dfrac{a_2 - a_1}{2}$ and $A_{cm} = a_1 + a_2$.
+', '**Answer: (B) 40.51.**
 
-1. $a_1 = -\dfrac{101}{10.5} = -9.619$.
-2. $a_2 = \dfrac{101.5}{9.5 + 101.5} \times \left(1 + \dfrac{101}{10.5}\right) = 0.9144 \times 10.619 = 9.710$.
-3. $A_{cm} = 9.710 - 9.619 = 0.0912$.
-4. $A_d = \dfrac{9.710 + 9.619}{2} = 9.665$.
-5. CMRR $= \dfrac{9.665}{0.0912} = 106$. In dB: $20\log106 = 40.5$ dB.
+### The idea
+The resistors do not match exactly. So a little of the common part comes through. CMRR says how little.
 
-**Remember:** 100 times is 40 dB. So 106 is a little above 40 dB. Unequal resistors make the CMRR poor. With exactly equal ratios it would be infinite.
+### This question, step by step
+1. $a_1 = -9.619$; $a_2 = 9.710$
+2. Common: 0.0912. Difference: mean size 9.665
+3. $20\log106 = 40.5$ dB. Option **(B)**.
 
-**Answer: 40.51 dB** (official range 39.50 to 41.50).
+### Why not the others
+- **(A) 20.26** 10 log. **(C) 46.5** without the half. The great traps.
+- **(D)** no.
+
+```remember
+**1% error in the resistors: only about 40 to 50 dB.**
+```
 ', 'READY', 'NAT', 39.5, 41.5, 3, 'OFFICIAL_KEY', 'gate2024-q61', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A difference amplifier is shown in the figure. Assume the op-amp to be ideal. The CMRR (in dB) of the difference amplifier is (rounded off to 2 decimal places).'), stem_md = 'A difference amplifier is shown in the figure. Assume the op-amp to be ideal. The CMRR (in dB) of the difference amplifier is __________ (rounded off to 2 decimal places).
 
 ![vin1 through 10.5 kΩ to the − input, feedback 101 kΩ. vin2 through 9.5 kΩ to the + input, 101.5 kΩ from the + input to ground](fig:q-gate2024-q61)
-', solution_md = '**Idea used:** find the gains $a_1$ and $a_2$ for the two inputs. Then $A_d = \dfrac{a_2 - a_1}{2}$ and $A_{cm} = a_1 + a_2$.
+', solution_md = '**Answer: (B) 40.51.**
 
-1. $a_1 = -\dfrac{101}{10.5} = -9.619$.
-2. $a_2 = \dfrac{101.5}{9.5 + 101.5} \times \left(1 + \dfrac{101}{10.5}\right) = 0.9144 \times 10.619 = 9.710$.
-3. $A_{cm} = 9.710 - 9.619 = 0.0912$.
-4. $A_d = \dfrac{9.710 + 9.619}{2} = 9.665$.
-5. CMRR $= \dfrac{9.665}{0.0912} = 106$. In dB: $20\log106 = 40.5$ dB.
+### The idea
+The resistors do not match exactly. So a little of the common part comes through. CMRR says how little.
 
-**Remember:** 100 times is 40 dB. So 106 is a little above 40 dB. Unequal resistors make the CMRR poor. With exactly equal ratios it would be infinite.
+### This question, step by step
+1. $a_1 = -9.619$; $a_2 = 9.710$
+2. Common: 0.0912. Difference: mean size 9.665
+3. $20\log106 = 40.5$ dB. Option **(B)**.
 
-**Answer: 40.51 dB** (official range 39.50 to 41.50).
+### Why not the others
+- **(A) 20.26** 10 log. **(C) 46.5** without the half. The great traps.
+- **(D)** no.
+
+```remember
+**1% error in the resistors: only about 40 to 50 dB.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 39.5, nat_max = 41.5, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2024-q61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '61', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -108260,63 +109458,43 @@ $P = 0$, one turn: not zero, so not stable. Option **(D)**.
     VALUES (subj, tid, 'In the circuit, $I{DC}$ is an ideal current source. The transistors $M1$ and $M2$ are assumed to be biased in saturation, wherein $V{in}$ is the input...', 'In the circuit, $I_{DC}$ is an ideal current source. The transistors $M_1$ and $M_2$ are assumed to be biased in saturation, wherein $V_{in}$ is the input signal and $V_{DC}$ is fixed DC voltage. Both transistors have a small signal resistance of $r_{ds}$ and trans-conductance of $g_m$. The small signal output impedance of this circuit is
 
 ![An ideal current source I_DC from V_DD feeds the output node. Below the output node are M2 (gate at V_DC) and then M1 (gate at V_in), in series down to ground](fig:q-gate2025-q38)
-', '**Idea used:** to find an output impedance, switch off the input signal, push a small test current $i$ into the output node and find the voltage $v$ there. This circuit is a **cascode** (one MOSFET standing on another).
+', '**Answer: (C) $g_m r_{ds}^2 + 2r_{ds}$.**
 
-**Small-signal picture**
+### The idea
+A cascode: the upper transistor shields the lower one. A push at the output lifts the middle node a bit; M₂ answers by closing: so the resistance is multiplied.
 
-- Ideal current source $I_{DC}$: open circuit (its current never changes).
-- $V_{in}$ signal $= 0$, so the gate and source of $M_1$ are both at ground. $M_1$ is just the resistance $r_{ds}$.
-- Gate of $M_2$ is at a fixed DC voltage, so its signal voltage is $0$.
+### This question, step by step
+1. Middle: $i\,r_{ds}$; so M₂''s gate voltage is $-i\,r_{ds}$
+2. $v = i\,r_{ds}+(i+g_mi\,r_{ds})r_{ds}$. Option **(C)**.
 
-**Steps**
+### Why not the others
+- **(A)** just in series. The great trap.
+- **(B)**, **(D)** no.
 
-1. The test current $i$ goes down through $M_2$ and then through $M_1$.
-2. Voltage at the source of $M_2$: $v_x = i\,r_{ds}$.
-3. Gate-to-source signal of $M_2$: $v_{gs} = 0 - v_x = -i\,r_{ds}$.
-4. The controlled current of $M_2$ (drain to source): $g_m v_{gs} = -g_m r_{ds}\,i$.
-5. The total current through $M_2$ is $i$, so the part through its own $r_{ds}$ is $i - (-g_m r_{ds}\,i) = i\,(1 + g_m r_{ds})$.
-6. Voltage across $M_2$: $r_{ds} \times i\,(1 + g_m r_{ds}) = i\,(r_{ds} + g_m r_{ds}^2)$.
-7. Total output voltage: $v = i\,r_{ds} + i\,(r_{ds} + g_m r_{ds}^2)$.
-8. $R_{out} = \dfrac{v}{i} = g_m r_{ds}^2 + 2r_{ds}$.
-
-**Quick check:** with $g_m = 0$ the MOSFETs are plain resistances and we get $2r_{ds}$, two in series. Right.
-
-**Without a calculator:** a cascode multiplies the lower resistance by about $g_m r_{ds}$. Only (C) has the product $g_m r_{ds} \times r_{ds}$.
-
-**Trap:** (D) forgets that the ideal current source is infinite but the transistors are in parallel with it.
-
-**Answer: (C).**
+```remember
+**Cascode ≈ g_m r².**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2025-q38', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the circuit, $I{DC}$ is an ideal current source. The transistors $M1$ and $M2$ are assumed to be biased in saturation, wherein $V{in}$ is the input...'), stem_md = 'In the circuit, $I_{DC}$ is an ideal current source. The transistors $M_1$ and $M_2$ are assumed to be biased in saturation, wherein $V_{in}$ is the input signal and $V_{DC}$ is fixed DC voltage. Both transistors have a small signal resistance of $r_{ds}$ and trans-conductance of $g_m$. The small signal output impedance of this circuit is
 
 ![An ideal current source I_DC from V_DD feeds the output node. Below the output node are M2 (gate at V_DC) and then M1 (gate at V_in), in series down to ground](fig:q-gate2025-q38)
-', solution_md = '**Idea used:** to find an output impedance, switch off the input signal, push a small test current $i$ into the output node and find the voltage $v$ there. This circuit is a **cascode** (one MOSFET standing on another).
+', solution_md = '**Answer: (C) $g_m r_{ds}^2 + 2r_{ds}$.**
 
-**Small-signal picture**
+### The idea
+A cascode: the upper transistor shields the lower one. A push at the output lifts the middle node a bit; M₂ answers by closing: so the resistance is multiplied.
 
-- Ideal current source $I_{DC}$: open circuit (its current never changes).
-- $V_{in}$ signal $= 0$, so the gate and source of $M_1$ are both at ground. $M_1$ is just the resistance $r_{ds}$.
-- Gate of $M_2$ is at a fixed DC voltage, so its signal voltage is $0$.
+### This question, step by step
+1. Middle: $i\,r_{ds}$; so M₂''s gate voltage is $-i\,r_{ds}$
+2. $v = i\,r_{ds}+(i+g_mi\,r_{ds})r_{ds}$. Option **(C)**.
 
-**Steps**
+### Why not the others
+- **(A)** just in series. The great trap.
+- **(B)**, **(D)** no.
 
-1. The test current $i$ goes down through $M_2$ and then through $M_1$.
-2. Voltage at the source of $M_2$: $v_x = i\,r_{ds}$.
-3. Gate-to-source signal of $M_2$: $v_{gs} = 0 - v_x = -i\,r_{ds}$.
-4. The controlled current of $M_2$ (drain to source): $g_m v_{gs} = -g_m r_{ds}\,i$.
-5. The total current through $M_2$ is $i$, so the part through its own $r_{ds}$ is $i - (-g_m r_{ds}\,i) = i\,(1 + g_m r_{ds})$.
-6. Voltage across $M_2$: $r_{ds} \times i\,(1 + g_m r_{ds}) = i\,(r_{ds} + g_m r_{ds}^2)$.
-7. Total output voltage: $v = i\,r_{ds} + i\,(r_{ds} + g_m r_{ds}^2)$.
-8. $R_{out} = \dfrac{v}{i} = g_m r_{ds}^2 + 2r_{ds}$.
-
-**Quick check:** with $g_m = 0$ the MOSFETs are plain resistances and we get $2r_{ds}$, two in series. Right.
-
-**Without a calculator:** a cascode multiplies the lower resistance by about $g_m r_{ds}$. Only (C) has the product $g_m r_{ds} \times r_{ds}$.
-
-**Trap:** (D) forgets that the ideal current source is infinite but the transistors are in parallel with it.
-
-**Answer: (C).**
+```remember
+**Cascode ≈ g_m r².**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2025-q38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '38', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -109155,45 +110333,45 @@ Energy can never be below zero. With perfect coupling it can reach zero: when th
     VALUES (subj, tid, 'The op-amps in the following circuit are ideal. The voltage gain of the circuit is (round off to the nearest integer).', 'The op-amps in the following circuit are ideal. The voltage gain of the circuit is ____ (round off to the nearest integer).
 
 ![Two op-amps. Four 10 kΩ resistors run in a chain from ground: ground to the inverting input of op-amp 1, that input to the output of op-amp 1, the output of op-amp 1 to the inverting input of op-amp 2, and that input to the output V_out of op-amp 2. V_in is applied between the two non-inverting inputs, with its + side at op-amp 2 and its − side at op-amp 1](fig:q-gate2025-q56)
-', '**Idea used:** this is the two op-amp instrumentation (difference) amplifier. In an ideal op-amp with negative feedback the two inputs are at the same voltage and take no current. Work out each op-amp in turn.
+', '**Answer: (B) 2.**
 
-Call the voltage at the + input of op-amp 1 $V_1$ and at the + input of op-amp 2 $V_2$. The marks show $V_{in} = V_2 - V_1$.
+### The idea
+Walk the chain from ground. Each op-amp makes its minus input equal to its plus input.
 
-1. Op-amp 1 is a non-inverting amplifier with 10 kΩ to ground and 10 kΩ in feedback: gain $1 + \dfrac{10}{10} = 2$.
-2. Its output: $V_{o1} = 2V_1$.
-3. Op-amp 2: its − input is at $V_2$.
-4. Current from $V_{o1}$ to this point through 10 kΩ equals the current on to $V_{out}$ through 10 kΩ: $\dfrac{V_{o1} - V_2}{10} = \dfrac{V_2 - V_{out}}{10}$.
-5. So $V_{out} = 2V_2 - V_{o1}$.
-6. Put in step 2: $V_{out} = 2V_2 - 2V_1 = 2(V_2 - V_1)$.
-7. Gain $= \dfrac{V_{out}}{V_{in}} = 2$.
+### This question, step by step
+1. Op-amp 1: out = $2V_1$
+2. Current in the last pair: $V_2-2V_1$ over 10 kΩ
+3. $V_{out} = 2V_2-2V_1 = 2V_{in}$. Option **(B)**.
 
-**Quick check:** if both inputs are the same (say 1 V), $V_{o1} = 2$ V and $V_{out} = 2 - 2 = 0$. A difference amplifier must give zero here. Right.
+### Why not the others
+- **(A)** a follower. The great trap.
+- **(C)**, **(D)** no.
 
-**Without a calculator:** all resistors are equal, so every gain is 1 or 2, and the answer is a small whole number.
-
-**Answer: 2, option (B).**
+```remember
+**V₁ cancels as it should: only the difference counts.**
+```
 ', 'READY', 'NAT', 2, 2, 2, 'OFFICIAL_KEY', 'gate2025-q56', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The op-amps in the following circuit are ideal. The voltage gain of the circuit is (round off to the nearest integer).'), stem_md = 'The op-amps in the following circuit are ideal. The voltage gain of the circuit is ____ (round off to the nearest integer).
 
 ![Two op-amps. Four 10 kΩ resistors run in a chain from ground: ground to the inverting input of op-amp 1, that input to the output of op-amp 1, the output of op-amp 1 to the inverting input of op-amp 2, and that input to the output V_out of op-amp 2. V_in is applied between the two non-inverting inputs, with its + side at op-amp 2 and its − side at op-amp 1](fig:q-gate2025-q56)
-', solution_md = '**Idea used:** this is the two op-amp instrumentation (difference) amplifier. In an ideal op-amp with negative feedback the two inputs are at the same voltage and take no current. Work out each op-amp in turn.
+', solution_md = '**Answer: (B) 2.**
 
-Call the voltage at the + input of op-amp 1 $V_1$ and at the + input of op-amp 2 $V_2$. The marks show $V_{in} = V_2 - V_1$.
+### The idea
+Walk the chain from ground. Each op-amp makes its minus input equal to its plus input.
 
-1. Op-amp 1 is a non-inverting amplifier with 10 kΩ to ground and 10 kΩ in feedback: gain $1 + \dfrac{10}{10} = 2$.
-2. Its output: $V_{o1} = 2V_1$.
-3. Op-amp 2: its − input is at $V_2$.
-4. Current from $V_{o1}$ to this point through 10 kΩ equals the current on to $V_{out}$ through 10 kΩ: $\dfrac{V_{o1} - V_2}{10} = \dfrac{V_2 - V_{out}}{10}$.
-5. So $V_{out} = 2V_2 - V_{o1}$.
-6. Put in step 2: $V_{out} = 2V_2 - 2V_1 = 2(V_2 - V_1)$.
-7. Gain $= \dfrac{V_{out}}{V_{in}} = 2$.
+### This question, step by step
+1. Op-amp 1: out = $2V_1$
+2. Current in the last pair: $V_2-2V_1$ over 10 kΩ
+3. $V_{out} = 2V_2-2V_1 = 2V_{in}$. Option **(B)**.
 
-**Quick check:** if both inputs are the same (say 1 V), $V_{o1} = 2$ V and $V_{out} = 2 - 2 = 0$. A difference amplifier must give zero here. Right.
+### Why not the others
+- **(A)** a follower. The great trap.
+- **(C)**, **(D)** no.
 
-**Without a calculator:** all resistors are equal, so every gain is 1 or 2, and the answer is a small whole number.
-
-**Answer: 2, option (B).**
+```remember
+**V₁ cancels as it should: only the difference counts.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 2, nat_max = 2, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2025-q56', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '56', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -110679,27 +111857,21 @@ The repeated $g$ is just an old friend: the square wave between $-k$ and $+k$. O
 What is the voltage gain of the circuit?
 
 *(Round off to two decimal places)*
-', '**Idea used:** the gain of the op-amp is only 105, not infinite. So the inverting input is **not** exactly at ground (no perfect virtual ground), and the gain is a little less than the ideal $-\dfrac{R_f}{R_1}$.
+', '**Answer: (A) −16.67.**
 
-Let the voltage at the inverting input be $v_x$.
+### The idea
+The op-amp is weak: gain only 105. So the minus input is not quite 0, and the ideal −20 is not reached.
 
-1. The op-amp: $V_{out} = -A_0 v_x$, so $v_x = -\dfrac{V_{out}}{105}$.
-2. KCL at the inverting input (no current into the op-amp): $\dfrac{V_{in} - v_x}{5} = \dfrac{v_x - V_{out}}{100}$.
-3. Multiply by 100: $20(V_{in} - v_x) = v_x - V_{out}$.
-4. $20V_{in} = 21v_x - V_{out}$.
-5. Put in step 1: $20V_{in} = -\dfrac{21}{105}V_{out} - V_{out}$.
-6. $\dfrac{21}{105} = 0.2$, so $20V_{in} = -1.2V_{out}$.
-7. Gain: $\dfrac{V_{out}}{V_{in}} = -\dfrac{20}{1.2} = -16.67$.
+### This question
+Ideal ÷ $\left(1+\dfrac{1+20}{105}\right) = \dfrac{-20}{1.2} = -16.67$. Option **(A)**.
 
-**Quick check:** the output is $16.67 \times 0.1 = 1.67$ V, far below the ±15 V supply, so the op-amp is not saturated.
+### Why not the others
+- **(B) −20** ideal. The great trap.
+- **(C)**, **(D)** no.
 
-**Formula to remember:** gain $= \dfrac{-R_f/R_1}{1 + \dfrac{1 + R_f/R_1}{A_0}}$. Here $\dfrac{-20}{1 + 21/105}$.
-
-**Trap:** (B) $-20$ is the gain of an ideal op-amp. A small $A_0$ is given on purpose.
-
-**Without a calculator:** $105 = 5 \times 21$, so the correction is exactly $1/5$, and $20/1.2 = 16.67$.
-
-**Answer: (A).**
+```remember
+**The error is (1 + R_f/R₁) ÷ A.** With $10^5$ it would vanish.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2026-q37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown, the open loop gain of the operational amplifier is $A0 = 105$. What is the voltage gain of the circuit? (Round off to two decimal places)'), stem_md = 'In the circuit shown, the open loop gain of the operational amplifier is $A_0 = 105$.
@@ -110709,27 +111881,21 @@ Let the voltage at the inverting input be $v_x$.
 What is the voltage gain of the circuit?
 
 *(Round off to two decimal places)*
-', solution_md = '**Idea used:** the gain of the op-amp is only 105, not infinite. So the inverting input is **not** exactly at ground (no perfect virtual ground), and the gain is a little less than the ideal $-\dfrac{R_f}{R_1}$.
+', solution_md = '**Answer: (A) −16.67.**
 
-Let the voltage at the inverting input be $v_x$.
+### The idea
+The op-amp is weak: gain only 105. So the minus input is not quite 0, and the ideal −20 is not reached.
 
-1. The op-amp: $V_{out} = -A_0 v_x$, so $v_x = -\dfrac{V_{out}}{105}$.
-2. KCL at the inverting input (no current into the op-amp): $\dfrac{V_{in} - v_x}{5} = \dfrac{v_x - V_{out}}{100}$.
-3. Multiply by 100: $20(V_{in} - v_x) = v_x - V_{out}$.
-4. $20V_{in} = 21v_x - V_{out}$.
-5. Put in step 1: $20V_{in} = -\dfrac{21}{105}V_{out} - V_{out}$.
-6. $\dfrac{21}{105} = 0.2$, so $20V_{in} = -1.2V_{out}$.
-7. Gain: $\dfrac{V_{out}}{V_{in}} = -\dfrac{20}{1.2} = -16.67$.
+### This question
+Ideal ÷ $\left(1+\dfrac{1+20}{105}\right) = \dfrac{-20}{1.2} = -16.67$. Option **(A)**.
 
-**Quick check:** the output is $16.67 \times 0.1 = 1.67$ V, far below the ±15 V supply, so the op-amp is not saturated.
+### Why not the others
+- **(B) −20** ideal. The great trap.
+- **(C)**, **(D)** no.
 
-**Formula to remember:** gain $= \dfrac{-R_f/R_1}{1 + \dfrac{1 + R_f/R_1}{A_0}}$. Here $\dfrac{-20}{1 + 21/105}$.
-
-**Trap:** (B) $-20$ is the gain of an ideal op-amp. A small $A_0$ is given on purpose.
-
-**Without a calculator:** $105 = 5 \times 21$, so the correction is exactly $1/5$, and $20/1.2 = 16.67$.
-
-**Answer: (A).**
+```remember
+**The error is (1 + R_f/R₁) ÷ A.** With $10^5$ it would vanish.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2026-q37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '37', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -111594,30 +112760,22 @@ A linear box has a straight line between voltage and current. The slope is the r
 ![A 5 V supply feeds two branches. Branch 1: 5 kΩ to the node OUT, and from OUT two NMOS switches in series (gates A and B) go to ground; a third NMOS also joins OUT to ground. Branch 2: 10 kΩ to a node that drives the gate of the third NMOS, and an NMOS with gate C joins this node to ground](fig:q-gate2026-q46)
 
 Which of the following is the correct option for Boolean logical expression of the output (OUT), and the maximum possible power (P) consumed by the circuit?
-', '**Idea used:** an ideal NMOS is a closed switch when its gate is 1 and an open switch when its gate is 0. OUT is 0 when there is any closed path from OUT to ground, otherwise the resistor pulls it up to 1. Power is taken from the supply only when a resistor has a closed path to ground.
+', '**Answer: (D) OUT = $\overline{AB}\,C$, P = 7.5 mW.**
 
-**Logic**
+### The idea
+OUT falls when any way to ground is closed: A and B together, or the third switch, which is driven by $\bar C$.
 
-1. Transistor C with the 10 kΩ resistor is an inverter. Its output node is $\overline{C}$.
-2. This node drives the third NMOS. So the third NMOS is closed when $\overline{C} = 1$, that is $C = 0$.
-3. OUT is pulled to 0 by A and B in series (when $AB = 1$) **or** by the third NMOS (when $\overline{C} = 1$).
-4. OUT $= \overline{AB + \overline{C}}$.
-5. De Morgan: OUT $= \overline{AB}\cdot C$.
+### This question, step by step
+1. OUT = $\overline{AB+\bar C} = \overline{AB}\cdot C$
+2. Power: both branches closed for A = B = C = 1: $\dfrac{25}{5}+\dfrac{25}{10} = 7.5$ mW. Option **(D)**.
 
-**Maximum power**
+### Why not the others
+- **(A)** the right logic, but only 5 mW. The great trap.
+- **(B)**, **(C)** wrong logic.
 
-6. The 5 kΩ branch takes power when OUT = 0: $\dfrac{5^2}{5\text{ k}} = 5$ mW.
-7. The 10 kΩ branch takes power when $C = 1$: $\dfrac{5^2}{10\text{ k}} = 2.5$ mW.
-8. Can both happen together? $C = 1$ opens the third NMOS, but $A = B = 1$ still pulls OUT to 0. Yes, for $A = B = C = 1$.
-9. Maximum power $= 5 + 2.5 = 7.5$ mW.
-
-So the logic of step 5 together with 7.5 mW is option (D).
-
-**Trap:** option (A) has the **same logic** as (D), written in another form. The power decides: 5 mW is not the maximum.
-
-**Without a calculator:** $25/5 = 5$ and $25/10 = 2.5$, in mW because V²/kΩ = mW.
-
-**Answer: (D).**
+```remember
+**V²/R with kΩ gives mW.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2026-q46', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The MOSFET switches shown in the circuit are ideal. Which of the following is the correct option for Boolean logical expression of the output (OUT), and the...'), stem_md = 'The MOSFET switches shown in the circuit are ideal.
@@ -111625,30 +112783,22 @@ So the logic of step 5 together with 7.5 mW is option (D).
 ![A 5 V supply feeds two branches. Branch 1: 5 kΩ to the node OUT, and from OUT two NMOS switches in series (gates A and B) go to ground; a third NMOS also joins OUT to ground. Branch 2: 10 kΩ to a node that drives the gate of the third NMOS, and an NMOS with gate C joins this node to ground](fig:q-gate2026-q46)
 
 Which of the following is the correct option for Boolean logical expression of the output (OUT), and the maximum possible power (P) consumed by the circuit?
-', solution_md = '**Idea used:** an ideal NMOS is a closed switch when its gate is 1 and an open switch when its gate is 0. OUT is 0 when there is any closed path from OUT to ground, otherwise the resistor pulls it up to 1. Power is taken from the supply only when a resistor has a closed path to ground.
+', solution_md = '**Answer: (D) OUT = $\overline{AB}\,C$, P = 7.5 mW.**
 
-**Logic**
+### The idea
+OUT falls when any way to ground is closed: A and B together, or the third switch, which is driven by $\bar C$.
 
-1. Transistor C with the 10 kΩ resistor is an inverter. Its output node is $\overline{C}$.
-2. This node drives the third NMOS. So the third NMOS is closed when $\overline{C} = 1$, that is $C = 0$.
-3. OUT is pulled to 0 by A and B in series (when $AB = 1$) **or** by the third NMOS (when $\overline{C} = 1$).
-4. OUT $= \overline{AB + \overline{C}}$.
-5. De Morgan: OUT $= \overline{AB}\cdot C$.
+### This question, step by step
+1. OUT = $\overline{AB+\bar C} = \overline{AB}\cdot C$
+2. Power: both branches closed for A = B = C = 1: $\dfrac{25}{5}+\dfrac{25}{10} = 7.5$ mW. Option **(D)**.
 
-**Maximum power**
+### Why not the others
+- **(A)** the right logic, but only 5 mW. The great trap.
+- **(B)**, **(C)** wrong logic.
 
-6. The 5 kΩ branch takes power when OUT = 0: $\dfrac{5^2}{5\text{ k}} = 5$ mW.
-7. The 10 kΩ branch takes power when $C = 1$: $\dfrac{5^2}{10\text{ k}} = 2.5$ mW.
-8. Can both happen together? $C = 1$ opens the third NMOS, but $A = B = 1$ still pulls OUT to 0. Yes, for $A = B = C = 1$.
-9. Maximum power $= 5 + 2.5 = 7.5$ mW.
-
-So the logic of step 5 together with 7.5 mW is option (D).
-
-**Trap:** option (A) has the **same logic** as (D), written in another form. The power decides: 5 mW is not the maximum.
-
-**Without a calculator:** $25/5 = 5$ and $25/10 = 2.5$, in mW because V²/kΩ = mW.
-
-**Answer: (D).**
+```remember
+**V²/R with kΩ gives mW.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2026-q46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '46', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
