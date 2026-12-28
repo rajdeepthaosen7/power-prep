@@ -13913,11 +13913,20 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 1. Generating stations
 2. Transmission systems
 3. Distribution networks
-', '**Idea used:** the three parts of a power system — see *The power system and the grid → What is a power system?*
+', '**Answer: (D) 1, 2 and 3.**
 
-Energy is produced in generating stations, carried in bulk by the transmission system and spread to the consumers by the distribution network. A power system needs all three.
+### The idea
+Make it, carry it far, hand it out: generation, transmission, distribution.
 
-**Answer: (D) 1, 2 and 3.**
+### This question
+All three: option **(D)**.
+
+### Why not the others
+**(A)** the trap: distribution seems small, but most of the lines and most of the losses lie there.
+
+```remember
+**11 kV made → 400 kV carried → 230 V in the house.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2020-122', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following are the main parts of a power system? 1. Generating stations 2. Transmission systems 3. Distribution networks'), stem_md = 'Which of the following are the main parts of a power system?
@@ -13925,11 +13934,20 @@ Energy is produced in generating stations, carried in bulk by the transmission s
 1. Generating stations
 2. Transmission systems
 3. Distribution networks
-', solution_md = '**Idea used:** the three parts of a power system — see *The power system and the grid → What is a power system?*
+', solution_md = '**Answer: (D) 1, 2 and 3.**
 
-Energy is produced in generating stations, carried in bulk by the transmission system and spread to the consumers by the distribution network. A power system needs all three.
+### The idea
+Make it, carry it far, hand it out: generation, transmission, distribution.
 
-**Answer: (D) 1, 2 and 3.**
+### This question
+All three: option **(D)**.
+
+### Why not the others
+**(A)** the trap: distribution seems small, but most of the lines and most of the losses lie there.
+
+```remember
+**11 kV made → 400 kV carried → 230 V in the house.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2020-122', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2020'), '122', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -13955,31 +13973,37 @@ Energy is produced in generating stations, carried in bulk by the transmission s
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The main function of electric power system is to', 'The main function of electric power system is to
-', '**Idea used:** the main function of a power system — see *The power system and the grid → What is a power system?*
+', '**Answer: (A) transmit energy with maximum efficiency.**
 
-A power system converts energy to electrical form and delivers (transmits) it to the consumers, as efficiently as possible.
+### The idea
+A power system brings energy from where it is made to where it is needed, with little lost on the way.
 
-- (B) and (D) say **minimum** efficiency: nobody designs for minimum efficiency. Wrong.
-- (C) Electrical energy is not stored in bulk in a power system; it is produced as it is used. Wrong.
-- (A) is the only sensible choice.
+### This question
+Option **(A)**.
 
-**Option elimination is enough here:** two options have "minimum efficiency", one has "store".
+### Why not the others
+**(B)**, **(D)** *minimum* efficiency: nobody wants that. **(C)** AC cannot be stored: made and used in the same moment. The trap.
 
-**Answer: (A).**
+```remember
+**Read the small word: maximum or minimum.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2021-97', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The main function of electric power system is to'), stem_md = 'The main function of electric power system is to
-', solution_md = '**Idea used:** the main function of a power system — see *The power system and the grid → What is a power system?*
+', solution_md = '**Answer: (A) transmit energy with maximum efficiency.**
 
-A power system converts energy to electrical form and delivers (transmits) it to the consumers, as efficiently as possible.
+### The idea
+A power system brings energy from where it is made to where it is needed, with little lost on the way.
 
-- (B) and (D) say **minimum** efficiency: nobody designs for minimum efficiency. Wrong.
-- (C) Electrical energy is not stored in bulk in a power system; it is produced as it is used. Wrong.
-- (A) is the only sensible choice.
+### This question
+Option **(A)**.
 
-**Option elimination is enough here:** two options have "minimum efficiency", one has "store".
+### Why not the others
+**(B)**, **(D)** *minimum* efficiency: nobody wants that. **(C)** AC cannot be stored: made and used in the same moment. The trap.
 
-**Answer: (A).**
+```remember
+**Read the small word: maximum or minimum.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2021-97', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2021'), '97', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14011,15 +14035,20 @@ A power system converts energy to electrical form and delivers (transmits) it to
 3. Better hydro / thermal / nuclear / renewable co-ordination and energy conservation
 
 Which of the above statements are correct?
-', '**Idea used:** advantages of a large interconnected grid — see *The power system and the grid → The grid: why we interconnect*.
+', '**Answer: (A) 1 and 3 only.**
 
-1. **True.** A big grid has a huge rotating mass and many generators sharing any change of load, so the frequency is held much better.
-2. **False as written.** Because the peaks of different areas come at different times (diversity) and reserves are shared, a grid lets a **smaller** installed capacity meet the **same** demand, or the **same** capacity meet a **higher** demand. "Same capacity can meet lower demands" turns the advantage upside down (and is no advantage at all).
-3. **True.** Hydro, thermal, nuclear and renewable plants anywhere in the country can be scheduled together, so water, coal and fuel are saved.
+### The idea
+A big grid is like a joint family purse: many share each shock. So the frequency is steadier (1) and each source can be used at its best hour: water in the evening, sun at noon (3).
 
-**Answer: (A) 1 and 3 only.**
+### This question
+2 is turned round: the same capacity can meet **higher** demands, for the peaks do not come together. Option **(A)**.
 
-*Note:* statement 2 is a reversed form of a textbook advantage; read such statements word by word.
+### Why not the others
+**(D)** reads over the word *lower*. The great trap.
+
+```remember
+**Interconnection: less reserve, more reach.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2019-121', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following statements for a large national interconnected grid: 1. Better load frequency control 2. Same total installed capacity can meet lower...'), stem_md = 'Consider the following statements for a large national interconnected grid:
@@ -14029,15 +14058,20 @@ Which of the above statements are correct?
 3. Better hydro / thermal / nuclear / renewable co-ordination and energy conservation
 
 Which of the above statements are correct?
-', solution_md = '**Idea used:** advantages of a large interconnected grid — see *The power system and the grid → The grid: why we interconnect*.
+', solution_md = '**Answer: (A) 1 and 3 only.**
 
-1. **True.** A big grid has a huge rotating mass and many generators sharing any change of load, so the frequency is held much better.
-2. **False as written.** Because the peaks of different areas come at different times (diversity) and reserves are shared, a grid lets a **smaller** installed capacity meet the **same** demand, or the **same** capacity meet a **higher** demand. "Same capacity can meet lower demands" turns the advantage upside down (and is no advantage at all).
-3. **True.** Hydro, thermal, nuclear and renewable plants anywhere in the country can be scheduled together, so water, coal and fuel are saved.
+### The idea
+A big grid is like a joint family purse: many share each shock. So the frequency is steadier (1) and each source can be used at its best hour: water in the evening, sun at noon (3).
 
-**Answer: (A) 1 and 3 only.**
+### This question
+2 is turned round: the same capacity can meet **higher** demands, for the peaks do not come together. Option **(A)**.
 
-*Note:* statement 2 is a reversed form of a textbook advantage; read such statements word by word.
+### Why not the others
+**(D)** reads over the word *lower*. The great trap.
+
+```remember
+**Interconnection: less reserve, more reach.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2019-121', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2019'), '121', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14063,19 +14097,39 @@ Which of the above statements are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a power system, due to interconnection or grid formation and transmission line redundancy, the ability to serve all power demands without failure over...', 'In a power system, due to interconnection or grid formation and transmission line redundancy, the ability to serve all power demands without failure over long periods of time, is due to
-', '**Idea used:** the meaning of reliability — see *The power system and the grid → Reliability, reserve and quality*.
+', '**Answer: (B) Power system reliability.**
 
-"Serving all demands without failure over long periods of time" is the definition of **reliability**. Quality is about the shape of the supply (voltage, frequency, harmonics). Reserve capacity is only one of the means used to get reliability.
+### The idea
+**Reliability:** is it there whenever I need it? **Quality:** is it good (voltage, frequency, clean wave)?
 
-**Answer: (B) Power system reliability.**
+### This question
+*Without failure over long periods*: reliability: option **(B)**.
+
+### Why not the others
+- **(A)** about how good, not how sure. The great trap.
+- **(D)** one means to reach it. **(C)** no.
+
+```remember
+**Reliable = always there. Quality = well shaped.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2020-131', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a power system, due to interconnection or grid formation and transmission line redundancy, the ability to serve all power demands without failure over...'), stem_md = 'In a power system, due to interconnection or grid formation and transmission line redundancy, the ability to serve all power demands without failure over long periods of time, is due to
-', solution_md = '**Idea used:** the meaning of reliability — see *The power system and the grid → Reliability, reserve and quality*.
+', solution_md = '**Answer: (B) Power system reliability.**
 
-"Serving all demands without failure over long periods of time" is the definition of **reliability**. Quality is about the shape of the supply (voltage, frequency, harmonics). Reserve capacity is only one of the means used to get reliability.
+### The idea
+**Reliability:** is it there whenever I need it? **Quality:** is it good (voltage, frequency, clean wave)?
 
-**Answer: (B) Power system reliability.**
+### This question
+*Without failure over long periods*: reliability: option **(B)**.
+
+### Why not the others
+- **(A)** about how good, not how sure. The great trap.
+- **(D)** one means to reach it. **(C)** no.
+
+```remember
+**Reliable = always there. Quality = well shaped.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2020-131', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2020'), '131', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14315,19 +14369,37 @@ $$\text{diversity} = \frac{\text{sum of single maxima}}{\text{common maximum}}\g
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Fixed and semi-fixed costs being independent of the amount of energy generated are also called', 'Fixed and semi-fixed costs being independent of the amount of energy generated are also called
-', '**Idea used:** the parts of the annual cost — see *Cost of generation and tariffs → The costs of a power station*.
+', '**Answer: (D) standing costs.**
 
-Fixed costs (interest, depreciation, taxes) and semi-fixed costs (depending on the maximum demand) have to be paid even if the plant produces nothing. Together they are the **standing charges (standing costs)**. Operating or running costs depend on the energy generated.
+### The idea
+Even if the plant stands still, interest, taxes and salaries must be paid: **standing** charges. Coal is paid only when running.
 
-**Answer: (D) standing costs.**
+### This question
+Independent of energy: option **(D)**.
+
+### Why not the others
+**(C)**, **(B)** grow with every kWh: the opposite. **(A)** no.
+
+```remember
+**Like a phone bill: rent (standing) + calls (running).**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2025-132', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fixed and semi-fixed costs being independent of the amount of energy generated are also called'), stem_md = 'Fixed and semi-fixed costs being independent of the amount of energy generated are also called
-', solution_md = '**Idea used:** the parts of the annual cost — see *Cost of generation and tariffs → The costs of a power station*.
+', solution_md = '**Answer: (D) standing costs.**
 
-Fixed costs (interest, depreciation, taxes) and semi-fixed costs (depending on the maximum demand) have to be paid even if the plant produces nothing. Together they are the **standing charges (standing costs)**. Operating or running costs depend on the energy generated.
+### The idea
+Even if the plant stands still, interest, taxes and salaries must be paid: **standing** charges. Coal is paid only when running.
 
-**Answer: (D) standing costs.**
+### This question
+Independent of energy: option **(D)**.
+
+### Why not the others
+**(C)**, **(B)** grow with every kWh: the opposite. **(A)** no.
+
+```remember
+**Like a phone bill: rent (standing) + calls (running).**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2025-132', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2025'), '132', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14782,13 +14854,20 @@ ESP efficiency: above **99%**. Place: after the air preheater, before the ID fan
 1. The boiler must be capable of quick starting and loading.
 2. The boiler should have no joints exposed to flames.
 3. The boiler must be capable of burning low ash content coal efficiently.
-', '**Idea used:** the requirements of a good boiler — see *Steam (thermal) power plants → Boiler*.
+', '**Answer: (D) 1, 2 and 3.**
 
-1. Quick starting and loading lets the boiler follow changes of load. **Required.**
-2. Joints in the direct flame get overheated and weaken. **Required: no joints exposed to flames.**
-3. The boiler must burn its fuel efficiently (complete combustion, maximum steam per kg of fuel). This statement is taken from the same textbook list of requirements.
+### The idea
+A good boiler comes up quickly when the load rises, has no weak spots in the fire, and burns its coal well.
 
-**Answer: (D) 1, 2 and 3** (the answer given in the commonly used keys; no official key in hand).
+### This question
+All three: option **(D)**.
+
+### Why not the others
+**(A)** the trap: point 3 speaks of *low ash* coal, while Indian coal is rich in ash; still it must burn good coal well.
+
+```remember
+**Joints leak first where it is hottest:** so keep them out of the flames.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2020-121', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following statements regarding steam boilers are correct? 1. The boiler must be capable of quick starting and loading. 2. The boiler should...'), stem_md = 'Which of the following statements regarding steam boilers are correct?
@@ -14796,13 +14875,20 @@ ESP efficiency: above **99%**. Place: after the air preheater, before the ID fan
 1. The boiler must be capable of quick starting and loading.
 2. The boiler should have no joints exposed to flames.
 3. The boiler must be capable of burning low ash content coal efficiently.
-', solution_md = '**Idea used:** the requirements of a good boiler — see *Steam (thermal) power plants → Boiler*.
+', solution_md = '**Answer: (D) 1, 2 and 3.**
 
-1. Quick starting and loading lets the boiler follow changes of load. **Required.**
-2. Joints in the direct flame get overheated and weaken. **Required: no joints exposed to flames.**
-3. The boiler must burn its fuel efficiently (complete combustion, maximum steam per kg of fuel). This statement is taken from the same textbook list of requirements.
+### The idea
+A good boiler comes up quickly when the load rises, has no weak spots in the fire, and burns its coal well.
 
-**Answer: (D) 1, 2 and 3** (the answer given in the commonly used keys; no official key in hand).
+### This question
+All three: option **(D)**.
+
+### Why not the others
+**(A)** the trap: point 3 speaks of *low ash* coal, while Indian coal is rich in ash; still it must burn good coal well.
+
+```remember
+**Joints leak first where it is hottest:** so keep them out of the flames.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2020-121', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2020'), '121', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14828,23 +14914,37 @@ ESP efficiency: above **99%**. Place: after the air preheater, before the ID fan
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which one of the following statements is correct regarding superheaters in steam power plants?', 'Which one of the following statements is correct regarding superheaters in steam power plants?
-', '**Idea used:** why superheating takes a big share of the heat at high pressure — see *Steam (thermal) power plants → Superheater*.
+', '**Answer: (A) More than 40% of the total heat is absorbed in the superheaters.**
 
-Heat given to water in a boiler goes into three jobs: warming the water, boiling it (latent heat) and superheating the steam. As the pressure rises, the **latent heat becomes smaller** (it is zero at the critical point). Modern utility boilers work at very high pressure and very high final steam temperature, so the **superheating share becomes large: more than 40 %** of the total heat.
+### The idea
+Heat has three jobs: warm the water, boil it, make the steam hotter still. The higher the pressure, the **less** boiling costs (at the critical point nothing). So the share of superheating grows.
 
-**Option logic:** (B), (C) and (D) all say "less than …", and (C) and (D) are already inside (B). If any of them were true, (B) would be true too, giving more than one correct answer. Only (A) stands alone.
+### This question
+High pressure: more than 40%: option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+**(B)**, **(C)**, **(D)** true for old low-pressure boilers. The great trap.
+
+```remember
+**High pressure: little boiling heat, much superheat.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'ese-2024-113', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following statements is correct regarding superheaters in steam power plants?'), stem_md = 'Which one of the following statements is correct regarding superheaters in steam power plants?
-', solution_md = '**Idea used:** why superheating takes a big share of the heat at high pressure — see *Steam (thermal) power plants → Superheater*.
+', solution_md = '**Answer: (A) More than 40% of the total heat is absorbed in the superheaters.**
 
-Heat given to water in a boiler goes into three jobs: warming the water, boiling it (latent heat) and superheating the steam. As the pressure rises, the **latent heat becomes smaller** (it is zero at the critical point). Modern utility boilers work at very high pressure and very high final steam temperature, so the **superheating share becomes large: more than 40 %** of the total heat.
+### The idea
+Heat has three jobs: warm the water, boil it, make the steam hotter still. The higher the pressure, the **less** boiling costs (at the critical point nothing). So the share of superheating grows.
 
-**Option logic:** (B), (C) and (D) all say "less than …", and (C) and (D) are already inside (B). If any of them were true, (B) would be true too, giving more than one correct answer. Only (A) stands alone.
+### This question
+High pressure: more than 40%: option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+**(B)**, **(C)**, **(D)** true for old low-pressure boilers. The great trap.
+
+```remember
+**High pressure: little boiling heat, much superheat.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'ese-2024-113', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2024'), '113', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14870,33 +14970,41 @@ Heat given to water in a boiler goes into three jobs: warming the water, boiling
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A steam power station of 100 MW capacity uses coal of calorific value of 6400 kcal/kg. The thermal efficiency of the station is 30% and electrical...', 'A steam power station of 100 MW capacity uses coal of calorific value of 6400 kcal/kg. The thermal efficiency of the station is 30% and electrical generation efficiency is 92%. When the station is working at full load, the coal required per hour will be nearly
-', '**Idea used:** coal per hour $= P\times860/(\eta_{overall}\times CV)$ — see *Steam (thermal) power plants → Efficiency, heat rate and coal consumption* (Example 1).
+', '**Answer: (B) 48·7 tonnes.**
 
-- Overall efficiency $= 0.30\times0.92 = 0.276$.
-- Electrical energy in one hour $= 100\,000$ kWh $= 100\,000\times860 = 8.6\times10^7$ kcal.
-- Heat needed from coal $= 8.6\times10^7/0.276 \approx 3.116\times10^8$ kcal.
-- Coal $= 3.116\times10^8/6400 \approx 48\,690$ kg $\approx 48.7$ tonnes.
+### The idea
+Go backwards: electricity needed, divided by the efficiency = heat; divided by the heat per kilo = coal.
 
-**Without a calculator:** $860/6400 = 0.134$; so coal $= \dfrac{100\,000\times0.134}{0.276}$ kg. Now $0.134/0.276 \approx 0.49$ (since $0.276\times0.5 = 0.138$, a little more than 0.134). So about $0.487\times100\,000 \approx 48\,700$ kg.
+### This question, step by step
+1. 100 000 kWh · 860 = $8.6\cdot10^7$ kcal
+2. Efficiency $0.3\cdot0.92 = 0.276$: $3.116\cdot10^8$ kcal
+3. ÷ 6400 = 48 700 kg. Option **(B)**.
 
-**Trap:** using only the thermal efficiency (0.30) gives $8.6\times10^7/(0.30\times6400) = 44.8$ t, which is not an option. Always divide by the **overall** efficiency (thermal × generator); the generator loses a little more, so more coal is needed, not less.
+### Why not the others
+44.8 t (forgets the 92%) would be the great trap. **(A)**, **(C)**, **(D)** no.
 
-**Answer: (B) 48.7 tonnes.**
+```remember
+**1 kWh = 860 kcal.** About half a kilo of coal per kWh.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2025-123', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A steam power station of 100 MW capacity uses coal of calorific value of 6400 kcal/kg. The thermal efficiency of the station is 30% and electrical...'), stem_md = 'A steam power station of 100 MW capacity uses coal of calorific value of 6400 kcal/kg. The thermal efficiency of the station is 30% and electrical generation efficiency is 92%. When the station is working at full load, the coal required per hour will be nearly
-', solution_md = '**Idea used:** coal per hour $= P\times860/(\eta_{overall}\times CV)$ — see *Steam (thermal) power plants → Efficiency, heat rate and coal consumption* (Example 1).
+', solution_md = '**Answer: (B) 48·7 tonnes.**
 
-- Overall efficiency $= 0.30\times0.92 = 0.276$.
-- Electrical energy in one hour $= 100\,000$ kWh $= 100\,000\times860 = 8.6\times10^7$ kcal.
-- Heat needed from coal $= 8.6\times10^7/0.276 \approx 3.116\times10^8$ kcal.
-- Coal $= 3.116\times10^8/6400 \approx 48\,690$ kg $\approx 48.7$ tonnes.
+### The idea
+Go backwards: electricity needed, divided by the efficiency = heat; divided by the heat per kilo = coal.
 
-**Without a calculator:** $860/6400 = 0.134$; so coal $= \dfrac{100\,000\times0.134}{0.276}$ kg. Now $0.134/0.276 \approx 0.49$ (since $0.276\times0.5 = 0.138$, a little more than 0.134). So about $0.487\times100\,000 \approx 48\,700$ kg.
+### This question, step by step
+1. 100 000 kWh · 860 = $8.6\cdot10^7$ kcal
+2. Efficiency $0.3\cdot0.92 = 0.276$: $3.116\cdot10^8$ kcal
+3. ÷ 6400 = 48 700 kg. Option **(B)**.
 
-**Trap:** using only the thermal efficiency (0.30) gives $8.6\times10^7/(0.30\times6400) = 44.8$ t, which is not an option. Always divide by the **overall** efficiency (thermal × generator); the generator loses a little more, so more coal is needed, not less.
+### Why not the others
+44.8 t (forgets the 92%) would be the great trap. **(A)**, **(C)**, **(D)** no.
 
-**Answer: (B) 48.7 tonnes.**
+```remember
+**1 kWh = 860 kcal.** About half a kilo of coal per kWh.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2025-123', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2025'), '123', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14928,12 +15036,20 @@ Heat given to water in a boiler goes into three jobs: warming the water, boiling
 3. SOx emissions are reduced and complete burning of coal occurs
 
 Which of the above advantages are correct?
-', '**Idea used:** supercritical plants — see *Steam (thermal) power plants → Supercritical plants*.
+', '**Answer: (B) 1 and 3 only.**
 
-- Statement 2 says NOx is **completely eliminated**. A supercritical plant burns less coal per kWh, so it emits **less** NOx, but never zero. **False.** This removes (A), (C) and (D).
-- Statements 1 and 3 are the listed advantages: low-grade coal can be used, more complete burning, lower SOx per unit.
+### The idea
+Above 221 bar water turns to steam without boiling. More efficiency, so less coal per kWh, so less of every gas.
 
-**Answer: (B) 1 and 3 only.**
+### This question
+2 says *completely* eliminated: false; less is not none. Without 2 only (B) is left. Option **(B)**.
+
+### Why not the others
+**(D)** takes all good news at once. The trap.
+
+```remember
+**Words like *completely*, *never*, *always*: mostly false.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2025-125', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The advantages of supercritical steam power plants are 1. low grade fossil fuels can be used 2. NOx emissions are completely eliminated 3. SOx emissions are...'), stem_md = 'The advantages of supercritical steam power plants are
@@ -14943,12 +15059,20 @@ Which of the above advantages are correct?
 3. SOx emissions are reduced and complete burning of coal occurs
 
 Which of the above advantages are correct?
-', solution_md = '**Idea used:** supercritical plants — see *Steam (thermal) power plants → Supercritical plants*.
+', solution_md = '**Answer: (B) 1 and 3 only.**
 
-- Statement 2 says NOx is **completely eliminated**. A supercritical plant burns less coal per kWh, so it emits **less** NOx, but never zero. **False.** This removes (A), (C) and (D).
-- Statements 1 and 3 are the listed advantages: low-grade coal can be used, more complete burning, lower SOx per unit.
+### The idea
+Above 221 bar water turns to steam without boiling. More efficiency, so less coal per kWh, so less of every gas.
 
-**Answer: (B) 1 and 3 only.**
+### This question
+2 says *completely* eliminated: false; less is not none. Without 2 only (B) is left. Option **(B)**.
+
+### Why not the others
+**(D)** takes all good news at once. The trap.
+
+```remember
+**Words like *completely*, *never*, *always*: mostly false.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2025-125', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2025'), '125', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15050,27 +15174,39 @@ Three letters in the formula, three words in option **(D)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A large hydropower station has a head of 324 m and an average flow of 1370 m³/s. The reservoir of water behind the dams and dikes is composed of series of...', 'A large hydropower station has a head of 324 m and an average flow of 1370 m³/s. The reservoir of water behind the dams and dikes is composed of series of lakes covering an area of 6400 km². What is the available hydraulic power?
-', '**Idea used:** $P = \rho g Q H$ — see *Hydroelectric power plants → How much power?* (and the trap about the reservoir area).
+', '**Answer: (B) 4350 MW.**
 
-$$P = 1000\times9.81\times1370\times324\ \text{W}$$
+### The idea
+Falling water: weight per second × height.
 
-**Without a calculator:** take $g = 10$: $10\times1370\times324 = 4\,438\,800$ kW $\approx 4440$ MW. Reduce by 2 % (for 9.81): about 4350 MW. The options differ by factors of 10 and 1000, so only the size matters: **4350 MW**.
+### This question
+$1000\cdot9.81\cdot1370\cdot324 = 4.35\cdot10^9$ W = 4350 MW. Option **(B)**.
 
-The lake area (6400 km²) is extra data; hydraulic power needs only flow and head.
+### Why not the others
+- **(A)**, **(C)**, **(D)** wrong unit. The trap.
+- The lake area is not needed: it says how **long**, not how strong.
 
-**Answer: (B) 4350 MW.**
+```remember
+**P (kW) ≈ 10 · Q · H.** 10·1370·324 = 4.4 million kW.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2024-125', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A large hydropower station has a head of 324 m and an average flow of 1370 m³/s. The reservoir of water behind the dams and dikes is composed of series of...'), stem_md = 'A large hydropower station has a head of 324 m and an average flow of 1370 m³/s. The reservoir of water behind the dams and dikes is composed of series of lakes covering an area of 6400 km². What is the available hydraulic power?
-', solution_md = '**Idea used:** $P = \rho g Q H$ — see *Hydroelectric power plants → How much power?* (and the trap about the reservoir area).
+', solution_md = '**Answer: (B) 4350 MW.**
 
-$$P = 1000\times9.81\times1370\times324\ \text{W}$$
+### The idea
+Falling water: weight per second × height.
 
-**Without a calculator:** take $g = 10$: $10\times1370\times324 = 4\,438\,800$ kW $\approx 4440$ MW. Reduce by 2 % (for 9.81): about 4350 MW. The options differ by factors of 10 and 1000, so only the size matters: **4350 MW**.
+### This question
+$1000\cdot9.81\cdot1370\cdot324 = 4.35\cdot10^9$ W = 4350 MW. Option **(B)**.
 
-The lake area (6400 km²) is extra data; hydraulic power needs only flow and head.
+### Why not the others
+- **(A)**, **(C)**, **(D)** wrong unit. The trap.
+- The lake area is not needed: it says how **long**, not how strong.
 
-**Answer: (B) 4350 MW.**
+```remember
+**P (kW) ≈ 10 · Q · H.** 10·1370·324 = 4.4 million kW.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2024-125', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2024'), '125', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15238,23 +15374,39 @@ High head **Pelton**, medium **Francis**, low **Kaplan**. Specific speed goes th
     VALUES (subj, tid, 'THEORY', 'Statement (I): Reaction turbines are generally used for sites with high head and low flow. Statement (II): Kaplan and Francis turbines are reaction turbines.', '**Statement (I):** Reaction turbines are generally used for sites with high head and low flow.
 
 **Statement (II):** Kaplan and Francis turbines are reaction turbines.
-', '**Idea used:** impulse and reaction turbines — see *Hydroelectric power plants → Impulse and reaction turbines* (and the trap there).
+', '**Answer: (D) Statement (I) is false but Statement (II) is true.**
 
-- **Statement (I):** high head and low flow is the field of the **Pelton** (impulse) turbine. Reaction turbines are used for medium and low heads with large flows. **False.**
-- **Statement (II):** Kaplan and Francis runners work fully immersed in water and are driven by the pressure drop across them: both are reaction turbines. **True.**
+### The idea
+**High head, little water:** a jet hits cups: Pelton, impulse. **Low head, much water:** the wheel stands wholly in the water: Francis, Kaplan, reaction.
 
-**Answer: (D).**
+### This question
+I gives reaction the place of Pelton: false. II true. Option **(D)**.
+
+### Why not the others
+**(A)** the trap: II is true and pulls I along.
+
+```remember
+**From high to low head: Pelton, Francis, Kaplan.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2019-146', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Statement (I): Reaction turbines are generally used for sites with high head and low flow. Statement (II): Kaplan and Francis turbines are reaction turbines.'), stem_md = '**Statement (I):** Reaction turbines are generally used for sites with high head and low flow.
 
 **Statement (II):** Kaplan and Francis turbines are reaction turbines.
-', solution_md = '**Idea used:** impulse and reaction turbines — see *Hydroelectric power plants → Impulse and reaction turbines* (and the trap there).
+', solution_md = '**Answer: (D) Statement (I) is false but Statement (II) is true.**
 
-- **Statement (I):** high head and low flow is the field of the **Pelton** (impulse) turbine. Reaction turbines are used for medium and low heads with large flows. **False.**
-- **Statement (II):** Kaplan and Francis runners work fully immersed in water and are driven by the pressure drop across them: both are reaction turbines. **True.**
+### The idea
+**High head, little water:** a jet hits cups: Pelton, impulse. **Low head, much water:** the wheel stands wholly in the water: Francis, Kaplan, reaction.
 
-**Answer: (D).**
+### This question
+I gives reaction the place of Pelton: false. II true. Option **(D)**.
+
+### Why not the others
+**(A)** the trap: II is true and pulls I along.
+
+```remember
+**From high to low head: Pelton, Francis, Kaplan.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2019-146', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2019'), '146', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15280,19 +15432,39 @@ High head **Pelton**, medium **Francis**, low **Kaplan**. Specific speed goes th
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which type of hydro turbine is totally embedded in the fluid and powered from the pressure drop across the device?', 'Which type of hydro turbine is totally embedded in the fluid and powered from the pressure drop across the device?
-', '**Idea used:** reaction turbines — see *Hydroelectric power plants → Impulse and reaction turbines*.
+', '**Answer: (B) Reaction turbine only.**
 
-A reaction turbine''s runner is completely filled with water in a closed casing and is driven by the drop of pressure across it. An impulse turbine (Pelton) is driven by a free jet in open air at atmospheric pressure, so its runner is not embedded in the water and there is no pressure drop across it. "Squirrel cage" is an induction-motor rotor, not a turbine.
+### The idea
+Reaction: the wheel is **filled** with water, the pressure falls while passing through it. Impulse: a free jet in open air.
 
-**Answer: (B) Reaction turbine only.**
+### This question
+Totally embedded, pressure drop: option **(B)**.
+
+### Why not the others
+- **(A)** no pressure drop on the wheel. The great trap.
+- **(D)**, **(C)** no.
+
+```remember
+**Impulse: speed pushes. Reaction: pressure pushes.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2023-108', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which type of hydro turbine is totally embedded in the fluid and powered from the pressure drop across the device?'), stem_md = 'Which type of hydro turbine is totally embedded in the fluid and powered from the pressure drop across the device?
-', solution_md = '**Idea used:** reaction turbines — see *Hydroelectric power plants → Impulse and reaction turbines*.
+', solution_md = '**Answer: (B) Reaction turbine only.**
 
-A reaction turbine''s runner is completely filled with water in a closed casing and is driven by the drop of pressure across it. An impulse turbine (Pelton) is driven by a free jet in open air at atmospheric pressure, so its runner is not embedded in the water and there is no pressure drop across it. "Squirrel cage" is an induction-motor rotor, not a turbine.
+### The idea
+Reaction: the wheel is **filled** with water, the pressure falls while passing through it. Impulse: a free jet in open air.
 
-**Answer: (B) Reaction turbine only.**
+### This question
+Totally embedded, pressure drop: option **(B)**.
+
+### Why not the others
+- **(A)** no pressure drop on the wheel. The great trap.
+- **(D)**, **(C)** no.
+
+```remember
+**Impulse: speed pushes. Reaction: pressure pushes.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2023-108', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2023'), '108', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15320,25 +15492,41 @@ A reaction turbine''s runner is completely filled with water in a closed casing 
     VALUES (subj, tid, 'THEORY', 'The specific rotational speed ($Ns$) for a water turbine is where, $Pt$ is output in metric hp, $N$ is actual rotational speed of the turbine and $H$ is...', 'The specific rotational speed ($N_s$) for a water turbine is
 
 where, $P_t$ is output in metric hp, $N$ is actual rotational speed of the turbine and $H$ is effective head in metres.
-', '**Idea used:** $N_s = N\sqrt P/H^{5/4}$ — see *Hydroelectric power plants → Specific speed*.
+', '**Answer: (C) $\dfrac{N\sqrt{P_t}}{H^{1.25}}$.**
 
-The speed $N$ appears directly (not under a root), the power under a square root, and the head to the power $5/4 = 1.25$ in the denominator.
+### The idea
+Specific speed = the speed of a small copy of the turbine that gives 1 hp under 1 m head. It is a **speed**, so N stands plain.
 
-**Memory check:** specific speed is "a speed", so $N$ itself must be in the numerator, not $\sqrt N$. That removes (B) and (D). Between $H^{1.25}$ and $H^{2.25}$, the correct power is $5/4 = 1.25$.
+### This question
+$N$ plain, $\sqrt P$, $H^{5/4}$: option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(A)** 2.25. The great trap.
+- **(B)**, **(D)** root over N.
+
+```remember
+**Pelton small (10–50), Francis middle, Kaplan large (300–1000).**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2025-122', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The specific rotational speed ($Ns$) for a water turbine is where, $Pt$ is output in metric hp, $N$ is actual rotational speed of the turbine and $H$ is...'), stem_md = 'The specific rotational speed ($N_s$) for a water turbine is
 
 where, $P_t$ is output in metric hp, $N$ is actual rotational speed of the turbine and $H$ is effective head in metres.
-', solution_md = '**Idea used:** $N_s = N\sqrt P/H^{5/4}$ — see *Hydroelectric power plants → Specific speed*.
+', solution_md = '**Answer: (C) $\dfrac{N\sqrt{P_t}}{H^{1.25}}$.**
 
-The speed $N$ appears directly (not under a root), the power under a square root, and the head to the power $5/4 = 1.25$ in the denominator.
+### The idea
+Specific speed = the speed of a small copy of the turbine that gives 1 hp under 1 m head. It is a **speed**, so N stands plain.
 
-**Memory check:** specific speed is "a speed", so $N$ itself must be in the numerator, not $\sqrt N$. That removes (B) and (D). Between $H^{1.25}$ and $H^{2.25}$, the correct power is $5/4 = 1.25$.
+### This question
+$N$ plain, $\sqrt P$, $H^{5/4}$: option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(A)** 2.25. The great trap.
+- **(B)**, **(D)** root over N.
+
+```remember
+**Pelton small (10–50), Francis middle, Kaplan large (300–1000).**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2025-122', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2025'), '122', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15364,27 +15552,39 @@ The speed $N$ appears directly (not under a root), the power under a square root
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which material is used in controlling chain reaction in a nuclear reactor?', 'Which material is used in controlling chain reaction in a nuclear reactor?
-', '**Idea used:** the parts of a reactor — see *Nuclear, gas turbine and diesel plants → Parts of a nuclear reactor*.
+', '**Answer: (C) Boron.**
 
-The chain reaction is controlled by **control rods** that absorb neutrons. They are made of **boron** (or cadmium, hafnium).
+### The idea
+Each split throws out neutrons that split more. To hold it back one must **swallow** neutrons. Boron does that greedily: control rods.
 
-- Thorium is a (fertile) fuel.
-- Heavy water is a moderator (and coolant): it slows neutrons, it does not absorb them.
-- Beryllium is a moderator/reflector.
+### This question
+Option **(C)**.
 
-**Answer: (C) Boron.**
+### Why not the others
+- **(B) Heavy water** slows neutrons down, does not swallow: moderator. The great trap.
+- **(D)** reflects, **(A)** fuel to be.
+
+```remember
+**Absorb: boron, cadmium. Slow down: graphite, heavy water.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1996-boron', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which material is used in controlling chain reaction in a nuclear reactor?'), stem_md = 'Which material is used in controlling chain reaction in a nuclear reactor?
-', solution_md = '**Idea used:** the parts of a reactor — see *Nuclear, gas turbine and diesel plants → Parts of a nuclear reactor*.
+', solution_md = '**Answer: (C) Boron.**
 
-The chain reaction is controlled by **control rods** that absorb neutrons. They are made of **boron** (or cadmium, hafnium).
+### The idea
+Each split throws out neutrons that split more. To hold it back one must **swallow** neutrons. Boron does that greedily: control rods.
 
-- Thorium is a (fertile) fuel.
-- Heavy water is a moderator (and coolant): it slows neutrons, it does not absorb them.
-- Beryllium is a moderator/reflector.
+### This question
+Option **(C)**.
 
-**Answer: (C) Boron.**
+### Why not the others
+- **(B) Heavy water** slows neutrons down, does not swallow: moderator. The great trap.
+- **(D)** reflects, **(A)** fuel to be.
+
+```remember
+**Absorb: boron, cadmium. Slow down: graphite, heavy water.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1996-boron', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '1.36', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15410,19 +15610,37 @@ The chain reaction is controlled by **control rods** that absorb neutrons. They 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which one of the following is not an example of renewable energy?', 'Which one of the following is not an example of renewable energy?
-', '**Idea used:** renewable and non-renewable sources — see *Solar, wind and other renewables → Renewable and non-renewable sources*.
+', '**Answer: (D) Nuclear.**
 
-Nuclear fuel (uranium) is a limited mineral stock; it is low-carbon but **not renewable**. Solar, wind and geothermal are refilled by nature.
+### The idea
+Renewable: nature refills it as fast as we use it. Uranium is dug up and then gone.
 
-**Answer: (D) Nuclear.**
+### This question
+Option **(D)**.
+
+### Why not the others
+**(C) Geothermal** also comes from the ground, but the heat flows on: the trap.
+
+```remember
+**Nuclear: low carbon, yes. Renewable, no.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2022-96', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following is not an example of renewable energy?'), stem_md = 'Which one of the following is not an example of renewable energy?
-', solution_md = '**Idea used:** renewable and non-renewable sources — see *Solar, wind and other renewables → Renewable and non-renewable sources*.
+', solution_md = '**Answer: (D) Nuclear.**
 
-Nuclear fuel (uranium) is a limited mineral stock; it is low-carbon but **not renewable**. Solar, wind and geothermal are refilled by nature.
+### The idea
+Renewable: nature refills it as fast as we use it. Uranium is dug up and then gone.
 
-**Answer: (D) Nuclear.**
+### This question
+Option **(D)**.
+
+### Why not the others
+**(C) Geothermal** also comes from the ground, but the heat flows on: the trap.
+
+```remember
+**Nuclear: low carbon, yes. Renewable, no.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2022-96', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2022'), '96', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15448,25 +15666,37 @@ Nuclear fuel (uranium) is a limited mineral stock; it is low-carbon but **not re
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which one of the following power plants is the least reliable?', 'Which one of the following power plants is the least reliable?
-', '**Idea used:** reliability of renewable sources — see *Solar, wind and other renewables → Reliability of renewable sources*.
+', '**Answer: (C) Wind.**
 
-- Geothermal runs steadily all the time: most reliable.
-- Tides follow the moon and can be predicted years ahead.
-- Solar output follows the known day–night cycle (clouds add some uncertainty).
-- **Wind** changes from minute to minute and may stop for days; it is the hardest to predict.
+### The idea
+How well can one foretell it? The earth''s heat is always there. Tides follow the moon. The sun rises daily. Wind comes and goes as it likes.
 
-**Answer: (C) Wind.**
+### This question
+Option **(C)**.
+
+### Why not the others
+**(B) Solar** the trap: nothing at night, but known beforehand. **(A)**, **(D)** steadier.
+
+```remember
+**Order: geothermal, tidal, solar, wind.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2021-106', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following power plants is the least reliable?'), stem_md = 'Which one of the following power plants is the least reliable?
-', solution_md = '**Idea used:** reliability of renewable sources — see *Solar, wind and other renewables → Reliability of renewable sources*.
+', solution_md = '**Answer: (C) Wind.**
 
-- Geothermal runs steadily all the time: most reliable.
-- Tides follow the moon and can be predicted years ahead.
-- Solar output follows the known day–night cycle (clouds add some uncertainty).
-- **Wind** changes from minute to minute and may stop for days; it is the hardest to predict.
+### The idea
+How well can one foretell it? The earth''s heat is always there. Tides follow the moon. The sun rises daily. Wind comes and goes as it likes.
 
-**Answer: (C) Wind.**
+### This question
+Option **(C)**.
+
+### Why not the others
+**(B) Solar** the trap: nothing at night, but known beforehand. **(A)**, **(D)** steadier.
+
+```remember
+**Order: geothermal, tidal, solar, wind.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2021-106', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2021'), '106', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15492,19 +15722,39 @@ Nuclear fuel (uranium) is a limited mineral stock; it is low-carbon but **not re
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a photovoltaic system, there is a thermally generated small reverse saturation current which flows even in the absence of light, called', 'In a photovoltaic system, there is a thermally generated small reverse saturation current which flows even in the absence of light, called
-', '**Idea used:** the equivalent circuit of a solar cell — see *Solar, wind and other renewables → The equivalent circuit*.
+', '**Answer: (D) Dark current.**
 
-The reverse saturation current $I_0$ of the cell''s p-n junction is produced by heat, not by light, so it flows even in the dark. It is called the **dark current**. The photon (light-generated) current is the one that needs light.
+### The idea
+A solar cell is a diode. Warmth alone always frees a few carriers, so a tiny reverse current flows even at night.
 
-**Answer: (D) Dark current.**
+### This question
+*Even in the absence of light*: dark: option **(D)**.
+
+### Why not the others
+- **(C) Leakage** runs over the edges, through $R_{sh}$. The trap.
+- **(A)** needs light. **(B)** no.
+
+```remember
+**Heat → dark current. Light → photocurrent.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2020-130', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a photovoltaic system, there is a thermally generated small reverse saturation current which flows even in the absence of light, called'), stem_md = 'In a photovoltaic system, there is a thermally generated small reverse saturation current which flows even in the absence of light, called
-', solution_md = '**Idea used:** the equivalent circuit of a solar cell — see *Solar, wind and other renewables → The equivalent circuit*.
+', solution_md = '**Answer: (D) Dark current.**
 
-The reverse saturation current $I_0$ of the cell''s p-n junction is produced by heat, not by light, so it flows even in the dark. It is called the **dark current**. The photon (light-generated) current is the one that needs light.
+### The idea
+A solar cell is a diode. Warmth alone always frees a few carriers, so a tiny reverse current flows even at night.
 
-**Answer: (D) Dark current.**
+### This question
+*Even in the absence of light*: dark: option **(D)**.
+
+### Why not the others
+- **(C) Leakage** runs over the edges, through $R_{sh}$. The trap.
+- **(A)** needs light. **(B)** no.
+
+```remember
+**Heat → dark current. Light → photocurrent.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2020-130', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2020'), '130', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15530,33 +15780,39 @@ The reverse saturation current $I_0$ of the cell''s p-n junction is produced by 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The fill factor of a photovoltaic module is 0·8. A single cell in a module has an open circuit voltage of 0·6 V and short circuit current of 8 A. The module...', 'The fill factor of a photovoltaic module is 0·8. A single cell in a module has an open circuit voltage of 0·6 V and short circuit current of 8 A. The module has 48 cells connected in series. If the voltage at maximum power is 0·9 times open circuit voltage, the current at maximum power is
-', '**Idea used:** fill factor $FF = V_{mp}I_{mp}/(V_{oc}I_{sc})$ and cells in series — see *Solar, wind and other renewables → The I-V curve and the key numbers* (Example 1).
+', '**Answer: (B) 7·11 A.**
 
-- Module: $V_{oc} = 48\times0.6 = 28.8$ V; $I_{sc} = 8$ A (series cells carry the same current).
-- $V_{mp} = 0.9\times28.8 = 25.92$ V.
+### The idea
+Fill factor = real peak power ÷ (open voltage × short current).
 
-$$I_{mp} = \frac{FF\,V_{oc}I_{sc}}{V_{mp}} = \frac{0.8\times28.8\times8}{25.92} = 7.11\ \text{A}$$
+### This question
+Per cell: $0.8\cdot0.6\cdot8 = 0.54\cdot I$: $I = \dfrac{0.8\cdot8}{0.9} = 7.11$ A. Option **(B)**.
 
-**Without a calculator:** $V_{oc}/V_{mp} = 1/0.9$, so $I_{mp} = I_{sc}\times\dfrac{0.8}{0.9} = 8\times\dfrac89 = \dfrac{64}{9} = 7.11$ A. The 48 cells and 0.6 V cancel out completely.
+### Why not the others
+- **(C) 6.32** and 6.4 (forgets the 0.9). The trap.
+- **(A)** above the short-circuit current: impossible. **(D)** no.
 
-**Check:** $I_{mp}$ must be less than $I_{sc} = 8$ A, which removes (A).
-
-**Answer: (B) 7.11 A.**
+```remember
+**In series the current is that of one cell:** the 48 cancel.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2021-103', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The fill factor of a photovoltaic module is 0·8. A single cell in a module has an open circuit voltage of 0·6 V and short circuit current of 8 A. The module...'), stem_md = 'The fill factor of a photovoltaic module is 0·8. A single cell in a module has an open circuit voltage of 0·6 V and short circuit current of 8 A. The module has 48 cells connected in series. If the voltage at maximum power is 0·9 times open circuit voltage, the current at maximum power is
-', solution_md = '**Idea used:** fill factor $FF = V_{mp}I_{mp}/(V_{oc}I_{sc})$ and cells in series — see *Solar, wind and other renewables → The I-V curve and the key numbers* (Example 1).
+', solution_md = '**Answer: (B) 7·11 A.**
 
-- Module: $V_{oc} = 48\times0.6 = 28.8$ V; $I_{sc} = 8$ A (series cells carry the same current).
-- $V_{mp} = 0.9\times28.8 = 25.92$ V.
+### The idea
+Fill factor = real peak power ÷ (open voltage × short current).
 
-$$I_{mp} = \frac{FF\,V_{oc}I_{sc}}{V_{mp}} = \frac{0.8\times28.8\times8}{25.92} = 7.11\ \text{A}$$
+### This question
+Per cell: $0.8\cdot0.6\cdot8 = 0.54\cdot I$: $I = \dfrac{0.8\cdot8}{0.9} = 7.11$ A. Option **(B)**.
 
-**Without a calculator:** $V_{oc}/V_{mp} = 1/0.9$, so $I_{mp} = I_{sc}\times\dfrac{0.8}{0.9} = 8\times\dfrac89 = \dfrac{64}{9} = 7.11$ A. The 48 cells and 0.6 V cancel out completely.
+### Why not the others
+- **(C) 6.32** and 6.4 (forgets the 0.9). The trap.
+- **(A)** above the short-circuit current: impossible. **(D)** no.
 
-**Check:** $I_{mp}$ must be less than $I_{sc} = 8$ A, which removes (A).
-
-**Answer: (B) 7.11 A.**
+```remember
+**In series the current is that of one cell:** the 48 cancel.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2021-103', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2021'), '103', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15586,15 +15842,21 @@ $$I_{mp} = \frac{FF\,V_{oc}I_{sc}}{V_{mp}} = \frac{0.8\times28.8\times8}{25.92} 
 ![PV module equivalent circuit (redrawn in the standard form): light current source, diode, shunt resistance Rsh and series resistance Rs](fig:q-ese2021-104)
 
 The requirements for more power production are
-', '**Idea used:** what each element of the PV model does — see *Solar, wind and other renewables → The equivalent circuit*.
+', '**Answer: (C) $I_L$ maximum, $R_s$ small, $R_{sh}$ large.**
 
-- $I_L$ is the current made by light: **more is better** → removes (B) and (D).
-- $R_s$ is in series with the output: the load current flows through it and loses voltage and power → it should be **small**.
-- $R_{sh}$ is a leakage path across the cell: a small $R_{sh}$ would steal current from the load → it should be **large**.
+### The idea
+Light makes a current. $R_s$ lies in its way: should be small. $R_{sh}$ is a side leak: should be large.
 
-An ideal cell has $R_s = 0$ and $R_{sh} = \infty$.
+### This question
+Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(A)** both resistances exchanged. The great trap.
+- **(B)**, **(D)** least light: no.
+
+```remember
+**In the way: small. Beside: large.** Holds for every source.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2021-104', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The equivalent circuit of a photovoltaic module is presented below: The requirements for more power production are'), stem_md = 'The equivalent circuit of a photovoltaic module is presented below:
@@ -15602,15 +15864,21 @@ An ideal cell has $R_s = 0$ and $R_{sh} = \infty$.
 ![PV module equivalent circuit (redrawn in the standard form): light current source, diode, shunt resistance Rsh and series resistance Rs](fig:q-ese2021-104)
 
 The requirements for more power production are
-', solution_md = '**Idea used:** what each element of the PV model does — see *Solar, wind and other renewables → The equivalent circuit*.
+', solution_md = '**Answer: (C) $I_L$ maximum, $R_s$ small, $R_{sh}$ large.**
 
-- $I_L$ is the current made by light: **more is better** → removes (B) and (D).
-- $R_s$ is in series with the output: the load current flows through it and loses voltage and power → it should be **small**.
-- $R_{sh}$ is a leakage path across the cell: a small $R_{sh}$ would steal current from the load → it should be **large**.
+### The idea
+Light makes a current. $R_s$ lies in its way: should be small. $R_{sh}$ is a side leak: should be large.
 
-An ideal cell has $R_s = 0$ and $R_{sh} = \infty$.
+### This question
+Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(A)** both resistances exchanged. The great trap.
+- **(B)**, **(D)** least light: no.
+
+```remember
+**In the way: small. Beside: large.** Holds for every source.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2021-104', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2021'), '104', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15640,25 +15908,39 @@ An ideal cell has $R_s = 0$ and $R_{sh} = \infty$.
     VALUES (subj, tid, 'THEORY', 'Statement (I): The power available from wind is directly proportional to $V^3$ where $V$ is the velocity. Statement (II): Drag type wind turbines have lower...', '**Statement (I):** The power available from wind is directly proportional to $V^3$ where $V$ is the velocity.
 
 **Statement (II):** Drag type wind turbines have lower speeds and high torque capabilities.
-', '**Idea used:** power in the wind and the two kinds of wind turbine — see *Solar, wind and other renewables → Wind power*.
+', '**Answer: (B) Both true, but (II) does not explain (I).**
 
-- **Statement (I):** $P = \tfrac12\rho AV^3$, so $P \propto V^3$. **True.**
-- **Statement (II):** in a drag-type rotor (Savonius, water-pumping windmill) the wind just pushes the blades, so the blades cannot move faster than the wind: **low speed, high torque**. **True.**
-- **Is (II) the reason for (I)?** No. $P\propto V^3$ comes from the kinetic energy of the moving air ($\tfrac12 V^2$ per kg) times the mass flow ($\rho AV$ per second); it has nothing to do with the turbine type.
+### The idea
+I: more wind brings more air **and** each bit of it with more energy: $V\cdot V^2 = V^3$. II: a drag rotor is pushed like a sail: slow, but strong: for water pumps.
 
-**Answer: (B).**
+### This question
+Both true. *V³ because drag turbines are slow*? No. Option **(B)**.
+
+### Why not the others
+**(A)** the great trap: test with *because*.
+
+```remember
+**Double the wind: eight times the power.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2017-150', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Statement (I): The power available from wind is directly proportional to $V^3$ where $V$ is the velocity. Statement (II): Drag type wind turbines have lower...'), stem_md = '**Statement (I):** The power available from wind is directly proportional to $V^3$ where $V$ is the velocity.
 
 **Statement (II):** Drag type wind turbines have lower speeds and high torque capabilities.
-', solution_md = '**Idea used:** power in the wind and the two kinds of wind turbine — see *Solar, wind and other renewables → Wind power*.
+', solution_md = '**Answer: (B) Both true, but (II) does not explain (I).**
 
-- **Statement (I):** $P = \tfrac12\rho AV^3$, so $P \propto V^3$. **True.**
-- **Statement (II):** in a drag-type rotor (Savonius, water-pumping windmill) the wind just pushes the blades, so the blades cannot move faster than the wind: **low speed, high torque**. **True.**
-- **Is (II) the reason for (I)?** No. $P\propto V^3$ comes from the kinetic energy of the moving air ($\tfrac12 V^2$ per kg) times the mass flow ($\rho AV$ per second); it has nothing to do with the turbine type.
+### The idea
+I: more wind brings more air **and** each bit of it with more energy: $V\cdot V^2 = V^3$. II: a drag rotor is pushed like a sail: slow, but strong: for water pumps.
 
-**Answer: (B).**
+### This question
+Both true. *V³ because drag turbines are slow*? No. Option **(B)**.
+
+### Why not the others
+**(A)** the great trap: test with *because*.
+
+```remember
+**Double the wind: eight times the power.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2017-150', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2017'), '150', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15684,23 +15966,39 @@ An ideal cell has $R_s = 0$ and $R_{sh} = \infty$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In wind power, the speed which is considered as the single most important parameter is', 'In wind power, the speed which is considered as the single most important parameter is
-', '**Idea used:** tip speed ratio — see *Solar, wind and other renewables → Tip speed ratio*.
+', '**Answer: (C) Tip speed.**
 
-In wind-turbine design, the **tip speed** (the tip speed ratio $\lambda = \omega R/V$ = speed of the blade tip ÷ wind speed) is treated as the single most important parameter: the power coefficient of a rotor depends on it, and the rotor is designed and controlled to work at its best tip speed ratio.
+### The idea
+What counts is how fast the blade **tip** goes compared with the wind. Too slow: wind slips through. Too fast: the rotor is like a wall. In between lies the best.
 
-**Careful:** the wind speed decides how much power is *available* (it goes as $V^3$), so (A) is tempting. But the question asks for the design parameter "considered as the single most important", which in the wind-energy textbooks is the tip speed. The keys in common use give (C).
+### This question
+Option **(C)**.
 
-**Answer: (C) Tip speed.**
+### Why not the others
+- **(A) Wind speed** gives the power on offer, but is not a choice of the designer. The great trap.
+- **(B)**, **(D)** not the usual word.
+
+```remember
+**Tip speed ratio: three blades, about 7.** At most 59.3% of the wind can be taken (Betz).
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2020-132', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In wind power, the speed which is considered as the single most important parameter is'), stem_md = 'In wind power, the speed which is considered as the single most important parameter is
-', solution_md = '**Idea used:** tip speed ratio — see *Solar, wind and other renewables → Tip speed ratio*.
+', solution_md = '**Answer: (C) Tip speed.**
 
-In wind-turbine design, the **tip speed** (the tip speed ratio $\lambda = \omega R/V$ = speed of the blade tip ÷ wind speed) is treated as the single most important parameter: the power coefficient of a rotor depends on it, and the rotor is designed and controlled to work at its best tip speed ratio.
+### The idea
+What counts is how fast the blade **tip** goes compared with the wind. Too slow: wind slips through. Too fast: the rotor is like a wall. In between lies the best.
 
-**Careful:** the wind speed decides how much power is *available* (it goes as $V^3$), so (A) is tempting. But the question asks for the design parameter "considered as the single most important", which in the wind-energy textbooks is the tip speed. The keys in common use give (C).
+### This question
+Option **(C)**.
 
-**Answer: (C) Tip speed.**
+### Why not the others
+- **(A) Wind speed** gives the power on offer, but is not a choice of the designer. The great trap.
+- **(B)**, **(D)** not the usual word.
+
+```remember
+**Tip speed ratio: three blades, about 7.** At most 59.3% of the wind can be taken (Betz).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2020-132', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2020'), '132', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20795,27 +21093,39 @@ Straight run → **suspension** (hangs, carries weight). End, bend, river crossi
     VALUES (subj, tid, 'THEORY', 'Statement (I): The inorganic materials are used to manufacture suspension insulators for high-voltage overhead lines and bushings on high-voltage...', '**Statement (I):** The inorganic materials are used to manufacture suspension insulators for high-voltage overhead lines and bushings on high-voltage transformers and switchgear.
 
 **Statement (II):** The ceramic and glass materials are formed into a series of flanged discs to decrease the creepage distance along the surface of the complete insulator.
-', '**Idea used:** see *Insulator types and materials → What an insulator must do*.
+', '**Answer: (C) Statement (I) is true, but Statement (II) is false.**
 
-- Statement (I): porcelain and glass (inorganic) are the usual materials for suspension discs and bushings. True.
-- Statement (II): the flanged discs (sheds) are made to **increase** the creepage distance, not decrease it. False.
+### The idea
+The skirts on an insulator make the way along the surface **longer**, so that leakage has far to creep, and keep dry spots in rain.
 
-(The four options are the standard ESE Statement (I)/(II) codes printed once in the booklet.)
+### This question
+I true. II says *decrease*: false. Option **(C)**.
 
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+### Why not the others
+**(A)** reads over *decrease*. The great trap.
+
+```remember
+**Sheds increase the creepage distance.** Dirty or salty air: even more of it.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2021-146', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Statement (I): The inorganic materials are used to manufacture suspension insulators for high-voltage overhead lines and bushings on high-voltage...'), stem_md = '**Statement (I):** The inorganic materials are used to manufacture suspension insulators for high-voltage overhead lines and bushings on high-voltage transformers and switchgear.
 
 **Statement (II):** The ceramic and glass materials are formed into a series of flanged discs to decrease the creepage distance along the surface of the complete insulator.
-', solution_md = '**Idea used:** see *Insulator types and materials → What an insulator must do*.
+', solution_md = '**Answer: (C) Statement (I) is true, but Statement (II) is false.**
 
-- Statement (I): porcelain and glass (inorganic) are the usual materials for suspension discs and bushings. True.
-- Statement (II): the flanged discs (sheds) are made to **increase** the creepage distance, not decrease it. False.
+### The idea
+The skirts on an insulator make the way along the surface **longer**, so that leakage has far to creep, and keep dry spots in rain.
 
-(The four options are the standard ESE Statement (I)/(II) codes printed once in the booklet.)
+### This question
+I true. II says *decrease*: false. Option **(C)**.
 
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+### Why not the others
+**(A)** reads over *decrease*. The great trap.
+
+```remember
+**Sheds increase the creepage distance.** Dirty or salty air: even more of it.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2021-146', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2021'), '146', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20921,49 +21231,45 @@ The 22 kV are not needed.
     VALUES (subj, tid, 'NUMERICAL', 'Consider a three-phase, 50 Hz, 11 kV distribution system. Each of the conductors is suspended by an insulator string having two identical porcelain...', 'Consider a three-phase, 50 Hz, 11 kV distribution system. Each of the conductors is suspended by an insulator string having two identical porcelain insulators. The self capacitance of the insulator is 5 times the shunt capacitance between the link and the ground, as shown in the figure. The voltages across the two insulators are
 
 ![Two discs of capacitance 5C in series from the earthed cross-arm down to the conductor; a capacitance C from the link between them to the tower. e_1 is the voltage across the lower disc, next to the conductor; e_2 across the upper disc, next to the cross-arm.](fig:q-gate2010-42)
-', '**Idea used:** across the string is the **phase** voltage; the disc next to the line takes more (see *Voltage across a string and string efficiency → Why the voltage is not shared equally*).
+', '**Answer: (B) $e_1 = 3.46$ kV, $e_2 = 2.89$ kV.**
 
-```example Working
-:::given $\given{V_L = 11\ \text{kV}},\ \given{m = C/5C = 0.2}$
-:::find $e_1$ (lower), $e_2$ (upper)
-:::step Voltage across the string.
-$V = 11/\sqrt3 = 6.35\ \text{kV}$
-:::step Lower disc in terms of the upper one.
-$e_1 = e_2(1 + m) = 1.2\,e_2$
-:::step Add.
-$e_2 + 1.2e_2 = 2.2e_2 = 6.35 \Rightarrow e_2 = 2.89\ \text{kV}$
-:::step Lower disc.
-$e_1 = 1.2 \times 2.89 = 3.46\ \text{kV}$
-:::answer $\ans{e_1 = 3.46\ \text{kV},\ e_2 = 2.89\ \text{kV}}$
+### The idea
+Over the string lies the **phase** voltage. The disc next to the conductor carries also the current that leaks off to the tower, so it gets more.
+
+### This question, step by step
+1. $\dfrac{11}{\sqrt3} = 6.35$ kV
+2. $e_1 = e_2\left(1+\dfrac15\right)$
+3. $2.2e_2 = 6.35$: 2.89 and 3.46. Option **(B)**.
+
+### Why not the others
+- **(C)**, **(D)** with 11 kV or more. The great trap.
+- **(A)** ratio 1.43: wrong.
+
+```remember
+**Lowest disc: most stress.** Hence the grading ring.
 ```
-
-**Without a calculator:** the two must add to 6.35 kV: only (A) and (B) do. With $m = 0.2$ the ratio is 1.2, which fits (B). (C) wrongly uses the line voltage.
-
-**Answer: (B).** *(Our solution; GATE 2010 key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2010-42', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider a three-phase, 50 Hz, 11 kV distribution system. Each of the conductors is suspended by an insulator string having two identical porcelain...'), stem_md = 'Consider a three-phase, 50 Hz, 11 kV distribution system. Each of the conductors is suspended by an insulator string having two identical porcelain insulators. The self capacitance of the insulator is 5 times the shunt capacitance between the link and the ground, as shown in the figure. The voltages across the two insulators are
 
 ![Two discs of capacitance 5C in series from the earthed cross-arm down to the conductor; a capacitance C from the link between them to the tower. e_1 is the voltage across the lower disc, next to the conductor; e_2 across the upper disc, next to the cross-arm.](fig:q-gate2010-42)
-', solution_md = '**Idea used:** across the string is the **phase** voltage; the disc next to the line takes more (see *Voltage across a string and string efficiency → Why the voltage is not shared equally*).
+', solution_md = '**Answer: (B) $e_1 = 3.46$ kV, $e_2 = 2.89$ kV.**
 
-```example Working
-:::given $\given{V_L = 11\ \text{kV}},\ \given{m = C/5C = 0.2}$
-:::find $e_1$ (lower), $e_2$ (upper)
-:::step Voltage across the string.
-$V = 11/\sqrt3 = 6.35\ \text{kV}$
-:::step Lower disc in terms of the upper one.
-$e_1 = e_2(1 + m) = 1.2\,e_2$
-:::step Add.
-$e_2 + 1.2e_2 = 2.2e_2 = 6.35 \Rightarrow e_2 = 2.89\ \text{kV}$
-:::step Lower disc.
-$e_1 = 1.2 \times 2.89 = 3.46\ \text{kV}$
-:::answer $\ans{e_1 = 3.46\ \text{kV},\ e_2 = 2.89\ \text{kV}}$
+### The idea
+Over the string lies the **phase** voltage. The disc next to the conductor carries also the current that leaks off to the tower, so it gets more.
+
+### This question, step by step
+1. $\dfrac{11}{\sqrt3} = 6.35$ kV
+2. $e_1 = e_2\left(1+\dfrac15\right)$
+3. $2.2e_2 = 6.35$: 2.89 and 3.46. Option **(B)**.
+
+### Why not the others
+- **(C)**, **(D)** with 11 kV or more. The great trap.
+- **(A)** ratio 1.43: wrong.
+
+```remember
+**Lowest disc: most stress.** Hence the grading ring.
 ```
-
-**Without a calculator:** the two must add to 6.35 kV: only (A) and (B) do. With $m = 0.2$ the ratio is 1.2, which fits (B). (C) wrongly uses the line voltage.
-
-**Answer: (B).** *(Our solution; GATE 2010 key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2010-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '42', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21075,19 +21381,37 @@ $e_1 = 1.2 \times 2.89 = 3.46\ \text{kV}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which one of the following does not have an effect on corona?', 'Which one of the following does *not* have an effect on corona?
-', '**Idea used:** corona starts when the surface field exceeds the strength of air; $V_d = m_0g_0\delta r\ln(d/r)$ (see *Corona → Factors that affect corona*).
+', '**Answer: (D) Length of conductor.**
 
-Spacing ($d$), size ($r$) and voltage all appear. The length only multiplies the total loss; it does not decide whether corona occurs.
+### The idea
+Corona begins when the field **at the surface** tears the air. That depends on voltage, thickness and spacing. A longer wire has more of it, but does not start earlier.
 
-**Answer: (D).** *(Our solution; UPSC key not in the dump.)*
+### This question
+Option **(D)**.
+
+### Why not the others
+**(A) Spacing** the trap: has only a weak influence (under the log), but it has one.
+
+```remember
+$V_d = m\,g\,\delta\,r\ln\dfrac dr$. **No length in it.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2017-118', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following does not have an effect on corona?'), stem_md = 'Which one of the following does *not* have an effect on corona?
-', solution_md = '**Idea used:** corona starts when the surface field exceeds the strength of air; $V_d = m_0g_0\delta r\ln(d/r)$ (see *Corona → Factors that affect corona*).
+', solution_md = '**Answer: (D) Length of conductor.**
 
-Spacing ($d$), size ($r$) and voltage all appear. The length only multiplies the total loss; it does not decide whether corona occurs.
+### The idea
+Corona begins when the field **at the surface** tears the air. That depends on voltage, thickness and spacing. A longer wire has more of it, but does not start earlier.
 
-**Answer: (D).** *(Our solution; UPSC key not in the dump.)*
+### This question
+Option **(D)**.
+
+### Why not the others
+**(A) Spacing** the trap: has only a weak influence (under the log), but it has one.
+
+```remember
+$V_d = m\,g\,\delta\,r\ln\dfrac dr$. **No length in it.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2017-118', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2017'), '118', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21120,14 +21444,20 @@ Spacing ($d$), size ($r$) and voltage all appear. The length only multiplies the
 4. It is more prevalent in the middle conductor of a transmission line employing flat conductor configuration.
 
 Which of the above statements are correct?
-', '**Idea used:** see *Corona → Good and bad effects* and *Corona → Factors that affect corona*.
+', '**Answer: (C) 1, 2, 3 and 4.**
 
-- 1: true (RIV and TV interference).
-- 2: true: corona acts like a safety valve and reduces surges.
-- 3: true.
-- 4: true: in a flat arrangement the middle conductor has the highest surface gradient.
+### The idea
+Corona hisses in the radio (1), costs power (3), but also eats up lightning surges (2). In a flat line the middle wire has neighbours on both sides: the strongest field (4).
 
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+### This question
+All: option **(C)**.
+
+### Why not the others
+**(A)** doubts 4. **(D)** forgets the good side, 2. The traps.
+
+```remember
+**Corona: one benefit: it damps surges.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2017-119', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following statements regarding corona: 1. It causes radio interference. 2. It attenuates lightning surges. 3. It causes power loss. 4. It is...'), stem_md = 'Consider the following statements regarding corona:
@@ -21138,14 +21468,20 @@ Which of the above statements are correct?
 4. It is more prevalent in the middle conductor of a transmission line employing flat conductor configuration.
 
 Which of the above statements are correct?
-', solution_md = '**Idea used:** see *Corona → Good and bad effects* and *Corona → Factors that affect corona*.
+', solution_md = '**Answer: (C) 1, 2, 3 and 4.**
 
-- 1: true (RIV and TV interference).
-- 2: true: corona acts like a safety valve and reduces surges.
-- 3: true.
-- 4: true: in a flat arrangement the middle conductor has the highest surface gradient.
+### The idea
+Corona hisses in the radio (1), costs power (3), but also eats up lightning surges (2). In a flat line the middle wire has neighbours on both sides: the strongest field (4).
 
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+### This question
+All: option **(C)**.
+
+### Why not the others
+**(A)** doubts 4. **(D)** forgets the good side, 2. The traps.
+
+```remember
+**Corona: one benefit: it damps surges.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2017-119', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2017'), '119', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21450,19 +21786,37 @@ A larger effective radius also makes the **inductance** smaller. So the line can
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Radio influence voltage (RIV) generated on a transmission line conductor surface is not affected by', 'Radio influence voltage (RIV) generated on a transmission line conductor surface is not affected by
-', '**Idea used:** RIV is produced by corona, which depends on voltage and weather (see *Corona → What corona is*).
+', '**Answer: (D) Nearby radio receivers.**
 
-A radio set nearby **receives** the interference; it does not change what the line produces.
+### The idea
+The line **makes** the noise, the radio only **hears** it.
 
-**Answer: (D).** *(Our solution; UPSC key not in the dump.)*
+### This question
+Listening changes nothing: option **(D)**.
+
+### Why not the others
+**(C) Rain** drops are little points: much more corona. The trap: weather seems unrelated. **(A)**, **(B)** the cause itself.
+
+```remember
+**A line hums louder in rain.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2019-124', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Radio influence voltage (RIV) generated on a transmission line conductor surface is not affected by'), stem_md = 'Radio influence voltage (RIV) generated on a transmission line conductor surface is not affected by
-', solution_md = '**Idea used:** RIV is produced by corona, which depends on voltage and weather (see *Corona → What corona is*).
+', solution_md = '**Answer: (D) Nearby radio receivers.**
 
-A radio set nearby **receives** the interference; it does not change what the line produces.
+### The idea
+The line **makes** the noise, the radio only **hears** it.
 
-**Answer: (D).** *(Our solution; UPSC key not in the dump.)*
+### This question
+Listening changes nothing: option **(D)**.
+
+### Why not the others
+**(C) Rain** drops are little points: much more corona. The trap: weather seems unrelated. **(A)**, **(B)** the cause itself.
+
+```remember
+**A line hums louder in rain.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2019-124', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2019'), '124', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21493,9 +21847,20 @@ A radio set nearby **receives** the interference; it does not change what the li
 2. Current of conductor
 3. Waveform
 4. Condition of surface of conductors, smoothness and dust
-', '**Idea used:** corona depends on the voltage (and its waveform), the conductor surface and the air, not on the current (see *Corona → Factors that affect corona*).
+', '**Answer: (B) 1, 3 and 4 only.**
 
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+### The idea
+Corona is a matter of **voltage**, surface and air. The current makes a magnetic field and heat, not corona.
+
+### This question
+2 is out: option **(B)**.
+
+### Why not the others
+**(C)**, **(D)** contain the current. The great trap. A little: a warm wire dries off, but that is not counted.
+
+```remember
+**Voltage tears the air, current does not.** The peak counts, so the waveform too.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2020-123', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following factors affect Corona? 1. Atmospheric conditions, temperature, humidity, moisture, ice and fog 2. Current of conductor 3. Waveform 4....'), stem_md = 'Which of the following factors affect Corona?
@@ -21504,9 +21869,20 @@ A radio set nearby **receives** the interference; it does not change what the li
 2. Current of conductor
 3. Waveform
 4. Condition of surface of conductors, smoothness and dust
-', solution_md = '**Idea used:** corona depends on the voltage (and its waveform), the conductor surface and the air, not on the current (see *Corona → Factors that affect corona*).
+', solution_md = '**Answer: (B) 1, 3 and 4 only.**
 
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+### The idea
+Corona is a matter of **voltage**, surface and air. The current makes a magnetic field and heat, not corona.
+
+### This question
+2 is out: option **(B)**.
+
+### Why not the others
+**(C)**, **(D)** contain the current. The great trap. A little: a warm wire dries off, but that is not counted.
+
+```remember
+**Voltage tears the air, current does not.** The peak counts, so the waveform too.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2020-123', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2020'), '123', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21532,19 +21908,37 @@ A radio set nearby **receives** the interference; it does not change what the li
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which one of the following statements is not correct regarding bundle conductors?', 'Which one of the following statements is not correct regarding bundle conductors?
-', '**Idea used:** see *Corona → Ways to reduce corona*.
+', '**Answer: (C) Current carrying capacity is decreased.**
 
-Several thinner sub-conductors have more surface to cool and less skin effect than one thick conductor of the same area, so the current-carrying capacity **increases**. (A), (B) and (D) are true.
+### The idea
+Instead of one thick wire several thin ones with gaps: more surface to cool, less skin effect. So it can carry **more**.
 
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+### This question
+(C) is false, so it is the answer.
+
+### Why not the others
+**(A)**, **(B)**, **(D)** true: a bundle acts like one very thick wire: small surface field. The trap: missing the *not*.
+
+```remember
+**Bundle: less field, less corona, less L, more C, more current.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2021-63', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following statements is not correct regarding bundle conductors?'), stem_md = 'Which one of the following statements is not correct regarding bundle conductors?
-', solution_md = '**Idea used:** see *Corona → Ways to reduce corona*.
+', solution_md = '**Answer: (C) Current carrying capacity is decreased.**
 
-Several thinner sub-conductors have more surface to cool and less skin effect than one thick conductor of the same area, so the current-carrying capacity **increases**. (A), (B) and (D) are true.
+### The idea
+Instead of one thick wire several thin ones with gaps: more surface to cool, less skin effect. So it can carry **more**.
 
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+### This question
+(C) is false, so it is the answer.
+
+### Why not the others
+**(A)**, **(B)**, **(D)** true: a bundle acts like one very thick wire: small surface field. The trap: missing the *not*.
+
+```remember
+**Bundle: less field, less corona, less L, more C, more current.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2021-63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2021'), '63', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21570,19 +21964,37 @@ Several thinner sub-conductors have more surface to cool and less skin effect th
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which one of the following is not an advantage in using bundle conductors?', 'Which one of the following is not an advantage in using bundle conductors?
-', '**Idea used:** bundling makes the conductor behave as one of larger radius, which **lowers** the surface voltage gradient (see *Corona → Ways to reduce corona*).
+', '**Answer: (C) Increased voltage gradient.**
 
-Lower surge impedance (D) is an advantage: it raises the surge impedance loading.
+### The idea
+A bundle behaves like one thick wire: the field at the surface **falls**. That is its purpose.
 
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+### This question
+Option **(C)**.
+
+### Why not the others
+**(D)** lower surge impedance is an advantage: the line can carry more. The great trap.
+
+```remember
+$Z_c = \sqrt{L/C}$: **L falls, C rises: Z falls, load rises.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2022-87', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following is not an advantage in using bundle conductors?'), stem_md = 'Which one of the following is not an advantage in using bundle conductors?
-', solution_md = '**Idea used:** bundling makes the conductor behave as one of larger radius, which **lowers** the surface voltage gradient (see *Corona → Ways to reduce corona*).
+', solution_md = '**Answer: (C) Increased voltage gradient.**
 
-Lower surge impedance (D) is an advantage: it raises the surge impedance loading.
+### The idea
+A bundle behaves like one thick wire: the field at the surface **falls**. That is its purpose.
 
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+### This question
+Option **(C)**.
+
+### Why not the others
+**(D)** lower surge impedance is an advantage: the line can carry more. The great trap.
+
+```remember
+$Z_c = \sqrt{L/C}$: **L falls, C rises: Z falls, load rises.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2022-87', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2022'), '87', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21608,19 +22020,37 @@ Lower surge impedance (D) is an advantage: it raises the surge impedance loading
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which one of the following statements is not correct?', 'Which one of the following statements is *not* correct?
-', '**Idea used:** thin air (low $\delta$) breaks down more easily (see *Corona → Factors that affect corona*).
+', '**Answer: (B) The corona loss is less in hilly areas than in plain areas.**
 
-In hilly areas the air pressure and density are lower, so $V_d \propto \delta$ falls and corona loss is **more**, not less. (A), (C) and (D) are true.
+### The idea
+In the hills the air is thinner, and thin air breaks down more easily. So **more** corona.
 
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+### This question
+(B) is false, so it is the answer.
+
+### Why not the others
+**(A)**, **(C)**, **(D)** true. The trap: *cool clean mountain air* sounds good for it.
+
+```remember
+**Thin air, weak insulation.** Same reason for switchgear needing more distance at height.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2023-97', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following statements is not correct?'), stem_md = 'Which one of the following statements is *not* correct?
-', solution_md = '**Idea used:** thin air (low $\delta$) breaks down more easily (see *Corona → Factors that affect corona*).
+', solution_md = '**Answer: (B) The corona loss is less in hilly areas than in plain areas.**
 
-In hilly areas the air pressure and density are lower, so $V_d \propto \delta$ falls and corona loss is **more**, not less. (A), (C) and (D) are true.
+### The idea
+In the hills the air is thinner, and thin air breaks down more easily. So **more** corona.
 
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+### This question
+(B) is false, so it is the answer.
+
+### Why not the others
+**(A)**, **(C)**, **(D)** true. The trap: *cool clean mountain air* sounds good for it.
+
+```remember
+**Thin air, weak insulation.** Same reason for switchgear needing more distance at height.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2023-97', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2023'), '97', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21646,15 +22076,37 @@ In hilly areas the air pressure and density are lower, so $V_d \propto \delta$ f
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which one of the following is correct regarding reduction of corona loss?', 'Which one of the following is correct regarding reduction of corona loss?
-', '**Idea used:** every remedy increases the effective radius (see *Corona → Ways to reduce corona*).
+', '**Answer: (A) large dia conductors, hollow conductors and bundled conductors.**
 
-**Answer: (A).** *(Our solution; UPSC key not in the dump.)*
+### The idea
+Sharp things have strong fields, blunt ones weak. So make the wire look **thick**: really thick, hollow, or a bundle.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+**(B)** *small*. **(C)**, **(D)** *single*. The trap is one wrong word in each.
+
+```remember
+**Large outside radius: that is all.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2024-117', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following is correct regarding reduction of corona loss?'), stem_md = 'Which one of the following is correct regarding reduction of corona loss?
-', solution_md = '**Idea used:** every remedy increases the effective radius (see *Corona → Ways to reduce corona*).
+', solution_md = '**Answer: (A) large dia conductors, hollow conductors and bundled conductors.**
 
-**Answer: (A).** *(Our solution; UPSC key not in the dump.)*
+### The idea
+Sharp things have strong fields, blunt ones weak. So make the wire look **thick**: really thick, hollow, or a bundle.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+**(B)** *small*. **(C)**, **(D)** *single*. The trap is one wrong word in each.
+
+```remember
+**Large outside radius: that is all.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2024-117', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2024'), '117', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21680,39 +22132,39 @@ In hilly areas the air pressure and density are lower, so $V_d \propto \delta$ f
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'If $d$ is the distance between the conductors and $e$ is the Euler''s number, then the maximum critical disruptive voltage occurs when the radius ($r$) of...', 'If $d$ is the distance between the conductors and $e$ is the Euler''s number, then the maximum critical disruptive voltage occurs when the radius ($r$) of the conductors is
-', '**Idea used:** $V_d \propto r\ln(d/r)$; set its derivative to zero (see *Corona → Critical voltages*).
+', '**Answer: (C) $d/e$.**
 
-```example Working
-:::given $\given{V_d = k\,r\ln(d/r)}$, $d$ fixed
-:::find $r$ for maximum $V_d$
-:::step Differentiate with respect to $r$ ($\ln(d/r) = \ln d - \ln r$).
-$\dfrac{dV_d}{dr} = k\left[\ln\dfrac{d}{r} - 1\right]$
-:::step Set to zero.
-$\ln\dfrac{d}{r} = 1 \Rightarrow \dfrac{d}{r} = e$
-:::answer $\ans{r = d/e}$
+### The idea
+Thicker wire: weaker field at first. But too thick, and the wires come too near to each other. In between lies the best.
+
+### This question
+$V\propto r\ln\dfrac dr$; slope zero: $\ln\dfrac dr-1 = 0$: $r = \dfrac de$. Option **(C)**.
+
+### Why not the others
+- **(A)** thicker than the distance: impossible. The trap.
+- **(B)** negative. **(D)** no.
+
+```remember
+**Same e as in the cable: best core radius R/e.**
 ```
-
-(A) and (B) give $r > d$ or a negative value, which are impossible.
-
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2026-53', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If $d$ is the distance between the conductors and $e$ is the Euler''s number, then the maximum critical disruptive voltage occurs when the radius ($r$) of...'), stem_md = 'If $d$ is the distance between the conductors and $e$ is the Euler''s number, then the maximum critical disruptive voltage occurs when the radius ($r$) of the conductors is
-', solution_md = '**Idea used:** $V_d \propto r\ln(d/r)$; set its derivative to zero (see *Corona → Critical voltages*).
+', solution_md = '**Answer: (C) $d/e$.**
 
-```example Working
-:::given $\given{V_d = k\,r\ln(d/r)}$, $d$ fixed
-:::find $r$ for maximum $V_d$
-:::step Differentiate with respect to $r$ ($\ln(d/r) = \ln d - \ln r$).
-$\dfrac{dV_d}{dr} = k\left[\ln\dfrac{d}{r} - 1\right]$
-:::step Set to zero.
-$\ln\dfrac{d}{r} = 1 \Rightarrow \dfrac{d}{r} = e$
-:::answer $\ans{r = d/e}$
+### The idea
+Thicker wire: weaker field at first. But too thick, and the wires come too near to each other. In between lies the best.
+
+### This question
+$V\propto r\ln\dfrac dr$; slope zero: $\ln\dfrac dr-1 = 0$: $r = \dfrac de$. Option **(C)**.
+
+### Why not the others
+- **(A)** thicker than the distance: impossible. The trap.
+- **(B)** negative. **(D)** no.
+
+```remember
+**Same e as in the cable: best core radius R/e.**
 ```
-
-(A) and (B) give $r > d$ or a negative value, which are impossible.
-
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2026-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2026'), '53', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24437,27 +24889,39 @@ At $b = 76$ cm and $t = 25$ °C, $\delta = 1$.
     VALUES (subj, tid, 'THEORY', 'Statement (I): A ''bedding'' is provided over to the metallic sheath in an underground cable. Statement (II): The bedding protects the metallic sheath against...', '**Statement (I):** A ''bedding'' is provided over to the metallic sheath in an underground cable.
 
 **Statement (II):** The bedding protects the metallic sheath against corrosion.
-', '**Idea used:** order of layers and the job of each (see *Cable construction and types → Parts of a cable*).
+', '**Answer: (A) Both true, and (II) explains (I).**
 
-- Statement (I): the bedding (jute or paper tape with compound) goes over the metallic sheath, under the armouring. True.
-- Statement (II): its purpose is to protect the sheath against corrosion and against injury from the armouring. True, and it is the reason the bedding is there.
+### The idea
+From inside out: core, insulation, metal sheath, **bedding**, armour, serving. The bedding is a soft layer between sheath and armour: against rust and against being hurt by the armour.
 
-(The four options are the standard ESE Statement (I)/(II) codes printed once in the booklet.)
+### This question
+Both true, and II is the reason. Option **(A)**.
 
-**Answer: (A).** *(Our solution; UPSC key not in the dump.)*
+### Why not the others
+**(B)** the trap: test with *because*: fits.
+
+```remember
+**Sheath keeps water out, bedding keeps the sheath whole.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2018-128', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Statement (I): A ''bedding'' is provided over to the metallic sheath in an underground cable. Statement (II): The bedding protects the metallic sheath against...'), stem_md = '**Statement (I):** A ''bedding'' is provided over to the metallic sheath in an underground cable.
 
 **Statement (II):** The bedding protects the metallic sheath against corrosion.
-', solution_md = '**Idea used:** order of layers and the job of each (see *Cable construction and types → Parts of a cable*).
+', solution_md = '**Answer: (A) Both true, and (II) explains (I).**
 
-- Statement (I): the bedding (jute or paper tape with compound) goes over the metallic sheath, under the armouring. True.
-- Statement (II): its purpose is to protect the sheath against corrosion and against injury from the armouring. True, and it is the reason the bedding is there.
+### The idea
+From inside out: core, insulation, metal sheath, **bedding**, armour, serving. The bedding is a soft layer between sheath and armour: against rust and against being hurt by the armour.
 
-(The four options are the standard ESE Statement (I)/(II) codes printed once in the booklet.)
+### This question
+Both true, and II is the reason. Option **(A)**.
 
-**Answer: (A).** *(Our solution; UPSC key not in the dump.)*
+### Why not the others
+**(B)** the trap: test with *because*: fits.
+
+```remember
+**Sheath keeps water out, bedding keeps the sheath whole.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2018-128', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2018'), '128', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24489,11 +24953,20 @@ At $b = 76$ cm and $t = 25$ °C, $\delta = 1$.
 3. High dielectric strength
 
 Which of the above properties of insulation are correct while using cables?
-', '**Idea used:** see *Cable construction and types → Parts of a cable*.
+', '**Answer: (C) 2 and 3 only.**
 
-Insulation must have a **high** specific resistance (so the leakage current is small). Statements 2 and 3 are correct.
+### The idea
+Insulation must let nothing through: **high** resistance, high strength, and stand warmth.
 
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+### This question
+1 says *low* resistance: false. Option **(C)**.
+
+### Why not the others
+**(D)** reads over *low*. The great trap.
+
+```remember
+**Low belongs only to: loss angle and permittivity.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2019-125', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following properties regarding insulation for cables: 1. A low specific resistance 2. High temperature withstand 3. High dielectric strength...'), stem_md = 'Consider the following properties regarding insulation for cables:
@@ -24503,11 +24976,20 @@ Insulation must have a **high** specific resistance (so the leakage current is s
 3. High dielectric strength
 
 Which of the above properties of insulation are correct while using cables?
-', solution_md = '**Idea used:** see *Cable construction and types → Parts of a cable*.
+', solution_md = '**Answer: (C) 2 and 3 only.**
 
-Insulation must have a **high** specific resistance (so the leakage current is small). Statements 2 and 3 are correct.
+### The idea
+Insulation must let nothing through: **high** resistance, high strength, and stand warmth.
 
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+### This question
+1 says *low* resistance: false. Option **(C)**.
+
+### Why not the others
+**(D)** reads over *low*. The great trap.
+
+```remember
+**Low belongs only to: loss angle and permittivity.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2019-125', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2019'), '125', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24542,14 +25024,20 @@ Insulation must have a **high** specific resistance (so the leakage current is s
 | S. Ultimate tensile strength of aluminium | 4. 2·71 |
 
 Select the correct answer using the code given below.
-', '**Idea used:** see *Cable construction and types → Parts of a cable*.
+', '**Answer: (B) P-2, Q-3, R-4, S-1.**
 
-1. Specific gravities have no unit: copper 8.89, aluminium 2.71. So P-2, R-4.
-2. Tensile strengths are in kg/mm²: hard-drawn copper about 40, aluminium about 15. So Q-3, S-1.
+### The idea
+Copper: heavy and strong. Aluminium: light and weak. Specific gravity has no unit.
 
-**Without a calculator:** copper is heavier and stronger than aluminium; only (B) gives copper the larger number in both rows.
+### This question
+Copper 8.89 and 40 kg/mm²; aluminium 2.71 and 15 kg/mm²: option **(B)**.
 
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+### Why not the others
+**(A)**, **(C)**, **(D)** put a kg/mm² where a bare number belongs. That alone solves it.
+
+```remember
+**Copper is 3.3 times as heavy, but conducts only 1.6 times as well:** so aluminium for lines.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2026-54', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the following Lists regarding cable conductors: | List-I (Property) | List-II (Value) | |---|---| | P. Specific gravity of copper | 1. 15 kg/mm² | |...'), stem_md = 'Match the following Lists regarding cable conductors:
@@ -24562,14 +25050,20 @@ Select the correct answer using the code given below.
 | S. Ultimate tensile strength of aluminium | 4. 2·71 |
 
 Select the correct answer using the code given below.
-', solution_md = '**Idea used:** see *Cable construction and types → Parts of a cable*.
+', solution_md = '**Answer: (B) P-2, Q-3, R-4, S-1.**
 
-1. Specific gravities have no unit: copper 8.89, aluminium 2.71. So P-2, R-4.
-2. Tensile strengths are in kg/mm²: hard-drawn copper about 40, aluminium about 15. So Q-3, S-1.
+### The idea
+Copper: heavy and strong. Aluminium: light and weak. Specific gravity has no unit.
 
-**Without a calculator:** copper is heavier and stronger than aluminium; only (B) gives copper the larger number in both rows.
+### This question
+Copper 8.89 and 40 kg/mm²; aluminium 2.71 and 15 kg/mm²: option **(B)**.
 
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+### Why not the others
+**(A)**, **(C)**, **(D)** put a kg/mm² where a bare number belongs. That alone solves it.
+
+```remember
+**Copper is 3.3 times as heavy, but conducts only 1.6 times as well:** so aluminium for lines.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2026-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2026'), '54', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24722,43 +25216,39 @@ Insulation resistance $\times$ length = constant. So always give it as MΩ·km. 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Two single-core power cables have total conductor resistances of 0.7 Ω and 0.5 Ω, respectively, and their insulation resistances (between core and sheath)...', 'Two single-core power cables have total conductor resistances of 0.7 Ω and 0.5 Ω, respectively, and their insulation resistances (between core and sheath) are 600 MΩ and 900 MΩ, respectively. When the two cables are joined in series, the ratio of insulation resistance to conductor resistance is ______ $\times 10^6$.
-', '**Idea used:** in series, conductor resistances add but insulation resistances are in parallel (see *Insulation resistance → Cables joined together*).
+', '**Answer: (B) 300.**
 
-```example Working
-:::given $\given{0.7\ \Omega,\ 0.5\ \Omega};\ \given{600\ \text{M}\Omega,\ 900\ \text{M}\Omega}$
-:::find ratio in units of $10^6$
-:::step Conductor resistance.
-$0.7 + 0.5 = 1.2\ \Omega$
-:::step Insulation resistance (parallel).
-$\dfrac{600 \times 900}{1500} = 360\ \text{M}\Omega$
-:::step Ratio.
-$\dfrac{360 \times 10^6}{1.2} = 300 \times 10^6$
-:::answer $\ans{300}$
+### The idea
+Longer cable: more way for the current **along** it: conductor resistance adds. But also more surface for the leak: insulation resistances lie **parallel**.
+
+### This question
+0.7 + 0.5 = 1.2 Ω; $\dfrac{600\cdot900}{1500} = 360$ MΩ; $\dfrac{360}{1.2} = 300$. Option **(B)**.
+
+### Why not the others
+- **(A) 1250** adds the insulation too. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Double the length: conductor R doubles, insulation R halves.**
 ```
-
-(A) adds the insulation resistances in series: $1500/1.2 = 1250$.
-
-**Answer: 300 (B).** *(Our solution; GATE 2021 key not in the dump.)*
 ', 'READY', 'NAT', 299, 301, 2, 'UNVERIFIED', 'gate-2021-15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two single-core power cables have total conductor resistances of 0.7 Ω and 0.5 Ω, respectively, and their insulation resistances (between core and sheath)...'), stem_md = 'Two single-core power cables have total conductor resistances of 0.7 Ω and 0.5 Ω, respectively, and their insulation resistances (between core and sheath) are 600 MΩ and 900 MΩ, respectively. When the two cables are joined in series, the ratio of insulation resistance to conductor resistance is ______ $\times 10^6$.
-', solution_md = '**Idea used:** in series, conductor resistances add but insulation resistances are in parallel (see *Insulation resistance → Cables joined together*).
+', solution_md = '**Answer: (B) 300.**
 
-```example Working
-:::given $\given{0.7\ \Omega,\ 0.5\ \Omega};\ \given{600\ \text{M}\Omega,\ 900\ \text{M}\Omega}$
-:::find ratio in units of $10^6$
-:::step Conductor resistance.
-$0.7 + 0.5 = 1.2\ \Omega$
-:::step Insulation resistance (parallel).
-$\dfrac{600 \times 900}{1500} = 360\ \text{M}\Omega$
-:::step Ratio.
-$\dfrac{360 \times 10^6}{1.2} = 300 \times 10^6$
-:::answer $\ans{300}$
+### The idea
+Longer cable: more way for the current **along** it: conductor resistance adds. But also more surface for the leak: insulation resistances lie **parallel**.
+
+### This question
+0.7 + 0.5 = 1.2 Ω; $\dfrac{600\cdot900}{1500} = 360$ MΩ; $\dfrac{360}{1.2} = 300$. Option **(B)**.
+
+### Why not the others
+- **(A) 1250** adds the insulation too. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Double the length: conductor R doubles, insulation R halves.**
 ```
-
-(A) adds the insulation resistances in series: $1500/1.2 = 1250$.
-
-**Answer: 300 (B).** *(Our solution; GATE 2021 key not in the dump.)*
 ', status = 'READY', answer_type = 'NAT', nat_min = 299, nat_max = 301, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2021-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24786,41 +25276,39 @@ $\dfrac{360 \times 10^6}{1.2} = 300 \times 10^6$
     VALUES (subj, tid, 'NUMERICAL', 'A 1000 V DC supply has two 1-core cables as its positive and negative leads; their insulation resistances to earth are 4 MΩ and 6 MΩ, respectively, as shown...', 'A 1000 V DC supply has two 1-core cables as its positive and negative leads; their insulation resistances to earth are 4 MΩ and 6 MΩ, respectively, as shown in Fig.Q67. A voltmeter with resistance 50 kΩ is used to measure the insulation of the cable. When connected between the positive core and earth, the voltmeter reads
 
 ![The 1000 V supply between the positive and negative cores; 4 MΩ from the positive core to earth and 6 MΩ from the negative core to earth; the voltmeter is connected across the 4 MΩ, between the positive core and earth.](fig:q-gate2005-67)
-', '**Idea used:** the voltmeter goes in parallel with the 4 MΩ; then it is a potential divider (see *Insulation resistance → Measuring insulation resistance*).
+', '**Answer: (A) 8 V.**
 
-```example Working
-:::given $\given{1000\ \text{V}},\ \given{4\ \text{M}\Omega},\ \given{6\ \text{M}\Omega},\ \given{R_V = 50\ \text{k}\Omega}$
-:::find voltmeter reading
-:::step Voltmeter ∥ 4 MΩ.
-$\dfrac{4000 \times 50}{4050} = 49.4\ \text{k}\Omega$
-:::step Divider with the 6 MΩ.
-$1000 \times \dfrac{49.4}{49.4 + 6000} = 8.2\ \text{V}$
-:::answer $\ans{\approx 8\ \text{V}}$
+### The idea
+50 kΩ beside 4 MΩ: practically only the 50 kΩ is left. With the 6 MΩ of the other cable it forms a divider.
+
+### This question
+$1000\cdot\dfrac{49.4}{6049} = 8.2$ V. Option **(A)**.
+
+### Why not the others
+400 V (the undisturbed divider) would be the great trap: the meter itself pulls the voltage down. **(B)**, **(C)**, **(D)** no.
+
+```remember
+**A weak meter ruins a high-ohm measurement.** Always put its own resistance beside.
 ```
-
-**Without a calculator:** 50 kΩ is tiny next to 6 MΩ, so the reading is about $1000 \times 50/6050 \approx 8$ V.
-
-**Answer: (A).** *(Our solution; GATE 2005 key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2005-67', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 1000 V DC supply has two 1-core cables as its positive and negative leads; their insulation resistances to earth are 4 MΩ and 6 MΩ, respectively, as shown...'), stem_md = 'A 1000 V DC supply has two 1-core cables as its positive and negative leads; their insulation resistances to earth are 4 MΩ and 6 MΩ, respectively, as shown in Fig.Q67. A voltmeter with resistance 50 kΩ is used to measure the insulation of the cable. When connected between the positive core and earth, the voltmeter reads
 
 ![The 1000 V supply between the positive and negative cores; 4 MΩ from the positive core to earth and 6 MΩ from the negative core to earth; the voltmeter is connected across the 4 MΩ, between the positive core and earth.](fig:q-gate2005-67)
-', solution_md = '**Idea used:** the voltmeter goes in parallel with the 4 MΩ; then it is a potential divider (see *Insulation resistance → Measuring insulation resistance*).
+', solution_md = '**Answer: (A) 8 V.**
 
-```example Working
-:::given $\given{1000\ \text{V}},\ \given{4\ \text{M}\Omega},\ \given{6\ \text{M}\Omega},\ \given{R_V = 50\ \text{k}\Omega}$
-:::find voltmeter reading
-:::step Voltmeter ∥ 4 MΩ.
-$\dfrac{4000 \times 50}{4050} = 49.4\ \text{k}\Omega$
-:::step Divider with the 6 MΩ.
-$1000 \times \dfrac{49.4}{49.4 + 6000} = 8.2\ \text{V}$
-:::answer $\ans{\approx 8\ \text{V}}$
+### The idea
+50 kΩ beside 4 MΩ: practically only the 50 kΩ is left. With the 6 MΩ of the other cable it forms a divider.
+
+### This question
+$1000\cdot\dfrac{49.4}{6049} = 8.2$ V. Option **(A)**.
+
+### Why not the others
+400 V (the undisturbed divider) would be the great trap: the meter itself pulls the voltage down. **(B)**, **(C)**, **(D)** no.
+
+```remember
+**A weak meter ruins a high-ohm measurement.** Always put its own resistance beside.
 ```
-
-**Without a calculator:** 50 kΩ is tiny next to 6 MΩ, so the reading is about $1000 \times 50/6050 \approx 8$ V.
-
-**Answer: (A).** *(Our solution; GATE 2005 key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2005-67', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '67', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24878,47 +25366,41 @@ $1000 \times \dfrac{49.4}{49.4 + 6000} = 8.2\ \text{V}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The insulation resistances $R1$ and $R2$ of a live 2-wire network are measured by earthing each main in turn through a milliammeter in series with a high...', 'The insulation resistances $R_1$ and $R_2$ of a live 2-wire network are measured by earthing each main in turn through a milliammeter in series with a high resistance $r$. When the supply voltage is 500 V, the values of $r = 20000\ \Omega$, $i_1 = 1$ mA and $i_2 = 0.5$ mA, the insulation resistances $R_1$ and $R_2$ respectively are
-', '**Idea used:** with one main earthed through $r$, the network is a simple divider; two readings give two equations (see *Insulation resistance → Measuring insulation resistance*).
+', '**Answer: (D) 0.94 MΩ and 0.47 MΩ.**
 
-```example Working
-:::given $\given{V = 500\ \text{V}},\ \given{r = 20\ \text{k}\Omega},\ \given{i_1 = 1\ \text{mA}},\ \given{i_2 = 0.5\ \text{mA}}$
-:::find $R_1$, $R_2$ (main 1 and main 2 to earth)
-:::step Main 1 earthed through $r$: drop across $r$ is $i_1 r = 20$ V, so earth is 480 V above main 2. The current through $R_2$ equals the current through $R_1$ and $r$ together:
-$\dfrac{20}{R_1} + 1\ \text{mA} = \dfrac{480}{R_2}$
-:::step Main 2 earthed through $r$: drop is $i_2 r = 10$ V, so main 1 is 490 V above earth:
-$\dfrac{490}{R_1} = \dfrac{10}{R_2} + 0.5\ \text{mA}$
-:::step Let $a = 1/R_1$, $b = 1/R_2$ (in 1/Ω). Second equation: $b = 49a - 5 \times 10^{-5}$. Put into the first:
-$20a + 10^{-3} = 480(49a - 5 \times 10^{-5}) \Rightarrow 23\,500\,a = 0.025$
-:::step Solve.
-$a = 1.064 \times 10^{-6} \Rightarrow R_1 = 0.94\ \text{M}\Omega$; $b = 2.13 \times 10^{-6} \Rightarrow R_2 = 0.47\ \text{M}\Omega$
-:::answer $\ans{R_1 \approx 0.94\ \text{M}\Omega,\ R_2 \approx 0.47\ \text{M}\Omega}$
+### The idea
+Earth one main through the meter: the current goes through the meter and comes back over the leaky insulation of the **other** main. Do it twice, and you get both.
+
+### This question, step by step
+1. The two currents stand like $R_1:R_2$: 1 to 0.5: $R_1 = 2R_2$
+2. $1\text{ mA} = \dfrac{500R_1}{r(R_1+R_2)+R_1R_2}$, so $2R_2 = 1\,000\,000-60\,000$
+3. $R_2 = 0.47$, $R_1 = 0.94$ MΩ. Option **(D)**.
+
+### Why not the others
+**(C)** equal: would need equal currents. **(A)**, **(B)** not 2 : 1. The ratio alone solves it.
+
+```remember
+**Large current when main 1 is earthed: the insulation of main 2 is the bad one.**
 ```
-
-**Check:** $R_1 = 2R_2$ fits the readings: the main with the larger insulation resistance gives the larger current when the other side leaks more.
-
-**Answer: (D).** *(Our solution; UPSC key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'ese-2025-124', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The insulation resistances $R1$ and $R2$ of a live 2-wire network are measured by earthing each main in turn through a milliammeter in series with a high...'), stem_md = 'The insulation resistances $R_1$ and $R_2$ of a live 2-wire network are measured by earthing each main in turn through a milliammeter in series with a high resistance $r$. When the supply voltage is 500 V, the values of $r = 20000\ \Omega$, $i_1 = 1$ mA and $i_2 = 0.5$ mA, the insulation resistances $R_1$ and $R_2$ respectively are
-', solution_md = '**Idea used:** with one main earthed through $r$, the network is a simple divider; two readings give two equations (see *Insulation resistance → Measuring insulation resistance*).
+', solution_md = '**Answer: (D) 0.94 MΩ and 0.47 MΩ.**
 
-```example Working
-:::given $\given{V = 500\ \text{V}},\ \given{r = 20\ \text{k}\Omega},\ \given{i_1 = 1\ \text{mA}},\ \given{i_2 = 0.5\ \text{mA}}$
-:::find $R_1$, $R_2$ (main 1 and main 2 to earth)
-:::step Main 1 earthed through $r$: drop across $r$ is $i_1 r = 20$ V, so earth is 480 V above main 2. The current through $R_2$ equals the current through $R_1$ and $r$ together:
-$\dfrac{20}{R_1} + 1\ \text{mA} = \dfrac{480}{R_2}$
-:::step Main 2 earthed through $r$: drop is $i_2 r = 10$ V, so main 1 is 490 V above earth:
-$\dfrac{490}{R_1} = \dfrac{10}{R_2} + 0.5\ \text{mA}$
-:::step Let $a = 1/R_1$, $b = 1/R_2$ (in 1/Ω). Second equation: $b = 49a - 5 \times 10^{-5}$. Put into the first:
-$20a + 10^{-3} = 480(49a - 5 \times 10^{-5}) \Rightarrow 23\,500\,a = 0.025$
-:::step Solve.
-$a = 1.064 \times 10^{-6} \Rightarrow R_1 = 0.94\ \text{M}\Omega$; $b = 2.13 \times 10^{-6} \Rightarrow R_2 = 0.47\ \text{M}\Omega$
-:::answer $\ans{R_1 \approx 0.94\ \text{M}\Omega,\ R_2 \approx 0.47\ \text{M}\Omega}$
+### The idea
+Earth one main through the meter: the current goes through the meter and comes back over the leaky insulation of the **other** main. Do it twice, and you get both.
+
+### This question, step by step
+1. The two currents stand like $R_1:R_2$: 1 to 0.5: $R_1 = 2R_2$
+2. $1\text{ mA} = \dfrac{500R_1}{r(R_1+R_2)+R_1R_2}$, so $2R_2 = 1\,000\,000-60\,000$
+3. $R_2 = 0.47$, $R_1 = 0.94$ MΩ. Option **(D)**.
+
+### Why not the others
+**(C)** equal: would need equal currents. **(A)**, **(B)** not 2 : 1. The ratio alone solves it.
+
+```remember
+**Large current when main 1 is earthed: the insulation of main 2 is the bad one.**
 ```
-
-**Check:** $R_1 = 2R_2$ fits the readings: the main with the larger insulation resistance gives the larger current when the other side leaks more.
-
-**Answer: (D).** *(Our solution; UPSC key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'ese-2025-124', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2025'), '124', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24944,43 +25426,45 @@ $a = 1.064 \times 10^{-6} \Rightarrow R_1 = 0.94\ \text{M}\Omega$; $b = 2.13 \ti
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A concentric cable has a conductor diameter of 1 cm and an insulation thickness of 1·5 cm. When the cable is subjected to a test pressure of 33 kV, the...', 'A concentric cable has a conductor diameter of 1 cm and an insulation thickness of 1·5 cm. When the cable is subjected to a test pressure of 33 kV, the maximum field strength will be nearly
-', '**Idea used:** $g_{\max} = \dfrac{V}{r\ln(R/r)}$ at the core surface (see *Capacitance and dielectric stress → Dielectric stress*).
+', '**Answer: (D) 47,600 V.**
 
-```example Working
-:::given $\given{r = 0.5\ \text{cm}},\ \given{R = 0.5 + 1.5 = 2\ \text{cm}},\ \given{V = 33\ \text{kV}}$
-:::find $g_{\max}$
-:::step $\ln(R/r) = \ln 4$.
-$= 1.386$
-:::step $r\ln(R/r)$.
-$0.5 \times 1.386 = 0.693\ \text{cm}$
-:::step Divide.
-$33 / 0.693 = 47.6\ \text{kV/cm}$
-:::answer $\ans{g_{\max} \approx 47\,600\ \text{V/cm}}$
+### The idea
+In a cable the field is strongest right at the core.
+
+```formula
+$$g_{max} = \frac{V}{r\ln\frac Rr}$$
 ```
 
-The options leave out "per cm"; the answer is 47 600 V per cm. Remember $R$ = core radius + insulation thickness.
+### This question
+$r = 0.5$, $R = 0.5+1.5 = 2$ cm: $\dfrac{33}{0.5\cdot1.386} = 47.6$ kV/cm. Option **(D)**.
 
-**Answer: (D).** *(Our solution; UPSC key not in the dump.)*
+### Why not the others
+Taking $R = 1.5$ gives 60 kV: the great trap: 1.5 is the **thickness**. **(A)**, **(B)**, **(C)** no.
+
+```remember
+**Diameter → radius. Thickness → add the radius.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2019-123', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A concentric cable has a conductor diameter of 1 cm and an insulation thickness of 1·5 cm. When the cable is subjected to a test pressure of 33 kV, the...'), stem_md = 'A concentric cable has a conductor diameter of 1 cm and an insulation thickness of 1·5 cm. When the cable is subjected to a test pressure of 33 kV, the maximum field strength will be nearly
-', solution_md = '**Idea used:** $g_{\max} = \dfrac{V}{r\ln(R/r)}$ at the core surface (see *Capacitance and dielectric stress → Dielectric stress*).
+', solution_md = '**Answer: (D) 47,600 V.**
 
-```example Working
-:::given $\given{r = 0.5\ \text{cm}},\ \given{R = 0.5 + 1.5 = 2\ \text{cm}},\ \given{V = 33\ \text{kV}}$
-:::find $g_{\max}$
-:::step $\ln(R/r) = \ln 4$.
-$= 1.386$
-:::step $r\ln(R/r)$.
-$0.5 \times 1.386 = 0.693\ \text{cm}$
-:::step Divide.
-$33 / 0.693 = 47.6\ \text{kV/cm}$
-:::answer $\ans{g_{\max} \approx 47\,600\ \text{V/cm}}$
+### The idea
+In a cable the field is strongest right at the core.
+
+```formula
+$$g_{max} = \frac{V}{r\ln\frac Rr}$$
 ```
 
-The options leave out "per cm"; the answer is 47 600 V per cm. Remember $R$ = core radius + insulation thickness.
+### This question
+$r = 0.5$, $R = 0.5+1.5 = 2$ cm: $\dfrac{33}{0.5\cdot1.386} = 47.6$ kV/cm. Option **(D)**.
 
-**Answer: (D).** *(Our solution; UPSC key not in the dump.)*
+### Why not the others
+Taking $R = 1.5$ gives 60 kV: the great trap: 1.5 is the **thickness**. **(A)**, **(B)**, **(C)** no.
+
+```remember
+**Diameter → radius. Thickness → add the radius.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2019-123', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2019'), '123', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25006,39 +25490,37 @@ The options leave out "per cm"; the answer is 47 600 V per cm. Remember $R$ = co
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'For economic size the ratio of outer diameter to the conductor diameter should be ''e''. What is the economic overall diameter of a 1-core cable metal...', 'For economic size the ratio of outer diameter to the conductor diameter should be ''e''. What is the economic overall diameter of a 1-core cable metal sheathed for a working voltage of 85 kV if the dielectric strength of the insulating material is 65 kV/cm?
-', '**Idea used:** with $R/r = e$, $d = 2V/g_{\max}$ and $D = ed$ (see *Capacitance and dielectric stress → Most economical conductor size*).
+', '**Answer: (B) 2·6e cm.**
 
-```example Working
-:::given $\given{V = 85\ \text{kV}},\ \given{g_{\max} = 65\ \text{kV/cm}}$
-:::find overall diameter $D$
-:::step Conductor diameter.
-$d = \dfrac{2 \times 85}{65} = 2.6\ \text{cm}$
-:::step Overall (sheath) diameter.
-$D = e \times 2.6$
-:::answer $\ans{D = 2.6e\ \text{cm}}$
+### The idea
+Best shape: outer ÷ inner = e. Then the logarithm is 1 and $g = \dfrac Vr$.
+
+### This question
+$r = \dfrac{85}{65} = 1.31$ cm; core diameter 2.6; outer 2.6e. Option **(B)**.
+
+### Why not the others
+1.3e (radius for diameter) would be the great trap. **(A)**, **(C)**, **(D)** no.
+
+```remember
+**d = 2V/g, D = e·d.**
 ```
-
-The voltage and strength are used as given (both the same kind of value).
-
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2023-98', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For economic size the ratio of outer diameter to the conductor diameter should be ''e''. What is the economic overall diameter of a 1-core cable metal...'), stem_md = 'For economic size the ratio of outer diameter to the conductor diameter should be ''e''. What is the economic overall diameter of a 1-core cable metal sheathed for a working voltage of 85 kV if the dielectric strength of the insulating material is 65 kV/cm?
-', solution_md = '**Idea used:** with $R/r = e$, $d = 2V/g_{\max}$ and $D = ed$ (see *Capacitance and dielectric stress → Most economical conductor size*).
+', solution_md = '**Answer: (B) 2·6e cm.**
 
-```example Working
-:::given $\given{V = 85\ \text{kV}},\ \given{g_{\max} = 65\ \text{kV/cm}}$
-:::find overall diameter $D$
-:::step Conductor diameter.
-$d = \dfrac{2 \times 85}{65} = 2.6\ \text{cm}$
-:::step Overall (sheath) diameter.
-$D = e \times 2.6$
-:::answer $\ans{D = 2.6e\ \text{cm}}$
+### The idea
+Best shape: outer ÷ inner = e. Then the logarithm is 1 and $g = \dfrac Vr$.
+
+### This question
+$r = \dfrac{85}{65} = 1.31$ cm; core diameter 2.6; outer 2.6e. Option **(B)**.
+
+### Why not the others
+1.3e (radius for diameter) would be the great trap. **(A)**, **(C)**, **(D)** no.
+
+```remember
+**d = 2V/g, D = e·d.**
 ```
-
-The voltage and strength are used as given (both the same kind of value).
-
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2023-98', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2023'), '98', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25064,39 +25546,37 @@ The voltage and strength are used as given (both the same kind of value).
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'What are the overall diameter and dia of metal sheath of a single-core cable respectively for working voltage of 80 kV, the dielectric strength of the...', 'What are the overall diameter and dia of metal sheath of a single-core cable respectively for working voltage of 80 kV, the dielectric strength of the insulating material being 60 kV/cm?
-', '**Idea used:** most economical size: $d = 2V/g_{\max}$, sheath diameter $D = ed$ (see *Capacitance and dielectric stress → Most economical conductor size*).
+', '**Answer: (A) 2·66 cm and 2·66e cm.**
 
-```example Working
-:::given $\given{V = 80\ \text{kV}},\ \given{g_{\max} = 60\ \text{kV/cm}}$
-:::find conductor diameter, sheath diameter
-:::step Conductor.
-$d = \dfrac{2 \times 80}{60} = 2.66\ \text{cm}$
-:::step Sheath.
-$D = 2.66e\ \text{cm}$
-:::answer $\ans{2.66\ \text{cm and } 2.66e\ \text{cm}}$
+### The idea
+Most economical cable: ratio e, so $d = \dfrac{2V}{g}$.
+
+### This question
+$\dfrac{160}{60} = 2.66$ cm for the core, 2.66e for the sheath. Option **(A)**.
+
+### Why not the others
+**(D)** mixes two values. The trap: the first number is the **core**, though the question calls it *overall*.
+
+```remember
+**ln e = 1: that makes the formula so simple.**
 ```
-
-Here "overall diameter" means the overall diameter of the **conductor**; the second value is the sheath. Only (A) keeps the ratio $e$ between the same two numbers.
-
-**Answer: (A).** *(Our solution; UPSC key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2024-116', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'What are the overall diameter and dia of metal sheath of a single-core cable respectively for working voltage of 80 kV, the dielectric strength of the...'), stem_md = 'What are the overall diameter and dia of metal sheath of a single-core cable respectively for working voltage of 80 kV, the dielectric strength of the insulating material being 60 kV/cm?
-', solution_md = '**Idea used:** most economical size: $d = 2V/g_{\max}$, sheath diameter $D = ed$ (see *Capacitance and dielectric stress → Most economical conductor size*).
+', solution_md = '**Answer: (A) 2·66 cm and 2·66e cm.**
 
-```example Working
-:::given $\given{V = 80\ \text{kV}},\ \given{g_{\max} = 60\ \text{kV/cm}}$
-:::find conductor diameter, sheath diameter
-:::step Conductor.
-$d = \dfrac{2 \times 80}{60} = 2.66\ \text{cm}$
-:::step Sheath.
-$D = 2.66e\ \text{cm}$
-:::answer $\ans{2.66\ \text{cm and } 2.66e\ \text{cm}}$
+### The idea
+Most economical cable: ratio e, so $d = \dfrac{2V}{g}$.
+
+### This question
+$\dfrac{160}{60} = 2.66$ cm for the core, 2.66e for the sheath. Option **(A)**.
+
+### Why not the others
+**(D)** mixes two values. The trap: the first number is the **core**, though the question calls it *overall*.
+
+```remember
+**ln e = 1: that makes the formula so simple.**
 ```
-
-Here "overall diameter" means the overall diameter of the **conductor**; the second value is the sheath. Only (A) keeps the ratio $e$ between the same two numbers.
-
-**Answer: (A).** *(Our solution; UPSC key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2024-116', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2024'), '116', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25124,45 +25604,43 @@ Here "overall diameter" means the overall diameter of the **conductor**; the sec
     VALUES (subj, tid, 'NUMERICAL', 'Consider a three-core, three-phase, 50 Hz, 11 kV cable whose conductors are denoted as R, Y and B in the figure. The inter-phase capacitance (C1) between...', 'Consider a three-core, three-phase, 50 Hz, 11 kV cable whose conductors are denoted as R, Y and B in the figure. The inter-phase capacitance (C1) between each pair of conductors is 0.2 μF and the capacitance between each line conductor and the sheath is 0.4 μF. The per-phase charging current is
 
 ![Three cores R, Y and B inside an earthed outer sheath, with C1 between each pair of cores and C2 from each core to the sheath](fig:q-gate2010-q43)
-', '**Idea used:** capacitance to neutral $C_N = C_s + 3C_c$ (see *Three-core cables → Capacitances in a three-core cable*).
+', '**Answer: (A) 2.0 A.**
 
-```example Working
-:::given $\given{C_c = 0.2\ \mu\text{F}},\ \given{C_s = 0.4\ \mu\text{F}},\ \given{V_L = 11\ \text{kV}}$
-:::find $I_c$ per phase
-:::step Capacitance to neutral.
-$C_N = 0.4 + 3 \times 0.2 = 1.0\ \mu\text{F}$
-:::step Phase voltage.
-$11\,000/\sqrt3 = 6351\ \text{V}$
-:::step $I_c = \omega C_N V_{\text{ph}}$.
-$314.16 \times 10^{-6} \times 6351 = 1.995\ \text{A}$
-:::answer $\ans{I_c \approx 2.0\ \text{A}}$
+### The idea
+Capacitances between the cores form a delta. As a star each counts **three** times. Then add the one to the sheath.
+
+### This question, step by step
+1. $C_N = 0.4+3\cdot0.2 = 1\ \mu$F
+2. $314\cdot10^{-6}\cdot6351 = 2.0$ A. Option **(A)**.
+
+### Why not the others
+- **(D) 3.5** with 11 kV. The great trap.
+- **(B)**, **(C)** no.
+
+```remember
+$C_N = C_s+3C_c$. **Capacitor delta → star: × 3 (resistors: ÷ 3).**
 ```
-
-(D) uses the line voltage: $314.16 \times 10^{-6} \times 11\,000 = 3.5$ A.
-
-**Answer: (A).** *(Our solution; GATE 2010 key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2010-43', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider a three-core, three-phase, 50 Hz, 11 kV cable whose conductors are denoted as R, Y and B in the figure. The inter-phase capacitance (C1) between...'), stem_md = 'Consider a three-core, three-phase, 50 Hz, 11 kV cable whose conductors are denoted as R, Y and B in the figure. The inter-phase capacitance (C1) between each pair of conductors is 0.2 μF and the capacitance between each line conductor and the sheath is 0.4 μF. The per-phase charging current is
 
 ![Three cores R, Y and B inside an earthed outer sheath, with C1 between each pair of cores and C2 from each core to the sheath](fig:q-gate2010-q43)
-', solution_md = '**Idea used:** capacitance to neutral $C_N = C_s + 3C_c$ (see *Three-core cables → Capacitances in a three-core cable*).
+', solution_md = '**Answer: (A) 2.0 A.**
 
-```example Working
-:::given $\given{C_c = 0.2\ \mu\text{F}},\ \given{C_s = 0.4\ \mu\text{F}},\ \given{V_L = 11\ \text{kV}}$
-:::find $I_c$ per phase
-:::step Capacitance to neutral.
-$C_N = 0.4 + 3 \times 0.2 = 1.0\ \mu\text{F}$
-:::step Phase voltage.
-$11\,000/\sqrt3 = 6351\ \text{V}$
-:::step $I_c = \omega C_N V_{\text{ph}}$.
-$314.16 \times 10^{-6} \times 6351 = 1.995\ \text{A}$
-:::answer $\ans{I_c \approx 2.0\ \text{A}}$
+### The idea
+Capacitances between the cores form a delta. As a star each counts **three** times. Then add the one to the sheath.
+
+### This question, step by step
+1. $C_N = 0.4+3\cdot0.2 = 1\ \mu$F
+2. $314\cdot10^{-6}\cdot6351 = 2.0$ A. Option **(A)**.
+
+### Why not the others
+- **(D) 3.5** with 11 kV. The great trap.
+- **(B)**, **(C)** no.
+
+```remember
+$C_N = C_s+3C_c$. **Capacitor delta → star: × 3 (resistors: ÷ 3).**
 ```
-
-(D) uses the line voltage: $314.16 \times 10^{-6} \times 11\,000 = 3.5$ A.
-
-**Answer: (A).** *(Our solution; GATE 2010 key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2010-43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '43', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25229,19 +25707,39 @@ $314.16 \times 10^{-6} \times 6351 = 1.995\ \text{A}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The dielectric loss in the insulation of a lossy underground cable, due to leakage current is (using standard notations)', 'The dielectric loss in the insulation of a lossy underground cable, due to leakage current is (using standard notations)
-', '**Idea used:** the capacitive part of the current is $I_c = \omega CV$; the current leads the voltage by $(90° - \delta)$, so its in-phase (loss) part is $I_c\tan\delta$, and $P = V \times I_c\tan\delta = \omega CV^2\tan\delta$ (see *Cable losses and current rating → Dielectric loss and the loss angle*).
+', '**Answer: (C) $\omega CV^2\tan\delta$.**
 
-(B) and (D) are not even in watts (only one $V$).
+### The idea
+An ideal insulation is a pure capacitor: current $\omega CV$, no loss. The small part in step with the voltage is $\tan\delta$ of it: that makes heat.
 
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+### This question
+$V\cdot\omega CV\cdot\tan\delta$: option **(C)**.
+
+### Why not the others
+- **(A)** cosine: nearly the whole: the great trap.
+- **(B)**, **(D)** one V: that is a current.
+
+```remember
+**Check the unit: watts need V².** δ small: tan δ about 0.0002 to 0.01.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2018-112', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The dielectric loss in the insulation of a lossy underground cable, due to leakage current is (using standard notations)'), stem_md = 'The dielectric loss in the insulation of a lossy underground cable, due to leakage current is (using standard notations)
-', solution_md = '**Idea used:** the capacitive part of the current is $I_c = \omega CV$; the current leads the voltage by $(90° - \delta)$, so its in-phase (loss) part is $I_c\tan\delta$, and $P = V \times I_c\tan\delta = \omega CV^2\tan\delta$ (see *Cable losses and current rating → Dielectric loss and the loss angle*).
+', solution_md = '**Answer: (C) $\omega CV^2\tan\delta$.**
 
-(B) and (D) are not even in watts (only one $V$).
+### The idea
+An ideal insulation is a pure capacitor: current $\omega CV$, no loss. The small part in step with the voltage is $\tan\delta$ of it: that makes heat.
 
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+### This question
+$V\cdot\omega CV\cdot\tan\delta$: option **(C)**.
+
+### Why not the others
+- **(A)** cosine: nearly the whole: the great trap.
+- **(B)**, **(D)** one V: that is a current.
+
+```remember
+**Check the unit: watts need V².** δ small: tan δ about 0.0002 to 0.01.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2018-112', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2018'), '112', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25267,47 +25765,37 @@ $314.16 \times 10^{-6} \times 6351 = 1.995\ \text{A}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 110 kV, single core coaxial, XLPE insulated power cable delivering power at 50 Hz, has a capacitance of 125 nF/km. If the dielectric loss tangent of XLPE...', 'A 110 kV, single core coaxial, XLPE insulated power cable delivering power at 50 Hz, has a capacitance of 125 nF/km. If the dielectric loss tangent of XLPE is $2 \times 10^{-4}$, the dielectric power loss in this cable in W/km is
-', '**Idea used:** $P = \omega CV^2\tan\delta$ with $V$ = voltage across the insulation = phase voltage of the 110 kV system (see *Cable losses and current rating → Dielectric loss and the loss angle*).
+', '**Answer: (B) 31.7.**
 
-```example Working
-:::given $\given{V_L = 110\ \text{kV}},\ \given{C = 125\ \text{nF/km}},\ \given{\tan\delta = 2 \times 10^{-4}}$
-:::find $P$ per km
-:::step Phase voltage.
-$110/\sqrt3 = 63.5\ \text{kV}$
-:::step $\omega C$.
-$314.16 \times 125 \times 10^{-9} = 3.93 \times 10^{-5}$
-:::step $V^2$.
-$(63\,500)^2 = 4.03 \times 10^{9}$
-:::step Multiply with $\tan\delta$.
-$3.93 \times 10^{-5} \times 4.03 \times 10^{9} \times 2 \times 10^{-4} = 31.7$
-:::answer $\ans{P \approx 31.7\ \text{W/km}}$
+### The idea
+The insulation lies between core and earthed sheath: so the **phase** voltage.
+
+### This question
+$314\cdot125\cdot10^{-9}\cdot63\,500^2\cdot2\cdot10^{-4} = 31.7$ W/km. Option **(B)**.
+
+### Why not the others
+95 W with 110 kV would be the great trap. **(A)**, **(C)**, **(D)** no.
+
+```remember
+**Single core: line voltage ÷ √3.** Three cores: three times the loss.
 ```
-
-With the line voltage the result would be 95 W/km, which is not an option.
-
-**Answer: (B).** *(Our solution; GATE 2004 key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2004-52', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 110 kV, single core coaxial, XLPE insulated power cable delivering power at 50 Hz, has a capacitance of 125 nF/km. If the dielectric loss tangent of XLPE...'), stem_md = 'A 110 kV, single core coaxial, XLPE insulated power cable delivering power at 50 Hz, has a capacitance of 125 nF/km. If the dielectric loss tangent of XLPE is $2 \times 10^{-4}$, the dielectric power loss in this cable in W/km is
-', solution_md = '**Idea used:** $P = \omega CV^2\tan\delta$ with $V$ = voltage across the insulation = phase voltage of the 110 kV system (see *Cable losses and current rating → Dielectric loss and the loss angle*).
+', solution_md = '**Answer: (B) 31.7.**
 
-```example Working
-:::given $\given{V_L = 110\ \text{kV}},\ \given{C = 125\ \text{nF/km}},\ \given{\tan\delta = 2 \times 10^{-4}}$
-:::find $P$ per km
-:::step Phase voltage.
-$110/\sqrt3 = 63.5\ \text{kV}$
-:::step $\omega C$.
-$314.16 \times 125 \times 10^{-9} = 3.93 \times 10^{-5}$
-:::step $V^2$.
-$(63\,500)^2 = 4.03 \times 10^{9}$
-:::step Multiply with $\tan\delta$.
-$3.93 \times 10^{-5} \times 4.03 \times 10^{9} \times 2 \times 10^{-4} = 31.7$
-:::answer $\ans{P \approx 31.7\ \text{W/km}}$
+### The idea
+The insulation lies between core and earthed sheath: so the **phase** voltage.
+
+### This question
+$314\cdot125\cdot10^{-9}\cdot63\,500^2\cdot2\cdot10^{-4} = 31.7$ W/km. Option **(B)**.
+
+### Why not the others
+95 W with 110 kV would be the great trap. **(A)**, **(C)**, **(D)** no.
+
+```remember
+**Single core: line voltage ÷ √3.** Three cores: three times the loss.
 ```
-
-With the line voltage the result would be 95 W/km, which is not an option.
-
-**Answer: (B).** *(Our solution; GATE 2004 key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2004-52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '52', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25339,9 +25827,20 @@ With the line voltage the result would be 95 W/km, which is not an option.
 3. Losses in the metallic sheath and armourings.
 
 Select the correct answer using the code given below:
-', '**Idea used:** see *Cable losses and current rating → Losses in a cable*.
+', '**Answer: (B) 1, 2 and 3.**
 
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+### The idea
+A cable is warmed from three places: in the core (current), in the insulation (alternating voltage), in the sheath (induced currents).
+
+### This question
+All: option **(B)**.
+
+### Why not the others
+**(A)**, **(D)** forget one. The trap: the insulation loss is there even **without load**.
+
+```remember
+**Core, insulation, sheath: from the inside out.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2021-98', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following are the sources of heat generation within the cables? 1. $I^2R$ losses in the conductor. 2. Dielectric losses in the cable...'), stem_md = 'Which of the following are the sources of heat generation within the cables?
@@ -25351,9 +25850,20 @@ Select the correct answer using the code given below:
 3. Losses in the metallic sheath and armourings.
 
 Select the correct answer using the code given below:
-', solution_md = '**Idea used:** see *Cable losses and current rating → Losses in a cable*.
+', solution_md = '**Answer: (B) 1, 2 and 3.**
 
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+### The idea
+A cable is warmed from three places: in the core (current), in the insulation (alternating voltage), in the sheath (induced currents).
+
+### This question
+All: option **(B)**.
+
+### Why not the others
+**(A)**, **(D)** forget one. The trap: the insulation loss is there even **without load**.
+
+```remember
+**Core, insulation, sheath: from the inside out.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2021-98', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2021'), '98', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25379,23 +25889,37 @@ Select the correct answer using the code given below:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'When 7/0·029 V.I.R cable is carrying 20 A, a drop of 1 V occurs every 12 m. The voltage drop in a 100 m run of this cable when it is carrying 10 A is nearly', 'When 7/0·029 V.I.R cable is carrying 20 A, a drop of 1 V occurs every 12 m. The voltage drop in a 100 m run of this cable when it is carrying 10 A is nearly
-', '**Idea used:** drop ∝ current × length (see *Cable losses and current rating → Current rating and voltage drop*).
+', '**Answer: (A) 4·2 V.**
 
-$\dfrac{100}{12} \times \dfrac{10}{20} = 8.33 \times 0.5 = 4.17 \approx 4.2$ V.
+### The idea
+Voltage drop goes with current and with length. Nothing else changes.
 
-("7/0·029" means 7 strands, each 0.029 inch in diameter; it is not needed here.)
+### This question
+$1\cdot\dfrac{100}{12}\cdot\dfrac{10}{20} = 4.2$ V. Option **(A)**.
 
-**Answer: (A).** *(Our solution; UPSC key not in the dump.)*
+### Why not the others
+**(D)** a slipped point. 8.3 V would forget the half current: the trap. **(B)**, **(C)** no.
+
+```remember
+**7/0.029: seven strands of 0.029 inch.** Not needed here.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2017-51', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'When 7/0·029 V.I.R cable is carrying 20 A, a drop of 1 V occurs every 12 m. The voltage drop in a 100 m run of this cable when it is carrying 10 A is nearly'), stem_md = 'When 7/0·029 V.I.R cable is carrying 20 A, a drop of 1 V occurs every 12 m. The voltage drop in a 100 m run of this cable when it is carrying 10 A is nearly
-', solution_md = '**Idea used:** drop ∝ current × length (see *Cable losses and current rating → Current rating and voltage drop*).
+', solution_md = '**Answer: (A) 4·2 V.**
 
-$\dfrac{100}{12} \times \dfrac{10}{20} = 8.33 \times 0.5 = 4.17 \approx 4.2$ V.
+### The idea
+Voltage drop goes with current and with length. Nothing else changes.
 
-("7/0·029" means 7 strands, each 0.029 inch in diameter; it is not needed here.)
+### This question
+$1\cdot\dfrac{100}{12}\cdot\dfrac{10}{20} = 4.2$ V. Option **(A)**.
 
-**Answer: (A).** *(Our solution; UPSC key not in the dump.)*
+### Why not the others
+**(D)** a slipped point. 8.3 V would forget the half current: the trap. **(B)**, **(C)** no.
+
+```remember
+**7/0.029: seven strands of 0.029 inch.** Not needed here.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2017-51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2017'), '51', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28259,16 +28783,26 @@ load bus (marked as arrows) is equal to I pu, where $I \ne 0$. If the network is
 that should be opened is
 
 ![A ring of four buses. The source bus S is at the top. b_1 joins S to load bus L (left), b_2 joins S to load bus R (right), b_3 joins L to load bus D (bottom) and b_4 joins R to D. Each of L, R and D draws I.](fig:q-gate2024-19)
-', '**Idea:** opening one branch makes the ring radial; loss $= \sum I_{branch}^2 r_{branch}$. Try each case (work in units of $I^2r$).
+', '**Answer: (C) $b_3$.**
 
-**Steps:**
-1. Open $b_1$: path S–R–D–L. $b_2$ carries 3I (r ×1), $b_4$ carries 2I (×4), $b_3$ carries I (×2): $9 + 16 + 2 = 27$.
-2. Open $b_2$: path S–L–D–R. $b_1$: 3I (×4) = 36; $b_3$: 2I (×2) = 8; $b_4$: I (×4) = 4. Total 48.
-3. Open $b_3$: S–L via $b_1$ carries I (×4) = 4; S–R–D via $b_2$ carries 2I (×1) = 4, $b_4$ carries I (×4) = 4. Total **12**.
-4. Open $b_4$: $b_1$ carries 2I (×4) = 16; $b_3$ carries I (×2) = 2; $b_2$ carries I (×1) = 1. Total 19.
-5. Least loss when $b_3$ is opened.
+### The idea
+Open one branch, and the ring becomes a tree. Loss = current² × resistance, added up. Big currents should flow through small resistances.
 
-**Trap:** opening the branch with the largest impedance is not the rule; what matters is how much current each remaining branch must carry.
+### This question
+(in $I^2r$)
+1. Open $b_1$: $9\cdot1+4\cdot4+1\cdot2 = 27$
+2. Open $b_2$: $9\cdot4+4\cdot2+1\cdot4 = 48$
+3. Open $b_3$: $1\cdot4+4\cdot1+1\cdot4 = 12$
+4. Open $b_4$: $4\cdot4+1\cdot2+1\cdot1 = 19$
+
+Least: $b_3$: option **(C)**.
+
+### Why not the others
+**(D)** or **(A)** (open the branch with the most resistance): the great trap.
+
+```remember
+**Open where, in the closed ring, the least current would flow.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2024-19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The figure shows the single line diagram of a 4-bus power network. Branches $b1$, $b2$, $b3$, and $b4$ have impedances 4z, z, 2z, and 4z per-unit (pu),...'), stem_md = 'The figure shows the single line diagram of a 4-bus power network. Branches $b_1$, $b_2$, $b_3$, and $b_4$ have impedances
@@ -28277,16 +28811,26 @@ load bus (marked as arrows) is equal to I pu, where $I \ne 0$. If the network is
 that should be opened is
 
 ![A ring of four buses. The source bus S is at the top. b_1 joins S to load bus L (left), b_2 joins S to load bus R (right), b_3 joins L to load bus D (bottom) and b_4 joins R to D. Each of L, R and D draws I.](fig:q-gate2024-19)
-', solution_md = '**Idea:** opening one branch makes the ring radial; loss $= \sum I_{branch}^2 r_{branch}$. Try each case (work in units of $I^2r$).
+', solution_md = '**Answer: (C) $b_3$.**
 
-**Steps:**
-1. Open $b_1$: path S–R–D–L. $b_2$ carries 3I (r ×1), $b_4$ carries 2I (×4), $b_3$ carries I (×2): $9 + 16 + 2 = 27$.
-2. Open $b_2$: path S–L–D–R. $b_1$: 3I (×4) = 36; $b_3$: 2I (×2) = 8; $b_4$: I (×4) = 4. Total 48.
-3. Open $b_3$: S–L via $b_1$ carries I (×4) = 4; S–R–D via $b_2$ carries 2I (×1) = 4, $b_4$ carries I (×4) = 4. Total **12**.
-4. Open $b_4$: $b_1$ carries 2I (×4) = 16; $b_3$ carries I (×2) = 2; $b_2$ carries I (×1) = 1. Total 19.
-5. Least loss when $b_3$ is opened.
+### The idea
+Open one branch, and the ring becomes a tree. Loss = current² × resistance, added up. Big currents should flow through small resistances.
 
-**Trap:** opening the branch with the largest impedance is not the rule; what matters is how much current each remaining branch must carry.
+### This question
+(in $I^2r$)
+1. Open $b_1$: $9\cdot1+4\cdot4+1\cdot2 = 27$
+2. Open $b_2$: $9\cdot4+4\cdot2+1\cdot4 = 48$
+3. Open $b_3$: $1\cdot4+4\cdot1+1\cdot4 = 12$
+4. Open $b_4$: $4\cdot4+1\cdot2+1\cdot1 = 19$
+
+Least: $b_3$: option **(C)**.
+
+### Why not the others
+**(D)** or **(A)** (open the branch with the most resistance): the great trap.
+
+```remember
+**Open where, in the closed ring, the least current would flow.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -30124,23 +30668,39 @@ Option **(C)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The nominal-$\pi$ circuit of a transmission line has series impedance $Z = 100\angle 80^\circ\ \Omega$, and each of its two shunt branches has reactance $X...', 'The nominal-$\pi$ circuit of a transmission line has series impedance $Z = 100\angle 80^\circ\ \Omega$, and each of its two shunt branches has reactance $X = 3300\ \Omega$. The magnitude of the characteristic impedance of the transmission line, in $\Omega$, is
-', '**Idea:** $Z_c = \sqrt{Z/Y}$, where $Y$ is the **total** shunt admittance. In nominal-$\pi$ each branch is $Y/2$.
+', '**Answer: (B) 406.2.**
 
-**Steps:** Each branch: $Y/2 = 1/3300$ S, so $Y = 2/3300$ S. $|Z_c| = \sqrt{100 \times 3300/2} = \sqrt{165000} = $ **406.2 Ω**.
+### The idea
+$Z_c = \sqrt{\dfrac ZY}$ with the **whole** shunt. In the π picture it is split in two halves, 3300 Ω each: together 1650.
 
-**Trap:** Taking $Y = 1/3300$ gives 574.5 Ω.
+### This question
+$\sqrt{100\cdot1650} = 406$. Option **(B)**.
 
-**Also remember:** typical overhead lines: $Z_c \approx 400\ \Omega$; cables: 40 to 60 Ω.
+### Why not the others
+- **(C) 574.5** with one half. The great trap.
+- **(D)**, **(A)** factor 2 of these.
+
+```remember
+**Overhead line about 400 Ω, cable about 40.** So 406 looks right.
+```
 ', 'READY', 'NAT', 400, 412, 2, 'UNVERIFIED', 'gate-2017-s2-24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The nominal-$\pi$ circuit of a transmission line has series impedance $Z = 100\angle 80^\circ\ \Omega$, and each of its two shunt branches has reactance $X...'), stem_md = 'The nominal-$\pi$ circuit of a transmission line has series impedance $Z = 100\angle 80^\circ\ \Omega$, and each of its two shunt branches has reactance $X = 3300\ \Omega$. The magnitude of the characteristic impedance of the transmission line, in $\Omega$, is
-', solution_md = '**Idea:** $Z_c = \sqrt{Z/Y}$, where $Y$ is the **total** shunt admittance. In nominal-$\pi$ each branch is $Y/2$.
+', solution_md = '**Answer: (B) 406.2.**
 
-**Steps:** Each branch: $Y/2 = 1/3300$ S, so $Y = 2/3300$ S. $|Z_c| = \sqrt{100 \times 3300/2} = \sqrt{165000} = $ **406.2 Ω**.
+### The idea
+$Z_c = \sqrt{\dfrac ZY}$ with the **whole** shunt. In the π picture it is split in two halves, 3300 Ω each: together 1650.
 
-**Trap:** Taking $Y = 1/3300$ gives 574.5 Ω.
+### This question
+$\sqrt{100\cdot1650} = 406$. Option **(B)**.
 
-**Also remember:** typical overhead lines: $Z_c \approx 400\ \Omega$; cables: 40 to 60 Ω.
+### Why not the others
+- **(C) 574.5** with one half. The great trap.
+- **(D)**, **(A)** factor 2 of these.
+
+```remember
+**Overhead line about 400 Ω, cable about 40.** So 406 looks right.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 400, nat_max = 412, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2017-s2-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -30166,23 +30726,39 @@ Option **(C)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Consider a distribution feeder with $R/X$ ratio of 5. At the receiving end, a 350 kVA load is connected. The maximum voltage drop will occur from the...', 'Consider a distribution feeder with $R/X$ ratio of 5. At the receiving end, a 350 kVA load is connected. The maximum voltage drop will occur from the sending end to the receiving end when the power factor of the load is (rounded off to three decimal places)
-', '**Idea:** Drop $\approx I(R\cos\phi + X\sin\phi)$ is largest when $\tan\phi = X/R$.
+', '**Answer: (D) 0.981.**
 
-**Steps:** $\tan\phi = 1/5 = 0.2 \Rightarrow \cos\phi = 5/\sqrt{26} = $ **0.981** (lagging).
+### The idea
+Drop = $I(R\cos\phi+X\sin\phi)$. Largest when the load has the **same angle as the line**.
 
-**Trap:** 0.196 is $\cos\phi$ for $\tan\phi = R/X$.
+### This question
+$\tan\phi = \dfrac XR = 0.2$: $\cos\phi = 0.981$. Option **(D)**.
 
-**Also remember:** zero voltage regulation happens at a **leading** angle with $\tan\phi = R/X$.
+### Why not the others
+- **(A) 0.196** the sine. The great trap: *low pf, more drop* holds for long lines with much X.
+- **(B)**, **(C)** no.
+
+```remember
+**Distribution: R rules, so P causes the drop. Transmission: X rules, so Q.**
+```
 ', 'READY', 'NAT', 0.98, 0.982, 2, 'UNVERIFIED', 'gate-2025-32', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider a distribution feeder with $R/X$ ratio of 5. At the receiving end, a 350 kVA load is connected. The maximum voltage drop will occur from the...'), stem_md = 'Consider a distribution feeder with $R/X$ ratio of 5. At the receiving end, a 350 kVA load is connected. The maximum voltage drop will occur from the sending end to the receiving end when the power factor of the load is (rounded off to three decimal places)
-', solution_md = '**Idea:** Drop $\approx I(R\cos\phi + X\sin\phi)$ is largest when $\tan\phi = X/R$.
+', solution_md = '**Answer: (D) 0.981.**
 
-**Steps:** $\tan\phi = 1/5 = 0.2 \Rightarrow \cos\phi = 5/\sqrt{26} = $ **0.981** (lagging).
+### The idea
+Drop = $I(R\cos\phi+X\sin\phi)$. Largest when the load has the **same angle as the line**.
 
-**Trap:** 0.196 is $\cos\phi$ for $\tan\phi = R/X$.
+### This question
+$\tan\phi = \dfrac XR = 0.2$: $\cos\phi = 0.981$. Option **(D)**.
 
-**Also remember:** zero voltage regulation happens at a **leading** angle with $\tan\phi = R/X$.
+### Why not the others
+- **(A) 0.196** the sine. The great trap: *low pf, more drop* holds for long lines with much X.
+- **(B)**, **(C)** no.
+
+```remember
+**Distribution: R rules, so P causes the drop. Transmission: X rules, so Q.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.98, nat_max = 0.982, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '32', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -31769,23 +32345,43 @@ Option **(C) to reduce the voltage drops** is also true: it is the *result* of t
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A single phase induction motor draws 12 MW power at 0.6 lagging power factor. A capacitor is connected in parallel to the motor to improve the power factor...', 'A single phase induction motor draws 12 MW power at 0.6 lagging power factor. A capacitor is connected in parallel to the motor to improve the power factor of the combination of motor and capacitor to 0.8 lagging. Assuming that the real and reactive power drawn by the motor remains same as before, the reactive power delivered by the capacitor in MVAR is
-', '**Idea:** $Q_C = P(\tan\phi_1 - \tan\phi_2)$.
+', '**Answer: (B) 7.**
 
-**Steps:** $\tan\phi_1 = 0.8/0.6 = 1.333$ → $Q_1 = 16$ MVAR. $\tan\phi_2 = 0.75$ → $Q_2 = 9$. $Q_C = $ **7 MVAR**.
+### The idea
+P stays. The capacitor brings what the motor''s Q is too much.
 
-**Trap:** 9 is what remains, not what the capacitor gives.
+### This question, step by step
+1. Before: $12\cdot\dfrac{0.8}{0.6} = 16$
+2. After: $12\cdot\dfrac{0.6}{0.8} = 9$
+3. $16-9 = 7$. Option **(B)**.
 
-**Also remember:** going to unity pf would need the full 16 MVAR.
+### Why not the others
+- **(C) 9** what is left. **(D) 16** the whole. The great traps.
+- **(A)** no.
+
+```remember
+$Q_C = P(\tan\phi_1-\tan\phi_2)$. **0.6 ↔ 0.8: tan 4/3 and 3/4.**
+```
 ', 'READY', 'NAT', 7, 7, 1, 'UNVERIFIED', 'gate-2014-s2-14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single phase induction motor draws 12 MW power at 0.6 lagging power factor. A capacitor is connected in parallel to the motor to improve the power factor...'), stem_md = 'A single phase induction motor draws 12 MW power at 0.6 lagging power factor. A capacitor is connected in parallel to the motor to improve the power factor of the combination of motor and capacitor to 0.8 lagging. Assuming that the real and reactive power drawn by the motor remains same as before, the reactive power delivered by the capacitor in MVAR is
-', solution_md = '**Idea:** $Q_C = P(\tan\phi_1 - \tan\phi_2)$.
+', solution_md = '**Answer: (B) 7.**
 
-**Steps:** $\tan\phi_1 = 0.8/0.6 = 1.333$ → $Q_1 = 16$ MVAR. $\tan\phi_2 = 0.75$ → $Q_2 = 9$. $Q_C = $ **7 MVAR**.
+### The idea
+P stays. The capacitor brings what the motor''s Q is too much.
 
-**Trap:** 9 is what remains, not what the capacitor gives.
+### This question, step by step
+1. Before: $12\cdot\dfrac{0.8}{0.6} = 16$
+2. After: $12\cdot\dfrac{0.6}{0.8} = 9$
+3. $16-9 = 7$. Option **(B)**.
 
-**Also remember:** going to unity pf would need the full 16 MVAR.
+### Why not the others
+- **(C) 9** what is left. **(D) 16** the whole. The great traps.
+- **(A)** no.
+
+```remember
+$Q_C = P(\tan\phi_1-\tan\phi_2)$. **0.6 ↔ 0.8: tan 4/3 and 3/4.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 7, nat_max = 7, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s2-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -32193,17 +32789,21 @@ $P_3$ are the average power outputs. Which one of the following statements is tr
 
 (In words: source $v_1$ is joined to source $v_2$ through a series $R$ and $L$, and $v_2$ is joined to $v_3$ through a
 series $L$ and $R$; all three share the bottom wire. $P_1$, $P_2$, $P_3$ are the powers each source sends out.)
-', '**Idea:** Over a mainly inductive link, real power flows from the **leading** voltage to the **lagging** voltage: $P \approx \dfrac{V_aV_b}{X}\sin(\delta_a - \delta_b)$.
+', '**Answer: (C) $P_1 < 0,\ P_2 > 0,\ P_3 < 0$.**
 
-**Steps:**
-1. Angles: $v_1$: $0°$; $v_2$: $\pi/18 = 10°$; $v_3$: $\pi/36 = 5°$. $v_2$ leads both others.
-2. Link 1-2: power flows from 2 to 1 → $P_1 < 0$.
-3. Link 2-3: power flows from 2 to 3 → $P_3 < 0$.
-4. Source 2 sends power both ways (plus the small $I^2R$ loss) → $P_2 > 0$. Option **C**.
+### The idea
+Over a coil, power flows from the voltage that is **ahead** to the one that is behind. Size does not matter, only the angle.
 
-**Trap:** Thinking power flows from the larger voltage: all three magnitudes are equal (100 V); only the angles differ.
+### This question
+Angles 0°, 10°, 5°. Source 2 is ahead of both neighbours: gives to both. Option **(C)**.
 
-**Also remember:** real power follows the angle; reactive power follows the voltage magnitude (from higher $|V|$ to lower).
+### Why not the others
+- **(B)** 3 is ahead of 1, so gives: but it is joined only to 2. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**Angle drives P, size drives Q.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2018-8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the figure, the voltages are $v1(t) = 100\cos(\omega t)$, $v2(t) = 100\cos(\omega t + \pi/18)$ and $v3(t) = 100\cos(\omega t + \pi/36)$. The circuit is...'), stem_md = 'In the figure, the voltages are $v_1(t) = 100\cos(\omega t)$, $v_2(t) = 100\cos(\omega t + \pi/18)$ and
@@ -32214,17 +32814,21 @@ $P_3$ are the average power outputs. Which one of the following statements is tr
 
 (In words: source $v_1$ is joined to source $v_2$ through a series $R$ and $L$, and $v_2$ is joined to $v_3$ through a
 series $L$ and $R$; all three share the bottom wire. $P_1$, $P_2$, $P_3$ are the powers each source sends out.)
-', solution_md = '**Idea:** Over a mainly inductive link, real power flows from the **leading** voltage to the **lagging** voltage: $P \approx \dfrac{V_aV_b}{X}\sin(\delta_a - \delta_b)$.
+', solution_md = '**Answer: (C) $P_1 < 0,\ P_2 > 0,\ P_3 < 0$.**
 
-**Steps:**
-1. Angles: $v_1$: $0°$; $v_2$: $\pi/18 = 10°$; $v_3$: $\pi/36 = 5°$. $v_2$ leads both others.
-2. Link 1-2: power flows from 2 to 1 → $P_1 < 0$.
-3. Link 2-3: power flows from 2 to 3 → $P_3 < 0$.
-4. Source 2 sends power both ways (plus the small $I^2R$ loss) → $P_2 > 0$. Option **C**.
+### The idea
+Over a coil, power flows from the voltage that is **ahead** to the one that is behind. Size does not matter, only the angle.
 
-**Trap:** Thinking power flows from the larger voltage: all three magnitudes are equal (100 V); only the angles differ.
+### This question
+Angles 0°, 10°, 5°. Source 2 is ahead of both neighbours: gives to both. Option **(C)**.
 
-**Also remember:** real power follows the angle; reactive power follows the voltage magnitude (from higher $|V|$ to lower).
+### Why not the others
+- **(B)** 3 is ahead of 1, so gives: but it is joined only to 2. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**Angle drives P, size drives Q.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2018-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '8', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -32414,23 +33018,39 @@ kVA base ×5 → percentage ×5. Bigger base, bigger per cent.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A three phase star-connected load is drawing power at a voltage of 0.9 pu and 0.8 power factor lagging. The three phase base power and base current are 100...', 'A three phase star-connected load is drawing power at a voltage of 0.9 pu and 0.8 power factor lagging. The three phase base power and base current are 100 MVA and 437.38 A respectively. The line-to-line load voltage in kV is
-', '**Idea:** $V_{base,LL} = \dfrac{S_{base}}{\sqrt3I_{base}}$.
+', '**Answer: (B) 118.8.**
 
-**Steps:** $\dfrac{100\times10^6}{\sqrt3\times437.38} = 132$ kV. Load: $0.9\times132 = $ **118.8 kV**.
+### The idea
+Base voltage from base power and base current. Then 0.9 of it.
 
-**Trap:** The power factor is not needed.
+### This question
+$\dfrac{100\cdot10^6}{\sqrt3\cdot437.38} = 132$ kV; $\cdot0.9 = 118.8$. Option **(B)**.
 
-**Also remember:** pu voltage is the same for line and phase values.
+### Why not the others
+- **(C) 132** the base. The great trap.
+- **(A) 106.9** ·0.9 twice. **(D)** divided.
+
+```remember
+**Power factor not needed: voltage is voltage.**
+```
 ', 'READY', 'NAT', 118, 119.5, 1, 'UNVERIFIED', 'gate-2014-s2-15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A three phase star-connected load is drawing power at a voltage of 0.9 pu and 0.8 power factor lagging. The three phase base power and base current are 100...'), stem_md = 'A three phase star-connected load is drawing power at a voltage of 0.9 pu and 0.8 power factor lagging. The three phase base power and base current are 100 MVA and 437.38 A respectively. The line-to-line load voltage in kV is
-', solution_md = '**Idea:** $V_{base,LL} = \dfrac{S_{base}}{\sqrt3I_{base}}$.
+', solution_md = '**Answer: (B) 118.8.**
 
-**Steps:** $\dfrac{100\times10^6}{\sqrt3\times437.38} = 132$ kV. Load: $0.9\times132 = $ **118.8 kV**.
+### The idea
+Base voltage from base power and base current. Then 0.9 of it.
 
-**Trap:** The power factor is not needed.
+### This question
+$\dfrac{100\cdot10^6}{\sqrt3\cdot437.38} = 132$ kV; $\cdot0.9 = 118.8$. Option **(B)**.
 
-**Also remember:** pu voltage is the same for line and phase values.
+### Why not the others
+- **(C) 132** the base. The great trap.
+- **(A) 106.9** ·0.9 twice. **(D)** divided.
+
+```remember
+**Power factor not needed: voltage is voltage.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 118, nat_max = 119.5, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s2-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33837,23 +34457,39 @@ Every load flow needs exactly one slack bus. When there is only one source, that
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 1000 × 1000 bus admittance matrix for an electric power system has 8000 non-zero elements. The minimum number of branches (transmission lines and...', 'A 1000 × 1000 bus admittance matrix for an electric power system has 8000 non-zero elements. The minimum number of branches (transmission lines and transformers) in this system are
-', '**Idea:** Non-zeros = diagonal (one per bus) + 2 per branch (symmetric off-diagonals).
+', '**Answer: (A) 3500.**
 
-**Steps:** $8000 = 1000 + 2b$ → **b = 3500** (minimum, since parallel branches share entries).
+### The idea
+Each bus has one entry on the diagonal. Each branch makes **two** entries (1–2 and 2–1).
 
-**Trap:** Forgetting the diagonal (4000).
+### This question
+$\dfrac{8000-1000}{2} = 3500$. Option **(A)**.
 
-**Also remember:** Y-bus is **sparse** and symmetric (without phase shifters).
+### Why not the others
+- **(B) 4000** forgets the diagonal. The great trap.
+- **(C)** forgets the two. **(D)** both.
+
+```remember
+**Of a million places only 8000 filled: sparse. So programs store only those.**
+```
 ', 'READY', 'NAT', 3500, 3500, 1, 'UNVERIFIED', 'gate-2018-22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 1000 × 1000 bus admittance matrix for an electric power system has 8000 non-zero elements. The minimum number of branches (transmission lines and...'), stem_md = 'A 1000 × 1000 bus admittance matrix for an electric power system has 8000 non-zero elements. The minimum number of branches (transmission lines and transformers) in this system are
-', solution_md = '**Idea:** Non-zeros = diagonal (one per bus) + 2 per branch (symmetric off-diagonals).
+', solution_md = '**Answer: (A) 3500.**
 
-**Steps:** $8000 = 1000 + 2b$ → **b = 3500** (minimum, since parallel branches share entries).
+### The idea
+Each bus has one entry on the diagonal. Each branch makes **two** entries (1–2 and 2–1).
 
-**Trap:** Forgetting the diagonal (4000).
+### This question
+$\dfrac{8000-1000}{2} = 3500$. Option **(A)**.
 
-**Also remember:** Y-bus is **sparse** and symmetric (without phase shifters).
+### Why not the others
+- **(B) 4000** forgets the diagonal. The great trap.
+- **(C)** forgets the two. **(D)** both.
+
+```remember
+**Of a million places only 8000 filled: sparse. So programs store only those.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 3500, nat_max = 3500, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2018-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '22', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33879,23 +34515,39 @@ Every load flow needs exactly one slack bus. When there is only one source, that
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The Y-bus matrix of a two-bus power system having two identical parallel lines connected between them in pu is given as $Y{bus} = \begin{bmatrix}-j8 & j20\\...', 'The Y-bus matrix of a two-bus power system having two identical parallel lines connected between them in pu is given as $Y_{bus} = \begin{bmatrix}-j8 & j20\\ j20 & -j8\end{bmatrix}$. The magnitude of the series reactance of each line in pu (round off up to one decimal place) is
-', '**Idea:** $Y_{12} = -(\text{total series admittance})$.
+', '**Answer: (B) 0.1.**
 
-**Steps:** Two lines, each $y = \dfrac{1}{jX} = -\dfrac jX$. $Y_{12} = -2y = \dfrac{j2}{X} = j20$ → **X = 0.1 pu**.
+### The idea
+Off the diagonal stands the admittance between the buses, here of **two** lines.
 
-**Trap:** Using one line only (0.05).
+### This question
+$\dfrac2X = 20$: $X = 0.1$. Option **(B)**.
 
-**Also remember:** $Y_{11} - (-Y_{12}) = j12$ is the total shunt (line charging).
+### Why not the others
+- **(A) 0.05** both together. The great trap: *each*.
+- **(C)**, **(D)** no.
+
+```remember
+**The diagonal (8) is not needed:** it only shows the charging.
+```
 ', 'READY', 'NAT', 0.1, 0.1, 1, 'UNVERIFIED', 'gate-2019-21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The Y-bus matrix of a two-bus power system having two identical parallel lines connected between them in pu is given as $Y{bus} = \begin{bmatrix}-j8 & j20\\...'), stem_md = 'The Y-bus matrix of a two-bus power system having two identical parallel lines connected between them in pu is given as $Y_{bus} = \begin{bmatrix}-j8 & j20\\ j20 & -j8\end{bmatrix}$. The magnitude of the series reactance of each line in pu (round off up to one decimal place) is
-', solution_md = '**Idea:** $Y_{12} = -(\text{total series admittance})$.
+', solution_md = '**Answer: (B) 0.1.**
 
-**Steps:** Two lines, each $y = \dfrac{1}{jX} = -\dfrac jX$. $Y_{12} = -2y = \dfrac{j2}{X} = j20$ → **X = 0.1 pu**.
+### The idea
+Off the diagonal stands the admittance between the buses, here of **two** lines.
 
-**Trap:** Using one line only (0.05).
+### This question
+$\dfrac2X = 20$: $X = 0.1$. Option **(B)**.
 
-**Also remember:** $Y_{11} - (-Y_{12}) = j12$ is the total shunt (line charging).
+### Why not the others
+- **(A) 0.05** both together. The great trap: *each*.
+- **(C)**, **(D)** no.
+
+```remember
+**The diagonal (8) is not needed:** it only shows the charging.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.1, nat_max = 0.1, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '21', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33966,34 +34618,46 @@ Every load flow needs exactly one slack bus. When there is only one source, that
 $Y = j\begin{bmatrix} -13 & 10 & 5 \\ 10 & -18 & 10 \\ 5 & 10 & -13 \end{bmatrix}$.
 If each transmission line between the two buses is represented by an equivalent π-network, the magnitude of the shunt
 susceptance of the line connecting bus 1 and 2 is
-', '**Idea:** the sum of a row of $Y_{bus}$ is the total shunt admittance at that bus (the series parts cancel). Each line puts
-half its shunt susceptance (B/2) at each end.
+', '**Answer: (B) 2.**
 
-**Steps:**
-1. Row sums: bus 1: $-13 + 10 + 5 = 2$; bus 2: $10 - 18 + 10 = 2$; bus 3: $5 + 10 - 13 = 2$ (all j, capacitive).
-2. So $\dfrac{B_{12}}2 + \dfrac{B_{13}}2 = 2$, $\dfrac{B_{12}}2 + \dfrac{B_{23}}2 = 2$, $\dfrac{B_{13}}2 + \dfrac{B_{23}}2 = 2$.
-3. Symmetric solution: each $\dfrac B2 = 1$, so each line''s shunt susceptance $B = 2$.
+### The idea
+Row sum = what hangs from that bus to earth. Each line gives **half** of its charging to each end.
 
-**Trap:** answering 1 gives only the half (one end) of the π-network; the line''s shunt susceptance is the total, 2.
+### This question, step by step
+1. All row sums: 2
+2. Each bus has two halves, all alike: one half = 1
+3. The whole line: 2. Option **(B)**.
 
-**Note:** answer solved by us (no official key in our copy).
+### Why not the others
+- **(C) 1** only one half. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**Row sum zero → nothing to earth.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2012-9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The bus admittance matrix of a three-bus three-line system is $Y = j\begin{bmatrix} -13 & 10 & 5 \\ 10 & -18 & 10 \\ 5 & 10 & -13 \end{bmatrix}$. If each...'), stem_md = 'The bus admittance matrix of a three-bus three-line system is
 $Y = j\begin{bmatrix} -13 & 10 & 5 \\ 10 & -18 & 10 \\ 5 & 10 & -13 \end{bmatrix}$.
 If each transmission line between the two buses is represented by an equivalent π-network, the magnitude of the shunt
 susceptance of the line connecting bus 1 and 2 is
-', solution_md = '**Idea:** the sum of a row of $Y_{bus}$ is the total shunt admittance at that bus (the series parts cancel). Each line puts
-half its shunt susceptance (B/2) at each end.
+', solution_md = '**Answer: (B) 2.**
 
-**Steps:**
-1. Row sums: bus 1: $-13 + 10 + 5 = 2$; bus 2: $10 - 18 + 10 = 2$; bus 3: $5 + 10 - 13 = 2$ (all j, capacitive).
-2. So $\dfrac{B_{12}}2 + \dfrac{B_{13}}2 = 2$, $\dfrac{B_{12}}2 + \dfrac{B_{23}}2 = 2$, $\dfrac{B_{13}}2 + \dfrac{B_{23}}2 = 2$.
-3. Symmetric solution: each $\dfrac B2 = 1$, so each line''s shunt susceptance $B = 2$.
+### The idea
+Row sum = what hangs from that bus to earth. Each line gives **half** of its charging to each end.
 
-**Trap:** answering 1 gives only the half (one end) of the π-network; the line''s shunt susceptance is the total, 2.
+### This question, step by step
+1. All row sums: 2
+2. Each bus has two halves, all alike: one half = 1
+3. The whole line: 2. Option **(B)**.
 
-**Note:** answer solved by us (no official key in our copy).
+### Why not the others
+- **(C) 1** only one half. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**Row sum zero → nothing to earth.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2012-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -34022,28 +34686,42 @@ half its shunt susceptance (B/2) at each end.
 $\begin{bmatrix} -j6 & j3 & j4 \\ j3 & -j7 & j5 \\ j4 & j5 & -j8 \end{bmatrix}$ pu.
 If the shunt capacitance of all transmission lines is 50% compensated, the imaginary part of the 3rd row 3rd column element
 (in pu) of the bus admittance matrix after compensation is
-', '**Idea:** row sum = shunt admittance at the bus.
+', '**Answer: (B) −j8.5.**
 
-**Steps:**
-1. Row 3: $-8 + 4 + 5 = +1$: the lines give $+j1$ of charging at bus 3.
-2. 50% compensation removes half: $+j0.5$ is cancelled (by shunt reactors).
-3. $Y_{33}$ new $= -j8 - j0.5 = -j8.5$.
+### The idea
+Row sum of row 3: $-8+4+5 = +1$: the charging at bus 3. Half of it is taken away by reactors.
 
-**Trap:** adding 0.5 instead of taking it away gives −j7.5.
+### This question
+$-8-0.5 = -8.5$. Option **(B)**.
+
+### Why not the others
+- **(C) −7.5** adds. The great trap: a reactor counts **negative**.
+- **(D)** all taken away. **(A)** no.
+
+```remember
+**Capacitor +j, reactor −j in the Y matrix.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2015-s2-27', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 3-bus power system network consists of 3 transmission lines. The bus admittance matrix of the uncompensated system is $\begin{bmatrix} -j6 & j3 & j4 \\ j3...'), stem_md = 'A 3-bus power system network consists of 3 transmission lines. The bus admittance matrix of the uncompensated system is
 $\begin{bmatrix} -j6 & j3 & j4 \\ j3 & -j7 & j5 \\ j4 & j5 & -j8 \end{bmatrix}$ pu.
 If the shunt capacitance of all transmission lines is 50% compensated, the imaginary part of the 3rd row 3rd column element
 (in pu) of the bus admittance matrix after compensation is
-', solution_md = '**Idea:** row sum = shunt admittance at the bus.
+', solution_md = '**Answer: (B) −j8.5.**
 
-**Steps:**
-1. Row 3: $-8 + 4 + 5 = +1$: the lines give $+j1$ of charging at bus 3.
-2. 50% compensation removes half: $+j0.5$ is cancelled (by shunt reactors).
-3. $Y_{33}$ new $= -j8 - j0.5 = -j8.5$.
+### The idea
+Row sum of row 3: $-8+4+5 = +1$: the charging at bus 3. Half of it is taken away by reactors.
 
-**Trap:** adding 0.5 instead of taking it away gives −j7.5.
+### This question
+$-8-0.5 = -8.5$. Option **(B)**.
+
+### Why not the others
+- **(C) −7.5** adds. The great trap: a reactor counts **negative**.
+- **(D)** all taken away. **(A)** no.
+
+```remember
+**Capacitor +j, reactor −j in the Y matrix.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s2-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q27', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -34072,30 +34750,46 @@ If the shunt capacitance of all transmission lines is 50% compensated, the imagi
 $Y_{22} = -j15$ pu and $Y_{33} = -j7$ pu. The per unit values of the line reactances p, q and r shown in the figure are
 
 ![Three lines, no shunt elements. Bus 1–Bus 2 has reactance jq, Bus 2–Bus 3 has jp, Bus 1–Bus 3 has jr.](fig:q-gate2017-1-10)
-', '**Idea:** with no shunts, $Y_{ii}$ is the sum of the admittances of the lines at bus i; a line of reactance jx has admittance $-j/x$.
+', '**Answer: (B) p = 0.2, q = 0.1, r = 0.5.**
 
-**Steps:**
-1. $\dfrac1q + \dfrac1r = 12$, $\dfrac1q + \dfrac1p = 15$, $\dfrac1r + \dfrac1p = 7$.
-2. Add all three: $2\left(\dfrac1p + \dfrac1q + \dfrac1r\right) = 34$, so the sum is 17.
-3. $\dfrac1p = 17 - 12 = 5$, $\dfrac1q = 17 - 7 = 10$, $\dfrac1r = 17 - 15 = 2$.
-4. $p = 0.2$, $q = 0.1$, $r = 0.5$ pu.
+### The idea
+On the diagonal stands the sum of all line admittances at that bus. Three buses, three equations.
 
-**Trap:** (D) gives the admittances, not the reactances; (A) and (C) have the wrong sign.
+### This question, step by step
+1. Sum of all three: 34, half: 17
+2. $\dfrac1p = 17-12 = 5$; $\dfrac1q = 10$; $\dfrac1r = 2$
+3. Turn over: 0.2, 0.1, 0.5. Option **(B)**.
+
+### Why not the others
+- **(D)** the admittances. The great trap.
+- **(A)**, **(C)** negative.
+
+```remember
+**Trick: total minus the bus where the line is NOT.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2017-1-10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 3-bus power system is shown in the figure below, where the diagonal elements of Y-bus matrix are: $Y{11} = -j12$ pu, $Y{22} = -j15$ pu and $Y{33} = -j7$...'), stem_md = 'A 3-bus power system is shown in the figure below, where the diagonal elements of Y-bus matrix are: $Y_{11} = -j12$ pu,
 $Y_{22} = -j15$ pu and $Y_{33} = -j7$ pu. The per unit values of the line reactances p, q and r shown in the figure are
 
 ![Three lines, no shunt elements. Bus 1–Bus 2 has reactance jq, Bus 2–Bus 3 has jp, Bus 1–Bus 3 has jr.](fig:q-gate2017-1-10)
-', solution_md = '**Idea:** with no shunts, $Y_{ii}$ is the sum of the admittances of the lines at bus i; a line of reactance jx has admittance $-j/x$.
+', solution_md = '**Answer: (B) p = 0.2, q = 0.1, r = 0.5.**
 
-**Steps:**
-1. $\dfrac1q + \dfrac1r = 12$, $\dfrac1q + \dfrac1p = 15$, $\dfrac1r + \dfrac1p = 7$.
-2. Add all three: $2\left(\dfrac1p + \dfrac1q + \dfrac1r\right) = 34$, so the sum is 17.
-3. $\dfrac1p = 17 - 12 = 5$, $\dfrac1q = 17 - 7 = 10$, $\dfrac1r = 17 - 15 = 2$.
-4. $p = 0.2$, $q = 0.1$, $r = 0.5$ pu.
+### The idea
+On the diagonal stands the sum of all line admittances at that bus. Three buses, three equations.
 
-**Trap:** (D) gives the admittances, not the reactances; (A) and (C) have the wrong sign.
+### This question, step by step
+1. Sum of all three: 34, half: 17
+2. $\dfrac1p = 17-12 = 5$; $\dfrac1q = 10$; $\dfrac1r = 2$
+3. Turn over: 0.2, 0.1, 0.5. Option **(B)**.
+
+### Why not the others
+- **(D)** the admittances. The great trap.
+- **(A)**, **(C)** negative.
+
+```remember
+**Trick: total minus the bus where the line is NOT.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2017-1-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '10', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -34146,13 +34840,21 @@ a complex number with non-zero real and imaginary parts. For the given circuit, 
 impedance matrix, respectively, each of size 2 × 2. Which one of the following statements is true?
 
 ![Bus 1, a series impedance Z, then an ideal transformer of ratio 1 : α, then bus 2.](fig:q-gate2017-2-15)
-', '**Idea:** for an off-nominal transformer with complex ratio α, $Y_{12} = -\dfrac{y}{\alpha^*}$ but $Y_{21} = -\dfrac{y}{\alpha}$.
+', '**Answer: (D) Both $Y_{bus}$ and $Z_{bus}$ are unsymmetric.**
 
-**Steps:**
-1. α complex, so $\alpha \ne \alpha^*$: $Y_{12} \ne Y_{21}$; $Y_{bus}$ is **unsymmetric**.
-2. $Z_{bus} = Y_{bus}^{-1}$; the inverse of an unsymmetric 2 × 2 matrix is unsymmetric too.
+### The idea
+A phase shifter turns by +30° in one direction and by −30° in the other. So 1→2 is not the same as 2→1.
 
-**Trap:** with a real ratio (ordinary tap changer) both matrices stay symmetric; it is the **phase shift** that breaks symmetry.
+### This question
+$Y_{12} \neq Y_{21}$, and the inverse is then also unsymmetric. Option **(D)**.
+
+### Why not the others
+- **(A)** right for an ordinary tap changer (real α). The great trap.
+- **(B)**, **(C)** one alone: impossible.
+
+```remember
+**Complex ratio → unsymmetric.** Matrix and inverse always go together.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2017-2-15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The figure shows the per-phase representation of a phase-shifting transformer connected between buses 1 and 2, where α is a complex number with non-zero...'), stem_md = 'The figure shows the per-phase representation of a phase-shifting transformer connected between buses 1 and 2, where α is
@@ -34160,13 +34862,21 @@ a complex number with non-zero real and imaginary parts. For the given circuit, 
 impedance matrix, respectively, each of size 2 × 2. Which one of the following statements is true?
 
 ![Bus 1, a series impedance Z, then an ideal transformer of ratio 1 : α, then bus 2.](fig:q-gate2017-2-15)
-', solution_md = '**Idea:** for an off-nominal transformer with complex ratio α, $Y_{12} = -\dfrac{y}{\alpha^*}$ but $Y_{21} = -\dfrac{y}{\alpha}$.
+', solution_md = '**Answer: (D) Both $Y_{bus}$ and $Z_{bus}$ are unsymmetric.**
 
-**Steps:**
-1. α complex, so $\alpha \ne \alpha^*$: $Y_{12} \ne Y_{21}$; $Y_{bus}$ is **unsymmetric**.
-2. $Z_{bus} = Y_{bus}^{-1}$; the inverse of an unsymmetric 2 × 2 matrix is unsymmetric too.
+### The idea
+A phase shifter turns by +30° in one direction and by −30° in the other. So 1→2 is not the same as 2→1.
 
-**Trap:** with a real ratio (ordinary tap changer) both matrices stay symmetric; it is the **phase shift** that breaks symmetry.
+### This question
+$Y_{12} \neq Y_{21}$, and the inverse is then also unsymmetric. Option **(D)**.
+
+### Why not the others
+- **(A)** right for an ordinary tap changer (real α). The great trap.
+- **(B)**, **(C)** one alone: impossible.
+
+```remember
+**Complex ratio → unsymmetric.** Matrix and inverse always go together.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2017-2-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -34276,15 +34986,23 @@ $\begin{bmatrix} -j15 & j10 & j5 \\ j10 & -j13.5 & j4 \\ j5 & j4 & -j8 \end{bmat
 Considering that there is no shunt inductor connected to any of the buses, which of the following **can** be true?
 
 (GATE asked which statements can NOT be true, with more than one answer; here it is turned round into a single-answer question.)
-', '**Idea:** row sum of $Y_{bus}$ = total shunt admittance at that bus. With no inductors, every shunt is capacitive (positive j).
+', '**Answer: (D) Line charging in line 2-3 only and shunt capacitor at bus 3 only.**
 
-**Steps:**
-1. Bus 1: $-15 + 10 + 5 = 0$: nothing in shunt at bus 1, so lines 1-2 and 1-3 have no charging and bus 1 has no capacitor (rules out A and C).
-2. Bus 2: $10 - 13.5 + 4 = +0.5$: this can only come from line 2-3''s charging (half of it, $B_{23}/2 = 0.5$).
-3. Bus 3: $5 + 4 - 8 = +1$: line 2-3 gives 0.5, so another **0.5 must be a shunt capacitor at bus 3** (rules out B).
-4. Only (D) fits.
+### The idea
+Row sums tell what hangs to earth.
 
-**GATE answer:** the official key marks A and C as the statements that can NOT be true. By step 3, B cannot be true either when the charging of line 2-3 is split equally between its two ends (the usual π model). (D) fits in every case.
+### This question, step by step
+1. Bus 1: 0. Bus 2: 0.5. Bus 3: 1
+2. Bus 1 has nothing: so lines 1-2 and 1-3 have no charging
+3. Line 2-3 gives both its ends the same: 0.5. Bus 3 needs 0.5 more: its own capacitor. Option **(D)**.
+
+### Why not the others
+- **(B)** would give 0.5 and 0.5. The great trap.
+- **(A)**, **(C)** need something at bus 1.
+
+```remember
+**A line''s charging is equal at both ends. Unequal → a shunt.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2023-28', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The bus admittance matrix ($Y{bus}$) of a 3-bus power system is $\begin{bmatrix} -j15 & j10 & j5 \\ j10 & -j13.5 & j4 \\ j5 & j4 & -j8 \end{bmatrix}$....'), stem_md = 'The bus admittance matrix ($Y_{bus}$) of a 3-bus power system is
@@ -34292,15 +35010,23 @@ $\begin{bmatrix} -j15 & j10 & j5 \\ j10 & -j13.5 & j4 \\ j5 & j4 & -j8 \end{bmat
 Considering that there is no shunt inductor connected to any of the buses, which of the following **can** be true?
 
 (GATE asked which statements can NOT be true, with more than one answer; here it is turned round into a single-answer question.)
-', solution_md = '**Idea:** row sum of $Y_{bus}$ = total shunt admittance at that bus. With no inductors, every shunt is capacitive (positive j).
+', solution_md = '**Answer: (D) Line charging in line 2-3 only and shunt capacitor at bus 3 only.**
 
-**Steps:**
-1. Bus 1: $-15 + 10 + 5 = 0$: nothing in shunt at bus 1, so lines 1-2 and 1-3 have no charging and bus 1 has no capacitor (rules out A and C).
-2. Bus 2: $10 - 13.5 + 4 = +0.5$: this can only come from line 2-3''s charging (half of it, $B_{23}/2 = 0.5$).
-3. Bus 3: $5 + 4 - 8 = +1$: line 2-3 gives 0.5, so another **0.5 must be a shunt capacitor at bus 3** (rules out B).
-4. Only (D) fits.
+### The idea
+Row sums tell what hangs to earth.
 
-**GATE answer:** the official key marks A and C as the statements that can NOT be true. By step 3, B cannot be true either when the charging of line 2-3 is split equally between its two ends (the usual π model). (D) fits in every case.
+### This question, step by step
+1. Bus 1: 0. Bus 2: 0.5. Bus 3: 1
+2. Bus 1 has nothing: so lines 1-2 and 1-3 have no charging
+3. Line 2-3 gives both its ends the same: 0.5. Bus 3 needs 0.5 more: its own capacitor. Option **(D)**.
+
+### Why not the others
+- **(B)** would give 0.5 and 0.5. The great trap.
+- **(A)**, **(C)** need something at bus 1.
+
+```remember
+**A line''s charging is equal at both ends. Unequal → a shunt.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2023-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '28', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
