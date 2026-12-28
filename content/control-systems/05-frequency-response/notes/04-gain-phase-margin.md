@@ -71,6 +71,7 @@ For a minimum-phase system:
 Magnitude $1.3, 1.2, 1.0, 0.8, 0.5, 0.3$ at phase $-130^\circ, -140^\circ, -150^\circ, -160^\circ, -180^\circ, -200^\circ$ respectively.
 :::find
 GM and PM.
+:::idea How far to the edge, once in size and once in angle?
 :::step At $-180^\circ$, $|G| = 0.5$: $GM = 1/0.5$
 $2$
 :::step In dB: $20\log2$
@@ -79,6 +80,7 @@ $6$ dB
 $30^\circ$
 :::answer
 **GM = 6 dB, PM = 30°** — stable. (The 0 dB row comes before the $-180^\circ$ row, so $\omega_{gc} < \omega_{pc}$ ✓.)
+:::remember **GM at −180°, PM at |G| = 1.**
 ```
 
 ```example Both margins of 3/(s(s + 1)(s + 2))
@@ -86,6 +88,7 @@ $30^\circ$
 $GH = \dfrac{3}{s(s + 1)(s + 2)}$.
 :::find
 GM and PM.
+:::idea GM comes from the crossing with the axis, PM by trial.
 :::step Phase crossover (lesson 3): $\omega_{pc} = \sqrt2$, crossing at $-K/6$
 $-3/6 = -0.5$
 :::step $GM = 1/0.5$
@@ -100,6 +103,7 @@ $-90 - 44.1 - 25.9 = -160^\circ$
 $20^\circ$
 :::answer
 **GM = 2 (6 dB) at 1.41 rad/s; PM ≈ 20° at 0.97 rad/s.** Stable, with $\omega_{gc} < \omega_{pc}$ ✓. A PM of 20° is low: the step response will ring (see the $\zeta$ rule below).
+:::remember **GM = 6/K here. Stable: ω_gc < ω_pc.**
 ```
 
 ```example Margins of the lesson-2 Bode plot
@@ -107,6 +111,7 @@ $20^\circ$
 $G(s) = \dfrac{10}{s(1 + s)(1 + s/10)}$ (built step by step in lesson 2, where the phase reached $-180^\circ$ at $\omega = \sqrt{10}$).
 :::find
 The gain margin, exactly.
+:::idea The straight lines are too rough when it is close.
 :::step $\omega_{pc} = \sqrt{10} = 3.162$; the three sizes in the denominator: $\omega$, $\sqrt{1 + \omega^2}$, $\sqrt{1 + \omega^2/100}$
 $3.162$, $\sqrt{11} = 3.317$, $\sqrt{1.1} = 1.049$
 :::step Multiply: $3.162\times3.317$
@@ -119,6 +124,7 @@ $0.909$
 $1.1$, that is $20\log1.1 = 0.83$ dB
 :::answer
 **GM = 1.1 (only 0.83 dB).** The straight lines of lesson 2 put the gain crossover at 3.16 rad/s, right on top of $\omega_{pc}$, as if the loop were exactly marginal. The exact curve is 0.83 dB lower there, so the loop is just barely stable. Check with Routh: put a general gain $K$ in place of the 10. The characteristic equation is $s^3 + 11s^2 + 10s + 10K = 0$, which is stable only if $11\times10 > 10K$, that is $K < 11$. So the critical gain is 11 and $GM = 11/10 = 1.1$ ✓.
+:::remember **Then compute exactly.**
 ```
 
 ## Why $K/(s(s+a))$ has infinite gain margin
@@ -138,6 +144,7 @@ But infinite GM does **not** mean a good loop. As $K$ rises, $\omega_{gc}$ moves
 $GH = \dfrac{8}{s(s + 2)}$.
 :::find
 GM, PM, and the closed-loop damping ratio.
+:::idea Two poles never reach −180°, so no gain can upset them.
 :::step Phase $= -90 - \tan^{-1}(\omega/2)$ never reaches $-180^\circ$
 $GM = \infty$
 :::step $|GH| = 1$: $\omega\sqrt{\omega^2 + 4} = 8$; square it
@@ -154,6 +161,7 @@ $38.7^\circ$
 $\zeta = 0.354$
 :::answer
 **GM = ∞, PM = 38.7°, $\zeta = 0.354$.** The rule $\zeta \approx PM/100$ gives 0.39: close, as the next section explains.
+:::remember **GM = ∞, ζ ≈ PM/100.**
 ```
 
 ## Phase margin and damping: where $\zeta \approx PM/100$ comes from
@@ -198,6 +206,7 @@ The loop can tolerate a delay up to the point where this reaches zero: the large
 $G(s) = \dfrac{Ke^{-s}}{s}$, unity feedback.
 :::find
 $K$ for $PM = 30^\circ$.
+:::idea The delay costs no size, only angle, and more the faster the loop.
 :::step $|G| = K/\omega = 1$ (the delay has size 1)
 $\omega_{gc} = K$
 :::step Phase at $\omega_{gc}$: $-\dfrac{\pi}{2}$ from $1/s$, $-\omega_{gc}\times1$ from the delay (radians)
@@ -208,6 +217,7 @@ $\pi - \dfrac{\pi}{2} - K = \dfrac{\pi}{2} - K$
 $K = \dfrac{\pi}{2} - \dfrac{\pi}{6} = \dfrac{\pi}{3}$
 :::answer
 **K = π/3 = 1.05.** Without the delay this loop would have PM = 90° at any $K$; the delay takes $1.05$ rad $= 60^\circ$ away.
+:::remember **ω_gc = K; PM = 90° − K (rad).**
 ```
 
 ```example How much delay can a loop take?
@@ -215,6 +225,7 @@ $K = \dfrac{\pi}{2} - \dfrac{\pi}{6} = \dfrac{\pi}{3}$
 A loop has $PM = 45^\circ$ at $\omega_{gc} = 2$ rad/s. A sensor adds a delay of 0.2 s.
 :::find
 The new PM, and the largest delay before instability.
+:::idea The delay eats up the phase margin.
 :::step Lag added at $\omega_{gc}$: $\omega_{gc}T = 2\times0.2$
 $0.4$ rad
 :::step In degrees: $0.4\times57.3$
@@ -227,6 +238,7 @@ $0.785$ rad
 $0.39$ s
 :::answer
 **PM falls to about 22°; the loop goes unstable for a delay above about 0.39 s.** Sense check: a 0.2 s delay used about half of the 0.39 s allowance, and PM fell to about half ✓.
+:::remember **T_max = PM(rad)/ω_gc.**
 ```
 
 ## Special cases and one trap
@@ -244,6 +256,7 @@ The margins assume the "usual" shape of plot. When the plot crosses the negative
 An open-loop stable system (type 1, shaped like the plots of lesson 3) whose polar plot crosses the negative real axis at −1.42.
 :::find
 Closed-loop stability.
+:::idea It crosses beyond −1: too much gain.
 :::step GM $= 1/1.42$
 $0.704$
 :::step In dB: $20\log0.704$
@@ -254,6 +267,7 @@ $N = 2$, $P = 0$
 $2$
 :::answer
 **Closed loop unstable** (two RHP poles). The gain would have to be cut to 0.70 of its value (by 3 dB) to reach the edge.
+:::remember **GM < 1, negative in dB → unstable.**
 ```
 
 ```watchout

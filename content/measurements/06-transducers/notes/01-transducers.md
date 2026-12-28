@@ -32,10 +32,12 @@ Metal gauges: $G \approx 2$. Semiconductor gauges: 100 to 200.
 $G = 2$, $R = 120$ Ω, strain $\varepsilon = 10^{-6}$.
 :::find
 $\Delta R$.
+:::idea A wire that is stretched gets longer and thinner, so its resistance grows a very little.
 :::step $\Delta R = GR\varepsilon = 2\times120\times10^{-6}$
 $2.4\times10^{-4}$ Ω
 :::answer
 **$\Delta R = 24\times10^{-5}$ Ω**, tiny, so a **Wheatstone bridge** is used, with a dummy gauge for temperature compensation.
+:::remember **ΔR/R = G·ε.**
 ```
 
 How can anyone notice 0.00024 Ω in 120 Ω? Not with an ohmmeter. Put the gauge in one arm of a **Wheatstone bridge** that is balanced with no load. Then only the **change** shows up: $\Delta V \approx \dfrac{E}{4}\cdot\dfrac{\Delta R}{R}$ (chapter 2).
@@ -68,12 +70,14 @@ So the **size** tells how far, and the **phase** tells which way. Nothing rubs, 
 An LVDT gives 2 mV for a movement of 1 mm. Its output goes through an amplifier of gain 500 to a 0–2 V voltmeter. Find the sensitivity.
 :::given $\given{2}$ mV for $\given{1}$ mm, gain $\given{500}$
 :::find sensitivity in V/mm
+:::idea Simply go through the chain: movement → mV → times gain → volts.
 :::step Voltage after the amplifier.
 $2 \times 500 = 1000$ mV $= 1$ V
 :::step Per millimetre.
 $1/1 = 1$ V/mm
 :::answer $\ans{1\ \text{V/mm}}$
 The LVDT alone gives 2 mV/mm, but that is not among the options. AEGCL 2023 and Forest Ranger 2025 both mean the whole chain. The 2 V meter can then show up to 2 mm.
+:::remember **Sensitivities in a chain multiply.**
 ```
 
 ## Temperature transducers

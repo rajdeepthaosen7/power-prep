@@ -26,6 +26,7 @@ The inverters so far were fed from a stiff **voltage**. This note looks at the o
 The statement: "Six MOSFETs connected in a bridge configuration (having no other power device) MUST be operated as a Voltage Source Inverter (VSI)".
 :::find
 Whether it is true, and why.
+:::idea A current source inverter must block backward voltage. The MOSFET's hidden diode would let it through.
 :::step Inside a power MOSFET
 there is a body diode from source to drain: an anti-parallel diode comes with every MOSFET
 :::step What a CSI needs
@@ -34,6 +35,7 @@ switches that block reverse voltage; the body diode would conduct and short it
 a bridge of bare MOSFETs can only work where anti-parallel diodes are wanted: a VSI
 :::answer
 **True, because MOSFETs have inherently anti-parallel diodes**, option (B). (Being voltage driven at the gate has nothing to do with it.)
+:::remember **MOSFET bridge → VSI.**
 ```
 
 ## The capacitor-commutated current source inverter
@@ -56,12 +58,14 @@ So the capacitors are the commutating elements; the big inductor is the current 
 A force-commutated current source inverter.
 :::find
 The elements needed for its commutation: capacitors, inductors, diodes or resistors.
+:::idea Something must push the current out of the old thyristor. A charged capacitor does that.
 :::step To turn a thyristor off
 a reverse voltage must be put across it for at least its turn-off time
 :::step In a CSI
 a capacitor charged by the link current provides that reverse voltage
 :::answer
 **Capacitors** (A). The diodes only isolate the capacitors from the load; the inductor is the current source.
+:::remember **CSI: capacitors.**
 ```
 
 ```example Worked example 3: the highest output frequency of a CSI
@@ -69,6 +73,7 @@ a capacitor charged by the link current provides that reverse voltage
 A current source inverter with thyristor pairs (T1, T2) and (T3, T4) turned on alternately, commutating capacitors of 0.1 µF, a purely resistive load of 10 Ω, and a link current of 10 A.
 :::find
 The theoretical maximum output frequency.
+:::idea The capacitor needs time to turn round, and this sets the limit.
 :::step What limits the frequency
 each commutation is the capacitor charging and discharging through the load resistor, a process with time constant $RC$
 :::step Time constant
@@ -77,6 +82,7 @@ $RC = 10 \times 0.1\times10^{-6} = 1$ µs
 each half cycle must last at least one time constant: $\dfrac T2 \ge RC$, so $f_{max} = \dfrac{1}{2RC}$
 :::answer
 $\dfrac{1}{2 \times 1\ \mu\text{s}} = $ **500 kHz**, option (C). (This is the idealised textbook estimate the question expects; with real thyristor turn-off times and the full capacitor charging, practical CSIs run far below it.)
+:::remember **Here f = 1/(2RC).**
 ```
 
 ## Resonant converters and soft switching
@@ -95,12 +101,14 @@ Either way, there is almost no $v \times i$ overlap, so the **switching loss fal
 The statement "Resonant converters are basically used to ...", with options: generate large peaky voltage; reduce the switching losses; eliminate harmonics; convert a square wave into a sine wave.
 :::find
 The right option.
+:::idea If one switches just when voltage or current is zero, nothing is lost.
 :::step What the resonance does
 it brings the switch voltage or current to zero at the switching instants (ZVS or ZCS)
 :::step The result
 almost no overlap of $v$ and $i$, so little switching loss
 :::answer
 **To reduce the switching losses** (B).
+:::remember **Resonance → ZVS/ZCS → higher frequency.**
 ```
 
 ## Uninterruptible power supply (UPS)
@@ -128,10 +136,12 @@ $$t_{backup} = \frac{V_{battery} \times \text{Ah}}{P_{load}} \quad (\times \text
 "The converter(s) used in a static UPS work as": rectifier; inverter; both inverter and rectifier; none of these.
 :::find
 The right option.
+:::idea The mains fill the battery through one, the battery feeds the load through the other.
 :::step From the block diagram
 the mains side converter is a rectifier (and charger); the load side converter is an inverter
 :::answer
 **Both inverter and rectifier** (C).
+:::remember **UPS: rectifier + battery + inverter.**
 ```
 
 ```example Worked example 6: the usual UPS battery
@@ -139,10 +149,12 @@ the mains side converter is a rectifier (and charger); the load side converter i
 "The suitable battery for UPS is": NC; Li-ion; lead-acid; all of the above.
 :::find
 The option of the official key.
+:::idea Cheap, strong, easy to keep.
 :::step Why lead-acid
 cheap per watt-hour, supplies large currents for minutes, works on float charge for years
 :::answer
 **Lead-acid** (C), as the official UTO 2025 key gives. (Li-ion and Ni-Cd are also used today, so "all of the above" is a tempting trap; the key treats lead-acid as the standard UPS battery.)
+:::remember **By the key: lead-acid.**
 ```
 
 ```example Worked example 7: backup time of a 150 Ah battery
@@ -150,12 +162,14 @@ cheap per watt-hour, supplies large currents for minutes, works on float charge 
 A UPS backed by a 150 Ah, 12 V battery drives a 150 W load.
 :::find
 The backup time.
+:::idea Volts times ampere-hours are the watt-hours in the tank.
 :::step Energy stored
 $12 \times 150 = 1800$ Wh
 :::step Time
 $1800/150$
 :::answer
 **12 h** (C), taking the battery and inverter as ideal.
+:::remember **t = V·Ah/P.**
 ```
 
 ## How the exam asks it

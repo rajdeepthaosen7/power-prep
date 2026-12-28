@@ -61,6 +61,7 @@ The same holds for currents.
 A 4-wire supply has only phase a loaded: $\given{I_a = 30\angle0^\circ\ \text{A}}$, $\given{I_b = I_c = 0}$. Find the sequence currents and the neutral current.
 :::given $I_a = 30\angle0^\circ$ A, $I_b = I_c = 0$
 :::find $I_0$, $I_1$, $I_2$ and $I_n$
+:::idea A single current is split into three equal parts: forward, backward and all in step.
 :::step $I_0 = \frac13(30 + 0 + 0)$
 $10$ A
 :::step $I_1 = \frac13(30 + a\cdot0 + a^2\cdot0)$
@@ -70,6 +71,7 @@ $10$ A
 :::step Neutral $= 3I_0$
 $30$ A (all of phase a's current returns by the neutral)
 :::answer $\ans{I_0 = I_1 = I_2 = 10\angle0^\circ\ \text{A}}$
+:::remember **One phase only: I₀ = I₁ = I₂ = I/3; neutral 3I₀.**
 ```
 
 Equal sequence currents is the fingerprint of a **single line-to-ground** fault (topic 3), which is exactly "current in one phase only".
@@ -78,6 +80,7 @@ Equal sequence currents is the fingerprint of a **single line-to-ground** fault 
 A supply loses phase c: $\given{V_a = 1\angle0^\circ}$, $\given{V_b = 1\angle-120^\circ}$, $\given{V_c = 0}$ pu. Find its sequence components.
 :::given $V_a = 1$, $V_b = a^2$, $V_c = 0$ pu
 :::find $V_0$, $V_1$, $V_2$
+:::idea Use 1 + a + a² = 0 and a³ = 1; then the sums fold up.
 :::step $V_0 = \frac13(1 + a^2)$; and $1 + a^2 = -a$
 $\frac13\angle-60^\circ$ pu
 :::step $V_1 = \frac13(1 + a\cdot a^2)$
@@ -85,6 +88,7 @@ $\frac13(1 + 1) = 0.667\angle0^\circ$ pu
 :::step $V_2 = \frac13(1 + a^2\cdot a^2) = \frac13(1 + a)$; and $1 + a = -a^2$
 $\frac13\angle60^\circ$ pu
 :::answer $\ans{V_1 = 0.667,\ V_2 = 0.333\angle60^\circ,\ V_0 = 0.333\angle-60^\circ\ \text{pu}}$
+:::remember **Lost phase: ⅔ forward, ⅓ backward, ⅓ zero.**
 ```
 
 Check by adding back for phase a: $0.667 + 0.333\angle60^\circ + 0.333\angle-60^\circ = 0.667 + 0.333 = 1$ ✓. A motor fed from such a supply sees a large negative-sequence voltage, which drives a backward-turning field and overheats the rotor. That is why motors have negative-sequence (phase-loss) protection.
@@ -93,11 +97,13 @@ Check by adding back for phase a: $0.667 + 0.333\angle60^\circ + 0.333\angle-60^
 A balanced set of bus voltages is shifted in phase by a small angle $\Delta\theta$, magnitudes unchanged. Find the zero-sequence component before and after.
 :::given a balanced set, all three turned by the same $\Delta\theta$
 :::find $V_0$ before and after
+:::idea If all three turn alike, the picture stays the same.
 :::step Before: balanced, so $V_a + V_b + V_c = 0$
 $V_0 = 0$
 :::step After: still three equal phasors 120° apart (all turned by the same angle)
 $V_0 = 0$
 :::answer $\ans{V_0 = 0}$ both times: only unequal sizes or unequal angle gaps create $V_0$ and $V_2$
+:::remember **Balanced → no zero and no negative part.**
 ```
 
 ## Power in terms of sequence components

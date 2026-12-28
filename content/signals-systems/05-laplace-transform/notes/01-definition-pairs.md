@@ -100,6 +100,7 @@ Let us find a transform and its ROC together.
 $x_1(t) = e^{-at}u(t)$, with $a$ a real constant (for example $a = 1$).
 :::find
 $X_1(s)$ and its ROC.
+:::idea We multiply by e^(−st), a brake, and take the area. The brake must be stronger than the growth.
 :::step Write the definition (the signal is zero for $t < 0$)
 $\int_0^\infty e^{-at}e^{-st}\,dt$
 :::step Join the exponents
@@ -115,6 +116,7 @@ $0 - \dfrac{1}{-(s+a)} = \dfrac{1}{s+a}$
 :::answer
 $X_1(s) = \dfrac{1}{s+a}$, ROC: $\sigma > -a$. For $a = 1$: $\dfrac{1}{s+1}$ with ROC $\sigma > -1$.
 Sense check: at $s = -a$ the formula blows up (a **pole**), and the ROC stops exactly there.
+:::remember **1/(s + a), right side: σ > −a.**
 ```
 
 A **pole** is a value of $s$ that makes $X(s)$ infinite (the denominator becomes zero). Here the pole is at $s = -a$. A **zero** is a value of $s$ that makes $X(s)$ zero (the numerator becomes zero).
@@ -128,6 +130,7 @@ Now look at a signal that lives only **before** $t = 0$: $x_2(t) = -e^{-at}u(-t)
 $x_2(t) = -e^{-at}u(-t)$ (bilateral transform needed).
 :::find
 $X_2(s)$ and its ROC.
+:::idea The same formula, but the signal lives on the left, so the region is on the other side.
 :::step Definition: the signal is non-zero only for $t < 0$
 $\int_{-\infty}^{0} -e^{-at}e^{-st}\,dt$
 :::step Join the exponents
@@ -142,6 +145,7 @@ $0$
 $-\left[\dfrac{1}{-(s+a)} - 0\right] = \dfrac{1}{s+a}$
 :::answer
 $X_2(s) = \dfrac{1}{s+a}$, ROC: $\sigma < -a$. The **same formula** as before, but a different ROC.
+:::remember **Without the ROC the signal is not known.**
 ```
 
 ![A right-sided and a left-sided signal with the same formula 1/(s+1): the ROC lies to the right of the pole for the first, to the left for the second](fig:ss5-roc-same)
@@ -165,6 +169,7 @@ These rules follow from the two examples:
 $x(t) = e^{-t}u(t) + e^{2t}u(-t)$.
 :::find
 $X(s)$ and its ROC.
+:::idea One part asks for more than −1, the other for less than 2. Both are happy only between.
 :::step Right part $e^{-t}u(t)$: from the right-sided example with $a = 1$
 $\dfrac{1}{s+1}$, ROC $\sigma > -1$
 :::step Left part $e^{2t}u(-t)$ is minus the left-sided signal $-e^{-at}u(-t)$ with $a = -2$, so it is minus that result
@@ -174,6 +179,7 @@ $-1 < \sigma < 2$
 :::answer
 $X(s) = \dfrac{1}{s+1} - \dfrac{1}{s-2}$, ROC: the strip $-1 < \sigma < 2$.
 If instead the left part were $e^{-2t}u(-t)$ (ROC $\sigma < -2$), there would be no overlap with $\sigma > -1$, and the signal would have **no** Laplace transform.
+:::remember **Two-sided → a strip.**
 ```
 
 ## Working out the standard pairs
@@ -195,6 +201,7 @@ The integral starts at $0^-$, so the impulse at $t = 0$ is fully inside. ROC: al
 $f(t) = u(t)$ (1 for $t \ge 0$).
 :::find
 $F(s)$.
+:::idea A step is an exponential that does not decay.
 :::step Definition
 $\int_0^\infty 1\cdot e^{-st}\,dt$
 :::step Integrate
@@ -203,6 +210,7 @@ $\left[\dfrac{e^{-st}}{-s}\right]_0^\infty$
 $0 - \left(-\dfrac1s\right)$
 :::answer
 $\dfrac1s$, ROC: $\sigma > 0$. (The same as $e^{-at}u(t)$ with $a = 0$: a pole at the origin.)
+:::remember **1/s.**
 ```
 
 ```example Transform of a delayed step
@@ -210,6 +218,7 @@ $\dfrac1s$, ROC: $\sigma > 0$. (The same as $e^{-at}u(t)$ with $a = 0$: a pole a
 $f(t) = u(t - \tau)$: 0 until $t = \tau$, then 1.
 :::find
 $F(s)$.
+:::idea The same area, only starting later.
 :::step The signal is zero before $\tau$, so the integral starts at $\tau$
 $\int_\tau^\infty e^{-st}\,dt$
 :::step Integrate
@@ -219,6 +228,7 @@ $0 - \dfrac{e^{-s\tau}}{-s}$
 :::answer
 $\dfrac{e^{-s\tau}}{s}$. The delay shows up as a factor $e^{-s\tau}$ (lesson 2 proves this for any signal).
 Do not confuse it with $e^{-s\tau}$ alone, which is the delayed **impulse** $\delta(t - \tau)$.
+:::remember **Delay τ → factor e^(−sτ).**
 ```
 
 ### The ramp and the powers of $t$
@@ -230,6 +240,7 @@ For $t\,u(t)$ we need **integration by parts**: $\int u\,dv = uv - \int v\,du$, 
 $f(t) = t\,u(t)$.
 :::find
 $F(s)$.
+:::idea A ramp is the step added up once more.
 :::step Definition
 $\int_0^\infty t\,e^{-st}\,dt$
 :::step By parts: take "$u$" $= t$ and "$dv$" $= e^{-st}dt$, so $du = dt$ and $v = \dfrac{e^{-st}}{-s}$
@@ -240,6 +251,7 @@ $0$
 $\dfrac1s\cdot\dfrac1s$
 :::answer
 $\dfrac{1}{s^2}$, ROC: $\sigma > 0$.
+:::remember **1/s². In general n!/s^(n+1).**
 ```
 
 The same two steps work for any power $t^n$ ($n = 1, 2, 3, \dots$): the boundary part is always 0, and the integral that is left is the one for $t^{n-1}$, multiplied by $n/s$:
@@ -269,6 +281,7 @@ Each piece is an exponential, and we already know $e^{-at} \leftrightarrow \dfra
 $f(t) = \cos\omega t\;u(t)$.
 :::find
 $F(s)$.
+:::idea A cosine is two turning arrows.
 :::step Transform each exponential
 $\dfrac12\left[\dfrac{1}{s - j\omega} + \dfrac{1}{s + j\omega}\right]$
 :::step Common denominator: $(s - j\omega)(s + j\omega) = s^2 - j^2\omega^2$
@@ -279,6 +292,7 @@ $2s$
 $\dfrac12\cdot\dfrac{2s}{s^2 + \omega^2}$
 :::answer
 $\cos\omega t \leftrightarrow \dfrac{s}{s^2 + \omega^2}$, ROC $\sigma > 0$. Poles at $s = \pm j\omega$, on the $j\omega$ axis: a wave that neither grows nor dies, exactly as the s-plane picture said.
+:::remember **s/(s² + ω²).** Starts at 1.
 ```
 
 ```example Transform of the sine
@@ -286,6 +300,7 @@ $\cos\omega t \leftrightarrow \dfrac{s}{s^2 + \omega^2}$, ROC $\sigma > 0$. Pole
 $f(t) = \sin\omega t\;u(t)$.
 :::find
 $F(s)$.
+:::idea The same with a minus between.
 :::step Transform each exponential
 $\dfrac{1}{2j}\left[\dfrac{1}{s - j\omega} - \dfrac{1}{s + j\omega}\right]$
 :::step Numerator over the common denominator: $(s + j\omega) - (s - j\omega)$
@@ -294,6 +309,7 @@ $2j\omega$
 $\dfrac{1}{2j}\cdot\dfrac{2j\omega}{s^2 + \omega^2}$
 :::answer
 $\sin\omega t \leftrightarrow \dfrac{\omega}{s^2 + \omega^2}$. Memory check: the sine starts at 0 and the cosine at 1; the cosine's transform has $s$ on top.
+:::remember **ω/(s² + ω²).** Starts at 0.
 ```
 
 ### Damped cosine and sine
@@ -311,6 +327,7 @@ The poles are at $s = -a \pm j\omega$: real part $-a$ (the decay), imaginary par
 $p(t) = u(t) - u(t - T)$: height 1 from $t = 0$ to $t = T$, zero elsewhere.
 :::find
 $P(s)$, and whether it has a pole.
+:::idea On, and later off.
 :::step Transform each part (the transform of a difference is the difference of the transforms)
 $\dfrac1s - \dfrac{e^{-sT}}{s}$
 :::step Combine
@@ -319,6 +336,7 @@ $\dfrac{1 - e^{-sT}}{s}$
 $\dfrac{sT}{s} = T$
 :::answer
 $P(s) = \dfrac{1 - e^{-sT}}{s}$, which is finite ($= T$, the area of the pulse) at $s = 0$. The $s$ underneath is cancelled by the zero of the top: **no pole**. ROC = the whole s-plane, as rule 5 said.
+:::remember **(1 − e^(−sT))/s; at s = 0 only the area, no pole.**
 ```
 
 ### The table
@@ -360,12 +378,14 @@ Look down the last column of the table. The **position of the pole tells you the
 $F(s) = \dfrac{1}{s - 3}$, unilateral.
 :::find
 $f(t)$, and whether it grows.
+:::idea The place of the pole tells how it grows or dies.
 :::step Match with $\dfrac{1}{s+a}$
 $a = -3$
 :::step Table: $e^{-at}$
 $e^{-(-3)t} = e^{3t}$
 :::answer
 $f(t) = e^{3t}u(t)$: the pole is at $s = +3$, in the right half, so the signal **grows** (at $t = 1$ s it is already 20). ROC $\sigma > 3$.
+:::remember **Pole at +3 → e^(3t).**
 ```
 
 ```example Which statement about the two-sided transform is true?
@@ -373,6 +393,7 @@ $f(t) = e^{3t}u(t)$: the pole is at $s = +3$, in the right half, so the signal *
 Four claims: (A) every signal has a two-sided Laplace transform; (B) a bounded signal that is non-zero only for a finite time has no poles; (C) the numbers of finite poles and zeros must be equal; (D) a sum of shifted one-sided exponentials has no poles.
 :::find
 The true one.
+:::idea Try each claim with one simple signal.
 :::step (A): $e^{t}$ for all $t$ needs $\sigma > 1$ for its right part and $\sigma < 1$ for its left part: no overlap
 false
 :::step (B): ROC rule 5, the whole plane, and a pole can never be inside the ROC
@@ -383,6 +404,7 @@ false
 false
 :::answer
 (B). This is GATE 2020 Q3 in other words.
+:::remember **Finite length and bounded → no poles, ROC everywhere.**
 ```
 
 ## How the exam asks it

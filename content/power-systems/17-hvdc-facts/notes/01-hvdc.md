@@ -14,6 +14,7 @@ The line's reactance grows with its length ($X = \omega L \times$ length). Doubl
 A 132 kV, three-phase cable has $\given{C = 0.3\ \mu\text{F/km}}$ per phase. Find the charging current per kilometre, and for a 100 km run.
 :::given $V_L = 132$ kV, $C = 0.3\ \mu$F/km, $f = 50$ Hz
 :::find $I_c$ per km and for 100 km
+:::idea AC must fill and empty the cable 100 times a second; DC fills it once.
 :::step Phase voltage
 $V_{ph} = 132/\sqrt3 = 76.2$ kV
 :::step Charging current per km, $I_c = \omega C V_{ph}$
@@ -21,6 +22,7 @@ $314.16 \times 0.3\times10^{-6} \times 76\,200 = 7.18$ A/km
 :::step For 100 km
 $7.18 \times 100 = 718$ A
 :::answer $\ans{I_c \approx 718\ \text{A}}$ for 100 km. A cable of this size may be rated for about this much, so a 100 km AC cable is full of charging current before it delivers anything. As DC, the same cable carries no charging current at all.
+:::remember **Long cable → DC.**
 ```
 
 Think of a long garden hose made of stretchy rubber. If you push water back and forth through it (AC), much of your effort goes into swelling and shrinking the hose walls, and little water comes out of the far end. If you push steadily (DC), the walls swell once and then every bit of push moves water.
@@ -69,11 +71,13 @@ Plot both against distance and you get two straight lines. AC starts lower but c
 To see the idea with round, made-up figures: an AC link costs $\given{200 + 1.0\,d}$ crore and a DC link costs $\given{600 + 0.5\,d}$ crore, where $d$ is in km. Find the break-even distance.
 :::given AC: $200 + 1.0d$; DC: $600 + 0.5d$ (crore, $d$ in km)
 :::find $d$ where the costs are equal
+:::idea AC: cheap ends, dear line. DC: dear ends, cheap line. At some length they meet.
 :::step Set the costs equal
 $200 + 1.0d = 600 + 0.5d$
 :::step Solve
 $0.5d = 400 \Rightarrow d = 800$ km
 :::answer $\ans{d = 800\ \text{km}}$. Below it AC is cheaper, above it DC is cheaper.
+:::remember **Set both costs equal.**
 ```
 
 ```remember
@@ -130,6 +134,7 @@ $$V_d = 1.35V_L\cos\alpha - \frac{3}{\pi}\omega L_cI_d = 1.35V_L\cos\alpha - \fr
 A six-pulse rectifier is fed at $\given{V_L = 110\ \text{kV}}$, fires at $\given{\alpha = 15°}$, has commutating reactance $\given{X_c = 5\ \Omega}$ and carries $\given{I_d = 2\ \text{kA}}$. Find the DC output voltage and power.
 :::given $V_L = 110$ kV, $\alpha = 15°$, $X_c = 5\ \Omega$, $I_d = 2$ kA
 :::find $V_d$ and $P_d$
+:::idea The bridge gives 1.35 of the line voltage, less for firing late, less for the overlap.
 :::step No-load voltage at this α, $1.35V_L\cos\alpha$
 $1.35 \times 110 \times 0.9659 = 143.4$ kV
 :::step Overlap drop, $\frac{3}{\pi}X_cI_d$
@@ -139,6 +144,7 @@ $143.4 - 9.55 = 133.9$ kV
 :::step DC power
 $133.9 \times 2 = 267.8$ MW
 :::answer $\ans{V_d \approx 133.9\ \text{kV}, \; P_d \approx 268\ \text{MW}}$
+:::remember **V_d = 1.35V_L cos α − 3X_cI_d/π.**
 ```
 
 ### The inverter: same bridge, α beyond 90°
@@ -222,6 +228,7 @@ Each FACTS device grips one of the quantities in it.
 A line has $\given{X = 0.5\ \text{pu}}$, with $\given{V_1 = V_2 = 1\ \text{pu}}$ and $\given{\delta = 30°}$. A TCSC cancels 40 % of the reactance. Find the power before and after.
 :::given $X = 0.5$ pu, $V_1 = V_2 = 1$ pu, $\delta = 30°$, 40 % compensation
 :::find $P$ before and after
+:::idea Take away part of X, and the same angle carries more.
 :::step Before, $P = \frac{V_1V_2}{X}\sin\delta$
 $\frac{1 \times 1}{0.5} \times 0.5 = 1.0$ pu
 :::step New reactance
@@ -229,6 +236,7 @@ $X' = 0.5 \times (1 - 0.4) = 0.3$ pu
 :::step After
 $\frac{1}{0.3} \times 0.5 = 1.67$ pu
 :::answer $\ans{P: 1.0 \to 1.67\ \text{pu}}$ at the same angle, so the line carries two-thirds more power with the same stability margin.
+:::remember **P ∝ 1/X: ÷ 0.6.**
 ```
 
 ```remember

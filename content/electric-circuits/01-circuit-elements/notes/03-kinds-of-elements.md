@@ -37,6 +37,7 @@ When elements are joined, their rules combine. In **series**, every element carr
 A nullator ($v_N = 0$, $i_N = 0$) in series with a resistor $R$.
 :::find
 What the combination behaves like.
+:::idea A nullator insists on **both** 0 V and 0 A. In series its zero current holds for the resistor as well, and then the resistor has no voltage.
 :::step Series: same current; the nullator forces it
 $i = i_N = 0$
 :::step Resistor voltage
@@ -45,6 +46,7 @@ $v_R = R\times0 = 0$
 $v = v_N + v_R = 0 + 0 = 0$
 :::answer
 Both $v = 0$ and $i = 0$: the combination is $\ans{\text{a nullator}}$. Not an open circuit (an open allows any voltage) and not a short (a short allows any current).
+:::remember **Open: only i = 0. Short: only v = 0. Nullator: both.**
 ```
 
 ## Linear and non-linear elements
@@ -72,6 +74,7 @@ A resistive element is **linear** $\iff$ its v–i graph is a **straight line th
 An element with $\given{v = 5i + 2}$ ($v$ in volts, $i$ in amperes).
 :::find
 Whether it is linear.
+:::idea Linear means: double the push, double the answer. Just try 1 and then 2. The "+2" is there even without any current and does not double.
 :::step Test homogeneity: at $i = 1$
 $v = 5\times1 + 2 = 7$ V
 :::step Double the current, $i = 2$
@@ -80,6 +83,7 @@ $v = 5\times2 + 2 = 12$ V
 $2\times7 = 14 \ne 12$
 :::answer
 $\ans{\text{Not linear}}$. The graph is a straight line, but it does not pass through the origin ($v = 2$ V at $i = 0$).
+:::remember **Linear: a straight line through the origin.**
 ```
 
 ```watchout
@@ -91,6 +95,7 @@ $\ans{\text{Not linear}}$. The graph is a straight line, but it does not pass th
 $\given{v = 3i^2}$.
 :::find
 Whether it is linear.
+:::idea Again test 1 and 2. A square grows four times where a linear one would grow two times.
 :::step At $i = 1$
 $v = 3\times1 = 3$ V
 :::step At $i = 2$
@@ -99,6 +104,7 @@ $v = 3\times4 = 12$ V
 $2\times3 = 6 \ne 12$
 :::answer
 $\ans{\text{Not linear}}$: doubling the current makes the voltage four times, not two times.
+:::remember **Any square, root or product of i or v: non-linear.**
 ```
 
 ### Why R, L and C are linear
@@ -147,6 +153,7 @@ In graph terms: a bilateral element's v–i curve looks the same after turning i
 An element with $\given{v = i^3}$.
 :::find
 Is it linear? Is it bilateral?
+:::idea Two different questions. Linear: does double give double? Bilateral: does it act the same when the current is turned round?
 :::step Linearity: at $i = 1$, $v = 1$; at $i = 2$
 $v = 8$, not $2$ ⇒ not linear
 :::step Bilateral: reverse the current, $i = -2$
@@ -155,6 +162,7 @@ $v = (-2)^3 = -8$
 $v = +8$: same size, opposite sign
 :::answer
 $\ans{\text{non-linear and bilateral}}$. A lamp filament is another example: its resistance changes with heat, but it glows the same for either direction of current.
+:::remember **Bilateral: v(−i) = −v(i).**
 ```
 
 ```remember
@@ -177,6 +185,7 @@ is **never negative**, at any time $t$.
 Two elements: A has $v = 4i$; B has $v = -2i$ (both with the passive sign convention).
 :::find
 Which is passive and which is active?
+:::idea Passive elements only take energy (or give back what they took). So look at the sign of p = vi, whichever way the current runs.
 :::step A: absorbed power $p = vi$
 $p = 4i\times i = 4i^2$
 :::step $i^2$ is never negative, so
@@ -187,6 +196,7 @@ $p = -2i\times i = -2i^2$
 $p_B \le 0$: B delivers power whenever any current flows
 :::answer
 A is $\ans{\text{passive}}$ (a 4 Ω resistor). B is $\ans{\text{active}}$: a "negative resistance" keeps pushing out energy, which only an electronic circuit with its own power supply can do.
+:::remember **Slope of the v-i line positive: takes. Negative: gives.**
 ```
 
 R, L and C are all passive. But they are passive in **different ways**:

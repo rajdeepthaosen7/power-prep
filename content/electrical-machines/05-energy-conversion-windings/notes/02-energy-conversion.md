@@ -81,6 +81,7 @@ For rotation, replace $F$ by torque $T$ (N·m) and $x$ by angle $\theta$ (rad).
 A coil carries a steady $\given{2\ \text{A}}$. As its plunger moves in by $\given{1\ \text{cm}}$, the inductance rises from $\given{0.2\ \text{H}}$ to $\given{0.3\ \text{H}}$. Find the electrical energy in, the rise in stored energy, the work done and the average force.
 :::given $i = 2$ A (constant), $L_a = 0.2$ H, $L_b = 0.3$ H, $\Delta x = 0.01$ m
 :::find $\Delta W_e$, $\Delta W_f$, $W_m$, $F$
+:::idea At steady current the supply pays twice: once for the work and once to fill the field. Half and half.
 :::step Flux linkage before, $\fx{\lambda = Li}$
 $0.2 \times 2 = 0.4$ Wb-t
 :::step Flux linkage after
@@ -99,6 +100,7 @@ $0.4 - 0.2 = 0.2$ J
 :::step Average force = work ÷ distance
 $0.2 \div 0.01 = 20$ N
 :::answer $\ans{0.4\ \text{J in};\ 0.2\ \text{J stored};\ 0.2\ \text{J of work};\ F = 20\ \text{N}}$. Sense check: exactly half and half, as the half-and-half rule says ✓.
+:::remember **Constant i: work = ½ of the energy taken in.**
 ```
 
 ## Force and torque from inductance
@@ -122,11 +124,13 @@ The current can be AC or DC: $i^2$ is never negative, so the pull is always the 
 The inductance of a solenoid rises with plunger position as $\given{L = 0.2 + 2x}$ H ($x$ in metres). Find the force when the coil carries $\given{3\ \text{A}}$.
 :::given $dL/dx = 2$ H/m, $i = 3$ A
 :::find $F$
+:::idea The plunger moves where L grows. How fast L grows tells how strong the pull is.
 :::step $\fx{F = \frac12 i^2\, dL/dx}$. Square the current
 $3 \times 3 = 9$
 :::step Multiply
 $\frac12 \times 9 \times 2 = 9$ N
 :::answer $\ans{9\ \text{N}}$, pulling the plunger further in (towards higher $L$). Sense check: the answer does not depend on $x$, because $L$ rises at the same rate everywhere.
+:::remember **F = ½i² dL/dx.**
 ```
 
 ## Reluctance torque: why a salient piece of iron turns to align
@@ -174,6 +178,7 @@ Largest at $\theta = 45°$: $T_{max} = \frac12 i^2 (L_d - L_q)$. Zero if $L_d = 
 A coil carries $\given{2\ \text{A}}$. The inductance of the magnetic system varies as $\given{L(\theta) = 0.1 + 0.05\cos2\theta}$ H. Find the torque at $\given{\theta = 45°}$.
 :::given $i = 2$ A, $L = 0.1 + 0.05\cos2\theta$
 :::find $T$ at $45°$
+:::idea A piece of iron wants to lie where the inductance is greatest.
 :::step Differentiate: $\fx{dL/d\theta = -0.1\sin2\theta}$. At $45°$, $2\theta = 90°$
 $-0.1\sin90° = -0.1$ H/rad
 :::step $\fx{T = \frac12 i^2\, dL/d\theta}$. Square the current
@@ -181,12 +186,14 @@ $2 \times 2 = 4$
 :::step Multiply
 $\frac12 \times 4 \times (-0.1) = -0.2$ N·m
 :::answer $\ans{T = -0.2\ \text{N·m}}$. The minus sign means it pulls $\theta$ **back towards 0°**, where $L$ is largest. Sense check with the formula: $L_d = 0.15$, $L_q = 0.05$, $\frac12 \times 4 \times 0.1 = 0.2$ ✓.
+:::remember **T = ½i² dL/dθ. Minus = back to 0°.**
 ```
 
 ```example Worked example 4: the largest pull of a reluctance motor
 A salient iron rotor has $\given{L_d = 0.5\ \text{H}}$ and $\given{L_q = 0.2\ \text{H}}$. The stator coil carries $\given{3\ \text{A}}$ (DC, or AC of 3 A rms). Find the largest reluctance torque and the angle where it occurs.
 :::given $L_d = 0.5$ H, $L_q = 0.2$ H, $i = 3$ A
 :::find $T_{max}$ and its angle
+:::idea The more the iron's long and short way differ, the harder the pull to line up. Strongest halfway, at 45°.
 :::step Saliency difference
 $0.5 - 0.2 = 0.3$ H
 :::step Square the current
@@ -195,6 +202,7 @@ $3 \times 3 = 9$
 $0.5 \times 9 = 4.5$
 $4.5 \times 0.3 = 1.35$ N·m
 :::answer $\ans{T_{max} = 1.35\ \text{N·m at } \theta = 45°}$. With 3 A rms AC the **average** torque is the same 1.35 N·m, because the average of $i^2$ is $I_{rms}^2$.
+:::remember **T_max = ½i²(L_d − L_q).**
 ```
 
 ## Singly and doubly excited systems
@@ -248,6 +256,7 @@ This is exactly why a salient-pole synchronous machine has an extra $\sin2\delta
 A stator coil carries $\given{10\ \text{A}}$ and a round rotor coil carries $\given{5\ \text{A}}$. Their mutual inductance is $\given{M = 0.08\cos\theta}$ H. Find the torque at $\given{\theta = 60°}$ and the largest torque.
 :::given $i_1 = 10$ A, $i_2 = 5$ A, $M_0 = 0.08$ H, round rotor so $L_1$, $L_2$ constant
 :::find $T$ at $60°$; $T_{max}$
+:::idea Two coils behave like two magnets: they turn until they face the same way.
 :::step Round rotor: the reluctance terms are zero. Only $\fx{T = i_1 i_2\,dM/d\theta}$ is left. Differentiate
 $dM/d\theta = -0.08\sin\theta$
 :::step At $60°$, $\sin60° = 0.866$
@@ -259,6 +268,7 @@ $50 \times (-0.0693) = -3.46$ N·m
 :::step Largest torque at $\theta = 90°$, where $\sin\theta = 1$
 $50 \times 0.08 = 4$ N·m
 :::answer $\ans{T = -3.46\ \text{N·m at } 60°;\ T_{max} = 4\ \text{N·m at } 90°}$. The minus sign pulls the rotor coil back towards line-up with the stator coil.
+:::remember **T = i₁i₂ dM/dθ, largest at 90°.**
 ```
 
 ## How steady torque is made
@@ -301,6 +311,7 @@ In a DC machine the commutator rectifies this: $\fx{E = \dfrac{\phi ZNP}{60A}}$ 
 A $\given{4\text{-pole}}$, lap-wound DC generator ($\given{A = 4}$) has $\given{480}$ armature conductors and a flux of $\given{0.025\ \text{Wb}}$ per pole. Find the emf at $\given{1000\ \text{rpm}}$.
 :::given $P = 4$, $A = 4$, $Z = 480$, $\phi = 0.025$ Wb, $N = 1000$ rpm
 :::find $E$
+:::idea The DC machine's emf again: each conductor cuts P·φ in every turn.
 :::step Top of $\fx{E = \phi ZNP/(60A)}$, one product at a time
 $0.025 \times 480 = 12$
 $12 \times 1000 = 12\,000$
@@ -310,6 +321,7 @@ $60 \times 4 = 240$
 :::step Divide
 $48\,000 \div 240 = 200$ V
 :::answer $\ans{E = 200\ \text{V}}$. Sense check: each conductor gives $P\phi N/60 = 4 \times 0.025 \times 1000 \div 60 = 1.67$ V, and $480 \div 4 = 120$ conductors in series give $120 \times 1.67 = 200$ V ✓.
+:::remember **E = φZNP/(60A). Lap: A = P.**
 ```
 
 ## How the exam asks it

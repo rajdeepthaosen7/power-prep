@@ -42,6 +42,7 @@ Walk round mesh $k$ in the direction of its own current $I_k$ (clockwise). Use t
 Mesh 1: a 10 V source (+ at top), 2 Ω, and the shared 3 Ω. Mesh 2: the shared 3 Ω and 6 Ω (figure above).
 :::find
 The mesh currents $\find{I_1}$ and $\find{I_2}$.
+:::idea Imagine a current circling in each window. In the shared resistor both flow, against each other, so the difference counts.
 :::step Mesh 1: walking clockwise, up through the source (− to +) is a rise of 10 V; drops in 2 Ω and in the shared 3 Ω
 $10 = 2I_1 + 3(I_1 - I_2)$
 :::step Open the bracket
@@ -63,6 +64,7 @@ $I_1 = 3\times0.833 = 2.5$ A
 :::answer
 $\ans{I_1 = 2.5\ \text{A}}$, $\ans{I_2 = 0.833\ \text{A}}$. The 3 Ω carries $I_1 - I_2 = 1.667$ A downwards.
 Check by reduction: the source sees $2 + (3\parallel6) = 2 + 2 = 4$ Ω, so $10/4 = 2.5$ A ✓. Also $3\times1.667 = 5$ V $= 6\times0.833$ ✓ (the 3 Ω and 6 Ω are in parallel).
+:::remember **Own R · I minus shared R · neighbour's I.**
 ```
 
 ## The "by inspection" method: the resistance matrix
@@ -95,6 +97,7 @@ For the two-mesh example: $R_{11} = 2 + 3 = 5$, $R_{22} = 3 + 6 = 9$, $R_{12} = 
 Mesh 1: 12 V (+ at top) on the left, 2 Ω on top, shared 2 Ω with mesh 2. Mesh 2: 1 Ω on top, shared 2 Ω with mesh 3. Mesh 3: right branch with 4 Ω and a 2 V source whose + is at the bottom (figure above).
 :::find
 $I_1$, $I_2$, $I_3$.
+:::idea Three windows, three circling currents. The table can be read off: own resistances plus, shared ones minus, sources as a rise when walking clockwise.
 :::step Self-resistances: mesh 1 (2 + 2), mesh 2 (2 + 1 + 2), mesh 3 (2 + 4)
 $R_{11} = 4,\ R_{22} = 5,\ R_{33} = 6$ Ω
 :::step Mutual: meshes 1-2 share 2 Ω, meshes 2-3 share 2 Ω, meshes 1-3 share nothing
@@ -121,6 +124,7 @@ $I_1 = 8/2 = 4$ A, $\quad I_3 = 3/3 = 1$ A
 $\ans{I_1 = 4\ \text{A},\ I_2 = 2\ \text{A},\ I_3 = 1\ \text{A}}$.
 Check mesh 1 by walking: drops $2\times4 = 8$ V and $2\times(4 - 2) = 4$ V; $8 + 4 = 12$ V = the source ✓.
 Check mesh 3: shared 2 Ω carries $I_3 - I_2 = -1$ A, a drop of $-2$ V; 4 Ω drops $4$ V; total $2$ V = the source rise ✓.
+:::remember **R matrix: like the G matrix, with ohms.**
 ```
 
 ## Current sources in mesh analysis
@@ -134,6 +138,7 @@ A voltage source fits mesh analysis perfectly: its voltage goes straight into KV
 The two-mesh circuit of the first figure, but the 6 Ω on the right is replaced by a 1 A current source pointing **down** (the same way as the clockwise $I_2$ on that side).
 :::find
 $I_1$.
+:::idea A current source on the outer edge says what its window current is. One unknown less.
 :::step Mesh 2 has the source on its outer edge
 $I_2 = 1$ A (no equation needed)
 :::step KVL round mesh 1
@@ -144,6 +149,7 @@ $10 = 5I_1 - 3$
 $5I_1 = 13$, so $I_1 = 2.6$ A
 :::answer
 $\ans{I_1 = 2.6\ \text{A}}$, from **one** equation. The shared 3 Ω carries $2.6 - 1 = 1.6$ A.
+:::remember **I source on the edge: mesh current known.**
 ```
 
 **Case 2: a current source shared by two meshes.** This needs the mirror of the supernode: the **supermesh**.
@@ -174,6 +180,7 @@ The source voltage does not appear. Each current source removes one KVL equation
 Mesh 1: 20 V (+ at top) on the left and 2 Ω on top. The shared middle branch is a 2 A source pointing **up**. Mesh 2: 3 Ω on top and 1 Ω on the right (figure above).
 :::find
 $I_1$, $I_2$ and the voltage $v$ across the current source.
+:::idea Nobody knows the voltage of a current source that is shared by two windows. So walk round the outside of both, where it does not stand.
 :::step In the middle branch, clockwise $I_2$ goes up and clockwise $I_1$ goes down. The source pushes 2 A up
 $I_2 - I_1 = 2$
 :::step KVL round the outside: up through the 20 V (a rise), drops in 2 Ω (carrying $I_1$), 3 Ω and 1 Ω (carrying $I_2$)
@@ -191,6 +198,7 @@ $v = (3 + 1)\times4 = 16$ V
 :::answer
 $\ans{I_1 = 2\ \text{A},\ I_2 = 4\ \text{A}}$, $v = 16$ V.
 Check from the left-hand path: $20 - 2\times2 = 16$ V ✓ (both paths from the bottom wire to the top of the source must give the same voltage).
+:::remember **Supermesh: one KVL outside + the source's own rule.**
 ```
 
 ```watchout
@@ -210,6 +218,7 @@ The two moves are the same as in nodal analysis: treat the dependent source like
 Mesh 1: 12 V (+ at top) and 2 Ω on top. Shared: 2 Ω, with $I_x$ its current downwards. Mesh 2: 1 Ω on top and, on the right, a dependent source $2I_x$ with its **+ at the bottom** (figure above).
 :::find
 $I_1$, $I_2$ and $I_x$.
+:::idea The controller $I_x$ is the difference of the two window currents. Write that first; then only two unknowns are left.
 :::step The controlling current in mesh currents: down the shared branch, $I_1$ goes down and $I_2$ goes up
 $I_x = I_1 - I_2$
 :::step Mesh 1
@@ -232,6 +241,7 @@ $I_x = 5 - 4 = 1$ A, so the dependent source is $2$ V
 $\ans{I_1 = 5\ \text{A},\ I_2 = 4\ \text{A},\ I_x = 1\ \text{A}}$.
 Check mesh 2: drops $1\times4 + 2\times(4 - 5) = 4 - 2 = 2$ V = rise of the 2 V dependent source ✓.
 In matrix form the rows are $4I_1 - 2I_2 = 12$ and $-4I_1 + 5I_2 = 0$: the off-diagonal entries $-2$ and $-4$ are **not equal**, because the dependent source added $-2I_1$ and $+2I_2$ to row 2 only.
+:::remember **Controller first in terms of mesh currents.**
 ```
 
 ## Nodal or mesh? Count the equations first
@@ -253,6 +263,7 @@ In the circuit above, $N = 3$ (the top-left corner, the top wire, the bottom wir
 The first circuit of this lesson: 10 V, 2 Ω, then 3 Ω and 6 Ω in parallel.
 :::find
 $I_1$ and $I_2$ again, by nodal analysis, and compare the work.
+:::idea The same circuit has two unknown window currents but only one unknown height. So nodal is half the work.
 :::step Count: $N = 3$ (the source top, the middle top node, the bottom), $B = 4$, one voltage source
 nodal: $3 - 1 - 1 = 1$ equation; mesh: $4 - 3 + 1 = 2$ equations
 :::step KCL at the middle top node, voltage $V$, all leaving
@@ -265,6 +276,7 @@ $6V = 30$, so $V = 5$ V
 $I_1 = \dfrac{10 - 5}{2} = 2.5$ A, $\quad I_2 = \dfrac{5}{6} = 0.833$ A
 :::answer
 The same $\ans{2.5\ \text{A}}$ and $\ans{0.833\ \text{A}}$, with one equation instead of two. Counting first saved half the work.
+:::remember **Count before you start.**
 ```
 
 ```example Choosing by counting
@@ -272,12 +284,14 @@ The same $\ans{2.5\ \text{A}}$ and $\ans{0.833\ \text{A}}$, with one equation in
 A planar circuit has $N = 6$ nodes and $B = 10$ branches, including 2 voltage sources and 1 current source.
 :::find
 How many equations each method needs, and which to use.
+:::idea Each voltage source saves nodal an equation, each current source saves mesh one. Count both and take the smaller.
 :::step Nodal
 $(6 - 1) - 2 = 5 - 2 = 3$
 :::step Mesh
 $(10 - 6 + 1) - 1 = 5 - 1 = 4$
 :::answer
 Nodal needs $\ans{3}$, mesh needs $\ans{4}$: choose **nodal**.
+:::remember **Nodal: N − 1 − V sources. Mesh: B − N + 1 − I sources.**
 ```
 
 Some rules of thumb that follow from the counting:

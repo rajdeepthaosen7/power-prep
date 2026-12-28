@@ -14,29 +14,35 @@ A **series** adds up infinitely many terms. Some sums have a finite value (they 
 Find $1 + \tfrac13 + \tfrac19 + \tfrac1{27} + \dots$
 :::given first term $a = 1$, ratio $r = \tfrac13$
 :::find the sum
+:::idea Each step is a third of the one before, so there is an end.
 :::step $|r| < 1$, so it converges.
 $\dfrac{1}{1 - \frac13}$
 :::answer $\ans{\tfrac32}$
+:::remember **a/(1 − r), |r| < 1.**
 ```
 
 ```example Worked example 2: the sum of n r^n
 Find $\displaystyle\sum_{n=0}^{\infty} \frac{n}{2^n}$.
 :::given $\given{r = \tfrac12}$
 :::find the sum
+:::idea The slope of the geometric series gives the n in front.
 :::step Use $\dfrac{r}{(1 - r)^2}$.
 $\dfrac{1/2}{(1/2)^2}$
 :::answer $\ans{2}$
+:::remember **Σn rⁿ = r/(1 − r)².**
 ```
 
 ```example Worked example 3: the ratio test
 Does $\displaystyle\sum_{n=1}^{\infty} \frac{n^2}{3^n}$ converge?
 :::given $\given{a_n = \dfrac{n^2}{3^n}}$
 :::find $\find{L}$
+:::idea Ask how much smaller the next term is.
 :::step Ratio.
 $\dfrac{a_{n+1}}{a_n} = \dfrac{(n + 1)^2}{n^2} \cdot \dfrac13$
 :::step As $n \to \infty$, $\dfrac{(n + 1)^2}{n^2} \to 1$.
 $L = \tfrac13 < 1$
 :::answer $\ans{\text{converges}}$
+:::remember **Ratio < 1 → has a sum. The power beats n².**
 ```
 
 ## Taylor and Maclaurin series
@@ -55,29 +61,35 @@ $L = \tfrac13 < 1$
 Find the coefficient of $x^3$ in the Maclaurin series of $e^{2x}$.
 :::given $\given{e^u = \sum \dfrac{u^n}{n!}}$ with $u = 2x$
 :::find the $x^3$ coefficient
+:::idea Put 2x into the known series and take only the one term.
 :::step The $n = 3$ term.
 $\dfrac{(2x)^3}{3!} = \dfrac{8x^3}{6}$
 :::answer $\ans{\tfrac43}$
+:::remember **xⁿ of e^(ax): aⁿ/n!.**
 ```
 
 ```example Worked example 5: substituting x²
 Find the first three non-zero terms of $e^{x^2}$, and the coefficient of $x^5$.
 :::given replace $x$ by $x^2$ in $e^x$
 :::find the series
+:::idea The same with x² put in.
 :::step Substitute.
 $1 + x^2 + \dfrac{x^4}{2!} + \dfrac{x^6}{3!} + \dots$
 :::step Only even powers appear.
 coefficient of $x^5$ is 0
 :::answer $\ans{1 + x^2 + \tfrac{x^4}{2}; \; x^5 \text{ coefficient } = 0}$
+:::remember **Only even powers.**
 ```
 
 ```example Worked example 6: Taylor series about a point other than 0
 Find the Taylor series of $\ln x$ about $x = 1$ up to $(x - 1)^3$.
 :::given $\given{f(1) = 0, \; f' = \tfrac1x, \; f'' = -\tfrac1{x^2}, \; f''' = \tfrac{2}{x^3}}$
 :::find the first terms
+:::idea Seen from x = 1: height, slope, bend.
 :::step At $x = 1$: $f' = 1$, $f'' = -1$, $f''' = 2$.
 $0 + 1(x - 1) - \dfrac{1}{2!}(x - 1)^2 + \dfrac{2}{3!}(x - 1)^3$
 :::answer $\ans{(x - 1) - \tfrac12(x - 1)^2 + \tfrac13(x - 1)^3 - \dots}$
+:::remember **f⁽ⁿ⁾(a)/n! · (x − a)ⁿ.**
 ```
 
 ```remember

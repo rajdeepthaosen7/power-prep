@@ -55,6 +55,7 @@ Put a compass near a wire carrying direct current: the needle turns. (This was O
 A coil lies along a table, from left to right. Looking at its right-hand end, you see the current going round **anticlockwise**. Which end of the coil is its N-pole?
 :::given current anticlockwise as seen from the right-hand end
 :::find the N-pole
+:::idea Curl the fingers of the right hand the way the current runs round the coil. The thumb shows where the lines come out: that end is North.
 :::step Curl the fingers of the right hand the way the current goes, as seen from the right-hand end.
 anticlockwise as seen from the right-hand end
 :::step For fingers curling anticlockwise in front of you, the thumb points towards you.
@@ -63,6 +64,7 @@ thumb points out of the right-hand end
 N-pole = right-hand end
 :::answer $\ans{\text{The right-hand end is North.}}$
 **Sense check:** look at a N-pole from outside and the current always goes anticlockwise; look at a S-pole and it goes clockwise. ✓
+:::remember **Seen from outside: anticlockwise = N, clockwise = S.**
 ```
 
 ## Magnetic flux, Φ
@@ -118,6 +120,7 @@ Using $10^{-2}$ for cm² (a common slip) makes the answer 100 times wrong.
 A transformer core has a cross-section of $\given{40\ \text{cm}^2}$ and carries a flux of $\given{5\ \text{mWb}}$. Find the flux density in the core.
 :::given $A = 40\ \text{cm}^2$, $\Phi = 5\ \text{mWb}$
 :::find flux density $B$
+:::idea Flux is how many lines in all, flux density how closely they are packed. So divide by the area, in m².
 :::step Change both values to SI units.
 $A = 40\ \text{cm}^2 = 40 \times 10^{-4}\ \text{m}^2$
 $\Phi = 5\ \text{mWb} = 5 \times 10^{-3}\ \text{Wb}$
@@ -129,12 +132,14 @@ $= 0.125 \times 10^{1}$
 $= 1.25\ \text{T}$
 :::answer $\ans{B = 1.25\ \text{T}}$
 **Sense check:** 1.25 T is inside the normal working range of transformer iron (1 to 1.7 T). ✓
+:::remember **1 cm² = 10⁻⁴ m². Iron works at 1 to 1.7 T.**
 ```
 
 ```example Flux from the flux density (turned round)
 A core of cross-section $\given{12\ \text{cm} \times 10\ \text{cm}}$ is to work at $\given{B = 1.5\ \text{T}}$. What flux does it carry?
 :::given $A = 12\ \text{cm} \times 10\ \text{cm}$, $B = 1.5\ \text{T}$
 :::find flux $\Phi$
+:::idea The same turned round: so many lines per square metre, times the square metres.
 :::step Area in cm².
 $A = 12 \times 10 = 120\ \text{cm}^2$
 :::step Area in m² (× $10^{-4}$).
@@ -144,6 +149,7 @@ $\Phi = 1.5 \times 0.012$
 $= 0.018\ \text{Wb}$
 :::answer $\ans{\Phi = 18\ \text{mWb}}$
 **Sense check:** a big power-transformer core (about 10 cm × 12 cm) carries tens of milliwebers; a small 1 kVA core carries 1 to 2 mWb. ✓
+:::remember **Φ = B · A.**
 ```
 
 ## Magnetising force (field intensity), H
@@ -177,6 +183,7 @@ Why the **mean** length? Flux near the inner edge of the ring has a shorter trip
 A coil of $\given{100}$ turns carries $\given{2\ \text{A}}$. It is wound on a ring whose mean length is $\given{0.5\ \text{m}}$. Find H. What would H be if the same coil were wound on a ring of mean length 1 m?
 :::given $N = 100$, $I = 2\ \text{A}$, $l = 0.5\ \text{m}$
 :::find $H$, and $H$ on a 1 m ring
+:::idea The coil's push, 200 ampere-turns, is spread over the whole ring. A longer ring gets less push on each metre.
 :::step Total push of the coil. $\fx{NI}$
 $NI = 100 \times 2 = 200\ \text{AT}$
 :::step Spread it over the path. $\fx{H = NI \div l}$
@@ -186,6 +193,7 @@ $= 400\ \text{A/m}$
 $H = 200 \div 1 = 200\ \text{A/m}$
 :::answer $\ans{H = 400\ \text{A/m}}$ on the 0.5 m ring, $\ans{200\ \text{A/m}}$ on the 1 m ring.
 **Sense check:** same coil, path twice as long, half the push per metre. ✓
+:::remember **H = NI/l.**
 ```
 
 Think of the difference between H and B like this: **H is the cause** (how hard the coil is pushing, per metre), **B is the effect** (how much flux per m² actually appears). H depends only on the coil and the length of the path; it does not care what the ring is made of. B depends on H **and** on the material. The link between them is the next idea.
@@ -226,6 +234,7 @@ $$\fx{B = \mu_0\,\mu_r\,H}$$
 An iron ring has a mean length of $\given{60\ \text{cm}}$. A coil of $\given{300}$ turns on it carries $\given{0.5\ \text{A}}$. The relative permeability of the iron is $\given{2000}$. Find H and B.
 :::given $l = 60\ \text{cm}$, $N = 300$, $I = 0.5\ \text{A}$, $\mu_r = 2000$
 :::find $H$ and $B$
+:::idea First the push per metre (H), which does not ask for the material. Then the material answers with B.
 :::step Change the length to metre.
 $l = 60\ \text{cm} = 60 \div 100 = 0.6\ \text{m}$
 :::step Find the ampere-turns. $\fx{NI}$
@@ -246,12 +255,14 @@ $B = 628.3 \times 10^{-3}$
 $= 0.628\ \text{T}$
 :::answer $\ans{H = 250\ \text{A/m}}$ and $\ans{B \approx 0.63\ \text{T}}$
 **Sense check:** with air instead of iron ($\mu_r = 1$) the same coil would give only $0.628 \div 2000 = 0.000314$ T. Iron multiplies the flux 2000 times. That is exactly why every machine has an iron core.
+:::remember **H is the cause, B the effect: B = μ₀μᵣH.**
 ```
 
 ```example Finding μr from a measurement
 A sample of steel gives $\given{B = 1.2\ \text{T}}$ when $\given{H = 600\ \text{A/m}}$. Find its permeability and its relative permeability.
 :::given $B = 1.2\ \text{T}$, $H = 600\ \text{A/m}$
 :::find $\mu$ and $\mu_r$
+:::idea How good is this iron compared with air? Take what it gives, divide by what air would give for the same H.
 :::step Permeability is B per unit H. $\fx{\mu = B \div H}$
 $\mu = 1.2 \div 600$
 $= 0.002\ \text{H/m}$
@@ -263,6 +274,7 @@ $= 0.0001592 \times 10^{7}$
 $= 1592$
 :::answer $\ans{\mu = 2 \times 10^{-3}\ \text{H/m}}$, $\ans{\mu_r \approx 1590}$
 **Sense check:** a relative permeability in the low thousands is just what transformer steel has. ✓
+:::remember **μᵣ = B/(μ₀H).**
 ```
 
 ## Kinds of magnetic materials
@@ -290,6 +302,7 @@ It is the "extra" that the material adds on top of free space: zero for vacuum, 
 Aluminium has a susceptibility of $\given{\chi = 2.1 \times 10^{-5}}$. Find its relative permeability. Is it worth using as a core?
 :::given $\chi = 2.1 \times 10^{-5}$
 :::find $\mu_r$
+:::idea Susceptibility says how much **more** than air. So just add 1.
 :::step Write χ as a decimal.
 $2.1 \times 10^{-5} = 0.000021$
 :::step Add 1. $\fx{\mu_r = 1 + \chi}$
@@ -297,6 +310,7 @@ $\mu_r = 1 + 0.000021$
 $= 1.000021$
 :::answer $\ans{\mu_r = 1.000021}$: aluminium is "almost air" magnetically, so it is useless as a core.
 **Sense check:** χ is small and positive, so aluminium is paramagnetic, just as the table says. ✓
+:::remember **μᵣ = 1 + χ.**
 ```
 
 ```remember
@@ -316,6 +330,7 @@ $= 1.000021$
 A coil of $\given{500}$ turns on a ring of mean length $\given{0.4\ \text{m}}$ must produce $\given{B = 1\ \text{T}}$. Find the current needed (a) with an iron ring of $\given{\mu_r = 4000}$, (b) with a wooden ring.
 :::given $N = 500$, $l = 0.4\ \text{m}$, $B = 1\ \text{T}$; $\mu_r = 4000$ or $1$
 :::find the current $I$ in each case
+:::idea Iron is about 4000 times more willing than wood. So wood needs 4000 times the current. That is why machines are made of iron.
 :::step Permeability of the iron. $\fx{\mu = \mu_0 \mu_r}$
 $\mu = 12.566 \times 10^{-7} \times 4000 = 5.026 \times 10^{-3}\ \text{H/m}$
 :::step H needed with iron. $\fx{H = B \div \mu}$
@@ -331,6 +346,7 @@ $H l = 7.96 \times 10^{5} \times 0.4 = 3.18 \times 10^{5}\ \text{AT}$
 $I = 3.18 \times 10^{5} \div 500 = 637\ \text{A}$
 :::answer $\ans{(a)\ 0.16\ \text{A}}$; $\ans{(b)\ \text{about}\ 640\ \text{A}}$
 **Sense check:** the ratio $637 \div 0.16 \approx 4000 = \mu_r$. 640 A would melt an ordinary coil: without iron, practical machines are impossible. ✓
+:::remember **NI = Bl/μ.**
 ```
 
 ## Summary of this topic

@@ -45,6 +45,7 @@ Two small facts follow at once. Each branch has two ends, so when you add up the
 The bridge circuit in the figure above (five resistors and one voltage source).
 :::find
 Number of nodes, junctions and branches.
+:::idea A node is a point where elements meet, a branch is one element. Count both slowly on the drawing.
 :::step Mark every joining point: the left corner, the top, the right corner, the bottom
 $N = 4$ nodes
 :::step Count elements at each node: node 1 has R1, R4 and the source; node 2 has R1, R2, R3; node 3 has R2, R5 and the source; node 0 has R3, R4, R5
@@ -54,6 +55,7 @@ $B = 5 + 1 = 6$ branches
 :::answer
 $\ans{N = 4}$ nodes, all 4 of them junctions, and $\ans{B = 6}$ branches.
 Sense check: sum of degrees $= 3\times4 = 12 = 2\times6$ ✓. If the drawing had a plain corner in a wire (only two elements meeting), it would be a node but **not** a junction. That is the usual trap in "count the junctions" questions.
+:::remember **Check: the degrees add up to twice the branches.**
 ```
 
 ## Trees, twigs and links
@@ -136,6 +138,7 @@ $$\underbrace{(N - 1)}_{\text{KCL}} + \underbrace{(B - N + 1)}_{\text{KVL}} = B$
 A graph has $\given{N = 8}$ nodes and $\given{5}$ independent loops.
 :::find
 $\find{B}$, the number of branches.
+:::idea A tree joins all nodes with N − 1 branches. Each branch beyond it closes one loop.
 :::step Independent loops = links
 $L = B - N + 1$
 :::step Put in the numbers
@@ -147,6 +150,7 @@ $B = 12$
 :::answer
 $\ans{B = 12}$ branches.
 Check: twigs $= N - 1 = 7$, links $= 5$, total $7 + 5 = 12$ ✓. The usual wrong answer, 13, comes from $B = L + N$, forgetting the "−1".
+:::remember **L = B − N + 1.**
 ```
 
 ```example Links in a circuit
@@ -154,6 +158,7 @@ Check: twigs $= N - 1 = 7$, links $= 5$, total $7 + 5 = 12$ ✓. The usual wrong
 The bridge circuit of the first figure: $N = 4$, $B = 6$ (the source counted as a branch).
 :::find
 Number of twigs, links (chords), node equations and loop equations.
+:::idea Twigs are the branches of the tree, links are the rest. Twigs give node equations, links give loop equations.
 :::step Twigs
 $N - 1 = 4 - 1 = 3$
 :::step Links
@@ -161,6 +166,7 @@ $B - N + 1 = 6 - 4 + 1 = 3$
 :::answer
 3 twigs and $\ans{3}$ links; 3 independent KCL equations and 3 independent KVL equations.
 Here both counts happen to be 3. Do not mix up the two formulas: with $B = 7$ the links would be 4 while the twigs stay 3.
+:::remember **Twigs N − 1, links B − N + 1.**
 ```
 
 ## Writing the equations by matrices
@@ -250,6 +256,7 @@ One more fact links the last two. A loop that crosses a cut-set going out must c
 A connected graph has $\given{N = 4}$ nodes and $\given{B = 7}$ branches.
 :::find
 The size of the reduced incidence matrix, the tie-set matrix and the cut-set matrix.
+:::idea Each matrix has a column for every branch. Its rows are nodes (without the reference), links or twigs.
 :::step Rows of A: nodes minus the reference
 $N - 1 = 3$, so $A$ is $3\times7$
 :::step Rows of the tie-set matrix: links
@@ -259,6 +266,7 @@ $N - 1 = 3$, so $Q$ is $3\times7$
 :::answer
 $A$: $\ans{3\times7}$; tie-set: $\ans{4\times7}$; cut-set: $\ans{3\times7}$.
 Check: $3 + 4 = 7$ = number of branches, as it must be (twigs + links = branches).
+:::remember **A and cut-set: N − 1 rows. Tie-set: links.**
 ```
 
 ## How many trees does a graph have?
@@ -280,6 +288,7 @@ The proof (the "matrix-tree theorem") is beyond GATE level. Use the result, and 
 Three nodes 1, 2, 3. Nodes 1 and 2 are joined by **two** branches (a and b); branch c joins 2 and 3; branch d joins 3 and 1. So $N = 3$, $B = 4$.
 :::find
 The number of trees, by listing and by $\det(AA^T)$.
+:::idea A tree must join all three nodes without a loop. With so few branches just list the pairs and drop the one that makes a loop.
 :::step Each tree has $N - 1 = 2$ twigs. Ways to choose 2 branches out of 4
 $\dfrac{4\times3}{2} = 6$
 :::step Which pair makes a loop? Only a with b (both join 1 and 2)
@@ -292,6 +301,7 @@ $2$, so the off-diagonal entry is $-2$
 $3\times3 - (-2)\times(-2) = 9 - 4 = 5$
 :::answer
 $\ans{5}$ trees, by both methods ✓.
+:::remember **Number of trees = det(AAᵀ).**
 ```
 
 ```example Trees of the bridge graph
@@ -299,6 +309,7 @@ $\ans{5}$ trees, by both methods ✓.
 The bridge graph: 4 nodes, every pair joined by one branch (a complete graph).
 :::find
 The number of trees.
+:::idea If every node is joined to every other, there is a ready formula.
 :::step Complete graph formula $N^{N-2}$
 $4^{4-2} = 4^2 = 16$
 :::step Check by the matrix: every node has degree 3, every pair has one branch between them
@@ -309,6 +320,7 @@ $3\times8 - 4 - 4$
 $24 - 8 = 16$
 :::answer
 $\ans{16}$ trees. The two trees drawn in this lesson, the "star" round node 2 and the "path" $1 - 0 - 2 - 3$, are two of these 16.
+:::remember **Complete graph: N^(N−2). Four nodes: 16.**
 ```
 
 Two more quick counts, by reasoning alone: a single closed ring of $B$ branches has $B$ trees (remove any one branch and the rest is a tree), and two nodes joined by $k$ parallel branches have $k$ trees (keep any one of them).

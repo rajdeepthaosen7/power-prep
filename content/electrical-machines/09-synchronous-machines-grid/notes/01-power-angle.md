@@ -67,6 +67,7 @@ For the whole 3-phase machine: multiply by 3, or use line values directly: $P = 
 A generator on an infinite bus ($\given{V = 1.0\ \text{pu}}$) delivers $\given{I = 1.0\ \text{pu}}$ at $\given{0.8\ \text{pf lagging}}$. Its $\given{X_s = 1.2\ \text{pu}}$. Find $E$ and $\delta$, then check $P$ and $Q$ with the new formulas. (pu = per unit: each quantity as a fraction of its base value.)
 :::given $V = 1$, $I = 1$ at $\cos\phi = 0.8$ lag, $X_s = 1.2$
 :::find $E$, $\delta$
+:::idea Add the drop to V as arrows. The angle between E and V is what carries the power.
 :::step $\sin\phi$ for pf 0.8 (3-4-5 triangle)
 $0.6$
 :::step Current as parts $I\cos\phi$ and $I\sin\phi$ (lagging, so below $V$)
@@ -84,6 +85,7 @@ $1.970 \times 1 \times 0.488 \div 1.2 = 0.80$ pu
 :::step Check $Q = (EV\cos\delta - V^2)/X_s$, with $\cos29.2° = 0.873$
 $(1.970 \times 0.873 - 1) \div 1.2 = 0.720 \div 1.2 = 0.60$ pu
 :::answer $\ans{E = 1.97\ \text{pu},\ \delta = 29.2°}$. Both checks agree with the load: $P = VI\cos\phi = 0.8$ and $Q = VI\sin\phi = 0.6$.
+:::remember **P = EV sin δ/X.** Two ways, one answer.
 ```
 
 ## Maximum power and the steady-state stability limit
@@ -108,6 +110,7 @@ To raise $P_{max}$ (more stability margin): raise $E$ (more field current), rais
 A $\given{6.6\ \text{kV}}$, 3-phase alternator on an infinite bus has $\given{X_s = 8\ \Omega}$ per phase. Its excitation gives $\given{E = 8\ \text{kV}}$ (line). Find the maximum power it can deliver at this excitation, and the power at $\given{\delta = 30°}$.
 :::given $V_L = 6.6$ kV, $E_L = 8$ kV, $X_s = 8\ \Omega$
 :::find $P_{max}$; $P$ at 30°
+:::idea The most it can give is at 90°. With line kV the three phases are already in.
 :::step With line values: $\fx{P_{max} = E_LV_L/X_s}$
 $8 \times 6.6 \div 8$
 :::step Units: kV × kV ÷ Ω gives MW
@@ -115,12 +118,14 @@ $6.6$ MW
 :::step At 30°: $\fx{P = P_{max}\sin\delta}$
 $6.6 \times 0.5 = 3.3$ MW
 :::answer $\ans{P_{max} = 6.6\ \text{MW}}$ at $\delta = 90°$, and 3.3 MW at 30°. Trap: line values multiplied by 3 again would give 19.8 MW, which is wrong.
+:::remember **kV·kV/Ω = MW. Never × 3 again.**
 ```
 
 ```example Worked example 3: load angle and margin for a given output
 A generator delivers $\given{0.5\ \text{pu}}$ power with $\given{E = 1.5\ \text{pu}}$, $\given{V = 1.0\ \text{pu}}$ and $\given{X_s = 1.5\ \text{pu}}$. Find $\delta$, the margin to the stability limit, and the reactive power.
 :::given $P = 0.5$, $E = 1.5$, $V = 1$, $X_s = 1.5$
 :::find $\delta$, $P_{max}$, $Q$
+:::idea First the ceiling, then how high we are under it.
 :::step $\fx{P_{max} = EV/X_s}$
 $1.5 \times 1 \div 1.5 = 1.0$ pu
 :::step $\fx{\sin\delta = P/P_{max}}$
@@ -130,6 +135,7 @@ $30°$
 :::step $\fx{Q = (EV\cos\delta - V^2)/X_s}$, with $\cos30° = 0.866$
 $(1.5 \times 0.866 - 1) \div 1.5 = 0.299 \div 1.5 = 0.20$ pu
 :::answer $\ans{\delta = 30°}$; the machine can take twice its present load before it pulls out. $Q = +0.2$ pu: it also sends some reactive power out, because $E\cos\delta = 1.3 > V$.
+:::remember **sin δ = P/P_max. 30° = half load.**
 ```
 
 ## Generator or motor: the sign of δ
@@ -184,6 +190,7 @@ $$P = \frac{EV}{X_d}\sin\delta + \frac{V^2}{2}\left(\frac{1}{X_q} - \frac{1}{X_d
 A salient-pole generator has $\given{E = 1.5}$, $\given{V = 1.0}$, $\given{X_d = 1.0}$, $\given{X_q = 0.6}$ (all pu). Find the load angle of maximum power and $P_{max}$.
 :::given $E = 1.5$, $V = 1$, $X_d = 1$, $X_q = 0.6$
 :::find $\delta$ at the peak, $P_{max}$
+:::idea A salient rotor also pulls by its shape, with sin 2δ. That moves the peak below 90°.
 :::step Field-term size $a = EV/X_d$
 $1.5 \times 1 \div 1 = 1.5$
 :::step Reluctance-term size $b = \frac{V^2}{2}(1/X_q - 1/X_d)$
@@ -199,6 +206,7 @@ $70.1°$
 :::step $P_{max} = 1.5\sin70.1° + 0.333\sin140.2°$
 $1.5 \times 0.940 + 0.333 \times 0.640 = 1.410 + 0.213 = 1.62$ pu
 :::answer $\ans{\delta \approx 70°,\ P_{max} \approx 1.62\ \text{pu}}$. Sense check: the peak is between 45° and 90°, and it is higher than the field term's 1.5 pu alone.
+:::remember **P = EV/X_d sin δ + V²/2(1/X_q − 1/X_d) sin 2δ.**
 ```
 
 ```watchout
@@ -249,6 +257,7 @@ The tip of $E$ moves along an arc (its length is fixed). As $\delta$ grows, the 
 A motor has $\given{V = 1.0}$, $\given{E = 1.2}$ (fixed field) and $\given{X_s = 0.8}$, all pu. Find $\delta$ and the current at a load of $\given{0.3\ \text{pu}}$ and at $\given{1.2\ \text{pu}}$.
 :::given $V = 1$, $E = 1.2$, $X_s = 0.8$
 :::find $\delta$ and $I$ at both loads
+:::idea More load, larger angle, longer gap between the arrow tips, more current.
 :::step $\fx{P_{max} = EV/X_s}$
 $1.2 \times 1 \div 0.8 = 1.5$ pu
 :::step Light load: $\sin\delta = 0.3 \div 1.5$
@@ -264,12 +273,14 @@ $\sqrt{1 + 1.44 - 1.44} = \sqrt{1.0} = 1.0$
 :::step $I$
 $1.0 \div 0.8 = 1.25$ pu
 :::answer $\ans{\delta: 11.5° \to 53.1°;\ I: 0.37 \to 1.25\ \text{pu}}$. Notice in the figure: at light load the current **leads** ($E\cos\delta = 1.18 > V$), at heavy load it **lags** ($E\cos\delta = 0.72 < V$). At fixed field, adding load pulls the power factor towards lagging.
+:::remember **I = |V − E|/X.** Under light load this motor even leads.
 ```
 
 ```example Worked example 6: motor at unity power factor
 A star-connected cylindrical-rotor motor works from a $\given{3.3\ \text{kV}}$ grid with $\given{X_s = 5\ \Omega}$ per phase. It draws current at unity power factor with load angle $\given{20°}$. Find the power input.
 :::given $V_L = 3.3$ kV, $X_s = 5\ \Omega$, upf, $\delta = 20°$
 :::find $P$
+:::idea At unity pf V, the drop and E make a right triangle. The angle δ gives the drop straight away.
 :::step Phase voltage
 $3300 \div 1.732 = 1905.3$ V
 :::step At unity pf, $I$ is along $V$, so the drop $X_sI$ is at right angles to $V$. $V$, $X_sI$ and $E$ make a right triangle with $\delta$ opposite $X_sI$: $\fx{X_sI = V\tan\delta}$, with $\tan20° = 0.364$
@@ -279,12 +290,14 @@ $693.5 \div 5 = 138.7$ A
 :::step $\fx{P = 3V_{ph}I\cos\phi}$ with $\cos\phi = 1$
 $3 \times 1905.3 \times 138.7 = 792\,800$ W
 :::answer $\ans{\approx 793\ \text{kW}}$. Check: $E = V/\cos20° = 2027.6$ V, and $3EV\sin\delta/X_s = 3 \times 2027.6 \times 1905.3 \times 0.342 \div 5 = 792.7$ kW ✓.
+:::remember **IX = V tan δ.**
 ```
 
 ```example Worked example 7: load angle given in mechanical degrees
 A $\given{6.6\ \text{kV}}$, $\given{6\text{-pole}}$, star-connected synchronous motor has $E = V$ and in phase at no load. Under load the $E$ phasor swings back by $\given{1.5°\ \text{mechanical}}$. With $\given{X_s = 4\ \Omega}$ per phase, find the armature current.
 :::given $V_L = 6.6$ kV, $P = 6$, swing 1.5° mech, $X_s = 4\ \Omega$
 :::find $I$
+:::idea The angle on the shaft is not the electrical angle: each pole pair counts.
 :::step Electrical angle $\fx{= (P/2) \times \text{mechanical}}$
 $3 \times 1.5° = 4.5°$
 :::step Phase voltage
@@ -294,6 +307,7 @@ $2 \times 3810.5 \times 0.03926 = 299.2$ V
 :::step $\fx{I = |V - E|/X_s}$
 $299.2 \div 4 = 74.8$ A
 :::answer $\ans{\approx 74.8\ \text{A}}$. The trap is forgetting to turn mechanical degrees into electrical: using 1.5° gives about one third of this.
+:::remember **δ_e = P/2 · δ_m. Gap = 2V sin(δ/2).**
 ```
 
 ```remember

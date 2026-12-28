@@ -39,12 +39,14 @@ These lines are called **screening curves**. The crossing point tells the number
 Coal plant: fixed ₹6000 per kW per year, fuel ₹0.5 per kWh. Gas turbine: fixed ₹2000 per kW per year, fuel ₹1.8 per kWh.
 :::find
 The yearly running hours above which coal is cheaper.
+:::idea Dear to buy and cheap to run, or cheap to buy and dear to run? It depends on how many hours.
 :::step Write each yearly cost of 1 kW
 coal = 6000 + 0.5h; gas = 2000 + 1.8h
 :::step Set them equal
 6000 + 0.5h = 2000 + 1.8h → 4000 = 1.3h
 :::answer
 $h \approx$ **3100 hours** a year. Load needed for more than about 3100 hours a year (about 8.5 hours a day) is cheaper from coal; peaks needed for less than that are cheaper from the gas turbine.
+:::remember **h = difference in fixed cost/difference in running cost.**
 ```
 
 ## What a base load plant needs
@@ -84,10 +86,12 @@ Base load → low running cost, high capital cost OK, slow start OK. Peak load �
 (i) nuclear, (ii) run-of-river, (iii) pumped storage, (iv) diesel.
 :::find
 Which are base load plants?
+:::idea Base load means: runs always. So cheap fuel, and no liking for stops.
 :::step Ask of each: is it cheap to run and does it like to run all the time?
 Nuclear: lowest running cost, slow to change, yes. Run-of-river: water cannot be stored, use it as it comes, yes. Pumped storage: buys night power to sell at the peak, no. Diesel: costly fuel, no.
 :::answer
 **(i) and (ii).**
+:::remember **Nuclear, run-of-river, large coal. Peak: gas, diesel, storage.**
 ```
 
 ```example The classic peak plant
@@ -95,10 +99,12 @@ Nuclear: lowest running cost, slow to change, yes. Run-of-river: water cannot be
 Nuclear, steam, hydro, gas turbine.
 :::find
 The plant most suitable for supplying peak loads.
+:::idea A peak plant stands still for most of the year. So it must be cheap to build and quick to start.
 :::step Look for low capital cost and a quick start
 Nuclear and steam start slowly. Hydro starts fast but costs a lot to build. The gas turbine is cheapest to build and starts in minutes.
 :::answer
 The **gas turbine** is the textbook answer. (Storage hydro is also good, but among these, gas turbine fits best.)
+:::remember **Peak load: gas turbine.**
 ```
 
 ## Reserves

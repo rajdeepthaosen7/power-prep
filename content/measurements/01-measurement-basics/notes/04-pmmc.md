@@ -44,6 +44,7 @@ Look at what this small formula says.
 A moving coil of a meter has 100 turns, length 10 mm and depth 20 mm. It is in a uniform radial flux density of 200 mT and carries 50 mA. Find the torque.
 :::given $\given{N = 100}$, $\given{l = 10\ \text{mm}}$, $\given{d = 20\ \text{mm}}$, $\given{B = 0.2\ \text{T}}$, $\given{I = 0.05\ \text{A}}$
 :::find $T_d$
+:::idea Each side of the coil is pushed; more turns, more field, more area, more turning.
 :::step Area in m² (1 mm = $10^{-3}$ m).
 $A = 10 \times 10^{-3} \times 20 \times 10^{-3} = 200 \times 10^{-6} = 2 \times 10^{-4}\ \text{m}^2$
 :::step $N \times B$.
@@ -55,6 +56,7 @@ $1 \times 2 \times 10^{-4} = 2 \times 10^{-4}\ \text{N m}$
 :::step In micro-newton metres ($10^{-6}$).
 $2 \times 10^{-4} = 200 \times 10^{-6}$
 :::answer $\ans{T_d = 200\ \mu\text{N m}}$
+:::remember **T = NBIA, with A = l·d in m².**
 ```
 
 ### Where the damping comes from
@@ -78,6 +80,7 @@ If the current is dc plus ac, the ac part averages out and the meter shows only 
 A periodic voltage rises as a ramp from 0 to 10 V in 0–10 ms, is −5 V from 10 to 12 ms, and +5 V from 12 to 20 ms; then it repeats. What does a PMMC voltmeter read?
 :::given period $\given{T = 20}$ ms
 :::find average voltage
+:::idea The heavy coil cannot follow; it settles at the average. So count areas with their sign and divide by the time.
 :::step Area of the ramp (a triangle: half × base × height).
 $\tfrac12 \times 10 \times 10 = 50$ V ms
 :::step Area of the −5 V part (base 12 − 10 = 2 ms).
@@ -89,6 +92,7 @@ $50 - 10 + 40 = 80$ V ms
 :::step Divide by the period.
 $80/20 = 4$ V
 :::answer $\ans{\text{PMMC reads } 4\ \text{V}}$
+:::remember **PMMC = average.**
 ```
 
 ## Advantages and disadvantages
@@ -139,18 +143,21 @@ Sine wave of peak $V_m$:
 A half-wave rectifier-type ac voltmeter is fed with a 20 V rms sine wave. What is the equivalent dc (average) output voltage?
 :::given $\given{V_{rms} = 20}$ V, half-wave
 :::find average voltage
+:::idea Only every second half wave gets through.
 :::step Peak value.
 $V_m = \sqrt2 \times 20 = 28.28$ V
 :::step Average of a half-wave rectified sine. $\fx{V_{av} = V_m/\pi}$
 $28.28/3.14 = 9.0$ V
 :::answer $\ans{9\ \text{V}}$
 Quick way: $0.45 \times 20 = 9$ V.
+:::remember **Half wave: V_m/π = 0.45 V_rms. Full wave: 0.9.**
 ```
 
 ```example Worked example 4: an average-reading meter on a triangular wave
 An average-reading meter reads 10 V for a triangular wave that is symmetric about the time axis (GATE 2009 takes the reading as the true average of the rectified wave). What will a true-rms meter read?
 :::given average (of the rectified triangle) $\given{10}$ V
 :::find rms
+:::idea From the average to the peak, from the peak to the rms, each by the shape of the wave.
 :::step For a triangle of peak $V_m$, average of the rectified wave is half the peak.
 $V_m/2 = 10$
 :::step Multiply both sides by 2.
@@ -159,6 +166,7 @@ $V_m = 20$ V
 $20/\sqrt3 \approx 11.5$ V
 :::answer $\ans{20/\sqrt3\ \text{V}}$
 Form factor of a triangle $= (V_m/\sqrt3)/(V_m/2) = 2/\sqrt3 = 1.155$, a bit more than a sine's 1.11.
+:::remember **Triangle: average V_m/2, rms V_m/√3.**
 ```
 
 ## How the exam asks it

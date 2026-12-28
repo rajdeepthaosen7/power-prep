@@ -34,6 +34,7 @@ Transformers work on the first kind; generators and motors on the second.
 One-turn loop 10 cm × 5 cm, resistance 0.4 Ω, perpendicular to $B = 0.25\sin(2\pi\cdot50\,t)$ T.
 :::find
 Average power absorbed.
+:::idea The changing flux makes a voltage in the loop, the voltage a current, the current heat.
 :::step Area
 $0.1\times0.05 = 0.005$ m²
 :::step Peak flux $= 0.25\times0.005$
@@ -46,6 +47,7 @@ $0.278$ V
 $0.19$ W
 :::answer
 About 0.19 W.
+:::remember **E_m = ωBA; rms = ÷ √2; P = E²/R.**
 ```
 
 ```example Motional emf
@@ -53,10 +55,12 @@ About 0.19 W.
 A 0.5 m rod moves at 10 m/s at right angles to a 0.2 T field.
 :::find
 emf.
+:::idea The moving rod sweeps over field.
 :::step $Blu = 0.2\times0.5\times10$
 $1$ V
 :::answer
 1 V.
+:::remember **e = Blu, all at right angles.**
 ```
 
 ## How the exam asks it

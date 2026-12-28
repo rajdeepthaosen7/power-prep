@@ -60,10 +60,12 @@ $$\text{Demand factor} = \frac{\text{maximum demand}}{\text{connected load}} \qq
 Connected load = 400 kW; maximum demand = 300 kW.
 :::find
 Demand factor.
+:::idea One never switches on everything at once. How much of it at most?
 :::step MD ÷ connected load
 300 / 400
 :::answer
 Demand factor = **0.75**.
+:::remember **Demand factor = MD/connected load, below 1.**
 ```
 
 ### 2. Load factor (the most important one)
@@ -84,6 +86,7 @@ So **annual load factor** $= \dfrac{\text{units generated per year}}{\text{MD}\t
 A consumer takes 300 kW for 8 hours and 100 kW for the other 16 hours of the day.
 :::find
 Daily load factor.
+:::idea How full was the road on average, compared with its busiest hour?
 :::step Energy = sum of power × time
 300 × 8 + 100 × 16 = 2400 + 1600 = 4000 kWh
 :::step Average load = energy ÷ 24
@@ -92,6 +95,7 @@ Daily load factor.
 166.7 / 300 = 0.556
 :::answer
 Load factor ≈ **0.56**. Without a calculator: 4000 / (300 × 24) = 4000 / 7200 = 5/9 ≈ 0.56.
+:::remember **LF = energy/(MD × hours).**
 ```
 
 ```example Equal times at each level (a shortcut)
@@ -99,10 +103,12 @@ Load factor ≈ **0.56**. Without a calculator: 4000 / (300 × 24) = 4000 / 7200
 Load = 2 units for half the day and 1 unit for the other half.
 :::find
 Load factor.
+:::idea With equal times the average is just the middle.
 :::step Equal times, so the average is the plain average of the levels
 average = (2 + 1) / 2 = 1.5 units; maximum = 2 units
 :::answer
 Load factor = 1.5 / 2 = **0.75**. This shortcut works only when the load stays at each level for **equal** times.
+:::remember **Only for equal times!**
 ```
 
 ```watchout
@@ -124,10 +130,12 @@ $$\text{Diversity factor} = \frac{\text{sum of the individual maximum demands}}{
 Three consumers have maximum demands of 50, 40 and 30 kW. The maximum demand of the three together (at the feeder) is 80 kW.
 :::find
 Diversity factor.
+:::idea The three do not peak at the same time. So the sum of the peaks is more than the peak of the sum.
 :::step Sum of individual MDs ÷ group MD
 (50 + 40 + 30) / 80 = 120 / 80
 :::answer
 Diversity factor = **1.5**.
+:::remember **Diversity factor = ΣMD/MD of the group, above 1.**
 ```
 
 A higher diversity factor means the station needs a **smaller** capacity to serve the same consumers. Domestic lighting loads (all peak at night) have low diversity; a mix of domestic, commercial, industrial and agricultural loads has high diversity.
@@ -181,6 +189,7 @@ It is like the capacity factor, but only the running hours count. A peak plant t
 A station of 125 MW capacity has a maximum demand of 100 MW and produces 438 000 MWh in a year.
 :::find
 Average load, load factor, capacity factor, utilisation factor and reserve.
+:::idea All start from three numbers: average, maximum, capacity. Each factor is one of them over another.
 :::step Average load = yearly energy ÷ 8760
 438 000 / 8760 = 50 MW
 :::step Load factor = average ÷ MD
@@ -193,6 +202,7 @@ Average load, load factor, capacity factor, utilisation factor and reserve.
 125 − 100 = 25 MW
 :::answer
 Average 50 MW, load factor **0.5**, capacity factor **0.4**, utilisation **0.8**, reserve **25 MW**. Tip: 8760 = 365 × 24 and 438 000 = 50 × 8760. Many exam numbers are built this way, so try dividing by 8760 in your head first.
+:::remember **CF = LF × UF. A year = 8760 h.**
 ```
 
 ```example From feeders to the station
@@ -200,12 +210,14 @@ Average 50 MW, load factor **0.5**, capacity factor **0.4**, utilisation **0.8**
 A station supplies four feeders with maximum demands 10, 8, 6 and 6 MW. The diversity factor is 1.5 and the annual load factor is 0.6.
 :::find
 The station's maximum demand and its annual energy.
+:::idea The feeders do not peak together, so the station needs less than their sum.
 :::step Station MD = sum of MDs ÷ diversity factor
 (10 + 8 + 6 + 6) / 1.5 = 30 / 1.5 = 20 MW
 :::step Energy = MD × load factor × 8760
 20 × 0.6 × 8760 = 12 × 8760
 :::answer
 Station MD = **20 MW**; energy = **105 120 MWh** a year.
+:::remember **MD = ΣMD/DF; energy = MD × LF × 8760.**
 ```
 
 ## Why high load factor and high diversity mean cheap power

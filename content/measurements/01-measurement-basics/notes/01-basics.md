@@ -46,6 +46,7 @@ Three more words describe bad habits. If the scale reads differently on the way 
 A 0–10 V meter is used five times on a true 5.00 V source. Readings: 5.40, 5.41, 5.39, 5.40, 5.40 V. Is it accurate? Is it precise?
 :::given true value $\given{5.00}$ V, readings 5.40, 5.41, 5.39, 5.40, 5.40 V
 :::find accuracy and precision
+:::idea Think of darts: all five close together, but beside the bull's eye.
 :::step Average reading.
 $(5.40 + 5.41 + 5.39 + 5.40 + 5.40)/5 = 27.00/5 = 5.40$ V
 :::step Error of the average.
@@ -56,18 +57,21 @@ $0.40/5.00 \times 100 = 8\%$
 largest − smallest $= 5.41 - 5.39 = 0.02$ V
 :::answer $\ans{\text{precise (spread only 0.02 V) but not accurate (8 \% high)}}$
 Precision can be good while accuracy is poor. Calibration (comparing with a standard and correcting) removes such a constant error and improves **accuracy**; it cannot improve **precision**.
+:::remember **Precise = repeats well. Accurate = near the truth.**
 ```
 
 ```example Worked example 2: resolution of a scale
 A pressure gauge reads 0 to 50 kN/m² on a uniform scale of 100 divisions. One-fifth of a division can be read with certainty. Find the resolution.
 :::given range $\given{50}$ kN/m², $\given{100}$ divisions, $\given{1/5}$ division readable
 :::find resolution
+:::idea The smallest step one can still see: a fifth of a division.
 :::step Value of one division.
 $50/100 = 0.5$ kN/m² per division
 :::step One-fifth of a division.
 $0.5/5 = 0.1$ kN/m²
 :::answer $\ans{\text{resolution} = 0.1\ \text{kN/m}^2}$
 Sense check: the gauge can show 10.0, 10.1, 10.2 ... but not 10.05.
+:::remember **Resolution = range/divisions × readable part.**
 ```
 
 ## Standards of measurement

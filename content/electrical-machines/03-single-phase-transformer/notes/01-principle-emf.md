@@ -85,6 +85,7 @@ $f$ = frequency (Hz); $\phi_m$ = **peak** core flux (Wb); $B_m$ = peak flux dens
 A $\given{230\ \text{V}}$, $\given{50\ \text{Hz}}$ primary is wound on a core of net area $\given{0.01\ \text{m}^2}$. The peak flux density is to be $\given{1.2\ \text{T}}$. How many turns are needed?
 :::given $E_1 = 230$ V, $f = 50$ Hz, $A_i = 0.01$ m², $B_m = 1.2$ T
 :::find $N_1$
+:::idea Flux the iron can bear → volts per turn → turns.
 :::step Peak flux. $\fx{\phi_m = B_mA_i}$
 $1.2 \times 0.01 = 0.012$ Wb
 :::step Volts per turn. $\fx{4.44f\phi_m}$
@@ -93,6 +94,7 @@ $222 \times 0.012 = 2.664$ V per turn
 :::step Turns. $\fx{N_1 = E_1/(4.44f\phi_m)}$
 $230 \div 2.664 = 86.3$
 :::answer $\ans{N_1 \approx 87\ \text{turns}}$. Round **up**: more turns means less flux for the same voltage, so the flux density stays within 1.2 T.
+:::remember **Round turns up: less flux.**
 ```
 
 ## The transformation ratio
@@ -120,6 +122,7 @@ $K$ = **transformation ratio**, secondary turns ÷ primary turns. (Some books us
 A $\given{10\ \text{kVA}}$, $\given{2200/220\ \text{V}}$ transformer is at full load. Find the full-load currents and the turns ratio.
 :::given $S = 10{,}000$ VA, $V_1 = 2200$ V, $V_2 = 220$ V
 :::find $I_1$, $I_2$, $N_1/N_2$
+:::idea The kVA are the same on both sides. High voltage, little current.
 :::step HV current. $\fx{I_1 = S/V_1}$
 $10{,}000 \div 2200 = 4.55$ A
 :::step LV current. $\fx{I_2 = S/V_2}$
@@ -127,6 +130,7 @@ $10{,}000 \div 220 = 45.5$ A
 :::step Turns ratio. $\fx{N_1/N_2 = V_1/V_2}$
 $2200 \div 220 = 10$
 :::answer $\ans{I_1 = 4.55\ \text{A},\ I_2 = 45.5\ \text{A},\ N_1:N_2 = 10:1}$. Ten times the voltage, one tenth the current. Sense check: $2200 \times 4.55 \approx 220 \times 45.5 \approx 10{,}000$ VA ✓.
+:::remember **I = S/V on each side.**
 ```
 
 ## Voltage and frequency: keep V/f constant
@@ -204,38 +208,45 @@ Where does $f^{-0.6}$ come from? With $V$ fixed, $B_m \propto 1/f$, so $P_h \pro
 The LV winding of a $\given{400/230\ \text{V}}$, $\given{50\ \text{Hz}}$ transformer is to be fed at $\given{25\ \text{Hz}}$. What voltage should be applied to keep the magnetising current the same?
 :::given $V_1 = 230$ V at $f_1 = 50$ Hz, $f_2 = 25$ Hz
 :::find $V_2$ for the same flux
+:::idea At half the frequency the voltage has twice the time to build up flux. So half the voltage is enough.
 :::step Same magnetising current needs the same flux, so keep $V/f$ the same. $\fx{V_2 = V_1 \times f_2/f_1}$
 $25 \div 50 = 0.5$
 $230 \times 0.5 = 115$ V
 :::answer $\ans{115\ \text{V}}$. This is case (c) of the area picture: half the height, twice the length.
+:::remember **Same flux = same V/f.**
 ```
 
 ```example Worked example 4: exciting from the other side
 A $\given{400/200\ \text{V}}$, $\given{50\ \text{Hz}}$ transformer is to be excited at $\given{30\ \text{Hz}}$ from its $\given{200\ \text{V}}$ side. For the same exciting current as normal, what voltage should be applied?
 :::given 200 V side rated at 50 Hz; new $f = 30$ Hz
 :::find applied voltage
+:::idea Each winding has its own volts per hertz. Take the rating of the side that is fed.
 :::step Use the rating of the side that is being fed: 200 V at 50 Hz. Its V/f is
 $200 \div 50 = 4$ V per Hz
 :::step Same flux, same exciting current: keep 4 V per Hz at the new frequency. $\fx{V = 4 \times 30}$
 $4 \times 30 = 120$ V
 :::answer $\ans{120\ \text{V}}$. Trap: using the 400 V rating of the other side (that gives 240 V and twice the normal flux in the core).
+:::remember **V/f of the fed side.**
 ```
 
 ```example Worked example 5: a 60 Hz transformer on a 50 Hz supply
 A transformer designed for $\given{60\ \text{Hz}}$ works at $B_m = \given{1.4\ \text{T}}$ at rated voltage. It is connected to a $\given{50\ \text{Hz}}$ supply at the same voltage. Find the new peak flux density.
 :::given $B_{m1} = 1.4$ T at 60 Hz; same $V$; new $f = 50$ Hz
 :::find $B_{m2}$
+:::idea Fewer cycles: each half cycle lasts longer and the flux climbs higher.
 :::step $B_m$ goes as $V/f$; $V$ is the same, so $B_m$ goes as $1/f$. Ratio of the frequencies:
 $60 \div 50 = 1.2$
 :::step $\fx{B_{m2} = B_{m1} \times 1.2}$
 $1.4 \times 1.2 = 1.68$ T
 :::answer $\ans{B_m \approx 1.68\ \text{T}}$, a 20 % rise, past the knee of CRGO steel. The magnetising current and the core heating rise a lot. To run it safely, the voltage must be cut to $50/60$ of rated.
+:::remember **60 Hz unit on 50 Hz: 20 % more flux, saturates.**
 ```
 
 ```example Worked example 6: core loss at a new frequency
 At $\given{230\ \text{V}}$, $\given{50\ \text{Hz}}$ a transformer has hysteresis loss $\given{200\ \text{W}}$ and eddy loss $\given{100\ \text{W}}$. Find the core loss at $\given{230\ \text{V}}$, $\given{60\ \text{Hz}}$ (Steinmetz exponent 1.6).
 :::given $P_h = 200$ W, $P_e = 100$ W at 50 Hz; $V$ unchanged; new $f = 60$ Hz
 :::find new $P_h + P_e$
+:::idea Eddy loss only asks for the voltage. Hysteresis goes down, as higher frequency means less flux.
 :::step Eddy loss depends on $V$ only, and $V$ is unchanged.
 $P_e = 100$ W
 :::step Hysteresis: $P_h$ goes as $f^{-0.6}$ at fixed $V$. Frequency ratio:
@@ -248,6 +259,7 @@ $200 \div 1.116 = 179$ W
 :::step Add the two.
 $179 + 100 = 279$ W
 :::answer $\ans{\text{about } 279\ \text{W}}$ (it was 300 W). Sense check: at fixed voltage a higher frequency means less flux, so the core loss should fall a little, not rise ✓.
+:::remember **Fixed V: P_e same, P_h ∝ f^−0.6.**
 ```
 
 ## How the exam asks it

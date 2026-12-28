@@ -139,6 +139,7 @@ Three more words describe bad habits. If the scale reads differently on the way 
 A 0–10 V meter is used five times on a true 5.00 V source. Readings: 5.40, 5.41, 5.39, 5.40, 5.40 V. Is it accurate? Is it precise?
 :::given true value $\given{5.00}$ V, readings 5.40, 5.41, 5.39, 5.40, 5.40 V
 :::find accuracy and precision
+:::idea Think of darts: all five close together, but beside the bull''s eye.
 :::step Average reading.
 $(5.40 + 5.41 + 5.39 + 5.40 + 5.40)/5 = 27.00/5 = 5.40$ V
 :::step Error of the average.
@@ -149,18 +150,21 @@ $0.40/5.00 \times 100 = 8\%$
 largest − smallest $= 5.41 - 5.39 = 0.02$ V
 :::answer $\ans{\text{precise (spread only 0.02 V) but not accurate (8 \% high)}}$
 Precision can be good while accuracy is poor. Calibration (comparing with a standard and correcting) removes such a constant error and improves **accuracy**; it cannot improve **precision**.
+:::remember **Precise = repeats well. Accurate = near the truth.**
 ```
 
 ```example Worked example 2: resolution of a scale
 A pressure gauge reads 0 to 50 kN/m² on a uniform scale of 100 divisions. One-fifth of a division can be read with certainty. Find the resolution.
 :::given range $\given{50}$ kN/m², $\given{100}$ divisions, $\given{1/5}$ division readable
 :::find resolution
+:::idea The smallest step one can still see: a fifth of a division.
 :::step Value of one division.
 $50/100 = 0.5$ kN/m² per division
 :::step One-fifth of a division.
 $0.5/5 = 0.1$ kN/m²
 :::answer $\ans{\text{resolution} = 0.1\ \text{kN/m}^2}$
 Sense check: the gauge can show 10.0, 10.1, 10.2 ... but not 10.05.
+:::remember **Resolution = range/divisions × readable part.**
 ```
 
 ## Standards of measurement
@@ -280,6 +284,7 @@ The same 1.5 V is a small part of a big reading but a big part of a small readin
 A 0–150 V voltmeter has a guaranteed accuracy of 1 % of full-scale reading. It reads 75 V. Find the limiting error in percent.
 :::given range $\given{150}$ V, accuracy $\given{1\%}$ of full scale, reading $\given{75}$ V
 :::find percentage limiting error at 75 V
+:::idea The error in volts is fixed by the full scale. On a small reading it weighs more.
 :::step Error in volts. $\fx{\delta A = 1\% \times 150}$
 $0.01 \times 150 = 1.5$ V
 :::step As a part of the reading.
@@ -288,12 +293,14 @@ $1.5/75 = 0.02$
 $0.02 \times 100 = 2\%$
 :::answer $\ans{\pm 2\%}$
 Half scale gives double the percentage error. At 83 V it would be $1.5/83 \approx 1.8\%$.
+:::remember **% error = accuracy × full scale/reading.** Read in the upper part.
 ```
 
 ```example Worked example 2: range of the reading
 A 0–300 V voltmeter has an error of ±2 % of full scale. The true voltage is 30 V. Between what values can the reading lie?
 :::given range $\given{300}$ V, $\given{\pm 2\%}$ of full scale, true $\given{30}$ V
 :::find range of the reading
+:::idea 6 V either way, whatever the needle shows. On 30 V that is much.
 :::step Error in volts.
 $0.02 \times 300 = 6$ V
 :::step Lowest reading.
@@ -302,6 +309,7 @@ $30 - 6 = 24$ V
 $30 + 6 = 36$ V
 :::answer $\ans{24\ \text{V to}\ 36\ \text{V}}$
 That is ±20 % of the 30 V reading: a big range on a small reading, as the watch-out said.
+:::remember **± % of full scale, in volts, on both sides.**
 ```
 
 ## How errors combine (limiting errors)
@@ -325,12 +333,14 @@ For a sum it is the **units** that add: a 100 ± 2 Ω resistor in series with a 
 $V = 220\ \text{V} \pm 1\%$, $I = 5.0\ \text{A} \pm 1\%$, and wattmeter reading $W = 555\ \text{W} \pm 2\%$. Power factor is worked out as $\cos\phi = W/(VI)$. Find the worst-case error in the power factor.
 :::given $V$: $\given{1\%}$, $I$: $\given{1\%}$, $W$: $\given{2\%}$
 :::find worst error of $W/(VI)$
+:::idea In a product or a quotient the percentages add in the worst case.
 :::step It is a product and quotient, so add the percentages.
 $2\% + 1\% + 1\%$
 :::step Total.
 $4\%$
 :::answer $\ans{\pm 4.0\%}$
 Dividing by $V$ and $I$ does not cancel their errors; in the worst case they add.
+:::remember **× and ÷: add % errors.** Sums: add the absolute errors.
 ```
 
 ### Resistors in parallel: a special case
@@ -348,6 +358,7 @@ For $R = \dfrac{R_1R_2}{R_1 + R_2}$, $R_1$ appears on top and bottom, so adding 
 ```example Worked example 4: 100 Ω and 900 Ω in parallel, each ±5 %
 :::given $\given{R_1 = 100\ \Omega}$, $\given{R_2 = 900\ \Omega}$, each $\given{\pm 5\%}$
 :::find maximum % error of the parallel value
+:::idea If both resistors are 5 % too large, their parallel value is too.
 :::step Nominal value.
 $\dfrac{100 \times 900}{100 + 900} = \dfrac{90\,000}{1000} = 90\ \Omega$
 :::step Largest values.
@@ -360,6 +371,7 @@ $94.5 - 90 = 4.5\ \Omega$
 $4.5/90 \times 100 = 5\%$
 :::answer $\ans{5\%}$
 Both are 5 %, so the result is 5 %: the rule in the box.
+:::remember **Same % in all parts → same % in the result.**
 ```
 
 ### Which meter gives the smaller error?
@@ -386,6 +398,7 @@ Two steps need a reason. We **square** the deviations because the plain ones add
 Three parallel branches carry $50 \pm 2$ A, $100 \pm 3$ A and $200 \pm 5$ A, the errors being standard deviations. Find the total current.
 :::given $\sigma$: $\given{2}$, $\given{3}$, $\given{5}$ A
 :::find total and its standard deviation
+:::idea Chance errors rarely all go the same way. So their squares add, not they themselves.
 :::step Total current.
 $50 + 100 + 200 = 350$ A
 :::step Squares of the deviations.
@@ -394,6 +407,7 @@ $2^2 + 3^2 + 5^2 = 4 + 9 + 25 = 38$
 $\sqrt{38} \approx 6.16$
 :::answer $\ans{350 \pm 6.16\ \text{A}}$
 Worst-case (limiting) addition would have given $\pm 10$ A; standard deviations add as squares, so the result is smaller.
+:::remember **σ = √(σ₁² + σ₂² + …).** Limits: plain sum.
 ```
 
 ## How the exam asks it
@@ -595,6 +609,7 @@ Look at what this small formula says.
 A moving coil of a meter has 100 turns, length 10 mm and depth 20 mm. It is in a uniform radial flux density of 200 mT and carries 50 mA. Find the torque.
 :::given $\given{N = 100}$, $\given{l = 10\ \text{mm}}$, $\given{d = 20\ \text{mm}}$, $\given{B = 0.2\ \text{T}}$, $\given{I = 0.05\ \text{A}}$
 :::find $T_d$
+:::idea Each side of the coil is pushed; more turns, more field, more area, more turning.
 :::step Area in m² (1 mm = $10^{-3}$ m).
 $A = 10 \times 10^{-3} \times 20 \times 10^{-3} = 200 \times 10^{-6} = 2 \times 10^{-4}\ \text{m}^2$
 :::step $N \times B$.
@@ -606,6 +621,7 @@ $1 \times 2 \times 10^{-4} = 2 \times 10^{-4}\ \text{N m}$
 :::step In micro-newton metres ($10^{-6}$).
 $2 \times 10^{-4} = 200 \times 10^{-6}$
 :::answer $\ans{T_d = 200\ \mu\text{N m}}$
+:::remember **T = NBIA, with A = l·d in m².**
 ```
 
 ### Where the damping comes from
@@ -629,6 +645,7 @@ If the current is dc plus ac, the ac part averages out and the meter shows only 
 A periodic voltage rises as a ramp from 0 to 10 V in 0–10 ms, is −5 V from 10 to 12 ms, and +5 V from 12 to 20 ms; then it repeats. What does a PMMC voltmeter read?
 :::given period $\given{T = 20}$ ms
 :::find average voltage
+:::idea The heavy coil cannot follow; it settles at the average. So count areas with their sign and divide by the time.
 :::step Area of the ramp (a triangle: half × base × height).
 $\tfrac12 \times 10 \times 10 = 50$ V ms
 :::step Area of the −5 V part (base 12 − 10 = 2 ms).
@@ -640,6 +657,7 @@ $50 - 10 + 40 = 80$ V ms
 :::step Divide by the period.
 $80/20 = 4$ V
 :::answer $\ans{\text{PMMC reads } 4\ \text{V}}$
+:::remember **PMMC = average.**
 ```
 
 ## Advantages and disadvantages
@@ -690,18 +708,21 @@ Sine wave of peak $V_m$:
 A half-wave rectifier-type ac voltmeter is fed with a 20 V rms sine wave. What is the equivalent dc (average) output voltage?
 :::given $\given{V_{rms} = 20}$ V, half-wave
 :::find average voltage
+:::idea Only every second half wave gets through.
 :::step Peak value.
 $V_m = \sqrt2 \times 20 = 28.28$ V
 :::step Average of a half-wave rectified sine. $\fx{V_{av} = V_m/\pi}$
 $28.28/3.14 = 9.0$ V
 :::answer $\ans{9\ \text{V}}$
 Quick way: $0.45 \times 20 = 9$ V.
+:::remember **Half wave: V_m/π = 0.45 V_rms. Full wave: 0.9.**
 ```
 
 ```example Worked example 4: an average-reading meter on a triangular wave
 An average-reading meter reads 10 V for a triangular wave that is symmetric about the time axis (GATE 2009 takes the reading as the true average of the rectified wave). What will a true-rms meter read?
 :::given average (of the rectified triangle) $\given{10}$ V
 :::find rms
+:::idea From the average to the peak, from the peak to the rms, each by the shape of the wave.
 :::step For a triangle of peak $V_m$, average of the rectified wave is half the peak.
 $V_m/2 = 10$
 :::step Multiply both sides by 2.
@@ -710,6 +731,7 @@ $V_m = 20$ V
 $20/\sqrt3 \approx 11.5$ V
 :::answer $\ans{20/\sqrt3\ \text{V}}$
 Form factor of a triangle $= (V_m/\sqrt3)/(V_m/2) = 2/\sqrt3 = 1.155$, a bit more than a sine''s 1.11.
+:::remember **Triangle: average V_m/2, rms V_m/√3.**
 ```
 
 ## How the exam asks it
@@ -846,6 +868,7 @@ Because $\theta$ goes with $I^2$, the scale is not uniform. Suppose 10 A gives 9
 A moving-iron ammeter produces a full-scale torque of 240 μN m with a deflection of 120° at 10 A. Find $dL/d\theta$ at full scale.
 :::given $\given{T_d = 240 \times 10^{-6}}$ N m, $\given{I = 10}$ A
 :::find $dL/d\theta$
+:::idea The iron is pulled to where the inductance is larger. How fast L grows gives the torque.
 :::step Formula rearranged. $\fx{dL/d\theta = 2T_d/I^2}$
 $\dfrac{2 \times 240 \times 10^{-6}}{10^2}$
 :::step Top.
@@ -854,12 +877,14 @@ $480 \times 10^{-6}$
 $4.8 \times 10^{-6}$ H/rad
 :::answer $\ans{4.8\ \mu\text{H/rad}}$
 The 120° is not needed: the torque already gives it.
+:::remember **T = ½I² dL/dθ.** The angle is only there to confuse.
 ```
 
 ```example Worked example 2: deflection from an inductance law
 The inductance of a moving-iron ammeter is $L = (10 + 3\theta - \tfrac14\theta^2)$ μH, $\theta$ in radians. The spring constant is $25 \times 10^{-6}$ N m/rad. Find the deflection for 5 A.
 :::given $\given{L = 10 + 3\theta - \theta^2/4}$ μH, $\given{k = 25}$ μN m/rad, $\given{I = 5}$ A
 :::find $\theta$
+:::idea The needle stops where the pull of the iron equals the pull of the spring.
 :::step Differentiate.
 $\dfrac{dL}{d\theta} = (3 - \tfrac12\theta)$ μH/rad
 :::step Torque balance. $\fx{\tfrac12I^2\,dL/d\theta = k\theta}$
@@ -871,6 +896,7 @@ $37.5 = 25\theta + 6.25\theta = 31.25\theta$
 :::step Divide.
 $\theta = 37.5/31.25 = 1.2$ rad
 :::answer $\ans{\theta = 1.2\ \text{rad}}$
+:::remember **½I² dL/dθ = kθ.**
 ```
 
 ## Reading of an MI meter: rms
@@ -891,6 +917,7 @@ $$I_{rms} = \sqrt{I_0^2 + \frac{I_1^2}{2} + \frac{I_2^2}{2} + \dots}$$
 A current $i = 18 + 10\sin\omega t + 7\sin2\omega t$ A passes through a PMMC and a moving-iron ammeter in series. Find both readings.
 :::given $\given{I_0 = 18}$, $\given{I_1 = 10}$, $\given{I_2 = 7}$ A (peaks)
 :::find PMMC and MI readings
+:::idea The PMMC only sees the steady part. The moving iron feels the square, so everything.
 :::step PMMC: average (sines average to zero).
 $18$ A
 :::step MI: square of the dc part.
@@ -903,12 +930,14 @@ $324 + 50 + 24.5 = 398.5$
 $\sqrt{398.5} \approx 19.96 \approx 20$ A
 :::answer $\ans{\text{PMMC } 18\ \text{A},\ \text{MI } 20\ \text{A}}$
 The MI meter always reads at least as much as the PMMC meter (rms ≥ average).
+:::remember **MI: √(I₀² + I₁²/2 + I₂²/2).**
 ```
 
 ```example Worked example 4: saw-tooth on an MI voltmeter
 A saw-tooth voltage rises from 0 to 100 V in 20 ms, falls to 0 and repeats. What does an MI voltmeter read?
 :::given ramp $0 \to \given{100}$ V, period $\given{20}$ ms
 :::find rms
+:::idea A moving-iron meter shows rms. A ramp''s rms is its peak over √3.
 :::step For a ramp $v = 100\,t/T$, the average of $v^2$ is one-third of the peak squared.
 $\dfrac{100^2}{3} = \dfrac{10\,000}{3}$
 :::step Square root.
@@ -916,6 +945,7 @@ $\dfrac{100}{\sqrt3}$
 :::step $\sqrt3 \approx 1.732$.
 $100/1.732 \approx 57.7$ V
 :::answer $\ans{\approx 57.7\ \text{V}}$
+:::remember **Saw-tooth and triangle: V_m/√3.**
 ```
 
 ```watchout
@@ -954,6 +984,7 @@ So if 125 Hz is among the options, the question means the plain meter. If the op
 An MI instrument with full-scale current 100 mA is made into a 250 V voltmeter with a series resistance of zero temperature coefficient. The coil is 320 Ω at 20 °C and rises to 369 Ω after carrying 100 mA for a long time. Find the error when 250 V is applied continuously.
 :::given $\given{I_{fs} = 0.1}$ A, $\given{V = 250}$ V, coil $\given{320 \to 369\ \Omega}$
 :::find % error
+:::idea The coil warms up and its resistance grows, so less current flows and it reads low. The large series resistor hides most of it.
 :::step Total resistance needed (cold).
 $250/0.1 = 2500\ \Omega$
 :::step Series resistance.
@@ -965,6 +996,7 @@ reading $= 250 \times \dfrac{2500}{2549}$
 :::step Ratio ($2549 - 2500 = 49$, and $49/2549 \approx 0.0192$).
 $\dfrac{2500}{2549} \approx 1 - 0.0192 = 0.981$
 :::answer $\ans{\text{reads about } 1.9\%\ \text{low}\ (\approx -1.9\%)}$
+:::remember **Error ≈ ΔR/R_total.**
 ```
 
 ## PMMC and moving iron side by side
@@ -1072,6 +1104,7 @@ On ac the pointer averages this product. If the two currents have rms values $I_
 A dc current flows through a PMMC ammeter (100 turns, 0.2 Wb/m², coil area 80 mm²) and a dynamometer ammeter ($dM/d\theta = 0.5$ mH per degree) in series. The spring constants are equal. At what current are the deflections equal? (GATE 2014 treats both torques per degree with the same spring constant.)
 :::given PMMC $\given{N = 100}$, $\given{B = 0.2}$, $\given{A = 80 \times 10^{-6}}$ m²; dynamometer $\given{dM/d\theta = 0.5 \times 10^{-3}}$
 :::find $I$ for equal deflection
+:::idea One torque grows with I, the other with I². They cross at one current.
 :::step PMMC torque constant $NBA$.
 $100 \times 0.2 \times 80 \times 10^{-6} = 1.6 \times 10^{-3}$
 :::step PMMC torque.
@@ -1084,6 +1117,7 @@ $1.6 \times 10^{-3}\,I = 0.5 \times 10^{-3}\,I^2$
 $I = 1.6/0.5 = 3.2$ A
 :::answer $\ans{I = 3.2\ \text{A}}$
 Below 3.2 A the PMMC meter deflects more (linear beats square law at small current); above it, the dynamometer does.
+:::remember **NBA·I = I²·dM/dθ.**
 ```
 
 ## Thermal (thermocouple) instruments
@@ -1246,18 +1280,21 @@ $$R_{sh} = \frac{I_mR_m}{I - I_m} = \frac{R_m}{m - 1},\qquad m = \frac{I}{I_m}\ 
 An ammeter has a range 0–5 A and internal resistance 0.2 Ω. What must be added to extend the range to 0–25 A?
 :::given $\given{I_m = 5}$ A, $\given{R_m = 0.2\ \Omega}$, $\given{I = 25}$ A
 :::find $R_{sh}$
+:::idea The meter can only bear 5 A. The other 20 A need a side road next to it.
 :::step Multiplying power.
 $m = 25/5 = 5$
 :::step Shunt. $\fx{R_{sh} = R_m/(m - 1)}$
 $0.2/(5 - 1) = 0.2/4 = 0.05\ \Omega$
 :::answer $\ans{0.05\ \Omega\ \text{in parallel}}$
 Check: at 25 A the shunt takes 20 A; $20 \times 0.05 = 1$ V $= 5 \times 0.2$ V across the meter. ✓
+:::remember **R_sh = R_m/(m − 1).**
 ```
 
 ```example Worked example 2: shunt from the full-scale voltage drop
 A 0–50 A moving-coil ammeter has a voltage drop of 0.1 V at full scale. Find the external shunt for 0–500 A, in milliohms.
 :::given $\given{I_m = 50}$ A at $\given{0.1}$ V, new range $\given{500}$ A
 :::find $R_{sh}$
+:::idea The full-scale drop is the same for meter and shunt. So divide it by what the shunt must carry.
 :::step Meter resistance.
 $R_m = 0.1/50 = 0.002\ \Omega = 2$ mΩ
 :::step Multiplying power.
@@ -1266,12 +1303,14 @@ $m = 500/50 = 10$
 $R_{sh} = 2/(10 - 1) = 2/9 \approx 0.222$ mΩ
 :::answer $\ans{\approx 0.22\ \text{m}\Omega}$
 Quick way: the shunt carries $500 - 50 = 450$ A at 0.1 V, so $R_{sh} = 0.1/450$.
+:::remember **R_sh = drop/(I − I_m).**
 ```
 
 ```example Worked example 3: two ammeters in parallel
 Two ammeters are in parallel: one 10 A full scale with 0.01 Ω, the other 15 A full scale with 0.005 Ω. What is the largest total current without either going off scale?
 :::given A: $\given{10}$ A, $\given{0.01\ \Omega}$; B: $\given{15}$ A, $\given{0.005\ \Omega}$
 :::find maximum total current
+:::idea Both have the same voltage. The one that is full first sets the limit.
 :::step Full-scale voltage of A.
 $10 \times 0.01 = 0.1$ V
 :::step Full-scale voltage of B.
@@ -1283,6 +1322,7 @@ $15$ A
 :::step Total.
 $7.5 + 15 = 22.5$ A
 :::answer $\ans{22.5\ \text{A}}$
+:::remember **Take the smaller full-scale voltage.**
 ```
 
 ### Shunt for ac (moving-iron ammeters)
@@ -1293,11 +1333,13 @@ A moving-iron coil has inductance as well as resistance. If the shunt were a pla
 A 0–1 A MI ammeter has 50 mΩ and 0.1 mH. A shunt coil extends it to 0–10 A at all frequencies. Find the shunt''s time constant and resistance.
 :::given $\given{R_m = 0.05\ \Omega}$, $\given{L_m = 0.1}$ mH, $\given{m = 10}$
 :::find $L_{sh}/R_{sh}$ and $R_{sh}$
+:::idea For the split to stay the same at every frequency, coil and shunt must have the same L/R.
 :::step Meter time constant.
 $L_m/R_m = 0.1 \times 10^{-3}/0.05 = 2 \times 10^{-3}$ s $= 2$ ms
 :::step Shunt resistance.
 $R_{sh} = 50/(10 - 1) = 50/9 \approx 5.55$ mΩ
 :::answer $\ans{2\ \text{ms},\ 5.55\ \text{m}\Omega}$
+:::remember **Equal time constants.**
 ```
 
 ## Voltmeter: the multiplier
@@ -1317,11 +1359,13 @@ $$V = I_m(R_m + R_{se})\quad\Rightarrow\quad R_{se} = \frac{V}{I_m} - R_m$$
 A moving-coil instrument of 10 Ω gives full scale at 10 mA. Find the series resistance to read up to 100 V.
 :::given $\given{R_m = 10\ \Omega}$, $\given{I_m = 0.01}$ A, $\given{V = 100}$ V
 :::find $R_{se}$
+:::idea At full scale only 10 mA may flow. So make the total large enough.
 :::step Total resistance needed.
 $100/0.01 = 10\,000\ \Omega$
 :::step Subtract the coil.
 $10\,000 - 10 = 9990\ \Omega$
 :::answer $\ans{9990\ \Omega}$
+:::remember **R_se = V/I_m − R_m.**
 ```
 
 ## Sensitivity of a voltmeter: ohms per volt
@@ -1338,12 +1382,14 @@ A 100 µA movement needs 10 kΩ in total for a 1 V range, 100 kΩ for 10 V and 1
 A dc voltmeter has a sensitivity of 1000 Ω/V. It measures half full scale on the 100 V range. Find its current.
 :::given $\given{S = 1000}$ Ω/V, range $\given{100}$ V, reading $\given{50}$ V
 :::find current
+:::idea Ω per volt times the range gives the resistance. Then Ohm.
 :::step Resistance on this range.
 $1000 \times 100 = 100\,000\ \Omega$
 :::step Current at 50 V.
 $50/100\,000 = 0.5 \times 10^{-3}$ A
 :::answer $\ans{0.5\ \text{mA}}$
 Full scale would be $1/1000$ A $= 1$ mA; half scale is half of it.
+:::remember **Full-scale current = 1/(Ω/V).**
 ```
 
 ### Voltmeters in series
@@ -1354,6 +1400,7 @@ Two voltmeters in series share the voltage in proportion to their **resistances*
 Two 500 V full-scale voltmeters, $V_1$ of 200 kΩ/V and $V_2$ of 250 kΩ/V, are in series across 900 V. Find their readings.
 :::given $\given{S_1 = 200}$ kΩ/V, $\given{S_2 = 250}$ kΩ/V, range $\given{500}$ V, total $\given{900}$ V
 :::find readings
+:::idea In series the voltage splits like the resistances.
 :::step Resistances.
 $R_1 = 200 \times 500 = 100\,000$ kΩ; $R_2 = 250 \times 500 = 125\,000$ kΩ
 :::step Total.
@@ -1364,6 +1411,7 @@ $900 \times 100/225 = 400$ V
 $900 \times 125/225 = 500$ V
 :::answer $\ans{V_1 = 400\ \text{V},\ V_2 = 500\ \text{V}}$
 $V_2$ is just at full scale. The largest safe total is when the higher-resistance meter reaches full scale.
+:::remember **V₁ : V₂ = R₁ : R₂. Watch the full scale of each.**
 ```
 
 ## Loading effect of a voltmeter
@@ -1374,6 +1422,7 @@ Lesson 1 told the story of the thermometer that cools the tea. Here are the numb
 Two 100 kΩ resistors are in series across 100 V. A 10 kΩ/V voltmeter on its 50 V range is connected across one of them. What does it read?
 :::given $\given{100\ \text{k}\Omega}$ + $\given{100\ \text{k}\Omega}$ on $\given{100}$ V; meter $\given{10 \times 50 = 500\ \text{k}\Omega}$
 :::find reading
+:::idea The meter is itself a resistor beside the one it measures, and pulls the voltage down.
 :::step True voltage (no meter).
 $100/2 = 50$ V
 :::step Meter in parallel with the lower 100 kΩ. $\fx{R_p = R_1R_2/(R_1 + R_2)}$
@@ -1384,6 +1433,7 @@ $100 \times \dfrac{83.3}{100 + 83.3} = 100 \times \dfrac{83.3}{183.3}$
 $\approx 45.5$ V
 :::answer $\ans{45.5\ \text{V instead of 50 V (9 \% low)}}$
 A higher Ω/V meter (or an electronic voltmeter) loads the circuit less.
+:::remember **Loading: always reads low. The meter must be ≫ R.**
 ```
 
 ## How the exam asks it
@@ -1487,12 +1537,14 @@ $P$ and $Q$ are called the **ratio arms**, and $S$ the standard arm. In a questi
 $P = 100\ \Omega$, $Q = 1000\ \Omega$; balance with $S = 4250\ \Omega$.
 :::find
 Unknown R.
+:::idea No current in the galvanometer means both sides divide the voltage alike. So the arms stand in the same ratio.
 :::step $P/Q$
 $0.1$
 :::step $R = 4250\times0.1$
 $425\ \Omega$
 :::answer
 425 Ω.
+:::remember **R = S·P/Q.**
 ```
 
 ## Bridge sensitivity
@@ -1508,6 +1560,7 @@ $$\Delta V \approx \frac E4\cdot\frac{\Delta R}{R}, \qquad \text{sensitivity} = 
 All four arms 1 kΩ, supply 100 V; one arm becomes 1010 Ω.
 :::find
 Output and sensitivity.
+:::idea One arm a little off tips the bridge a little. With four equal arms a quarter of the change arrives.
 :::step $\Delta R/R = 10/1000$
 $0.01$
 :::step $\Delta V = \dfrac{100}{4}\times0.01$
@@ -1516,6 +1569,7 @@ $0.25$ V
 $25$ mV/Ω
 :::answer
 About 0.25 V; sensitivity 25 mV/Ω.
+:::remember **ΔV = (E/4)·ΔR/R.**
 ```
 
 The factor $\frac14$ is the best you can get. If the two arms of a chain are very different, the middle point moves less for the same change. So a bridge is most **sensitive when its arms are about equal**. This same circuit, with a strain gauge as one arm, will measure tiny changes in chapter 6.
@@ -1724,12 +1778,14 @@ The balance does **not** depend on frequency.
 $R_2 = 1000\ \Omega$, $R_3 = 500\ \Omega$, $C_4 = 0.5\ \mu$F, $R_4 = 1000\ \Omega$.
 :::find
 $L_1$ and $R_1$.
+:::idea The capacitor stands **across** the coil in the bridge and wipes out its lag. The two balances do not disturb each other and need no frequency.
 :::step $L_1 = 1000\times500\times0.5\times10^{-6}$
 $0.25$ H
 :::step $R_1 = \dfrac{1000\times500}{1000}$
 $500\ \Omega$
 :::answer
 $L_1 = 0.25$ H, $R_1 = 500\ \Omega$.
+:::remember **L₁ = R₂R₃C₄, R₁ = R₂R₃/R₄.**
 ```
 
 ## Hay''s bridge: for high-Q coils
@@ -1774,6 +1830,7 @@ $$C_1 = C_2\,\frac{R_4}{R_3}, \qquad \tan\delta = \omega C_4R_4$$
 At balance $C_2 = 100$ µF, $R_3 = 100$ Ω, $R_4 = 300$ Ω, $C_4 = 0.5$ µF and $f = 50$ Hz. Find $C_1$ and $\delta$.
 :::given $\given{C_2 = 100}$ µF, $\given{R_3 = 100}$ Ω, $\given{R_4 = 300}$ Ω, $\given{C_4 = 0.5}$ µF, $\given{50}$ Hz
 :::find $C_1$ and the loss angle
+:::idea The Schering bridge weighs one capacitor against a good one. Its loss shows as a small angle.
 :::step Capacitance.
 $C_1 = 100 \times 300/100 = 300$ µF
 :::step $\omega$ at 50 Hz.
@@ -1783,6 +1840,7 @@ $314 \times 0.5\times10^{-6} \times 300 = 0.0471$
 :::step For a small angle, radians to degrees: multiply by 57.3.
 $0.0471 \times 57.3 \approx 2.7°$
 :::answer $\ans{300\ \mu\text{F},\ 2.7°}$
+:::remember **C₁ = C₂R₄/R₃, tan δ = ωC₄R₄.** Radians × 57.3 = degrees.
 ```
 
 ## Wien''s bridge
@@ -2010,12 +2068,14 @@ $$\frac{E_1}{E_2} = \frac{l_1}{l_2}$$
 Standard cell 1.18 V balances at 600 mm; test cell balances at 680 mm.
 :::find
 Emf of the test cell.
+:::idea The wire is like a ruler for volts. The known cell tells what one millimetre is worth.
 :::step Volts per mm: $1.18/600$
 $1.967$ mV/mm
 :::step $E = 680\times1.967$ mV
 $1.337$ V
 :::answer
 About 1.34 V. (The slide-wire length and 2 V range do not enter.)
+:::remember **E₂/E₁ = l₂/l₁.** At balance no current is drawn.
 ```
 
 The working battery slowly runs down, so the check with the standard cell is repeated from time to time.
@@ -2162,6 +2222,7 @@ To find any reading, follow the two coils. Never guess from the picture.
 Two loads $Z_1$ and $Z_2$ are in series. The current coil carries the series current $I$. The pressure coil is connected across $Z_2$ only.
 :::find
 What does the meter read?
+:::idea A wattmeter only knows two things: the current through its thick coil and the voltage across its thin one. Follow the wires.
 :::step Current in CC
 $I$ (same through $Z_1$ and $Z_2$)
 :::step Voltage on PC
@@ -2170,6 +2231,7 @@ $V_2$, the voltage across $Z_2$
 $V_2I\cos(\text{angle of } Z_2)$
 :::answer
 The power consumed by $Z_2$.
+:::remember **Reading = V_pc · I_cc · cos of the angle between.**
 ```
 
 ### If the pointer goes the wrong way
@@ -2189,6 +2251,7 @@ $$P = \sum_n V_nI_n\cos\phi_n \quad(\text{rms, same order } n)\qquad\text{or wit
 $v = E_1\sin\omega t + E_3\sin3\omega t$; $i = I_1\sin(\omega t - \phi_1) + I_3\sin(3\omega t - \phi_3) + I_5\sin5\omega t$.
 :::find
 Average power.
+:::idea Only partners of the same frequency make average power. The 5th harmonic current has no voltage partner.
 :::step 1st harmonic pair
 $\tfrac12E_1I_1\cos\phi_1$
 :::step 3rd harmonic pair
@@ -2197,6 +2260,7 @@ $\tfrac12E_3I_3\cos\phi_3$
 contributes 0
 :::answer
 $P = \tfrac12\left[E_1I_1\cos\phi_1 + E_3I_3\cos\phi_3\right]$.
+:::remember **Same frequency only, ½ V_m I_m cos φ.**
 ```
 
 ## How the exam asks it
@@ -2254,6 +2318,7 @@ Either way the meter reads a little **high**.
 200 V, 20 A, unity-pf load; CC resistance 0.02 Ω; PC resistance 1000 Ω connected on the supply side.
 :::find
 Error in the reading.
+:::idea One of the coils is always measured with the load. Choose the side where the extra is small.
 :::step True power
 $200\times20 = 4000$ W
 :::step Extra: CC loss $I^2R_{CC} = 20^2\times0.02$
@@ -2262,6 +2327,7 @@ $400\times0.02 = 8$ W
 $8/4000 = 0.002$
 :::answer
 The meter reads **0.2 % more**. (Load side would add $200^2/1000 = 40$ W, i.e. 1 % more; so the supply-side connection is the better one here.)
+:::remember **Large current: PC on the load side; small current: PC on the supply side.** But always compare I²R_cc with V²/R_pc.
 ```
 
 ### Compensated wattmeter
@@ -2296,12 +2362,14 @@ At unity pf, $\tan\phi = 0$ and there is no error. At pf 0.1, $\tan\phi$ is abou
 $\beta = 0.5^\circ$ ($\tan\beta = 0.0087$).
 :::find
 Error at pf 1 and pf 0.1.
+:::idea The pressure coil''s small angle hardly matters when φ is small. At low pf the cosine is steep, and it matters much.
 :::step pf 1: $\tan0^\circ = 0$
 error $0$
 :::step pf 0.1: $\phi = 84.3^\circ$, $\tan\phi = 10$
 $10\times0.0087 = 0.087$
 :::answer
 No error at unity pf, but **8.7 %** at pf 0.1.
+:::remember **Error = tan φ · tan β.**
 ```
 
 **Cure:** a small capacitor across part of the series resistance. Its lead cancels the coil''s lag, and the PC circuit behaves like a pure resistance.
@@ -2329,12 +2397,14 @@ $$\text{Multiplying factor} = \frac{V_{range}\times I_{range}\times\text{rated p
 LPF wattmeter, rated pf 0.2; used on 150 V and 10 A; scale has 150 divisions.
 :::find
 Multiplying factor.
+:::idea How many watts does full scale stand for? Then divide by the divisions.
 :::step Full-scale power
 $150\times10\times0.2 = 300$ W
 :::step Watts per division
 $300/150 = 2$
 :::answer
 2: multiply each reading by 2.
+:::remember **MF = V·I·cos φ/divisions.**
 ```
 
 ## Calibration and phantom loading
@@ -2456,6 +2526,7 @@ $$\tan\phi = \sqrt3\,\frac{W_1 - W_2}{W_1 + W_2}, \qquad Q = \sqrt3\,(W_1 - W_2)
 A balanced load takes 20 A at 415 V (line values) with a power factor angle of 30° lagging. What do the two wattmeters read?
 :::given $\given{V_L = 415}$ V, $\given{I_L = 20}$ A, $\given{\phi = 30°}$
 :::find $W_1$ and $W_2$
+:::idea One meter sees the angle 30° smaller, the other 30° larger.
 :::step Multiply volts and amperes.
 $415 \times 20 = 8300$
 :::step First angle: $30° - 30° = 0°$.
@@ -2464,6 +2535,7 @@ $W_1 = 8300 \times \cos0° = 8300$ W
 $W_2 = 8300 \times \cos60° = 4150$ W
 :::answer $\ans{8300\ \text{W and } 4150\ \text{W}}$
 One is exactly twice the other. Keep this in mind for the next section.
+:::remember **V_L I_L cos(30° ∓ φ). φ = 30°: 2 to 1.**
 ```
 
 ## How the readings change with power factor
@@ -2489,6 +2561,7 @@ When a meter goes backwards, reverse one of its coils, read it, and count that r
 $W_1 = 250$ W, $W_2 = 100$ W (balanced load).
 :::find
 Power factor.
+:::idea The two readings only differ because of φ. So their difference over their sum tells the pf.
 :::step Difference and sum
 $\dfrac{250 - 100}{250 + 100} = \dfrac{150}{350} = 0.4286$
 :::step Multiply by $\sqrt3$
@@ -2499,6 +2572,7 @@ $36.6^\circ$
 $0.803$
 :::answer
 pf = 0.803. (Total power 350 W.)
+:::remember **tan φ = √3(W₁ − W₂)/(W₁ + W₂).**
 ```
 
 ```example Readings from power and pf
@@ -2506,6 +2580,7 @@ pf = 0.803. (Total power 350 W.)
 Balanced load: 5 kW at pf 0.707 ($\phi = 45^\circ$, $\tan\phi = 1$).
 :::find
 Each reading.
+:::idea Sum and difference are known, so each is half of their sum and difference.
 :::step Sum
 $W_1 + W_2 = 5$ kW
 :::step From $\tan\phi$: $W_1 - W_2 = (W_1 + W_2)\tan\phi/\sqrt3$
@@ -2516,6 +2591,7 @@ $W_1 = (5 + 2.887)/2 = 3.94$ kW
 $W_2 = 5 - 3.94 = 1.06$ kW
 :::answer
 3.94 kW and 1.06 kW.
+:::remember **pf 1: equal. pf 0.5: one shows zero.**
 ```
 
 ## Reactive power with one wattmeter
@@ -2656,6 +2732,7 @@ $$K = \frac{\text{revolutions}}{\text{kWh}}, \qquad \text{revolutions} = K\times
 $K = 1200$ rev/kWh; 5 revolutions in 75 s.
 :::find
 Load power.
+:::idea The disc counts energy: so many turns for one unit. Turns per hour then tell the power.
 :::step Energy for 5 revs: $5/1200$
 $0.004167$ kWh
 :::step Hours: $75/3600$
@@ -2664,6 +2741,7 @@ $0.02083$ h
 $0.004167/0.02083 = 0.2$ kW
 :::answer
 200 W. Without a calculator: revs per hour $= 5\times3600/75 = 240$; $240/1200 = 0.2$ kW ✓.
+:::remember **kW = revs per hour/K.**
 ```
 
 ```example Meter constant
@@ -2671,6 +2749,7 @@ $0.004167/0.02083 = 0.2$ kW
 10 revolutions in 100 s with a 450 W load.
 :::find
 $K$ (rev/kWh).
+:::idea How far would it turn in an hour, and how many units is that?
 :::step kW
 $0.45$
 :::step Hours: $100/3600$
@@ -2681,6 +2760,7 @@ $0.0125$ kWh
 $800$
 :::answer
 800 rev/kWh. Without a calculator: in 1 hour (36 × 100 s) it would make 360 rev for 0.45 kWh; $360/0.45 = 800$ ✓.
+:::remember **K = revs/kWh.**
 ```
 
 ```example Meter constant from current and time
@@ -2688,6 +2768,7 @@ $800$
 230 V, 20 A, unity pf; 2300 revolutions in 2 hours.
 :::find
 $K$.
+:::idea First the units: kW times hours. Then turns per unit.
 :::step Power: $230\times20$
 $4600$ W $= 4.6$ kW
 :::step Energy in 2 h
@@ -2696,6 +2777,7 @@ $4.6\times2 = 9.2$ kWh
 $250$
 :::answer
 250 rev/kWh.
+:::remember **K = 2300/9.2.**
 ```
 
 Sometimes the question asks for units used in an hour. Same recipe: a 600 rev/unit meter that makes 500 turns in 30 s makes $500 \times 120 = 60\,000$ turns in an hour, so $60\,000/600 = 100$ units.
@@ -2712,6 +2794,7 @@ Each part of the picture has its own small screw or band, and each fault has a n
 The shunt flux lags the voltage by only 85°. What is the error at unity pf and at pf 0.5 lagging?
 :::given lag $\given{85°}$; $\phi = \given{0°}$ and $\given{60°}$
 :::find percentage error
+:::idea The disc needs exactly 90° between its fluxes. Five degrees short hardly shows at pf 1, but much at low pf.
 :::step The disc now registers $VI\sin(85° - \phi)$ in place of $VI\cos\phi$. At unity pf:
 $\sin85° = 0.996$ against $\cos0° = 1$: error $-0.4\%$
 :::step At pf 0.5:
@@ -2720,6 +2803,7 @@ $\sin(85° - 60°) = \sin25° = 0.423$ against $\cos60° = 0.5$
 $(0.423 - 0.5)/0.5 = -0.155$
 :::answer $\ans{-0.4\%\ \text{and}\ -15.5\%}$
 The same small fault is almost invisible at unity pf and large at low pf.
+:::remember **Registers sin(Δ − φ) in place of cos φ.** Cured by the shading ring.
 ```
 
 **It is slow at light load.** Friction matters most when the push is small. A small extra torque is added by a shading loop (light-load adjustment, done at unity pf).
@@ -2850,6 +2934,7 @@ $$P = \frac{V_1^2 - V_2^2 - V_3^2}{2R}, \qquad \cos\phi = \frac{V_1^2 - V_2^2 - 
 An RL load is fed through a 2 Ω resistor. The voltmeters read 200 V (source), 9 V (resistor) and 199 V (load). Find the power taken by the load.
 :::given $\given{V_1 = 200}$ V, $\given{V_2 = 9}$ V, $\given{V_3 = 199}$ V, $\given{R = 2\ \Omega}$
 :::find $P$
+:::idea Three voltages make a triangle, and its angle is the load''s angle. No wattmeter is needed.
 :::step Difference of the two big squares: $(a - b)(a + b)$.
 $200^2 - 199^2 = 1 \times 399 = 399$
 :::step Take away $V_2^2$.
@@ -2858,6 +2943,7 @@ $399 - 81 = 318$
 $318/4 = 79.5$ W
 :::answer $\ans{79.5\ \text{W}}$
 The current is $9/2 = 4.5$ A, so the pf is $79.5/(199 \times 4.5) \approx 0.09$: a nearly pure inductor.
+:::remember **P = (V₁² − V₂² − V₃²)/2R.** Use a² − b² = (a − b)(a + b).
 ```
 
 The weak point shows in this example. The answer comes from the small difference of large squares, so a 1 V mistake in one reading ruins it. That is why the method is used only when no wattmeter is at hand. It works best when $V_2$ and $V_3$ are about equal.
@@ -3001,12 +3087,14 @@ $$N_1I_1 = N_2I_2 \ \Rightarrow\ \frac{I_1}{I_2} = \frac{N_2}{N_1}$$
 100 : 5 A CT with a 5 A ammeter; ammeter reads 2.5 A.
 :::find
 Line current.
+:::idea The CT makes the current 20 times smaller; so make the reading 20 times larger.
 :::step $K_n = 100/5$
 $20$
 :::step $I_1 = 2.5\times20$
 $50$ A
 :::answer
 **50 A.**
+:::remember **Line = reading × ratio.** Never open the secondary.
 ```
 
 ## A CT is different from a power transformer
@@ -3047,12 +3135,14 @@ $$\text{VA} = I_2^2\,Z_{\text{burden}}$$
 5 A CT; total impedance of secondary winding, leads and burden $= 0.01$ Ω; fault current = 20 × rated.
 :::find
 VA output during the fault.
+:::idea In a fault the secondary carries 20 times its rating too, and the VA go with the square.
 :::step Secondary current $= 20\times5$
 $100$ A
 :::step $VA = I^2Z = 100^2\times0.01$
 $100$ VA
 :::answer
 **100 VA.**
+:::remember **VA = I²Z.**
 ```
 
 ## Errors of a CT
@@ -3075,6 +3165,7 @@ That is all the "theory of CT errors": one right-angled triangle.
 A 500/5 A bar-primary CT feeds 5 A into a purely resistive burden. The core needs 250 ampere-turns to magnetise it. Find the ratio error.
 :::given $\given{K_n = 100}$, so 100 secondary turns; $\given{5}$ A; magnetising $\given{250}$ AT
 :::find ratio error
+:::idea The primary must feed the load side and also magnetise the core. The two parts stand at right angles.
 :::step Secondary ampere-turns.
 $100 \times 5 = 500$
 :::step Primary ampere-turns: the two are at right angles.
@@ -3085,6 +3176,7 @@ $R = 559/5 = 111.8$
 $(100 - 111.8)/111.8 = -0.1056$
 :::answer $\ans{-10.56\%}$
 A real CT has a far better core. The big number is only to make the triangle easy to see. The phase error here is $\tan^{-1}(250/500) = 26.6°$.
+:::remember **√(500² + 250²). Ratio error from the core current.**
 ```
 
 **How to make the errors small?** Look at the triangle and shrink its short side. Use a core of high permeability and low loss. Keep the burden small, because then less voltage, and so less flux, is needed. There is also a sly trick called **turns compensation**: wind **one or two turns less** on the secondary. The secondary current rises a little and makes up for what the core took. If a 200-turn CT has a ratio error of −0.5 %, removing one turn (which is 0.5 %) brings it to 0. The phase error does not change.
@@ -3203,6 +3295,7 @@ Do not learn this table by heart. Start from the first row, "series" and "across
 A wattmeter is connected through a 100/5 A CT and an 11000/110 V PT. It reads 400 W.
 :::find
 Power in the line (ignoring errors).
+:::idea Current is made 20 times smaller, voltage 100 times, so power 2000 times.
 :::step CT ratio
 $20$
 :::step PT ratio
@@ -3213,6 +3306,7 @@ $2000$
 $800\,000$ W
 :::answer
 **800 kW.**
+:::remember **Multiply by both ratios.**
 ```
 
 ## How the exam asks it
@@ -3300,12 +3394,14 @@ The trigger needs a moment to notice the signal and start the sweep. By then the
 Trigger (slope and level detector) delay 100 ns; sweep generator response time 50 ns.
 :::find
 Delay line needed and where.
+:::idea The sweep starts a little late. So hold back the signal as long, and its front edge is not lost.
 :::step Total time before the sweep starts
 $100 + 50 = 150$ ns
 :::step Delay the signal by the same amount
 $150$ ns in the **Y channel**
 :::answer
 **Insert a 150 ns delay line in the vertical (y) channel.**
+:::remember **Delay line in the Y channel.**
 ```
 
 ## Measuring with a CRO
@@ -3322,6 +3418,7 @@ Count squares and multiply by the knob setting. That is all.
 A sine wave is 14 cm high from peak to peak at 5 V/cm. Find its rms value.
 :::given $\given{14}$ cm, $\given{5}$ V/cm
 :::find rms
+:::idea What one sees from top to bottom is twice the peak.
 :::step Peak-to-peak.
 $14 \times 5 = 70$ V
 :::step Peak: half of it.
@@ -3329,12 +3426,14 @@ $70/2 = 35$ V
 :::step rms: divide by $\sqrt2$.
 $35 \times 0.707 \approx 24.8$ V
 :::answer $\ans{24.8\ \text{V}}$
+:::remember **pp → ÷2 → ÷√2.**
 ```
 
 ```example How many cycles on the screen
 The screen has 10 divisions at 5 ms per division. The signal is $5\sin(100\pi t + 45°)$ V. How many cycles are seen?
 :::given $\given{10}$ divisions, $\given{5}$ ms each, $\given{\omega = 100\pi}$
 :::find cycles
+:::idea How long is the screen in time, and how long is one cycle?
 :::step Time across the screen.
 $10 \times 5 = 50$ ms
 :::step Period: $f = 100\pi/2\pi = 50$ Hz.
@@ -3343,6 +3442,7 @@ $T = 1/50 = 20$ ms
 $50/20 = 2.5$
 :::answer $\ans{2.5\ \text{cycles}}$
 The 45° only moves the starting point.
+:::remember **Cycles = screen time/T.**
 ```
 
 A **probe** loads the circuit like any meter. A ×10 probe has ten times the input resistance and shows one-tenth of the voltage, so multiply by 10. At high frequency its capacitance matters too.
@@ -3368,10 +3468,12 @@ $$\sin\phi = \frac{y_0}{Y_{max}}, \qquad \frac{f_y}{f_x} = \frac{\text{touches o
 Stationary pattern with 3 horizontal and 2 vertical tangencies; horizontal input 3 kHz.
 :::find
 Vertical input frequency.
+:::idea Count how often the figure touches the top and the side.
 :::step $f_y = f_x\times\dfrac{3}{2}$
 $3\times1.5$
 :::answer
 **4.5 kHz.**
+:::remember **f_y/f_x = horizontal touches/vertical touches.**
 ```
 
 If the figure slowly turns from line to ellipse to circle and back, the phase is drifting: the two are sine waves with frequencies **very close but not equal**.
@@ -3492,6 +3594,7 @@ Both cases are the same rule. Only the name of the range is different.
 Find the resolution of a $3\frac12$-digit voltmeter on its 1 V and 50 V ranges.
 :::given $\given{n = 3}$ full digits, ranges $\given{1}$ V and $\given{50}$ V
 :::find resolution on each
+:::idea Three full digits make a thousand steps. The range is divided by them.
 :::step Steps in the range.
 $10^3 = 1000$
 :::step 1 V range.
@@ -3500,6 +3603,7 @@ $1/1000 = 0.001$ V
 $50/1000 = 0.05$ V
 :::answer $\ans{0.001\ \text{V and } 0.05\ \text{V}}$
 The official key gives the same.
+:::remember **Resolution = range/10ⁿ.** The half digit does not count here.
 ```
 
 A digital meter''s error is often given as "% of reading + counts". On a 4½-digit meter, 200 V range, one count is $200/20\,000 = 0.01$ V, so 10 counts are 0.1 V. (Chapter 1, errors.)
@@ -3526,6 +3630,7 @@ Choose $T_1$ = whole cycles of the mains (multiples of 20 ms): 50 Hz noise avera
 3-digit, 2 V full-scale dual-slope ADC; integration time 300 ms; input $(1 + \sin314t)$ V.
 :::find
 ADC output.
+:::idea The ADC adds up for 300 ms. Whole cycles of the hum give zero.
 :::step Frequency of the sine
 $314/2\pi = 50$ Hz (period 20 ms)
 :::step Cycles in 300 ms
@@ -3534,12 +3639,14 @@ $300/20 = 15$ whole cycles → sine averages to 0
 $1$ V
 :::answer
 **1.000.**
+:::remember **Integrate over whole 20 ms: no mains hum.**
 ```
 
 ```example Conversion time
 The first integration lasts 10 periods of 50 Hz. The reference is 2 V. How long is the whole conversion for a 1 V input?
 :::given $T_1 = \given{10}$ periods of $\given{50}$ Hz, $\given{V_{ref} = 2}$ V, $\given{V_{in} = 1}$ V
 :::find $T_1 + T_2$
+:::idea Up for a fixed time with the input, down with the reference. The way down takes as long as the input is large.
 :::step Up time.
 $10 \times 20 = 200$ ms
 :::step Down time, $T_2 = T_1V_{in}/V_{ref}$.
@@ -3547,6 +3654,7 @@ $200 \times 1/2 = 100$ ms
 :::step Add.
 $200 + 100 = 300$ ms
 :::answer $\ans{0.3\ \text{s}}$
+:::remember **T₂ = T₁·V_in/V_ref.**
 ```
 
 A third of a second is fine for a hand meter, but hopeless for a fast signal. So two faster kinds exist.
@@ -3575,10 +3683,12 @@ Take samples of a signal very fast, turn each into a number, and keep them in me
 DSO with a 10-bit, $10^7$ samples/s ADC; input 100 kHz sine.
 :::find
 Samples per cycle.
+:::idea How many shots fit into one cycle of the signal?
 :::step $10^7/10^5$
 $100$
 :::answer
 **$10^2$ samples per cycle.**
+:::remember **Sample rate/signal frequency.**
 ```
 
 The 10 bits do not enter: they give the height, not the time.
@@ -3694,10 +3804,12 @@ Metal gauges: $G \approx 2$. Semiconductor gauges: 100 to 200.
 $G = 2$, $R = 120$ Ω, strain $\varepsilon = 10^{-6}$.
 :::find
 $\Delta R$.
+:::idea A wire that is stretched gets longer and thinner, so its resistance grows a very little.
 :::step $\Delta R = GR\varepsilon = 2\times120\times10^{-6}$
 $2.4\times10^{-4}$ Ω
 :::answer
 **$\Delta R = 24\times10^{-5}$ Ω**, tiny, so a **Wheatstone bridge** is used, with a dummy gauge for temperature compensation.
+:::remember **ΔR/R = G·ε.**
 ```
 
 How can anyone notice 0.00024 Ω in 120 Ω? Not with an ohmmeter. Put the gauge in one arm of a **Wheatstone bridge** that is balanced with no load. Then only the **change** shows up: $\Delta V \approx \dfrac{E}{4}\cdot\dfrac{\Delta R}{R}$ (chapter 2).
@@ -3730,12 +3842,14 @@ So the **size** tells how far, and the **phase** tells which way. Nothing rubs, 
 An LVDT gives 2 mV for a movement of 1 mm. Its output goes through an amplifier of gain 500 to a 0–2 V voltmeter. Find the sensitivity.
 :::given $\given{2}$ mV for $\given{1}$ mm, gain $\given{500}$
 :::find sensitivity in V/mm
+:::idea Simply go through the chain: movement → mV → times gain → volts.
 :::step Voltage after the amplifier.
 $2 \times 500 = 1000$ mV $= 1$ V
 :::step Per millimetre.
 $1/1 = 1$ V/mm
 :::answer $\ans{1\ \text{V/mm}}$
 The LVDT alone gives 2 mV/mm, but that is not among the options. AEGCL 2023 and Forest Ranger 2025 both mean the whole chain. The 2 V meter can then show up to 2 mm.
+:::remember **Sensitivities in a chain multiply.**
 ```
 
 ## Temperature transducers

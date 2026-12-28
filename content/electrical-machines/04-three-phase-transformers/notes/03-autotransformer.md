@@ -42,6 +42,7 @@ Series part carries $I_1$; common part carries $I_2 - I_1 = I_2(1 - k)$.
 An autotransformer gives $\given{200\ \text{V}}$ from a $\given{250\ \text{V}}$ supply and feeds a $\given{2.5\ \text{kVA}}$ load. Find the current in the series part and in the common part.
 :::given $V_1 = 250$ V, $V_2 = 200$ V, $S = 2.5$ kVA (ideal)
 :::find $I_1$, $I_{common}$
+:::idea One winding serves both sides. The common part only carries what the load needs beyond the input.
 :::step Output current. $\fx{I_2 = S/V_2}$
 $2500 \div 200 = 12.5$ A
 :::step Input current. $\fx{I_1 = S/V_1}$
@@ -51,6 +52,7 @@ $10$ A
 :::step Common part carries the difference.
 $12.5 - 10 = 2.5$ A
 :::answer Series part $\ans{10\ \text{A}}$; common part only $\ans{2.5\ \text{A}}$. A two-winding transformer would need a full 12.5 A secondary.
+:::remember **Common = I₂ − I₁.**
 ```
 
 ## Where does the saving come from?
@@ -85,11 +87,13 @@ $$\frac{\text{Copper in autotransformer}}{\text{Copper in two-winding transforme
 An autotransformer steps $\given{230\ \text{V}}$ down to $\given{200\ \text{V}}$. What fraction of copper does it save compared with a two-winding transformer?
 :::given $V_{high} = 230$ V, $V_{low} = 200$ V
 :::find copper saving
+:::idea The nearer the two voltages, the less has to be transformed and the less copper is needed.
 :::step $\fx{k = V_{low}/V_{high}}$
 $200 \div 230 = 0.87$
 :::step Saving equals $k$.
 $0.87 = 87\ \%$
 :::answer $\ans{87\ \%\ \text{saving}}$. Only 13 % of the copper is needed, because the two voltages are close.
+:::remember **Saving = V_low/V_high.**
 ```
 
 ```remember
@@ -114,6 +118,7 @@ So the core and windings need only be built for $(1 - k)S$. When $k$ is close to
 A $\given{500\ \text{V}}$ to $\given{400\ \text{V}}$ autotransformer supplies $\given{40\ \text{kVA}}$. How much power is transformed and how much is conducted?
 :::given $V_1 = 500$ V, $V_2 = 400$ V, $S = 40$ kVA
 :::find $S_{transformed}$, $S_{conducted}$
+:::idea Most of the power walks straight through by wire; only the rest goes over the iron.
 :::step $\fx{k = V_{low}/V_{high}}$
 $400 \div 500 = 0.8$
 :::step Transformed. $\fx{(1 - k)S}$
@@ -124,6 +129,7 @@ $0.8 \times 40 = 32$ kVA
 $40000 \div 500 = 80$ A
 $100 \times 80 = 8000$ VA ✓
 :::answer $\ans{8\ \text{kVA transformed},\ 32\ \text{kVA conducted}}$. A two-winding transformer of only 8 kVA has enough iron and copper for this job.
+:::remember **Transformed (1 − k), conducted k.**
 ```
 
 ## A two-winding transformer reconnected as an autotransformer
@@ -147,6 +153,7 @@ For a ratio close to 1, $(1 - k)$ is small and the rating becomes many times lar
 A $\given{20\ \text{kVA}}$, $\given{1000/250\ \text{V}}$ two-winding transformer is reconnected as a $\given{1250\ \text{V}/1000\ \text{V}}$ autotransformer. Find its kVA rating.
 :::given $S = 20$ kVA, windings 1000 V and 250 V
 :::find auto rating
+:::idea The same two windings, put on top of each other. The 250 V winding carries 80 A, now at 1250 V.
 :::step The 1000 V winding is across the 1000 V side (common). The 250 V winding is added in series.
 $1000 + 250 = 1250$ V ✓
 :::step Rated current of the 250 V winding. $\fx{I = S/V}$
@@ -157,12 +164,14 @@ $1250 \times 80 = 100{,}000$ VA
 $100000 \div 1000 = 100$ A; $\ 100 - 80 = 20$ A
 $20000 \div 1000 = 20$ A rated ✓
 :::answer $\ans{100\ \text{kVA}}$: **five times** the two-winding rating. Only 20 kVA is transformed; 80 kVA is conducted. Check with $S_{2w}/(1 - k)$: $k = 1000/1250 = 0.8$, so $20/0.2 = 100$ ✓.
+:::remember **S_auto = V_high × I of the series winding.**
 ```
 
 ```example Worked example 5: 2400 V up to 2640 V
 A $\given{12\ \text{kVA}}$, $\given{2400/240\ \text{V}}$ transformer is connected as an autotransformer to give $\given{2640\ \text{V}}$ from a 2400 V supply. Find its maximum kVA.
 :::given $S = 12$ kVA, windings 2400 V and 240 V, output 2640 V
 :::find auto rating
+:::idea The small winding stands in the output line. Its rated current now flows at the full output voltage.
 :::step Series winding = 240 V winding. Its rated current.
 $12{,}000 \div 240 = 50$ A
 :::step Output (2640 V) line current = series winding current.
@@ -170,6 +179,7 @@ $50$ A
 :::step $\fx{S_{auto} = V_{out} \times I_{series}}$
 $2640 \times 50 = 132{,}000$ VA
 :::answer $\ans{132\ \text{kVA}}$ (eleven times the two-winding rating, since $1 - k = 240/2640 = 1/11$)
+:::remember **S_auto = S/(1 − k).**
 ```
 
 ```formula
@@ -197,6 +207,7 @@ The rating rule stays the same in spirit: **the series winding carries the line 
 A $\given{5\ \text{kVA}}$, $\given{500/100\ \text{V}}$ transformer has its windings in series with the dots meeting at the joint. The input is across both windings and draws the rated current of the 100 V winding; the output is taken across the 500 V winding. Find the input voltage, the output current and the kVA.
 :::given windings 500 V and 100 V, subtractive; series winding = 100 V winding
 :::find $V_1$, $I_2$, kVA
+:::idea Dots together: the windings work against each other, and the voltages subtract.
 :::step Rated current of the 100 V winding (it carries the input line current).
 $5000 \div 100 = 50$ A
 :::step Subtractive: the outer terminals see the difference.
@@ -208,6 +219,7 @@ $20000 \div 500 = 40$ A
 $50 - 40 = 10$ A
 $5000 \div 500 = 10$ A rated ✓
 :::answer $\ans{V_1 = 400\ \text{V},\ I_2 = 40\ \text{A},\ 20\ \text{kVA}}$. Had the dots been at the same end (additive), $V_1$ would be 600 V and the input $600 \times 50 = 30$ kVA.
+:::remember **Subtractive: V_low = 500 − 100.** Check the common winding too.
 ```
 
 ## Higher efficiency, lower impedance
@@ -218,6 +230,7 @@ $5000 \div 500 = 10$ A rated ✓
 The $\given{20\ \text{kVA}}$, $\given{1000/250\ \text{V}}$ transformer of example 4 has a full-load efficiency of $\given{97\ \%}$ at unity pf as a two-winding transformer. Find its efficiency at full load, unity pf, as the 100 kVA autotransformer.
 :::given two-winding: 20 kW out at $\eta = 0.97$; auto: 100 kW out, same losses
 :::find $\eta_{auto}$
+:::idea The windings and iron work as before, so the losses are the same, but the output is five times as large.
 :::step Input as a two-winding transformer.
 $20 \div 0.97 = 20.619$ kW
 :::step Total losses.
@@ -227,6 +240,7 @@ $100 + 0.619 = 100.619$ kW
 :::step $\fx{\eta = \text{output}/\text{input}}$
 $100 \div 100.619 = 0.9938$
 :::answer $\ans{\eta \approx 99.4\ \%}$. The losses are now spread over five times the output.
+:::remember **Same losses, more output: better η.**
 ```
 
 **Impedance.** In the short-circuit test of the two-winding transformer, a voltage of (say) 5 % of 250 V = 12.5 V on the 250 V side drives rated currents through both windings. As an autotransformer the **same** windings carry the **same** rated currents through the **same** leakage, so they need the same 12.5 V to do it, but now that is measured against the auto's 1250 V: only 1 %. In general

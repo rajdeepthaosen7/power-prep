@@ -68,10 +68,12 @@ So a very high voltage is worth it only when the line is **long** and the **powe
 A line carries 100 MW at 220 kV with a loss of 4 MW. The same power is now sent at 440 kV on the same line.
 :::find
 The new loss.
+:::idea Twice the voltage needs half the current, and heat goes with the current squared.
 :::step Current halves, loss goes as current squared
 loss ∝ 1/V², so new loss = 4 × (220/440)² = 4 × (1/2)²
 :::answer
 New loss = 4 × 1/4 = **1 MW**.
+:::remember **Loss ∝ 1/V².**
 ```
 
 ```example A 10 % rise in voltage
@@ -79,10 +81,12 @@ New loss = 4 × 1/4 = **1 MW**.
 The voltage of a line is raised by 10 %; the power sent is the same.
 :::find
 By how much does the loss fall?
+:::idea The same rule with a small step: 1.1 squared is 1.21.
 :::step Use loss ∝ 1/V²
 new loss / old loss = 1 / 1.1² = 1 / 1.21 ≈ 0.83
 :::answer
 The loss falls to about 0.83 of its old value, about **17 % less**. A small rise in voltage gives a bigger fall in loss, because of the square.
+:::remember **1/1.21 = 0.83: 17 % less.**
 ```
 
 ```example Conductor needed at double voltage
@@ -90,10 +94,12 @@ The loss falls to about 0.83 of its old value, about **17 % less**. A small rise
 A line is to be rebuilt to carry the same power, with the same loss and length, at twice the voltage.
 :::find
 The conductor area needed, as a fraction of the old one.
+:::idea Half the current may meet four times the resistance for the same loss. So a quarter of the metal.
 :::step Area ∝ 1/V²
 new area / old area = (1/2)² = 1/4
 :::answer
 **One quarter** of the old area (and of the old weight of metal).
+:::remember **Area ∝ 1/V².**
 ```
 
 ## Voltage levels used in India
@@ -150,10 +156,12 @@ A simple way to keep them apart: reliability asks "**is** the power there?"; qua
 "The ability to serve all demands without failure over long periods, due to interconnection and line redundancy, is called …"
 :::find
 The correct word.
+:::idea Look at the key words: "without failure", "long time". Can I rely on it?
 :::step It is about supply without failure over a long time
 That is the definition of reliability, not reserve (a tool) and not quality (how clean the supply is).
 :::answer
 **Reliability.**
+:::remember **Security = survives a sudden fault. Reliability = over the years.**
 ```
 
 ## Summary of this topic

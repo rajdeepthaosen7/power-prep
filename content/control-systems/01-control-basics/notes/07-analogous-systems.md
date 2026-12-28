@@ -48,6 +48,7 @@ A mass $\given{M = 2}$ kg, damper $\given{B = 4}$ N·s/m and spring $\given{K = 
 $M = 2$, $B = 4$, $K = 8$; $F(s) = 16/s$.
 :::find
 $\find{x(\infty)}$ and the poles.
+:::idea At rest only the spring holds against the force.
 :::step Output transform
 $X(s) = \dfrac{16}{s(2s^2 + 4s + 8)}$
 :::step Final value theorem: multiply by $s$
@@ -63,6 +64,7 @@ $s = -1 \pm j\sqrt{3}$
 :::answer
 $\ans{x(\infty) = 2\ \text{m}}$; poles $\ans{-1 \pm j1.73}$ (left half-plane: it settles, with some swinging).
 **Sense check:** once the mass stops, only the spring holds back the push: $Kx = F$, so $x = 16/8 = 2$ m. The FVT was allowed because both poles are in the left half.
+:::remember **x = F/K.** M and B only shape the way.
 ```
 
 ## The rotational twin
@@ -105,6 +107,7 @@ A motor of inertia $\given{J_1 = 0.01}$ kg·m² drives a load of $\given{J_2 = 1
 $J_1 = 0.01$, $J_2 = 1$, $N_1 = 20$, $N_2 = 100$.
 :::find
 $\find{J_{eq}}$
+:::idea The load turns five times slower, and inertia counts with the square.
 :::step Gear ratio
 $n = 20/100 = 0.2$
 :::step Square it
@@ -116,6 +119,7 @@ $J_{eq} = 0.01 + 0.04 = 0.05$ kg·m²
 :::answer
 $\ans{J_{eq} = 0.05\ \text{kg·m}^2}$.
 **Sense check:** without gears the motor would feel 1.01 kg·m², about 20 times more. Gearing down makes a heavy load feel light, at the cost of turning it slowly.
+:::remember **J_eq = J₁ + (N₁/N₂)²J₂.**
 ```
 
 ## The series RLC circuit, from KVL
@@ -173,6 +177,7 @@ A mass $\given{M = 2}$ kg, damper $\given{B = 4}$ N·s/m and spring $\given{K = 
 $M = 2$, $B = 4$, $K = 8$
 :::find
 $\find{L,\ R,\ C}$ in each analogy.
+:::idea The same equation in other clothes.
 :::step F–V: mass → inductance, damper → resistance
 $L = 2$ H, $R = 4\ \Omega$
 :::step F–V: spring → elastance $1/C$
@@ -190,6 +195,7 @@ $2s^2 + 4s + 8$ ✓
 :::answer
 F–V: $\ans{L = 2\ \text{H},\ R = 4\ \Omega,\ C = 0.125\ \text{F}}$. F–I: $\ans{C = 2\ \text{F},\ R = 0.25\ \Omega,\ L = 0.125\ \text{H}}$.
 **Sense check:** the same equation means the same poles $-1 \pm j1.73$ as in Worked example 1, so both circuits swing and settle exactly like the mass.
+:::remember **F–V: M→L, B→R, K→1/C. F–I: M→C, B→1/R, K→1/L.**
 ```
 
 ## The liquid-level system: a tank with a valve
@@ -220,6 +226,7 @@ A tank of floor area $\given{2}$ m² drains through a valve with $\given{R = 5}$
 $C = 2$, $R = 5$, step $\Delta q_{in} = 0.1$.
 :::find
 $\find{\tau}$, $\find{h(\infty)}$, $\find{h(\tau)}$.
+:::idea A tank is a capacitor for water, the valve a resistor.
 :::step Time constant. $\fx{\tau = RC}$
 $\tau = 5\times2 = 10$ s
 :::step Final head. $\fx{h = Rq_{in}}$
@@ -233,6 +240,7 @@ $h = 0.316$ m
 :::answer
 $\ans{\tau = 10\ \text{s},\ h(\infty) = 0.5\ \text{m},\ h(10\ \text{s}) \approx 0.32\ \text{m}}$.
 **Sense check:** at the end the level stops changing, so outflow = inflow: $h/5 = 0.1$, $h = 0.5$ m. A wider tank would take longer but reach the same level.
+:::remember **τ = RC, h = R·q.**
 ```
 
 ## Two tanks in a row
@@ -259,6 +267,7 @@ Two tanks with $\given{C_1 = C_2 = 1}$ m² and $\given{R_1 = R_2 = 1}$ s/m² are
 $C_1 = C_2 = 1$, $R_1 = R_2 = 1$; $q = 0.2$ step.
 :::find
 $\find{H_2/Q}$, poles, $\find{h_2(\infty)}$.
+:::idea The second tank loads the first, as with two RC circuits.
 :::step $s^2$ term: $R_1C_1R_2C_2$
 $1\times1\times1\times1 = 1$
 :::step $s$ term: $R_1C_1 + R_2C_2 + R_2C_1$
@@ -274,6 +283,7 @@ $h_2(\infty) = 1\times0.2 = 0.2$ m
 :::answer
 $\ans{H_2/Q = 1/(s^2 + 3s + 1)}$; poles $\ans{-0.38,\ -2.62}$ (both real); $\ans{h_2(\infty) = 0.2\ \text{m}}$.
 **Sense check:** in steady state all inflow leaves through $R_2$, so $h_2 = R_2q = 0.2$ m. Real poles mean the level rises smoothly with no overshoot.
+:::remember **Middle term also has R₂C₁.** Never swings.
 ```
 
 That last point is general. A system made only of resistances and capacitances (tanks, pipes, ovens, walls) has **real poles** and never swings on its own. To swing, a system needs two **different kinds** of energy store that can pass energy back and forth, like mass and spring, or $L$ and $C$.

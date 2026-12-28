@@ -119,6 +119,7 @@ $Q = f_0/BW$ holds for **every** resonant circuit, series or parallel.
 ```example A parallel RLC tank fed by a current source
 :::given $\given{R = 1\ \text{k}\Omega,\ L = 10\ \text{mH},\ C = 1\ \mu\text{F}}$ in parallel, fed by $\given{I = 10\ \text{mA}}$ at resonance
 :::find $\find{\omega_0}$, the tank voltage $\find{V}$, $\find{I_C}$, $\find{Q}$ and the bandwidth
+:::idea Now L and C stand side by side and hand the same current to each other in a circle. The source has to feed only R.
 :::step $LC = 10\times10^{-3}\times1\times10^{-6}$
 $10^{-8}$
 :::step $\omega_0 = 1/\sqrt{10^{-8}}$
@@ -136,16 +137,19 @@ $10$ ✓
 :::step $BW = 1/(RC) = 1/(1000\times10^{-6})$
 $1000$ rad/s
 :::answer $\ans{\omega_0 = 10^4\ \text{rad/s},\ V = 10\ \text{V},\ I_C = I_L = 100\ \text{mA},\ Q = 10,\ BW = 1000\ \text{rad/s}}$. A 10 mA supply keeps 100 mA swinging in the tank. Check: $\omega_0/BW = 10^4/1000 = 10 = Q$ ✓.
+:::remember **Parallel: currents are magnified. Q = R√(C/L).**
 ```
 
 ```example Q from bandwidth (GATE 2022)
 :::given A network resonant at $\given{f_0 = 150\ \text{kHz}}$ with bandwidth $\given{600\ \text{Hz}}$
 :::find The quality factor $\find{Q}$
+:::idea Q is just "how many bandwidths fit into f₀". Both in the same unit first.
 :::step Same units: $150\ \text{kHz} = 150\,000$ Hz
 $f_0 = 150\,000$ Hz
 :::step $Q = f_0/BW = 150\,000/600$
 $250$
 :::answer $\ans{Q = 250}$. A very narrow band (0.4 % of $f_0$), so a very selective circuit. The trap is dividing 150 by 600 and getting 0.25.
+:::remember **kHz into Hz before dividing.**
 ```
 
 ## The ideal tank: pure L in parallel with pure C
@@ -177,6 +181,7 @@ The series $L$–$C$ is the exact opposite: $Z = j\left(\omega L - \dfrac{1}{\om
 ```example Ideal tank below and above resonance
 :::given $\given{L = 1\ \text{mH},\ C = 1\ \mu\text{F}}$ in parallel (no resistance)
 :::find $\find{\omega_0}$ and $Z$ at $\omega = 10^4$ and $10^5$ rad/s
+:::idea Below resonance the coil is the easier way and rules; above, the capacitor. At resonance itself nothing gets through.
 :::step $LC = 10^{-3}\times10^{-6}$
 $10^{-9}$, so $\omega_0 = 1/\sqrt{10^{-9}} = 31\,623$ rad/s
 :::step At $\omega = 10^4$: $\omega^2LC = 10^8\times10^{-9}$
@@ -192,6 +197,7 @@ $100\ \Omega$
 :::step $Z = \dfrac{j100}{1 - 10} = \dfrac{j100}{-9}$
 $-j11.1\ \Omega$ (capacitive)
 :::answer $\ans{\omega_0 \approx 31\,600\ \text{rad/s};\ Z = +j11.1\ \Omega \text{ below},\ -j11.1\ \Omega \text{ above}}$. Below $\omega_0$ inductive, above capacitive, just as the curve shows ✓. (The two sizes match because $10^4$ and $10^5$ are the same factor, about 3.16, either side of $\omega_0$.)
+:::remember **Parallel: below inductive, above capacitive. The reverse of series.**
 ```
 
 ## The practical tank: a real coil in parallel with C
@@ -239,6 +245,7 @@ Where do $Z_D \approx Q^2R$ and the current magnification come from? When $R$ is
 ```example Dynamic impedance of a radio tank
 :::given A coil $\given{L = 0.25\ \text{mH}}$ with $\given{R = 10\ \Omega}$, in parallel with $\given{C = 100\ \text{pF}}$
 :::find $\find{f_0}$ and $\find{Z_D}$
+:::idea The better the coil, the higher the wall the tank puts up at its frequency. That is how a radio picks one station.
 :::step $LC = 0.25\times10^{-3}\times100\times10^{-12}$
 $2.5\times10^{-14}$
 :::step $\dfrac{1}{LC} = 1/(2.5\times10^{-14})$
@@ -256,11 +263,13 @@ $\dfrac{0.25\times10^{-3}}{10^{-9}} = 2.5\times10^5\ \Omega$
 :::step Check by $Q^2R$: $Q = \omega_0L/R = 6.32\times10^6\times0.25\times10^{-3}/10$
 $Q = 1581/10 = 158$, and $158^2\times10 \approx 250\,000\ \Omega$ ✓
 :::answer $\ans{f_0 \approx 1\ \text{MHz},\ Z_D = 250\ \text{k}\Omega}$. A coil of only 10 Ω resistance makes a tank that looks like a quarter of a megohm to the supply at 1 MHz.
+:::remember **Z_D = L/CR.**
 ```
 
 ```example A lossy coil shifts the resonance
 :::given Coil $\given{L = 10\ \text{mH},\ R = 50\ \Omega}$, in parallel with $\given{C = 1\ \mu\text{F}}$, supply $\given{V = 10\ \text{V}}$ at resonance
 :::find $\find{\omega_0}$, $\find{Z_D}$, the line current and $I_C$
+:::idea With a poor coil the coil's current lags less than 90°, so the balance is found at a lower frequency.
 :::step $\dfrac{1}{LC} = \dfrac{1}{10^{-2}\times10^{-6}}$
 $10^8$
 :::step $\dfrac{R^2}{L^2} = \dfrac{2500}{10^{-4}}$
@@ -278,6 +287,7 @@ $0.0866$ A
 :::step Magnification $I_C/I = 0.0866/0.05$
 $1.73$, and the coil's $Q = \omega_0L/R = 86.6/50 = 1.73$ ✓
 :::answer $\ans{\omega_0 = 8660\ \text{rad/s},\ Z_D = 200\ \Omega,\ I = 50\ \text{mA},\ I_C = 86.6\ \text{mA}}$. The resistance pulled $\omega_0$ down by 13 %. Check that resonance is possible: $\sqrt{L/C} = \sqrt{0.01/10^{-6}} = 100\ \Omega$, and $R = 50\ \Omega$ is below it ✓.
+:::remember **ω₀² = 1/LC − R²/L².**
 ```
 
 ```watchout

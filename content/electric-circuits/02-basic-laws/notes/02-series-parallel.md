@@ -39,6 +39,7 @@ Four facts follow directly, each with its reason:
 $\given{R_1 = 2}$, $\given{R_2 = 3}$, $\given{R_3 = 5}$ Ω; $\given{V = 20}$ V.
 :::find
 $\find{R_{eq}}$, $\find{I}$, each voltage and each power.
+:::idea One behind the other, everything goes through all three: one current. So add the ohms, find that current, then share.
 :::step $R_{eq} = 2 + 3 + 5$
 $10\ \Omega$
 :::step $I = V/R_{eq} = 20/10$
@@ -51,6 +52,7 @@ $20$ V ✓
 $8$ W, $12$ W, $20$ W
 :::answer
 $R_{eq} = 10$ Ω, $I = 2$ A, voltages 4, 6, 10 V, powers 8, 12, 20 W. The 5 Ω takes the biggest voltage and the biggest power, as "power in proportion to $R$" says.
+:::remember **Series: V and P both go with R.**
 ```
 
 ## Parallel connection
@@ -101,6 +103,7 @@ Find $2 \parallel 3 \parallel 6$ (all in Ω).
 $\given{2}$, $\given{3}$, $\given{6}$ Ω in parallel.
 :::find
 $\find{R_{eq}}$.
+:::idea In parallel each path helps. How well a path lets current through is its conductance; these add.
 :::step Conductances: $\tfrac12$, $\tfrac13$, $\tfrac16$ S. Common denominator 6
 $\tfrac36 + \tfrac26 + \tfrac16$
 :::step Add the tops: $3 + 2 + 1$
@@ -109,6 +112,7 @@ $\tfrac66 = 1$ S
 $\ans{1\ \Omega}$
 :::answer
 $R_{eq} = 1$ Ω, which is smaller than the smallest (2 Ω) ✓.
+:::remember **Parallel: less than the smallest.**
 ```
 
 ```example Taking out a common factor
@@ -117,6 +121,7 @@ Find $600 \parallel 900$ (Ω).
 $\given{600}$ Ω and $\given{900}$ Ω in parallel.
 :::find
 $\find{R_{eq}}$.
+:::idea 600 and 900 are 300 times 2 and 3. Do the small sum and multiply back.
 :::step Both are 300 times a small number
 $600 = 300\times2$, $900 = 300\times3$
 :::step So $R_{eq} = 300\times(2 \parallel 3)$. Product over sum: $2\times3/(2 + 3)$
@@ -125,6 +130,7 @@ $6/5 = 1.2$
 $300\times1.2 = \ans{360\ \Omega}$
 :::answer
 360 Ω. A common factor comes out of a parallel combination just as it does out of a series one, because every resistance in the network is scaled by the same number.
+:::remember **Take out the common factor.**
 ```
 
 ```example Two resistors from their series and parallel values
@@ -133,12 +139,14 @@ Two resistors give 9 Ω in series and 2 Ω in parallel. Find them.
 $\given{R_1 + R_2 = 9}$, $\given{\dfrac{R_1R_2}{R_1 + R_2} = 2}$.
 :::find
 $\find{R_1}$, $\find{R_2}$.
+:::idea Parallel value times series value is the product of the two. Then look for two numbers with this sum and product.
 :::step Parallel × series gives the product: $R_1R_2 = 2\times9$
 $R_1R_2 = 18$
 :::step Two numbers with sum 9 and product 18: try factor pairs of 18 (1, 18), (2, 9), (3, 6)
 $3 + 6 = 9$ ✓
 :::answer
 $\ans{3\ \Omega}$ and $\ans{6\ \Omega}$. Check: $3 \parallel 6 = 18/9 = 2$ Ω ✓.
+:::remember **Sum 9, product 18: 3 and 6.**
 ```
 
 ```example Power shares in parallel
@@ -147,12 +155,14 @@ A 2 Ω and a 6 Ω resistor are in parallel. The 2 Ω dissipates 18 W.
 $\given{2\ \Omega}$ with $\given{18}$ W, in parallel with $\given{6\ \Omega}$.
 :::find
 $\find{P_6}$.
+:::idea Side by side both have the same voltage. Three times the resistance lets a third of the current through, so a third of the heat.
 :::step Same voltage, so $P$ goes as $1/R$: $P_6 = P_2\times\dfrac{2}{6}$
 $18\times\dfrac13$
 :::step Divide
 $\ans{6\text{ W}}$
 :::answer
 6 W. Second way: $V^2 = 18\times2 = 36$, so $V = 6$ V, and $P_6 = 36/6 = 6$ W ✓.
+:::remember **Parallel: P ∝ 1/R.**
 ```
 
 ## Finding the equivalent resistance of a network
@@ -173,6 +183,7 @@ From A, a 4 Ω resistor goes to node M. From M to the bottom wire B there are a 
 A–M: $\given{4\ \Omega}$; M–B: $\given{6\ \Omega}$, $\given{3\ \Omega}$ and a plain wire; $\given{5\ \Omega}$ from M to a free end.
 :::find
 $\find{R_{AB}}$.
+:::idea A plain wire makes its two ends one point. What hangs between them carries nothing, and a loose end carries nothing either.
 :::step Name nodes: the plain wire joins M to B, so they get the same letter
 M = B
 :::step The 6 Ω and 3 Ω now have both ends on one node: shorted, delete
@@ -183,6 +194,7 @@ M = B
 $\ans{4\ \Omega}$
 :::answer
 $R_{AB} = 4$ Ω. Same result by the rule $R \parallel 0 = 0$: $6 \parallel 3 \parallel 0 = 0$, so $R_{AB} = 4 + 0$ ✓.
+:::remember **Look for shorts and loose ends before any calculation.**
 ```
 
 ```example A network reduced step by step
@@ -191,6 +203,7 @@ From A: 1 Ω to node P. Between P and the bottom node S: 3 Ω and 6 Ω. From P: 
 The network in the figure below, panel (a).
 :::find
 $\find{R_{AB}}$.
+:::idea Start at the far end, away from the terminals, and fold the network up step by step towards them. Redraw after each step.
 :::step Start farthest from A and B: the three paths from Q to S. $1 + 1$
 $2\ \Omega$
 :::step $3 \parallel 6$ (product over sum: $18/9$)
@@ -207,6 +220,7 @@ $1.2\ \Omega$ (panel c)
 $\ans{3\ \Omega}$ (panel d)
 :::answer
 $R_{AB} = 3$ Ω. Sense check: it must be more than the series parts alone ($1 + 0.8 = 1.8$ Ω) and less than if the P–S part were open, so it is reasonable ✓.
+:::remember **From the end towards the terminals.**
 ```
 
 ![The same network reduced in stages: (a) as given, (b) Q–S combined, (c) P–S combined, (d) one resistor](fig:c2-reduce-steps)
@@ -236,6 +250,7 @@ The same two laws give the rules for inductors and capacitors (uncoupled, that i
 $\given{2}$ µF ∥ $\given{3}$ µF, then in series with $\given{5}$ µF.
 :::find
 $\find{C_{eq}}$.
+:::idea For capacitors the rules are swapped: side by side they add (more plate), in a row they share.
 :::step Parallel capacitors add: $2 + 3$
 $5$ µF
 :::step Series: product over sum, $5\times5/(5 + 5)$
@@ -244,6 +259,7 @@ $25/10$
 $\ans{2.5\ \mu\text{F}}$
 :::answer
 2.5 µF. Sense check: in series the result is smaller than either part (smaller than 5 µF) ✓.
+:::remember **C is the reverse of R.**
 ```
 
 ## Sources in series and in parallel
@@ -266,6 +282,7 @@ A node has a 2.5 A source feeding it, a 2.5 A source and a 5 A source drawing fr
 Into the node: $\given{2.5}$ A. Out of it: $\given{2.5}$ A and $\given{5}$ A. Two $\given{5\ \Omega}$ resistors to the bottom node.
 :::find
 The voltage $\find{V}$ of the node.
+:::idea First balance all sources: what do they push into the node in total? That current must come back through the resistors.
 :::step Net current pushed into the node by the sources: $2.5 - 2.5 - 5$
 $-5$ A
 :::step That current must go down through the resistors: $5 \parallel 5$
@@ -274,6 +291,7 @@ $2.5\ \Omega$
 $-5\times2.5 = \ans{-12.5\text{ V}}$
 :::answer
 $V = -12.5$ V: the top node is 12.5 V **below** the bottom one. The resistors carry 5 A **up** (bottom to top), which is what the sources take out of the node.
+:::remember **Add the current sources to one, then V = I · R.**
 ```
 
 ```example A resistor across an ideal source
@@ -282,6 +300,7 @@ An ideal 12 V source feeds a 3 Ω load. A 5 Ω resistor is then also connected d
 Ideal $\given{12}$ V, load $\given{3\ \Omega}$, extra $\given{5\ \Omega}$ across the source.
 :::find
 The current in the 3 Ω, before and after.
+:::idea The ideal source keeps its 12 V. The first load does not feel the second one at all.
 :::step Before: $12/3$
 $4$ A
 :::step After: the load still has the source's 12 V across it, so again $12/3$
@@ -290,6 +309,7 @@ $\ans{4\text{ A}}$
 $4 + 2.4 = 6.4$ A
 :::answer
 The load current stays 4 A. Only the source's own current rises (to 6.4 A).
+:::remember **Parallel on an ideal V source: no influence.**
 ```
 
 ## Without a calculator

@@ -35,10 +35,12 @@ The output of a hydro plant depends on **head, discharge and efficiency**. Not o
 $Q = 100$ m³/s, $H = 50$ m, $\eta = 0.8$.
 :::find
 Electrical output.
+:::idea Falling water: how many tonnes per second, from how high, times g, less the losses.
 :::step P = 9.81 Q H η
 9.81 × 100 × 50 × 0.8 = 9.81 × 4000
 :::answer
 $P_e = 39\,240$ kW ≈ **39 MW**. Without a calculator: take g ≈ 10 to get 40 000 kW, then take off 2 % (9.81 is about 2 % less than 10): about 39 000 kW.
+:::remember **P = 9.81·Q·H·η in kW.**
 ```
 
 ```example Water needed for 100 MW
@@ -46,12 +48,14 @@ $P_e = 39\,240$ kW ≈ **39 MW**. Without a calculator: take g ≈ 10 to get 40 
 Output 100 MW, head 200 m, efficiency 90 %.
 :::find
 Discharge $Q$.
+:::idea The same formula, turned round. A high head needs little water.
 :::step Turn the formula round
 Q = P / (9.81 H η) = 100 000 / (9.81 × 200 × 0.9)
 :::step Bottom line
 9.81 × 180 ≈ 1766
 :::answer
 $Q \approx 100\,000 / 1766 \approx$ **57 m³/s**.
+:::remember **Q = P/(9.81·H·η).**
 ```
 
 ```watchout
@@ -163,12 +167,14 @@ Low head → high specific speed (Kaplan); high head → low specific speed (Pel
 A turbine runs at 300 rpm, gives 1000 kW under a head of 16 m.
 :::find
 Its specific speed and type.
+:::idea The specific speed tells the turbine's nature: few jets for high heads, a propeller for low ones.
 :::step Head to the power 5/4
 $16^{5/4} = (16^{1/4})^5 = 2^5 = 32$
 :::step Put in the formula
 N_s = 300 × √1000 / 32 ≈ 300 × 31.6 / 32 ≈ 296
 :::answer
 $N_s \approx$ **296**: at the top of the Francis range and close to Kaplan. With only 16 m of head, a **Kaplan** (or a fast Francis) suits it.
+:::remember **N_s = N√P/H^(5/4): Pelton < Francis < Kaplan.**
 ```
 
 ## Advantages and disadvantages of hydro plants

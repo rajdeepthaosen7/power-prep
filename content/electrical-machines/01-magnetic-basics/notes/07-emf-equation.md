@@ -50,6 +50,7 @@ The formula mixes an **rms** EMF with a **peak** flux. Putting in an rms flux, o
 A sinusoidal flux of peak value $\given{0.02\ \text{Wb}}$ links a winding of $\given{100}$ turns at $\given{50\ \text{Hz}}$. Find the rms EMF.
 :::given $\Phi_m = 0.02\ \text{Wb}$, $N = 100$, $f = 50\ \text{Hz}$
 :::find rms EMF $E$
+:::idea A flux swinging f times a second through N turns makes a voltage. 4.44 collects the 2π of the swing and the √2 of the rms.
 :::step Use $\fx{E = 4.44 f N \Phi_m}$. First multiply 4.44 by f.
 $4.44 \times 50 = 222$
 :::step Multiply by N.
@@ -58,12 +59,14 @@ $222 \times 100 = 22\,200$
 $22\,200 \times 0.02 = 444$
 :::answer $\ans{E = 444\ \text{V}}$
 **Without a calculator:** $4.44 \times 50 \times 100 \times 0.02 = 4.44 \times 100 = 444$ (because $50 \times 0.02 = 1$).
+:::remember **E = 4.44 f N Φ_m.**
 ```
 
 ```example Worked example 2: number of turns for a design
 A $\given{2200/220\ \text{V}}$, $\given{50\ \text{Hz}}$ transformer has a net core area of $\given{250\ \text{cm}^2}$ and is to work at a peak flux density of $\given{1.2\ \text{T}}$. Find the turns on each winding.
 :::given $V_1 = 2200\ \text{V}$, $V_2 = 220\ \text{V}$, $f = 50\ \text{Hz}$, $A = 250\ \text{cm}^2$, $B_m = 1.2\ \text{T}$
 :::find $N_1$ and $N_2$
+:::idea First the flux the iron can bear, then what one turn gives, then count turns.
 :::step Peak flux. $\fx{\Phi_m = B_m A}$
 $A = 250 \times 10^{-4} = 0.025\ \text{m}^2$
 $\Phi_m = 1.2 \times 0.025 = 0.03\ \text{Wb}$
@@ -78,12 +81,14 @@ $N_1 \approx 330$
 $N_2 = 220 \div 6.66 \approx 33$
 :::answer $\ans{N_1 \approx 330,\ N_2 \approx 33}$
 **Sense check:** $330 \div 33 = 10 = 2200 \div 220$. ✓
+:::remember **B·A → volts per turn → N.**
 ```
 
 ```example Peak flux density from the nameplate
 A $\given{230\ \text{V}}$, $\given{50\ \text{Hz}}$ winding has $\given{300}$ turns on a core of net area $\given{30\ \text{cm}^2}$. Find the peak flux and the peak flux density.
 :::given $E = 230\ \text{V}$, $f = 50\ \text{Hz}$, $N = 300$, $A = 30\ \text{cm}^2$
 :::find $\Phi_m$ and $B_m$
+:::idea The nameplate voltage fixes the flux, whatever the load. So turn the equation round.
 :::step Turn the formula round. $\fx{\Phi_m = E \div (4.44 f N)}$
 $4.44 \times 50 = 222$
 $222 \times 300 = 66\,600$
@@ -94,6 +99,7 @@ $A = 30 \times 10^{-4} = 3 \times 10^{-3}\ \text{m}^2$
 $B_m = 3.45 \times 10^{-3} \div (3 \times 10^{-3}) = 1.15\ \text{T}$
 :::answer $\ans{\Phi_m \approx 3.45\ \text{mWb};\ B_m \approx 1.15\ \text{T}}$
 **Sense check:** 1.15 T sits just below the knee of silicon steel, where designers like to work. ✓
+:::remember **Φ = E/(4.44 f N).**
 ```
 
 ## The core flux is set by the supply, not by the load
@@ -115,6 +121,7 @@ Why must $E_1$ be almost equal to $V_1$? Think of the primary as a coil connecte
 A $\given{400\ \text{V}}$, $\given{50\ \text{Hz}}$ transformer works at $B_m = \given{1.3\ \text{T}}$. Find $B_m$ when it is fed at (a) $\given{440\ \text{V}}$, $\given{50\ \text{Hz}}$ and (b) $\given{200\ \text{V}}$, $\given{25\ \text{Hz}}$.
 :::given rated $400\ \text{V}$, $50\ \text{Hz}$, $1.3\ \text{T}$; (a) $440\ \text{V}$, $50\ \text{Hz}$; (b) $200\ \text{V}$, $25\ \text{Hz}$
 :::find the new $B_m$ in each case
+:::idea The flux must make the voltage. More volts need more flux, fewer cycles too. So only V/f counts.
 :::step Rated V/f.
 $400 \div 50 = 8\ \text{V/Hz}$
 :::step (a) New V/f.
@@ -126,6 +133,7 @@ $200 \div 25 = 8\ \text{V/Hz}$, the same as rated
 $B = 1.3\ \text{T}$
 :::answer $\ans{(a)\ 1.43\ \text{T};\ (b)\ 1.3\ \text{T}\ (\text{unchanged})}$
 **Sense check:** 10 % over-voltage pushes the core 10 % harder, past the knee, so the magnetising current will rise much more than 10 %. Halving both V and f leaves the flux alone. ✓
+:::remember **B ∝ V/f.**
 ```
 
 ## When the flux is not a sine wave
@@ -147,6 +155,7 @@ Faraday's law works for any shape: **the EMF at each instant is N × (slope of t
 The flux in a core rises in a straight line from $\given{0}$ to $\given{0.01\ \text{Wb}}$ in $\given{2\ \text{ms}}$, stays at 0.01 Wb for 2 ms, then falls to 0 in 2 ms. A winding of $\given{50}$ turns is on the core. Find the EMF in each part.
 :::given $N = 50$; rise 0.01 Wb in 2 ms; flat 2 ms; fall 0.01 Wb in 2 ms
 :::find the EMF in each of the three parts
+:::idea The voltage is the slope of the flux. Straight up: steady plus. Flat: nothing. Straight down: steady minus.
 :::step Rising part: slope of the flux.
 $\Delta\phi \div \Delta t = 0.01 \div 0.002 = 5\ \text{Wb/s}$
 $e = N \times 5 = 50 \times 5 = 250\ \text{V}$
@@ -156,12 +165,14 @@ $\Delta\phi = 0$, so $e = 0$
 $\Delta\phi \div \Delta t = -0.01 \div 0.002 = -5\ \text{Wb/s}$
 $e = 50 \times (-5) = -250\ \text{V}$
 :::answer $\ans{+250\ \text{V},\ 0,\ -250\ \text{V}}$: rectangular pulses with a gap.
+:::remember **e = N · slope.**
 ```
 
 ```example Peak flux from a square-wave voltage
 An inverter applies a square wave of $\given{\pm 100\ \text{V}}$ at $\given{50\ \text{Hz}}$ to a winding of $\given{200}$ turns. Find the peak flux. Compare with a sine wave of the same rms value (100 V).
 :::given square wave $\pm 100\ \text{V}$, $f = 50\ \text{Hz}$, $N = 200$
 :::find $\Phi_m$ for the square wave and for a 100 V rms sine wave
+:::idea With a square wave the voltage pushes with full force the whole half cycle, so the flux gets a little higher than with a sine of the same rms.
 :::step Each half cycle lasts $1/(2f)$.
 $1 \div 100 = 0.01\ \text{s}$
 :::step In a half cycle the flux climbs from $-\Phi_m$ to $+\Phi_m$, and the change is (voltage × time) ÷ N.
@@ -172,6 +183,7 @@ $4.44 \times 50 \times 200 = 44\,400$
 $\Phi_m = 100 \div 44\,400 = 2.25\ \text{mWb}$
 :::answer $\ans{2.5\ \text{mWb (square)};\ 2.25\ \text{mWb (sine)}}$
 **Why different?** A square wave's rms and average are equal (form factor 1), so its "4.44" becomes 4. Same rms, 11 % more flux. ✓
+:::remember **Φ_m = V/(4fN), against 4.44.**
 ```
 
 ## Why the magnetising current is not a sine wave
@@ -210,6 +222,7 @@ So inrush is **least** when the transformer is switched on at the **peak** of th
 A transformer runs normally with a peak flux of $\given{2\ \text{mWb}}$, which is a flux density of $\given{1.4\ \text{T}}$. It is left with a residual flux of $\given{0.6\ \text{mWb}}$ in the same direction as the first half cycle of flux. Find the worst peak flux and flux density at switch-on.
 :::given steady $\Phi_m = 2\ \text{mWb}$ ($1.4\ \text{T}$); residual $0.6\ \text{mWb}$, same direction
 :::find worst-case peak flux and $B$
+:::idea Switched on at a voltage zero, the flux wants to climb twice its usual height, and what was left in the iron comes on top.
 :::step Worst case: switched on at a voltage zero, so the flux swing in the first half cycle is $2\Phi_m$.
 $2 \times 2 = 4\ \text{mWb}$
 :::step The swing starts from the residual flux, not from zero.
@@ -219,6 +232,7 @@ $4.6 \div 2 = 2.3$
 $B = 1.4 \times 2.3 = 3.22\ \text{T}$ (if the iron could carry it)
 :::answer $\ans{\text{about}\ 4.6\ \text{mWb},\ \text{i.e.}\ 2.3\ \text{times normal}}$
 **Sense check:** steel saturates near 2 T, so the core cannot reach 3.2 T; the extra flux has to be forced through like air, and the current shoots up to many times its rated value. ✓
+:::remember **Worst: 2Φ_m + Φ_r → saturation, inrush.**
 ```
 
 ## Summary of this topic

@@ -46,6 +46,7 @@ In the picture, the left end of the 2 Ω resistor sits on the + terminal of the 
 A 10 V source in series with 2 Ω feeds node 1; 4 Ω from node 1 to ground; 4 Ω from node 1 to node 2; a 2 A source into node 2; 4 Ω from node 2 to ground (figure above).
 :::find
 $\find{V_1}$ and $\find{V_2}$.
+:::idea Only two heights are unknown. At each node write: all currents going out add up to what the source brings in. Each current is height difference ÷ resistance.
 :::step KCL at node 1, all currents leaving
 $\dfrac{V_1 - 10}{2} + \dfrac{V_1}{4} + \dfrac{V_1 - V_2}{4} = 0$
 :::step Multiply every term by 4 (the LCM of 2 and 4)
@@ -76,6 +77,7 @@ $V_1 = 48/7 = 6.86$ V
 $\ans{V_1 = 6.86\ \text{V}}$, $\ans{V_2 = 7.43\ \text{V}}$.
 Check node 2: 2 A enters; leaving: $(7.43 - 6.86)/4 + 7.43/4 = 0.14 + 1.86 = 2$ A ✓.
 Sense check: $V_2$ is higher than $V_1$ because the 2 A source pumps current into node 2, so the middle 4 Ω carries a small current from node 2 to node 1.
+:::remember **Assume all currents leave; the signs do the rest.**
 ```
 
 ## The "by inspection" method: the conductance matrix
@@ -105,6 +107,7 @@ $$[G][V] = [I], \qquad G_{kj} = G_{jk}\ \text{(symmetric)}$$
 The same circuit: 10 V with 2 Ω into node 1; 4 Ω node 1 to ground; 4 Ω between nodes 1 and 2; 4 Ω node 2 to ground; 2 A into node 2.
 :::find
 $V_1$, $V_2$ by the conductance matrix and Cramer's rule.
+:::idea The same equations can be read straight off the drawing. Diagonal: all conductances at the node. Beside it: minus the one between the two nodes.
 :::step $G_{11}$: 2 Ω, 4 Ω, 4 Ω touch node 1
 $0.5 + 0.25 + 0.25 = 1$ S
 :::step $G_{22}$: the two 4 Ω resistors touch node 2
@@ -126,6 +129,7 @@ $(1\times2 + 0.25\times5)/0.4375 = 3.25\times16/7 = 52/7 = 7.43$ V
 :::answer
 Same answers, $\ans{6.86\ \text{V}}$ and $\ans{7.43\ \text{V}}$, with no algebra: the matrix was written just by looking at the circuit.
 Multiply the first row by 4: $4V_1 - V_2 = 20$, exactly equation (i) of the first method ✓.
+:::remember **G matrix: own ones plus, shared ones minus.**
 ```
 
 The method pays off on bigger circuits, where writing each KCL by hand is slow.
@@ -137,6 +141,7 @@ The method pays off on bigger circuits, where writing each KCL by hand is slow.
 9 A into node 1; 1 Ω from each node to ground; 2 Ω between nodes 1 and 2; 2 Ω between nodes 2 and 3; 6 A into node 3 (figure above).
 :::find
 $V_1$, $V_2$, $V_3$.
+:::idea Three nodes, the same reading. Clear the halves first, then put rows 1 and 3 into row 2.
 :::step Self-conductances: node 1 (1 Ω, 2 Ω), node 2 (2 Ω, 1 Ω, 2 Ω), node 3 (2 Ω, 1 Ω)
 $G_{11} = 1.5,\ G_{22} = 2,\ G_{33} = 1.5$ S
 :::step Mutual: 1-2 and 2-3 have 2 Ω each; 1-3 have nothing
@@ -158,6 +163,7 @@ $V_1 = 21/3 = 7$ V, $\quad V_3 = 15/3 = 5$ V
 :::answer
 $\ans{V_1 = 7\ \text{V},\ V_2 = 3\ \text{V},\ V_3 = 5\ \text{V}}$.
 Check node 2: in from node 1: $(7 - 3)/2 = 2$ A; in from node 3: $(5 - 3)/2 = 1$ A; out to ground: $3/1 = 3$ A; $2 + 1 = 3$ ✓.
+:::remember **No resistor between two nodes: 0.**
 ```
 
 ## Voltage sources in nodal analysis
@@ -173,6 +179,7 @@ A current source fits nodal analysis perfectly: its current goes straight into K
 A 12 V source (+ at top) connects node 1 to ground directly. 2 Ω from node 1 to node 2; two 4 Ω resistors from node 2 to ground.
 :::find
 $V_2$.
+:::idea Node 1 is held at 12 V by the source, so nothing is unknown there. One node, one equation.
 :::step Node 1 is fixed by the source
 $V_1 = 12$ V (no equation needed)
 :::step KCL at node 2, all leaving
@@ -183,6 +190,7 @@ $2V_2 - 24 + V_2 + V_2 = 0$
 $4V_2 = 24$
 :::answer
 $\ans{V_2 = 6\ \text{V}}$, from **one** equation. Sense check: the two 4 Ω in parallel make 2 Ω, equal to the series 2 Ω, so the 12 V divides equally ✓.
+:::remember **V source to ground: that node is known.**
 ```
 
 **Case 3: a voltage source between two non-reference nodes.** This needs a new idea, the **supernode**.
@@ -215,6 +223,7 @@ The source current does not appear. Each voltage source removes one KCL equation
 6 A into node 1; 2 Ω from node 1 to ground; a 4 V source from node 1 (+) to node 2; 2 Ω from node 2 to ground (figure above).
 :::find
 $V_1$, $V_2$ and the current $i$ through the 4 V source.
+:::idea Nobody knows the current through a voltage source between two nodes. So put both nodes in one bag; the source's current stays inside.
 :::step Constraint from the source
 $V_1 = V_2 + 4$
 :::step KCL for the supernode: 6 A enters; the two 2 Ω resistors carry current out
@@ -232,6 +241,7 @@ $i = 6 - 8/2 = 6 - 4 = 2$ A (from node 1 to node 2)
 :::answer
 $\ans{V_1 = 8\ \text{V},\ V_2 = 4\ \text{V},\ i = 2\ \text{A}}$.
 Check node 2: 2 A arrives through the source, $V_2/2 = 2$ A leaves through its resistor ✓.
+:::remember **Supernode: one KCL + V₁ − V₂ = E.**
 ```
 
 ```watchout
@@ -255,6 +265,7 @@ A dependent source (Chapter 1) is a source whose value is set by some other volt
 A 12 V source feeds node X through 2 Ω; $I$ is the current in this 2 Ω, flowing towards X. A 1 A source pushes current up into X. From X, a 3 Ω resistor goes to a dependent source $4I$ (+ at top) whose other end is ground (figure above).
 :::find
 $\find{I}$ and $V_X$.
+:::idea The source is controlled by I, so first say I with node voltages. Then it is ordinary KCL.
 :::step Write the controlling current through the node voltage
 $I = \dfrac{12 - V_X}{2}$, so $V_X = 12 - 2I$
 :::step The top of the dependent source is at $4I$. Current leaving X through 3 Ω
@@ -272,6 +283,7 @@ $I = 1$ A, $\ V_X = 12 - 2\times1 = 10$ V
 :::answer
 $\ans{I = 1\ \text{A}}$, $V_X = 10$ V.
 Check: the 3 Ω carries $(10 - 4)/3 = 2$ A out of X, and $1 + 1 = 2$ A comes in ✓. Forgetting the 1 A source is the usual slip; it gives a wrong $I$.
+:::remember **Controller first in terms of node voltages.**
 ```
 
 ### Why the matrix is no longer symmetric
@@ -283,6 +295,7 @@ Take a dependent **current** source and watch what happens to the "by inspection
 6 A into node 1; 2 Ω from node 1 to ground; 2 Ω between nodes 1 and 2; 4 Ω from node 2 to ground; and a dependent current source of $0.125V_1$ that draws current out of node 2 to ground.
 :::find
 $V_1$, $V_2$, and the matrix form.
+:::idea A controlled current source belongs in the KCL like any other. As it follows only V₁, the matrix is no longer the same on both sides of its diagonal.
 :::step KCL at node 1: 6 A in
 $6 = \dfrac{V_1}{2} + \dfrac{V_1 - V_2}{2}$
 :::step Multiply by 2
@@ -301,6 +314,7 @@ $\begin{bmatrix}1 & -0.5\\ -0.375 & 0.75\end{bmatrix}\begin{bmatrix}V_1\\V_2\end
 $\ans{V_1 = 8\ \text{V},\ V_2 = 4\ \text{V}}$.
 The off-diagonal entries are $-0.5$ and $-0.375$: **not equal**. The $0.125V_1$ term moved into row 2 only. So with dependent sources, write plain KCL (or write the matrix for the resistors and then add the dependent terms by hand).
 Check node 2: in from node 1: $(8 - 4)/2 = 2$ A; out: $4/4 = 1$ A plus the dependent source's $0.125\times8 = 1$ A ✓.
+:::remember **Dependent source: matrix not symmetric.**
 ```
 
 A typical exam twist asks for the value of a dependent source's gain that makes some voltage zero. The trick: **put the given condition in first**; the circuit then becomes much simpler.
@@ -310,6 +324,7 @@ A typical exam twist asks for the value of a dependent source's gain that makes 
 An 8 V source feeds node $V_x$ through 1 Ω. 2 Ω from $V_x$ to ground; 2 Ω from $V_x$ to node $V_y$; a 1 A source into $V_y$; from $V_y$ a 4 Ω resistor to a dependent source $\beta V_x$ (+ at top) whose other end is ground.
 :::find
 $\find{\beta}$ that makes $V_y = 0$.
+:::idea The result is given (V_y = 0), the gain is asked. Put the zero in first: then every current is quickly known, and the gain comes last.
 :::step Put $V_y = 0$ first. KCL at $V_x$: current in through 1 Ω = currents out through the two 2 Ω
 $\dfrac{8 - V_x}{1} = \dfrac{V_x}{2} + \dfrac{V_x - 0}{2}$
 :::step The right side is $V_x/2 + V_x/2$
@@ -325,6 +340,7 @@ $\dfrac{-4\beta}{4} = 3$, so $-\beta = 3$
 :::answer
 $\ans{\beta = -3}$.
 Sense check: to pull 3 A **out** of a node at 0 V, the far end of the 4 Ω must sit **below** zero: $\beta V_x = -12$ V ✓. A sign slip gives $+3$, the usual wrong option.
+:::remember **Start from what is given, not from the source.**
 ```
 
 ## Doing it fast without a calculator

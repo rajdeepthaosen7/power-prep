@@ -66,6 +66,7 @@ This is why the HV winding is wound with many turns of **thin** wire and the LV 
 An ideal transformer has $\given{200}$ primary turns and $\given{800}$ secondary turns. The primary is connected to $\given{230\ \text{V}}$, 50 Hz. The secondary feeds a load that draws $\given{2\ \text{A}}$ at a power factor of $\given{0.8}$ lagging. Find the secondary voltage, the primary current and the power to the load.
 :::given $N_1 = 200$, $N_2 = 800$, $V_1 = 230\ \text{V}$, $I_2 = 2\ \text{A}$, pf $= 0.8$ lagging
 :::find $V_2$, $I_1$ and the power $P$
+:::idea Four times the turns: four times the voltage, a quarter of the current. The power does not change.
 :::step Secondary voltage. $\fx{V_2 = V_1 \times N_2 / N_1}$
 $N_2 \div N_1 = 800 \div 200 = 4$
 $V_2 = 230 \times 4 = 920\ \text{V}$
@@ -76,6 +77,7 @@ $V_2 I_2 = 920 \times 2 = 1840\ \text{VA}$
 $P = 1840 \times 0.8 = 1472\ \text{W}$
 :::answer $\ans{V_2 = 920\ \text{V},\ I_1 = 8\ \text{A},\ P = 1472\ \text{W}}$
 **Sense check:** $V_1 I_1 = 230 \times 8 = 1840$ VA $= V_2 I_2$ ✓. Step-up in voltage, step-down in current.
+:::remember **V with turns, I against turns.**
 ```
 
 ### Load impedance from the rating
@@ -88,6 +90,7 @@ Step by step: $Z = \dfrac{V_2}{I_2} = \dfrac{V_2}{S/V_2} = \dfrac{V_2^2}{S}$.
 A $\given{25\ \text{kVA}}$, $\given{2400/240\ \text{V}}$ transformer is fully loaded on its 240 V side. Find the load impedance and the rated currents on both sides.
 :::given $S = 25\ \text{kVA} = 25\,000\ \text{VA}$, $V_1 = 2400\ \text{V}$, $V_2 = 240\ \text{V}$
 :::find load impedance $Z$, rated $I_1$ and $I_2$
+:::idea The rated load is the one that just draws the rated current. So voltage squared over VA.
 :::step Square the secondary voltage.
 $240^2 = 57\,600$
 :::step $\fx{Z = V_2^2 \div S}$
@@ -98,6 +101,7 @@ $I_2 = 25\,000 \div 240 = 104.2\ \text{A}$
 $I_1 = 25\,000 \div 2400 = 10.42\ \text{A}$
 :::answer $\ans{Z = 2.304\ \Omega;\ I_2 \approx 104\ \text{A};\ I_1 \approx 10.4\ \text{A}}$
 **Sense check:** $240 \div 2.304 = 104.2$ A, the rated current. ✓
+:::remember **Z = V²/S. I = S/V on each side.**
 ```
 
 ## The phasor diagram of the ideal transformer
@@ -141,6 +145,7 @@ $$\fx{Z' = a^2 Z = \left(\dfrac{N_1}{N_2}\right)^2 Z} \qquad \text{(secondary im
 An ideal $\given{2000/250\ \text{V}}$ transformer feeds a load of $\given{3\ \Omega}$ resistance in series with $\given{4\ \Omega}$ reactance on its 250 V side. Find the load as seen from the 2000 V side, and the primary current.
 :::given $V_1 = 2000\ \text{V}$, $V_2 = 250\ \text{V}$; load $R = 3\ \Omega$, $X = 4\ \Omega$ on the secondary
 :::find the referred $R'$, $X'$ and $I_1$
+:::idea Seen from the high side the load looks larger, by the ratio squared. R and X alike.
 :::step Turns ratio. $\fx{a = V_1 \div V_2}$
 $a = 2000 \div 250 = 8$
 $a^2 = 64$
@@ -153,24 +158,28 @@ $Z' = \sqrt{192^2 + 256^2} = \sqrt{36\,864 + 65\,536} = \sqrt{102\,400} = 320\ \
 $I_1 = 2000 \div 320 = 6.25\ \text{A}$
 :::answer $\ans{R' = 192\ \Omega,\ X' = 256\ \Omega,\ I_1 = 6.25\ \text{A}}$
 **Sense check (other side):** $Z_2 = 5\ \Omega$, so $I_2 = 250 \div 5 = 50$ A, and $I_1 = 50 \div 8 = 6.25$ A. ✓ The power factor is $3/5 = 0.6$ on both sides.
+:::remember **Z′ = a²Z.** 3-4-5 again.
 ```
 
 ```example Referring a capacitor
 A capacitor of $\given{40\ \mu\text{F}}$ is connected across the secondary of an ideal transformer with $N_1 : N_2 = \given{1 : 5}$. What capacitance does the primary supply see?
 :::given $C = 40\ \mu\text{F}$ on the secondary; $a = N_1/N_2 = 1/5$
 :::find the capacitance seen from the primary
+:::idea A capacitor's impedance is 1/ωC. If the impedance shrinks 25 times, C must grow 25 times.
 :::step Impedance is multiplied by $a^2$.
 $a^2 = (1/5)^2 = 1/25$
 :::step A capacitor's impedance is $1/(\omega C)$; multiplying it by $1/25$ is the same as multiplying C by 25. $\fx{C' = C \div a^2}$
 $C' = 40 \div (1/25) = 40 \times 25 = 1000\ \mu\text{F}$
 :::answer $\ans{C' = 1000\ \mu\text{F}}$
 **Sense check:** seen from the low-voltage side, the load looks like a smaller impedance, and a smaller capacitive impedance means a **bigger** capacitor. ✓
+:::remember **Capacitor: C goes the other way.**
 ```
 
 ```example Worked example 2: impedance matching
 An amplifier has an internal resistance of $\given{800\ \Omega}$. It must drive an $\given{8\ \Omega}$ loudspeaker. Find the turns ratio of the matching transformer for maximum power transfer.
 :::given $R_s = 800\ \Omega$, $R_L = 8\ \Omega$
 :::find turns ratio $a = N_1/N_2$
+:::idea The amplifier wants to see 800 Ω. The transformer works like a lens that makes 8 look like 800.
 :::step For maximum power, the speaker seen from the amplifier must equal the amplifier's resistance.
 $a^2 \times 8 = 800$
 :::step Solve for $a^2$.
@@ -178,12 +187,14 @@ $a^2 = 800 \div 8 = 100$
 :::step Take the square root.
 $a = \sqrt{100} = 10$
 :::answer $\ans{N_1 : N_2 = 10 : 1}$
+:::remember **a = √(R_s/R_L).**
 ```
 
 ```example Worked example 3: Thevenin equivalent through an ideal transformer
 A $\given{10\ \text{V}}$ source with a series resistance of $\given{5\ \Omega}$ feeds the primary of an ideal $\given{1 : 3}$ transformer. Find the Thevenin equivalent seen at the secondary terminals.
 :::given $V_s = 10\ \text{V}$, $R_s = 5\ \Omega$, $N_1 : N_2 = 1 : 3$ (so $a = 1/3$)
 :::find $V_{th}$ and $R_{th}$ at the secondary
+:::idea Look from the secondary: the voltage is raised three times, the resistance nine times.
 :::step Open-circuit voltage: no current, so no drop in $R_s$; the full 10 V is on the primary.
 $V_1 = 10\ \text{V}$
 $V_{th} = V_1 \times N_2 / N_1 = 10 \times 3 = 30\ \text{V}$
@@ -192,6 +203,7 @@ $(N_2/N_1)^2 = 3^2 = 9$
 $R_{th} = 5 \times 9 = 45\ \Omega$
 :::answer $\ans{V_{th} = 30\ \text{V},\ R_{th} = 45\ \Omega}$
 **Sense check:** short-circuit current at the secondary $= 30 \div 45 = 0.667$ A. On the primary that is $0.667 \times 3 = 2$ A, which is exactly $10\ \text{V} \div 5\ \Omega$ with the primary shorted. ✓
+:::remember **V × n, R × n².**
 ```
 
 ## Polarity and the dot convention
@@ -215,12 +227,14 @@ Why does current entering one dot **leave** the other? Current into a dotted end
 A transformer has a $\given{230\ \text{V}}$ primary and a $\given{110\ \text{V}}$ secondary. The secondary's undotted end is joined to the primary's dotted end, and a voltmeter is put across the two free ends. What does it read? What if the secondary's dotted end is joined to the primary's dotted end instead?
 :::given $V_1 = 230\ \text{V}$, $V_2 = 110\ \text{V}$ (in phase, + at the dots)
 :::find the voltmeter reading for the two connections
+:::idea The dots go plus together. Undotted to dotted: they stand on top of each other. Dot to dot: one works against the other.
 :::step First connection: undotted end of the secondary to the dotted (+) end of the primary. Going from the primary's undotted end: up 230 V to its dot, then on through the secondary from its undotted end to its dot, up another 110 V.
 $230 + 110 = 340\ \text{V}$ (additive)
 :::step Second connection: dot joined to dot. Going from the primary's undotted end up 230 V to the dot, then through the secondary from its dot down to its undotted end, down 110 V.
 $230 - 110 = 120\ \text{V}$ (subtractive)
 :::answer $\ans{340\ \text{V (additive)};\ 120\ \text{V (subtractive)}}$
 **Sense check:** this is the polarity test done on real transformers: a reading of $V_1 + V_2$ or $V_1 - V_2$ tells you which ends match. ✓
+:::remember **Polarity test: additive or subtractive.**
 ```
 
 ## Summary of this topic

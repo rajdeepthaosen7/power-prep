@@ -19,40 +19,48 @@ Often we already know something about the result, for example "the first ball dr
 A bag has 5 red and 3 green balls. Two balls are drawn one after the other without putting back. Find the probability that both are red.
 :::given first draw from 8 balls, second draw from the 7 that are left
 :::find $P(\text{red, red})$
+:::idea After the first ball the bag has changed.
 :::step First red.
 $\dfrac58$
 :::step Second red, given the first was red (4 red of 7 left).
 $\dfrac47$
 :::answer $\ans{P = \dfrac58 \times \dfrac47 = \dfrac{5}{14}}$
+:::remember **P(A)·P(B after A).**
 ```
 
 ```example Worked example 2: a condition that changes the count
 Two dice are rolled and the sum is 8. Find the probability that one of them shows 6.
 :::given the pairs with sum 8: $(2,6), (3,5), (4,4), (5,3), (6,2)$, 5 pairs
 :::find $P(\text{a } 6 \mid \text{sum} = 8)$
+:::idea With what you already know the world is smaller.
 :::step Pairs with a 6 among these.
 $(2,6), (6,2)$
 :::answer $\ans{P = \dfrac25}$. The condition makes the 5 pairs our new sample space.
+:::remember **Count only within the condition.**
 ```
 
 ```example Worked example 3: is it independent?
 For two switches, $P(A \text{ works}) = 0.6$, $P(B \text{ works}) = 0.5$ and $P(\text{both work}) = 0.3$. Are they independent?
 :::given $P(A)P(B) = 0.6 \times 0.5 = 0.3$
 :::find whether $P(A \cap B) = P(A)P(B)$
+:::idea Independent: one tells nothing about the other.
 :::step Compare.
 $0.3 = 0.3$
 :::answer $\ans{\text{Yes, independent}}$. If the product had not matched, they would be dependent.
+:::remember **P(both) = P(A)·P(B).**
 ```
 
 ```example Worked example 4: taking turns (a geometric series)
 A and B take turns to toss a fair coin, A first. Whoever gets the first head wins. Find the chance that A wins.
 :::given each toss gives a head with $p = \tfrac12$
 :::find $P(\text{A wins})$
+:::idea A wins now, or both miss and it starts again.
 :::step A wins on toss 1, 3, 5, ... Each round of two tails multiplies by $\tfrac14$.
 $P = \dfrac12 + \dfrac14\cdot\dfrac12 + \left(\dfrac14\right)^2\dfrac12 + \cdots$
 :::step Sum of a geometric series $\dfrac{a}{1 - r}$.
 $\dfrac{1/2}{1 - 1/4} = \dfrac23$
 :::answer $\ans{P(\text{A wins}) = \dfrac23}$. Short cut: $P = \dfrac{p}{1 - q^2}$ with $q = 1 - p$.
+:::remember **First player: p/(1 − q²).**
 ```
 
 ## Total probability and Bayes' theorem
@@ -68,20 +76,24 @@ $\dfrac{1/2}{1 - 1/4} = \dfrac23$
 A box has 4 white and 6 black balls. One ball is taken out and thrown away without looking. Find the chance that the next ball is white.
 :::given the first ball is white with $\tfrac4{10}$, black with $\tfrac6{10}$
 :::find $P(\text{second white})$
+:::idea A ball you did not see changes nothing.
 :::step Total probability over the two cases.
 $\dfrac{4}{10}\cdot\dfrac39 + \dfrac{6}{10}\cdot\dfrac49 = \dfrac{12 + 24}{90}$
 :::answer $\ans{P = \dfrac{36}{90} = \dfrac25}$, the same as before. A ball we did not look at changes nothing.
+:::remember **Still 4 of 10.**
 ```
 
 ```example Worked example 6: Bayes with two machines
 Machine M1 makes 60% of the bulbs and 2% of its bulbs are faulty. Machine M2 makes 40% and 5% of its bulbs are faulty. A bulb is found faulty. Find the chance that M2 made it.
 :::given $P(M_1) = 0.6$, $P(F \mid M_1) = 0.02$, $P(M_2) = 0.4$, $P(F \mid M_2) = 0.05$
 :::find $P(M_2 \mid F)$
+:::idea Take 1000 bulbs: 12 bad ones from M1, 20 from M2. So 20 of 32.
 :::step Total probability of a faulty bulb.
 $P(F) = 0.6(0.02) + 0.4(0.05) = 0.012 + 0.020 = 0.032$
 :::step Bayes.
 $P(M_2 \mid F) = \dfrac{0.020}{0.032}$
 :::answer $\ans{P(M_2 \mid F) = 0.625}$
+:::remember **Bayes = this way ÷ all ways.**
 ```
 
 ```remember

@@ -26,6 +26,7 @@ Why does the speed follow $V_a$? At steady speed the back emf must nearly balanc
 A separately excited motor is rated 220 V, 50 A, 1000 rpm, with $R_a = 0.2$ Ω.
 :::find
 $K\phi$, the rated torque, and the speed at 180 V armature voltage with 100 A (double torque).
+:::idea The plate gives the back emf, the back emf gives Kφ, and Kφ gives all the rest.
 :::step Back emf at rated point
 $E = 220 - 50 \times 0.2 = 210$ V
 :::step Rated speed in rad/s
@@ -40,6 +41,7 @@ $E = 180 - 100 \times 0.2 = 160$ V
 $1000 \times 160/210 = 762$ rpm
 :::answer
 **$K\phi \approx 2$ V s/rad, rated torque about 100 N m, new speed about 762 rpm.** The shortcut used in most exam questions: with the same field, **speed is proportional to the back emf**, and **torque is proportional to the armature current**.
+:::remember **E = V − IR, Kφ = E/ω, N ∝ E.**
 ```
 
 ### Below and above base speed
@@ -55,6 +57,7 @@ $1000 \times 160/210 = 762$ rpm
 The motor of Worked example 1 (rated 100 N m at 1000 rpm base speed) is run at 1250 rpm by field weakening, with rated armature voltage and rated current.
 :::find
 The field flux needed (as a fraction of full field) and the torque available.
+:::idea Above base speed the voltage is used up, so one thins out the flux.
 :::step $E$ is the same as at rated point (same $V_a$, same $I_a$)
 $210$ V
 :::step $E = K\phi\omega$ with $\omega$ 1.25 times larger
@@ -63,6 +66,7 @@ $\phi$ must be $1/1.25 = 0.8$ of full field
 $0.8 \times 100 = 80$ N m
 :::answer
 **0.8 of full field; 80 N m.** Power check: $100 \times 1000 = 80 \times 1250$ (in N m × rpm): constant power ✓.
+:::remember **φ ∝ 1/N, T ∝ 1/N: constant power.**
 ```
 
 ## Why a controlled rectifier
@@ -99,6 +103,7 @@ Each firing angle gives one straight torque-speed line. Smaller $\alpha$, higher
 A separately excited motor with $K\phi = 1.5$ V s/rad and $R_a = 1$ Ω is fed from a single-phase full converter on 230 V. Firing angle 30°, armature current 10 A (continuous).
 :::find
 The speed.
+:::idea α gives the voltage, minus the drop gives the back emf, and that the speed.
 :::step Converter output $0.9 \times 230 \times \cos30°$
 $207 \times 0.866 = 179.3$ V
 :::step Back emf $E = V_a - I_aR_a$
@@ -109,6 +114,7 @@ $169.3 \div 1.5 = 112.9$ rad/s
 $112.9 \times 9.55 = 1078$ rpm
 :::answer
 **About 113 rad/s (1078 rpm).**
+:::remember **α → V_a → E → ω.**
 ```
 
 ```example Worked example 4: firing angle for a wanted speed
@@ -116,6 +122,7 @@ $112.9 \times 9.55 = 1078$ rpm
 A three-phase full converter on 415 V feeds a motor with $K\phi = 2$ V s/rad and $R_a = 0.5$ Ω. The load needs 40 A, and the speed must be 1000 rpm.
 :::find
 The firing angle.
+:::idea The same chain the other way.
 :::step Speed in rad/s
 $104.7$ rad/s
 :::step Back emf
@@ -128,6 +135,7 @@ $1.35 \times 415 = 560.3$ V
 $0.409$, so $\alpha = 65.8°$
 :::answer
 **About 66°.**
+:::remember **ω → E → V_a → cos α.**
 ```
 
 ### The semi-converter drive
@@ -141,6 +149,7 @@ It can **never** be negative. So a semi-converter drive works only in quadrant I
 A single-phase half-controlled rectifier drives a separately excited motor with a back emf constant of 0.5 V/rpm. The armature current is 5 A without ripple; $R_a = 2$ Ω. Supply 230 V, firing angle 30°.
 :::find
 The motor speed.
+:::idea The constant is given in V per rpm, so no 2π is needed.
 :::step $V_m/\pi$
 $230\sqrt2 \div \pi = 325.3 \div 3.1416 = 103.5$ V
 :::step $V_a = 103.5(1 + \cos30°)$
@@ -151,6 +160,7 @@ $193.2 - 5 \times 2 = 183.2$ V
 $366$ rpm
 :::answer
 **About 366 rpm.** Forgetting the $I_aR_a$ drop gives 386 rpm; using the full-converter formula gives a lower, wrong value.
+:::remember **Semi: (V_m/π)(1 + cos α).**
 ```
 
 ### Supply power factor of a converter drive
@@ -171,6 +181,7 @@ Since $\cos\alpha = V_a/V_{a,max}$, the power factor falls in proportion to the 
 A three-phase, 440 V, 50 Hz mains-fed thyristor bridge feeds a 440 V dc, 15 kW, 1500 rpm separately excited motor, with ripple-free continuous current in the dc link under all conditions. Losses are neglected.
 :::find
 The power factor of the ac mains at half the rated speed.
+:::idea At half speed the bridge must fire late, and so the pf is bad.
 :::step Losses neglected, so $E = V_a$; at half speed (same field)
 $V_a = 440 \div 2 = 220$ V
 :::step Bridge maximum $1.35 \times 440$
@@ -181,6 +192,7 @@ $0.370$
 $0.955 \times 0.370 = 0.354$
 :::answer
 **0.354.** The 15 kW rating is not needed: the power factor depends only on $\cos\alpha$. (0.955 would be the power factor at $\alpha = 0$.)
+:::remember **pf = 0.955 cos α ∝ speed.**
 ```
 
 ### When the current is not continuous
@@ -221,6 +233,7 @@ $$V_{d0}\cos\alpha = -(E - I_aR_a) \qquad V_{d0} = 0.9V_s \text{ (single-phase) 
 A single-phase fully controlled bridge on 230 V, 50 Hz is used for electrical braking of a separately excited motor. The motor is represented by an inductance (large enough for continuous, ripple-free current), 2 Ω and a 150 V emf, connected so that the emf pushes current through the bridge in its forward direction. The load current must be 10 A.
 :::find
 The firing angle.
+:::idea The motor now works as a generator, and the bridge must give a counter voltage.
 :::step The bridge must absorb the emf less the resistor drop
 $V_a = -(150 - 10 \times 2) = -130$ V
 :::step $0.9 \times 230 \cos\alpha = -130$
@@ -229,6 +242,7 @@ $207\cos\alpha = -130$, so $\cos\alpha = -0.628$
 $180° - 51.1° = 128.9°$
 :::answer
 **About 129°.** The two small options (44° and 51°) are motoring angles: there the bridge would push current into the emf, not take power from it.
+:::remember **V_a = −(E − IR), α > 90°.**
 ```
 
 ```example Worked example 8: braking at half speed
@@ -236,6 +250,7 @@ $180° - 51.1° = 128.9°$
 A single-phase full-controlled bridge on 240 V, 50 Hz is used for regenerative braking of a separately excited motor rated 210 V, 10 A, 1200 rpm, $R_a = 1$ Ω, with constant field. The motor runs at 600 rpm and its armature terminals are reversed for regenerative braking. The armature current is to stay at its rated value.
 :::find
 The triggering angle, to two decimal places.
+:::idea Slower means less emf, so α comes back toward 90°.
 :::step Back emf at rated speed
 $E = 210 - 10 \times 1 = 200$ V
 :::step At 600 rpm (half speed, same field)
@@ -248,6 +263,7 @@ $216\cos\alpha = -90$, so $\cos\alpha = -0.41667$
 $65.38°$, so $\alpha = 180° - 65.38°$
 :::answer
 **$\alpha \approx 114.62°$.** As the motor slows, $E$ falls and $\alpha$ must come back towards 90° to keep the braking current.
+:::remember **E ∝ N first, then α.**
 ```
 
 ## Four quadrants: the dual converter
@@ -275,6 +291,7 @@ No contactor is needed to reverse anything, so the drive can go from motoring to
 A dc drive fed from ac must work in all four quadrants. Choices: two fully controlled converters in series, back to back, in parallel, or two half-controlled converters back to back.
 :::find
 The right arrangement.
+:::idea One bridge can turn the voltage, not the current. A second one, the other way round, does that.
 :::step One full converter
 two voltage polarities but one current direction: I and IV only
 :::step Add a second full converter the other way round (back to back)
@@ -283,6 +300,7 @@ it carries the reverse current: II and III as well
 cannot give negative voltage at all
 :::answer
 **Two fully controlled converters connected back to back** (a dual converter). In series or in parallel the same current direction is kept, so nothing is gained.
+:::remember **Dual converter: four quadrants.**
 ```
 
 ## Closed-loop speed control
@@ -301,12 +319,14 @@ Why two loops? The speed reference may jump (a start, a reversal) and the motor'
 An armature controlled separately excited dc motor drive with closed-loop speed control has an inner current loop.
 :::find
 Its main use: limit the speed, improve efficiency, limit the peak current, or reduce the steady state speed error.
+:::idea The current is quick and dangerous, so its own loop watches it.
 :::step What the outer loop gives
 a current (torque) reference
 :::step What the inner loop does
 makes the actual current follow that reference, which can be clamped
 :::answer
 **It limits the peak current of the motor to the permissible value** (during starting, braking and sudden load changes). It does not set the speed limit or the steady error; those belong to the speed loop.
+:::remember **Inner loop: limits the current. Outer: speed.**
 ```
 
 ## How the exam asks it

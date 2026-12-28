@@ -51,6 +51,7 @@ An **ideal current source** keeps a fixed current $I_s$ through itself, **whatev
 An ideal $\given{12\ \text{V}}$ source feeds a load. The load is first $\given{4\ \Omega}$, then $\given{3\ \Omega}$.
 :::find
 The current and the power delivered in each case.
+:::idea An ideal voltage source is stubborn about its voltage only. How much current flows is asked by the load.
 :::step First load: the source fixes $v = 12$ V
 $i = 12/4 = 3$ A
 :::step Power delivered
@@ -59,6 +60,7 @@ $p = 12\times3 = 36$ W
 $i = 12/3 = 4$ A, $p = 12\times4 = 48$ W
 :::answer
 $\ans{3\ \text{A, 36 W; then 4 A, 48 W}}$. The voltage never moved; the current and power followed the load.
+:::remember **V source: load decides I.**
 ```
 
 ```example A current source decides only its current
@@ -66,12 +68,14 @@ $\ans{3\ \text{A, 36 W; then 4 A, 48 W}}$. The voltage never moved; the current 
 An ideal $\given{2\ \text{A}}$ current source drives a $\given{6\ \Omega}$ resistor, then a $\given{15\ \Omega}$ resistor.
 :::find
 The voltage across the source each time.
+:::idea An ideal current source is stubborn about its current only. It pushes as hard as needed.
 :::step The source fixes $i = 2$ A; Ohm's law gives $v$
 $v = 2\times6 = 12$ V
 :::step Second load
 $v = 2\times15 = 30$ V
 :::answer
 $\ans{12\ \text{V, then 30 V}}$. A bigger load makes the current source push harder.
+:::remember **I source: load decides V.**
 ```
 
 ## Which connections are allowed
@@ -104,6 +108,7 @@ Two useful consequences for analysis:
 An ideal $\given{10\ \text{V}}$ source has a $\given{5\ \Omega}$ resistor across it, and also feeds a $\given{2\ \Omega}$ load.
 :::find
 The load current, and the source current.
+:::idea The source holds 10 V whatever else hangs on it. So the load does not notice the extra resistor; only the source works more.
 :::step The load is across the 10 V source
 $i_{load} = 10/2 = 5$ A
 :::step The 5 Ω is also across 10 V
@@ -112,6 +117,7 @@ $i_5 = 10/5 = 2$ A
 $i_{source} = 5 + 2 = 7$ A
 :::answer
 $\ans{i_{load} = 5\ \text{A};\ i_{source} = 7\ \text{A}}$. Remove the 5 Ω and the load still gets 5 A; only the source's current changes.
+:::remember **R beside a V source: forget it for the rest.**
 ```
 
 ```example A resistor in series with a current source changes nothing outside
@@ -119,6 +125,7 @@ $\ans{i_{load} = 5\ \text{A};\ i_{source} = 7\ \text{A}}$. Remove the 5 Ω and t
 An ideal $\given{2\ \text{A}}$ current source has $\given{100\ \Omega}$ in series with it, and drives a $\given{3\ \Omega}$ load.
 :::find
 The load current and the voltage across the current source.
+:::idea The source forces 2 A through everything in its line. The extra resistor cannot reduce it.
 :::step Series: everything carries 2 A
 $i_{load} = 2$ A
 :::step KVL round the loop: the source must supply both drops
@@ -127,6 +134,7 @@ $v_{source} = 2\times100 + 2\times3$
 $v_{source} = 206$ V
 :::answer
 $\ans{i_{load} = 2\ \text{A};\ v_{source} = 206\ \text{V}}$. The 100 Ω only makes the source push harder.
+:::remember **R in series with an I source: forget it for the rest.**
 ```
 
 ## Practical sources
@@ -167,12 +175,14 @@ The second form is the voltage-divider rule: $E$ is shared between $r$ and $R_L$
 A $\given{12\ \text{V}}$ battery with $\given{r = 0.5\ \Omega}$ feeds a $\given{5.5\ \Omega}$ load.
 :::find
 The current and the terminal voltage.
+:::idea A real battery has a small resistor inside. Part of its voltage is lost there as soon as current flows.
 :::step $I = E/(r + R_L)$
 $I = 12/(0.5 + 5.5) = 12/6 = 2$ A
 :::step $V = E - Ir$
 $V = 12 - 2\times0.5 = 11$ V
 :::answer
 $\ans{I = 2\ \text{A},\ V = 11\ \text{V}}$. Check across the load: $2\times5.5 = 11$ V ✓.
+:::remember **V = E − Ir.**
 ```
 
 ```example Reading a load line
@@ -180,6 +190,7 @@ $\ans{I = 2\ \text{A},\ V = 11\ \text{V}}$. Check across the load: $2\times5.5 =
 A source has the load line $\given{v + 2i = 60}$ ($v$ in volts, $i$ in amperes). It feeds a $\given{3\ \Omega}$ load.
 :::find
 $V_{oc}$, $I_{sc}$, $r$, and the load current.
+:::idea The line of the source is found from two points: no current, no voltage. The load has its own line; where they meet is the answer.
 :::step Put $i = 0$
 $V_{oc} = 60$ V
 :::step Put $v = 0$
@@ -190,6 +201,7 @@ $r = 60/30 = 2$ Ω
 $3i + 2i = 60 \Rightarrow i = 12$ A
 :::answer
 $\ans{V_{oc} = 60\ \text{V},\ I_{sc} = 30\ \text{A},\ r = 2\ \Omega,\ i = 12\ \text{A}}$. Check: $v = 36$ V and $36 + 24 = 60$ ✓.
+:::remember **Open: i = 0. Short: v = 0.**
 ```
 
 ### Practical current source: $I_s$ in parallel with $r$
@@ -222,6 +234,7 @@ Two sources are equivalent at their terminals if and only if they have the **sam
 A $\given{24\ \text{V}}$ source in series with $\given{4\ \Omega}$.
 :::find
 The equivalent current source, and a check.
+:::idea Two sources are the same for the outside if they agree when open and when shorted. That fixes I and keeps r.
 :::step $I_s = E/r$
 $I_s = 24/4 = 6$ A, in parallel with 4 Ω
 :::step Check $V_{oc}$ of the current-source model
@@ -230,6 +243,7 @@ $V_{oc} = 6\times4 = 24$ V ✓
 $I_{sc} = 24/4 = 6$ A ✓
 :::answer
 $\ans{6\ \text{A in parallel with}\ 4\ \Omega}$.
+:::remember **E in series with r ↔ E/r beside r.**
 ```
 
 ```watchout
@@ -254,12 +268,14 @@ So a good voltage source has very **low** internal resistance, and a good curren
 A sensor gives $\given{E = 5\ \text{V}}$ with output resistance $\given{r = 50\ \Omega}$. It is read by a meter of $\given{R_L = 10\ \text{k}\Omega}$.
 :::find
 The voltage read, and how the sensor behaves.
+:::idea Compare the inner resistance with the load. If it is tiny, hardly any voltage is lost inside: the load sees a steady voltage.
 :::step Divider rule
 $V = 5\times\dfrac{10000}{10050}$
 :::step Simplify
 $V \approx 5\times0.995 = 4.975$ V
 :::answer
 $\ans{V \approx 4.98\ \text{V}}$: $r$ is 200 times smaller than $R_L$, so the sensor acts as a **constant-voltage** source; the meter sees almost all of $E$.
+:::remember **r ≪ R_L: V source. r ≫ R_L: I source.**
 ```
 
 ## A first word on maximum power
@@ -290,6 +306,7 @@ For a source that is **not** a simple $E$ and $r$, do not use $R_L = r$ blindly.
 A bench supply works as an ideal $\given{2\ \text{A}}$ current source as long as its voltage is below $\given{12\ \text{V}}$, and as an ideal 12 V voltage source otherwise (for any current from 2 A down to 0).
 :::find
 The load resistance for maximum power, and that power.
+:::idea There is no inner resistor here, only two limits. Power V · I is largest where both are at their limit: the corner.
 :::step Along the current-source part ($I = 2$ A, $V < 12$ V)
 $P = 2V$, which grows as $V$ grows
 :::step Along the voltage-source part ($V = 12$ V, $I \le 2$ A)
@@ -300,6 +317,7 @@ $P = 12\times2 = 24$ W
 $R_L = 12/2 = 6$ Ω
 :::answer
 $\ans{R_L = 6\ \Omega,\ P_{max} = 24\ \text{W}}$ at 12 V and 2 A. There is no internal $r$ here to "match".
+:::remember **Matching holds only for a real inner resistance.**
 ```
 
 ## The v–i graph of a source with a resistor
@@ -320,6 +338,7 @@ Always write the rule first, with the current direction marked, then sketch it. 
 A $\given{3\ \text{mA}}$ current source in parallel with $\given{2\ \text{k}\Omega}$. $I$ enters the top terminal, in the same direction as the source current flows inside.
 :::find
 The $I$–$V$ rule and two points on its graph.
+:::idea At the terminal two currents meet: the steady one of the source and the one of the resistor, which grows with V. Their sum is a straight line. For a line two points are enough.
 :::step KCL at the top terminal
 $I = 3\ \text{mA} + \dfrac{V}{2\ \text{k}\Omega}$
 :::step At $V = 0$
@@ -328,6 +347,7 @@ $I = 3$ mA
 $V/2\ \text{k}\Omega = -3$ mA $\Rightarrow V = -6$ V
 :::answer
 $\ans{I = 3\ \text{mA} + V/2\ \text{k}\Omega}$: a straight line through $(0,\ 3\ \text{mA})$ and $(-6\ \text{V},\ 0)$, rising with slope 0.5 mA per volt.
+:::remember **V = 0 gives the source current; I = 0 gives the open voltage.**
 ```
 
 ```example Same number, two sources
@@ -335,6 +355,7 @@ $\ans{I = 3\ \text{mA} + V/2\ \text{k}\Omega}$: a straight line through $(0,\ 3\
 A resistor $R$ connected to an ideal current source of $I$ amperes takes $\given{32\ \text{W}}$. Connected to an ideal voltage source of the **same number** of volts it takes $\given{8\ \text{W}}$.
 :::find
 $R$ and $I$.
+:::idea A current source fixes I: heat is I²R. A voltage source fixes V: heat is V²/R. With equal numbers, dividing one by the other leaves only R².
 :::step Current source forces the current
 $I^2R = 32$
 :::step Voltage source forces the voltage ($V = I$ in number)
@@ -345,6 +366,7 @@ $R^2 = 32/8 = 4 \Rightarrow R = 2$ Ω
 $I^2 = 16 \Rightarrow I = 4$ A
 :::answer
 $\ans{R = 2\ \Omega,\ I = 4\ \text{A}}$. Check: $16/2 = 8$ W ✓.
+:::remember **Fixed I: P ∝ R. Fixed V: P ∝ 1/R.**
 ```
 
 ## Summary of this section

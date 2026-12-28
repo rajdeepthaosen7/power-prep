@@ -118,6 +118,7 @@ Check Mason's formula on a single negative feedback loop: $R \to$ node $E$ (gain
 One forward path, one loop.
 :::find
 $C/R$.
+:::idea Mason: all ways through over all loops.
 :::step Forward path $R \to E \to C$
 $P_1 = 1\times G = G$
 :::step Loop $E \to C \to E$
@@ -130,6 +131,7 @@ $\Delta_1 = 1$
 $T = \dfrac{P_1\Delta_1}{\Delta} = \dfrac{G}{1 + GH}$
 :::answer
 $\ans{T = \dfrac{G}{1 + GH}}$, the same as the block-diagram rule ✓.
+:::remember **T = ΣP_kΔ_k/Δ, Δ = 1 − loops.**
 ```
 
 ```example Worked example 2: two forward paths and four loops
@@ -138,6 +140,7 @@ Nodes in a row: $U \to n_1$ (gain 1), $n_1 \to n_2$ (gain $\tfrac1s$), $n_2 \to 
 Branches as listed (picture below).
 :::find
 $T = Y/U$.
+:::idea First list the ways, then the loops, then ask which loops do not touch.
 :::step Forward paths ($n_2 \to n_3$ can use either branch)
 $P_1 = 1\cdot\tfrac1s\cdot\tfrac1s\cdot1 = \tfrac{1}{s^2}$
 $P_2 = 1\cdot\tfrac1s\cdot2\cdot1 = \tfrac{2}{s}$
@@ -160,6 +163,7 @@ $T = \dfrac{1 + 2s}{7s^2 + 5s + 1}$
 :::answer
 $\ans{\dfrac{Y}{U} = \dfrac{2s + 1}{7s^2 + 5s + 1}}$
 **Check:** at $s \to 0$ (DC), $T \to 1$; the outer loop of gain $-1$ around the integrators forces $Y$ to follow $U$ in steady state ✓.
+:::remember **All touching: Δ = 1 − sum.**
 ```
 
 ![The signal flow graph of Worked example 2: U → n1 → n2 → n3 → Y with gains 1, 1/s, 1/s, 1; a parallel branch 2 from n2 to n3; feedback −3 from n3 to n2 and −1 from n3 to n1](fig:ct1-sfg-example)
@@ -170,6 +174,7 @@ An SFG has one forward path $P_1 = G_1G_2G_3G_4$ and three loops: $L_1 = -G_1H_1
 $P_1$, $L_1$, $L_2$, $L_3$; $L_1$ and $L_2$ non-touching (picture below).
 :::find
 $T$.
+:::idea Two loops that share no node also count as a product.
 :::step Sum of loop gains
 $L_1 + L_2 + L_3 = -G_1H_1 - G_3H_3 - G_2G_3H_2$
 :::step Pairs of non-touching loops: only $L_1L_2$
@@ -182,6 +187,7 @@ $T = \dfrac{G_1G_2G_3G_4}{\Delta}$
 :::answer
 $\ans{T = \dfrac{G_1G_2G_3G_4}{1 + G_1H_1 + G_3H_3 + G_2G_3H_2 + G_1G_3H_1H_3}}$
 Sense check: put $H_2 = 0$; the graph becomes two separate loops in series, and the answer becomes $\frac{G_1}{1 + G_1H_1}\cdot G_2\cdot\frac{G_3}{1 + G_3H_3}\cdot G_4$, which multiplies out to the same thing ✓.
+:::remember **+ product of non-touching pairs.**
 ```
 
 ![Signal flow graph with loop L1 = −G1H1 on nodes a, b, loop L2 = −G3H3 on nodes c, d, and loop L3 = −G2G3H2 on nodes b, c, d; L1 and L2 are non-touching, L3 touches both](fig:ct1-sfg-nontouching)
@@ -192,6 +198,7 @@ In the $\Delta_k$ picture above put $G_1 = 4$, $G_2 = \dfrac1s$, $H_1 = 2$, $G_3
 $P_1 = G_1G_2 = \dfrac4s$, $P_2 = G_3 = 1$, one loop $L_1 = -G_2H_1 = -\dfrac2s$.
 :::find
 $T$.
+:::idea The path that jumps over the loop keeps the loop in its own factor.
 :::step Determinant
 $\Delta = 1 - L_1 = 1 + \dfrac2s$
 :::step Path 1 touches the loop
@@ -206,6 +213,7 @@ $T = \dfrac{1 + 6/s}{1 + 2/s} = \dfrac{s + 6}{s + 2}$
 $\dfrac{4/s}{1 + 2/s} + 1 = \dfrac{4}{s + 2} + 1 = \dfrac{4 + s + 2}{s + 2} = \dfrac{s + 6}{s + 2}$ ✓
 :::answer
 $\ans{T = \dfrac{s + 6}{s + 2}}$. Forgetting $\Delta_2$ would give $\frac{s + 4}{s + 2}$, a classic wrong option.
+:::remember **Δ_k = Δ without the loops touched by path k.**
 ```
 
 ```watchout

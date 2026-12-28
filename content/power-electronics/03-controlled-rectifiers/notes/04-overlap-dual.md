@@ -50,6 +50,7 @@ A numerical question usually gives the load (say a resistance $R$ with a large i
 Single-phase full thyristor bridge, 230 V, 50 Hz; load 10 Ω with a very large inductance; cable inductance 2.28 mH (no resistance); $\alpha = 45°$.
 :::find
 Overlap angle $\mu$.
+:::idea The coil in the supply does not let the current jump. For a short time old and new pair both conduct.
 :::step dc loop: $\dfrac{2V_m}{\pi}\cos\alpha - \dfrac{2\omega L_s}{\pi}I_d = I_dR$
 $207.1\times0.7071 = 146.4$ V; $\dfrac{2\omega L_s}{\pi} = \dfrac{2\times314.16\times0.00228}{\pi} = 0.456$ Ω
 :::step Current
@@ -60,6 +61,7 @@ $\cos(45° + \mu) = 0.7071 - \dfrac{2\times0.7163\times14.0}{325.3} = 0.7071 - 0
 $45° + \mu = 49.80°$
 :::answer
 **$\mu \approx 4.80°$.**
+:::remember **cos α − cos(α + μ) = 2ωL_sI/V_m.**
 ```
 
 ### Displacement factor with overlap
@@ -76,12 +78,14 @@ Overlap makes the input power factor a little **worse**.
 Single-phase full thyristor bridge; $\alpha = 25°$, $\mu = 10°$, constant 20 A dc.
 :::find
 Fundamental power factor (displacement factor) at the ac mains.
+:::idea The current now changes over a little later: on average half an overlap.
 :::step $\alpha + \mu/2$
 $25° + 5° = 30°$
 :::step Cosine
 $\cos30° = 0.866$
 :::answer
 **0.866.** $\cos25° = 0.906$ ignores the overlap.
+:::remember **DPF = cos(α + μ/2).**
 ```
 
 ### Output voltage during overlap
@@ -91,10 +95,12 @@ $\cos30° = 0.866$
 3-phase full converter; overlap in progress.
 :::find
 Output voltage during the overlap.
+:::idea Two phases hold on to one rail with equal coils. The rail lies in the middle.
 :::step Two phases conduct together through equal source inductances
 the common terminal sits half way between them
 :::answer
 **The average of the two conducting phase voltages.** (In a single-phase bridge, where both supply terminals are shorted together, it is zero.)
+:::remember **Three-phase: average of both. Single-phase: zero.**
 ```
 
 ## Real and reactive power of a converter
@@ -118,12 +124,14 @@ A line-commutated converter can never deliver reactive power. That is why HVDC s
 A line-commutated converter working in inverter mode.
 :::find
 Which way do real and reactive power flow?
+:::idea It fires with delay, so the current always lags. This holds in both directions of power.
 :::step Real power
 $\alpha > 90°$: $V_{dc}I_d < 0$, so it **delivers** real power to the ac supply
 :::step Reactive power
 the current still lags by $\alpha$: it **draws** reactive power
 :::answer
 **It delivers real power to the ac supply and draws reactive power from it.** "Delivers both" is the classic slip.
+:::remember **A line-commutated converter always takes Q.**
 ```
 
 ## Dual converter
@@ -158,10 +166,12 @@ The **average** voltages match, but the **instantaneous** voltages of the two co
 A dual converter working with circulating current.
 :::find
 Its effect on current reversal.
+:::idea Both work all the time, so the motor current can change its direction without a pause.
 :::step Both converters conduct all the time
 no waiting for the current to die out
 :::answer
 **It allows smooth reversal of load current with improved speed of response.** The reactor limits the circulating current; it does not stop it.
+:::remember **Quick, but needs a reactor.**
 ```
 
 ```example Worked example 6: firing angles of a dual converter for a motor
@@ -169,6 +179,7 @@ no waiting for the current to die out
 220 V, 1400 rpm, 40 A separately excited dc motor, $R_a = 0.4$ Ω; single-phase circulating-current dual converter on 220 V ac. Motoring at 50 % rated torque and 1000 rpm.
 :::find
 Firing angles of the two converters.
+:::idea Both must give the same average voltage.
 :::step Back emf at rated speed
 $E = 220 - 40\times0.4 = 204$ V
 :::step At 1000 rpm (same field)
@@ -181,6 +192,7 @@ $0.9\times220\cos\alpha_1 = 198\cos\alpha_1 = 153.7$, so $\cos\alpha_1 = 0.776$ 
 $\alpha_2 = 180° - 39.1° = 140.9°$
 :::answer
 **About 39° and 141°.**
+:::remember **α₁ + α₂ = 180°.**
 ```
 
 ```watchout

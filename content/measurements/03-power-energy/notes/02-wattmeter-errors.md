@@ -26,6 +26,7 @@ Either way the meter reads a little **high**.
 200 V, 20 A, unity-pf load; CC resistance 0.02 Ω; PC resistance 1000 Ω connected on the supply side.
 :::find
 Error in the reading.
+:::idea One of the coils is always measured with the load. Choose the side where the extra is small.
 :::step True power
 $200\times20 = 4000$ W
 :::step Extra: CC loss $I^2R_{CC} = 20^2\times0.02$
@@ -34,6 +35,7 @@ $400\times0.02 = 8$ W
 $8/4000 = 0.002$
 :::answer
 The meter reads **0.2 % more**. (Load side would add $200^2/1000 = 40$ W, i.e. 1 % more; so the supply-side connection is the better one here.)
+:::remember **Large current: PC on the load side; small current: PC on the supply side.** But always compare I²R_cc with V²/R_pc.
 ```
 
 ### Compensated wattmeter
@@ -68,12 +70,14 @@ At unity pf, $\tan\phi = 0$ and there is no error. At pf 0.1, $\tan\phi$ is abou
 $\beta = 0.5^\circ$ ($\tan\beta = 0.0087$).
 :::find
 Error at pf 1 and pf 0.1.
+:::idea The pressure coil's small angle hardly matters when φ is small. At low pf the cosine is steep, and it matters much.
 :::step pf 1: $\tan0^\circ = 0$
 error $0$
 :::step pf 0.1: $\phi = 84.3^\circ$, $\tan\phi = 10$
 $10\times0.0087 = 0.087$
 :::answer
 No error at unity pf, but **8.7 %** at pf 0.1.
+:::remember **Error = tan φ · tan β.**
 ```
 
 **Cure:** a small capacitor across part of the series resistance. Its lead cancels the coil's lag, and the PC circuit behaves like a pure resistance.
@@ -101,12 +105,14 @@ $$\text{Multiplying factor} = \frac{V_{range}\times I_{range}\times\text{rated p
 LPF wattmeter, rated pf 0.2; used on 150 V and 10 A; scale has 150 divisions.
 :::find
 Multiplying factor.
+:::idea How many watts does full scale stand for? Then divide by the divisions.
 :::step Full-scale power
 $150\times10\times0.2 = 300$ W
 :::step Watts per division
 $300/150 = 2$
 :::answer
 2: multiply each reading by 2.
+:::remember **MF = V·I·cos φ/divisions.**
 ```
 
 ## Calibration and phantom loading

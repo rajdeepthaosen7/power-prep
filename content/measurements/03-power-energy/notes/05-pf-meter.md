@@ -53,6 +53,7 @@ $$P = \frac{V_1^2 - V_2^2 - V_3^2}{2R}, \qquad \cos\phi = \frac{V_1^2 - V_2^2 - 
 An RL load is fed through a 2 Ω resistor. The voltmeters read 200 V (source), 9 V (resistor) and 199 V (load). Find the power taken by the load.
 :::given $\given{V_1 = 200}$ V, $\given{V_2 = 9}$ V, $\given{V_3 = 199}$ V, $\given{R = 2\ \Omega}$
 :::find $P$
+:::idea Three voltages make a triangle, and its angle is the load's angle. No wattmeter is needed.
 :::step Difference of the two big squares: $(a - b)(a + b)$.
 $200^2 - 199^2 = 1 \times 399 = 399$
 :::step Take away $V_2^2$.
@@ -61,6 +62,7 @@ $399 - 81 = 318$
 $318/4 = 79.5$ W
 :::answer $\ans{79.5\ \text{W}}$
 The current is $9/2 = 4.5$ A, so the pf is $79.5/(199 \times 4.5) \approx 0.09$: a nearly pure inductor.
+:::remember **P = (V₁² − V₂² − V₃²)/2R.** Use a² − b² = (a − b)(a + b).
 ```
 
 The weak point shows in this example. The answer comes from the small difference of large squares, so a 1 V mistake in one reading ruins it. That is why the method is used only when no wattmeter is at hand. It works best when $V_2$ and $V_3$ are about equal.

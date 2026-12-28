@@ -72,6 +72,7 @@ $$u = Ri_L + L\frac{di_L}{dt} + v_C \quad\Rightarrow\quad \dot x_2 = -\frac{1}{L
 $R = 3\ \Omega$, $L = 1$ H, capacitance $0.5$ F; output = capacitor voltage.
 :::find
 $A$, $B$, $C$, $D$.
+:::idea The states are what stores energy: capacitor voltage and coil current.
 :::step $\dot x_1 = x_2/C$, with capacitance 0.5 F
 $\dot x_1 = x_2/0.5 = 2x_2$
 :::step $\dot x_2 = -x_1/L - (R/L)x_2 + u/L$, with $L = 1$ and $R = 3$
@@ -82,6 +83,7 @@ $A = \begin{bmatrix}0 & 2\\ -1 & -3\end{bmatrix}$, $B = \begin{bmatrix}0\\1\end{
 $C = [1\ \ 0]$, $D = 0$
 :::answer
 $\ans{\dot x = \begin{bmatrix}0 & 2\\ -1 & -3\end{bmatrix}x + \begin{bmatrix}0\\1\end{bmatrix}u,\ \ y = [1\ \ 0]\,x}$. Sense check of units: $2x_2$ is ampere ÷ farad = volt per second, the right unit for $\dot v_C$ ✓.
+:::remember **One equation for each slope.**
 ```
 
 ### Drawing the state block diagram
@@ -107,6 +109,7 @@ These are called **phase variables**. Then:
 $\ddot y + 3\dot y + 2y = u$.
 :::find
 A state model.
+:::idea Take y and its derivative as states.
 :::step Choose $x_1 = y$, $x_2 = \dot y$
 $\dot x_1 = x_2$
 :::step From the equation
@@ -117,6 +120,7 @@ $A = \begin{bmatrix}0 & 1\\ -2 & -3\end{bmatrix}$, $B = \begin{bmatrix}0\\1\end{
 $s^2 + 3s + 2 = (s + 1)(s + 2)$
 :::answer
 **Phase-variable (companion) form;** eigenvalues $\ans{-1,\ -2}$, the same as the roots of $s^2 + 3s + 2$ ✓.
+:::remember **First row 0 1, last row the coefficients with minus, turned round.**
 ```
 
 ![Phase-variable block diagram: a chain of two integrators with the coefficients fed back](fig:ct7-phase-sbd)
@@ -136,6 +140,7 @@ $$A = \begin{bmatrix}0 & 1 & 0 & \cdots & 0\\ 0 & 0 & 1 & \cdots & 0\\ \vdots & 
 $\dddot y + 6\ddot y + 11\dot y + 6y = 6u$.
 :::find
 $A$ in phase-variable form, and its eigenvalues.
+:::idea For a companion matrix nothing need be computed: the equation is the characteristic equation.
 :::step Superdiagonal of 1s, last row $= -a_0, -a_1, -a_2$
 $A = \begin{bmatrix}0 & 1 & 0\\ 0 & 0 & 1\\ -6 & -11 & -6\end{bmatrix}$, $B = \begin{bmatrix}0\\0\\6\end{bmatrix}$
 :::step Characteristic equation = the left side of the equation with $s$ for each derivative
@@ -146,6 +151,7 @@ $0$, so $(s + 1)$ is a factor
 $(s + 1)(s^2 + 5s + 6) = (s + 1)(s + 2)(s + 3)$
 :::answer
 Eigenvalues $\ans{-1,\ -2,\ -3}$. Sense check: their sum $-6$ equals the trace $0 + 0 - 6$ ✓ (the reason comes below).
+:::remember **Sum of eigenvalues = trace.**
 ```
 
 ## From the state model to the transfer function
@@ -173,6 +179,7 @@ $$\begin{bmatrix}p & q\\ r & t\end{bmatrix}^{-1} = \frac{1}{pt - qr}\begin{bmatr
 $A = \begin{bmatrix}0 & 2\\ -1 & -3\end{bmatrix}$, $B = \begin{bmatrix}0\\1\end{bmatrix}$, $C = [1\ \ 0]$, $D = 0$.
 :::find
 $G(s) = V_C(s)/U(s)$.
+:::idea Turn the matrix (sI − A) round, then B picks a column and C a row.
 :::step $sI - A$
 $\begin{bmatrix}s & -2\\ 1 & s + 3\end{bmatrix}$
 :::step Determinant $= s(s + 3) - (-2)(1)$
@@ -185,6 +192,7 @@ $(sI - A)^{-1}B = \dfrac{1}{s^2 + 3s + 2}\begin{bmatrix}2\\ s\end{bmatrix}$
 $G(s) = \dfrac{2}{s^2 + 3s + 2}$
 :::answer
 $\ans{G(s) = \dfrac{2}{(s + 1)(s + 2)}}$. Sense check with circuit theory: $\dfrac{1/LC}{s^2 + (R/L)s + 1/LC} = \dfrac{2}{s^2 + 3s + 2}$ ✓.
+:::remember **G = C(sI − A)⁻¹B + D. 2×2: swap the diagonal, turn the other signs.**
 ```
 
 ## Why the poles are the eigenvalues of A
@@ -221,6 +229,7 @@ $$\det(sI - PAP^{-1}) = \det\big(P(sI - A)P^{-1}\big) = \det P\cdot\det(sI - A)\
 RLC model $A = \begin{bmatrix}0 & 2\\ -1 & -3\end{bmatrix}$, $B = \begin{bmatrix}0\\1\end{bmatrix}$. New states $z_1 = v_C$, $z_2 = \dot v_C = 2i_L$, so $P = \begin{bmatrix}1 & 0\\ 0 & 2\end{bmatrix}$.
 :::find
 The new model $PAP^{-1}$, $PB$.
+:::idea Other names for the states, the same circuit.
 :::step $P^{-1}$ (invert each diagonal entry)
 $\begin{bmatrix}1 & 0\\ 0 & 0.5\end{bmatrix}$
 :::step $AP^{-1}$: second column times 0.5
@@ -231,6 +240,7 @@ $\begin{bmatrix}0 & 1\\ -2 & -3\end{bmatrix}$
 $\begin{bmatrix}0\\2\end{bmatrix}$
 :::answer
 $\ans{\bar A = \begin{bmatrix}0 & 1\\ -2 & -3\end{bmatrix}}$: the phase-variable form of $\ddot y + 3\dot y + 2y = 2u$. A different matrix, but the same eigenvalues −1 and −2 ✓.
+:::remember **Eigenvalues and G stay.**
 ```
 
 ## Trace and determinant: two quick checks
@@ -255,6 +265,7 @@ For a **triangular or diagonal** $A$, $\det(sI - A) = (s - a_{11})(s - a_{22})\c
 (a) $A = \begin{bmatrix}0 & 1\\ -6 & -5\end{bmatrix}$; (b) $A = \begin{bmatrix}-3 & 7\\ 0 & -2\end{bmatrix}$.
 :::find
 The eigenvalues.
+:::idea For 2×2 one only needs sum and product.
 :::step (a) trace
 $0 + (-5) = -5$
 :::step (a) determinant
@@ -265,6 +276,7 @@ $-2$ and $-3$
 $-3$ and $-2$
 :::answer
 (a) $\ans{-2,\ -3}$; (b) $\ans{-3,\ -2}$ (the 7 above the diagonal does not matter).
+:::remember **Trace = sum, determinant = product. Triangular: read the diagonal.**
 ```
 
 ## Controllability and observability
@@ -310,12 +322,14 @@ For one input and $n = 2$: controllable $\Leftrightarrow \det[B\ \ AB] \ne 0$.
 $A = \begin{bmatrix}-1 & 0\\ 0 & -2\end{bmatrix}$, $B = \begin{bmatrix}1\\0\end{bmatrix}$.
 :::find
 Is it controllable?
+:::idea Can the input push every state, even if by a detour?
 :::step $AB$
 $\begin{bmatrix}-1\\0\end{bmatrix}$
 :::step $Q_c = \begin{bmatrix}1 & -1\\ 0 & 0\end{bmatrix}$, determinant
 $0$ → rank 1
 :::answer
 **Not controllable**: $B$ and $AB$ both lie along $x_1$; the input never reaches $x_2$ (diagonal form, second row of $B$ is zero ✓).
+:::remember **det[B AB] ≠ 0.** A zero in B on the diagonal form: not reachable.
 ```
 
 ```example A non-diagonal check of both
@@ -323,6 +337,7 @@ $0$ → rank 1
 $A = \begin{bmatrix}0 & 1\\ -2 & -3\end{bmatrix}$, $B = \begin{bmatrix}0\\1\end{bmatrix}$, $C = [2\ \ 1]$.
 :::find
 Controllability and observability.
+:::idea Controllable: does the input reach it. Observable: does it show at the output.
 :::step $AB$ = second column of $A$
 $\begin{bmatrix}1\\ -3\end{bmatrix}$
 :::step $\det[B\ \ AB] = \det\begin{bmatrix}0 & 1\\ 1 & -3\end{bmatrix}$
@@ -333,6 +348,7 @@ $[2\times0 + 1\times(-2)\ \ \ \ 2\times1 + 1\times(-3)] = [-2\ \ -1]$
 $2\times(-1) - 1\times(-2) = 0$ → not observable
 :::answer
 $\ans{\text{controllable, but not observable}}$. The next section shows what is hiding.
+:::remember **det[C; CA] = 0: a pole is cancelled in G.**
 ```
 
 ### The link with pole–zero cancellation

@@ -13,11 +13,13 @@ Statistics works the other way round from probability: we have data and want to 
 Find the mean, median and mode of 4, 7, 2, 7, 9, 3.
 :::given sorted data: 2, 3, 4, 7, 7, 9 ($n = 6$)
 :::find mean, median, mode
+:::idea Put them in a row first.
 :::step Mean.
 $\dfrac{32}{6} \approx 5.33$
 :::step Median: average of the 3rd and 4th values.
 $\dfrac{4 + 7}{2} = 5.5$
 :::answer $\ans{\text{mean} \approx 5.33, \; \text{median} = 5.5, \; \text{mode} = 7}$
+:::remember **Median: middle one; even number → mean of the middle two.**
 ```
 
 ## Spread: variance and standard deviation
@@ -33,18 +35,22 @@ $\dfrac{4 + 7}{2} = 5.5$
 Find the standard deviation of 2, 4, 6, 8.
 :::given $\bar x = 5$
 :::find $\sigma$
+:::idea How far is each one from the middle? Square, average, root.
 :::step Squares of the differences from the mean.
 $9 + 1 + 1 + 9 = 20$
 :::answer $\ans{\sigma^2 = \dfrac{20}{4} = 5, \; \sigma = \sqrt5 \approx 2.24}$
+:::remember **Of the whole data: divide by n.**
 ```
 
 ```example Worked example 3: stacking independent pieces
 A stack has 50 independent plates. Each is 2 mm thick on average with variance 0.01 mm$^2$. Find the mean and standard deviation of the stack height.
 :::given 50 independent parts, each with mean 2 and variance 0.01
 :::find mean and $\sigma$ of the total
+:::idea Lengths add, and so do the variances, never the sigmas.
 :::step Means add and variances add.
 mean $= 100$ mm, $\quad$ variance $= 50 \times 0.01 = 0.5$
 :::answer $\ans{\text{mean} = 100 \text{ mm}, \; \sigma = \sqrt{0.5} \approx 0.71 \text{ mm}}$
+:::remember **σ_total = σ√n.**
 ```
 
 ## Estimating from a sample
@@ -66,9 +72,11 @@ mean $= 100$ mm, $\quad$ variance $= 50 \times 0.01 = 0.5$
 Noise samples have true mean 0 and variance $\sigma^2$. From 100 samples we compute $A = \dfrac{1}{100}\sum x_i^2$ and $B = \dfrac{1}{99}\sum x_i^2$. Which is unbiased?
 :::given $E[x_i^2] = \sigma^2$ because the mean is 0
 :::find $E[A]$ and $E[B]$
+:::idea The n − 1 is only there because we usually must guess the mean.
 :::step Expectation of a sum.
 $E\left[\sum x_i^2\right] = 100\sigma^2$
 :::answer $\ans{E[A] = \sigma^2 \text{ (unbiased)}, \; E[B] = \tfrac{100}{99}\sigma^2}$. The $n - 1$ rule is only for when the mean is estimated from the same data.
+:::remember **True mean known → n.**
 ```
 
 ## Correlation and regression
@@ -85,9 +93,11 @@ $E\left[\sum x_i^2\right] = 100\sigma^2$
 The regression slopes are $b_{yx} = 0.8$ and $b_{xy} = 0.45$. Find $r$.
 :::given both slopes are positive
 :::find $r$
+:::idea r is the geometric mean of the two slopes.
 :::step $r^2 = 0.8 \times 0.45$.
 $r^2 = 0.36$
 :::answer $\ans{r = +0.6}$ (positive, like the slopes).
+:::remember **r² = b_yx·b_xy, sign of the slopes.**
 ```
 
 ```remember

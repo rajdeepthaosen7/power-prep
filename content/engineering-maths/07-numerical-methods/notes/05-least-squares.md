@@ -22,34 +22,42 @@ Measured points never lie exactly on a line. The **least-squares line** is the l
 Fit $y = a + bx$ to $(1, 2), (2, 3), (3, 5), (4, 6)$.
 :::given $n = 4$, $\sum x = 10$, $\sum y = 16$, $\sum xy = 2 + 6 + 15 + 24 = 47$, $\sum x^2 = 30$
 :::find $a$ and $b$
+:::idea The line that lies as near as possible to all points.
 :::step $b = \dfrac{4(47) - 10(16)}{4(30) - 10^2} = \dfrac{188 - 160}{120 - 100} = 1.4$.
 $a = \bar y - b\bar x = 4 - 1.4(2.5) = 0.5$.
 :::answer $\ans{y = 0.5 + 1.4x}$
+:::remember **b = (nΣxy − ΣxΣy)/(nΣx² − (Σx)²), a = ȳ − b x̄.**
 ```
 
 ```example Worked example 2: the symmetric shortcut
 Fit a line to $(-2, 1), (-1, 2), (0, 4), (1, 5), (2, 8)$.
 :::given $\sum x = 0$, $\sum y = 20$, $\sum xy = -2 - 2 + 0 + 5 + 16 = 17$, $\sum x^2 = 10$
 :::find $a$ and $b$
+:::idea If the x are symmetric about 0, much falls away.
 :::step $b = \dfrac{17}{10} = 1.7$, $a = \bar y = \dfrac{20}{5} = 4$.
 :::answer $\ans{y = 4 + 1.7x}$
+:::remember **b = Σxy/Σx², a = ȳ.**
 ```
 
 ```example Worked example 3: a line through the origin
 A resistor gives $(I, V) = (1, 2.1), (2, 3.9), (3, 6.2)$. Fit $V = RI$.
 :::given $\sum IV = 2.1 + 7.8 + 18.6 = 28.5$, $\sum I^2 = 14$
 :::find $R$
+:::idea A line through zero needs only one number.
 :::step $R = \dfrac{28.5}{14}$.
 :::answer $\ans{R \approx 2.04}$
+:::remember **R = ΣIV/ΣI².**
 ```
 
 ```example Worked example 4: how good is the fit?
 Find the sum of squared residuals for the line $y = 0.5 + 1.4x$ of Worked example 1.
 :::given predicted values $1.9, 3.3, 4.7, 6.1$ at $x = 1, 2, 3, 4$
 :::find $S$
+:::idea How far is each point from the line? Square, so that plus and minus don't cancel.
 :::step Residuals: $2 - 1.9 = 0.1$, $3 - 3.3 = -0.3$, $5 - 4.7 = 0.3$, $6 - 6.1 = -0.1$.
 $S = 0.01 + 0.09 + 0.09 + 0.01 = 0.2$.
 :::answer $\ans{S = 0.2}$. The residuals add up to zero, as they always do for the least-squares line.
+:::remember **S = Σ(y − line)²; the residuals themselves add to 0.**
 ```
 
 ```remember

@@ -55,6 +55,7 @@ Check the ratio: $P_g : P_{cu2} : P_m = \frac1s : 1 : \frac{1-s}{s}$. Multiply e
 A motor has $\given{R_2' = 0.5\ \Omega}$ per phase and runs at slip $\given{0.04}$. Find the resistance that represents the load, and the share of the air-gap power lost in the rotor copper.
 :::given $R_2' = 0.5\ \Omega$, $s = 0.04$
 :::find $\find{R_2'(1-s)/s}$ and $\find{P_{cu2}/P_g}$
+:::idea Pretend the rotor stands still and hang a resistor on it that eats as much as the load.
 :::step $1 - s$
 $1 - 0.04 = 0.96$
 :::step $(1 - s)/s$
@@ -66,6 +67,7 @@ $0.5 \div 0.04 = 12.5\ \Omega$
 :::step Share lost in copper $= R_2' \div (R_2'/s)$
 $0.5 \div 12.5 = 0.04$
 :::answer $\ans{12\ \Omega;\ 4\ \%}$ of the air-gap power is rotor copper loss, which is just $s$, as expected.
+:::remember **R₂(1 − s)/s = load, R₂ = copper, together R₂/s.**
 ```
 
 ```remember
@@ -124,6 +126,7 @@ Subtract the DC-measured $R_1$ to get $R_2'$. The test cannot split $X_1 + X_2'$
 A $\given{400\ \text{V}}$, 50 Hz, 4-pole, star-connected motor takes $\given{6\ \text{A}}$ and $\given{600\ \text{W}}$ at no load and rated voltage. Its stator resistance is $\given{R_1 = 0.5\ \Omega}$ per phase, and the extended curve gave friction and windage of $\given{150\ \text{W}}$. Find the core loss, the no-load power factor and the magnetising reactance.
 :::given $V_L = 400$ V, $I_0 = 6$ A, $P_0 = 600$ W, $R_1 = 0.5\ \Omega$, F and W $= 150$ W
 :::find core loss, $\find{\cos\phi_0}$, $\find{X_m}$
+:::idea Empty, the motor only needs watts for iron, friction and a little copper. Take off what is known.
 :::step Stator copper loss $= 3I_0^2R_1 = 3\times36\times0.5$
 $54$ W
 :::step Core loss $= 600 - 54 - 150$
@@ -141,12 +144,14 @@ $230.9$ V
 :::step $X_m = V_{ph}/I_m$
 $230.9 \div 5.94 = 38.9\ \Omega$
 :::answer $\ans{396\ \text{W};\ 0.144\ \text{lagging};\ 38.9\ \Omega}$. Sense check: a no-load pf of about 0.1 to 0.2 is exactly what the air gap leads us to expect.
+:::remember **Core = P₀ − copper − friction.** pf 0.1 to 0.2.
 ```
 
 ```example Worked example 3: blocked-rotor test
 The same motor, with the rotor locked, takes rated current $\given{20\ \text{A}}$ and $\given{1200\ \text{W}}$ at $\given{100\ \text{V}}$ (line). Find $R_2'$ and $X_1 + X_2'$.
 :::given $V_{sc} = 100$ V (line), $I_{sc} = 20$ A, $P_{sc} = 1200$ W, star, $R_1 = 0.5\ \Omega$
 :::find $\find{R_2'}$ and $\find{X_1 + X_2'}$
+:::idea Locked, it is like the short-circuit test of a transformer.
 :::step Phase voltage $= 100 \div 1.732$
 $57.74$ V
 :::step $Z = 57.74 \div 20$
@@ -162,6 +167,7 @@ $7.333$
 :::step $X_1 + X_2' = \sqrt{7.333}$
 $2.708\ \Omega$
 :::answer $\ans{R_2' = 0.5\ \Omega,\ X_1 + X_2' = 2.708\ \Omega}$ (so $X_1 = X_2' = 1.354\ \Omega$). We use this motor again below.
+:::remember **R = P/3I², Z = V/I, X by Pythagoras.** Phase voltage!
 ```
 
 ## The torque equation
@@ -204,6 +210,7 @@ Why $V^2$? The flux is proportional to $V$, so the rotor emf $E_2$ is proportion
 Use the motor of examples 2 and 3: $\given{400\ \text{V}}$ (star, so $V = 230.9$ V per phase), 4-pole, 50 Hz, $\given{R_1 = R_2' = 0.5\ \Omega}$, $\given{X_1 + X_2' = 2.708\ \Omega}$. Find the rotor current and torque at slip $\given{0.04}$.
 :::given $V = 230.9$ V, $R_1 = 0.5\ \Omega$, $R_2' = 0.5\ \Omega$, $X_1 + X_2' = 2.708\ \Omega$, $s = 0.04$
 :::find $\find{I_2'}$ and $\find{T}$
+:::idea One series circuit gives the current. The watts in R₂/s cross the air gap and make torque.
 :::step $R_2'/s = 0.5 \div 0.04$
 $12.5\ \Omega$
 :::step Series resistance $R_1 + R_2'/s$
@@ -223,6 +230,7 @@ $157.08$ rad/s
 :::step $T = P_g/\omega_s$
 $11\,340 \div 157.08 = 72.2$ N·m
 :::answer $\ans{I_2' = 17.4\ \text{A},\ T = 72.2\ \text{N·m}}$. Sense check: mechanical output $= (1 - s)P_g = 0.96\times11.34 = 10.9$ kW, a sensible rating for a motor drawing about 20 A at 400 V.
+:::remember **T = 3I²(R₂/s)/ω_s.**
 ```
 
 ## The torque–slip curve
@@ -303,6 +311,7 @@ Again $R_2'$ does not appear. Put $R_1 = 0$ and $X_1 = 0$, and both results shri
 For the motor of example 4 ($\given{R_1 = R_2' = 0.5\ \Omega}$, $\given{X_1 + X_2' = 2.708\ \Omega}$, $\given{V = 230.9\ \text{V}}$, $\omega_s = 157.08$ rad/s), find $s_m$ and $T_{max}$ including the stator impedance.
 :::given $R_1 = 0.5$, $R_2' = 0.5$, $X = 2.708\ \Omega$, $V = 230.9$ V
 :::find $\find{s_m}$, $\find{T_{max}}$
+:::idea Torque is highest when the rotor branch matches what stands before it.
 :::step $Z_1 = \sqrt{R_1^2 + X^2} = \sqrt{0.25 + 7.333}$
 $\sqrt{7.583} = 2.754\ \Omega$
 :::step $s_m = R_2'/Z_1$
@@ -318,6 +327,7 @@ $24\,577$ W (this is the largest air-gap power)
 :::step Divide by $\omega_s$
 $24\,577 \div 157.08 = 156.5$ N·m
 :::answer $\ans{s_m = 0.18,\ T_{max} = 156.5\ \text{N·m}}$, about 2.2 times the torque at $s = 0.04$ (72.2 N·m). A breakdown torque of 2 to 2.5 times full-load torque is typical.
+:::remember **s_m = R₂/√(R₁² + X²). T_max does not contain R₂.**
 ```
 
 ### Why slip-ring motors exist
@@ -351,6 +361,7 @@ These need no voltages or constants at all, only slips. That makes them favourit
 A rotor has $\given{R_2 = 0.1\ \Omega}$ and $\given{X_2 = 0.5\ \Omega}$ per phase at standstill. Find the slip at maximum torque and the ratio $T_{start}/T_{max}$.
 :::given $R_2 = 0.1\ \Omega$, $X_2 = 0.5\ \Omega$
 :::find $\find{s_m}$ and $\find{T_{st}/T_{max}}$
+:::idea The whole curve hangs on one number, s_m. At start put s = 1.
 :::step $\fx{s_m = R_2/X_2}$
 $0.1 \div 0.5 = 0.2$
 :::step $\fx{T_{st}/T_{max} = 2s_m/(1 + s_m^2)}$. Top: $2 \times 0.2$
@@ -360,12 +371,14 @@ $1.04$
 :::step Divide
 $0.4 \div 1.04 = 0.385$
 :::answer $\ans{s_m = 0.2;\ T_{st} = 38.5\ \%\ \text{of}\ T_{max}}$. For maximum torque at start, make the rotor resistance equal $X_2 = 0.5\ \Omega$: add $0.4\ \Omega$ externally (slip-ring motor only).
+:::remember **T_st/T_max = 2s_m/(1 + s_m²).**
 ```
 
 ```example Worked example 7: full-load torque as a fraction of maximum torque
 The same motor ($\given{s_m = 0.2}$) runs at full load with slip $\given{0.05}$. What fraction of the maximum torque is the full-load torque?
 :::given $s_m = 0.2$, $s = 0.05$
 :::find $\find{T_{fl}/T_{max}}$
+:::idea The same curve at the slip of full load.
 :::step $\fx{T/T_{max} = 2ss_m/(s^2 + s_m^2)}$. Top: $2 \times 0.05 \times 0.2$
 $0.02$
 :::step Bottom: $0.05^2 + 0.2^2$
@@ -373,12 +386,14 @@ $0.0025 + 0.04 = 0.0425$
 :::step Divide
 $0.02 \div 0.0425 = 0.47$
 :::answer $\ans{T_{fl} = 0.47\,T_{max}}$, so the motor can take a sudden overload of about twice full-load torque before it stalls.
+:::remember **T/T_max = 2/(s/s_m + s_m/s).**
 ```
 
 ```example Worked example 8: effect of a voltage dip
 A motor gives a maximum torque of $\given{250\ \text{N·m}}$ at rated voltage. The supply voltage falls by $\given{20\ \%}$. Find the new maximum torque and say what happens to the slip at maximum torque.
 :::given $T_{max} = 250$ N·m, $V \to 0.8V$
 :::find new $\find{T_{max}}$
+:::idea Lower voltage means less flux **and** less rotor current. So the torque falls with the square.
 :::step $\fx{T_{max} \propto V^2}$
 $0.8^2 = 0.64$
 :::step New maximum torque
@@ -386,6 +401,7 @@ $0.64 \times 250 = 160$ N·m
 :::step $s_m = R_2/X_2$ has no $V$ in it
 unchanged
 :::answer $\ans{160\ \text{N·m}}$; the slip at maximum torque stays the same.
+:::remember **T ∝ V²; s_m unchanged.**
 ```
 
 ```watchout
@@ -409,6 +425,7 @@ $$I_{start} = \frac{V}{\sqrt{(R_1 + R_2')^2 + (X_1 + X_2')^2}}$$
 For the same motor ($\given{V = 230.9\ \text{V}}$, $\given{R_1 + R_2' = 1.0\ \Omega}$, $\given{X_1 + X_2' = 2.708\ \Omega}$, $\given{R_2' = 0.5\ \Omega}$), find the starting current and starting torque at full voltage.
 :::given $V = 230.9$ V, $R_1 + R_2' = 1.0\ \Omega$, $X = 2.708\ \Omega$
 :::find $\find{I_{st}}$, $\find{T_{st}}$
+:::idea At s = 1 the motor is only its impedance: much current, little torque.
 :::step Impedance squared $= 1.0^2 + 2.708^2$
 $1 + 7.333 = 8.333$
 :::step Impedance $= \sqrt{8.333}$
@@ -422,6 +439,7 @@ $9600$ W
 :::step $T_{st} = 9600 \div 157.08$
 $61.1$ N·m
 :::answer $\ans{I_{st} = 80\ \text{A},\ T_{st} = 61.1\ \text{N·m}}$. Compared with example 4, the motor takes $80/17.4 = 4.6$ times the running current but gives less torque (61 against 72 N·m): most of the starting current is lagging and does little useful work.
+:::remember **Start: I = V/Z, T = 3I²R₂/ω_s.**
 ```
 
 ## Double-cage and deep-bar rotors

@@ -36,22 +36,26 @@ $$Z_s = \frac{Z_0 + 2Z_1}{3}, \qquad Z_m = \frac{Z_0 - Z_1}{3}$$
 A transposed line has $\given{X_s = 0.4\ \Omega/\text{km}}$ and $\given{X_m = 0.1\ \Omega/\text{km}}$. Find $X_1$ and $X_0$.
 :::given $X_s = 0.4$, $X_m = 0.1\ \Omega$/km
 :::find $X_1$ and $X_0$
+:::idea In balance the neighbours' currents add up to minus one's own, so they help. In step, they all hinder.
 :::step $X_1 = 0.4 - 0.1$
 $0.3\ \Omega$/km
 :::step $X_0 = 0.4 + 2\times0.1$
 $0.6\ \Omega$/km
 :::answer $\ans{X_1 = 0.3,\ X_0 = 0.6\ \Omega/\text{km}}$
+:::remember **X₁ = X_s − X_m, X₀ = X_s + 2X_m.**
 ```
 
 ```example Back from sequence to phase values
 A line has $\given{Z_1 = 15\ \Omega}$ and $\given{Z_0 = 48\ \Omega}$. Find $Z_s$ and $Z_m$.
 :::given $Z_1 = 15$, $Z_0 = 48\ \Omega$
 :::find $Z_s$ and $Z_m$
+:::idea The same two lines, turned round.
 :::step $Z_0 - Z_1 = 3Z_m$, so $Z_m = (48 - 15)/3$
 $11\ \Omega$
 :::step $Z_s = Z_1 + Z_m = 15 + 11$
 $26\ \Omega$
 :::answer $\ans{Z_s = 26\ \Omega,\ Z_m = 11\ \Omega}$
+:::remember **Z_m = (Z₀ − Z₁)/3.**
 ```
 
 ## Synchronous machines

@@ -20,6 +20,7 @@ Each chain from the + brush to the − brush is called a **parallel path**.
 A $\given{6}$-pole lap-wound generator (we will see in a moment that a lap winding has as many paths as poles) delivers $\given{I_a = 90\ \text{A}}$ at $\given{750\ \text{rpm}}$. Find the current in one conductor, and how often it reverses.
 :::given $P = 6$, lap, $I_a = 90$ A, $N = 750$ rpm
 :::find the conductor current $\find{I_c}$ and its frequency $\find{f}$
+:::idea The current splits over the parallel paths, as many as poles in a lap winding.
 :::step Parallel paths for a lap winding. $\fx{A = P}$
 $A = 6$
 :::step Share the current between the paths. $\fx{I_c = I_a/A}$
@@ -28,6 +29,7 @@ $I_c = 90 \div 6 = 15$ A
 $6 \times 750 = 4500$
 $4500 \div 120 = 37.5$ Hz
 :::answer $\ans{I_c = 15\ \text{A}}$, reversing $\ans{37.5}$ times a second. So each conductor only needs to be thick enough for 15 A, not 90 A.
+:::remember **Lap: A = P. Wave: A = 2.**
 ```
 
 ![The current in one conductor: +Ic in one path, −Ic in the next, with a quick reversal under each brush](fig:em2-conductor-current)
@@ -105,6 +107,7 @@ $C$ = number of commutator segments (= number of coils).
 A $\given{4}$-pole armature has (a) $\given{21}$ coils, (b) $\given{20}$ coils. Find the wave-winding commutator pitch.
 :::given $P = 4$, so $P/2 = 2$; (a) $C = 21$, (b) $C = 20$
 :::find $\find{y_c}$
+:::idea The wave must come back **beside** its start, not on it. So one coil more or less must be divisible by the pole pairs.
 :::step (a) Try $C + 1$. $\fx{y_c = (C \pm 1)/(P/2)}$
 $(21 + 1) \div 2 = 11$
 :::step (a) Try $C - 1$.
@@ -112,6 +115,7 @@ $(21 - 1) \div 2 = 10$
 :::step (b) Try both.
 $(20 + 1) \div 2 = 10.5$; $(20 - 1) \div 2 = 9.5$
 :::answer (a) $\ans{y_c = 11 \text{ or } 10}$: fine. (b) no whole number: a 20-coil armature cannot be wave-wound with all its coils. Designers then leave one coil unconnected, a **dummy coil**, kept only for mechanical balance, and wind the other 19.
+:::remember **y_c = (C ± 1)/(P/2) must be whole.**
 ```
 
 ```formula
@@ -178,6 +182,7 @@ Where does the SI form come from? Put $N = \dfrac{60\,\omega}{2\pi}$ into the eq
 A $\given{4}$-pole generator has a **wave**-wound armature with $\given{45}$ slots and $\given{16}$ conductors in each slot. The emf is $\given{300\ \text{V}}$ at $\given{1250\ \text{rpm}}$. Find the flux per pole.
 :::given $P = 4$, wave, 45 slots × 16 conductors, $E = 300$ V, $N = 1250$ rpm
 :::find the flux per pole $\find{\phi}$
+:::idea Volts of one path: conductors in it × what each gives. Turn the equation round for the flux.
 :::step Total conductors.
 $Z = 45 \times 16 = 720$
 :::step Paths for a wave winding.
@@ -192,12 +197,14 @@ $2880 \times 1250 = 3{,}600{,}000$
 :::step Divide.
 $36{,}000 \div 3{,}600{,}000 = 0.01$ Wb
 :::answer $\ans{\phi = 0.01\ \text{Wb} = 10\ \text{mWb}}$. Check with the SI form: $K = PZ/(2\pi A) = 2880/12.57 = 229.2$; $\omega = 2\pi \times 1250/60 = 130.9$ rad/s; $E = 229.2 \times 0.01 \times 130.9 = 300$ V ✓.
+:::remember **E = φZN/60 · P/A.**
 ```
 
 ```example Worked example 4: how many conductors?
 A $\given{6}$-pole **lap**-wound generator must give $\given{240\ \text{V}}$ at $\given{600\ \text{rpm}}$ with a flux of $\given{0.02\ \text{Wb}}$ per pole. How many armature conductors does it need?
 :::given $P = 6$, lap, $E = 240$ V, $N = 600$ rpm, $\phi = 0.02$ Wb
 :::find $\find{Z}$
+:::idea In lap P and A cancel, which makes it easy.
 :::step Paths for lap.
 $A = P = 6$
 :::step Turn the equation round. $\fx{Z = \dfrac{60\,A\,E}{P\,\phi\,N}}$
@@ -209,12 +216,14 @@ $0.12 \times 600 = 72$
 :::step Divide.
 $86{,}400 \div 72 = 1200$
 :::answer $\ans{Z = 1200\ \text{conductors}}$ (600 turns). Notice that for a lap winding $A = P$, so $P$ and $A$ cancel: $E = \phi ZN/60$. Check: $0.02 \times 1200 \times 600 / 60 = 240$ V ✓.
+:::remember **Lap: E = φZN/60.**
 ```
 
 ```example Worked example 5: lap instead of wave
 A $\given{4}$-pole machine gives $\given{200\ \text{V}}$ when its armature is wave-wound. The same conductors are now lap-connected, with the same flux and speed. Find the new emf.
 :::given $P = 4$; wave $E = 200$ V; same $Z$, $\phi$, $N$
 :::find the emf with a lap winding
+:::idea The same conductors in twice as many paths: each path is only half as long, so half the voltage.
 :::step Paths before and after.
 $A = 2$ (wave); $A = P = 4$ (lap)
 :::step Emf is proportional to $1/A$. Ratio of new to old:
@@ -222,12 +231,14 @@ $2 \div 4 = 0.5$
 :::step New emf.
 $200 \times 0.5 = 100$ V
 :::answer $\ans{100\ \text{V}}$. More paths means fewer conductors per path, so less voltage; but twice as many paths can carry twice the current, so the **power stays the same**. The copper is the same, so the power must be too.
+:::remember **Wave: volts. Lap: amperes. Power equal.**
 ```
 
 ```example Worked example 6: using E ∝ φN
 A generator gives $\given{220\ \text{V}}$ at $\given{1000\ \text{rpm}}$. Find the emf at $\given{1200\ \text{rpm}}$ if the flux is reduced by $\given{10\%}$.
 :::given $E_1 = 220$ V, $N_1 = 1000$ rpm, $N_2 = 1200$ rpm, $\phi_2 = 0.9\,\phi_1$
 :::find $\find{E_2}$
+:::idea Nothing else changes in the machine: only flux and speed. So multiply by both ratios.
 :::step Speed ratio.
 $1200 \div 1000 = 1.2$
 :::step Flux ratio.
@@ -236,6 +247,7 @@ $0.9$
 $220 \times 1.2 = 264$
 $264 \times 0.9 = 237.6$ V
 :::answer $\ans{E_2 = 237.6\ \text{V}}$. Sense check: speed up 20 %, flux down 10 %, so a net rise of about 8 % ($1.2 \times 0.9 = 1.08$) ✓.
+:::remember **E ∝ φN.**
 ```
 
 ## How the exam asks it

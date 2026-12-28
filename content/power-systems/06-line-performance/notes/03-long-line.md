@@ -120,12 +120,14 @@ A **cable** has its conductors very close together (small $D/r$, small log) and 
 Lossless line: $l = 1.6$ mH/km, $c = 10$ nF/km.
 :::find
 $Z_c$.
+:::idea The wave sees neither L nor C alone, only their balance.
 :::step Ratio $l/c = 1.6\times10^{-3}/(10\times10^{-9})$
 $1.6\times10^{5}$
 :::step Write it as a perfect square: $16\times10^4$
 $\sqrt{16\times10^4} = 4\times10^2$
 :::answer
 $Z_c = 400\ \Omega$. (Notice how $1.6\times10^5 = 16\times10^4$ makes the root easy without a calculator.)
+:::remember **Z_c = √(l/c): length does not matter.** About 400 Ω.
 ```
 
 The same formula works with whole-line values: $Z_c = \sqrt{Z/Y}$, where $Z$ = total series impedance and $Y$ = **total** shunt admittance. The length cancels in the ratio, so you get the same answer.
@@ -135,6 +137,7 @@ The same formula works with whole-line values: $Z_c = \sqrt{Z/Y}$, where $Z$ = t
 Nominal π: $Z = 100\angle80^\circ\ \Omega$; each shunt branch has reactance $3300\ \Omega$.
 :::find
 $|Z_c|$.
+:::idea The π has half of Y at each end. Take the whole.
 :::step One shunt branch is only $Y/2$
 $|Y/2| = 1/3300$ S
 :::step Total shunt admittance
@@ -145,6 +148,7 @@ $100\times3300/2 = 165000$
 $\sqrt{165000} \approx 406$
 :::answer
 $|Z_c| \approx 406\ \Omega$. Sense check: close to the usual 400 Ω of an overhead line.
+:::remember **Z_c = √(Z/Y), Y = 2 × one branch.**
 ```
 
 ## The propagation constant: how waves move along the line
@@ -179,6 +183,7 @@ Overhead line at 50 Hz: $v \approx 3\times10^5$ km/s, $\lambda \approx 6000$ km.
 Lossless line: $l = 1$ mH/km, $c = 11.1$ nF/km, 50 Hz.
 :::find
 $v$, $\beta$, $\lambda$ and $Z_c$.
+:::idea From l and c come speed, wavelength and Z_c. Without losses it is the speed of light.
 :::step $lc = 10^{-3}\times11.1\times10^{-9}$
 $11.1\times10^{-12} = 1.11\times10^{-11}$
 :::step $\sqrt{lc}$ (note $1.11\times10^{-11} = 11.1\times10^{-12}$, and $\sqrt{11.1}\approx3.33$)
@@ -193,6 +198,7 @@ $6000$ km
 $300\ \Omega$
 :::answer
 $v = 3\times10^5$ km/s, $\beta \approx 1.05\times10^{-3}$ rad/km, $\lambda = 6000$ km, $Z_c = 300\ \Omega$.
+:::remember **v = 1/√(lc), λ = v/f = 6000 km.**
 ```
 
 ## What the long-line equations tell us at no load
@@ -204,6 +210,7 @@ At no load $I_R = 0$, so $V_S = \cos(\beta\ell)\,V_R$ for a lossless line, and $
 The line of the example above, 300 km long, $V_S = 400$ kV, no load.
 :::find
 $V_R$.
+:::idea The voltage along an empty line follows a cosine backward: highest at the open end.
 :::step $\beta\ell = 1.047\times10^{-3}\times300$
 $0.314$ rad
 :::step In degrees ($\pi$ rad = 180°, and $0.314 = \pi/10$)
@@ -214,6 +221,7 @@ $0.951$
 $420.6$ kV
 :::answer
 About 421 kV, a rise of about 5 %. Topic 4 explains where this rise comes from.
+:::remember **V_R = V_S/cos βl. 0.06° per km.**
 ```
 
 ## The equivalent π: a lumped circuit that is exact

@@ -44,6 +44,7 @@ $$V = I\times\frac{Z_c}{2}, \qquad \text{each wave carries } \frac{I}{2}\ \text{
 Stroke current 10 kA (peak); $Z_c = 250\ \Omega$.
 :::find
 Over-voltage of the travelling waves.
+:::idea The stroke pushes its current both ways; it sees two lines side by side.
 :::step The line seen from the stroke point: two $Z_c$ in parallel
 $250/2 = 125\ \Omega$
 :::step Voltage $= 10\ \text{kA}\times125\ \Omega$
@@ -52,6 +53,7 @@ $10\,000\times125$ V
 $1250$ kV
 :::answer
 1250 kV, travelling both ways, each wave carrying 5 kA. Check: $5\ \text{kA}\times250\ \Omega = 1250$ kV ✓. Even a modest stroke gives a voltage far above the line's normal voltage, which is why lines need earth wires and arresters.
+:::remember **V = I·Z_c/2.**
 ```
 
 ## What happens at a junction
@@ -127,12 +129,14 @@ A capacitor at the end makes the voltage rise **slowly**. That is why surge capa
 A 1 pu step wave reaches a line terminated in a reactor.
 :::find
 Voltage across the reactor at the instant the wave arrives.
+:::idea A coil lets no current start at once, so in the first moment it is like an open end.
 :::step Reactor at the first instant behaves like an open end
 $\Gamma = +1$
 :::step Voltage = incident + reflected
 $1 + 1 = 2$ pu
 :::answer
 2 pu (then it decays towards zero with time constant $L/Z_1$).
+:::remember **Coil: first open (2V). Capacitor: first short (0).**
 ```
 
 ```example Matched end
@@ -140,10 +144,12 @@ $1 + 1 = 2$ pu
 $Z_1 = 300\ \Omega$ terminated in a 300 Ω resistor.
 :::find
 Reflection coefficient.
+:::idea The wave meets the same Z as before and notices no end.
 :::step $\Gamma = (300 - 300)/(300 + 300)$
 $0$
 :::answer
 0: the wave is fully absorbed, nothing comes back.
+:::remember **R = Z_c: no reflection.**
 ```
 
 ```example Overhead line meets a cable
@@ -151,6 +157,7 @@ $0$
 Line $Z_1 = 400\ \Omega$, cable $Z_2 = 100\ \Omega$, incoming surge 50 kV.
 :::find
 Transmitted and reflected waves.
+:::idea The cable is a low-Z road, so most of the voltage is thrown back.
 :::step $\tau = 2\times100/(400 + 100)$
 $200/500 = 0.4$
 :::step Transmitted
@@ -161,6 +168,7 @@ $-300/500 = -0.6$
 $-0.6\times50 = -30$ kV
 :::answer
 20 kV goes into the cable; −30 kV comes back. Check: $50 + (-30) = 20$ ✓ (same voltage both sides).
+:::remember **τ = 2Z₂/(Z₁ + Z₂), Γ = τ − 1.**
 ```
 
 ## Many reflections: the Bewley lattice diagram
@@ -174,6 +182,7 @@ On a line of finite length, the reflected wave travels back to the source end an
 A source of EMF $E$ with internal resistance $R_s = Z_c/3$ is switched onto an open-ended line. The travel time along the line is $T$.
 :::find
 The voltage at the open end over time.
+:::idea The wave runs to and fro; each end gives it back with its own factor. Add up at the open end.
 :::step Wave launched: the source sees $Z_c$, so by the potential divider $V = E\,\dfrac{Z_c}{Z_c + Z_c/3}$
 $V = \tfrac34E$; take $V = 100$ kV, so $E = 133.3$ kV
 :::step Source-end reflection coefficient $\Gamma_S = \dfrac{R_s - Z_c}{R_s + Z_c} = \dfrac{1/3 - 1}{1/3 + 1}$
@@ -188,6 +197,7 @@ $100 + 50 = 150$ kV
 $150 - 25 = 125$ kV
 :::answer
 200, 100, 150, 125, … The swings shrink by half each round trip, and the voltage settles at **133.3 kV**, which is the source EMF $E$, as it must be: in the end no current flows into an open line, so the source's internal resistance drops nothing. For a 300 km overhead line, $T = 300/(3\times10^5)$ s $= 1$ ms, so all this is over in about 10 ms.
+:::remember **Open end doubles each arriving wave. End value: plain divider.**
 ```
 
 ## Protecting equipment from surges

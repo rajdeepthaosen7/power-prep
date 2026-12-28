@@ -36,12 +36,14 @@ The balance does **not** depend on frequency.
 $R_2 = 1000\ \Omega$, $R_3 = 500\ \Omega$, $C_4 = 0.5\ \mu$F, $R_4 = 1000\ \Omega$.
 :::find
 $L_1$ and $R_1$.
+:::idea The capacitor stands **across** the coil in the bridge and wipes out its lag. The two balances do not disturb each other and need no frequency.
 :::step $L_1 = 1000\times500\times0.5\times10^{-6}$
 $0.25$ H
 :::step $R_1 = \dfrac{1000\times500}{1000}$
 $500\ \Omega$
 :::answer
 $L_1 = 0.25$ H, $R_1 = 500\ \Omega$.
+:::remember **L₁ = R₂R₃C₄, R₁ = R₂R₃/R₄.**
 ```
 
 ## Hay's bridge: for high-Q coils
@@ -86,6 +88,7 @@ $$C_1 = C_2\,\frac{R_4}{R_3}, \qquad \tan\delta = \omega C_4R_4$$
 At balance $C_2 = 100$ µF, $R_3 = 100$ Ω, $R_4 = 300$ Ω, $C_4 = 0.5$ µF and $f = 50$ Hz. Find $C_1$ and $\delta$.
 :::given $\given{C_2 = 100}$ µF, $\given{R_3 = 100}$ Ω, $\given{R_4 = 300}$ Ω, $\given{C_4 = 0.5}$ µF, $\given{50}$ Hz
 :::find $C_1$ and the loss angle
+:::idea The Schering bridge weighs one capacitor against a good one. Its loss shows as a small angle.
 :::step Capacitance.
 $C_1 = 100 \times 300/100 = 300$ µF
 :::step $\omega$ at 50 Hz.
@@ -95,6 +98,7 @@ $314 \times 0.5\times10^{-6} \times 300 = 0.0471$
 :::step For a small angle, radians to degrees: multiply by 57.3.
 $0.0471 \times 57.3 \approx 2.7°$
 :::answer $\ans{300\ \mu\text{F},\ 2.7°}$
+:::remember **C₁ = C₂R₄/R₃, tan δ = ωC₄R₄.** Radians × 57.3 = degrees.
 ```
 
 ## Wien's bridge

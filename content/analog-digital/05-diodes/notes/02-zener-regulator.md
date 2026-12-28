@@ -26,6 +26,7 @@ Design rules:
 $V_{in}$ = 20–30 V, $I_L$ = 10–15 mA, $V_Z = 5$ V, $I_{Z,min} = 0$.
 :::find
 $R_s$.
+:::idea Worst case: lowest input and largest load. Then the current must still be enough.
 :::step Minimum input must still supply the maximum load
 $R_s = \dfrac{20 - 5}{15\text{ mA}}$
 :::step Evaluate
@@ -34,6 +35,7 @@ $1$ kΩ
 $I_Z = 15$ mA (Zener must handle $5\times0.015 = 75$ mW)
 :::answer
 **$R_s = 1$ kΩ.**
+:::remember **R_s = (V_min − V_Z)/I_L,max.** Then check the Zener at the other end.
 ```
 
 ```example Minimum load resistance
@@ -41,6 +43,7 @@ $I_Z = 15$ mA (Zener must handle $5\times0.015 = 75$ mW)
 5 V, 2.5 W Zener; $R_s = 6$ Ω; input 6–8 V.
 :::find
 Minimum $R_L$.
+:::idea At the lowest input only 167 mA come through. More the load cannot have.
 :::step Zener current limit $= 2.5/5$
 $0.5$ A
 :::step At 8 V: $I_s = 3/6 = 0.5$ A — Zener can take all of it (open load is safe)
@@ -49,6 +52,7 @@ OK
 $R_L \ge 5/0.167$
 :::answer
 **$R_{L,min} = 30$ Ω.**
+:::remember **R_L,min = V_Z/I_s,min.**
 ```
 
 ```formula

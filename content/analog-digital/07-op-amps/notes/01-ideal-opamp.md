@@ -41,10 +41,12 @@ However big $A(v_+ - v_-)$ is, the output can only swing between the supply rail
 $A = 2\times10^5$, supply ±15 V ($V_{sat} \approx \pm13$ V).
 :::find
 Input difference that saturates the output.
+:::idea With so much gain a few microvolts drive the output to the end.
 :::step $v_{diff} = V_{sat}/A = 13/(2\times10^5)$
 $65\ \mu$V
 :::answer
 Only about 65 µV. So without feedback an op-amp is almost always saturated at $+V_{sat}$ or $-V_{sat}$: it acts as a **comparator** (output $+V_{sat}$ if $v_+ > v_-$, $-V_{sat}$ if $v_+ < v_-$).
+:::remember **Open loop = comparator.**
 ```
 
 ## The two golden rules (with negative feedback)
@@ -73,12 +75,14 @@ An **integrator** (topic 4) has only a capacitor in its feedback path. A capacit
 Inverting integrator (input resistor, feedback capacitor only), input +0.1 V DC, supplies $+V_{CC}$ and $-V_{EE}$.
 :::find
 Steady-state output.
+:::idea A steady input fills the capacitor without end, until the supply says stop.
 :::step Inverting integrator: $v_o = -\dfrac{1}{RC}\int v_i\,dt$
 $v_o = -\dfrac{0.1}{RC}\,t$ (a falling ramp)
 :::step The ramp has no end, but the output cannot pass the rail
 it stops at $-V_{EE}$
 :::answer
 It saturates at $-V_{EE}$. Practical integrators put a large resistor across the capacitor to give a finite DC gain.
+:::remember **Integrator with DC runs to the rail.** Inverting: + in, − out.
 ```
 
 ## Common-mode rejection

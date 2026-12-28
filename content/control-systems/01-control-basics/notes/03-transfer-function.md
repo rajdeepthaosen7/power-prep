@@ -32,6 +32,7 @@ Find $\dfrac{Y(s)}{U(s)}$ for $\dfrac{d^2y}{dt^2} + 4\dfrac{dy}{dt} + 3y = \dfra
 The differential equation, zero initial conditions.
 :::find
 $G(s) = Y(s)/U(s)$.
+:::idea Put s for each d/dt and divide output by input.
 :::step Left side: $\fx{d/dt \to s,\ d^2/dt^2 \to s^2}$
 $s^2Y + 4sY + 3Y$
 $= (s^2 + 4s + 3)Y(s)$
@@ -44,6 +45,7 @@ $s^2 + 4s + 3 = (s + 1)(s + 3)$
 :::answer
 $\ans{G(s) = \dfrac{s + 5}{(s + 1)(s + 3)}}$
 Sense check: the **input** side of the equation becomes the **top**, the **output** side becomes the **bottom**.
+:::remember **Input side on top, output side below.**
 ```
 
 ## Getting $G(s)$ from a step response
@@ -58,6 +60,7 @@ A system at rest gives $y(t) = 1 - e^{-2t}$ for a unit step input. Find $G(s)$.
 $r(t) = u(t)$, $y(t) = 1 - e^{-2t}$.
 :::find
 $G(s) = Y(s)/R(s)$.
+:::idea The step has brought in a 1/s. Take it out again.
 :::step Transform the output term by term
 $Y(s) = \dfrac1s - \dfrac{1}{s + 2}$
 :::step Common denominator
@@ -67,6 +70,7 @@ $G(s) = s\times\dfrac{2}{s(s + 2)} = \dfrac{2}{s + 2}$
 :::answer
 $\ans{G(s) = \dfrac{2}{s + 2}}$
 **Trap:** the transfer function is **not** the transform of the step response; that would be $\frac{2}{s(s+2)}$. Divide by $\frac1s$ first.
+:::remember **G = s × (step response).**
 ```
 
 ```example Worked example 3: a step response that rises and falls
@@ -75,6 +79,7 @@ A system at rest answers a unit step with $y(t) = 2t\,e^{-2t}$. Find $G(s)$.
 $y(t) = 2t\,e^{-2t}$ for a unit step.
 :::find
 $G(s)$.
+:::idea An output that goes back to zero under a steady input has a zero at the origin.
 :::step Pair $t\,e^{-at} \to \dfrac{1}{(s + a)^2}$ with $a = 2$
 $Y(s) = \dfrac{2}{(s + 2)^2}$
 :::step Multiply by $s$
@@ -82,6 +87,7 @@ $G(s) = \dfrac{2s}{(s + 2)^2}$
 :::answer
 $\ans{G(s) = \dfrac{2s}{(s + 2)^2}}$
 Sense check: the output goes back to 0 although the input stays at 1. That needs DC gain $G(0) = 0$, and indeed the top has a factor $s$ ✓.
+:::remember **s on top: blocks DC.**
 ```
 
 ## Poles and zeros
@@ -110,6 +116,7 @@ For $G(s)H(s) = \dfrac{10(s + 2)}{s^2(s + 5)(s^2 + 2s + 2)}$ find the zeros, pol
 $G(s)H(s)$.
 :::find
 Zeros, poles, order, type.
+:::idea Top zero: zeros. Bottom zero: poles. Order counts all poles, type only those at the origin.
 :::step Zero: numerator $= 0$
 $s + 2 = 0 \Rightarrow s = -2$
 :::step Poles from $s^2$ and $(s + 5)$
@@ -122,6 +129,7 @@ $2 + 1 + 2 = 5$
 2
 :::answer
 $\ans{\text{zero } -2;\ \text{poles } 0, 0, -5, -1 \pm j;\ \text{order } 5;\ \text{type } 2}$
+:::remember **Type = number of 1/s.**
 ```
 
 **Order has a physical meaning:** it equals the number of independent energy stores. An RC circuit (one capacitor) is first order; an RLC circuit or a spring-mass-damper (two stores) is second order.
@@ -156,6 +164,7 @@ Find the poles of $\dfrac{d^2y}{dt^2} + 9y = 4r(t)$ and say what the response lo
 $y'' + 9y = 4r$.
 :::find
 The poles and the type of response.
+:::idea No middle term means no damping: it swings for ever.
 :::step Characteristic equation (left side, $d/dt \to s$)
 $s^2 + 9 = 0$
 :::step Solve
@@ -163,6 +172,7 @@ $s^2 = -9$
 $s = \pm\sqrt{-9} = \pm j3$
 :::answer
 $\ans{s = \pm j3}$: on the $j\omega$ axis, so marginally stable, a steady oscillation at 3 rad/s (no damping term $\frac{dy}{dt}$, so nothing removes energy).
+:::remember **s² + ω² → ±jω.**
 ```
 
 ```example Worked example 6: closed-loop poles
@@ -171,6 +181,7 @@ A unity negative feedback system has open-loop $G(s) = \dfrac{8}{s(s + 6)}$. The
 $G(s) = \dfrac{8}{s(s + 6)}$, unity feedback.
 :::find
 Roots of $1 + G(s) = 0$.
+:::idea Feedback moves the poles.
 :::step Write $1 + G = 0$ over one denominator
 $\dfrac{s(s + 6) + 8}{s(s + 6)} = 0$
 :::step The top must be zero
@@ -180,6 +191,7 @@ $(s + 2)(s + 4) = 0$
 :::answer
 $\ans{s = -2,\ -4}$: both left half, stable.
 Notice: the open-loop poles were $0$ and $-6$. Feedback **moved** them. Closing a loop changes the poles, and that is the whole game of control design.
+:::remember **1 + G = 0: numerator + denominator = 0.**
 ```
 
 ### A quick stability test on the coefficients
@@ -198,6 +210,7 @@ Is $s^3 + s^2 + 2s + 8 = 0$ stable?
 All coefficients present and positive.
 :::find
 Whether it is really stable.
+:::idea For a cubic it is not enough that all signs are plus.
 :::step Try $s = -2$
 $(-8) + 4 + (-4) + 8 = 0$, so $(s + 2)$ is a factor
 :::step Divide out $(s + 2)$
@@ -207,6 +220,7 @@ $s = \dfrac{1 \pm \sqrt{1 - 16}}{2} = 0.5 \pm j1.94$
 :::answer
 Two poles at $+0.5 \pm j1.94$, in the right half: **unstable**, although every coefficient is positive.
 Sense check: the factor $s^2 - s + 4$ has a minus sign; it only "hid" when multiplied by $(s + 2)$.
+:::remember **s³ + as² + bs + c: also ab > c.** Here 2 < 8.
 ```
 
 ## DC gain: why it is $G(0)$
@@ -231,6 +245,7 @@ Find the DC gain of $G(s) = \dfrac{5(s + 2)}{s^2 + 4s + 8}$ and the settled outp
 $G(s) = \dfrac{5(s + 2)}{s^2 + 4s + 8}$, step height 3 V.
 :::find
 $G(0)$ and $c(\infty)$.
+:::idea A steady input means s = 0.
 :::step Check it settles: $s^2 + 4s + 8$ is second order with all coefficients positive
 stable
 :::step Top at $s = 0$
@@ -243,6 +258,7 @@ $G(0) = 10/8 = 1.25$
 $3\times1.25 = 3.75$ V
 :::answer
 $\ans{G(0) = 1.25,\ c(\infty) = 3.75\ \text{V}}$
+:::remember **DC gain = G(0); check stability first.**
 ```
 
 ## Minimum-phase and non-minimum-phase systems
@@ -278,6 +294,7 @@ For $G(s) = \dfrac{6(1 - s)}{(s + 2)(s + 3)}$ and a unit step input, find the st
 $Y(s) = G(s)\cdot\dfrac1s$.
 :::find
 $y(0^+)$ and $y'(0^+)$.
+:::idea A zero on the right makes the output start the wrong way, like a car that swings out before it turns.
 :::step Starting value (initial value theorem) $\fx{y(0^+) = \lim_{s\to\infty} sY}$
 $sY = G(s) = \dfrac{6(1 - s)}{(s + 2)(s + 3)} \to \dfrac{-6s}{s^2} \to 0$
 :::step The slope $y'$ has transform $sY - y(0) = sY = G(s)$. Its initial value:
@@ -289,6 +306,7 @@ $\dfrac{6\times1}{2\times3} = 1$
 :::answer
 Starts at 0 with slope $\ans{-6}$ (downwards), but ends at $+1$: it starts the wrong way.
 With $(1 + s)$ on top the slope would be $+6$: the right-half zero flips the start.
+:::remember **Non-minimum phase: first down, then up.**
 ```
 
 ## How the exam asks it

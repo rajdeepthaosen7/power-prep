@@ -89,6 +89,7 @@ So the whole knob story is in one picture. Here it is drawn as a continuous path
 $G(s)H(s) = \dfrac{K}{s(s + 2)}$, characteristic equation $s^2 + 2s + K = 0$.
 :::find
 (a) The closed-loop poles at $K = 26$. (b) The $K$ for critical damping.
+:::idea Turn up K and watch where the roots go.
 :::step Roots are $-1 \pm \sqrt{1 - K}$; put $K = 26$
 $1 - 26 = -25$
 :::step Square root of a negative number
@@ -101,6 +102,7 @@ $1 - K = 0$
 $\ans{K = 1}$
 :::answer
 (a) $-1 \pm j5$. (b) $K = 1$, with both poles at −1. Sense check: the pole pair stays on the line $\sigma = -1$ for every $K > 1$, as the picture shows ✓.
+:::remember **Equal roots = critical damping.**
 ```
 
 ## Why we need a smarter way
@@ -158,6 +160,7 @@ Flip the length formula over and you get the magnitude condition in the box: $K$
 $G_0 = \dfrac{1}{s(s + 4)}$. Test $\given{s = -2 + j2}$.
 :::find
 On the locus? $\find{K}$ there?
+:::idea A point lies on the locus if the arrows' angles add up to 180°.
 :::step Arrow from the pole at 0 to the point: 2 left, 2 up
 it points up-left
 :::step Its angle: $180^\circ$ minus the small angle $\tan^{-1}(2/2)$
@@ -174,6 +177,7 @@ $2\sqrt2 = 2.83$
 $2\sqrt2\times2\sqrt2 = 8$
 :::answer
 Yes, it is on the locus; $\ans{K = 8}$ there. Check: the closed loop $s^2 + 4s + 8 = 0$ has roots $-2 \pm j2$ ✓.
+:::remember **Angle decides "on or off", distances give K.**
 ```
 
 ```example A point that is not on the locus
@@ -181,6 +185,7 @@ Yes, it is on the locus; $\ans{K = 8}$ there. Check: the closed loop $s^2 + 4s +
 $G_0 = \dfrac{1}{s(s + 2)}$. Test $\given{s = j1}$ and $\given{s = -1 + j2}$.
 :::find
 Which point is on the locus, and $\find{K}$ there.
+:::idea Only the angle can say no.
 :::step $s = j1$: arrow from 0 points straight up
 $90^\circ$
 :::step Arrow from −2 to $j1$: 2 right, 1 up
@@ -199,6 +204,7 @@ $\sqrt{1 + 4} = \sqrt5$ each
 $\ans{K = 5}$
 :::answer
 $j1$ is **not** on the locus (no $K$ makes this system oscillate at 1 rad/s). $-1 + j2$ **is**, at $K = 5$. Sense check: the table above gave $-1 \pm j2$ at $K = 5$ ✓.
+:::remember **Sum of angles ≠ 180° → no K at all.**
 ```
 
 ## Where the locus starts and where it ends
@@ -235,6 +241,7 @@ At $K = 100$ one root has nearly reached the zero at −4, while the other has g
 $G_0 = \dfrac{s + 4}{(s + 1)(s + 2)}$; the table says $\given{s = -2 + j1.414}$ is a closed-loop pole at $K = 1$.
 :::find
 Check it with the angle and magnitude conditions.
+:::idea Zeros add, poles take off.
 :::step Arrow from the zero −4: 2 right, 1.414 up
 $\tan^{-1}(1.414/2) = \tan^{-1}(0.707) = 35.3^\circ$
 :::step Arrow from the pole −1: 1 left, 1.414 up
@@ -253,6 +260,7 @@ $\sqrt6 = 2.449$
 $2.449 \div 2.449 = 1$
 :::answer
 The point is on the locus and $\ans{K = 1}$, exactly as the table said ✓. Note how the zero's angle came in with a **plus** sign.
+:::remember **K = Π(to poles)/Π(to zeros).**
 ```
 
 ## How many branches, and why the picture is a mirror image
@@ -281,6 +289,7 @@ Now $+1$ is an arrow pointing to the **right**, at $0^\circ$. So the angle condi
 A locus lies entirely on the real axis. It starts at −1 and −2; the branch from −1 moves **right** towards $+\infty$ and the branch from −2 moves **left** towards $-\infty$.
 :::find
 Is the loop negative or positive feedback, and what is the closed-loop transfer function?
+:::idea If the angles add up to 0° it is positive feedback.
 :::step Test a point on this locus, say $s = 0$ (right of both poles). Arrow from −1 points right
 $0^\circ$
 :::step Arrow from −2 also points right
@@ -291,6 +300,7 @@ $-(0^\circ + 0^\circ) = 0^\circ$: an **even** multiple of 180°
 $(s + 1)(s + 2) - K = 0$
 :::answer
 Positive feedback: $T = \ans{\dfrac{K}{(s + 1)(s + 2) - K}}$. For normal negative feedback the part **between** −1 and −2 would be on the locus and the branches would break away there (like $K/(s(s + 2))$ above).
+:::remember **Parts of the axis are then just the other way round.**
 ```
 
 ## How the exam asks it

@@ -38,12 +38,14 @@ The same reasoning works for any **closed surface** (a "supernode" or "cut"): dr
 Three wires connect box A to box B. Currents from A to B are $\given{2\ \text{A}}$ in wire 1 and $\given{-5\ \text{A}}$ in wire 2.
 :::find
 The current from A to B in wire 3.
+:::idea Put a bag round a whole box. Nothing piles up inside, so what goes out by some wires must come in by the others.
 :::step Surround box A; all three currents point out of the surface
 $2 + (-5) + i_3 = 0$
 :::step Solve
 $i_3 = 0 - 2 + 5$
 :::answer
 $\ans{i_3 = 3\ \text{A}}$ from A to B. Wire 2 actually carries 5 A from B to A, and wires 1 and 3 carry it back.
+:::remember **KCL holds for any closed bag, not only a point.**
 ```
 
 ### Consequence: series elements carry the same current
@@ -75,12 +77,14 @@ Practical method: walk round the loop in one direction. Add a voltage when you g
 A loop has a $\given{12\ \text{V}}$ source, a resistor with $\given{8\ \text{V}}$ across it, and a second resistor with unknown voltage $v$. Walking clockwise you go up through the source (− to +) and then through both resistors from + to −.
 :::find
 $v$.
+:::idea Walk once round and come back: you are at the same height. So all climbs equal all drops.
 :::step Rises = drops
 $12 = 8 + v$
 :::step Solve
 $v = 4$ V
 :::answer
 $\ans{v = 4\ \text{V}}$. Check by heights: 0 → 12 → 4 → 0, back to the start ✓.
+:::remember **Rises = drops.**
 ```
 
 ### Consequence: parallel elements have the same voltage
@@ -107,6 +111,7 @@ Remember from the sources lessons: each ideal source fixes **one** quantity, and
 One loop contains: an ideal $\given{6\ \text{V}}$ source (+ at the top, on the left), a $\given{3\ \Omega}$ resistor along the top, and an ideal $\given{2\ \text{A}}$ current source on the right with its arrow pointing **up**.
 :::find
 The voltage across the current source (top with respect to bottom), and a power check.
+:::idea The current source fixes the current; its voltage is unknown and must come from walking round the loop. Give each corner its height.
 :::step The current source fixes the loop current
 2 A up through it, **left** along the top through 3 Ω, **down** through the 6 V source (entering its +)
 :::step Ohm's law for the resistor; current flows from + to −, so its right end is higher
@@ -119,6 +124,7 @@ delivers $12\times2 = 24$ W
 absorb $2^2\times3 = 12$ W and $6\times2 = 12$ W
 :::answer
 $\ans{12\ \text{V}}$ across the current source. $24 = 12 + 12$ ✓: the 6 V source is being **charged**.
+:::remember **Never say 0 V across a current source.**
 ```
 
 ```example Example 3 (KCL with a dependent source)
@@ -126,6 +132,7 @@ $\ans{12\ \text{V}}$ across the current source. $24 = 12 + 12$ ✓: the 6 V sour
 At one node, a current $I$ arrives through resistor $R_1$, a CCCS injects $\given{0.5\,I}$ into the node, and the only path out is a resistor carrying $\given{9\ \text{A}}$ away. $R_1$ is fed from an ideal $\given{40\ \text{V}}$ source whose current is this same $I$, leaving its + terminal.
 :::find
 $I$ and the power supplied by the 40 V source.
+:::idea A dependent source is simply one more stream into the node. Write in = out, and put in its rule.
 :::step KCL at the node: in = out
 $I + 0.5I = 9$
 :::step Solve
@@ -134,6 +141,7 @@ $1.5I = 9 \Rightarrow I = 6$ A
 $40\times6 = 240$ W
 :::answer
 $\ans{I = 6\ \text{A};\ 240\ \text{W supplied}}$. The dependent source is just one more current in the KCL sum; then add its control rule.
+:::remember **KCL first, control rule second.**
 ```
 
 ```example Example 4 (a node voltage that makes a branch current zero)
@@ -141,6 +149,7 @@ $\ans{I = 6\ \text{A};\ 240\ \text{W supplied}}$. The dependent source is just o
 A node X connects: an ideal $\given{10\ \text{V}}$ source through a resistor of $\given{\alpha\ \Omega}$ (to ground), a $\given{2\ \Omega}$ resistor from X to ground, and an ideal $\given{5\ \text{A}}$ current source feeding X.
 :::find
 $V_X$, and the power of the 10 V source.
+:::idea Look before you calculate: is there a voltage at which one branch carries nothing? At 10 V the source and the node are level, so α does not matter.
 :::step KCL at X: currents leaving = 5 A arriving
 $\dfrac{V_X - 10}{\alpha} + \dfrac{V_X}{2} = 5$
 :::step Try $V_X = 10$ V
@@ -149,6 +158,7 @@ first term $= 0$; second term $= 10/2 = 5$ ✓
 $(10 - 10)/\alpha = 0$ A
 :::answer
 $\ans{V_X = 10\ \text{V for every}\ \alpha}$; the 10 V source carries no current and supplies **zero** power. Spot such "balance" cases before doing heavy algebra.
+:::remember **Level on both ends: no current, whatever the resistor.**
 ```
 
 ```example Example 5 (element laws + KCL at one node)
@@ -156,6 +166,7 @@ $\ans{V_X = 10\ \text{V for every}\ \alpha}$; the 10 V source carries no current
 A node has four branches: a $\given{3\ \text{A}}$ current source feeding the node; a resistor branch bringing in $\given{1\ \text{A}}$; a $\given{0.5\ \text{F}}$ capacitor leaving the node, with $\given{v_C = 2\sin4t}$ V (+ at the node); an inductor of $\given{1\ \text{H}}$ leaving the node to ground, with $v_L$ + at the node.
 :::find
 $i_L$ and $v_L$.
+:::idea At each moment the currents balance. The capacitor's comes from the slope of its voltage; what is left goes through the coil.
 :::step Capacitor current out of the node, $i_C = C\,dv_C/dt$
 $i_C = 0.5\times8\cos4t = 4\cos4t$ A
 :::step KCL: in = out
@@ -166,6 +177,7 @@ $i_L = 4 - 4\cos4t$ A
 $v_L = 1\times16\sin4t = 16\sin4t$ V
 :::answer
 $\ans{i_L = 4 - 4\cos4t\ \text{A},\ v_L = 16\sin4t\ \text{V}}$. KCL holds at every instant, even with sines; each branch keeps its own element law.
+:::remember **C: slope of v. L: slope of i. KCL at every instant.**
 ```
 
 ```example Example 6 (KVL with element laws)
@@ -173,6 +185,7 @@ $\ans{i_L = 4 - 4\cos4t\ \text{A},\ v_L = 16\sin4t\ \text{V}}$. KCL holds at eve
 A battery $\given{E}$, a resistor $\given{R}$ and a capacitor $\given{C}$ are in series, carrying current $i$.
 :::find
 The equation that describes the loop.
+:::idea The battery's push is shared by resistor and capacitor. Written with the current it has an integral; one differentiation removes it.
 :::step Drops: $v_R = iR$ and $v_C = \frac1C\int i\,dt$
 rise $E$ = the two drops
 :::step KVL round the loop
@@ -183,6 +196,7 @@ $R\,\dfrac{di}{dt} + \dfrac{i}{C} = 0$
 $\dfrac{di}{dt} + \dfrac{1}{RC}\,i = 0$
 :::answer
 $\ans{iR + \frac1C\int i\,dt = E,\ \text{or}\ \frac{di}{dt} + \frac{i}{RC} = 0}$. Both forms are correct descriptions of the same circuit. This is the starting point of Chapter 5 (transients).
+:::remember **RC loop: τ = RC.**
 ```
 
 ## Power balance in a part of a circuit
@@ -194,6 +208,7 @@ KCL and KVL together guarantee a **power balance** (Lesson 2): in a complete cir
 Three batteries meet at one node. $\given{7\ \text{A}}$ flows **into** the node through a $\given{40\ \text{V}}$ battery, entering that battery at its + terminal. $\given{4\ \text{A}}$ flows **out** of the node through a $\given{20\ \text{V}}$ battery, entering that battery at its − terminal. The remaining 3 A flows out through a $\given{10\ \text{V}}$ battery, entering at its + terminal.
 :::find
 The total power absorbed by the three batteries.
+:::idea Do each battery alone: current into + takes, into − gives. KCL gives the missing current.
 :::step KCL check at the node
 $7 = 4 + 3$ ✓
 :::step 40 V: current enters + (absorbs)
@@ -204,6 +219,7 @@ $-20\times4 = -80$ W
 $+10\times3 = 30$ W
 :::answer
 $\ans{230\ \text{W absorbed}}$ by the three together; the rest of the circuit supplies it.
+:::remember **Power sign by the entry end, never by the kind of element.**
 ```
 
 ## Summary of this section

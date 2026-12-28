@@ -44,12 +44,14 @@ So for the same job, aluminium is **half the weight**. Lighter wire means lighte
 A copper line needs a conductor of 100 mm² area. Take $\rho_\text{Al}/\rho_\text{Cu} = 1.6$ and density ratio 2.7 / 8.9.
 :::find
 Area and relative weight of an aluminium conductor with the same resistance.
+:::idea Aluminium conducts worse but is so light that it still wins.
 :::step Same R means area in the ratio of resistivity
 $A_\text{Al} = 1.6 \times 100 = 160$ mm²
 :::step Weight ratio = area ratio × density ratio
 $1.6 \times 2.7 / 8.9 = 1.6 \times 0.303 = 0.49$
 :::answer
 Aluminium needs **160 mm²** but weighs only **about half** as much as the copper conductor.
+:::remember **Al: 1.6 × area, half the weight.**
 ```
 
 ### ACSR: two metals, each doing what it is good at
@@ -89,12 +91,14 @@ The diameter rule comes from the same picture: going straight across the centre 
 A stranded conductor has 3 layers (including the centre), each strand 3 mm in diameter.
 :::find
 Number of strands and overall diameter.
+:::idea Each layer has six strands more than the one inside.
 :::step Count: 1 + 6 + 12
 $N = 3(3)^2 - 3(3) + 1 = 27 - 9 + 1 = 19$
 :::step Diameter: (2n − 1) strand widths
 $D = (2 \times 3 - 1) \times 3 = 15$ mm
 :::answer
 **19 strands**, overall diameter **15 mm**.
+:::remember **N = 3n² − 3n + 1: 1, 7, 19, 37. D = (2n − 1)d.**
 ```
 
 ```remember

@@ -39,12 +39,14 @@ $$S = A\oplus B\oplus C_{in}, \qquad C_{out} = AB + C_{in}(A\oplus B) = AB + BC_
 $A = 1$, $B = 1$, $C_{in} = 1$.
 :::find
 S and $C_{out}$.
+:::idea Count the ones. An odd number leaves a sum bit, two or more give a carry.
 :::step Count of 1s
 3 (odd) → $S = 1$
 :::step Two or more 1s
 $C_{out} = 1$
 :::answer
 $S = 1$, $C_{out} = 1$ (1 + 1 + 1 = 11 in binary).
+:::remember **S = odd, C = at least two.**
 ```
 
 ## Subtractors

@@ -32,6 +32,7 @@ Why should this be so? Think of water pushed through a long pipe made of section
 $\given{R_1 = 80\ \Omega}$, $\given{R_2 = 20\ \Omega}$, $\given{V = 25}$ V.
 :::find
 $\find{V_{80}}$ and $\find{V_{20}}$.
+:::idea The voltage is shared like the ohms. 80 of 100 ohms get 80% of the volts.
 :::step Total resistance: $80 + 20$
 $100\ \Omega$
 :::step Fraction for the 80 Ω: $80/100$
@@ -42,6 +43,7 @@ $\ans{20\text{ V}}$
 $\ans{5\text{ V}}$
 :::answer
 20 V and 5 V. Ratio check: $80 : 20 = 4 : 1$, and $20 : 5 = 4 : 1$ ✓.
+:::remember **My ohms ÷ all ohms.**
 ```
 
 ```example All resistors halved
@@ -50,12 +52,14 @@ $n$ identical resistors $R$ are in series across a d.c. voltage $V$. Every resis
 $n$ equal resistors, first $\given{R}$ each, then $\given{R/2}$ each, supply $\given{V}$.
 :::find
 The voltage across each resistor after the change.
+:::idea If everybody becomes half, the shares stay the same. Only the current changes.
 :::step Divider for one resistor out of $n$ equal ones: $V\times\dfrac{R}{nR}$
 $V/n$
 :::step After halving: $V\times\dfrac{R/2}{n\cdot R/2}$
 $V/n$ (the $R/2$ cancels)
 :::answer
 Still $\ans{V/n}$. The share depends only on the **ratio** of the resistances, and halving all of them keeps every ratio. Only the current changes (it doubles).
+:::remember **A share depends on ratios only.**
 ```
 
 ### Capacitors divide the other way
@@ -80,6 +84,7 @@ This is natural once you remember that a capacitor's "opposition" goes as $1/C$:
 $\given{C_1 = 2}$ µF, $\given{C_2 = 6}$ µF, $\given{V = 80}$ V.
 :::find
 $\find{V_1}$ across the 2 µF.
+:::idea Both hold the same charge, and the smaller one rises higher for it. So the **other** one goes on top.
 :::step The other capacitor goes on top: $C_2/(C_1 + C_2) = 6/(2 + 6)$
 $0.75$
 :::step $V_1 = 80\times0.75$
@@ -88,6 +93,7 @@ $\ans{60\text{ V}}$
 $20$ V
 :::answer
 60 V across the 2 µF, 20 V across the 6 µF. Check the charges: $2\times60 = 120$ µC and $6\times20 = 120$ µC, equal as series capacitors must be ✓.
+:::remember **C divider: the other C ÷ sum.**
 ```
 
 ### A loaded divider
@@ -107,6 +113,7 @@ Since $R_2 \parallel R_L$ is smaller than $R_2$ (parallel is smaller than the sm
 $\given{R_1 = R_2 = 10}$ kΩ, $\given{V = 12}$ V, $\given{R_L = 10}$ kΩ.
 :::find
 $\find{V_{out}}$ without and with the load.
+:::idea The load lies beside the lower resistor and makes that part smaller. So its share of the voltage falls.
 :::step No load: $12\times10/20$
 $6$ V
 :::step With load, lower part: $10 \parallel 10$ (equal pair: half)
@@ -117,6 +124,7 @@ $15$ kΩ
 $\ans{4\text{ V}}$
 :::answer
 The output falls from 6 V to 4 V when the load is connected.
+:::remember **Loading a divider lowers its output.**
 ```
 
 ```example A voltmeter that loads the circuit
@@ -125,6 +133,7 @@ Two 50 Ω resistors in series are across 100 V. A voltmeter of resistance 50 Ω 
 $\given{50}$ Ω and $\given{50}$ Ω across $\given{100}$ V; meter $\given{50\ \Omega}$.
 :::find
 The meter reading.
+:::idea A voltmeter is a resistor too. Here it is as small as the thing it measures, so it changes the circuit while measuring.
 :::step The true voltage (no meter): $100\times50/100$
 $50$ V
 :::step With the meter, lower part: $50 \parallel 50$
@@ -135,6 +144,7 @@ $75\ \Omega$
 $\ans{33.3\text{ V}}$
 :::answer
 The meter reads about 33.3 V instead of the true 50 V. A meter whose resistance is not much larger than the circuit's resistances changes what it measures.
+:::remember **Meter resistance: at least 100 times larger.**
 ```
 
 ## The current divider
@@ -170,6 +180,7 @@ $$I_k = I\,\frac{G_k}{G_1 + G_2 + \dots + G_n}, \qquad G = \frac1R$$
 $\given{I = 12}$ A, $\given{R_1 = 4\ \Omega}$, $\given{R_2 = 2\ \Omega}$.
 :::find
 $\find{I_4}$ and $\find{I_2}$.
+:::idea Two roads: more cars take the easier one. The share of one branch has the resistance of the **other** on top.
 :::step Cross-over for the 4 Ω: $12\times\dfrac{2}{4 + 2}$
 $12\times\dfrac{2}{6}$
 :::step Multiply
@@ -178,6 +189,7 @@ $\ans{4\text{ A}}$
 $\ans{8\text{ A}}$
 :::answer
 4 A in the 4 Ω, 8 A in the 2 Ω. Check: both have the same voltage, $4\times4 = 16$ V and $8\times2 = 16$ V ✓.
+:::remember **I divider: the other R ÷ sum.**
 ```
 
 ```example Three branches, by conductances
@@ -186,6 +198,7 @@ $\ans{8\text{ A}}$
 $\given{I = 9.75}$ A; $\given{4}$, $\given{2}$, $\given{8}$ Ω in parallel.
 :::find
 $\find{I_8}$, the current in the 8 Ω.
+:::idea With three roads "the other one" does not work any more. Use conductances: each takes its part of the total ease.
 :::step Conductances in eighths of a siemens: $\tfrac14 = \tfrac28$, $\tfrac12 = \tfrac48$, $\tfrac18$
 $2, 4, 1$ eighths
 :::step Total: $2 + 4 + 1$
@@ -196,6 +209,7 @@ $\tfrac17$
 $\dfrac{9.75}{7} = \dfrac{39}{28} \approx \ans{1.39\text{ A}}$
 :::answer
 About 1.39 A. The 8 Ω, the largest resistor, takes the smallest share ✓.
+:::remember **G of the branch ÷ total G.**
 ```
 
 ## Using power ratios (very common in APSC and GATE)
@@ -213,12 +227,14 @@ A 4 Ω and a 12 Ω are in series. The 4 Ω dissipates 8 W.
 $\given{4\ \Omega}$: $\given{8}$ W; in series with $\given{12\ \Omega}$.
 :::find
 $\find{P_{12}}$.
+:::idea Same current in both, so the heat goes with the ohms: three times the ohms, three times the heat.
 :::step Series: $P$ in proportion to $R$. Ratio $12/4$
 $3$
 :::step $P_{12} = 8\times3$
 $\ans{24\text{ W}}$
 :::answer
 24 W. Check: $I^2 = 8/4 = 2$, so $P_{12} = 2\times12 = 24$ W ✓.
+:::remember **Series: P ∝ R.**
 ```
 
 ```example Heat in a mixed group (GATE 2016 type)
@@ -227,6 +243,7 @@ A 4 Ω and a 6 Ω are in series, and this pair is in parallel with a 5 Ω. The 5
 Branch 1: $\given{4} + \given{6}$ Ω; branch 2: $\given{5\ \Omega}$ with $\given{10}$ cal/s.
 :::find
 Heat in the $\find{4\ \Omega}$.
+:::idea Two steps: first share between the branches (same voltage: 1/R), then inside the branch (same current: R).
 :::step The two branches are in parallel, so they have the same $V$. For the 5 Ω, $V^2 = P\times R$ (in heat units)
 $V^2 = 10\times5 = 50$
 :::step Heat in the 4 + 6 branch: $V^2/10$
@@ -237,6 +254,7 @@ $0.4$
 $\ans{2\text{ cal/s}}$
 :::answer
 2 calories per second. Sense check: the 6 Ω gets $5 - 2 = 3$ cal/s, and $2 : 3 = 4 : 6$ ✓.
+:::remember **Between branches 1/R, inside a branch R.**
 ```
 
 ## Finding an unknown resistor
@@ -251,6 +269,7 @@ A 100 V source feeds a 12 Ω series resistor, followed by a 14 Ω in parallel wi
 $\given{100}$ V, $\given{12\ \Omega}$ in series, $\given{14\ \Omega} \parallel R$, $\given{I_R = 4}$ A.
 :::find
 $\find{R}$.
+:::idea Only R is unknown. Say every current with R, then let the voltages add to 100. In an exam try the options: the right one fits at once.
 :::step Voltage across the parallel pair (Ohm's law for $R$)
 $4R$
 :::step Current in the 14 Ω
@@ -268,6 +287,7 @@ $R = 14/2 = \ans{7\ \Omega}$
 :::answer
 $R = 7$ Ω.
 Faster: **test the options.** With $R = 7$: pair voltage $4\times7 = 28$ V; current in 14 Ω is $28/14 = 2$ A; total 6 A; drop in 12 Ω is $6\times12 = 72$ V; $72 + 28 = 100$ ✓.
+:::remember **From the known current outward: V, I, total I, total V.**
 ```
 
 ## Without a calculator

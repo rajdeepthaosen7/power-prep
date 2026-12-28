@@ -75,6 +75,7 @@ Let the top of $F(s)$ have degree $m$ and leading coefficient $b$, and the botto
 $X(s) = \dfrac{3s + 5}{s^2 + 10s + 21}$.
 :::find
 $x(0^+)$.
+:::idea What happens at once is seen at very large s.
 :::step Multiply by $s$
 $sX(s) = \dfrac{3s^2 + 5s}{s^2 + 10s + 21}$
 :::step Divide top and bottom by $s^2$
@@ -83,6 +84,7 @@ $\dfrac{3 + 5/s}{1 + 10/s + 21/s^2}$
 $\dfrac{3}{1} = 3$
 :::answer
 $x(0^+) = 3$. (GATE 2014.) Trap: $5/21$ is $X(0)$, the value of the transform at $s = 0$, which is not the initial value of anything.
+:::remember **f(0⁺) = lim sF at s → ∞: only the highest powers.**
 ```
 
 ```example Degree two apart, and its final value
@@ -90,6 +92,7 @@ $x(0^+) = 3$. (GATE 2014.) Trap: $5/21$ is $X(0)$, the value of the transform at
 $F(s) = \dfrac{5}{s(s^2 + 3s + 2)}$.
 :::find
 $f(0^+)$ and $f(\infty)$.
+:::idea Large s for the start, small s for the end.
 :::step Numerator degree 0, denominator degree 3; $sF(s)$
 $\dfrac{5}{s^2 + 3s + 2}$
 :::step $s \to \infty$: the bottom grows, the top stays 5
@@ -100,6 +103,7 @@ theorem valid
 $\dfrac{5}{0 + 0 + 2} = \dfrac52$
 :::answer
 $f(0^+) = 0$ and $f(\infty) = 5/2$. (GATE 2004, asked word for word in APSC AE (PHE) 2024 Q34: the answer for the **initial** value is 0; $5/2$ is the trap, being the **final** value.)
+:::remember **End: put s = 0 in sF, but only if it settles.**
 ```
 
 ```example A system with a right-half pole
@@ -107,10 +111,12 @@ $f(0^+) = 0$ and $f(\infty) = 5/2$. (GATE 2004, asked word for word in APSC AE (
 $X(s) = \dfrac{s + 2}{s^2 + 2s - 2}$ (one root of the denominator is positive: $-1 + \sqrt3 \approx 0.73$).
 :::find
 $x(0^+)$.
+:::idea At the start no one knows yet that it will run away.
 :::step $sX = \dfrac{s^2 + 2s}{s^2 + 2s - 2}$: equal degrees, leading coefficients 1 and 1
 $\to 1$
 :::answer
 $x(0^+) = 1$. The unstable pole does not matter for the initial value. (The value $X(0) = -1$ is **not** an initial value.)
+:::remember **Initial value holds for unstable ones too.**
 ```
 
 ```example Equal degrees: take the impulse out first
@@ -118,6 +124,7 @@ $x(0^+) = 1$. The unstable pole does not matter for the initial value. (The valu
 $X(s) = \dfrac{s+2}{s+1}$.
 :::find
 $x(0^+)$.
+:::idea With an impulse in it, first take it out.
 :::step Blindly: $sX = \dfrac{s^2 + 2s}{s+1}$ grows without limit as $s \to \infty$
 not usable
 :::step Divide: $s + 2 = 1\cdot(s+1) + 1$
@@ -126,6 +133,7 @@ $X = 1 + \dfrac{1}{s+1}$
 $\lim_{s\to\infty}\dfrac{s}{s+1} = 1$
 :::answer
 $x(t) = \delta(t) + e^{-t}$, so $x(0^+) = 1$.
+:::remember **Divide first.**
 ```
 
 ### Bonus: the starting slope
@@ -139,6 +147,7 @@ $$f'(0^+) = \lim_{s\to\infty} s\big[sF(s) - f(0^+)\big]$$
 $F(s) = \dfrac{s+3}{(s+1)^2}$, so $f(0^+) = 1$ (gap 1, coefficients 1/1).
 :::find
 $f'(0^+)$.
+:::idea The slope is again a derivative, so the same rule once more.
 :::step $sF - 1 = \dfrac{s(s+3) - (s+1)^2}{(s+1)^2}$
 $\dfrac{s^2 + 3s - s^2 - 2s - 1}{(s+1)^2} = \dfrac{s - 1}{(s+1)^2}$
 :::step Multiply by $s$
@@ -147,6 +156,7 @@ $\dfrac{s^2 - s}{(s+1)^2}$
 $1$
 :::answer
 $f'(0^+) = 1$. Check with lesson 3's answer $f = (1 + 2t)e^{-t}$: $f' = 2e^{-t} - (1+2t)e^{-t} = (1 - 2t)e^{-t}$, which is 1 at $t = 0$ ✓.
+:::remember **f′(0⁺) = lim s[sF − f(0⁺)].**
 ```
 
 ## Proof of the final value theorem, and when it works
@@ -190,12 +200,14 @@ So **a quadratic with all three coefficients positive has both roots in the left
 $Y(s) = \dfrac{10}{s(s^2 + s + 100\sqrt2)}$.
 :::find
 $y(\infty)$.
+:::idea First ask: does it settle at all?
 :::step Poles of $sY$: roots of $s^2 + s + 100\sqrt2$; all three coefficients positive
 left half, theorem valid
 :::step $sY = \dfrac{10}{s^2 + s + 100\sqrt2}$; put $s = 0$
 $\dfrac{10}{100\sqrt2}$
 :::answer
 $y(\infty) = \dfrac{1}{10\sqrt2}$. (GATE 2019.)
+:::remember **All poles of sF on the left → put s = 0.**
 ```
 
 ```example A sine has no final value
@@ -203,12 +215,14 @@ $y(\infty) = \dfrac{1}{10\sqrt2}$. (GATE 2019.)
 $F(s) = \dfrac{\omega}{s^2 + \omega^2}$.
 :::find
 $f(\infty)$.
+:::idea A sine never comes to rest.
 :::step Poles at $\pm j\omega$: on the axis
 theorem not valid
 :::step What the formula would say: $s\cdot\dfrac{\omega}{s^2+\omega^2}$ at $s = 0$
 $0$ (a false answer)
 :::answer
 No final value: $f = \sin\omega t$ keeps oscillating. Answer "none of the above" (GATE 1995). Blindly using the formula gives 0, which is wrong.
+:::remember **Poles on the jω axis → no final value.**
 ```
 
 ```example An unbounded signal
@@ -216,12 +230,14 @@ No final value: $f = \sin\omega t$ keeps oscillating. Answer "none of the above"
 $Y(s) = \dfrac{1}{s(s - 1)}$.
 :::find
 Its final value.
+:::idea The formula gives a number even when there is no end value.
 :::step Poles of $sY = \dfrac{1}{s-1}$: at $s = +1$, the right half
 theorem not valid
 :::step The actual signal: cover-up gives $\dfrac{1}{s-1} - \dfrac1s$
 $y = e^t - 1$
 :::answer
 Unbounded. The formula would wrongly give $-1$. (AEGCL 2023; GATE EC 2007 asked the same.)
+:::remember **Pole on the right → runs away.**
 ```
 
 ```example The formula gives the average, not a final value
@@ -229,12 +245,14 @@ Unbounded. The formula would wrongly give $-1$. (AEGCL 2023; GATE EC 2007 asked 
 $F(s) = \dfrac{1}{s(s^2 + 4)}$, whose signal is $\dfrac14(1 - \cos2t)$ (lesson 3).
 :::find
 Is $f(\infty) = \lim sF(s)$?
+:::idea Here the formula gives only the middle of the swing.
 :::step Poles of $sF = \dfrac{1}{s^2+4}$: at $\pm j2$, on the axis
 theorem not valid
 :::step The formula: $\dfrac{1}{0 + 4}$
 $\dfrac14$
 :::answer
 No final value: $f$ swings between 0 and 0.5 for ever. The formula's $1/4$ is only the **average** level of the swing, exactly what the weighted-average picture predicts. It is not a final value.
+:::remember **Check the poles before the formula.**
 ```
 
 ## A use you will meet again: dc gain
@@ -250,12 +268,14 @@ $H(0)$ is called the **dc gain**: the factor by which a steady (dc) input is fin
 $F(s) = \dfrac{10}{s(s + 5)}$.
 :::find
 $f(\infty)$.
+:::idea A pole at 0 from the step, the other dies away.
 :::step Poles of $sF = \dfrac{10}{s+5}$: at $-5$, left half
 valid
 :::step Put $s = 0$
 $\dfrac{10}{5} = 2$
 :::answer
 $f(\infty) = 2$. Sense check by inverting: $\dfrac{10}{s(s+5)} = \dfrac2s - \dfrac{2}{s+5}$, so $f = 2 - 2e^{-5t} \to 2$ ✓.
+:::remember **10/5 = 2.**
 ```
 
 ## How the exam asks it

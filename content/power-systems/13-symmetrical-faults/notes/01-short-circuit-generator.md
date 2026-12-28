@@ -61,6 +61,7 @@ For a nearly pure inductance $\theta \approx 90^\circ$, so maximum offset happen
 A fault closes $\given{v = 150\sin(377t + \alpha)}$ onto $\given{R = 3.77\ \Omega}$ in series with $\given{L = 10\ \text{mH}}$. Find $\alpha$ for zero DC offset and for maximum DC offset.
 :::given $R = 3.77\ \Omega$, $L = 10$ mH, $\omega = 377$ rad/s
 :::find $\alpha$ for zero and maximum offset
+:::idea The current in a coil cannot jump. Where the steady wave would not start at zero, a DC part fills the gap.
 :::step $\omega L = 377\times0.01$
 $3.77\ \Omega$
 :::step $\theta = \tan^{-1}(3.77/3.77)$
@@ -70,6 +71,7 @@ $45^\circ$
 :::step Maximum offset: $\alpha - \theta = -90^\circ$ (or $+90^\circ$)
 $\alpha = -45^\circ$ (or $135^\circ$)
 :::answer $\ans{\alpha = 45^\circ}$ for no offset; $\alpha = -45^\circ$ (equivalently $135^\circ$) for maximum offset
+:::remember **α = θ: none. α = θ ± 90°: most.**
 ```
 
 ![Short circuit at a voltage zero: the current has a decaying DC offset](fig:c-ps13-offset)
@@ -102,6 +104,7 @@ Typical values (pu): $X_d'' \approx 0.1$–0.25, $X_d' \approx 0.2$–0.35, $X_d
 A machine has $\given{X_l = 0.1}$, $\given{X_{ad} = 1.0}$, $\given{X_f = 0.15}$ and $\given{X_{kd} = 0.05}$ pu. Find $X_d$, $X_d'$ and $X_d''$, and the three currents after a terminal short at 1 pu.
 :::given $X_l = 0.1$, $X_{ad} = 1.0$, $X_f = 0.15$, $X_{kd} = 0.05$ pu
 :::find $X_d$, $X_d'$, $X_d''$ and $I''$, $I'$, $I_{ss}$
+:::idea In the first moment damper and field windings hold the flux and help the current. One after the other they give up.
 :::step $X_d = 0.1 + 1.0$
 $1.1$ pu
 :::step $X_d' = 0.1 + \dfrac{1\times0.15}{1 + 0.15}$
@@ -111,6 +114,7 @@ $0.1 + 0.036 = 0.136$ pu
 :::step Currents $1/0.136,\ 1/0.230,\ 1/1.1$
 $7.35,\ 4.35,\ 0.91$ pu
 :::answer $\ans{X_d'' = 0.136,\ X_d' = 0.230,\ X_d = 1.1\ \text{pu}}$: the current starts about 8 times its final value
+:::remember **X″ < X′ < X_d: parallel branches fall away.**
 ```
 
 Notice that the final steady fault current (0.91 pu) is **less than full-load current**. A generator's own short-circuit current settles very low because $X_d$ is so large. That is why relays and breakers are set from the first cycles, not the steady state.
@@ -119,6 +123,7 @@ Notice that the final steady fault current (0.91 pu) is **less than full-load cu
 A 50 MVA alternator with $\given{X_s = 1.0\ \text{pu}}$ and $\given{X_d'' = 0.2\ \text{pu}}$ runs unloaded at rated voltage when a 3-phase short occurs at its terminals. Find the ratio of the initial symmetrical (rms) fault current to the final steady-state fault current.
 :::given $E = 1$ pu, $X_d'' = 0.2$, $X_d = 1.0$ pu
 :::find $I''/I_{ss}$
+:::idea First only X″ is in the way, at last the whole X_d.
 :::step Initial: $I'' = 1/0.2$
 $5$ pu
 :::step Final: $I_{ss} = 1/1.0$
@@ -126,12 +131,14 @@ $1$ pu
 :::step Ratio
 $5/1 = 5$
 :::answer $\ans{5}$ (the generator size does not matter: both are on the same base)
+:::remember **Ratio = X_d/X″. The size does not matter.**
 ```
 
 ```example Breaking and making current in amperes
 The same $\given{50\ \text{MVA}}$, $\given{11\ \text{kV}}$ alternator ($X_d'' = 0.2$ pu) is shorted at its terminals. Find the initial rms symmetrical current in kA and the peak current a breaker must be able to close on.
 :::given 50 MVA, 11 kV, $X_d'' = 0.2$ pu
 :::find $I''$ in kA and the making current
+:::idea The breaker must close onto the first, highest peak: √2 for the peak, × 1.8 for the DC part.
 :::step $I_{base} = \dfrac{50\times10^6}{\sqrt3\times11\times10^3}$
 $2624$ A
 :::step $I'' = 5\times2624$
@@ -139,6 +146,7 @@ $13.1$ kA rms
 :::step Making current $\approx 2.55\times13.1$
 $33.5$ kA peak
 :::answer $\ans{I'' \approx 13.1\ \text{kA rms; making} \approx 33.5\ \text{kA peak}}$
+:::remember **Making ≈ 2.55 × rms.**
 ```
 
 ```remember

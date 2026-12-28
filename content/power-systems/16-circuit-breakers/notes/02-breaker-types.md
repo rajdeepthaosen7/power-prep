@@ -80,9 +80,11 @@ Why low resistivity? A fuse that conducts well can be thin for a given rating, s
 A fuse rated $\given{10\ \text{A}}$ melts only when the current reaches $\given{14\ \text{A}}$. Find its fusing factor.
 :::given rating 10 A, minimum fusing current 14 A
 :::find fusing factor
+:::idea How much more than its rating does it take until the wire melts?
 :::step $14/10$
 $1.4$
 :::answer $\ans{1.4}$. It carries its rated current safely and blows on a 40 % overload.
+:::remember **Fusing factor = melting/rated, always above 1.**
 ```
 
 ## Isolators and earthing switches

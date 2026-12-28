@@ -48,6 +48,7 @@ This crossing is the most important point of the plot, because −1 lies on the 
 $G(s) = \dfrac{K}{s(s + 1)(s + 2)}$.
 :::find
 The frequency and the point where the polar plot crosses the negative real axis.
+:::idea On the real axis there is no imaginary part. That gives ω, and ω the point.
 :::step Put $s = j\omega$ in the denominator: $(j\omega + 1)(j\omega + 2)$
 $2 - \omega^2 + j3\omega$
 :::step Multiply by $j\omega$ (use $j^2 = -1$)
@@ -60,6 +61,7 @@ $-6$
 $G(j\sqrt2) = \dfrac{K}{-6} = -\dfrac{K}{6}$
 :::answer
 **Crosses at $-K/6$, when $\omega = \sqrt2 = 1.41$ rad/s.** For $K = 3$ that is $-0.5$; for $K = 6$ the plot passes right through −1.
+:::remember **Im = 0 → ω → value.** Same as Routh.
 ```
 
 ```example Crossing point with a time delay
@@ -67,6 +69,7 @@ $G(j\sqrt2) = \dfrac{K}{-6} = -\dfrac{K}{6}$
 $G(s) = \dfrac{\pi e^{-0.25s}}{s}$.
 :::find
 Where the plot crosses the negative real axis.
+:::idea The delay turns by ωT, in radians.
 :::step Phase $= -\dfrac{\pi}{2}$ (from $1/s$) $- 0.25\omega$ (from the delay); set equal to $-\pi$
 $0.25\omega = \dfrac{\pi}{2}$
 :::step Solve
@@ -75,6 +78,7 @@ $\omega_{pc} = 2\pi$ rad/s
 $\dfrac{\pi}{2\pi} = 0.5$
 :::answer
 **At $(-0.5, j0)$.**
+:::remember **−90° − ωT = −180°.**
 ```
 
 ![Polar plot of 3/(s(s+1)(s+2)): it crosses the real axis at −0.5, short of −1](fig:ct5-nyquist)
@@ -150,10 +154,12 @@ The Nyquist plot is the image of the whole contour. It has three parts.
 $G(s)H(s) = \dfrac{3s + 5}{s - 1}$.
 :::find
 Where the infinite semicircle of the Nyquist contour maps.
+:::idea For huge s only the highest powers live.
 :::step Let $s \to \infty$: only the highest powers matter
 $\dfrac{3s}{s}$
 :::answer
 **To the single point $GH = 3$.** (Numerator and denominator have the same degree, so it is a constant, not the origin.)
+:::remember **Same degree: one point.** Strictly proper: the origin.
 ```
 
 ### Poles on the $j\omega$ axis: the small detour and the big arc
@@ -191,6 +197,7 @@ Put the three parts together: the polar plot comes in from far below (type 1), c
 $GH = \dfrac{K}{s(s + 1)(s + 2)}$, with $K = 3$ and with $K = 12$.
 :::find
 $N$, $Z$ and stability in each case.
+:::idea Look whether the curve goes round −1.
 :::step Open-loop poles 0, −1, −2 (the one at 0 is stepped around)
 $P = 0$
 :::step $K = 3$: crossing at $-3/6$
@@ -205,6 +212,7 @@ $N = 2$
 $2 + 0 = 2$
 :::answer
 **$K = 3$: stable. $K = 12$: unstable, with 2 closed-loop poles in the RHP.** Check with Routh: $s^3 + 3s^2 + 2s + K$ is stable only if $3\times2 > K$, that is $K < 6$ ✓; and the crossing reaches −1 exactly at $K = 6$ ✓.
+:::remember **Z = N + P, N clockwise. Z = 0 → stable.**
 ```
 
 ### An open-loop unstable system
@@ -225,6 +233,7 @@ So the whole plot is a circle through $-K$ and the origin (centre $-K/2$). Follo
 $G(s) = \dfrac{K}{s - 1}$, unity feedback, $K = 2$ and $K = 0.5$.
 :::find
 Closed-loop stability from the Nyquist plot, checked directly.
+:::idea With an unstable plant the curve **must** go round −1, against the clock.
 :::step Open-loop pole at $+1$
 $P = 1$
 :::step $K = 2$: circle from −2 to 0, −1 inside, anticlockwise
@@ -237,6 +246,7 @@ $N = 0$, $Z = 0 + 1 = 1$, unstable
 closed-loop pole at $s = 1 - K$
 :::answer
 **$K = 2$: stable (pole at $-1$). $K = 0.5$: unstable (pole at $+0.5$).** Here feedback makes an unstable plant stable, and the anticlockwise turn is exactly what shows it.
+:::remember **P = 1 needs N = −1.**
 ```
 
 ```example Counting RHP closed-loop poles
@@ -244,6 +254,7 @@ closed-loop pole at $s = 1 - K$
 $G(s) = \dfrac{K}{(s + a)(s - b)(s + c)}$ (all constants positive). The plot of $1 + G$ encircles the origin once clockwise.
 :::find
 RHP poles of the closed loop.
+:::idea 1 + G around zero is the same as G around −1.
 :::step Open-loop RHP poles (from $s - b$)
 $P = 1$
 :::step Clockwise encirclements of the origin by $1 + G$ (same as of −1 by $G$)
@@ -252,6 +263,7 @@ $N = 1$
 $1 + 1 = 2$
 :::answer
 **2 closed-loop poles in the RHP** — unstable.
+:::remember **Just add P.**
 ```
 
 ```watchout

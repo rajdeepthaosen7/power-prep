@@ -18,6 +18,7 @@ In words: switch off the full load, keep everything else the same, and see how m
 A generator has $\given{X_s = 1.0\ \text{pu}}$, $R_a = 0$. It delivers $\given{1.0\ \text{pu}}$ current at $\given{1.0\ \text{pu}}$ voltage. Find the regulation at 0.8 lagging, unity and 0.8 leading.
 :::given $V = 1$, $I = 1$, $X_s = 1$
 :::find regulation at three pfs
+:::idea Take the load away and the voltage jumps from V to E. How far, depends mostly on the power factor.
 :::step 0.8 lagging: from the last topic, $E = |1.6 + j0.8|$
 $1.79$ pu
 :::step Regulation $= (1.79 - 1)/1$
@@ -27,12 +28,14 @@ $|E| = \sqrt{1 + 1} = 1.414$ pu → $+41.4\ \%$
 :::step 0.8 leading: $\mathbf E = 0.4 + j0.8$
 $|E| = 0.89$ pu → $(0.89 - 1)/1 = -11\ \%$
 :::answer $\ans{+79\ \%,\ +41\ \%,\ -11\ \%}$. Lagging loads are the worst; a strongly leading load gives **negative** regulation.
+:::remember **Lag: much +. Unity: +. Lead: small or −.**
 ```
 
 ```example Worked example 2: regulation of a real machine
 The 11 kV machine of the last topic ($R_a = 0.4\ \Omega$, $X_s = 6\ \Omega$, $I = 300$ A) had $\given{E = 7650\ \text{V}}$ per phase at 0.8 lagging, with $\given{V = 6351\ \text{V}}$. Find the regulation at 0.8 lagging and at $\given{0.8\ \text{leading}}$.
 :::given $V = 6351$ V; along $I$: $V\cos\phi + IR_a = 5201$ V; $V\sin\phi = 3811$ V; $IX_s = 1800$ V
 :::find regulation at both pfs
+:::idea The same current, once dragging, once helping. Only the sign of IX changes.
 :::step Lagging: $E - V = 7650 - 6351$
 $1299$ V
 :::step Divide by $V$
@@ -46,6 +49,7 @@ $-775$ V
 :::step Divide by $V$
 $-775 \div 6351 = -0.122$ → $-12.2\ \%$
 :::answer $\ans{+20.5\ \%\ \text{(lagging)},\ -12.2\ \%\ \text{(leading)}}$. Same current, same machine; only the power factor changed.
+:::remember **Reg = (E − V)/V.**
 ```
 
 ### Why regulation can be negative
@@ -71,6 +75,7 @@ Leading pf **beyond** this angle → negative regulation. Less leading than this
 A $\given{3.3\ \text{kV}}$, star-connected alternator has $\given{X_s = 5\ \Omega}$ per phase, $R_a$ negligible. It supplies $\given{100\ \text{A}}$ to a leading load. At what power factor is the regulation zero?
 :::given $V_L = 3.3$ kV, $X_s = 5\ \Omega$, $I = 100$ A
 :::find $\cos\theta$ for $E = V$
+:::idea E and V are equally long, so the drop IX is the short side of an isosceles triangle. Half of it gives the angle.
 :::step Phase voltage: $3300 \div 1.732$
 $1905$ V
 :::step $IX_s = 100 \times 5$
@@ -82,6 +87,7 @@ $\sin\theta = 0.1312$
 :::step $\cos\theta = \sqrt{1 - 0.1312^2} = \sqrt{1 - 0.0172}$
 $\sqrt{0.9828} = 0.991$
 :::answer $\ans{\text{pf} \approx 0.991\ \text{leading}}$. Only a slight lead is needed, because $IX_s$ (500 V) is small next to $V$ (1905 V). Any load leading more than this gives negative regulation.
+:::remember **sin θ = IX/2V, leading.**
 ```
 
 ```remember
@@ -139,17 +145,20 @@ Because the OCC bends and the SCC does not, this $Z_s$ is **not one fixed number
 A field current of $\given{12\ \text{A}}$ gives $\given{300\ \text{A}}$ on short circuit and $\given{1800\ \text{V}}$ per phase on open circuit. Neglect $R_a$. Find the internal voltage drop at a load current of $\given{150\ \text{A}}$.
 :::given at $I_f = 12$ A: $E = 1800$ V, $I_{sc} = 300$ A
 :::find drop at 150 A
+:::idea Same field current: open it gives the emf, shorted the current. Their ratio is the inner impedance.
 :::step $\fx{Z_s = E/I_{sc}}$ (same field current)
 $1800 \div 300 = 6\ \Omega$
 :::step Drop $\fx{= IZ_s}$
 $150 \times 6 = 900$ V
 :::answer $\ans{900\ \text{V}}$. The field current itself does not enter the answer; it only tells us which two readings belong together.
+:::remember **Z_s = E_oc/I_sc at the same I_f.**
 ```
 
 ```example Worked example 5: scaling the SC current
 A star-connected, $\given{415\ \text{V}}$ machine gives $\given{415\ \text{V}}$ (line) on open circuit at $I_f = \given{3.0\ \text{A}}$. On short circuit it gives $\given{12\ \text{A}}$ at $I_f = \given{2.0\ \text{A}}$. $R_a = \given{1.0\ \Omega}$. Find $Z_s$ and $X_s$ per phase at rated voltage.
 :::given OC: 415 V line at 3.0 A. SC: 12 A at 2.0 A. $R_a = 1.0\ \Omega$.
 :::find $Z_s$, $X_s$ per phase
+:::idea Two readings at different field currents. The short-circuit line is straight, so scale it first.
 :::step The two readings are at different field currents. The SCC is straight, so scale it to 3.0 A: $12 \times 3.0$
 $36$
 :::step Divide by 2.0
@@ -161,6 +170,7 @@ $239.6 \div 18 = 13.31\ \Omega$
 :::step $\fx{X_s = \sqrt{Z_s^2 - R_a^2}}$: $13.31^2 = 177.2$
 $\sqrt{177.2 - 1.0} = \sqrt{176.2} = 13.27\ \Omega$
 :::answer $\ans{Z_s = 13.31\ \Omega,\ X_s = 13.27\ \Omega\ \text{per phase}}$. The two traps: use the **same field current**, and use the **phase** voltage. $R_a$ barely changes the answer.
+:::remember **Same I_f, then phase value, then ÷.**
 ```
 
 ## Short-circuit ratio
@@ -187,6 +197,7 @@ $$\fx{SCR = \frac{I_f\ \text{for rated voltage on open circuit}}{I_f\ \text{for 
 For the 415 V machine above, rated current is $\given{12\ \text{A}}$. Find the SCR and the per-unit synchronous impedance, and check it in ohms.
 :::given $I_{f1}$ (rated V on OC) $= 3.0$ A; $I_{f2}$ (rated I on SC) $= 2.0$ A
 :::find SCR, $Z_{s,pu}$
+:::idea How much field for full voltage, compared with field for full short-circuit current?
 :::step $\fx{SCR = I_{f1}/I_{f2}}$
 $3.0 \div 2.0 = 1.5$
 :::step $\fx{Z_{s,pu} \approx 1/SCR}$
@@ -196,6 +207,7 @@ $19.97\ \Omega$
 :::step $Z_s$ in pu $= 13.31 \div 19.97$
 $0.667$ pu ✓
 :::answer $\ans{SCR = 1.5;\ Z_s \approx 0.667\ \text{pu}}$. Both routes agree, which is exactly what the derivation promised.
+:::remember **SCR = 1/X_s(pu).** Large SCR: stiff, but costly machine.
 ```
 
 ```remember
@@ -227,6 +239,7 @@ Find $Z_s$ from the tests, then put it in $\mathbf E = \mathbf V + \mathbf IZ_s$
 Use the test machine above.
 :::given at $I_f = 40$ A: OCC gives $0.75$ pu, SCC gives $1.0$ pu
 :::find regulation by the EMF method
+:::idea The EMF method turns everything into reactance, as if the iron never filled up.
 :::step $\fx{Z_s = E_{oc}/I_{sc}}$ at 40 A
 $0.75 \div 1.0 = 0.75$ pu
 :::step $jX_s\mathbf I = j0.75(0.8 - j0.6)$
@@ -236,6 +249,7 @@ $1.45 + j0.60$
 :::step $|E| = \sqrt{2.1025 + 0.36}$
 $\sqrt{2.4625} = 1.569$ pu
 :::answer Regulation $= \ans{57\ \%}$. Hold on to this number.
+:::remember **EMF method: too high, pessimistic.**
 ```
 
 **Why the EMF method is pessimistic (gives too high a regulation).** Its $Z_s$ was measured on short circuit, where the flux is tiny and the iron is **unsaturated**. There, every ampere of armature mmf costs a lot of emf. On real load near rated voltage, the iron is **saturated**: the same armature mmf costs much less emf (the OCC is flat there). The method uses the big, unsaturated reactance at a saturated working point, so it **overestimates** the drop and the field needed.
@@ -264,6 +278,7 @@ Unity pf: $F_r = \sqrt{F_o^2 + F_{ar}^2}$ (cross). Zero pf lagging: $F_r = F_o +
 Use the test machine above.
 :::given $F_o$ = field for 1.0 pu on OCC $= 60$ A; $F_{ar}$ = field for rated I on SCC $= 40$ A; $\sin\phi = 0.6$
 :::find regulation by the MMF method
+:::idea The MMF method turns everything into ampere-turns and then reads the curve.
 :::step $F_o^2 + F_{ar}^2 = 3600 + 1600$
 $5200$
 :::step $2F_oF_{ar}\sin\phi = 2 \times 60 \times 40 \times 0.6$
@@ -273,6 +288,7 @@ $89.9$ A
 :::step Read the OCC at 89.9 A (just under the 90 A point)
 $E \approx 1.24$ pu
 :::answer Regulation $\approx \ans{24\ \%}$, far below the EMF method's 57 %.
+:::remember **MMF method: too low, optimistic.**
 ```
 
 **Why the MMF method is optimistic (gives too low a regulation).** Two reasons. First, it treats the **whole** short-circuit field current as armature reaction, though part of it really drives the **leakage reactance drop**, which is a voltage, not an mmf; it is then added at the wrong angle. Second, it adds field currents as if the iron were linear, then reads the total off the flat, saturated top of the OCC, which squashes the answer. Both make $E$ come out **too low**.
@@ -310,6 +326,7 @@ Now the regulation, step by step:
 Use the test machine above. The Potier triangle gave $\given{IX_l = 0.15\ \text{pu}}$ and $\given{F_a = 32.5\ \text{A}}$.
 :::given $V = 1.0$, $\mathbf I = 0.8 - j0.6$, $X_l = 0.15$, $F_a = 32.5$ A
 :::find regulation by the ZPF method
+:::idea The best of both: leakage as a voltage, armature reaction as ampere-turns.
 :::step $jX_l\mathbf I = j0.15(0.8 - j0.6)$
 $0.09 + j0.12$
 :::step $\mathbf E_r = 1 + 0.09 + j0.12$
@@ -331,6 +348,7 @@ $95.2$ A
 :::step Read the OCC at 95.2 A: between 1.24 (90 A) and 1.29 (100 A); $0.52$ of the way
 $1.24 + 0.52 \times 0.05 = 1.266$ pu
 :::answer Regulation $\approx \ans{27\ \%}$. It sits between the MMF answer (24 %) and the EMF answer (57 %), as theory says. Sense check of the triangle: on short circuit $E_r = 0.15$ pu needs $0.15 \div 0.02 = 7.5$ A, and $7.5 + 32.5 = 40$ A, exactly the SCC field ✓.
+:::remember **Potier: in between, nearest the truth.**
 ```
 
 ```remember
@@ -381,6 +399,7 @@ $\mathbf I_d$ is at right angles to $\mathbf E$, so $j\mathbf I_d$ (turned 90° 
 A salient-pole generator has $\given{X_d = 1.1\ \text{pu}}$, $\given{X_q = 0.7\ \text{pu}}$, $R_a = 0$. It delivers $\given{1.0\ \text{pu}}$ current at $\given{0.8\ \text{pf lagging}}$ at $\given{1.0\ \text{pu}}$ voltage. Find $E$.
 :::given $V = 1$, $\mathbf I = 0.8 - j0.6$, $X_d = 1.1$, $X_q = 0.7$
 :::find $E$
+:::idea First find the direction of E with X_q. Then along this direction add what the d axis has more.
 :::step $jX_q\mathbf I = j0.7(0.8 - j0.6)$
 $0.42 + j0.56$
 :::step $\mathbf E' = 1 + 0.42 + j0.56$
@@ -398,6 +417,7 @@ $0.341$
 :::step $E = 1.526 + 0.341$
 $1.867$ pu
 :::answer $\ans{E \approx 1.87\ \text{pu},\ \delta \approx 21.5°}$. Treating it as a round rotor with $X_s = X_d = 1.1$ would give $|1 + j1.1(0.8 - j0.6)| = |1.66 + j0.88| = 1.88$ pu, close in size but with the wrong load angle.
+:::remember **E = |V + jX_qI| + I_d(X_d − X_q).**
 ```
 
 ```watchout
@@ -423,11 +443,13 @@ $$X_d = \frac{V_{max}}{I_{min}}, \qquad X_q = \frac{V_{min}}{I_{max}}$$
 In a slip test, per phase: $\given{V_{max} = 110\ \text{V}}$, $\given{V_{min} = 105\ \text{V}}$, $\given{I_{max} = 12\ \text{A}}$, $\given{I_{min} = 8\ \text{A}}$. Find $X_d$ and $X_q$.
 :::given $V_{max} = 110$, $V_{min} = 105$, $I_{max} = 12$, $I_{min} = 8$
 :::find $X_d$, $X_q$
+:::idea The rotor slips slowly past the field. When the pole is under it, flux is easy: large X, small current.
 :::step $\fx{X_d = V_{max}/I_{min}}$ (pole aligned: high reactance, least current)
 $110 \div 8 = 13.75\ \Omega$
 :::step $\fx{X_q = V_{min}/I_{max}}$
 $105 \div 12 = 8.75\ \Omega$
 :::answer $\ans{X_d = 13.75\ \Omega,\ X_q = 8.75\ \Omega}$. Sense check: $X_q/X_d = 0.64$, in the usual 0.6 to 0.7 range ✓.
+:::remember **X_d = V_max/I_min, X_q = V_min/I_max.**
 ```
 
 ## How the exam asks it

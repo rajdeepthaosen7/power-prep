@@ -20,11 +20,13 @@ This is why differential protection is so selective: a fault outside the unit, h
 An alternator winding has an internal high-resistance earth fault. Current at the line end is $\given{250\ \text{A}}$ and at the neutral end $\given{220\ \text{A}}$ (both in phase). CTs of ratio $\given{400/5\ \text{A}}$ are fitted at both ends. Find the operating coil current.
 :::given $I_1 = 250$ A, $I_2 = 220$ A, CT 400/5
 :::find operating coil current
+:::idea What goes in must come out. The missing 30 A went to earth.
 :::step Difference of primary currents
 $250 - 220 = 30$ A
 :::step Refer to the CT secondary
 $30\times\dfrac{5}{400} = 0.375$ A
 :::answer $\ans{0.375\ \text{A}}$ flows in the operating coil.
+:::remember **Operating coil = (I₁ − I₂) × CT.**
 ```
 
 ### The percentage (biased) differential relay
@@ -43,11 +45,13 @@ Trip when $\quad |I_1 - I_2| > k\cdot\dfrac{|I_1 + I_2|}{2}$, $\quad k$ = bias (
 A biased differential relay has a slope of $\given{30\ \%}$. On the CT secondary side, case (a) a through-fault gives $\given{I_1 = 10\ \text{A}}$, $\given{I_2 = 9\ \text{A}}$ (CT error); case (b) an internal fault gives $\given{I_1 = 10\ \text{A}}$, $\given{I_2 = 2\ \text{A}}$. Decide in each case.
 :::given slope 0.3; (a) 10 A and 9 A; (b) 10 A and 2 A
 :::find trip or not
+:::idea The larger the current passing through, the more error the CTs make. So the relay demands more difference.
 :::step (a) operate $10 - 9$, restraint $(10 + 9)/2$
 $1$ A against $0.3\times9.5 = 2.85$ A: no trip
 :::step (b) operate $10 - 2$, restraint $(10 + 2)/2$
 $8$ A against $0.3\times6 = 1.8$ A: trip
 :::answer $\ans{\text{(a) stays stable, (b) trips}}$
+:::remember **Trip if |I₁ − I₂| > k(I₁ + I₂)/2.**
 ```
 
 ```remember
@@ -78,11 +82,13 @@ This follows from chapter 14: in an LL fault the faulted-phase current is $I_b =
 A negative sequence relay has a plug setting of $\given{0.2\ \text{A}}$ on a CT of ratio $\given{5:1}$. Find the smallest line-to-line fault current that operates it.
 :::given setting 0.2 A, CT 5:1
 :::find smallest LL fault current
+:::idea First back to the primary, then from I₂ to the fault current.
 :::step Primary negative-sequence current needed
 $0.2\times5 = 1$ A
 :::step For an LL fault $I_f = \sqrt3|I_2|$
 $\sqrt3\times1 = 1.732$ A
 :::answer $\ans{1.732\ \text{A}}$
+:::remember **LL: I_f = √3·I₂.**
 ```
 
 **Loss of excitation:** when the field fails, the internal emf collapses. The machine keeps turning, so it runs as an induction generator and draws large reactive power from the grid instead of supplying it. Drawing reactive power means the current now leads the terminal voltage, so $V/I$ moves into the **negative reactance** region of the R–X plane. An **offset mho relay** (a mho circle shifted down along the −X axis, usually by about $X'_d/2$) waits there. The offset keeps the circle away from the origin, so ordinary faults and swings near the origin do not enter it. This is the most common relay for loss of field.
@@ -112,6 +118,7 @@ That is why the rule is: **CTs in delta on the star side, and in star on the del
 A $\given{33/11\ \text{kV}}$ delta-star transformer has CTs of ratio $\given{500/5}$ on its 33 kV (delta) side, connected in star. Find the ratio of the CTs on the 11 kV (star) side, which are connected in delta.
 :::given 33/11 kV, delta–star; 33 kV CTs 500/5 in star
 :::find ratio of 11 kV CTs
+:::idea The CTs must undo the transformer's 30°: star side gets delta CTs. These give √3 times as much, so take √3 less.
 :::step Line current on 11 kV side when 33 kV side carries 500 A: $500\times33/11$
 $1500$ A
 :::step Delta-connected CTs: line output $= \sqrt3\times$ CT secondary; it must equal 5 A
@@ -119,6 +126,7 @@ CT secondary $= 5/\sqrt3 = 2.887$ A
 :::step Ratio
 $1500 : 2.887$
 :::answer $\ans{1500 : 5/\sqrt3\ \ (\approx 520:1)}$
+:::remember **Delta CTs: 5/√3 A.**
 ```
 
 **4. Magnetising inrush.** When a transformer is switched on, the core flux cannot jump. If the switch closes near a voltage zero, the flux has to swing to about twice its normal peak (plus any flux left over from the last switch-off) to follow the voltage. The core saturates deeply, and the primary draws a huge, peaky current for a few cycles: often many times full-load current. It flows only in the primary, so the differential relay sees it as an internal fault.

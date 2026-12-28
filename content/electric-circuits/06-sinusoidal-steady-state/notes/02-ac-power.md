@@ -48,6 +48,7 @@ $$P = \frac{V_mI_m}{2}\cos\phi = V_{rms}I_{rms}\cos\phi, \qquad \phi = \theta_v 
 $v = 200\cos(\omega t + 30^\circ)$ V and $i = 10\cos(\omega t - 30^\circ)$ A.
 :::given $\given{V_m = 200\ \text{V}},\ \given{\theta_v = 30^\circ}$; $\given{I_m = 10\ \text{A}},\ \given{\theta_i = -30^\circ}$
 :::find Average power $\find{P}$, and the largest and smallest $p$
+:::idea Power swings up and down twice in each cycle around its mean. The angle between voltage and current decides how large this mean is.
 :::step $\phi = \theta_v - \theta_i$
 $30^\circ - (-30^\circ) = 60^\circ$
 :::step $\dfrac{V_mI_m}{2}$
@@ -59,6 +60,7 @@ $500 + 1000 = 1500\ \text{W}$
 :::step Smallest when the cosine is $-1$
 $500 - 1000 = -500\ \text{W}$
 :::answer $\ans{P = 500\ \text{W}}$; $p$ swings between 1500 W and −500 W. For part of each cycle the load returns energy to the source. Trap: $V_mI_m/2 = 1000$ is the apparent power, not the real power.
+:::remember **P = ½V_mI_m cos φ; swing ± ½V_mI_m.**
 ```
 
 ## The three special cases: R, L and C alone
@@ -81,11 +83,13 @@ $500 - 1000 = -500\ \text{W}$
 A current of 5 A (rms) flows through $\mathbf Z = 6 + j8\ \Omega$.
 :::given $\given{I = 5\ \text{A}}$, $\given{R = 6\ \Omega}$, $\given{X = 8\ \Omega}$
 :::find Real power $\find{P}$
+:::idea Coils and capacitors borrow energy and give it back. Only the resistor keeps it.
 :::step Only the resistive part takes average power: $P = I^2R$
 $5^2\times6 = 25\times6$
 :::step Multiply
 $150\ \text{W}$
 :::answer $\ans{P = 150\ \text{W}}$. Check the long way: $|\mathbf Z| = 10\ \Omega$, $V = 5\times10 = 50$ V, $\cos\phi = R/|\mathbf Z| = 0.6$, $P = 50\times5\times0.6 = 150$ W ✓.
+:::remember **P = I²R, with rms I.**
 ```
 
 ## Splitting the current: real, reactive and apparent power
@@ -134,6 +138,7 @@ The first part is a one-way flow, like the resistor's. The second part is pure s
 A load draws 10 A at 230 V with a power factor of 0.8 lagging.
 :::given $\given{V = 230\ \text{V}},\ \given{I = 10\ \text{A}},\ \given{\cos\phi = 0.8}$ lagging
 :::find $\find{S}$, $\find{P}$, $\find{Q}$
+:::idea S is the whole glass, P the drink, Q the foam. They form a right triangle.
 :::step $S = VI$
 $230\times10 = 2300\ \text{VA}$
 :::step $P = S\cos\phi$
@@ -143,12 +148,14 @@ $0.6$
 :::step $Q = S\sin\phi$
 $2300\times0.6 = 1380\ \text{VAR}$
 :::answer $\ans{S = 2300\ \text{VA},\ P = 1840\ \text{W},\ Q = 1380\ \text{VAR}}$ (inductive). Check: $\sqrt{1840^2 + 1380^2} = 2300$ ✓. In a multiple-choice question all three numbers appear as options; the real power is 1840 W.
+:::remember **pf 0.8 ↔ 0.6: the 3-4-5 triangle.**
 ```
 
 ```example Current from P and Q
 A 200 V (rms) source supplies 600 W and 800 VAR.
 :::given $\given{V = 200\ \text{V}},\ \given{P = 600\ \text{W}},\ \given{Q = 800\ \text{VAR}}$
 :::find Current $\find{I}$ and power factor
+:::idea P and Q stand at right angles, so first find S by Pythagoras; S gives the current.
 :::step $S = \sqrt{P^2 + Q^2} = \sqrt{360\,000 + 640\,000}$
 $\sqrt{1\,000\,000} = 1000\ \text{VA}$
 :::step $I = S/V$
@@ -156,6 +163,7 @@ $1000/200 = 5\ \text{A}$
 :::step $\cos\phi = P/S$
 $600/1000 = 0.6$
 :::answer $\ans{I = 5\ \text{A at pf } 0.6\ \text{lagging}}$ (lagging since $Q > 0$). Trap: $(600 + 800)/200 = 7$ A adds $P$ and $Q$ as if they were in step; they are at right angles.
+:::remember **Never add W and VAR.**
 ```
 
 ## Why a low power factor is bad, and how to correct it
@@ -187,6 +195,7 @@ A capacitor on voltage $V$ takes current $V/X_C = V\omega C$, so it supplies $Q_
 A 10 kW load works at pf 0.6 lagging on 230 V, 50 Hz. Find the capacitor that raises the pf to 0.9 lagging, and the line current before and after.
 :::given $\given{P = 10\ \text{kW}},\ \given{\cos\phi_1 = 0.6},\ \given{\cos\phi_2 = 0.9},\ \given{V = 230\ \text{V}},\ \given{f = 50\ \text{Hz}}$
 :::find $\find{Q_C}$, $\find{C}$, $\find{I_1}$, $\find{I_2}$
+:::idea The useful kW stay. The capacitor supplies part of the kVAR on the spot, so the line need not bring them.
 :::step $\tan\phi_1$: for pf 0.6, $\sin\phi_1 = 0.8$
 $\tan\phi_1 = 0.8/0.6 = 1.333$
 :::step $\tan\phi_2$: for pf 0.9, $\sin\phi_2 = \sqrt{1 - 0.81} = 0.436$
@@ -202,6 +211,7 @@ $10\,000/(230\times0.6) = 10\,000/138 = 72.5\ \text{A}$
 :::step $I_2 = P/(V\cos\phi_2)$
 $10\,000/(230\times0.9) = 10\,000/207 = 48.3\ \text{A}$
 :::answer $\ans{Q_C = 8.49\ \text{kVAR},\ C \approx 511\ \mu\text{F}}$; the line current falls from 72.5 A to 48.3 A for the same 10 kW. Line losses fall to $(48.3/72.5)^2 = 0.44$ of before.
+:::remember **Q_C = P(tan φ₁ − tan φ₂).**
 ```
 
 ## Balanced three-phase power: a first look
@@ -242,17 +252,20 @@ $\phi$ is the angle between **phase** voltage and **phase** current (the load im
 A balanced three-phase load takes 10 kW at pf 0.8 from a 400 V (line) supply.
 :::given $\given{P = 10\,000\ \text{W}},\ \given{V_L = 400\ \text{V}},\ \given{\cos\phi = 0.8}$
 :::find Line current $\find{I_L}$
+:::idea Three phases share the work. With line values the factor is √3.
 :::step $I_L = \dfrac{P}{\sqrt3V_L\cos\phi}$; denominator
 $1.732\times400\times0.8 = 554.3$
 :::step Divide
 $10\,000/554.3 = 18.0\ \text{A}$
 :::answer $\ans{I_L = 18.0\ \text{A}}$. Trap: using $3V_LI_L\cos\phi$ gives 10.4 A (wrong); $\sqrt3V_LI_L$ without $\cos\phi$ is the apparent power (12.5 kVA here).
+:::remember **P = √3 V_L I_L cos φ.**
 ```
 
 ```example Star or delta?
 Three 40 Ω resistors on a 400 V three-phase supply.
 :::given $\given{R = 40\ \Omega}$ each, $\given{V_L = 400\ \text{V}}$
 :::find Total power in star and in delta
+:::idea In delta each resistor gets the full 400 V, in star only 231 V. The square of √3 is 3.
 :::step Star: each resistor gets $400/\sqrt3$
 $230.9\ \text{V}$
 :::step Star: $P_Y = 3\times230.9^2/40 = 3\times53\,333/40$
@@ -260,6 +273,7 @@ $3\times1333 = 4000\ \text{W}$
 :::step Delta: each resistor gets 400 V; $P_\Delta = 3\times400^2/40$
 $3\times4000 = 12\,000\ \text{W}$
 :::answer $\ans{P_Y = 4\ \text{kW},\ P_\Delta = 12\ \text{kW}}$: delta takes 3 times as much ✓. This is why a star-delta starter starts a motor in star (less current and torque), then switches to delta.
+:::remember **P_Δ = 3 P_Y.**
 ```
 
 ## Maximum power transfer in AC
@@ -298,6 +312,7 @@ At the conjugate match the efficiency is only 50 %: the source's $R_{th}$ wastes
 Lesson 1 found $\mathbf V_{th} = 8 - j4$ V and $\mathbf Z_{th} = 1.6 - j0.8\ \Omega$. Its 4 Ω load took 10 W.
 :::given $\given{\mathbf V_{th} = 8 - j4\ \text{V}}$, $\given{\mathbf Z_{th} = 1.6 - j0.8\ \Omega}$
 :::find The best load $\find{\mathbf Z_L}$ and $\find{P_{max}}$; the best pure resistance and its power
+:::idea The best load cancels the reactance and equals the resistance. If only a resistor is allowed, take the size of Z.
 :::step $|\mathbf V_{th}|^2 = 8^2 + 4^2$
 $64 + 16 = 80$
 :::step Conjugate match
@@ -311,6 +326,7 @@ $12.13$
 :::step $P = 80\times1.79/12.13$
 $143.1/12.13 = 11.8\ \text{W}$
 :::answer $\ans{\mathbf Z_L = 1.6 + j0.8\ \Omega,\ P_{max} = 12.5\ \text{W}}$; the best pure resistance (1.79 Ω) gets 11.8 W, and the 4 Ω got 10 W. The order 12.5 > 11.8 > 10 makes sense: the conjugate load is the best possible ✓.
+:::remember **Conjugate: V²/4R. Pure R: |Z|.**
 ```
 
 ## Lamps in series
@@ -329,6 +345,7 @@ A **higher**-wattage lamp (same rated voltage) has a **lower** resistance. (We t
 ```example 40 W and 60 W bulbs in series
 :::given Two bulbs rated $\given{40\ \text{W}}$ and $\given{60\ \text{W}}$ (same rated voltage $V$) connected in series across $V$.
 :::find Which is brighter, and the total power.
+:::idea In a row both have the same current, so the larger resistance, the weaker bulb, glows brighter. Together they take less than either alone.
 :::step Resistances $R = V^2/P$
 $R_{40} = \dfrac{V^2}{40}$, $R_{60} = \dfrac{V^2}{60}$, so $R_{40}$ is larger
 :::step Same current in series: power $I^2R$ is larger in the larger $R$
@@ -338,12 +355,14 @@ $\dfrac{1}{1/40 + 1/60}$
 :::step $\dfrac1{40} + \dfrac1{60} = \dfrac{3}{120} + \dfrac{2}{120} = \dfrac{5}{120}$
 $\dfrac{120}{5} = 24\ \text{W}$
 :::answer $\ans{\text{The 40 W bulb glows brighter; together they take only 24 W.}}$ In general $P_{total} = \dfrac{P_1P_2}{P_1 + P_2}$ for two lamps of the same rated voltage in series on that voltage. Sense check: the total is less than either rating ✓. (Split: the 40 W lamp gets $24\times\tfrac{60}{100} = 14.4$ W, the 60 W lamp 9.6 W.)
+:::remember **P = P₁P₂/(P₁ + P₂), like parallel resistors.**
 ```
 
 ```example Which lamp fuses?
 A 100 W, 220 V lamp and a 25 W, 220 V lamp are connected in series across 440 V.
 :::given $\given{100\ \text{W}, 220\ \text{V}}$ and $\given{25\ \text{W}, 220\ \text{V}}$; supply $\given{440\ \text{V}}$
 :::find The voltage across each lamp
+:::idea The weak lamp has the larger resistance and grabs most of the 440 V: more than it can bear.
 :::step $R_{100} = 220^2/100 = 48\,400/100$
 $484\ \Omega$
 :::step $R_{25} = 48\,400/25$
@@ -355,6 +374,7 @@ $88\ \text{V}$
 :::step $V_{25} = 0.182\times1936$
 $352\ \text{V}$
 :::answer $\ans{\text{The 25 W lamp gets 352 V (far above its 220 V) and fuses}}$; then the circuit opens and both go dark. Two equal lamps would share 440 V equally and be safe; unequal lamps share it in the ratio of their resistances.
+:::remember **Series: the smaller wattage gets the larger voltage.**
 ```
 
 **A lamp on a higher AC voltage.** To run a lamp on a supply higher than its rating, put something in series to take the extra voltage. A resistor would work but wastes power as heat. An inductor (a "choke") or a capacitor takes voltage **without** taking real power. But remember lesson 1: the lamp's voltage and the choke's voltage are 90° apart, so they add as arrows, not as plain numbers.
@@ -363,6 +383,7 @@ $352\ \text{V}$
 A lamp rated 100 V, 60 W is to run on 230 V, 50 Hz mains with a pure inductor in series.
 :::given Lamp $\given{100\ \text{V}, 60\ \text{W}}$; supply $\given{230\ \text{V}, 50\ \text{Hz}}$
 :::find $\find{L}$, and the power a series resistor would waste instead
+:::idea The choke drops voltage without burning power. Its voltage stands at right angles to the lamp's, so use Pythagoras to find it.
 :::step Lamp current $I = P/V$
 $60/100 = 0.6\ \text{A}$
 :::step Lamp and choke voltages are at right angles: $V_L = \sqrt{230^2 - 100^2}$
@@ -374,6 +395,7 @@ $1.10\ \text{H}$
 :::step With a resistor instead, it must drop $230 - 100 = 130$ V (in step with the lamp)
 $130\times0.6 = 78\ \text{W wasted}$
 :::answer $\ans{L \approx 1.10\ \text{H}}$. The choke needs 207 V, not 130 V, because its voltage is at 90° to the lamp's; but it wastes no power, while a resistor would waste 78 W, more than the lamp itself uses.
+:::remember **Choke: √(230² − 100²), no heat. Resistor: 78 W wasted.**
 ```
 
 ## How the exam asks it

@@ -352,6 +352,7 @@ To check any combination quickly, ask four questions: can it carry forward curre
 Four switches: (i) IGBT with an anti-parallel diode, (ii) IGBT with a series diode, (iii) thyristor, (iv) thyristor with an anti-parallel diode. Which can block voltage of either polarity when OFF?
 :::given the four arrangements
 :::find which block both polarities
+:::idea Follow the reverse voltage: is there any diode that would let it through?
 :::step (i): reverse voltage forward-biases the anti-parallel diode.
 cannot block reverse
 :::step (ii): forward voltage is blocked by the IGBT, reverse voltage by the series diode.
@@ -361,12 +362,14 @@ blocks both
 :::step (iv): the anti-parallel diode conducts on reverse voltage.
 cannot block reverse
 :::answer $\ans{\text{(ii) and (iii)}}$
+:::remember **Series diode or thyristor: blocks both. Antiparallel diode: never.**
 ```
 
 ```example Worked example 2: block one polarity, carry both ways
 A switch must block only positive voltage $V$ (P positive) when OFF, but carry current in both directions when ON. Which arrangement works: (a) IGBT alone, (b) IGBT with anti-parallel diode, (c) IGBT with series diode, (d) IGBT with series diode and an extra diode across the pair?
 :::given block $\given{+V}$ only; carry $\given{\pm I}$
 :::find the arrangement
+:::idea Two questions: is there a way back for the current? And does a transistor stand in the forward way?
 :::step (a) IGBT alone: no path for reverse current.
 fails
 :::step (b) Forward current flows through the IGBT and reverse current through the diode. Positive voltage is blocked by the IGBT, and the diode is reverse biased by it.
@@ -376,6 +379,7 @@ fails
 :::step (d) The extra diode across the pair carries the reverse current. Positive voltage is blocked by the IGBT and series diode, and the extra diode is reverse biased by it.
 works
 :::answer $\ans{\text{(b) and (d)}}$. Any arrangement that gives a path for reverse current and blocks positive voltage will do.
+:::remember **Current both ways = antiparallel diode.**
 ```
 
 ## Heat and thermal resistance
@@ -406,6 +410,7 @@ $$T_j = T_a + P\,(\theta_{jc} + \theta_{cs} + \theta_{sa})$$
 A device loses $\given{30\ \text{W}}$. $\theta_{jc} = \given{0.5}$, $\theta_{cs} = \given{0.3}$ and $\theta_{sa} = \given{1.2}$ °C/W. The air is at $\given{40}$ °C. Find the junction temperature.
 :::given $P = 30$ W, the three thermal resistances, $T_a = 40$ °C
 :::find $\find{T_j}$
+:::idea Heat flows like current, temperature is like voltage, and the layers are resistors in series.
 :::step Total thermal resistance (series, so add).
 $0.5 + 0.3 + 1.2 = 2.0$ °C/W
 :::step Temperature rise $= P\theta$.
@@ -413,6 +418,7 @@ $30 \times 2.0 = 60$ °C
 :::step Add the air temperature.
 $40 + 60 = 100$ °C
 :::answer $\ans{T_j = 100\ \text{°C}}$. This is safe for a silicon device rated for 125 °C or more.
+:::remember **T_j = T_a + P·Σθ.**
 ```
 
 ## Choosing a device
@@ -447,6 +453,7 @@ Read the map with the two reasons above in mind:
 Pick a device for each: (a) a 100 W laptop charger giving 20 V, switching at 200 kHz; (b) a 75 kW motor drive on a 600 V dc link at 8 kHz; (c) a 500 MW HVDC converter valve at 50 Hz.
 :::given three applications
 :::find the best device for each
+:::idea First voltage and power, then frequency.
 :::step (a) Low voltage, very high frequency: switching loss decides.
 power MOSFET
 :::step (b) Medium voltage and power, a few kHz: it needs a low drop and moderate speed.
@@ -454,6 +461,7 @@ IGBT
 :::step (c) Thousands of volts and amperes at mains frequency: the ratings decide, and speed does not matter.
 thyristor (often light-triggered)
 :::answer $\ans{\text{(a) MOSFET, (b) IGBT, (c) thyristor}}$
+:::remember **Small and fast: MOSFET. Middle: IGBT. Huge and slow: thyristor.**
 ```
 
 ## How the exam asks it
@@ -591,6 +599,7 @@ Remember which current goes where: the threshold part uses the **average** curre
 The straight-line forward characteristic of a power diode starts at 1.0 V and reaches 50 A at 1.8 V. Find the loss for a steady 15 A.
 :::given $\given{V_0 = 1.0}$ V; 50 A at $\given{1.8}$ V; $\given{I = 15}$ A
 :::find power loss
+:::idea A diode is a small battery with a small resistor. Each makes its own heat.
 :::step Slope resistance.
 $r = \dfrac{1.8 - 1.0}{50} = \dfrac{0.8}{50} = 0.016\ \Omega$
 :::step Threshold part.
@@ -601,12 +610,14 @@ $I^2r = 225 \times 0.016 = 3.6$ W
 $15 + 3.6 = 18.6$ W
 :::answer $\ans{18.6\ \text{W}}$
 Check: the drop at 15 A is $1 + 15 \times 0.016 = 1.24$ V, and $1.24 \times 15 = 18.6$ W. ✓
+:::remember **P = V₀I_avg + I_rms²r.**
 ```
 
 ```example Worked example 2: a diode in a half-wave circuit
 A diode with $\given{V_0 = 0.8}$ V and $\given{r = 0.02\ \Omega}$ carries a current that is $\given{20}$ A for half of each period and zero for the other half. Find its average loss.
 :::given $V_0 = 0.8$ V, $r = 0.02\ \Omega$; 20 A for half the time
 :::find $\find{P}$
+:::idea The battery part asks for the average, the resistor for the rms.
 :::step Average current: 20 A for half the time.
 $I_{avg} = 20 \times \tfrac12 = 10$ A
 :::step Mean square current: $20^2 = 400$ for half the time.
@@ -616,6 +627,7 @@ $0.8 \times 10 = 8$ W
 :::step Resistance part.
 $200 \times 0.02 = 4$ W
 :::answer $\ans{P = 12\ \text{W}}$. (Using $I_{avg}^2 = 100$ in the second part would wrongly give 2 W.)
+:::remember **Half the time: avg I/2, rms² I²/2.**
 ```
 
 ## Reverse recovery
@@ -670,17 +682,20 @@ With the current falling at a constant rate $\dfrac{di}{dt}$ and the reverse cur
 A diode has $t_{rr} = 3\ \mu\text{s}$, and the current falls at $30\ \text{A}/\mu\text{s}$. Find $I_{RR}$ and $Q_{RR}$.
 :::given $\given{t_{rr} = 3\ \mu\text{s}}$, $\given{di/dt = 30\ \text{A}/\mu\text{s}}$
 :::find $I_{RR}$, $Q_{RR}$
+:::idea The stored charge comes out backward as a triangle.
 :::step Peak reverse current.
 $I_{RR} = 3 \times 30 = 90$ A
 :::step Charge (A × μs = μC).
 $Q_{RR} = \tfrac12 \times 90 \times 3 = 135\ \mu\text{C}$
 :::answer $\ans{I_{RR} = 90\ \text{A},\ Q_{RR} = 135\ \mu\text{C}}$
+:::remember **I_RR = t_rr·di/dt, Q = ½I_RR t_rr.**
 ```
 
 ```example Worked example 4: recovery time from the stored charge
 A diode''s data sheet gives $\given{Q_{RR} = 50\ \mu\text{C}}$. The circuit makes its current fall at $\given{25\ \text{A}/\mu\text{s}}$. Find $t_{rr}$ and $I_{RR}$.
 :::given $Q_{RR} = 50\ \mu$C, $di/dt = 25$ A/μs
 :::find $\find{t_{rr}}$ and $\find{I_{RR}}$
+:::idea The same triangle, turned round.
 :::step $t_{rr}^2 = 2Q_{RR}/(di/dt)$ (μC ÷ A/μs gives μs²).
 $2 \times 50 \div 25 = 4$
 :::step Square root.
@@ -688,6 +703,7 @@ $t_{rr} = 2\ \mu\text{s}$
 :::step $I_{RR} = t_{rr}\,di/dt$.
 $2 \times 25 = 50$ A
 :::answer $\ans{t_{rr} = 2\ \mu\text{s},\ I_{RR} = 50\ \text{A}}$. Check: $\tfrac12 \times 50 \times 2 = 50\ \mu$C. ✓
+:::remember **t_rr = √(2Q/(di/dt)).**
 ```
 
 ### What reverse recovery does to the rest of the circuit
@@ -719,6 +735,7 @@ One diode may not have a high enough voltage or current rating. Then several are
 Two diodes in parallel share 100 A. Diode 1 has a drop of 1.0 V and diode 2 a drop of 1.2 V at this current. Each has a $\given{0.05\ \Omega}$ resistor in series. Find each current.
 :::given drops $\given{1.0}$ V and $\given{1.2}$ V; $\given{0.05\ \Omega}$ each; total $\given{100}$ A
 :::find $\find{I_1, I_2}$
+:::idea The better diode would grab everything. A small resistor punishes the one that takes more.
 :::step Both branches have the same voltage across them.
 $1.0 + 0.05I_1 = 1.2 + 0.05I_2$
 :::step Simplify.
@@ -726,6 +743,7 @@ $I_1 - I_2 = 0.2/0.05 = 4$ A
 :::step With $I_1 + I_2 = 100$:
 $I_1 = 52$ A, $I_2 = 48$ A
 :::answer $\ans{52\ \text{A and } 48\ \text{A}}$. Without the resistors, nearly all the current would go to diode 1.
+:::remember **V₁ + I₁R = V₂ + I₂R.**
 ```
 
 ## How the exam asks it
@@ -872,11 +890,13 @@ Why is $I_L$ larger? Just after the gate pulse, conduction has spread over only 
 An SCR has $I_L = 50$ mA and $I_H = 20$ mA. A gate pulse is applied while a resistive load circuit allows an anode current of 35 mA. Does the SCR stay on after the pulse ends? If it were already conducting 35 mA, would it stay on?
 :::given $\given{I_L = 50}$ mA, $\given{I_H = 20}$ mA, $\given{I_A = 35}$ mA
 :::find state after the pulse; state if already on
+:::idea To catch fire it needs more current than to keep burning.
 :::step At turn-on, compare with the latching current.
 $35 < 50$: it does **not** latch, and turns off when the gate pulse ends.
 :::step If it were already fully on, compare with the holding current.
 $35 > 20$: it **stays** on.
 :::answer $\ans{\text{Turns off after the pulse; but an SCR already on at 35 mA stays on}}$
+:::remember **Latching > holding. First compare I_L, later I_H.**
 ```
 
 ## Ways of turning an SCR on
@@ -931,11 +951,13 @@ Once $\alpha_1 + \alpha_2$ has reached 1, the loop holds itself. Taking away $I_
 A thyristor turns on falsely when $dv/dt$ reaches 200 V/μs. The charging current that turns it on is 5 mA. Find the capacitance of junction $J_2$.
 :::given $\given{dv/dt = 200 \times 10^6\ \text{V/s}}$, $\given{i = 5 \times 10^{-3}}$ A
 :::find $C_j$
+:::idea A quickly rising voltage pushes a current through the junction as through a capacitor, and that acts like a gate pulse.
 :::step From $i = C_j\,dv/dt$.
 $C_j = \dfrac{5 \times 10^{-3}}{200 \times 10^6}$
 :::step Divide.
 $C_j = 0.025 \times 10^{-9} = 25 \times 10^{-12}$ F
 :::answer $\ans{C_j = 25\ \text{pF}}$
+:::remember **i = C·dv/dt. Cure: snubber.**
 ```
 
 ## Latching current and the width of the gate pulse
@@ -960,6 +982,7 @@ The current is a straight ramp. It reaches $I_L$ when $\dfrac{V}{L}t = I_L$:
 A 100 V dc supply feeds a 10 H inductance through a thyristor whose latching current is 80 mA. Find the minimum gate pulse width.
 :::given $\given{V = 100}$ V, $\given{L = 10}$ H, $\given{I_L = 0.08}$ A
 :::find $t$
+:::idea The coil lets the current grow only slowly. The gate must hold on until it has latched.
 :::step Formula. $\fx{t = LI_L/V}$
 $\dfrac{10 \times 0.08}{100}$
 :::step Top.
@@ -968,6 +991,7 @@ $0.8$
 $0.008$ s $= 8$ ms
 :::answer $\ans{\text{more than } 8\ \text{ms}}$
 A pulse shorter than 8 ms ends before the current reaches 80 mA, and the SCR falls off.
+:::remember **t = LI_L/V.**
 ```
 
 ### A resistor in parallel helps
@@ -979,6 +1003,7 @@ If a pulse is fixed and the inductive branch is too slow, put a resistor in para
 An SCR feeds two branches in parallel from 100 V dc: 500 Ω in series with 200 mH, and a resistor R. Its latching current is 40 mA and the gate pulse lasts 50 μs. Find the largest R that ensures firing.
 :::given $\given{V = 100}$ V; branch 1: $\given{500\ \Omega}$ + $\given{0.2}$ H; $\given{I_L = 40}$ mA; $\given{t = 50\ \mu\text{s}}$
 :::find maximum $R$
+:::idea A resistor next to the coil gives current at once and helps over the line.
 :::step Time constant of branch 1.
 $L/R = 0.2/500 = 0.4$ ms $= 400\ \mu\text{s}$
 :::step $t/\tau$.
@@ -993,6 +1018,7 @@ $0.040 - 0.0235 = 0.0165$ A
 $100/0.0165 \approx 6060\ \Omega$
 :::answer $\ans{R_{max} \approx 6.06\ \text{k}\Omega}$
 A larger R gives less than 16.5 mA, the total stays below 40 mA when the pulse ends, and the SCR does not latch.
+:::remember **i_L + V/R ≥ I_L at the end of the pulse.**
 ```
 
 ## Gate circuit
@@ -1022,6 +1048,7 @@ The gate is driven from a source $E_s$ through a resistor $R_s$, so the operatin
 The gate characteristic of an SCR is $V_g = 1 + 10 I_g$. The gate is fired by pulses; the average gate power must not exceed 0.5 W and the pulse duty ratio is 0.2. Find the peak gate voltage and current if the gate is driven at the peak power limit, given $V_g \approx 10 I_g$ near the operating point.
 :::given average power $\given{0.5}$ W, $\given{\delta = 0.2}$, $V_g \approx \given{10I_g}$
 :::find $V_g$, $I_g$
+:::idea Short pulses may be stronger, as long as the average stays right.
 :::step Peak power allowed.
 $P_{peak} = 0.5/0.2 = 2.5$ W
 :::step $P = V_gI_g = 10I_g^2$.
@@ -1031,6 +1058,7 @@ $I_g = 0.5$ A
 :::step Gate voltage.
 $V_g \approx 10 \times 0.5 = 5$ V (with the 1 V offset, $V_g = 1 + 5 = 6$ V)
 :::answer $\ans{I_g \approx 0.5\ \text{A},\ V_g \approx 5\ \text{to}\ 6\ \text{V}}$
+:::remember **P_peak = P_avg/duty.**
 ```
 
 ## Turn-on time and protection
@@ -1067,11 +1095,13 @@ A capacitor $C_s$ across the SCR cannot change its voltage instantly, so the ano
 An SCR on a 400 V dc supply has a di/dt rating of 50 A/μs. Find the smallest series inductance.
 :::given $\given{V = 400}$ V, $\given{(di/dt)_{max} = 50 \times 10^6}$ A/s
 :::find $L_s$
+:::idea At first only a small spot conducts; too quick a rise burns it.
 :::step $L_s = V/(di/dt)$.
 $\dfrac{400}{50 \times 10^6}$
 :::step Divide.
 $8 \times 10^{-6}$ H
 :::answer $\ans{L_s \ge 8\ \mu\text{H}}$
+:::remember **L ≥ V/(di/dt).**
 ```
 
 ## SCRs in series and parallel
@@ -1093,12 +1123,14 @@ Devices of the same type are never exactly alike. In series, the one with the sm
 A 3 kV, 750 A circuit uses thyristors rated 800 V, 175 A, with a derating of 25 %. How many are needed in series?
 :::given $\given{3000}$ V, $\given{800}$ V each, DRF $\given{0.25}$
 :::find $n_s$
+:::idea Voltage too high: in series. Current too high: in parallel. Take each device a little below its rating.
 :::step Usable voltage per device.
 $800 \times (1 - 0.25) = 800 \times 0.75 = 600$ V
 :::step Number.
 $3000/600 = 5$
 :::answer $\ans{5\ \text{in series}}$
 In parallel: $750 / (175 \times 0.75) = 750/131.25 = 5.7$, so 6 in parallel.
+:::remember **n = V/(V_D(1 − DRF)), round up.**
 ```
 
 ### Equal sharing in a series string
@@ -1124,6 +1156,7 @@ $$I_x R_x = I_y R_y$$
 Two thyristors x and y share a load. x has 0.06 Ω in series, y has 0.05 Ω in series, and y carries 120 A. Take the thyristor drops as equal. Find the current in x.
 :::given $\given{R_x = 0.06\ \Omega}$, $\given{R_y = 0.05\ \Omega}$, $\given{I_y = 120}$ A
 :::find $I_x$
+:::idea Both branches have the same voltage.
 :::step Equal branch voltages. $\fx{I_xR_x = I_yR_y}$
 $I_x \times 0.06 = 120 \times 0.05$
 :::step Right side.
@@ -1132,6 +1165,7 @@ $120 \times 0.05 = 6$ V
 $I_x = 6/0.06 = 100$ A
 :::answer $\ans{I_x = 100\ \text{A}}$
 The larger resistor carries the smaller current.
+:::remember **I_xR_x = I_yR_y.**
 ```
 
 ## How the exam asks it
@@ -1259,11 +1293,13 @@ The SCR decides $t_q$; the circuit decides $t_c$. If the circuit gives less time
 An SCR has a turn-off time of 40 μs. A commutation circuit keeps it reverse biased for 25 μs. Will it turn off? What should be done?
 :::given $\given{t_q = 40\ \mu\text{s}}$, $\given{t_c = 25\ \mu\text{s}}$
 :::find whether turn-off succeeds
+:::idea The SCR needs rest to forget. If the voltage returns too early, it goes on again.
 :::step Compare.
 $t_c = 25 < t_q = 40$
 :::step The stored charge is not gone when the forward voltage returns.
 the SCR turns on again
 :::answer $\ans{\text{No. Increase } t_c \text{ (larger capacitor) or use a faster SCR}}$
+:::remember **t_c > t_q, with margin.**
 ```
 
 ## Natural and forced commutation
@@ -1323,6 +1359,7 @@ $$i(t) = V\sqrt{\frac{C}{L}}\,\sin\omega_0t,\qquad \omega_0 = \frac{1}{\sqrt{LC}
 An SCR in series with $L = \dfrac{100}{\pi}\ \mu\text{H}$ and $C = \dfrac{100}{\pi}\ \mu\text{F}$ is fired once on 15 V dc. The capacitor starts uncharged and the latching and holding currents are zero. How long does it conduct?
 :::given $\given{L = (100/\pi) \times 10^{-6}}$ H, $\given{C = (100/\pi) \times 10^{-6}}$ F
 :::find conduction time
+:::idea L and C swing by themselves; after a half swing the current is zero and the SCR goes off.
 :::step $LC$.
 $\left(\dfrac{100}{\pi}\right)^2 \times 10^{-12}$
 :::step $\sqrt{LC}$.
@@ -1331,6 +1368,7 @@ $\dfrac{100}{\pi} \times 10^{-6}$ s
 $\pi \times \dfrac{100}{\pi} \times 10^{-6} = 100 \times 10^{-6}$ s
 :::answer $\ans{100\ \mu\text{s}}$
 The 10 μs gate pulse and the 15 V do not change the time.
+:::remember **t = π√(LC).** The voltage does not matter.
 ```
 
 ## An LC circuit across a conducting thyristor (class B)
@@ -1358,6 +1396,7 @@ $$i_{LC} = V_0\sqrt{\frac{C}{L}}\,\sin\omega_0t = I_p\sin\omega_0t$$
 An SCR carries a steady 5 A. A capacitor of 10 μF charged to 100 V, in series with a 1 mH inductor, is switched across it so that its discharge current flows through the SCR from cathode to anode. How long after the switch closes does the SCR turn off?
 :::given $\given{I = 5}$ A, $\given{C = 10\ \mu\text{F}}$, $\given{L = 1}$ mH, $\given{V_0 = 100}$ V
 :::find time to turn off
+:::idea The ringing current runs against the load current. When both are equal the SCR has none left.
 :::step Ringing frequency.
 $\omega_0 = 1/\sqrt{10^{-3} \times 10^{-5}} = 1/10^{-4} = 10^4$ rad/s
 :::step Peak ringing current.
@@ -1367,12 +1406,14 @@ $i_T = 5 - 10\sin(10^4t)$
 :::step Zero when $\sin(10^4t) = 0.5$, first at $10^4t = \pi/6$.
 $t = \dfrac{\pi/6}{10^4} = 52.4 \times 10^{-6}$ s
 :::answer $\ans{\approx 52\ \mu\text{s}}$
+:::remember **I_p sin ωt = I. I_p = V√(C/L).**
 ```
 
 ```example Worked example 4: ringing that first aids the load current
 A 100 V supply feeds a 4 Ω load through a thyristor T. A 1 μF capacitor and a 4 μH inductor in series are connected across T. In steady state with T off, the capacitor is charged to 100 V with its positive plate on T''s anode. T is fired at $t = 0$. How long does it conduct?
 :::given $\given{V = 100}$ V, $\given{R = 4\ \Omega}$, $\given{C = 1\ \mu\text{F}}$, $\given{L = 4\ \mu\text{H}}$
 :::find conduction time
+:::idea Here the ring first adds to the load current. Only in its second half does it work against it.
 :::step Load current once T is on.
 $I = 100/4 = 25$ A
 :::step Ringing frequency.
@@ -1385,6 +1426,7 @@ $i_T = 25 + 50\sin(5 \times 10^5t)$
 $t = \dfrac{7\pi/6}{5 \times 10^5} = 7.33 \times 10^{-6}$ s
 :::answer $\ans{7.33\ \mu\text{s}}$
 The resistor does not change the ring: the LC loop closes through T itself.
+:::remember **Aids first: 180° + sin⁻¹(I/I_p).**
 ```
 
 ## Complementary and impulse commutation: the turn-off time
@@ -1414,11 +1456,13 @@ $$t_c = RC\ln 2 \approx 0.693\,RC$$
 Two SCRs feed two 10 Ω resistors from a dc supply and commutate each other through a capacitor. Each SCR has a turn-off time of 20 μs. What is the smallest capacitor that works?
 :::given $\given{R = 10\ \Omega}$, $\given{t_q = 20\ \mu\text{s}}$
 :::find smallest $C$
+:::idea The capacitor holds the voltage reversed until it has come up to zero.
 :::step Set $t_c = t_q$.
 $RC\ln2 = 20 \times 10^{-6}$
 :::step Solve.
 $C = \dfrac{20 \times 10^{-6}}{10 \times 0.693} = 2.89 \times 10^{-6}$ F
 :::answer $\ans{\approx 2.9\ \mu\text{F}}$ (a larger value in practice, for a margin)
+:::remember **t_c = RC ln 2 = 0.693RC.**
 ```
 
 ## Anti-parallel diode across a thyristor
@@ -1527,6 +1571,7 @@ To keep the BJT saturated while it carries $I_C$, the base current must be at le
 A power BJT with $\beta = 20$ must carry 40 A in saturation. The drive gives 3 A of base current. Find the overdrive factor and the forced gain.
 :::given $\given{\beta = 20}$, $\given{I_C = 40}$ A, $\given{I_B = 3}$ A
 :::find ODF and $\beta_f$
+:::idea Give more base current than just needed, so that it surely stays down.
 :::step Base current just needed.
 $I_{BS} = 40/20 = 2$ A
 :::step Overdrive factor.
@@ -1534,6 +1579,7 @@ $3/2 = 1.5$
 :::step Forced gain.
 $40/3 \approx 13.3$
 :::answer $\ans{\text{ODF} = 1.5,\ \beta_f \approx 13.3}$
+:::remember **ODF = I_B/(I_C/β).**
 ```
 
 Notice the size of that base current: **3 A**, flowing all the time the switch is on. A power BJT has a low gain ($\beta$ of only 5 to 20 at full current), so its **drive circuit is itself a small power circuit**. That is its first drawback.
@@ -1576,6 +1622,7 @@ Work out its gain step by step. A base current $I_{B1}$ goes into $Q_1$.
 A Darlington pair has $\beta_1 = 20$ (driver) and $\beta_2 = 10$ (output) and must carry 50 A. Find the base current needed, and compare it with the output transistor used alone.
 :::given $\given{\beta_1 = 20}$, $\given{\beta_2 = 10}$, $\given{I_C = 50}$ A
 :::find $I_B$ of the pair; $I_B$ of $Q_2$ alone
+:::idea The first transistor feeds the second, so the gains nearly multiply.
 :::step Overall gain.
 $20 \times 10 + 20 + 10 = 230$
 :::step Base current of the pair.
@@ -1584,6 +1631,7 @@ $50/230 \approx 0.22$ A
 $50/10 = 5$ A
 :::answer $\ans{\text{about } 0.22\ \text{A instead of } 5\ \text{A}}$
 Quick check without a calculator: the gain is about $\beta_1\beta_2 = 200$, so the base current is about $50/200 = 0.25$ A.
+:::remember **β = β₁β₂ + β₁ + β₂.**
 ```
 
 ```remember
@@ -1657,12 +1705,14 @@ Because the ON MOSFET is a resistor, its conduction loss is $I^2R_{DS(on)}$, and
 A MOSFET with $R_{DS(on)} = 0.15\ \Omega$ carries 10 A for half of each period and zero for the other half. Find the average on-state loss.
 :::given $\given{R = 0.15\ \Omega}$; $\given{10}$ A for half the period
 :::find average loss
+:::idea A conducting MOSFET is a resistor.
 :::step Mean square current (100 for half the time).
 $I_{rms}^2 = 100 \times \tfrac12 = 50$
 :::step Loss.
 $50 \times 0.15 = 7.5$ W
 :::answer $\ans{7.5\ \text{W}}$
 Using the average current (5 A) would give $25 \times 0.15 = 3.75$ W: wrong, because loss in a resistor goes with $I_{rms}^2$.
+:::remember **P = I_rms²·R; never with the average.**
 ```
 
 ### The body diode
@@ -1691,6 +1741,7 @@ The result is a steep rise: $R_{DS(on)}$ grows roughly as the **2.5th power** of
 A 100 V MOSFET has $R_{DS(on)} = 0.02\ \Omega$. Estimate $R_{DS(on)}$ of a MOSFET of the same chip area rated 400 V, taking $R_{DS(on)} \propto V^{2.5}$, and compare the losses at 10 A.
 :::given $\given{0.02\ \Omega}$ at $\given{100}$ V; rating $\given{400}$ V; $\given{10}$ A
 :::find $R_{DS(on)}$ at 400 V; both losses
+:::idea For a higher voltage the layer must be thicker and purer. The resistance grows much faster than the voltage.
 :::step Ratio of ratings.
 $400/100 = 4$
 :::step $4^{2.5} = 4^2 \times \sqrt4$.
@@ -1701,6 +1752,7 @@ $0.02 \times 32 = 0.64\ \Omega$
 $100 \times 0.02 = 2$ W; $\ 100 \times 0.64 = 64$ W
 :::answer $\ans{0.64\ \Omega;\ 2\ \text{W against } 64\ \text{W}}$
 So at high voltage the MOSFET''s on-state loss is large, and its power handling is low. This is where the IGBT wins.
+:::remember **R ∝ V^2.5. High voltage → IGBT.**
 ```
 
 ### MOSFETs in parallel share current
@@ -1772,6 +1824,7 @@ Makers prevent it by keeping the p-body resistance very low (the emitter metal s
 A steady 100 A flows into the **emitter** terminal of an IGBT module and out of its collector terminal. The IGBT''s on-state line starts at 1 V with slope resistance 0.02 Ω; the anti-parallel diode''s starts at 0.7 V with slope resistance 0.01 Ω. Find the conduction loss.
 :::given $\given{100}$ A from emitter to collector; diode $\given{V_0 = 0.7}$ V, $\given{r = 0.01\ \Omega}$
 :::find conduction loss
+:::idea Which way does the current run? Backward it can only take the diode.
 :::step Direction: an IGBT cannot conduct from emitter to collector; the anti-parallel diode can.
 only the diode conducts
 :::step Threshold part, $V_0I$.
@@ -1782,6 +1835,7 @@ $100^2 \times 0.01 = 100$ W
 $70 + 100 = 170$ W
 :::answer $\ans{170\ \text{W}}$
 Using the IGBT''s line would give $1 \times 100 + 100^2 \times 0.02 = 300$ W: the wrong device.
+:::remember **Look at the direction first.**
 ```
 
 ```definition
@@ -1819,6 +1873,7 @@ The last line is why the slow devices (BJT, GTO, SCR) cannot work at high freque
 During turn-on of a switch, first the current rises linearly from 0 to 150 A in 1 μs while the voltage stays at 600 V (the extra 50 A above the 100 A load is the diode''s reverse recovery). Then in the next 1 μs the voltage falls linearly from 600 V to 0 while the current is 100 A. Find the energy lost.
 :::given interval 1: $\given{600}$ V, $i: 0 \to 150$ A, $\given{1\ \mu\text{s}}$; interval 2: $v: 600 \to 0$, $\given{100}$ A, $\given{1\ \mu\text{s}}$
 :::find total energy
+:::idea Current and voltage overlap for a moment. Each part is a triangle.
 :::step Interval 1: constant $v$, average current 75 A.
 $600 \times 75 \times 10^{-6} = 0.045$ J
 :::step Interval 2: average voltage 300 V, constant current.
@@ -1826,6 +1881,7 @@ $300 \times 100 \times 10^{-6} = 0.030$ J
 :::step Total.
 $0.045 + 0.030 = 0.075$ J
 :::answer $\ans{75\ \text{mJ}}$
+:::remember **E = V × average I × t.**
 ```
 
 ### Voltage overshoot at turn-off
@@ -1846,12 +1902,14 @@ The current in the branch then dies away with time constant $L/R_f$, and $v_{ds}
 A MOSFET drives an inductor that freewheels through a resistor $R_f$ and a diode. Three tests give $v_{ds}$ peaks at turn-off of $V_{DC} + 60$ V with $R_1$, $V_{DC} + 40$ V with $R_3$ and $V_{DC} + 15$ V with $R_2$, at the same load current. Rank the resistors.
 :::given overshoot peaks 60, 40, 15 V above $V_{DC}$
 :::find order of $R_1, R_2, R_3$
+:::idea The current of the coil must go on through R_f, and I·R_f comes on top.
 :::step The overshoot is $IR_f$, and $I$ is the same in each test.
 overshoot $\propto R_f$
 :::step Order the peaks.
 $60 > 40 > 15$
 :::answer $\ans{R_1 > R_3 > R_2}$
 The tallest peak also decays fastest, a second check.
+:::remember **Large R_f: high peak, quick decay.**
 ```
 
 ## BJT, MOSFET and IGBT side by side
@@ -2192,6 +2250,7 @@ $$\beta_{off} = \frac{I_A}{I_{G(off)}} = \frac{\alpha_2}{\alpha_1 + \alpha_2 - 1
 In a conducting GTO, $\alpha_1 = 0.35$ and $\alpha_2 = 0.9$. Find the turn-off gain and the negative gate current needed to turn off 900 A.
 :::given $\given{\alpha_1 = 0.35}$, $\given{\alpha_2 = 0.9}$, $\given{I_A = 900}$ A
 :::find $\beta_{off}$ and $I_{G(off)}$
+:::idea In a GTO the two transistors only just hold each other. So pulling at the gate can part them.
 :::step Loop gain above 1.
 $\alpha_1 + \alpha_2 - 1 = 0.35 + 0.9 - 1 = 0.25$
 :::step Turn-off gain.
@@ -2200,15 +2259,18 @@ $\beta_{off} = 0.9/0.25 = 3.6$
 $I_{G(off)} = 900/3.6 = 250$ A
 :::answer $\ans{\beta_{off} = 3.6;\ I_{G(off)} = 250\ \text{A}}$
 A quarter of the anode current must be pulled out of the gate: that is what "small turn-off gain" means.
+:::remember **β_off = α₂/(α₁ + α₂ − 1).**
 ```
 
 ```example Worked example 2: gate current from the turn-off gain
 A GTO carries 800 A and has a turn-off gain of 4. Find the negative gate current needed to turn it off.
 :::given $\given{I_A = 800}$ A, $\given{\beta_{off} = 4}$
 :::find $I_{G(off)}$
+:::idea To switch off, a part of the whole anode current must be pulled out.
 :::step $I_{G(off)} = I_A/\beta_{off}$.
 $800/4 = 200$ A
 :::answer $\ans{200\ \text{A (negative)}}$
+:::remember **I_G = I_A/β_off.**
 ```
 
 ### Turn-off waveform and the snubber
@@ -2284,12 +2346,14 @@ In practice the gate is fired in **I+ and III−** (gate polarity following MT2,
 A TRIAC is to be fired in both half cycles of an ac supply. Can it be fired by a gate pulse of positive polarity only, negative only, or either?
 :::given a TRIAC, both half cycles
 :::find possible gate polarity
+:::idea A TRIAC is two SCRs back to back with one gate. Both polarities fire, but not equally well.
 :::step Quadrant I (MT2 positive): it fires with a positive gate (I+) or a negative gate (I−).
 both polarities work
 :::step Quadrant III (MT2 negative): it fires with a negative gate (III−) or a positive gate (III+, least sensitive).
 both polarities work
 :::answer $\ans{\text{either positive or negative}}$
 The sensitivity differs: I+ is best and III+ is worst.
+:::remember **I+ and III− are the good ones, III+ the worst.**
 ```
 
 ### Why the TRIAC has a low dv/dt rating
@@ -2427,11 +2491,13 @@ Raise the emitter voltage $V_E$ from zero.
 A UJT has $\eta = 0.6$ and is supplied with $V_{BB} = 20$ V. Take the emitter diode drop as 0.7 V. At what emitter voltage does it fire?
 :::given $\given{\eta = 0.6}$, $\given{V_{BB} = 20}$ V, $\given{V_D = 0.7}$ V
 :::find $V_P$
+:::idea The bar is a divider. The emitter must climb over the voltage at its place, plus a diode.
 :::step Voltage of the bar next to the emitter.
 $\eta V_{BB} = 0.6 \times 20 = 12$ V
 :::step Add the diode drop.
 $V_P = 12 + 0.7 = 12.7$ V
 :::answer $\ans{V_P = 12.7\ \text{V}}$
+:::remember **V_P = ηV_BB + V_D.**
 ```
 
 ### The UJT relaxation oscillator
@@ -2457,6 +2523,7 @@ $$1 - e^{-T/RC} = \eta \quad\Rightarrow\quad e^{-T/RC} = 1 - \eta \quad\Rightarr
 A UJT oscillator has $R = 10$ kΩ, $C = 0.1\ \mu$F and $\eta = 0.632$. Find the frequency of the firing pulses.
 :::given $\given{R = 10^4\ \Omega}$, $\given{C = 10^{-7}}$ F, $\given{\eta = 0.632}$
 :::find $f$
+:::idea The capacitor fills up to ηV_BB, fires, and starts again.
 :::step $RC$.
 $10^4 \times 10^{-7} = 10^{-3}$ s
 :::step $1/(1 - \eta) = 1/0.368$, which is $e$ (2.718), so the logarithm is 1.
@@ -2465,17 +2532,20 @@ $\ln(1/0.368) = 1$
 $T = 1 \times 10^{-3}$ s $= 1$ ms
 :::answer $\ans{f = 1\ \text{kHz}}$
 Remember: with $\eta = 0.632$, $T = RC$ exactly; with $\eta = 0.5$, $T = 0.693RC$.
+:::remember **T = RC ln(1/(1 − η)).**
 ```
 
 ```example Worked example 6: range of the charging resistor
 A UJT works from $V_{BB} = 20$ V with $V_P = 14$ V, $I_P = 10\ \mu$A, $V_V = 2$ V and $I_V = 6$ mA. Find the range of R that keeps it oscillating.
 :::given $\given{V_{BB} = 20}$ V, $\given{V_P = 14}$ V, $\given{I_P = 10\ \mu\text{A}}$, $\given{V_V = 2}$ V, $\given{I_V = 6}$ mA
 :::find $R_{min}$, $R_{max}$
+:::idea Too large an R never brings enough current to fire; too small a one never lets it go off.
 :::step Largest R (must still supply $I_P$ at $V_P$).
 $(20 - 14)/(10 \times 10^{-6}) = 6/10^{-5} = 600$ kΩ
 :::step Smallest R (must not hold $I_V$ at $V_V$).
 $(20 - 2)/(6 \times 10^{-3}) = 18/0.006 = 3$ kΩ
 :::answer $\ans{3\ \text{k}\Omega < R < 600\ \text{k}\Omega}$
+:::remember **(V_BB − V_V)/I_V < R < (V_BB − V_P)/I_P.**
 ```
 
 ```remember
@@ -2923,6 +2993,7 @@ In the negative half cycle the diode is off and the load current is zero, so the
 Half-wave rectifier, silicon diode (drop 0.7 V), peak load current 40 mA through a 1200 Ω load.
 :::find
 PIV of the diode.
+:::idea In the blocked half all the supply voltage stands across the diode.
 :::step Peak load voltage
 $0.04 \times 1200 = 48$ V
 :::step Supply peak = load peak + diode drop
@@ -2931,6 +3002,7 @@ $V_m = 48 + 0.7 = 48.7$ V
 PIV $= V_m = 48.7$ V
 :::answer
 **48.7 V.**
+:::remember **Half wave and bridge: V_m. Centre tap: 2V_m.**
 ```
 
 ### Ripple frequency
@@ -2942,10 +3014,12 @@ The output repeats once every supply cycle (one hump, one gap). So the ripple fr
 Half-wave rectifier on a 60 Hz supply.
 :::find
 Frequency of the ac ripple at the output.
+:::idea Count the humps per cycle.
 :::step One hump per supply cycle
 ripple frequency $= f$
 :::answer
 **60 Hz.** (A full-wave rectifier would give 120 Hz.)
+:::remember **Half wave f, full wave 2f, three-phase bridge 6f.**
 ```
 
 ### Input power factor
@@ -2967,6 +3041,7 @@ $V_m$ and $R$ cancel: a half-wave rectifier with a resistor always has input pf 
 $v_s = 100\sin(100\pi t)$ V, ideal diode in series with 10 Ω.
 :::find
 Input power factor.
+:::idea The source works only half of the time, so the pf falls although the load is a resistor.
 :::step Real power
 $P = 100^2/(4\times10) = 250$ W
 :::step rms source current and apparent power
@@ -2975,6 +3050,7 @@ $I_s = 100/(2\times10) = 5$ A; $S = (100/\sqrt2)\times5 = 353.6$ VA
 $250/353.6 = 0.707$
 :::answer
 **0.71.**
+:::remember **Half wave: 1/√2.**
 ```
 
 ## Single-phase full-wave
@@ -3012,10 +3088,12 @@ PIV: half-wave $V_m$; centre-tapped $2V_m$; bridge $V_m$. That is why the bridge
 $v = 322\sin314t$ rectified by a bridge, resistive load.
 :::find
 Average output voltage.
+:::idea The average height of the humps.
 :::step $V_{dc} = 2V_m/\pi$
 $2\times322/\pi = 205$ V
 :::answer
 **205 V.** (230 V is the rms value of the supply, not the dc output.)
+:::remember **2V_m/π = 0.9V_rms. Half wave: half of it.**
 ```
 
 ```example Worked example 5: power in a bridge rectifier load
@@ -3023,12 +3101,14 @@ $2\times322/\pi = 205$ V
 Bridge, 200 V, 50 Hz supply, 50 Ω resistive load, ideal diodes.
 :::find
 Load power.
+:::idea Turning the negative half up does not change the heat.
 :::step Output rms equals input rms
 $V_{rms} = 200$ V
 :::step $P = V_{rms}^2/R$
 $200^2/50 = 800$ W
 :::answer
 **800 W.** (Using $V_{dc} = 180$ V gives 648 W, which is only the dc part of the power.)
+:::remember **Resistor: use the rms, V²/R.**
 ```
 
 ```example Worked example 6: PIV in a centre-tapped rectifier
@@ -3036,12 +3116,14 @@ $200^2/50 = 800$ W
 Transformer 230 V / 50–0–50 V, two diodes.
 :::find
 PIV of each diode.
+:::idea The diode that is off sees both halves of the winding.
 :::step Peak of each half of the secondary
 $50\sqrt2$ V
 :::step The off diode sees both halves
 $2\times50\sqrt2 = 100\sqrt2$ V
 :::answer
 **$100\sqrt2 = 141$ V.**
+:::remember **Centre tap: 2V_m.**
 ```
 
 ## Highly inductive load (constant current)
@@ -3071,12 +3153,14 @@ It has no dc part and no even harmonics, because its two halves are mirror image
 Bridge on 230 V, 50 Hz, feeding a constant 10 A load.
 :::find
 The resistor that would draw the same rms source current.
+:::idea A constant load makes a square current at the source. Its rms is just its height.
 :::step Square-wave source current: rms
 $10$ A
 :::step With a resistor the source current is a sine of rms $230/R$; set $230/R = 10$
 $R = 23$ Ω
 :::answer
 **23 Ω.**
+:::remember **Square: rms = I.**
 ```
 
 ## Source inductance: overlap
@@ -3098,6 +3182,7 @@ $$\cos\mu = 1 - \frac{2\omega L_sI_d}{V_m}$$
 Bridge on 220 V, 50 Hz, $L_s = 10$ mH, constant load current 14 A.
 :::find
 Conduction angle of D1.
+:::idea The source inductance makes the current change over slowly. During this time both diodes conduct.
 :::step $\omega L_s$ and $V_m$
 $\omega L_s = 314.16\times0.01 = 3.1416$ Ω; $V_m = 220\sqrt2 = 311.13$ V
 :::step $\cos\mu = 1 - 2\omega L_sI_d/V_m$
@@ -3106,6 +3191,7 @@ $1 - 2\times3.1416\times14/311.13 = 0.7173$, so $\mu = 44.17°$
 $224.17°$
 :::answer
 **About 224.17°.**
+:::remember **cos μ = 1 − 2ωL_sI/V_m; conducts 180° + μ.**
 ```
 
 The same idea explains a half-wave rectifier with a freewheeling diode and a little source inductance: each hand-over between the main diode and the freewheeling diode takes an overlap, so **both** diodes conduct for more than 180°.
@@ -3221,12 +3307,14 @@ $$i_L = \frac{V_m}{\omega L}(1 - \cos\omega t)$$
 An ideal diode connects an ac source to a pure inductance L.
 :::find
 For how long does the diode conduct?
+:::idea The coil gives back in the second half all it took in the first. The current just comes back to zero as the next cycle begins.
 :::step Current while conducting
 $i = (V_m/\omega L)(1 - \cos\omega t) \ge 0$ for every $\omega t$
 :::step The current never needs to reverse
 the diode never turns off
 :::answer
 **360°.**
+:::remember **Pure L: conducts always.**
 ```
 
 ```example Worked example 2: the shape of the current
@@ -3234,6 +3322,7 @@ the diode never turns off
 $v_s = 10\sin100\pi t$, ideal diode, $L = 0.1/\pi$ H.
 :::find
 The inductor current waveform.
+:::idea The current is a cosine lifted up so that it never goes below zero.
 :::step $\omega L$
 $100\pi\times0.1/\pi = 10$ Ω
 :::step Current
@@ -3242,6 +3331,7 @@ $i = (10/10)(1 - \cos100\pi t) = 1 - \cos100\pi t$ A
 zero at 0, 20, 40 ms; peak (2 A) at 10, 30 ms; never negative; smooth (no sharp corners)
 :::answer
 A **smooth wave** that touches zero once every 20 ms and peaks halfway between.
+:::remember **i = (V_m/ωL)(1 − cos ωt), peak 2V_m/ωL.**
 ```
 
 ```example Worked example 3: an SCR at zero firing angle
@@ -3249,12 +3339,14 @@ A **smooth wave** that touches zero once every 20 ms and peaks halfway between.
 $v = 230\sqrt2\sin(2\pi\times50t)$ V feeds an ideal inductor $L = 100$ mH through an ideal SCR fired at $\alpha = 0°$.
 :::find
 Peak inductor current.
+:::idea The SCR fired at 0° is the same as a diode.
 :::step $\omega L$
 $314.16\times0.1 = 31.42$ Ω
 :::step Peak $= 2V_m/\omega L$
 $2\times325.27/31.42$
 :::answer
 **20.71 A.**
+:::remember **Peak twice V_m/ωL.**
 ```
 
 ### Switching on part-way through the cycle
@@ -3273,6 +3365,7 @@ Switched on at $\theta_0$: peak $= \dfrac{V_m}{\omega L}(1 + \cos\theta_0)$, the
 $v_s = 100\sin\omega t$, $\omega = 100\pi$ rad/s, $L = 31.83$ mH, a switch and a diode in series with $L$. The switch closes at $t = 2.5$ ms; initial current zero.
 :::find
 Peak inductor current in the first cycle.
+:::idea Starting later leaves less of the positive half to build up current.
 :::step $\omega L$
 $314.16\times0.03183 = 10$ Ω
 :::step Switching angle
@@ -3281,6 +3374,7 @@ $\theta_0 = \omega t = 100\pi\times0.0025 = \pi/4 = 45°$
 $(100/10)(1 + 0.707)$
 :::answer
 **17.07 A.**
+:::remember **(V_m/ωL)(1 + cos θ₀).**
 ```
 
 ### Adding resistance
@@ -3307,6 +3401,7 @@ $$I_{avg} = \frac{1}{2\pi R}\int_{\theta_1}^{\pi-\theta_1}(V_m\sin\theta - E)\,d
 230 V, 50 Hz mains, 4:1 step-down transformer, half-wave diode charging a 12 V battery through 19.04 Ω.
 :::find
 Charging (average) current.
+:::idea The diode opens only when the supply is above the battery.
 :::step Secondary peak
 $V_s = 230/4 = 57.5$ V; $V_m = 57.5\sqrt2 = 81.32$ V
 :::step Turn-on angle
@@ -3317,6 +3412,7 @@ $2\times81.32\times\cos8.49° - 12(\pi - 0.296) = 160.85 - 34.14 = 126.71$
 $I_{avg} = 1.06$ A
 :::answer
 **About 1.06 A** (the nearest option in the GATE paper is 1.0 A).
+:::remember **sin θ₁ = E/V_m.** Peak value of the secondary!
 ```
 
 ```example Worked example 6: battery of 50 V
@@ -3324,6 +3420,7 @@ $I_{avg} = 1.06$ A
 $v_s = 100\sin(2\pi50t)$ V, ideal diode, $R = 10$ Ω, battery $V_{dc} = 50$ V.
 :::find
 Average diode current.
+:::idea The same: conducts from θ₁ to 180° − θ₁.
 :::step Turn-on angle
 $\theta_1 = \sin^{-1}(50/100) = 30° = \pi/6$
 :::step Bracket
@@ -3332,6 +3429,7 @@ $2\times100\times\cos30° - 50(\pi - \pi/3) = 173.21 - 104.72 = 68.49$
 $I_{avg} = 1.09$ A
 :::answer
 **1.09 A.**
+:::remember **I = [2V_m cos θ₁ − E(π − 2θ₁)]/2πR.**
 ```
 
 ## Which diodes conduct? Circuits with dc sources
@@ -3350,6 +3448,7 @@ When a circuit has several ideal diodes and dc sources, guess the states and che
 Common bottom rail. A 10 V cell feeds a 4 A dc current source into node X. D2 goes from X to node Y, which a 20 V cell holds at 20 V. A 2 A dc current source goes from Y into node Z. Switch S connects Z to the bottom rail. D3 goes from Z to a 40 V cell. D1 goes from X to Z. All ideal.
 :::find
 Which diodes conduct with S ON and with S OFF.
+:::idea A current source must have a way. Try the lowest voltage: there it will go, and this keeps the others shut.
 :::step S ON: Z is held at 0 V
 D3 has 0 V on its anode and 40 V on its cathode: **off**
 :::step The 4 A from X can go through D1 (to Z, 0 V) or D2 (to Y, 20 V)
@@ -3360,6 +3459,7 @@ through D3, so **D3 conducts** and Z = 40 V
 it takes D2, so X = 20 V and D1 (20 V anode, 40 V cathode) is **off**
 :::answer
 S ON: D1 conducts, D2 and D3 are off. S OFF: D1 is off, D2 and D3 conduct.
+:::remember **Current takes the lowest end.** Then check each diode.
 ```
 
 ## How the exam asks it
@@ -3470,12 +3570,14 @@ With a large inductor, the load current is a constant $I_d$. Each diode carries 
 3-phase bridge on 415 V (line), 50 Hz, resistive load.
 :::find
 Average output voltage and ripple frequency.
+:::idea Six humps close together, almost flat.
 :::step $V_{dc} = 1.35V_L$
 $1.35\times415 = 560$ V
 :::step Ripple frequency $= 6f$
 $300$ Hz
 :::answer
 **About 560 V dc, with 300 Hz ripple.**
+:::remember **V_dc = 1.35V_L, ripple 6f.**
 ```
 
 ```example Worked example 2: rms current of one diode
@@ -3483,10 +3585,12 @@ $300$ Hz
 3-phase diode bridge feeding a constant 100 A to a highly inductive load, from 415 V, 50 Hz.
 :::find
 rms current in each diode.
+:::idea Each diode works a third of the time.
 :::step Each diode carries 100 A for one third of the time
 $I_{rms} = \sqrt{\tfrac13\times100^2}$
 :::answer
 **57.7 A.** (The 415 V is not needed. 33.3 A is the average; 81.6 A is the line rms.)
+:::remember **avg I/3, rms I/√3, line I√(2/3).**
 ```
 
 ## Pulse number
@@ -3576,6 +3680,7 @@ At $\alpha = 0$ this is $V_m/\pi$, the diode half-wave value. At $\alpha = 180°
 Single-phase half-wave SCR circuit, anode supply 230 V, 50 Hz, firing angle 60°, resistive load.
 :::find
 dc output voltage.
+:::idea Firing late cuts off the front of each hump.
 :::step Peak of the supply
 $V_m = \sqrt2\times230 = 325.3$ V
 :::step $V_m/2\pi$
@@ -3584,6 +3689,7 @@ $325.3/6.283 = 51.8$ V
 $51.8\times1.5 = 77.7$ V
 :::answer
 **About 78 V.** (The full-wave formula would give twice this, 155 V.)
+:::remember **(V_m/2π)(1 + cos α). Full wave: V_m/π.**
 ```
 
 ### rms output voltage
@@ -3602,6 +3708,7 @@ At $\alpha = 0$: $V_{rms} = V_m/2$, the diode half-wave value. The load resistan
 1-φ half-wave rectifier (SCR) feeding a load of 8 Ω from 220 V, 50 Hz, firing angle 60°.
 :::find
 Effective (rms) value of the output voltage.
+:::idea For the rms the area under the square counts.
 :::step Peak and the front factor
 $V_m = 311.1$ V; $\dfrac{V_m}{2\sqrt\pi} = \dfrac{311.1}{3.545} = 87.8$ V
 :::step Bracket, with $\alpha = 60° = 1.047$ rad
@@ -3610,6 +3717,7 @@ $(3.142 - 1.047) + \dfrac{\sin120°}{2} = 2.094 + 0.433 = 2.527$
 $\sqrt{2.527} = 1.590$; $87.8\times1.590 = 139.6$ V
 :::answer
 **About 140 V.** The 8 Ω is not needed for the voltage; it would give the rms current, 17.4 A.
+:::remember **V_m/2·√(1 − α/π + sin 2α/2π), α in radians.**
 ```
 
 ## Half-wave converter, R-L load
@@ -3676,12 +3784,14 @@ The free-wheeling diode:
 A thyristor converter with a free-wheeling diode across its load.
 :::find
 The job of the diode.
+:::idea The coil''s current wants to go on when the SCRs stop. The diode gives it a short way round.
 :::step While the thyristors conduct
 the load voltage is positive and the diode is reverse biased: it carries nothing
 :::step When the thyristors are off
 the inductor keeps the load current going; the diode gives it a path
 :::answer
 **It conducts the load current during the OFF period of the thyristors.** It does not add to or oppose the thyristor current, and it does not turn the thyristors on.
+:::remember **FWD: works in the off time; no negative output.**
 ```
 
 ```example Worked example 4: firing angle for 70 V with a free-wheeling diode
@@ -3689,6 +3799,7 @@ the inductor keeps the load current going; the diode gives it a path
 Supply $325\sin(314t)$ V; one SCR in series; an ideal diode across the load (cathode at the + end); load 10 Ω in series with 0.05 H.
 :::find
 Firing angle for an average load voltage of 70 V.
+:::idea The diode cuts off everything negative, so only the hump from α to 180° counts.
 :::step The diode stops the output from going negative
 $V_o = \dfrac{V_m}{2\pi}(1 + \cos\alpha)$
 :::step Put in the numbers
@@ -3697,6 +3808,7 @@ $70 = \dfrac{325}{2\pi}(1 + \cos\alpha) = 51.73(1 + \cos\alpha)$
 $1 + \cos\alpha = 1.353$, so $\cos\alpha = 0.353$
 :::answer
 **$\alpha \approx 69.3°$.** The R and L values are not needed, because the diode fixes the output shape whatever the load.
+:::remember **V_o = (V_m/2π)(1 + cos α).** R and L do not matter.
 ```
 
 ### A diode across a purely resistive load
@@ -3708,12 +3820,14 @@ With **no inductance**, the load current is just $v_o/R$. When the voltage reach
 230 V, 50 Hz supply, 10:1 transformer, a bridge of two thyristors T1, T2 (top) and two diodes D1, D2 (bottom), a diode D3 across the load, and a resistive load R. T1 fired at 90°, T2 at 270°.
 :::find
 rms current of D3.
+:::idea A resistor stores nothing. When the voltage is gone, so is the current, and the diode has no work.
 :::step Load voltage and current at the end of each half cycle
 $v_o \to 0$ and $i_o = v_o/R \to 0$ together
 :::step D3 needs a current to carry
 there is none: the conducting SCR and diode of the bridge simply stop
 :::answer
 **0 A.** The transformer ratio and the firing angles are there to tempt you into a calculation.
+:::remember **FWD only matters with a coil.**
 ```
 
 ### A diode across a full converter''s load
@@ -3725,12 +3839,14 @@ The same diode across the output of a **full** converter (four SCRs) does the sa
 A single-phase fully controlled bridge (four SCRs) with a diode connected across (anti-parallel to) the load.
 :::find
 What is true for the instantaneous load voltage $v_o$ and current $i_o$?
+:::idea The diode cuts off the negative voltage, the SCRs forbid the negative current.
 :::step The diode clamps the voltage
 $v_o$ can never go below zero: $v_o \ge 0$
 :::step The SCRs set the current direction
 current flows only from anode to cathode: $i_o \ge 0$
 :::answer
 **$v_o \ge 0$ and $i_o \ge 0$.** Without the diode, a full converter can have $v_o < 0$ while $i_o > 0$.
+:::remember **Both ≥ 0: one quadrant.**
 ```
 
 ## Battery charging with a thyristor
@@ -3751,6 +3867,7 @@ $$\frac{V_m}{2\pi}(1 + \cos\alpha) = E + I_{avg}R$$
 $e = \sqrt2\times200\sin314t$ V; SCR in series; free-wheeling diode across the load branch; load branch: 0.2 Ω, large L, 20 V battery. Average current 100 A.
 :::find
 In which half cycle is the SCR gated, and at what delay angle?
+:::idea First ask what voltage the battery and the resistor need, then find α for it.
 :::step Average load voltage needed
 $E + I R = 20 + 100\times0.2 = 40$ V
 :::step It must equal $\dfrac{V_m}{2\pi}(1 + \cos\alpha)$, with $V_m = 282.8$ V
@@ -3759,6 +3876,7 @@ $45.0(1 + \cos\alpha) = 40$, so $\cos\alpha = -0.111$
 $\alpha = 96.4°$
 :::answer
 **Positive half cycle, $\alpha \approx 96.4°$.** The SCR can conduct only when its anode is positive, that is, in the positive half of $e$.
+:::remember **V_o = E + IR.**
 ```
 
 ```watchout
@@ -3854,12 +3972,14 @@ The output rms equals the supply rms, $V_s$ (each piece is a full half sine, onl
 Single-phase fully controlled bridge supplying a motor from a low-impedance 230 V main.
 :::find
 Maximum dc voltage available.
+:::idea The most comes out when it fires at once, like a diode bridge.
 :::step The largest output is at $\alpha = 0$
 $V_{d0} = 0.9V_s$
 :::step Numbers
 $0.9\times230 = 207$ V
 :::answer
 **207 V.** 230 V is the ac rms, not the dc output.
+:::remember **0.9V_s.**
 ```
 
 ```example Worked example 2: from 0° to 60°
@@ -3867,10 +3987,12 @@ $0.9\times230 = 207$ V
 Single-phase fully controlled converter, continuous conduction; at $\alpha = 0°$ the dc output is 300 V.
 :::find
 Output at $\alpha = 60°$.
+:::idea In the full converter the window of half a cycle just slides; with a coil it takes some negative part in.
 :::step $V_{dc} = V_{d0}\cos\alpha$
 $300\cos60°$
 :::answer
 **150 V.** The semi-converter formula $V_{d0}(1 + \cos\alpha)/2$ would give 225 V; that is a different circuit.
+:::remember **Full: V₀cos α. Semi: V₀(1 + cos α)/2.**
 ```
 
 ### Rectifier and inverter mode
@@ -3890,6 +4012,7 @@ Power to the ac side $= -V_{dc}I_d$ (positive when $\alpha > 90°$). Energy chec
 Single-phase full bridge, $v_m(t) = 200\pi\sin(100\pi t)$ V, $\alpha = 120°$, $R = 20$ Ω, $E = 800$ V (minus end at the top), large L.
 :::find
 Real power fed back to the source.
+:::idea Beyond 90° the average turns negative. The battery drives the current and the bridge hands the power back.
 :::step Average output
 $V_o = \dfrac{2\times200\pi}{\pi}\cos120° = 400\times(-0.5) = -200$ V
 :::step Loop: $V_o = I_LR - E$
@@ -3898,6 +4021,7 @@ $-200 = 20I_L - 800$, so $I_L = 30$ A
 $|V_o|I_L = 200\times30 = 6000$ W
 :::answer
 **6 kW.** Check: the battery gives $800\times30 = 24$ kW, the resistor uses $30^2\times20 = 18$ kW, and the remaining 6 kW goes back to the ac side.
+:::remember **α > 90°: inverter. Loop equation with signs!**
 ```
 
 ### Ripple frequency
@@ -3913,12 +4037,14 @@ Ripple frequency $= p\times f$; single-phase bridge: $p = 2$, so $2\times50 = 10
 Phase-controlled single-phase full bridge, highly inductive load, 230 V, 50 Hz.
 :::find
 Fundamental frequency of the dc-side ripple.
+:::idea Two humps per cycle.
 :::step Pulse number
 single-phase bridge: $p = 2$
 :::step Ripple frequency
 $2\times50 = 100$ Hz
 :::answer
 **100 Hz.** (A 3-phase bridge would give 300 Hz; the 230 V is not needed.)
+:::remember **Ripple = p·f.**
 ```
 
 ### When one thyristor fails open
@@ -3936,6 +4062,7 @@ With both halves working (healthy bridge) the average current is **twice** this.
 Single-phase SCR bridge on 230 V, 50 Hz charging a 200 V battery through 2 Ω; gates fed with a constant dc signal; SCR2 open-circuited.
 :::find
 Average charging current.
+:::idea With one SCR dead, one half of the cycle is lost.
 :::step Peak and the start angle
 $V_m = 325.3$ V; $\theta_1 = \sin^{-1}(200/325.3) = 37.9° = 0.662$ rad
 :::step Bracket
@@ -3944,6 +4071,7 @@ $2\times325.3\times\cos37.9° - 200(\pi - 1.324) = 513.0 - 363.4 = 149.6$
 $I_{avg} = \dfrac{149.6}{2\pi\times2} = 11.9$ A
 :::answer
 **11.9 A.** With all four SCRs working it would be 23.8 A.
+:::remember **Steady gate signal: starts when supply > battery.** Half of the current.
 ```
 
 ## Single-phase semi-converter
@@ -3973,6 +4101,7 @@ From $V_{d0}$ (at $\alpha = 0$) down to 0 (at $180°$). It is never negative, so
 Half-controlled single-phase converter, constant dc current, $\alpha = 30°$.
 :::find
 Shape of the output voltage.
+:::idea As soon as the voltage would go negative, a diode takes over and holds it at zero.
 :::step From $30°$ to $180°$
 the fired SCR and a diode conduct: $v_o$ follows the sine hump
 :::step From $180°$ to $210°$
@@ -3981,6 +4110,7 @@ the load free-wheels inside the bridge: $v_o = 0$
 the other SCR fires at $210°$ and the hump repeats
 :::answer
 **Sine humps from α to π, then zero until π + α, never negative.** A shape that dips below zero belongs to a full converter.
+:::remember **Semi: never below zero.**
 ```
 
 ### How long the free-wheeling path conducts
@@ -3997,12 +4127,14 @@ With continuous current, the load free-wheels from $0$ to $\alpha$ in **every** 
 Half-controlled single-phase bridge on an R-L load, firing angle $\alpha$, continuous load current.
 :::find
 Fraction of the cycle for which the free-wheeling diode conducts.
+:::idea In each half cycle the current runs through the diodes from 0 to α.
 :::step Free-wheeling happens from $0$ to $\alpha$ in each half
 two intervals of $\alpha$ per $2\pi$
 :::step Fraction
 $\dfrac{2\alpha}{2\pi} = \dfrac{\alpha}{\pi}$
 :::answer
 **$\alpha/\pi$.** $\alpha/2\pi$ counts only one half cycle.
+:::remember **α/π.**
 ```
 
 ### Why an extra free-wheeling diode is still added
@@ -4016,12 +4148,14 @@ An extra diode across the load solves this. It takes the free-wheeling current a
 Single-phase half-controlled bridge, inductive load, the two SCRs on a common dc bus.
 :::find
 Why add a free-wheeling diode?
+:::idea If one pulse is missing, the other SCR would never stop conducting. The diode takes the current from it.
 :::step Without it
 free-wheeling goes through one SCR and a diode, so that SCR''s current never reaches zero
 :::step If a gate pulse is missed
 that SCR stays on, keeps conducting, and carries a high load current
 :::answer
 **Otherwise, if a gate pulse to one of the SCRs is missed, a high load current flows in the other SCR.** The bridge does free-wheel by itself, so "it cannot free-wheel" is wrong.
+:::remember **FWD against half-waving.**
 ```
 
 ```example Worked example 9: firing pulses suddenly removed
@@ -4029,12 +4163,14 @@ that SCR stays on, keeps conducting, and carries a high load current
 Single-phase half-controlled converter, SCRs on top (common cathode), diodes below, highly inductive load, $\alpha = 60°$. The firing pulses are suddenly removed.
 :::find
 Steady-state output voltage waveform.
+:::idea Without pulses the SCR that is on stays on, as the coil keeps the current alive.
 :::step The SCR that was conducting never sees zero current
 it free-wheels with the diode below it in the negative half, then conducts with the other diode in the positive half
 :::step Output
 $v_o = v_s$ in every positive half (0 to $\pi$); $v_o = 0$ in every negative half (free-wheeling)
 :::answer
 **A half-wave output: full positive half sines from 0 to π and zero from π to 2π.** The bridge has become an uncontrolled half-wave rectifier.
+:::remember **Half-waving: full half sines, uncontrolled.**
 ```
 
 ## Bridges with thyristors and diodes mixed
@@ -4053,6 +4189,7 @@ GATE likes odd bridges: one thyristor and three diodes, or three thyristors and 
 Bridge with T1 (top left) and diodes D3 (top right), D4 (bottom left), D2 (bottom right); $v_s = 100\sin(100\pi t)$ V with + at the left; load R; T1 fired at $30°$.
 :::find
 Average voltage across R.
+:::idea In one half the thyristor decides, in the other only diodes work. Take each half on its own.
 :::step Positive half, $30°$ to $180°$
 T1 and D2 conduct: $v_o = v_s$; area $= V_m(1 + \cos30°) = 1.866V_m$
 :::step Positive half, $0$ to $30°$
@@ -4063,6 +4200,7 @@ D3 and D4 conduct by themselves: $v_o = -v_s$; area $= 2V_m$
 $\dfrac{V_m}{2\pi}(3 + \cos30°) = \dfrac{100}{2\pi}\times3.866 = 61.5$ V
 :::answer
 **About 61.5 V.** The general result for this bridge is $V_o = \dfrac{V_m}{2\pi}(3 + \cos\alpha)$.
+:::remember **(V_m/2π)[(1 + cos α) + 2].**
 ```
 
 ```example Worked example 11: R-L-E load on such a bridge
@@ -4070,6 +4208,7 @@ $\dfrac{V_m}{2\pi}(3 + \cos30°) = \dfrac{100}{2\pi}\times3.866 = 61.5$ V
 A single-phase rectifier with $V_o = \dfrac{V_m}{2\pi}(3 + \cos\alpha)$, $V_m = 80\pi$ V, feeding 2 Ω, 10 mH and an 80 V lossless battery. Power into the battery 1600 W.
 :::find
 Firing angle $\alpha$.
+:::idea The coil takes no average voltage. So battery plus drop on R.
 :::step Current from the battery power
 $I = 1600/80 = 20$ A
 :::step Average voltage needed (L has no average voltage)
@@ -4078,6 +4217,7 @@ $V_o = 80 + 20\times2 = 120$ V
 $\dfrac{80\pi}{2\pi}(3 + \cos\alpha) = 40(3 + \cos\alpha) = 120$, so $\cos\alpha = 0$
 :::answer
 **$\alpha = 90.00°$.**
+:::remember **V_o = E + IR, then solve for α.**
 ```
 
 ```example Worked example 12: three thyristors and a diode on a constant current
@@ -4085,6 +4225,7 @@ $\dfrac{80\pi}{2\pi}(3 + \cos\alpha) = 40(3 + \cos\alpha) = 120$, so $\cos\alpha
 Bridge: left leg T1 (top) over T2 (bottom); right leg D1 (top) over T3 (bottom); $v_{in} = 100\sin(100\pi t)$ V, + at the left; 10 A constant-current load. T1, T3 fired at $60°$; T2 fired at $240°$.
 :::find
 Average load voltage $V_O$.
+:::idea With a steady current some pair must always conduct. Write down for each stretch which, and add with the sign.
 :::step $60°$ to $180°$
 T1 and T3 conduct: $v_o = v_{in}$; area $= V_m(\cos60° - \cos180°) = 1.5V_m$
 :::step $180°$ to $240°$
@@ -4097,6 +4238,7 @@ nothing new is fired and there is no free-wheeling path, so T2 and D1 stay on: $
 $\dfrac{V_m}{2\pi}(1.5 + 1.5 - 0.5) = \dfrac{100\times2.5}{2\pi} = 39.79$ V
 :::answer
 **39.79 V.** Forgetting the negative piece from $0$ to $60°$ gives 47.7 V.
+:::remember **Mind the negative piece.**
 ```
 
 ## Recognising converter waveforms
@@ -4119,6 +4261,7 @@ Each converter leaves a fingerprint on its output. Learn the shapes:
 (a) steps $E/3$, $2E/3$, $E/3$ and the same negative; (b) $+E$ for 0 to $2\pi/3$, zero, $-E$ for $\pi$ to $5\pi/3$; (c) sine pieces with negative dips from $\alpha$ onwards; (d) six humps per cycle near $V_m$; (e) $E$ with a ramp to $2E$ before each turn-off.
 :::find
 Circuits: (P) 1-ph full converter, (Q) voltage-commutated chopper, (R) star phase voltage of a 180° inverter, (S) line voltage of a six-step inverter, (T) 3-ph diode bridge.
+:::idea Know each by its mark: thirds, gaps of 60°, dips below zero, six humps, jump to 2E.
 :::step Steps of thirds
 star phase voltage: a-R
 :::step 120° blocks with gaps
@@ -4131,6 +4274,7 @@ diode bridge: d-T
 chopper: e-Q
 :::answer
 **a-R, b-S, c-P, d-T, e-Q.**
+:::remember **Star phase of a 180° inverter: thirds.**
 ```
 
 ```watchout
@@ -4266,12 +4410,14 @@ Each slice runs from $60° + \alpha$ to $120° + \alpha$ of its line voltage. It
 Fully controlled 3-phase bridge, $\alpha = 30°$.
 :::find
 Peak-to-peak output ripple as a ratio of the peak output voltage.
+:::idea At α = 0 one sees only the top of each hump. Firing later takes a slice farther down the slope.
 :::step The slice runs from $90°$ to $150°$ of the line voltage
 start: $V_{ml}\sin90° = V_{ml}$ (the peak); end: $V_{ml}\sin150° = 0.5V_{ml}$
 :::step Peak-to-peak
 $V_{ml} - 0.5V_{ml} = 0.5V_{ml}$
 :::answer
 **0.5.** At $\alpha = 0$ the ratio would be $1 - \sqrt3/2 = 0.134$: the ripple grows with $\alpha$.
+:::remember **Slice of 60°, from 60° + α to 120° + α.**
 ```
 
 ### Thyristor and line currents
@@ -4289,12 +4435,14 @@ Take a constant load current $I_d$ (large inductor). Each SCR conducts for $120�
 3-phase full bridge working as a line-commutated inverter; 50 kW at 420 V dc into 415 V, 50 Hz mains; constant dc current.
 :::find
 rms current of each thyristor.
+:::idea Each SCR carries the full current for a third of the time.
 :::step dc link current
 $I_d = 50000/420 = 119.05$ A
 :::step SCR rms
 $I_d/\sqrt3 = 119.05/1.732 = 68.73$ A
 :::answer
 **68.73 A.** 39.68 A is the average ($I_d/3$); 97.2 A would be the line rms.
+:::remember **SCR: I/√3. Line: 0.816I.**
 ```
 
 ```example Worked example 3: what equals the dc current?
@@ -4302,12 +4450,14 @@ $I_d/\sqrt3 = 119.05/1.732 = 68.73$ A
 3-phase full converter, constant dc load current $I_d$.
 :::find
 Which property of the ac line current equals $I_d$?
+:::idea The line current jumps between +I, 0 and −I.
 :::step The line current is blocks of $+I_d$ and $-I_d$
 its **peak** is $I_d$
 :::step The others
 average 0; rms $0.816I_d$; fundamental rms $0.78I_d$
 :::answer
 **Its peak value.**
+:::remember **Peak = I_d, rms = 0.816I_d.**
 ```
 
 ```example Worked example 4: rms line current of a 3-phase converter
@@ -4315,10 +4465,12 @@ average 0; rms $0.816I_d$; fundamental rms $0.78I_d$
 Fully controlled 3-phase bridge on 415 V, 50 Hz, supplying a constant 100 A at 400 V dc. Large smoothing inductor, no overlap.
 :::find
 rms value of the ac line current.
+:::idea Two thirds of the time a line carries current, either way.
 :::step Line rms $= \sqrt{2/3}\,I_d$
 $0.8165\times100$
 :::answer
 **81.65 A.** The 415 V and 400 V only fix $\alpha$ ($\cos\alpha = 400/560.3$); they do not change the current blocks.
+:::remember **√(2/3) = 0.816. Voltage does not matter.**
 ```
 
 ### Inverter mode in a three-phase bridge
@@ -4337,6 +4489,7 @@ Reverse-bias (turn-off) time of each SCR in inverter mode $= 180° - \alpha$ (ig
 A 350 V solar cell (internal resistance 0.5 Ω) feeds 440 V, 50 Hz mains through a 3-phase full bridge; a large inductor holds the dc current at 20 A.
 :::find
 Period for which each thyristor is reverse biased.
+:::idea From firing to the end of the reverse time there are 180° in all.
 :::step Voltage the bridge must take
 solar cell minus its drop: $350 - 20\times0.5 = 340$ V, so $V_{dc} = -340$ V
 :::step Firing angle
@@ -4345,6 +4498,7 @@ $\cos\alpha = -340/(1.35\times440) = -0.572$, so $\alpha = 124.9°$
 $180° - 124.9° = 55.1°$
 :::answer
 **About 55°.** 125° is $\alpha$ itself.
+:::remember **Reverse bias = 180° − α.**
 ```
 
 ```example Worked example 6: solar battery feeding the grid
@@ -4352,6 +4506,7 @@ $180° - 124.9° = 55.1°$
 A 400 V battery bank feeds a 400 V/400 V transformer and the power system through a 3-phase bridge; filter choke resistance 10 Ω (large inductance).
 :::find
 (i) Maximum current through the battery; (ii) kVA rating of the transformer.
+:::idea As an inverter the bridge can at the least give zero. Then only the resistor holds the battery''s current.
 :::step Bridge voltage
 $V_{dc} = 1.35\times400\cos\alpha = 540\cos\alpha$
 :::step To send energy into the power system the bridge must invert, $\alpha \ge 90°$
@@ -4362,6 +4517,7 @@ line rms $= 0.816\times40 = 32.66$ A
 $\sqrt3\times400\times32.66 = 22.6$ kVA
 :::answer
 **(i) 40 A; (ii) 22.6 kVA.** If you let the bridge rectify at $\alpha = 0$ you get 94 A and 53.2 kVA, but then the bridge is **taking** energy from the grid, not feeding it.
+:::remember **α ≥ 90°; kVA = √3·V·0.816I.**
 ```
 
 ### Pulse number and ripple frequency
@@ -4382,12 +4538,14 @@ Ripple frequency $= p\times f$. The supply voltage level does not matter.
 3-phase half-wave rectifier on a symmetrical 3-phase, 4-wire supply, line voltage 100 V, 400 Hz.
 :::find
 Ripple frequency at the output.
+:::idea Three humps per cycle of the supply.
 :::step Pulse number
 3-phase half-wave: $p = 3$
 :::step Ripple
 $3\times400 = 1200$ Hz
 :::answer
 **1200 Hz.** The 100 V is extra data. (400 Hz supplies are used in aircraft.)
+:::remember **3 × 400.**
 ```
 
 ## Converter feeding a battery or a dc motor
@@ -4404,6 +4562,7 @@ For a dc motor, $E$ is the back emf.
 A 3-phase source feeds a thyristor converter with $V_o = 400\left(1 + \dfrac{\cos\alpha}{3}\right)$ V; load 1 Ω, 100 mH and a 500 V battery. Power in the resistor 64 W.
 :::find
 Firing angle $\alpha$.
+:::idea The resistor''s power gives the current, the loop the voltage, the voltage the angle.
 :::step Current from the resistor''s power
 $I^2\times1 = 64$, so $I = 8$ A
 :::step Average output needed
@@ -4412,6 +4571,7 @@ $V_o = 500 + 8\times1 = 508$ V
 $1 + \dfrac{\cos\alpha}{3} = 1.27$, so $\cos\alpha = 0.81$
 :::answer
 **$\alpha \approx 35.9°$.** The 100 mH has no average voltage, so it does not enter.
+:::remember **P → I → V_o → α.**
 ```
 
 ### Discontinuous current and the back emf
@@ -4423,12 +4583,14 @@ With a light load (or a small inductor), the armature current of a converter-fed
 A 3-phase semi-converter feeding a separately excited dc motor; at some instants the armature current drops to zero.
 :::find
 Voltage across the armature at those instants.
+:::idea No current, no drops. What remains is what the motor itself makes.
 :::step No current
 no $IR$ drop, no $L\,di/dt$
 :::step What is left
 only the induced voltage of the rotating armature
 :::answer
 **The instantaneous value of the motor back emf.** "Zero" would be a free-wheeling interval, when current does flow through the diode.
+:::remember **i = 0: v = back emf.**
 ```
 
 ## Three-phase semi-converter
@@ -4449,12 +4611,14 @@ $$V_{dc} = \frac{3V_{ml}}{2\pi}(1 + \cos\alpha) = 0.675V_L(1 + \cos\alpha)$$
 A converter that can work in both 3-pulse and 6-pulse mode.
 :::find
 Which converter is it?
+:::idea Firing late, the semi-converter loses every second hump to the diode.
 :::step A full converter
 always 6 pulses (and 3-phase half-wave is always 3)
 :::step Three SCRs and three diodes
 6-pulse below $\alpha = 60°$, 3-pulse above it
 :::answer
 **3-phase semi-converter.** Its ripple frequency drops from 300 Hz to 150 Hz when $\alpha$ passes $60°$.
+:::remember **Semi: 6 pulses below 60°, 3 above.**
 ```
 
 ```watchout
@@ -4562,6 +4726,7 @@ A numerical question usually gives the load (say a resistance $R$ with a large i
 Single-phase full thyristor bridge, 230 V, 50 Hz; load 10 Ω with a very large inductance; cable inductance 2.28 mH (no resistance); $\alpha = 45°$.
 :::find
 Overlap angle $\mu$.
+:::idea The coil in the supply does not let the current jump. For a short time old and new pair both conduct.
 :::step dc loop: $\dfrac{2V_m}{\pi}\cos\alpha - \dfrac{2\omega L_s}{\pi}I_d = I_dR$
 $207.1\times0.7071 = 146.4$ V; $\dfrac{2\omega L_s}{\pi} = \dfrac{2\times314.16\times0.00228}{\pi} = 0.456$ Ω
 :::step Current
@@ -4572,6 +4737,7 @@ $\cos(45° + \mu) = 0.7071 - \dfrac{2\times0.7163\times14.0}{325.3} = 0.7071 - 0
 $45° + \mu = 49.80°$
 :::answer
 **$\mu \approx 4.80°$.**
+:::remember **cos α − cos(α + μ) = 2ωL_sI/V_m.**
 ```
 
 ### Displacement factor with overlap
@@ -4588,12 +4754,14 @@ Overlap makes the input power factor a little **worse**.
 Single-phase full thyristor bridge; $\alpha = 25°$, $\mu = 10°$, constant 20 A dc.
 :::find
 Fundamental power factor (displacement factor) at the ac mains.
+:::idea The current now changes over a little later: on average half an overlap.
 :::step $\alpha + \mu/2$
 $25° + 5° = 30°$
 :::step Cosine
 $\cos30° = 0.866$
 :::answer
 **0.866.** $\cos25° = 0.906$ ignores the overlap.
+:::remember **DPF = cos(α + μ/2).**
 ```
 
 ### Output voltage during overlap
@@ -4603,10 +4771,12 @@ $\cos30° = 0.866$
 3-phase full converter; overlap in progress.
 :::find
 Output voltage during the overlap.
+:::idea Two phases hold on to one rail with equal coils. The rail lies in the middle.
 :::step Two phases conduct together through equal source inductances
 the common terminal sits half way between them
 :::answer
 **The average of the two conducting phase voltages.** (In a single-phase bridge, where both supply terminals are shorted together, it is zero.)
+:::remember **Three-phase: average of both. Single-phase: zero.**
 ```
 
 ## Real and reactive power of a converter
@@ -4630,12 +4800,14 @@ A line-commutated converter can never deliver reactive power. That is why HVDC s
 A line-commutated converter working in inverter mode.
 :::find
 Which way do real and reactive power flow?
+:::idea It fires with delay, so the current always lags. This holds in both directions of power.
 :::step Real power
 $\alpha > 90°$: $V_{dc}I_d < 0$, so it **delivers** real power to the ac supply
 :::step Reactive power
 the current still lags by $\alpha$: it **draws** reactive power
 :::answer
 **It delivers real power to the ac supply and draws reactive power from it.** "Delivers both" is the classic slip.
+:::remember **A line-commutated converter always takes Q.**
 ```
 
 ## Dual converter
@@ -4670,10 +4842,12 @@ The **average** voltages match, but the **instantaneous** voltages of the two co
 A dual converter working with circulating current.
 :::find
 Its effect on current reversal.
+:::idea Both work all the time, so the motor current can change its direction without a pause.
 :::step Both converters conduct all the time
 no waiting for the current to die out
 :::answer
 **It allows smooth reversal of load current with improved speed of response.** The reactor limits the circulating current; it does not stop it.
+:::remember **Quick, but needs a reactor.**
 ```
 
 ```example Worked example 6: firing angles of a dual converter for a motor
@@ -4681,6 +4855,7 @@ no waiting for the current to die out
 220 V, 1400 rpm, 40 A separately excited dc motor, $R_a = 0.4$ Ω; single-phase circulating-current dual converter on 220 V ac. Motoring at 50 % rated torque and 1000 rpm.
 :::find
 Firing angles of the two converters.
+:::idea Both must give the same average voltage.
 :::step Back emf at rated speed
 $E = 220 - 40\times0.4 = 204$ V
 :::step At 1000 rpm (same field)
@@ -4693,6 +4868,7 @@ $0.9\times220\cos\alpha_1 = 198\cos\alpha_1 = 153.7$, so $\cos\alpha_1 = 0.776$ 
 $\alpha_2 = 180° - 39.1° = 140.9°$
 :::answer
 **About 39° and 141°.**
+:::remember **α₁ + α₂ = 180°.**
 ```
 
 ```watchout
@@ -4748,6 +4924,7 @@ Peak values may be used instead of rms values in the ratio, as long as all of th
 $v(t) = 230\sqrt2\sin\omega t$; $i(t) = 10\sin(\omega t - \pi/3) + 4\sin(3\omega t - \pi/6) + 3\sin(5\omega t - \pi/3)$.
 :::find
 Input power factor.
+:::idea Two losses: the current is not a clean sine, and it comes late.
 :::step Distortion factor (peaks)
 $\dfrac{10}{\sqrt{10^2 + 4^2 + 3^2}} = \dfrac{10}{11.18} = 0.894$
 :::step Displacement factor
@@ -4756,6 +4933,7 @@ $\cos60° = 0.5$ (lagging)
 $0.894\times0.5 = 0.447$
 :::answer
 **0.45 lag.** 0.5 is only the displacement factor.
+:::remember **pf = (I₁/I)·cos φ₁.**
 ```
 
 ```example Worked example 2: a second one, with a 30° shift
@@ -4763,12 +4941,14 @@ $0.894\times0.5 = 0.447$
 $v(t) = 300\sin\omega t$ V; $i(t) = 10\sin(\omega t - \pi/6) + 2\sin(3\omega t + \pi/6) + \sin(5\omega t + \pi/2)$ A.
 :::find
 Input power factor.
+:::idea The same with other numbers. Peaks may be used, as all have the same √2.
 :::step Distortion factor
 $\dfrac{10}{\sqrt{100 + 4 + 1}} = 0.976$
 :::step Displacement factor
 $\cos30° = 0.866$
 :::answer
 **0.845.** The phase angles of the 3rd and 5th harmonics do not matter.
+:::remember **I = √(I₁² + I₃² + I₅²).**
 ```
 
 ```example Worked example 3: fundamental in phase, but pf below 1
@@ -4776,12 +4956,14 @@ $\cos30° = 0.866$
 $v_s = 325\sin(2\pi50t)$ V; $i = 12\sin(2\pi50t) + 9\sin(2\pi150t)$ A.
 :::find
 Load power factor.
+:::idea The fundamental is right in step, but the 3rd harmonic fills the wire without doing work.
 :::step Displacement factor
 the fundamental is in phase: $\cos0 = 1$
 :::step Distortion factor
 $\dfrac{12}{\sqrt{12^2 + 9^2}} = \dfrac{12}{15} = 0.80$
 :::answer
 **0.80.** "In phase" does not mean unity power factor when harmonics flow.
+:::remember **In phase is not yet pf 1.**
 ```
 
 ```example Worked example 4: power factor and active power
@@ -4789,6 +4971,7 @@ $\dfrac{12}{\sqrt{12^2 + 9^2}} = \dfrac{12}{15} = 0.80$
 $v_i = 100\sqrt2\sin(100\pi t)$ V; $i_i = 10\sqrt2\sin(100\pi t - \pi/3) + 5\sqrt2\sin(300\pi t + \pi/4) + 2\sqrt2\sin(500\pi t - \pi/6)$ A.
 :::find
 (i) Input power factor; (ii) active power drawn.
+:::idea A sine voltage only makes power with the current of its own frequency.
 :::step rms values
 $V = 100$ V; $I_1 = 10$ A; $I = \sqrt{100 + 25 + 4} = 11.36$ A
 :::step Power factor
@@ -4797,6 +4980,7 @@ $\dfrac{10}{11.36}\times\cos60° = 0.880\times0.5 = 0.44$
 $P = 100\times10\times\cos60° = 500$ W
 :::answer
 **(i) 0.44; (ii) 500 W.** The 3rd and 5th harmonic currents carry no power, because the voltage has no 3rd or 5th harmonic.
+:::remember **P = V·I₁·cos φ₁.**
 ```
 
 ## Single-phase full converter: square-wave current
@@ -4819,6 +5003,7 @@ THD $= \sqrt{1/0.9^2 - 1} = 48.3\,\%$.
 Single-phase fully controlled (thyristor) bridge on 230 V, 50 Hz, delivering a constant, ripple-free 10 A at a firing angle of 30°.
 :::find
 Power factor at the ac mains.
+:::idea The square current gives 0.9, the delay cos α.
 :::step Distortion factor of a square wave
 $0.9$
 :::step Displacement factor
@@ -4827,6 +5012,7 @@ $\cos30° = 0.866$
 $0.9\times0.866 = 0.78$
 :::answer
 **0.78.** 0.87 is only $\cos\alpha$ and 0.9 only the distortion factor; the 230 V and 10 A are not needed.
+:::remember **Full converter: 0.9 cos α.**
 ```
 
 ```example Worked example 6: power factor from the output
@@ -4834,6 +5020,7 @@ $0.9\times0.866 = 0.78$
 Single-phase fully controlled converter on 230 V, 50 Hz, giving 180 V average at a constant 10 A. No source impedance.
 :::find
 Power factor of the ac mains.
+:::idea All power that goes in comes out as V·I.
 :::step dc power
 $180\times10 = 1800$ W
 :::step Apparent power (supply rms current = $I_d$ = 10 A)
@@ -4842,6 +5029,7 @@ $230\times10 = 2300$ VA
 $1800/2300 = 0.783$
 :::answer
 **0.78.** The same as $0.9\cos\alpha$ with $\cos\alpha = 180/207 = 0.870$.
+:::remember **pf = V_dcI_dc/(V_sI_dc).**
 ```
 
 ## Single-phase semi-converter: quasi-square current
@@ -4868,12 +5056,14 @@ $$\text{pf} = \frac{I_1}{I}\cos\frac{\alpha}{2} = \frac{\sqrt2(1 + \cos\alpha)}{
 Supply current of a semi-converter: quasi-square, height $I_0 = 20$ A, on from $30°$ to $180°$ (and $-20$ A from $210°$ to $360°$).
 :::find
 rms value of its fundamental.
+:::idea A shorter block has a smaller fundamental.
 :::step $I_1 = 0.9003I_0\cos(\alpha/2)$
 $0.9003\times20\times\cos15°$
 :::step Numbers
 $18.006\times0.9659 = 17.39$ A
 :::answer
 **17.39 A.** Using $\cos\alpha$ instead of $\cos(\alpha/2)$ gives 15.59 A.
+:::remember **0.9I cos(α/2).**
 ```
 
 ```example Worked example 8: amplitude of the fundamental
@@ -4881,10 +5071,12 @@ $18.006\times0.9659 = 17.39$ A
 Single-phase semi-converter (two thyristors and two diodes), ripple-free $I_{dc} = 15$ A, delay angle $45°$.
 :::find
 Amplitude (peak) of the fundamental of the source current.
+:::idea "Amplitude" means peak, not rms.
 :::step Peak $= \dfrac{4I_d}{\pi}\cos\dfrac{\alpha}{2}$
 $\dfrac{4\times15}{\pi}\cos22.5° = 19.10\times0.9239$
 :::answer
 **17.64 A.** The rms value would be 12.48 A; read "amplitude" as peak.
+:::remember **4I/π · cos(α/2).**
 ```
 
 ```example Worked example 9: fundamental rms over total rms
@@ -4892,6 +5084,7 @@ $\dfrac{4\times15}{\pi}\cos22.5° = 19.10\times0.9239$
 Single-phase half-controlled bridge, ripple-free load current, $\alpha = 60°$.
 :::find
 Ratio of the rms fundamental to the total rms input current.
+:::idea The block of 120° is the same as in the three-phase bridge.
 :::step Fundamental
 $I_1 = 0.9003I_d\cos30° = 0.7797I_d$
 :::step Total rms
@@ -4900,6 +5093,7 @@ $I = I_d\sqrt{(180 - 60)/180} = 0.8165I_d$
 $0.7797/0.8165 = 0.955$
 :::answer
 **0.955.** (At $60°$ the block is $120°$ wide, the same shape as a 3-phase line current, which also gives $3/\pi = 0.955$.)
+:::remember **3/π = 0.955.**
 ```
 
 ## Three-phase full converter: six-step current
@@ -4921,6 +5115,7 @@ Each line current is $+I_d$ for $120°$, zero for $60°$, $-I_d$ for $120°$, ze
 3-phase fully controlled bridge, constant ripple-free load current 10 A, $\alpha = 30°$.
 :::find
 %THD and the rms fundamental of the input current.
+:::idea The line current keeps its shape and only slides with α.
 :::step Fundamental
 $I_1 = 0.78\times10 = 7.80$ A
 :::step Total rms
@@ -4929,6 +5124,7 @@ $I = 0.816\times10 = 8.16$ A
 $\dfrac{\sqrt{8.165^2 - 7.797^2}}{7.797} = \dfrac{2.42}{7.80} = 0.31$
 :::answer
 **31 % and 7.8 A.** $\alpha$ does not change either: it only shifts the current.
+:::remember **0.78I, THD 31 %.**
 ```
 
 ```example Worked example 11: lowest harmonic of a six-pulse converter
@@ -4936,12 +5132,14 @@ $\dfrac{\sqrt{8.165^2 - 7.797^2}}{7.797} = \dfrac{2.42}{7.80} = 0.31$
 Six-pulse thyristor bridge on a balanced 3-phase, 50 Hz source; constant dc current.
 :::find
 Lowest harmonic in the ac input current.
+:::idea Six pulses kill the 3rd and leave 5 and 7.
 :::step Orders $6k \pm 1$
 5, 7, 11, 13, ...
 :::step Lowest
 $5\times50 = 250$ Hz
 :::answer
 **250 Hz.** 300 Hz is the lowest ripple in the **output voltage**, not in the input current.
+:::remember **Current: 6k ± 1. Voltage: 6k.**
 ```
 
 ### Converter fed through a star-delta transformer
@@ -4955,12 +5153,14 @@ The star primary carries the winding current scaled by the turns ratio. For a ra
 3-phase full converter fed through a star-delta transformer, ratio $1:K$; $\alpha = 30°$; load current constant at 1 p.u.; ideal transformer.
 :::find
 Shape of the input phase current $I_R$.
+:::idea The delta winding splits the current into one third and two thirds.
 :::step Delta winding current
 steps of $\tfrac13$ and $\tfrac23$ p.u., six steps per cycle
 :::step Primary (ratio $1:K$)
 multiply by $K$: steps of $K/3$ and $2K/3$
 :::answer
 **A stepped wave with levels K/3 and 2K/3** (positive $K/3$, $2K/3$, $K/3$ in one half and the same negative in the other). A plain $120°$ block of $2K/3$ would be the line current with no delta winding.
+:::remember **Steps nearer to a sine: 12 pulses with a second bridge.**
 ```
 
 ```watchout
@@ -5037,12 +5237,14 @@ Why must a real chopper have a **freewheeling diode**? Almost every real load (a
 A step-down chopper in continuous conduction with a constant duty ratio $D$.
 :::find
 $V_o/V_s$.
+:::idea The switch lets the voltage through only part of the time. The average is that part.
 :::step The load voltage
 a pulse train: $V_s$ for $DT$, 0 for $(1 - D)T$
 :::step Its average
 $V_o = V_s\,DT/T = DV_s$
 :::answer
 $V_o/V_s = D$. (A boost gives $1/(1 - D)$; a buck-boost gives $D/(1 - D)$.)
+:::remember **V_o = D·V_s.**
 ```
 
 ```example Worked example 2: a chopper with a 2 V drop
@@ -5050,12 +5252,14 @@ $V_o/V_s = D$. (A boost gives $1/(1 - D)$; a buck-boost gives $D/(1 - D)$.)
 A dc chopper feeds a 10 Ω resistor from 220 V. The switch drops 2 V when on. The chopping frequency is 1 kHz and the duty cycle is 50%.
 :::find
 The average output voltage.
+:::idea Each pulse is 2 V lower.
 :::step Pulse height
 $220 - 2 = 218$ V
 :::step Average
 $V_o = D \times 218 = 0.5 \times 218 = 109$ V
 :::answer
 **109 V.** (The frequency and the 10 Ω do not change the average.)
+:::remember **(V_s − drop)·D.**
 ```
 
 ```example Worked example 3: a single-pole double-throw switch
@@ -5063,6 +5267,7 @@ $V_o = D \times 218 = 0.5 \times 218 = 109$ V
 A pole P is switched between throw A (the + terminal of $V_{in}$) and throw B (the − terminal). P feeds a resistor through a series inductor L.
 :::find
 What converter this is.
+:::idea The pole jumps between V and 0, and the coil smooths it out.
 :::step Voltage at P
 $V_{in}$ while on A, 0 while on B: a pulse train
 :::step The inductor
@@ -5071,6 +5276,7 @@ it has no average voltage, so the resistor gets the average of the pulses, $DV_{
 throw A is the transistor, throw B is the freewheeling diode
 :::answer
 A **step-down chopper (buck converter)**. A boost would have its inductor on the input side.
+:::remember **Coil at the output: buck. At the input: boost.**
 ```
 
 ## The buck converter with L and C
@@ -5108,6 +5314,7 @@ Volt-second balance on the inductor (average $v_L = 0$) and charge balance on th
 A buck converter in steady state. The inductor voltage is +30 V while the switch is on and −20 V while it is off.
 :::find
 The duty cycle.
+:::idea What the coil takes in it must give back, in volts times seconds.
 :::step Volt-second balance
 $30 \times D = 20 \times (1 - D)$
 :::step Solve
@@ -5116,6 +5323,7 @@ $50D = 20$
 off: $v_L = -V_o$, so $V_o = 20$ V; on: $V_s - V_o = 30$, so $V_s = 50$ V; $20/50 = 0.4$
 :::answer
 $D = $ **0.4**.
+:::remember **V_on·D = V_off·(1 − D).**
 ```
 
 ```example Worked example 5: load power from the on time
@@ -5123,6 +5331,7 @@ $D = $ **0.4**.
 A buck converter in continuous conduction: 48 V input, 24 Ω load, switching frequency 250 Hz, switch-on duration 1 ms.
 :::find
 The load power.
+:::idea First D from the times, then the voltage, then the power.
 :::step Period
 $T = 1/250 = 4$ ms
 :::step Duty ratio
@@ -5133,6 +5342,7 @@ $V_o = 0.25 \times 48 = 12$ V (smooth, because of the L and C)
 $12^2/24 = 6$ W
 :::answer
 **6 W.** (Here $V_o$ is smooth, so $V_o^2/R$ is right. With a bare resistor and no filter the load would take $DV_s^2/R = 24$ W; the official GATE 2019 key accepts either 6 W or 24 W, because the question does not show the circuit.)
+:::remember **D = T_on/T.**
 ```
 
 ## Feeding a battery or a motor
@@ -5154,12 +5364,14 @@ $$I_o = \frac{V_o - E}{R} = \frac{DV_s - E}{R}$$
 A step-down chopper from 20 V, duty ratio 0.4, with L and C large enough for continuous current and ripple-free capacitor voltage. The capacitor voltage charges a 5 V battery through 3 Ω.
 :::find
 The charging current.
+:::idea The battery pushes back, so only the rest drives current.
 :::step Capacitor (output) voltage
 $0.4 \times 20 = 8$ V
 :::step Current
 $(8 - 5)/3 = 1$ A
 :::answer
 **1 A.** (Forgetting the battery gives $8/3 = 2.67$ A.)
+:::remember **(DV_s − E)/R.**
 ```
 
 ```example Worked example 7: two sources, one inductor
@@ -5167,6 +5379,7 @@ $(8 - 5)/3 = 1$ A
 Switch S1 connects a 10 V source to the inductor''s input node for 0.2 ms; switch S2 connects a 5 V source to the same node for the other 0.3 ms of a 0.5 ms cycle (each through a series diode). Continuous inductor current, no capacitor ripple.
 :::find
 $V_o$.
+:::idea The coil passes only the average of the node.
 :::step Voltage at the node
 10 V for 0.2 ms, 5 V for 0.3 ms
 :::step Average over the cycle
@@ -5175,6 +5388,7 @@ $(10 \times 0.2 + 5 \times 0.3)/0.5 = 3.5/0.5$
 $V_o = $ the node''s average
 :::answer
 $V_o = $ **7 V**. (The node never falls to 0, so the answer lies between 5 V and 10 V.)
+:::remember **Area under the node voltage ÷ T.**
 ```
 
 ```example Worked example 8: two buck converters in parallel
@@ -5182,6 +5396,7 @@ $V_o = $ **7 V**. (The node never falls to 0, so the answer lies between 5 V and
 Two buck converters with identical inductors feed a 1 Ω load from 100 V, 1 kHz. S1 is on from 0 to 0.5 ms, S2 from 0.5 to 1 ms. They share the load equally; continuous conduction; ripple-free capacitor voltage.
 :::find
 The average current of switch S1.
+:::idea Each converter carries half the load current, and its switch half of the time.
 :::step Each converter
 $D = 0.5$, so $V_o = 0.5 \times 100 = 50$ V
 :::step Load current
@@ -5190,6 +5405,7 @@ $50/1 = 50$ A, so each inductor carries 25 A on average
 $0.5 \times 25$
 :::answer
 **12.5 A.** (The two converters are simply switched half a period apart, which cuts the ripple.)
+:::remember **I_sw = D·I_L.**
 ```
 
 ## Currents in the switch and the diode
@@ -5214,12 +5430,14 @@ $$I_{peak} = I_o + \frac{\Delta I}{2}$$
 A chopper from 100 V with duty ratio 0.8 feeds an inductive load of 10 Ω (ripple-free current) with a freewheeling diode.
 :::find
 The average diode current.
+:::idea The diode carries the current when the switch does not.
 :::step Load voltage and current
 $0.8 \times 100 = 80$ V; $80/10 = 8$ A
 :::step The diode carries it during the off time
 $(1 - 0.8) \times 8$
 :::answer
 **1.6 A.** (6.4 A is the switch''s average.)
+:::remember **I_D = (1 − D)·I.**
 ```
 
 ```example Worked example 10: peak switch current from the capacitor ripple
@@ -5227,6 +5445,7 @@ $(1 - 0.8) \times 8$
 A buck converter from 24 V switched at 100 kHz, duty 50%. The capacitor ripple current $\Delta i_c$ is 1.6 A peak to peak; the load current $I_0$ is 5 A dc.
 :::find
 The peak current in the switch.
+:::idea The capacitor takes all the ripple, so its ripple is the coil''s.
 :::step Inductor ripple
 $\Delta I = \Delta i_c = 1.6$ A (the capacitor takes all the ripple)
 :::step Peak inductor current
@@ -5235,6 +5454,7 @@ $I_0 + \Delta I/2 = 5 + 0.8$
 its peak is the inductor''s peak
 :::answer
 **5.8 A.**
+:::remember **Peak = I + ΔI/2.**
 ```
 
 ## Ripple in the inductor current
@@ -5264,6 +5484,7 @@ $$\Delta I = \frac{V_sD(1 - D)}{fL} \qquad \Delta I_{max} = \frac{V_s}{4fL}\;\te
 A chopper from 100 V with a 1 mH inductor and a large capacitor. The diode voltage $v_D$ is 100 V from 0 to 0.05 ms and 0 from 0.05 to 0.1 ms, repeating.
 :::find
 The peak-to-peak inductor current ripple.
+:::idea The diode sees V_s while the switch is on. So its picture shows D.
 :::step Read the graph
 $T = 0.1$ ms, $DT = 0.05$ ms, $D = 0.5$
 :::step Output voltage
@@ -5272,6 +5493,7 @@ $V_o = 0.5 \times 100 = 50$ V
 $\Delta I = (100 - 50) \times 0.05\times10^{-3}/10^{-3}$
 :::answer
 **2.5 A.**
+:::remember **ΔI = (V_s − V_o)DT/L.**
 ```
 
 ```example Worked example 12: ripple against duty ratio
@@ -5279,10 +5501,12 @@ $\Delta I = (100 - 50) \times 0.05\times10^{-3}/10^{-3}$
 A fixed-frequency chopper feeding an $R$-$L$ load; $D$ is raised from 25% to 75%.
 :::find
 How the load current ripple changes.
+:::idea At D = 0 or 1 nothing is switched, so no ripple. It is most in the middle.
 :::step The ripple goes as $D(1 - D)$
 0.1875 at 0.25, 0.25 at 0.5, 0.1875 at 0.75
 :::answer
 It **rises to a maximum at 50%**, then falls.
+:::remember **ΔI ∝ D(1 − D).**
 ```
 
 ## Ripple in the output voltage
@@ -5303,6 +5527,7 @@ $$\Delta V_o = \frac{\Delta I}{8fC} = \frac{V_sD(1 - D)}{8LCf^2}$$
 A buck converter in continuous conduction from 30 V. In one 50 µs period the capacitor current rises in a straight line from −0.1 A (at 0) to +0.1 A (at 30 µs), then falls back to −0.1 A (at 50 µs).
 :::find
 $L$.
+:::idea The capacitor''s current climbs while the switch is on. It has the same ripple as the coil.
 :::step The rising part is the on time
 $DT = 30$ µs, $T = 50$ µs, $D = 0.6$
 :::step Output voltage
@@ -5313,6 +5538,7 @@ $\Delta I = 0.1 - (-0.1) = 0.2$ A
 $L = (30 - 18) \times 30\times10^{-6}/0.2$
 :::answer
 $L = 1.8$ **mH**.
+:::remember **L = (V_s − V_o)DT/ΔI.**
 ```
 
 ## The edge of continuous conduction
@@ -5338,6 +5564,7 @@ $$\text{Boundary: } \frac{1}{R} = \frac{(1 - D)T}{2L} \;\Rightarrow\; R_{crit} =
 A buck converter from 60 V, 100 kHz, $D = 0.6$, $V_o = 36$ V ripple-free, $L = 5$ mH, variable load resistance $R$.
 :::find
 $R$ for which $i_L$ is just continuous.
+:::idea The current just touches zero when its average is half the ripple.
 :::step Ripple (off interval)
 $\Delta I = 36 \times 0.4 \times 10^{-5}/(5\times10^{-3}) = 0.0288$ A
 :::step Boundary
@@ -5346,6 +5573,7 @@ $I_o = \Delta I/2 = 0.0144$ A
 $R = 36/0.0144$
 :::answer
 $R = 2500$ **Ω**. (Same as $2L/((1 - D)T) = 0.01/(0.4\times10^{-5})$.)
+:::remember **I = ΔI/2; R = 2L/((1 − D)T).**
 ```
 
 ```example Worked example 15: the boundary duty ratio
@@ -5353,12 +5581,14 @@ $R = 2500$ **Ω**. (Same as $2L/((1 - D)T) = 0.01/(0.4\times10^{-5})$.)
 A buck chopper from $V_s$ with period $T$, inductor $L$, load $R$ and a ripple-free output.
 :::find
 $D$ at the boundary of continuous and discontinuous conduction.
+:::idea The same line, solved for D.
 :::step Boundary
 $\dfrac{V_o}{R} = \dfrac{V_o(1 - D)T}{2L}$
 :::step Solve for $D$
 $1 - D = \dfrac{2L}{RT}$
 :::answer
 $D = 1 - \dfrac{2L}{RT}$.
+:::remember **1 − D = 2L/(RT).**
 ```
 
 ## Harmonics in the output
@@ -5383,10 +5613,12 @@ $$V_n = \frac{2V_s}{n\pi}\sin(n\pi D) \qquad V_n = 0 \text{ when } D = \frac kn$
 A dc chopper.
 :::find
 The duty cycle that removes the 3rd harmonic from the output.
+:::idea The pulse width can be chosen so that a harmonic fits in just as often plus as minus.
 :::step Condition
 $\sin(3\pi D) = 0$, so $3\pi D = \pi$ or $2\pi$
 :::answer
 $D = 1/3$ (or $2/3$). $D = 1/2$ removes the even harmonics, not the 3rd.
+:::remember **sin nπD = 0 → D = 1/n.**
 ```
 
 ## A regulated supply (SMPS)
@@ -5399,12 +5631,14 @@ A **switched-mode power supply (SMPS)** is a chopper (buck, boost, flyback and s
 A buck converter is used as a regulated dc supply.
 :::find
 What happens to the input, the output and the duty ratio.
+:::idea The supply may wobble, the controller changes D against it.
 :::step What "regulated" means
 $V_o$ must stay constant
 :::step The controller
 as $V_s$ fluctuates, it sets $D = V_o/V_s$
 :::answer
 The **input may fluctuate, and the output is kept constant by adjusting the duty ratio**. (Changing $D$ with a fixed input to vary the output is a variable-voltage drive, not a regulated supply.)
+:::remember **V_o fixed, D = V_o/V_s moves.**
 ```
 
 ```example Worked example 18: what an SMPS is for
@@ -5412,10 +5646,12 @@ The **input may fluctuate, and the output is kept constant by adjusting the duty
 An SMPS.
 :::find
 Its use.
+:::idea Fast chopping plus feedback.
 :::step It is a chopper with feedback
 the output is dc, held at a set value
 :::answer
 Obtaining a **controlled dc power supply**. It does not give ac and it does not store power.
+:::remember **SMPS: steady DC, small and light.**
 ```
 
 ## How the exam asks it
@@ -5670,10 +5906,12 @@ A boost does not scale with the pulse width. Halving $T_{on}$ does **not** halve
 A boost converter in continuous conduction, duty ratio $D$.
 :::find
 $V_o/V_s$.
+:::idea First the coil is filled from the source, then source and coil push together.
 :::step Volt-second balance
 $V_sD = (V_o - V_s)(1 - D)$
 :::answer
 $V_o/V_s = \dfrac{1}{1 - D}$.
+:::remember **V_o = V_s/(1 − D).**
 ```
 
 ```example Worked example 2: switching frequency from the off time
@@ -5681,12 +5919,14 @@ $V_o/V_s = \dfrac{1}{1 - D}$.
 A step-up chopper feeds 400 V dc from 250 V dc, continuous current, off time 20 µs.
 :::find
 The switching frequency.
+:::idea The off part is V_s/V_o of the period.
 :::step $V_o/V_s = T/T_{off}$
 $T = 20 \times 400/250 = 32$ µs
 :::step Frequency
 $f = 1/(32\times10^{-6})$
 :::answer
 **31.25 kHz.**
+:::remember **T = T_off·V_o/V_s.**
 ```
 
 ```example Worked example 3: pulse width from the off time
@@ -5694,12 +5934,14 @@ $f = 1/(32\times10^{-6})$
 A step-up chopper: 100 V in, 300 V out, non-conducting time of the thyristor 100 µs.
 :::find
 The pulse width (on time).
+:::idea The period first, then take off the off time.
 :::step $T = T_{off}V_o/V_s$
 $100 \times 3 = 300$ µs
 :::step On time
 $T_{on} = 300 - 100$
 :::answer
 **200 µs.**
+:::remember **T_on = T − T_off.**
 ```
 
 ```example Worked example 4: halving the pulse width
@@ -5707,6 +5949,7 @@ $T_{on} = 300 - 100$
 A step-up chopper from 200 V gives 600 V with an on time of 200 µs. The frequency stays fixed and the on time is halved.
 :::find
 The new output voltage.
+:::idea Work out D again; the output does not follow in proportion.
 :::step First condition
 $600 = 200/(1 - D)$, so $D = 2/3$ and $T = 200/(2/3) = 300$ µs
 :::step New on time
@@ -5715,6 +5958,7 @@ $600 = 200/(1 - D)$, so $D = 2/3$ and $T = 200/(2/3) = 300$ µs
 $200/(1 - 1/3) = 200 \times 1.5$
 :::answer
 **300 V** (not 400 V, which assumes the output falls in proportion).
+:::remember **½ the pulse, D ⅔ → ⅓.**
 ```
 
 ```example Worked example 5: duty cycle from the inductor voltage
@@ -5722,6 +5966,7 @@ $200/(1 - 1/3) = 200 \times 1.5$
 A boost converter in steady state with continuous current. The inductor voltage is +15 V for the first part of each period $T_s$ (switch on) and −45 V for the rest.
 :::find
 The duty cycle.
+:::idea Volt-seconds up equal volt-seconds down.
 :::step Volt-second balance
 $15D = 45(1 - D)$
 :::step Solve
@@ -5730,6 +5975,7 @@ $60D = 45$
 on: $V_{in} = 15$ V; off: $15 - V_o = -45$, so $V_o = 60$ V $= 15/(1 - 0.75)$
 :::answer
 $D = $ **0.75**.
+:::remember **15D = 45(1 − D).**
 ```
 
 ```example Worked example 6: average inductor and capacitor voltage
@@ -5737,12 +5983,14 @@ $D = $ **0.75**.
 A boost converter from $V_{dc}$ with a self-commutating switch at duty cycle $\delta$, in steady state.
 :::find
 The average voltage across the inductor and across the capacitor.
+:::idea In the steady state a coil has no average voltage, a capacitor no average current.
 :::step The inductor
 steady state, so its average voltage is **0**
 :::step The capacitor
 it is across the output: $V_{dc}/(1 - \delta)$
 :::answer
 $V_L = 0$ and $V_C = \dfrac{V_{dc}}{1 - \delta}$.
+:::remember **V_L = 0, V_C = V_o.**
 ```
 
 ## Currents in a boost chopper
@@ -5769,12 +6017,14 @@ $$I_s = I_L = \frac{I_o}{1 - D} \qquad I_{D,avg} = I_o = (1 - D)I_L \qquad I_{sw
 A boost from 20 V, duty cycle 0.5, inductor current 4 A (continuous), large output capacitor.
 :::find
 The average load voltage and the average diode current.
+:::idea The coil''s current goes to the output only while the switch is off.
 :::step Output
 $V_o = 20/(1 - 0.5) = 40$ V
 :::step Diode
 it carries 4 A for half of each period: $0.5 \times 4 = 2$ A
 :::answer
 **40 V and 2 A.**
+:::remember **I_o = I_D = (1 − D)I_L.**
 ```
 
 ```example Worked example 8: average source current
@@ -5782,6 +6032,7 @@ it carries 4 A for half of each period: $0.5 \times 4 = 2$ A
 A boost from 12 V: inductor 100 µH, MOSFET switched at 250 kHz with duty ratio 0.4, capacitor 470 µF, load 20 Ω. All ideal.
 :::find
 The average source current.
+:::idea Power in equals power out.
 :::step Output
 $V_o = 12/0.6 = 20$ V
 :::step Power
@@ -5790,6 +6041,7 @@ $20^2/20 = 20$ W
 $20/12$
 :::answer
 $5/3$ **A**.
+:::remember **I_s = P_o/V_s.**
 ```
 
 ```example Worked example 9: resistance seen by the source
@@ -5797,12 +6049,14 @@ $5/3$ **A**.
 A boost from 15 V: 1 mH, switch at 25 kHz, duty 0.6, load 10 Ω.
 :::find
 The average resistance $R_{in}$ seen by the source.
+:::idea The boost makes the load look smaller.
 :::step $R_{in} = (1 - D)^2R$
 $0.4^2 \times 10$
 :::step Check
 $V_o = 37.5$ V, $P = 140.6$ W, $I_s = 9.375$ A, $15/9.375 = 1.6$
 :::answer
 $R_{in} = $ **1.6 Ω**.
+:::remember **R_in = (1 − D)²R.**
 ```
 
 ```example Worked example 10: rms switch current
@@ -5810,6 +6064,7 @@ $R_{in} = $ **1.6 Ω**.
 A boost raises 360 V to 400 V at 4 kW; continuous, nearly flat inductor current.
 :::find
 The rms current in the switch.
+:::idea The switch carries the input current for a small part of the time.
 :::step Duty
 $1 - D = 360/400 = 0.9$, $D = 0.1$
 :::step Input current
@@ -5818,6 +6073,7 @@ $4000/360 = 11.1$ A
 $11.1 \times \sqrt{0.1}$
 :::answer
 About **3.51 A**. (11.1 A is the inductor current, 1.11 A the switch average.)
+:::remember **I_rms = I_s√D.**
 ```
 
 ```example Worked example 11: a current source switched into a battery
@@ -5825,6 +6081,7 @@ About **3.51 A**. (11.1 A is the inductor current, 1.11 A the switch average.)
 A constant current source $I = 10$ A. A power MOSFET across it is on for a duty cycle 0.4; when it is off, the current flows through a diode into a battery $V = 15$ V.
 :::find
 The power delivered by the current source.
+:::idea A current source gives power only when there is voltage across it.
 :::step Voltage across the source
 0 while the MOSFET is on, 15 V while it is off
 :::step Average
@@ -5833,6 +6090,7 @@ $(1 - 0.4) \times 15 = 9$ V
 $9 \times 10$
 :::answer
 **90 W**, all of it into the battery. (Using $D$ instead of $1 - D$ gives 60 W.) This is the output half of a boost: the switch shorts the source during $DT$.
+:::remember **P = I·V·(1 − D).**
 ```
 
 ## Ripple and peak current
@@ -5854,12 +6112,14 @@ $$\Delta I = \frac{V_sD}{fL} \qquad I_{peak} = I_L + \frac{\Delta I}{2} \qquad \
 The boost of Worked example 8: 12 V, 100 µH, 250 kHz, $D = 0.4$.
 :::find
 The peak-to-peak source current ripple.
+:::idea While the switch is on the whole source voltage lies on the coil.
 :::step On time
 $0.4/250\,000 = 1.6$ µs
 :::step Ripple
 $\Delta I = 12 \times 1.6\times10^{-6}/(100\times10^{-6})$
 :::answer
 **0.192 A.** (The source current is the inductor current.)
+:::remember **ΔI = V_s·DT/L.**
 ```
 
 ```example Worked example 13: peak inductor current
@@ -5867,6 +6127,7 @@ $\Delta I = 12 \times 1.6\times10^{-6}/(100\times10^{-6})$
 A boost from 20 V with $L = 2$ mH at 500 Hz, continuous current, ripple-free output of 40 V across a 10 Ω load.
 :::find
 The peak inductor current.
+:::idea Average, plus half of the ripple.
 :::step Duty
 $40 = 20/(1 - D)$, so $D = 0.5$
 :::step Average inductor current
@@ -5877,6 +6138,7 @@ $\Delta I = 20 \times 0.5 \times 2\times10^{-3}/(2\times10^{-3}) = 10$ A
 $8 + 10/2$
 :::answer
 **13 A.**
+:::remember **I_L = I_o/(1 − D), peak = I_L + ΔI/2.**
 ```
 
 ## The edge of continuous conduction (boost)
@@ -5897,6 +6159,7 @@ $$\text{Boundary: } I_L = \frac{I_o}{1 - D} = \frac{V_sDT}{2L} \;\Rightarrow\; L
 A boost regulates 48 V from 24 V at 120 W, 50 kHz, and works at the boundary of continuous and discontinuous conduction.
 :::find
 The boost inductor (µH).
+:::idea At the border the current falls just to zero, so the ripple is twice the average.
 :::step Duty
 $48 = 24/(1 - D)$, $D = 0.5$
 :::step Input current
@@ -5907,6 +6170,7 @@ $\Delta I = 2I_L = 10$ A
 $24 \times 0.5 \times 20\times10^{-6}/10$
 :::answer
 $L = 24$ **µH**.
+:::remember **ΔI = 2I_L, L = V_sDT/ΔI.**
 ```
 
 ```example Worked example 15: input voltage from a boundary waveform
@@ -5914,6 +6178,7 @@ $L = 24$ **µH**.
 A boost: the inductor current rises from 0 to 6 A in the first 10 µs and falls to 0 in the next 10 µs of each cycle. $R = 10$ Ω, $C = 500$ µF, output ripple negligible.
 :::find
 $V_{dc}$.
+:::idea The triangle''s average is half its height. Then power in equals power out.
 :::step The current just reaches zero at the end of the period
 the formula of continuous conduction still holds: $D = 10/20 = 0.5$, $V_o = 2V_{dc}$
 :::step Average inductor (input) current
@@ -5924,6 +6189,7 @@ $V_{dc} \times 3 = (2V_{dc})^2/10$
 $30 = 4V_{dc}$
 :::answer
 $V_{dc} = $ **7.5 V**.
+:::remember **At the border: I_s = peak/2, D from the times.**
 ```
 
 ## Discontinuous conduction into a battery
@@ -5941,6 +6207,7 @@ The energy (or power) is then found from the triangle of current.
 A boost converter: battery B1 = 50 V, $L = 5$ mH, switch at 5 kHz with duty 0.4, diode to battery B2 = 150 V. Steady state, ideal parts.
 :::find
 The power transferred from B1 to B2.
+:::idea Check first: is the coil empty before the period ends? Then the average is only a part of the triangle.
 :::step On time
 $T = 200$ µs, $DT = 80$ µs; peak $= 50 \times 80\times10^{-6}/(5\times10^{-3}) = 0.8$ A
 :::step Fall time
@@ -5953,6 +6220,7 @@ $\dfrac12 \times 0.8 \times 120/200 = 0.24$ A
 $50 \times 0.24 = 12$ W (check: B2 gets $150 \times \tfrac12 \times 0.8 \times 40/200 = 12$ W)
 :::answer
 **12 W.**
+:::remember **Discontinuous: I = ½·I_p·(T_on + T_fall)/T.**
 ```
 
 ## How the exam asks it
@@ -6135,12 +6403,14 @@ The **Ćuk** converter has the same ratio $D/(1 - D)$ and also reverses the outp
 A buck-boost converter must hold $|V_o| = 48$ V while its input $V_{DC}$ varies from 32 V to 72 V. Ideal parts, continuous current.
 :::find
 The range of duty ratio.
+:::idea It can go up or down, all by D. The hardest case is the lowest input.
 :::step $D = |V_o|/(V_s + |V_o|)$ at 32 V
 $48/80 = 3/5$
 :::step At 72 V
 $48/120 = 2/5$
 :::answer
 $2/5 \le D \le 3/5$. (A higher input needs a smaller $D$.)
+:::remember **D = V_o/(V_s + V_o). D = ½: equal.**
 ```
 
 ## Currents and voltage stress
@@ -6167,6 +6437,7 @@ $$I_L = \frac{I_o}{1 - D} = I_s + I_o \qquad I_s = DI_L \qquad V_{sw,max} = V_{D
 A buck-boost from 20 V: 1 mH, switch at 25 kHz with duty 0.75, capacitor 100 µF, load 10 Ω.
 :::find
 The average inductor current.
+:::idea The coil feeds the load only in the off time, so it must carry much more.
 :::step Output
 $|V_o| = 20 \times 0.75/0.25 = 60$ V
 :::step Load current
@@ -6175,6 +6446,7 @@ $60/10 = 6$ A
 $6/(1 - 0.75)$
 :::answer
 **24 A.** (Check: $I_s = 0.75 \times 24 = 18$ A, $20 \times 18 = 360$ W $= 60 \times 6$.)
+:::remember **I_L = I_o/(1 − D) = I_s + I_o.**
 ```
 
 ```example Worked example 3: peak voltage across the switch
@@ -6182,6 +6454,7 @@ $6/(1 - 0.75)$
 A buck-boost converts 24 V to 36 V for a 72 W load at 20 kHz with 2 mH and 1000 µF.
 :::find
 The peak voltage across the switch.
+:::idea With the switch off, one side sits at the input, the other at the negative output.
 :::step Switch off
 the switch node sits at $-36$ V, the source side at $+24$ V
 :::step Blocking voltage
@@ -6190,6 +6463,7 @@ $24 + 36$
 $I_o = 2$ A, $D = 36/60 = 0.6$, $\Delta V = 2 \times 0.6/(20\,000 \times 10^{-3}) = 0.06$ V: no
 :::answer
 **60 V.**
+:::remember **V_sw = V_s + |V_o|.**
 ```
 
 ```example Worked example 4: peak current from the source
@@ -6197,6 +6471,7 @@ $I_o = 2$ A, $D = 36/60 = 0.6$, $\Delta V = 2 \times 0.6/(20\,000 \times 10^{-3}
 A buck-boost from 50 V: $L = 0.6$ mH, switch at 10 kHz with duty 0.6, capacitor at 75 V (large), load 5 Ω.
 :::find
 The peak current drawn from the 50 V source.
+:::idea Average of the coil plus half its ripple.
 :::step Check the output
 $50 \times 0.6/0.4 = 75$ V, as shown
 :::step Average inductor current
@@ -6207,6 +6482,7 @@ $\Delta I = 50 \times 0.6 \times 10^{-4}/(0.6\times10^{-3}) = 5$ A
 $37.5 + 2.5$
 :::answer
 **40.0 A.**
+:::remember **ΔI = V_sDT/L.**
 ```
 
 ## Output voltage ripple
@@ -6226,6 +6502,7 @@ $$\Delta V_o = \frac{I_oD}{fC} = \frac{I_o\,T_{on}}{C}$$
 A buck-boost inductor current rises from 12 A to 16 A in 20 µs and falls back to 12 A in the next 30 µs, repeating. The output ripple is 1 V peak to peak.
 :::find
 The output capacitor (µF).
+:::idea While the switch is on the capacitor feeds the load alone.
 :::step Read the graph
 $T_{on} = 20$ µs, $T = 50$ µs, $D = 0.4$; average $I_L = 14$ A
 :::step Load current
@@ -6234,6 +6511,7 @@ $I_o = (1 - D)I_L = 0.6 \times 14 = 8.4$ A
 $C = I_oT_{on}/\Delta V_o = 8.4 \times 20\times10^{-6}/1$
 :::answer
 $C = 168$ **µF**.
+:::remember **C = I_oDT/ΔV.**
 ```
 
 ## When there is no steady state
@@ -6256,6 +6534,7 @@ Net change of inductor current in one cycle: $\Delta i = \dfrac{V_sDT - E(1 - D)
 A 50 V source, a 10 mH inductor and a MOSFET Q in a buck-boost cell. With Q off, the inductor current flows through diode D into a 50 V battery, so the inductor then sees −50 V. Q switches at 10 kHz, duty 0.6; the inductor starts at zero current.
 :::find
 The energy in the inductor at the end of 10 complete cycles (mJ).
+:::idea If the coil gets more than it gives, the current climbs step by step.
 :::step Period and times
 $T = 100\ \mu$s: on for 60 µs, off for 40 µs
 :::step Q on
@@ -6268,6 +6547,7 @@ $0.3 - 0.2 = 0.1$ A; the current never reaches zero, so after 10 cycles $i = 1$ 
 $\dfrac12 \times 10\times10^{-3} \times 1^2 = 5\times10^{-3}$ J
 :::answer
 **5.00 mJ.** (Balance would need $D = 0.5$; at $D = 0.6$ the current climbs by 0.1 A every cycle. Reading the battery the wrong way round gives $v_L = +50$ V in both states and 125 mJ.)
+:::remember **Net per cycle: (V_onT_on − V_offT_off)/L; energy ½LI².**
 ```
 
 ## How the exam asks it
@@ -6481,12 +6761,14 @@ A switch and a diode can each carry current one way only. So the circuit decides
 Choppers of type A, C, D and E.
 :::find
 Which can work with both output voltage and current negative.
+:::idea Draw the cross of V and I and mark where each type can stand.
 :::step Negative V and negative I
 that is quadrant III
 :::step Which classes reach it
 A: I only; C: I and II; D: I and IV; E: all four
 :::answer
 **Type E.**
+:::remember **A: I. B: II. C: I, II. D: I, IV. E: all four.**
 ```
 
 ## Reading a two-switch leg
@@ -6505,6 +6787,7 @@ So the leg behaves exactly like a class A buck, and the gate signal of the lower
 A 20 V source feeds a leg of $S_1$ (with diode $D_1$, + rail to the middle point) and $S_2$ (with diode $D_2$, middle point to the − rail). A 5 A constant current source draws current from the middle point to the − rail. In each 10 µs period, $S_1$ is gated from 0 to 3 µs and $S_2$ from 5 to 8 µs.
 :::find
 The average voltage across the 5 A source.
+:::idea First the current''s direction; it says whether transistor or diode conducts.
 :::step Which way does the current flow?
 out of the middle point, so only $S_1$ or $D_2$ can carry it
 :::step 0 to 3 µs
@@ -6515,6 +6798,7 @@ the current freewheels through $D_2$: 0 V ($S_2$''s gate pulse changes nothing)
 $20 \times 3/10$
 :::answer
 **6 V.**
+:::remember **The leg: top part → V, bottom part → 0.**
 ```
 
 ## How the exam asks it
@@ -6599,6 +6883,7 @@ There are three ways to arrange this:
 A thyristor dc chopper; the choice is voltage, current, load or supply commutation.
 :::find
 Which gives the best performance.
+:::idea On DC the current never becomes zero by itself; one must force it.
 :::step Supply commutation
 needs an ac supply that reverses by itself: impossible on dc
 :::step Voltage commutation
@@ -6607,6 +6892,7 @@ works, but it slams a large reverse voltage on the thyristor, puts up to $2V_s$ 
 the thyristor''s current is brought to zero gently by a resonant pulse, it sees only a diode drop in reverse, the load sees no voltage spike, and the capacitor is always left charged the right way
 :::answer
 **Current commutation.** (No official key exists for this old question; current commutation is the usual textbook answer because of the reasons above.)
+:::remember **Current commutation: safe up to the load current, inductor in the pulse.**
 ```
 
 ## Voltage commutation: the circuit and its four stages
@@ -6647,12 +6933,14 @@ Do not halve it. $CV/(2I)$ is a common slip; the capacitor must lose all of its 
 A voltage-commutated thyristor chopper: commutating capacitor 2 µF, ringing inductor 1 mH, freewheeling diode across the load, 400 Hz, 50% duty cycle, load current almost ripple free at 10 A, input 200 V.
 :::find
 The turn-off time available to the main thyristor.
+:::idea The capacitor stands reversed across the SCR until the load current has emptied it.
 :::step The capacitor starts at the supply voltage
 $V_s = 200$ V
 :::step It discharges linearly at the load current
 $t_c = CV_s/I_o = 2\times10^{-6} \times 200/10$
 :::answer
 $t_c = 40$ **µs**. (The frequency, the duty cycle and the inductor do not enter.)
+:::remember **t_c = CV/I.**
 ```
 
 ```example Worked example 3: a capacitor charged to 50 V
@@ -6660,12 +6948,14 @@ $t_c = 40$ **µs**. (The frequency, the duty cycle and the inductor do not enter
 A forced-commutated thyristor step-down chopper from 50 V. The 10 µF capacitor is initially charged to 50 V with the polarity that reverse biases $Th_M$ when $Th_A$ is fired. The load current is constant at 10 A.
 :::find
 The turn-off time available to $Th_M$ when $Th_A$ is triggered (µs).
+:::idea Same thing: the load current is steady, so the capacitor empties in a straight line.
 :::step When $Th_A$ fires
 the capacitor is across $Th_M$ in reverse; the 10 A load current flows through it
 :::step Time for the capacitor voltage to reach zero
 $t_c = 10\times10^{-6} \times 50/10$
 :::answer
 **50 µs.** (25 µs is the $CV/2I$ slip.)
+:::remember **Large load current: less time.**
 ```
 
 ## The reapplied dv/dt
@@ -6680,6 +6970,7 @@ $$\frac{dv}{dt} = \frac{I_o}{C} \le \left(\frac{dv}{dt}\right)_{max} \;\Rightarr
 A chopper from 100 V with main thyristor $T_M$ at duty ratio 0.8 (much larger than the commutation interval), commutating capacitor $C_1$, output filter $L_0$ and an 8 Ω load; ripple in $L_0$ negligible. The maximum allowable reapplied dv/dt on $T_M$ is 50 V/µs.
 :::find
 The theoretical minimum $C_1$.
+:::idea The capacitor also slows the return of the voltage.
 :::step Load current
 $V_o = 0.8 \times 100 = 80$ V, $I_o = 80/8 = 10$ A (steady, because of $L_0$)
 :::step Rate of rise across $T_M$
@@ -6688,6 +6979,7 @@ $I_o/C_1$
 $C_1 = 10/(50\times10^6)$
 :::answer
 $C_1 = 0.2$ **µF**.
+:::remember **dv/dt = I/C.**
 ```
 
 ## Minimum on time and peak thyristor currents
@@ -6713,12 +7005,14 @@ $$T_{on,min} = \pi\sqrt{LC} \qquad I_p = V_s\sqrt{\frac CL} \qquad i_{M,max} = I
 A voltage-commutated chopper at 1 kHz drives a dc motor from 250 V. Commutating capacitor 1 µF, ringing inductor 2 mH; load current constant at 10 A.
 :::find
 The minimum time (µs) for which the SCR M should be on.
+:::idea Before the next turn-off the capacitor must have turned its charge round, half a swing.
 :::step The capacitor must swing its charge round first
 half an L-C cycle
 :::step Time
 $\pi\sqrt{2\times10^{-3} \times 1\times10^{-6}} = \pi \times 44.7$ µs
 :::answer
 **140 µs.** (280 µs is the full cycle.)
+:::remember **t_on,min = π√(LC).**
 ```
 
 ```example Worked example 6: peak currents of the main and auxiliary thyristors
@@ -6726,6 +7020,7 @@ $\pi\sqrt{2\times10^{-3} \times 1\times10^{-6}} = \pi \times 44.7$ µs
 A voltage-commutated chopper from 200 V at 500 Hz: capacitor 0.1 µF, ringing inductor 1 mH with its diode, maximum load current 10 A.
 :::find
 The maximum currents through the main (M) and auxiliary (A) thyristors.
+:::idea The main SCR carries load and ringing current together.
 :::step Ringing peak
 $I_p = 200\sqrt{0.1\times10^{-6}/10^{-3}} = 200 \times 0.01 = 2$ A
 :::step Main thyristor
@@ -6734,6 +7029,7 @@ $10 + 2 = 12$ A
 only the load current while C recharges: 10 A
 :::answer
 $i_{M,max} = 12$ **A** and $i_{A,max} = 10$ **A**.
+:::remember **I_M = I + V√(C/L); I_A = I.**
 ```
 
 ```example Worked example 7: peak current with a larger capacitor
@@ -6741,12 +7037,14 @@ $i_{M,max} = 12$ **A** and $i_{A,max} = 10$ **A**.
 A chopper from 200 V: main thyristor S1, auxiliary S2, commutating capacitor 2 µF, commutating inductor 200 µH, load current 20 A, duty ratio 0.5.
 :::find
 The peak current through S1.
+:::idea A larger C rings harder.
 :::step Ringing peak
 $200\sqrt{2\times10^{-6}/200\times10^{-6}} = 200 \times 0.1 = 20$ A
 :::step Add the load current
 $20 + 20$
 :::answer
 **40 A.** (The duty ratio does not enter.)
+:::remember **I_p = V√(C/L).**
 ```
 
 ## Output voltage with the commutation interval
@@ -6771,6 +7069,7 @@ $$V_o = \frac{V_s\,(T_{on} + 2t_c)}{T} \qquad 2t_c = \frac{2CV_s}{I_o}$$
 The chopper of Worked example 5 (250 V, 1 kHz, 1 µF, 2 mH, 10 A), with M on for its minimum time.
 :::find
 The average output voltage.
+:::idea Even at the shortest pulse some voltage gets through, also while the capacitor recharges.
 :::step On interval
 140 µs at 250 V: area $250 \times 140\times10^{-6} = 35$ mV·s
 :::step Commutation interval
@@ -6779,6 +7078,7 @@ $2t_c = 2 \times 10^{-6} \times 250/10 = 50$ µs; the load voltage falls from 50
 $(35 + 12.5)\times10^{-3}/10^{-3}$
 :::answer
 **47.5 V.** (35 V forgets the commutation interval.)
+:::remember **V_o = V·f·(t_on + 2CV/I).**
 ```
 
 ## Current commutation
@@ -6804,6 +7104,7 @@ $$\omega = \frac1{\sqrt{LC}} \qquad I_p = V_C\sqrt{\frac CL} \qquad t_c = \frac{
 A current-commutated chopper from 230 V: capacitor 10 µF, inductor 25.28 µH, load current constant at 10 A. $Th_M$ is on; $Th_{AUX}$ is triggered at $t = 0$.
 :::find
 The interval in which $Th_M$ turns off.
+:::idea The ring current first runs the wrong way for it; only in its second half does it eat up the load current.
 :::step Ringing
 $\sqrt{LC} = \sqrt{25.28\times10^{-6} \times 10\times10^{-6}} = 15.9$ µs; half cycle $= \pi \times 15.9 = 50$ µs
 :::step Ring current peak
@@ -6814,6 +7115,7 @@ the current goes through $Th_{AUX}$ and reverses the capacitor; $Th_M$ still car
 the current flows back through $Th_M$; $Th_M$''s current $10 - 145\sin\omega t''$ reaches zero after $t'' = 15.9 \times \sin^{-1}(10/145) = 1.1$ µs
 :::answer
 At about 51 µs, so **between 50 µs and 75 µs**.
+:::remember **After T/2 + a bit more.**
 ```
 
 ## How the exam asks it
@@ -7025,6 +7327,7 @@ A bonus: when S1 is given its gate signal, its own diode D1 is still conducting,
 A full-bridge VSI (Q1, Q4 on the left leg, Q3, Q2 on the right leg, each with its diode D1 to D4) gives a 50 Hz square wave to an R-L load. The current $i_o$ is taken positive from the left pole through the load.
 :::find
 The devices that carry the current while $v_o < 0$ and $i_o > 0$.
+:::idea The current cannot turn at once after the voltage has turned. Till then the diodes carry it back.
 :::step The voltage is negative
 Q3 and Q4 have been turned on (Q1 and Q2 are off)
 :::step The current is still positive
@@ -7033,6 +7336,7 @@ it flows the old way, from the left pole through L and R to the right pole: the 
 in the right leg it must go up into the + rail (through D3), in the left leg it comes up from the − rail (through D4)
 :::answer
 **D3 and D4**. (The voltage and current have opposite signs, so the diodes conduct and energy flows back to the source.)
+:::remember **v and i of unlike sign → diodes.**
 ```
 
 ```example Worked example 2: how the IGBTs switch
@@ -7040,12 +7344,14 @@ in the right leg it must go up into the + rail (through D3), in the left leg it 
 The same square-wave VSI with a lagging R-L load.
 :::find
 Whether the IGBTs turn on or off at zero voltage (ZVS) or zero current (ZCS).
+:::idea With a lagging load its diode conducts first, so the transistor turns on with no voltage across it.
 :::step Turn-on
 each IGBT gets its gate signal while its own anti-parallel diode is conducting, so the voltage across it is about zero; it takes the current when the current reverses
 :::step Turn-off
 the IGBT is switched off at the end of its half cycle while carrying the full load current; the current is not zero then
 :::answer
 **ZVS during turn-on.** (Not ZCS at turn-off: the current at that instant is near its peak.)
+:::remember **Lagging: ZVS at turn-on. Leading: ZCS at turn-off.**
 ```
 
 ## The square wave and its harmonics
@@ -7093,12 +7399,14 @@ $$\text{THD} = \frac{\sqrt{V_{rms}^2 - V_1^2}}{V_1}$$
 A single-phase full-bridge inverter has a dc input of 230 V (square-wave output).
 :::find
 The rms value of the fundamental component of the output voltage.
+:::idea A square wave holds a sine that is even a little higher than the square itself.
 :::step Fundamental peak
 $\dfrac{4 \times 230}{\pi}$
 :::step rms
 $0.9 \times 230 = 207$ V
 :::answer
 **207 V.** (A half bridge would give $0.45 \times 230 = 103.5$ V. The 230 V itself is the rms of the whole square wave, not of its fundamental.)
+:::remember **Rms of the fundamental 0.9V, half bridge 0.45V.**
 ```
 
 ```example Worked example 4: a 400 Hz square wave from 220 V
@@ -7106,12 +7414,14 @@ $0.9 \times 230 = 207$ V
 A full bridge fed from 220 V dc gives a 400 Hz square wave across the load.
 :::find
 The rms value of the fundamental of the load voltage.
+:::idea The frequency only says how fast, not how high.
 :::step The frequency
 does not change the size: only the levels $\pm 220$ V matter
 :::step rms of the fundamental
 $0.9 \times 220 = 198$ V
 :::answer
 **198 V** (the official range is 196 to 200).
+:::remember **0.9V_dc.**
 ```
 
 ```example Worked example 5: size of the 5th harmonic
@@ -7119,10 +7429,12 @@ $0.9 \times 220 = 198$ V
 A single-phase inverter with a square-wave output.
 :::find
 The 5th harmonic as a percentage of the fundamental.
+:::idea The higher the order, the smaller, in just that ratio.
 :::step From the series
 $b_5/b_1 = \dfrac{4V/5\pi}{4V/\pi} = \dfrac15$
 :::answer
 **20 %.** (3rd: 33.3 %, 7th: 14.3 %.)
+:::remember **V_n = V₁/n, n odd.**
 ```
 
 ```example Worked example 6: THD of a square wave
@@ -7130,6 +7442,7 @@ $b_5/b_1 = \dfrac{4V/5\pi}{4V/\pi} = \dfrac15$
 A full-bridge square wave of height $V$.
 :::find
 Its total harmonic distortion.
+:::idea The whole less the fundamental is the dirt.
 :::step Squares
 $V_{rms}^2 = V^2$; $V_1^2 = (0.9V)^2 = 0.81V^2$
 :::step Harmonics
@@ -7138,6 +7451,7 @@ $\sqrt{V^2 - 0.81V^2} = \sqrt{0.19}\,V = 0.436V$
 $0.436V/0.9V = 0.484$
 :::answer
 About **48 %.** (A sine has 0 %. This large distortion is why the next note shapes the wave.)
+:::remember **THD = √(V² − V₁²)/V₁ = 48 %.**
 ```
 
 ## A square wave across a pure inductor
@@ -7162,6 +7476,7 @@ $$2I_p = \frac{V_{dc}}{L}\cdot\frac{T}{2} \qquad\Rightarrow\qquad I_p = \frac{V_
 A single-phase VSI from 200 V dc feeds a pure inductance of 0.1 H in 180° square-wave mode at 50 Hz. The load current has no dc component.
 :::find
 The peak inductor current $i_o$.
+:::idea Steady voltage on a coil: a straight ramp. From −I_p to +I_p in half a period.
 :::step Half period
 $T/2 = 10$ ms
 :::step Rise in a half period
@@ -7170,6 +7485,7 @@ $\Delta i = \dfrac{200 \times 0.01}{0.1} = 20$ A (from $-I_p$ to $+I_p$)
 $I_p = 20/2$
 :::answer
 **10 A.**
+:::remember **I_p = V(T/2)/(2L).**
 ```
 
 ```example Worked example 8: peak-to-peak current of a 20 mH load
@@ -7177,10 +7493,12 @@ $I_p = 20/2$
 A single-phase full-bridge VSI, 100 V dc, square wave in 180° mode at 50 Hz, purely inductive load of 20 mH.
 :::find
 The peak-to-peak load current.
+:::idea The whole climb in a half period is the peak-to-peak value.
 :::step Rise in one half period
 $\dfrac{V_{dc}}{L}\cdot\dfrac{T}{2} = \dfrac{100}{0.02} \times 0.01$
 :::answer
 **50 A** peak to peak ($\pm 25$ A).
+:::remember **ΔI = V(T/2)/L.**
 ```
 
 ```example Worked example 9: how long each feedback diode conducts
@@ -7188,12 +7506,14 @@ $\dfrac{V_{dc}}{L}\cdot\dfrac{T}{2} = \dfrac{100}{0.02} \times 0.01$
 A full-bridge VSI with transistors T1 to T4 and feedback diodes D1 to D4 feeds a purely inductive load in square-wave mode at 50 Hz. The average load current is zero.
 :::find
 The time each feedback diode conducts in one cycle.
+:::idea With a pure coil the current is still backward for a quarter of a period.
 :::step Where the current is zero
 in the middle of each half cycle, a quarter period after the switching
 :::step Diode interval
 from the switching to that zero: $T/4 = 20/4 = 5$ ms; each diode pair does this once per cycle
 :::answer
 **5 ms** (and each transistor pair also 5 ms).
+:::remember **Diode T/4, transistor T/4.**
 ```
 
 ```example Worked example 10: rms current of one switch
@@ -7201,6 +7521,7 @@ from the switching to that zero: $T/4 = 20/4 = 5$ ms; each diode pair does this 
 A full-bridge VSI made of ideal MOSFETs feeds an inductor. S1 and S2 are on for the first 10 µs, S3 and S4 for the next 10 µs. The inductor current is a triangle between −5 A and +5 A, rising while S1 and S2 are on.
 :::find
 The rms current of S1.
+:::idea A ramp through zero has rms peak over √3; then only half of the time.
 :::step What S1 carries
 while it is on (0 to 10 µs) it carries the inductor current, which ramps from −5 A to +5 A (an ideal MOSFET channel conducts both ways, so we count all of it); for the other 10 µs, nothing
 :::step Mean square of a ramp from −5 to +5
@@ -7209,6 +7530,7 @@ $\dfrac{5^2}{3} = \dfrac{25}{3}$ A², over its 10 µs
 $\dfrac{25}{3} \times \dfrac{10}{20} = \dfrac{25}{6}$
 :::answer
 $\sqrt{25/6} = $ **2.04 A**.
+:::remember **I_p/√6.**
 ```
 
 ## A square wave across an R-L load
@@ -7229,6 +7551,7 @@ $$I_{max} = \frac{V_{dc}}{R} - \left(\frac{V_{dc}}{R} + I_{max}\right)x \;\Right
 A full-bridge square-wave VSI from 100 V dc at 50 Hz feeds $R = 3\ \Omega$ in series with $L = 9.55$ mH.
 :::find
 The rms value of the fundamental load current.
+:::idea Take only the fundamental and solve like a normal AC circuit.
 :::step Reactance at 50 Hz
 $X = 2\pi \times 50 \times 9.55\times10^{-3} = 3.0\ \Omega$
 :::step Impedance
@@ -7237,6 +7560,7 @@ $|Z_1| = \sqrt{3^2 + 3^2} = 4.24\ \Omega$, lagging by 45°
 $V_1 = 0.9 \times 100 = 90$ V
 :::answer
 $I_1 = 90/4.24 = $ **21.2 A**, lagging the fundamental voltage by 45°. (The 3rd harmonic current is only $30/|3 + j9| = 30/9.49 = 3.2$ A.)
+:::remember **I₁ = 0.9V/√(R² + X²).** Harmonics meet n·X.
 ```
 
 ## Power delivered by an inverter
@@ -7250,6 +7574,7 @@ where $\phi_1$ is the angle between the fundamental voltage and the current.
 An ideal full-bridge inverter on a 1000 V dc bus makes a square wave ($+1000$ V for the first half period, $-1000$ V for the second) by switching diagonal pairs with 50 % duty. The load current is $i(t) = 10\sin(\omega t - \pi/3)$ A.
 :::find
 The active power delivered to the load.
+:::idea The current is a clean sine, so only the fundamental of the voltage works with it.
 :::step Fundamental of the voltage
 peak $\dfrac{4 \times 1000}{\pi} = 1273.2$ V, in phase with $\sin\omega t$
 :::step Only the fundamental counts
@@ -7258,6 +7583,7 @@ the current is a pure sine, so the harmonics give no average power
 $P = \dfrac12 \times 1273.2 \times 10 \times \cos60^\circ = \dfrac12 \times 1273.2 \times 10 \times 0.5$
 :::answer
 **3183 W.** (Quick check: $\dfrac{4000}{\pi} \times 2.5 = \dfrac{10000}{\pi}$.)
+:::remember **P = V₁I₁cos φ, both rms.**
 ```
 
 ## How the exam asks it
@@ -7687,12 +8013,14 @@ $$V_{n,peak} = \frac{4V_{dc}}{n\pi}\sin nd \qquad V_{1,rms} = 0.9V_{dc}\sin d \q
 A single-phase full-bridge VSI is fed from a 300 V battery. A pulse of 120° duration is used in each half cycle.
 :::find
 The rms value of the fundamental component of the output voltage.
+:::idea A narrower pulse holds a smaller fundamental.
 :::step Half width
 $2d = 120°$, so $d = 60°$, $\sin60° = 0.866$
 :::step Fundamental rms
 $0.9 \times 300 \times 0.866 = 270 \times 0.866$
 :::answer
 **234 V.** (The full square wave would give 270 V. As a bonus, $\sin(3 \times 60°) = 0$: a 120° pulse has no 3rd harmonic.)
+:::remember **V₁ = 0.9V sin d, width 2d.** 120°: no 3rd.
 ```
 
 ```example Worked example 2: pulse width for a 75 % fundamental
@@ -7700,12 +8028,14 @@ $0.9 \times 300 \times 0.866 = 270 \times 0.866$
 A single-phase full-bridge VSI is controlled by unipolar PWM with one pulse per half cycle. The fundamental rms must be 75 % of the dc voltage.
 :::find
 The pulse width in degrees.
+:::idea The same formula backward.
 :::step Equation
 $0.9\sin d = 0.75$, so $\sin d = 0.833$
 :::step Angle
 $d = 56.4°$
 :::answer
 Pulse width $2d = $ **112.8°** (official range 111 to 115). Forgetting to double $d$ gives the trap 56.4°.
+:::remember **Do not forget to double d.**
 ```
 
 ```example Worked example 3: conduction angle 120° on a 1 V wave
@@ -7713,12 +8043,14 @@ Pulse width $2d = $ **112.8°** (official range 111 to 115). Forgetting to doubl
 An inverter''s output is $+1$ V for a conduction angle $\alpha$ centred in the positive half cycle, $-1$ V for $\alpha$ centred in the negative half cycle, zero elsewhere. $\alpha = 120°$.
 :::find
 The rms fundamental of the output.
+:::idea Read: is the peak asked or the rms?
 :::step Peak
 $\dfrac{4}{\pi}\sin\dfrac{120°}{2} = 1.273 \times 0.866 = 1.10$ V
 :::step rms
 $1.10/\sqrt2$
 :::answer
 **0.78 V.** (1.10 V is the peak, a trap option.)
+:::remember **Peak (4V/π) sin(α/2), rms 0.9V sin(α/2).**
 ```
 
 ```example Worked example 4: zero gap for a modulation index of 0.8
@@ -7726,12 +8058,14 @@ $1.10/\sqrt2$
 A full bridge fed by 325 V dc makes a symmetric quasi-square wave: zero up to $\theta$, $+325$ V from $\theta$ to $\pi - \theta$, zero to $\pi + \theta$, $-325$ V to $2\pi - \theta$. The modulation index is defined as (peak of the fundamental of $v_{ab}$) ÷ (dc voltage).
 :::find
 $\theta$ for a modulation index of 0.8.
+:::idea Here the zero piece θ is given instead of the width.
 :::step Fundamental peak with a zero gap
 $\dfrac{4V}{\pi}\cos\theta$
 :::step Set the ratio
 $\dfrac4\pi\cos\theta = 0.8$, so $\cos\theta = 0.2\pi = 0.628$
 :::answer
 $\theta = $ **51.07°** (official range 50 to 52). The 325 V does not matter: only the ratio does.
+:::remember **cos θ, as d = 90° − θ.**
 ```
 
 ```example Worked example 5: THD of a 150° pulse
@@ -7739,6 +8073,7 @@ $\theta = $ **51.07°** (official range 50 to 52). The 325 V does not matter: on
 A single-phase VSI in single-pulse mode with a pulse width of 150° in each half cycle. THD $= \dfrac{\sqrt{V_{rms}^2 - V_1^2}}{V_1}$, with $V_1$ the fundamental rms.
 :::find
 The THD of the output.
+:::idea The rms of the pulse needs only its width, the fundamental the sine.
 :::step Whole rms
 $V_{rms}^2 = V^2 \times \dfrac{150}{180} = 0.833V^2$
 :::step Fundamental
@@ -7747,6 +8082,7 @@ $V_1 = 0.9V\sin75° = 0.9 \times 0.966 V = 0.870V$, so $V_1^2 = 0.756V^2$
 $\dfrac{\sqrt{0.833 - 0.756}}{0.870} = \dfrac{0.278}{0.870} = 0.319$
 :::answer
 About **32 %**, the option **31.83 %**. (Less than the square wave''s 48 %: the gaps take out some harmonics.)
+:::remember **V_rms = V√(2d/π).**
 ```
 
 ### Removing a chosen harmonic
@@ -7758,10 +8094,12 @@ Since harmonic $n$ is proportional to $\sin nd$, we can **kill** any one harmoni
 The quasi-square output of Worked example 3, with conduction angle $\alpha$.
 :::find
 The $\alpha$ for which there is no 5th harmonic.
+:::idea The harmonic is gone when it fits a whole number of times into the pulse.
 :::step Condition
 $\sin\dfrac{5\alpha}{2} = 0$, so $\dfrac{5\alpha}{2} = 180°$
 :::answer
 $\alpha = $ **72°**. (Also $\dfrac{5\alpha}{2} = 360°$, $\alpha = 144°$, works; 120° removes the 3rd instead.)
+:::remember **nα/2 = 180°: α = 360°/n.**
 ```
 
 ```example Worked example 7: 3rd harmonic when the 5th is removed by 144°
@@ -7769,6 +8107,7 @@ $\alpha = $ **72°**. (Also $\dfrac{5\alpha}{2} = 360°$, $\alpha = 144°$, work
 A single-phase inverter in single-pulse PWM, pulse width $2d$ centred in each half cycle. The 5th harmonic is absent with a pulse width of 144°.
 :::find
 $V_{o3}/V_{o1\,max}$, where $V_{o1\,max}$ is the largest possible fundamental (full square wave).
+:::idea Watch what one compares with: the fundamental now, or the largest possible.
 :::step Check
 $d = 72°$; $\sin(5 \times 72°) = \sin360° = 0$
 :::step Third harmonic
@@ -7777,6 +8116,7 @@ $V_{o3} = \dfrac{4V}{3\pi}|\sin216°| = \dfrac{4V}{\pi} \times \dfrac{0.588}{3}$
 $\dfrac{V_{o3}}{4V/\pi} = \dfrac{0.588}{3} = 0.196$
 :::answer
 **19.6 %.** (Dividing by the fundamental at this width, $\sin72° = 0.951$, gives 20.6 %: read which fundamental the question means.)
+:::remember **V_n = (4V/nπ) sin nd.**
 ```
 
 ```example Worked example 8: 5th harmonic when the 3rd is removed
@@ -7784,6 +8124,7 @@ $\dfrac{V_{o3}}{4V/\pi} = \dfrac{0.588}{3} = 0.196$
 A single-phase inverter from 100 V dc is controlled by a quasi-square scheme: the output is zero for an angle $\sigma$ on each side of every zero crossing and $\pm100$ V in between. $\sigma$ is set to remove the 3rd harmonic entirely.
 :::find
 The 5th harmonic as a percentage of the fundamental.
+:::idea The zero piece of 60° makes the pulse 120° and kills the 3rd.
 :::step With a zero gap
 $d = 90° - \sigma$, and for odd $n$ the size of harmonic $n$ is proportional to $\dfrac{|\cos n\sigma|}{n}$
 :::step Remove the 3rd
@@ -7792,6 +8133,7 @@ $\cos3\sigma = 0$: $\sigma = 30°$ (a 120° pulse)
 $\dfrac{|\cos150°|/5}{\cos30°} = \dfrac{0.866/5}{0.866} = \dfrac15$
 :::answer
 **20.00 %.** (Same as a square wave''s 5th: with a 120° pulse $\sin5d = \sin300°$ has the same size as $\sin d = \sin60°$.)
+:::remember **|sin 5d| = |sin d| → 1/5 stays.**
 ```
 
 ## Phase-shift control of the two legs
@@ -7814,12 +8156,14 @@ $$V_{AB,rms} = V_{dc}\sqrt{\frac{\varphi}{\pi}} \qquad V_{1,peak} = \frac{4V_{dc
 An inverter from a dc source $V_s$: pole voltage $v_{10}$ is $V_s$ from 0 to $\pi$ and 0 from $\pi$ to $2\pi$; $v_{20}$ is the same wave delayed by $\varphi$.
 :::find
 The rms value of $v_{12}$.
+:::idea The two legs differ only while one is ahead of the other.
 :::step The difference
 $v_{12} = +V_s$ for $\varphi$, 0 for $\pi - \varphi$, $-V_s$ for $\varphi$, 0 for $\pi - \varphi$
 :::step Mean square
 $\dfrac{V_s^2 \times 2\varphi}{2\pi} = V_s^2\dfrac{\varphi}{\pi}$
 :::answer
 $V_{12,rms} = V_s\sqrt{\dfrac{\varphi}{\pi}}$, option **(b)**.
+:::remember **Width φ: V_s√(φ/π).** Phase shift control.
 ```
 
 The same reasoning tells you the pole voltage when the switches of one leg are both off and only a diode can carry the current. A pole connects to whichever rail its conducting device (switch or diode) leads to, and **the current direction decides which diode conducts**.
@@ -7829,6 +8173,7 @@ The same reasoning tells you the pole voltage when the switches of one leg are b
 A single-phase VSI with a split supply (two capacitors C, midpoint O). Leg A: S1 (top) and S3 (bottom); leg B: S2 (top) and S4 (bottom); each switch has an anti-parallel diode. Gate pulses: S1 and S4 from $\theta$ to $\pi - \theta$; S2 and S3 from $\pi + \theta$ to $2\pi - \theta$. The load current $i_L$ (out of A into the load) is sinusoidal and zero at $0, \pi, 2\pi$: positive from 0 to $\pi$.
 :::find
 The waveform of $v_{AO}$.
+:::idea With no gate signal the current itself picks the diode, and this fixes the voltage.
 :::step 0 to θ (no gate signal on leg A, $i_L > 0$)
 the current leaves A, so it must come up through the diode of S3 from the − rail: $v_{AO} = -V_{DC}/2$
 :::step θ to π − θ
@@ -7841,6 +8186,7 @@ it goes up through the diode of S1 to the + rail: $+V_{DC}/2$
 S3 on: $-V_{DC}/2$; then the diode of S1: $+V_{DC}/2$
 :::answer
 $v_{AO}$ is never zero: $-V_{DC}/2$, then $+V_{DC}/2$ from $\theta$ to $\pi - \theta$, $-V_{DC}/2$ to $\pi$, $+V_{DC}/2$ to $\pi + \theta$, $-V_{DC}/2$ to $2\pi - \theta$, $+V_{DC}/2$ to $2\pi$: option **(D)**. (A single leg has no zero level; only a pair of legs can make a zero.)
+:::remember **Current into A → top diode (+); out of A → bottom diode (−).**
 ```
 
 ## Notches inside the half cycle
@@ -7856,6 +8202,7 @@ so we add up each flat piece: a level $V$ between angles $a$ and $b$ gives $\fra
 One period of an inverter output: $+100$ V from 0 to $\alpha$, $-100$ V from $\alpha$ to $180° - \alpha$, $+100$ V from $180° - \alpha$ to $180°$, and the mirror image below in the second half. $60° < \alpha < 90°$. The rms fundamental is 50 V.
 :::find
 $\alpha$.
+:::idea Add up the pieces of a quarter wave with their signs.
 :::step Quarter wave (0 to 90°)
 $+100$ V from 0 to $\alpha$, $-100$ V from $\alpha$ to 90°
 :::step Fundamental peak
@@ -7864,6 +8211,7 @@ $\dfrac{400}{\pi}\left[(1 - \cos\alpha) - (\cos\alpha - 0)\right] = \dfrac{400}{
 $1 - 2\cos\alpha = \dfrac{70.7\pi}{400} = 0.555$, so $\cos\alpha = 0.222$
 :::answer
 $\alpha = $ **77.2°** (official range 76.5 to 78.0).
+:::remember **(4V/π)(1 − 2cos α).**
 ```
 
 ## Multiple-pulse modulation
@@ -7915,6 +8263,7 @@ $$\text{Half bridge (pole to midpoint): } V_{1,peak} = m_a\frac{V_{dc}}{2} \qqua
 A half bridge with two 250 V halves ($\pm250$ V at the pole). T1 and T2 switch in a complementary way by sinusoidal PWM; modulating voltage $0.8\sin(200\pi t)$ V; triangular carrier of peak 1 V at 5 kHz. Load: $R = 12\ \Omega$ in series with an inductance of 16 Ω reactance at 100 Hz.
 :::find
 The peak of the 100 Hz component of the load current.
+:::idea PWM is an amplifier: the wanted sine, times m and half the DC.
 :::step Modulation index
 $m_a = 0.8/1 = 0.8$
 :::step Fundamental at 100 Hz
@@ -7923,6 +8272,7 @@ $200\pi t = 2\pi \times 100t$; peak $0.8 \times 250 = 200$ V
 $|12 + j16| = 20\ \Omega$
 :::answer
 $200/20 = $ **10 A**.
+:::remember **V_peak = m·V_dc/2.** Then AC circuit at that f.
 ```
 
 ```example Worked example 13: dc voltage of a half bridge feeding R-L
@@ -7930,6 +8280,7 @@ $200/20 = $ **10 A**.
 A half-bridge VSI drawn with two sources $V_{DC}$ in series (the pole swings between $+V_{DC}$ and $-V_{DC}$) supplies $R = 40\ \Omega$ in series with $L = \dfrac{0.3}{\pi}$ H at 50 Hz, by sinusoidal PWM with $M = 0.6$. The load takes 1.44 kW at 50 Hz.
 :::find
 $V_{DC}$.
+:::idea Work back from the watts: current, voltage, peak, DC.
 :::step Reactance
 $X = 2\pi \times 50 \times \dfrac{0.3}{\pi} = 30\ \Omega$; $|Z| = \sqrt{40^2 + 30^2} = 50\ \Omega$
 :::step Current from the power
@@ -7940,6 +8291,7 @@ $6 \times 50 = 300$ V rms, peak $300\sqrt2$ V
 $300\sqrt2 = 0.6V_{DC}$
 :::answer
 $V_{DC} = 500\sqrt2$ V, option **(C)**. (Taking the swing as $\pm V_{DC}/2$ gives $1000\sqrt2$, the trap.)
+:::remember **First ask: how far does the pole swing?**
 ```
 
 ### Where the harmonics go
@@ -7970,6 +8322,7 @@ In a full bridge, the two legs can be driven in two ways:
 A single-phase full-bridge VSI at 50 Hz output uses unipolar PWM with switching frequency 50 kHz and modulation index 0.7. $V_{in} = 100$ V dc. The bridge output $V_R$ feeds a series $L = 9.55$ mH, then $C = 63.66$ µF in parallel with $R = 5\ \Omega$.
 :::find
 The amplitude of the fundamental of $V_o$ (across R).
+:::idea For 50 Hz the filter is almost open, and the 50 kHz do not get through.
 :::step Bridge output
 $V_{R1,peak} = 0.7 \times 100 = 70$ V
 :::step Reactances at 50 Hz
@@ -7982,6 +8335,7 @@ $4.95 + j(3.0 - 0.495) = 4.95 + j2.505$, size 5.548 Ω
 $70 \times \dfrac{4.975}{5.548}$
 :::answer
 About **62.8 V** (official range 60 to 64). The 50 kHz ripple is removed by the filter; only the 50 Hz part reaches R.
+:::remember **Unipolar full bridge: m·V_dc. Then a divider.**
 ```
 
 ## How the exam asks it
@@ -8221,12 +8575,14 @@ So the phase and line voltages contain only harmonics of order $6k \pm 1$: 5, 7,
 A three-phase VSI with ideal devices in 180° conduction feeds a balanced star resistive load from $V_{dc}$.
 :::find
 The peak of the fundamental of the phase voltage.
+:::idea The star point takes away the 3rd harmonics but leaves the fundamental.
 :::step Pole voltage
 square wave $\pm V_{dc}/2$, fundamental peak $\dfrac4\pi \cdot \dfrac{V_{dc}}{2}$
 :::step Phase voltage
 pole voltage minus $v_{NO}$, which holds only triplens: the fundamental is unchanged
 :::answer
 $\dfrac{2V_{dc}}{\pi}$, option **(B)**. ($4V_{dc}/\pi$ is the full-bridge square wave of $\pm V_{dc}$.)
+:::remember **Phase peak 2V/π, pole peak 2V/π.**
 ```
 
 ```example Worked example 2: 3rd harmonic in pole and line voltages
@@ -8234,12 +8590,14 @@ $\dfrac{2V_{dc}}{\pi}$, option **(B)**. ($4V_{dc}/\pi$ is the full-bridge square
 A three-phase VSI in 180° conduction mode.
 :::find
 Which of the pole and line voltages carries a 3rd harmonic.
+:::idea The three 3rd harmonics are in step, so between two poles they cancel.
 :::step Pole voltage
 a square wave: it has every odd harmonic, the 3rd included
 :::step Line voltage
 the difference of two poles whose 3rd harmonics are in phase ($3 \times 120° = 360°$): they cancel
 :::answer
 **The pole voltage has a 3rd harmonic; the line voltage is free of it**, option (B).
+:::remember **Line voltage: no 3, 9, 15.**
 ```
 
 ```example Worked example 3: harmonics of a three-phase square-wave inverter
@@ -8247,12 +8605,14 @@ the difference of two poles whose 3rd harmonics are in phase ($3 \times 120° = 
 The output voltage of a three-phase square-wave inverter.
 :::find
 Which harmonics it contains: only even, odd and even, only odd, or only triplen.
+:::idea The second half is the mirror of the first.
 :::step Symmetry
 every output wave has half-wave symmetry (the second half is the first turned upside down)
 :::step Consequence
 no even harmonics
 :::answer
 **Only odd harmonics** (C). In the line voltage the triplens also cancel, so the lowest harmonic there is the 5th.
+:::remember **Half-wave symmetry → only odd ones.**
 ```
 
 ### Rms values and power with a resistive load
@@ -8270,12 +8630,14 @@ $$P = \frac{V_{dc}^2}{1.5R} = 3\cdot\frac{V_{ph}^2}{R}$$
 A three-phase inverter in 180° mode feeds a balanced star load, $R = 20\ \Omega$ per phase. (The dc bus voltage $V_d = 300$ V is given with the next question, and the official key uses it here too.)
 :::find
 The rms value of the load phase voltage.
+:::idea The steps are ⅓ and ⅔ of the DC.
 :::step Formula
 $V_{ph} = \dfrac{\sqrt2}{3}V_d$
 :::step Numbers
 $\dfrac{1.414}{3} \times 300 = 0.471 \times 300$
 :::answer
 **141.4 V**, option (B). (R does not matter for the voltage.)
+:::remember **V_ph = 0.471V, V_L = 0.816V.**
 ```
 
 ```example Worked example 5: power of that star load
@@ -8283,12 +8645,14 @@ $\dfrac{1.414}{3} \times 300 = 0.471 \times 300$
 The same inverter, $V_d = 300$ V, star load of 20 Ω per phase.
 :::find
 The power consumed by the load.
+:::idea At each moment two resistors lie side by side and the third behind them.
 :::step Always 1.5R across the supply
 $1.5 \times 20 = 30\ \Omega$
 :::step Power
 $\dfrac{300^2}{30} = \dfrac{90\,000}{30}$
 :::answer
 **3.0 kW**, option (D). Check: $3 \times 141.4^2/20 = 3 \times 20\,000/20 = 3000$ W.
+:::remember **1.5R across V: P = V²/1.5R.**
 ```
 
 ```example Worked example 6: power of a delta load
@@ -8296,12 +8660,14 @@ $\dfrac{300^2}{30} = \dfrac{90\,000}{30}$
 A three-phase VSI fed from a 600 V battery, 180° conduction, delta load of 30 Ω per phase.
 :::find
 The power consumed by the load in kW.
+:::idea In delta each resistor sees the line voltage.
 :::step Line voltage squared
 $V_L^2 = \dfrac23 \times 600^2 = 240\,000$ V²
 :::step One resistor
 $240\,000/30 = 8000$ W
 :::answer
 Three resistors: **24 kW**. (Same as $2V_{dc}^2/R = 2 \times 360\,000/30$.)
+:::remember **P = 3·(0.816V)²/R = 2V²/R.**
 ```
 
 ### Harmonic currents in an inductive load
@@ -8315,12 +8681,14 @@ The inductance divides each harmonic by its order. With $\alpha_h = \frac1h$ (as
 A three-phase VSI feeds a purely inductive load. The output voltage has an $h$th harmonic of $\alpha_h$ times the fundamental ($\alpha_h < 1$).
 :::find
 The $h$th harmonic of the load current, as a fraction of the fundamental current.
+:::idea A coil resists the higher frequency more, and so cleans the current.
 :::step Reactance grows with order
 $X_h = hX_1$
 :::step Current
 $I_h = \dfrac{\alpha_hV_1}{hX_1}$
 :::answer
 $\dfrac{\alpha_h}{h}$ times the fundamental current, option **(D)**.
+:::remember **I_h = α_h/h.**
 ```
 
 ## 120° conduction
@@ -8358,12 +8726,14 @@ So each phase voltage is $+V_{dc}/2$ for 120°, 0 for 60°, $-V_{dc}/2$ for 120�
 A three-phase VSI from a 600 V dc source feeds a star resistive load of 20 Ω per phase, with 120° conduction.
 :::find
 The load power in kW.
+:::idea At 120° only two phases carry current at a time.
 :::step Two phases in series, third open
 $2 \times 20 = 40\ \Omega$ across 600 V
 :::step Current and power
 $600/40 = 15$ A; $P = 600 \times 15$
 :::answer
 **9 kW** (official range 8.5 to 9.5), the same at every instant. (180° mode would give $600^2/30 = 12$ kW.)
+:::remember **P = V²/2R.**
 ```
 
 ## Three-phase sinusoidal PWM
@@ -8383,12 +8753,14 @@ $$V_{ph1,peak} = m_a\frac{V_{dc}}{2} \qquad V_{ph1,rms} = \frac{m_aV_{dc}}{2\sqr
 Three-phase sinusoidal PWM with references $0.8\sin(\omega t)$, $0.8\sin(\omega t - 2\pi/3)$, $0.8\sin(\omega t + 2\pi/3)$ V, $\omega = 2\pi \times 40$ rad/s, compared with a 10 kHz triangle between +1 and −1. The VSI has a 600 V dc link and feeds a star-connected motor.
 :::find
 The per-phase fundamental rms motor voltage.
+:::idea With sine PWM the phase peak is m times half the DC.
 :::step Modulation index
 $m_a = 0.8/1 = 0.8$
 :::step Phase fundamental peak
 $0.8 \times \dfrac{600}{2} = 240$ V
 :::answer
 $240/\sqrt2 = $ **169.71 V**, option (A). (The 40 Hz and 10 kHz do not change the size.)
+:::remember **V_ph,rms = m·V/(2√2).**
 ```
 
 ```example Worked example 10: modulation index from the power
@@ -8396,6 +8768,7 @@ $240/\sqrt2 = $ **169.71 V**, option (A). (The 40 Hz and 10 kHz do not change th
 A three-phase grid-connected VSC with a 1000 V dc link uses sinusoidal PWM. The grid phase current is 10 A and the three-phase complex power of the converter is $(-4000 - j3000)$ VA.
 :::find
 The modulation index (to two decimals).
+:::idea S gives the voltage, the voltage gives m.
 :::step Size of the complex power
 $|S| = \sqrt{4000^2 + 3000^2} = 5000$ VA
 :::step Phase voltage
@@ -8404,6 +8777,7 @@ $V_{ph} = \dfrac{5000}{3 \times 10} = 166.7$ V rms, peak $166.7\sqrt2 = 235.7$ V
 $m_a = \dfrac{235.7}{1000/2}$
 :::answer
 **0.47.** (The signs of P and Q say which way power flows; they do not change the voltage needed.)
+:::remember **S = 3VI → V → peak → ÷ V_dc/2.**
 ```
 
 ## The inverter connected to the grid
@@ -8422,6 +8796,7 @@ $$V_s = V_C + jX_sI_s$$
 A single-phase bidirectional VSC charges a 400 V battery at 5 kW from 220 V (rms), 50 Hz mains at unity power factor. The ac-side inductor is 5 mH; switching at 20 kHz.
 :::find
 The phase shift $\delta$ between the mains voltage and the fundamental converter voltage.
+:::idea At unity pf mains voltage and coil drop are at right angles.
 :::step Current
 $I_s = 5000/220 = 22.7$ A, in phase with $V_s$
 :::step Inductor drop
@@ -8430,6 +8805,7 @@ $X_s = 2\pi \times 50 \times 0.005 = 1.571\ \Omega$; $I_sX_s = 35.7$ V, at 90°
 $\tan\delta = 35.7/220 = 0.162$
 :::answer
 $\delta = $ **9.2°** (official range 9.1 to 9.3). The 400 V and 20 kHz are not needed.
+:::remember **tan δ = IX/V.**
 ```
 
 ## How the exam asks it
@@ -8805,6 +9181,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 The statement: "Six MOSFETs connected in a bridge configuration (having no other power device) MUST be operated as a Voltage Source Inverter (VSI)".
 :::find
 Whether it is true, and why.
+:::idea A current source inverter must block backward voltage. The MOSFET''s hidden diode would let it through.
 :::step Inside a power MOSFET
 there is a body diode from source to drain: an anti-parallel diode comes with every MOSFET
 :::step What a CSI needs
@@ -8813,6 +9190,7 @@ switches that block reverse voltage; the body diode would conduct and short it
 a bridge of bare MOSFETs can only work where anti-parallel diodes are wanted: a VSI
 :::answer
 **True, because MOSFETs have inherently anti-parallel diodes**, option (B). (Being voltage driven at the gate has nothing to do with it.)
+:::remember **MOSFET bridge → VSI.**
 ```
 
 ## The capacitor-commutated current source inverter
@@ -8835,12 +9213,14 @@ So the capacitors are the commutating elements; the big inductor is the current 
 A force-commutated current source inverter.
 :::find
 The elements needed for its commutation: capacitors, inductors, diodes or resistors.
+:::idea Something must push the current out of the old thyristor. A charged capacitor does that.
 :::step To turn a thyristor off
 a reverse voltage must be put across it for at least its turn-off time
 :::step In a CSI
 a capacitor charged by the link current provides that reverse voltage
 :::answer
 **Capacitors** (A). The diodes only isolate the capacitors from the load; the inductor is the current source.
+:::remember **CSI: capacitors.**
 ```
 
 ```example Worked example 3: the highest output frequency of a CSI
@@ -8848,6 +9228,7 @@ a capacitor charged by the link current provides that reverse voltage
 A current source inverter with thyristor pairs (T1, T2) and (T3, T4) turned on alternately, commutating capacitors of 0.1 µF, a purely resistive load of 10 Ω, and a link current of 10 A.
 :::find
 The theoretical maximum output frequency.
+:::idea The capacitor needs time to turn round, and this sets the limit.
 :::step What limits the frequency
 each commutation is the capacitor charging and discharging through the load resistor, a process with time constant $RC$
 :::step Time constant
@@ -8856,6 +9237,7 @@ $RC = 10 \times 0.1\times10^{-6} = 1$ µs
 each half cycle must last at least one time constant: $\dfrac T2 \ge RC$, so $f_{max} = \dfrac{1}{2RC}$
 :::answer
 $\dfrac{1}{2 \times 1\ \mu\text{s}} = $ **500 kHz**, option (C). (This is the idealised textbook estimate the question expects; with real thyristor turn-off times and the full capacitor charging, practical CSIs run far below it.)
+:::remember **Here f = 1/(2RC).**
 ```
 
 ## Resonant converters and soft switching
@@ -8874,12 +9256,14 @@ Either way, there is almost no $v \times i$ overlap, so the **switching loss fal
 The statement "Resonant converters are basically used to ...", with options: generate large peaky voltage; reduce the switching losses; eliminate harmonics; convert a square wave into a sine wave.
 :::find
 The right option.
+:::idea If one switches just when voltage or current is zero, nothing is lost.
 :::step What the resonance does
 it brings the switch voltage or current to zero at the switching instants (ZVS or ZCS)
 :::step The result
 almost no overlap of $v$ and $i$, so little switching loss
 :::answer
 **To reduce the switching losses** (B).
+:::remember **Resonance → ZVS/ZCS → higher frequency.**
 ```
 
 ## Uninterruptible power supply (UPS)
@@ -8907,10 +9291,12 @@ $$t_{backup} = \frac{V_{battery} \times \text{Ah}}{P_{load}} \quad (\times \text
 "The converter(s) used in a static UPS work as": rectifier; inverter; both inverter and rectifier; none of these.
 :::find
 The right option.
+:::idea The mains fill the battery through one, the battery feeds the load through the other.
 :::step From the block diagram
 the mains side converter is a rectifier (and charger); the load side converter is an inverter
 :::answer
 **Both inverter and rectifier** (C).
+:::remember **UPS: rectifier + battery + inverter.**
 ```
 
 ```example Worked example 6: the usual UPS battery
@@ -8918,10 +9304,12 @@ the mains side converter is a rectifier (and charger); the load side converter i
 "The suitable battery for UPS is": NC; Li-ion; lead-acid; all of the above.
 :::find
 The option of the official key.
+:::idea Cheap, strong, easy to keep.
 :::step Why lead-acid
 cheap per watt-hour, supplies large currents for minutes, works on float charge for years
 :::answer
 **Lead-acid** (C), as the official UTO 2025 key gives. (Li-ion and Ni-Cd are also used today, so "all of the above" is a tempting trap; the key treats lead-acid as the standard UPS battery.)
+:::remember **By the key: lead-acid.**
 ```
 
 ```example Worked example 7: backup time of a 150 Ah battery
@@ -8929,12 +9317,14 @@ cheap per watt-hour, supplies large currents for minutes, works on float charge 
 A UPS backed by a 150 Ah, 12 V battery drives a 150 W load.
 :::find
 The backup time.
+:::idea Volts times ampere-hours are the watt-hours in the tank.
 :::step Energy stored
 $12 \times 150 = 1800$ Wh
 :::step Time
 $1800/150$
 :::answer
 **12 h** (C), taking the battery and inverter as ideal.
+:::remember **t = V·Ah/P.**
 ```
 
 ## How the exam asks it
@@ -9136,12 +9526,14 @@ So a TRIAC is used only in ac-to-ac converters at mains frequency: ac voltage co
 Four devices: TRIAC, MOSFET, JFET, UJT.
 :::find
 The device that behaves like two SCRs.
+:::idea Two SCRs back to back with one gate.
 :::step Think of the structure
 a TRIAC is two thyristors in anti-parallel on one chip with one gate
 :::step The others
 a MOSFET and a JFET are field-effect transistors (no latching); a UJT is a trigger device that makes firing pulses
 :::answer
 **TRIAC.** (It conducts in both directions, so it is the switch of the fan regulator and the dimmer.)
+:::remember **TRIAC: both directions.**
 ```
 
 ```example Worked example 2: where a TRIAC can be used
@@ -9149,6 +9541,7 @@ a MOSFET and a JFET are field-effect transistors (no latching); a UJT is a trigg
 The circuits: inverter, rectifier, multiquadrant chopper, cycloconverter.
 :::find
 The only one of them in which a TRIAC can be used.
+:::idea It only goes off when the current becomes zero by itself. So the supply must be AC.
 :::step How a TRIAC turns off
 only when its current falls to zero; it needs an ac supply to bring the current to zero
 :::step Rule out the dc-fed circuits
@@ -9157,6 +9550,7 @@ an inverter and a chopper are fed from dc: their switches must be turned off by 
 a rectifier must conduct in one direction only; a TRIAC conducts in both
 :::answer
 **The cycloconverter** (an ac-to-ac converter, line commutated). The ac voltage controller is the other such circuit.
+:::remember **TRIAC only on AC.**
 ```
 
 ## Phase control with a resistive load
@@ -9199,6 +9593,7 @@ Check: $\alpha = 0$ gives $V_o = V_s$ (full sine); $\alpha = \pi$ gives $V_o = 0
 A single-phase ac voltage controller on 230 V, 50 Hz feeds a 10 Ω resistor. Both thyristors are fired at $\alpha = 90°$.
 :::find
 The rms load voltage and the load power.
+:::idea Half of each hump is cut off, and just at the middle. So half the power.
 :::step Inside the bracket
 $(\pi - \pi/2) + \dfrac{\sin180°}{2} = \dfrac{\pi}{2} + 0$
 :::step Divide by π
@@ -9209,6 +9604,7 @@ $V_o = 230\sqrt{0.5} = 230 \times 0.707 = 162.6$ V
 $P = \dfrac{V_o^2}{R} = \dfrac{162.6^2}{10} = \dfrac{26450}{10} = 2645$ W
 :::answer
 **162.6 V and 2645 W.** Full power ($\alpha = 0$) would be $230^2/10 = 5290$ W: firing at 90° gives exactly half, because each half cycle keeps exactly half of its $v^2$ area.
+:::remember **V_o = V√[(π − α + ½ sin 2α)/π].**
 ```
 
 ```example Worked example 4: firing at 60 degrees
@@ -9216,6 +9612,7 @@ $P = \dfrac{V_o^2}{R} = \dfrac{162.6^2}{10} = \dfrac{26450}{10} = 2645$ W
 230 V supply, resistive load, $\alpha = 60° = \pi/3$.
 :::find
 The rms output voltage.
+:::idea The first 60° are low, so little is lost.
 :::step The angle part
 $\pi - \pi/3 = 2\pi/3 = 2.094$
 :::step The sine part
@@ -9226,6 +9623,7 @@ $\dfrac{2.094 + 0.433}{3.1416} = \dfrac{2.527}{3.1416} = 0.804$
 $\sqrt{0.804} = 0.897$
 :::answer
 $V_o = 0.897 \times 230 = $ **206.3 V**. (Sense check: firing at 60° removes only a small, low part of each half cycle, so the rms falls only about 10 %.)
+:::remember **α in radians!**
 ```
 
 ### Power, power factor and the ratings of each thyristor
@@ -9250,6 +9648,7 @@ Even though the load is a pure resistor, the power factor is **less than 1** onc
 A TRIAC controls the power to a resistive load $R = 10$ Ω from a supply $230\sqrt2\sin\omega t$, with firing angle $\alpha = \pi/4$ in each half cycle.
 :::find
 The peak power dissipation in the load.
+:::idea If it fires before 90°, the top of the wave still comes through.
 :::step Is the peak reached?
 the TRIAC turns on at 45°, before the supply peak at 90°, so the load sees the full peak
 :::step Peak voltage
@@ -9258,6 +9657,7 @@ $V_m = 230\sqrt2 = 325.3$ V
 $\dfrac{V_m^2}{R} = \dfrac{(230\sqrt2)^2}{10} = \dfrac{2 \times 52900}{10} = 10580$ W
 :::answer
 **10580 W.** (Do not mix it up with the average power at full conduction, $230^2/10 = 5290$ W, or the average power at 45°, about 4.8 kW.)
+:::remember **Peak power V_m²/R = twice the average.**
 ```
 
 ```example Worked example 6: thyristor ratings at 60 degrees
@@ -9265,6 +9665,7 @@ $\dfrac{V_m^2}{R} = \dfrac{(230\sqrt2)^2}{10} = \dfrac{2 \times 52900}{10} = 105
 230 V, 50 Hz supply, $R = 10$ Ω, $\alpha = 60°$.
 :::find
 The average and rms current of each thyristor, and the input power factor.
+:::idea Each SCR takes one half cycle.
 :::step Peak current
 $\dfrac{V_m}{R} = \dfrac{325.3}{10} = 32.53$ A
 :::step Average per thyristor
@@ -9275,6 +9676,7 @@ $I_o = \dfrac{V_o}{R} = \dfrac{206.3}{10} = 20.63$ A (from Worked example 4)
 $\dfrac{20.63}{\sqrt2} = 14.59$ A
 :::answer
 **7.77 A average and 14.59 A rms per thyristor; power factor $206.3/230 = 0.897$ lagging.**
+:::remember **I_T = I/√2; pf = V_o/V.**
 ```
 
 ### What the chopped wave contains
@@ -9331,6 +9733,7 @@ So for any $\alpha \le \phi$ the output either stays the full sine (no control) 
 A single-phase TRIAC-based ac voltage controller feeds a series R-L load from 230 V, 50 Hz. $R = 10$ Ω and $L = 18.37$ mH.
 :::find
 The minimum triggering angle that gives a controllable output voltage.
+:::idea The current lags by φ. Before this angle the other SCR still conducts, so firing has no effect.
 :::step Reactance
 $X_L = 2\pi \times 50 \times 0.01837 = 314.16 \times 0.01837 = 5.77$ Ω
 :::step Load angle
@@ -9339,6 +9742,7 @@ $\tan\phi = \dfrac{5.77}{10} = 0.577$
 $\tan30° = \dfrac{1}{\sqrt3} = 0.577$, so $\phi = 30°$
 :::answer
 **30°.** Below 30° the output stays the full sine; control starts at $\alpha = \phi$. (The 230 V does not matter here.)
+:::remember **α_min = φ = tan⁻¹(X/R).**
 ```
 
 ```example Worked example 8: the range where control is lost
@@ -9346,12 +9750,14 @@ $\tan30° = \dfrac{1}{\sqrt3} = 0.577$, so $\phi = 30°$
 A single-phase ac voltage controller (two anti-parallel thyristors) feeds a load of $50 + j50$ Ω.
 :::find
 The range of triggering angle $\alpha$ for which the output voltage is not controllable.
+:::idea R and X equal means 45°.
 :::step Load angle
 $\phi = \tan^{-1}\dfrac{50}{50} = \tan^{-1}1 = 45°$
 :::step Apply the rule
 for $\alpha < \phi$ the output stays the full sine
 :::answer
 **$0° < \alpha < 45°$.** Control works from 45° to 180°.
+:::remember **Not controllable: 0 < α < φ.**
 ```
 
 ```example Worked example 9: the thyristor current at the edge of control
@@ -9359,6 +9765,7 @@ for $\alpha < \phi$ the output stays the full sine
 A single-phase SCR-based ac regulator feeds a load of 5 Ω in series with 16 mH from 230 V, 50 Hz.
 :::find
 The largest firing angle at which the voltage across the thyristors stays zero all the time, and the rms current of each SCR at that angle.
+:::idea At α = φ the pair is like a plain wire.
 :::step When is the voltage across the pair always zero?
 when one of the two SCRs is always conducting: the continuous-sine case, which needs $\alpha \le \phi$; the largest such angle is $\alpha = \phi$
 :::step Reactance
@@ -9371,6 +9778,7 @@ $|Z| = \sqrt{5^2 + 5.03^2} = \sqrt{50.3} = 7.09$ Ω; $I = 230/7.09 = 32.4$ A rms
 $I_{T,rms} = \dfrac{I}{\sqrt2} = \dfrac{32.4}{1.414} = 22.9$ A
 :::answer
 **45° and about 23 A.** (Trap: 32 A is the load current; each SCR carries only half of the cycle, so divide by $\sqrt2$, not by 2.)
+:::remember **I/√2 per SCR.**
 ```
 
 ```example Worked example 10: a pure inductor as the load
@@ -9378,6 +9786,7 @@ $I_{T,rms} = \dfrac{I}{\sqrt2} = \dfrac{32.4}{1.414} = 22.9$ A
 An ac voltage controller feeds a pure inductor $L$ (no resistance).
 :::find
 The range of firing angle over which the inductor current can be controlled, and the conduction angle of each thyristor at $\alpha = 120°$.
+:::idea With a pure coil φ is 90°, so control begins there.
 :::step Load angle
 $\phi = \tan^{-1}(\omega L/0) = 90°$
 :::step Control range
@@ -9388,6 +9797,7 @@ with no resistance there is no loss, so the current rises and falls symmetricall
 $\gamma = \beta - \alpha = 2\pi - 2\alpha = 360° - 240° = 120°$
 :::answer
 **Range 90° to 180°; each thyristor conducts for 120° at α = 120°** (in general $2(\pi - \alpha)$). This circuit is the thyristor-controlled reactor of the last note of this chapter.
+:::remember **Conducts 2(180° − α).**
 ```
 
 ### The rms output voltage with an R-L load
@@ -9407,6 +9817,7 @@ $\beta$ comes from $\sin(\beta - \phi) = \sin(\alpha - \phi)\,e^{-(\beta - \alph
 A 230 V ac controller feeds an R-L load with $\phi = 45°$, fired at $\alpha = 90°$. Solving the current equation gives the extinction angle $\beta = 220.9°$.
 :::find
 The rms load voltage.
+:::idea The coil keeps the current going beyond the zero of the voltage, so a piece of the negative half gets through too.
 :::step Conduction angle in radians
 $\beta - \alpha = 130.9° = 2.285$ rad
 :::step The sine terms
@@ -9417,6 +9828,7 @@ $2.285 + \dfrac{0 - 0.990}{2} = 2.285 - 0.495 = 1.790$
 $\sqrt{1.790/3.1416} = \sqrt{0.570} = 0.755$
 :::answer
 $V_o = 0.755 \times 230 = $ **173.6 V.** (A resistor at the same 90° would get 162.6 V: the inductor keeps the thyristor on past $\pi$, so the load gets a little more.)
+:::remember **V_o = V√[(β − α + ½ sin 2α − ½ sin 2β)/π].**
 ```
 
 ### What changes with a capacitive load
@@ -9429,6 +9841,7 @@ With an R-C load the current **leads** the voltage, and a capacitor behaves very
 Thyristor T1 is triggered at $\alpha$ and T2 at $180° + \alpha$ in each cycle of a 200 V, 50 Hz supply. The load is $10\angle{-60°}$ Ω (R and C in series). The thyristors are ideal. We want to control the load power from 0 to 2 kW.
 :::find
 The minimum range of variation of $\alpha$.
+:::idea A capacitor makes the current lead, so the rule for R-L loads does not fit any more.
 :::step Full-conduction power
 $I = 200/10 = 20$ A; $P = VI\cos\phi = 200 \times 20 \times 0.5 = 2000$ W: so 2 kW is the power of an always-on switch
 :::step The answer the R-L rule would give
@@ -9437,6 +9850,7 @@ $I = 200/10 = 20$ A; $P = VI\cos\phi = 200 \times 20 \times 0.5 = 2000$ W: so 2 
 the current of a capacitive load leads, so a thyristor fired at $\alpha \ge 0$ always starts late; between pulses the capacitor holds its charge, so at each firing the current jumps; worked out cycle by cycle, the power is about 3 kW at $\alpha = 0$, rises to about 4 kW near $60°$, and falls to 2 kW only near $\alpha \approx 108°$
 :::answer
 None of the usual ranges is exactly right; GATE 2020 gave marks to all for this question. The answer its setters expected is **$60°$ to $180°$**, by the R-L rule with $|\phi| = 60°$. Learn the R-L rule, and remember that it is for **lagging** (inductive) loads.
+:::remember **α_min = φ only holds for lagging loads.**
 ```
 
 ## How the exam asks it
@@ -9694,6 +10108,7 @@ Notice: the power factor is below 1 even though every cycle that passes is a per
 A 230 V, 50 Hz supply feeds a 23 Ω heater through an ac switch with integral cycle control: 3 cycles on, 2 cycles off.
 :::find
 The rms load voltage, the power and the input power factor.
+:::idea Whole cycles on, whole cycles off, like an iron that switches itself on and off.
 :::step Duty cycle
 $k = \dfrac{3}{3 + 2} = 0.6$
 :::step rms voltage
@@ -9704,6 +10119,7 @@ $P_{full} = \dfrac{230^2}{23} = \dfrac{52900}{23} = 2300$ W
 $P = 0.6 \times 2300 = 1380$ W
 :::answer
 **178.2 V, 1380 W, power factor $\sqrt{0.6} = 0.775$.**
+:::remember **P = kP_full, V_o = V√k, pf = √k.**
 ```
 
 ```example Worked example 2: choosing the cycles for a quarter of the power
@@ -9711,6 +10127,7 @@ $P = 0.6 \times 2300 = 1380$ W
 The same 2300 W heater.
 :::find
 An on-off pattern that gives 575 W, and the power factor then.
+:::idea A quarter of the power is one cycle in four.
 :::step Required duty
 $k = \dfrac{575}{2300} = 0.25$
 :::step A pattern
@@ -9719,6 +10136,7 @@ $k = \dfrac{575}{2300} = 0.25$
 $\sqrt{0.25} = 0.5$
 :::answer
 **1 cycle on, 3 off; pf = 0.5.** (Low power settings give a poor power factor.)
+:::remember **k = share of the power.**
 ```
 
 ```example Worked example 3: the same power by the two methods
@@ -9726,6 +10144,7 @@ $\sqrt{0.25} = 0.5$
 A resistive load is to get half its full power, (a) by phase control and (b) by integral cycle control.
 :::find
 The firing angle or duty needed, and the input power factor in each case.
+:::idea The source current''s rms only depends on the power, not on how one cuts.
 :::step Phase control
 half the $v^2$ area of each half cycle is needed: $\alpha = 90°$ (previous note, Worked example 3); pf $= V_o/V_s = \sqrt{0.5}$
 :::step Integral cycle
@@ -9734,6 +10153,7 @@ $k = 0.5$, e.g. 1 on, 1 off; pf $= \sqrt{0.5}$
 for any resistive load $P = V_o^2/R$ and pf $= P/(V_sI_o) = V_o/V_s = \sqrt{P/P_{full}}$, whatever the method
 :::answer
 **Both give pf = 0.707.** The methods differ in their harmonics, not in the power factor: phase control gives harmonics of the supply frequency (150 Hz, 250 Hz ...); on-off control gives none of those, but gives slow, **sub-harmonic** flicker below 50 Hz.
+:::remember **pf = √(P/P_full) for a resistor.** Phase control: more harmonics.
 ```
 
 ### Where on-off control can and cannot be used
@@ -9747,6 +10167,7 @@ The output of on-off control is "bursty". Its pattern repeats every $N$ cycles, 
 A 50 Hz supply, integral cycle control with 4 cycles on and 6 off.
 :::find
 The power share, the repetition frequency of the pattern, and whether it suits a lamp.
+:::idea The pattern repeats only after all ten cycles.
 :::step Duty
 $k = 4/10 = 0.4$, so 40 % power
 :::step One period
@@ -9755,6 +10176,7 @@ $k = 4/10 = 0.4$, so 40 % power
 $1/0.2 = 5$ Hz
 :::answer
 **40 % power, repeating at 5 Hz.** A lamp would flicker 5 times a second, which the eye sees clearly: fine for a heater, not for a lamp.
+:::remember **Slow for lamps, fine for heaters.**
 ```
 
 ## Three-phase ac voltage controllers
@@ -9800,12 +10222,14 @@ Why it works: in an induction motor at standstill the current is proportional to
 An induction motor started directly on full voltage draws 6 times full-load current and gives 1.8 times full-load torque. A soft starter applies 50 % voltage at the start.
 :::find
 The starting current and starting torque.
+:::idea Less voltage, less current in step, but torque with the square.
 :::step Current follows the voltage
 $6 \times 0.5 = 3$ times full-load current
 :::step Torque follows the square of the voltage
 $1.8 \times 0.5^2 = 1.8 \times 0.25 = 0.45$ times full-load torque
 :::answer
 **3 times full-load current and 0.45 times full-load torque.** The current halves, but the torque falls to a quarter: the motor must have a light load at starting (a fan or a pump, not a loaded conveyor).
+:::remember **I ∝ V, T ∝ V².**
 ```
 
 ```example Worked example 6: why the three-phase range ends at 150 degrees
@@ -9813,6 +10237,7 @@ $1.8 \times 0.5^2 = 1.8 \times 0.25 = 0.45$ times full-load torque
 A three-phase, three-wire ac voltage controller with a resistive star load; T1 in line a is fired at $\alpha$ (from the zero of $v_a$) with a second pulse 60° later.
 :::find
 The largest firing angle that still gives an output.
+:::idea With three wires a current needs two phases at once. Beyond 150° there is no line voltage left that pushes it.
 :::step The line voltage T1 can use first
 $v_{ab} = \sqrt3V_m\sin(\omega t + 30°)$ is positive only up to $\omega t = 150°$
 :::step The line voltage for the second pulse
@@ -9821,6 +10246,7 @@ $v_{ac} = \sqrt3V_m\sin(\omega t - 30°)$ is positive only up to $210°$
 at $\alpha = 150°$ the first pulse meets $v_{ab} = 0$ and the second, at $210°$, meets $v_{ac} = 0$
 :::answer
 **150°.** The full range is $0 \le \alpha \le 150°$ for a resistive load.
+:::remember **R load: 0 to 150°.**
 ```
 
 ## How the exam asks it
@@ -9973,12 +10399,14 @@ A **cycloconverter** (also called a **frequency changer**) converts ac at one fr
 Thyristor circuits that directly convert polyphase ac voltage from one frequency to another frequency.
 :::find
 Their name.
+:::idea From AC straight to AC of a lower frequency, with no DC between.
 :::step Direct means
 ac in, ac out, no dc link in between
 :::step Which converter changes the frequency in one stage?
 not an ac voltage controller (same frequency), not a rectifier or inverter (each has dc on one side)
 :::answer
 **Cycloconverters.**
+:::remember **Cycloconverter.**
 ```
 
 ## The single-phase midpoint cycloconverter
@@ -10010,12 +10438,14 @@ output period $= n \times$ (supply period), so $f_o = \dfrac{f_s}{n}$.
 A single-phase midpoint cycloconverter on a 50 Hz supply passes 4 positive half cycles, then 4 negative half cycles, again and again.
 :::find
 The output frequency.
+:::idea Count the supply humps in one output wave.
 :::step One output cycle
 $4 + 4 = 8$ supply half cycles $= 4$ supply cycles
 :::step Time
 $4 \times 20$ ms $= 80$ ms
 :::answer
 $f_o = 1/0.08 = $ **12.5 Hz** ($= 50/4$).
+:::remember **f_o = f/(humps per output half).**
 ```
 
 ## Making a smooth output: varying the firing angle
@@ -10044,6 +10474,7 @@ Two more facts follow from this picture:
 Each group of a cycloconverter gives $V_{d0} = 300$ V average at $\alpha = 0$. The wanted output has a peak of 150 V.
 :::find
 The firing angle at the output peak, and at the output''s zero crossing.
+:::idea The firing angle moves so that the average follows a sine.
 :::step Ratio
 $r = 150/300 = 0.5$
 :::step At the peak
@@ -10052,6 +10483,7 @@ $\cos\alpha = 0.5 \times 1 = 0.5$, so $\alpha = 60°$
 $\cos\alpha = 0$, so $\alpha = 90°$
 :::answer
 **60° at the peak, 90° at the zero.** Between them $\alpha$ moves smoothly, following $\cos\alpha = 0.5\sin\omega_ot$.
+:::remember **cos α = r sin ω_ot. Zero output: 90°.**
 ```
 
 ### Three-phase cycloconverters
@@ -10068,6 +10500,7 @@ That large number of thyristors, plus the poor input power factor, is why cycloc
 A three-phase to three-phase cycloconverter made of six-pulse bridge groups.
 :::find
 The number of thyristors.
+:::idea Each output phase needs a plus group and a minus group.
 :::step One group
 a three-phase bridge: 6 thyristors
 :::step One output phase
@@ -10076,6 +10509,7 @@ P group + N group: $6 + 6 = 12$
 $3 \times 12 = 36$
 :::answer
 **36 thyristors** (18 with three-pulse groups).
+:::remember **6 × 2 × 3 = 36; three-pulse: 18.**
 ```
 
 ## Where cycloconverters are used
@@ -10092,6 +10526,7 @@ So cement and ball mills, rolling mills, mine winders and ship propellers (gearl
 The choices: voltage source inverter-fed ac drives, current source inverter-fed ac drives, dual converter-fed dc drives, cycloconverter-fed ac drives.
 :::find
 The most suitable for low-speed, high-power, reversible operation.
+:::idea It is good just where others are weak: slow, strong, both directions.
 :::step Low speed
 needs a low output frequency: a cycloconverter''s natural range
 :::step High power
@@ -10100,6 +10535,7 @@ thyristors with natural commutation are the largest, cheapest switches; no dc li
 the P and N groups give both directions of current and power
 :::answer
 **Cycloconverter-fed ac drives.** (A dual converter-fed dc drive is also reversible, but a dc motor of many megawatts needs a commutator, which limits its size and speed.)
+:::remember **Mills, ship drives.**
 ```
 
 ```example Worked example 6: what a four-quadrant chopper cannot be
@@ -10107,6 +10543,7 @@ the P and N groups give both directions of current and power
 A four-quadrant chopper (an H-bridge of four switches fed from dc).
 :::find
 Which of these it cannot work as: a one-quadrant chopper, a cycloconverter, an inverter, a bidirectional rectifier.
+:::idea A cycloconverter needs AC at the input, but a chopper is fed with DC.
 :::step One-quadrant chopper
 use only one switch and one diode of the bridge: yes
 :::step Inverter
@@ -10117,6 +10554,7 @@ with an ac source on the bridge side, the same bridge passes power from ac to dc
 needs an **ac input** and gives ac at a new frequency with no dc link; a chopper works from a dc input
 :::answer
 **A cycloconverter.**
+:::remember **Look at the input first.**
 ```
 
 ## How the exam asks it
@@ -10261,12 +10699,14 @@ Because each element is a plain L or C, the reactive power it gives depends on t
 A shunt reactor is rated 10 Mvar at 33 kV. It is used on a bus at 30 kV.
 :::find
 The reactive power it absorbs.
+:::idea Current and voltage both sink, so the VAr sink twice.
 :::step A fixed reactance
 $X$ does not change, so $Q \propto V^2$
 :::step Ratio
 $\left(\dfrac{30}{33}\right)^2 = 0.909^2 = 0.826$
 :::answer
 $Q = 0.826 \times 10 = $ **8.26 Mvar.** (Every passive shunt element follows $V^2$: this matters when the voltage dips.)
+:::remember **Q ∝ V².**
 ```
 
 ## The thyristor-controlled reactor (TCR)
@@ -10309,6 +10749,7 @@ Check: $\alpha = 90°$ gives $\dfrac{\pi + 0}{\pi} = 1$ (full $1/\omega L$); $\a
 A single-phase supply $V_s\sin\omega t$ feeds an inductance $L$ through an anti-parallel pair of thyristors. The forward thyristor is fired at $\alpha \ge \pi/2$ after the positive-going zero crossing, the reverse one at $\alpha$ after the negative-going zero crossing. The thyristor drops are negligible.
 :::find
 The inductor current in each cycle.
+:::idea The current starts at zero at α and builds as long as the voltage is positive; then it comes down the same way.
 :::step While the forward thyristor conducts
 $L\dfrac{di}{dt} = V_s\sin\omega t$, starting from $i = 0$ at $\omega t = \alpha$
 :::step Integrate
@@ -10319,6 +10760,7 @@ $i = 0$ again when $\cos\omega t = \cos\alpha$, at $\omega t = 2\pi - \alpha$
 the same shape, negative, half a cycle later: $i = -\dfrac{V_s}{\omega L}(\cos\alpha + \cos\omega t)$ for $\pi + \alpha \le \omega t \le 3\pi - \alpha$
 :::answer
 $i = \dfrac{V_s}{\omega L}(\cos\alpha - \cos\omega t)$ for $\alpha \le \omega t \le 2\pi - \alpha$, zero until $\pi + \alpha$, then the mirror pulse. **Peak $\dfrac{V_s}{\omega L}(1 + \cos\alpha)$ at $\omega t = \pi$.**
+:::remember **i = (V_m/ωL)(cos α − cos ωt), until 2π − α.**
 ```
 
 ```example Worked example 3: numbers for one TCR
@@ -10326,6 +10768,7 @@ $i = \dfrac{V_s}{\omega L}(\cos\alpha - \cos\omega t)$ for $\alpha \le \omega t 
 A TCR on a 230 V (rms), 50 Hz supply has $\omega L = 10$ Ω, fired at $\alpha = 120°$.
 :::find
 The peak current, the conduction angle of each thyristor, and the fundamental reactive power.
+:::idea First peak and duration, then the share of the full VAr.
 :::step Peak voltage
 $V_m = 230\sqrt2 = 325.3$ V
 :::step Peak current
@@ -10338,6 +10781,7 @@ $\dfrac{2(\pi - 2\pi/3) + \sin240°}{\pi} = \dfrac{2.094 - 0.866}{3.1416} = \dfr
 full $Q = \dfrac{230^2}{10} = 5290$ var; at 120°: $0.391 \times 5290 = 2068$ var
 :::answer
 **16.3 A peak, 120° conduction, about 2.07 kvar** (39 % of full).
+:::remember **B/B_L = [2(π − α) + sin 2α]/π.**
 ```
 
 ```example Worked example 4: the firing angle for half the VARs
@@ -10345,6 +10789,7 @@ full $Q = \dfrac{230^2}{10} = 5290$ var; at 120°: $0.391 \times 5290 = 2068$ va
 A TCR is to absorb half of its rated reactive power.
 :::find
 The firing angle.
+:::idea The share falls steeply at first, so half lies much before the middle.
 :::step Equation
 $\dfrac{2(\pi - \alpha) + \sin2\alpha}{\pi} = 0.5$
 :::step Try 120°
@@ -10355,6 +10800,7 @@ $\dfrac{2(1.222) + \sin220°}{\pi} = \dfrac{2.443 - 0.643}{3.1416} = 0.573$: too
 about $114°$ gives 0.50
 :::answer
 **About 114°**, not 135° (the midpoint of 90° and 180°): the susceptance is not a straight line in $\alpha$.
+:::remember **Half: about 114°.** By trial.
 ```
 
 ### Harmonics of the TCR
@@ -10374,12 +10820,14 @@ How a real SVC gets rid of them:
 A delta-connected three-phase TCR whose full fundamental branch current is 100 A. It is operated at the angles where each harmonic is largest.
 :::find
 The largest 3rd, 5th and 7th harmonic currents in a branch, and which reach the supply lines.
+:::idea In the delta the triplens run round in a circle and never reach the line.
 :::step Branch values
 3rd: $0.138 \times 100 = 13.8$ A; 5th: about 5 A; 7th: about 2.6 A
 :::step Triplens in delta
 the three branches'' 3rd harmonics are in phase, so they circulate inside the delta
 :::answer
 **About 13.8 A of 3rd, 5 A of 5th and 2.6 A of 7th in each branch; only the 5th and 7th (and higher non-triplen) reach the lines**, which is why the 5th and 7th filters are fitted.
+:::remember **3rd: 13.8 %, 5th: 5 %, 7th: 2.6 % at most.**
 ```
 
 ## The thyristor-switched capacitor (TSC)
@@ -10401,6 +10849,7 @@ Because each branch is either fully on (a plain capacitor across a sine) or off,
 A TSC branch has $C = 100$ µF on a 400 V (rms), 50 Hz single-phase bus.
 :::find
 The reactive power of the branch when it is switched on, and the capacitor voltage after it is switched off.
+:::idea A capacitor is only on or off. Left charged to the peak, it is switched on again at the peak.
 :::step Reactance
 $X_C = \dfrac{1}{\omega C} = \dfrac{1}{314.16 \times 10^{-4}} = 31.8$ Ω
 :::step Reactive power
@@ -10409,6 +10858,7 @@ $Q = \dfrac{V^2}{X_C} = \dfrac{400^2}{31.8} = \dfrac{160000}{31.8} = 5027$ var (
 the thyristor stops at a current zero, which is a voltage peak: $400\sqrt2 = 566$ V
 :::answer
 **About 5.0 kvar per step; the capacitor stays charged to 566 V**, ready for a transient-free switch-on at the next peak of the same polarity.
+:::remember **Q = V²ωC.**
 ```
 
 ## Putting them together: FC-TCR and TSC-TCR
@@ -10437,6 +10887,7 @@ $$Q_{net} = Q_C - Q_L(\alpha)$$
 An FC-TCR has a 50 Mvar fixed capacitor and a TCR rated 60 Mvar (at rated voltage).
 :::find
 Its output range, and the TCR''s firing angle for zero output.
+:::idea A fixed capacitor gives, the reactor takes away as much as wanted.
 :::step TCR off (α = 180°)
 $Q_{net} = 50 - 0 = 50$ Mvar capacitive
 :::step TCR full (α = 90°)
@@ -10445,6 +10896,7 @@ $Q_{net} = 50 - 60 = -10$ Mvar, i.e. 10 Mvar inductive
 the TCR must absorb 50 Mvar: share $50/60 = 0.833$ of full, which needs $\alpha \approx 97.5°$
 :::answer
 **From 50 Mvar capacitive to 10 Mvar inductive; zero output at α ≈ 97.5°**, where the TCR carries 83 % of its full current just to cancel the capacitor: that is the FC-TCR''s loss problem.
+:::remember **Q = Q_C − Q_TCR.** Zero: TCR takes 50 of 60.
 ```
 
 ```example Worked example 8: the most versatile combination
@@ -10452,6 +10904,7 @@ the TCR must absorb 50 Mvar: share $50/60 = 0.833$ of full, which needs $\alpha 
 Four ways of compensating reactive power in parallel: TCR with a fixed capacitor; TCR with a capacitor bank; a TCR bank with a TSC bank; TCR banks with TSC banks.
 :::find
 The most accurate and versatile method.
+:::idea Steps from the capacitors, the fine part from the reactor.
 :::step What a TCR gives
 smooth control, inductive only
 :::step What a TSC gives
@@ -10460,6 +10913,7 @@ capacitive steps, fast, no harmonics, no transient
 coarse capacitive steps from several TSCs, fine smooth trimming from TCRs, inductive range from the TCRs, low losses
 :::answer
 **TCR banks and TSC banks (TSC-TCR).**
+:::remember **TSC + TCR: both sides, few losses.**
 ```
 
 ### The SVC''s voltage-current characteristic
@@ -10495,12 +10949,14 @@ These are all **FACTS** devices (flexible ac transmission systems): power electr
 An SVC and a STATCOM are each rated 100 Mvar capacitive at 1.0 pu voltage. A fault makes the bus voltage fall to 0.5 pu. Each is at its capacitive limit.
 :::find
 The reactive power each can give.
+:::idea The SVC is a capacitor, so it weakens with V². The STATCOM is a source and holds its current.
 :::step SVC at its limit
 a fixed capacitor: $Q \propto V^2$, so $100 \times 0.5^2 = 25$ Mvar
 :::step STATCOM at its limit
 rated current at any voltage: $Q = VI \propto V$, so $100 \times 0.5 = 50$ Mvar
 :::answer
 **SVC 25 Mvar, STATCOM 50 Mvar.** The STATCOM gives twice as much exactly when the voltage needs the most support.
+:::remember **SVC V², STATCOM V.**
 ```
 
 ## How the exam asks it
@@ -10798,12 +11254,14 @@ $P$ in watts, $T$ in N m, $\omega$ in rad/s. Power is positive when torque and s
 A motor delivers 15 kW at 1500 rpm.
 :::find
 Its torque.
+:::idea Power is torque times how fast it turns.
 :::step Speed in rad/s
 $\omega = 2\pi \times 1500 / 60 = 157.1$ rad/s
 :::step $T = P/\omega$
 $15000 / 157.1 = 95.5$ N m
 :::answer
 **About 95.5 N m.** Sense check: halve the speed at the same torque and the power halves to 7.5 kW.
+:::remember **T = P/ω, ω = 2πN/60.**
 ```
 
 ## The torque balance
@@ -10832,12 +11290,14 @@ Notice what this means: in steady running the motor gives exactly the torque the
 An electric motor, developing a starting torque of 15 N m, starts with a load torque of 7 N m on its shaft. The acceleration at start is 2 rad/s². Friction is neglected.
 :::find
 The moment of inertia of the system.
+:::idea The load eats part of the torque; only the rest gets the mass going.
 :::step Accelerating torque
 $T - T_L = 15 - 7 = 8$ N m
 :::step $J = (T - T_L) \div (d\omega/dt)$
 $8 \div 2 = 4$
 :::answer
 **$J = 4$ kg m².** Using 15 N m alone would give 7.5 kg m²: the load torque does not help to accelerate, it fights it.
+:::remember **J = (T − T_L)/(dω/dt).**
 ```
 
 ```example Worked example 3: inertia of a reversing drive
@@ -10845,6 +11305,7 @@ $8 \div 2 = 4$
 A variable speed drive rated for 1500 rpm, 40 N m is reversing under no load. A constant reversing torque of +20 N m is applied for 0.5 s, and in that time the speed changes in a straight line from −1500 rpm to +500 rpm.
 :::find
 The moment of inertia of the drive.
+:::idea From −1500 to +500 the speed changes by 2000.
 :::step No load, so the whole motor torque accelerates
 $T - 0 = J\,d\omega/dt$
 :::step Change of speed (from −1500 to +500 is a change of 2000 rpm, not 1500)
@@ -10857,6 +11318,7 @@ $209.4 \div 0.5 = 418.9$ rad/s²
 $0.0477$
 :::answer
 **$J \approx 0.048$ kg m².** The trap: taking only 1500 rpm as the change gives 0.064 kg m². The speed passes through zero and keeps going, and all of it counts.
+:::remember **Reversing: add both speeds.**
 ```
 
 ### Time to change speed
@@ -10870,6 +11332,7 @@ If the torques change with speed, add up small steps: $t = J\displaystyle\int \f
 A drive with $J = 2$ kg m² is started against a constant load torque of 40 N m. The converter holds the motor torque at 100 N m until the speed reaches 1000 rpm.
 :::find
 The starting time.
+:::idea The spare torque gives the time.
 :::step Accelerating torque
 $100 - 40 = 60$ N m
 :::step Final speed in rad/s
@@ -10878,6 +11341,7 @@ $1000 \times 2\pi/60 = 104.7$ rad/s
 $2 \times 104.7 \div 60 = 3.49$ s
 :::answer
 **About 3.5 s.** Sense check: with a bigger torque limit (say 160 N m) the accelerating torque doubles to 120 N m and the time halves.
+:::remember **t = JΔω/(T − T_L).**
 ```
 
 This gives the rule for the **fastest** speed change: keep the motor torque at the largest value the drive allows (its current limit) all the way, then drop it to the load torque just as the final speed is reached.
@@ -10887,6 +11351,7 @@ This gives the rule for the **fastest** speed change: keep the motor torque at t
 An induction motor drive can give any torque inside the rectangle O-Q-R-E (O the origin, Q the maximum torque at zero speed, R the maximum torque at the final speed, E zero torque at the final speed). The load torque line starts at F (a small torque at standstill) and rises to S, at the final speed just below R. P is a lower torque level on the torque axis. The drive must go from O (rest) to S (final speed, carrying the load).
 :::find
 Which path takes the shortest time: O-Q-R-S, O-P-S, O-E-S or O-F-S?
+:::idea At every speed one wants the widest gap between motor and load.
 :::step Acceleration at each speed
 $(T - T_L)/J$: the larger the motor torque, the larger the acceleration
 :::step O-Q-R-S
@@ -10895,6 +11360,7 @@ jump at once to maximum torque Q, accelerate at maximum torque along Q-R, then a
 O-P-S uses a smaller torque; O-E-S needs speed with zero torque (impossible: it cannot accelerate at all); O-F-S follows the load line, where $T = T_L$ and the acceleration is zero
 :::answer
 **O-Q-R-S.** The time is $J\int d\omega/(T - T_L)$: a large gap everywhere means a short time.
+:::remember **Largest T all the way = quickest.**
 ```
 
 ### Energy during a speed change
@@ -10914,6 +11380,7 @@ For a constant load torque the second part is $T_L \times$ (angle turned) $= T_L
 A 4-pole induction motor with inertia 0.1 kg m² drives a constant load torque of 2 N m. Its speed is raised in a straight line from 1000 rpm to 1500 rpm in 4 s. Losses in the motor are neglected.
 :::find
 The energy consumed by the motor during the speed change, to the nearest joule.
+:::idea Two bills: speeding up the mass, and moving the load meanwhile.
 :::step Speeds in rad/s
 $\omega_1 = 1000 \times 2\pi/60 = 104.72$; $\omega_2 = 1500 \times 2\pi/60 = 157.08$
 :::step Squares
@@ -10930,6 +11397,7 @@ $2 \times 523.6 = 1047.2$ J
 $685.4 + 1047.2 = 1732.6$ J
 :::answer
 **About 1733 J.** The number of poles is not needed: the speeds are given in rpm already. Forgetting the load work gives only 685 J.
+:::remember **E = ½J(ω₂² − ω₁²) + T_L·ω_avg·t.**
 ```
 
 ### Referring a load through gears
@@ -10950,6 +11418,7 @@ A big, heavy load behind a large gear ratio looks small to the motor.
 A motor ($J_m = 0.2$ kg m²) drives a load ($J_L = 10$ kg m², $T_L = 50$ N m) through a 10 : 1 reduction gear of efficiency 0.9 (the motor turns 10 times faster).
 :::find
 The total inertia and load torque seen by the motor.
+:::idea Behind a gear the slow load looks light to the motor.
 :::step Load inertia referred, $J_L/n^2$
 $10 \div 100 = 0.1$ kg m²
 :::step Total inertia
@@ -10958,6 +11427,7 @@ $0.2 + 0.1 = 0.3$ kg m²
 $50 \div (10 \times 0.9) = 5.56$ N m
 :::answer
 **$J_{eq} = 0.3$ kg m², $T_{L,eq} \approx 5.6$ N m.** Sense check: the 10 kg m² load counts only as 0.1 kg m², because inertia falls as the **square** of the ratio.
+:::remember **J/n², T/(nη).**
 ```
 
 ## What the load asks for: load torque types
@@ -10982,12 +11452,14 @@ Two more effects add to every load: **Coulomb friction** (a constant dry frictio
 An electric motor with constant output power.
 :::find
 The shape of its torque-speed characteristic.
+:::idea The product stays the same, so one falls as the other rises.
 :::step Constant power
 $T\omega = P$, a constant
 :::step So
 $T = P/\omega$: torque falls as speed rises, and torque × speed stays fixed
 :::answer
 **A rectangular hyperbola.** (A dc series motor, and a dc motor with field weakening, come close to it.)
+:::remember **T = P/ω: hyperbola.**
 ```
 
 ```example Worked example 9: fan power at reduced speed
@@ -10995,12 +11467,14 @@ $T = P/\omega$: torque falls as speed rises, and torque × speed stays fixed
 A fan takes 8 kW at its full speed.
 :::find
 Its power at half speed.
+:::idea A fan at half speed needs a quarter of the torque, and at half the speed.
 :::step Torque of a fan
 $T \propto \omega^2$, so at half speed the torque is $\tfrac14$
 :::step Power $= T\omega$
 $\tfrac14 \times \tfrac12 = \tfrac18$ of full power
 :::answer
 **1 kW.** This cube law is why slowing fans and pumps with a drive (instead of throttling them with a valve) saves so much energy.
+:::remember **P ∝ N³: ⅛.**
 ```
 
 ## The four quadrants of operation
@@ -11029,12 +11503,14 @@ The hoist is the classic case. Raising: the motor turns forward and pushes up (q
 (a) A crane lowers a heavy load at a steady speed. (b) An electric train coasts down a slope while its motors hold the speed down.
 :::find
 The quadrant of each, taking hoisting up and forward travel as positive speed.
+:::idea Ask two things: which way does it turn, and which way does the motor push?
 :::step (a)
 speed downward (−); motor torque upward to hold the load (+); signs opposite, so braking
 :::step (b)
 speed forward (+); motor torque backward (−); braking
 :::answer
 **(a) Quadrant IV (reverse braking); (b) quadrant II (forward braking).** In both, the energy can be sent back to the supply (regenerative braking) if the converter allows it.
+:::remember **I drives, II brakes forward, III drives back, IV brakes backward.**
 ```
 
 ## How the exam asks it
@@ -11187,6 +11663,7 @@ In words: if the speed rises a little, the **load** torque must become larger th
 A motor gives $T = 100 - 0.5\omega$ N m. Its load needs $T_L = 0.01\omega^2$ N m ($\omega$ in rad/s).
 :::find
 The operating speed and whether it is stable.
+:::idea Give the speed a small push up. If the load then grows more than the motor, it falls back.
 :::step Equilibrium: $100 - 0.5\omega = 0.01\omega^2$
 $0.01\omega^2 + 0.5\omega - 100 = 0$, i.e. $\omega^2 + 50\omega - 10000 = 0$
 :::step Positive root, $\omega = \dfrac{-50 + \sqrt{2500 + 40000}}{2}$
@@ -11199,6 +11676,7 @@ $dT_L/d\omega = 0.02 \times 78.1 = 1.56$
 $1.56 > -0.5$
 :::answer
 **78.1 rad/s, stable.** A falling motor curve with a rising load curve is always stable.
+:::remember **Stable: dT_L/dω > dT/dω.**
 ```
 
 ## Reading the four classic pictures
@@ -11208,6 +11686,7 @@ $1.56 > -0.5$
 The electromagnetic torque $T_e$ of a drive and its load torque $T_L$ cross at points A, B, C and D (torque up, speed to the right). A: $T_e$ falls with speed, $T_L$ rises. B: both rise, and at B the $T_e$ curve is steeper. C: both rise, and at C the $T_L$ line is steeper than the $T_e$ curve (which is bending over). D: both fall, and at D the $T_e$ curve falls more steeply than the $T_L$ line.
 :::find
 The stable points.
+:::idea Look only at what happens a little to the right of each crossing.
 :::step A
 $dT_L/d\omega$ positive, $dT_e/d\omega$ negative: load slope larger, stable
 :::step B
@@ -11218,6 +11697,7 @@ $T_L$ rises faster: stable
 $T_e$ falls faster, so its slope is more negative; $T_L$''s slope is less negative, hence larger: stable
 :::answer
 **A, C and D are stable; B is not.**
+:::remember **Load above motor there: stable.**
 ```
 
 ![The four cases A, B, C, D: motor torque Te and load torque TL near each crossing, with arrows showing which way the speed moves after a small push](fig:pe7-four-cases)
@@ -11240,6 +11720,7 @@ But the rule depends on the load. A load whose torque rises steeply with speed c
 A 3-phase squirrel cage induction motor supplied from a balanced 3-phase source drives a load. The motor curve (solid) rises from standstill to its peak and falls to zero at synchronous speed. The load curve (dotted) crosses the motor curve at A, on the rising part, going up more steeply than the motor curve; it then peaks above the motor curve and comes down steeply to cross the motor curve again at B, on the falling part, reaching zero before synchronous speed.
 :::find
 The stability of A and B.
+:::idea Do not trust the rule "left of the peak is stable". The load''s slope counts too.
 :::step Just below A
 load below motor: the motor wins, the speed rises towards A
 :::step Just above A
@@ -11250,6 +11731,7 @@ load above motor: the drive slows down, away from B
 load below motor: the drive speeds up, away from B, so B is unstable
 :::answer
 **A is stable, B is unstable**, the opposite of the usual rule, because at A the load rises faster than the motor torque, and at B the load falls faster than the motor torque.
+:::remember **Always compare both slopes.**
 ```
 
 ```example Worked example 4: axes turned round
@@ -11257,6 +11739,7 @@ load below motor: the drive speeds up, away from B, so B is unstable
 Two cases, with **speed on the vertical axis** and torque on the horizontal. (a) $T_L$ is constant (a vertical line); $T_M$ is an induction-motor curve, zero torque at the top (synchronous speed), rising to a peak as the speed falls, then falling. P is the crossing on the upper part (near synchronous speed), Q on the lower part. (b) $T_M$ is a straight line through the origin; $T_L$ is a curve crossing it at R (lower speed) and S (higher speed); between R and S the $T_L$ curve is at smaller torque than the $T_M$ line, and outside R and S at larger torque.
 :::find
 The stable points.
+:::idea With speed upward, look a little **above** the crossing.
 :::step P
 a little faster (higher on the graph) is towards synchronous speed, where $T_M$ falls below the constant $T_L$: the drive slows back; stable
 :::step Q
@@ -11267,6 +11750,7 @@ just above R, $T_M > T_L$ (between R and S the load is smaller): it speeds away;
 just above S, $T_L > T_M$: it slows back; just below S, $T_M > T_L$: it speeds back up; stable
 :::answer
 **P and S.** With the axes turned, compare the torques left-right at a slightly higher speed.
+:::remember **Load to the right of the motor: stable.**
 ```
 
 ## DC motors and stability
@@ -11433,6 +11917,7 @@ Why does the speed follow $V_a$? At steady speed the back emf must nearly balanc
 A separately excited motor is rated 220 V, 50 A, 1000 rpm, with $R_a = 0.2$ Ω.
 :::find
 $K\phi$, the rated torque, and the speed at 180 V armature voltage with 100 A (double torque).
+:::idea The plate gives the back emf, the back emf gives Kφ, and Kφ gives all the rest.
 :::step Back emf at rated point
 $E = 220 - 50 \times 0.2 = 210$ V
 :::step Rated speed in rad/s
@@ -11447,6 +11932,7 @@ $E = 180 - 100 \times 0.2 = 160$ V
 $1000 \times 160/210 = 762$ rpm
 :::answer
 **$K\phi \approx 2$ V s/rad, rated torque about 100 N m, new speed about 762 rpm.** The shortcut used in most exam questions: with the same field, **speed is proportional to the back emf**, and **torque is proportional to the armature current**.
+:::remember **E = V − IR, Kφ = E/ω, N ∝ E.**
 ```
 
 ### Below and above base speed
@@ -11462,6 +11948,7 @@ $1000 \times 160/210 = 762$ rpm
 The motor of Worked example 1 (rated 100 N m at 1000 rpm base speed) is run at 1250 rpm by field weakening, with rated armature voltage and rated current.
 :::find
 The field flux needed (as a fraction of full field) and the torque available.
+:::idea Above base speed the voltage is used up, so one thins out the flux.
 :::step $E$ is the same as at rated point (same $V_a$, same $I_a$)
 $210$ V
 :::step $E = K\phi\omega$ with $\omega$ 1.25 times larger
@@ -11470,6 +11957,7 @@ $\phi$ must be $1/1.25 = 0.8$ of full field
 $0.8 \times 100 = 80$ N m
 :::answer
 **0.8 of full field; 80 N m.** Power check: $100 \times 1000 = 80 \times 1250$ (in N m × rpm): constant power ✓.
+:::remember **φ ∝ 1/N, T ∝ 1/N: constant power.**
 ```
 
 ## Why a controlled rectifier
@@ -11506,6 +11994,7 @@ Each firing angle gives one straight torque-speed line. Smaller $\alpha$, higher
 A separately excited motor with $K\phi = 1.5$ V s/rad and $R_a = 1$ Ω is fed from a single-phase full converter on 230 V. Firing angle 30°, armature current 10 A (continuous).
 :::find
 The speed.
+:::idea α gives the voltage, minus the drop gives the back emf, and that the speed.
 :::step Converter output $0.9 \times 230 \times \cos30°$
 $207 \times 0.866 = 179.3$ V
 :::step Back emf $E = V_a - I_aR_a$
@@ -11516,6 +12005,7 @@ $169.3 \div 1.5 = 112.9$ rad/s
 $112.9 \times 9.55 = 1078$ rpm
 :::answer
 **About 113 rad/s (1078 rpm).**
+:::remember **α → V_a → E → ω.**
 ```
 
 ```example Worked example 4: firing angle for a wanted speed
@@ -11523,6 +12013,7 @@ $112.9 \times 9.55 = 1078$ rpm
 A three-phase full converter on 415 V feeds a motor with $K\phi = 2$ V s/rad and $R_a = 0.5$ Ω. The load needs 40 A, and the speed must be 1000 rpm.
 :::find
 The firing angle.
+:::idea The same chain the other way.
 :::step Speed in rad/s
 $104.7$ rad/s
 :::step Back emf
@@ -11535,6 +12026,7 @@ $1.35 \times 415 = 560.3$ V
 $0.409$, so $\alpha = 65.8°$
 :::answer
 **About 66°.**
+:::remember **ω → E → V_a → cos α.**
 ```
 
 ### The semi-converter drive
@@ -11548,6 +12040,7 @@ It can **never** be negative. So a semi-converter drive works only in quadrant I
 A single-phase half-controlled rectifier drives a separately excited motor with a back emf constant of 0.5 V/rpm. The armature current is 5 A without ripple; $R_a = 2$ Ω. Supply 230 V, firing angle 30°.
 :::find
 The motor speed.
+:::idea The constant is given in V per rpm, so no 2π is needed.
 :::step $V_m/\pi$
 $230\sqrt2 \div \pi = 325.3 \div 3.1416 = 103.5$ V
 :::step $V_a = 103.5(1 + \cos30°)$
@@ -11558,6 +12051,7 @@ $193.2 - 5 \times 2 = 183.2$ V
 $366$ rpm
 :::answer
 **About 366 rpm.** Forgetting the $I_aR_a$ drop gives 386 rpm; using the full-converter formula gives a lower, wrong value.
+:::remember **Semi: (V_m/π)(1 + cos α).**
 ```
 
 ### Supply power factor of a converter drive
@@ -11578,6 +12072,7 @@ Since $\cos\alpha = V_a/V_{a,max}$, the power factor falls in proportion to the 
 A three-phase, 440 V, 50 Hz mains-fed thyristor bridge feeds a 440 V dc, 15 kW, 1500 rpm separately excited motor, with ripple-free continuous current in the dc link under all conditions. Losses are neglected.
 :::find
 The power factor of the ac mains at half the rated speed.
+:::idea At half speed the bridge must fire late, and so the pf is bad.
 :::step Losses neglected, so $E = V_a$; at half speed (same field)
 $V_a = 440 \div 2 = 220$ V
 :::step Bridge maximum $1.35 \times 440$
@@ -11588,6 +12083,7 @@ $0.370$
 $0.955 \times 0.370 = 0.354$
 :::answer
 **0.354.** The 15 kW rating is not needed: the power factor depends only on $\cos\alpha$. (0.955 would be the power factor at $\alpha = 0$.)
+:::remember **pf = 0.955 cos α ∝ speed.**
 ```
 
 ### When the current is not continuous
@@ -11628,6 +12124,7 @@ $$V_{d0}\cos\alpha = -(E - I_aR_a) \qquad V_{d0} = 0.9V_s \text{ (single-phase) 
 A single-phase fully controlled bridge on 230 V, 50 Hz is used for electrical braking of a separately excited motor. The motor is represented by an inductance (large enough for continuous, ripple-free current), 2 Ω and a 150 V emf, connected so that the emf pushes current through the bridge in its forward direction. The load current must be 10 A.
 :::find
 The firing angle.
+:::idea The motor now works as a generator, and the bridge must give a counter voltage.
 :::step The bridge must absorb the emf less the resistor drop
 $V_a = -(150 - 10 \times 2) = -130$ V
 :::step $0.9 \times 230 \cos\alpha = -130$
@@ -11636,6 +12133,7 @@ $207\cos\alpha = -130$, so $\cos\alpha = -0.628$
 $180° - 51.1° = 128.9°$
 :::answer
 **About 129°.** The two small options (44° and 51°) are motoring angles: there the bridge would push current into the emf, not take power from it.
+:::remember **V_a = −(E − IR), α > 90°.**
 ```
 
 ```example Worked example 8: braking at half speed
@@ -11643,6 +12141,7 @@ $180° - 51.1° = 128.9°$
 A single-phase full-controlled bridge on 240 V, 50 Hz is used for regenerative braking of a separately excited motor rated 210 V, 10 A, 1200 rpm, $R_a = 1$ Ω, with constant field. The motor runs at 600 rpm and its armature terminals are reversed for regenerative braking. The armature current is to stay at its rated value.
 :::find
 The triggering angle, to two decimal places.
+:::idea Slower means less emf, so α comes back toward 90°.
 :::step Back emf at rated speed
 $E = 210 - 10 \times 1 = 200$ V
 :::step At 600 rpm (half speed, same field)
@@ -11655,6 +12154,7 @@ $216\cos\alpha = -90$, so $\cos\alpha = -0.41667$
 $65.38°$, so $\alpha = 180° - 65.38°$
 :::answer
 **$\alpha \approx 114.62°$.** As the motor slows, $E$ falls and $\alpha$ must come back towards 90° to keep the braking current.
+:::remember **E ∝ N first, then α.**
 ```
 
 ## Four quadrants: the dual converter
@@ -11682,6 +12182,7 @@ No contactor is needed to reverse anything, so the drive can go from motoring to
 A dc drive fed from ac must work in all four quadrants. Choices: two fully controlled converters in series, back to back, in parallel, or two half-controlled converters back to back.
 :::find
 The right arrangement.
+:::idea One bridge can turn the voltage, not the current. A second one, the other way round, does that.
 :::step One full converter
 two voltage polarities but one current direction: I and IV only
 :::step Add a second full converter the other way round (back to back)
@@ -11690,6 +12191,7 @@ it carries the reverse current: II and III as well
 cannot give negative voltage at all
 :::answer
 **Two fully controlled converters connected back to back** (a dual converter). In series or in parallel the same current direction is kept, so nothing is gained.
+:::remember **Dual converter: four quadrants.**
 ```
 
 ## Closed-loop speed control
@@ -11708,12 +12210,14 @@ Why two loops? The speed reference may jump (a start, a reversal) and the motor'
 An armature controlled separately excited dc motor drive with closed-loop speed control has an inner current loop.
 :::find
 Its main use: limit the speed, improve efficiency, limit the peak current, or reduce the steady state speed error.
+:::idea The current is quick and dangerous, so its own loop watches it.
 :::step What the outer loop gives
 a current (torque) reference
 :::step What the inner loop does
 makes the actual current follow that reference, which can be clamped
 :::answer
 **It limits the peak current of the motor to the permissible value** (during starting, braking and sudden load changes). It does not set the speed limit or the steady error; those belong to the speed loop.
+:::remember **Inner loop: limits the current. Outer: speed.**
 ```
 
 ## How the exam asks it
@@ -12085,6 +12589,7 @@ This is the same speed equation as for the converter drive, with $DV_s$ in place
 A 220 V, 20 A, 1000 rpm separately excited motor has $R_a = 2.5$ Ω. It is controlled by a step-down chopper at 1 kHz from a 250 V dc supply.
 :::find
 The duty cycle for the motor to run at 600 rpm with rated torque.
+:::idea As with the converters, only now D sets the voltage.
 :::step Back emf at rated point
 $E = 220 - 20 \times 2.5 = 170$ V
 :::step At 600 rpm (same field), $E \propto$ speed
@@ -12097,6 +12602,7 @@ $V_a = 102 + 20 \times 2.5 = 152$ V
 $152 \div 250 = 0.608$
 :::answer
 **$D = 0.608$.** The 1 kHz frequency does not enter the average: it only decides the ripple. Using 220 V as the supply would give 0.69 (not an option); forgetting $I_aR_a$ gives $102/250 = 0.408$.
+:::remember **D = (E + IR)/V_s.** Source voltage, not motor voltage.
 ```
 
 ```example Worked example 2: duty ratio for half torque
@@ -12104,6 +12610,7 @@ $152 \div 250 = 0.608$
 A separately excited motor has rated armature current 20 A and rated armature voltage 150 V. An ideal chopper switching at 5 kHz from a 200 V supply controls the armature voltage. $L_a = 0.1$ mH, $R_a = 1$ Ω, armature reaction neglected.
 :::find
 The duty ratio for 50 % of rated torque at rated speed and rated field current.
+:::idea Same speed, same E. Half the torque, half the current.
 :::step Back emf at rated speed
 $E = 150 - 20 \times 1 = 130$ V
 :::step Same speed and field, so $E$ stays
@@ -12116,6 +12623,7 @@ $V_a = 130 + 10 \times 1 = 140$ V
 $0.7$
 :::answer
 **$D = 0.7$.** Sense check: at full torque $D$ would be $150/200 = 0.75$; less torque needs a little less voltage, because only the $I_aR_a$ drop falls.
+:::remember **Only the IR part changes.**
 ```
 
 ### Current ripple and the chopping frequency
@@ -12153,6 +12661,7 @@ It is **higher** than $DV_s$ because of the $Et_0$ piece: the motor runs faster 
 A step-down chopper on a dc source $V_s$ feeds a dc motor armature with back emf $E_b$. On an oscilloscope, in every chopping cycle the current increases for time $t_r$, falls to zero over $t_f$, and stays zero for $t_0$.
 :::find
 The average dc voltage across the free-wheeling diode.
+:::idea Three stretches: switch on, diode, nothing. In the last one the motor shows its own emf.
 :::step During $t_r$ (switch on)
 the diode sees $V_s$
 :::step During $t_f$ (diode conducting)
@@ -12163,6 +12672,7 @@ the armature shows only its emf, $E_b$
 $\dfrac{V_st_r + E_bt_0}{t_r + t_f + t_0}$
 :::answer
 **$\dfrac{V_st_r + E_bt_0}{t_r + t_f + t_0}$.** The common slip is to put $E_b$ in the free-wheeling interval: while the diode conducts, it shorts the motor terminals.
+:::remember **V = (V_st_r + E_bt_0)/T.**
 ```
 
 ## Braking with a chopper
@@ -12191,6 +12701,7 @@ Below that speed the emf is too small and regenerative braking fades out.
 A 220 V battery-fed drive has $K\phi = 2$ V s/rad and $R_a = 0.5$ Ω. While running at 600 rpm the motor is to be braked regeneratively with 20 A.
 :::find
 The duty ratio of the step-up chopper and the power returned to the battery.
+:::idea The motor''s voltage is lower than the battery''s. The step-up chopper lifts it.
 :::step Speed in rad/s
 $600 \times 2\pi/60 = 62.83$ rad/s
 :::step Back emf
@@ -12203,6 +12714,7 @@ $1 - D = 115.7/220 = 0.526$, so $D = 0.474$
 $2314$ W
 :::answer
 **$D \approx 0.47$; about 2.3 kW goes back to the battery.** (The armature burns $20^2 \times 0.5 = 200$ W.)
+:::remember **E − IR = (1 − D)V_s.**
 ```
 
 ### Dynamic braking with a chopper-controlled resistor
@@ -12218,12 +12730,14 @@ As the motor slows and its emf falls, $D$ is raised to lower $R_{eff}$ and keep 
 A 10 Ω braking resistor is shunted by a chopper switch working at duty ratio 0.6.
 :::find
 The effective resistance seen by the armature.
+:::idea For part of the time the switch goes round the resistor.
 :::step Fraction of time the resistor carries the current
 $1 - 0.6 = 0.4$
 :::step $R_{eff} = 0.4 \times 10$
 $4$ Ω
 :::answer
 **4 Ω.** At $D = 0$ the full 10 Ω is in circuit; at $D = 1$ the armature is shorted.
+:::remember **R_eff = (1 − D)R.**
 ```
 
 ## Two-quadrant and four-quadrant chopper drives
@@ -12463,6 +12977,7 @@ So there are three handles on the speed, and each needs a different converter:
 A fan driven by a 4-pole, 50 Hz cage motor runs at 1440 rpm on full voltage. Assume, near synchronous speed, motor torque $\propto V^2 s$ and fan torque $\propto N^2$. The ac voltage controller is set to 0.8 of rated voltage.
 :::find
 The approximate new speed.
+:::idea Less voltage needs more slip for the same torque; the fan needs a little less at lower speed.
 :::step Full-voltage slip
 $s_1 = (1500 - 1440)/1500 = 0.04$
 :::step The balance: motor torque $\propto V^2s$ equals fan torque $\propto N^2$; at full voltage
@@ -12477,6 +12992,7 @@ $0.04 \times (1410/1440)^2 = 0.04 \times 0.959 = 0.0384$
 $N \approx 1410$ rpm
 :::answer
 **About 1410 rpm.** With a normal low-slip motor, a 20 % cut in voltage gives only about a 2 % drop in speed. Fan motors meant for voltage control are built with a high-resistance rotor (a large slip at full load) to widen the range; where a really wide range is needed, variable frequency is used.
+:::remember **V²s ∝ N². By trial.** Small effect.
 ```
 
 ## Variable frequency drives
@@ -12509,6 +13025,7 @@ Lower the frequency but keep the voltage, and the flux rises: the iron saturates
 A 400 V, 50 Hz, 4-pole induction motor runs at 1460 rpm at rated torque. It is fed from a V/f drive set to 30 Hz, with the same load torque.
 :::find
 The drive''s output voltage and the motor speed.
+:::idea With the same flux the same torque means the same slip **in rpm**.
 :::step Constant V/f
 $V = 400 \times 30/50 = 240$ V
 :::step New synchronous speed
@@ -12519,6 +13036,7 @@ $1500 - 1460 = 40$ rpm
 $900 - 40 = 860$ rpm
 :::answer
 **240 V and about 860 rpm.** The slip itself has grown ($40/900 = 4.4$ % instead of 2.7 %), but the slip **speed** in rpm is unchanged.
+:::remember **N = N_s,new − 40.**
 ```
 
 ### The motor as a circuit: reactances grow with frequency
@@ -12558,6 +13076,7 @@ Everyday picture: a reactance is like a turnstile that turns faster when the fre
 A 3-phase, star connected 15 kW, 4-pole, 230 V, 50 Hz induction motor draws a locked-rotor current of 50 A at rated conditions. Losses and magnetising current are neglected. It is connected to a 236 V, 57 Hz supply.
 :::find
 The approximate locked-rotor line current.
+:::idea At standstill only the leakage counts, and this grows with f.
 :::step No losses, so no resistance: the locked-rotor impedance is only the leakage reactance, which grows with $f$
 $I \propto V/f$
 :::step Scale the current
@@ -12566,6 +13085,7 @@ $I = 50 \times \dfrac{236}{230} \times \dfrac{50}{57}$
 $50 \times 1.026 \times 0.877 = 45.0$ A
 :::answer
 **About 45.0 A.** The voltage rose by 2.6 % but the frequency (and so the reactance) rose by 14 %, so the current fell. Trap: scaling by the voltage alone gives $50 \times 236/230 = 51.3$ A.
+:::remember **I ∝ V/f.**
 ```
 
 ```example Worked example 4: starting current at 10 Hz with resistance counted
@@ -12573,6 +13093,7 @@ $50 \times 1.026 \times 0.877 = 45.0$ A
 A delta-connected, 400 V (line), 50 Hz, 4-pole cage motor has, per phase referred to the stator, $R_1 = 5.39\ \Omega$, $R_2 = 5.72\ \Omega$, $X_1 = X_2 = 8.22\ \Omega$ (at 50 Hz). The shunt branch is neglected. It is connected to a 100 V (line), 10 Hz supply.
 :::find
 The starting line current.
+:::idea At 10 Hz the reactances are a fifth, but the resistances stay. So R rules now.
 :::step Delta: each phase winding sits across a line voltage
 $V_{ph} = 100$ V
 :::step Scale the reactances: $k = 10/50 = 0.2$
@@ -12587,6 +13108,7 @@ $I_{ph} = 100/11.586 = 8.631$ A
 $I_L = 1.732 \times 8.631 = 14.95$ A
 :::answer
 **About 14.95 A.** At 10 Hz the resistance (11.1 Ω) is much bigger than the shrunken reactance (3.3 Ω): exactly Case 2. Traps: using the 50 Hz reactance (gives 8.73 A), stopping at the phase current (8.63 A), or treating the motor as star connected (4.98 A).
+:::remember **Only X scales with f.**
 ```
 
 ### Torque depends only on the slip frequency
@@ -12621,6 +13143,7 @@ This is the result Worked example 2 used. Two more questions use it.
 A voltage source inverter controls a 3-phase, 50 Hz cage induction motor. Its slip at rated torque is 4 %. The flux is kept at the rated value. Stator resistance and rotational losses are neglected.
 :::find
 The supply frequency that gives twice the rated torque at starting.
+:::idea The torque only asks for the rotor frequency. At start this is the supply frequency.
 :::step Slip frequency at rated torque (on 50 Hz)
 $f_r = sf = 0.04 \times 50 = 2$ Hz
 :::step Constant flux, small $f_r$: torque $\propto f_r$, so twice rated torque needs
@@ -12629,6 +13152,7 @@ $f_r = 2 \times 2 = 4$ Hz
 $f = 4$ Hz
 :::answer
 **4 Hz.** Sense check: a very low frequency gives a big starting torque, because the field now sweeps the still rotor gently, at just the slip frequency the rotor likes, instead of at 50 Hz (where the rotor reactance is large and the rotor current lags badly). Trap: 2 Hz is the frequency for rated torque, not twice rated.
+:::remember **T ∝ f_r; start: f = f_r.**
 ```
 
 ```example Worked example 6: speed after cutting voltage and frequency by 20 %
@@ -12636,6 +13160,7 @@ $f = 4$ Hz
 A 3-phase, 415 V, 50 Hz, 6-pole, 960 rpm, 4 HP cage motor drives a constant-torque load at rated speed on rated supply. The supply voltage and frequency are both reduced by 20 %. Stator leakage impedance and rotational losses are neglected.
 :::find
 The new speed (to the nearest rpm).
+:::idea V/f stays, load stays, so slip speed stays.
 :::step V and f both fall by 20 %, so V/f is unchanged; with no stator impedance the air-gap flux is unchanged
 $\phi$ constant
 :::step Old synchronous speed and slip speed
@@ -12646,6 +13171,7 @@ $N_s = 120 \times 40/6 = 800$ rpm
 $N = 800 - 40 = 760$ rpm
 :::answer
 **760 rpm.** Trap: keeping the slip at 4 % gives $0.96 \times 800 = 768$ rpm. The slip as a fraction grows to $40/800 = 5$ %; the slip speed in rpm stays 40.
+:::remember **40 rpm below the new N_s.**
 ```
 
 ### Maximum torque at starting
@@ -12678,6 +13204,7 @@ $$s_m = \frac{R_2''}{k(X_1 + X_2'')} \qquad T_{max} = \frac{3V_{ph}^2}{2\,\omega
 A 400 V, 50 Hz, 4-pole, 1400 rpm, star connected cage motor has, referred to the stator, $R_r'' = 1.0\ \Omega$ and $X_s = X_r'' = 1.5\ \Omega$. Stator resistance, core and rotational losses are neglected. It is fed from a 3-phase voltage source inverter with constant V/f control.
 :::find
 The line voltage and frequency that give maximum torque at starting.
+:::idea The peak lies at standstill when the reactance has shrunk to the rotor resistance.
 :::step Total reactance at 50 Hz
 $X_s + X_r'' = 3\ \Omega$
 :::step Peak at standstill needs $k \times 3 = R_r'' = 1$
@@ -12688,6 +13215,7 @@ $f = 50/3 = 16.7$ Hz
 $V = 400/3 = 133.3$ V
 :::answer
 **133.3 V at 16.7 Hz.** The 1400 rpm is not needed. Sense check: at 50 Hz the peak is at $s_m = 1/3$ (500 rpm below 1500 rpm); at 16.7 Hz the synchronous speed is 500 rpm, so the peak, still 500 rpm below it, lands on zero speed.
+:::remember **k = R_r/(X_s + X_r), f = 50k, V = V_r·k.**
 ```
 
 ```example Worked example 8: voltage and frequency for maximum starting torque (2)
@@ -12695,6 +13223,7 @@ $V = 400/3 = 133.3$ V
 A 3-phase, 400 V, 4-pole, 50 Hz star connected motor has, referred to the stator, $R_r'' = 1\ \Omega$ and $X_s = X_r'' = 2\ \Omega$. Stator resistance, magnetising reactance and core loss are neglected. It runs on constant V/f control.
 :::find
 The drive''s output voltage and frequency for maximum starting torque.
+:::idea The same with other numbers.
 :::step Total reactance at 50 Hz
 $2 + 2 = 4\ \Omega$
 :::step Peak at standstill: $4k = 1$
@@ -12703,6 +13232,7 @@ $k = 0.25$
 $f = 0.25 \times 50 = 12.5$ Hz, $V = 0.25 \times 400 = 100$ V
 :::answer
 **100 V and 12.5 Hz.** Trap: 200 V, 25 Hz would put the peak at standstill only if the total reactance were 2 Ω, i.e. if only one of the two leakage reactances were counted.
+:::remember **¼: 12.5 Hz and 100 V.**
 ```
 
 ### Braking a variable frequency drive
@@ -12760,6 +13290,7 @@ Diodes pass power only out of the rotor, so speeds **below synchronous** only.
 A slip-ring motor (4-pole, 50 Hz) has a rotor open-circuit line voltage of 400 V at standstill. In its static Kramer drive the inverter is fed from a transformer giving 200 V (line). Drops are neglected.
 :::find
 The firing angle for a speed of 1200 rpm.
+:::idea The slip power is not burnt but sent back to the mains. The inverter''s counter voltage decides how far the motor must slow down.
 :::step Slip
 $s = (1500 - 1200)/1500 = 0.2$
 :::step $s = -(V_2/E_2)\cos\alpha$
@@ -12768,6 +13299,7 @@ $0.2 = -(200/400)\cos\alpha = -0.5\cos\alpha$
 $-0.4$, so $\alpha = 180° - 66.4° = 113.6°$
 :::answer
 **About 114°.** Sense check: the largest slip (α near 180°) would be $200/400 = 0.5$: the transformer ratio is chosen to give just the speed range needed, which keeps the converter small.
+:::remember **sE₂ = −V₂ cos α, α > 90°.**
 ```
 
 **The static Scherbius drive** replaces the one-way diode bridge by a **two-way converter** (a cycloconverter, or two back-to-back bridges). Power can then flow into the rotor as well as out, so the motor can run **above** as well as below synchronous speed. Its modern form is the **doubly-fed induction generator** of most large wind turbines.

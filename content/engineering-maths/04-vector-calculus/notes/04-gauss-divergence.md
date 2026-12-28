@@ -23,52 +23,64 @@ A surface integral measures how much of a vector field passes through a surface,
 Find $\oiint_S \mathbf r\cdot d\mathbf S$ over the sphere of radius $a$ centred at the origin.
 :::given $\nabla\cdot\mathbf r = 3$
 :::find $\iiint 3\,dV$
+:::idea All that goes out through the skin was made inside.
 :::step Divergence theorem.
 $3 \times \tfrac43\pi a^3$
 :::answer $\ans{4\pi a^3}$. Direct check: on the sphere $\mathbf r\cdot\hat{\mathbf n} = a$, and the area is $4\pi a^2$, so the flux is $a \cdot 4\pi a^2$.
+:::remember **∮∮F·dS = ∭∇·F dV.** ∇·r = 3.
 ```
 
 ```example Worked example 2: a constant divergence in a cube
 Find $\iiint_V (\nabla\cdot\mathbf F)\,dV$ for $\mathbf F = 2x\,\mathbf i + 3y\,\mathbf j + z\,\mathbf k$ over the unit cube $0 \le x, y, z \le 1$.
 :::given $\nabla\cdot\mathbf F = 2 + 3 + 1 = 6$
 :::find $6 \times$ volume
+:::idea The same source everywhere: times volume.
 :::answer $\ans{6 \times 1 = 6}$
+:::remember **Constant divergence × volume.**
 ```
 
 ```example Worked example 3: zero divergence
 Find the flux of $\mathbf F = y^2\,\mathbf i + x^2\,\mathbf j + 4\,\mathbf k$ out of any closed surface.
 :::given $F_1$ has no $x$, $F_2$ has no $y$, $F_3$ has no $z$
 :::find $\nabla\cdot\mathbf F$
+:::idea No source inside: as much in as out.
 :::step Divergence.
 $0 + 0 + 0 = 0$
 :::answer $\ans{0}$, for a sphere, a cube or any other closed surface.
+:::remember **Divergence 0 → flux 0.**
 ```
 
 ```example Worked example 4: a divergence that changes
 Find $\oiint \mathbf F\cdot d\mathbf S$ for $\mathbf F = x^2\,\mathbf i + y^2\,\mathbf j + z^2\,\mathbf k$ over the unit cube $0 \le x, y, z \le 1$.
 :::given $\nabla\cdot\mathbf F = 2x + 2y + 2z$
 :::find $\iiint (2x + 2y + 2z)\,dV$
+:::idea It changes, so integrate, one term at a time.
 :::step One term at a time.
 $\displaystyle\iiint 2x\,dV = 2 \cdot \tfrac12 \cdot 1 \cdot 1 = 1$, and the same for $y$ and $z$
 :::answer $\ans{3}$
+:::remember **Each 2x gives 1 in the unit cube.**
 ```
 
 ```example Worked example 5: one face on its own
 For $\mathbf F = x\,\mathbf i + y\,\mathbf j + z\,\mathbf k$, find the flux through the top face $z = 1$ of the unit cube, and then the total flux out of the cube.
 :::given on the top face $\hat{\mathbf n} = \mathbf k$, $z = 1$, area 1
 :::find $\iint z\,dA$ on the top, and $\iiint 3\,dV$
+:::idea For one face only its own part counts.
 :::step Top face.
 $\mathbf F\cdot\mathbf k = z = 1$, so the flux $= 1 \times 1 = 1$
 :::step Whole cube.
 $\nabla\cdot\mathbf F = 3$, volume 1
 :::answer $\ans{1 \text{ through the top}, \; 3 \text{ in total}}$. The three faces through the origin give 0 (on $x = 0$, $\mathbf F\cdot(-\mathbf i) = -x = 0$), and the three far faces give 1 each.
+:::remember **F·n × area.** Gauss is for the whole skin.
 ```
 
 ```example Worked example 6: a cylinder
 Find the flux of $\mathbf F = x\,\mathbf i + y\,\mathbf j$ out of the closed cylinder of radius 2 and height 3.
 :::given $\nabla\cdot\mathbf F = 2$
 :::find $2 \times \pi a^2 h$
+:::idea 2 × volume of the cylinder.
 :::answer $\ans{2 \times \pi \cdot 4 \cdot 3 = 24\pi}$
+:::remember **2·πa²h.**
 ```
 
 ```remember

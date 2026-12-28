@@ -22,6 +22,7 @@ There are three ways to arrange this:
 A thyristor dc chopper; the choice is voltage, current, load or supply commutation.
 :::find
 Which gives the best performance.
+:::idea On DC the current never becomes zero by itself; one must force it.
 :::step Supply commutation
 needs an ac supply that reverses by itself: impossible on dc
 :::step Voltage commutation
@@ -30,6 +31,7 @@ works, but it slams a large reverse voltage on the thyristor, puts up to $2V_s$ 
 the thyristor's current is brought to zero gently by a resonant pulse, it sees only a diode drop in reverse, the load sees no voltage spike, and the capacitor is always left charged the right way
 :::answer
 **Current commutation.** (No official key exists for this old question; current commutation is the usual textbook answer because of the reasons above.)
+:::remember **Current commutation: safe up to the load current, inductor in the pulse.**
 ```
 
 ## Voltage commutation: the circuit and its four stages
@@ -70,12 +72,14 @@ Do not halve it. $CV/(2I)$ is a common slip; the capacitor must lose all of its 
 A voltage-commutated thyristor chopper: commutating capacitor 2 µF, ringing inductor 1 mH, freewheeling diode across the load, 400 Hz, 50% duty cycle, load current almost ripple free at 10 A, input 200 V.
 :::find
 The turn-off time available to the main thyristor.
+:::idea The capacitor stands reversed across the SCR until the load current has emptied it.
 :::step The capacitor starts at the supply voltage
 $V_s = 200$ V
 :::step It discharges linearly at the load current
 $t_c = CV_s/I_o = 2\times10^{-6} \times 200/10$
 :::answer
 $t_c = 40$ **µs**. (The frequency, the duty cycle and the inductor do not enter.)
+:::remember **t_c = CV/I.**
 ```
 
 ```example Worked example 3: a capacitor charged to 50 V
@@ -83,12 +87,14 @@ $t_c = 40$ **µs**. (The frequency, the duty cycle and the inductor do not enter
 A forced-commutated thyristor step-down chopper from 50 V. The 10 µF capacitor is initially charged to 50 V with the polarity that reverse biases $Th_M$ when $Th_A$ is fired. The load current is constant at 10 A.
 :::find
 The turn-off time available to $Th_M$ when $Th_A$ is triggered (µs).
+:::idea Same thing: the load current is steady, so the capacitor empties in a straight line.
 :::step When $Th_A$ fires
 the capacitor is across $Th_M$ in reverse; the 10 A load current flows through it
 :::step Time for the capacitor voltage to reach zero
 $t_c = 10\times10^{-6} \times 50/10$
 :::answer
 **50 µs.** (25 µs is the $CV/2I$ slip.)
+:::remember **Large load current: less time.**
 ```
 
 ## The reapplied dv/dt
@@ -103,6 +109,7 @@ $$\frac{dv}{dt} = \frac{I_o}{C} \le \left(\frac{dv}{dt}\right)_{max} \;\Rightarr
 A chopper from 100 V with main thyristor $T_M$ at duty ratio 0.8 (much larger than the commutation interval), commutating capacitor $C_1$, output filter $L_0$ and an 8 Ω load; ripple in $L_0$ negligible. The maximum allowable reapplied dv/dt on $T_M$ is 50 V/µs.
 :::find
 The theoretical minimum $C_1$.
+:::idea The capacitor also slows the return of the voltage.
 :::step Load current
 $V_o = 0.8 \times 100 = 80$ V, $I_o = 80/8 = 10$ A (steady, because of $L_0$)
 :::step Rate of rise across $T_M$
@@ -111,6 +118,7 @@ $I_o/C_1$
 $C_1 = 10/(50\times10^6)$
 :::answer
 $C_1 = 0.2$ **µF**.
+:::remember **dv/dt = I/C.**
 ```
 
 ## Minimum on time and peak thyristor currents
@@ -136,12 +144,14 @@ $$T_{on,min} = \pi\sqrt{LC} \qquad I_p = V_s\sqrt{\frac CL} \qquad i_{M,max} = I
 A voltage-commutated chopper at 1 kHz drives a dc motor from 250 V. Commutating capacitor 1 µF, ringing inductor 2 mH; load current constant at 10 A.
 :::find
 The minimum time (µs) for which the SCR M should be on.
+:::idea Before the next turn-off the capacitor must have turned its charge round, half a swing.
 :::step The capacitor must swing its charge round first
 half an L-C cycle
 :::step Time
 $\pi\sqrt{2\times10^{-3} \times 1\times10^{-6}} = \pi \times 44.7$ µs
 :::answer
 **140 µs.** (280 µs is the full cycle.)
+:::remember **t_on,min = π√(LC).**
 ```
 
 ```example Worked example 6: peak currents of the main and auxiliary thyristors
@@ -149,6 +159,7 @@ $\pi\sqrt{2\times10^{-3} \times 1\times10^{-6}} = \pi \times 44.7$ µs
 A voltage-commutated chopper from 200 V at 500 Hz: capacitor 0.1 µF, ringing inductor 1 mH with its diode, maximum load current 10 A.
 :::find
 The maximum currents through the main (M) and auxiliary (A) thyristors.
+:::idea The main SCR carries load and ringing current together.
 :::step Ringing peak
 $I_p = 200\sqrt{0.1\times10^{-6}/10^{-3}} = 200 \times 0.01 = 2$ A
 :::step Main thyristor
@@ -157,6 +168,7 @@ $10 + 2 = 12$ A
 only the load current while C recharges: 10 A
 :::answer
 $i_{M,max} = 12$ **A** and $i_{A,max} = 10$ **A**.
+:::remember **I_M = I + V√(C/L); I_A = I.**
 ```
 
 ```example Worked example 7: peak current with a larger capacitor
@@ -164,12 +176,14 @@ $i_{M,max} = 12$ **A** and $i_{A,max} = 10$ **A**.
 A chopper from 200 V: main thyristor S1, auxiliary S2, commutating capacitor 2 µF, commutating inductor 200 µH, load current 20 A, duty ratio 0.5.
 :::find
 The peak current through S1.
+:::idea A larger C rings harder.
 :::step Ringing peak
 $200\sqrt{2\times10^{-6}/200\times10^{-6}} = 200 \times 0.1 = 20$ A
 :::step Add the load current
 $20 + 20$
 :::answer
 **40 A.** (The duty ratio does not enter.)
+:::remember **I_p = V√(C/L).**
 ```
 
 ## Output voltage with the commutation interval
@@ -194,6 +208,7 @@ $$V_o = \frac{V_s\,(T_{on} + 2t_c)}{T} \qquad 2t_c = \frac{2CV_s}{I_o}$$
 The chopper of Worked example 5 (250 V, 1 kHz, 1 µF, 2 mH, 10 A), with M on for its minimum time.
 :::find
 The average output voltage.
+:::idea Even at the shortest pulse some voltage gets through, also while the capacitor recharges.
 :::step On interval
 140 µs at 250 V: area $250 \times 140\times10^{-6} = 35$ mV·s
 :::step Commutation interval
@@ -202,6 +217,7 @@ $2t_c = 2 \times 10^{-6} \times 250/10 = 50$ µs; the load voltage falls from 50
 $(35 + 12.5)\times10^{-3}/10^{-3}$
 :::answer
 **47.5 V.** (35 V forgets the commutation interval.)
+:::remember **V_o = V·f·(t_on + 2CV/I).**
 ```
 
 ## Current commutation
@@ -227,6 +243,7 @@ $$\omega = \frac1{\sqrt{LC}} \qquad I_p = V_C\sqrt{\frac CL} \qquad t_c = \frac{
 A current-commutated chopper from 230 V: capacitor 10 µF, inductor 25.28 µH, load current constant at 10 A. $Th_M$ is on; $Th_{AUX}$ is triggered at $t = 0$.
 :::find
 The interval in which $Th_M$ turns off.
+:::idea The ring current first runs the wrong way for it; only in its second half does it eat up the load current.
 :::step Ringing
 $\sqrt{LC} = \sqrt{25.28\times10^{-6} \times 10\times10^{-6}} = 15.9$ µs; half cycle $= \pi \times 15.9 = 50$ µs
 :::step Ring current peak
@@ -237,6 +254,7 @@ the current goes through $Th_{AUX}$ and reverses the capacitor; $Th_M$ still car
 the current flows back through $Th_M$; $Th_M$'s current $10 - 145\sin\omega t'$ reaches zero after $t' = 15.9 \times \sin^{-1}(10/145) = 1.1$ µs
 :::answer
 At about 51 µs, so **between 50 µs and 75 µs**.
+:::remember **After T/2 + a bit more.**
 ```
 
 ## How the exam asks it

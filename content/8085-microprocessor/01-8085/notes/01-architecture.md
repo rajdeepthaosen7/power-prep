@@ -48,6 +48,7 @@ A **register** is a tiny, very fast store inside the processor. The 8085 has the
 The 8085 is executing a 3-byte instruction stored at 2000H, 2001H and 2002H. What does PC hold once the whole instruction has been fetched?
 :::given $\given{\text{instruction at } 2000H\text{–}2002H}$
 :::find $\find{PC}$
+:::idea The program counter is a finger on the next line to read. It moves on by one with every byte read.
 :::step First byte fetched from 2000H, PC moves on by 1.
 $PC = 2001H$
 :::step Second byte fetched, PC moves on by 1.
@@ -56,6 +57,7 @@ $PC = 2002H$
 $PC = 2003H$
 :::answer $\ans{PC = 2003H}$, the address of the **next** instruction.
 Sense check: a 3-byte instruction moves PC by 3, from 2000H to 2003H.
+:::remember **PC always shows the next byte.**
 ```
 
 ## The three buses
@@ -93,6 +95,7 @@ The 8085 has only 40 pins, so the lower 8 address lines and the 8 data lines sha
 MVI A, 32H takes 7 T-states. How long does it take on an 8085 running at 3 MHz?
 :::given $\given{7\ \text{T-states}}$, clock $\given{3\ \text{MHz}}$
 :::find time $\find{t}$
+:::idea One tick of the clock is one T-state. Count the ticks.
 :::step One T-state is one clock period.
 $T = \dfrac{1}{3 \times 10^6}\ \text{s}$
 :::step Work it out.
@@ -103,6 +106,7 @@ $t = 7 \times 0.333\ \mu\text{s}$
 $t = 2.33\ \mu\text{s}$
 :::answer $\ans{t \approx 2.33\ \mu\text{s}}$
 Sense check: a few T-states of a third of a microsecond each give a couple of microseconds.
+:::remember **time = T-states/f.**
 ```
 
 ## HLT, HOLD and the other control pins

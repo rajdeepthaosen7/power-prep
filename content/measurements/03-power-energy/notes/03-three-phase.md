@@ -58,6 +58,7 @@ $$\tan\phi = \sqrt3\,\frac{W_1 - W_2}{W_1 + W_2}, \qquad Q = \sqrt3\,(W_1 - W_2)
 A balanced load takes 20 A at 415 V (line values) with a power factor angle of 30° lagging. What do the two wattmeters read?
 :::given $\given{V_L = 415}$ V, $\given{I_L = 20}$ A, $\given{\phi = 30°}$
 :::find $W_1$ and $W_2$
+:::idea One meter sees the angle 30° smaller, the other 30° larger.
 :::step Multiply volts and amperes.
 $415 \times 20 = 8300$
 :::step First angle: $30° - 30° = 0°$.
@@ -66,6 +67,7 @@ $W_1 = 8300 \times \cos0° = 8300$ W
 $W_2 = 8300 \times \cos60° = 4150$ W
 :::answer $\ans{8300\ \text{W and } 4150\ \text{W}}$
 One is exactly twice the other. Keep this in mind for the next section.
+:::remember **V_L I_L cos(30° ∓ φ). φ = 30°: 2 to 1.**
 ```
 
 ## How the readings change with power factor
@@ -91,6 +93,7 @@ When a meter goes backwards, reverse one of its coils, read it, and count that r
 $W_1 = 250$ W, $W_2 = 100$ W (balanced load).
 :::find
 Power factor.
+:::idea The two readings only differ because of φ. So their difference over their sum tells the pf.
 :::step Difference and sum
 $\dfrac{250 - 100}{250 + 100} = \dfrac{150}{350} = 0.4286$
 :::step Multiply by $\sqrt3$
@@ -101,6 +104,7 @@ $36.6^\circ$
 $0.803$
 :::answer
 pf = 0.803. (Total power 350 W.)
+:::remember **tan φ = √3(W₁ − W₂)/(W₁ + W₂).**
 ```
 
 ```example Readings from power and pf
@@ -108,6 +112,7 @@ pf = 0.803. (Total power 350 W.)
 Balanced load: 5 kW at pf 0.707 ($\phi = 45^\circ$, $\tan\phi = 1$).
 :::find
 Each reading.
+:::idea Sum and difference are known, so each is half of their sum and difference.
 :::step Sum
 $W_1 + W_2 = 5$ kW
 :::step From $\tan\phi$: $W_1 - W_2 = (W_1 + W_2)\tan\phi/\sqrt3$
@@ -118,6 +123,7 @@ $W_1 = (5 + 2.887)/2 = 3.94$ kW
 $W_2 = 5 - 3.94 = 1.06$ kW
 :::answer
 3.94 kW and 1.06 kW.
+:::remember **pf 1: equal. pf 0.5: one shows zero.**
 ```
 
 ## Reactive power with one wattmeter

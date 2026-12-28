@@ -36,6 +36,7 @@ The area under the stress curve is the voltage, because voltage is stress added 
 Core radius 1 cm, sheath radius 2.5 cm, safe peak stress 60 kV/cm. Graded cable: inner layer $\varepsilon_r = 5$ up to 1.25 cm, outer layer $\varepsilon_r = 4$ (from example 1). Ungraded cable: one material, same size. Take $\ln 1.25 = 0.223$, $\ln 2 = 0.693$, $\ln 2.5 = 0.916$.
 :::find
 Safe working voltage of each.
+:::idea In a plain cable only the innermost layer works hard. Grading lets the outer ones work too.
 :::step Ungraded: $V = g_{\max}\,r\ln(R/r)$
 $60 \times 1 \times 0.916 = 55.0$ kV
 :::step Graded, layer 1: peak 60 at $r = 1$
@@ -46,6 +47,7 @@ $V_2 = 60 \times 1.25 \times \ln 2 = 52.0$ kV
 $13.4 + 52.0 = 65.4$ kV
 :::answer
 Grading raises the safe voltage from **55 kV** to about **65 kV**, nearly 19% more, from the same size of cable.
+:::remember **V = Σ g·r·ln: each layer from its own inner radius.**
 ```
 
 ## Intersheath grading
@@ -63,6 +65,7 @@ One kind of insulation is used, but thin **metallic intersheaths** are placed in
 A 66 kV cable (core to sheath) has core radius 1 cm and sheath radius 2.5 cm. One intersheath is placed at 1.5 cm. Take $\ln 1.5 = 0.405$ and $\ln(2.5/1.5) = 0.511$.
 :::find
 The voltage to hold the intersheath at, so the two layers have equal peak stress, and that peak.
+:::idea A thin metal tube held at a chosen voltage makes both layers bear equally.
 :::step Peak in each layer: $V_a / (1 \times 0.405)$ and $V_b / (1.5 \times 0.511)$
 Equal peaks mean $V_a / 0.405 = V_b / 0.766$
 :::step With $V_a + V_b = 66$
@@ -71,6 +74,7 @@ $V_a = 66 \times \dfrac{0.405}{0.405 + 0.766} = 22.8$ kV, $V_b = 43.2$ kV
 $22.8 / 0.405 = 56.3$ kV/cm
 :::answer
 The intersheath is held at **43.2 kV** (66 − 22.8). The peak stress falls from **72 kV/cm** (ungraded, lesson 3 example 2) to about **56 kV/cm**.
+:::remember **V_a/(r ln) = V_b/(r₁ ln), V_a + V_b = V.**
 ```
 
 ```remember
@@ -84,9 +88,11 @@ The intersheath is held at **43.2 kV** (66 − 22.8). The peak stress falls from
 A cable has a core of radius 1 cm and two insulation layers: inner $\varepsilon_r = 5$, outer $\varepsilon_r = 4$. The maximum stress must be the same in both layers. Find the radius where the outer layer starts.
 :::given $\given{r = 1\ \text{cm}},\ \given{\varepsilon_1 = 5},\ \given{\varepsilon_2 = 4}$
 :::find $r_1$
+:::idea The high ε goes inside, where the field crowds.
 :::step Equal maximum stress: $\varepsilon_1 r = \varepsilon_2 r_1$.
 $5 \times 1 = 4 \times r_1$
 :::answer $\ans{r_1 = 1.25\ \text{cm}}$
+:::remember **ε₁r = ε₂r₁ (same safe stress).**
 ```
 
 ```watchout

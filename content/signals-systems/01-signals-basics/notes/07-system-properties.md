@@ -52,6 +52,7 @@ Why is a memoryless system always causal? It reads only $x(t)$, and $t$ is not l
 Test causality of $y(t) = \displaystyle\int_{-\infty}^{-2t} x(\tau)\,d\tau$.
 :::given upper limit $-2t$
 :::find causal or not
+:::idea Does it ever need to know the future? One bad moment is enough.
 :::step Try a negative time, $t = -1$.
 upper limit $= -2 \times (-1) = +2$
 $y(-1)$ needs $x$ up to time 2
@@ -59,12 +60,14 @@ $y(-1)$ needs $x$ up to time 2
 $2 > -1$: input from the future is needed
 :::answer $\ans{\text{non-causal}}$
 **Tip:** for integrals, check the upper limit against $t$ at a negative time and at a positive time.
+:::remember **Test t = −1: −2t is +2.**
 ```
 
 ```example Reading a discrete system
 Is $y[n] = x[n] - 2x[n - 1] + x[n + 3]$ causal? Does it have memory?
 :::given three terms with arguments $n$, $n - 1$, $n + 3$
 :::find causal? memory?
+:::idea Compare each bracket with n.
 :::step Compare each argument with $n$.
 $n \le n$: fine; $n - 1 \le n$: fine
 $n + 3 > n$ for every $n$: future
@@ -72,6 +75,7 @@ $n + 3 > n$ for every $n$: future
 yes, $n - 1$ and $n + 3$
 :::answer $\ans{\text{non-causal, with memory}}$
 One bad term spoils causality, however harmless the others are.
+:::remember **n + 3 → future → not causal.**
 ```
 
 ## 3. Linearity
@@ -114,6 +118,7 @@ Note that zero-in-zero-out is a **necessary** test, not a sufficient one: $y = x
 Is $y(t) = \max(0, x(t))$ linear? (It passes positive values and blocks negative ones, like an ideal diode.)
 :::given $y = \max(0, x)$
 :::find linear or not
+:::idea Turn the input upside down. Does the output just turn too?
 :::step Try homogeneity with $a = -1$ and $x(t) = 1$.
 $x = 1$ gives $y = \max(0, 1) = 1$
 $-x = -1$ gives $\max(0, -1) = 0$
@@ -121,12 +126,14 @@ $-x = -1$ gives $\max(0, -1) = 0$
 $0 \ne -1$
 :::answer $\ans{\text{non-linear}}$
 **One counter-example is enough** to prove a system non-linear.
+:::remember **One counter-example is enough.**
 ```
 
 ```example Proving linearity in full
 Show that $y(t) = t\,x(t - 1)$ is linear.
 :::given $y(t) = t\,x(t - 1)$
 :::find check $a x_1 + b x_2 \to a y_1 + b y_2$
+:::idea Mix first and then process, or process and then mix: the same?
 :::step Outputs for $x_1$ and $x_2$ alone.
 $y_1(t) = t\,x_1(t - 1)$, $y_2(t) = t\,x_2(t - 1)$
 :::step Route A: feed $x_3 = a x_1 + b x_2$.
@@ -136,6 +143,7 @@ $= a\,t\,x_1(t - 1) + b\,t\,x_2(t - 1)$
 $a y_1 + b y_2 = a\,t\,x_1(t - 1) + b\,t\,x_2(t - 1)$
 :::answer $\ans{y_3 = a y_1 + b y_2:\ \text{linear}}$
 The factor $t$ and the shift came along unchanged in both routes.
+:::remember **A factor t does no harm to linearity.**
 ```
 
 ## 4. Time invariance
@@ -171,6 +179,7 @@ Things that **do not** spoil time invariance: squaring or any other function of 
 Is $y(t) = x(2t)$ time-invariant?
 :::given $y(t) = x(2t)$
 :::find TI or not
+:::idea Delay before or after: does it come out the same?
 :::step Feed the delayed input $x_2(t) = x(t - t_0)$. The system replaces $t$ by $2t$ **inside** $x_2$.
 $y_2(t) = x_2(2t) = x(2t - t_0)$
 :::step Delay the original output by $t_0$ (replace $t$ by $t - t_0$ everywhere).
@@ -179,6 +188,7 @@ $y(t - t_0) = x(2(t - t_0)) = x(2t - 2t_0)$
 $x(2t - t_0) \ne x(2t - 2t_0)$
 :::answer $\ans{\text{time-varying}}$
 The system squeezes time about $t = 0$, so it cares where "zero" is.
+:::remember **x(2t): time-varying. Put t₀ only into x's own t.**
 ```
 
 ![x(2t) with a pulse on 0 to 2. Delaying the output by 2 puts the pulse on 2 to 3 (green). Delaying the input by 2 first and then squeezing puts it on 1 to 2 (red). The two routes disagree, so the system is time-varying](fig:sg1-ti-x2t)
@@ -187,6 +197,7 @@ The system squeezes time about $t = 0$, so it cares where "zero" is.
 Is $y[n] = n\,x[n]$ time-invariant?
 :::given $y[n] = n\,x[n]$; delay $n_0$
 :::find TI or not
+:::idea The factor n is a clock that does not wait.
 :::step Route 1: feed the delayed input $x[n - n_0]$. The system multiplies by the current $n$.
 $y_2[n] = n\,x[n - n_0]$
 :::step Route 2: delay the original output (replace $n$ by $n - n_0$ everywhere).
@@ -195,12 +206,14 @@ $y[n - n_0] = (n - n_0)\,x[n - n_0]$
 route 1: $5\,x[4]$; route 2: $4\,x[4]$
 :::answer $\ans{\text{time-varying}}$
 The multiplier is a clock reading, and the clock does not get delayed with the input.
+:::remember **n or t outside of x → time-varying.**
 ```
 
 ```example Worked example 4: a running average with a weight
 Is $y(t) = e^{-t}\displaystyle\int_{-\infty}^{t} e^{\tau}x(\tau)\,d\tau$ linear, time-invariant and causal?
 :::given $y(t) = e^{-t}\int_{-\infty}^{t} e^{\tau}x(\tau)\,d\tau$
 :::find the three properties
+:::idea Take the outer factor inside and only t − τ is left.
 :::step Linear: $x$ appears to the first power inside an integral, multiplied by functions of time only.
 linear
 :::step Causal: the integral stops at $t$.
@@ -211,12 +224,14 @@ the weight depends only on the gap $t - \tau$ ("how long ago"), not on clock tim
 so a delayed input gives the same output delayed: time-invariant
 :::answer $\ans{\text{linear, time-invariant and causal}}$
 **Lesson:** a factor of $t$ outside an integral does not always mean time-varying; combine it with the inside first. (This is an RC low-pass filter with $RC = 1$ s.)
+:::remember **Depends on t − τ only → LTI.**
 ```
 
 ```example Differential equations
 Classify (a) $\dfrac{dy}{dt} + 3y = x(t)$, starting at rest, and (b) $\dfrac{dy}{dt} + t\,y = x(t)$, starting at rest.
 :::given two first-order equations
 :::find linear? time-invariant?
+:::idea In an equation look at the coefficients.
 :::step (a) Every term is first power in $y$ or $x$, and the system starts at rest.
 linear
 :::step (a) The coefficients 1 and 3 do not change with time.
@@ -227,6 +242,7 @@ linear
 time-varying
 :::answer $\ans{(a)\ \text{LTI};\ (b)\ \text{linear, time-varying}}$
 A circuit whose R, L and C values are fixed gives constant coefficients; that is why ordinary circuits are LTI.
+:::remember **Fixed: time-invariant. With t: varying. y², sin y: non-linear.**
 ```
 
 ## 5. Stability (BIBO)
@@ -264,6 +280,7 @@ Some more, with the reason:
 Is $y[n] = x[0] + \tfrac12 x[1] + \tfrac14 x[2] + \dots + \tfrac{1}{2^n}x[n]$ BIBO stable?
 :::given weights $1, \tfrac12, \tfrac14, \dots$
 :::find stable or not
+:::idea The weights halve each time, so the sum has an end.
 :::step Bounded input: $|x[k]| \le M$ for every $k$.
 $|y[n]| \le M\left(1 + \tfrac12 + \tfrac14 + \dots + \tfrac{1}{2^n}\right)$
 :::step The bracket is part of a geometric series that never reaches 2.
@@ -272,12 +289,14 @@ $1 + \tfrac12 + \tfrac14 + \dots < 2$
 $|y[n]| < 2M$
 :::answer $\ans{\text{BIBO stable}}$
 Without the halving weights ($y[n] = x[0] + \dots + x[n]$), the input $x = 1$ gives $y[n] = n + 1 \to \infty$: unstable.
+:::remember **Bounded: Σ|weights| finite.**
 ```
 
 ```example A product of samples
 Is $y[n] = x[n]\,x[n - 2]$ stable? Is it linear? Time-invariant?
 :::given $y[n] = x[n]\,x[n - 2]$
 :::find three properties
+:::idea A product of two samples: double the input, four times the output.
 :::step Stability: assume $|x| \le M$.
 $|y[n]| = |x[n]|\,|x[n - 2]| \le M \times M = M^2$
 stable
@@ -287,6 +306,7 @@ non-linear
 :::step Time invariance: no $n$ outside $x$, and only constant shifts inside.
 time-invariant
 :::answer $\ans{\text{stable, non-linear, time-invariant}}$
+:::remember **Stable, but not linear.**
 ```
 
 ## 6. Invertibility
@@ -345,6 +365,7 @@ How to read the sampler's row: it is **linear** (sampling a sum gives the sum of
 Classify $y(t) = 4x(t - 3) + x(t)$ (initially nothing stored).
 :::given $y(t) = 4x(t - 3) + x(t)$
 :::find memory, causal, linear, TI, stable
+:::idea Go through the five questions one by one.
 :::step Memory: uses $x(t - 3)$.
 has memory
 :::step Causal: arguments $t - 3$ and $t$, both $\le t$.
@@ -356,6 +377,7 @@ time-invariant
 :::step Stable: $|y| \le 4M + M$.
 $|y| \le 5M$: stable
 :::answer $\ans{\text{memory, causal, linear, time-invariant, stable}}$
+:::remember **Memory, future, factor, clock, bound.**
 ```
 
 ## How the exam asks it

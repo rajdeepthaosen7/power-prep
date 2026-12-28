@@ -37,6 +37,7 @@ In a bridge, $P = 4$ Ω (A–C), $Q = 8$ Ω (C–B), $R = 6$ Ω (A–D). Find $S
 $\given{P = 4}$, $\given{Q = 8}$, $\given{R = 6}$ Ω.
 :::find
 $\find{S}$.
+:::idea Nothing flows in the middle when both mid-points are at the same height. That needs the same ratio on both sides.
 :::step Balance: $PS = QR$
 $4S = 8\times6$
 :::step Multiply
@@ -45,6 +46,7 @@ $4S = 48$
 $S = \ans{12\ \Omega}$
 :::answer
 12 Ω. Ratio check: $P/Q = 4/8 = 0.5$ and $R/S = 6/12 = 0.5$ ✓.
+:::remember **P/Q = R/S.**
 ```
 
 ```example Wheatstone bridge
@@ -53,12 +55,14 @@ A Wheatstone bridge is balanced when $P/Q = R/S$. With $P = 1$ kΩ, $Q = 100$ Ω
 $\given{P = 1000}$, $\given{Q = 100}$, $\given{S = 47}$ Ω.
 :::find
 $\find{R}$.
+:::idea The ratio arms say "ten times". So the unknown is ten times the known one.
 :::step $R = S\times\dfrac{P}{Q}$
 $47\times\dfrac{1000}{100}$
 :::step The ratio arm gives 10
 $47\times10 = \ans{470\ \Omega}$
 :::answer
 470 Ω. This is how a Wheatstone bridge measures resistance: the ratio arms $P/Q$ multiply the known $S$.
+:::remember **Unknown = known × ratio.**
 ```
 
 ## What to do with a balanced bridge
@@ -78,6 +82,7 @@ All five resistors of a bridge are 10 Ω.
 $\given{P = Q = R = S = 10}$ Ω, middle $\given{10\ \Omega}$.
 :::find
 $\find{R_{AB}}$.
+:::idea Equal arms: surely balanced. The middle one sleeps, so take it out.
 :::step Balance: $10\times10 = 10\times10$
 balanced
 :::step Remove the middle: each path $10 + 10$
@@ -86,6 +91,7 @@ $20\ \Omega$
 $\ans{10\ \Omega}$
 :::answer
 10 Ω. Check by shorting the middle: $(10 \parallel 10) + (10 \parallel 10) = 5 + 5 = 10$ Ω ✓.
+:::remember **Balanced: cut or short the middle, same answer.**
 ```
 
 ```example Current in the middle of a balanced bridge (GATE 2009 type)
@@ -94,6 +100,7 @@ A bridge has 1 kΩ in all four arms and 2 kΩ in the middle branch, with 6 V acr
 Arms $\given{1}$ kΩ each, middle $\given{2}$ kΩ, $\given{6}$ V.
 :::find
 The current in the $\find{2\text{ k}\Omega}$.
+:::idea Two equal halves on each side, so both mid-points sit at 3 V. Without a difference no current, whatever the resistor.
 :::step Balance: $1\times1 = 1\times1$
 balanced
 :::step So C and D are at the same potential; voltage across the middle
@@ -102,6 +109,7 @@ $0$ V
 $\ans{0\text{ mA}}$
 :::answer
 0 mA. The 2 kΩ value and the 6 V supply are both distractors.
+:::remember **First test the balance; the rest may be a trap.**
 ```
 
 ```example A balanced bridge with unequal arms
@@ -110,6 +118,7 @@ Arms 2 Ω (A–C) and 4 Ω (C–B) on one path, 3 Ω (A–D) and 6 Ω (D–B) on
 $\given{P = 2}$, $\given{Q = 4}$, $\given{R = 3}$, $\given{S = 6}$ Ω; middle $\given{5\ \Omega}$.
 :::find
 $\find{R_{AB}}$.
+:::idea The arms are unequal, but the ratio 2 : 4 equals 3 : 6. That is enough for balance.
 :::step Products of opposite arms: $2\times6$ and $4\times3$
 $12 = 12$: balanced
 :::step Open the middle: paths $2 + 4$ and $3 + 6$
@@ -120,6 +129,7 @@ $\ans{3.6\ \Omega}$
 $1.2 + 2.4 = 3.6\ \Omega$ ✓
 :::answer
 3.6 Ω either way; the 5 Ω does not enter.
+:::remember **The ratio counts, not equal values.**
 ```
 
 ## Voltage between the middle points of an unbalanced bridge
@@ -132,6 +142,7 @@ If the bridge is not balanced and the middle is **open** (just two terminals to 
 $\given{10}$ V; left $\given{10}$, $\given{20}$ Ω; right $\given{30}$, $\given{40}$ Ω.
 :::find
 $\find{V_{AB}}$.
+:::idea Two dividers side by side on the same supply. Work out each mid-point alone, then subtract.
 :::step Take the − end as 0 V. Left mid-point: the 20 Ω below it, $10\times\dfrac{20}{30}$
 $V_A = 6.67$ V
 :::step Right mid-point: the 40 Ω below it, $10\times\dfrac{40}{70}$
@@ -140,6 +151,7 @@ $V_B = 5.71$ V
 $V_{AB} = 6.67 - 5.71 \approx \ans{0.95\text{ V}}$
 :::answer
 About 0.95 V. Without a calculator: $\tfrac23 - \tfrac47 = \tfrac{14 - 12}{21} = \tfrac{2}{21}$, and $10\times\tfrac{2}{21} \approx 0.95$.
+:::remember **V_AB = V_A − V_B, both from the − end.**
 ```
 
 If the middle branch has a resistor and the bridge is unbalanced, use star–delta (lesson 5), Thevenin (Chapter 4) or node analysis (Chapter 3).
@@ -168,6 +180,7 @@ A 5 V source is on the left side of a square (top-left corner + at 5 V, bottom-l
 Left corners $\given{5}$ V and $\given{0}$ V; sides and diagonals $\given{1\ \Omega}$; right side $\given{2\ \Omega}$.
 :::find
 The current $\find{i}$ in the 2 Ω.
+:::idea Each right corner is pulled by the same resistor towards 5 V and towards 0 V: a tug of war without a winner. Both stand at 2.5 V.
 :::step Top-right corner: joined to the 5 V corner (top side) and to the 0 V corner (a diagonal), each by 1 Ω
 equal pull both ways
 :::step Bottom-right corner: joined to the 0 V corner (bottom side) and to the 5 V corner (the other diagonal), each by 1 Ω
@@ -180,6 +193,7 @@ $0$ V
 $\ans{0}$
 :::answer
 $i = 0$. Both right corners are at 2.5 V, so the 2 Ω has nothing to drive a current, and connecting it changes nothing.
+:::remember **Take out the asked branch and compare its two ends.**
 ```
 
 ![The crossed square: each right corner is tied by equal resistors to 5 V and 0 V, so both sit at 2.5 V and the 2 Ω carries nothing](fig:c2-crossed-square)
@@ -190,6 +204,7 @@ Four equal resistors $R$ form the sides of a square ABCD, and two more $R$ form 
 Six equal resistors $\given{R}$; every corner joined to every other corner.
 :::find
 $\find{R_{AB}}$.
+:::idea C and D are in the same position towards A and B: swap them and nothing changes. So they have equal voltage and the piece between them is useless.
 :::step C and D are each joined to A by one $R$ and to B by one $R$. Swapping C and D leaves the network unchanged
 $V_C = V_D$
 :::step So the C–D resistor carries nothing: remove it. What is left: A–B direct, A–C–B, A–D–B
@@ -202,6 +217,7 @@ $R \parallel R = \ans{R/2}$
 $\ans{2\ \Omega}$
 :::answer
 $R_{AB} = R/2$, which is 2 Ω for 4 Ω resistors. C and D both sit at $V/2$, half-way between A and B.
+:::remember **Symmetry: equal points, no current between them.**
 ```
 
 ![Square with both diagonals: C and D look the same from A and B, so both sit at V/2 and the C–D resistor carries nothing](fig:c2-k4)
@@ -229,6 +245,7 @@ Twelve 6 Ω resistors form the edges of a cube. Find the resistance between diag
 Twelve edges of $\given{R = 6\ \Omega}$.
 :::find
 $\find{R_{AB}}$ across the cube's long diagonal.
+:::idea The current splits into 3 equal streams, then 6, then 3 again. Points with the same share are at the same level, so join them.
 :::step A to the three blue corners: 3 edges in parallel, $6/3$
 $2\ \Omega$
 :::step Blue to orange: 6 edges in parallel, $6/6$
@@ -239,6 +256,7 @@ $2\ \Omega$
 $\ans{5\ \Omega}$
 :::answer
 5 Ω, which is $\tfrac56\times6$ ✓.
+:::remember **Cube, far corners: R(⅓ + ⅙ + ⅓) = ⅚R.**
 ```
 
 **For interest: other pairs of corners.** Two more cube results are sometimes asked; both come from symmetry.

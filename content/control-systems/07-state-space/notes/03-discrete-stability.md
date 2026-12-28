@@ -63,6 +63,7 @@ What if the roots are complex, $r = \rho\angle\pm\theta$ (size $\rho$, angle $\t
 $y[k + 2] - 1.1y[k + 1] + 0.3y[k] = 0$, $y[0] = 1$, $y[1] = 1$.
 :::find
 The roots, the verdict, and the first few values as a check.
+:::idea Each step multiplies by r. If |r| < 1 it shrinks.
 :::step Characteristic equation
 $r^2 - 1.1r + 0.3 = 0$
 :::step Two numbers with sum 1.1 and product 0.3
@@ -77,6 +78,7 @@ $0.88 - 0.3 = 0.58$
 $0.638 - 0.24 = 0.398$
 :::answer
 $\ans{\text{stable}}$: roots 0.5 and 0.6, both inside $|r| < 1$, and the values 1, 1, 0.8, 0.58, 0.398 are indeed shrinking ✓.
+:::remember **Discrete: stable inside the unit circle.**
 ```
 
 ## Just enough z-transform
@@ -121,6 +123,7 @@ If the equation is written with delays, like $y[k] - 0.5y[k - 1] = u[k]$, you ge
 A causal system: $y[k] - 2a\,y[k - 1] + a^2y[k - 2] = u[k] - a\,u[k - 1]$. It is known to be **unstable**.
 :::find
 What must be true of $a$?
+:::idea Cancel first, then look at what is left.
 :::step Transform (each delay gives $z^{-1}$)
 $H(z) = \dfrac{1 - az^{-1}}{1 - 2az^{-1} + a^2z^{-2}}$
 :::step Multiply top and bottom by $z^2$
@@ -131,6 +134,7 @@ $H(z) = \dfrac{z}{z - a}$: one pole at $z = a$
 $|a| \ge 1$
 :::answer
 $\ans{|a| \ge 1}$. Always cancel common factors first; here the double pole and the single pole give the same condition, but in general they need not.
+:::remember **Pole at a: unstable if |a| ≥ 1.**
 ```
 
 ## Why the unit circle? The map $z = e^{sT}$
@@ -171,6 +175,7 @@ Some landmarks worth knowing:
 $T = 0.1$ s. Continuous poles: (a) $s = -10$; (b) $s = +5$.
 :::find
 The matching $z$ poles and their verdict.
+:::idea The left half-plane is wrapped up into the circle.
 :::step (a) $sT = -10\times0.1$
 $-1$
 :::step (a) $z = e^{-1}$
@@ -181,6 +186,7 @@ $0.5$
 $1.65$, outside the circle
 :::answer
 (a) $\ans{z = 0.368}$, stable; (b) $\ans{z = 1.65}$, unstable. The verdicts agree with the $s$-plane, as they must.
+:::remember **z = e^(sT).**
 ```
 
 ```example Mapping a complex pair
@@ -188,6 +194,7 @@ $1.65$, outside the circle
 $T = 0.2$ s, $s = -3.466 \pm j7.854$.
 :::find
 $z$.
+:::idea The real part gives the size, the imaginary part the angle.
 :::step Size: $e^{\sigma T}$ with $\sigma T = -3.466\times0.2$
 $e^{-0.693} = 0.5$
 :::step Angle: $\omega T = 7.854\times0.2$
@@ -196,6 +203,7 @@ $1.571$ rad $= 90^\circ$
 $z = \pm j0.5$
 :::answer
 $\ans{z = \pm j0.5}$: inside the circle (stable), and the response turns by a quarter turn per sample (a decaying oscillation that repeats every 4 samples).
+:::remember **|z| = e^(σT), ∠z = ωT.**
 ```
 
 ## Pole positions and the sequences they give
@@ -230,6 +238,7 @@ Put the poles in the $z$-plane and read the response from them. The size $|z|$ s
 $z^3 - 0.2z^2 - 0.25z + 0.05 = 0$.
 :::find
 Is the system stable?
+:::idea Look for pairs before you use a big method.
 :::step Group the terms in pairs
 $z^2(z - 0.2) - 0.25(z - 0.2)$
 :::step Take out $(z - 0.2)$
@@ -238,6 +247,7 @@ $(z - 0.2)(z^2 - 0.25)$
 $z = 0.2,\ +0.5,\ -0.5$
 :::answer
 $\ans{\text{stable}}$: all three roots have size below 1.
+:::remember **All |z| < 1.**
 ```
 
 ### Test 2: the Jury conditions for a second-order equation
@@ -268,6 +278,7 @@ Drawn on a graph of $a_1$ across and $a_0$ up, the three conditions cut out a tr
 $x[k + 1] = Ax[k]$ with $A = \begin{bmatrix}0 & 1\\ -0.5 & 1\end{bmatrix}$.
 :::find
 Stability.
+:::idea Three quick tests for second order.
 :::step $\det(zI - A) = z(z - 1) - (1)(-0.5)$
 $z^2 - z + 0.5$, so $a_1 = -1$, $a_0 = 0.5$
 :::step $|a_0| < 1$?
@@ -278,6 +289,7 @@ $0.5 > 0$ ✓
 $2.5 > 0$ ✓
 :::answer
 $\ans{\text{stable}}$. Check: the roots are $0.5 \pm j0.5$, of size $\sqrt{0.25 + 0.25} = 0.707 < 1$ ✓.
+:::remember **|a₀| < 1, F(1) > 0, F(−1) > 0.**
 ```
 
 ```example Jury: an unstable one
@@ -285,12 +297,14 @@ $\ans{\text{stable}}$. Check: the roots are $0.5 \pm j0.5$, of size $\sqrt{0.25 
 $F(z) = z^2 - 2.5z + 1$.
 :::find
 Stability.
+:::idea One failed test is enough.
 :::step $|a_0| < 1$?
 $|1| = 1$, not less than 1 ✗
 :::step $F(1) = 1 - 2.5 + 1$
 $-0.5 < 0$ ✗
 :::answer
 $\ans{\text{unstable}}$. $F(1) < 0$ says a root has passed $+1$. Indeed $F(z) = (z - 2)(z - 0.5)$: one root at 2.
+:::remember **F(1) < 0: a root beyond +1.**
 ```
 
 ```example Range of a gain
@@ -298,6 +312,7 @@ $\ans{\text{unstable}}$. $F(1) < 0$ says a root has passed $+1$. Indeed $F(z) = 
 $F(z) = z^2 + Kz + 0.5$.
 :::find
 The values of $K$ for stability.
+:::idea Each test gives a border for K.
 :::step $|a_0| = 0.5 < 1$
 holds for every $K$
 :::step $F(1) = 1 + K + 0.5 > 0$
@@ -306,6 +321,7 @@ $K > -1.5$
 $K < 1.5$
 :::answer
 $\ans{-1.5 < K < 1.5}$. In the triangle picture: $a_0 = 0.5$ is a horizontal line, and it crosses the two sloping sides at $a_1 = \pm1.5$ ✓.
+:::remember **−(1 + a₀) < K < 1 + a₀.**
 ```
 
 ### Test 3: the bilinear transform, so that Routh can be used
@@ -338,6 +354,7 @@ For a second-order polynomial, Routh just asks for all coefficients to have the 
 $F(z) = z^2 - z + 0.5$.
 :::find
 The $w$-polynomial and the verdict.
+:::idea The circle is bent back into a half-plane; then Routh works again.
 :::step Put $z = \dfrac{1 + w}{1 - w}$, multiply by $(1 - w)^2$
 $(1 + w)^2 - (1 + w)(1 - w) + 0.5(1 - w)^2$
 :::step Expand each piece
@@ -350,6 +367,7 @@ $w$
 $0.5$
 :::answer
 $\ans{2.5w^2 + w + 0.5}$: all coefficients positive, so both roots in the left half of $w$, so both inside the unit circle: **stable**. It agrees with the Jury example ✓.
+:::remember **z = (1 + w)/(1 − w).**
 ```
 
 ## Sampling can make a stable loop unstable
@@ -363,6 +381,7 @@ $$z^2 + (0.368K - 1.368)z + (0.368 + 0.264K) = 0$$
 $F(z) = z^2 + (0.368K - 1.368)z + (0.368 + 0.264K)$, $K > 0$.
 :::find
 The range of $K$ for stability.
+:::idea Take all three tests and keep the tightest.
 :::step $a_0 < 1$: $0.368 + 0.264K < 1$
 $0.264K < 0.632$
 :::step Divide
@@ -379,6 +398,7 @@ $F(-1) = 2.736 - 0.104K > 0$, so $K < 26.3$
 $0 < K < 2.39$
 :::answer
 $\ans{0 < K < 2.39}$. At $K = 2.39$, $a_0 = 1$: a complex pair sits on the circle and the loop oscillates steadily.
+:::remember **Sampling makes even a second-order loop unstable at large K.**
 ```
 
 **Why does sampling hurt?** The computer acts on a reading up to $T$ seconds old, and holds its command for $T$ seconds. It is like steering a car while opening your eyes only once a second: with gentle corrections you are fine, but if you steer hard (large $K$) you overshoot the lane, correct too late the other way, and swing wider and wider. A smaller $T$ (faster sampling) raises the safe gain back towards the continuous answer.

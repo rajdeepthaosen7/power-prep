@@ -23,6 +23,7 @@ The two wishes want two different settings of the same knob: 40 and 4.
 $G(s) = \dfrac{K}{s(s+2)}$, unity feedback. $K_v = K/2$ and $\zeta = 1/\sqrt K$.
 :::find
 $\zeta$, overshoot and ramp error for $K = 4$ and for $K = 40$.
+:::idea One knob cannot serve two wishes: exact and calm.
 :::step $K = 4$: $\zeta = 1/\sqrt4$
 $\zeta = 0.5$, overshoot about 16%
 :::step $K = 4$: $K_v = 4/2$
@@ -33,6 +34,7 @@ $K_v = 20$, ramp error $= 1/20 = 0.05$ (good)
 $\zeta = 0.16$, overshoot about 60% (very poor)
 :::answer
 **No single $K$ meets both wishes.** Sense check: on the root locus of this plant the branches run straight up and down the line $\sigma = -1$, so raising $K$ only makes the poles more oscillatory.
+:::remember **So a compensator is needed.**
 ```
 
 ![Left: turning K only slides the closed-loop poles up the line σ = −1. Right: K = 4 is calm but inaccurate, K = 40 is accurate but swings 60%](fig:ct6-one-knob)
@@ -77,6 +79,7 @@ Write $T = 1/p$ (the pole's time constant, in seconds). For a lead, $1/z$ is big
 $C_1 = \dfrac{10(s + 1)}{s + 10}$, $C_2 = \dfrac{s + 10}{10(s + 1)}$, $C_3 = \dfrac{1 + 0.5s}{1 + s}$.
 :::find
 The type of each.
+:::idea Which lies nearer to the origin?
 :::step $C_1$: zero at $-1$, pole at $-10$
 zero nearer the origin: **lead**
 :::step $C_2$: zero at $-10$, pole at $-1$
@@ -87,6 +90,7 @@ zero at $-2$, pole at $-1$
 pole nearer the origin: **lag**
 :::answer
 $\ans{C_1 \text{ lead};\ C_2 \text{ and } C_3 \text{ lag}}$. Sense check for $C_3$: in time-constant form the bigger time constant (1 s) is in the denominator, so it is a lag ✓.
+:::remember **Zero nearer: lead. Pole nearer: lag.**
 ```
 
 ```watchout
@@ -147,6 +151,7 @@ Gain 1 at low frequency, $1/b$ at high frequency.
 $R_1 = 100$ kΩ, $R_2 = 25$ kΩ, $C = 1$ µF.
 :::find
 Its transfer function, the maximum phase lead and where it occurs.
+:::idea The capacitor lets quick changes pass by R₁.
 :::step $aT = R_1C = 100\times10^3\times1\times10^{-6}$
 $aT = 0.1$ s
 :::step $a = (R_1 + R_2)/R_2 = 125/25$
@@ -161,6 +166,7 @@ $0.667$, so $\phi_m = 41.8^\circ$
 $\omega_m = 22.4$ rad/s
 :::answer
 $\ans{\tfrac15(1 + 0.1s)/(1 + 0.02s),\ 41.8^\circ \text{ at } 22.4 \text{ rad/s}}$. Sense check: 22.4 lies between the corners 10 and 50 ✓; an amplifier of gain 5 is needed to make up the $1/5$ loss.
+:::remember **a = (R₁ + R₂)/R₂, ω_m = √(corner · corner).**
 ```
 
 ### The op-amp version
@@ -254,6 +260,7 @@ A single lead stage is kept below about 60°: beyond that $a$ grows very fast, a
 $G_c(s) = \dfrac{1 + 0.4s}{1 + 0.1s}$.
 :::find
 Maximum phase lead and where it occurs.
+:::idea It helps most in the middle between the two corners.
 :::step Read the time constants: $aT = 0.4$, $T = 0.1$
 $a = 0.4/0.1 = 4$
 :::step $\sin\phi_m = (4 - 1)/(4 + 1)$
@@ -266,6 +273,7 @@ $2$
 $5$ rad/s
 :::answer
 $\ans{36.9^\circ \text{ at } 5 \text{ rad/s}}$. Sense check: the corners are 2.5 and 10 rad/s, and $\sqrt{2.5\times10} = 5$ ✓. The gain added there is $10\log4 = 6$ dB.
+:::remember **sin φ_m = (a − 1)/(a + 1).**
 ```
 
 The same reasoning for a lag $\dfrac{1 + Ts}{1 + bTs}$ gives a phase **dip** of the same shape: maximum lag $\sin^{-1}\dfrac{b - 1}{b + 1}$ at $\omega = \dfrac{1}{T\sqrt b}$. But, as we will see, a lag network is not used for its dip; the dip is kept out of the way.
@@ -306,6 +314,7 @@ The plan follows from what we have learnt:
 $G(s) = \dfrac{K}{s(s+2)}$. Wanted: $K_v = 20$ and $\text{PM} \ge 45^\circ$.
 :::find
 A lead compensator $\dfrac{1 + aTs}{1 + Ts}$.
+:::idea First K from the error, then see how much phase is missing, then place the lead at the new crossover.
 :::step Gain for $K_v$: $K/2 = 20$
 $K = 40$
 :::step Old crossover: $|G(j\omega)| = 1$ means $\omega\sqrt{\omega^2 + 4} = 40$; square, with $x = \omega^2$
@@ -330,6 +339,7 @@ $aT = 0.226$ s
 $-130.4^\circ$, so $\text{PM} \approx 49.6^\circ$
 :::answer
 $\ans{G_c(s) = \dfrac{1 + 0.226s}{1 + 0.0566s}}$ (zero at $-4.42$, pole at $-17.7$) with $K = 40$. PM rises from 18° to about 50° ✓, and the crossover rises from 6.2 to 8.8 rad/s (faster). Notice the plant itself lost 5° of margin (18° down to 12.8°) when the crossover moved: that is what the safety margin was for.
+:::remember **Take a few degrees more, as the crossover moves up.**
 ```
 
 ```watchout
@@ -370,6 +380,7 @@ In the story, keep $K = 4$ and add $\dfrac{s + 0.1}{s + 0.01}$. The zero and pol
 Dominant pole $s_1 = -1 + j1.73$; lag zero at $-0.1$, lag pole at $-0.01$; $K = 4$.
 :::find
 The net angle the lag adds at $s_1$, and the new $K_v$.
+:::idea Zero and pole so near together hardly turn anything, but at s = 0 their ratio counts fully.
 :::step Line from the zero: $s_1 - (-0.1) = -0.9 + j1.73$; angle $= 180^\circ - \tan^{-1}(1.73/0.9)$
 $180^\circ - 62.5^\circ = 117.5^\circ$
 :::step Line from the pole: $s_1 - (-0.01) = -0.99 + j1.73$; angle $= 180^\circ - \tan^{-1}(1.73/0.99)$
@@ -380,6 +391,7 @@ $117.5^\circ - 119.8^\circ = -2.3^\circ$
 $2\times10 = 20$
 :::answer
 Only $-2.3^\circ$: the poles barely move ($\zeta$ stays near 0.49), yet $\ans{K_v = 20}$ ✓. The price is a third closed-loop pole near the dipole (at about $-0.1$), which gives a small, slow creep at the end of the step response.
+:::remember **K_v × z/p, the poles stay.**
 ```
 
 ### Lag design, step by step
@@ -394,6 +406,7 @@ Only $-2.3^\circ$: the poles barely move ($\zeta$ stays near 0.49), yet $\ans{K_
 $G(s) = \dfrac{40}{s(s+2)}$ (already $K_v = 20$). Wanted $\text{PM} \ge 45^\circ$.
 :::find
 A lag $\dfrac{1 + Ts}{1 + bTs}$.
+:::idea The lag lowers the gain, so the crossover moves to where the phase is still good.
 :::step Wanted plant phase: $-180 + 45 + 5$
 $-130^\circ$
 :::step $-90^\circ - \tan^{-1}(\omega/2) = -130^\circ$
@@ -410,6 +423,7 @@ $1/T \approx 0.17$ rad/s, $T \approx 6$ s
 $54$ s (pole corner $1/54 = 0.0185$ rad/s)
 :::answer
 $\ans{G_c(s) = \dfrac{1 + 6s}{1 + 54s}}$. PM comes out about 45° ✓, $K_v$ stays 20. Compare with the lead design: the lead **raised** the crossover to 8.8 rad/s; the lag **lowered** it to 1.7 rad/s. Same specs met, but the lag system is about five times slower.
+:::remember **Calmer, but slower.** Zero a decade below.
 ```
 
 ```remember
@@ -433,6 +447,7 @@ Often $a = b$, so the gain is 1 at both ends and dips in the middle. A single pa
 $G_c(s) = \dfrac{(1 + 10s)(1 + 0.5s)}{(1 + 100s)(1 + 0.05s)}$.
 :::find
 Which part is lag, which is lead, and roughly where each acts.
+:::idea Put the corners in order.
 :::step Corners: $1/100$, $1/10$, $1/0.5$, $1/0.05$
 pole 0.01, zero 0.1, zero 2, pole 20
 :::step 0.01 (pole) then 0.1 (zero)
@@ -443,6 +458,7 @@ lead section; largest lead near $\sqrt{2\times20} = 6.3$ rad/s
 $5/5 = 1$
 :::answer
 $\ans{\text{lag between 0.01 and 0.1, lead between 2 and 20}}$. Sense check: gain 1 at both ends, as for a lag-lead with $a = b = 10$ ✓.
+:::remember **Pole first: lag part. Zero first: lead part.**
 ```
 
 ```watchout

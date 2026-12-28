@@ -46,17 +46,20 @@ With NAND gates:
 A signal X and its inverse $\bar X$ feed an XOR gate. Find the output.
 :::given inputs $\given{X}$ and $\given{\bar X}$
 :::find $Y$
+:::idea XOR says 1 when its two inputs differ, and a signal always differs from its opposite.
 :::step The two inputs always differ.
 $X \oplus \bar X$
 :::step XOR of different inputs is 1.
 $Y = 1$
 :::answer $\ans{Y = 1 \text{ always}}$
+:::remember **X ⊕ X̄ = 1, X ⊕ X = 0.**
 ```
 
 ```example Worked example 2: reading a gate circuit
 In a circuit, the first NAND gets P and $\bar Q$, the second NAND gets Q and R, and a three-input NAND gets the two outputs and Q. Find Z.
 :::given $n_1 = \overline{P\bar Q}$, $n_2 = \overline{QR}$, $Z = \overline{n_1 \cdot Q \cdot n_2}$
 :::find $Z$
+:::idea Start from the last gate and move back. A NAND after NANDs is just an OR of ANDs.
 :::step De Morgan on the last NAND.
 $Z = \bar n_1 + \bar Q + \bar n_2$
 :::step Put in $\bar n_1 = P\bar Q$ and $\bar n_2 = QR$.
@@ -66,6 +69,7 @@ $Z = \bar Q + QR$
 :::step $\bar Q + QR = \bar Q + R$.
 $Z = \bar Q + R$
 :::answer $\ans{Z = \bar Q + R}$
+:::remember **De Morgan: break the bar, change the sign.** Q̄ + QR = Q̄ + R.
 ```
 
 ## How the exam asks it

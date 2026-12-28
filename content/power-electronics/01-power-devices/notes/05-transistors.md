@@ -68,6 +68,7 @@ To keep the BJT saturated while it carries $I_C$, the base current must be at le
 A power BJT with $\beta = 20$ must carry 40 A in saturation. The drive gives 3 A of base current. Find the overdrive factor and the forced gain.
 :::given $\given{\beta = 20}$, $\given{I_C = 40}$ A, $\given{I_B = 3}$ A
 :::find ODF and $\beta_f$
+:::idea Give more base current than just needed, so that it surely stays down.
 :::step Base current just needed.
 $I_{BS} = 40/20 = 2$ A
 :::step Overdrive factor.
@@ -75,6 +76,7 @@ $3/2 = 1.5$
 :::step Forced gain.
 $40/3 \approx 13.3$
 :::answer $\ans{\text{ODF} = 1.5,\ \beta_f \approx 13.3}$
+:::remember **ODF = I_B/(I_C/β).**
 ```
 
 Notice the size of that base current: **3 A**, flowing all the time the switch is on. A power BJT has a low gain ($\beta$ of only 5 to 20 at full current), so its **drive circuit is itself a small power circuit**. That is its first drawback.
@@ -117,6 +119,7 @@ Work out its gain step by step. A base current $I_{B1}$ goes into $Q_1$.
 A Darlington pair has $\beta_1 = 20$ (driver) and $\beta_2 = 10$ (output) and must carry 50 A. Find the base current needed, and compare it with the output transistor used alone.
 :::given $\given{\beta_1 = 20}$, $\given{\beta_2 = 10}$, $\given{I_C = 50}$ A
 :::find $I_B$ of the pair; $I_B$ of $Q_2$ alone
+:::idea The first transistor feeds the second, so the gains nearly multiply.
 :::step Overall gain.
 $20 \times 10 + 20 + 10 = 230$
 :::step Base current of the pair.
@@ -125,6 +128,7 @@ $50/230 \approx 0.22$ A
 $50/10 = 5$ A
 :::answer $\ans{\text{about } 0.22\ \text{A instead of } 5\ \text{A}}$
 Quick check without a calculator: the gain is about $\beta_1\beta_2 = 200$, so the base current is about $50/200 = 0.25$ A.
+:::remember **β = β₁β₂ + β₁ + β₂.**
 ```
 
 ```remember
@@ -198,12 +202,14 @@ Because the ON MOSFET is a resistor, its conduction loss is $I^2R_{DS(on)}$, and
 A MOSFET with $R_{DS(on)} = 0.15\ \Omega$ carries 10 A for half of each period and zero for the other half. Find the average on-state loss.
 :::given $\given{R = 0.15\ \Omega}$; $\given{10}$ A for half the period
 :::find average loss
+:::idea A conducting MOSFET is a resistor.
 :::step Mean square current (100 for half the time).
 $I_{rms}^2 = 100 \times \tfrac12 = 50$
 :::step Loss.
 $50 \times 0.15 = 7.5$ W
 :::answer $\ans{7.5\ \text{W}}$
 Using the average current (5 A) would give $25 \times 0.15 = 3.75$ W: wrong, because loss in a resistor goes with $I_{rms}^2$.
+:::remember **P = I_rms²·R; never with the average.**
 ```
 
 ### The body diode
@@ -232,6 +238,7 @@ The result is a steep rise: $R_{DS(on)}$ grows roughly as the **2.5th power** of
 A 100 V MOSFET has $R_{DS(on)} = 0.02\ \Omega$. Estimate $R_{DS(on)}$ of a MOSFET of the same chip area rated 400 V, taking $R_{DS(on)} \propto V^{2.5}$, and compare the losses at 10 A.
 :::given $\given{0.02\ \Omega}$ at $\given{100}$ V; rating $\given{400}$ V; $\given{10}$ A
 :::find $R_{DS(on)}$ at 400 V; both losses
+:::idea For a higher voltage the layer must be thicker and purer. The resistance grows much faster than the voltage.
 :::step Ratio of ratings.
 $400/100 = 4$
 :::step $4^{2.5} = 4^2 \times \sqrt4$.
@@ -242,6 +249,7 @@ $0.02 \times 32 = 0.64\ \Omega$
 $100 \times 0.02 = 2$ W; $\ 100 \times 0.64 = 64$ W
 :::answer $\ans{0.64\ \Omega;\ 2\ \text{W against } 64\ \text{W}}$
 So at high voltage the MOSFET's on-state loss is large, and its power handling is low. This is where the IGBT wins.
+:::remember **R ∝ V^2.5. High voltage → IGBT.**
 ```
 
 ### MOSFETs in parallel share current
@@ -313,6 +321,7 @@ Makers prevent it by keeping the p-body resistance very low (the emitter metal s
 A steady 100 A flows into the **emitter** terminal of an IGBT module and out of its collector terminal. The IGBT's on-state line starts at 1 V with slope resistance 0.02 Ω; the anti-parallel diode's starts at 0.7 V with slope resistance 0.01 Ω. Find the conduction loss.
 :::given $\given{100}$ A from emitter to collector; diode $\given{V_0 = 0.7}$ V, $\given{r = 0.01\ \Omega}$
 :::find conduction loss
+:::idea Which way does the current run? Backward it can only take the diode.
 :::step Direction: an IGBT cannot conduct from emitter to collector; the anti-parallel diode can.
 only the diode conducts
 :::step Threshold part, $V_0I$.
@@ -323,6 +332,7 @@ $100^2 \times 0.01 = 100$ W
 $70 + 100 = 170$ W
 :::answer $\ans{170\ \text{W}}$
 Using the IGBT's line would give $1 \times 100 + 100^2 \times 0.02 = 300$ W: the wrong device.
+:::remember **Look at the direction first.**
 ```
 
 ```definition
@@ -360,6 +370,7 @@ The last line is why the slow devices (BJT, GTO, SCR) cannot work at high freque
 During turn-on of a switch, first the current rises linearly from 0 to 150 A in 1 μs while the voltage stays at 600 V (the extra 50 A above the 100 A load is the diode's reverse recovery). Then in the next 1 μs the voltage falls linearly from 600 V to 0 while the current is 100 A. Find the energy lost.
 :::given interval 1: $\given{600}$ V, $i: 0 \to 150$ A, $\given{1\ \mu\text{s}}$; interval 2: $v: 600 \to 0$, $\given{100}$ A, $\given{1\ \mu\text{s}}$
 :::find total energy
+:::idea Current and voltage overlap for a moment. Each part is a triangle.
 :::step Interval 1: constant $v$, average current 75 A.
 $600 \times 75 \times 10^{-6} = 0.045$ J
 :::step Interval 2: average voltage 300 V, constant current.
@@ -367,6 +378,7 @@ $300 \times 100 \times 10^{-6} = 0.030$ J
 :::step Total.
 $0.045 + 0.030 = 0.075$ J
 :::answer $\ans{75\ \text{mJ}}$
+:::remember **E = V × average I × t.**
 ```
 
 ### Voltage overshoot at turn-off
@@ -387,12 +399,14 @@ The current in the branch then dies away with time constant $L/R_f$, and $v_{ds}
 A MOSFET drives an inductor that freewheels through a resistor $R_f$ and a diode. Three tests give $v_{ds}$ peaks at turn-off of $V_{DC} + 60$ V with $R_1$, $V_{DC} + 40$ V with $R_3$ and $V_{DC} + 15$ V with $R_2$, at the same load current. Rank the resistors.
 :::given overshoot peaks 60, 40, 15 V above $V_{DC}$
 :::find order of $R_1, R_2, R_3$
+:::idea The current of the coil must go on through R_f, and I·R_f comes on top.
 :::step The overshoot is $IR_f$, and $I$ is the same in each test.
 overshoot $\propto R_f$
 :::step Order the peaks.
 $60 > 40 > 15$
 :::answer $\ans{R_1 > R_3 > R_2}$
 The tallest peak also decays fastest, a second check.
+:::remember **Large R_f: high peak, quick decay.**
 ```
 
 ## BJT, MOSFET and IGBT side by side

@@ -37,6 +37,7 @@ Notice: the power factor is below 1 even though every cycle that passes is a per
 A 230 V, 50 Hz supply feeds a 23 Ω heater through an ac switch with integral cycle control: 3 cycles on, 2 cycles off.
 :::find
 The rms load voltage, the power and the input power factor.
+:::idea Whole cycles on, whole cycles off, like an iron that switches itself on and off.
 :::step Duty cycle
 $k = \dfrac{3}{3 + 2} = 0.6$
 :::step rms voltage
@@ -47,6 +48,7 @@ $P_{full} = \dfrac{230^2}{23} = \dfrac{52900}{23} = 2300$ W
 $P = 0.6 \times 2300 = 1380$ W
 :::answer
 **178.2 V, 1380 W, power factor $\sqrt{0.6} = 0.775$.**
+:::remember **P = kP_full, V_o = V√k, pf = √k.**
 ```
 
 ```example Worked example 2: choosing the cycles for a quarter of the power
@@ -54,6 +56,7 @@ $P = 0.6 \times 2300 = 1380$ W
 The same 2300 W heater.
 :::find
 An on-off pattern that gives 575 W, and the power factor then.
+:::idea A quarter of the power is one cycle in four.
 :::step Required duty
 $k = \dfrac{575}{2300} = 0.25$
 :::step A pattern
@@ -62,6 +65,7 @@ $k = \dfrac{575}{2300} = 0.25$
 $\sqrt{0.25} = 0.5$
 :::answer
 **1 cycle on, 3 off; pf = 0.5.** (Low power settings give a poor power factor.)
+:::remember **k = share of the power.**
 ```
 
 ```example Worked example 3: the same power by the two methods
@@ -69,6 +73,7 @@ $\sqrt{0.25} = 0.5$
 A resistive load is to get half its full power, (a) by phase control and (b) by integral cycle control.
 :::find
 The firing angle or duty needed, and the input power factor in each case.
+:::idea The source current's rms only depends on the power, not on how one cuts.
 :::step Phase control
 half the $v^2$ area of each half cycle is needed: $\alpha = 90°$ (previous note, Worked example 3); pf $= V_o/V_s = \sqrt{0.5}$
 :::step Integral cycle
@@ -77,6 +82,7 @@ $k = 0.5$, e.g. 1 on, 1 off; pf $= \sqrt{0.5}$
 for any resistive load $P = V_o^2/R$ and pf $= P/(V_sI_o) = V_o/V_s = \sqrt{P/P_{full}}$, whatever the method
 :::answer
 **Both give pf = 0.707.** The methods differ in their harmonics, not in the power factor: phase control gives harmonics of the supply frequency (150 Hz, 250 Hz ...); on-off control gives none of those, but gives slow, **sub-harmonic** flicker below 50 Hz.
+:::remember **pf = √(P/P_full) for a resistor.** Phase control: more harmonics.
 ```
 
 ### Where on-off control can and cannot be used
@@ -90,6 +96,7 @@ The output of on-off control is "bursty". Its pattern repeats every $N$ cycles, 
 A 50 Hz supply, integral cycle control with 4 cycles on and 6 off.
 :::find
 The power share, the repetition frequency of the pattern, and whether it suits a lamp.
+:::idea The pattern repeats only after all ten cycles.
 :::step Duty
 $k = 4/10 = 0.4$, so 40 % power
 :::step One period
@@ -98,6 +105,7 @@ $k = 4/10 = 0.4$, so 40 % power
 $1/0.2 = 5$ Hz
 :::answer
 **40 % power, repeating at 5 Hz.** A lamp would flicker 5 times a second, which the eye sees clearly: fine for a heater, not for a lamp.
+:::remember **Slow for lamps, fine for heaters.**
 ```
 
 ## Three-phase ac voltage controllers
@@ -143,12 +151,14 @@ Why it works: in an induction motor at standstill the current is proportional to
 An induction motor started directly on full voltage draws 6 times full-load current and gives 1.8 times full-load torque. A soft starter applies 50 % voltage at the start.
 :::find
 The starting current and starting torque.
+:::idea Less voltage, less current in step, but torque with the square.
 :::step Current follows the voltage
 $6 \times 0.5 = 3$ times full-load current
 :::step Torque follows the square of the voltage
 $1.8 \times 0.5^2 = 1.8 \times 0.25 = 0.45$ times full-load torque
 :::answer
 **3 times full-load current and 0.45 times full-load torque.** The current halves, but the torque falls to a quarter: the motor must have a light load at starting (a fan or a pump, not a loaded conveyor).
+:::remember **I ∝ V, T ∝ V².**
 ```
 
 ```example Worked example 6: why the three-phase range ends at 150 degrees
@@ -156,6 +166,7 @@ $1.8 \times 0.5^2 = 1.8 \times 0.25 = 0.45$ times full-load torque
 A three-phase, three-wire ac voltage controller with a resistive star load; T1 in line a is fired at $\alpha$ (from the zero of $v_a$) with a second pulse 60° later.
 :::find
 The largest firing angle that still gives an output.
+:::idea With three wires a current needs two phases at once. Beyond 150° there is no line voltage left that pushes it.
 :::step The line voltage T1 can use first
 $v_{ab} = \sqrt3V_m\sin(\omega t + 30°)$ is positive only up to $\omega t = 150°$
 :::step The line voltage for the second pulse
@@ -164,6 +175,7 @@ $v_{ac} = \sqrt3V_m\sin(\omega t - 30°)$ is positive only up to $210°$
 at $\alpha = 150°$ the first pulse meets $v_{ab} = 0$ and the second, at $210°$, meets $v_{ac} = 0$
 :::answer
 **150°.** The full range is $0 \le \alpha \le 150°$ for a resistive load.
+:::remember **R load: 0 to 150°.**
 ```
 
 ## How the exam asks it

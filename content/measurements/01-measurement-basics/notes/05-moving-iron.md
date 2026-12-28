@@ -44,6 +44,7 @@ Because $\theta$ goes with $I^2$, the scale is not uniform. Suppose 10 A gives 9
 A moving-iron ammeter produces a full-scale torque of 240 μN m with a deflection of 120° at 10 A. Find $dL/d\theta$ at full scale.
 :::given $\given{T_d = 240 \times 10^{-6}}$ N m, $\given{I = 10}$ A
 :::find $dL/d\theta$
+:::idea The iron is pulled to where the inductance is larger. How fast L grows gives the torque.
 :::step Formula rearranged. $\fx{dL/d\theta = 2T_d/I^2}$
 $\dfrac{2 \times 240 \times 10^{-6}}{10^2}$
 :::step Top.
@@ -52,12 +53,14 @@ $480 \times 10^{-6}$
 $4.8 \times 10^{-6}$ H/rad
 :::answer $\ans{4.8\ \mu\text{H/rad}}$
 The 120° is not needed: the torque already gives it.
+:::remember **T = ½I² dL/dθ.** The angle is only there to confuse.
 ```
 
 ```example Worked example 2: deflection from an inductance law
 The inductance of a moving-iron ammeter is $L = (10 + 3\theta - \tfrac14\theta^2)$ μH, $\theta$ in radians. The spring constant is $25 \times 10^{-6}$ N m/rad. Find the deflection for 5 A.
 :::given $\given{L = 10 + 3\theta - \theta^2/4}$ μH, $\given{k = 25}$ μN m/rad, $\given{I = 5}$ A
 :::find $\theta$
+:::idea The needle stops where the pull of the iron equals the pull of the spring.
 :::step Differentiate.
 $\dfrac{dL}{d\theta} = (3 - \tfrac12\theta)$ μH/rad
 :::step Torque balance. $\fx{\tfrac12I^2\,dL/d\theta = k\theta}$
@@ -69,6 +72,7 @@ $37.5 = 25\theta + 6.25\theta = 31.25\theta$
 :::step Divide.
 $\theta = 37.5/31.25 = 1.2$ rad
 :::answer $\ans{\theta = 1.2\ \text{rad}}$
+:::remember **½I² dL/dθ = kθ.**
 ```
 
 ## Reading of an MI meter: rms
@@ -89,6 +93,7 @@ $$I_{rms} = \sqrt{I_0^2 + \frac{I_1^2}{2} + \frac{I_2^2}{2} + \dots}$$
 A current $i = 18 + 10\sin\omega t + 7\sin2\omega t$ A passes through a PMMC and a moving-iron ammeter in series. Find both readings.
 :::given $\given{I_0 = 18}$, $\given{I_1 = 10}$, $\given{I_2 = 7}$ A (peaks)
 :::find PMMC and MI readings
+:::idea The PMMC only sees the steady part. The moving iron feels the square, so everything.
 :::step PMMC: average (sines average to zero).
 $18$ A
 :::step MI: square of the dc part.
@@ -101,12 +106,14 @@ $324 + 50 + 24.5 = 398.5$
 $\sqrt{398.5} \approx 19.96 \approx 20$ A
 :::answer $\ans{\text{PMMC } 18\ \text{A},\ \text{MI } 20\ \text{A}}$
 The MI meter always reads at least as much as the PMMC meter (rms ≥ average).
+:::remember **MI: √(I₀² + I₁²/2 + I₂²/2).**
 ```
 
 ```example Worked example 4: saw-tooth on an MI voltmeter
 A saw-tooth voltage rises from 0 to 100 V in 20 ms, falls to 0 and repeats. What does an MI voltmeter read?
 :::given ramp $0 \to \given{100}$ V, period $\given{20}$ ms
 :::find rms
+:::idea A moving-iron meter shows rms. A ramp's rms is its peak over √3.
 :::step For a ramp $v = 100\,t/T$, the average of $v^2$ is one-third of the peak squared.
 $\dfrac{100^2}{3} = \dfrac{10\,000}{3}$
 :::step Square root.
@@ -114,6 +121,7 @@ $\dfrac{100}{\sqrt3}$
 :::step $\sqrt3 \approx 1.732$.
 $100/1.732 \approx 57.7$ V
 :::answer $\ans{\approx 57.7\ \text{V}}$
+:::remember **Saw-tooth and triangle: V_m/√3.**
 ```
 
 ```watchout
@@ -152,6 +160,7 @@ So if 125 Hz is among the options, the question means the plain meter. If the op
 An MI instrument with full-scale current 100 mA is made into a 250 V voltmeter with a series resistance of zero temperature coefficient. The coil is 320 Ω at 20 °C and rises to 369 Ω after carrying 100 mA for a long time. Find the error when 250 V is applied continuously.
 :::given $\given{I_{fs} = 0.1}$ A, $\given{V = 250}$ V, coil $\given{320 \to 369\ \Omega}$
 :::find % error
+:::idea The coil warms up and its resistance grows, so less current flows and it reads low. The large series resistor hides most of it.
 :::step Total resistance needed (cold).
 $250/0.1 = 2500\ \Omega$
 :::step Series resistance.
@@ -163,6 +172,7 @@ reading $= 250 \times \dfrac{2500}{2549}$
 :::step Ratio ($2549 - 2500 = 49$, and $49/2549 \approx 0.0192$).
 $\dfrac{2500}{2549} \approx 1 - 0.0192 = 0.981$
 :::answer $\ans{\text{reads about } 1.9\%\ \text{low}\ (\approx -1.9\%)}$
+:::remember **Error ≈ ΔR/R_total.**
 ```
 
 ## PMMC and moving iron side by side

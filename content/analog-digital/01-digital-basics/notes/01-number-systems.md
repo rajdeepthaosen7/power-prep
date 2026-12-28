@@ -28,6 +28,7 @@ In a **positional** system each digit is multiplied by a power of the **base** (
 Convert $AB.CD_{16}$ to octal.
 :::given $\given{AB.CD_{16}}$
 :::find octal
+:::idea Hex and octal are only shorthand for bits: four in a pack or three. So go through binary.
 :::step Each hex digit to 4 bits.
 $A = 1010,\ B = 1011,\ C = 1100,\ D = 1101$
 :::step The binary number.
@@ -37,12 +38,14 @@ $010\ 101\ 011 = 2\ 5\ 3$
 :::step Fraction part, groups of 3 from the point rightwards (pad with a 0).
 $110\ 011\ 010 = 6\ 3\ 2$
 :::answer $\ans{253.632_8}$
+:::remember **Group from the point outward, pad with zeros.**
 ```
 
 ```example Worked example 2: decimal to binary
 Convert 13 to binary.
 :::given $\given{13}$
 :::find binary
+:::idea Each division by two asks: odd or even? The first remainder is the last bit.
 :::step $13 \div 2$.
 $6$ remainder $1$
 :::step $6 \div 2$.
@@ -53,6 +56,7 @@ $1$ remainder $1$
 $0$ remainder $1$
 :::answer $\ans{1101_2}$ (remainders from the last to the first)
 Check: $8 + 4 + 0 + 1 = 13$. ✓
+:::remember **Read the remainders from the bottom up.**
 ```
 
 ## Complements and signed numbers
@@ -69,6 +73,7 @@ Check: $8 + 4 + 0 + 1 = 13$. ✓
 What decimal number does the 8-bit 2's complement number 11100101 represent?
 :::given $\given{11100101}$ (MSB 1: negative)
 :::find value
+:::idea A 1 in front means negative: this bit counts −128, all others plus.
 :::step Take the 2's complement to get the size: invert.
 $00011010$
 :::step Add 1.
@@ -77,6 +82,7 @@ $00011011$
 $16 + 8 + 2 + 1 = 27$
 :::answer $\ans{-27}$
 Check with weights: $-128 + 64 + 32 + 4 + 1 = -27$. ✓
+:::remember **Invert + 1 gives the size.**
 ```
 
 ## Codes

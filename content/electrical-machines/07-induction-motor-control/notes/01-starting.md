@@ -32,11 +32,13 @@ Why is the reactance so big at standstill? The rotor reactance depends on the ro
 A motor's total standstill impedance per phase is $\given{0.16\ \text{pu}}$ (per unit means "as a fraction of the motor's own base", so rated voltage is 1 pu and full-load current is about 1 pu). Find the starting current at rated voltage.
 :::given $Z_{st} = 0.16$ pu, $V = 1$ pu
 :::find $I_{st}$
+:::idea At standstill nothing but the small impedance holds the current back.
 :::step Starting current $\fx{= V / Z_{st}}$
 $1 \div 0.16$
 :::step Work it out
 $6.25$ pu
 :::answer $\ans{I_{st} = 6.25\ \text{pu}}$, about six times full-load current. Sense check: this is inside the usual "5 to 7 times" band ✓.
+:::remember **I_st = 1/Z in pu: 5 to 7 times.**
 ```
 
 So we have two goals that pull against each other:
@@ -83,11 +85,13 @@ That $x^2$ is the price of every reduced-voltage starter: **halve the voltage an
 A cage motor takes $\given{5}$ times full-load current when switched on directly. Its full-load slip is $\given{3\ \%}$. Find the starting torque as a fraction of full-load torque.
 :::given $I_{st}/I_{fl} = 5$, $s_{fl} = 0.03$
 :::find $T_{st}/T_{fl}$
+:::idea Torque goes with I²·R₂/s. At start s is 1, not 0.03, so much current gives little torque.
 :::step Square the current ratio
 $5 \times 5 = 25$
 :::step Multiply by $\fx{s_{fl}}$
 $25 \times 0.03 = 0.75$
 :::answer $\ans{T_{st} = 0.75\,T_{fl}}$. A huge current but only three quarters of full-load torque: at standstill most of the current is reactive and makes little torque. Sense check: DOL starting torque of 0.5 to 2 times full load is normal ✓.
+:::remember **T_st/T_fl = (I_st/I_fl)² · s_fl.**
 ```
 
 ```watchout
@@ -144,11 +148,13 @@ How is the switch-over done in practice? Each winding has **both** ends brought 
 A delta-connected motor, started direct on line, would take $\given{210\ \text{A}}$ from the line and give a starting torque of $\given{1.5}$ times full-load torque. Find the line current and the torque with a star–delta starter.
 :::given $I_{L,DOL} = 210$ A, $T_{DOL} = 1.5\,T_{fl}$
 :::find line current and torque in star
+:::idea In star each winding gets less voltage and the line loses the delta's √3 too.
 :::step Line current falls to $\fx{1/3}$
 $210 \div 3 = 70$ A
 :::step Torque falls to $\fx{1/3}$
 $1.5 \div 3 = 0.5$
 :::answer $\ans{70\ \text{A and}\ 0.5\,T_{fl}}$. Sense check: current and torque fall by the same factor, so the torque per line ampere is unchanged ✓. But half of full-load torque cannot start a fully loaded conveyor.
+:::remember **Star start: line current ⅓, torque ⅓.**
 ```
 
 ```watchout
@@ -187,6 +193,7 @@ Unlike star–delta, the tap can be chosen, so the designer can pick the torque 
 A motor's DOL starting current is $\given{6\ \text{pu}}$ and its DOL starting torque $\given{1.8\ \text{pu}}$. The line current at start must not exceed $\given{2\ \text{pu}}$. Find the tap and the starting torque.
 :::given $I_{DOL} = 6$ pu, $T_{DOL} = 1.8$ pu, line limit 2 pu
 :::find tap $x$ and $T_{st}$
+:::idea The tap lowers the motor voltage by x, and the transformer lowers the line current by x once more.
 :::step Line current $\fx{= x^2 I_{DOL}}$, set equal to the limit
 $x^2 \times 6 = 2$
 :::step Divide by 6
@@ -196,12 +203,14 @@ $x = \sqrt{0.333} = 0.577$ (58 %)
 :::step $\fx{T_{st} = x^2 T_{DOL}}$
 $0.333 \times 1.8 = 0.6$ pu
 :::answer $\ans{58\ \%\ \text{tap; starting torque 0.6 pu}}$ (60 % of full-load torque). Sense check: a 58 % tap is exactly what star–delta does, and here too current and torque both fell to one third ✓.
+:::remember **Line current x², torque x².**
 ```
 
 ```example Worked example 5: autotransformer against star–delta
 The same motor can be started either by star–delta or by an autotransformer with a $\given{70\ \%}$ tap. Compare the supply current at start.
 :::given tap $x = 0.7$; star–delta gives $1/3$ of DOL line current
 :::find (autotransformer line current) ÷ (star–delta line current)
+:::idea Star–delta is like a fixed tap of 58 %. A 70 % tap gives more of both.
 :::step Autotransformer line current $\fx{= x^2 I_{DOL}}$
 $0.7 \times 0.7 = 0.49$ of DOL
 :::step Divide by the star–delta value
@@ -209,6 +218,7 @@ $0.49 \div 0.333$
 :::step Work it out
 $1.47$
 :::answer $\ans{1.47\ \text{times}}$ the star–delta line current. It also gives 1.47 times the torque (0.49 against 0.333 of DOL). Sense check: a 70 % tap is higher than star–delta's 58 %, so both current and torque must come out higher ✓.
+:::remember **0.49 against 0.33.**
 ```
 
 ## 4. Stator resistance or reactance starter
@@ -231,6 +241,7 @@ Torque per ampere of line current, compared with DOL: $\dfrac{x^2}{x} = x$. A fr
 A motor must start with $\given{25\ \%}$ of its DOL torque. Compare the line current taken by a series reactor starter and by an autotransformer starter.
 :::given $T_{st} = 0.25\,T_{DOL}$
 :::find line current in each case, as a fraction of $I_{DOL}$
+:::idea A reactor only lowers the voltage, it does not transform. So for the same torque the line pays more.
 :::step Both give torque $\fx{x^2 T_{DOL}}$, so $x^2 = 0.25$
 $x = \sqrt{0.25} = 0.5$
 :::step Reactor: line current $\fx{= x\,I_{DOL}}$
@@ -238,6 +249,7 @@ $0.5\,I_{DOL}$
 :::step Autotransformer: line current $\fx{= x^2 I_{DOL}}$
 $0.25\,I_{DOL}$
 :::answer $\ans{\text{reactor } 0.5\,I_{DOL};\ \text{autotransformer } 0.25\,I_{DOL}}$. For the same torque the reactor starter loads the supply twice as much. Sense check: torque per line ampere for the reactor is $0.25 \div 0.5 = 0.5$ of DOL, which equals $x$ ✓.
+:::remember **Reactor: I × x, T × x². Auto: both x².**
 ```
 
 ```watchout
@@ -268,6 +280,7 @@ The torque is largest when the bottom, $R + X_2^2/R$, is smallest. The two parts
 A slip-ring motor has, per phase at standstill, $\given{E_2 = 100\ \text{V}}$, $\given{R_2 = 0.05\ \Omega}$, $\given{X_2 = 0.4\ \Omega}$. Compare the starting current and torque with no external resistance and with $\given{R_{ext} = 0.35\ \Omega}$.
 :::given $E_2 = 100$ V, $R_2 = 0.05\ \Omega$, $X_2 = 0.4\ \Omega$, $R_{ext} = 0.35\ \Omega$
 :::find the change in $I_{st}$ and $T_{st}$
+:::idea More rotor resistance: less current, but better in step. So the torque grows.
 :::step No external resistance: $R^2 + X_2^2 = 0.05^2 + 0.4^2$
 $0.0025 + 0.16 = 0.1625$
 :::step Square root
@@ -287,6 +300,7 @@ $177 \times 177 \times 0.4 = 12\,532$
 :::step Ratios: current $177 \div 248$, torque $12\,532 \div 3075$
 current $0.71$, torque $4.1$
 :::answer $\ans{\text{current falls to 0.71; torque rises to 4.1 times}}$. Sense check: with $R = X_2$ this is the largest possible starting torque, equal to the motor's maximum torque ✓.
+:::remember **Best start: R₂ + R_ext = X₂.**
 ```
 
 As the motor speeds up, the resistance is cut out **step by step**. Each step moves the motor onto a curve whose peak lies at a higher speed. At full speed the rings are shorted and the motor runs like a cage motor, with low slip and high efficiency.
@@ -336,6 +350,7 @@ Put all the results side by side. $I_{sc}$ is the full-voltage standstill curren
 A cage motor takes $\given{7}$ times full-load current on DOL and has a full-load slip of $\given{3.5\ \%}$. Find $T_{st}/T_{fl}$ with (a) DOL, (b) star–delta, (c) an autotransformer at $\given{60\ \%}$ tap, (d) a stator reactor that limits the line current to $\given{3}$ times full-load current.
 :::given $I_{sc}/I_{fl} = 7$, $s_{fl} = 0.035$
 :::find $T_{st}/T_{fl}$ for each starter
+:::idea One motor, four starters: find DOL once, then multiply.
 :::step (a) DOL: $\fx{(I_{sc}/I_{fl})^2 s_{fl}}$, first square
 $7 \times 7 = 49$
 :::step Multiply by the slip
@@ -353,6 +368,7 @@ $0.4286 \times 0.4286 = 0.1837$
 :::step Times DOL value
 $0.1837 \times 1.715 = 0.315$
 :::answer $\ans{(a)\ 1.72,\ (b)\ 0.57,\ (c)\ 0.62,\ (d)\ 0.32}$. Sense check: the reactor allows 3 times full-load line current (more than star–delta's $7 \div 3 = 2.33$) yet gives the least torque ✓.
+:::remember **⅓, x², or (limit/I_sc)².**
 ```
 
 ## Reversing and plugging

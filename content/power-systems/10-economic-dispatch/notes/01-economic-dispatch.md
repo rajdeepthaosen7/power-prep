@@ -55,6 +55,7 @@ within each unit's limits $P_{i,min} \le P_i \le P_{i,max}$.
 Two units have $\given{\lambda_1 = 2.0 + 0.01P_1}$ and $\given{\lambda_2 = 1.6 + 0.02P_2}$ (Rs/MWh), and $\given{P_1 + P_2 = 200\ \text{MW}}$. Find $P_1$, $P_2$ and λ.
 :::given IC lines; total 200 MW
 :::find $P_1$, $P_2$, λ
+:::idea Give each next MW to the unit that makes it cheapest. This goes on until both cost the same for one more.
 :::step Put $P_2 = 200 - P_1$ into $\fx{\lambda_1 = \lambda_2}$
 $2.0 + 0.01P_1 = 1.6 + 0.02(200 - P_1)$
 :::step Open the bracket on the right
@@ -66,6 +67,7 @@ $P_1 = 120$ MW, $P_2 = 80$ MW
 :::step λ from either unit
 $2.0 + 1.2 = 3.2$ (check: $1.6 + 1.6 = 3.2$ ✓)
 :::answer $\ans{P_1 = 120\ \text{MW},\ P_2 = 80\ \text{MW},\ \lambda = 3.2\ \text{Rs/MWh}}$
+:::remember **Equal IC.** Not equal power.
 ```
 
 **A formula for λ with many units.** From $\lambda = 2a_iP_i + b_i$, each unit's output is $P_i = (\lambda - b_i)/(2a_i)$. Add them all up and set the total to $P_D$:
@@ -76,6 +78,7 @@ Check with the example: IC slopes 0.01 and 0.02, so $\lambda = (200 + 200 + 80)/
 $\given{\lambda_1 = 40 + 0.2P_1}$, $\given{\lambda_2 = 32 + 0.4P_2}$, load $\given{260\ \text{MW}}$. Find $P_1$ and $P_2$.
 :::given IC lines; total 260 MW
 :::find $P_1$, $P_2$
+:::idea One equation from equal λ, one from the sum.
 :::step Equal λ with $P_2 = 260 - P_1$
 $40 + 0.2P_1 = 32 + 104 - 0.4P_1$
 :::step Collect
@@ -83,6 +86,7 @@ $0.6P_1 = 96$
 :::step Solve
 $P_1 = 160$ MW, $P_2 = 100$ MW
 :::answer $\ans{160\ \text{MW and}\ 100\ \text{MW}\ (\lambda = 72)}$
+:::remember **P₁ = (Δb + c₂P_D)/(c₁ + c₂), with the slopes c.** Check λ.
 ```
 
 In a multiple-choice question you can often skip the algebra: put each option into both IC formulas, and only the right one makes them equal.
@@ -99,6 +103,7 @@ From $\Delta P_i = \Delta\lambda/(2a_i)$, each unit's share is in proportion to 
 Same two units: IC slopes $\given{0.01}$ and $\given{0.02}$. The load rises by $\given{30\ \text{MW}}$. How is the extra 30 MW shared?
 :::given $\Delta P_D = 30$ MW
 :::find $\Delta P_1$, $\Delta P_2$
+:::idea The flatter unit takes more of the extra, as its price rises slower.
 :::step $\fx{\Delta P_i = \Delta\lambda / \text{slope}_i}$, add them up
 $\Delta\lambda(100 + 50) = 30$
 :::step Solve
@@ -106,6 +111,7 @@ $\Delta\lambda = 0.2$, so λ goes 3.2 → 3.4
 :::step Shares
 $\Delta P_1 = 0.2 \div 0.01 = 20$ MW; $\Delta P_2 = 0.2 \div 0.02 = 10$ MW
 :::answer $\ans{\text{unit 1 takes 20 MW, unit 2 takes 10 MW}}$
+:::remember **Shares go as 1/slope.**
 ```
 
 ## When a unit hits its limit
@@ -116,6 +122,7 @@ Every unit has a minimum and a maximum output. If equal IC asks a unit for more 
 Same two units and 200 MW load, but unit 1 can give at most $\given{110\ \text{MW}}$. Find the dispatch.
 :::given $P_{1,max} = 110$ MW
 :::find $P_1$, $P_2$ and the ICs
+:::idea The cheap unit is full. It stays at its limit and the other takes the rest.
 :::step Equal IC wants $P_1 = 120$ MW
 above the 110 MW limit, so fix $P_1 = 110$ MW
 :::step Unit 2 takes the rest
@@ -123,6 +130,7 @@ $P_2 = 200 - 110 = 90$ MW
 :::step ICs now
 $\lambda_1 = 2.0 + 1.1 = 3.1;\ \lambda_2 = 1.6 + 1.8 = 3.4$
 :::answer $\ans{P_1 = 110,\ P_2 = 90\ \text{MW; the ICs are no longer equal}}$
+:::remember **At a limit: fix it, solve for the others.**
 ```
 
 The ICs are not equal here, and that is fine: unit 1 would gladly make more for 3.1, but it cannot. The equal-IC rule applies only among units that are **free to move**.
@@ -153,6 +161,7 @@ A unit whose output causes more loss has $L_i > 1$, so it is "penalised" and run
 Plant 1 is beside the load and causes no loss. Plant 2 is far away, with $\given{P_L = 0.001P_2^2}$ MW. $\given{IC_1 = 0.02P_1 + 16}$, $\given{IC_2 = 0.04P_2 + 20}$ (Rs/MWh). The system λ is $\given{26\ \text{Rs/MWh}}$. Find $P_1$, $P_2$, the losses and the load.
 :::given $\partial P_L/\partial P_1 = 0$; $\partial P_L/\partial P_2 = 0.002P_2$
 :::find $P_1$, $P_2$, $P_L$, $P_D$
+:::idea A far plant loses part on the way, so its MW is really dearer. The penalty factor says how much.
 :::step Plant 1: $L_1 = 1$, so $IC_1 = 26$
 $0.02P_1 = 10$, so $P_1 = 500$ MW
 :::step Plant 2: $\fx{IC_2 \times L_2 = \lambda}$
@@ -168,6 +177,7 @@ $500 + 65.2 - 4.25 = 561$ MW
 :::step Check: $L_2 = 1/(1 - 0.130)$, $IC_2 = 22.6$
 $22.6 \times 1.15 = 26.0$ ✓
 :::answer $\ans{P_1 = 500,\ P_2 = 65.2,\ P_L = 4.25,\ P_D \approx 561\ \text{MW}}$
+:::remember **IC·L = λ, L = 1/(1 − ∂P_L/∂P).**
 ```
 
 Plant 2 runs at an IC of only 22.6 while plant 1 runs at 26. Without the penalty, plant 2 would look cheaper and be pushed harder, but much of its extra output would be lost on the way.

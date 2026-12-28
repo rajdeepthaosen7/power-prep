@@ -25,41 +25,51 @@ When the right side is not zero, the answer has two parts: the **complementary f
 Find the general solution of $y'' + 3y' + 2y = 4$.
 :::given CF from $m^2 + 3m + 2 = 0$: $m = -1, -2$
 :::find the PI and add it
+:::idea Own behaviour plus what the input forces.
 :::step Try $y_p = A$: then $2A = 4$, so $A = 2$.
 :::answer $\ans{y = C_1e^{-x} + C_2e^{-2x} + 2}$
+:::remember **y = CF + PI.** Constant: divide by the y-coefficient.
 ```
 
 ```example Worked example 2: an exponential right side
 Find a particular integral of $y'' - y = e^{2x}$.
 :::given $f(m) = m^2 - 1$ and $a = 2$
 :::find $y_p = \dfrac{e^{2x}}{f(2)}$
+:::idea An exponential comes back as an exponential.
 :::step $f(2) = 4 - 1 = 3$.
 :::answer $\ans{y_p = \tfrac13 e^{2x}}$
+:::remember **e^(ax)/f(a).**
 ```
 
 ```example Worked example 3: when the short cut fails
 Find a particular integral of $y'' - y = e^{x}$.
 :::given $f(1) = 0$, because $e^{x}$ is already in the CF $C_1e^{x} + C_2e^{-x}$
 :::find $y_p = Axe^{x}$
+:::idea If the input has the system's own rhythm, it builds up.
 :::step $y_p'' = A(2 + x)e^{x}$, so $y_p'' - y_p = 2Ae^{x} = e^{x}$ and $A = \tfrac12$.
 :::answer $\ans{y_p = \tfrac12 x e^{x}}$
+:::remember **f(a) = 0 → put an x in front.**
 ```
 
 ```example Worked example 4: a sine right side
 Find a particular integral of $y'' + 4y = \sin x$.
 :::given $f(D) = D^2 + 4$, with only even powers; $\omega = 1$
 :::find $\dfrac{\sin x}{f(-1)}$
+:::idea For a sine put D² = −ω².
 :::step $f(-1) = -1 + 4 = 3$.
 :::answer $\ans{y_p = \tfrac13\sin x}$
+:::remember **sin ωx/f(−ω²).**
 ```
 
 ```example Worked example 5: a full initial value problem
 Solve $y'' + 3y' + 2y = 2$ with $y(0) = 0$ and $y'(0) = 0$.
 :::given $y = C_1e^{-x} + C_2e^{-2x} + 1$
 :::find $C_1, C_2$
+:::idea First CF and PI, then the starting values, never before.
 :::step $y(0) = C_1 + C_2 + 1 = 0$. $y'(0) = -C_1 - 2C_2 = 0$.
 So $C_1 = -2C_2$, then $-C_2 + 1 = 0$: $C_2 = 1$, $C_1 = -2$.
 :::answer $\ans{y = 1 - 2e^{-x} + e^{-2x}}$
+:::remember **Constants last.**
 ```
 
 ## Variation of parameters
@@ -74,9 +84,11 @@ So $C_1 = -2C_2$, then $-C_2 + 1 = 0$: $C_2 = 1$, $C_1 = -2$.
 Find a particular integral of $y'' + y = \sec x$.
 :::given $y_1 = \cos x$, $y_2 = \sin x$, $W = \cos^2 x + \sin^2 x = 1$
 :::find both integrals
+:::idea If the table fails, let the constants vary.
 :::step $\int \sin x\sec x\,dx = \int \tan x\,dx = -\ln|\cos x|$.
 $\int \cos x\sec x\,dx = x$.
 :::answer $\ans{y_p = \cos x\,\ln|\cos x| + x\sin x}$
+:::remember **W = y₁y₂′ − y₂y₁′.**
 ```
 
 ## An impulse on the right side
@@ -92,8 +104,10 @@ $\int \cos x\sec x\,dx = x$.
 $y'' + 3y' + 2y = \delta(t)$ with $y(0^-) = 1$ and $y'(0^-) = 0$. Find $y(0^+)$ and $y'(0^+)$.
 :::given integrate both sides from $0^-$ to $0^+$: only $y''$ and $\delta$ give anything
 :::find the jumps
+:::idea A hammer blow changes the speed at once, but not the place.
 :::step $y'(0^+) - y'(0^-) = 1$. $y$ itself is continuous.
 :::answer $\ans{y(0^+) = 1, \; y'(0^+) = 1}$
+:::remember **y′ jumps by 1, y does not.**
 ```
 
 ```remember

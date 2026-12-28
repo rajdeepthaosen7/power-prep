@@ -48,6 +48,7 @@ So the magnetising mmf, and with it the **magnetising current**, rises in propor
 A motor needs a gap flux density of $\given{0.6\ \text{T}}$. Find the mmf needed to push the flux across a $\given{0.5\ \text{mm}}$ gap, and again across a $\given{1\ \text{mm}}$ gap.
 :::given $B = 0.6$ T, $g = 0.5$ mm and $1$ mm, $\mu_0 = 4\pi\times10^{-7}$ H/m
 :::find gap mmf in each case
+:::idea Almost all ampere-turns go into the thin gap of air. Twice the gap, twice the magnetising current.
 :::step $\mu_0 = 4\times3.1416\times10^{-7}$
 $12.566\times10^{-7}$ H/m
 :::step $H = B/\mu_0 = 0.6 \div (12.566\times10^{-7})$
@@ -57,6 +58,7 @@ $239$ A-turns
 :::step Gap mmf for 1 mm: $477\,500\times0.001$
 $477$ A-turns
 :::answer $\ans{239\ \text{and}\ 477\ \text{A-turns}}$. Doubling the gap doubles the magnetising current. The motor draws more lagging current for the same flux, so its power factor (mainly at light load) becomes worse.
+:::remember **mmf = B·g/μ₀. So small gaps.**
 ```
 
 ```remember
@@ -130,6 +132,7 @@ So twice the poles means half the speed. It is like a bicycle in a lower gear: t
 Find the synchronous speed of 2, 4, 6 and 8 pole motors on a $\given{50\ \text{Hz}}$ supply.
 :::given $f = 50$ Hz
 :::find $\find{N_s}$ for each pole number
+:::idea The field moves one pole pair per cycle. More poles, slower field.
 :::step $\fx{N_s = 120f/P}$. First work out $120f$.
 $120 \times 50 = 6000$
 :::step 2 poles
@@ -141,6 +144,7 @@ $6000 \div 6 = 1000$ rpm
 :::step 8 poles
 $6000 \div 8 = 750$ rpm
 :::answer $\ans{3000,\ 1500,\ 1000,\ 750\ \text{rpm}}$. Learn these by heart; half the numericals start here. At 60 Hz they become 3600, 1800, 1200, 900 rpm.
+:::remember **3000, 1500, 1000, 750 rpm at 50 Hz.**
 ```
 
 ```remember
@@ -190,6 +194,7 @@ Think of a person walking forward inside a moving train. Their speed relative to
 A $\given{6\text{-pole}}$, $\given{50\ \text{Hz}}$ motor runs at slip $\given{0.04}$. Find the speed of the rotor flux in mechanical rad/s, as seen by someone standing on the stator.
 :::given $P = 6$, $f = 50$ Hz, $s = 0.04$
 :::find rotor flux speed in space
+:::idea The rotor lags, but its own field runs ahead of it by just that lag. Seen from outside both fields turn together.
 :::step $\fx{N_s = 120f/P}$
 $6000 \div 6 = 1000$ rpm
 :::step Rotor speed $N = N_s(1 - s)$
@@ -201,6 +206,7 @@ $960 + 40 = 1000$ rpm
 :::step Convert rpm to rad/s by multiplying by $2\pi/60$
 $1000 \times 2\pi \div 60 = 104.7$ rad/s
 :::answer $\ans{104.7\ \text{rad/s}}$, which is $N_s$. The trap answer is the rotor's own speed, 960 rpm $= 100.5$ rad/s.
+:::remember **N + sN_s = N_s, always.**
 ```
 
 ## Space harmonics: crawling and cogging
@@ -231,6 +237,7 @@ $$N_{s,n} = \frac{N_s}{n}$$
 A $\given{4\text{-pole}}$, $\given{50\ \text{Hz}}$ induction motor. Find the speed and direction of the 5th and the 7th space harmonic fields.
 :::given $P = 4$, $f = 50$ Hz, $n = 5$ and $7$
 :::find $\find{N_{s,5}}$, $\find{N_{s,7}}$ and their directions
+:::idea A harmonic field has n times as many poles, so it crawls n times slower. 5th against the turning, 7th with it.
 :::step $\fx{N_s = 120f/P}$
 $6000 \div 4 = 1500$ rpm
 :::step 5th: $\fx{N_{s,n} = N_s/n}$
@@ -242,6 +249,7 @@ $1500 \div 7 = 214.3$ rpm
 :::step Direction: $7 = 6(1) + 1$
 forward
 :::answer $\ans{5\text{th}: 300\ \text{rpm backward};\ 7\text{th}: 214.3\ \text{rpm forward}}$
+:::remember **N_s/n; 6k − 1 back, 6k + 1 forward.**
 ```
 
 ### Crawling

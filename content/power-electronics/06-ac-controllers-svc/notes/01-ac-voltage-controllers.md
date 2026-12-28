@@ -49,12 +49,14 @@ So a TRIAC is used only in ac-to-ac converters at mains frequency: ac voltage co
 Four devices: TRIAC, MOSFET, JFET, UJT.
 :::find
 The device that behaves like two SCRs.
+:::idea Two SCRs back to back with one gate.
 :::step Think of the structure
 a TRIAC is two thyristors in anti-parallel on one chip with one gate
 :::step The others
 a MOSFET and a JFET are field-effect transistors (no latching); a UJT is a trigger device that makes firing pulses
 :::answer
 **TRIAC.** (It conducts in both directions, so it is the switch of the fan regulator and the dimmer.)
+:::remember **TRIAC: both directions.**
 ```
 
 ```example Worked example 2: where a TRIAC can be used
@@ -62,6 +64,7 @@ a MOSFET and a JFET are field-effect transistors (no latching); a UJT is a trigg
 The circuits: inverter, rectifier, multiquadrant chopper, cycloconverter.
 :::find
 The only one of them in which a TRIAC can be used.
+:::idea It only goes off when the current becomes zero by itself. So the supply must be AC.
 :::step How a TRIAC turns off
 only when its current falls to zero; it needs an ac supply to bring the current to zero
 :::step Rule out the dc-fed circuits
@@ -70,6 +73,7 @@ an inverter and a chopper are fed from dc: their switches must be turned off by 
 a rectifier must conduct in one direction only; a TRIAC conducts in both
 :::answer
 **The cycloconverter** (an ac-to-ac converter, line commutated). The ac voltage controller is the other such circuit.
+:::remember **TRIAC only on AC.**
 ```
 
 ## Phase control with a resistive load
@@ -112,6 +116,7 @@ Check: $\alpha = 0$ gives $V_o = V_s$ (full sine); $\alpha = \pi$ gives $V_o = 0
 A single-phase ac voltage controller on 230 V, 50 Hz feeds a 10 Ω resistor. Both thyristors are fired at $\alpha = 90°$.
 :::find
 The rms load voltage and the load power.
+:::idea Half of each hump is cut off, and just at the middle. So half the power.
 :::step Inside the bracket
 $(\pi - \pi/2) + \dfrac{\sin180°}{2} = \dfrac{\pi}{2} + 0$
 :::step Divide by π
@@ -122,6 +127,7 @@ $V_o = 230\sqrt{0.5} = 230 \times 0.707 = 162.6$ V
 $P = \dfrac{V_o^2}{R} = \dfrac{162.6^2}{10} = \dfrac{26450}{10} = 2645$ W
 :::answer
 **162.6 V and 2645 W.** Full power ($\alpha = 0$) would be $230^2/10 = 5290$ W: firing at 90° gives exactly half, because each half cycle keeps exactly half of its $v^2$ area.
+:::remember **V_o = V√[(π − α + ½ sin 2α)/π].**
 ```
 
 ```example Worked example 4: firing at 60 degrees
@@ -129,6 +135,7 @@ $P = \dfrac{V_o^2}{R} = \dfrac{162.6^2}{10} = \dfrac{26450}{10} = 2645$ W
 230 V supply, resistive load, $\alpha = 60° = \pi/3$.
 :::find
 The rms output voltage.
+:::idea The first 60° are low, so little is lost.
 :::step The angle part
 $\pi - \pi/3 = 2\pi/3 = 2.094$
 :::step The sine part
@@ -139,6 +146,7 @@ $\dfrac{2.094 + 0.433}{3.1416} = \dfrac{2.527}{3.1416} = 0.804$
 $\sqrt{0.804} = 0.897$
 :::answer
 $V_o = 0.897 \times 230 = $ **206.3 V**. (Sense check: firing at 60° removes only a small, low part of each half cycle, so the rms falls only about 10 %.)
+:::remember **α in radians!**
 ```
 
 ### Power, power factor and the ratings of each thyristor
@@ -163,6 +171,7 @@ Even though the load is a pure resistor, the power factor is **less than 1** onc
 A TRIAC controls the power to a resistive load $R = 10$ Ω from a supply $230\sqrt2\sin\omega t$, with firing angle $\alpha = \pi/4$ in each half cycle.
 :::find
 The peak power dissipation in the load.
+:::idea If it fires before 90°, the top of the wave still comes through.
 :::step Is the peak reached?
 the TRIAC turns on at 45°, before the supply peak at 90°, so the load sees the full peak
 :::step Peak voltage
@@ -171,6 +180,7 @@ $V_m = 230\sqrt2 = 325.3$ V
 $\dfrac{V_m^2}{R} = \dfrac{(230\sqrt2)^2}{10} = \dfrac{2 \times 52900}{10} = 10580$ W
 :::answer
 **10580 W.** (Do not mix it up with the average power at full conduction, $230^2/10 = 5290$ W, or the average power at 45°, about 4.8 kW.)
+:::remember **Peak power V_m²/R = twice the average.**
 ```
 
 ```example Worked example 6: thyristor ratings at 60 degrees
@@ -178,6 +188,7 @@ $\dfrac{V_m^2}{R} = \dfrac{(230\sqrt2)^2}{10} = \dfrac{2 \times 52900}{10} = 105
 230 V, 50 Hz supply, $R = 10$ Ω, $\alpha = 60°$.
 :::find
 The average and rms current of each thyristor, and the input power factor.
+:::idea Each SCR takes one half cycle.
 :::step Peak current
 $\dfrac{V_m}{R} = \dfrac{325.3}{10} = 32.53$ A
 :::step Average per thyristor
@@ -188,6 +199,7 @@ $I_o = \dfrac{V_o}{R} = \dfrac{206.3}{10} = 20.63$ A (from Worked example 4)
 $\dfrac{20.63}{\sqrt2} = 14.59$ A
 :::answer
 **7.77 A average and 14.59 A rms per thyristor; power factor $206.3/230 = 0.897$ lagging.**
+:::remember **I_T = I/√2; pf = V_o/V.**
 ```
 
 ### What the chopped wave contains
@@ -244,6 +256,7 @@ So for any $\alpha \le \phi$ the output either stays the full sine (no control) 
 A single-phase TRIAC-based ac voltage controller feeds a series R-L load from 230 V, 50 Hz. $R = 10$ Ω and $L = 18.37$ mH.
 :::find
 The minimum triggering angle that gives a controllable output voltage.
+:::idea The current lags by φ. Before this angle the other SCR still conducts, so firing has no effect.
 :::step Reactance
 $X_L = 2\pi \times 50 \times 0.01837 = 314.16 \times 0.01837 = 5.77$ Ω
 :::step Load angle
@@ -252,6 +265,7 @@ $\tan\phi = \dfrac{5.77}{10} = 0.577$
 $\tan30° = \dfrac{1}{\sqrt3} = 0.577$, so $\phi = 30°$
 :::answer
 **30°.** Below 30° the output stays the full sine; control starts at $\alpha = \phi$. (The 230 V does not matter here.)
+:::remember **α_min = φ = tan⁻¹(X/R).**
 ```
 
 ```example Worked example 8: the range where control is lost
@@ -259,12 +273,14 @@ $\tan30° = \dfrac{1}{\sqrt3} = 0.577$, so $\phi = 30°$
 A single-phase ac voltage controller (two anti-parallel thyristors) feeds a load of $50 + j50$ Ω.
 :::find
 The range of triggering angle $\alpha$ for which the output voltage is not controllable.
+:::idea R and X equal means 45°.
 :::step Load angle
 $\phi = \tan^{-1}\dfrac{50}{50} = \tan^{-1}1 = 45°$
 :::step Apply the rule
 for $\alpha < \phi$ the output stays the full sine
 :::answer
 **$0° < \alpha < 45°$.** Control works from 45° to 180°.
+:::remember **Not controllable: 0 < α < φ.**
 ```
 
 ```example Worked example 9: the thyristor current at the edge of control
@@ -272,6 +288,7 @@ for $\alpha < \phi$ the output stays the full sine
 A single-phase SCR-based ac regulator feeds a load of 5 Ω in series with 16 mH from 230 V, 50 Hz.
 :::find
 The largest firing angle at which the voltage across the thyristors stays zero all the time, and the rms current of each SCR at that angle.
+:::idea At α = φ the pair is like a plain wire.
 :::step When is the voltage across the pair always zero?
 when one of the two SCRs is always conducting: the continuous-sine case, which needs $\alpha \le \phi$; the largest such angle is $\alpha = \phi$
 :::step Reactance
@@ -284,6 +301,7 @@ $|Z| = \sqrt{5^2 + 5.03^2} = \sqrt{50.3} = 7.09$ Ω; $I = 230/7.09 = 32.4$ A rms
 $I_{T,rms} = \dfrac{I}{\sqrt2} = \dfrac{32.4}{1.414} = 22.9$ A
 :::answer
 **45° and about 23 A.** (Trap: 32 A is the load current; each SCR carries only half of the cycle, so divide by $\sqrt2$, not by 2.)
+:::remember **I/√2 per SCR.**
 ```
 
 ```example Worked example 10: a pure inductor as the load
@@ -291,6 +309,7 @@ $I_{T,rms} = \dfrac{I}{\sqrt2} = \dfrac{32.4}{1.414} = 22.9$ A
 An ac voltage controller feeds a pure inductor $L$ (no resistance).
 :::find
 The range of firing angle over which the inductor current can be controlled, and the conduction angle of each thyristor at $\alpha = 120°$.
+:::idea With a pure coil φ is 90°, so control begins there.
 :::step Load angle
 $\phi = \tan^{-1}(\omega L/0) = 90°$
 :::step Control range
@@ -301,6 +320,7 @@ with no resistance there is no loss, so the current rises and falls symmetricall
 $\gamma = \beta - \alpha = 2\pi - 2\alpha = 360° - 240° = 120°$
 :::answer
 **Range 90° to 180°; each thyristor conducts for 120° at α = 120°** (in general $2(\pi - \alpha)$). This circuit is the thyristor-controlled reactor of the last note of this chapter.
+:::remember **Conducts 2(180° − α).**
 ```
 
 ### The rms output voltage with an R-L load
@@ -320,6 +340,7 @@ $\beta$ comes from $\sin(\beta - \phi) = \sin(\alpha - \phi)\,e^{-(\beta - \alph
 A 230 V ac controller feeds an R-L load with $\phi = 45°$, fired at $\alpha = 90°$. Solving the current equation gives the extinction angle $\beta = 220.9°$.
 :::find
 The rms load voltage.
+:::idea The coil keeps the current going beyond the zero of the voltage, so a piece of the negative half gets through too.
 :::step Conduction angle in radians
 $\beta - \alpha = 130.9° = 2.285$ rad
 :::step The sine terms
@@ -330,6 +351,7 @@ $2.285 + \dfrac{0 - 0.990}{2} = 2.285 - 0.495 = 1.790$
 $\sqrt{1.790/3.1416} = \sqrt{0.570} = 0.755$
 :::answer
 $V_o = 0.755 \times 230 = $ **173.6 V.** (A resistor at the same 90° would get 162.6 V: the inductor keeps the thyristor on past $\pi$, so the load gets a little more.)
+:::remember **V_o = V√[(β − α + ½ sin 2α − ½ sin 2β)/π].**
 ```
 
 ### What changes with a capacitive load
@@ -342,6 +364,7 @@ With an R-C load the current **leads** the voltage, and a capacitor behaves very
 Thyristor T1 is triggered at $\alpha$ and T2 at $180° + \alpha$ in each cycle of a 200 V, 50 Hz supply. The load is $10\angle{-60°}$ Ω (R and C in series). The thyristors are ideal. We want to control the load power from 0 to 2 kW.
 :::find
 The minimum range of variation of $\alpha$.
+:::idea A capacitor makes the current lead, so the rule for R-L loads does not fit any more.
 :::step Full-conduction power
 $I = 200/10 = 20$ A; $P = VI\cos\phi = 200 \times 20 \times 0.5 = 2000$ W: so 2 kW is the power of an always-on switch
 :::step The answer the R-L rule would give
@@ -350,6 +373,7 @@ $I = 200/10 = 20$ A; $P = VI\cos\phi = 200 \times 20 \times 0.5 = 2000$ W: so 2 
 the current of a capacitive load leads, so a thyristor fired at $\alpha \ge 0$ always starts late; between pulses the capacitor holds its charge, so at each firing the current jumps; worked out cycle by cycle, the power is about 3 kW at $\alpha = 0$, rises to about 4 kW near $60°$, and falls to 2 kW only near $\alpha \approx 108°$
 :::answer
 None of the usual ranges is exactly right; GATE 2020 gave marks to all for this question. The answer its setters expected is **$60°$ to $180°$**, by the R-L rule with $|\phi| = 60°$. Learn the R-L rule, and remember that it is for **lagging** (inductive) loads.
+:::remember **α_min = φ only holds for lagging loads.**
 ```
 
 ## How the exam asks it

@@ -26,12 +26,14 @@ Notice in the picture that the **times** never move: the jump is at 0 and the en
 The pulse above has $x(0.5) = 0.75$ and $x(3) = 0$. Find $y(0.5)$ and $y(3)$ for $y(t) = 3 - 2x(t)$.
 :::given $x(0.5) = 0.75$, $x(3) = 0$
 :::find $y(0.5)$, $y(3)$
+:::idea Work outside the bracket moves values up and down, never in time.
 :::step At $t = 0.5$. $\fx{y = 3 - 2x}$
 $y(0.5) = 3 - 2 \times 0.75 = 3 - 1.5 = 1.5$
 :::step At $t = 3$.
 $y(3) = 3 - 2 \times 0 = 3$
 :::answer $\ans{y(0.5) = 1.5,\ y(3) = 3}$
 The graph of $y$ is $x$ flipped, doubled and lifted by 3; its corners are still at $t = 0$ and $t = 2$ ✓.
+:::remember **Outside: height. Inside: time.**
 ```
 
 ## Time shift
@@ -83,6 +85,7 @@ $y(t) = x(at)$ with $a > 0$:
 A signal $x(t)$ is non-zero only for $0 < t < 9$. Where is $x(3t)$ non-zero? And $x(t/3)$?
 :::given $x$ on $(0, 9)$
 :::find the ranges of $x(3t)$ and $x(t/3)$
+:::idea Three times inside: the film runs three times faster.
 :::step $x(3t)$: a point at $t_x$ moves to $t_x/3$. $\fx{t = t_x/a}$
 $0 \to 0/3 = 0$
 $9 \to 9/3 = 3$
@@ -91,6 +94,7 @@ $0 \to 0$
 $9 \to 27$
 :::answer $\ans{x(3t): 0 < t < 3;\ \ x(t/3): 0 < t < 27}$
 Sense check: "times 3 inside" plays 3 times faster, so it lasts a third as long; "divided by 3" plays 3 times slower ✓.
+:::remember **x(at): divide the times by a.**
 ```
 
 ## Shift and scale together: $x(at + b)$
@@ -119,6 +123,7 @@ Do this for the start, the end and every corner of $x$.
 $f(t)$ is a pulse of height 1 from $t = 0$ to $t = 1$. $g(t)$ is a pulse of height 1 from $t = 3$ to $t = 5$. Which is right: $g(t) = f(2t - 3)$ or $g(t) = f\!\left(\dfrac{t}{2} - \dfrac{3}{2}\right)$?
 :::given $f$ is 1 for $0 < t < 1$; $g$ is 1 for $3 < t < 5$
 :::find the correct formula
+:::idea Look first at the width, then at the start.
 :::step Width: $g$ is 2 s wide and $f$ is 1 s wide, so $g$ is $f$ **stretched** by 2. Stretching needs $a = 1/2$, so the bracket must start with $t/2$.
 $f(2t - 3)$ would squeeze, not stretch: reject
 :::step Try $f\!\left(\tfrac{t}{2} - \tfrac{3}{2}\right)$: find when the bracket is 0 (start of $f$). $\fx{at + b = t_x}$
@@ -130,6 +135,7 @@ $\tfrac{t}{2} = 2.5$
 $t = 5$ ✓ (end of $g$)
 :::answer $\ans{g(t) = f\!\left(\tfrac{t}{2} - \tfrac{3}{2}\right)}$
 **Trap:** $f\!\left(\tfrac{t}{2} - 3\right)$ is also stretched, but its bracket is 0 at $t = 6$, so it is on from 6 to 8.
+:::remember **Set the bracket to start and end.**
 ```
 
 ![f(t), a unit pulse on 0 to 1, and g(t), a unit pulse on 3 to 5](fig:q-gate2010-50)
@@ -138,6 +144,7 @@ $t = 5$ ✓ (end of $g$)
 $x(t)$ is non-zero only for $-2 < t < 6$. Where is $y(t) = x\!\left(\dfrac{t}{2} + 1\right)$ non-zero?
 :::given $x$ on $(-2, 6)$; $a = \tfrac12$, $b = 1$
 :::find the range of $y$
+:::idea For each end solve "bracket = old time".
 :::step Start point $t_x = -2$. $\fx{t = (t_x - b)/a}$
 $t = (-2 - 1)/\tfrac12$
 $= -3 \times 2 = -6$
@@ -146,6 +153,7 @@ $t = (6 - 1)/\tfrac12$
 $= 5 \times 2 = 10$
 :::answer $\ans{-6 < t < 10}$
 Sense check: $x$ lasts 8 s; stretched by 2 it should last 16 s, and $10 - (-6) = 16$ ✓.
+:::remember **t = (t_x − b)/a.** Check the length.
 ```
 
 ### Reversal with a shift: $x(b - t)$
@@ -158,12 +166,14 @@ A negative $a$ also reverses. In $x(3 - t)$ we have $a = -1$, $b = 3$, so a poin
 $x(t)$ is non-zero only for $-1 < t < 2$. Where is $x(3 - t)$ non-zero?
 :::given $x$ on $(-1, 2)$; $y(t) = x(3 - t)$
 :::find the range of $y$
+:::idea With a minus in front of t the start becomes the end.
 :::step Point $t_x = -1$. $\fx{t = 3 - t_x}$
 $t = 3 - (-1) = 4$
 :::step Point $t_x = 2$.
 $t = 3 - 2 = 1$
 :::answer $\ans{1 < t < 4}$
 The start of $x$ became the **end** of $y$ (4) and the end became the start (1): that is the reversal. The jump at $t_x = -1$ now sits at $t = 4$, as in the picture ✓.
+:::remember **x(3 − t): t = 3 − t_x.**
 ```
 
 ## Operations on discrete signals
@@ -187,6 +197,7 @@ Because decimation throws samples away, the **order** of operations matters for 
 Starting from $x[n]$, which procedure gives $y[n] = x[3 - 4n]$? (i) advance by 3, keep every 4th sample, reverse; or (ii) keep every 4th sample, reverse, delay by 3.
 :::given target $y[n] = x[3 - 4n]$
 :::find the right procedure
+:::idea In each step replace only n itself.
 :::step Procedure (i): advance by 3.
 $z_1[n] = x[n + 3]$
 :::step Keep every 4th sample (replace $n$ by $4n$).
@@ -199,6 +210,7 @@ $v_1[n] = x[4n]$, then $v_2[n] = v_1[-n] = x[-4n]$
 $v_2[n - 3] = x[-4(n - 3)] = x[12 - 4n]$ ✗
 :::answer $\ans{\text{(i): advance by 3, keep every 4th sample, then reverse}}$
 **Rule seen here:** each step replaces $n$ in the **current** signal; a later step acts on the whole bracket built so far.
+:::remember **Shift first by the full number, then scale, then turn.**
 ```
 
 **A quick numerical check of (i).** At $n = 0$ the target is $x[3]$; at $n = 1$ it is $x[-1]$. In procedure (i): after advancing, $z_1[0] = x[3]$ and $z_1[-4] = x[-1]$. Keeping every 4th sample keeps $z_1[0]$ at $n = 0$ and $z_1[-4]$ at $n = -1$. Reversing moves the latter to $n = +1$. So $z_3[0] = x[3]$ and $z_3[1] = x[-1]$ ✓.

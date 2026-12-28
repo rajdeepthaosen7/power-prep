@@ -40,11 +40,13 @@ $$Z_{pu} = \frac{Z_\Omega}{Z_B} = Z_\Omega\frac{S_B}{V_B^2}$$
 A system uses a 3-phase base of $\given{100\ \text{MVA}}$ and, in one zone, a base current of $\given{437.38\ \text{A}}$. A star load in that zone is at $\given{0.9\ \text{pu}}$ voltage. Find its line-to-line voltage in kV.
 :::given $S_B = 100$ MVA, $I_B = 437.38$ A, $V = 0.9$ pu
 :::find line-to-line voltage in kV
+:::idea Any two bases give the third. Then pu times base is the real value.
 :::step Turn $\fx{I_B = S_B/(\sqrt3V_B)}$ round for $V_B$
 $V_B = 100\times10^6 \div (1.732 \times 437.38) = 132$ kV
 :::step Actual voltage = pu value × base
 $0.9 \times 132 = 118.8$ kV
 :::answer $\ans{118.8\ \text{kV}}$
+:::remember **S_B = √3V_BI_B.**
 ```
 
 ## Gift 1: the $\sqrt3$ disappears
@@ -110,6 +112,7 @@ Read it in words: a bigger MVA base makes the pu value bigger (the base impedanc
 A generator has $\given{X = 0.25\ \text{pu}}$ on its own rating of $\given{50\ \text{MVA, 11 kV}}$. The system base is $\given{100\ \text{MVA, 11 kV}}$. Find $X$ on the system base.
 :::given $X_{old} = 0.25$ pu; 50 → 100 MVA; 11 → 11 kV
 :::find $X$ on 100 MVA, 11 kV
+:::idea On a double-size ruler for MVA the same reactance looks twice as large.
 :::step MVA ratio $S_{new}/S_{old}$
 $100 \div 50 = 2$
 :::step kV ratio squared $(V_{old}/V_{new})^2$
@@ -117,12 +120,14 @@ $(11 \div 11)^2 = 1$
 :::step $\fx{X_{new} = X_{old}\times2\times1}$
 $0.25 \times 2 = 0.5$ pu
 :::answer $\ans{0.5\ \text{pu}}$
+:::remember **X_new = X_old·(S_new/S_old)·(V_old/V_new)².**
 ```
 
 ```example Worked example 3: when the kV does not match (off-nominal)
 A generator has $\given{X = 0.2\ \text{pu}}$ on its rating of $\given{50\ \text{MVA, 10.5 kV}}$. It is placed in a zone whose base is $\given{100\ \text{MVA, 11 kV}}$. Find $X$ on the system base.
 :::given $X_{old} = 0.2$ pu; 50 → 100 MVA; 10.5 → 11 kV
 :::find $X$ on 100 MVA, 11 kV
+:::idea The plate says 10.5 kV, the zone 11 kV. The square of this ratio must come in.
 :::step MVA ratio
 $100 \div 50 = 2$
 :::step kV ratio squared
@@ -130,17 +135,20 @@ $(10.5 \div 11)^2 = 0.9545^2 = 0.911$
 :::step $\fx{X_{new} = 0.2 \times 2 \times 0.911}$
 $0.364$ pu
 :::answer $\ans{0.364\ \text{pu (not 0.4: the kV factor matters)}}$
+:::remember **Never forget the kV factor.**
 ```
 
 ```example Worked example 4: both bases halved
 An impedance is $\given{0.30\ \text{pu}}$. The base kV and the base MVA are both halved. Find the new pu value.
 :::given $Z = 0.30$ pu; $S_B$ and $V_B$ both × 0.5
 :::find new pu value
+:::idea S halved: factor ½. V halved: factor 4.
 :::step $Z_{pu} = Z_\Omega\,S_B/V_B^2$, so the factor is $0.5 \div 0.5^2$
 $0.5 \div 0.25 = 2$
 :::step New value
 $0.30 \times 2 = 0.60$ pu
 :::answer $\ans{0.60\ \text{pu}}$
+:::remember **Z_pu ∝ S_B/V_B².**
 ```
 
 ## Putting it together: a whole system in pu
@@ -153,6 +161,7 @@ Here is where all three gifts pay off at once. A 50 MVA, 11 kV generator feeds a
 $\given{G: 50\ \text{MVA, 11 kV}, X = 0.2\ \text{pu}}$. $\given{T_1: 50\ \text{MVA, 11/132 kV}, X = 0.1\ \text{pu}}$. $\given{\text{Line}: X = 50\ \Omega}$. $\given{T_2: 40\ \text{MVA, 132/33 kV}, X = 0.08\ \text{pu}}$. Use a 100 MVA base, 11 kV in the generator zone. With the generator EMF at 1.0 pu, find the current for a 3-phase short circuit at the 33 kV load bus.
 :::given $S_B = 100$ MVA; kV bases 11, 132, 33 (by the turns ratios)
 :::find fault current in pu and in amperes at 33 kV
+:::idea Bring everything to one base, then it is one plain chain of numbers.
 :::step Generator: MVA ratio 2, kV same
 $0.2 \times 2 = 0.4$ pu
 :::step $T_1$: MVA ratio 2
@@ -170,6 +179,7 @@ $100\times10^6 \div (1.732 \times 33000) = 1749.5$ A
 :::step Actual current
 $0.920 \times 1749.5 = 1610$ A
 :::answer $\ans{0.92\ \text{pu, about 1610 A at 33 kV}}$
+:::remember **I_f = 1/ΣX, × base current at the fault's voltage.**
 ```
 
 Notice what we did **not** do: we never referred an ohm value through a transformer. And the same 0.92 pu current is true in every zone. At 11 kV the base current is 5249 A, so the generator carries $0.92 \times 5249 \approx 4830$ A. On the 132 kV line the base is 437 A, so the line carries about 402 A. Check with the real turns ratio: $4830 \div 12 = 402$ A. The pu system did the transformer arithmetic for us.

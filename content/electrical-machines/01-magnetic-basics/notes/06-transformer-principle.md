@@ -10,6 +10,7 @@ Think of water pipes. To carry a lot of water through a thin pipe you need high 
 A power of $\given{50\ \text{MW}}$ (at unity power factor) is sent over a two-wire line of total resistance $\given{2\ \Omega}$. Find the line loss when it is sent at (a) $\given{33\ \text{kV}}$ and (b) $\given{132\ \text{kV}}$.
 :::given $P = 50\ \text{MW}$, $R = 2\ \Omega$; (a) $V = 33\ \text{kV}$; (b) $V = 132\ \text{kV}$
 :::find line loss in each case
+:::idea The same power at four times the voltage needs a quarter of the current. The heat goes with its square: a sixteenth.
 :::step (a) Current. $\fx{I = P \div V}$
 $I = 50 \times 10^{6} \div (33 \times 10^{3}) = 1515\ \text{A}$
 :::step (a) Loss. $\fx{P_{loss} = I^2 R}$
@@ -22,6 +23,7 @@ $379^2 = 1.435 \times 10^{5}$
 $P_{loss} = 1.435 \times 10^{5} \times 2 = 0.287 \times 10^{6}\ \text{W} = 0.287\ \text{MW}$
 :::answer $\ans{(a)\ 4.59\ \text{MW}\ (\text{about}\ 9\ \%);\ (b)\ 0.29\ \text{MW}\ (\text{about}\ 0.6\ \%)}$
 **Sense check:** 4 times the voltage gives one-quarter of the current and $4^2 = 16$ times less loss: $4.59 \div 16 = 0.287$. ✓
+:::remember **Loss ∝ 1/V².**
 ```
 
 ```definition
@@ -63,12 +65,14 @@ $\dfrac{E_1}{E_2} = \dfrac{N_1}{N_2}$
 A small transformer's primary has $\given{460}$ turns and is fed at $\given{230\ \text{V}}$. How many secondary turns are needed for $\given{12\ \text{V}}$?
 :::given $N_1 = 460$, $E_1 = 230\ \text{V}$, $E_2 = 12\ \text{V}$
 :::find $N_2$
+:::idea Every turn, on either side, gives the same voltage. Find it once, then count turns.
 :::step Volts per turn (same on both windings).
 $230 \div 460 = 0.5\ \text{V per turn}$
 :::step Turns for 12 V. $\fx{N_2 = E_2 \div (\text{volts per turn})}$
 $N_2 = 12 \div 0.5 = 24\ \text{turns}$
 :::answer $\ans{N_2 = 24\ \text{turns}}$
 **Sense check:** $230 \div 12 = 19.2$ and $460 \div 24 = 19.2$: the voltage ratio equals the turns ratio. ✓
+:::remember **Turns = V ÷ volts per turn.**
 ```
 
 ![Why a transformer needs AC: with DC the flux is steady after switch-on and induces nothing](fig:em1-dc-vs-ac)
@@ -85,12 +89,14 @@ On AC, what limits the primary current when there is no load? The primary's own 
 The primary of a 230 V transformer has a resistance of $\given{0.4\ \Omega}$. On 230 V AC with no load it draws $\given{0.5\ \text{A}}$. What current flows if it is connected to $\given{230\ \text{V}}$ DC?
 :::given $R_1 = 0.4\ \Omega$, $V = 230\ \text{V}$ DC; no-load AC current $0.5\ \text{A}$
 :::find the DC current
+:::idea On AC the winding holds the current back by its own induced voltage. On DC the flux stands still, so nothing holds it but the thin wire.
 :::step With DC there is no induced EMF after the first instant, so only the resistance limits the current. $\fx{I = V \div R}$
 $I = 230 \div 0.4 = 575\ \text{A}$
 :::step Compare with the AC no-load current.
 $575 \div 0.5 = 1150$ times larger
 :::answer $\ans{I = 575\ \text{A}}$: the winding burns out in seconds (or the fuse blows).
 **Sense check:** the heating $I^2R = 575^2 \times 0.4 \approx 132$ kW in a winding meant for a few watts. ✓
+:::remember **Never DC on a transformer: I = V/R.**
 ```
 
 ## Parts of a transformer
@@ -163,6 +169,7 @@ The windings are circular (round coils are strongest against short-circuit force
 A core must have an iron area of $\given{0.02\ \text{m}^2}$. Compare the diameter of the round coil, and the length of each turn, for (a) a square core (fills $\given{64\ \%}$ of the circle) and (b) a cruciform (two-step) core (fills $\given{79\ \%}$ of the circle).
 :::given iron area $= 0.02\ \text{m}^2$; square fills 64 % (exactly half of $d^2$); cruciform fills 79 % of the circle
 :::find coil diameter $d$ and mean turn length $\pi d$ in each case
+:::idea Coils are round. The better the iron fills the circle, the smaller the circle and the shorter each turn.
 :::step (a) A square in a circle of diameter d has side $d/\sqrt2$, so its area is $d^2/2$.
 $d^2 \div 2 = 0.02$
 $d^2 = 0.04$, $d = 0.2\ \text{m}$
@@ -178,6 +185,7 @@ $\pi \times 0.1795 = 0.564\ \text{m}$
 $0.564 \div 0.628 = 0.898$, so each turn is about $10\ \%$ shorter
 :::answer $\ans{(a)\ d = 0.2\ \text{m},\ 0.628\ \text{m per turn};\ (b)\ d \approx 0.18\ \text{m},\ 0.564\ \text{m per turn}}$
 **Sense check:** 10 % less copper for the same turns also means 10 % less winding resistance and copper loss. More steps save more, but each step adds cost to cut and stack. ✓
+:::remember **More steps, less copper.**
 ```
 
 ## Air-cored transformers

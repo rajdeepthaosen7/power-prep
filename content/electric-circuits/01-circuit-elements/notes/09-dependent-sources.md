@@ -39,6 +39,7 @@ A **dependent source** is an ideal voltage or current source whose value is a fi
 In a circuit, the voltage across a certain resistor is $\given{v_x = 0.2\ \text{V}}$ and the current in a certain wire is $\given{i_x = 3\ \text{mA}}$.
 :::find
 The value of (a) a VCVS with $\mu = 50$, (b) a CCVS with $r = 2\ \text{k}\Omega$, (c) a VCCS with $g = 0.04$ S, (d) a CCCS with $\beta = 100$.
+:::idea A controlled source is a servant: it looks at one voltage or current and gives a fixed multiple of it. First see **what** controls, then multiply.
 :::step (a) $v = \mu v_x$
 $v = 50\times0.2 = 10$ V
 :::step (b) $v = r\,i_x$
@@ -49,6 +50,7 @@ $i = 0.04\times0.2 = 0.008$ A $= 8$ mA
 $i = 100\times3 = 300$ mA
 :::answer
 $\ans{10\ \text{V},\ 6\ \text{V},\ 8\ \text{mA},\ 300\ \text{mA}}$. Units check: kΩ × mA = V, and S × V = A.
+:::remember **μ, β: plain numbers. r in Ω, g in S.**
 ```
 
 ### A real device drawn with a dependent source
@@ -64,6 +66,7 @@ Look at what joins the two sides: **no wire**. Nothing flows from the input to t
 In the model above, $\given{v_{in} = 0.05\ \text{V}}$, $\given{\mu = 200}$, $\given{r_{out} = 10\ \Omega}$ and $\given{R_L = 90\ \Omega}$.
 :::find
 The load voltage.
+:::idea The amplifier makes 200 times the small input, but part of it is lost inside in its own resistance. So first multiply, then divide by the divider rule.
 :::step Value of the VCVS
 $\mu v_{in} = 200\times0.05 = 10$ V
 :::step Divider between $r_{out}$ and $R_L$
@@ -72,6 +75,7 @@ $v_L = 10\times\dfrac{90}{10 + 90}$
 $v_L = 9$ V
 :::answer
 $\ans{v_L = 9\ \text{V}}$, an overall voltage gain of $9/0.05 = 180$. A small control voltage produced a large output, with the energy coming from the supply.
+:::remember **Gain first, then the loss at the output.**
 ```
 
 ## Rules that still apply
@@ -91,6 +95,7 @@ These rules decide whether a circuit with dependent sources is **realizable** (p
 A $\given{5\ \text{V}}$ independent source (+ at top) is in parallel with a VCVS $\given{v = k\,V_s}$, where $V_s$ is the 5 V source's own voltage.
 :::find
 The allowed $k$ (a) when the VCVS is drawn with + at the top, (b) with + at the bottom.
+:::idea Two voltage sources side by side must agree, or there is a contradiction. So ask what k makes the servant say the same as the master.
 :::step Parallel ⇒ same voltage, top measured against bottom
 (a) $k\times5 = 5$
 :::step Solve
@@ -99,6 +104,7 @@ $k = 1$
 $-k\times5 = 5 \Rightarrow k = -1$
 :::answer
 $\ans{(a)\ k = 1;\ (b)\ k = -1}$. Any other $k$ makes two parallel voltage sources disagree, and the circuit is impossible.
+:::remember **V sources in parallel: equal, with sign.**
 ```
 
 ```example Series current sources must agree round the loop
@@ -106,6 +112,7 @@ $\ans{(a)\ k = 1;\ (b)\ k = -1}$. Any other $k$ makes two parallel voltage sourc
 A $\given{2\ \text{A}}$ independent current source $I_s$ and a CCCS $\given{i = \beta I_s}$ form a loop of just two elements.
 :::find
 The allowed $\beta$ (a) when both arrows point **up**, (b) when one points up and the other down.
+:::idea In one loop there is only one current. Trace it once round, then see whether each arrow goes with it or against it.
 :::step Two elements in one loop carry one loop current
 Going round, the current goes **up** through one element and **down** through the other
 :::step (a) Both arrows up: the CCCS arrow is against the loop direction
@@ -114,6 +121,7 @@ $\beta I_s = -I_s \Rightarrow \beta = -1$
 $\beta I_s = I_s \Rightarrow \beta = +1$
 :::answer
 $\ans{(a)\ \beta = -1;\ (b)\ \beta = +1}$. Always trace the loop before comparing arrows.
+:::remember **Trace the loop first, arrows afterwards.**
 ```
 
 ```example A voltage source with a VCCS
@@ -121,12 +129,14 @@ $\ans{(a)\ \beta = -1;\ (b)\ \beta = +1}$. Always trace the loop before comparin
 An independent voltage source $\given{V_D}$ in parallel with a VCCS $\given{i = g V_D}$.
 :::find
 Which values of $g$ are allowed.
+:::idea The voltage source fixes only the voltage, the current source only the current: they never quarrel.
 :::step The voltage is fixed by $V_D$
 The VCCS has no voltage of its own to argue about
 :::step The current is fixed by the VCCS
 KCL gives the voltage source's current: it absorbs the difference
 :::answer
 $\ans{\text{any } g}$. A voltage source and a current source in parallel never clash. The same holds for a current source with a dependent voltage source across it.
+:::remember **V beside I: always allowed.**
 ```
 
 ## How to solve a circuit with a dependent source
@@ -145,6 +155,7 @@ The method is the same as for any circuit, with one extra line:
 A $\given{12\ \text{V}}$ source, a $\given{2\ \Omega}$ resistor and a CCVS $\given{4\,i_x}$ in one loop. $i_x$ is the loop current, flowing out of the source's + end, through the resistor, and into the + end of the CCVS.
 :::find
 $i_x$, and the power of each element.
+:::idea The loop current also controls the source. A voltage 4i that stands against i acts just like a 4 Ω resistor. So add 2 and 4.
 :::step KVL round the loop: rise in the source = drops
 $12 = 2i_x + 4i_x$
 :::step Solve
@@ -157,6 +168,7 @@ $p = 8\times2 = 16$ W absorbed
 $12\times2 = 24$ W delivered
 :::answer
 $\ans{i_x = 2\ \text{A}}$; $24 = 8 + 16$ ✓. Here the CCVS absorbs power, just like a $4\ \Omega$ resistor would: a CCVS controlled by its **own** current acts as a resistance $r$.
+:::remember **CCVS with its own current = a resistor of r ohms.**
 ```
 
 ```example A node with a VCCS
@@ -164,6 +176,7 @@ $\ans{i_x = 2\ \text{A}}$; $24 = 8 + 16$ ✓. Here the CCVS absorbs power, just 
 A $\given{2\ \text{A}}$ source feeds a node that has a $\given{5\ \Omega}$ resistor (voltage $v$, + at the top) and a VCCS of $\given{0.3\,v}$ pointing down, both to the reference node.
 :::find
 $v$ and the power of each element.
+:::idea The same at a node: a current 0.3v that leaves the node acts like a conductance of 0.3 S beside the resistor.
 :::step KCL at the top node: in = out
 $2 = \dfrac{v}{5} + 0.3v$
 :::step Collect
@@ -174,6 +187,7 @@ $p_R = 4^2/5 = 3.2$ W absorbed
 $p = 4\times1.2 = 4.8$ W absorbed
 :::answer
 $\ans{v = 4\ \text{V}}$; source delivers $2\times4 = 8$ W $= 3.2 + 4.8$ ✓. A VCCS controlled by its **own** voltage acts as a conductance $g$, here $1/0.3 \approx 3.33\ \Omega$.
+:::remember **VCCS with its own voltage = a conductance g.**
 ```
 
 ## Power of a dependent source
@@ -185,6 +199,7 @@ Use the passive sign convention exactly as before: absorbed power $= vi$ when cu
 A CCCS $\given{i = 0.25\,i_x}$, with $\given{i_x = 8\ \text{A}}$, pushes its current upward, and the voltage across it is $\given{6\ \text{V}}$ with + at the top.
 :::find
 The power it absorbs or delivers.
+:::idea First the size from its controller, then the direction: does the current come out of +?
 :::step Value of the source
 $i = 0.25\times8 = 2$ A, upward
 :::step Upward current leaves the + (top) terminal
@@ -193,6 +208,7 @@ the source is delivering
 $p = 6\times2 = 12$ W
 :::answer
 $\ans{\text{delivers } 12\ \text{W}}$ (absorbed power $= -12$ W).
+:::remember **Out at +: gives. The controller's current is not its own.**
 ```
 
 ```watchout

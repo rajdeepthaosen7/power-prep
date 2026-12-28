@@ -120,6 +120,7 @@ To check any combination quickly, ask four questions: can it carry forward curre
 Four switches: (i) IGBT with an anti-parallel diode, (ii) IGBT with a series diode, (iii) thyristor, (iv) thyristor with an anti-parallel diode. Which can block voltage of either polarity when OFF?
 :::given the four arrangements
 :::find which block both polarities
+:::idea Follow the reverse voltage: is there any diode that would let it through?
 :::step (i): reverse voltage forward-biases the anti-parallel diode.
 cannot block reverse
 :::step (ii): forward voltage is blocked by the IGBT, reverse voltage by the series diode.
@@ -129,12 +130,14 @@ blocks both
 :::step (iv): the anti-parallel diode conducts on reverse voltage.
 cannot block reverse
 :::answer $\ans{\text{(ii) and (iii)}}$
+:::remember **Series diode or thyristor: blocks both. Antiparallel diode: never.**
 ```
 
 ```example Worked example 2: block one polarity, carry both ways
 A switch must block only positive voltage $V$ (P positive) when OFF, but carry current in both directions when ON. Which arrangement works: (a) IGBT alone, (b) IGBT with anti-parallel diode, (c) IGBT with series diode, (d) IGBT with series diode and an extra diode across the pair?
 :::given block $\given{+V}$ only; carry $\given{\pm I}$
 :::find the arrangement
+:::idea Two questions: is there a way back for the current? And does a transistor stand in the forward way?
 :::step (a) IGBT alone: no path for reverse current.
 fails
 :::step (b) Forward current flows through the IGBT and reverse current through the diode. Positive voltage is blocked by the IGBT, and the diode is reverse biased by it.
@@ -144,6 +147,7 @@ fails
 :::step (d) The extra diode across the pair carries the reverse current. Positive voltage is blocked by the IGBT and series diode, and the extra diode is reverse biased by it.
 works
 :::answer $\ans{\text{(b) and (d)}}$. Any arrangement that gives a path for reverse current and blocks positive voltage will do.
+:::remember **Current both ways = antiparallel diode.**
 ```
 
 ## Heat and thermal resistance
@@ -174,6 +178,7 @@ $$T_j = T_a + P\,(\theta_{jc} + \theta_{cs} + \theta_{sa})$$
 A device loses $\given{30\ \text{W}}$. $\theta_{jc} = \given{0.5}$, $\theta_{cs} = \given{0.3}$ and $\theta_{sa} = \given{1.2}$ °C/W. The air is at $\given{40}$ °C. Find the junction temperature.
 :::given $P = 30$ W, the three thermal resistances, $T_a = 40$ °C
 :::find $\find{T_j}$
+:::idea Heat flows like current, temperature is like voltage, and the layers are resistors in series.
 :::step Total thermal resistance (series, so add).
 $0.5 + 0.3 + 1.2 = 2.0$ °C/W
 :::step Temperature rise $= P\theta$.
@@ -181,6 +186,7 @@ $30 \times 2.0 = 60$ °C
 :::step Add the air temperature.
 $40 + 60 = 100$ °C
 :::answer $\ans{T_j = 100\ \text{°C}}$. This is safe for a silicon device rated for 125 °C or more.
+:::remember **T_j = T_a + P·Σθ.**
 ```
 
 ## Choosing a device
@@ -215,6 +221,7 @@ Read the map with the two reasons above in mind:
 Pick a device for each: (a) a 100 W laptop charger giving 20 V, switching at 200 kHz; (b) a 75 kW motor drive on a 600 V dc link at 8 kHz; (c) a 500 MW HVDC converter valve at 50 Hz.
 :::given three applications
 :::find the best device for each
+:::idea First voltage and power, then frequency.
 :::step (a) Low voltage, very high frequency: switching loss decides.
 power MOSFET
 :::step (b) Medium voltage and power, a few kHz: it needs a low drop and moderate speed.
@@ -222,6 +229,7 @@ IGBT
 :::step (c) Thousands of volts and amperes at mains frequency: the ratings decide, and speed does not matter.
 thyristor (often light-triggered)
 :::answer $\ans{\text{(a) MOSFET, (b) IGBT, (c) thyristor}}$
+:::remember **Small and fast: MOSFET. Middle: IGBT. Huge and slow: thyristor.**
 ```
 
 ## How the exam asks it

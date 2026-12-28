@@ -10,6 +10,7 @@ $R_a$ is a fraction of an ohm. So this current is ten or twenty times the rated 
 A $\given{250\ \text{V}}$ motor has $R_a = \given{0.25\ \Omega}$ and a rated current of $\given{50\ \text{A}}$. Find the current on direct switching. What resistance must be added in series to limit the starting current to $\given{1.5}$ times rated?
 :::given $V = 250$ V, $R_a = 0.25\ \Omega$, $I_{rated} = 50$ A
 :::find $\find{I_{start}}$ direct; $\find{R_{ext}}$
+:::idea At rest there is no back emf. An added resistance does its work until the motor turns.
 :::step Direct start ($E_b = 0$). $\fx{I = V/R_a}$
 $250 \div 0.25 = 1000$ A
 :::step Allowed starting current.
@@ -19,6 +20,7 @@ $250 \div 75 = 3.33\ \Omega$
 :::step Subtract what is already there.
 $3.33 - 0.25 = 3.08\ \Omega$
 :::answer $\ans{1000\ \text{A direct; add about } 3.08\ \Omega}$. Direct switching would draw 20 times the rated current.
+:::remember **R_total = V/I_allowed, then minus R_a.**
 ```
 
 What would 1000 A do? It would overheat the armature, cause heavy **sparking** at the commutator (topic 3), give the load a violent **jerk**, and pull down the supply voltage for everyone else on the line.
@@ -70,6 +72,7 @@ The totals form a **geometric series** (each one a fixed fraction of the last), 
 A $\given{240\ \text{V}}$ shunt motor has $R_a = \given{0.25\ \Omega}$. The starting current must not exceed $\given{60\ \text{A}}$. The starter has $\given{4}$ sections. Find the total resistance on each stud, the size of each section, and the lower current limit.
 :::given $V = 240$ V, $R_a = 0.25\ \Omega$, $I_1 = 60$ A, $n = 4$
 :::find the totals $R_1 \dots R_5$, the sections, and $\find{I_2}$
+:::idea The current falls as the motor speeds up; then a section is cut out and it jumps back up. Equal jumps need resistances in equal ratio.
 :::step First total. $\fx{R_1 = V/I_1}$
 $240 \div 60 = 4\ \Omega$
 :::step Find $k$. $\fx{k^n = I_1R_a/V}$
@@ -84,6 +87,7 @@ $4 - 2 = 2$; $2 - 1 = 1$; $1 - 0.5 = 0.5$; $0.5 - 0.25 = 0.25\ \Omega$
 :::step Lower current limit. $\fx{I_2 = kI_1}$
 $0.5 \times 60 = 30$ A
 :::answer Sections $\ans{2,\ 1,\ 0.5,\ 0.25\ \Omega}$ (starter total 3.75 Ω); current swings between $\ans{60\ \text{A and } 30\ \text{A}}$. Check: on the last step, $E_b$ when the current falls to 30 A on the 0.5 Ω total is $240 - 30 \times 0.5 = 225$ V; with only $R_a$ the current becomes $(240 - 225)/0.25 = 60$ A ✓.
+:::remember **kⁿ = I₁R_a/V. Each total = k × the last.**
 ```
 
 ## The three-point starter: a guided tour
@@ -152,11 +156,13 @@ Put a rheostat in series with the shunt field. More resistance → less field cu
 A shunt motor runs at $\given{1000\ \text{rpm}}$. Its flux is reduced by $\given{20\ \%}$. Neglect the change in armature drop. Find the new speed, and the torque available at rated current as a fraction of the old.
 :::given $N_1 = 1000$ rpm, $\phi_2 = 0.8\,\phi_1$
 :::find $\find{N_2}$, and $T_2/T_1$
+:::idea With less flux the motor must run faster to make the same back emf. But each ampere pushes less.
 :::step Speed goes as $1/\phi$ (same $E_b$). $\fx{N_2 = N_1 \times \phi_1/\phi_2}$
 $1000 \div 0.8 = 1250$ rpm
 :::step Torque goes as $\phi$ at the same current.
 $T_2/T_1 = 0.8$
 :::answer $\ans{N_2 = 1250\ \text{rpm}}$; torque at rated current $\ans{80\ \%}$ of before. Weakening the field **raises** speed; $1.25 \times 0.8 = 1$, so the power is unchanged ✓.
+:::remember **Weak field: speed up, torque down, power equal.**
 ```
 
 ### 2. Armature voltage control: speeds BELOW base speed
@@ -195,6 +201,7 @@ Half speed → about half the input burnt in the resistors.
 A $\given{240\ \text{V}}$ shunt motor has $R_a = \given{0.4\ \Omega}$. It takes $\given{30\ \text{A}}$ at $\given{1200\ \text{rpm}}$. A resistance of $\given{3.6\ \Omega}$ is put in series with the armature; the load torque stays the same. Find the new speed and the power wasted in the added resistance.
 :::given $V = 240$ V, $R_a = 0.4\ \Omega$, $I_a = 30$ A, $N_1 = 1200$ rpm, $R_{ext} = 3.6\ \Omega$
 :::find $\find{N_2}$ and the loss in $R_{ext}$
+:::idea A resistance eats part of the voltage, so less is left for back emf and speed. The eaten part is heat.
 :::step Same torque, same flux → same current.
 $I_a = 30$ A
 :::step Old back emf.
@@ -211,6 +218,7 @@ $1200 \times 0.526 = 632$ rpm
 $30^2 = 900$
 $900 \times 3.6 = 3240$ W
 :::answer $\ans{N_2 \approx 632\ \text{rpm}}$; $\ans{3.24\ \text{kW}}$ wasted. The armature input is $240 \times 30 = 7.2$ kW and $E_b/V = 120/240 = 50\ \%$: half the power is burnt, at about half the no-load speed ✓.
+:::remember **Below base speed, but wasteful.**
 ```
 
 ![Speed control regions of a DC motor](fig:em2-speed-regions)
@@ -253,6 +261,7 @@ To stop a motor quickly, we make it act as a **generator**. A generator's curren
 A $\given{240\ \text{V}}$ motor with $R_a = \given{0.25\ \Omega}$ is running with a back emf of $\given{230\ \text{V}}$. For dynamic braking its armature is switched across a resistor. What resistor keeps the first braking current to $\given{100\ \text{A}}$?
 :::given $E_b = 230$ V, $R_a = 0.25\ \Omega$, $I_{max} = 100$ A
 :::find $\find{R_b}$
+:::idea Cut off from the supply the motor becomes a generator, and its energy goes into the resistor.
 :::step Only the armature's own emf drives the current now.
 $230$ V
 :::step Total resistance needed. $\fx{R = E_b/I}$
@@ -260,12 +269,14 @@ $230 \div 100 = 2.3\ \Omega$
 :::step Subtract $R_a$.
 $2.3 - 0.25 = 2.05\ \Omega$
 :::answer $\ans{R_b \approx 2.05\ \Omega}$
+:::remember **R = E_b/I − R_a.** The brake fades with speed.
 ```
 
 ```example Worked example 6: current at the instant of plugging
 The same motor ($\given{240\ \text{V}}$, $R_a = \given{0.25\ \Omega}$, $E_b = \given{230\ \text{V}}$) is plugged instead. What resistance must be added so that the braking current does not exceed $\given{100\ \text{A}}$? What current flows just as the motor reaches zero speed?
 :::given $V = 240$ V, $E_b = 230$ V, $R_a = 0.25\ \Omega$, $I_{max} = 100$ A
 :::find $\find{R_{ext}}$, and the current at zero speed
+:::idea With the supply reversed both voltages push the same way: nearly twice the voltage.
 :::step In plugging, supply and back emf add.
 $240 + 230 = 470$ V
 :::step Total resistance needed. $\fx{R = (V + E_b)/I}$
@@ -275,6 +286,7 @@ $4.7 - 0.25 = 4.45\ \Omega$
 :::step At zero speed $E_b = 0$; only the supply drives the current.
 $240 \div 4.7 = 51$ A
 :::answer $\ans{R_{ext} \approx 4.45\ \Omega}$. Without it the current would be $470 \div 0.25 = 1880$ A. At zero speed about 51 A still flows, so the motor would start turning backwards unless it is switched off.
+:::remember **Plugging: (V + E_b)/I.** Switch off at zero, or it runs backward.
 ```
 
 ```formula

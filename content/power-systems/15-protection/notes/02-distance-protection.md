@@ -6,11 +6,13 @@
 A line has impedance $\given{0.4\ \text{pu}}$, and $\given{E = 1\ \text{pu}}$. Compare (a) a strong source, $\given{Z_s = 0.1}$, with a fault at the far end, and (b) a weak source, $\given{Z_s = 0.4}$, with a fault one quarter of the way along.
 :::given line 0.4 pu, $E = 1$; (a) $Z_s = 0.1$, fault at 100 %; (b) $Z_s = 0.4$, fault at 25 %
 :::find the fault current in each case
+:::idea Current alone cannot tell where the fault is; it depends on the source as well.
 :::step (a) $1/(0.1 + 0.4)$
 $2$ pu
 :::step (b) $1/(0.4 + 0.1)$
 $2$ pu
 :::answer $\ans{\text{both } 2\ \text{pu}}$. An overcurrent relay sees the same current for faults 75 % of a line apart.
+:::remember **V/I shows the distance, I does not.**
 ```
 
 A **distance relay** measures the **impedance** from the relay to the fault. At the relay, the voltage is the drop along the line up to the fault: $V = I\cdot zx$ (for a solid fault). Divide by $I$ and the source disappears:
@@ -34,11 +36,13 @@ Because $Z = V/I$ does not depend on source strength, the reach stays fixed. Nor
 A lossless line has reactance $\given{0.2\ \text{pu}}$. The relay at the generator bus is set to cover $\given{80\ \%}$ of the line. The generator voltage is $\given{1\ \text{pu}}$, with no source at the far end. Find the smallest fault current (solid 3-phase fault) for which the relay operates.
 :::given $X = 0.2$ pu, reach 80 %, $V = 1$ pu
 :::find threshold fault current
+:::idea At the edge of its reach the relay sees V/I = 0.16. More current means nearer.
 :::step Reach of the relay
 $0.8\times0.2 = 0.16$ pu
 :::step Fault exactly at the reach point: current
 $I = \dfrac{V}{X_{reach}} = \dfrac{1}{0.16} = 6.25$ pu
 :::answer $\ans{6.25\ \text{pu}}$. A fault inside the reach gives more current and the relay operates; a fault beyond gives less.
+:::remember **I = V/(0.8X).**
 ```
 
 ## The R–X diagram
@@ -71,6 +75,7 @@ A real fault often has an arc, or a path through a tower and its footing to eart
 A mho relay has reach $\given{8\ \Omega}$ at $\given{75^\circ}$. A fault occurs at $\given{5\ \Omega}$ along the line (same angle), through an arc of $\given{4\ \Omega}$. Does the mho relay operate? Would a reactance relay set to the same reactance operate?
 :::given $Z_{set} = 8\angle75^\circ\ \Omega$, fault at $5\angle75^\circ\ \Omega$, $R_f = 4\ \Omega$
 :::find mho and reactance decisions
+:::idea The arc adds resistance and pushes the point sideways, out of the mho's circle. The reactance relay looks only at the height.
 :::step Fault impedance: $5\cos75^\circ + j5\sin75^\circ$
 $1.29 + j4.83\ \Omega$
 :::step Add arc resistance
@@ -80,6 +85,7 @@ $\sqrt{4.25^2 + 0.97^2} = 4.37 > 4$: outside
 :::step Reactance setting $8\sin75^\circ$
 $7.73\ \Omega > 4.83$: inside
 :::answer $\ans{\text{mho does not operate; reactance relay operates}}$
+:::remember **Short line, much arc: reactance relay. Long line: mho.**
 ```
 
 ```watchout
@@ -105,6 +111,7 @@ Zone 2's delay is the same idea as grading in note 01: it reaches into the next 
 Line AB is $\given{10\ \Omega}$, the next line BC is $\given{8\ \Omega}$, and the line after that, CD, is $\given{8\ \Omega}$. Set the zones of the relay at A using 80 % for zone 1, AB + 50 % of BC for zone 2, and AB + BC + 25 % of CD for zone 3.
 :::given AB 10 Ω, BC 8 Ω, CD 8 Ω
 :::find reach of zones 1, 2, 3
+:::idea Zone 1 stops short of the end, to be sure it is on its own line. The later zones reach farther and wait.
 :::step Zone 1: $0.8\times10$
 $8\ \Omega$, instant
 :::step Zone 2: $10 + 0.5\times8$
@@ -112,6 +119,7 @@ $14\ \Omega$, about 0.3 s
 :::step Zone 3: $10 + 8 + 0.25\times8$
 $20\ \Omega$, about 1 s
 :::answer $\ans{8\ \Omega,\ 14\ \Omega,\ 20\ \Omega}$
+:::remember **80 %, then + 50 % of the next, then beyond it.**
 ```
 
 Zone 1 at the two ends overlap in the middle of the line, so the middle of every line gets instant tripping from both ends. The ends (last 10–20 %) are cleared by zone 2 of the far relay, unless a **carrier (pilot) scheme** is used to speed it up.

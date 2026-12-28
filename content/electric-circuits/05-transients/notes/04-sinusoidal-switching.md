@@ -98,6 +98,7 @@ A series circuit with $R = 3.77\ \Omega$ and $L = 10$ mH is switched onto $v = 1
 $\given{R = 3.77\ \Omega}$, $\given{L = 0.01\text{ H}}$, $\given{\omega = 377\text{ rad/s}}$, $\given{V_m = 150\text{ V}}$.
 :::find
 $\find{\theta}$ for no DC offset and for the maximum DC offset; the size of that offset.
+:::idea The coil's current must start at 0. If the steady current would be 0 just then, nothing more is needed. If it would be at its peak, an offset must fill the gap.
 :::step $\omega L = 377\times0.01$
 $3.77\ \Omega$
 :::step $\tan\phi = \omega L/R = 3.77/3.77$
@@ -112,6 +113,7 @@ $5.33\ \Omega$
 $28.1$ A
 :::answer
 No offset at $\ans{\theta = 45^\circ}$; maximum offset at $\ans{\theta = -45^\circ}$ (or 135°), starting at about 28 A. Trap: $\theta = 45^\circ$ is the angle that gives **zero** offset, not the largest.
+:::remember **θ = φ: no offset. θ = φ ± 90°: largest.**
 ```
 
 ## The doubling effect
@@ -140,6 +142,7 @@ A circuit with $R = 1\ \Omega$ and $\omega L = 10\ \Omega$ is switched onto a so
 $\given{R = 1\ \Omega}$, $\given{X = \omega L = 10\ \Omega}$, $\given{V_m = 100\text{ V}}$.
 :::find
 $\find{I_m}$, the worst switching angle, and the first peak.
+:::idea The offset lifts the whole wave and dies out slowly. So the first peak is the highest, nearly double if R is small.
 :::step $Z = \sqrt{1^2 + 10^2} = \sqrt{101}$
 $10.05\ \Omega$
 :::step $I_m = 100/10.05$
@@ -156,6 +159,7 @@ $0.730$
 $17.2$ A
 :::answer
 $\ans{I_m = 9.95\text{ A}}$; worst angle about $\ans{-5.7^\circ}$; first peak about $\ans{17.2\text{ A} = 1.73\,I_m}$. Sense check: $X/R = 10$ is large, so the factor is well above 1 but below 2 ✓.
+:::remember **First peak up to 2, usually 1.8 times.**
 ```
 
 ```example Pure inductor switched at voltage zero
@@ -164,6 +168,7 @@ A 0.1 H inductor (no resistance) is switched onto $v = 314\sin(314t)$, that is, 
 $\given{L = 0.1\text{ H}}$, $\given{V_m = 314\text{ V}}$, $\given{\omega = 314\text{ rad/s}}$, $\theta = 0$, $R = 0$.
 :::find
 $\find{i(t)}$ and its largest value.
+:::idea At a voltage zero the push in the first half wave is all in one direction, and nothing removes the current again. So it swings between 0 and twice the peak.
 :::step With $R = 0$: $i = \dfrac1L\int_0^tv\,dt = \dfrac{1}{0.1}\int_0^t314\sin(314t)\,dt$
 $10\times314\times\dfrac{1 - \cos314t}{314}$
 :::step Simplify
@@ -172,6 +177,7 @@ $i = 10(1 - \cos314t)$ A
 $10\times2 = 20$ A
 :::answer
 $\ans{i = 10(1 - \cos314t)\text{ A}}$, swinging between 0 and $\ans{20\text{ A}}$, never negative. The normal peak is $V_m/(\omega L) = 314/31.4 = 10$ A, so the peak is exactly **doubled**, and the 10 A offset never dies (with $R = 0$, $\tau = L/R$ is infinite). Closing at the voltage peak instead ($\theta = 90^\circ = \phi$) would give $i = 10\sin314t$: no offset at all.
+:::remember **L switched at voltage zero: double. At voltage peak: normal.**
 ```
 
 ## Why breakers have a "making current" rating
@@ -192,10 +198,12 @@ A breaker has a symmetrical breaking current of 20 kA (rms).
 $\given{I = 20\text{ kA rms}}$.
 :::find
 Its rated making current.
+:::idea If a breaker closes on a fault, it feels the first, offset peak. So its making current is given as a peak: rms × √2 × 1.8.
 :::step Making $= 2.55\times20$
 $51$ kA (peak)
 :::answer
 $\ans{51\text{ kA peak}}$. Equivalently, $1.8\times\sqrt2\times20 = 1.8\times28.3 = 51$ kA ✓.
+:::remember **Making = 2.55 × breaking.**
 ```
 
 ## The same idea elsewhere

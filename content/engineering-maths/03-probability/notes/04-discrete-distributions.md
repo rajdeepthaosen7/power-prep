@@ -18,27 +18,33 @@ Some random variables come up so often that they have names. This lesson covers 
 A fair die is rolled 4 times. Find the probability of exactly two sixes.
 :::given $n = 4$, $p = \tfrac16$, $q = \tfrac56$
 :::find $P(X = 2)$
+:::idea One order with two sixes, times the number of such orders.
 :::step Formula.
 $\dbinom42\left(\tfrac16\right)^2\left(\tfrac56\right)^2 = 6 \cdot \dfrac{1}{36}\cdot\dfrac{25}{36}$
 :::answer $\ans{P = \dfrac{150}{1296} \approx 0.116}$
+:::remember **C(n, k) pᵏ q^(n−k).**
 ```
 
 ```example Worked example 2: two or more faulty items
 Each fuse is faulty with probability 0.1. In a pack of 10, find the probability of two or more faulty fuses.
 :::given $n = 10$, $p = 0.1$, $q = 0.9$
 :::find $P(X \ge 2)$
+:::idea "Two or more" is everything but 0 and 1.
 :::step Zero and one faulty.
 $P(0) = 0.9^{10} \approx 0.349$, $\quad P(1) = 10(0.1)(0.9)^9 \approx 0.387$
 :::answer $\ans{P(X \ge 2) \approx 1 - 0.349 - 0.387 = 0.264}$
+:::remember **1 − P(0) − P(1).**
 ```
 
 ```example Worked example 3: a difference that cannot happen
 A fair coin is tossed 6 times. Find the probability that heads $-$ tails $= 3$.
 :::given heads $+$ tails $= 6$
 :::find $P(\text{heads} - \text{tails} = 3)$
+:::idea First ask whether it can happen at all.
 :::step Add the two equations: $2(\text{heads}) = 9$.
 heads $= 4.5$, not a whole number
 :::answer $\ans{P = 0}$
+:::remember **n even → difference even.**
 ```
 
 ## Geometric distribution
@@ -58,16 +64,20 @@ heads $= 4.5$, not a whole number
 A switch works on each try with probability 0.2. On average, how many tries are needed until it first works?
 :::given $p = 0.2$
 :::find $E[X]$
+:::idea It works one time in five, so about five tries.
 :::answer $\ans{E[X] = \dfrac{1}{0.2} = 5 \text{ tries}}$
+:::remember **Mean = 1/p.**
 ```
 
 ```example Worked example 5: from the mean back to a chance
 The expected number of tosses for the first head of a coin is 5. Find the chance that the first head comes on the third toss.
 :::given $\dfrac1p = 5$, so $p = 0.2$, $q = 0.8$
 :::find $P(X = 3)$
+:::idea First get p from the mean.
 :::step Two tails, then a head.
 $q^2p = 0.64 \times 0.2$
 :::answer $\ans{P(X = 3) = 0.128}$
+:::remember **qqp: miss, miss, hit.**
 ```
 
 ## Poisson distribution
@@ -87,9 +97,11 @@ $q^2p = 0.64 \times 0.2$
 1% of resistors are faulty. Find the chance of at least one faulty resistor in a box of 200 (use Poisson).
 :::given $\lambda = np = 200 \times 0.01 = 2$
 :::find $P(X \ge 1)$
+:::idea Many tries, small chance: Poisson.
 :::step None faulty.
 $P(0) = e^{-2} \approx 0.135$
 :::answer $\ans{P(X \ge 1) \approx 0.865}$
+:::remember **λ = np; P(none) = e^(−λ).**
 ```
 
 ```remember

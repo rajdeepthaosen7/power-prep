@@ -149,6 +149,7 @@ A system obeys $\dfrac{dy}{dt} + 3y = 6x$, starting from rest. Write the equatio
 $y' + 3y = 6x$, zero initial value, $x = u(t)$.
 :::find
 $Y(s)$, and the final value of $y$.
+:::idea Laplace turns "slope" into "times s". Then it is only school algebra.
 :::step Transform each term (derivative → multiply by $s$). $\fx{\mathcal{L}\{y'\} = sY}$
 $sY(s) + 3Y(s) = 6X(s)$
 :::step Take $Y$ out as a common factor.
@@ -162,6 +163,7 @@ $s \to 0$: $\dfrac{6}{3} = 2$
 :::answer
 $\ans{Y(s) = \dfrac{6}{s(s + 3)}}$, and $y$ settles at 2.
 **Sense check:** in steady state $y$ stops changing, so $y' = 0$, and $3y = 6\times1$ gives $y = 2$ ✓.
+:::remember **d/dt → s, step → 1/s, end value → s·Y at s = 0.**
 ```
 
 ```example Worked example 2: transform of a damped signal
@@ -170,6 +172,7 @@ Find the Laplace transform of $f(t) = e^{-2t}(\sin 5t + \cos 5t)$ and its value 
 $a = 2$, $\omega = 5$.
 :::find
 $F(s)$ and $F(0)$.
+:::idea A damping e^(−at) only moves s to s + a.
 :::step Damped sine. $\fx{\frac{\omega}{(s + a)^2 + \omega^2}}$
 $\dfrac{5}{(s + 2)^2 + 25}$
 :::step Damped cosine. $\fx{\frac{s + a}{(s + a)^2 + \omega^2}}$
@@ -185,6 +188,7 @@ $F(0) = \dfrac{7}{29} \approx 0.241$
 :::answer
 $\ans{F(s) = \dfrac{s + 7}{(s + 2)^2 + 25},\ F(0) \approx 0.24}$
 $F(0) = \int_0^\infty f(t)\,dt$ (the weight is 1 when $s = 0$): the total area under $f$. If $f$ is the **impulse response** of a system, this area is its **DC gain** (topic 3).
+:::remember **sin: ω on top. cos: s + a on top.**
 ```
 
 ```example Worked example 3: a pulse built from two steps
@@ -193,6 +197,7 @@ A switch applies 1 V at $t = 0$ and removes it at $t = 2$ s. Find the transform 
 $f(t) = 1$ for $0 \le t < 2$, zero otherwise.
 :::find
 $F(s)$.
+:::idea Switch on, then switch on a minus two seconds later.
 :::step Write the pulse as a step minus a delayed step.
 $f(t) = u(t) - u(t - 2)$
 :::step Transform the step.
@@ -204,6 +209,7 @@ $F(s) = \dfrac{1 - e^{-2s}}{s}$
 :::answer
 $\ans{F(s) = \dfrac{1 - e^{-2s}}{s}}$
 Sense check: at $s \to 0$, $1 - e^{-2s} \approx 2s$, so $F \to 2$: the area of a 1 V, 2 s pulse is 2 ✓.
+:::remember **Delay T → e^(−sT).**
 ```
 
 ## Going back from $F(s)$ to $f(t)$: partial fractions
@@ -255,6 +261,7 @@ For $F(s) = \dfrac{10}{s(s + 5)}$ find $f(0^+)$ and $f(\infty)$. Then do the sam
 $F(s) = \dfrac{10}{s(s + 5)}$, $G(s) = \dfrac{4s + 1}{s^2 + 2s + 5}$.
 :::find
 Initial and final values.
+:::idea Small s tells the far end of time, large s the beginning.
 :::step $sF(s)$
 $s\times\dfrac{10}{s(s + 5)} = \dfrac{10}{s + 5}$
 :::step Final value: pole of $sF$ at $-5$ (left half), so the theorem holds. Put $s = 0$.
@@ -268,6 +275,7 @@ $\dfrac{4s^2}{s^2} = 4$
 :::answer
 $f(0^+) = 0$, $\ans{f(\infty) = 2}$; $\ans{g(0^+) = 4}$.
 Sense check: $F = \frac{10}{s(s+5)} = \frac2s - \frac{2}{s+5}$, so $f = 2 - 2e^{-5t}$: starts at 0, ends at 2 ✓.
+:::remember **Start: s → ∞. End: s → 0. Always of s·F.**
 ```
 
 ```example Worked example 5: the final value trap
@@ -276,6 +284,7 @@ Find the final value of $f(t)$ if $F(s) = \dfrac{5}{s(s - 2)}$.
 $F(s) = \dfrac{5}{s(s - 2)}$
 :::find
 $f(\infty)$, if it exists.
+:::idea The theorem gives a number even when the signal runs away. So look at the poles first.
 :::step Blind use of the theorem
 $sF = \dfrac{5}{s - 2} \to \dfrac{5}{-2} = -2.5$
 :::step Check the poles of $sF(s)$ first
@@ -286,6 +295,7 @@ $f(t) = -2.5 + 2.5e^{2t}$
 :::answer
 $f(t)$ grows without limit; there is **no** final value. The answer "−2.5" is wrong.
 Lesson: check the poles **before** using the final value theorem.
+:::remember **Only if all poles of sF lie on the left.**
 ```
 
 ## How the exam asks it

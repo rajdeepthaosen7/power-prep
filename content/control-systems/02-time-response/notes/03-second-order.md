@@ -37,6 +37,7 @@ Think of a car's suspension: $\omega_n$ is how fast it bounces (set by the sprin
 ```example RLC circuit to ωn and ζ
 :::given $\given{L = 1\ \text{H}},\ \given{C = 0.01\ \text{F}},\ \given{R = 10\ \Omega}$
 :::find $\find{\omega_n}$, $\find{\zeta}$, and the $R$ that makes $\zeta = 1$
+:::idea R brakes the swing between L and C.
 :::step $LC = 1\times0.01$
 $0.01$
 :::step $\omega_n = 1/\sqrt{0.01}$
@@ -48,6 +49,7 @@ $5\times0.1 = 0.5$
 :::step For $\zeta = 1$: $R = 2\sqrt{L/C} = 2\sqrt{100}$
 $2\times10 = 20\ \Omega$
 :::answer $\ans{\omega_n = 10\ \text{rad/s},\ \zeta = 0.5}$; $\ans{R = 20\ \Omega}$ for critical damping. So $\zeta$ = (actual $R$) ÷ (the $R$ needed for critical damping) $= 10/20$ ✓.
+:::remember **ω_n = 1/√(LC), ζ = (R/2)√(C/L).**
 ```
 
 That last line gives the best plain meaning of $\zeta$: **the damping you have, divided by the damping that would just stop the swinging.**
@@ -81,6 +83,7 @@ $$\omega_n = \sqrt{c}, \qquad 2\zeta\omega_n = b \ \Rightarrow\ \zeta = \frac{b}
 ```example Read ζ and ωn
 :::given $\given{\dfrac{121}{s^2 + 13.2s + 121}}$
 :::find $\find{\omega_n}$ and $\find{\zeta}$
+:::idea Last term first, then the middle one.
 :::step $\omega_n = \sqrt{121}$
 $11$ rad/s
 :::step $2\zeta\omega_n = 13.2$, so $\zeta\omega_n$
@@ -88,6 +91,7 @@ $13.2/2 = 6.6$
 :::step $\zeta = 6.6/11$
 $0.6$
 :::answer $\ans{\omega_n = 11\ \text{rad/s},\ \zeta = 0.6}$.
+:::remember **ω_n = √c, ζ = b/2ω_n.**
 ```
 
 ## Where the poles are: four kinds of second-order system
@@ -135,6 +139,7 @@ For a denominator $s^2 + bs + c$, the kind of roots depends on the **discriminan
 ```example Classify three systems
 :::given P: $\given{s^2 + 5s + 15}$; Q: $\given{s^2 + 10s + 25}$; R: $\given{s^2 + 18s + 35}$
 :::find Nature of each
+:::idea Compare the middle term with the edge case.
 :::step P: $b^2 = 5\times5 = 25$, $4c = 4\times15 = 60$
 $25 < 60$ → underdamped
 :::step Q: $b^2 = 10\times10 = 100$, $4c = 4\times25 = 100$
@@ -142,16 +147,19 @@ equal → critically damped
 :::step R: $b^2 = 18\times18 = 324$, $4c = 4\times35 = 140$
 $324 > 140$ → overdamped
 :::answer $\ans{\text{P underdamped, Q critically damped, R overdamped}}$. Check Q: $s^2 + 10s + 25 = (s + 5)^2$, a double pole ✓.
+:::remember **b² against 4c: less → swings, equal → critical, more → slow.**
 ```
 
 ```example Overshoot of an overdamped system
 :::given Characteristic equation $\given{s^2 + 16s + 49 = 0}$, step input
 :::find Nature of the response
+:::idea Before any overshoot formula look at ζ.
 :::step $\omega_n = \sqrt{49}$
 $7$ rad/s
 :::step $\zeta = \dfrac{16}{2\times7}$
 $16/14 = 1.14$
 :::answer $\ans{\zeta > 1}$: overdamped, **no overshoot**, no oscillation. Never use the overshoot formula (topic 4) before checking that $\zeta < 1$.
+:::remember **ζ ≥ 1: no overshoot.**
 ```
 
 ![The same system with four values of the damping ratio ζ, drawn on one set of axes](fig:ct2-zeta)
@@ -203,6 +211,7 @@ $$c(t) = 1 - \frac{e^{-\zeta\omega_n t}}{\sqrt{1-\zeta^2}}\sin(\omega_d t + \the
 ```example Underdamped response of a real system
 :::given $\given{T(s) = \dfrac{25}{s^2 + 6s + 25}}$, unit step
 :::find $\find{c(t)}$
+:::idea A dying swing around the end value.
 :::step $\omega_n = \sqrt{25}$
 $5$ rad/s
 :::step $\zeta\omega_n = 6/2$
@@ -216,6 +225,7 @@ $53.1^\circ = 0.927$ rad
 :::step Put into the formula; $1/0.8 = 1.25$
 $c(t) = 1 - 1.25\,e^{-3t}\sin(4t + 53.1^\circ)$
 :::answer $\ans{c(t) = 1 - 1.25e^{-3t}\sin(4t + 53.1^\circ)}$. Check at $t = 0$: $1 - 1.25\sin53.1^\circ = 1 - 1.25\times0.8 = 0$ ✓. The poles are $-3 \pm j4$: real part 3 = decay rate, imaginary part 4 = ringing frequency, just as topic 1 said.
+:::remember **σ = ζω_n in the e-function, ω_d = ω_n√(1 − ζ²) in the sine.** 3-4-5.
 ```
 
 ## Critically damped and overdamped responses, derived
@@ -248,6 +258,7 @@ Check at $t = 0$: $1 - \dfrac{p_2 - p_1}{p_2 - p_1} = 0$ ✓. If $p_2$ is much b
 ```example An overdamped step response
 :::given $\given{T(s) = \dfrac{2}{s^2 + 3s + 2}}$, unit step
 :::find $\find{c(t)}$ and the kind of damping
+:::idea Two e-functions, no swing.
 :::step $\omega_n = \sqrt2 = 1.414$; $\zeta = \dfrac{3}{2\times1.414}$
 $3/2.828 = 1.06$ → overdamped
 :::step Factor: $s^2 + 3s + 2 = (s + 1)(s + 2)$
@@ -255,6 +266,7 @@ $p_1 = 1$, $p_2 = 2$, $p_2 - p_1 = 1$
 :::step $\dfrac{p_2}{p_2 - p_1}$ and $\dfrac{p_1}{p_2 - p_1}$
 $2$ and $1$
 :::answer $\ans{c(t) = 1 - 2e^{-t} + e^{-2t}}$. Check: $c(0) = 1 - 2 + 1 = 0$ ✓; $c(\infty) = 1$ ✓.
+:::remember **Two real poles: factor and cover up.**
 ```
 
 ## The pole picture on the $s$-plane
@@ -280,6 +292,7 @@ So the distance from the origin is always $\omega_n$; that is why, with $\omega_
 ```example From a pole position to ζ and ωn
 :::given Closed-loop poles at $\given{-3 \pm j4}$
 :::find $\find{\omega_n}$, $\find{\zeta}$, $\find{\theta}$, and $T(s)$
+:::idea The pole's place says all: distance is ω_n, the angle gives ζ.
 :::step $\omega_n$ = distance from origin $= \sqrt{3^2 + 4^2} = \sqrt{9 + 16}$
 $\sqrt{25} = 5$ rad/s
 :::step $\zeta = \cos\theta = \dfrac{\text{real part}}{\omega_n}$
@@ -289,6 +302,7 @@ $53.1^\circ$
 :::step Denominator: $s^2 + 2\zeta\omega_ns + \omega_n^2$, with $2\times0.6\times5 = 6$ and $5^2 = 25$
 $s^2 + 6s + 25$
 :::answer $\ans{\omega_n = 5\ \text{rad/s},\ \zeta = 0.6,\ \theta = 53.1^\circ}$, $T(s) = \dfrac{25}{s^2 + 6s + 25}$: the same system as the earlier example ✓.
+:::remember **ζ = cos θ = real part/distance.**
 ```
 
 ## How the exam asks it

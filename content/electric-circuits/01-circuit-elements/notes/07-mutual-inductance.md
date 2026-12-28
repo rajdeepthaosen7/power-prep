@@ -61,6 +61,7 @@ $$v_1 = L_1\frac{di_1}{dt} \pm M\frac{di_2}{dt}, \qquad v_2 = L_2\frac{di_2}{dt}
 Two coils have $\given{M = 0.2\ \text{H}}$. The current in coil 1 rises in a straight line from 0 to $\given{5\ \text{A}}$ in $\given{0.1\ \text{s}}$, then stays at 5 A. Coil 2 is open (no current).
 :::find
 The voltage across coil 2 during and after the rise.
+:::idea Coil 2 feels only the **change** of the flux from coil 1. While the current climbs there is a voltage; when it stays, nothing.
 :::step Slope of $i_1$ during the rise
 $\dfrac{di_1}{dt} = \dfrac{5}{0.1} = 50$ A/s
 :::step $v_2 = M\,di_1/dt$
@@ -69,6 +70,7 @@ $v_2 = 0.2\times50 = 10$ V
 $v_2 = 0.2\times0 = 0$
 :::answer
 $\ans{10\ \text{V while } i_1 \text{ rises, 0 V after}}$. A steady 5 A in coil 1 gives nothing in coil 2, which is exactly what the formula says: only change couples.
+:::remember **v₂ = M · slope of i₁.**
 ```
 
 ```example A sine current in coil 1
@@ -76,6 +78,7 @@ $\ans{10\ \text{V while } i_1 \text{ rises, 0 V after}}$. A steady 5 A in coil 1
 $\given{i_1 = 2\sin 100t}$ A flows in coil 1. $\given{M = 50\ \text{mH}}$. Coil 2 is open.
 :::find
 $v_2(t)$, taking the + sign.
+:::idea A sine changes all the time, so coil 2 always has a voltage, largest where the current crosses zero.
 :::step Differentiate $i_1$
 $\dfrac{di_1}{dt} = 2\times100\cos100t = 200\cos100t$ A/s
 :::step Multiply by $M = 0.05$ H
@@ -84,6 +87,7 @@ $v_2 = 0.05\times200\cos100t$
 $v_2 = 10\cos100t$ V
 :::answer
 $\ans{v_2 = 10\cos100t\ \text{V}}$, a sine of the same frequency, shifted by a quarter cycle. Check the size: $\omega M I_m = 100\times0.05\times2 = 10$ ✓.
+:::remember **ωMI_m, a quarter turn ahead.**
 ```
 
 ## How strong is the coupling?
@@ -128,6 +132,7 @@ The formula has the **product** $L_1L_2$ under a square root: the geometric mean
 $\given{L_1 = 16\ \text{mH}}$, $\given{L_2 = 25\ \text{mH}}$.
 :::find
 The largest possible $M$, and $M$ when $k = 0.6$.
+:::idea If every line of one coil passed through the other, M would be the root of the product. k says which part really does.
 :::step Largest $M$ needs $k = 1$
 $M_{max} = \sqrt{16\times25}$
 :::step Take the roots one by one
@@ -136,6 +141,7 @@ $M_{max} = 4\times5 = 20$ mH
 $M = 0.6\times20 = 12$ mH
 :::answer
 $\ans{M_{max} = 20\ \text{mH};\ M = 12\ \text{mH at } k = 0.6}$. Sense check: 20 mH lies between 16 and 25 mH, as a geometric mean must.
+:::remember **M = k√(L₁L₂). Take the roots singly.**
 ```
 
 ```example Finding the coefficient of coupling
@@ -143,6 +149,7 @@ $\ans{M_{max} = 20\ \text{mH};\ M = 12\ \text{mH at } k = 0.6}$. Sense check: 20
 $\given{L_1 = 4\ \text{H}}$, $\given{L_2 = 9\ \text{H}}$, $\given{M = 3\ \text{H}}$.
 :::find
 $\find{k}$.
+:::idea How much of the best possible coupling is there? M divided by its largest value.
 :::step $k = M/\sqrt{L_1L_2}$
 $k = \dfrac{3}{\sqrt{4\times9}}$
 :::step Root
@@ -151,6 +158,7 @@ $\sqrt{36} = 6$
 $k = 3/6 = 0.5$
 :::answer
 $\ans{k = 0.5}$: half the possible coupling. $M = 3$ H is below $M_{max} = 6$ H, so it is possible.
+:::remember **k is between 0 and 1.**
 ```
 
 ## The dot convention
@@ -178,6 +186,7 @@ A practical way to write the equations:
 Two coupled coils, $\given{L_1 = 2\ \text{H}}$, $\given{L_2 = 3\ \text{H}}$, $\given{M = 1\ \text{H}}$. $i_1$ enters the dotted end of coil 1. $i_2$ enters the **undotted** end of coil 2. Voltages are marked + where each current enters.
 :::find
 The equations for $v_1$ and $v_2$, and their values when $di_1/dt = 4$ A/s and $di_2/dt = 2$ A/s.
+:::idea Dots tell whether the two coils help. Both currents in at dots: help, plus. One in, one out: they work against each other, minus.
 :::step One current enters a dot, the other does not: mutual terms are negative
 $v_1 = 2\dfrac{di_1}{dt} - 1\dfrac{di_2}{dt}$, $\quad v_2 = 3\dfrac{di_2}{dt} - 1\dfrac{di_1}{dt}$
 :::step Put in the slopes for coil 1
@@ -186,6 +195,7 @@ $v_1 = 2\times4 - 1\times2 = 6$ V
 $v_2 = 3\times2 - 1\times4 = 2$ V
 :::answer
 $\ans{v_1 = 6\ \text{V},\ v_2 = 2\ \text{V}}$. With both currents entering dots, the answers would have been $8 + 2 = 10$ V and $6 + 4 = 10$ V. The dots change the answer, so always read them first.
+:::remember **Same: +M. Different: −M.**
 ```
 
 ## Two coupled coils in series
@@ -229,6 +239,7 @@ So the opposing connection can be small, but never below zero. It reaches zero o
 Two coils give $\given{500\ \text{mH}}$ when joined one way and $\given{300\ \text{mH}}$ when one coil is reversed.
 :::find
 $M$ and $L_1 + L_2$.
+:::idea Turning one coil round changes +2M into −2M: the reading falls by 4M. So a quarter of the difference is M.
 :::step The larger reading is aiding
 $L_{aid} = 500$ mH, $L_{opp} = 300$ mH
 :::step $M = (L_{aid} - L_{opp})/4$
@@ -237,6 +248,7 @@ $M = (500 - 300)/4 = 200/4 = 50$ mH
 $L_1 + L_2 = 800/2 = 400$ mH
 :::answer
 $\ans{M = 50\ \text{mH},\ L_1 + L_2 = 400\ \text{mH}}$. Check: $400 + 100 = 500$ ✓ and $400 - 100 = 300$ ✓.
+:::remember **M = (big − small)/4.**
 ```
 
 ```example From k to both series values
@@ -244,6 +256,7 @@ $\ans{M = 50\ \text{mH},\ L_1 + L_2 = 400\ \text{mH}}$. Check: $400 + 100 = 500$
 $\given{L_1 = 4\ \text{H}}$, $\given{L_2 = 9\ \text{H}}$, $\given{k = 0.5}$.
 :::find
 $M$, $L_{aid}$ and $L_{opp}$.
+:::idea First M from k, then add or take away **twice** M: each coil gets it from the other.
 :::step $M = k\sqrt{L_1L_2}$
 $M = 0.5\times\sqrt{36} = 0.5\times6 = 3$ H
 :::step Aiding
@@ -252,6 +265,7 @@ $L_{aid} = 4 + 9 + 2\times3 = 19$ H
 $L_{opp} = 4 + 9 - 2\times3 = 7$ H
 :::answer
 $\ans{M = 3\ \text{H},\ L_{aid} = 19\ \text{H},\ L_{opp} = 7\ \text{H}}$. Check with the two-reading formula: $(19 - 7)/4 = 3$ ✓.
+:::remember **L₁ + L₂ ± 2M.**
 ```
 
 ```example Reading the dots on a series pair
@@ -259,6 +273,7 @@ $\ans{M = 3\ \text{H},\ L_{aid} = 19\ \text{H},\ L_{opp} = 7\ \text{H}}$. Check 
 A $\given{3\ \text{H}}$ coil and a $\given{5\ \text{H}}$ coil are in series with $\given{M = 1.5\ \text{H}}$. The current enters the 3 H coil at its dot, and enters the 5 H coil at its **undotted** end.
 :::find
 $L_{eq}$ between the two outer ends.
+:::idea Walk along the current. Into a dot at the first coil, out of a dot at the second: they fight.
 :::step Entering one dot, leaving by the other: opposing
 $L_{eq} = L_1 + L_2 - 2M$
 :::step Put in numbers
@@ -267,6 +282,7 @@ $L_{eq} = 3 + 5 - 2\times1.5$
 $L_{eq} = 8 - 3 = 5$ H
 :::answer
 $\ans{L_{eq} = 5\ \text{H}}$. The two common slips: missing the dot gives 11 H (aiding); forgetting the 2 gives 6.5 H.
+:::remember **In at both dots or out at both: aiding.**
 ```
 
 ### Three or more coils in series
@@ -278,6 +294,7 @@ With three or more coupled coils carrying the same current, add every self-induc
 Coils of $\given{1}$, $\given{2}$ and $\given{3\ \text{H}}$ in series. $\given{M_{12} = 0.5\ \text{H}}$ (aiding), $\given{M_{23} = 0.5\ \text{H}}$ (opposing), $\given{M_{13} = 0.2\ \text{H}}$ (aiding).
 :::find
 $L_{eq}$.
+:::idea Take the coils in pairs, as people shaking hands: each pair adds or takes 2M.
 :::step Add the self-inductances
 $1 + 2 + 3 = 6$ H
 :::step Pair 1–2 aiding, pair 2–3 opposing
@@ -286,6 +303,7 @@ $+2\times0.5 - 2\times0.5 = 0$
 $+2\times0.2 = +0.4$ H
 :::answer
 $\ans{L_{eq} = 6.4\ \text{H}}$. Three pairs, three $2M$ terms, each with its own sign.
+:::remember **Three coils: three pairs.**
 ```
 
 ## Summary of this section

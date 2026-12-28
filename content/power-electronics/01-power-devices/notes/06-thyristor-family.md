@@ -73,6 +73,7 @@ $$\beta_{off} = \frac{I_A}{I_{G(off)}} = \frac{\alpha_2}{\alpha_1 + \alpha_2 - 1
 In a conducting GTO, $\alpha_1 = 0.35$ and $\alpha_2 = 0.9$. Find the turn-off gain and the negative gate current needed to turn off 900 A.
 :::given $\given{\alpha_1 = 0.35}$, $\given{\alpha_2 = 0.9}$, $\given{I_A = 900}$ A
 :::find $\beta_{off}$ and $I_{G(off)}$
+:::idea In a GTO the two transistors only just hold each other. So pulling at the gate can part them.
 :::step Loop gain above 1.
 $\alpha_1 + \alpha_2 - 1 = 0.35 + 0.9 - 1 = 0.25$
 :::step Turn-off gain.
@@ -81,15 +82,18 @@ $\beta_{off} = 0.9/0.25 = 3.6$
 $I_{G(off)} = 900/3.6 = 250$ A
 :::answer $\ans{\beta_{off} = 3.6;\ I_{G(off)} = 250\ \text{A}}$
 A quarter of the anode current must be pulled out of the gate: that is what "small turn-off gain" means.
+:::remember **β_off = α₂/(α₁ + α₂ − 1).**
 ```
 
 ```example Worked example 2: gate current from the turn-off gain
 A GTO carries 800 A and has a turn-off gain of 4. Find the negative gate current needed to turn it off.
 :::given $\given{I_A = 800}$ A, $\given{\beta_{off} = 4}$
 :::find $I_{G(off)}$
+:::idea To switch off, a part of the whole anode current must be pulled out.
 :::step $I_{G(off)} = I_A/\beta_{off}$.
 $800/4 = 200$ A
 :::answer $\ans{200\ \text{A (negative)}}$
+:::remember **I_G = I_A/β_off.**
 ```
 
 ### Turn-off waveform and the snubber
@@ -165,12 +169,14 @@ In practice the gate is fired in **I+ and III−** (gate polarity following MT2,
 A TRIAC is to be fired in both half cycles of an ac supply. Can it be fired by a gate pulse of positive polarity only, negative only, or either?
 :::given a TRIAC, both half cycles
 :::find possible gate polarity
+:::idea A TRIAC is two SCRs back to back with one gate. Both polarities fire, but not equally well.
 :::step Quadrant I (MT2 positive): it fires with a positive gate (I+) or a negative gate (I−).
 both polarities work
 :::step Quadrant III (MT2 negative): it fires with a negative gate (III−) or a positive gate (III+, least sensitive).
 both polarities work
 :::answer $\ans{\text{either positive or negative}}$
 The sensitivity differs: I+ is best and III+ is worst.
+:::remember **I+ and III− are the good ones, III+ the worst.**
 ```
 
 ### Why the TRIAC has a low dv/dt rating
@@ -308,11 +314,13 @@ Raise the emitter voltage $V_E$ from zero.
 A UJT has $\eta = 0.6$ and is supplied with $V_{BB} = 20$ V. Take the emitter diode drop as 0.7 V. At what emitter voltage does it fire?
 :::given $\given{\eta = 0.6}$, $\given{V_{BB} = 20}$ V, $\given{V_D = 0.7}$ V
 :::find $V_P$
+:::idea The bar is a divider. The emitter must climb over the voltage at its place, plus a diode.
 :::step Voltage of the bar next to the emitter.
 $\eta V_{BB} = 0.6 \times 20 = 12$ V
 :::step Add the diode drop.
 $V_P = 12 + 0.7 = 12.7$ V
 :::answer $\ans{V_P = 12.7\ \text{V}}$
+:::remember **V_P = ηV_BB + V_D.**
 ```
 
 ### The UJT relaxation oscillator
@@ -338,6 +346,7 @@ $$1 - e^{-T/RC} = \eta \quad\Rightarrow\quad e^{-T/RC} = 1 - \eta \quad\Rightarr
 A UJT oscillator has $R = 10$ kΩ, $C = 0.1\ \mu$F and $\eta = 0.632$. Find the frequency of the firing pulses.
 :::given $\given{R = 10^4\ \Omega}$, $\given{C = 10^{-7}}$ F, $\given{\eta = 0.632}$
 :::find $f$
+:::idea The capacitor fills up to ηV_BB, fires, and starts again.
 :::step $RC$.
 $10^4 \times 10^{-7} = 10^{-3}$ s
 :::step $1/(1 - \eta) = 1/0.368$, which is $e$ (2.718), so the logarithm is 1.
@@ -346,17 +355,20 @@ $\ln(1/0.368) = 1$
 $T = 1 \times 10^{-3}$ s $= 1$ ms
 :::answer $\ans{f = 1\ \text{kHz}}$
 Remember: with $\eta = 0.632$, $T = RC$ exactly; with $\eta = 0.5$, $T = 0.693RC$.
+:::remember **T = RC ln(1/(1 − η)).**
 ```
 
 ```example Worked example 6: range of the charging resistor
 A UJT works from $V_{BB} = 20$ V with $V_P = 14$ V, $I_P = 10\ \mu$A, $V_V = 2$ V and $I_V = 6$ mA. Find the range of R that keeps it oscillating.
 :::given $\given{V_{BB} = 20}$ V, $\given{V_P = 14}$ V, $\given{I_P = 10\ \mu\text{A}}$, $\given{V_V = 2}$ V, $\given{I_V = 6}$ mA
 :::find $R_{min}$, $R_{max}$
+:::idea Too large an R never brings enough current to fire; too small a one never lets it go off.
 :::step Largest R (must still supply $I_P$ at $V_P$).
 $(20 - 14)/(10 \times 10^{-6}) = 6/10^{-5} = 600$ kΩ
 :::step Smallest R (must not hold $I_V$ at $V_V$).
 $(20 - 2)/(6 \times 10^{-3}) = 18/0.006 = 3$ kΩ
 :::answer $\ans{3\ \text{k}\Omega < R < 600\ \text{k}\Omega}$
+:::remember **(V_BB − V_V)/I_V < R < (V_BB − V_P)/I_P.**
 ```
 
 ```remember

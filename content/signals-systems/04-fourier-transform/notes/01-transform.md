@@ -43,6 +43,7 @@ Read it in plain words: **the lines of the pulse train, multiplied by $T_0$, all
 A pulse of height 1 and width $\tau = 1$ s, centred at 0. It is repeated with period $T_0 = 4$ s (train A) and with $T_0 = 8$ s (train B).
 :::find
 The line at $\omega = \pi/2$ rad/s in each train: $C_n$ and $T_0C_n$.
+:::idea The more rarely the pulse comes, the closer the lines stand and the smaller they are. Their outline stays.
 :::step $C_n = \dfrac{1}{T_0}\displaystyle\int_{-1/2}^{1/2}e^{-jn\omega_0t}dt$; the integral is $\left[\dfrac{e^{-jn\omega_0t}}{-jn\omega_0}\right]_{-1/2}^{1/2}$
 $\dfrac{e^{jn\omega_0/2} - e^{-jn\omega_0/2}}{jn\omega_0} = \dfrac{2\sin(n\omega_0/2)}{n\omega_0}$
 :::step At $n\omega_0 = \pi/2$: $\sin(\pi/4)$
@@ -55,6 +56,7 @@ $\given{C_1 = 0.225}$, $\;T_0C_1 = 0.900$
 $\given{C_2 = 0.1125}$, $\;T_0C_2 = 0.900$
 :::answer
 The line itself halves when the period doubles ($0.225 \to 0.1125$), because the same pulse is now shared out over a longer time. But $T_0C_n = 0.900$ in both: the same point on the same curve $X(\omega)$.
+:::remember **T₀C_n is the curve X(ω).**
 ```
 
 ## Step 2: let the period grow to infinity
@@ -169,6 +171,7 @@ Why zeros there? At $f = 1/\tau$ exactly one full cycle of the sine fits inside 
 $x(t) = 1$ for $|t| < 1$, 0 otherwise.
 :::find
 $X(\omega)$.
+:::idea A box in time makes a ripple in frequency.
 :::step $\int_{-1}^{1}e^{-j\omega t}dt$
 $\left[\dfrac{e^{-j\omega t}}{-j\omega}\right]_{-1}^{1}$
 :::step Put in the limits
@@ -179,6 +182,7 @@ $\dfrac{2j\sin\omega}{j\omega}$
 $\ans{X(\omega) = \dfrac{2\sin\omega}{\omega}}$
 :::answer
 $X(\omega) = \dfrac{2\sin\omega}{\omega}$. Check: as $\omega \to 0$, $\sin\omega \approx \omega$, so $X(0) = 2$ = area of the pulse (height 1 × width 2) ✓. First zero at $\omega = \pi$, which is $2\pi/\tau$ with $\tau = 2$ ✓.
+:::remember **Width 2: 2 sin ω/ω. X(0) = area.**
 ```
 
 ```example A 1 ms pulse in hertz
@@ -186,12 +190,14 @@ $X(\omega) = \dfrac{2\sin\omega}{\omega}$. Check: as $\omega \to 0$, $\sin\omega
 A 5 V pulse lasting $\tau = 1$ ms.
 :::find
 Its spectrum at $f = 0$ and its first zero.
+:::idea Short pulse, wide spectrum.
 :::step $X(0) = A\tau = 5\times0.001$
 $0.005$ V·s
 :::step First zero at $f = 1/\tau = 1/0.001$
 $1000$ Hz
 :::answer
 $X(0) = 5$ mV·s and the first zero is at 1 kHz. Most of the pulse's content lies below about 1 kHz.
+:::remember **First zero at 1/τ in Hz.**
 ```
 
 ### Pair 2: the one-sided exponential $e^{-at}u(t)$
@@ -219,6 +225,7 @@ The magnitude is largest at $\omega = 0$ and falls slowly at high frequency: the
 $x(t) = e^{-2t}u(t)$, so $a = 2$.
 :::find
 $|X|$ and $\angle X$ at $\omega = 0$ and $\omega = 2$ rad/s.
+:::idea Put in ω and take size and angle.
 :::step At $\omega = 0$: $|X| = 1/\sqrt{4 + 0}$
 $1/2 = 0.5$, phase $0^\circ$
 :::step At $\omega = 2$: $a^2 + \omega^2 = 4 + 4$
@@ -229,6 +236,7 @@ $0.354$
 $-45^\circ$
 :::answer
 $X(0) = 0.5$ and $X(2) = 0.354\angle{-45^\circ}$. Check: the area under $e^{-2t}$ is $1/2$ ✓. At $\omega = a$ the magnitude is $1/\sqrt2$ of its peak, like the cut-off of an RC circuit (topic 3).
+:::remember **1/√(a² + ω²), −tan⁻¹(ω/a).**
 ```
 
 ### Pair 3: the two-sided exponential $e^{-a|t|}$
@@ -252,6 +260,7 @@ The $j$ parts cancelled and the answer is **real**. That is no accident: the sig
 $x(t) = e^{-3|t|}$.
 :::find
 $X(0)$ and $X(3)$, and check $X(0)$ against the area.
+:::idea Both halves together are symmetric, so the result is real.
 :::step $X(0) = \dfrac{2\times3}{9 + 0}$
 $\dfrac{6}{9} = 0.667$
 :::step $X(3) = \dfrac{6}{9 + 9}$
@@ -260,6 +269,7 @@ $\dfrac{6}{18} = 0.333$
 $2\times\dfrac13 = 0.667$
 :::answer
 $X(0) = 2/3$ = the area ✓, and at $\omega = a = 3$ the spectrum is half its peak.
+:::remember **2a/(a² + ω²).**
 ```
 
 ### Pair 4: the impulse
@@ -323,6 +333,7 @@ $$\cos\omega_0t \leftrightarrow \pi[\delta(\omega - \omega_0) + \delta(\omega + 
 $x(t) = 3 + 2\cos5t$.
 :::find
 $X(\omega)$.
+:::idea Steady tones are needles in the spectrum.
 :::step The 3: $3\times2\pi\delta(\omega)$
 $6\pi\delta(\omega)$
 :::step The cosine: $2\times\pi[\delta(\omega - 5) + \delta(\omega + 5)]$
@@ -331,6 +342,7 @@ $2\pi\delta(\omega - 5) + 2\pi\delta(\omega + 5)$
 $\ans{X(\omega) = 6\pi\delta(\omega) + 2\pi\delta(\omega - 5) + 2\pi\delta(\omega + 5)}$
 :::answer
 Three impulses. Check with the Fourier series: $C_0 = 3$ and $C_{\pm1} = 1$, and $2\pi C_n$ gives $6\pi, 2\pi, 2\pi$ ✓.
+:::remember **DC: 2πδ(ω). Cosine: π at ±ω₀.**
 ```
 
 ### Pair 7: the ideal low-pass spectrum gives $\dfrac{\sin Wt}{\pi t}$
@@ -355,6 +367,7 @@ The peak $W/\pi$ comes from the inverse at $t = 0$: $x(0) = \dfrac{1}{2\pi}\int 
 $X(\omega) = 1$ for $|\omega| < W_0$, 0 for $|\omega| > W_0$.
 :::find
 $x(t)$; $x(0)$; $x$ at $t = \dfrac{\pi}{2W_0}$; what happens as $W_0 \to \infty$.
+:::idea The other way round: a box in frequency is a ripple in time.
 :::step Inverse of the box (Pair 7)
 $x(t) = \dfrac{\sin W_0t}{\pi t}$
 :::step $x(0)$: area of box $\div 2\pi = 2W_0/2\pi$
@@ -369,6 +382,7 @@ $x = \dfrac{2W_0}{\pi^2}$ (not $\pm\dfrac1\pi$)
 the transform of $\delta(t)$
 :::answer
 $x(t) = \dfrac{\sin W_0t}{\pi t}$ tends to an **impulse** as $W_0 \to \infty$; $x(0) = W_0/\pi$ increases with $W_0$.
+:::remember **sin W₀t/(πt); value at 0: W₀/π.**
 ```
 
 ```example Transform twice (APDCL 2023, GATE 2014)
@@ -376,12 +390,14 @@ $x(t) = \dfrac{\sin W_0t}{\pi t}$ tends to an **impulse** as $W_0 \to \infty$; $
 $F(\omega) = \displaystyle\int f(t)e^{-j\omega t}dt$, and $g(t) = \displaystyle\int F(u)e^{-jut}du$.
 :::find
 How $g(t)$ is related to $f(t)$.
+:::idea Doing it twice brings the signal back, but turned round.
 :::step The inverse would need $e^{+jut}$; write $e^{-jut} = e^{ju(-t)}$
 $g(t) = \displaystyle\int F(u)e^{ju(-t)}du$
 :::step The inverse formula gives $\int F(u)e^{jus}du = 2\pi f(s)$; here $s = -t$
 $g(t) = 2\pi f(-t)$
 :::answer
 $g(t) = 2\pi f(-t)$. It is proportional to $f(t)$ **only if $f$ is even**. "Always proportional" is the trap.
+:::remember **2πf(−t).**
 ```
 
 ### Pair 8: the signum function, with care

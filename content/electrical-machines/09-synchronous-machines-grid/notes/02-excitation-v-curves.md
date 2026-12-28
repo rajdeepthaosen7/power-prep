@@ -40,6 +40,7 @@ Follow the three colours:
 A generator sends $\given{P = 0.8\ \text{pu}}$ to an infinite bus ($\given{V = 1.0\ \text{pu}}$) through $\given{X_s = 1.0\ \text{pu}}$. Find $\delta$, $Q$, the current and the power factor for $\given{E = 1.0}$, $\given{E = 1.28}$ and $\given{E = 1.6\ \text{pu}}$.
 :::given $P = 0.8$, $V = 1$, $X_s = 1$; three values of $E$
 :::find $\delta$, $Q$, $I$, pf for each
+:::idea The power is fixed by the turbine, so E·sin δ stays. More field only makes the arrow longer and changes Q.
 :::step Fixed height: $\fx{E\sin\delta = PX_s/V}$
 $0.8 \times 1 \div 1 = 0.8$
 :::step **E = 1.0:** $\sin\delta = 0.8 \div 1.0 = 0.8$
@@ -61,6 +62,7 @@ $1 \times (1.386 - 1) = +0.386$ pu (sent out)
 :::step $I = \sqrt{0.64 + 0.149}$
 $\sqrt{0.789} = 0.888$ pu, pf $= 0.8 \div 0.888 = 0.90$ lagging
 :::answer $\ans{\delta: 53° \to 39° \to 30°;\ I: 0.89 \to 0.80 \to 0.89;\ \text{pf: leading} \to 1 \to \text{lagging}}$. The power stayed 0.8 pu all the time. Raising the field from the unity-pf point makes the current **rise**, the pf **lagging** and $\delta$ **smaller**.
+:::remember **Field → Q. Turbine → P.**
 ```
 
 ## The motor: same knob, opposite current
@@ -96,6 +98,7 @@ $$\fx{I_2 = I_1\,\frac{\cos\phi_1}{\cos\phi_2}}$$
 A synchronous motor draws $\given{150\ \text{A}}$ at $\given{0.8\ \text{pf lagging}}$. The field is raised, with the same load and voltage, first until the pf is $\given{unity}$ and then until it is $\given{0.6\ \text{leading}}$. Find the line current each time.
 :::given $I_1 = 150$ A, $\cos\phi_1 = 0.8$; then $\cos\phi = 1$, then $0.6$
 :::find the two new currents
+:::idea The working part of the current stays, 120 A. The reactive part comes and goes.
 :::step Working current, fixed: $\fx{I\cos\phi}$
 $150 \times 0.8 = 120$ A
 :::step At unity pf
@@ -103,6 +106,7 @@ $I = 120 \div 1 = 120$ A
 :::step At 0.6 leading
 $I = 120 \div 0.6 = 200$ A
 :::answer $\ans{120\ \text{A, then}\ 200\ \text{A}}$. The current first falls (to its least value at unity pf) and then rises again: the shape of a **V**.
+:::remember **I cos φ constant. Least current at unity.**
 ```
 
 ## V-curves
@@ -119,6 +123,7 @@ The two parts are at right angles, so $I = \sqrt{(I\cos\phi)^2 + (I\sin\phi)^2}$
 A motor has $\given{V = 1}$, $\given{X_s = 1}$ and carries $\given{P = 0.5\ \text{pu}}$. Find the current and pf for $\given{E = 0.7}$, $\given{E = 1.118}$ and $\given{E = 1.5\ \text{pu}}$.
 :::given $V = 1$, $X_s = 1$, $P = 0.5$
 :::find $I$ and pf at three values of $E$
+:::idea Weak field: takes reactive current. Strong field: gives it. In between is the lowest point.
 :::step Working current $P/V$ and fixed height $E\sin\delta = PX_s/V$
 $0.5$ and $0.5$
 :::step **E = 0.7:** $E\cos\delta = \sqrt{E^2 - 0.5^2}$
@@ -134,6 +139,7 @@ $\sqrt{2.0} = 1.414$, reactive part $+0.414$ (leading)
 :::step $I = \sqrt{0.25 + 0.171}$
 $\sqrt{0.421} = 0.649$, pf $= 0.5 \div 0.649 = 0.77$ leading
 :::answer $\ans{I = 0.71,\ 0.50,\ 0.65\ \text{pu}}$: down, then up. A V, with its lowest point at unity pf.
+:::remember **V-curve: bottom at pf 1.**
 ```
 
 ![Building the V-curve: a fixed working part and a reactive part that passes through zero; the power factor makes an inverted V](fig:em9-v-derive)
@@ -178,6 +184,7 @@ Why "nearly 90° leading"? With no shaft load, the only real power it takes is i
 A factory takes $\given{800\ \text{kW}}$ at $\given{0.8\ \text{pf lagging}}$. A synchronous condenser is to raise the pf to $\given{0.95\ \text{lagging}}$. Find the leading kVAr it must supply (ignore its losses).
 :::given $P = 800$ kW, $\cos\phi_1 = 0.8$, $\cos\phi_2 = 0.95$
 :::find condenser kVAr
+:::idea How much reactive power now, how much is allowed, and the machine gives the difference.
 :::step Present reactive power $\fx{Q_1 = P\tan\phi_1}$; $\tan\phi_1 = 0.6 \div 0.8 = 0.75$
 $800 \times 0.75 = 600$ kVAr
 :::step Target $\fx{Q_2 = P\tan\phi_2}$; $\sin\phi_2 = \sqrt{1 - 0.9025} = 0.312$, so $\tan\phi_2 = 0.312 \div 0.95 = 0.329$
@@ -185,12 +192,14 @@ $800 \times 0.329 = 263$ kVAr
 :::step Condenser supplies the difference
 $600 - 263 = 337$ kVAr
 :::answer $\ans{\approx 337\ \text{kVAr}}$ leading. Sense check: the kVA drawn falls from $800 \div 0.8 = 1000$ to $800 \div 0.95 = 842$, so the line current falls by about 16 %.
+:::remember **Q_c = P(tan φ₁ − tan φ₂).**
 ```
 
 ```example Worked example 5: a synchronous motor that also corrects the pf
 A factory takes $\given{600\ \text{kW}}$ at $\given{0.75\ \text{pf lagging}}$. A new $\given{200\ \text{kW}}$ synchronous motor (losses ignored) is added, and its field is set so that the whole factory works at $\given{0.95\ \text{pf lagging}}$. Find the kVAr the motor must supply and its own power factor.
 :::given old load 600 kW at 0.75 lag; motor 200 kW; target 0.95 lag
 :::find motor kVAr and pf
+:::idea The motor also adds real power. So work out the total kW first, then the allowed kVAr.
 :::step Old reactive power; $\tan\phi = \sqrt{1 - 0.5625} \div 0.75 = 0.661 \div 0.75 = 0.882$
 $600 \times 0.882 = 529$ kVAr
 :::step New total real power
@@ -204,6 +213,7 @@ $\sqrt{40000 + 70756} = \sqrt{110756} = 333$ kVA
 :::step Motor pf
 $200 \div 333 = 0.60$ leading
 :::answer $\ans{266\ \text{kVAr},\ \text{pf} \approx 0.6\ \text{leading}}$. One machine does useful work and corrects the pf at the same time; it must be rated for 333 kVA, not 200.
+:::remember **An overexcited motor works and corrects.**
 ```
 
 ## Connecting a generator to the grid: synchronising
@@ -223,6 +233,7 @@ When the breaker closes, the incoming generator's voltage and the grid's voltage
 An $\given{11\ \text{kV}}$ generator, with voltage and frequency already matched, is switched on while it is still $\given{10°}$ out of phase with the grid. The reactance in the path at that first instant is $\given{2\ \Omega}$ per phase. Find the current that rushes in.
 :::given $V_L = 11$ kV, $\theta = 10°$, $X = 2\ \Omega$
 :::find the inrush current
+:::idea Equal voltages, but 10° apart: the small gap between the tips meets only the machine's small reactance.
 :::step Phase voltage
 $11000 \div 1.732 = 6351$ V
 :::step Difference $\fx{= 2V\sin(\theta/2)}$, with $\sin5° = 0.0872$
@@ -230,6 +241,7 @@ $2 \times 6351 \times 0.0872 = 1107.6$ V
 :::step Current $\fx{= \text{difference}/X}$
 $1107.6 \div 2 = 553.8$ A
 :::answer $\ans{\approx 554\ \text{A}}$ in each phase, at the instant of closing, from a mistake of only 10°. Sense check: 10° is small, so the difference is only about 17 % of $V$, yet across a small reactance it still drives hundreds of amperes.
+:::remember **2V sin(θ/2)/X. Close at 0°.**
 ```
 
 ### The dark-lamp method
@@ -249,11 +261,13 @@ In the **bright-lamp** (two-bright-one-dark) method, one lamp is connected strai
 The grid is at $\given{50.0\ \text{Hz}}$ and the incoming machine is running at $\given{50.25\ \text{Hz}}$. How often do the lamps go dark?
 :::given $f_{grid} = 50.0$ Hz, $f_{gen} = 50.25$ Hz
 :::find the time from one dark moment to the next
+:::idea The faster machine overtakes the grid. Each overtaking is one bright and dark round of the lamps.
 :::step The machine voltage gains on the bus voltage by the frequency difference
 $50.25 - 50.0 = 0.25$ turns per second
 :::step One dark moment per turn, so time between dark moments
 $1 \div 0.25 = 4$ s
 :::answer $\ans{\text{once every 4 seconds}}$. Slow enough to close by hand. A difference of 2 Hz would give 2 dark moments every second: far too fast to catch.
+:::remember **1/Δf seconds.**
 ```
 
 **The synchroscope.** Today a **synchroscope** does the lamps' job better. Its pointer turns at the frequency difference: one way ("fast") if the machine is fast, the other way ("slow") if it is slow, and it points straight up ("12 o'clock") when the two voltages are in phase. Voltmeters on both sides check that the voltages are equal.
@@ -289,6 +303,7 @@ When several generators feed the same grid, who carries how much? The answer fol
 A $\given{100\ \text{MW}}$ generator has a governor droop of $\given{4\ \%}$, and a $\given{200\ \text{MW}}$ generator has $\given{5\ \%}$. The grid frequency falls from $\given{50}$ to $\given{49.8\ \text{Hz}}$. How much extra power does each pick up?
 :::given 100 MW at 4 %, 200 MW at 5 %, $\Delta f = 0.2$ Hz
 :::find $\Delta P$ for each
+:::idea Droop says at how much frequency drop the machine gives its full rating. So take the share of it.
 :::step Frequency change as a fraction of rated
 $0.2 \div 50 = 0.004$
 :::step Machine 1: fraction of its rating picked up
@@ -300,6 +315,7 @@ $0.004 \div 0.05 = 0.08$
 :::step Times its rating
 $0.08 \times 200 = 16$ MW
 :::answer $\ans{10\ \text{MW and}\ 16\ \text{MW}}$, 26 MW in all. Per MW of rating, the 4 % machine responds more (10 % against 8 %).
+:::remember **ΔP = (Δf/f)/droop × rating.**
 ```
 
 ## Hunting

@@ -50,6 +50,7 @@ Why $I_a = I_L + I_{sh}$ in a shunt generator: the armature is the only source. 
 A shunt generator supplies a load of $\given{50\ \text{A}}$ at $\given{230\ \text{V}}$. Shunt field resistance $\given{115\ \Omega}$, armature resistance $\given{0.1\ \Omega}$. Neglect brush drop. Find the generated emf.
 :::given $I_L = 50$ A, $V = 230$ V, $R_{sh} = 115\ \Omega$, $R_a = 0.1\ \Omega$
 :::find $\find{E}$
+:::idea The armature feeds the load **and** its own field. And it must make a little more than 230 V, for its own drop.
 :::step Field current. $\fx{I_{sh} = V/R_{sh}}$
 $230 \div 115 = 2$ A
 :::step Armature current. $\fx{I_a = I_L + I_{sh}}$
@@ -59,12 +60,14 @@ $52 \times 0.1 = 5.2$ V
 :::step Generated emf. $\fx{E = V + I_aR_a}$
 $230 + 5.2 = 235.2$ V
 :::answer $\ans{E = 235.2\ \text{V}}$. Sense check: the emf is only about 2 % above the terminal voltage, as expected for a small $R_a$.
+:::remember **I_a = I_L + I_sh. E = V + I_aR_a.**
 ```
 
 ```example Worked example 2: series generator
 A series generator delivers $\given{40\ \text{A}}$ at $\given{250\ \text{V}}$. Armature resistance $\given{0.15\ \Omega}$, series field resistance $\given{0.1\ \Omega}$, brush drop $\given{2\ \text{V}}$. Find the generated emf.
 :::given $I = 40$ A, $V = 250$ V, $R_a = 0.15\ \Omega$, $R_{se} = 0.1\ \Omega$, $V_{brush} = 2$ V
 :::find $\find{E}$
+:::idea One road for the current: armature, field, load. Add all drops to the terminal voltage.
 :::step In a series machine one current flows everywhere.
 $I_a = I_{se} = I_L = 40$ A
 :::step Total resistance in the path.
@@ -74,12 +77,14 @@ $40 \times 0.25 = 10$ V
 :::step Add all drops to $V$. $\fx{E = V + I_a(R_a + R_{se}) + V_{brush}}$
 $250 + 10 + 2 = 262$ V
 :::answer $\ans{E = 262\ \text{V}}$
+:::remember **Series: one current. The brush drop is counted once.**
 ```
 
 ```example Worked example 3: long-shunt compound generator
 A long-shunt compound generator supplies $\given{60\ \text{A}}$ at $\given{250\ \text{V}}$. $R_{sh} = \given{125\ \Omega}$, $R_a = \given{0.1\ \Omega}$, $R_{se} = \given{0.05\ \Omega}$. Neglect brush drop. Find the generated emf.
 :::given $I_L = 60$ A, $V = 250$ V, $R_{sh} = 125\ \Omega$, $R_a = 0.1\ \Omega$, $R_{se} = 0.05\ \Omega$
 :::find $\find{E}$
+:::idea Long shunt: the shunt field lies across the terminals, so it sees 250 V. The series field carries the whole armature current.
 :::step Shunt field current (long shunt: it sits across the terminals). $\fx{I_{sh} = V/R_{sh}}$
 $250 \div 125 = 2$ A
 :::step Armature current, which also flows in the series field.
@@ -91,6 +96,7 @@ $62 \times 0.15 = 9.3$ V
 :::step Emf. $\fx{E = V + I_a(R_a + R_{se})}$
 $250 + 9.3 = 259.3$ V
 :::answer $\ans{E = 259.3\ \text{V}}$
+:::remember **Long: I_se = I_a. Short: I_se = I_L.**
 ```
 
 ## Generator or motor? Ask who is bigger
@@ -110,6 +116,7 @@ You can make the same machine switch from motor to generator just by driving it 
 A DC machine is connected to $\given{240\ \text{V}}$ mains. $R_a = \given{0.25\ \Omega}$. It must supply $\given{80\ \text{A}}$ to the mains. What emf must it generate? What would the emf be if it took 80 A from the mains as a motor?
 :::given $V = 240$ V, $R_a = 0.25\ \Omega$, $I_a = 80$ A
 :::find $\find{E}$ as generator and as motor
+:::idea Current flows out only if the machine pushes harder than the mains; it flows in when the mains push harder.
 :::step Armature drop.
 $80 \times 0.25 = 20$ V
 :::step Generator: $E$ must be above $V$. $\fx{E = V + I_aR_a}$
@@ -117,6 +124,7 @@ $240 + 20 = 260$ V
 :::step Motor: $E$ is below $V$. $\fx{E = V - I_aR_a}$
 $240 - 20 = 220$ V
 :::answer $\ans{260\ \text{V as generator; 220 V as motor}}$. Since $E$ is proportional to speed, the generator must run $260/220 = 1.18$ times faster than the motor, with the same field.
+:::remember **Generator: E above V. Motor: E below V.** The same drop, other sign.
 ```
 
 ## How a shunt generator builds up its own voltage
@@ -189,6 +197,7 @@ $R_c$ is read from the OCC at speed $N$.
 On the OCC at $\given{1000\ \text{rpm}}$, the straight part passes through $\given{100\ \text{V}}$ at $\given{0.5\ \text{A}}$. The field circuit resistance is $\given{150\ \Omega}$. Find the critical field resistance and the critical speed.
 :::given $N = 1000$ rpm, straight part: 100 V at 0.5 A, $R_f = 150\ \Omega$
 :::find $\find{R_c}$ and $\find{N_c}$
+:::idea The field must make enough voltage to feed itself. The steepest line that still touches the curve is the critical resistance; at lower speed the curve sinks.
 :::step Slope of the straight part. $\fx{R_c = E/I_f}$
 $100 \div 0.5 = 200\ \Omega$
 :::step Ratio of resistances.
@@ -196,12 +205,14 @@ $150 \div 200 = 0.75$
 :::step Critical speed. $\fx{N_c = N \times R_f/R_c}$
 $1000 \times 0.75 = 750$ rpm
 :::answer $R_c = \ans{200\ \Omega}$, $N_c = \ans{750\ \text{rpm}}$. Run it slower than 750 rpm, or raise the field resistance above 200 Ω at 1000 rpm, and it will not build up.
+:::remember **R_c = slope of the straight part. N_c = N·R_f/R_c.**
 ```
 
 ```example Worked example 6: how high will it build up?
 The same machine at $\given{1000\ \text{rpm}}$ has these OCC points: $(I_f, E) = (0.5, 100), (1.0, 190), (1.5, 240), (2.0, 260)$. With $R_f = \given{150\ \Omega}$, find the no-load voltage it settles at.
 :::given the OCC table, $R_f = 150\ \Omega$
 :::find the crossing of the OCC and the field line
+:::idea The voltage climbs as long as the machine makes more than the field needs. It stops where the curve and the field line cross.
 :::step Field line at each point. $\fx{V = I_f R_f}$
 $75, 150, 225, 300$ V
 :::step Gap OCC minus line at 1.5 A and 2.0 A.
@@ -214,6 +225,7 @@ $1.5 + 0.136 = 1.64$ A
 :::step Voltage there.
 $1.64 \times 150 = 245.5$ V
 :::answer About $\ans{245\ \text{V}}$. Sense check: it lies between 240 V and 260 V on the bent (saturated) part of the curve, as it should.
+:::remember **Build-up ends at OCC = I_f R_f.** Saturation sets the point.
 ```
 
 ### Why a shunt generator fails to build up
@@ -285,11 +297,13 @@ $V_{NL}$ = terminal voltage at no load, $V_{FL}$ = at full load, same speed and 
 A shunt generator gives $\given{240\ \text{V}}$ at no load and $\given{220\ \text{V}}$ at full load. Find its regulation.
 :::given $V_{NL} = 240$ V, $V_{FL} = 220$ V
 :::find % regulation
+:::idea How much does the voltage rise when the load is taken off, compared with full load?
 :::step Fall in voltage.
 $240 - 220 = 20$ V
 :::step Divide by the full-load voltage. $\fx{(V_{NL} - V_{FL})/V_{FL}}$
 $20 \div 220 = 0.0909$
 :::answer $\ans{9.1\ \%}$. Watch the bottom line: it is the **full-load** voltage, not the no-load one ($20/240$ would give 8.3 %).
+:::remember **Regulation = (V_NL − V_FL)/V_FL.**
 ```
 
 ## Generators in parallel (a short note)

@@ -89,16 +89,19 @@ Read the grid row by row. A type-0 loop cannot even hold a step exactly; a type-
 ```example Type 0 system with a step
 :::given $\given{G(s) = \dfrac{1}{(s+1)(s+2)}}$, unity feedback, unit step
 :::find $\find{e_{ss}}$
+:::idea Without an integrator the loop needs an error, so that anything comes out at all.
 :::step $K_p = G(0) = \dfrac{1}{1\times2}$
 $0.5$
 :::step $e_{ss} = \dfrac{1}{1 + 0.5}$
 $\dfrac{1}{1.5} = 0.667$
 :::answer $\ans{e_{ss} = 0.67}$. Check: $T(0) = \dfrac{0.5}{1.5} = \dfrac13$, so the output settles at $1/3$ and the error is $1 - 1/3 = 2/3$ ✓.
+:::remember **Type 0, step: 1/(1 + K_p).**
 ```
 
 ```example Ramp into a type-1 system
 :::given $\given{G(s) = \dfrac{20}{s(s+4)}}$, unity feedback, unit ramp
 :::find $\find{e_{ss}}$
+:::idea With one integrator it follows a ramp, but a little behind.
 :::step Stability: closed loop $s^2 + 4s + 20 = 0$, all coefficients positive (second order)
 stable, so the theorem may be used
 :::step $sG(s) = \dfrac{20}{s+4}$; let $s \to 0$
@@ -106,21 +109,25 @@ $K_v = 20/4 = 5$
 :::step $e_{ss} = 1/K_v$
 $1/5 = 0.2$
 :::answer $\ans{e_{ss} = 0.2}$. A ramp of slope 3 would give $3\times0.2 = 0.6$.
+:::remember **Type 1, ramp: slope/K_v.** Check stability first.
 ```
 
 ```example Type 2 with a ramp
 :::given A stable type-2 unity feedback system, unit ramp
 :::find $\find{e_{ss}}$
+:::idea Two integrators keep up with a steady speed.
 :::step Type 2 has $K_v = \lim sG = \lim K/s$
 $K_v = \infty$
 :::step $e_{ss} = 1/K_v$
 $1/\infty = 0$
 :::answer $\ans{\text{zero}}$. Two integrators: one to hold position, one to hold speed.
+:::remember **Error zero if the type is above the input's order.**
 ```
 
 ```example A mixed input
 :::given $\given{G(s) = \dfrac{10}{s(s+2)}}$, unity feedback, $\given{r(t) = 2 + 3t}$
 :::find $\find{e_{ss}}$
+:::idea Each part of the input has its own error; add them.
 :::step The system is linear: find the error for each part and add. Type 1, so the step part $2u(t)$ gives
 $0$
 :::step $K_v = \lim sG = 10/2$
@@ -130,6 +137,7 @@ $3/5 = 0.6$
 :::step Add
 $0 + 0.6 = 0.6$
 :::answer $\ans{e_{ss} = 0.6}$. If the input had a $t^2$ part too, the error would be infinite (type 1 cannot follow a parabola).
+:::remember **Step in type 1: 0. Ramp: slope/K_v.**
 ```
 
 ## When only the closed-loop transfer function is given
@@ -144,16 +152,19 @@ For a unit step: $e_{ss} = 1 - T(0)$.
 ```example Step error from T(s)
 :::given $\given{T(s) = \dfrac{4}{s^2 + 0.4s + 4}}$, unity feedback, unit step
 :::find $\find{e_{ss}}$
+:::idea For unity feedback the end value says it all.
 :::step DC gain $T(0) = 4/4$
 $1$
 :::step $e_{ss} = 1 - 1$
 $0$
 :::answer $\ans{\text{zero}}$. Its $G(s) = \dfrac{T}{1 - T} = \dfrac{4}{s^2 + 0.4s} = \dfrac{4}{s(s + 0.4)}$ is type 1 ✓.
+:::remember **e = 1 − T(0).**
 ```
 
 ```example Ramp error with a zero in T(s)
 :::given $\given{T(s) = \dfrac{Ks + b}{s^2 + as + b}}$ ($a, b, K > 0$), unity feedback, unit ramp
 :::find $\find{e_{ss}}$
+:::idea For a ramp look at 1 − T, divided by s, near zero.
 :::step $1 - T$: subtract the numerators over the common denominator
 $\dfrac{s^2 + as + b - Ks - b}{s^2 + as + b} = \dfrac{s(s + a - K)}{s^2 + as + b}$
 :::step Multiply by $sR(s) = s\cdot\dfrac{1}{s^2} = \dfrac1s$
@@ -161,6 +172,7 @@ $\dfrac{s + a - K}{s^2 + as + b}$
 :::step Let $s \to 0$
 $\dfrac{a - K}{b}$
 :::answer $\ans{e_{ss} = \dfrac{a - K}{b}}$. If $K = a$ it becomes zero: the zero in $T(s)$ makes the loop type 2.
+:::remember **e = lim (1 − T)/s.** K = a: zero.
 ```
 
 ## Non-unity feedback
@@ -181,6 +193,7 @@ Use the error constants of $G_{eq}$ for the true error $R - C$. Or simply use $e
 ```example Sensor with gain 0.5
 :::given $\given{G(s) = \dfrac{5}{s(s+2)}},\ \given{H = 0.5}$, unit step
 :::find The actuating error and the true error in steady state
+:::idea The sensor tells half the truth. The loop is content, but the output is wrong.
 :::step $GH = \dfrac{2.5}{s(s+2)}$, type 1, so the actuating error for a step is
 $0$
 :::step $T = \dfrac{G}{1 + GH}$; multiply top and bottom by $s(s+2)$
@@ -192,6 +205,7 @@ $1 - 2 = -1$
 :::step Check with $G_{eq} = \dfrac{5}{s(s+2) + 2.5 - 5} = \dfrac{5}{s^2 + 2s - 2.5}$: $K_p = G_{eq}(0)$
 $5/(-2.5) = -2$, so $e_{ss} = \dfrac{1}{1 + (-2)} = -1$ ✓
 :::answer Actuating error $\ans{0}$, true error $\ans{-1}$ (the output settles at 2, not 1). The sensor reads only half the output, so the loop happily drives "what it sees" to 1, which makes the real output 2. The lesson: the sensor's DC gain must be 1 (or allowed for).
+:::remember **Output = 1/H.** Actuating error ≠ true error.
 ```
 
 ## Steady-state error due to a disturbance
@@ -211,6 +225,7 @@ For a unit step disturbance: $e_{ss,D} = -\lim_{s\to0}\dfrac{1}{\dfrac{1}{G_2} +
 ```example Where should the integrator be?
 :::given Loop A: $\given{G_1 = 10},\ \given{G_2 = \dfrac{1}{s(s+2)}}$. Loop B: $\given{G_1 = \dfrac{10}{s}},\ \given{G_2 = \dfrac{1}{s+2}}$. Unit step disturbance
 :::find $e_{ss}$ due to $D$ in each loop
+:::idea The integrator must stand **before** the place where the disturbance comes in.
 :::step Both loops have $G_1G_2 = \dfrac{10}{s(s+2)}$: same type 1, same response to $R$
 step error from $R$ is 0 in both
 :::step Loop A: $1/G_2 = s(s+2) \to 0$, $G_1 \to 10$
@@ -218,6 +233,7 @@ $e_{ss,D} = -\dfrac{1}{0 + 10} = -0.1$
 :::step Loop B: $1/G_2 = s + 2 \to 2$, $G_1 = 10/s \to \infty$
 $e_{ss,D} = -\dfrac{1}{2 + \infty} = 0$
 :::answer Loop A: $\ans{-0.1}$; Loop B: $\ans{0}$. Physical reason: a constant load torque must be cancelled by a constant motor torque. In A that torque comes from $10\times e$, so the error cannot be zero. In B the integrator can hold a constant output with zero input, so it supplies the torque while the error is zero. **To reject a disturbance, the integrator must be before the point where it enters.**
+:::remember **Then the disturbance is wiped out.**
 ```
 
 ## Derivative (rate) feedback: more damping, at a price
@@ -255,6 +271,7 @@ Rate feedback raises $\zeta$ but also raises the ramp error (it lowers $K_v$). S
 ```example Tacho feedback on a lightly damped servo
 :::given $\given{G(s) = \dfrac{16}{s(s+2)}}$, unity feedback. Wanted: $\zeta = 0.5$
 :::find Old and new $\zeta$, $M_p$, ramp error; the $K_t$ needed
+:::idea The tacho brakes in proportion to speed: calmer, but it lags more on a ramp.
 :::step Without tacho: $\omega_n^2 = 16$, $2\zeta\omega_n = 2$
 $\omega_n = 4$, $\zeta = 2/8 = 0.25$
 :::step $M_p = e^{-\pi\times0.25/\sqrt{1 - 0.0625}} = e^{-0.785/0.968}$
@@ -268,6 +285,7 @@ $2 + 2 = 4$, so $\zeta' = 4/(2\times4) = 0.5$ ✓, $M_p = 16.3\ \%$
 :::step New $K_v' = \dfrac{16}{4}$, ramp error $1/4$
 $0.25$
 :::answer Overshoot falls from $\ans{44\ \%}$ to $\ans{16.3\ \%}$ and settling time halves ($4/1 = 4$ s to $4/2 = 2$ s), but the ramp error doubles from $\ans{0.125}$ to $\ans{0.25}$.
+:::remember **ζ up, K_v down.**
 ```
 
 **Getting both: raise the gain as well.** With tacho, the damping no longer depends on the gain alone, so we can raise the amplifier gain $K$ to win back $K_v$ while $K_t$ keeps $\zeta$ in place. With gain $K$ the loop is $\dfrac{K}{s^2 + (2 + KK_t)s + K}$, so $\omega_n = \sqrt K$, $2\zeta\omega_n = 2 + KK_t$, $K_v = \dfrac{K}{2 + KK_t}$.
@@ -275,6 +293,7 @@ $0.25$
 ```example Meet both specifications
 :::given Same motor, gain $K$ adjustable. Wanted: $\given{\zeta = 0.5}$ and ramp error $\given{0.125}$ ($K_v = 8$)
 :::find $K$ and $K_t$
+:::idea Two wishes, two knobs.
 :::step $\zeta = 0.5$ means $2\zeta\omega_n = \omega_n = \sqrt K$, so $2 + KK_t = \sqrt K$
 $K_v = \dfrac{K}{\sqrt K} = \sqrt K$
 :::step $K_v = 8$
@@ -282,6 +301,7 @@ $\sqrt K = 8$, $K = 64$
 :::step $2 + 64K_t = 8$
 $64K_t = 6$, $K_t = 0.094$
 :::answer $\ans{K = 64,\ K_t = 0.094}$: $\zeta = 0.5$ (16.3 % overshoot), ramp error 0.125, and faster too ($\omega_n = 8$, $t_s = 4/4 = 1$ s). Neither the gain alone nor the tacho alone could do this.
+:::remember **K sets the ramp error, K_t the damping.**
 ```
 
 ![Left: unit step responses; right: ramp error e(t). Tacho alone cuts the overshoot but doubles the ramp error; tacho plus a higher gain gets both](fig:ct2-rate-fb-effect)

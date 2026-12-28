@@ -44,6 +44,7 @@ Do not learn this table by heart. Start from the first row, "series" and "across
 A wattmeter is connected through a 100/5 A CT and an 11000/110 V PT. It reads 400 W.
 :::find
 Power in the line (ignoring errors).
+:::idea Current is made 20 times smaller, voltage 100 times, so power 2000 times.
 :::step CT ratio
 $20$
 :::step PT ratio
@@ -54,6 +55,7 @@ $2000$
 $800\,000$ W
 :::answer
 **800 kW.**
+:::remember **Multiply by both ratios.**
 ```
 
 ## How the exam asks it

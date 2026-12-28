@@ -29,6 +29,7 @@ So there are three handles on the speed, and each needs a different converter:
 A fan driven by a 4-pole, 50 Hz cage motor runs at 1440 rpm on full voltage. Assume, near synchronous speed, motor torque $\propto V^2 s$ and fan torque $\propto N^2$. The ac voltage controller is set to 0.8 of rated voltage.
 :::find
 The approximate new speed.
+:::idea Less voltage needs more slip for the same torque; the fan needs a little less at lower speed.
 :::step Full-voltage slip
 $s_1 = (1500 - 1440)/1500 = 0.04$
 :::step The balance: motor torque $\propto V^2s$ equals fan torque $\propto N^2$; at full voltage
@@ -43,6 +44,7 @@ $0.04 \times (1410/1440)^2 = 0.04 \times 0.959 = 0.0384$
 $N \approx 1410$ rpm
 :::answer
 **About 1410 rpm.** With a normal low-slip motor, a 20 % cut in voltage gives only about a 2 % drop in speed. Fan motors meant for voltage control are built with a high-resistance rotor (a large slip at full load) to widen the range; where a really wide range is needed, variable frequency is used.
+:::remember **V²s ∝ N². By trial.** Small effect.
 ```
 
 ## Variable frequency drives
@@ -75,6 +77,7 @@ Lower the frequency but keep the voltage, and the flux rises: the iron saturates
 A 400 V, 50 Hz, 4-pole induction motor runs at 1460 rpm at rated torque. It is fed from a V/f drive set to 30 Hz, with the same load torque.
 :::find
 The drive's output voltage and the motor speed.
+:::idea With the same flux the same torque means the same slip **in rpm**.
 :::step Constant V/f
 $V = 400 \times 30/50 = 240$ V
 :::step New synchronous speed
@@ -85,6 +88,7 @@ $1500 - 1460 = 40$ rpm
 $900 - 40 = 860$ rpm
 :::answer
 **240 V and about 860 rpm.** The slip itself has grown ($40/900 = 4.4$ % instead of 2.7 %), but the slip **speed** in rpm is unchanged.
+:::remember **N = N_s,new − 40.**
 ```
 
 ### The motor as a circuit: reactances grow with frequency
@@ -124,6 +128,7 @@ Everyday picture: a reactance is like a turnstile that turns faster when the fre
 A 3-phase, star connected 15 kW, 4-pole, 230 V, 50 Hz induction motor draws a locked-rotor current of 50 A at rated conditions. Losses and magnetising current are neglected. It is connected to a 236 V, 57 Hz supply.
 :::find
 The approximate locked-rotor line current.
+:::idea At standstill only the leakage counts, and this grows with f.
 :::step No losses, so no resistance: the locked-rotor impedance is only the leakage reactance, which grows with $f$
 $I \propto V/f$
 :::step Scale the current
@@ -132,6 +137,7 @@ $I = 50 \times \dfrac{236}{230} \times \dfrac{50}{57}$
 $50 \times 1.026 \times 0.877 = 45.0$ A
 :::answer
 **About 45.0 A.** The voltage rose by 2.6 % but the frequency (and so the reactance) rose by 14 %, so the current fell. Trap: scaling by the voltage alone gives $50 \times 236/230 = 51.3$ A.
+:::remember **I ∝ V/f.**
 ```
 
 ```example Worked example 4: starting current at 10 Hz with resistance counted
@@ -139,6 +145,7 @@ $50 \times 1.026 \times 0.877 = 45.0$ A
 A delta-connected, 400 V (line), 50 Hz, 4-pole cage motor has, per phase referred to the stator, $R_1 = 5.39\ \Omega$, $R_2 = 5.72\ \Omega$, $X_1 = X_2 = 8.22\ \Omega$ (at 50 Hz). The shunt branch is neglected. It is connected to a 100 V (line), 10 Hz supply.
 :::find
 The starting line current.
+:::idea At 10 Hz the reactances are a fifth, but the resistances stay. So R rules now.
 :::step Delta: each phase winding sits across a line voltage
 $V_{ph} = 100$ V
 :::step Scale the reactances: $k = 10/50 = 0.2$
@@ -153,6 +160,7 @@ $I_{ph} = 100/11.586 = 8.631$ A
 $I_L = 1.732 \times 8.631 = 14.95$ A
 :::answer
 **About 14.95 A.** At 10 Hz the resistance (11.1 Ω) is much bigger than the shrunken reactance (3.3 Ω): exactly Case 2. Traps: using the 50 Hz reactance (gives 8.73 A), stopping at the phase current (8.63 A), or treating the motor as star connected (4.98 A).
+:::remember **Only X scales with f.**
 ```
 
 ### Torque depends only on the slip frequency
@@ -187,6 +195,7 @@ This is the result Worked example 2 used. Two more questions use it.
 A voltage source inverter controls a 3-phase, 50 Hz cage induction motor. Its slip at rated torque is 4 %. The flux is kept at the rated value. Stator resistance and rotational losses are neglected.
 :::find
 The supply frequency that gives twice the rated torque at starting.
+:::idea The torque only asks for the rotor frequency. At start this is the supply frequency.
 :::step Slip frequency at rated torque (on 50 Hz)
 $f_r = sf = 0.04 \times 50 = 2$ Hz
 :::step Constant flux, small $f_r$: torque $\propto f_r$, so twice rated torque needs
@@ -195,6 +204,7 @@ $f_r = 2 \times 2 = 4$ Hz
 $f = 4$ Hz
 :::answer
 **4 Hz.** Sense check: a very low frequency gives a big starting torque, because the field now sweeps the still rotor gently, at just the slip frequency the rotor likes, instead of at 50 Hz (where the rotor reactance is large and the rotor current lags badly). Trap: 2 Hz is the frequency for rated torque, not twice rated.
+:::remember **T ∝ f_r; start: f = f_r.**
 ```
 
 ```example Worked example 6: speed after cutting voltage and frequency by 20 %
@@ -202,6 +212,7 @@ $f = 4$ Hz
 A 3-phase, 415 V, 50 Hz, 6-pole, 960 rpm, 4 HP cage motor drives a constant-torque load at rated speed on rated supply. The supply voltage and frequency are both reduced by 20 %. Stator leakage impedance and rotational losses are neglected.
 :::find
 The new speed (to the nearest rpm).
+:::idea V/f stays, load stays, so slip speed stays.
 :::step V and f both fall by 20 %, so V/f is unchanged; with no stator impedance the air-gap flux is unchanged
 $\phi$ constant
 :::step Old synchronous speed and slip speed
@@ -212,6 +223,7 @@ $N_s = 120 \times 40/6 = 800$ rpm
 $N = 800 - 40 = 760$ rpm
 :::answer
 **760 rpm.** Trap: keeping the slip at 4 % gives $0.96 \times 800 = 768$ rpm. The slip as a fraction grows to $40/800 = 5$ %; the slip speed in rpm stays 40.
+:::remember **40 rpm below the new N_s.**
 ```
 
 ### Maximum torque at starting
@@ -244,6 +256,7 @@ $$s_m = \frac{R_2'}{k(X_1 + X_2')} \qquad T_{max} = \frac{3V_{ph}^2}{2\,\omega_s
 A 400 V, 50 Hz, 4-pole, 1400 rpm, star connected cage motor has, referred to the stator, $R_r' = 1.0\ \Omega$ and $X_s = X_r' = 1.5\ \Omega$. Stator resistance, core and rotational losses are neglected. It is fed from a 3-phase voltage source inverter with constant V/f control.
 :::find
 The line voltage and frequency that give maximum torque at starting.
+:::idea The peak lies at standstill when the reactance has shrunk to the rotor resistance.
 :::step Total reactance at 50 Hz
 $X_s + X_r' = 3\ \Omega$
 :::step Peak at standstill needs $k \times 3 = R_r' = 1$
@@ -254,6 +267,7 @@ $f = 50/3 = 16.7$ Hz
 $V = 400/3 = 133.3$ V
 :::answer
 **133.3 V at 16.7 Hz.** The 1400 rpm is not needed. Sense check: at 50 Hz the peak is at $s_m = 1/3$ (500 rpm below 1500 rpm); at 16.7 Hz the synchronous speed is 500 rpm, so the peak, still 500 rpm below it, lands on zero speed.
+:::remember **k = R_r/(X_s + X_r), f = 50k, V = V_r·k.**
 ```
 
 ```example Worked example 8: voltage and frequency for maximum starting torque (2)
@@ -261,6 +275,7 @@ $V = 400/3 = 133.3$ V
 A 3-phase, 400 V, 4-pole, 50 Hz star connected motor has, referred to the stator, $R_r' = 1\ \Omega$ and $X_s = X_r' = 2\ \Omega$. Stator resistance, magnetising reactance and core loss are neglected. It runs on constant V/f control.
 :::find
 The drive's output voltage and frequency for maximum starting torque.
+:::idea The same with other numbers.
 :::step Total reactance at 50 Hz
 $2 + 2 = 4\ \Omega$
 :::step Peak at standstill: $4k = 1$
@@ -269,6 +284,7 @@ $k = 0.25$
 $f = 0.25 \times 50 = 12.5$ Hz, $V = 0.25 \times 400 = 100$ V
 :::answer
 **100 V and 12.5 Hz.** Trap: 200 V, 25 Hz would put the peak at standstill only if the total reactance were 2 Ω, i.e. if only one of the two leakage reactances were counted.
+:::remember **¼: 12.5 Hz and 100 V.**
 ```
 
 ### Braking a variable frequency drive
@@ -326,6 +342,7 @@ Diodes pass power only out of the rotor, so speeds **below synchronous** only.
 A slip-ring motor (4-pole, 50 Hz) has a rotor open-circuit line voltage of 400 V at standstill. In its static Kramer drive the inverter is fed from a transformer giving 200 V (line). Drops are neglected.
 :::find
 The firing angle for a speed of 1200 rpm.
+:::idea The slip power is not burnt but sent back to the mains. The inverter's counter voltage decides how far the motor must slow down.
 :::step Slip
 $s = (1500 - 1200)/1500 = 0.2$
 :::step $s = -(V_2/E_2)\cos\alpha$
@@ -334,6 +351,7 @@ $0.2 = -(200/400)\cos\alpha = -0.5\cos\alpha$
 $-0.4$, so $\alpha = 180° - 66.4° = 113.6°$
 :::answer
 **About 114°.** Sense check: the largest slip (α near 180°) would be $200/400 = 0.5$: the transformer ratio is chosen to give just the speed range needed, which keeps the converter small.
+:::remember **sE₂ = −V₂ cos α, α > 90°.**
 ```
 
 **The static Scherbius drive** replaces the one-way diode bridge by a **two-way converter** (a cycloconverter, or two back-to-back bridges). Power can then flow into the rotor as well as out, so the motor can run **above** as well as below synchronous speed. Its modern form is the **doubly-fed induction generator** of most large wind turbines.

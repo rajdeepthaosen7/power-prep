@@ -41,6 +41,7 @@ Numbering from the cross-arm (top) down to the line:
 Two identical discs, each of capacitance $C$, form a string. The link to earth capacitance is also $C$. Find the string efficiency.
 :::given $\given{n = 2},\ \given{m = 1}$
 :::find $\eta$
+:::idea Some current leaks to the tower at each joint, so the disc near the line carries most.
 :::step Upper disc voltage $V_1$; lower disc.
 $V_2 = V_1(1 + m) = 2V_1$
 :::step Total.
@@ -48,12 +49,14 @@ $V = V_1 + 2V_1 = 3V_1$
 :::step Efficiency.
 $\eta = \dfrac{3V_1}{2 \times 2V_1} = \dfrac{3}{4}$
 :::answer $\ans{\eta = 75\%}$
+:::remember **Lowest disc: most. η = V/(n·V_lowest).**
 ```
 
 ```example Worked example 2: three-disc string on a 33 kV line
 A three-disc string with $m = 0.1$ hangs on a 33 kV three-phase line. Find the voltage across each disc and the string efficiency.
 :::given $\given{n = 3},\ \given{m = 0.1},\ \given{V_L = 33\ \text{kV}}$
 :::find $V_1, V_2, V_3$, $\eta$
+:::idea Write each disc in terms of the top one, add them, divide.
 :::step Phase voltage.
 $V = 33/\sqrt3 = 19.05\ \text{kV}$
 :::step Disc voltages in terms of $V_1$.
@@ -63,6 +66,7 @@ $V_1 = 19.05/3.41 = 5.59\ \text{kV}$, $V_2 = 6.15\ \text{kV}$, $V_3 = 7.32\ \tex
 :::step Efficiency.
 $\eta = \dfrac{19.05}{3 \times 7.32} = 0.867$
 :::answer $\ans{\eta \approx 86.7\%}$
+:::remember **V₂ = (1 + m)V₁, V₃ = (1 + 3m + m²)V₁.** Phase voltage!
 ```
 
 ![Voltage across each disc of the 33 kV string: the line-end disc takes 7.32 kV against an equal share of 6.35 kV](fig:c-ps2-disc-share)
@@ -88,12 +92,14 @@ So $C_1 = C$, $C_2 = C(1 + m)$, $C_3 = C(1 + 3m)$, and so on. The **largest capa
 A three-disc string with $m = 0.1$; the top disc has capacitance $C$.
 :::find
 Capacitances of discs 2 and 3 for equal voltage on all three.
+:::idea Give the lower discs more capacitance, just as much as leaks away above them.
 :::step Link 1 is at V: disc 2 must also carry the leak there
 $C_2 = C + 0.1C \times 1 = 1.1C$
 :::step Link 2 is at 2V
 $C_3 = 1.1C + 0.1C \times 2 = 1.3C$
 :::answer
 $C_2 = $ **1.1 C**, $C_3 = $ **1.3 C**. Then every disc takes exactly one third of the voltage: 100% efficiency.
+:::remember **Each step: + m·C × number of discs above.**
 ```
 
 **3. Static shielding with a guard ring.** A metal ring round the bottom of the string, connected to the **line conductor**. The ring has its own capacitance to each link. Through these, the ring feeds each link exactly the charging current that the link leaks to the tower. The discs then no longer have to carry the leaks, so they all carry the same current and share the voltage equally. It is like a second pipe that tops up each hole in the hose from outside, so the hose itself carries a steady flow. The ring also spreads the field at the line end, which reduces corona there.

@@ -57,6 +57,7 @@ Only the **amplitude** and **phase** change; the frequency stays the same. The s
 $G(s) = \dfrac{1}{1 + s}$, input $r(t) = \sin t$ switched on at $t = 0$, system at rest.
 :::find
 The complete output $c(t)$, and which part is left after a few seconds.
+:::idea At first there is a dying part, then only the sine remains, smaller and later.
 :::step Transform of the input ($\omega = 1$)
 $R(s) = \dfrac{1}{s^2 + 1}$
 :::step Output
@@ -80,6 +81,7 @@ $0.5\times0.018 = 0.009$
 :::answer
 $c(t) = 0.5e^{-t} + 0.707\sin(t - 45^\circ)$. The first part is the transient and is under 0.01 after 4 s; the second part is the steady sine.
 Sense check: at $t = 0$, $c = 0.5 + 0.707\sin(-45^\circ) = 0.5 - 0.5 = 0$ ✓ (the system started at rest).
+:::remember **Steady state = the sine through G(jω).**
 ```
 
 ![The total output starts at zero; the transient part dies and only the steady sine is left](fig:ct5-transient-dies)
@@ -91,6 +93,7 @@ Now the short way, which is what exams want. We do not need the transient at all
 $\dfrac{C(s)}{R(s)} = \dfrac{1}{1 + s}$, input $r(t) = \sin t$.
 :::find
 Steady-state output.
+:::idea The short way: put jω in for s.
 :::step Put $s = j1$
 $T(j1) = \dfrac{1}{1 + j}$
 :::step Magnitude: $\dfrac{1}{\sqrt{1^2 + 1^2}}$
@@ -99,6 +102,7 @@ $\dfrac{1}{\sqrt2} = 0.707$
 $-45^\circ$
 :::answer
 **$c(t) = 0.707\sin(t - 45^\circ)$**, the same as the long way gave. The output is smaller and $45^\circ$ late (that is $45/360$ of a cycle, or $0.785$ s at this frequency).
+:::remember **Size × |G|, angle + ∠G.**
 ```
 
 ![The output is the same sine, made smaller and shifted later](fig:ct5-sine)
@@ -124,12 +128,14 @@ This picture explains two things at a glance:
 $G(s) = \dfrac{(s^2 + 9)(s + 2)}{(s + 1)(s + 3)(s + 4)}$, input $\sin\omega t$.
 :::find
 Frequency at which the steady-state output is zero.
+:::idea A zero right on the axis swallows just this frequency.
 :::step At $s = j\omega$, the factor $s^2 + 9$ becomes $(j\omega)^2 + 9$
 $9 - \omega^2$
 :::step Zero when $9 - \omega^2 = 0$
 $\omega = 3$ rad/s
 :::answer
 **3 rad/s**. The zeros of $s^2 + 9$ are $\pm j3$, right on the $j\omega$ axis, so an input of 3 rad/s is blocked completely. The poles are all in the left half-plane, so the system is stable and the answer is meaningful.
+:::remember **s² + ω₀² on top: notch at ω₀.**
 ```
 
 ## Bandwidth: how far up in frequency the system follows
@@ -155,6 +161,7 @@ A small time constant (fast system) gives a large bandwidth. A sluggish system w
 $T(s) = \dfrac{1}{1 + 0.1s}$.
 :::find
 Bandwidth, and the 10–90 % rise time of its step response.
+:::idea Quick in time means wide in frequency.
 :::step Time constant
 $T = 0.1$ s
 :::step $\omega_b = 1/T$
@@ -165,6 +172,7 @@ $2.2\times0.1 = 0.22$ s
 $\omega_b\times t_r = 10\times0.22 = 2.2$
 :::answer
 **$\omega_b = 10$ rad/s, $t_r = 0.22$ s.** The product $\omega_b t_r = 2.2$ for every first-order system, because $\omega_b = 1/T$ and $t_r = 2.2T$.
+:::remember **ω_b = 1/T, t_r = 2.2T.**
 ```
 
 ### Bandwidth and rise time go together
@@ -252,6 +260,7 @@ So the bandwidth always lies between about $0.64\,\omega_n$ and $1.55\,\omega_n$
 $\zeta = 0.4$, $\omega_n = 10$ rad/s.
 :::find
 $M_r$, $\omega_r$ and the bandwidth.
+:::idea With little damping it rocks up at its own frequency, like a swing.
 :::step $\zeta^2$
 $0.4\times0.4 = 0.16$
 :::step $\sqrt{1 - 0.16}$
@@ -272,6 +281,7 @@ $1.8893$
 $10\times1.3745 = 13.7$ rad/s
 :::answer
 **$M_r = 1.36$ (2.7 dB) at $\omega_r = 8.25$ rad/s; $\omega_b \approx 13.7$ rad/s.** Sense check: $\zeta = 0.4 < 0.707$, so a peak must exist ✓, and $\omega_r$ is below $\omega_n = 10$ ✓.
+:::remember **M_r = 1/(2ζ√(1 − ζ²)), ω_r = ω_n√(1 − 2ζ²).** Only for ζ < 0.707.
 ```
 
 ```example From the peak back to the overshoot
@@ -279,6 +289,7 @@ $10\times1.3745 = 13.7$ rad/s
 A unity-feedback second-order system has a resonant peak $M_r = 1.25$.
 :::find
 $\zeta$ and the step-response peak overshoot.
+:::idea A peak in frequency tells of an overshoot in time.
 :::step $2\zeta\sqrt{1 - \zeta^2} = 1/M_r$
 $1/1.25 = 0.8$
 :::step Square both sides: $4\zeta^2(1 - \zeta^2) = 0.64$. Let $y = \zeta^2$
@@ -295,6 +306,7 @@ $\dfrac{\pi\times0.447}{0.894} = 1.571$
 $0.208$
 :::answer
 **$\zeta \approx 0.45$, overshoot $\approx 21\%$.** A peak of 25 % in the frequency domain goes with an overshoot of about 21 % in the time domain: the two ways of looking agree.
+:::remember **M_r → ζ → M_p. Take the smaller root.**
 ```
 
 ## Minimum-phase, all-pass and time delay
@@ -341,6 +353,7 @@ Why does the lag grow with $\omega$? One cycle takes $2\pi/\omega$ seconds. A fi
 A delay $e^{-0.1s}$, and an all-pass $\dfrac{1 - s/10}{1 + s/10}$, both at $\omega = 10$ rad/s.
 :::find
 The magnitude and phase of each.
+:::idea Both let the size through and only turn. The delay turns on and on, the all-pass at most 180°.
 :::step Delay: $\omega T = 10\times0.1$
 $1$ rad
 :::step In degrees: $1\times57.3$
@@ -351,6 +364,7 @@ $1$
 $-90^\circ$, magnitude 1
 :::answer
 **Delay: 0 dB, $-57.3^\circ$. All-pass: 0 dB, $-90^\circ$.** At $\omega = 100$ the delay gives $-573^\circ$ but the all-pass only about $-169^\circ$: the delay keeps going, the all-pass stops at $-180^\circ$.
+:::remember **Delay: −ωT·57.3°.**
 ```
 
 ## How the exam asks it

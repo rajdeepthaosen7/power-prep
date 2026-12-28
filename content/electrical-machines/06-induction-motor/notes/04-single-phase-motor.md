@@ -59,6 +59,7 @@ Rotor currents due to the forward field have frequency $sf$; due to the backward
 A $\given{6\text{-pole}}$, $\given{50\ \text{Hz}}$ single-phase induction motor runs at $\given{960\ \text{rpm}}$. Find the slip with respect to each field, and the frequency of the rotor currents due to each.
 :::given $P = 6$, $f = 50$ Hz, $N = 960$ rpm
 :::find $\find{s}$, $\find{s_b}$, $\find{f_f}$, $\find{f_b}$
+:::idea One coil makes a field that beats, not turns. It is two fields, turning opposite ways. The rotor follows one and runs against the other.
 :::step $\fx{N_s = 120f/P}$
 $6000 \div 6 = 1000$ rpm
 :::step $\fx{s = (N_s - N)/N_s}$
@@ -70,6 +71,7 @@ $0.04\times50 = 2$ Hz
 :::step Backward-field rotor frequency $= (2 - s)f$
 $1.96 \times 50 = 98$ Hz
 :::answer $\ans{s = 0.04,\ s_b = 1.96;\ 2\ \text{Hz and}\ 98\ \text{Hz}}$. Sense check: the two frequencies add up to $2f = 100$ Hz, always.
+:::remember **Forward s, backward 2 − s.**
 ```
 
 ### Why the forward torque wins once the rotor turns
@@ -90,6 +92,7 @@ $$T_{net} = \frac{I^2}{\omega_s}\left[\frac{R_2'}{2s} - \frac{R_2'}{2(2 - s)}\ri
 A $\given{4\text{-pole}}$, $\given{50\ \text{Hz}}$ single-phase motor has $\given{R_2' = 4\ \Omega}$ and runs at slip $\given{0.05}$ with a rotor-branch current of $\given{3\ \text{A}}$. Find the forward, backward and net torque.
 :::given $R_2' = 4\ \Omega$, $s = 0.05$, $I = 3$ A, $N_s = 1500$ rpm
 :::find $\find{T_f}$, $\find{T_b}$, $\find{T_{net}}$
+:::idea Each field has its own half of the rotor branch. The backward one has little resistance, so little torque.
 :::step Forward resistance $R_2'/(2s) = 4 \div 0.1$
 $40\ \Omega$
 :::step Backward resistance $R_2'/(2(2 - s)) = 4 \div 3.9$
@@ -109,6 +112,7 @@ $0.06$ N·m
 :::step $T_{net} = 2.29 - 0.06$
 $2.23$ N·m
 :::answer $\ans{T_f = 2.29,\ T_b = 0.06,\ T_{net} = 2.23\ \text{N·m}}$. The backward torque is small when running, but its rotor currents (at 98 Hz) still cause extra copper loss.
+:::remember **T_net = (P_f − P_b)/ω_s.**
 ```
 
 ```remember
@@ -170,6 +174,7 @@ Once the motor reaches about **70 to 80 % of synchronous speed** (75 % is the us
 A split-phase motor has $\alpha = \given{25°}$. A capacitor-start motor of the same size has $\alpha = \given{85°}$. If the winding currents were the same in both, how many times larger would the capacitor motor's starting torque be?
 :::given $\alpha_1 = 25°$, $\alpha_2 = 85°$, same $I_m$ and $I_a$
 :::find $\find{T_{st2}/T_{st1}}$
+:::idea Two currents far apart in time make a real turning push. 90° would be best.
 :::step $\fx{T_{st} \propto I_mI_a\sin\alpha}$; with equal currents only $\sin\alpha$ matters
 $T_{st2}/T_{st1} = \sin85° \div \sin25°$
 :::step $\sin 85°$
@@ -179,12 +184,14 @@ $0.423$
 :::step Divide
 $0.996 \div 0.423 = 2.36$
 :::answer $\ans{\text{about } 2.4 \text{ times}}$. (In real motors the capacitor also allows a larger auxiliary current, so the gain is even bigger: capacitor-start motors give 3 to 4.5 times full-load torque at start.)
+:::remember **T_st ∝ sin α.**
 ```
 
 ```example Worked example 4: choosing the starting capacitor
 The main winding current of a $\given{50\ \text{Hz}}$ motor lags the voltage by $\given{60°}$. The auxiliary winding has $\given{R = 10\ \Omega}$ and $\given{X_L = 15\ \Omega}$. Find the series capacitance that makes the two winding currents exactly 90° apart.
 :::given $\phi_m = 60°$ lag, $R_a = 10\ \Omega$, $X_L = 15\ \Omega$, $f = 50$ Hz
 :::find $\find{C}$
+:::idea The main current is 60° late. So the other one must be 30° early, and only a capacitor can do that.
 :::step For 90° between them, the auxiliary current must lead the voltage by $90° - 60°$
 $30°$ lead
 :::step A current leads when the branch is capacitive: $\tan30° = (X_C - X_L)/R_a$. So $X_C - X_L = R_a\tan30°$
@@ -196,6 +203,7 @@ $314.16\times20.77 = 6525$
 :::step $C = 1 \div 6525$
 $153\times10^{-6}$ F
 :::answer $\ans{C \approx 153\ \mu\text{F}}$. Starting capacitors are large (often 100 to 400 µF), so a cheap electrolytic type rated for short duty is used.
+:::remember **X_C = X_L + R tan 30°.**
 ```
 
 ## The family of single-phase motors

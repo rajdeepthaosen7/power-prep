@@ -30,6 +30,7 @@ $$I_1 = I_2 = I_0 = \frac{E}{Z_1 + Z_2 + Z_0 + 3Z_f}, \qquad I_f = I_a = 3I_1 = 
 A $\given{125\ \text{MVA}}$, $\given{15.5\ \text{kV}}$ generator has $\given{X_1 = 0.1}$, $\given{X_2 = 0.05}$, $\given{X_0 = 0.01}$ pu and its neutral is grounded through $\given{X_n = 0.01\ \text{pu}}$. It is unloaded at rated voltage. Find the LG fault current at its terminals.
 :::given $X_1 = 0.1$, $X_2 = 0.05$, $X_0 = 0.01$, $X_n = 0.01$ pu; 125 MVA, 15.5 kV
 :::find $I_f$ in kA
+:::idea At an earth fault all three networks lie in series. The neutral impedance carries three times I₀.
 :::step Zero-sequence path includes $3X_n$: $0.01 + 0.03$
 $0.04$
 :::step Total: $0.1 + 0.05 + 0.04$
@@ -41,6 +42,7 @@ $4.656$ kA
 :::step Multiply
 $15.79\times4.656 = 73.5$ kA
 :::answer $\ans{I_f \approx 73.5\ \text{kA}}$
+:::remember **LG: I_f = 3E/(X₁ + X₂ + X₀ + 3X_n).**
 ```
 
 ## Line-to-line (LL) fault between phases b and c
@@ -82,6 +84,7 @@ The split of $I_1$ between $I_2$ and $I_0$ is the ordinary current-divider rule:
 A solidly grounded generator has $\given{X_1 = X_2 = 0.2}$ and $\given{X_0 = 0.05}$ pu, with $\given{E = 1}$. Find the sequence currents and the ground current for a bolted LLG fault.
 :::given $X_1 = X_2 = 0.2$, $X_0 = 0.05$ pu
 :::find $I_1$, $I_2$, $I_0$ and $I_n$
+:::idea Here negative and zero network lie side by side behind the positive one.
 :::step $X_2 \parallel X_0 = \dfrac{0.2\times0.05}{0.25}$
 $0.04$
 :::step $I_1 = 1/(0.2 + 0.04)$
@@ -93,6 +96,7 @@ $0$ ✓
 :::step Ground current $3I_0$
 $10$ pu
 :::answer $\ans{I_1 = 4.17,\ I_2 = -0.83,\ I_0 = -3.33\ \text{pu};\ I_n = 10\ \text{pu}}$ (each faulted phase carries about 6.6 pu)
+:::remember **LLG: I₁ = E/(X₁ + X₂∥X₀), ground 3I₀.**
 ```
 
 ## Recognising the fault from sequence currents
@@ -110,11 +114,13 @@ $10$ pu
 A fault gives $\given{I_1 = j1.5}$, $\given{I_2 = -j0.5}$ and $\given{I_0 = -j1}$ pu. Find the type of fault.
 :::given $I_1 = j1.5$, $I_2 = -j0.5$, $I_0 = -j1$ pu
 :::find the fault type
+:::idea Look at I₀ first: none → no earth. Then: all equal, or do they add up to zero?
 :::step Sum
 $j1.5 - j0.5 - j1 = 0$
 :::step All three non-zero
 not LG (unequal), not LL ($I_0 \ne 0$)
 :::answer $\ans{\text{LLG}}$
+:::remember **LG: equal. LL: I₁ = −I₂. LLG: sum zero, all there.**
 ```
 
 ## Comparing fault currents at a generator terminal
@@ -123,6 +129,7 @@ not LG (unequal), not LL ($I_0 \ne 0$)
 A solidly grounded generator has $\given{X_1 = X_2 = 0.2}$ and $\given{X_0 = 0.05}$ pu, with $\given{E = 1}$. Find the 3-phase, LG and LL fault currents at its terminals.
 :::given $X_1 = X_2 = 0.2$, $X_0 = 0.05$ pu
 :::find the three fault currents
+:::idea At the generator itself X₀ is very small, so the earth fault is the worst one.
 :::step 3-phase: $1/0.2$
 $5$ pu
 :::step LG: $3/(0.2 + 0.2 + 0.05)$
@@ -130,6 +137,7 @@ $3/0.45 = 6.67$ pu
 :::step LL: $\sqrt3/(0.2 + 0.2)$
 $1.732/0.4 = 4.33$ pu
 :::answer $\ans{\text{LG } 6.67 > \text{3-phase } 5 > \text{LL } 4.33\ \text{pu}}$
+:::remember **LL = 0.866 × 3-phase (X₁ = X₂). LG larger if X₀ < X₁.**
 ```
 
 **Why the LG fault wins at a generator.** Compare $3/(X_1 + X_2 + X_0)$ with $1/X_1$. With $X_1 = X_2$, the LG fault is bigger whenever $X_0 < X_1$, and a machine's $X_0$ is very small (its zero-sequence fields cancel). That is why generator neutrals are grounded through a reactance or resistance: it adds $3Z_n$ to $X_0$ and brings the LG current down. Out on a line it is the other way round, because a line's $Z_0$ is large.

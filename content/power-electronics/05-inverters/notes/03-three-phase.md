@@ -72,12 +72,14 @@ So the phase and line voltages contain only harmonics of order $6k \pm 1$: 5, 7,
 A three-phase VSI with ideal devices in 180° conduction feeds a balanced star resistive load from $V_{dc}$.
 :::find
 The peak of the fundamental of the phase voltage.
+:::idea The star point takes away the 3rd harmonics but leaves the fundamental.
 :::step Pole voltage
 square wave $\pm V_{dc}/2$, fundamental peak $\dfrac4\pi \cdot \dfrac{V_{dc}}{2}$
 :::step Phase voltage
 pole voltage minus $v_{NO}$, which holds only triplens: the fundamental is unchanged
 :::answer
 $\dfrac{2V_{dc}}{\pi}$, option **(B)**. ($4V_{dc}/\pi$ is the full-bridge square wave of $\pm V_{dc}$.)
+:::remember **Phase peak 2V/π, pole peak 2V/π.**
 ```
 
 ```example Worked example 2: 3rd harmonic in pole and line voltages
@@ -85,12 +87,14 @@ $\dfrac{2V_{dc}}{\pi}$, option **(B)**. ($4V_{dc}/\pi$ is the full-bridge square
 A three-phase VSI in 180° conduction mode.
 :::find
 Which of the pole and line voltages carries a 3rd harmonic.
+:::idea The three 3rd harmonics are in step, so between two poles they cancel.
 :::step Pole voltage
 a square wave: it has every odd harmonic, the 3rd included
 :::step Line voltage
 the difference of two poles whose 3rd harmonics are in phase ($3 \times 120° = 360°$): they cancel
 :::answer
 **The pole voltage has a 3rd harmonic; the line voltage is free of it**, option (B).
+:::remember **Line voltage: no 3, 9, 15.**
 ```
 
 ```example Worked example 3: harmonics of a three-phase square-wave inverter
@@ -98,12 +102,14 @@ the difference of two poles whose 3rd harmonics are in phase ($3 \times 120° = 
 The output voltage of a three-phase square-wave inverter.
 :::find
 Which harmonics it contains: only even, odd and even, only odd, or only triplen.
+:::idea The second half is the mirror of the first.
 :::step Symmetry
 every output wave has half-wave symmetry (the second half is the first turned upside down)
 :::step Consequence
 no even harmonics
 :::answer
 **Only odd harmonics** (C). In the line voltage the triplens also cancel, so the lowest harmonic there is the 5th.
+:::remember **Half-wave symmetry → only odd ones.**
 ```
 
 ### Rms values and power with a resistive load
@@ -121,12 +127,14 @@ $$P = \frac{V_{dc}^2}{1.5R} = 3\cdot\frac{V_{ph}^2}{R}$$
 A three-phase inverter in 180° mode feeds a balanced star load, $R = 20\ \Omega$ per phase. (The dc bus voltage $V_d = 300$ V is given with the next question, and the official key uses it here too.)
 :::find
 The rms value of the load phase voltage.
+:::idea The steps are ⅓ and ⅔ of the DC.
 :::step Formula
 $V_{ph} = \dfrac{\sqrt2}{3}V_d$
 :::step Numbers
 $\dfrac{1.414}{3} \times 300 = 0.471 \times 300$
 :::answer
 **141.4 V**, option (B). (R does not matter for the voltage.)
+:::remember **V_ph = 0.471V, V_L = 0.816V.**
 ```
 
 ```example Worked example 5: power of that star load
@@ -134,12 +142,14 @@ $\dfrac{1.414}{3} \times 300 = 0.471 \times 300$
 The same inverter, $V_d = 300$ V, star load of 20 Ω per phase.
 :::find
 The power consumed by the load.
+:::idea At each moment two resistors lie side by side and the third behind them.
 :::step Always 1.5R across the supply
 $1.5 \times 20 = 30\ \Omega$
 :::step Power
 $\dfrac{300^2}{30} = \dfrac{90\,000}{30}$
 :::answer
 **3.0 kW**, option (D). Check: $3 \times 141.4^2/20 = 3 \times 20\,000/20 = 3000$ W.
+:::remember **1.5R across V: P = V²/1.5R.**
 ```
 
 ```example Worked example 6: power of a delta load
@@ -147,12 +157,14 @@ $\dfrac{300^2}{30} = \dfrac{90\,000}{30}$
 A three-phase VSI fed from a 600 V battery, 180° conduction, delta load of 30 Ω per phase.
 :::find
 The power consumed by the load in kW.
+:::idea In delta each resistor sees the line voltage.
 :::step Line voltage squared
 $V_L^2 = \dfrac23 \times 600^2 = 240\,000$ V²
 :::step One resistor
 $240\,000/30 = 8000$ W
 :::answer
 Three resistors: **24 kW**. (Same as $2V_{dc}^2/R = 2 \times 360\,000/30$.)
+:::remember **P = 3·(0.816V)²/R = 2V²/R.**
 ```
 
 ### Harmonic currents in an inductive load
@@ -166,12 +178,14 @@ The inductance divides each harmonic by its order. With $\alpha_h = \frac1h$ (as
 A three-phase VSI feeds a purely inductive load. The output voltage has an $h$th harmonic of $\alpha_h$ times the fundamental ($\alpha_h < 1$).
 :::find
 The $h$th harmonic of the load current, as a fraction of the fundamental current.
+:::idea A coil resists the higher frequency more, and so cleans the current.
 :::step Reactance grows with order
 $X_h = hX_1$
 :::step Current
 $I_h = \dfrac{\alpha_hV_1}{hX_1}$
 :::answer
 $\dfrac{\alpha_h}{h}$ times the fundamental current, option **(D)**.
+:::remember **I_h = α_h/h.**
 ```
 
 ## 120° conduction
@@ -209,12 +223,14 @@ So each phase voltage is $+V_{dc}/2$ for 120°, 0 for 60°, $-V_{dc}/2$ for 120�
 A three-phase VSI from a 600 V dc source feeds a star resistive load of 20 Ω per phase, with 120° conduction.
 :::find
 The load power in kW.
+:::idea At 120° only two phases carry current at a time.
 :::step Two phases in series, third open
 $2 \times 20 = 40\ \Omega$ across 600 V
 :::step Current and power
 $600/40 = 15$ A; $P = 600 \times 15$
 :::answer
 **9 kW** (official range 8.5 to 9.5), the same at every instant. (180° mode would give $600^2/30 = 12$ kW.)
+:::remember **P = V²/2R.**
 ```
 
 ## Three-phase sinusoidal PWM
@@ -234,12 +250,14 @@ $$V_{ph1,peak} = m_a\frac{V_{dc}}{2} \qquad V_{ph1,rms} = \frac{m_aV_{dc}}{2\sqr
 Three-phase sinusoidal PWM with references $0.8\sin(\omega t)$, $0.8\sin(\omega t - 2\pi/3)$, $0.8\sin(\omega t + 2\pi/3)$ V, $\omega = 2\pi \times 40$ rad/s, compared with a 10 kHz triangle between +1 and −1. The VSI has a 600 V dc link and feeds a star-connected motor.
 :::find
 The per-phase fundamental rms motor voltage.
+:::idea With sine PWM the phase peak is m times half the DC.
 :::step Modulation index
 $m_a = 0.8/1 = 0.8$
 :::step Phase fundamental peak
 $0.8 \times \dfrac{600}{2} = 240$ V
 :::answer
 $240/\sqrt2 = $ **169.71 V**, option (A). (The 40 Hz and 10 kHz do not change the size.)
+:::remember **V_ph,rms = m·V/(2√2).**
 ```
 
 ```example Worked example 10: modulation index from the power
@@ -247,6 +265,7 @@ $240/\sqrt2 = $ **169.71 V**, option (A). (The 40 Hz and 10 kHz do not change th
 A three-phase grid-connected VSC with a 1000 V dc link uses sinusoidal PWM. The grid phase current is 10 A and the three-phase complex power of the converter is $(-4000 - j3000)$ VA.
 :::find
 The modulation index (to two decimals).
+:::idea S gives the voltage, the voltage gives m.
 :::step Size of the complex power
 $|S| = \sqrt{4000^2 + 3000^2} = 5000$ VA
 :::step Phase voltage
@@ -255,6 +274,7 @@ $V_{ph} = \dfrac{5000}{3 \times 10} = 166.7$ V rms, peak $166.7\sqrt2 = 235.7$ V
 $m_a = \dfrac{235.7}{1000/2}$
 :::answer
 **0.47.** (The signs of P and Q say which way power flows; they do not change the voltage needed.)
+:::remember **S = 3VI → V → peak → ÷ V_dc/2.**
 ```
 
 ## The inverter connected to the grid
@@ -273,6 +293,7 @@ $$V_s = V_C + jX_sI_s$$
 A single-phase bidirectional VSC charges a 400 V battery at 5 kW from 220 V (rms), 50 Hz mains at unity power factor. The ac-side inductor is 5 mH; switching at 20 kHz.
 :::find
 The phase shift $\delta$ between the mains voltage and the fundamental converter voltage.
+:::idea At unity pf mains voltage and coil drop are at right angles.
 :::step Current
 $I_s = 5000/220 = 22.7$ A, in phase with $V_s$
 :::step Inductor drop
@@ -281,6 +302,7 @@ $X_s = 2\pi \times 50 \times 0.005 = 1.571\ \Omega$; $I_sX_s = 35.7$ V, at 90°
 $\tan\delta = 35.7/220 = 0.162$
 :::answer
 $\delta = $ **9.2°** (official range 9.1 to 9.3). The 400 V and 20 kHz are not needed.
+:::remember **tan δ = IX/V.**
 ```
 
 ## How the exam asks it

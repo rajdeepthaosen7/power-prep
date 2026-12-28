@@ -56,6 +56,7 @@ The curve flattens out at high load factor: going from 0.2 to 0.4 halves the fix
 Maximum demand 100 MW, fixed cost ₹87.6 crore per year, running cost ₹3 per kWh.
 :::find
 Cost per kWh at load factor 0.5 and at 0.8.
+:::idea The fixed cost is like a rent: the more units share it, the less each one pays.
 :::step Units a year at load factor LF
 100 000 kW × 8760 h × LF = 87.6 × 10⁷ × LF kWh
 :::step Fixed cost per unit
@@ -64,6 +65,7 @@ Cost per kWh at load factor 0.5 and at 0.8.
 1/0.5 + 3 = 2 + 3 = 5; 1/0.8 + 3 = 1.25 + 3 = 4.25
 :::answer
 **₹5 per kWh** at LF 0.5 and **₹4.25 per kWh** at LF 0.8: the higher load factor saves 75 paise on every unit. Tip: in the exam, write the energy as $P_m \times 8760 \times LF$ and look for such cancellations before multiplying.
+:::remember **Cost per unit = fixed/units + running.**
 ```
 
 So, as said in *Load curves and load factors*: **high load factor and high diversity factor both give cheaper energy.**
@@ -104,6 +106,7 @@ The yearly amount is **smaller** than in the straight-line method, because the i
 A plant costs ₹50 crore, will last 25 years and will be sold for ₹5 crore as scrap. Interest 10 % a year.
 :::find
 Yearly depreciation by both methods.
+:::idea Straight line: put aside the same sum. Sinking fund: the sum grows with interest, so less is enough.
 :::step Straight line
 (50 − 5) / 25 = 45 / 25 = 1.8 crore a year
 :::step Sinking fund: growth factor
@@ -112,6 +115,7 @@ $(1.1)^{25} \approx 10.83$, so $(1.1)^{25} - 1 \approx 9.83$
 A = 45 × 0.1 / 9.83 ≈ 0.46 crore a year
 :::answer
 Straight line: **₹1.8 crore** a year. Sinking fund: about **₹0.46 crore** a year, because 25 years of compound interest make up the rest.
+:::remember **A = (P − S)·i/((1 + i)ⁿ − 1).**
 ```
 
 ## Tariffs: how consumers are charged
@@ -143,6 +147,7 @@ The best tariffs simply copy the **shape of the cost**: the supplier has a cost 
 Tariff: ₹200 per kW of maximum demand per month + ₹5 per kWh. A consumer has MD 10 kW and uses 1500 kWh in the month.
 :::find
 The bill and the average cost per unit; and the bill if the same units are used with an MD of only 5 kW.
+:::idea You pay for the size of the pipe and for the water. A small peak makes the pipe cheaper.
 :::step Demand part + energy part
 200 × 10 + 5 × 1500 = 2000 + 7500 = 9500
 :::step Average cost per unit
@@ -151,6 +156,7 @@ The bill and the average cost per unit; and the bill if the same units are used 
 200 × 5 + 5 × 1500 = 1000 + 7500 = 8500
 :::answer
 Bill **₹9500** (about ₹6.33 a unit). Spreading the same use more evenly (higher load factor, MD 5 kW) cuts it to **₹8500**.
+:::remember **Bill = a·kW + b·kWh.**
 ```
 
 ```example Why kVA charging pushes up the power factor
@@ -158,10 +164,12 @@ Bill **₹9500** (about ₹6.33 a unit). Spreading the same use more evenly (hig
 A load takes 80 kW. The demand charge is per kVA.
 :::find
 The kVA demand at pf 0.8 and at pf 1.0.
+:::idea At a poor pf one needs more kVA for the same kW, and pays for them.
 :::step kVA = kW / pf
 80 / 0.8 = 100 kVA; 80 / 1.0 = 80 kVA
 :::answer
 Raising the pf from 0.8 to 1 cuts the demand part of the bill by **20 %**.
+:::remember **kVA = kW/pf.**
 ```
 
 ## Summary of this topic

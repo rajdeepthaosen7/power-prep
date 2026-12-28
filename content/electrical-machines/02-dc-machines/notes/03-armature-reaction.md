@@ -94,6 +94,7 @@ $Z$ = total conductors, $I_c$ = current in **one conductor** $= I_a/A$, $P$ = po
 A $\given{6}$-pole, **wave**-wound armature has $\given{600}$ conductors and carries $\given{100\ \text{A}}$. The brushes are shifted $\given{6°}$ (mechanical) from the geometrical axis. Find the demagnetising ampere-turns per pole.
 :::given $P = 6$, wave, $Z = 600$, $I_a = 100$ A, $\theta_m = 6°$
 :::find demagnetising AT per pole
+:::idea When the brushes are shifted, the conductors between the two brush lines push straight against the poles. Count them: twice the angle.
 :::step Paths for wave winding.
 $A = 2$
 :::step Current in one conductor. $\fx{I_c = I_a/A}$
@@ -105,12 +106,14 @@ $6 \div 360 = 1/60$
 :::step Multiply by the fraction. $\fx{AT_d = Z I_c \theta_m/360}$
 $30{,}000 \div 60 = 500$
 :::answer $\ans{500\ \text{AT per pole}}$. (Using 100 A instead of the conductor current 50 A would give 1000, twice too big.)
+:::remember **AT_d = Z·I_c·θ/360, with the conductor current.**
 ```
 
 ```example Worked example 2: cross-magnetising AT, and the shift in electrical degrees
 Same machine as Worked example 1. Find the cross-magnetising ampere-turns per pole, and the brush shift in electrical degrees.
 :::given $Z I_c = 30{,}000$, $P = 6$, $\theta_m = 6°$
 :::find cross AT per pole, and $\find{\theta_e}$
+:::idea All other conductors push sideways. So total minus the demagnetising part.
 :::step Total armature AT per pole. $\fx{Z I_c/(2P)}$
 $30{,}000 \div 12 = 2500$
 :::step Subtract the demagnetising part.
@@ -118,6 +121,7 @@ $2500 - 500 = 2000$
 :::step Electrical angle. $\fx{\theta_e = (P/2)\,\theta_m}$
 $3 \times 6 = 18°$
 :::answer Cross AT $\ans{= 2000\ \text{per pole}}$; shift $\ans{18°}$ electrical. Check with the bracket form: $30{,}000 \times (1/12 - 1/60) = 30{,}000 \times 0.0667 = 2000$ ✓.
+:::remember **Electrical angle = pole pairs × mechanical.**
 ```
 
 ## Commutation: why brushes spark
@@ -145,6 +149,7 @@ Because of this **reactance voltage**, the current is late in reversing (the "la
 A commutator of diameter $\given{0.3\ \text{m}}$ runs at $\given{1000\ \text{rpm}}$. The brush is $\given{15.7\ \text{mm}}$ wide. Each conductor carries $\given{50\ \text{A}}$, and the coil inductance is $\given{0.1\ \text{mH}}$. Find the commutation period and the reactance voltage (assume straight-line commutation).
 :::given $D = 0.3$ m, $N = 1000$ rpm, brush width $= 0.0157$ m, $I_c = 50$ A, $L = 0.1 \times 10^{-3}$ H
 :::find $\find{T_c}$ and the reactance voltage
+:::idea While the brush covers a coil its current must turn round completely, from +50 to −50, in a millisecond. The coil's inductance fights this.
 :::step Commutator circumference. $\fx{\pi D}$
 $3.1416 \times 0.3 = 0.9425$ m
 :::step Peripheral speed. $\fx{v = \pi D N/60}$
@@ -158,6 +163,7 @@ $2 \times 50 = 100$ A
 $100 \div 0.001 = 100{,}000$ A/s
 $0.0001 \times 100{,}000 = 10$ V
 :::answer $T_c = \ans{1\ \text{ms}}$, reactance voltage $\ans{= 10\ \text{V}}$. That sounds small, but it acts in a coil that is short-circuited through a brush contact of a few milliohms, so it can drive a large unwanted current and a spark.
+:::remember **Reactance voltage = L · 2I_c/T_c: the cause of sparking.**
 ```
 
 There is a second cause. Armature reaction has moved the MNA, so the coil being commutated (on the GNA) is no longer in a zero-flux region. It cuts some flux and gets an emf that also disturbs the reversal.
@@ -211,11 +217,13 @@ $$\text{Compensating AT per pole} = \frac{Z\,I_c}{2P}\times\frac{\text{pole arc}
 The machine of Worked example 1 (brushes now back on the GNA) has pole arcs covering $\given{70\%}$ of the pole pitch. Find the ampere-turns per pole the compensating winding must give.
 :::given $Z I_c = 30{,}000$, $P = 6$, pole arc / pole pitch $= 0.7$
 :::find compensating AT per pole
+:::idea A winding in the pole faces carries the armature current backward and wipes out its field under the poles.
 :::step Total armature AT per pole. $\fx{Z I_c/(2P)}$
 $30{,}000 \div 12 = 2500$
 :::step Keep only the part under the pole face.
 $2500 \times 0.7 = 1750$
 :::answer $\ans{1750\ \text{AT per pole}}$. The remaining 750 AT act in the gap between poles, where the interpoles deal with them.
+:::remember **AT_c = total AT per pole × pole arc/pitch.**
 ```
 
 The compensating winding is costly, so it is used only in **large** machines and in machines with heavy, fluctuating loads (rolling mills, big drives).

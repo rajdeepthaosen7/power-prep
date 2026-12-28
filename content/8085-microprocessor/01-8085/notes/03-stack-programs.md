@@ -25,12 +25,14 @@ The stack always works with **pairs** (two bytes at a time).
 SP = 2000H, B = 32H, C = 57H. What happens on PUSH B?
 :::given $\given{SP = 2000H}$, $\given{B = 32H}$, $\given{C = 57H}$
 :::find memory and SP
+:::idea The stack grows downward, like a pile hanging from the ceiling. First the high byte, then the low one.
 :::step SP − 1, store the high byte B.
 $(1FFFH) = 32H$
 :::step SP − 1 again, store the low byte C.
 $(1FFEH) = 57H$
 :::answer $\ans{SP = 1FFEH}$, with 32H at 1FFFH and 57H at 1FFEH. B and C keep their values.
 Sense check: one PUSH always takes SP down by 2.
+:::remember **PUSH: SP − 2. POP: SP + 2.**
 ```
 
 ```remember
@@ -44,6 +46,7 @@ Sense check: one PUSH always takes SP down by 2.
 SP = A001H. Find SP after PUSH PSW, XTHL, PUSH D, JMP FC70H (GATE EE 1994).
 :::given $\given{SP = A001H}$
 :::find $\find{SP}$
+:::idea Only PUSH, POP, CALL, RET and RST move the pile. XTHL and JMP do not.
 :::step PUSH PSW takes SP down by 2.
 $A001H - 2 = 9FFFH$
 :::step XTHL swaps data only; SP stays.
@@ -54,6 +57,7 @@ $9FFFH - 2 = 9FFDH$
 $9FFDH$
 :::answer $\ans{SP = 9FFDH}$
 Sense check: two PUSHes, so SP is 4 less than A001H.
+:::remember **Count only what moves SP.**
 ```
 
 ## Subroutines: CALL and RET
@@ -85,6 +89,7 @@ On the real 8085, CALL does these steps in this order:
 SP = 2700H, PC = 2100H, HL = 0000H. At 2100H is DAD SP and at 2101H is PCHL. Find PC and SP after both run (GATE EE 2008).
 :::given $\given{SP = 2700H}$, $\given{HL = 0000H}$
 :::find $\find{PC}$, $\find{SP}$
+:::idea HL is zero, so adding SP just copies it. Then PCHL jumps there.
 :::step DAD SP: HL ← HL + SP.
 $HL = 0000H + 2700H = 2700H$
 :::step PCHL: PC ← HL.
@@ -93,6 +98,7 @@ $PC = 2700H$
 $SP = 2700H$
 :::answer $\ans{PC = 2700H}$, $\ans{SP = 2700H}$
 Sense check: the memory bytes around 2700H are never read; they are there to mislead.
+:::remember **PCHL = jump to the address in HL.**
 ```
 
 ## Tracing a program, line by line
@@ -103,6 +109,7 @@ The safest way to answer a "what is in A at the end?" question is to make a smal
 MVI A, 10H; MVI B, 10H; BACK: NOP; ADD B; RLC; JNC BACK; HLT. How many times is NOP done? (GATE EE 2001)
 :::given $\given{A = 10H}$, $\given{B = 10H}$
 :::find number of NOPs
+:::idea Do each round by hand, in hex, and watch the top bit before the RLC.
 :::step 1st pass: NOP, then ADD B.
 $A = 10H + 10H = 20H$
 :::step RLC moves D7 (0) into CY.
@@ -115,12 +122,14 @@ $A0H + 10H = B0H = 1011\,0000$
 $A = 61H$, CY = 1, no jump
 :::answer NOP runs $\ans{3}$ times.
 Sense check: the loop stops at the first pass where bit D7 is 1 before RLC.
+:::remember **JNC: goes back as long as CY = 0.**
 ```
 
 ```example Worked example 5: a nested delay loop
 MVI H, 255; MVI L, 255; LOOP: DCR L; JNZ LOOP; DCR H; JNZ LOOP. How many times does DCR L run? (GATE EE 2006)
 :::given $\given{H = 255}$, $\given{L = 255}$
 :::find count of DCR L
+:::idea The inner counter is loaded only once. After reaching 0, the next step makes it FF, so later rounds are 256 long.
 :::step First inner run: L goes from 255 down to 0.
 255 times
 :::step After that, L starts each run at 0; DCR L makes it FFH (255), so it counts 256 times before 0.
@@ -131,12 +140,14 @@ $254 \times 256 = 65024$
 $255 + 65024$
 :::answer DCR L runs $\ans{65279}$ times.
 Sense check: it is not 255 × 255, because L is not reloaded inside the loop.
+:::remember **Not reloaded: 255 once, then 256.**
 ```
 
 ```example Worked example 6: INR L does not carry into H
 LXI H, 1FFEH; MOV B, M; INR L; MOV A, M; ADD B; INR L; MOV M, A. Where is the sum stored? (GATE EE 2003)
 :::given $\given{HL = 1FFEH}$
 :::find address of the result
+:::idea INR L turns only the last two digits; FF goes to 00 and H knows nothing of it.
 :::step First INR L.
 $L = FFH$, HL = 1FFFH
 :::step Second INR L: FFH + 1 wraps round to 00H.
@@ -145,6 +156,7 @@ $L = 00H$
 $HL = 1F00H$
 :::answer The sum is stored at $\ans{1F00H}$, not at 2000H.
 Sense check: INX H would have given 2000H, because INX works on the whole 16-bit pair.
+:::remember **INR L: 8 bits. INX H: 16 bits.**
 ```
 
 ## Instruction timing and delay loops

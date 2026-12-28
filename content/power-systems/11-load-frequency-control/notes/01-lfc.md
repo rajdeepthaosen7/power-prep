@@ -30,11 +30,13 @@ $\Delta P/S$ is the imbalance in pu of the system rating; $H$ in seconds.
 A grid with $\given{H = 5\ \text{s}}$ at $\given{50\ \text{Hz}}$ suddenly loses $\given{10\ \%}$ of its generation. Find the initial rate of fall, and the same with half the inertia.
 :::given $\Delta P/S = -0.1$ pu, $f = 50$ Hz
 :::find $df/dt$ for $H = 5$ s and $H = 2.5$ s
+:::idea The missing power is first taken from the turning rotors, and they slow down. Heavy rotors slow down later.
 :::step $\fx{df/dt = (\Delta P/S) \cdot f/(2H)}$ with $H = 5$
 $-0.1 \times 50 \div 10 = -0.5$ Hz/s
 :::step With $H = 2.5$ s
 $-0.1 \times 50 \div 5 = -1.0$ Hz/s
 :::answer $\ans{0.5\ \text{Hz/s, and twice as fast (1 Hz/s) with half the inertia}}$
+:::remember **df/dt = ΔP·f/(2H).**
 ```
 
 ![Less stored energy, faster fall](fig:c-ps11-rocof)
@@ -69,6 +71,7 @@ In MW per Hz, a unit's stiffness is $\dfrac{1}{R} = \dfrac{\text{rating (MW)}}{R
 A generator runs at $\given{100\ \text{MW, 50 Hz}}$. A load rise makes it give $\given{+10\ \text{MW}}$ as the frequency falls to $\given{49.75\ \text{Hz}}$. Later the frequency is $\given{49.25\ \text{Hz}}$. Find the output then.
 :::given 10 MW per 0.25 Hz
 :::find output at 49.25 Hz
+:::idea The droop line is straight: so many MW for each hertz.
 :::step Droop slope
 $10 \div 0.25 = 40$ MW per Hz
 :::step Total fall from 50 Hz
@@ -76,6 +79,7 @@ $50 - 49.25 = 0.75$ Hz
 :::step Extra output $= 0.75\times40$
 $30$ MW
 :::answer $\ans{130\ \text{MW}}$
+:::remember **Count from the 50 Hz point.**
 ```
 
 ## Several units: who takes how much?
@@ -97,6 +101,7 @@ $\beta = \sum 1/R + D$ is the **area frequency response characteristic** (MW per
 $\given{R_1 = 0.1\ \text{pu}}$, $\given{R_2 = 0.08\ \text{pu}}$ (same base), load rise $\given{0.09\ \text{pu}}$, $\given{D = 0}$. Find the frequency change and each unit's share.
 :::given $D = 0$; $f = 50$ Hz
 :::find $\Delta f$, $\Delta P_1$, $\Delta P_2$
+:::idea All units feel the same frequency. The one with the smaller droop answers more.
 :::step $\fx{\beta = 1/R_1 + 1/R_2}$
 $10 + 12.5 = 22.5$
 :::step $\Delta f = -0.09 \div 22.5$
@@ -104,12 +109,14 @@ $-0.004$ pu $= -0.2$ Hz
 :::step Shares $\Delta P_i = 0.004/R_i$
 $0.004 \times 10 = 0.04$ pu; $0.004 \times 12.5 = 0.05$ pu
 :::answer $\ans{\Delta f = -0.2\ \text{Hz; unit 1 takes 0.04 pu, unit 2 takes 0.05 pu}}$
+:::remember **Δf = −ΔP/(D + Σ1/R), share ∝ 1/R.**
 ```
 
 ```example Worked example 4: a whole area, with load damping
 An area has $\given{2000\ \text{MW}}$ of running generation, all with $\given{5\ \%}$ droop, and load damping $\given{D = 1\ \text{pu}}$ on 2000 MW. The load rises by $\given{100\ \text{MW}}$. Find the frequency fall and where the 100 MW comes from.
 :::given $f = 50$ Hz; ratings 2000 MW
 :::find $\Delta f$; generator share and load relief
+:::idea When the frequency falls, governors give more and motors take a little less. Both help.
 :::step Governors $\fx{1/R = \text{rating}/(R_{pu} \times 50)}$
 $2000 \div (0.05 \times 50) = 800$ MW/Hz
 :::step Damping $D$ in MW/Hz
@@ -123,6 +130,7 @@ $95.2$ MW
 :::step Load relief: $40 \times 0.119$
 $4.8$ MW (95.2 + 4.8 = 100 ✓)
 :::answer $\ans{\Delta f = -0.119\ \text{Hz; governors give 95.2 MW, the load drops 4.8 MW}}$
+:::remember **β = 1/R + D in MW/Hz.**
 ```
 
 ## Primary control leaves an error: why
@@ -168,6 +176,7 @@ Why $B = \beta$? Because then an area whose own load did **not** change sees its
 Two equal areas, each with $\given{\beta = 840\ \text{MW/Hz}}$ and $\given{B = \beta}$. The load in area 2 rises by $\given{100\ \text{MW}}$. Find $\Delta f$, the tie flow after primary control, and each area's ACE.
 :::given total $\beta = 1680$ MW/Hz
 :::find $\Delta f$, $\Delta P_{tie}$, $ACE_1$, $ACE_2$
+:::idea Both areas help at once, but only the one where the load rose should put it right for good. Its error alone is not zero.
 :::step $\Delta f = -100 \div 1680$
 $-0.0595$ Hz
 :::step Area 1's response $\beta_1 \times 0.0595$
@@ -177,6 +186,7 @@ $50 + 840 \times (-0.0595) = 50 - 50 = 0$
 :::step $ACE_2$ (area 2 imports 50 MW)
 $-50 - 50 = -100$ MW
 :::answer $\ans{ACE_1 = 0:\ \text{area 1 does nothing; } ACE_2 = -100:\ \text{area 2 raises 100 MW}}$
+:::remember **ACE = ΔP_tie + BΔf: tells whose fault it is.**
 ```
 
 ## The two loops: P–f and Q–V

@@ -27,50 +27,62 @@ A Cauchy-Euler equation has $x^2$ in front of $y''$ and $x$ in front of $y'$. He
 Solve $x^2y'' + xy' - y = 0$.
 :::given $a = 1$, $b = -1$
 :::find the indicial roots
+:::idea The power of x and the order of the derivative fit together, so try x^m.
 :::step $m(m - 1) + m - 1 = m^2 - 1 = 0$, so $m = \pm 1$.
 :::answer $\ans{y = C_1x + \dfrac{C_2}{x}}$
+:::remember **m(m − 1) + am + b = 0.**
 ```
 
 ```example Worked example 2: another pair
 Solve $x^2y'' - 2xy' + 2y = 0$.
 :::given $a = -2$, $b = 2$
 :::find the indicial roots
+:::idea The same with other numbers.
 :::step $m(m - 1) - 2m + 2 = m^2 - 3m + 2 = 0$, so $m = 1, 2$.
 :::answer $\ans{y = C_1x + C_2x^2}$
+:::remember **Two roots → x^m₁, x^m₂.**
 ```
 
 ```example Worked example 3: a repeated root
 Solve $x^2y'' - xy' + y = 0$.
 :::given $a = -1$, $b = 1$
 :::find the indicial roots
+:::idea Root twice: here a ln x comes in, not an x.
 :::step $m(m - 1) - m + 1 = m^2 - 2m + 1 = (m - 1)^2$, so $m = 1, 1$.
 :::answer $\ans{y = x(C_1 + C_2\ln x)}$
+:::remember **x^m(C₁ + C₂ ln x).**
 ```
 
 ```example Worked example 4: complex roots
 Solve $x^2y'' + xy' + y = 0$.
 :::given $a = 1$, $b = 1$
 :::find the indicial roots
+:::idea Complex roots swing in ln x.
 :::step $m(m - 1) + m + 1 = m^2 + 1 = 0$, so $m = \pm i$ ($\alpha = 0$, $\beta = 1$).
 :::answer $\ans{y = C_1\cos(\ln x) + C_2\sin(\ln x)}$
+:::remember **cos(β ln x), sin(β ln x).**
 ```
 
 ```example Worked example 5: with starting values
 Solve $x^2y'' - 2xy' + 2y = 0$ with $y(1) = 0$ and $y'(1) = 1$.
 :::given from Worked example 2, $y = C_1x + C_2x^2$
 :::find $C_1, C_2$
+:::idea General answer first, then the starting values.
 :::step $y(1) = C_1 + C_2 = 0$. $y'(1) = C_1 + 2C_2 = 1$.
 So $C_2 = 1$, $C_1 = -1$.
 :::answer $\ans{y = x^2 - x}$
+:::remember **At x = 1 everything is easy.**
 ```
 
 ```example Worked example 6: which option is a solution?
 Which of $x^2$, $x^3$, $x^{-2}$, $\ln x$ solves $x^2y'' + 2xy' - 6y = 0$?
 :::given $a = 2$, $b = -6$
 :::find the indicial roots
+:::idea Find the roots and compare with the options.
 :::step $m(m - 1) + 2m - 6 = m^2 + m - 6 = (m + 3)(m - 2) = 0$, so $m = 2$ or $-3$.
 The solutions are $x^2$ and $x^{-3}$.
 :::answer $\ans{x^2}$
+:::remember **m = 2, −3.** Or just put in the options.
 ```
 
 ```remember

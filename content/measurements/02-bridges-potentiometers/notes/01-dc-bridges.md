@@ -32,12 +32,14 @@ $P$ and $Q$ are called the **ratio arms**, and $S$ the standard arm. In a questi
 $P = 100\ \Omega$, $Q = 1000\ \Omega$; balance with $S = 4250\ \Omega$.
 :::find
 Unknown R.
+:::idea No current in the galvanometer means both sides divide the voltage alike. So the arms stand in the same ratio.
 :::step $P/Q$
 $0.1$
 :::step $R = 4250\times0.1$
 $425\ \Omega$
 :::answer
 425 Ω.
+:::remember **R = S·P/Q.**
 ```
 
 ## Bridge sensitivity
@@ -53,6 +55,7 @@ $$\Delta V \approx \frac E4\cdot\frac{\Delta R}{R}, \qquad \text{sensitivity} = 
 All four arms 1 kΩ, supply 100 V; one arm becomes 1010 Ω.
 :::find
 Output and sensitivity.
+:::idea One arm a little off tips the bridge a little. With four equal arms a quarter of the change arrives.
 :::step $\Delta R/R = 10/1000$
 $0.01$
 :::step $\Delta V = \dfrac{100}{4}\times0.01$
@@ -61,6 +64,7 @@ $0.25$ V
 $25$ mV/Ω
 :::answer
 About 0.25 V; sensitivity 25 mV/Ω.
+:::remember **ΔV = (E/4)·ΔR/R.**
 ```
 
 The factor $\frac14$ is the best you can get. If the two arms of a chain are very different, the middle point moves less for the same change. So a bridge is most **sensitive when its arms are about equal**. This same circuit, with a strain gauge as one arm, will measure tiny changes in chapter 6.

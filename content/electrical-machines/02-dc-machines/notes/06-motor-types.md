@@ -46,6 +46,7 @@ $N_{NL}$ = no-load speed, $N_{FL}$ = full-load speed (rpm). Small value → stea
 A $\given{240\ \text{V}}$ shunt motor has $R_a = \given{0.4\ \Omega}$. On no load it runs at $\given{1200\ \text{rpm}}$ with negligible armature current. At full load the armature current is $\given{30\ \text{A}}$. Flux is constant. Find the full-load speed and the speed regulation.
 :::given $V = 240$ V, $R_a = 0.4\ \Omega$, $N_0 = 1200$ rpm, $I_{a,FL} = 30$ A
 :::find $\find{N_{FL}}$ and % regulation
+:::idea The flux stays, so the speed only falls by the armature drop: 5 %.
 :::step No-load back emf ($I_a \approx 0$).
 $E_{b0} \approx 240$ V
 :::step Full-load drop.
@@ -59,6 +60,7 @@ $1200 \times 0.95 = 1140$ rpm
 $1200 - 1140 = 60$
 $60 \div 1140 = 0.0526$
 :::answer $\ans{N_{FL} = 1140\ \text{rpm; regulation} \approx 5.3\ \%}$. A typical shunt motor: only a 5 % drop in speed from no load to full load.
+:::remember **Shunt: nearly constant speed.**
 ```
 
 ## Series motor
@@ -101,6 +103,7 @@ On the graph: a curve falling steeply, like a **hyperbola**.
 An unsaturated series motor gives $\given{50\ \text{N·m}}$ at $\given{20\ \text{A}}$. Find the torque at $\given{40\ \text{A}}$.
 :::given $T_1 = 50$ N·m, $I_1 = 20$ A, $I_2 = 40$ A
 :::find $\find{T_2}$
+:::idea In a series motor the current makes the flux too. Double current: double flux and double push.
 :::step Unsaturated, so $T$ goes as $I^2$. Current ratio.
 $40 \div 20 = 2$
 :::step Square the ratio.
@@ -108,12 +111,14 @@ $2^2 = 4$
 :::step New torque.
 $4 \times 50 = 200$ N·m
 :::answer $\ans{T_2 = 200\ \text{N·m}}$. (A shunt motor would give only 100 N·m for the same rise in current.)
+:::remember **T ∝ I² until the iron is full.** Good for trains and hoists.
 ```
 
 ```example Worked example 3: series motor speed
 A $\given{230\ \text{V}}$ series motor has total resistance ($R_a + R_{se}$) of $\given{0.5\ \Omega}$. It runs at $\given{800\ \text{rpm}}$ taking $\given{40\ \text{A}}$. Find its speed when the load is reduced so that it takes $\given{20\ \text{A}}$. Assume flux proportional to current.
 :::given $V = 230$ V, $R = 0.5\ \Omega$, $N_1 = 800$ rpm, $I_1 = 40$ A, $I_2 = 20$ A
 :::find $\find{N_2}$
+:::idea Half the current means half the flux. The motor must run twice as fast to make its back emf.
 :::step Back emf at 40 A.
 $40 \times 0.5 = 20$
 $230 - 20 = 210$ V
@@ -128,12 +133,14 @@ $220 \div 210 = 1.0476$
 $800 \times 1.0476 = 838.1$
 $838.1 \times 2 = 1676$ rpm
 :::answer $\ans{N_2 \approx 1676\ \text{rpm}}$. Half the current, more than double the speed.
+:::remember **Series: N ∝ E_b/I.** Never without load.
 ```
 
 ```example Worked example 4: using T × N² = constant
 A series motor (unsaturated, resistance neglected) drives a hoist at $\given{900\ \text{rpm}}$ with a torque of $\given{60\ \text{N·m}}$. A heavier load slows it to $\given{600\ \text{rpm}}$. Find the torque it now gives.
 :::given $N_1 = 900$ rpm, $T_1 = 60$ N·m, $N_2 = 600$ rpm
 :::find $\find{T_2}$
+:::idea Slower means more current, and the torque goes with its square.
 :::step Speed ratio.
 $900 \div 600 = 1.5$
 :::step Square it. $\fx{T_2/T_1 = (N_1/N_2)^2}$
@@ -141,6 +148,7 @@ $1.5^2 = 2.25$
 :::step New torque.
 $60 \times 2.25 = 135$ N·m
 :::answer $\ans{T_2 = 135\ \text{N·m}}$. The current rose by 1.5 times (current goes as $1/N$), and torque goes as current squared ✓.
+:::remember **Series, R neglected: T·N² constant.**
 ```
 
 ### A series motor on AC: the universal motor

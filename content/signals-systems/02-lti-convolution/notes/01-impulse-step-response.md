@@ -44,6 +44,7 @@ Discrete time: $h[n]$ is the output when the input is $\delta[n]$, again startin
 A discrete system gives this output when the input is $\delta[n]$: $\given{h[0] = 1,\ h[1] = 1,\ h[2] = 1}$, and $h[n] = 0$ for every other $n$.
 :::find
 In words, what does the system do to one kick?
+:::idea Give it one kick and listen. What comes out is its whole character.
 :::step One kick of size 1 arrives at $n = 0$
 output at $n = 0$: $h[0] = 1$
 :::step The system still "remembers" the kick one sample later
@@ -54,6 +55,7 @@ output at $n = 2$: $h[2] = 1$
 output at $n = 3, 4, \dots$: $0$
 :::answer
 The system repeats each kick for three samples and then forgets it: a short echo of length 3. We will see shortly that this means it **adds up the last three inputs**.
+:::remember **h[n] = answer to δ[n].**
 ```
 
 ## Why the impulse response is enough
@@ -97,6 +99,7 @@ Read it aloud: **the output now is the present input times $h[0]$, plus the inpu
 $h[0] = h[1] = h[2] = 1$, zero elsewhere.
 :::find
 $y[n]$ for any input $x[n]$.
+:::idea Each input sample is a kick of its own; the answers add up.
 :::step Write the weighted sum $y[n] = \sum_m h[m]\,x[n - m]$
 $y[n] = h[0]x[n] + h[1]x[n - 1] + h[2]x[n - 2]$
 :::step Put in the weights
@@ -104,6 +107,7 @@ $y[n] = 1\cdot x[n] + 1\cdot x[n - 1] + 1\cdot x[n - 2]$
 :::answer
 $\ans{y[n] = x[n] + x[n - 1] + x[n - 2]}$: a 3-point **moving sum**. (Divide by 3 and it is a 3-point moving average.)
 Sense check: put in $x[n] = \delta[n]$. Only one term is non-zero at each $n$, and we get 1, 1, 1 at $n = 0, 1, 2$ ✓.
+:::remember **y[n] = Σh[m]x[n − m].**
 ```
 
 ```example Output sample by sample
@@ -111,6 +115,7 @@ Sense check: put in $x[n] = \delta[n]$. Only one term is non-zero at each $n$, a
 $h[0] = 1$, $h[1] = 0.5$ (zero elsewhere). Input $x[0] = 2$, $x[1] = 4$ (zero elsewhere).
 :::find
 The output sequence $y[n]$.
+:::idea Write one row for each kick, shifted, and add by columns.
 :::step Copy started by the kick $x[0] = 2$: $2\times h[n]$
 $2\times1 = 2$ at $n = 0$; $2\times0.5 = 1$ at $n = 1$
 :::step Copy started by the kick $x[1] = 4$: $4\times h[n - 1]$
@@ -121,6 +126,7 @@ $y[1] = 1 + 4 = 5$
 $y[2] = 2$
 :::answer
 $\ans{y = 2,\ 5,\ 2}$ for $n = 0, 1, 2$. Sense check with the weights: $y[1] = h[0]x[1] + h[1]x[0] = 4 + 0.5\times2 = 5$ ✓.
+:::remember **Scale, shift, add.**
 ```
 
 The same argument works in continuous time. There the input is not a row of separate kicks but a smooth curve, so we chop it into very thin strips, treat each strip as a small impulse, and let the strips become infinitely thin. The sum becomes an integral. Lesson 2 does this step by step.
@@ -192,6 +198,7 @@ The same reasoning goes one more step: the ramp $t\,u(t)$ is the running area of
 $\given{h(t) = \delta(t - 1) + \delta(t - 3)}$.
 :::find
 The step response at $t = 2$.
+:::idea The step response collects what of h has already come.
 :::step Running area of $\delta(t - 1)$: zero before 1, then the area 1 stays
 $u(t - 1)$
 :::step Running area of $\delta(t - 3)$
@@ -202,6 +209,7 @@ $s(t) = u(t - 1) + u(t - 3)$
 $s(2) = 1 + 0$
 :::answer
 $\ans{s(2) = 1}$. Only the impulse at $t = 1$ has been "collected" by time 2; the one at $t = 3$ has not arrived yet.
+:::remember **s(t) = area of h up to t.**
 ```
 
 ![The two kicks of h(t) and the staircase s(t) they build: at t = 2 only the first step has been climbed](fig:ss2-two-kicks-staircase)
@@ -211,6 +219,7 @@ $\ans{s(2) = 1}$. Only the impulse at $t = 1$ has been "collected" by time 2; th
 Step response $\given{s(t) = (1 - e^{-2t})\,u(t)}$.
 :::find
 $h(t)$.
+:::idea And back: the slope of the step response.
 :::step For $t > 0$, $s = 1 - e^{-2t}$. Differentiate $e^{-2t}$
 $\dfrac{d}{dt}e^{-2t} = -2e^{-2t}$
 :::step So the slope of $1 - e^{-2t}$ is
@@ -222,6 +231,7 @@ $(1 - e^{0}) - 0 = 0$, so no jump and no impulse
 :::answer
 $\ans{h(t) = 2e^{-2t}\,u(t)}$.
 Sense check: total area of $h$ $= 2\times\dfrac12 = 1$, which is the final value of $s$ ✓.
+:::remember **h = ds/dt; a jump in s gives an impulse.**
 ```
 
 ```example An integrator
@@ -229,12 +239,14 @@ Sense check: total area of $h$ $= 2\times\dfrac12 = 1$, which is the final value
 A block $\dfrac{1}{s}$ (an **integrator**: its output is the running area of its input), starting at rest. Input $u(t)$.
 :::find
 The output.
+:::idea Adding up a steady 1 makes a ramp.
 :::step Impulse response of an integrator: the running area of $\delta(t)$
 $h(t) = u(t)$
 :::step Step response = running area of $h$: area of a height-1 strip from 0 to $t$
 $\displaystyle\int_0^t 1\,d\tau = t$ for $t > 0$
 :::answer
 $\ans{y(t) = t\,u(t)}$, the unit ramp. Integrate a switch-on and you get a steadily growing ramp.
+:::remember **1/s: integrate.**
 ```
 
 ```example Discrete step response
@@ -242,6 +254,7 @@ $\ans{y(t) = t\,u(t)}$, the unit ramp. Integrate a switch-on and you get a stead
 $h[n] = (0.5)^n\,u[n]$, that is $h = 1, 0.5, 0.25, 0.125, \dots$ for $n = 0, 1, 2, 3, \dots$
 :::find
 $s[n]$ for $n = 0, 1, 2$, and its final value.
+:::idea In discrete time: keep adding.
 :::step $s[0] = h[0]$
 $1$
 :::step $s[1] = s[0] + h[1]$
@@ -252,6 +265,7 @@ $1.5 + 0.25 = 1.75$
 $2$
 :::answer
 $\ans{s = 1,\ 1.5,\ 1.75,\ \dots \to 2}$. Check the way back: $h[2] = s[2] - s[1] = 1.75 - 1.5 = 0.25$ ✓.
+:::remember **s[n] = Σh, h[n] = s[n] − s[n − 1].** End: 1/(1 − a).
 ```
 
 ## Impulse response from a differential equation
@@ -282,6 +296,7 @@ The bell picture again: the hammer gives the bell a sudden start, and after that
 $\dfrac{dy}{dt} + y = \delta(t)$, zero initial condition.
 :::find
 $y(t)$.
+:::idea The kick makes a jump to 1, then it dies away.
 :::step Compare with $\dfrac{dy}{dt} + a\,y = x$
 $a = 1$
 :::step The kick makes $y$ jump from 0 to 1; afterwards $y' = -y$
@@ -290,6 +305,7 @@ $y = e^{-t}$ for $t > 0$
 $y = 0$ for $t < 0$
 :::answer
 $\ans{y(t) = e^{-t}\,u(t)}$. The $u(t)$ is essential: $e^{-t}$ alone would be non-zero (and huge) for negative $t$, before anything happened.
+:::remember **y′ + ay = x → h = e^(−at)u(t).**
 ```
 
 ```example A gain in front
@@ -297,6 +313,7 @@ $\ans{y(t) = e^{-t}\,u(t)}$. The $u(t)$ is essential: $e^{-t}$ alone would be no
 $\dfrac{dy}{dt} + 3y = 2x(t)$.
 :::find
 $h(t)$ and the final value of the step response.
+:::idea The factor in front makes the jump larger.
 :::step The input enters as $2x$, so the kick has area 2 and the jump is 2
 $y(0^+) = 2$
 :::step After the kick $y' = -3y$
@@ -306,6 +323,7 @@ $\dfrac23$
 :::answer
 $\ans{h(t) = 2e^{-3t}u(t)}$, and the step response settles at $\ans{2/3}$.
 Sense check from the equation: when the output has settled, $y' = 0$, so $3y = 2\times1$ and $y = 2/3$ ✓.
+:::remember **h = be^(−at)u, end of the step b/a.**
 ```
 
 ```watchout

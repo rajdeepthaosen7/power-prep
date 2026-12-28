@@ -20,6 +20,7 @@ That is all a GMD is: it lets one distance stand for many, inside the same logar
 Four equal strands of radius $\given{r}$ touch each other with their centres on the corners of a square of side $\given{2r}$. Find the GMR.
 :::given 4 strands, side $2r$, diagonal $2\sqrt2 r$
 :::find $D_s$
+:::idea GMR is a kind of average distance of the strands from each other, themselves included.
 :::step From one strand: itself $0.7788r$, two neighbours $2r$ each, the diagonal $2.828r$; product
 $0.7788 \times 2 \times 2 \times 2.828\ r^4 = 8.81r^4$
 :::step All four strands give the same product, so take the 16th root of $(8.81r^4)^4$
@@ -27,6 +28,7 @@ $(8.81)^{1/4}\,r$
 :::step Work it out
 $1.723r$
 :::answer $\ans{D_s = 1.723r}$
+:::remember **Itself r′, others the distances; root of the product.**
 ```
 
 ![Seven-strand conductor: the distances from one outer strand](fig:c-ps5-seven)
@@ -56,6 +58,7 @@ For capacitance, use $r$ in place of $r'$.
 Each sub-conductor has radius $\given{1\ \text{cm}}$; the two are $\given{40\ \text{cm}}$ apart. The phases are transposed with $\given{D_{eq} = 10\ \text{m}}$. Compare a single conductor with the twin bundle for L, C, surge impedance and surge impedance loading at $\given{400\ \text{kV}}$.
 :::given $r = 1$ cm, $r' = 0.7788$ cm, $d = 40$ cm, $D_{eq} = 1000$ cm
 :::find $L$, $C$, $Z_c$ and SIL, single against bundle
+:::idea Two wires act like one very thick wire: less L, more C, so more load.
 :::step Equivalent radius for L, $\fx{D_s = \sqrt{r'd}}$
 $\sqrt{0.7788 \times 40} = 5.58$ cm (single: 0.7788 cm)
 :::step $L = 2\times10^{-7}\ln(D_{eq}/D_s)$ per km
@@ -69,6 +72,7 @@ single $\sqrt{1.43\times10^{-3} \div 8.05\times10^{-9}} = 422$ Ω; bundle 307 Ω
 :::step $\text{SIL} = V^2 / Z_c$
 single $400^2 \div 422 = 379$ MW; bundle $400^2 \div 307 = 521$ MW
 :::answer $\ans{\text{L falls 27 \%, C rises 36 \%, SIL rises from about 380 MW to 520 MW}}$
+:::remember **L: √(r′d). C: √(rd).**
 ```
 
 So a second sub-conductor, 40 cm away, lets the same line carry about 37 % more power at its natural loading, and (as the corona topic showed) it also lowers the surface gradient because the charge is shared over two surfaces.
@@ -120,6 +124,7 @@ Useful number: $2\pi\varepsilon_0 = 2\pi \times 8.854\times10^{-12} = 55.6\times
 For the line of the previous topic ($\given{r = 1\ \text{cm}}$, $\given{D_{eq} = 2.823\ \text{m}}$), find the capacitance to neutral per km.
 :::given $r = 1$ cm, $D_{eq} = 282.3$ cm
 :::find $C_n$ per km
+:::idea Charge sits on the outside only, so here the real radius counts.
 :::step $\ln(D_{eq}/r)$ (actual radius, not $r'$)
 $\ln 282.3 = 5.643$
 :::step $\fx{C_n = 2\pi\varepsilon_0 / \ln(D_{eq}/r)}$
@@ -127,6 +132,7 @@ $55.6\times10^{-12} \div 5.643 = 9.86\times10^{-12}$ F/m
 :::step Per km
 $9.86\times10^{-9}$ F
 :::answer $\ans{C_n \approx 0.0099\ \mu\text{F/km}}$
+:::remember **C_n = 2πε₀/ln(D_eq/r). Not r′.**
 ```
 
 ## L and C together: why waves travel at the speed of light
@@ -158,6 +164,7 @@ It is just $I = V/X_C$ with $X_C = 1/(\omega C)$ for the whole line's capacitanc
 A $\given{132\ \text{kV}}$, 50 Hz, 3-phase line is $\given{100\ \text{km}}$ long with $\given{C_n = 0.01\ \mu\text{F/km}}$. Find the charging current per phase.
 :::given $V_L = 132$ kV, $C = 0.01 \times 100 = 1\ \mu$F
 :::find $I_c$
+:::idea The line is a long capacitor and draws current even when empty.
 :::step $V_{ph} = V_L/\sqrt3$
 $132 \div 1.732 = 76.2$ kV
 :::step $\fx{I_c = V_{ph}\omega C}$
@@ -165,6 +172,7 @@ $76200 \times 314.16 \times 10^{-6}$
 :::step Work it out
 $23.9$ A
 :::answer $\ans{\approx 24\ \text{A per phase}}$
+:::remember **I_c = ωCV_ph.**
 ```
 
 Compare this with the cable chapter: a 132 kV cable draws about 7.2 A for every km, this overhead line only about 0.24 A per km. The cable's conductors are millimetres apart with a solid dielectric, the line's are metres apart in air, so the cable's capacitance is about thirty times larger.

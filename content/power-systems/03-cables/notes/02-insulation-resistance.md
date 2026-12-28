@@ -26,6 +26,7 @@ The $1/x$ tells a story: the inner rings are narrow, so they give most of the re
 A single-core cable has a conductor diameter of 1 cm and insulation 0.4 cm thick. Resistivity of the insulation $5 \times 10^{12}$ Ω·m. Find the insulation resistance of 2 km. Take $\ln 1.8 = 0.588$.
 :::given $\given{r = 0.5\ \text{cm}},\ \given{R = 0.9\ \text{cm}},\ \given{\rho = 5 \times 10^{12}\ \Omega\text{m}},\ \given{l = 2000\ \text{m}}$
 :::find $R_{\text{ins}}$
+:::idea The leak goes outward through the insulation. A longer cable has more places to leak.
 :::step Ratio of radii.
 $\dfrac{R}{r} = \dfrac{0.9}{0.5} = 1.8,\ \ln 1.8 = 0.588$
 :::step $\dfrac{\rho}{2\pi l} = \dfrac{5 \times 10^{12}}{2\pi \times 2000}$.
@@ -33,6 +34,7 @@ $= \dfrac{5 \times 10^{12}}{12\,566} = 3.98 \times 10^{8}\ \Omega$
 :::step Multiply.
 $3.98 \times 10^{8} \times 0.588 = 2.34 \times 10^{8}\ \Omega$
 :::answer $\ans{R_{\text{ins}} \approx 234\ \text{M}\Omega}$
+:::remember **R = ρ/(2πl)·ln(R/r). Longer: less.**
 ```
 
 **Why longer means less resistance.** A longer cable gives the leakage current a longer strip of insulation to cross, side by side. It is like a leaky pipe: a pipe twice as long has twice as many places to leak, so twice the leakage at the same pressure. Twice the current at the same voltage means half the resistance. The conductor is the opposite, because there the current has to travel along the whole length.
@@ -50,6 +52,7 @@ $3.98 \times 10^{8} \times 0.588 = 2.34 \times 10^{8}\ \Omega$
 Cable 1: conductor 0.7 Ω, insulation 600 MΩ. Cable 2: conductor 0.5 Ω, insulation 900 MΩ. They are joined in series. Find the ratio (insulation resistance)/(conductor resistance).
 :::given $\given{R_{c1} = 0.7},\ \given{R_{c2} = 0.5},\ \given{R_{i1} = 600\ \text{M}\Omega},\ \given{R_{i2} = 900\ \text{M}\Omega}$
 :::find ratio
+:::idea End to end, conductors are in series, but the leak paths lie side by side.
 :::step Conductors in series.
 $R_c = 0.7 + 0.5 = 1.2\ \Omega$
 :::step Insulation in parallel.
@@ -57,6 +60,7 @@ $R_i = \dfrac{600 \times 900}{600 + 900} = 360\ \text{M}\Omega$
 :::step Ratio.
 $\dfrac{360 \times 10^6}{1.2}$
 :::answer $\ans{3 \times 10^{8}\ (= 300 \times 10^{6})}$
+:::remember **Conductor adds, insulation in parallel.**
 ```
 
 ## Measuring insulation resistance
@@ -73,11 +77,13 @@ $\dfrac{360 \times 10^6}{1.2}$
 A 1000 V d.c. supply has two single-core leads with insulation resistances to earth of 4 MΩ (positive) and 6 MΩ (negative). A voltmeter of 50 kΩ is connected between the positive core and earth. Find its reading.
 :::given $\given{V = 1000\ \text{V}},\ \given{R_+ = 4\ \text{M}\Omega},\ \given{R_- = 6\ \text{M}\Omega},\ \given{R_V = 50\ \text{k}\Omega}$
 :::find voltmeter reading
+:::idea The voltmeter bridges the good insulation. Nearly all voltage then stands over the other one.
 :::step Voltmeter in parallel with 4 MΩ.
 $4\ \text{M} \parallel 50\ \text{k} = \dfrac{4000 \times 50}{4050}\ \text{k} = 49.4\ \text{k}\Omega$
 :::step The circuit is: positive core → (49.4 kΩ) → earth → (6 MΩ) → negative core. Divider:
 $V_V = 1000 \times \dfrac{49.4}{49.4 + 6000}$
 :::answer $\ans{V_V \approx 8.2\ \text{V}}$
+:::remember **It is a simple divider: 49 kΩ against 6 MΩ.**
 ```
 
 ```watchout

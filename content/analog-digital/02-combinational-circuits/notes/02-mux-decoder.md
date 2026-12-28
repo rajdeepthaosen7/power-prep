@@ -29,6 +29,7 @@ Any Boolean function of $n$ variables can be made with a $2^n$:1 MUX: put the va
 $F = A\oplus B$; $S_1 = A$ (MSB), $S_0 = B$.
 :::find
 $I_3I_2I_1I_0$.
+:::idea A MUX is a table with a pointer: put the truth table on its inputs.
 :::step $AB = 00$ → $F = 0$
 $I_0 = 0$
 :::step $AB = 01$ → 1
@@ -39,6 +40,7 @@ $I_2 = 1$
 $I_3 = 0$
 :::answer
 $I_3I_2I_1I_0 = 0110$.
+:::remember **I_n = value of F in row n.** Mind the order asked.
 ```
 
 ```example Another function
@@ -46,6 +48,7 @@ $I_3I_2I_1I_0 = 0110$.
 $F = X\bar Y + \bar X$; $S_1 = X$, $S_0 = Y$; inputs 0–3 are P, Q, R, S.
 :::find
 PQRS.
+:::idea Go through the four rows and write down F.
 :::step $XY = 00$: $F = 0 + 1$
 $P = 1$
 :::step $XY = 01$: $F = 0 + 1$
@@ -56,6 +59,7 @@ $R = 1$
 $S = 0$
 :::answer
 PQRS = 1110 (the function is NAND).
+:::remember **First input = row 00.**
 ```
 
 A function of $n + 1$ variables can also fit a $2^n$:1 MUX: use $n$ variables as selects, and feed each data input with 0, 1, the last variable, or its complement.

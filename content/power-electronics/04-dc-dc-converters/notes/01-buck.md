@@ -44,12 +44,14 @@ Why must a real chopper have a **freewheeling diode**? Almost every real load (a
 A step-down chopper in continuous conduction with a constant duty ratio $D$.
 :::find
 $V_o/V_s$.
+:::idea The switch lets the voltage through only part of the time. The average is that part.
 :::step The load voltage
 a pulse train: $V_s$ for $DT$, 0 for $(1 - D)T$
 :::step Its average
 $V_o = V_s\,DT/T = DV_s$
 :::answer
 $V_o/V_s = D$. (A boost gives $1/(1 - D)$; a buck-boost gives $D/(1 - D)$.)
+:::remember **V_o = D·V_s.**
 ```
 
 ```example Worked example 2: a chopper with a 2 V drop
@@ -57,12 +59,14 @@ $V_o/V_s = D$. (A boost gives $1/(1 - D)$; a buck-boost gives $D/(1 - D)$.)
 A dc chopper feeds a 10 Ω resistor from 220 V. The switch drops 2 V when on. The chopping frequency is 1 kHz and the duty cycle is 50%.
 :::find
 The average output voltage.
+:::idea Each pulse is 2 V lower.
 :::step Pulse height
 $220 - 2 = 218$ V
 :::step Average
 $V_o = D \times 218 = 0.5 \times 218 = 109$ V
 :::answer
 **109 V.** (The frequency and the 10 Ω do not change the average.)
+:::remember **(V_s − drop)·D.**
 ```
 
 ```example Worked example 3: a single-pole double-throw switch
@@ -70,6 +74,7 @@ $V_o = D \times 218 = 0.5 \times 218 = 109$ V
 A pole P is switched between throw A (the + terminal of $V_{in}$) and throw B (the − terminal). P feeds a resistor through a series inductor L.
 :::find
 What converter this is.
+:::idea The pole jumps between V and 0, and the coil smooths it out.
 :::step Voltage at P
 $V_{in}$ while on A, 0 while on B: a pulse train
 :::step The inductor
@@ -78,6 +83,7 @@ it has no average voltage, so the resistor gets the average of the pulses, $DV_{
 throw A is the transistor, throw B is the freewheeling diode
 :::answer
 A **step-down chopper (buck converter)**. A boost would have its inductor on the input side.
+:::remember **Coil at the output: buck. At the input: boost.**
 ```
 
 ## The buck converter with L and C
@@ -115,6 +121,7 @@ Volt-second balance on the inductor (average $v_L = 0$) and charge balance on th
 A buck converter in steady state. The inductor voltage is +30 V while the switch is on and −20 V while it is off.
 :::find
 The duty cycle.
+:::idea What the coil takes in it must give back, in volts times seconds.
 :::step Volt-second balance
 $30 \times D = 20 \times (1 - D)$
 :::step Solve
@@ -123,6 +130,7 @@ $50D = 20$
 off: $v_L = -V_o$, so $V_o = 20$ V; on: $V_s - V_o = 30$, so $V_s = 50$ V; $20/50 = 0.4$
 :::answer
 $D = $ **0.4**.
+:::remember **V_on·D = V_off·(1 − D).**
 ```
 
 ```example Worked example 5: load power from the on time
@@ -130,6 +138,7 @@ $D = $ **0.4**.
 A buck converter in continuous conduction: 48 V input, 24 Ω load, switching frequency 250 Hz, switch-on duration 1 ms.
 :::find
 The load power.
+:::idea First D from the times, then the voltage, then the power.
 :::step Period
 $T = 1/250 = 4$ ms
 :::step Duty ratio
@@ -140,6 +149,7 @@ $V_o = 0.25 \times 48 = 12$ V (smooth, because of the L and C)
 $12^2/24 = 6$ W
 :::answer
 **6 W.** (Here $V_o$ is smooth, so $V_o^2/R$ is right. With a bare resistor and no filter the load would take $DV_s^2/R = 24$ W; the official GATE 2019 key accepts either 6 W or 24 W, because the question does not show the circuit.)
+:::remember **D = T_on/T.**
 ```
 
 ## Feeding a battery or a motor
@@ -161,12 +171,14 @@ $$I_o = \frac{V_o - E}{R} = \frac{DV_s - E}{R}$$
 A step-down chopper from 20 V, duty ratio 0.4, with L and C large enough for continuous current and ripple-free capacitor voltage. The capacitor voltage charges a 5 V battery through 3 Ω.
 :::find
 The charging current.
+:::idea The battery pushes back, so only the rest drives current.
 :::step Capacitor (output) voltage
 $0.4 \times 20 = 8$ V
 :::step Current
 $(8 - 5)/3 = 1$ A
 :::answer
 **1 A.** (Forgetting the battery gives $8/3 = 2.67$ A.)
+:::remember **(DV_s − E)/R.**
 ```
 
 ```example Worked example 7: two sources, one inductor
@@ -174,6 +186,7 @@ $(8 - 5)/3 = 1$ A
 Switch S1 connects a 10 V source to the inductor's input node for 0.2 ms; switch S2 connects a 5 V source to the same node for the other 0.3 ms of a 0.5 ms cycle (each through a series diode). Continuous inductor current, no capacitor ripple.
 :::find
 $V_o$.
+:::idea The coil passes only the average of the node.
 :::step Voltage at the node
 10 V for 0.2 ms, 5 V for 0.3 ms
 :::step Average over the cycle
@@ -182,6 +195,7 @@ $(10 \times 0.2 + 5 \times 0.3)/0.5 = 3.5/0.5$
 $V_o = $ the node's average
 :::answer
 $V_o = $ **7 V**. (The node never falls to 0, so the answer lies between 5 V and 10 V.)
+:::remember **Area under the node voltage ÷ T.**
 ```
 
 ```example Worked example 8: two buck converters in parallel
@@ -189,6 +203,7 @@ $V_o = $ **7 V**. (The node never falls to 0, so the answer lies between 5 V and
 Two buck converters with identical inductors feed a 1 Ω load from 100 V, 1 kHz. S1 is on from 0 to 0.5 ms, S2 from 0.5 to 1 ms. They share the load equally; continuous conduction; ripple-free capacitor voltage.
 :::find
 The average current of switch S1.
+:::idea Each converter carries half the load current, and its switch half of the time.
 :::step Each converter
 $D = 0.5$, so $V_o = 0.5 \times 100 = 50$ V
 :::step Load current
@@ -197,6 +212,7 @@ $50/1 = 50$ A, so each inductor carries 25 A on average
 $0.5 \times 25$
 :::answer
 **12.5 A.** (The two converters are simply switched half a period apart, which cuts the ripple.)
+:::remember **I_sw = D·I_L.**
 ```
 
 ## Currents in the switch and the diode
@@ -221,12 +237,14 @@ $$I_{peak} = I_o + \frac{\Delta I}{2}$$
 A chopper from 100 V with duty ratio 0.8 feeds an inductive load of 10 Ω (ripple-free current) with a freewheeling diode.
 :::find
 The average diode current.
+:::idea The diode carries the current when the switch does not.
 :::step Load voltage and current
 $0.8 \times 100 = 80$ V; $80/10 = 8$ A
 :::step The diode carries it during the off time
 $(1 - 0.8) \times 8$
 :::answer
 **1.6 A.** (6.4 A is the switch's average.)
+:::remember **I_D = (1 − D)·I.**
 ```
 
 ```example Worked example 10: peak switch current from the capacitor ripple
@@ -234,6 +252,7 @@ $(1 - 0.8) \times 8$
 A buck converter from 24 V switched at 100 kHz, duty 50%. The capacitor ripple current $\Delta i_c$ is 1.6 A peak to peak; the load current $I_0$ is 5 A dc.
 :::find
 The peak current in the switch.
+:::idea The capacitor takes all the ripple, so its ripple is the coil's.
 :::step Inductor ripple
 $\Delta I = \Delta i_c = 1.6$ A (the capacitor takes all the ripple)
 :::step Peak inductor current
@@ -242,6 +261,7 @@ $I_0 + \Delta I/2 = 5 + 0.8$
 its peak is the inductor's peak
 :::answer
 **5.8 A.**
+:::remember **Peak = I + ΔI/2.**
 ```
 
 ## Ripple in the inductor current
@@ -271,6 +291,7 @@ $$\Delta I = \frac{V_sD(1 - D)}{fL} \qquad \Delta I_{max} = \frac{V_s}{4fL}\;\te
 A chopper from 100 V with a 1 mH inductor and a large capacitor. The diode voltage $v_D$ is 100 V from 0 to 0.05 ms and 0 from 0.05 to 0.1 ms, repeating.
 :::find
 The peak-to-peak inductor current ripple.
+:::idea The diode sees V_s while the switch is on. So its picture shows D.
 :::step Read the graph
 $T = 0.1$ ms, $DT = 0.05$ ms, $D = 0.5$
 :::step Output voltage
@@ -279,6 +300,7 @@ $V_o = 0.5 \times 100 = 50$ V
 $\Delta I = (100 - 50) \times 0.05\times10^{-3}/10^{-3}$
 :::answer
 **2.5 A.**
+:::remember **ΔI = (V_s − V_o)DT/L.**
 ```
 
 ```example Worked example 12: ripple against duty ratio
@@ -286,10 +308,12 @@ $\Delta I = (100 - 50) \times 0.05\times10^{-3}/10^{-3}$
 A fixed-frequency chopper feeding an $R$-$L$ load; $D$ is raised from 25% to 75%.
 :::find
 How the load current ripple changes.
+:::idea At D = 0 or 1 nothing is switched, so no ripple. It is most in the middle.
 :::step The ripple goes as $D(1 - D)$
 0.1875 at 0.25, 0.25 at 0.5, 0.1875 at 0.75
 :::answer
 It **rises to a maximum at 50%**, then falls.
+:::remember **ΔI ∝ D(1 − D).**
 ```
 
 ## Ripple in the output voltage
@@ -310,6 +334,7 @@ $$\Delta V_o = \frac{\Delta I}{8fC} = \frac{V_sD(1 - D)}{8LCf^2}$$
 A buck converter in continuous conduction from 30 V. In one 50 µs period the capacitor current rises in a straight line from −0.1 A (at 0) to +0.1 A (at 30 µs), then falls back to −0.1 A (at 50 µs).
 :::find
 $L$.
+:::idea The capacitor's current climbs while the switch is on. It has the same ripple as the coil.
 :::step The rising part is the on time
 $DT = 30$ µs, $T = 50$ µs, $D = 0.6$
 :::step Output voltage
@@ -320,6 +345,7 @@ $\Delta I = 0.1 - (-0.1) = 0.2$ A
 $L = (30 - 18) \times 30\times10^{-6}/0.2$
 :::answer
 $L = 1.8$ **mH**.
+:::remember **L = (V_s − V_o)DT/ΔI.**
 ```
 
 ## The edge of continuous conduction
@@ -345,6 +371,7 @@ $$\text{Boundary: } \frac{1}{R} = \frac{(1 - D)T}{2L} \;\Rightarrow\; R_{crit} =
 A buck converter from 60 V, 100 kHz, $D = 0.6$, $V_o = 36$ V ripple-free, $L = 5$ mH, variable load resistance $R$.
 :::find
 $R$ for which $i_L$ is just continuous.
+:::idea The current just touches zero when its average is half the ripple.
 :::step Ripple (off interval)
 $\Delta I = 36 \times 0.4 \times 10^{-5}/(5\times10^{-3}) = 0.0288$ A
 :::step Boundary
@@ -353,6 +380,7 @@ $I_o = \Delta I/2 = 0.0144$ A
 $R = 36/0.0144$
 :::answer
 $R = 2500$ **Ω**. (Same as $2L/((1 - D)T) = 0.01/(0.4\times10^{-5})$.)
+:::remember **I = ΔI/2; R = 2L/((1 − D)T).**
 ```
 
 ```example Worked example 15: the boundary duty ratio
@@ -360,12 +388,14 @@ $R = 2500$ **Ω**. (Same as $2L/((1 - D)T) = 0.01/(0.4\times10^{-5})$.)
 A buck chopper from $V_s$ with period $T$, inductor $L$, load $R$ and a ripple-free output.
 :::find
 $D$ at the boundary of continuous and discontinuous conduction.
+:::idea The same line, solved for D.
 :::step Boundary
 $\dfrac{V_o}{R} = \dfrac{V_o(1 - D)T}{2L}$
 :::step Solve for $D$
 $1 - D = \dfrac{2L}{RT}$
 :::answer
 $D = 1 - \dfrac{2L}{RT}$.
+:::remember **1 − D = 2L/(RT).**
 ```
 
 ## Harmonics in the output
@@ -390,10 +420,12 @@ $$V_n = \frac{2V_s}{n\pi}\sin(n\pi D) \qquad V_n = 0 \text{ when } D = \frac kn$
 A dc chopper.
 :::find
 The duty cycle that removes the 3rd harmonic from the output.
+:::idea The pulse width can be chosen so that a harmonic fits in just as often plus as minus.
 :::step Condition
 $\sin(3\pi D) = 0$, so $3\pi D = \pi$ or $2\pi$
 :::answer
 $D = 1/3$ (or $2/3$). $D = 1/2$ removes the even harmonics, not the 3rd.
+:::remember **sin nπD = 0 → D = 1/n.**
 ```
 
 ## A regulated supply (SMPS)
@@ -406,12 +438,14 @@ A **switched-mode power supply (SMPS)** is a chopper (buck, boost, flyback and s
 A buck converter is used as a regulated dc supply.
 :::find
 What happens to the input, the output and the duty ratio.
+:::idea The supply may wobble, the controller changes D against it.
 :::step What "regulated" means
 $V_o$ must stay constant
 :::step The controller
 as $V_s$ fluctuates, it sets $D = V_o/V_s$
 :::answer
 The **input may fluctuate, and the output is kept constant by adjusting the duty ratio**. (Changing $D$ with a fixed input to vary the output is a variable-voltage drive, not a regulated supply.)
+:::remember **V_o fixed, D = V_o/V_s moves.**
 ```
 
 ```example Worked example 18: what an SMPS is for
@@ -419,10 +453,12 @@ The **input may fluctuate, and the output is kept constant by adjusting the duty
 An SMPS.
 :::find
 Its use.
+:::idea Fast chopping plus feedback.
 :::step It is a chopper with feedback
 the output is dc, held at a set value
 :::answer
 Obtaining a **controlled dc power supply**. It does not give ac and it does not store power.
+:::remember **SMPS: steady DC, small and light.**
 ```
 
 ## How the exam asks it

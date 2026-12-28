@@ -12,6 +12,7 @@
 Find the unit vector from P(1, 2, 3) towards Q(3, 0, 4).
 :::given $\given{P(1, 2, 3)},\ \given{Q(3, 0, 4)}$
 :::find $\vec a_{PQ}$
+:::idea A unit vector only says "this way". So take end minus start, and divide by the length.
 :::step Distance vector = end minus start.
 $\vec R = (3 - 1)\vec a_x + (0 - 2)\vec a_y + (4 - 3)\vec a_z = 2\vec a_x - 2\vec a_y + \vec a_z$
 :::step Its length.
@@ -19,6 +20,7 @@ $|\vec R| = \sqrt{4 + 4 + 1} = 3$
 :::step Divide the vector by its length.
 $\vec a_{PQ} = \dfrac{2\vec a_x - 2\vec a_y + \vec a_z}{3}$
 :::answer $\ans{\vec a_{PQ} = \tfrac{2}{3}\vec a_x - \tfrac{2}{3}\vec a_y + \tfrac{1}{3}\vec a_z}$
+:::remember **End − start, then ÷ length.**
 ```
 
 ## Dot and cross products
@@ -47,11 +49,13 @@ $\vec a_{PQ} = \dfrac{2\vec a_x - 2\vec a_y + \vec a_z}{3}$
 $\vec A = 3\vec a_x + 4\vec a_y$ and $\vec B = 4\vec a_x - 3\vec a_y + 5\vec a_z$. Find the angle between them.
 :::given $\given{\vec A = (3, 4, 0)},\ \given{\vec B = (4, -3, 5)}$
 :::find $\theta$
+:::idea The dot product asks how much two arrows point the same way. Zero means not at all: they stand square.
 :::step Dot product.
 $\vec A \cdot \vec B = 12 - 12 + 0 = 0$
 :::step A zero dot product means $\cos\theta = 0$.
 $\theta = 90°$
 :::answer $\ans{\theta = 90°}$ (the two vectors are perpendicular)
+:::remember **A·B = 0 → 90°.**
 ```
 
 ## Coordinate systems

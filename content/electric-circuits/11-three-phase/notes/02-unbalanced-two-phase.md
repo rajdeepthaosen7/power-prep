@@ -31,6 +31,7 @@ Each phase works on its own; the neutral carries the phasor sum (often called $I
 Phase voltage $\given{230\ \text{V}}$, sequence ABC, resistive loads $\given{Z_A = 23\ \Omega}$, $\given{Z_B = 46\ \Omega}$, $\given{Z_C = 23\ \Omega}$, with neutral.
 :::find
 The three line currents and the neutral current.
+:::idea With a neutral each phase lives alone with its own 230 V. What the three do not cancel among themselves flows back in the neutral.
 :::step $I_A = 230\angle0^\circ/23$
 $10\angle0^\circ = 10 + j0$ A
 :::step $I_B = 230\angle-120^\circ/46$
@@ -48,6 +49,7 @@ $60^\circ$
 :::answer
 $I_A = 10$ A, $I_B = 5$ A, $I_C = 10$ A, and $\ans{I_N = 5\angle60^\circ\ \text{A}}$.
 Sense check: if phase B also took 10 A, the load would be balanced and $I_N = 0$. Phase B is "short" by 5 A, and the neutral carries exactly 5 A, pointing opposite to the missing 5 A ($-5\angle-120^\circ = 5\angle60^\circ$) ✓. Adding plain numbers ($10 + 5 + 10 = 25$ A) is the classic mistake.
+:::remember **I_N = sum as arrows.**
 ```
 
 Notice: with the neutral present, a fault in one phase (an open circuit, say) only kills that phase. The other two keep their normal 230 V. That is why house supplies are always four-wire.
@@ -94,6 +96,7 @@ This is **Millman's theorem**: the voltage of a common point is the admittance-w
 Phase voltage $\given{100\ \text{V}}$, sequence ABC, no neutral. Resistive load $\given{Z_A = 10\ \Omega}$, $\given{Z_B = Z_C = 20\ \Omega}$.
 :::find
 $\find{V_{N'N}}$ and the voltage across each load phase.
+:::idea Without a neutral the star point is pulled towards the heavy phase. So the heavy one gets too little voltage and the light ones too much.
 :::step Admittances $Y = 1/Z$
 $Y_A = 0.1$ S, $Y_B = Y_C = 0.05$ S
 :::step Top, phase A: $100\angle0^\circ\times0.1$
@@ -115,6 +118,7 @@ $\sqrt{13125} = 114.6$ V
 :::answer
 $\ans{V_{N'N} = 25\ \text{V}}$; the heavy phase A gets $\ans{75\ \text{V}}$, phases B and C get $\ans{114.6\ \text{V}}$ each (C by the same working with $+j86.6$).
 Sense check by KCL: $I_A = 75/10 = 7.5$ A; $I_B = (-75 - j86.6)/20 = -3.75 - j4.33$; $I_C = -3.75 + j4.33$. Sum: $7.5 - 3.75 - 3.75 = 0$ and $-4.33 + 4.33 = 0$ ✓.
+:::remember **Broken neutral: light phases burn out.**
 ```
 
 ### A special case: one phase open, no neutral
@@ -128,6 +132,7 @@ If phase C opens, $Z_C = \infty$, so $Y_C = 0$. Now no current can flow in C, so
 Phase voltage $\given{100\ \text{V}}$ (ABC); $\given{Z_A = Z_B = 10\ \Omega}$; $\given{Z_C = \infty}$ (phase C open); no neutral.
 :::find
 The voltage across $Z_A$, and the voltage across the open gap in phase C.
+:::idea With one phase gone the other two are simply in a row across the line voltage.
 :::step With C open, $Z_A$ and $Z_B$ are in series across the line voltage
 $|V_{AB}| = \sqrt3\times100 = 173.2$ V
 :::step Equal impedances share it equally
@@ -143,6 +148,7 @@ $\sqrt{22500} = 150$ V
 :::answer
 $\ans{86.6\ \text{V}}$ across $Z_A$ (not 100 V: the star point has shifted to the middle of line AB). The open gap sees $\ans{150\ \text{V}}$, which is $1.5$ times the phase voltage.
 With a neutral, $Z_A$ would still get its full 100 V.
+:::remember **Each gets half of V_L: 86.6%.**
 ```
 
 ### When is there no shift even though the load is unbalanced?
@@ -158,6 +164,7 @@ In words: the three currents that would flow if N' sat at N must already add to 
 Supply phase voltage $V$ (ABC). $\given{Z_A = 20\ \Omega}$, $\given{Z_B = 40\angle60^\circ\ \Omega}$, no neutral.
 :::find
 $\find{Z_C}$ so that $V_{N'N} = 0$.
+:::idea The star point stays put if the three currents already add to zero with the full voltages. So demand that and find the last one.
 :::step Take $V_{AN} = V\angle0^\circ$. $Y_A = 1/20$
 $0.05$ S, so $V_{AN}Y_A = 0.05V$
 :::step $Y_B = 1/(40\angle60^\circ)$
@@ -175,6 +182,7 @@ $40\angle-60^\circ\ \Omega$
 :::answer
 $\ans{Z_C = 40\angle-60^\circ\ \Omega}$ (a capacitive load).
 Trap: guessing $Z_C = Z_B$. Equal $Z_B$ and $Z_C$ with a different $Z_A$ always shifts the neutral.
+:::remember **Choose Y_C so that ΣVY = 0.** The size alone is not enough, the angle too.
 ```
 
 ## Unbalanced delta load
@@ -193,6 +201,7 @@ A delta has no star point, so there is **nothing to shift**. Each load still sit
 Line voltage $\given{100\ \text{V}}$, sequence ABC: $V_{AB} = 100\angle0^\circ$, $V_{BC} = 100\angle-120^\circ$, $V_{CA} = 100\angle120^\circ$. Loads $\given{Z_{AB} = Z_{BC} = 10\ \Omega}$; side CA is **open**.
 :::find
 The three line currents.
+:::idea Find the current in each side with its own line voltage. A line carries the difference of the two sides that meet there.
 :::step $I_{AB} = 100\angle0^\circ/10$
 $10 + j0$ A
 :::step $I_{BC} = 100\angle-120^\circ/10$
@@ -208,6 +217,7 @@ $5 + j8.66$; size 10 A
 :::answer
 $\ans{I_A = 10\ \text{A}}$, $\ans{I_B = 17.3\ \text{A}}$, $\ans{I_C = 10\ \text{A}}$. Line B feeds both loads, so it carries the most.
 Sense check: $10 + (-15 - j8.66) + (5 + j8.66) = 0$ ✓ (KCL).
+:::remember **Line at the common corner: √3 times.**
 ```
 
 For an unbalanced load, the **two-wattmeter method still gives the total power** (Blondel's proof in topic 1 never assumed balance). But the formula $\tan\phi = \sqrt3(W_1 - W_2)/(W_1 + W_2)$ is meaningless here, because the three phases do not share one angle $\phi$.
@@ -239,6 +249,7 @@ The star point moves up and to the left, **towards corner C**. So the lamp on C 
 $\given{V_{ph} = 100\ \text{V}}$, sequence ABC; capacitor on A with $X_C = R$; lamps of resistance $R$ on B and C. So $V_{N'N} = 100(-0.2 + j0.6) = -20 + j60$ V.
 :::find
 The voltage across each lamp.
+:::idea The capacitor pushes the star point to one side, so one lamp gets much and the other little. Which one, tells the order of the phases.
 :::step $V_{BN} = 100\angle-120^\circ$
 $-50 - j86.6$
 :::step $V_{BN'} = V_{BN} - V_{N'N} = (-50 - j86.6) - (-20 + j60)$
@@ -254,6 +265,7 @@ $\sqrt{1608} = 40.1$ V
 :::answer
 Lamp on B: $\ans{149.6\ \text{V}}$ (bright). Lamp on C: $\ans{40.1\ \text{V}}$ (dim). Ratio about 3.7 : 1, easy to see.
 **Rule:** with the capacitor on A, the **bright lamp is on the phase that comes next after A**. If B is bright, the sequence is ABC; if C is bright, it is ACB.
+:::remember **Capacitor on A: bright lamp is B.**
 ```
 
 ## Polyphase systems in general
@@ -276,12 +288,14 @@ Check: $n = 3$ gives $2\sin60^\circ = \sqrt3$ ✓. $n = 6$ gives $2\sin30^\circ 
 Six-phase balanced star, $\given{V_{ph} = 100\ \text{V}}$.
 :::find
 The voltage between neighbouring lines.
+:::idea The more phases, the nearer the neighbours. At 60° apart, tip, tip and centre make an equal-sided triangle.
 :::step Spacing $360^\circ/6$
 $60^\circ$
 :::step $V_L = 2\times100\times\sin(180^\circ/6) = 200\sin30^\circ$
 $200\times0.5 = 100$ V
 :::answer
 $\ans{V_L = 100\ \text{V}}$, the same as the phase voltage. Sense check: neighbouring tips and the centre form an equilateral triangle (60° at the centre, two equal sides), so all three sides are equal ✓.
+:::remember **V_L = 2V sin(180°/n).**
 ```
 
 ### Why two-phase uses 90°, not 180°
@@ -306,6 +320,7 @@ A **two-phase three-wire** system shares one wire as a common return for both ph
 Phase a: $v_a = 100\sin\omega t$ V, $i_a = 4\sin\omega t$ A. Phase b: $v_b = 100\cos\omega t$ V, $i_b = 4\cos\omega t$ A.
 :::find
 The total instantaneous power from source to load.
+:::idea Sine squared and cosine squared fill each other's gaps.
 :::step $p = v_ai_a + v_bi_b$
 $400\sin^2\omega t + 400\cos^2\omega t$
 :::step Take 400 out
@@ -315,6 +330,7 @@ $400$ W
 :::answer
 $\ans{p = 400\ \text{W}}$, **constant**. Each phase alone pulses between 0 and 400 W; together they never move.
 Trap: looking at one phase only ($400\sin^2\omega t$) and calling that the answer.
+:::remember **Two phases at 90°: constant power too.**
 ```
 
 ```example When are two-phase currents balanced?
@@ -322,6 +338,7 @@ Trap: looking at one phase only ($400\sin^2\omega t$) and calling that the answe
 $i_1 = I_m\sin(\omega t - 20^\circ)$ and $i_2 = I_m\cos(\omega t - \phi_2)$.
 :::find
 $\phi_2$ for a balanced two-phase set.
+:::idea Bring both to sine first; a cosine is a sine 90° earlier. Then the gap between them must be exactly 90°.
 :::step Write $i_2$ as a sine: $\cos\theta = \sin(\theta + 90^\circ)$
 $i_2 = I_m\sin(\omega t - \phi_2 + 90^\circ)$
 :::step Phase of $i_2$ minus phase of $i_1$
@@ -333,6 +350,7 @@ $\phi_2 = 20^\circ$
 :::answer
 $\ans{\phi_2 = 20^\circ}$, the same angle as in $i_1$. In general $I_m\sin(\omega t - \phi_1)$ and $I_m\cos(\omega t - \phi_2)$ are balanced when $\phi_1 = \phi_2$.
 Trap: thinking "balanced" means 120° apart. That is for three-phase.
+:::remember **Compare only like with like.**
 ```
 
 ```example Current in the common wire
@@ -340,12 +358,14 @@ Trap: thinking "balanced" means 120° apart. That is for three-phase.
 Balanced two-phase three-wire system, each phase current $\given{10\ \text{A}}$.
 :::find
 The current in the common wire.
+:::idea Two equal currents at right angles: the diagonal of a square.
 :::step Two equal currents 90° apart: sum $= \sqrt{10^2 + 10^2}$
 $\sqrt{200}$
 :::step Work it out
 $14.14$ A
 :::answer
 $\ans{14.1\ \text{A}}$ ($\sqrt2$ times a phase current), so the common wire must be thicker than the other two.
+:::remember **Common wire: √2 · I.**
 ```
 
 ## How many wattmeters? (Blondel's theorem)
@@ -369,12 +389,14 @@ For a balanced load, one meter between a line and the neutral reads one phase's 
 A three-phase, four-wire, unbalanced load.
 :::find
 The minimum number of wattmeters to measure its total power.
+:::idea The last wire serves as the common point for all meters, so one less than the wires is enough.
 :::step Count the wires
 $n = 4$
 :::step Blondel: $n - 1$
 $4 - 1 = 3$
 :::answer
 $\ans{3}$ wattmeters. Two are not enough here: with a neutral, $i_A + i_B + i_C$ is not zero (it equals $i_N$), so the $i_C$ term no longer drops out.
+:::remember **Blondel: wires − 1.**
 ```
 
 ## How the exam asks it

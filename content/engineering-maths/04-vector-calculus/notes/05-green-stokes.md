@@ -13,27 +13,33 @@ Lesson 4 linked a closed surface to the volume inside it. This lesson links a cl
 Find $\oint_C (-y\,dx + x\,dy)$ counter-clockwise round the circle of radius 3.
 :::given $P = -y$, $Q = x$
 :::find $\iint \left(\dfrac{\partial Q}{\partial x} - \dfrac{\partial P}{\partial y}\right)dA$
+:::idea All small whirls inside add up to the big way round.
 :::step The integrand.
 $1 - (-1) = 2$
 :::answer $\ans{2 \times \pi \cdot 3^2 = 18\pi}$
+:::remember **∮P dx + Q dy = ∬(Q_x − P_y)dA.**
 ```
 
 ```example Worked example 2: area of an ellipse
 Use $\tfrac12\oint (x\,dy - y\,dx)$ to find the area inside $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1$.
 :::given $x = a\cos t$, $y = b\sin t$, $0 \le t \le 2\pi$
 :::find $\tfrac12\int_0^{2\pi}(x\,y' - y\,x')\,dt$
+:::idea This also gives an area by walking round the edge.
 :::step Put in.
 $x\,dy - y\,dx = ab\cos^2 t\,dt + ab\sin^2 t\,dt = ab\,dt$
 :::answer $\ans{\tfrac12 \cdot ab \cdot 2\pi = \pi ab}$
+:::remember **½∮(x dy − y dx) = πab.**
 ```
 
 ```example Worked example 3: a square
 Find $\oint_C (x^2 - y)\,dx + (x + y^2)\,dy$ counter-clockwise round the square with corners $(0,0)$, $(1,0)$, $(1,1)$, $(0,1)$.
 :::given $P = x^2 - y$, $Q = x + y^2$
 :::find $\iint (Q_x - P_y)\,dA$
+:::idea One small integral in place of four sides.
 :::step The integrand.
 $1 - (-1) = 2$
 :::answer $\ans{2 \times 1 = 2}$. Doing the four sides one by one gives the same answer with much more work.
+:::remember **2 × area.**
 ```
 
 ## Stokes' theorem
@@ -49,16 +55,20 @@ $1 - (-1) = 2$
 Find $\oint_C \mathbf F\cdot d\mathbf r$ for $\mathbf F = yz\,\mathbf i$ counter-clockwise round $x^2 + y^2 = 1$ in the plane $z = 1$.
 :::given $\nabla\times\mathbf F = \left(0, \dfrac{\partial(yz)}{\partial z}, -\dfrac{\partial(yz)}{\partial y}\right) = (0, y, -z)$
 :::find $\iint (\nabla\times\mathbf F)\cdot\mathbf k\,dA$ over the disc
+:::idea The same in space, with the curl through the surface.
 :::step On the disc $z = 1$, $\hat{\mathbf n} = \mathbf k$.
 $(\nabla\times\mathbf F)\cdot\mathbf k = -z = -1$
 :::answer $\ans{-1 \times \pi = -\pi}$. Line check: on $z = 1$ the integral is $\oint y\,dx = -(\text{area}) = -\pi$.
+:::remember **∮F·dr = ∬curl F · dS.**
 ```
 
 ```example Worked example 5: a gradient field round a loop
 Find $\oint_C \nabla(x^2y + z)\cdot d\mathbf r$ round any closed curve.
 :::given $\nabla\times(\nabla\phi) = \mathbf 0$
 :::find the circulation
+:::idea A hill: go round and you are back at the same height.
 :::answer $\ans{0}$
+:::remember **∮∇φ·dr = 0.**
 ```
 
 ## The four integral theorems side by side
@@ -74,7 +84,9 @@ Find $\oint_C \nabla(x^2y + z)\cdot d\mathbf r$ round any closed curve.
 Which theorem has a **curl** on one side and a **closed line integral** on the other?
 :::given divergence $\leftrightarrow$ volume and closed surface; curl $\leftrightarrow$ surface and closed line
 :::find the name
+:::idea See what stands on both sides.
 :::answer $\ans{\text{Stokes' theorem}}$. Look at what is integrated: a volume integral of a divergence is Gauss's divergence theorem; $\oint f(z)\,dz$ is Cauchy.
+:::remember **Curl + closed line: Stokes. Divergence + volume: Gauss.**
 ```
 
 ```remember

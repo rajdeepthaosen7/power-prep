@@ -77,6 +77,7 @@ This is the bicycle with three riders. A three-phase motor gets a steady torque 
 A balanced resistive load ($\phi = 0$): $V = 230$ V and $I = 10$ A per phase.
 :::find
 $p_A$, $p_B$, $p_C$ and their total at the instant $\omega t = 0$.
+:::idea Each phase pulses, but when one is at zero the other two are high. Together they give an even push.
 :::step With $\phi = 0$ each phase gives $p = VI[1 - \cos(2\omega t - \text{shift})]$. First $VI$
 $230\times10 = 2300$ W
 :::step Phase A: shift 0°, so $\cos(0^\circ) = 1$
@@ -89,6 +90,7 @@ $p_C = 2300\times(1 + 0.5) = 3450$ W
 $0 + 3450 + 3450 = 6900$ W
 :::answer
 $\ans{p = 6900\ \text{W}}$. Sense check: $3VI\cos\phi = 3\times2300\times1 = 6900$ W ✓. At this instant phase A gives nothing, and phases B and C make up for it.
+:::remember **Three-phase power is constant: motors run smoothly.**
 ```
 
 ## Reason 2: less copper for the same job
@@ -113,12 +115,14 @@ $$\frac{\text{three-phase copper}}{\text{single-phase copper}} = \frac{1.5}{2} =
 A single-phase 2-wire line needs 1200 kg of copper.
 :::find
 Copper for a three-phase 3-wire line doing the same job.
+:::idea Three phases share the wires better: for the same job and loss only three quarters of the copper.
 :::step Three-phase needs $\tfrac34$ of the copper
 $1200\times0.75$
 :::step Multiply
 $900$ kg
 :::answer
 $\ans{900\ \text{kg}}$: a saving of 300 kg, one quarter.
+:::remember **3-phase 3-wire: 75% of single phase.**
 ```
 
 ```remember
@@ -189,6 +193,7 @@ So the familiar "400 V three-phase" is the line voltage, and each house gets the
 Balanced star, sequence ABC, $\given{V_{AN} = 20\angle10^\circ\ \text{V}}$.
 :::find
 $\find{V_{AB}}$, $\find{V_{BC}}$ and $\find{V_{CA}}$.
+:::idea The line voltage is the gap between two star arms 120° apart: √3 as long and turned 30° ahead.
 :::step Size of a line voltage: $\sqrt3\times20$
 $34.64$ V
 :::step Angle of $V_{AB}$: 30° ahead of $V_{AN}$
@@ -202,6 +207,7 @@ $-80^\circ - 120^\circ = -200^\circ$, the same as $+160^\circ$
 :::answer
 $\ans{V_{AB} = 20\sqrt3\angle40^\circ}$, $\ans{V_{BC} = 20\sqrt3\angle-80^\circ}$, $\ans{V_{CA} = 20\sqrt3\angle160^\circ}$ V.
 Sense check: the three angles 40°, −80°, 160° are 120° apart, as a balanced set must be ✓.
+:::remember **V_L = √3 V_ph, 30° ahead (ABC).**
 ```
 
 ## Delta (Δ) connection
@@ -262,6 +268,7 @@ $\phi$ = angle between the **phase** voltage and the **phase** current = angle o
 Balanced star load, $\given{Z = 10\angle36.87^\circ\ \Omega}$ per phase, on a $\given{400\ \text{V}}$ (line) supply.
 :::find
 Line current $\find{I_L}$, power $\find{P}$ and reactive power $\find{Q}$.
+:::idea Take one phase alone, with its 231 V. What is found there is true for all three; then times 3.
 :::step Phase voltage in star: $400/\sqrt3$
 $230.9$ V
 :::step Phase current $= V_{ph}/|Z|$: $230.9/10$
@@ -279,6 +286,7 @@ $9600$ var
 :::answer
 $\ans{I_L = 23.1\ \text{A}}$, $\ans{P = 12.8\ \text{kW}}$, $\ans{Q = 9.6\ \text{kvar}}$.
 Sense check by heat in the resistance: $R = 10\times0.8 = 8\ \Omega$, and $3\times23.09^2\times8 = 3\times533.3\times8 = 12\,800$ W ✓.
+:::remember **Star: I_L = I_ph, V_ph = V_L/√3.**
 ```
 
 ```example The same three impedances in delta
@@ -286,6 +294,7 @@ Sense check by heat in the resistance: $R = 10\times0.8 = 8\ \Omega$, and $3\tim
 The same three $\given{10\angle36.87^\circ\ \Omega}$ impedances, now in **delta** on $\given{400\ \text{V}}$.
 :::find
 Phase current, line current and power.
+:::idea The same impedances now feel the full 400 V. √3 more voltage, √3 more current, and the line carries √3 more again.
 :::step Delta: each impedance has the full line voltage
 $V_{ph} = 400$ V
 :::step Phase current $400/10$
@@ -297,6 +306,7 @@ $3\times1600\times8 = 38\,400$ W
 :::answer
 $I_{ph} = 40$ A, $\ans{I_L = 69.3\ \text{A}}$, $\ans{P = 38.4\ \text{kW}}$.
 Sense check: $38.4/12.8 = 3$. In delta each impedance gets $\sqrt3$ times the voltage, so $(\sqrt3)^2 = 3$ times the power. **The same impedances take 3 times the power in delta as in star.** (Star-delta starters of motors use exactly this to cut the starting current.)
+:::remember **Delta: I_L = √3 I_ph. Power three times star.**
 ```
 
 ```example Angle between line voltage and line current at unity pf
@@ -304,12 +314,14 @@ Sense check: $38.4/12.8 = 3$. In delta each impedance gets $\sqrt3$ times the vo
 A balanced star load at unity power factor ($\phi = 0$), sequence ABC.
 :::find
 The angle between the line voltage $V_{AB}$ and the line current $I_A$.
+:::idea The power factor speaks about **phase** quantities. The line voltage is already 30° ahead of the phase voltage.
 :::step Unity pf: $I_A$ is in phase with the **phase** voltage $V_{AN}$
 angle of $I_A$ = angle of $V_{AN}$
 :::step Star, ABC: $V_{AB}$ is 30° ahead of $V_{AN}$
 so $V_{AB}$ is 30° ahead of $I_A$
 :::answer
 $\ans{30^\circ}$, not 0°. A common trap: "unity pf" is about phase quantities, not line quantities.
+:::remember **Unity pf: V_L and I_L still 30° apart.**
 ```
 
 ## The per-phase method and star-delta conversion
@@ -345,6 +357,7 @@ $$Z_Y = \frac{Z_\Delta}{3}, \qquad Z_\Delta = 3Z_Y$$
 A $\given{173.2\ \text{V}}$ ($= 100\sqrt3$ V) three-phase supply feeds two balanced loads at once: a delta of $\given{Z_1 = 9 + j12\ \Omega}$ per phase and a star of $\given{Z_2 = 3 + j4\ \Omega}$ per phase.
 :::find
 The current in each supply line.
+:::idea Turn the delta into a star (a third), then both loads lie side by side in each phase.
 :::step Delta to star: $Z_1/3$
 $(9 + j12)/3 = 3 + j4\ \Omega$
 :::step Per phase, two equal $3 + j4$ in parallel: half of one
@@ -358,6 +371,7 @@ $40$ A
 :::answer
 $\ans{I_L = 40\ \text{A}}$.
 Sense check by loads: the star takes $100/5 = 20$ A; the delta takes $\sqrt3\times(173.2/15) = \sqrt3\times11.55 = 20$ A; both at the same angle (53.13°), so they add straight: 40 A ✓. Using 173.2 V across a star impedance would give an answer $\sqrt3$ times too big.
+:::remember **Two loads: all in star first.**
 ```
 
 ## The two-wattmeter method
@@ -448,6 +462,7 @@ $W_2 = V_LI_L\cos(30^\circ + \phi)$ falls as $\phi$ grows. A cosine becomes zero
 Balanced load on $\given{V_L = 400\ \text{V}}$, $\given{I_L = 10\ \text{A}}$, pf $\given{0.8}$ lagging.
 :::find
 $\find{W_1}$, $\find{W_2}$, and check their sum.
+:::idea The two meters see angles of 30° − φ and 30° + φ. So they differ, but their sum is the total.
 :::step $\phi = \cos^{-1}0.8$
 $36.87^\circ$
 :::step $V_LI_L = 400\times10$
@@ -465,6 +480,7 @@ $3971 + 1571 = 5542$ W
 :::answer
 $\ans{W_1 = 3971\ \text{W}}$, $\ans{W_2 = 1571\ \text{W}}$.
 Sense check: $\sqrt3\times400\times10\times0.8 = 1.732\times3200 = 5542$ W ✓.
+:::remember **W₁ + W₂ = P.**
 ```
 
 ```example Power factor from a 2 : 1 ratio
@@ -472,6 +488,7 @@ Sense check: $\sqrt3\times400\times10\times0.8 = 1.732\times3200 = 5542$ W ✓.
 Two-wattmeter readings $\given{W_1 = 8\ \text{kW}}$ and $\given{W_2 = 4\ \text{kW}}$ on a balanced load.
 :::find
 Total power, reactive power and power factor.
+:::idea The sum tells P, the difference tells Q. The larger the difference, the poorer the power factor.
 :::step $P = W_1 + W_2$
 $8 + 4 = 12$ kW
 :::step $W_1 - W_2$
@@ -486,6 +503,7 @@ $30^\circ$
 $0.866$
 :::answer
 $\ans{P = 12\ \text{kW}}$, $\ans{Q = 6.93\ \text{kvar}}$, $\ans{\text{pf} = 0.866}$. Any 2 : 1 ratio gives 0.866, as the table says ✓.
+:::remember **tan φ = √3 (W₁ − W₂)/(W₁ + W₂). 2 : 1 → 0.866.**
 ```
 
 ```example One meter reads negative
@@ -493,6 +511,7 @@ $\ans{P = 12\ \text{kW}}$, $\ans{Q = 6.93\ \text{kvar}}$, $\ans{\text{pf} = 0.86
 On a balanced load, $W_1 = 5$ kW. $W_2$ gave a backward kick; after reversing its current coil it read 1 kW. So $\given{W_2 = -1\ \text{kW}}$.
 :::find
 Total power and power factor.
+:::idea A meter that had to be reversed counts as minus. So sum and difference change places in size.
 :::step $P = W_1 + W_2 = 5 + (-1)$
 $4$ kW
 :::step $W_1 - W_2 = 5 - (-1)$
@@ -506,6 +525,7 @@ $0.359$
 :::answer
 $\ans{P = 4\ \text{kW}}$, $\ans{\text{pf} = 0.36}$ lagging.
 Sense check: a negative reading means pf below 0.5, and 0.36 is below 0.5 ✓. Forgetting the minus sign gives $P = 6$ kW and pf 0.76, both wrong.
+:::remember **One negative: pf below 0.5.**
 ```
 
 ```example One meter reads zero
@@ -513,12 +533,14 @@ Sense check: a negative reading means pf below 0.5, and 0.36 is below 0.5 ✓. F
 In a two-wattmeter test one meter reads zero.
 :::find
 The power factor.
+:::idea cos(30° + φ) is zero at 60°.
 :::step Zero reading: $W_2 = V_LI_L\cos(30^\circ + \phi) = 0$
 $30^\circ + \phi = 90^\circ$
 :::step So
 $\phi = 60^\circ$
 :::answer
 $\ans{\text{pf} = \cos60^\circ = 0.5}$. By the tan formula: $\tan\phi = \sqrt3(W_1 - 0)/(W_1 + 0) = \sqrt3$, so $\phi = 60^\circ$ ✓.
+:::remember **One meter 0: pf 0.5. Both equal: pf 1.**
 ```
 
 ### Reactive power with one wattmeter
@@ -537,12 +559,14 @@ $$W = V_LI_L\sin\phi, \qquad Q = \sqrt3\,W$$
 A wattmeter with its current coil in line A and its pressure coil across B and C reads $\given{2\ \text{kW}}$ (balanced load).
 :::find
 The reactive power of the load.
+:::idea This meter's voltage comes from the two **other** lines, turned by 90°. So it measures the reactive part.
 :::step $Q = \sqrt3\times W$
 $1.732\times2$
 :::step Multiply
 $3.464$ kvar
 :::answer
 $\ans{Q = 3.46\ \text{kvar}}$. The meter's scale says "watts", but connected this way it measures $V_LI_L\sin\phi$, which is a reactive quantity.
+:::remember **Q = √3 × reading.**
 ```
 
 ## How the exam asks it

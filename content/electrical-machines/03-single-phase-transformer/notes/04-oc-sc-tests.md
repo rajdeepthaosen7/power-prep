@@ -60,6 +60,7 @@ $$I_w = I_0\cos\phi_0\qquad I_\mu = I_0\sin\phi_0\qquad R_0 = \frac{V_0}{I_w} = 
 An OC test on the LV side of a transformer gives $\given{230\ \text{V}}$, $\given{0.5\ \text{A}}$, $\given{25\ \text{W}}$. Find $R_0$ and $X_0$.
 :::given $V_0 = 230$ V, $I_0 = 0.5$ A, $W_0 = 25$ W
 :::find $R_0$, $X_0$
+:::idea Nothing on the other side, full voltage: only the iron works. The watts are the iron loss.
 :::step No-load pf. $\fx{\cos\phi_0 = W_0/(V_0I_0)}$
 $230 \times 0.5 = 115$
 $25 \div 115 = 0.217$
@@ -76,6 +77,7 @@ $230 \div 0.109 = 2110\ \Omega$
 :::step $\fx{X_0 = V_0/I_\mu}$
 $230 \div 0.488 = 471\ \Omega$
 :::answer $\ans{R_0 \approx 2.1\ \text{k}\Omega,\ X_0 \approx 471\ \Omega}$ (LV side). Iron loss = 25 W. Check with the shortcut: $230^2/25 = 52\,900/25 = 2116\ \Omega$ ✓.
+:::remember **OC: V, I, W → R₀, X₀.** LV side.
 ```
 
 ## The short-circuit test
@@ -112,6 +114,7 @@ If the test was not done at rated current: $P_{cu,FL} = W_{sc}\left(\dfrac{I_{ra
 An SC test on the HV side gives $\given{50\ \text{V}}$, $\given{10\ \text{A}}$, $\given{300\ \text{W}}$. Find $Z_{eq}$, $R_{eq}$ and $X_{eq}$ (HV side).
 :::given $V_{sc} = 50$ V, $I_{sc} = 10$ A, $W_{sc} = 300$ W
 :::find $Z_{eq}$, $R_{eq}$, $X_{eq}$
+:::idea Shorted, a few volts are enough for full current. The iron sleeps, the watts are copper loss.
 :::step $\fx{Z_{eq} = V_{sc}/I_{sc}}$
 $50 \div 10 = 5\ \Omega$
 :::step $\fx{R_{eq} = W_{sc}/I_{sc}^2}$
@@ -121,17 +124,20 @@ $300 \div 100 = 3\ \Omega$
 $5^2 - 3^2 = 25 - 9 = 16$
 $\sqrt{16} = 4\ \Omega$
 :::answer $\ans{Z_{eq} = 5\ \Omega,\ R_{eq} = 3\ \Omega,\ X_{eq} = 4\ \Omega}$. The SC power factor is $300/(50 \times 10) = 0.6$: moderate, not low.
+:::remember **SC: Z = V/I, R = W/I², X by Pythagoras.** HV side.
 ```
 
 ```example Worked example 3: SC test at 75 % current (APSC-type)
 An SC test done at $\given{75\ \%}$ of rated current gives a loss of $\given{45\ \text{W}}$. Find the full-load copper loss.
 :::given $W_{sc} = 45$ W at $I = 0.75\,I_{rated}$
 :::find $P_{cu,FL}$
+:::idea Copper loss goes with the square of the current. At 75 % current only 56 % of the loss is seen.
 :::step Copper loss goes as current squared. Square the fraction.
 $0.75^2 = 0.5625$
 :::step Scale up. $\fx{P_{cu,FL} = W_{sc}/0.5625}$
 $45 \div 0.5625 = 80$ W
 :::answer $\ans{P_{cu,FL} = 80\ \text{W}}$. Sense check: at 75 % current the loss should be a little over half the full-load loss, and $45/80 = 0.56$ ✓.
+:::remember **P_FL = W/(fraction)².**
 ```
 
 ## Putting the two tests together
@@ -144,6 +150,7 @@ OC test (LV side): $\given{200\ \text{V}}$, $\given{2\ \text{A}}$, $\given{120\ 
 Find the circuit referred to the HV side, and the % resistance and % impedance.
 :::given OC: 200 V, 2 A, 120 W (LV). SC: 100 V, 5 A, 250 W (HV). Turns ratio 10.
 :::find $R_0$, $X_0$ (HV side), $R_{eq}$, $X_{eq}$, $\varepsilon_r$, $\varepsilon_z$
+:::idea Each test shows one half of the circuit: the open test the iron branch, the short test the copper branch. Then bring both to the same side.
 :::step OC power factor.
 $200 \times 2 = 400$
 $120 \div 400 = 0.3$
@@ -169,6 +176,7 @@ $X_{eq} = \sqrt{20^2 - 10^2} = \sqrt{300} = 17.3\ \Omega$
 $250 \div 10\,000 = 0.025$
 $100 \div 2000 = 0.05$
 :::answer $\ans{R_0 = 33.3\ \text{k}\Omega,\ X_0 = 10.5\ \text{k}\Omega,\ R_{eq} = 10\ \Omega,\ X_{eq} = 17.3\ \Omega\ \text{(HV side)};\ \varepsilon_r = 2.5\ \%,\ \varepsilon_z = 5\ \%}$. Iron loss 120 W and full-load copper loss 250 W are now known too, which is all lesson 6 needs for efficiency.
+:::remember **LV to HV: × a².** ε_z = V_sc/V_rated.
 ```
 
 ## Choosing the meters
@@ -188,6 +196,7 @@ Each test has an unusual power factor, and that decides the wattmeter.
 A $\given{440/220\ \text{V}}$, $\given{5\ \text{kVA}}$ transformer is to be tested. Available: W1 300 V, 5 A, LPF; W2 300 V, 15 A, LPF; W3 100 V, 15 A, HPF; W4 100 V, 5 A, HPF. Which wattmeter for the OC test, and which for the SC test?
 :::given ratings of the four wattmeters
 :::find wattmeter for OC, wattmeter for SC
+:::idea Ask of each test: what voltage, what current, what power factor? The meter must just fit all three.
 :::step OC test: on the LV (220 V) side at rated voltage. Voltage range needed:
 at least 220 V → 300 V meters only (W1 or W2)
 :::step OC current is tiny: rated LV current is $5000 \div 220 = 22.7$ A, and $I_0$ is 2 to 5 % of it.
@@ -203,6 +212,7 @@ $0.10 \times 440 = 44$ V → a 100 V range is enough
 :::step Moderate pf → ordinary (HPF) meter.
 W3 (100 V, 15 A, HPF)
 :::answer $\ans{\text{W1 for the OC test, W3 for the SC test}}$
+:::remember **OC: full volts, small current, LPF. SC: few volts, full current, ordinary pf.**
 ```
 
 ## Two more tests worth knowing

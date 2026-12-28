@@ -18,15 +18,18 @@ $$A^{-1} = -\frac{1}{c_n}\left(A^{n-1} + c_1A^{n-2} + \dots + c_{n-1}I\right) \q
 $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$. Write $A^2$ as $\alpha A + \beta I$.
 :::given trace $= 5$, $|A| = 4 - 6 = -2$
 :::find $\find{\alpha}$, $\find{\beta}$
+:::idea A matrix obeys its own equation. So put A in place of λ.
 :::step $\fx{A^2 = (\text{tr}A)A - |A|I}$
 $A^2 = 5A + 2I$
 :::answer $\ans{A^2 = 5A + 2I}$. Check one element: $(A^2)_{11} = 1 + 6 = 7$ and $5 \cdot 1 + 2 = 7$.
+:::remember **A² = (tr)A − |A|I.**
 ```
 
 ```example Worked example 2: A³ (GATE 2012 style)
 $A = \begin{bmatrix} -5 & -3 \\ 2 & 0 \end{bmatrix}$. Find $A^3$ in terms of $A$ and $I$.
 :::given trace $= -5$, $|A| = 0 - (-6) = 6$
 :::find $\find{A^3}$
+:::idea Each time A² comes, replace it.
 :::step Characteristic equation.
 $\lambda^2 + 5\lambda + 6 = 0$
 :::step Cayley-Hamilton.
@@ -36,12 +39,14 @@ $A^3 = -5A^2 - 6A$
 :::step Put in $A^2$.
 $A^3 = -5(-5A - 6I) - 6A = 25A + 30I - 6A$
 :::answer $\ans{A^3 = 19A + 30I}$
+:::remember **Powers fall down to A and I.**
 ```
 
 ```example Worked example 3: a high power using eigenvalues (GATE 2007 style)
 $A = \begin{bmatrix} -3 & 2 \\ -1 & 0 \end{bmatrix}$. Write $A^9 = \alpha A + \beta I$.
 :::given trace $= -3$, $|A| = 0 + 2 = 2$
 :::find $\find{\alpha}$, $\find{\beta}$
+:::idea For a high power use the eigenvalues; two of them give two equations.
 :::step Characteristic equation.
 $\lambda^2 + 3\lambda + 2 = 0$, so $\lambda = -1, -2$
 :::step $\fx{\lambda^9 = \alpha\lambda + \beta}$ at $\lambda = -1$.
@@ -53,12 +58,14 @@ $-511 = -\alpha$, so $\alpha = 511$
 :::step Back into the first.
 $\beta = -1 + 511 = 510$
 :::answer $\ans{A^9 = 511A + 510I}$. This trick works for any power when the eigenvalues are distinct.
+:::remember **λⁿ = αλ + β for each λ.**
 ```
 
 ```example Worked example 4: the inverse from the characteristic equation (GATE 2008 style)
 The characteristic equation of a $3 \times 3$ matrix $P$ is $\lambda^3 + \lambda^2 + 2\lambda + 1 = 0$. Find $P^{-1}$.
 :::given $\given{P^3 + P^2 + 2P + I = O}$ (Cayley-Hamilton)
 :::find $\find{P^{-1}}$
+:::idea The constant term has an I, so the inverse can be taken out.
 :::step Move $I$ across.
 $P^3 + P^2 + 2P = -I$
 :::step Take out $P$.
@@ -66,12 +73,14 @@ $P(P^2 + P + 2I) = -I$
 :::step Multiply both sides by $P^{-1}$ on the left.
 $P^2 + P + 2I = -P^{-1}$
 :::answer $\ans{P^{-1} = -(P^2 + P + 2I)}$
+:::remember **Multiply by P⁻¹.**
 ```
 
 ```example Worked example 5: find unknown constants (GATE 2022 style)
 $A = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 4 & -2 \\ 0 & 1 & 1 \end{bmatrix}$ satisfies $6A^{-1} = A^2 + cA + dI$. Find $c + d$.
 :::given $\given{A}$
 :::find $\find{c + d}$
+:::idea Write the equation, multiply by A⁻¹, compare.
 :::step Trace.
 $1 + 4 + 1 = 6$
 :::step Diagonal minors: $(4 + 2) + (1 - 0) + (4 - 0)$.
@@ -85,6 +94,7 @@ $6A^{-1} = A^2 - 6A + 11I$
 :::step So $c = -6$, $d = 11$.
 $c + d = 5$
 :::answer $\ans{c + d = 5}$
+:::remember **c = −trace, d = minors.**
 ```
 
 ```remember

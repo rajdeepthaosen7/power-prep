@@ -81,6 +81,7 @@ So the z-transform is just the list of samples, each one tied to a **label** $z^
 ```example Reading samples off X(z)
 :::given $\given{X(z) = 3 + z^{-1} + 2z^{-2}}$
 :::find $\find{x[n]}$ and where the sum converges
+:::idea z⁻¹ is only a label: "one sample later".
 :::step The term with $z^{0}$ is sample $n = 0$
 $x[0] = 3$
 :::step The term with $z^{-1}$ is sample $n = 1$
@@ -90,6 +91,7 @@ $x[2] = 2$
 :::step Where can the sum fail? $z^{-1} = 1/z$ and $z^{-2} = 1/z^2$ blow up only at $z = 0$
 fails only at $z = 0$
 :::answer $\ans{x[n] = \{3, 1, 2\}}$ at $n = 0, 1, 2$; it converges for every $z$ except $z = 0$. A list with a finite number of samples is a finite sum, so it can only fail where a single term blows up.
+:::remember **The factor at z⁻ⁿ is x[n].**
 ```
 
 ## The one tool we need: the geometric series
@@ -144,6 +146,7 @@ $X(z)$ is infinite at $z = a$ (the bottom becomes zero). Such a point is called 
 ```example Signals that grow
 :::given $\given{x[n] = 3^n u[n]}$
 :::find $\find{X(z)}$ and its ROC
+:::idea The brake 1/z must be stronger than the growth 3ⁿ.
 :::step Match with $a^n u[n]$
 $a = 3$
 :::step Use the pair
@@ -151,11 +154,13 @@ $X(z) = \dfrac{z}{z - 3}$
 :::step ROC: $|z| > |a|$
 $|z| > 3$
 :::answer $\ans{X(z) = \dfrac{z}{z-3},\ |z| > 3}$. The unit circle ($|z| = 1$) is **not** in the ROC, so this signal has no DTFT; that fits, since $3^n$ grows without limit. Trap: $|z| < 3$ belongs to the left-sided signal $-3^n u[-n-1]$ (Pair 4 below).
+:::remember **aⁿu[n] → z/(z − a), |z| > |a|.**
 ```
 
 ```example A sign that flips
 :::given $\given{x[n] = (-0.5)^n u[n] = 1, -0.5, 0.25, -0.125, \dots}$
 :::find $\find{X(z)}$
+:::idea A negative a flips the sign each time.
 :::step Match with $a^n u[n]$
 $a = -0.5$
 :::step Put it in $\dfrac{z}{z-a}$
@@ -163,6 +168,7 @@ $\dfrac{z}{z - (-0.5)} = \dfrac{z}{z + 0.5}$
 :::step ROC: $|z| > |-0.5|$
 $|z| > 0.5$
 :::answer $\ans{\dfrac{z}{z + 0.5},\ |z| > 0.5}$. A pole on the **negative** real axis means a sign that flips every sample. Trap: $\dfrac{z}{z + 1}$ is $(-1)^n u[n]$, not the step.
+:::remember **z − (−0.5) = z + 0.5.**
 ```
 
 ### Pair 4: the left-sided exponential $-a^n u[-n-1]$: same formula, different ROC
@@ -229,6 +235,7 @@ Both have ROC $|z| > 1$ (both exponentials have $|a| = 1$). The poles sit **on t
 ```example Check the cosine pair with a simple case
 :::given $\given{x[n] = \cos(\pi n/2)\,u[n] = 1, 0, -1, 0, 1, \dots}$
 :::find $\find{X(z)}$, and check it against the samples
+:::idea Use the pair, then divide out to see the samples.
 :::step $\cos\omega_0 = \cos(\pi/2)$
 $0$
 :::step Top: $z(z - 0)$
@@ -240,6 +247,7 @@ $\dfrac{1}{1 + z^{-2}}$
 :::step Geometric series with $q = -z^{-2}$
 $1 - z^{-2} + z^{-4} - z^{-6} + \dots$
 :::answer $\ans{X(z) = \dfrac{z^2}{z^2 + 1}}$, ROC $|z| > 1$. Reading the labels: $x[0] = 1$, $x[2] = -1$, $x[4] = 1$, odd samples 0. Exactly $1, 0, -1, 0, 1$ ✓.
+:::remember **cos: z(z − cos ω₀)/(z² − 2z cos ω₀ + 1).**
 ```
 
 Every pair is now derived, so here is the table for revision:
@@ -284,6 +292,7 @@ The picture makes it obvious: every sample moves $k$ coaches down the train, so 
 ```example Delay through a system
 :::given $\given{X(z) = 1 + 2z^{-1} + z^{-2}}$; the system has $\given{h[n] = \delta[n - 4]}$
 :::find $\find{y[3]}$
+:::idea z⁻⁴ means: everything four places later.
 :::step Read $x$ from the powers of $z^{-1}$
 $x = \{1, 2, 1\}$ at $n = 0, 1, 2$
 :::step $H(z) = z^{-4}$, so $Y(z) = z^{-4}X(z)$
@@ -293,11 +302,13 @@ $y = \{1, 2, 1\}$ at $n = 4, 5, 6$
 :::step There is no $z^{-3}$ term
 $y[3] = 0$
 :::answer $\ans{y[3] = 0}$. Sense check: a system that only delays by 4 has nothing to show before $n = 4$. Trap: delaying by 3 instead of 4.
+:::remember **First output at n = 4.**
 ```
 
 ```example Does a delay change the ROC?
 :::given $\given{x[n] = (1/4)^n u[n]}$, delayed by $k > 0$
 :::find $\find{\text{ROC of } x[n - k]}$
+:::idea Sliding later does not change how fast it dies.
 :::step Transform of $x$: pole at $\tfrac14$
 $\dfrac{1}{1 - \frac14 z^{-1}},\ |z| > \tfrac14$
 :::step Delay multiplies by $z^{-k}$
@@ -305,6 +316,7 @@ $\dfrac{z^{-k}}{1 - \frac14 z^{-1}}$
 :::step $z^{-k}$ only adds trouble at $z = 0$, which is already outside $|z| > \tfrac14$
 ROC unchanged
 :::answer $\ans{|z| > 1/4}$. The delayed signal still runs forward in time, so its ROC is still outside the pole at $\tfrac14$. Trap: $|z| > 4$ uses $1/(1/4)$; the pole is at $\tfrac14$, not 4. (An **advance**, $k < 0$, would instead remove $z = \infty$ from the ROC, because $z^{|k|}$ blows up there.)
+:::remember **ROC stays, only z = 0 may be lost.**
 ```
 
 ### Multiply by $a^n$: the z-plane is stretched
@@ -316,6 +328,7 @@ Wherever $X$ had $z$, write $z/a$. A pole of $X$ at $z = p$ moves to $z = ap$, a
 ```example Get a^n u[n] from the step
 :::given $\given{u[n] \leftrightarrow \dfrac{z}{z-1}}$, $|z| > 1$
 :::find $\find{(0.5)^n u[n]}$
+:::idea A factor aⁿ stretches the z-plane.
 :::step Replace $z$ by $z/0.5 = 2z$
 $\dfrac{2z}{2z - 1}$
 :::step Divide top and bottom by 2
@@ -323,6 +336,7 @@ $\dfrac{z}{z - 0.5}$
 :::step ROC: $|2z| > 1$
 $|z| > 0.5$
 :::answer $\ans{\dfrac{z}{z - 0.5},\ |z| > 0.5}$: the same as Pair 3 ✓. In the same way, $r^n\cos(\omega_0 n)u[n]$ (a dying wave) has its poles pulled in from the unit circle to radius $r$.
+:::remember **aⁿx[n] → X(z/a).**
 ```
 
 ### Multiply by $n$: differentiate
@@ -360,6 +374,7 @@ So the long flip-and-slide of convolution becomes one multiplication. $H(z) = Y(
 ```example Convolution by multiplying polynomials
 :::given $\given{x = \{1, 1\}}$, $\given{h = \{1, 2\}}$, both starting at $n = 0$
 :::find $\find{y = x * h}$
+:::idea Convolving is multiplying two polynomials, like school.
 :::step Write the transforms
 $X = 1 + z^{-1}$, $H = 1 + 2z^{-1}$
 :::step Multiply: $1\times(1 + 2z^{-1})$
@@ -369,6 +384,7 @@ $z^{-1} + 2z^{-2}$
 :::step Add
 $Y = 1 + 3z^{-1} + 2z^{-2}$
 :::answer $\ans{y = \{1, 3, 2\}}$. Check by direct convolution: $y[1] = x[0]h[1] + x[1]h[0] = 2 + 1 = 3$ ✓. Convolving short sequences is just multiplying polynomials in $z^{-1}$.
+:::remember **Collect equal powers.**
 ```
 
 ### Accumulation (running sum)
@@ -416,6 +432,7 @@ $$x[\infty] = \lim_{z\to1}(z - 1)X(z)$$
 ```example Both theorems on one signal
 :::given $\given{X(z) = \dfrac{z}{(z-1)(z-0.5)}}$, causal
 :::find $\find{x[0]}$ and $\find{x[\infty]}$
+:::idea Large z for the start, z = 1 for the end.
 :::step Initial value: for large $z$ the top grows like $z$, the bottom like $z^2$
 $X(z) \approx \dfrac{z}{z^2} = \dfrac1z \to 0$
 :::step So
@@ -427,6 +444,7 @@ $\dfrac{1}{1 - 0.5} = \dfrac{1}{0.5}$
 :::step Divide
 $2$
 :::answer $\ans{x[0] = 0,\ x[\infty] = 2}$. The picture above shows this very signal: it starts at 0 and climbs to 2 ✓.
+:::remember **End: (z − 1)X at z = 1, only if the rest is inside the circle.**
 ```
 
 ```watchout
@@ -464,6 +482,7 @@ The **cover-up** rule finds each $A$: to get the number over $(z - a)$, cover up
 ```example Partial fractions
 :::given $\given{X(z) = \dfrac{z}{(z - 1)(z - 0.5)}}$, causal
 :::find $\find{x[n]}$
+:::idea First divide by z, so that a z is left for the table.
 :::step Divide by $z$
 $\dfrac{X(z)}{z} = \dfrac{1}{(z - 1)(z - 0.5)} = \dfrac{A}{z - 1} + \dfrac{B}{z - 0.5}$
 :::step $A$: cover up $(z - 1)$, put $z = 1$
@@ -475,11 +494,13 @@ $X(z) = \dfrac{2z}{z - 1} - \dfrac{2z}{z - 0.5}$
 :::step Causal, so both terms are right-sided: use Pairs 2 and 3
 $x[n] = 2u[n] - 2(0.5)^n u[n]$
 :::answer $\ans{x[n] = 2(1 - 0.5^n)u[n]}$ (rises to 2). Checks: $x[0] = 2(1 - 1) = 0$ ✓ (initial value theorem); $x[\infty] = 2$ ✓ (final value theorem).
+:::remember **X/z, cover-up, times z.**
 ```
 
 ```example Partial fractions, two decaying terms
 :::given $\given{X(z) = \dfrac{3z^2 - z}{(z - 0.5)(z - 0.25)}}$, causal
 :::find $\find{x[n]}$
+:::idea The same way with two decaying ones.
 :::step Divide by $z$
 $\dfrac{X(z)}{z} = \dfrac{3z - 1}{(z - 0.5)(z - 0.25)}$
 :::step $A$: cover up $(z - 0.5)$, put $z = 0.5$; top: $3\times0.5 - 1$
@@ -497,16 +518,19 @@ $B = 1$
 :::step Multiply back by $z$ and read the table
 $x[n] = 2(0.5)^n u[n] + (0.25)^n u[n]$
 :::answer $\ans{x[n] = [2(0.5)^n + (0.25)^n]u[n]}$. Check: $x[0] = 2 + 1 = 3$, and $\lim_{z\to\infty}X(z) = 3z^2/z^2 = 3$ ✓.
+:::remember **Check: x[0] = X at z → ∞.**
 ```
 
 ```example A repeated pole
 :::given $\given{X(z) = \dfrac{z}{(z - 0.5)^2}}$, causal
 :::find $\find{x[n]}$
+:::idea A double pole brings a factor n.
 :::step Pair 5 is $\dfrac{az}{(z - a)^2} \leftrightarrow n\,a^n u[n]$; here $a = 0.5$, so we need $0.5z$ on top
 $\dfrac{z}{(z-0.5)^2} = 2\times\dfrac{0.5z}{(z - 0.5)^2}$
 :::step Read Pair 5
 $x[n] = 2n(0.5)^n u[n]$
 :::answer $\ans{x[n] = 2n(0.5)^n u[n]}$: 0, 1, 1, 0.75, 0.5, … Check by the initial value theorem: $X \approx z/z^2 \to 0$, so $x[0] = 0$ ✓.
+:::remember **naⁿ ↔ az/(z − a)².**
 ```
 
 ### Way 3: long division (power series)
@@ -518,6 +542,7 @@ Since $X(z) = x[0] + x[1]z^{-1} + x[2]z^{-2} + \dots$, we can simply **divide** 
 ```example Long division, one step at a time
 :::given $\given{X(z) = \dfrac{z}{(z - 1)(z - 0.5)} = \dfrac{z}{z^2 - 1.5z + 0.5}}$, causal
 :::find $\find{x[0], x[1], x[2], x[3]}$
+:::idea Ordinary long division gives the samples one by one.
 :::step First term of the quotient: $z \div z^2$
 $z^{-1}$
 :::step Multiply it by the divisor
@@ -535,6 +560,7 @@ $1.75z^{-3}$
 :::step Quotient so far
 $X(z) = 0 + z^{-1} + 1.5z^{-2} + 1.75z^{-3} + \dots$
 :::answer $\ans{x[0] = 0,\ x[1] = 1,\ x[2] = 1.5,\ x[3] = 1.75}$. Check with the partial-fraction answer $2(1 - 0.5^n)$: $n = 3$ gives $2(1 - 0.125) = 1.75$ ✓.
+:::remember **Good when only the first few are asked.**
 ```
 
 For a **left-sided** signal (ROC inside a circle), divide the other way, so the answer comes out in **rising** powers of $z$ ($z^1, z^2, \dots$), which are the samples at $n = -1, -2, \dots$.

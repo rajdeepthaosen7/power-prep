@@ -13,11 +13,13 @@ A definite integral $\int_a^b f(x)\,dx$ is the signed area under the curve from 
 Find $\displaystyle\int_0^1 x e^{2x}\,dx$.
 :::given $u = x$ (algebraic), $v = e^{2x}$ (exponential)
 :::find the value
+:::idea One part becomes simpler when differentiated: x. The other is easy to integrate.
 :::step By parts.
 $\left[x\dfrac{e^{2x}}{2}\right]_0^1 - \displaystyle\int_0^1 \dfrac{e^{2x}}{2}dx$
 :::step First part: $\dfrac{e^2}{2}$. Second part: $\left[\dfrac{e^{2x}}{4}\right]_0^1 = \dfrac{e^2 - 1}{4}$.
 $\dfrac{e^2}{2} - \dfrac{e^2 - 1}{4}$
 :::answer $\ans{\dfrac{e^2 + 1}{4} \approx 2.10}$
+:::remember **∫uv = u∫v − ∫(u′∫v).**
 ```
 
 ## Properties that save time
@@ -36,53 +38,63 @@ $\dfrac{e^2}{2} - \dfrac{e^2 - 1}{4}$
 Find $\displaystyle\int_{-\pi}^{\pi} x^2\sin x\,dx$.
 :::given $x^2$ is even, $\sin x$ is odd
 :::find the value
+:::idea Left and right cancel.
 :::step Even $\times$ odd is odd, and the limits are symmetric.
 the area left of 0 cancels the area right of 0
 :::answer $\ans{0}$, without integrating.
+:::remember **Odd function, symmetric limits: 0.**
 ```
 
 ```example Worked example 3: the a + b − x trick
 Find $I = \displaystyle\int_0^{\pi/2} \dfrac{\sin x}{\sin x + \cos x}dx$.
 :::given $a + b - x = \tfrac\pi2 - x$ turns $\sin$ into $\cos$
 :::find $\find{I}$
+:::idea Read it from the other end and add both; everything becomes 1.
 :::step Replace $x$ by $\tfrac\pi2 - x$.
 $I = \displaystyle\int_0^{\pi/2} \dfrac{\cos x}{\cos x + \sin x}dx$
 :::step Add the two forms of $I$.
 $2I = \displaystyle\int_0^{\pi/2} 1\,dx = \dfrac\pi2$
 :::answer $\ans{I = \dfrac\pi4}$
+:::remember **x → a + b − x. Result (b − a)/2.**
 ```
 
 ```example Worked example 4: an average with product-to-sum
 Find $\dfrac{1}{2\pi}\displaystyle\int_0^{2\pi} \sin(t - \tau)\cos\tau\,d\tau$ for a fixed $t$.
 :::given $\given{\sin A\cos B = \tfrac12[\sin(A + B) + \sin(A - B)]}$ with $A = t - \tau$, $B = \tau$
 :::find the value
+:::idea Make a sum of the product; over a full turn only the constant stays.
 :::step Rewrite the integrand.
 $\tfrac12[\sin t + \sin(t - 2\tau)]$
 :::step Over a full period of $\tau$, $\sin(t - 2\tau)$ averages to 0; $\sin t$ is a constant.
 $\dfrac{1}{2\pi} \cdot \tfrac12 \cdot 2\pi\sin t$
 :::answer $\ans{\tfrac12\sin t}$
+:::remember **Average of any sine over a full period: 0.**
 ```
 
 ```example Worked example 5: the integral of the fractional part
 $[x]$ is the largest integer $\le x$. Find $\displaystyle\int_{0}^{2} (x - [x])\,dx$.
 :::given $x - [x]$ is a sawtooth: it rises from 0 to 1 on each unit interval, then drops
 :::find the area
+:::idea A row of equal triangles.
 :::step Each unit interval is a triangle of base 1 and height 1.
 area $\tfrac12$ each
 :::step Two such intervals.
 $2 \times \tfrac12$
 :::answer $\ans{1}$. Any interval of length 1 gives $\tfrac12$, wherever it starts.
+:::remember **½ for each unit.**
 ```
 
 ```example Worked example 6: distance and displacement
 A particle moves with velocity $v = \cos t$ m/s from $t = 0$. Find the displacement and the distance covered by $t = \pi$.
 :::given displacement $= \int v\,dt$, distance $= \int |v|\,dt$
 :::find both
+:::idea Displacement: where you are. Distance: how far you walked.
 :::step Displacement.
 $\int_0^{\pi}\cos t\,dt = [\sin t]_0^\pi = 0$
 :::step Distance: $v > 0$ up to $\tfrac\pi2$, then $v < 0$. Split.
 $\int_0^{\pi/2}\cos t\,dt + \int_{\pi/2}^{\pi}(-\cos t)\,dt = 1 + 1$
 :::answer $\ans{\text{displacement } 0 \text{ m, distance } 2 \text{ m}}$. The particle went 1 m out and came back.
+:::remember **Distance = ∫|v|. Split where v = 0.**
 ```
 
 ## Area
@@ -99,22 +111,26 @@ $\int_0^{\pi/2}\cos t\,dt + \int_{\pi/2}^{\pi}(-\cos t)\,dt = 1 + 1$
 Find the area between $y = x$ and $y = x^2$.
 :::given the curves meet where $x = x^2$
 :::find the area
+:::idea Upper minus lower, between the meeting points.
 :::step Meeting points.
 $x = 0, \; x = 1$
 :::step Between them $x > x^2$ (try $x = 0.5$: $0.5 > 0.25$).
 $\int_0^1 (x - x^2)\,dx = \tfrac12 - \tfrac13$
 :::answer $\ans{\tfrac16}$
+:::remember **∫(upper − lower)dx.**
 ```
 
 ```example Worked example 8: area of a cardioid
 Find the area inside $r = 1 + \cos\theta$.
 :::given $\given{A = \tfrac12\int_0^{2\pi} r^2\,d\theta}$
 :::find $\find{A}$
+:::idea Thin slices like a pizza from the centre.
 :::step Expand $r^2$.
 $1 + 2\cos\theta + \cos^2\theta$
 :::step Over $0$ to $2\pi$: $\int 1 = 2\pi$, $\int\cos\theta = 0$, $\int\cos^2\theta = \pi$.
 $2\pi + 0 + \pi = 3\pi$
 :::answer $\ans{A = \tfrac12 \times 3\pi = \tfrac{3\pi}{2} \approx 4.71}$
+:::remember **½∫r²dθ.**
 ```
 
 ```remember

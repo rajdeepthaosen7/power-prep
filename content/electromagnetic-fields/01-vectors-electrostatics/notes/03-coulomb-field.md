@@ -19,9 +19,11 @@
 Three point charges Q, 2Q and 3Q act on one another. The force on 3Q is $3\vec F$ and the force on 2Q is $2\vec F$. Find the force on Q.
 :::given $\given{\vec F_{3Q} = 3\vec F},\ \given{\vec F_{2Q} = 2\vec F}$
 :::find $\vec F_Q$
+:::idea Three people pull each other on ice: the group as a whole does not move. So all forces add to zero.
 :::step The forces are only between the three charges, so they add to zero.
 $\vec F_Q + 2\vec F + 3\vec F = 0$
 :::answer $\ans{\vec F_Q = -5\vec F}$
+:::remember **Inner forces cancel (action = reaction).**
 ```
 
 ## Electric field intensity
@@ -37,6 +39,7 @@ $\vec F_Q + 2\vec F + 3\vec F = 0$
 A charge of $+1\ \mu$C sits at $(-1, 1, 1)$ m. Find $\vec E$ at $(1, 1, 0)$.
 :::given $\given{Q = 10^{-6}\ \text{C at } (-1, 1, 1)},\ \given{P(1, 1, 0)}$
 :::find $\vec E$
+:::idea Draw the arrow from the charge to the point. Its length gives the strength, its direction the direction.
 :::step Vector from the charge to P.
 $\vec R = (1 - (-1))\vec a_x + (1 - 1)\vec a_y + (0 - 1)\vec a_z = 2\vec a_x - \vec a_z$
 :::step Its length.
@@ -44,12 +47,14 @@ $|\vec R| = \sqrt{4 + 1} = \sqrt 5$
 :::step Put into $\vec E = \dfrac{Q\vec R}{4\pi\varepsilon_0|\vec R|^3}$; $|\vec R|^3 = 5\sqrt 5$.
 $\vec E = \dfrac{10^{-6}(2\vec a_x - \vec a_z)}{4\pi\varepsilon_0 \times 5\sqrt 5}$
 :::answer $\ans{\vec E = \dfrac{10^{-6}}{20\sqrt 5\,\pi\varepsilon_0}(2\vec a_x - \vec a_z)\ \text{V/m}}$
+:::remember **E = kQ·R/|R|³. The cube, as R is not yet a unit vector.**
 ```
 
 ```example Worked example 3: where is the field zero?
 Charges $-5Q$ and $+2Q$ are 50 cm apart. Where on the line through them is the field zero?
 :::given $\given{-5Q},\ \given{+2Q},\ \given{d = 0.5\ \text{m}}$
 :::find the zero-field point
+:::idea Between plus and minus both fields point the same way. Outside they oppose, and the zero lies near the weaker charge, so that nearness makes up for size.
 :::step Between unlike charges the two fields point the same way (towards $-5Q$), so they cannot cancel there.
 not between them
 :::step Outside, the point must be nearer the **smaller** charge, so that its field can match the larger charge's field.
@@ -58,6 +63,7 @@ beyond $+2Q$
 $\sqrt{5}\,x = \sqrt{2}\,(0.5 + x) \Rightarrow x = \dfrac{0.707}{2.236 - 1.414} \approx 0.86$ m
 :::answer $\ans{\text{about 0.86 m beyond the } +2Q \text{ charge}}$
 Rule: for unlike charges the zero is outside, on the side of the smaller charge; for like charges it is between them, nearer the smaller one.
+:::remember **Unlike: outside, beside the smaller. Like: between.**
 ```
 
 ## Fields of standard charge shapes
@@ -82,6 +88,7 @@ Rule: for unlike charges the zero is outside, on the side of the smaller charge;
 Charges $Q$ at $(-1, 0, 0)$, $Q$ at $(1, 0, 0)$ and $\alpha Q$ at $(0, -1, 0)$. Find $\alpha$ so that $\vec E = 0$ at $(0, 0.5, 0)$.
 :::given $\given{Q, Q, \alpha Q}$, point $\given{(0, 0.5, 0)}$
 :::find $\alpha$
+:::idea The two equal charges push up together; sideways they cancel. The third, farther off, must pull down just as much.
 :::step Each $Q$ is at distance $\sqrt{1 + 0.25} = \sqrt{1.25}$; their x-parts cancel and each y-part is $\dfrac{kQ \times 0.5}{(1.25)^{3/2}}$.
 $E_{y,\,\text{both}} = \dfrac{kQ}{(1.25)^{3/2}} = \dfrac{kQ}{1.398} = 0.716\,kQ$ (along $+y$)
 :::step The charge $\alpha Q$ is 1.5 m below the point; its field along $+y$ is
@@ -89,6 +96,7 @@ $\dfrac{k\alpha Q}{1.5^2} = 0.444\,k\alpha Q$
 :::step Add and set to zero.
 $0.716 + 0.444\alpha = 0 \Rightarrow \alpha = -1.61$
 :::answer $\ans{\alpha \approx -1.6}$ (the third charge must be negative, to pull the field back down)
+:::remember **Symmetry first, then only one direction is left.**
 ```
 
 ```watchout

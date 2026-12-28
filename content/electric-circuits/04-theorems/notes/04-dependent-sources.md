@@ -28,6 +28,7 @@ Let us prove it with numbers: solve a circuit directly, then by superposition do
 A 20 V source with 4 Ω in series feeds node A. A 4 A current source pushes current into A. From A to ground: a 2 Ω resistor carrying $i_x$ (downward), and a dependent current source that draws $0.5\,i_x$ from A to ground.
 :::find
 $i_x$ directly, by superposition (keeping the dependent source), and by the wrong way (killing it).
+:::idea A dependent source is a servant: it works whenever its master is there. If you send it home in superposition, the answer is wrong.
 :::step Direct: KCL at A (out through 4 Ω + out through 2 Ω + out through the dependent source = 4 A in), with $i_x = V_A/2$
 $\dfrac{V_A - 20}{4} + \dfrac{V_A}{2} + 0.5\times\dfrac{V_A}{2} = 4$
 :::step Collect: $0.25V_A + 0.5V_A + 0.25V_A$
@@ -58,6 +59,7 @@ $i_x = 4\times\dfrac{4}{6} = 2.67$ A
 $3.33 + 2.67 = 6$ A ✗
 :::answer
 $i_x = 4.5$ A. Keeping the dependent source in each sub-circuit gives the right answer; removing it gives 6 A, which is simply wrong.
+:::remember **Switch off only independent sources.**
 ```
 
 ![Superposition with a dependent source: in each one-source circuit the 0.5 ix source stays; only the independent 20 V and 4 A sources are switched off](fig:ec4-dep-keep)
@@ -88,6 +90,7 @@ Remember the line from lesson 3: at the terminals, $V = V_{oc} - R_{Th}I$. $R_{T
 A 5 A current source and a 10 Ω resistor are in parallel between node P and ground (b). From P, a 2 Ω resistor and a dependent voltage source $3i_x$ are in series up to terminal a. $i_x$ is the current flowing **into** terminal a and down through 2 Ω, the source and 10 Ω. The source's voltage $3i_x$ adds to the drop in the same direction as the 2 Ω drop.
 :::find
 $V_{Th}$ and $R_{Th}$ at a–b.
+:::idea For R_Th one cannot simply look, because the servant works on. So push a test current in and see how much voltage it needs.
 :::step Open circuit: nothing flows into a
 $i_x = 0$, so the dependent source gives $3\times0 = 0$ V and the 2 Ω has no drop
 :::step All 5 A flows through 10 Ω
@@ -104,6 +107,7 @@ $V = 15I$
 $R_{Th} = V/I = 15\ \Omega$
 :::answer
 50 V in series with 15 Ω. If you wrongly switch off the dependent source you get only $2 + 10 = 12\ \Omega$.
+:::remember **R_Th = V_test/I_test.**
 ```
 
 Now a twist: what if the controlling current is **not** the terminal current? Then the dependent source is alive even with the terminals open. GATE 2021 asked exactly this shape.
@@ -113,6 +117,7 @@ Now a twist: what if the controlling current is **not** the terminal current? Th
 A 4 A current source and a 5 Ω resistor are in parallel between node P and ground (b); $i_1$ is the current **down through the 5 Ω**. From P, a dependent voltage source $2i_1$ (+ on the side away from P) and then a 1 Ω resistor lead to terminal a.
 :::find
 $V_{Th}$, $R_{Th}$, and a check by $V_{oc}/I_{sc}$.
+:::idea With the output open, the control current still flows inside, so the servant adds its part to V_Th as well.
 :::step Open circuit: no current in the 1 Ω or the dependent source, so all 4 A goes down the 5 Ω
 $i_1 = 4$ A
 :::step Voltage of P
@@ -141,6 +146,7 @@ $i_1 = 4/8 = 0.5$ A, so $I_{sc} = 7\times0.5 = 3.5$ A
 $28/3.5 = 8\ \Omega$ ✓
 :::answer
 28 V in series with 8 Ω, found two ways. Killing the dependent source would give $5 + 1 = 6\ \Omega$ and 20 V: both wrong.
+:::remember **Check: V_oc/I_sc must give the same R.**
 ```
 
 ## A dependent source that acts like a resistor
@@ -161,6 +167,7 @@ The same idea explains the transistor "emitter follower" trick, which GATE likes
 Between node 1 and node 2: a 200 Ω resistor; a path of 5 kΩ in which current $i_b$ flows from node 2 into node 1; and a dependent current source $49\,i_b$ that pushes current from node 2 into node 1.
 :::find
 The resistance seen between nodes 1 and 2.
+:::idea For each unit that goes through the 5 kΩ, the servant takes 49 more. So the path looks fifty times easier.
 :::step Apply a test voltage $V$ at node 1 (node 2 = 0 V). Current in the 5 kΩ path, from 2 to 1
 $i_b = -\dfrac{V}{5000}$
 :::step The path and the source together carry $(1 + 49)i_b$ from 2 into 1, so the current leaving node 1 through them is
@@ -173,6 +180,7 @@ $I = \dfrac{V}{100} + \dfrac{V}{200} = \dfrac{3V}{200}$
 $\dfrac{200}{3} = 66.7\ \Omega$
 :::answer
 66.7 Ω. The 5 kΩ path looks like $5000/50 = 100\ \Omega$, and 100 Ω in parallel with 200 Ω is 66.7 Ω ✓. Ignoring the source would give about 192 Ω.
+:::remember **R divided by (1 + β).**
 ```
 
 ## Negative Thevenin resistance
@@ -186,6 +194,7 @@ A normal network's line **falls**: draw more current, and the terminal voltage d
 A 5 Ω resistor is connected across terminals a–b. A dependent current source pushes $0.3\,v_{ab}$ amperes **into** terminal a (from b), where $v_{ab}$ is the voltage of a above b.
 :::find
 $R_{Th}$.
+:::idea The servant pushes in more than the resistor takes away. So current comes out against the voltage: a resistance below zero.
 :::step No independent source, so use a test voltage $V$ at a–b. Current taken by the 5 Ω
 $V/5 = 0.2V$
 :::step The dependent source supplies into a
@@ -196,6 +205,7 @@ $I = 0.2V - 0.3V = -0.1V$
 $\dfrac{V}{-0.1V} = -10\ \Omega$
 :::answer
 $-10\ \Omega$. The dependent source pushes in more current than the resistor can take, so the network sends current back out.
+:::remember **Negative R: the source gives energy.**
 ```
 
 A negative resistance gives out power, so it needs a hidden energy supply: the battery of the transistor or op-amp that the dependent source models. Oscillators use it to cancel the losses of a tuned circuit.
@@ -216,6 +226,7 @@ Thevenin/Norton thinking also explains an op-amp circuit: a load placed **inside
 $V$ is divided by $R_1$ and $R_2$ and fed to the + input. The load is in the feedback path (output to − input); a resistor $r$ goes from the − input to ground.
 :::find
 What the circuit is, seen by the load.
+:::idea The op-amp holds both inputs at the same height. So the voltage on r is fixed, and with it the current, and all of it comes through the load.
 :::step + input voltage (divider; no current enters the input)
 $V_+ = \dfrac{R_2}{R_1 + R_2}V$
 :::step Virtual short: the − input is also at $V_+$, so the voltage across $r$ is
@@ -226,6 +237,7 @@ $I = \dfrac{V_+}{r}$
 $I_{load} = \dfrac{R_2}{R_1 + R_2}\cdot\dfrac{V}{r}$
 :::answer
 The load current does not depend on the load: the circuit is a **current source** of $\dfrac{R_2V}{(R_1+R_2)r}$ (Norton form with $R_N = \infty$). It is also called a voltage-to-current converter.
+:::remember **Load in the feedback path: current source.**
 ```
 
 ## How the exam asks it

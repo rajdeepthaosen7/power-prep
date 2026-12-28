@@ -19,18 +19,22 @@ Many equations, such as $x^3 - x - 1 = 0$ or $e^x = 3x$, have no neat formula fo
 Show that $x^3 - x - 1 = 0$ has a root between 1 and 2.
 :::given $f(x) = x^3 - x - 1$, a polynomial, so continuous
 :::find the signs at the ends
+:::idea Below the river at one end, above it at the other: a bridge must be between.
 :::step $f(1) = 1 - 1 - 1 = -1 < 0$ and $f(2) = 8 - 2 - 1 = 5 > 0$.
 The product $f(1)f(2) = -5$ is negative, so the curve must cross zero in between.
 :::answer $\ans{\text{a root lies in } (1, 2)}$
+:::remember **Signs differ → a root.**
 ```
 
 ```example Worked example 2: a positive product does not prove "no root"
 Take $f(x) = x^2 - \tfrac14$ on $[-1, 1]$.
 :::given $f(-1) = \tfrac34$ and $f(1) = \tfrac34$
 :::find what the product tells us
+:::idea Same signs say nothing: it may have crossed twice.
 :::step $f(-1)f(1) = \tfrac{9}{16} > 0$, yet $x = -\tfrac12$ and $x = \tfrac12$ are both roots inside.
 The curve went below zero and came back, so the two crossings cancelled out in the sign test.
 :::answer $\ans{\text{"no root" forces } f(a)f(b) > 0 \text{, but } f(a)f(b) > 0 \text{ does not force "no root"}}$
+:::remember **f(a)f(b) > 0 proves nothing.**
 ```
 
 ## The bisection method
@@ -49,19 +53,23 @@ Keep cutting the bracket in half, and keep the half where the sign still changes
 Use bisection on $x^3 - x - 1 = 0$ in $[1, 2]$ for three steps.
 :::given $f(1) = -1$, $f(2) = 5$
 :::find the bracket after three steps
+:::idea Always look in the middle and keep the half with the change of sign.
 :::step $c = 1.5$: $f(1.5) = 3.375 - 1.5 - 1 = 0.875 > 0$. New bracket $[1, 1.5]$.
 $c = 1.25$: $f(1.25) = 1.953 - 1.25 - 1 = -0.297 < 0$. New bracket $[1.25, 1.5]$.
 $c = 1.375$: $f(1.375) = 2.600 - 1.375 - 1 = 0.225 > 0$. New bracket $[1.25, 1.375]$.
 :::answer $\ans{[1.25,\ 1.375]}$, so the next guess is $1.3125$. (The true root is $1.3247$.)
+:::remember **Slow, but sure.**
 ```
 
 ```example Worked example 4: how many steps?
 A root lies in $[0, 1]$. How many bisection steps make sure the error is at most $0.01$? And for a root in $[1, 2]$ with error at most $0.001$?
 :::given width $1$ in both cases
 :::find the smallest $n$
+:::idea Each step halves the doubt.
 :::step First case: $\dfrac{1}{2^n} \le 0.01$, so $2^n \ge 100$. $2^6 = 64$ is too small and $2^7 = 128$ is enough.
 Second case: $2^n \ge 1000$. $2^9 = 512$ is too small and $2^{10} = 1024$ is enough.
 :::answer $\ans{7 \text{ steps and } 10 \text{ steps}}$
+:::remember **(b − a)/2ⁿ ≤ error.**
 ```
 
 ## The false position (regula falsi) method
@@ -76,8 +84,10 @@ Second case: $2^n \ge 1000$. $2^9 = 512$ is too small and $2^{10} = 1024$ is eno
 Do one step of false position for $x^3 - x - 1 = 0$ in $[1, 2]$.
 :::given $f(1) = -1$, $f(2) = 5$
 :::find $c$
+:::idea In place of the middle take where the straight line crosses.
 :::step $c = \dfrac{1 \cdot 5 - 2 \cdot (-1)}{5 - (-1)} = \dfrac{7}{6}$.
 :::answer $\ans{c \approx 1.1667}$. Since $f(1.1667) = -0.579 < 0$, the new bracket is $[1.1667, 2]$.
+:::remember **c = (a f(b) − b f(a))/(f(b) − f(a)).**
 ```
 
 ```remember

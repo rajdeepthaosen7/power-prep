@@ -23,17 +23,20 @@ Maxima and minima is the most asked calculus topic in GATE EE: about one questio
 Where is $f(x) = x^3 - 3x^2 - 9x + 4$ decreasing?
 :::given $\given{f'(x) = 3x^2 - 6x - 9}$
 :::find the interval where $f'(x) < 0$
+:::idea Falling means negative slope.
 :::step Factor.
 $3(x^2 - 2x - 3) = 3(x - 3)(x + 1)$
 :::step The product is negative between the roots.
 $-1 < x < 3$
 :::answer $\ans{f \text{ decreases on } (-1, 3)}$ and increases outside it.
+:::remember **Factor f′; negative between the roots (when it opens upwards).**
 ```
 
 ```example Worked example 2: local maximum and minimum
 Find the local maximum and minimum of $f(x) = x^3 - 6x^2 + 9x + 1$.
 :::given $\given{f'(x) = 3x^2 - 12x + 9, \; f''(x) = 6x - 12}$
 :::find the turning points and their type
+:::idea On top and at the bottom the road is flat; the second derivative tells which.
 :::step $f'(x) = 3(x - 1)(x - 3) = 0$.
 $x = 1, \; x = 3$
 :::step $f''(1) = -6 < 0$: maximum. $f(1) = 1 - 6 + 9 + 1$.
@@ -41,61 +44,72 @@ local max $= 5$ at $x = 1$
 :::step $f''(3) = 6 > 0$: minimum. $f(3) = 27 - 54 + 27 + 1$.
 local min $= 1$ at $x = 3$
 :::answer $\ans{\text{max } 5 \text{ at } x = 1; \; \text{min } 1 \text{ at } x = 3}$
+:::remember **f″ < 0: top. f″ > 0: bottom.**
 ```
 
 ```example Worked example 3: absolute maximum on a closed interval
 Find the largest value of $f(x) = x^3 - 6x^2 + 9x + 1$ on $[0, 5]$.
 :::given the turning points $x = 1, 3$ from Worked example 2, both inside $[0, 5]$
 :::find the absolute maximum
+:::idea On a closed piece the end may be the highest.
 :::step Values at the turning points.
 $f(1) = 5, \; f(3) = 1$
 :::step Values at the ends.
 $f(0) = 1, \; f(5) = 125 - 150 + 45 + 1 = 21$
 :::answer $\ans{\text{absolute max} = 21 \text{ at } x = 5}$. The end point beats the local maximum. Always check the ends.
+:::remember **Always check the ends too.**
 ```
 
 ```example Worked example 4: a maximum on an open interval
 Find the maximum of $f(x) = x^2e^{-x}$ for $x > 0$.
 :::given $\given{f'(x) = 2xe^{-x} - x^2e^{-x} = xe^{-x}(2 - x)}$
 :::find the maximum value
+:::idea Only one flat point, first up and then down: this is the top.
 :::step For $x > 0$, $f' = 0$ only at $x = 2$. Before 2, $f' > 0$; after 2, $f' < 0$.
 maximum at $x = 2$
 :::step Value.
 $f(2) = 4e^{-2}$
 :::answer $\ans{4e^{-2} \approx 0.54}$
+:::remember **x²e^(−x): at x = 2.**
 ```
 
 ```example Worked example 5: a minimum where the derivative does not exist
 Find the minimum of $f(x) = (x + 2)^{2/3}$.
 :::given $\given{f'(x) = \tfrac23 (x + 2)^{-1/3}}$
 :::find where the minimum is
+:::idea A sharp point can also be the lowest.
 :::step $f'$ is never 0, but it does not exist at $x = -2$ (a cusp).
 critical point $x = -2$
 :::step $f(x) \ge 0$ always, and $f(-2) = 0$.
 lowest value 0
 :::answer $\ans{\text{minimum at } x = -2}$. A critical point can be where $f'$ does not exist.
+:::remember **Check where f′ does not exist.**
 ```
 
 ```example Worked example 6: a function defined by an integral (GATE 2022 style)
 $f(x) = \displaystyle\int_0^x (t - 1)(t - 4)\,dt$. Where is $f$ decreasing?
 :::given the integrand $(t - 1)(t - 4)$
 :::find where $f'(x) < 0$
+:::idea Differentiating undoes the integral, so f′ stands there already.
 :::step Derivative of an integral with upper limit $x$ is the integrand at $x$.
 $f'(x) = (x - 1)(x - 4)$
 :::step Negative between the roots.
 $1 < x < 4$
 :::answer $\ans{f \text{ decreases on } (1, 4)}$. No need to do the integration.
+:::remember **f′(x) = the function inside at x.**
 ```
 
 ```example Worked example 7: counting minima of a squared function
 How many local minima does $f(x) = (x^2 - 1)^2$ have?
 :::given $\given{f'(x) = 2(x^2 - 1) \cdot 2x = 4x(x - 1)(x + 1)}$
 :::find the type of each critical point
+:::idea A square cannot go below zero, so its zeros are the lowest points.
 :::step Critical points.
 $x = -1, 0, 1$
 :::step $f(\pm1) = 0$ and $f \ge 0$ everywhere, so $\pm1$ are minima. $f(0) = 1$ is higher than its neighbours.
 two minima, one maximum
 :::answer $\ans{2 \text{ minima } (x = \pm1), \; 1 \text{ maximum } (x = 0)}$
+:::remember **Minima where the inside is 0.**
 ```
 
 ```remember

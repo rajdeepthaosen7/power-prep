@@ -39,6 +39,7 @@ Read the rule the same way as the capacitor rule, with $v$ and $i$ swapped:
 A $\given{0.5\ \text{H}}$ inductor's current rises in a straight line from 0 to $\given{4\ \text{A}}$ in $\given{2\ \text{s}}$, then stays at 4 A.
 :::find
 The voltage during and after the rise.
+:::idea A coil dislikes change, like a heavy cart. It needs a push (voltage) only while its speed (current) is changing.
 :::step Slope of $i$
 $\dfrac{di}{dt} = \dfrac{4}{2} = 2$ A/s
 :::step $v = L\,di/dt$
@@ -47,6 +48,7 @@ $v = 0.5\times2 = 1$ V
 $v = 0.5\times0 = 0$
 :::answer
 $\ans{1\ \text{V during the rise, 0 V after}}$.
+:::remember **v = L · slope of i. Flat current: 0 V.**
 ```
 
 ## Current from voltage (the integral form)
@@ -65,6 +67,7 @@ The inductor has **memory**: once the voltage is removed, an ideal (lossless) in
 $\given{v = 6t^2}$ V is applied to a $\given{4\ \text{H}}$ inductor for $t \ge 0$, with $i(0) = 0$.
 :::find
 $i(t)$.
+:::idea Going from voltage to current is adding up: the area under v, divided by L.
 :::step $i = \dfrac1L\int_0^t v\,dt$
 $i = \dfrac14\displaystyle\int_0^t 6t^2\,dt$
 :::step Integrate: $\int 6t^2 dt = 2t^3$
@@ -73,6 +76,7 @@ $i = \dfrac14\times2t^3$
 $i = 0.5\,t^3$ A
 :::answer
 $\ans{i = 0.5\,t^3\ \text{A}}$. Check by going back: $L\,di/dt = 4\times1.5t^2 = 6t^2$ ✓.
+:::remember **i = i₀ + area/L.**
 ```
 
 ```example A voltage pulse on a lossless inductor
@@ -80,6 +84,7 @@ $\ans{i = 0.5\,t^3\ \text{A}}$. Check by going back: $L\,di/dt = 4\times1.5t^2 =
 A $\given{5\ \text{V}}$ pulse lasting $\given{3\ \text{s}}$ is applied to a lossless $\given{2\ \text{H}}$ inductor (initial current 0).
 :::find
 The current during and after the pulse.
+:::idea Push a cart with no friction for 3 s, then let go: it rolls on for ever. So the current stays.
 :::step During the pulse, $di/dt = v/L$
 $5\div2 = 2.5$ A/s
 :::step Current at 3 s (straight-line rise)
@@ -90,6 +95,7 @@ $15\div2 = 7.5$ A
 $i$ stays at $7.5$ A
 :::answer
 $\ans{i \text{ rises linearly to } 7.5\ \text{A and then STAYS at } 7.5\ \text{A}}$. It does **not** fall back to zero, and it is **not** a pulse.
+:::remember **Lossless coil: current stays after the pulse.**
 ```
 
 ![A 5 V pulse for 3 s across 2 H: the current climbs 2.5 A per second to 7.5 A and then stays there](fig:c1-ind-pulse)
@@ -115,6 +121,7 @@ And the reverse (voltage given, find current): a constant voltage across an idea
 $\given{i = 2\sin50t}$ A in a $\given{0.1\ \text{H}}$ inductor.
 :::find
 $v(t)$.
+:::idea The voltage is largest where the current changes fastest: at its zero. So here the voltage runs ahead.
 :::step Slope of $i$
 $\dfrac{di}{dt} = 2\times50\cos50t = 100\cos50t$ A/s
 :::step Multiply by $L$
@@ -123,6 +130,7 @@ $v = 0.1\times100\cos50t$
 $v = 10\cos50t$ V
 :::answer
 $\ans{v = 10\cos50t\ \text{V}}$: the voltage leads the current by 90° (the opposite of a capacitor). Peak $= \omega LI_m = 50\times0.1\times2 = 10$ V ✓.
+:::remember **In L the voltage leads: ωLI_m.**
 ```
 
 ### Identifying an element from its waveforms
@@ -140,6 +148,7 @@ Given the $v$ and $i$ graphs of an unknown element, test each rule:
 $v = 3$ V for $0 < t < 4$ s and 0 afterwards; $i$ rises linearly from 0 to 6 A over 0–4 s and then stays at 6 A.
 :::find
 The element and its value.
+:::idea Ask what the voltage follows. Here: voltage only while the current changes, and none while it stays at 6 A. That is a coil.
 :::step Slope of $i$ during 0–4 s
 $6\div4 = 1.5$ A/s
 :::step Is $v$ proportional to the slope of $i$? $v/(di/dt)$ during 0–4 s
@@ -150,6 +159,7 @@ consistent with $v = L\,di/dt$
 a capacitor would need $i = 0$
 :::answer
 $\ans{\text{an inductor, } L = 2\ \text{H}}$.
+:::remember **V steady while i climbs: L. i steady while V climbs: C.**
 ```
 
 ```example Which element? (formulas)
@@ -157,6 +167,7 @@ $\ans{\text{an inductor, } L = 2\ \text{H}}$.
 $\given{v = 10t}$ V and $\given{i = t^2}$ A.
 :::find
 The element and its value.
+:::idea Try each of the three: v/i constant? v over slope of i constant? i over slope of v constant? Only one gives a plain number.
 :::step Resistor test: $v/i = 10t/t^2 = 10/t$
 not constant ⇒ not R
 :::step Inductor test: $di/dt = 2t$, so $v/(di/dt) = 10t/2t$
@@ -165,6 +176,7 @@ $= 5$, constant ✓
 not constant ⇒ not C
 :::answer
 $\ans{\text{an inductor of } 5\ \text{H}}$.
+:::remember **The constant ratio names the element.**
 ```
 
 ## The inductor current cannot jump
@@ -198,6 +210,7 @@ $$v = R\,i + L\,\frac{di}{dt}$$
 A coil has $\given{R = 4\ \Omega}$ and $\given{L = 0.2\ \text{H}}$. At one instant $\given{i = 5\ \text{A}}$ and rising at $\given{30\ \text{A/s}}$.
 :::find
 The voltage across the coil at that instant.
+:::idea A real coil is a wire (R) and a cart (L) in one. The wire asks for the current now, the cart for its change now.
 :::step Resistive part $Ri$
 $4\times5 = 20$ V
 :::step Inductive part $L\,di/dt$
@@ -206,6 +219,7 @@ $0.2\times30 = 6$ V
 $20 + 6 = 26$ V
 :::answer
 $\ans{v = 26\ \text{V}}$. If the current were **falling** at 30 A/s, the inductive part would be $-6$ V and $v = 14$ V.
+:::remember **v = Ri + L di/dt.**
 ```
 
 ## Power and energy in an inductor
@@ -224,6 +238,7 @@ $$p = v\,i = L\,i\,\frac{di}{dt}$$
 In a $\given{5\ \text{mH}}$ inductor, $\given{i = 2000t}$ A for $0 < t < 1$ ms.
 :::find
 $v$ and $p$.
+:::idea The current grows evenly, so the voltage is constant. Power = both together, growing like the current.
 :::step Slope of $i$
 $2000$ A/s
 :::step $v = L\,di/dt$
@@ -232,6 +247,7 @@ $5\times10^{-3}\times2000 = 10$ V
 $10\times2000t = 20\,000\,t$ W
 :::answer
 $\ans{v = 10\ \text{V (constant)},\ p = 20\,000\,t\ \text{W}}$: the power grows in a straight line, up to 20 W at 1 ms.
+:::remember **p = L · i · di/dt.**
 ```
 
 **Energy stored.** Add up the power while the current rises from 0 to $I$. Since $p\,dt = L\,i\,\dfrac{di}{dt}\,dt = L\,i\,di$:
@@ -252,6 +268,7 @@ The energy depends only on the **present current**. It sits in the magnetic fiel
 $\given{L = 3\ \text{H}}$ carrying $\given{4\ \text{A}}$.
 :::find
 The stored energy, two ways.
+:::idea Like a moving cart: ½ · mass · speed². Flux linkage gives the same answer by another door.
 :::step $\tfrac12Li^2$: $i^2$
 $4^2 = 16$
 :::step $\tfrac12\times3\times16$
@@ -262,6 +279,7 @@ $3\times4 = 12$ Wb-turn
 $144\div6 = 24$ J
 :::answer
 $\ans{w = 24\ \text{J}}$ both ways ✓.
+:::remember **½Li² = λ²/2L.**
 ```
 
 ### Energy taken by a real coil
@@ -280,6 +298,7 @@ Where does $I^2RT/3$ come from? With $i = (I/T)\,t$, $\int_0^T i^2R\,dt = \dfrac
 A coil with $\given{R = 3\ \Omega}$ and $\given{L = 1\ \text{H}}$. Its current rises linearly from 0 to $\given{2\ \text{A}}$ in 3 s and then stays at 2 A until 5 s.
 :::find
 The total energy absorbed from 0 to 5 s.
+:::idea Two accounts: what is **stored** depends only on the last current; what is **burnt** depends on the whole story.
 :::step Stored at 5 s: $\tfrac12\times1\times2^2$
 $2$ J
 :::step Heat during the rise, $I^2RT/3$
@@ -290,6 +309,7 @@ $4\times3\times2 = 24$ J
 $2 + 12 + 24 = 38$ J
 :::answer
 $\ans{w = 38\ \text{J}}$: 36 J became heat and 2 J is still stored in the field.
+:::remember **Ramp heat: a third of I²RT.**
 ```
 
 ## Inductors in series and in parallel
@@ -310,12 +330,14 @@ If the coils are magnetically coupled, a mutual term $\pm2M$ must be added (next
 $\given{2\ \text{H}}$ and $\given{3\ \text{H}}$, not coupled.
 :::find
 $L_{eq}$ in series and in parallel.
+:::idea Coils join like resistors: series add, parallel product over sum.
 :::step Series
 $2 + 3 = 5$ H
 :::step Parallel: product over sum
 $\dfrac{2\times3}{2+3} = \dfrac{6}{5} = 1.2$ H
 :::answer
 $\ans{5\ \text{H in series, } 1.2\ \text{H in parallel}}$.
+:::remember **L like R. Only C is the other way round.**
 ```
 
 ## DC steady state: C open, L short
@@ -329,6 +351,7 @@ Switch on a DC source and wait. In the end nothing in the circuit changes any mo
 A $\given{12\ \text{V}}$ source feeds $2\ \Omega$, then a node with two branches to the bottom wire: (1) $L = \given{0.5\ \text{H}}$ in series with $4\ \Omega$; (2) $C = \given{100\ \mu\text{F}}$. (Figure above.)
 :::find
 The final current, $v_C$, and the energies stored.
+:::idea Wait long enough with DC and nothing changes any more: the coil is just a wire, the capacitor just a gap. Redraw and use Ohm's law.
 :::step C is open, L is a short: one loop, $12$ V across $2 + 4$
 $i = 12\div6 = 2$ A
 :::step The capacitor is across the L–4 Ω branch; L has 0 V, so $v_C = $ voltage on 4 Ω
@@ -339,6 +362,7 @@ $1$ J
 $\tfrac12\times10^{-4}\times64 = 3.2\times10^{-3}$ J
 :::answer
 $\ans{i = 2\ \text{A},\ v_C = 8\ \text{V},\ w_L = 1\ \text{J},\ w_C = 3.2\ \text{mJ}}$.
+:::remember **DC at the end: L short, C open.**
 ```
 
 ## Capacitor and inductor side by side (duality)

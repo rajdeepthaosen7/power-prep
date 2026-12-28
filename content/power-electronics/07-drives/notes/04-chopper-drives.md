@@ -28,6 +28,7 @@ This is the same speed equation as for the converter drive, with $DV_s$ in place
 A 220 V, 20 A, 1000 rpm separately excited motor has $R_a = 2.5$ Ω. It is controlled by a step-down chopper at 1 kHz from a 250 V dc supply.
 :::find
 The duty cycle for the motor to run at 600 rpm with rated torque.
+:::idea As with the converters, only now D sets the voltage.
 :::step Back emf at rated point
 $E = 220 - 20 \times 2.5 = 170$ V
 :::step At 600 rpm (same field), $E \propto$ speed
@@ -40,6 +41,7 @@ $V_a = 102 + 20 \times 2.5 = 152$ V
 $152 \div 250 = 0.608$
 :::answer
 **$D = 0.608$.** The 1 kHz frequency does not enter the average: it only decides the ripple. Using 220 V as the supply would give 0.69 (not an option); forgetting $I_aR_a$ gives $102/250 = 0.408$.
+:::remember **D = (E + IR)/V_s.** Source voltage, not motor voltage.
 ```
 
 ```example Worked example 2: duty ratio for half torque
@@ -47,6 +49,7 @@ $152 \div 250 = 0.608$
 A separately excited motor has rated armature current 20 A and rated armature voltage 150 V. An ideal chopper switching at 5 kHz from a 200 V supply controls the armature voltage. $L_a = 0.1$ mH, $R_a = 1$ Ω, armature reaction neglected.
 :::find
 The duty ratio for 50 % of rated torque at rated speed and rated field current.
+:::idea Same speed, same E. Half the torque, half the current.
 :::step Back emf at rated speed
 $E = 150 - 20 \times 1 = 130$ V
 :::step Same speed and field, so $E$ stays
@@ -59,6 +62,7 @@ $V_a = 130 + 10 \times 1 = 140$ V
 $0.7$
 :::answer
 **$D = 0.7$.** Sense check: at full torque $D$ would be $150/200 = 0.75$; less torque needs a little less voltage, because only the $I_aR_a$ drop falls.
+:::remember **Only the IR part changes.**
 ```
 
 ### Current ripple and the chopping frequency
@@ -96,6 +100,7 @@ It is **higher** than $DV_s$ because of the $Et_0$ piece: the motor runs faster 
 A step-down chopper on a dc source $V_s$ feeds a dc motor armature with back emf $E_b$. On an oscilloscope, in every chopping cycle the current increases for time $t_r$, falls to zero over $t_f$, and stays zero for $t_0$.
 :::find
 The average dc voltage across the free-wheeling diode.
+:::idea Three stretches: switch on, diode, nothing. In the last one the motor shows its own emf.
 :::step During $t_r$ (switch on)
 the diode sees $V_s$
 :::step During $t_f$ (diode conducting)
@@ -106,6 +111,7 @@ the armature shows only its emf, $E_b$
 $\dfrac{V_st_r + E_bt_0}{t_r + t_f + t_0}$
 :::answer
 **$\dfrac{V_st_r + E_bt_0}{t_r + t_f + t_0}$.** The common slip is to put $E_b$ in the free-wheeling interval: while the diode conducts, it shorts the motor terminals.
+:::remember **V = (V_st_r + E_bt_0)/T.**
 ```
 
 ## Braking with a chopper
@@ -134,6 +140,7 @@ Below that speed the emf is too small and regenerative braking fades out.
 A 220 V battery-fed drive has $K\phi = 2$ V s/rad and $R_a = 0.5$ Ω. While running at 600 rpm the motor is to be braked regeneratively with 20 A.
 :::find
 The duty ratio of the step-up chopper and the power returned to the battery.
+:::idea The motor's voltage is lower than the battery's. The step-up chopper lifts it.
 :::step Speed in rad/s
 $600 \times 2\pi/60 = 62.83$ rad/s
 :::step Back emf
@@ -146,6 +153,7 @@ $1 - D = 115.7/220 = 0.526$, so $D = 0.474$
 $2314$ W
 :::answer
 **$D \approx 0.47$; about 2.3 kW goes back to the battery.** (The armature burns $20^2 \times 0.5 = 200$ W.)
+:::remember **E − IR = (1 − D)V_s.**
 ```
 
 ### Dynamic braking with a chopper-controlled resistor
@@ -161,12 +169,14 @@ As the motor slows and its emf falls, $D$ is raised to lower $R_{eff}$ and keep 
 A 10 Ω braking resistor is shunted by a chopper switch working at duty ratio 0.6.
 :::find
 The effective resistance seen by the armature.
+:::idea For part of the time the switch goes round the resistor.
 :::step Fraction of time the resistor carries the current
 $1 - 0.6 = 0.4$
 :::step $R_{eff} = 0.4 \times 10$
 $4$ Ω
 :::answer
 **4 Ω.** At $D = 0$ the full 10 Ω is in circuit; at $D = 1$ the armature is shorted.
+:::remember **R_eff = (1 − D)R.**
 ```
 
 ## Two-quadrant and four-quadrant chopper drives

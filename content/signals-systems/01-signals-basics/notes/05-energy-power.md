@@ -81,11 +81,13 @@ $$\fx{P = \frac{1}{T_0}\int_{T_0} x^2(t)\,dt}$$
 Find the average power of $x(t) = \given{8}\cos(30t + 45°)$ in a 1 Ω resistor.
 :::given $A = 8$; $\omega = 30$ rad/s and $\phi = 45°$ do not matter
 :::find $P$
+:::idea Squared, a sine is on average half as high.
 :::step $\fx{P = A^2/2}$
 $P = 8^2/2$
 $= 64/2 = 32$
 :::answer $\ans{P = 32\ \text{W}}$
 Sense check: the peak power is $8^2 = 64$ W (at the crests) and the lowest is 0 (at the zero crossings); the average sits half way ✓.
+:::remember **P = A²/2.** Frequency and phase do not matter.
 ```
 
 For a DC plus a cosine, such as $3 + 4\cos 10t$, square it: $9 + 24\cos 10t + 16\cos^2 10t$. Over a period the middle term averages to zero (a whole cosine cycle), and the last averages to $16/2 = 8$. So $P = 9 + 8 = 17$ W. Topic 6 shows that this "add the powers of the parts" rule holds for any sinusoids of **different** frequencies.
@@ -100,6 +102,7 @@ The decaying exponential has finite energy even though it never quite reaches ze
 Find the energy of $x(t) = e^{-2t}u(t)$.
 :::given $x(t) = e^{-2t}$ for $t > 0$, zero before
 :::find $E$
+:::idea A dying signal has finite energy.
 :::step Square it. $\fx{E = \int x^2\,dt}$
 $x^2(t) = (e^{-2t})^2 = e^{-4t}$ for $t > 0$
 :::step Integrate from 0 to ∞.
@@ -108,18 +111,21 @@ at ∞: $e^{-\infty} = 0$; at 0: $e^{0} = 1$
 $E = 0 - \left(\dfrac{1}{-4}\right) = \dfrac14$
 :::answer $\ans{E = \tfrac14\ \text{J}}$ (an energy signal, so $P = 0$)
 **Remember the pattern:** $e^{-at}u(t)$ has $E = \dfrac{1}{2a}$ for $a > 0$. With $a = 2$: $1/4$. ✓
+:::remember **e^(−at)u(t): E = 1/2a.**
 ```
 
 ```example Worked example 2: energy of a rectangular pulse
 A pulse has height $\given{3}$ V from $t = 0$ to $t = \given{2}$ s and is zero elsewhere. Find its energy.
 :::given height 3, duration 2 s
 :::find $E$
+:::idea Height squared times length.
 :::step Square of the height.
 $x^2 = 3^2 = 9$
 :::step Times the duration (area of a rectangle).
 $E = 9 \times 2 = 18$
 :::answer $\ans{E = 18\ \text{J}}$
 **Rule:** a pulse of height $A$ and width $T$ has $E = A^2T$.
+:::remember **E = A²T.**
 ```
 
 **Energy of a ramp piece.** Take a straight piece rising from 0 to height $A$ over a time $T$: $x(t) = At/T$ for $0 < t < T$. Its square is $A^2t^2/T^2$, a curve that hugs the floor at first and rises steeply at the end.
@@ -132,6 +138,7 @@ That is exactly **one third** of the box $A^2 \times T$. A falling piece (from $
 Find the energy of $x(t) = r(t - 1) - r(t - 2) - r(t - 3) + r(t - 4)$ (rises from 0 to 1 between $t = 1$ and 2, stays 1 until 3, falls to 0 at 4).
 :::given ramp up 1 s, flat 1 s at height 1, ramp down 1 s
 :::find $E$
+:::idea Cut it into flat parts and ramps.
 :::step Energy of the flat part (rectangle). $\fx{A^2T}$
 $1^2 \times 1 = 1$
 :::step Energy of the rising part: on it $x = \tau$ for $\tau$ from 0 to 1.
@@ -142,18 +149,21 @@ $\dfrac13$
 $E = 1 + \dfrac13 + \dfrac13 = \dfrac53$
 :::answer $\ans{E = \tfrac53}$
 **Useful fact:** a ramp from 0 to height $A$ over time $T$ has energy $A^2T/3$ (one third of the rectangle).
+:::remember **Ramp: A²T/3.**
 ```
 
 ```example A triangular pulse
 A triangle rises in a straight line from 0 to $\given{4}$ V in $\given{2}$ s and falls back to 0 in the next 2 s. Find its energy.
 :::given two ramp pieces, each of height $A = 4$ and length $T = 2$ s
 :::find $E$
+:::idea Two ramps.
 :::step One ramp piece. $\fx{A^2T/3}$
 $4^2 \times 2/3 = 16 \times 2/3 = 32/3$
 :::step Two pieces (rise and fall have equal energy).
 $2 \times 32/3 = 64/3$
 :::answer $\ans{E = 64/3 \approx 21.3\ \text{J}}$
 Sense check: a full rectangle of height 4 and width 4 s would have $16 \times 4 = 64$ J; the triangle has one third of that ✓.
+:::remember **Triangle: a third of the rectangle.**
 ```
 
 ## How energy changes when the signal is shifted, scaled or reversed
@@ -180,6 +190,7 @@ $$\fx{E_y = \frac{A^2}{|a|}\,E_x}$$
 A signal $x(t)$ has energy $E$. Find the energy of $y(t) = 2x(2t - 1)$.
 :::given $A = 2$, $a = 2$, $b = -1$
 :::find $E_y$ in terms of $E$
+:::idea Moving costs nothing, squeezing halves the energy, twice the height makes it four times.
 :::step Shift by $b$: no change.
 energy still $E$
 :::step Compress by $a = 2$: divide by 2.
@@ -188,18 +199,21 @@ $E/2$
 $4 \times E/2 = 2E$
 :::answer $\ans{E_y = 2E}$, so $c = 2.0$ (GATE 2024 Q53)
 **Check with a pulse:** take $x$ = 1 on $(0, 1)$, $E = 1$. Then $2x(2t - 1)$ = 2 on $(0.5, 1)$: energy $2^2 \times 0.5 = 2$. ✓
+:::remember **A²E/|a|.**
 ```
 
 ```example Stretching a signal
 A signal $x(t)$ has energy $\given{6}$ J. Find the energy of $y(t) = 2x(t/4)$.
 :::given $E_x = 6$ J, $A = 2$, $a = 1/4$
 :::find $E_y$
+:::idea Four times as long, twice as high.
 :::step Stretch by 4: the signal lasts 4 times as long. $\fx{\div |a|}$
 $6 \div \tfrac14 = 6 \times 4 = 24$
 :::step Height doubled: $\times 2^2 = 4$.
 $24 \times 4 = 96$
 :::answer $\ans{E_y = 96\ \text{J}}$
 Sense check with a pulse of height 1, width 6 ($E = 6$): $y$ is height 2, width 24, energy $4 \times 24 = 96$ ✓.
+:::remember **A²E/|a| with a = ¼.**
 ```
 
 ## Worked examples on power
@@ -208,12 +222,14 @@ Sense check with a pulse of height 1, width 6 ($E = 6$): $y$ is height 2, width 
 Find the power of $u(t)$.
 :::given $x(t) = 1$ for $t > 0$, $0$ for $t < 0$
 :::find $P$
+:::idea It is on for half of all time.
 :::step Energy between $-T$ and $T$: only the part from 0 to $T$ counts.
 $\int_{-T}^{T} u^2(t)\,dt = \int_0^{T} 1\,dt = T$
 :::step Divide by the total time $2T$. $\fx{P = \lim \frac{1}{2T}\int_{-T}^{T}x^2}$
 $P = \dfrac{T}{2T} = \dfrac12$
 :::answer $\ans{P = \tfrac12\ \text{W}}$; $u(t)$ is a power signal (its energy is infinite).
 The step is "on" for half of all time, so it has half the power of the constant 1.
+:::remember **P = ½; E infinite.**
 ```
 
 ![The window from −T to T has length 2T; the step fills only the right half, so the energy inside is T and the power is T/2T = ½ for any window](fig:sg1-power-window)
@@ -228,12 +244,14 @@ For a discrete signal the "area" is a **sum**: square every sample and add.
 Find the energy of $x[n] = \{2, -1, 3\}$ at $n = 0, 1, 2$ (zero elsewhere).
 :::given three non-zero samples
 :::find $E$
+:::idea In discrete time energy is only: square and add.
 :::step Square each sample. $\fx{E = \sum x^2[n]}$
 $2^2 = 4$, $(-1)^2 = 1$, $3^2 = 9$
 :::step Add.
 $4 + 1 + 9 = 14$
 :::answer $\ans{E = 14}$
 The negative sample adds energy too; squaring removes its sign.
+:::remember **E = Σx²[n].**
 ```
 
 **An endless list: the geometric series.** For $x[n] = a^n u[n]$ with $|a| < 1$, the squares are $1, a^2, a^4, a^6, \dots$: each is the one before times $r = a^2$. Call the sum $S = 1 + r + r^2 + r^3 + \dots$. Multiply by $r$: $rS = r + r^2 + r^3 + \dots$, the same list without the first 1. Subtract: $S - rS = 1$, so
@@ -246,6 +264,7 @@ So the energy of $a^n u[n]$ is $\dfrac{1}{1 - a^2}$.
 Find the energy of $x[n] = (0.6)^n u[n]$.
 :::given $a = 0.6$
 :::find $E$
+:::idea The squares also shrink by a fixed factor.
 :::step Ratio of the squares. $\fx{r = a^2}$
 $r = 0.6^2 = 0.36$
 :::step Geometric series. $\fx{1/(1 - r)}$
@@ -254,6 +273,7 @@ $E = 1/(1 - 0.36) = 1/0.64$
 $1/0.64 = 1.5625$
 :::answer $\ans{E = 1.5625}$
 Sense check: the first sample alone gives 1, the next $0.36$, then $0.13$; the total is a little more than $1 + 0.36 + 0.13 = 1.49$ ✓.
+:::remember **E = 1/(1 − a²).**
 ```
 
 The two-sided $e^{-|n|}$ works the same way: $E = 1 + 2(e^{-2} + e^{-4} + \dots) = 1 + \dfrac{2e^{-2}}{1 - e^{-2}} \approx 1.31$, finite, so an energy signal.
@@ -262,6 +282,7 @@ The two-sided $e^{-|n|}$ works the same way: $E = 1 + 2(e^{-2} + e^{-4} + \dots)
 $x_1(t) = |t|$ and $x_2(t) = 1 - |t|$ for $-1 \le t \le 1$ (zero outside) are sampled every $T_s = 0.25$ s. Which sampled signal has more energy?
 :::given samples at $t = -1, -0.75, \dots, 0.75, 1$ (nine samples)
 :::find $E_1 = \sum x_1^2[n]$ and $E_2 = \sum x_2^2[n]$
+:::idea The samples see only points, and they catch the high ends of |t|.
 :::step Values of $x_1 = |t|$.
 $1, 0.75, 0.5, 0.25, 0, 0.25, 0.5, 0.75, 1$
 :::step Squares and sum. $\fx{E = \sum x^2[n]}$
@@ -273,6 +294,7 @@ $0, 0.25, 0.5, 0.75, 1, 0.75, 0.5, 0.25, 0$
 $1 + 2 \times (0.5625 + 0.25 + 0.0625) = 1 + 2 \times 0.875 = 2.75$
 :::answer $\ans{E_1 = 3.75 > E_2 = 2.75}$
 The continuous signals have equal energy ($2/3$ each), but the samples do not: $x_1$ has two samples at the full height 1, $x_2$ only one.
+:::remember **Samples need not have the energy ratio of the curves.**
 ```
 
 ![x₁ = |t| sampled every 0.25 s has two samples of height 1 (at both ends); x₂ = 1 − |t| has only one (in the middle)](fig:sg1-sampled-tri)

@@ -63,12 +63,14 @@ The right-hand side of Ampere's law, $NI$, is the total push that drives flux ro
 Coil A has $\given{500}$ turns carrying $\given{2\ \text{A}}$. Coil B has $\given{1000}$ turns carrying $\given{1\ \text{A}}$. Which one pushes harder on the iron?
 :::given coil A: $N = 500$, $I = 2\ \text{A}$; coil B: $N = 1000$, $I = 1\ \text{A}$
 :::find the MMF of each
+:::idea For the iron only turns times current counts. Many turns with little current push just as hard as few with much.
 :::step Coil A. $\fx{F = NI}$
 $F_A = 500 \times 2 = 1000\ \text{AT}$
 :::step Coil B.
 $F_B = 1000 \times 1 = 1000\ \text{AT}$
 :::answer $\ans{\text{Both give}\ 1000\ \text{AT}}$: the iron cannot tell the difference.
 **Sense check:** coil B uses half the current but twice the turns, so the copper loss and the size differ, but the magnetic push is the same. ✓
+:::remember **mmf = N · I.**
 ```
 
 ## Reluctance: where the formula comes from
@@ -113,6 +115,7 @@ $$\fx{S = \dfrac{l}{\mu_0\,\mu_r\,A}} \qquad\qquad \fx{\Phi = \dfrac{F}{S} = \df
 An iron core has a mean length of $\given{80\ \text{cm}}$, a cross-section of $\given{10\ \text{cm}^2}$ and a relative permeability of $\given{1600}$. Find its reluctance.
 :::given $l = 80\ \text{cm}$, $A = 10\ \text{cm}^2$, $\mu_r = 1600$
 :::find reluctance $S$
+:::idea Reluctance is the resistance of a road for flux: long makes it hard, wide and good iron make it easy.
 :::step Change to SI units.
 $l = 80\ \text{cm} = 0.8\ \text{m}$
 $A = 10\ \text{cm}^2 = 10 \times 10^{-4} = 10^{-3}\ \text{m}^2$
@@ -129,12 +132,14 @@ $0.8 \div 2.0106 = 0.3979$ (because $2 \times 0.4 = 0.8$, a little less than 0.4
 $S = 0.398 \times 10^{6}\ \text{AT/Wb}$
 :::answer $\ans{S \approx 3.98 \times 10^{5}\ \text{AT/Wb}}$
 **Without a calculator:** $4\pi \times 1600 \approx 12.57 \times 1600 \approx 20\,000$. So the bottom is about $2 \times 10^{-3} \times 10^{-3} = 2 \times 10^{-6}$, and $0.8 \div (2 \times 10^{-6}) = 4 \times 10^{5}$. Pick the option nearest to $4 \times 10^5$.
+:::remember **S = l/(μ₀μᵣA), like R = ρl/A.**
 ```
 
 ```example Worked example 2: current needed for a given flux
 An iron ring has a mean length of $\given{50\ \text{cm}}$ and a cross-section of $\given{4\ \text{cm}^2}$. Its relative permeability is $\given{1000}$. A coil of $\given{200}$ turns is wound on it. What $\find{\text{current}}$ is needed to set up a flux of $\given{0.5\ \text{mWb}}$?
 :::given $l = 50\ \text{cm}$, $A = 4\ \text{cm}^2$, $\mu_r = 1000$, $N = 200$, $\Phi = 0.5\ \text{mWb}$
 :::find current $I$
+:::idea Work backwards: wanted flux → B → H → ampere-turns → current. Each step is one small formula.
 :::step Change every value to SI units.
 $l = 50\ \text{cm} = 0.5\ \text{m}$
 $A = 4\ \text{cm}^2 = 4 \times 10^{-4}\ \text{m}^2$
@@ -159,6 +164,7 @@ $= 2.49\ \text{A}$
 :::answer $\ans{I \approx 2.49\ \text{A}}$
 **Sense check:** 200 turns × 2.49 A = 498 AT, the MMF we needed. ✓
 **Second way (reluctance):** $S = l \div (\mu A) = 0.5 \div (12.566 \times 10^{-4} \times 4 \times 10^{-4}) \approx 9.95 \times 10^{5}$ AT/Wb, so $F = \Phi S = 0.5 \times 10^{-3} \times 9.95 \times 10^{5} \approx 497$ AT. Same answer.
+:::remember **Φ, B, H, NI, I: always this order.**
 ```
 
 ## Series magnetic circuit: parts one after another
@@ -187,6 +193,7 @@ Air has $\mu_r = 1$, iron has $\mu_r$ in the thousands. So even a very short air
 The ring of Example 2 ($\given{l_i = 0.5\ \text{m}}$ of iron, $\given{\mu_r = 1000}$, $\given{A = 4\ \text{cm}^2}$) is cut to make an air gap of $\given{1\ \text{mm}}$. How many ampere-turns are now needed for the same flux of $\given{0.5\ \text{mWb}}$? (Ignore fringing: take the gap area equal to the iron area.)
 :::given $l_i = 0.5\ \text{m}$, $\mu_r = 1000$, $l_g = 1\ \text{mm}$, $A = 4 \times 10^{-4}\ \text{m}^2$, $\Phi = 0.5\ \text{mWb}$
 :::find total MMF $F$
+:::idea Iron and gap lie one after the other, with the same flux. The gap is only 1 mm, but air is 1000 times worse.
 :::step The flux density is the same as before (same flux, same area).
 $B = 1.25\ \text{T}$ (from Example 2)
 :::step Iron part: H and MMF are the same as before (the iron is only 1 mm shorter, which we can ignore).
@@ -205,6 +212,7 @@ $F = 497.5 + 995$
 $= 1492.5\ \text{AT}$
 :::answer $\ans{F \approx 1490\ \text{AT}}$, three times what the ring needed without the gap.
 **What it shows:** 1 mm of air needs twice the ampere-turns of 500 mm of iron. Reason: 1 mm of air is "worth" $1 \times 1000 = 1000$ mm of this iron, and the iron path is only 500 mm.
+:::remember **1 mm of air = 1 m of this iron.** Add the two mmfs.
 ```
 
 ![How the ampere-turns of Worked example 3 are shared: the 1 mm gap takes two-thirds of them](fig:em1-mmf-share)
@@ -227,6 +235,7 @@ If the iron is **ideal** ($\mu_r \to \infty$), the iron needs no MMF at all and 
 A core has an iron path of $\given{40\ \text{cm}}$ and an air gap of $\given{0.2\ \text{cm}}$. With ideal iron ($\mu_r = \infty$) the coil gives $\given{B = 1\ \text{T}}$ in the gap. What is $\find{B}$ with the same coil current if $\given{\mu_r = 1000}$?
 :::given $l_i = 40\ \text{cm}$, $l_g = 0.2\ \text{cm}$, $B_{ideal} = 1\ \text{T}$, $\mu_r = 1000$
 :::find the new flux density $B$
+:::idea Express the iron as a length of air: 40 cm of iron with μᵣ 1000 is as hard as 0.04 cm of air. Then compare total lengths.
 :::step Same MMF both times, and $B$ is MMF divided by the total "air length" (times $\mu_0$). So B falls in the ratio of the air lengths.
 $B_{new} \div B_{ideal} = l_g \div (l_g + l_i/\mu_r)$
 :::step Find the iron's "air length". $\fx{l_i \div \mu_r}$
@@ -239,12 +248,14 @@ $0.2 \div 0.24 = 20 \div 24 = 5 \div 6$
 $= 0.833\ \text{T}$
 :::answer $\ans{B \approx 0.83\ \text{T}}$
 **Sense check:** real iron adds a little reluctance, so B must be a bit less than 1 T, but not much less because the gap still dominates. ✓
+:::remember **Iron counts as l/μᵣ of air.**
 ```
 
 ```example Ampere-turns for a gap with ideal iron
 An electromagnet has ideal iron and two air gaps of $\given{1.5\ \text{mm}}$ each in its flux path. The flux density in the gaps must be $\given{0.8\ \text{T}}$. Find the ampere-turns needed.
 :::given two gaps, each $l_g = 1.5\ \text{mm}$; $B = 0.8\ \text{T}$; $\mu_r = \infty$
 :::find $NI$
+:::idea Perfect iron costs nothing, so all ampere-turns go into the two gaps.
 :::step Both gaps are in series, so add their lengths.
 $l_g = 2 \times 1.5 = 3\ \text{mm} = 3 \times 10^{-3}\ \text{m}$
 :::step H in the air. $\fx{H = B \div \mu_0}$
@@ -256,6 +267,7 @@ $NI = 6.366 \times 10^{5} \times 3 \times 10^{-3}$
 $= 19.1 \times 10^{2} = 1910\ \text{AT}$
 :::answer $\ans{NI \approx 1910\ \text{AT}}$
 **Handy number:** in air, every 1 T of flux density needs about $8 \times 10^{5}$ A/m, that is about 800 AT for every millimetre of gap. Here $0.8 \times 800 \times 3 \approx 1920$ ✓.
+:::remember **800 AT per mm and tesla.**
 ```
 
 ## Parallel magnetic circuit
@@ -281,6 +293,7 @@ Two laws, both borrowed from Kirchhoff, solve every such core:
 A shell-type core has a centre limb of length $\given{0.2\ \text{m}}$ and area $\given{8\ \text{cm}^2}$. Each of the two outer paths has length $\given{0.5\ \text{m}}$ and area $\given{4\ \text{cm}^2}$. Take $\given{\mu_r = 1000}$ everywhere. A coil of $\given{400}$ turns on the centre limb must set up $\given{0.8\ \text{mWb}}$ in the centre limb. Find the current.
 :::given centre: $l_c = 0.2\ \text{m}$, $A_c = 8 \times 10^{-4}\ \text{m}^2$; each outer: $l_o = 0.5\ \text{m}$, $A_o = 4 \times 10^{-4}\ \text{m}^2$; $\mu_r = 1000$; $N = 400$; $\Phi = 0.8\ \text{mWb}$
 :::find the current $I$
+:::idea The flux goes up in the middle and splits into two equal streams. Walk along **one** way round, not both.
 :::step Flux in each outer limb (equal halves).
 $\Phi_o = 0.8 \div 2 = 0.4\ \text{mWb}$
 :::step Flux densities.
@@ -299,6 +312,7 @@ $159 + 398 = 557\ \text{AT}$
 $I = 557 \div 400 = 1.39\ \text{A}$
 :::answer $\ans{I \approx 1.39\ \text{A}}$
 **Sense check:** adding both outer paths (giving 955 AT) would be the classic mistake, like adding the voltages of two parallel resistors. ✓
+:::remember **Parallel limbs: same mmf, count one only.**
 ```
 
 ## Leakage and fringing
@@ -327,6 +341,7 @@ Why does flux bulge? In the gap there is no iron to hold the lines in, and lines
 A gap of $\given{2\ \text{mm}}$ sits between square pole faces of $\given{4\ \text{cm} \times 4\ \text{cm}}$ that carry $\given{1.6\ \text{mWb}}$. Find B in the gap (a) ignoring fringing, (b) allowing for it by adding the gap length to each side.
 :::given $l_g = 2\ \text{mm} = 0.2\ \text{cm}$; face $4\ \text{cm} \times 4\ \text{cm}$; $\Phi = 1.6\ \text{mWb}$
 :::find $B$ in the gap, both ways
+:::idea At the gap the lines bulge outward: more area for the same flux, so it is thinner.
 :::step Face area.
 $4 \times 4 = 16\ \text{cm}^2 = 16 \times 10^{-4}\ \text{m}^2$
 :::step (a) No fringing. $\fx{B = \Phi \div A}$
@@ -339,6 +354,7 @@ $B = 1.6 \times 10^{-3} \div (17.64 \times 10^{-4})$
 $= 1.6 \div 1.764 = 0.907\ \text{T}$
 :::answer $\ans{(a)\ 1.0\ \text{T};\ (b)\ \text{about}\ 0.91\ \text{T}}$
 **Sense check:** fringing spreads the same flux over about 10 % more area, so B falls by about 10 %. ✓
+:::remember **Add the gap length to each side.**
 ```
 
 ## How magnetic circuits differ from electric circuits

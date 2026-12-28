@@ -75,6 +75,7 @@ In admittance form (siemens): $G_0 = \dfrac{I_w}{V_1}$, $B_0 = \dfrac{I_\mu}{V_1
 A transformer on no load takes $\given{0.5\ \text{A}}$ at a power factor of $\given{0.2}$ lagging from a $\given{230\ \text{V}}$ supply. Find the iron loss and the two components of the no-load current.
 :::given $I_0 = 0.5$ A, $\cos\phi_0 = 0.2$, $V_1 = 230$ V
 :::find iron loss, $I_w$, $I_\mu$
+:::idea The no-load current does two jobs: a small part heats the iron, the large part makes the flux.
 :::step Working component. $\fx{I_w = I_0\cos\phi_0}$
 $0.5 \times 0.2 = 0.1$ A
 :::step $\sin\phi_0$ from $\cos\phi_0$.
@@ -86,23 +87,27 @@ $0.5 \times 0.98 = 0.49$ A
 :::step Iron loss. $\fx{V_1I_w}$
 $230 \times 0.1 = 23$ W
 :::answer $\ans{\text{iron loss } 23\ \text{W},\ I_w = 0.1\ \text{A},\ I_\mu = 0.49\ \text{A}}$. Almost all of $I_0$ is magnetising.
+:::remember **I_w = I₀cos φ₀, I_μ = I₀sin φ₀.**
 ```
 
 ```example Worked example 2: the shunt branch from example 1
 Using the results of worked example 1, find $R_0$ and $X_0$.
 :::given $V_1 = 230$ V, $I_w = 0.1$ A, $I_\mu = 0.49$ A
 :::find $R_0$, $X_0$
+:::idea Draw each job as a branch: a resistor for the heat, a reactor for the flux.
 :::step $\fx{R_0 = V_1/I_w}$
 $230 \div 0.1 = 2300\ \Omega$
 :::step $\fx{X_0 = V_1/I_\mu}$
 $230 \div 0.49 = 469\ \Omega$
 :::answer $\ans{R_0 = 2300\ \Omega,\ X_0 \approx 469\ \Omega}$. Check: $R_0$ takes $230^2/2300 = 23$ W, the iron loss ✓. $R_0$ is much bigger than $X_0$, because the loss current is much smaller than the magnetising current.
+:::remember **R₀ = V/I_w, X₀ = V/I_μ.**
 ```
 
 ```example Worked example 3: magnetising branch from waveforms (APSC-type)
 A voltage $v = \given{325\sin314t}$ is applied to a transformer on no load. The no-load current is $i_0 = \given{1.3\sin(314t - 80°)}$. Find the magnetising branch impedance and the iron loss.
 :::given $V_m = 325$ V, $I_m = 1.3$ A, current lags by $80°$
 :::find $Z_0$ and the iron loss
+:::idea Peak over peak gives the impedance, the shift in time its angle.
 :::step Magnitude: ratio of peaks (the same as the ratio of rms values). $\fx{|Z_0| = V_m/I_m}$
 $325 \div 1.3 = 250\ \Omega$
 :::step The current lags the voltage by 80°, so the impedance angle is $+80°$ (inductive).
@@ -116,6 +121,7 @@ $1.3 \div 1.414 = 0.919$ A
 $230 \times 0.919 = 211$
 $211 \times 0.174 = 36.7$ W
 :::answer $\ans{Z_0 = 250\angle80°\ \Omega}$; no-load pf 0.174 lagging; iron loss about 37 W. (Shortcut for the power: $\tfrac12V_mI_m\cos\phi = 0.5 \times 325 \times 1.3 \times 0.174 = 36.8$ W ✓.)
+:::remember **Power: ½·V_m·I_m·cos φ.**
 ```
 
 ## What happens when load is connected
@@ -143,6 +149,7 @@ This is the beautiful self-adjusting nature of a transformer: the primary takes 
 A transformer has a turns ratio $N_1:N_2 = \given{2:1}$. It feeds a purely resistive load taking $\given{4\ \text{A}}$. The magnetising current is $\given{1.5\ \text{A}}$. Neglect core loss and leakage. Find the primary current.
 :::given $N_2/N_1 = 0.5$, $I_\mu = 1.5$ A, $I_2 = 4$ A (in phase with $V$)
 :::find $I_1$
+:::idea The load current is in phase with the voltage, the magnetising current 90° behind. Add them like the sides of a right triangle.
 :::step Load component. $\fx{I_2' = (N_2/N_1)I_2}$
 $0.5 \times 4 = 2$ A, in phase with $V$ (resistive load)
 :::step No core loss, so $I_0 = I_\mu$, lagging $V$ by 90°.
@@ -151,12 +158,14 @@ $1.5$ A at $-90°$
 $2^2 + 1.5^2 = 4 + 2.25 = 6.25$
 $\sqrt{6.25} = 2.5$ A
 :::answer $\ans{I_1 = 2.5\ \text{A}}$, not $2 + 1.5 = 3.5$ A: currents at 90° do not add arithmetically.
+:::remember **At 90°: Pythagoras, never plus.**
 ```
 
 ```example Worked example 5: primary current and pf with a lagging load
 On no load a transformer takes $I_0 = \given{1\ \text{A}}$ at $\given{0.2}$ pf lagging. On load, the load component is $I_2' = \given{10\ \text{A}}$ at $\given{0.8}$ pf lagging. Find the primary current and its power factor.
 :::given $I_0 = 1$ A, $\cos\phi_0 = 0.2$; $I_2' = 10$ A, $\cos\phi_2 = 0.8$; both lagging $V_1$
 :::find $|I_1|$ and $\cos\phi_1$
+:::idea Two currents at different angles. Split both into "along" and "behind", add each, then join.
 :::step Split $I_0$: part along $V_1$ and part 90° behind.
 $1 \times 0.2 = 0.2$ A along
 $1 \times 0.98 = 0.98$ A behind
@@ -175,6 +184,7 @@ $\sqrt{115.96} = 10.77$ A
 :::step $\fx{\cos\phi_1 = (\text{along part})/|I_1|}$
 $8.2 \div 10.77 = 0.761$
 :::answer $\ans{I_1 \approx 10.8\ \text{A at } 0.76\ \text{pf lagging}}$. Sense check: a little more than 10 A, and a little more lagging than the load (0.8), because $I_0$ is mostly lagging ✓.
+:::remember **The magnetising current makes the pf a little worse.**
 ```
 
 ## Harmonics in the magnetising current
@@ -226,11 +236,13 @@ which swings between 0 and $2\phi_m$ instead of between $-\phi_m$ and $+\phi_m$.
 A transformer normally runs at a peak flux density of $\given{1.5\ \text{T}}$. It is switched on at a voltage zero, with a residual flux density of $\given{0.4\ \text{T}}$ in the direction of the first half cycle. Find the highest flux density in the first cycle.
 :::given $B_m = 1.5$ T, $B_r = 0.4$ T, switched at a voltage zero
 :::find peak $B$ in the first cycle
+:::idea At a voltage zero the flux has to swing twice its height from where it stands.
 :::step The first half cycle adds a swing of $2B_m$.
 $2 \times 1.5 = 3.0$ T
 :::step It starts from the residual value. $\fx{B_{peak} = 2B_m + B_r}$
 $3.0 + 0.4 = 3.4$ T
 :::answer $\ans{\text{about } 3.4\ \text{T}}$ in theory. Real CRGO steel saturates near 2 T, so the iron cannot carry this: the extra flux is forced into the air paths, which needs a huge magnetising current. That is the inrush.
+:::remember **2B_m + B_r: inrush.**
 ```
 
 ## How the exam asks it

@@ -28,10 +28,12 @@ $$\beta = k = \omega\sqrt{\mu\varepsilon} = \frac{2\pi}{\lambda}$$
 Plane wave in air with peak E = 377 V/m.
 :::find
 Peak H.
+:::idea In a wave E and H always go together in a fixed ratio, which in air is 377 Ω.
 :::step $H = E/\eta_0 = 377/377$
 $1$ A/m
 :::answer
 1 A/m.
+:::remember **E/H = 377 Ω.**
 ```
 
 ![A uniform plane wave: E and H at right angles to each other and to the direction of travel](fig:em4-wave)

@@ -67,6 +67,7 @@ $$V = \frac{V_m}{\sqrt2} = 0.707\,V_m, \qquad V_m = \sqrt2\,V = 1.414\,V$$
 House supply $\given{V = 230}$ V (RMS), 50 Hz.
 :::find
 $\find{V_m}$, and the instant voltage at $t = 2.5$ ms if $v = V_m\sin\omega t$.
+:::idea The number on the socket is the heating value. The wave itself reaches √2 times as high.
 :::step Peak $= \sqrt2\times$ RMS
 $V_m = 1.414\times230 = 325.3$ V
 :::step $\omega t$ at 2.5 ms, with $\omega = 314.16$
@@ -76,6 +77,7 @@ $325.3\times0.7071 = 230$ V
 :::answer
 $\ans{V_m \approx 325\text{ V}}$; at 45° the instant value happens to equal the RMS value, 230 V.
 Sense check: an insulator on a 230 V circuit must stand 325 V, not 230 V, because it sees the peak twice in every cycle.
+:::remember **At 45° the sine is just at its rms value.**
 ```
 
 ### RMS of other waves
@@ -136,6 +138,7 @@ Why does anyone care? Cheap meters measure the **average** of the rectified wave
 A triangular voltage with peak $\given{V_m = 12}$ V across $\given{R = 4\ \Omega}$.
 :::find
 $\find{V}$ (RMS), the average value, form factor, and the power.
+:::idea rms: square, average, root. For a triangle this gives peak over √3, whatever its slope.
 :::step RMS $= V_m/\sqrt3$, so first $V^2 = V_m^2/3$
 $V^2 = 144/3 = 48$
 :::step Root
@@ -149,6 +152,7 @@ $48/4 = 12$ W
 :::answer
 $\ans{V = 6.93\text{ V},\ V_{av} = 6\text{ V},\ \text{FF} = 1.155,\ P = 12\text{ W}}$.
 Sense check: 6.93 V lies between the average (6 V) and the peak (12 V), as an RMS value always does for such a wave ✓.
+:::remember **Sine √2, triangle √3, square 1.**
 ```
 
 ```example A pulse
@@ -156,12 +160,14 @@ Sense check: 6.93 V lies between the average (6 V) and the peak (12 V), as an RM
 A voltage is $\given{10}$ V for 25% of each period and 0 V for the rest.
 :::find
 $\find{V}$ (RMS) and the average.
+:::idea The heat comes only in a quarter of the time. So the mean of the square is a quarter, and its root a half.
 :::step RMS $= V_m\sqrt D$
 $10\times\sqrt{0.25} = 10\times0.5 = 5$ V
 :::step Average $= DV_m$
 $0.25\times10 = 2.5$ V
 :::answer
 $\ans{V = 5\text{ V},\ V_{av} = 2.5\text{ V}}$. The RMS is twice the average: short tall pulses heat far more than their average suggests.
+:::remember **rms = V√D, mean = V·D.**
 ```
 
 ### RMS of a mixed wave: DC plus harmonics
@@ -201,6 +207,7 @@ The Pythagoras rule is only for **different** frequencies. Two sines of the **sa
 $\given{i = 3 + 4\sqrt2\sin\omega t}$ A flows in $\given{R = 2\ \Omega}$.
 :::find
 $\find{I}$ (RMS) and the power.
+:::idea DC and sine heat independently of each other. So their squares add.
 :::step DC part
 $I_0 = 3$ A
 :::step RMS of the sine part $= 4\sqrt2/\sqrt2$
@@ -211,6 +218,7 @@ $\sqrt{9 + 16} = \sqrt{25} = 5$ A
 $25\times2 = 50$ W
 :::answer
 $\ans{I = 5\text{ A},\ P = 50\text{ W}}$. Not $3 + 4 = 7$ A: the DC and the sine do not add directly.
+:::remember **√(DC² + rms²).** Turn the peak into rms first.
 ```
 
 ```example Power when the current has a harmonic the voltage lacks
@@ -218,6 +226,7 @@ $\ans{I = 5\text{ A},\ P = 50\text{ W}}$. Not $3 + 4 = 7$ A: the DC and the sine
 $\given{v = 10 + 20\sqrt2\sin\omega t}$ V and $\given{i = 2 + 4\sqrt2\sin(\omega t - 60^\circ) + 1.5\sin3\omega t}$ A.
 :::find
 $\find{P}$ (average power).
+:::idea Only voltage and current of the **same** rhythm make power on average. A harmonic without a partner makes none.
 :::step DC pair: $V_0I_0$
 $10\times2 = 20$ W
 :::step Fundamental pair: $V_1 = 20$ V, $I_1 = 4$ A, $\phi_1 = 0 - (-60^\circ)$
@@ -230,6 +239,7 @@ $0$ W
 $20 + 40 + 0 = 60$ W
 :::answer
 $\ans{P = 60\text{ W}}$. The third-harmonic current adds heating in the wires (it raises the RMS current) but carries no average power from this source.
+:::remember **Pair them: DC with DC, 1st with 1st.**
 ```
 
 ## Instantaneous power: what happens at every moment
@@ -284,6 +294,7 @@ $p$ swings between $P - VI$ and $P + VI$.
 $\given{v = 120\sin(314t + 45^\circ)}$ V, $\given{i = 10\sin(314t - 10^\circ)}$ A.
 :::find
 $\find{P}$, and the largest and smallest values of $p$.
+:::idea The angle between them is all that matters. Power swings about its mean with the size ½VI(peak).
 :::step Both are sines of the same frequency, so the angle between them is simply
 $\phi = 45^\circ - (-10^\circ) = 55^\circ$
 :::step $\fx{P = \tfrac12V_mI_m\cos\phi}$: first $\tfrac12V_mI_m$
@@ -299,6 +310,7 @@ $344 - 600 = -256$ W
 :::answer
 $\ans{P = 344\text{ W}}$. For part of each cycle $p$ is negative (down to −256 W): the load sends energy back.
 Sense check: forgetting the ½ gives 688 W, one of the wrong options.
+:::remember **φ = difference of the two angles.**
 ```
 
 ```example Power into an impedance (GATE 2012)
@@ -306,6 +318,7 @@ Sense check: forgetting the ½ gives 688 W, one of the wrong options.
 Current $\given{5\cos(100\pi t + 100)}$ A through $\given{Z = 4 - j3\ \Omega}$.
 :::find
 $\find{P}$.
+:::idea Only the 4 Ω keeps energy. The −j3 borrows and gives back.
 :::step RMS current $= 5/\sqrt2$, so $I^2$
 $I^2 = 25/2 = 12.5$
 :::step Only $R = 4\ \Omega$ takes average power: $\fx{P = I^2R}$
@@ -321,6 +334,7 @@ $62.5\times0.8 = 50$ W
 :::answer
 $\ans{P = 50\text{ W}}$. The phase "100" of the current does not matter.
 Traps: $I^2|Z| = 62.5$ W uses the whole $Z$; $I_m^2R = 100$ W uses the peak.
+:::remember **P = ½I_m²R.** The phase of the current does not matter.
 ```
 
 ## Reactive power: the energy that goes back and forth
@@ -366,6 +380,7 @@ $$Q = 2\omega(W_m - W_e)\qquad(W_m, W_e = \text{average magnetic and electric st
 A coil of reactance $\given{X_L = 10\ \Omega}$ (no resistance) on $\given{230}$ V, 50 Hz.
 :::find
 $\find{I}$, $\find{P}$, $\find{Q}$, and check $Q = 2\omega W_m$.
+:::idea The coil takes energy for a quarter cycle and returns it in the next. Nothing is used, but the wires must carry the current.
 :::step $I = V/X_L$
 $230/10 = 23$ A
 :::step No resistance
@@ -380,6 +395,7 @@ $0.5\times0.03183\times529 = 8.42$ J
 $2\times314.16\times8.42 = 5290$ VAR ✓
 :::answer
 $\ans{I = 23\text{ A},\ P = 0,\ Q = 5290\text{ VAR}}$. 23 A flows in the wires and heats them, yet the coil uses no energy at all.
+:::remember **Q = I²X. pf 0.**
 ```
 
 ### Apparent power and the power triangle
@@ -401,6 +417,7 @@ $$P = S\cos\phi,\qquad Q = S\sin\phi,\qquad S^2 = P^2 + Q^2,\qquad \tan\phi = \f
 A circuit takes $\given{P = 30}$ W and $\given{Q = 30}$ VAR (lagging) at 230 V, 50 Hz.
 :::find
 $\find{\text{power factor}}$.
+:::idea P and Q equal: a triangle with two equal sides, so 45°.
 :::step $S = \sqrt{P^2 + Q^2}$
 $\sqrt{900 + 900} = \sqrt{1800} = 42.43$ VA
 :::step $\cos\phi = P/S$
@@ -408,6 +425,7 @@ $30/42.43 = 0.707$
 :::answer
 $\ans{0.707\text{ lagging}}$ (VAR lagging means an inductive load). The 230 V and 50 Hz are not needed.
 Sense check: $P = Q$ means a 45° triangle, and $\cos45^\circ = 0.707$ ✓.
+:::remember **P = Q: pf 0.707.**
 ```
 
 ```example Current from P and Q
@@ -415,6 +433,7 @@ Sense check: $P = Q$ means a 45° triangle, and $\cos45^\circ = 0.707$ ✓.
 A $\given{200}$ V supply gives $\given{600}$ W and $\given{800}$ VAR.
 :::find
 $\find{I}$ and the power factor.
+:::idea First the long side of the triangle, S. The supply must deliver this.
 :::step $S = \sqrt{600^2 + 800^2}$
 $\sqrt{360000 + 640000} = \sqrt{1000000} = 1000$ VA
 :::step $I = S/V$
@@ -423,6 +442,7 @@ $1000/200 = 5$ A
 $600/1000 = 0.6$
 :::answer
 $\ans{I = 5\text{ A at pf } 0.6\text{ lagging}}$ (Q is positive).
+:::remember **6-8-10 triangle.**
 ```
 
 ## Complex power: S = V I*
@@ -468,6 +488,7 @@ Power factor of a load $Z = R + jX$: $\;\cos\phi = \dfrac{R}{|Z|}$.
 $\given{\mathbf V = 100\angle0^\circ}$ V across $\given{Z = 6 + j8\ \Omega}$.
 :::find
 $\find{\mathbf S}$ by $\mathbf V\mathbf I^*$, by $I^2Z$ and by $V^2/Z^*$.
+:::idea Complex power packs P and Q into one number. The star (turning the sign of the current's angle) makes sure that only the difference of the angles counts.
 :::step $|Z| = \sqrt{36 + 64}$, angle $\tan^{-1}(8/6)$
 $10\angle53.13^\circ\ \Omega$
 :::step $\mathbf I = \mathbf V/Z$
@@ -481,6 +502,7 @@ $\dfrac{10000(6 + j8)}{36 + 64} = 100(6 + j8) = 600 + j800$ VA
 :::answer
 $\ans{\mathbf S = 600 + j800\text{ VA}}$: 600 W, 800 VAR absorbed (inductive), 1000 VA, pf 0.6 lagging.
 Trap: $V^2/Z = 10000/(6 + j8) = 600 - j800$, which gets the sign of $Q$ wrong.
+:::remember **S = V·I\*. +Q: inductive.**
 ```
 
 ### Who absorbs and who delivers?
@@ -497,6 +519,7 @@ If the current is given **leaving** the element, reverse it first: multiply by �
 Load voltage $\given{100\angle60^\circ}$ V. The current flowing **from the load to the source** is $\given{10\angle-150^\circ}$ A.
 :::find
 Does the load absorb or deliver $P$ and $Q$?
+:::idea The rule holds for current going **into** the load. Here it is given coming out, so turn it round by 180° first.
 :::step We need the current **into** the load: add 180° to the angle
 $-150^\circ + 180^\circ = 30^\circ$, so $\mathbf I = 10\angle30^\circ$
 :::step Conjugate
@@ -508,6 +531,7 @@ $866 + j500$
 :::answer
 $\ans{\text{The load absorbs both: } 866\text{ W and } 500\text{ VAR}}$ (an inductive load).
 Trap: using $10\angle-150^\circ$ as it is gives $1000\angle210^\circ = -866 - j500$, "delivers both", which is wrong.
+:::remember **P > 0 and Q > 0: load takes both.**
 ```
 
 ### Conservation of complex power
@@ -535,6 +559,7 @@ But the apparent powers do **not** add: $S \ne S_1 + S_2$ (in general).
 $\given{100\angle0^\circ}$ V feeds two parallel branches: $\given{6 + j8\ \Omega}$ and $\given{-j20\ \Omega}$ (a capacitor).
 :::find
 Power in each element, and the source's $\find{\mathbf S}$.
+:::idea P's add, Q's add with sign, for each element, and must equal what the source gives. Apparent powers do not add.
 :::step Branch 1 current (from the last example)
 $\mathbf I_1 = 6 - j8$ A, $I_1 = 10$ A
 :::step 6 Ω: $I_1^2R$
@@ -553,6 +578,7 @@ $6 - j8 + j5 = 6 - j3$ A
 $600 + j300$ VA ✓
 :::answer
 $\ans{\mathbf S = 600 + j300\text{ VA}}$ both ways. Apparent powers: branch 1 has 1000 VA and branch 2 has 500 VA, but the source gives only $\sqrt{600^2 + 300^2} = 671$ VA, not 1500 VA. The capacitor supplied 500 of the coil's 800 VAR locally.
+:::remember **Never add VA.**
 ```
 
 ```example Two loads in parallel (AEGCL 2023)
@@ -560,6 +586,7 @@ $\ans{\mathbf S = 600 + j300\text{ VA}}$ both ways. Apparent powers: branch 1 ha
 A 230 V source feeds two parallel loads. Load 1: $\given{10}$ kW at $\given{0.8}$ leading. Load 2: $\given{10}$ kVA at $\given{0.8}$ lagging.
 :::find
 The total complex power $\find{\mathbf S}$.
+:::idea Mind the units: kW is P, kVA is S. Find P and Q of each load, then add P with P and Q with Q.
 :::step pf 0.8 gives $\phi = 36.87^\circ$ (the 3-4-5 triangle)
 $\sin\phi = 0.6$, $\tan\phi = 0.75$
 :::step Load 1: 10 kW is $P$ already; $Q_1 = -P\tan\phi$ (leading, so negative)
@@ -573,6 +600,7 @@ $(10 + 8) + j(-7.5 + 6) = 18 - j1.5$ kVA
 :::answer
 $\ans{\mathbf S = 18 - j1.5\text{ kVA}}$: slightly leading overall, pf $= 18/\sqrt{18^2 + 1.5^2} = 18/18.06 = 0.997$.
 Trap: one load is given in kW and the other in kVA; treating both as kW gives $20 \pm j1.5$.
+:::remember **Leading: Q negative.**
 ```
 
 ## Power factor
@@ -607,6 +635,7 @@ $$I = \frac{P}{V\cos\phi},\qquad \text{line loss} = I^2R_{\text{line}} = \frac{P
 A $\given{10}$ kW load on $\given{230}$ V, fed by a cable of total resistance $\given{0.2\ \Omega}$ (go and return).
 :::find
 Current and cable loss at pf 1 and at pf 0.6.
+:::idea The same useful power at a poor power factor needs more current, and the cable's heat goes with its square.
 :::step pf 1: $I = 10000/(230\times1)$
 $43.5$ A
 :::step pf 1: loss $= 0.2\times43.5^2$
@@ -619,6 +648,7 @@ $0.2\times5250 = 1050$ W
 $1050/378 = 2.78$, and $1/0.6^2 = 1/0.36 = 2.78$ ✓
 :::answer
 $\ans{43.5\text{ A and } 378\text{ W at pf 1};\ 72.5\text{ A and } 1050\text{ W at pf 0.6}}$. The same useful 10 kW costs almost three times the cable loss.
+:::remember **pf 0.6: loss 1/0.6² = 2.8 times.**
 ```
 
 ### Correcting the power factor with a parallel capacitor
@@ -647,6 +677,7 @@ $V$ is the RMS voltage across the capacitor. $P$ is unchanged; the line current 
 Load $\given{10}$ kW at $\given{0.6}$ lagging on $\given{230}$ V, 50 Hz.
 :::find
 $\find{C}$ to correct to unity pf.
+:::idea The capacitor gives on the spot all the kVAR the motor asks for. Then the line brings only kW.
 :::step $\cos\phi_1 = 0.6$ gives $\sin\phi_1 = 0.8$, so $\tan\phi_1 = 0.8/0.6$
 $1.333$
 :::step $Q_1 = P\tan\phi_1$
@@ -661,6 +692,7 @@ $16.62\times10^6$
 $802\times10^{-6}$ F
 :::answer
 $\ans{C \approx 802\ \mu\text{F}}$. The line current falls from 72.5 A to 43.5 A.
+:::remember **Unity: Q_C = P tan φ₁.**
 ```
 
 ```example Correct only to 0.9 lagging
@@ -668,6 +700,7 @@ $\ans{C \approx 802\ \mu\text{F}}$. The line current falls from 72.5 A to 43.5 A
 The same load ($\given{10}$ kW, 0.6 lagging, 230 V, 50 Hz), corrected to $\given{0.9}$ lagging.
 :::find
 $\find{C}$ and the new line current.
+:::idea The first kVAR help most. Going to 0.9 needs only two thirds of the capacitor.
 :::step $\cos\phi_2 = 0.9$ gives $\phi_2 = 25.84^\circ$
 $\tan\phi_2 = 0.4843$
 :::step $Q_2 = P\tan\phi_2$
@@ -681,6 +714,7 @@ $48.3$ A
 :::answer
 $\ans{C \approx 511\ \mu\text{F},\ I = 48.3\text{ A}}$.
 Compare: 511 µF (64% of the full capacitor) already cuts the current from 72.5 A to 48.3 A. The remaining 291 µF only takes it from 48.3 A to 43.5 A. This is why industry usually corrects to about 0.9 to 0.95, not to unity.
+:::remember **Q_C = P(tan φ₁ − tan φ₂).**
 ```
 
 ```example Adding a given capacitor, and over-correcting
@@ -688,6 +722,7 @@ Compare: 511 µF (64% of the full capacitor) already cuts the current from 72.5 
 A load takes $\given{4}$ kW at $\given{0.8}$ lagging. A capacitor bank of (a) $\given{2}$ kVAR, (b) $\given{5}$ kVAR is added in parallel.
 :::find
 The new power factor in each case.
+:::idea The kW stay, only Q changes. If the capacitor is larger than needed, Q turns over and the pf falls again.
 :::step Load: $Q = P\tan\phi = 4\times0.75$
 $3$ kVAR
 :::step (a) New $Q = 3 - 2$
@@ -704,6 +739,7 @@ $4.47$ kVA
 $0.894$ **leading**
 :::answer
 $\ans{\text{(a) } 0.970\text{ lagging};\ \text{(b) } 0.894\text{ leading}}$. Too much capacitor overshoots: the pf gets worse again, now on the leading side.
+:::remember **Too much capacitor: leading, and worse again.**
 ```
 
 ```watchout
@@ -752,6 +788,7 @@ Put $X_{th} = 0$ in this and it becomes $R_L = R_{th}$, the DC answer: a good ch
 $\given{\mathbf V_{th} = 20}$ V (RMS), $\given{Z_{th} = 4 + j3\ \Omega}$.
 :::find
 (a) $Z_L$ for maximum power and $\find{P_{max}}$; (b) the best pure resistance and its power.
+:::idea The best load cancels j3 by −j3. If it may only be a resistor, take the size of the impedance.
 :::step (a) Conjugate: $Z_L = Z_{th}^*$
 $4 - j3\ \Omega$
 :::step (a) Total impedance $= (4 + j3) + (4 - j3)$
@@ -773,6 +810,7 @@ $22.2$ W
 :::answer
 $\ans{\text{(a) } Z_L = 4 - j3\ \Omega,\ 25\text{ W};\ \text{(b) } R_L = 5\ \Omega,\ 22.2\text{ W}}$.
 Sense check: the resistive load cannot cancel the $j3$, so it must get less than 25 W ✓. If the 20 V were a peak value, (a) would give $20^2/(8\times4) = 12.5$ W.
+:::remember **3-4-5: |4 + j3| = 5.**
 ```
 
 ## How the exam asks it

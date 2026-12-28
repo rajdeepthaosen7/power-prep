@@ -144,6 +144,7 @@ Two numbers describe a system at a glance. Both are counts of poles, but they co
 ```example Order and type
 :::given $\given{G(s) = \dfrac{10(s+2)}{s^2(s+5)(s+10)}}$, unity feedback ($H = 1$)
 :::find Order and type
+:::idea Order: the highest power of s below. Type: how many s stand free.
 :::step Multiply out the powers of $s$ in the denominator: $s^2\times s\times s$
 $s^4$ is the highest power, so 4 poles: $0, 0, -5, -10$
 :::step Count only the factors at the origin
@@ -151,11 +152,13 @@ $s^2$ → two poles at $s = 0$
 :::step The zero at $-2$ is in the numerator
 it does not count for order or type
 :::answer $\ans{\text{order } 4,\ \text{type } 2}$. Sense check: the picture above shows four crosses, two of them at the origin ✓.
+:::remember **Zeros do not count.**
 ```
 
 ```example Type is counted in the open loop
 :::given $\given{G(s) = \dfrac{4}{s(s+2)}}$, unity feedback
 :::find Type, and whether the closed loop has a pole at the origin
+:::idea In the closed loop the free s is no longer to be seen.
 :::step $G$ has one factor $s$ in the denominator
 type 1
 :::step Closed loop: $T = \dfrac{G}{1+G}$; multiply top and bottom by $s(s+2)$
@@ -163,6 +166,7 @@ $T(s) = \dfrac{4}{s(s+2) + 4} = \dfrac{4}{s^2 + 2s + 4}$
 :::step Put $s = 0$ in the denominator of $T$
 $0 + 0 + 4 = 4 \ne 0$, so no closed-loop pole at the origin
 :::answer $\ans{\text{type } 1}$, although $T(s)$ has no pole at $s = 0$. That is exactly why type is read from $G(s)H(s)$, never from $T(s)$.
+:::remember **Read the type from GH.**
 ```
 
 ## The final value: where the response ends up
@@ -172,6 +176,7 @@ $0 + 0 + 4 = 4 \ne 0$, so no closed-loop pole at the origin
 ```example Steady state of a differential equation
 :::given $\given{\ddot x + 6\dot x + 5x = 12(1 - e^{-2t})}$
 :::find $\find{x(\infty)}$
+:::idea At rest all derivatives are zero.
 :::step As $t \to \infty$, $e^{-2t} \to 0$, so the right side becomes
 $12\times(1 - 0) = 12$
 :::step In steady state $\ddot x = 0$ and $\dot x = 0$
@@ -179,6 +184,7 @@ $0 + 0 + 5x = 12$
 :::step Divide by 5
 $x = 12/5 = 2.4$
 :::answer $\ans{x(\infty) = 2.4}$. Check that a steady state exists: the roots of $s^2 + 6s + 5 = 0$ are $-1$ and $-5$, both in the left half, so the transient does die ✓.
+:::remember **5x = 12.** But check that it settles.
 ```
 
 **From a transfer function: the final value theorem.** Where does it come from? The Laplace transform of a derivative is
@@ -201,6 +207,7 @@ Here is the whole method on one system. It also shows a surprising effect: a zer
 ```example Output of a system with a zero in the right half
 :::given $\given{T(s) = \dfrac{2(s-1)}{(s+2)(s+1)}}$, unit step input
 :::find $\find{c(t)}$
+:::idea One term for each pole, each with its own e-function.
 :::step Output transform $C = T\cdot\dfrac1s$, split into one term per pole
 $C(s) = \dfrac{2(s-1)}{s(s+1)(s+2)} = \dfrac{k_1}{s} + \dfrac{k_2}{s+1} + \dfrac{k_3}{s+2}$
 :::step $k_1$: cover up $s$, put $s = 0$ in the rest
@@ -212,6 +219,7 @@ $\dfrac{2(-2-1)}{(-2)(-2+1)} = \dfrac{-6}{2} = -3$
 :::step Each term $\dfrac{k}{s+a}$ becomes $k\,e^{-at}$
 $c(t) = -1 + 4e^{-t} - 3e^{-2t}$
 :::answer $\ans{c(t) = -3e^{-2t} + 4e^{-t} - 1}$. Checks: $c(0) = -3 + 4 - 1 = 0$ ✓ (starts at rest); $c(\infty) = -1$ and $T(0) = \dfrac{2(-1)}{2\times1} = -1$ ✓.
+:::remember **Cover up, put in the pole. Check at t = 0 and ∞.**
 ```
 
 Now look at the curve. It ends at $-1$, but it **starts by going up**.

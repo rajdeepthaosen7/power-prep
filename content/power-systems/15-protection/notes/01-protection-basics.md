@@ -72,6 +72,7 @@ Using PSM instead of amperes lets one printed curve serve every relay, whatever 
 A relay rated $\given{5\ \text{A}}$ has a plug setting of $\given{125\ \%}$ on a CT of ratio $\given{400/5}$. The fault current is $\given{4000\ \text{A}}$. Find the PSM.
 :::given relay 5 A, plug setting 125 %, CT 400/5, $I_f = 4000$ A
 :::find PSM
+:::idea How many times its own setting does the relay see?
 :::step Relay current setting
 $5\times1.25 = 6.25$ A
 :::step Fault current in the relay coil
@@ -79,6 +80,7 @@ $4000\times\dfrac{5}{400} = 50$ A
 :::step PSM
 $\dfrac{50}{6.25} = 8$
 :::answer $\ans{\text{PSM} = 8}$. Read the time at PSM 8 from the relay curve and multiply by the TSM.
+:::remember **PSM = I_f × CT/(setting).**
 ```
 
 The standard (normal inverse) IDMT curve is the formula form of that printed curve:
@@ -93,6 +95,7 @@ The small power 0.02 makes the curve flatten at high PSM: $8^{0.02}$ is only 1.0
 Continue the last example: PSM $\given{= 8}$ and TMS $\given{= 0.2}$. Find the operating time.
 :::given PSM 8, TMS 0.2
 :::find $t$
+:::idea The more it is over the limit, the sooner it trips.
 :::step $8^{0.02} = e^{0.02\ln8}$
 $1.0425$
 :::step Time at TMS 1: $0.14/(1.0425 - 1)$
@@ -100,6 +103,7 @@ $3.30$ s
 :::step Multiply by TMS
 $0.2\times3.30 = 0.66$ s
 :::answer $\ans{t \approx 0.66\ \text{s}}$
+:::remember **t = TMS·0.14/(PSM^0.02 − 1).**
 ```
 
 ## Types of relays by operating principle
@@ -161,6 +165,7 @@ The **grading margin** (about 0.3–0.5 s) must cover: the downstream breaker's 
 A radial feeder A–B–C–D has relays R1 at A, R2 at B and R3 at C. R3 is set to trip in $\given{0.2\ \text{s}}$ for a fault beyond C. Use a grading margin of $\given{0.4\ \text{s}}$. Find the settings of R2 and R1 for that fault, and say what happens if R3's breaker fails.
 :::given R3 time 0.2 s, margin 0.4 s
 :::find times of R2 and R1
+:::idea The relay nearest the fault goes first; each one nearer the source waits a little longer.
 :::step R2 waits one margin longer
 $0.2 + 0.4 = 0.6$ s
 :::step R1 waits one more margin
@@ -168,6 +173,7 @@ $0.6 + 0.4 = 1.0$ s
 :::step If C's breaker fails
 R2 trips at 0.6 s, losing only section B–C as well
 :::answer $\ans{R2 = 0.6\ \text{s},\ R1 = 1.0\ \text{s}}$. Each relay is the back-up of the one below it.
+:::remember **Add 0.4 s per step toward the source.** Drawback: slowest where the current is largest.
 ```
 
 The price of grading is speed: the relay nearest the source, where fault current is largest, is the slowest. Inverse relays soften this, because the larger current near the source makes them faster.

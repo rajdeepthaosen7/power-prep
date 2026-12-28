@@ -36,6 +36,7 @@ Any vector crossed with itself is 0.
 Positive charge $q$; $\mathbf v = 5\hat x$; $\mathbf E = 4\hat y$; $\mathbf B = -6\hat z$.
 :::find
 Direction of the force.
+:::idea The electric field pushes along itself, the magnetic one sideways to motion and field. Find each, then add.
 :::step $\mathbf v\times\mathbf B = 5\hat x\times(-6\hat z)$
 $-30(\hat x\times\hat z)$
 :::step $\hat x\times\hat z = -\hat y$
@@ -44,6 +45,7 @@ $-30(-\hat y) = +30\hat y$
 $4\hat y + 30\hat y = 34\hat y$
 :::answer
 $\mathbf F = 34q\,\hat y$: along $+y$, the same direction as the electric field (both parts push the same way).
+:::remember **F = q(E + v × B). x × z = −y.**
 ```
 
 ## Force on a current-carrying wire
@@ -61,10 +63,12 @@ This is the force that turns every electric motor (Fleming's left-hand rule in M
 A 0.5 m wire carries 4 A at right angles to a 0.2 T field.
 :::find
 Force.
+:::idea A current in a field is pushed sideways.
 :::step $BIl$
 $0.2\times4\times0.5$
 :::answer
 0.4 N.
+:::remember **F = BIl at 90°.**
 ```
 
 ## How the exam asks it

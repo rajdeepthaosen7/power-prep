@@ -36,6 +36,7 @@ Most GATE questions on equations come down to one idea: **rank**. Once you can f
 Find the rank of $A = \begin{bmatrix} 1 & 2 & 3 \\ 2 & 4 & 7 \\ 3 & 6 & 10 \end{bmatrix}$.
 :::given $\given{A}$, $3 \times 3$
 :::find $\find{r(A)}$
+:::idea Rank counts the rows that say something new. Clear away the copies.
 :::step $R_2 \to R_2 - 2R_1$.
 $[0 \;\; 0 \;\; 1]$
 :::step $R_3 \to R_3 - 3R_1$.
@@ -45,17 +46,20 @@ $[0 \;\; 0 \;\; 0]$
 :::step Count the non-zero rows: $[1 \;\; 2 \;\; 3]$ and $[0 \;\; 0 \;\; 1]$.
 2
 :::answer $\ans{r(A) = 2}$. So $|A| = 0$ too.
+:::remember **Rank = rows not all zero after the clearing.**
 ```
 
 ```example Worked example 2: rank from the determinant (GATE 2019 style)
 Find the rank of $M = \begin{bmatrix} 0 & 1 & 1 \\ 1 & 0 & 1 \\ 1 & 1 & 0 \end{bmatrix}$.
 :::given $\given{M}$, $3 \times 3$
 :::find $\find{r(M)}$
+:::idea If the determinant is not zero, all rows are new.
 :::step Expand along row 1: $0 - 1(0 - 1) + 1(1 - 0)$.
 $|M| = 1 + 1 = 2$
 :::step $|M| \ne 0$, so the matrix is full rank.
 $r = 3$
 :::answer $\ans{r(M) = 3}$
+:::remember **|A| ≠ 0 → full rank.**
 ```
 
 ## Systems of linear equations
@@ -87,6 +91,7 @@ For a square system ($n$ equations, $n$ unknowns) all of these say the same thin
 Discuss $x + y + z = 6$, $\; x + 2y + 3z = 14$, $\; x + 2y + \lambda z = \mu$.
 :::given the three equations, $n = 3$
 :::find when there is a unique solution, no solution, infinite solutions
+:::idea Clear down to the last row and ask what it says.
 :::step Augmented matrix rows: $[1 \; 1 \; 1 \,|\, 6]$, $[1 \; 2 \; 3 \,|\, 14]$, $[1 \; 2 \; \lambda \,|\, \mu]$.
 start
 :::step $R_2 - R_1$ and $R_3 - R_1$.
@@ -100,12 +105,14 @@ $r(A) = 2$, $r(A|b) = 3$: none
 :::step If $\lambda = 3$ and $\mu = 14$: last row is all zero.
 $r = 2 < 3$: infinite
 :::answer Unique when $\ans{\lambda \ne 3}$; no solution when $\lambda = 3, \mu \ne 14$; infinitely many when $\lambda = 3, \mu = 14$.
+:::remember **0 = 0: endless. 0 = number: none. Else: one.**
 ```
 
 ```example Worked example 4: more unknowns than equations (GATE 2014 style)
 How many solutions do $x + 2y + 2z = b_1$ and $5x + y + 3z = b_2$ have?
 :::given 2 equations, $\given{n = 3}$ unknowns
 :::find the nature of the solutions
+:::idea Two facts for three unknowns: one stays free.
 :::step The two rows $[1 \; 2 \; 2]$ and $[5 \; 1 \; 3]$ are not multiples of each other.
 $r(A) = 2$
 :::step $[A|b]$ has only 2 rows, so its rank cannot be more than 2.
@@ -113,12 +120,14 @@ $r(A|b) = 2$
 :::step Equal ranks, but $2 < 3$.
 $3 - 2 = 1$ free variable
 :::answer $\ans{\text{Infinitely many solutions for any } b_1, b_2}$.
+:::remember **Free variables = n − rank.**
 ```
 
 ```example Worked example 5: a system that has no solution
 Solve $x + 2y = 3$, $\; 2x + 4y = 7$.
 :::given 2 equations, 2 unknowns
 :::find the solutions
+:::idea Same left side, other right side: they contradict.
 :::step $|A| = 1 \cdot 4 - 2 \cdot 2$.
 $0$, so not unique
 :::step $R_2 - 2R_1$ on $[A|b]$.
@@ -126,6 +135,7 @@ $[0 \;\; 0 \,|\, 1]$
 :::step This row says $0 = 1$.
 $r(A) = 1$, $r(A|b) = 2$
 :::answer $\ans{\text{No solution}}$ (two parallel lines). If the second right-hand side were 6, the lines would be the same and there would be infinitely many solutions.
+:::remember **r(A) < r(A|b) → no solution.**
 ```
 
 ```remember

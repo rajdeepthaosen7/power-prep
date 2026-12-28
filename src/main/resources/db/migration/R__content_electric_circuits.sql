@@ -172,6 +172,7 @@ A transmission line of a few hundred kilometres is different. It covers a real p
 A circuit works at $\given{f = 1\ \text{MHz}}$ (a radio frequency). $c = 3\times10^8$ m/s.
 :::find
 The wavelength, and whether a 2 m long cable in this circuit can be treated as lumped.
+:::idea A signal needs time to run along a cable. If the cable is tiny against one wavelength, both ends feel the same thing at the same moment, and KCL and KVL may be used. So find the wavelength and compare.
 :::step Wavelength $\lambda = c/f$
 $\lambda = \dfrac{3\times10^8}{1\times10^6}$
 :::step Divide the powers of ten
@@ -181,6 +182,7 @@ $\dfrac{2}{300} \approx 0.007$, less than 1 % of a wavelength
 :::answer
 $\ans{\lambda = 300\ \text{m}}$, so a 2 m cable is still "small" and can be lumped.
 Sense check: at 50 Hz the wavelength is 6000 km; 1 MHz is 20 000 times higher, so the wavelength is 20 000 times shorter: $6000\ \text{km}\div20\,000 = 0.3$ km $= 300$ m ✓.
+:::remember **Under a tenth of a wavelength: treat it as "small".**
 ```
 
 ## Charge
@@ -200,6 +202,7 @@ One electron''s charge is extremely small. How many electrons make one coulomb? 
 Charge of one electron $= \given{1.602\times10^{-19}\ \text{C}}$ (size only).
 :::find
 The number of electrons in $1$ C.
+:::idea How many ₹5 coins make ₹100? Total divided by one coin. Here the "coin" is the tiny charge of one electron.
 :::step Number $=$ total charge $\div$ charge of one
 $n = \dfrac{1}{1.602\times10^{-19}}$
 :::step Split it: $\dfrac{1}{1.602}\times10^{19}$
@@ -208,6 +211,7 @@ $\dfrac{1}{1.602} = 0.624$
 $n = 0.624\times10^{19} = 6.24\times10^{18}$
 :::answer
 $\ans{1\ \text{C} \approx 6.24\times10^{18}\ \text{electrons}}$: about six million million million electrons.
+:::remember **1 C = 6.24 · 10¹⁸ electrons.**
 ```
 
 The most important fact about charge is this:
@@ -258,12 +262,14 @@ This one idea solves many exam questions on capacitors, because a capacitor stor
 A current of $\given{2\ \text{mA}}$ flows for $\given{30\ \text{s}}$.
 :::find
 The charge that passes.
+:::idea Current is how much charge passes each second, like litres per second from a tap. Steady flow: just rate × time.
 :::step The graph is a rectangle: charge $=$ height $\times$ width
 $q = 2\times10^{-3}\times30$
 :::step Multiply
 $q = 60\times10^{-3} = 0.06$ C
 :::answer
 $\ans{q = 0.06\ \text{C} = 60\ \text{mC}}$. Unit trick: mA × s gives mC directly, so $2\times30 = 60$ mC ✓.
+:::remember **mA · s = mC. Area under the i graph = charge.**
 ```
 
 ```example A current that rises as a straight line
@@ -271,6 +277,7 @@ $\ans{q = 0.06\ \text{C} = 60\ \text{mC}}$. Unit trick: mA × s gives mC directl
 A current rises in a straight line from $0$ to $\given{6\ \text{mA}}$ in $\given{3\ \mu\text{s}}$.
 :::find
 The charge that passes in these 3 µs.
+:::idea The tap is opened slowly. On average it was half open, so take half of the end value times the time: the area of the triangle.
 :::step The graph is a triangle: area $= \tfrac12\times\text{base}\times\text{height}$
 $q = \tfrac12\times(3\times10^{-6})\times(6\times10^{-3})$
 :::step Multiply the numbers: $\tfrac12\times3\times6$
@@ -279,6 +286,7 @@ $9$
 $10^{-9}$
 :::answer
 $\ans{q = 9\times10^{-9}\ \text{C} = 9\ \text{nC}}$. Unit trick: µs × mA gives nC, and $\tfrac12\times3\times6 = 9$ ✓.
+:::remember **Straight rise from 0: half of base × height.**
 ```
 
 ```example A current that changes direction
@@ -286,6 +294,7 @@ $\ans{q = 9\times10^{-9}\ \text{C} = 9\ \text{nC}}$. Unit trick: µs × mA gives
 $\given{i = +4\ \text{A}}$ for $0 < t < 2$ s, then $\given{i = -2\ \text{A}}$ for $2 < t < 5$ s.
 :::find
 The net charge that has passed at $t = 5$ s.
+:::idea First water flows into the bucket, then some flows back out. What counts is what is left in it: areas below the axis are taken away.
 :::step Area of the first part (above the axis)
 $4\times2 = +8$ C
 :::step Width of the second part
@@ -296,6 +305,7 @@ $-2\times3 = -6$ C
 $8 + (-6) = 2$ C
 :::answer
 $\ans{q = +2\ \text{C}}$. 8 C went one way, then 6 C came back, so 2 C is the net transfer.
+:::remember **Below the axis: minus.**
 ```
 
 ### Direction of current
@@ -333,12 +343,14 @@ For a fixed voltage, this means: energy $w = v\times q$.
 A $\given{6\ \text{V}}$ battery pushes $\given{0.5\ \text{C}}$ of charge through a lamp.
 :::find
 The energy given to the lamp.
+:::idea A volt tells how much work each coulomb carries. So work = volts × coulombs.
 :::step Each coulomb carries 6 J (that is what 6 V means), so $w = v\times q$
 $w = 6\times0.5$
 :::step Multiply
 $w = 3$ J
 :::answer
 $\ans{w = 3\ \text{J}}$. Sense check: half a coulomb gets half of 6 J ✓.
+:::remember **1 V = 1 J for each C.**
 ```
 
 ### Voltage is always between two points
@@ -357,6 +369,7 @@ The + sign marks the point we assume to be higher. If the answer comes out negat
 $\given{v_a = 5\ \text{V}}$, $\given{v_b = 0}$, $\given{v_c = 3\ \text{V}}$ (all measured from the same reference).
 :::find
 $v_{ab}$, $v_{ac}$, $v_{cb}$ and $v_{ba}$.
+:::idea A voltage is always a **difference** between two points, like the height between two floors. $v_{ab}$ asks: how much higher is a than b?
 :::step $v_{ab} = v_a - v_b$
 $5 - 0 = 5$ V
 :::step $v_{ac} = v_a - v_c$
@@ -367,6 +380,7 @@ $3 - 0 = 3$ V
 $-5$ V
 :::answer
 $\ans{v_{ab} = 5,\ v_{ac} = 2,\ v_{cb} = 3,\ v_{ba} = -5}$ (all in volts). Check: going from $a$ to $c$ and then from $c$ to $b$ adds up: $v_{ac} + v_{cb} = 2 + 3 = 5 = v_{ab}$ ✓.
+:::remember **First letter minus second. Swap letters, swap sign.**
 ```
 
 That last check is worth noticing: the voltage from $a$ to $b$ is the same whichever way you go, because each point has only one "height". This is the seed of **Kirchhoff''s Voltage Law** (lesson 10).
@@ -669,12 +683,14 @@ The name "passive" comes from passive elements (resistors), which always absorb.
 A $\given{12\ \text{V}}$ battery has $\given{3\ \text{A}}$ entering its + terminal (a charger is pushing current into it).
 :::find
 The power absorbed by the battery.
+:::idea Ask only one thing: at which end does the current go in? Into + means the element **takes** energy, like a phone on its charger.
 :::step Current enters the + end, so absorbed power $= +vi$
 $p = +12\times3$
 :::step Multiply
 $p = +36$ W
 :::answer
 $\ans{p_{\text{abs}} = +36\ \text{W}}$: the battery **takes in** 36 W (stored as chemical energy).
+:::remember **In at +: takes.**
 ```
 
 ```example The same battery driving a load
@@ -682,6 +698,7 @@ $\ans{p_{\text{abs}} = +36\ \text{W}}$: the battery **takes in** 36 W (stored as
 The same $\given{12\ \text{V}}$ battery now has $\given{3\ \text{A}}$ leaving its + terminal.
 :::find
 The power absorbed and the power delivered.
+:::idea Now the current comes **out** of +: the battery pushes and gives energy away. The number is the same, only the sign turns.
 :::step Current leaves the + end, so it enters the − end: absorbed $= -vi$
 $p_{\text{abs}} = -12\times3$
 :::step Multiply
@@ -690,6 +707,7 @@ $p_{\text{abs}} = -36$ W
 $p_{\text{del}} = +36$ W
 :::answer
 $\ans{\text{absorbs } -36\ \text{W, i.e. delivers } 36\ \text{W}}$. Same battery, same 12 V and 3 A: only the direction of the current changed the answer.
+:::remember **Out at +: gives. Absorbs −36 W = gives 36 W.**
 ```
 
 ```example An unknown element
@@ -697,12 +715,14 @@ $\ans{\text{absorbs } -36\ \text{W, i.e. delivers } 36\ \text{W}}$. Same battery
 An element has $\given{v = 8\ \text{V}}$ with + at the top. A current of $\given{2\ \text{A}}$ flows **upward** through it (it enters at the bottom).
 :::find
 Is it a load or a source? How much power?
+:::idea Do not look at the kind of element, look at the arrow. Inside, the current climbs from − to +: uphill. Only a source can push uphill.
 :::step The bottom is the − end, so the current enters the − end: absorbed $= -vi$
 $p_{\text{abs}} = -8\times2$
 :::step Multiply
 $p_{\text{abs}} = -16$ W
 :::answer
 $\ans{\text{It delivers } 16\ \text{W}}$: it is acting as a **source**. Sense check: inside it, the current is pushed from − (low) to + (high), i.e. uphill. Only a source can do that ✓.
+:::remember **Uphill inside: source.**
 ```
 
 ```example Negative numbers in the data
@@ -710,12 +730,14 @@ $\ans{\text{It delivers } 16\ \text{W}}$: it is acting as a **source**. Sense ch
 An element is marked $v = \given{-5\ \text{V}}$ (+ at the top) and $i = \given{3\ \text{A}}$ with the arrow entering the top.
 :::find
 The power absorbed.
+:::idea The marks on the drawing are only names. Use the rule with the marks as drawn and let the minus sign do its own work.
 :::step Arrow enters the + end, so absorbed $= +vi$; put in the signed values
 $p = (-5)\times3$
 :::step Multiply
 $p = -15$ W
 :::answer
 $\ans{p_{\text{abs}} = -15\ \text{W}}$: it delivers 15 W. The minus sign in $v$ means the bottom is really 5 V higher; the real current goes into the real − end. Use the rule with the **marked** signs and let the numbers carry their own signs.
+:::remember **Never turn a mark and a sign at once.**
 ```
 
 ```watchout
@@ -740,6 +762,7 @@ This is also called **Tellegen''s balance**. It is a powerful check: after solvi
 A $\given{10\ \text{V}}$ source drives $\given{2\ \text{A}}$ through a $5\ \Omega$ resistor (see the figure above).
 :::find
 The absorbed power of each element, and the sum.
+:::idea Energy cannot vanish. What the source gives must turn up in the resistor, so all absorbed powers add up to zero.
 :::step Source: the current leaves its + end, so absorbed $= -vi$
 $-10\times2 = -20$ W
 :::step Resistor: the current enters its + end (the end joined to the source''s +), so absorbed $= +vi$
@@ -748,6 +771,7 @@ $+10\times2 = +20$ W
 $-20 + 20 = 0$
 :::answer
 $\ans{\sum p_{\text{abs}} = 0}$ ✓. The source delivers 20 W and the resistor turns 20 W into heat.
+:::remember **Sum of all powers = 0: the best check of any circuit.**
 ```
 
 If you are given only **part** of a circuit (a few elements), the sum of their absorbed powers need **not** be zero. The rest of the circuit can give power to that part or take power from it.
@@ -757,6 +781,7 @@ If you are given only **part** of a circuit (a few elements), the sum of their a
 A current of $\given{5\ \text{A}}$ flows left to right along a chain of three elements: (1) a 50 V element, the current entering its + end; (2) a 30 V element, the current entering its − end; (3) a 20 V element, the current entering its + end.
 :::find
 The total power absorbed by the three.
+:::idea Take each element alone: in at + gives plus, in at − gives minus. Then add. As this is only a part of a circuit, the sum need not be zero.
 :::step Element 1: enters + ⇒ $+vi$
 $+50\times5 = +250$ W
 :::step Element 2: enters − ⇒ $-vi$
@@ -767,6 +792,7 @@ $+20\times5 = +100$ W
 $250 - 150 + 100 = 200$ W
 :::answer
 $\ans{200\ \text{W absorbed}}$ by these three together. The total is not zero, and that is fine: the rest of the circuit supplies these 200 W.
+:::remember **Zero only for the whole circuit.**
 ```
 
 ## Energy
@@ -787,6 +813,7 @@ $$1\ \text{kWh} = 1000\ \text{W}\times3600\ \text{s} = 3.6\times10^6\ \text{J} =
 The power into a device rises in a straight line from 0 to $\given{60\ \text{W}}$ in the first 10 s, then stays at 60 W until $t = 30$ s (figure above).
 :::find
 The energy taken in 30 s.
+:::idea Energy is the area under the power graph. Cut it into shapes you know: a triangle, then a rectangle.
 :::step Triangle from 0 to 10 s: $\tfrac12\times\text{base}\times\text{height}$
 $\tfrac12\times10\times60 = 300$ J
 :::step Width of the flat part
@@ -797,6 +824,7 @@ $60\times20 = 1200$ J
 $300 + 1200 = 1500$ J
 :::answer
 $\ans{w = 1500\ \text{J} = 1.5\ \text{kJ}}$. Sense check: had it been 60 W for the full 30 s we would get 1800 J; the slow start saves half of the first $60\times10 = 600$ J, i.e. 300 J, and $1800 - 300 = 1500$ ✓.
+:::remember **Area under p = energy.**
 ```
 
 ```example Finding the voltage from heat produced
@@ -804,12 +832,14 @@ $\ans{w = 1500\ \text{J} = 1.5\ \text{kJ}}$. Sense check: had it been 60 W for t
 A constant current of $\given{3\ \text{A}}$ flows for $\given{20\ \text{s}}$ through a heater, and $\given{1.8\ \text{kJ}}$ of heat is produced.
 :::find
 The voltage across the heater.
+:::idea Heat ÷ time gives power, power ÷ current gives voltage. Walk back one step at a time.
 :::step Constant power, so $P = w/t$
 $P = 1800\div20 = 90$ W
 :::step $P = v\,i$, so $v = P/i$
 $v = 90\div3 = 30$ V
 :::answer
 $\ans{v = 30\ \text{V}}$. Check: $w = v\,i\,t = 30\times3\times20 = 1800$ J ✓.
+:::remember **w = v · i · t.**
 ```
 
 ```example Electricity bill
@@ -817,6 +847,7 @@ $\ans{v = 30\ \text{V}}$. Check: $w = v\,i\,t = 30\times3\times20 = 1800$ J ✓.
 A $\given{100\ \text{W}}$ lamp is used $\given{5\ \text{hours}}$ a day for $\given{30\ \text{days}}$.
 :::find
 The energy used, in kWh and in joules.
+:::idea The meter counts kilowatts × hours. First all hours of the month, then times the power.
 :::step Total hours
 $5\times30 = 150$ h
 :::step Energy in watt-hours
@@ -827,6 +858,7 @@ $15$ kWh
 $15\times3.6\times10^6 = 54\times10^6$ J
 :::answer
 $\ans{15\ \text{kWh} = 54\ \text{MJ}}$ (15 "units" on the bill).
+:::remember **100 W for 10 hours = 1 unit.**
 ```
 
 ```example Power that changes with time
@@ -834,6 +866,7 @@ $\ans{15\ \text{kWh} = 54\ \text{MJ}}$ (15 "units" on the bill).
 An element has a constant $\given{v = 10\ \text{V}}$ across it and a current $\given{i = 2t}$ A entering its + end, from $t = 0$.
 :::find
 The power at $t = 3$ s, and the energy absorbed from 0 to 3 s.
+:::idea Voltage fixed, current rising: so the power rises too. For the energy take the area under the power line, a triangle.
 :::step $p = v\,i$ at every instant
 $p = 10\times2t = 20t$ W
 :::step At $t = 3$ s
@@ -842,6 +875,7 @@ $p = 20\times3 = 60$ W
 $w = 90$ J
 :::answer
 $\ans{p(3) = 60\ \text{W},\ w = 90\ \text{J}}$. By integration: $\int_0^3 20t\,dt = 10t^2\big|_0^3 = 90$ J ✓.
+:::remember **At one moment: p = vi. Over time: area.**
 ```
 
 ## Summary of this lesson
@@ -1006,6 +1040,7 @@ When elements are joined, their rules combine. In **series**, every element carr
 A nullator ($v_N = 0$, $i_N = 0$) in series with a resistor $R$.
 :::find
 What the combination behaves like.
+:::idea A nullator insists on **both** 0 V and 0 A. In series its zero current holds for the resistor as well, and then the resistor has no voltage.
 :::step Series: same current; the nullator forces it
 $i = i_N = 0$
 :::step Resistor voltage
@@ -1014,6 +1049,7 @@ $v_R = R\times0 = 0$
 $v = v_N + v_R = 0 + 0 = 0$
 :::answer
 Both $v = 0$ and $i = 0$: the combination is $\ans{\text{a nullator}}$. Not an open circuit (an open allows any voltage) and not a short (a short allows any current).
+:::remember **Open: only i = 0. Short: only v = 0. Nullator: both.**
 ```
 
 ## Linear and non-linear elements
@@ -1041,6 +1077,7 @@ A resistive element is **linear** $\iff$ its v–i graph is a **straight line th
 An element with $\given{v = 5i + 2}$ ($v$ in volts, $i$ in amperes).
 :::find
 Whether it is linear.
+:::idea Linear means: double the push, double the answer. Just try 1 and then 2. The "+2" is there even without any current and does not double.
 :::step Test homogeneity: at $i = 1$
 $v = 5\times1 + 2 = 7$ V
 :::step Double the current, $i = 2$
@@ -1049,6 +1086,7 @@ $v = 5\times2 + 2 = 12$ V
 $2\times7 = 14 \ne 12$
 :::answer
 $\ans{\text{Not linear}}$. The graph is a straight line, but it does not pass through the origin ($v = 2$ V at $i = 0$).
+:::remember **Linear: a straight line through the origin.**
 ```
 
 ```watchout
@@ -1060,6 +1098,7 @@ $\ans{\text{Not linear}}$. The graph is a straight line, but it does not pass th
 $\given{v = 3i^2}$.
 :::find
 Whether it is linear.
+:::idea Again test 1 and 2. A square grows four times where a linear one would grow two times.
 :::step At $i = 1$
 $v = 3\times1 = 3$ V
 :::step At $i = 2$
@@ -1068,6 +1107,7 @@ $v = 3\times4 = 12$ V
 $2\times3 = 6 \ne 12$
 :::answer
 $\ans{\text{Not linear}}$: doubling the current makes the voltage four times, not two times.
+:::remember **Any square, root or product of i or v: non-linear.**
 ```
 
 ### Why R, L and C are linear
@@ -1116,6 +1156,7 @@ In graph terms: a bilateral element''s v–i curve looks the same after turning 
 An element with $\given{v = i^3}$.
 :::find
 Is it linear? Is it bilateral?
+:::idea Two different questions. Linear: does double give double? Bilateral: does it act the same when the current is turned round?
 :::step Linearity: at $i = 1$, $v = 1$; at $i = 2$
 $v = 8$, not $2$ ⇒ not linear
 :::step Bilateral: reverse the current, $i = -2$
@@ -1124,6 +1165,7 @@ $v = (-2)^3 = -8$
 $v = +8$: same size, opposite sign
 :::answer
 $\ans{\text{non-linear and bilateral}}$. A lamp filament is another example: its resistance changes with heat, but it glows the same for either direction of current.
+:::remember **Bilateral: v(−i) = −v(i).**
 ```
 
 ```remember
@@ -1146,6 +1188,7 @@ is **never negative**, at any time $t$.
 Two elements: A has $v = 4i$; B has $v = -2i$ (both with the passive sign convention).
 :::find
 Which is passive and which is active?
+:::idea Passive elements only take energy (or give back what they took). So look at the sign of p = vi, whichever way the current runs.
 :::step A: absorbed power $p = vi$
 $p = 4i\times i = 4i^2$
 :::step $i^2$ is never negative, so
@@ -1156,6 +1199,7 @@ $p = -2i\times i = -2i^2$
 $p_B \le 0$: B delivers power whenever any current flows
 :::answer
 A is $\ans{\text{passive}}$ (a 4 Ω resistor). B is $\ans{\text{active}}$: a "negative resistance" keeps pushing out energy, which only an electronic circuit with its own power supply can do.
+:::remember **Slope of the v-i line positive: takes. Negative: gives.**
 ```
 
 R, L and C are all passive. But they are passive in **different ways**:
@@ -1419,6 +1463,7 @@ The meaning of $\rho$: it is the resistance of a cube of the material 1 m long w
 Nichrome wire, $\given{\rho = 10^{-6}\ \Omega\text{m}}$, diameter $\given{d = 0.5\ \text{mm}}$. We want $\given{R = 20\ \Omega}$.
 :::find
 The length $l$ needed.
+:::idea A long thin wire resists more. Material and thickness are given, so the only thing left to choose is the length.
 :::step Area of a circle $= \pi d^2/4$; $d = 0.5\times10^{-3}$ m, so $d^2$
 $0.25\times10^{-6}$ m²
 :::step Multiply by $\pi$
@@ -1431,6 +1476,7 @@ $l = \dfrac{20\times0.1963\times10^{-6}}{10^{-6}}$
 $l = 20\times0.1963 = 3.93$ m
 :::answer
 $\ans{l \approx 3.9\ \text{m}}$. Sense check: nichrome has about 60 times the resistivity of copper, which is why a few metres of thin wire already give 20 Ω.
+:::remember **R = ρl/A. Diameter in metres first.**
 ```
 
 ### Conductor resistance and insulation resistance of a cable
@@ -1453,6 +1499,7 @@ When two cables are joined end to end:
 Cable 1: conductor $\given{0.4\ \Omega}$, insulation $\given{300\ \text{M}\Omega}$. Cable 2: conductor $\given{0.6\ \Omega}$, insulation $\given{600\ \text{M}\Omega}$.
 :::find
 The conductor and insulation resistance of the joined cable.
+:::idea The current runs **along** both conductors, one after the other: series. The leak runs **across** the insulation, at both cables side by side: parallel.
 :::step Conductor: series
 $R_c = 0.4 + 0.6 = 1.0\ \Omega$
 :::step Insulation: parallel, product
@@ -1463,6 +1510,7 @@ $300 + 600 = 900$
 $R_{ins} = 180\,000\div900 = 200$ MΩ
 :::answer
 $\ans{R_c = 1.0\ \Omega,\ R_{ins} = 200\ \text{M}\Omega}$. Sense check: the joined cable is longer, so its conductor resistance is more than either, and its insulation resistance is **less** than either ✓.
+:::remember **Longer cable: conductor R up, insulation R down.**
 ```
 
 ## Resistance changes with temperature
@@ -1551,6 +1599,7 @@ A lamp filament (tungsten) runs at about 2500 °C. Its hot resistance is roughly
 A lamp is rated $\given{60\ \text{W}, 240\ \text{V}}$. Its resistance at 20 °C is $\given{80\ \Omega}$ and $\given{\alpha_{20} = 5\times10^{-3}}$ /°C.
 :::find
 The filament temperature when it glows.
+:::idea The rating belongs to the glowing lamp, so it gives the **hot** resistance. How many times the cold one is it? The rise tells the temperature.
 :::step Hot resistance from the rating: $R_{hot} = V^2/P$; $240^2$
 $57\,600$
 :::step Divide by 60
@@ -1567,6 +1616,7 @@ $T - 20 = 11\times200 = 2200$
 $T = 2220$ °C
 :::answer
 $\ans{T \approx 2220\ ^\circ\text{C}}$. Sense check: the resistance became 12 times, i.e. it **rose by 11 times** $R_{20}$. Each °C adds 0.5 % $= 1/200$ of $R_{20}$, so we need $11\times200 = 2200$ °C of rise ✓.
+:::remember **Rated values are hot values.** That is why a lamp takes a rush of current when switched on.
 ```
 
 ```example Temperature coefficient from two readings
@@ -1574,6 +1624,7 @@ $\ans{T \approx 2220\ ^\circ\text{C}}$. Sense check: the resistance became 12 ti
 A resistor reads $\given{50\ \Omega}$ at 25 °C and $\given{57.2\ \Omega}$ at 70 °C.
 :::find
 Its temperature coefficient (a) at 25 °C, (b) at 0 °C.
+:::idea Resistance rises by the same number of ohms for each degree: a straight line. α only says which **part** of the starting resistance that is, so it depends on where you start.
 :::step Temperature rise
 $70 - 25 = 45$ °C
 :::step Resistance rise
@@ -1592,6 +1643,7 @@ $287.5 + 25 = 312.5$ ✓
 $\ans{\alpha_{25} = 0.0032\ /^\circ\text{C},\ \alpha_0 = 1/287.5 \approx 0.00348\ /^\circ\text{C}}$.
 Why they differ: both use the same 0.16 Ω per °C, but (a) divides by 50 Ω and (b) by 46 Ω. A smaller resistance underneath gives a bigger $\alpha$, so $\alpha_0 > \alpha_{25}$.
 Second check: $R_{70} = 46[1 + 70/287.5] = 46 + 46\times70/287.5 = 46 + 11.2 = 57.2\ \Omega$ ✓.
+:::remember **Same ohms per degree, different base.**
 ```
 
 **The same answer by the formula only (the way most books show it).** Write both readings with 0 °C as reference: $50 = R_0(1 + 25\alpha_0)$ and $57.2 = R_0(1 + 70\alpha_0)$. Divide the second by the first ($R_0$ cancels): $\dfrac{57.2}{50} = \dfrac{1 + 70\alpha_0}{1 + 25\alpha_0}$. Cross-multiply: $57.2 + 1430\,\alpha_0 = 50 + 3500\,\alpha_0$ (since $57.2\times25 = 1430$ and $50\times70 = 3500$). Collect: $7.2 = 2070\,\alpha_0$, so $\alpha_0 = 7.2/2070 = 1/287.5$. Both ways agree; the "ohms per °C first" way is quicker and safer in the exam.
@@ -1626,6 +1678,7 @@ $$J = \sigma E, \qquad R = \frac{E\,l}{J\,A} = \frac{l}{\sigma A} = \rho\frac{l}
 A wire $\given{4\ \text{m}}$ long and $\given{1\ \text{mm}^2}$ in area has $\given{2\ \text{V}}$ across it and carries $\given{10\ \text{A}}$.
 :::find
 $E$, $J$, $\sigma$ and $\rho$; check $R$.
+:::idea E is how steeply the voltage falls along the wire, J how crowded the current is. Their ratio is the material alone, whatever the size of the wire.
 :::step $E = V/l$
 $2\div4 = 0.5$ V/m
 :::step $J = I/A$, with $A = 10^{-6}$ m²
@@ -1640,6 +1693,7 @@ $2\div10 = 0.2\ \Omega$
 $20\times10^{-8}\div10^{-6} = 0.2\ \Omega$ ✓
 :::answer
 $\ans{E = 0.5\ \text{V/m},\ J = 10^7\ \text{A/m}^2,\ \sigma = 2\times10^7\ \text{S/m},\ \rho = 5\times10^{-8}\ \Omega\text{m}}$.
+:::remember **J = σE is Ohm''s law without length and area.**
 ```
 
 ## Power in a resistor
@@ -1683,6 +1737,7 @@ In parallel each lamp gets its rated voltage, so each gives its rated power: the
 A $\given{25\ \text{W}, 230\ \text{V}}$ lamp and a $\given{100\ \text{W}, 230\ \text{V}}$ lamp in series across 230 V.
 :::find
 The power in each lamp, and which glows brighter.
+:::idea In series both lamps have the **same current**, so the larger resistance gets the larger share of heat. The 25 W lamp has the larger resistance.
 :::step $230^2$
 $52\,900$
 :::step $R_1 = 52\,900\div25$
@@ -1701,6 +1756,7 @@ $16$ W
 $4$ W
 :::answer
 $\ans{P_{25\text{ W lamp}} = 16\ \text{W},\ P_{100\text{ W lamp}} = 4\ \text{W}}$: the **25 W lamp glows brighter**. Total $= 20$ W, less than either rating ✓.
+:::remember **Series: the weaker lamp is brighter. Parallel (at home): the stronger.**
 ```
 
 ```example How many heaters in series?
@@ -1708,6 +1764,7 @@ $\ans{P_{25\text{ W lamp}} = 16\ \text{W},\ P_{100\text{ W lamp}} = 4\ \text{W}}
 Heaters rated $\given{120\ \text{W}, 240\ \text{V}}$, and one heater rated $\given{40\ \text{W}, 240\ \text{V}}$, all on a 240 V supply.
 :::find
 How many 120 W heaters in series take the same total power as one 40 W heater.
+:::idea Same voltage and same total power means the same total resistance. So count how many small resistances make one big one.
 :::step Same supply voltage and same power ⇒ same total resistance (since $P = V^2/R$). One 40 W heater: $240^2\div40$
 $57\,600\div40 = 1440\ \Omega$
 :::step Each 120 W heater: $57\,600\div120$
@@ -1716,6 +1773,7 @@ $480\ \Omega$
 $n = 1440\div480 = 3$
 :::answer
 $\ans{n = 3}$. Sense check: three in series share 240 V, 80 V each; each then takes $(1/3)^2 = 1/9$ of 120 W $= 13.3$ W; three of them $= 40$ W ✓.
+:::remember **At fixed V, P ∝ 1/R.**
 ```
 
 ### Power when the current changes with time
@@ -1742,6 +1800,7 @@ For $i = I_m\sin\omega t$ in $R$: $\;p = RI_m^2\sin^2\omega t$, never negative, 
 $\given{i = 3\sin 100t}$ A in a $\given{4\ \Omega}$ resistor.
 :::find
 $v(t)$, $p(t)$ and the average power.
+:::idea A resistor follows the current at each moment: voltage has the same shape. Power is a square, so it is never negative and has two humps in each cycle.
 :::step $v = Ri$
 $v = 4\times3\sin100t = 12\sin100t$ V
 :::step $p = vi$
@@ -1750,6 +1809,7 @@ $p = 12\times3\sin^2 100t = 36\sin^2100t$ W
 $P_{avg} = 36\times\tfrac12 = 18$ W
 :::answer
 $\ans{v = 12\sin100t\ \text{V},\ p = 36\sin^2 100t\ \text{W},\ P_{avg} = 18\ \text{W}}$. The power repeats at $200$ rad/s, twice the current''s 100 rad/s.
+:::remember **Average of sin² is ½.**
 ```
 
 ## Resistors in series and in parallel
@@ -1784,6 +1844,7 @@ A non-linear resistor has a curved v–i rule, for example $V = kI^2$, or a resi
 A $\given{6\ \text{V}}$ source with internal resistance $\given{1\ \Omega}$ feeds a non-linear resistor with $\given{V = 2I^2}$.
 :::find
 The current, the voltage and the power in the resistor.
+:::idea The source has its rule, the resistor has its own. The true answer must obey both: the point where the two lines cross.
 :::step Rest of the circuit (load line)
 $V = 6 - I\times1$
 :::step Same $V$ in both rules
@@ -1802,6 +1863,7 @@ $2\times2.25 = 4.5$ V
 $4.5\times1.5 = 6.75$ W
 :::answer
 $\ans{I = 1.5\ \text{A},\ V = 4.5\ \text{V},\ P = 6.75\ \text{W}}$. Check on the load line: $6 - 1.5 = 4.5$ ✓.
+:::remember **Two roots? Keep the one where the passive part takes power.**
 ```
 
 ```example A resistance that depends on its current
@@ -1809,6 +1871,7 @@ $\ans{I = 1.5\ \text{A},\ V = 4.5\ \text{V},\ P = 6.75\ \text{W}}$. Check on the
 A resistor has $\given{R = (10 + I)\ \Omega}$, where $I$ is its current in amperes. It is connected to an ideal $\given{24\ \text{V}}$ source.
 :::find
 The current.
+:::idea R changes with I, so put R = 10 + I into V = IR and solve. A quadratic gives two answers; only one makes sense.
 :::step $V = IR$
 $24 = I(10 + I)$
 :::step Open the bracket and bring to one side
@@ -1821,6 +1884,7 @@ $I = 2$ A or $I = -12$ A
 $I = 2$ A
 :::answer
 $\ans{I = 2\ \text{A}}$. Check: $R = 12\ \Omega$, and $2\times12 = 24$ V ✓.
+:::remember **A negative resistance: throw it away.**
 ```
 
 ## Summary of this lesson
@@ -2095,6 +2159,7 @@ Read the rule slowly; it says a lot:
 A $\given{5\ \mu\text{F}}$ capacitor''s voltage rises in a straight line from 0 to $\given{20\ \text{V}}$ in $\given{4\ \text{ms}}$, then stays at 20 V.
 :::find
 The current during and after the rise.
+:::idea A capacitor''s current does not ask how high the voltage is, only how **fast** it changes: how fast the tank is being filled. Flat voltage, no current.
 :::step Slope of $v$ during the rise
 $\dfrac{dv}{dt} = \dfrac{20}{0.004} = 5000$ V/s
 :::step $i = C\,dv/dt$
@@ -2105,6 +2170,7 @@ $i = 0.025$ A $= 25$ mA
 $i = 0$
 :::answer
 $\ans{25\ \text{mA (constant) during the rise, 0 after}}$. Unit trick: µF × (V/ms) = mA, and $5\times(20/4) = 25$ ✓.
+:::remember **µF · V/ms = mA.**
 ```
 
 ## Voltage from current (the integral form)
@@ -2123,6 +2189,7 @@ Because the present voltage depends on **all** the past current, the capacitor h
 An uncharged $\given{0.02\ \text{F}}$ capacitor is charged by $\given{3\ \text{mA}}$ for $\given{20\ \text{s}}$ and then by $\given{1\ \text{mA}}$ for $\given{40\ \text{s}}$.
 :::find
 The final voltage.
+:::idea Current for some time fills charge into the tank. Add both fillings, then the level is charge ÷ size.
 :::step First area (charge)
 $3\times10^{-3}\times20 = 0.06$ C
 :::step Second area
@@ -2133,6 +2200,7 @@ $0.06 + 0.04 = 0.1$ C
 $v = 0.1\div0.02 = 5$ V
 :::answer
 $\ans{v = 5\ \text{V}}$.
+:::remember **v = q/C, plus what was there before.**
 ```
 
 ```example A triangular current pulse
@@ -2140,6 +2208,7 @@ $\ans{v = 5\ \text{V}}$.
 An uncharged $\given{2\ \text{mF}}$ capacitor carries a current that rises in a straight line from 0 to $\given{50\ \text{mA}}$ in $\given{4\ \text{ms}}$.
 :::find
 The voltage at 4 ms.
+:::idea The filling is the area under the current: a triangle. Then divide by the size of the tank.
 :::step Area of the triangle: $\tfrac12\times\text{base}\times\text{height}$
 $\tfrac12\times0.004\times0.05$
 :::step Multiply: $0.004\times0.05 = 0.0002$, half of it
@@ -2148,6 +2217,7 @@ $1\times10^{-4}$ C
 $v = 10^{-4}\div(2\times10^{-3}) = 0.05$ V
 :::answer
 $\ans{v = 50\ \text{mV}}$. Unit trick: mA × ms = µC, so the area is $\tfrac12\times50\times4 = 100$ µC; µC ÷ mF = mV, so $100\div2 = 50$ mV ✓.
+:::remember **mA · ms = µC.**
 ```
 
 ### Standard waveform pairs
@@ -2173,6 +2243,7 @@ The last line: the slope of $\sin\omega t$ is $\omega\cos\omega t$, and $\cos$ r
 A triangular voltage swings between $+5$ V and $-5$ V, taking 2 s to go from top to bottom and 2 s to come back. It starts at +5 V at $t = 0$. It is applied to a $\given{0.2\ \text{F}}$ capacitor.
 :::find
 The current.
+:::idea The slope is constant on each straight side, so the current is constant there. Up: plus. Down: minus.
 :::step Falling part (0 to 2 s): slope $= \dfrac{-5 - 5}{2}$
 $-10\div2 = -5$ V/s
 :::step $i = C\times\text{slope}$
@@ -2183,6 +2254,7 @@ $+5$ V/s
 $0.2\times5 = +1$ A
 :::answer
 $\ans{\text{a square wave: } -1\ \text{A for 0–2 s, } +1\ \text{A for 2–4 s, and so on}}$. Notice the **sign**: falling voltage ⇒ negative current.
+:::remember **Triangle voltage → square current.**
 ```
 
 ```example Sine voltage
@@ -2190,6 +2262,7 @@ $\ans{\text{a square wave: } -1\ \text{A for 0–2 s, } +1\ \text{A for 2–4 s,
 $\given{v = 10\sin100t}$ V across a $\given{20\ \mu\text{F}}$ capacitor.
 :::find
 $i(t)$.
+:::idea Where the sine is steepest (at zero) the current is largest; at its peak it stands still and the current is zero. So the current runs ahead by a quarter turn.
 :::step Slope of $v$: $\dfrac{d}{dt}(10\sin100t)$
 $10\times100\cos100t = 1000\cos100t$ V/s
 :::step Multiply by $C$
@@ -2198,6 +2271,7 @@ $20\times10^{-6}\times1000\cos100t$
 $i = 0.02\cos100t$ A
 :::answer
 $\ans{i = 20\cos100t\ \text{mA}}$: a cosine, so it leads the sine voltage by 90°. Its peak is $\omega CV_m = 100\times20\times10^{-6}\times10 = 0.02$ A ✓.
+:::remember **In C the current leads: ωCV_m.**
 ```
 
 ## The capacitor voltage cannot jump
@@ -2246,6 +2320,7 @@ $$w_C = \tfrac12 C v^2 = \frac{q^2}{2C} = \tfrac12 q v$$
 A $\given{100\ \mu\text{F}}$ capacitor at $\given{200\ \text{V}}$.
 :::find
 The stored energy.
+:::idea The first charges come in easily, the last ones against the full voltage. On average half the voltage: so ½.
 :::step $V^2$
 $200^2 = 40\,000$
 :::step $C\times V^2$
@@ -2254,6 +2329,7 @@ $100\times10^{-6}\times40\,000 = 4$
 $w = 2$ J
 :::answer
 $\ans{w = 2\ \text{J}}$.
+:::remember **½CV².**
 ```
 
 ### Charging a capacitor from a DC source: half the energy is always lost
@@ -2274,6 +2350,7 @@ Why does $R$ not matter? A small $R$ allows a big current for a short time; a bi
 A $\given{10\ \mu\text{F}}$ capacitor is charged to 100 V from a $\given{100\ \text{V}}$ battery through a resistor.
 :::find
 Energy from the battery, energy stored, energy lost.
+:::idea The battery always pushes with 100 V, but the capacitor fills from 0. The difference is lost as heat in the resistor, and it is exactly half.
 :::step Charge $Q = CV$
 $10\times10^{-6}\times100 = 10^{-3}$ C
 :::step Energy from the battery $= QV$
@@ -2284,6 +2361,7 @@ $0.05$ J
 $0.1 - 0.05 = 0.05$ J
 :::answer
 $\ans{0.1\ \text{J given, 0.05 J stored, 0.05 J lost as heat}}$.
+:::remember **Charging from DC: half is lost, whatever R is.**
 ```
 
 ```watchout
@@ -2311,6 +2389,7 @@ This is never negative, so energy is **always lost** unless the voltages were al
 A $\given{4\ \mu\text{F}}$ capacitor at $\given{50\ \text{V}}$ is connected to an uncharged $\given{1\ \mu\text{F}}$ capacitor.
 :::find
 The final voltage and the energy lost.
+:::idea Two water tanks are joined: the water spreads until both levels are equal. No water is lost, but some energy is.
 :::step Total charge before
 $4\times50 + 1\times0 = 200\ \mu\text{C}$
 :::step Total capacitance
@@ -2325,6 +2404,7 @@ $\tfrac12\times5\times1600 = 4000\ \mu\text{J} = 4$ mJ
 $5 - 4 = 1$ mJ
 :::answer
 $\ans{V_f = 40\ \text{V, 1 mJ lost}}$. Check with the formula: $\dfrac{4\times1}{2\times5}\times50^2 = 0.4\times2500 = 1000\ \mu\text{J} = 1$ mJ ✓.
+:::remember **Charge stays, energy falls.**
 ```
 
 ## Capacitors in parallel and in series
@@ -2349,6 +2429,7 @@ Why opposite? For a resistor, $R$ measures how hard it is for current to pass; f
 $\given{3\ \mu\text{F}}$ and $\given{6\ \mu\text{F}}$ in series across $\given{90\ \text{V}}$.
 :::find
 $C_{eq}$, the charge, and each voltage.
+:::idea In series the same charge sits on each. For the same charge the small tank rises higher.
 :::step Product over sum
 $C_{eq} = \dfrac{3\times6}{3+6} = \dfrac{18}{9} = 2\ \mu\text{F}$
 :::step Charge $Q = C_{eq}V$
@@ -2359,6 +2440,7 @@ $180\div3 = 60$ V
 $180\div6 = 30$ V
 :::answer
 $\ans{C_{eq} = 2\ \mu\text{F},\ Q = 180\ \mu\text{C},\ 60\ \text{V and } 30\ \text{V}}$. Check: $60 + 30 = 90$ V ✓; the smaller capacitor has the larger voltage ✓.
+:::remember **Small C, large voltage.**
 ```
 
 ### Maximum safe voltage of a capacitor group
@@ -2370,6 +2452,7 @@ Each capacitor has a voltage rating: above it the dielectric breaks down. In a *
 $\given{4\ \mu\text{F}}$ rated 20 V in series with $\given{2\ \mu\text{F}}$ rated 15 V.
 :::find
 The largest voltage the pair can take.
+:::idea Fill the string slowly: which capacitor reaches its limit first? The one that can hold less charge. It decides for all.
 :::step $Q_{max}$ of the 4 µF
 $4\times20 = 80\ \mu\text{C}$
 :::step $Q_{max}$ of the 2 µF
@@ -2384,6 +2467,7 @@ $30\div2 = 15$ V
 $7.5 + 15 = 22.5$ V
 :::answer
 $\ans{22.5\ \text{V}}$, not $20 + 15 = 35$ V! At 35 V the 2 µF capacitor would get $35\times\tfrac{4}{6} = 23.3$ V and break down.
+:::remember **Smallest Q = CV rules the string.**
 ```
 
 If this series string is in parallel with another capacitor, that capacitor sees the same voltage: check that it is within its own rating, and add its charge to get the total charge.
@@ -2401,12 +2485,14 @@ $$v(t) = v(0) + \frac{I}{C}\,t \qquad\text{(a straight-line rise)}$$
 A $\given{0.5\ \mu\text{F}}$ capacitor with initial voltage $\given{+3\ \text{V}}$ is fed by an ideal $\given{10\ \text{mA}}$ source (current entering its + terminal).
 :::find
 $v(t)$.
+:::idea A steady flow into a tank: the level climbs evenly, starting from the level it already had.
 :::step Slope $I/C$
 $\dfrac{0.01}{0.5\times10^{-6}} = 20\,000$ V/s
 :::step Add the starting voltage
 $v = 3 + 20\,000\,t$ V
 :::answer
 $\ans{v(t) = 3 + 20\,000\,t\ \text{V}}$: for example 23 V after 1 ms. It keeps rising for as long as the ideal source pushes.
+:::remember **v = v₀ + (I/C)t.**
 ```
 
 **Capacitor in parallel with a resistor, driven by a voltage $v(t)$.** Both see the same $v$. The source current is the sum of the two branch currents (KCL, lesson 10):
@@ -2421,6 +2507,7 @@ For a triangular $v$: the first term is a triangle (same shape as $v$), the seco
 $R = \given{2\ \Omega}$ and $C = \given{1\ \text{F}}$ in parallel. $v$ rises in a straight line from $-2$ V to $+2$ V in 2 s.
 :::find
 The source current at the start and the end of this rise.
+:::idea The source feeds both. The capacitor takes current for the slope (constant), the resistor for the level (rising). Add them.
 :::step Slope of $v$
 $\dfrac{2 - (-2)}{2} = 2$ V/s
 :::step Capacitor current (constant during the rise)
@@ -2433,6 +2520,7 @@ $2 + (-1) = 1$ A
 $+1$ A; total $= 2 + 1 = 3$ A
 :::answer
 $\ans{i \text{ rises in a straight line from } 1\ \text{A to } 3\ \text{A}}$ during the rise: a square-wave level (2 A) with a sloping top added by the resistor.
+:::remember **Parallel: same v, add currents.**
 ```
 
 ## Summary of this lesson
@@ -2702,6 +2790,7 @@ Read the rule the same way as the capacitor rule, with $v$ and $i$ swapped:
 A $\given{0.5\ \text{H}}$ inductor''s current rises in a straight line from 0 to $\given{4\ \text{A}}$ in $\given{2\ \text{s}}$, then stays at 4 A.
 :::find
 The voltage during and after the rise.
+:::idea A coil dislikes change, like a heavy cart. It needs a push (voltage) only while its speed (current) is changing.
 :::step Slope of $i$
 $\dfrac{di}{dt} = \dfrac{4}{2} = 2$ A/s
 :::step $v = L\,di/dt$
@@ -2710,6 +2799,7 @@ $v = 0.5\times2 = 1$ V
 $v = 0.5\times0 = 0$
 :::answer
 $\ans{1\ \text{V during the rise, 0 V after}}$.
+:::remember **v = L · slope of i. Flat current: 0 V.**
 ```
 
 ## Current from voltage (the integral form)
@@ -2728,6 +2818,7 @@ The inductor has **memory**: once the voltage is removed, an ideal (lossless) in
 $\given{v = 6t^2}$ V is applied to a $\given{4\ \text{H}}$ inductor for $t \ge 0$, with $i(0) = 0$.
 :::find
 $i(t)$.
+:::idea Going from voltage to current is adding up: the area under v, divided by L.
 :::step $i = \dfrac1L\int_0^t v\,dt$
 $i = \dfrac14\displaystyle\int_0^t 6t^2\,dt$
 :::step Integrate: $\int 6t^2 dt = 2t^3$
@@ -2736,6 +2827,7 @@ $i = \dfrac14\times2t^3$
 $i = 0.5\,t^3$ A
 :::answer
 $\ans{i = 0.5\,t^3\ \text{A}}$. Check by going back: $L\,di/dt = 4\times1.5t^2 = 6t^2$ ✓.
+:::remember **i = i₀ + area/L.**
 ```
 
 ```example A voltage pulse on a lossless inductor
@@ -2743,6 +2835,7 @@ $\ans{i = 0.5\,t^3\ \text{A}}$. Check by going back: $L\,di/dt = 4\times1.5t^2 =
 A $\given{5\ \text{V}}$ pulse lasting $\given{3\ \text{s}}$ is applied to a lossless $\given{2\ \text{H}}$ inductor (initial current 0).
 :::find
 The current during and after the pulse.
+:::idea Push a cart with no friction for 3 s, then let go: it rolls on for ever. So the current stays.
 :::step During the pulse, $di/dt = v/L$
 $5\div2 = 2.5$ A/s
 :::step Current at 3 s (straight-line rise)
@@ -2753,6 +2846,7 @@ $15\div2 = 7.5$ A
 $i$ stays at $7.5$ A
 :::answer
 $\ans{i \text{ rises linearly to } 7.5\ \text{A and then STAYS at } 7.5\ \text{A}}$. It does **not** fall back to zero, and it is **not** a pulse.
+:::remember **Lossless coil: current stays after the pulse.**
 ```
 
 ![A 5 V pulse for 3 s across 2 H: the current climbs 2.5 A per second to 7.5 A and then stays there](fig:c1-ind-pulse)
@@ -2778,6 +2872,7 @@ And the reverse (voltage given, find current): a constant voltage across an idea
 $\given{i = 2\sin50t}$ A in a $\given{0.1\ \text{H}}$ inductor.
 :::find
 $v(t)$.
+:::idea The voltage is largest where the current changes fastest: at its zero. So here the voltage runs ahead.
 :::step Slope of $i$
 $\dfrac{di}{dt} = 2\times50\cos50t = 100\cos50t$ A/s
 :::step Multiply by $L$
@@ -2786,6 +2881,7 @@ $v = 0.1\times100\cos50t$
 $v = 10\cos50t$ V
 :::answer
 $\ans{v = 10\cos50t\ \text{V}}$: the voltage leads the current by 90° (the opposite of a capacitor). Peak $= \omega LI_m = 50\times0.1\times2 = 10$ V ✓.
+:::remember **In L the voltage leads: ωLI_m.**
 ```
 
 ### Identifying an element from its waveforms
@@ -2803,6 +2899,7 @@ Given the $v$ and $i$ graphs of an unknown element, test each rule:
 $v = 3$ V for $0 < t < 4$ s and 0 afterwards; $i$ rises linearly from 0 to 6 A over 0–4 s and then stays at 6 A.
 :::find
 The element and its value.
+:::idea Ask what the voltage follows. Here: voltage only while the current changes, and none while it stays at 6 A. That is a coil.
 :::step Slope of $i$ during 0–4 s
 $6\div4 = 1.5$ A/s
 :::step Is $v$ proportional to the slope of $i$? $v/(di/dt)$ during 0–4 s
@@ -2813,6 +2910,7 @@ consistent with $v = L\,di/dt$
 a capacitor would need $i = 0$
 :::answer
 $\ans{\text{an inductor, } L = 2\ \text{H}}$.
+:::remember **V steady while i climbs: L. i steady while V climbs: C.**
 ```
 
 ```example Which element? (formulas)
@@ -2820,6 +2918,7 @@ $\ans{\text{an inductor, } L = 2\ \text{H}}$.
 $\given{v = 10t}$ V and $\given{i = t^2}$ A.
 :::find
 The element and its value.
+:::idea Try each of the three: v/i constant? v over slope of i constant? i over slope of v constant? Only one gives a plain number.
 :::step Resistor test: $v/i = 10t/t^2 = 10/t$
 not constant ⇒ not R
 :::step Inductor test: $di/dt = 2t$, so $v/(di/dt) = 10t/2t$
@@ -2828,6 +2927,7 @@ $= 5$, constant ✓
 not constant ⇒ not C
 :::answer
 $\ans{\text{an inductor of } 5\ \text{H}}$.
+:::remember **The constant ratio names the element.**
 ```
 
 ## The inductor current cannot jump
@@ -2861,6 +2961,7 @@ $$v = R\,i + L\,\frac{di}{dt}$$
 A coil has $\given{R = 4\ \Omega}$ and $\given{L = 0.2\ \text{H}}$. At one instant $\given{i = 5\ \text{A}}$ and rising at $\given{30\ \text{A/s}}$.
 :::find
 The voltage across the coil at that instant.
+:::idea A real coil is a wire (R) and a cart (L) in one. The wire asks for the current now, the cart for its change now.
 :::step Resistive part $Ri$
 $4\times5 = 20$ V
 :::step Inductive part $L\,di/dt$
@@ -2869,6 +2970,7 @@ $0.2\times30 = 6$ V
 $20 + 6 = 26$ V
 :::answer
 $\ans{v = 26\ \text{V}}$. If the current were **falling** at 30 A/s, the inductive part would be $-6$ V and $v = 14$ V.
+:::remember **v = Ri + L di/dt.**
 ```
 
 ## Power and energy in an inductor
@@ -2887,6 +2989,7 @@ $$p = v\,i = L\,i\,\frac{di}{dt}$$
 In a $\given{5\ \text{mH}}$ inductor, $\given{i = 2000t}$ A for $0 < t < 1$ ms.
 :::find
 $v$ and $p$.
+:::idea The current grows evenly, so the voltage is constant. Power = both together, growing like the current.
 :::step Slope of $i$
 $2000$ A/s
 :::step $v = L\,di/dt$
@@ -2895,6 +2998,7 @@ $5\times10^{-3}\times2000 = 10$ V
 $10\times2000t = 20\,000\,t$ W
 :::answer
 $\ans{v = 10\ \text{V (constant)},\ p = 20\,000\,t\ \text{W}}$: the power grows in a straight line, up to 20 W at 1 ms.
+:::remember **p = L · i · di/dt.**
 ```
 
 **Energy stored.** Add up the power while the current rises from 0 to $I$. Since $p\,dt = L\,i\,\dfrac{di}{dt}\,dt = L\,i\,di$:
@@ -2915,6 +3019,7 @@ The energy depends only on the **present current**. It sits in the magnetic fiel
 $\given{L = 3\ \text{H}}$ carrying $\given{4\ \text{A}}$.
 :::find
 The stored energy, two ways.
+:::idea Like a moving cart: ½ · mass · speed². Flux linkage gives the same answer by another door.
 :::step $\tfrac12Li^2$: $i^2$
 $4^2 = 16$
 :::step $\tfrac12\times3\times16$
@@ -2925,6 +3030,7 @@ $3\times4 = 12$ Wb-turn
 $144\div6 = 24$ J
 :::answer
 $\ans{w = 24\ \text{J}}$ both ways ✓.
+:::remember **½Li² = λ²/2L.**
 ```
 
 ### Energy taken by a real coil
@@ -2943,6 +3049,7 @@ Where does $I^2RT/3$ come from? With $i = (I/T)\,t$, $\int_0^T i^2R\,dt = \dfrac
 A coil with $\given{R = 3\ \Omega}$ and $\given{L = 1\ \text{H}}$. Its current rises linearly from 0 to $\given{2\ \text{A}}$ in 3 s and then stays at 2 A until 5 s.
 :::find
 The total energy absorbed from 0 to 5 s.
+:::idea Two accounts: what is **stored** depends only on the last current; what is **burnt** depends on the whole story.
 :::step Stored at 5 s: $\tfrac12\times1\times2^2$
 $2$ J
 :::step Heat during the rise, $I^2RT/3$
@@ -2953,6 +3060,7 @@ $4\times3\times2 = 24$ J
 $2 + 12 + 24 = 38$ J
 :::answer
 $\ans{w = 38\ \text{J}}$: 36 J became heat and 2 J is still stored in the field.
+:::remember **Ramp heat: a third of I²RT.**
 ```
 
 ## Inductors in series and in parallel
@@ -2973,12 +3081,14 @@ If the coils are magnetically coupled, a mutual term $\pm2M$ must be added (next
 $\given{2\ \text{H}}$ and $\given{3\ \text{H}}$, not coupled.
 :::find
 $L_{eq}$ in series and in parallel.
+:::idea Coils join like resistors: series add, parallel product over sum.
 :::step Series
 $2 + 3 = 5$ H
 :::step Parallel: product over sum
 $\dfrac{2\times3}{2+3} = \dfrac{6}{5} = 1.2$ H
 :::answer
 $\ans{5\ \text{H in series, } 1.2\ \text{H in parallel}}$.
+:::remember **L like R. Only C is the other way round.**
 ```
 
 ## DC steady state: C open, L short
@@ -2992,6 +3102,7 @@ Switch on a DC source and wait. In the end nothing in the circuit changes any mo
 A $\given{12\ \text{V}}$ source feeds $2\ \Omega$, then a node with two branches to the bottom wire: (1) $L = \given{0.5\ \text{H}}$ in series with $4\ \Omega$; (2) $C = \given{100\ \mu\text{F}}$. (Figure above.)
 :::find
 The final current, $v_C$, and the energies stored.
+:::idea Wait long enough with DC and nothing changes any more: the coil is just a wire, the capacitor just a gap. Redraw and use Ohm''s law.
 :::step C is open, L is a short: one loop, $12$ V across $2 + 4$
 $i = 12\div6 = 2$ A
 :::step The capacitor is across the L–4 Ω branch; L has 0 V, so $v_C = $ voltage on 4 Ω
@@ -3002,6 +3113,7 @@ $1$ J
 $\tfrac12\times10^{-4}\times64 = 3.2\times10^{-3}$ J
 :::answer
 $\ans{i = 2\ \text{A},\ v_C = 8\ \text{V},\ w_L = 1\ \text{J},\ w_C = 3.2\ \text{mJ}}$.
+:::remember **DC at the end: L short, C open.**
 ```
 
 ## Capacitor and inductor side by side (duality)
@@ -3261,6 +3373,7 @@ $$v_1 = L_1\frac{di_1}{dt} \pm M\frac{di_2}{dt}, \qquad v_2 = L_2\frac{di_2}{dt}
 Two coils have $\given{M = 0.2\ \text{H}}$. The current in coil 1 rises in a straight line from 0 to $\given{5\ \text{A}}$ in $\given{0.1\ \text{s}}$, then stays at 5 A. Coil 2 is open (no current).
 :::find
 The voltage across coil 2 during and after the rise.
+:::idea Coil 2 feels only the **change** of the flux from coil 1. While the current climbs there is a voltage; when it stays, nothing.
 :::step Slope of $i_1$ during the rise
 $\dfrac{di_1}{dt} = \dfrac{5}{0.1} = 50$ A/s
 :::step $v_2 = M\,di_1/dt$
@@ -3269,6 +3382,7 @@ $v_2 = 0.2\times50 = 10$ V
 $v_2 = 0.2\times0 = 0$
 :::answer
 $\ans{10\ \text{V while } i_1 \text{ rises, 0 V after}}$. A steady 5 A in coil 1 gives nothing in coil 2, which is exactly what the formula says: only change couples.
+:::remember **v₂ = M · slope of i₁.**
 ```
 
 ```example A sine current in coil 1
@@ -3276,6 +3390,7 @@ $\ans{10\ \text{V while } i_1 \text{ rises, 0 V after}}$. A steady 5 A in coil 1
 $\given{i_1 = 2\sin 100t}$ A flows in coil 1. $\given{M = 50\ \text{mH}}$. Coil 2 is open.
 :::find
 $v_2(t)$, taking the + sign.
+:::idea A sine changes all the time, so coil 2 always has a voltage, largest where the current crosses zero.
 :::step Differentiate $i_1$
 $\dfrac{di_1}{dt} = 2\times100\cos100t = 200\cos100t$ A/s
 :::step Multiply by $M = 0.05$ H
@@ -3284,6 +3399,7 @@ $v_2 = 0.05\times200\cos100t$
 $v_2 = 10\cos100t$ V
 :::answer
 $\ans{v_2 = 10\cos100t\ \text{V}}$, a sine of the same frequency, shifted by a quarter cycle. Check the size: $\omega M I_m = 100\times0.05\times2 = 10$ ✓.
+:::remember **ωMI_m, a quarter turn ahead.**
 ```
 
 ## How strong is the coupling?
@@ -3328,6 +3444,7 @@ The formula has the **product** $L_1L_2$ under a square root: the geometric mean
 $\given{L_1 = 16\ \text{mH}}$, $\given{L_2 = 25\ \text{mH}}$.
 :::find
 The largest possible $M$, and $M$ when $k = 0.6$.
+:::idea If every line of one coil passed through the other, M would be the root of the product. k says which part really does.
 :::step Largest $M$ needs $k = 1$
 $M_{max} = \sqrt{16\times25}$
 :::step Take the roots one by one
@@ -3336,6 +3453,7 @@ $M_{max} = 4\times5 = 20$ mH
 $M = 0.6\times20 = 12$ mH
 :::answer
 $\ans{M_{max} = 20\ \text{mH};\ M = 12\ \text{mH at } k = 0.6}$. Sense check: 20 mH lies between 16 and 25 mH, as a geometric mean must.
+:::remember **M = k√(L₁L₂). Take the roots singly.**
 ```
 
 ```example Finding the coefficient of coupling
@@ -3343,6 +3461,7 @@ $\ans{M_{max} = 20\ \text{mH};\ M = 12\ \text{mH at } k = 0.6}$. Sense check: 20
 $\given{L_1 = 4\ \text{H}}$, $\given{L_2 = 9\ \text{H}}$, $\given{M = 3\ \text{H}}$.
 :::find
 $\find{k}$.
+:::idea How much of the best possible coupling is there? M divided by its largest value.
 :::step $k = M/\sqrt{L_1L_2}$
 $k = \dfrac{3}{\sqrt{4\times9}}$
 :::step Root
@@ -3351,6 +3470,7 @@ $\sqrt{36} = 6$
 $k = 3/6 = 0.5$
 :::answer
 $\ans{k = 0.5}$: half the possible coupling. $M = 3$ H is below $M_{max} = 6$ H, so it is possible.
+:::remember **k is between 0 and 1.**
 ```
 
 ## The dot convention
@@ -3378,6 +3498,7 @@ A practical way to write the equations:
 Two coupled coils, $\given{L_1 = 2\ \text{H}}$, $\given{L_2 = 3\ \text{H}}$, $\given{M = 1\ \text{H}}$. $i_1$ enters the dotted end of coil 1. $i_2$ enters the **undotted** end of coil 2. Voltages are marked + where each current enters.
 :::find
 The equations for $v_1$ and $v_2$, and their values when $di_1/dt = 4$ A/s and $di_2/dt = 2$ A/s.
+:::idea Dots tell whether the two coils help. Both currents in at dots: help, plus. One in, one out: they work against each other, minus.
 :::step One current enters a dot, the other does not: mutual terms are negative
 $v_1 = 2\dfrac{di_1}{dt} - 1\dfrac{di_2}{dt}$, $\quad v_2 = 3\dfrac{di_2}{dt} - 1\dfrac{di_1}{dt}$
 :::step Put in the slopes for coil 1
@@ -3386,6 +3507,7 @@ $v_1 = 2\times4 - 1\times2 = 6$ V
 $v_2 = 3\times2 - 1\times4 = 2$ V
 :::answer
 $\ans{v_1 = 6\ \text{V},\ v_2 = 2\ \text{V}}$. With both currents entering dots, the answers would have been $8 + 2 = 10$ V and $6 + 4 = 10$ V. The dots change the answer, so always read them first.
+:::remember **Same: +M. Different: −M.**
 ```
 
 ## Two coupled coils in series
@@ -3429,6 +3551,7 @@ So the opposing connection can be small, but never below zero. It reaches zero o
 Two coils give $\given{500\ \text{mH}}$ when joined one way and $\given{300\ \text{mH}}$ when one coil is reversed.
 :::find
 $M$ and $L_1 + L_2$.
+:::idea Turning one coil round changes +2M into −2M: the reading falls by 4M. So a quarter of the difference is M.
 :::step The larger reading is aiding
 $L_{aid} = 500$ mH, $L_{opp} = 300$ mH
 :::step $M = (L_{aid} - L_{opp})/4$
@@ -3437,6 +3560,7 @@ $M = (500 - 300)/4 = 200/4 = 50$ mH
 $L_1 + L_2 = 800/2 = 400$ mH
 :::answer
 $\ans{M = 50\ \text{mH},\ L_1 + L_2 = 400\ \text{mH}}$. Check: $400 + 100 = 500$ ✓ and $400 - 100 = 300$ ✓.
+:::remember **M = (big − small)/4.**
 ```
 
 ```example From k to both series values
@@ -3444,6 +3568,7 @@ $\ans{M = 50\ \text{mH},\ L_1 + L_2 = 400\ \text{mH}}$. Check: $400 + 100 = 500$
 $\given{L_1 = 4\ \text{H}}$, $\given{L_2 = 9\ \text{H}}$, $\given{k = 0.5}$.
 :::find
 $M$, $L_{aid}$ and $L_{opp}$.
+:::idea First M from k, then add or take away **twice** M: each coil gets it from the other.
 :::step $M = k\sqrt{L_1L_2}$
 $M = 0.5\times\sqrt{36} = 0.5\times6 = 3$ H
 :::step Aiding
@@ -3452,6 +3577,7 @@ $L_{aid} = 4 + 9 + 2\times3 = 19$ H
 $L_{opp} = 4 + 9 - 2\times3 = 7$ H
 :::answer
 $\ans{M = 3\ \text{H},\ L_{aid} = 19\ \text{H},\ L_{opp} = 7\ \text{H}}$. Check with the two-reading formula: $(19 - 7)/4 = 3$ ✓.
+:::remember **L₁ + L₂ ± 2M.**
 ```
 
 ```example Reading the dots on a series pair
@@ -3459,6 +3585,7 @@ $\ans{M = 3\ \text{H},\ L_{aid} = 19\ \text{H},\ L_{opp} = 7\ \text{H}}$. Check 
 A $\given{3\ \text{H}}$ coil and a $\given{5\ \text{H}}$ coil are in series with $\given{M = 1.5\ \text{H}}$. The current enters the 3 H coil at its dot, and enters the 5 H coil at its **undotted** end.
 :::find
 $L_{eq}$ between the two outer ends.
+:::idea Walk along the current. Into a dot at the first coil, out of a dot at the second: they fight.
 :::step Entering one dot, leaving by the other: opposing
 $L_{eq} = L_1 + L_2 - 2M$
 :::step Put in numbers
@@ -3467,6 +3594,7 @@ $L_{eq} = 3 + 5 - 2\times1.5$
 $L_{eq} = 8 - 3 = 5$ H
 :::answer
 $\ans{L_{eq} = 5\ \text{H}}$. The two common slips: missing the dot gives 11 H (aiding); forgetting the 2 gives 6.5 H.
+:::remember **In at both dots or out at both: aiding.**
 ```
 
 ### Three or more coils in series
@@ -3478,6 +3606,7 @@ With three or more coupled coils carrying the same current, add every self-induc
 Coils of $\given{1}$, $\given{2}$ and $\given{3\ \text{H}}$ in series. $\given{M_{12} = 0.5\ \text{H}}$ (aiding), $\given{M_{23} = 0.5\ \text{H}}$ (opposing), $\given{M_{13} = 0.2\ \text{H}}$ (aiding).
 :::find
 $L_{eq}$.
+:::idea Take the coils in pairs, as people shaking hands: each pair adds or takes 2M.
 :::step Add the self-inductances
 $1 + 2 + 3 = 6$ H
 :::step Pair 1–2 aiding, pair 2–3 opposing
@@ -3486,6 +3615,7 @@ $+2\times0.5 - 2\times0.5 = 0$
 $+2\times0.2 = +0.4$ H
 :::answer
 $\ans{L_{eq} = 6.4\ \text{H}}$. Three pairs, three $2M$ terms, each with its own sign.
+:::remember **Three coils: three pairs.**
 ```
 
 ## Summary of this section
@@ -3688,6 +3818,7 @@ An **ideal current source** keeps a fixed current $I_s$ through itself, **whatev
 An ideal $\given{12\ \text{V}}$ source feeds a load. The load is first $\given{4\ \Omega}$, then $\given{3\ \Omega}$.
 :::find
 The current and the power delivered in each case.
+:::idea An ideal voltage source is stubborn about its voltage only. How much current flows is asked by the load.
 :::step First load: the source fixes $v = 12$ V
 $i = 12/4 = 3$ A
 :::step Power delivered
@@ -3696,6 +3827,7 @@ $p = 12\times3 = 36$ W
 $i = 12/3 = 4$ A, $p = 12\times4 = 48$ W
 :::answer
 $\ans{3\ \text{A, 36 W; then 4 A, 48 W}}$. The voltage never moved; the current and power followed the load.
+:::remember **V source: load decides I.**
 ```
 
 ```example A current source decides only its current
@@ -3703,12 +3835,14 @@ $\ans{3\ \text{A, 36 W; then 4 A, 48 W}}$. The voltage never moved; the current 
 An ideal $\given{2\ \text{A}}$ current source drives a $\given{6\ \Omega}$ resistor, then a $\given{15\ \Omega}$ resistor.
 :::find
 The voltage across the source each time.
+:::idea An ideal current source is stubborn about its current only. It pushes as hard as needed.
 :::step The source fixes $i = 2$ A; Ohm''s law gives $v$
 $v = 2\times6 = 12$ V
 :::step Second load
 $v = 2\times15 = 30$ V
 :::answer
 $\ans{12\ \text{V, then 30 V}}$. A bigger load makes the current source push harder.
+:::remember **I source: load decides V.**
 ```
 
 ## Which connections are allowed
@@ -3741,6 +3875,7 @@ Two useful consequences for analysis:
 An ideal $\given{10\ \text{V}}$ source has a $\given{5\ \Omega}$ resistor across it, and also feeds a $\given{2\ \Omega}$ load.
 :::find
 The load current, and the source current.
+:::idea The source holds 10 V whatever else hangs on it. So the load does not notice the extra resistor; only the source works more.
 :::step The load is across the 10 V source
 $i_{load} = 10/2 = 5$ A
 :::step The 5 Ω is also across 10 V
@@ -3749,6 +3884,7 @@ $i_5 = 10/5 = 2$ A
 $i_{source} = 5 + 2 = 7$ A
 :::answer
 $\ans{i_{load} = 5\ \text{A};\ i_{source} = 7\ \text{A}}$. Remove the 5 Ω and the load still gets 5 A; only the source''s current changes.
+:::remember **R beside a V source: forget it for the rest.**
 ```
 
 ```example A resistor in series with a current source changes nothing outside
@@ -3756,6 +3892,7 @@ $\ans{i_{load} = 5\ \text{A};\ i_{source} = 7\ \text{A}}$. Remove the 5 Ω and t
 An ideal $\given{2\ \text{A}}$ current source has $\given{100\ \Omega}$ in series with it, and drives a $\given{3\ \Omega}$ load.
 :::find
 The load current and the voltage across the current source.
+:::idea The source forces 2 A through everything in its line. The extra resistor cannot reduce it.
 :::step Series: everything carries 2 A
 $i_{load} = 2$ A
 :::step KVL round the loop: the source must supply both drops
@@ -3764,6 +3901,7 @@ $v_{source} = 2\times100 + 2\times3$
 $v_{source} = 206$ V
 :::answer
 $\ans{i_{load} = 2\ \text{A};\ v_{source} = 206\ \text{V}}$. The 100 Ω only makes the source push harder.
+:::remember **R in series with an I source: forget it for the rest.**
 ```
 
 ## Practical sources
@@ -3804,12 +3942,14 @@ The second form is the voltage-divider rule: $E$ is shared between $r$ and $R_L$
 A $\given{12\ \text{V}}$ battery with $\given{r = 0.5\ \Omega}$ feeds a $\given{5.5\ \Omega}$ load.
 :::find
 The current and the terminal voltage.
+:::idea A real battery has a small resistor inside. Part of its voltage is lost there as soon as current flows.
 :::step $I = E/(r + R_L)$
 $I = 12/(0.5 + 5.5) = 12/6 = 2$ A
 :::step $V = E - Ir$
 $V = 12 - 2\times0.5 = 11$ V
 :::answer
 $\ans{I = 2\ \text{A},\ V = 11\ \text{V}}$. Check across the load: $2\times5.5 = 11$ V ✓.
+:::remember **V = E − Ir.**
 ```
 
 ```example Reading a load line
@@ -3817,6 +3957,7 @@ $\ans{I = 2\ \text{A},\ V = 11\ \text{V}}$. Check across the load: $2\times5.5 =
 A source has the load line $\given{v + 2i = 60}$ ($v$ in volts, $i$ in amperes). It feeds a $\given{3\ \Omega}$ load.
 :::find
 $V_{oc}$, $I_{sc}$, $r$, and the load current.
+:::idea The line of the source is found from two points: no current, no voltage. The load has its own line; where they meet is the answer.
 :::step Put $i = 0$
 $V_{oc} = 60$ V
 :::step Put $v = 0$
@@ -3827,6 +3968,7 @@ $r = 60/30 = 2$ Ω
 $3i + 2i = 60 \Rightarrow i = 12$ A
 :::answer
 $\ans{V_{oc} = 60\ \text{V},\ I_{sc} = 30\ \text{A},\ r = 2\ \Omega,\ i = 12\ \text{A}}$. Check: $v = 36$ V and $36 + 24 = 60$ ✓.
+:::remember **Open: i = 0. Short: v = 0.**
 ```
 
 ### Practical current source: $I_s$ in parallel with $r$
@@ -3859,6 +4001,7 @@ Two sources are equivalent at their terminals if and only if they have the **sam
 A $\given{24\ \text{V}}$ source in series with $\given{4\ \Omega}$.
 :::find
 The equivalent current source, and a check.
+:::idea Two sources are the same for the outside if they agree when open and when shorted. That fixes I and keeps r.
 :::step $I_s = E/r$
 $I_s = 24/4 = 6$ A, in parallel with 4 Ω
 :::step Check $V_{oc}$ of the current-source model
@@ -3867,6 +4010,7 @@ $V_{oc} = 6\times4 = 24$ V ✓
 $I_{sc} = 24/4 = 6$ A ✓
 :::answer
 $\ans{6\ \text{A in parallel with}\ 4\ \Omega}$.
+:::remember **E in series with r ↔ E/r beside r.**
 ```
 
 ```watchout
@@ -3891,12 +4035,14 @@ So a good voltage source has very **low** internal resistance, and a good curren
 A sensor gives $\given{E = 5\ \text{V}}$ with output resistance $\given{r = 50\ \Omega}$. It is read by a meter of $\given{R_L = 10\ \text{k}\Omega}$.
 :::find
 The voltage read, and how the sensor behaves.
+:::idea Compare the inner resistance with the load. If it is tiny, hardly any voltage is lost inside: the load sees a steady voltage.
 :::step Divider rule
 $V = 5\times\dfrac{10000}{10050}$
 :::step Simplify
 $V \approx 5\times0.995 = 4.975$ V
 :::answer
 $\ans{V \approx 4.98\ \text{V}}$: $r$ is 200 times smaller than $R_L$, so the sensor acts as a **constant-voltage** source; the meter sees almost all of $E$.
+:::remember **r ≪ R_L: V source. r ≫ R_L: I source.**
 ```
 
 ## A first word on maximum power
@@ -3927,6 +4073,7 @@ For a source that is **not** a simple $E$ and $r$, do not use $R_L = r$ blindly.
 A bench supply works as an ideal $\given{2\ \text{A}}$ current source as long as its voltage is below $\given{12\ \text{V}}$, and as an ideal 12 V voltage source otherwise (for any current from 2 A down to 0).
 :::find
 The load resistance for maximum power, and that power.
+:::idea There is no inner resistor here, only two limits. Power V · I is largest where both are at their limit: the corner.
 :::step Along the current-source part ($I = 2$ A, $V < 12$ V)
 $P = 2V$, which grows as $V$ grows
 :::step Along the voltage-source part ($V = 12$ V, $I \le 2$ A)
@@ -3937,6 +4084,7 @@ $P = 12\times2 = 24$ W
 $R_L = 12/2 = 6$ Ω
 :::answer
 $\ans{R_L = 6\ \Omega,\ P_{max} = 24\ \text{W}}$ at 12 V and 2 A. There is no internal $r$ here to "match".
+:::remember **Matching holds only for a real inner resistance.**
 ```
 
 ## The v–i graph of a source with a resistor
@@ -3957,6 +4105,7 @@ Always write the rule first, with the current direction marked, then sketch it. 
 A $\given{3\ \text{mA}}$ current source in parallel with $\given{2\ \text{k}\Omega}$. $I$ enters the top terminal, in the same direction as the source current flows inside.
 :::find
 The $I$–$V$ rule and two points on its graph.
+:::idea At the terminal two currents meet: the steady one of the source and the one of the resistor, which grows with V. Their sum is a straight line. For a line two points are enough.
 :::step KCL at the top terminal
 $I = 3\ \text{mA} + \dfrac{V}{2\ \text{k}\Omega}$
 :::step At $V = 0$
@@ -3965,6 +4114,7 @@ $I = 3$ mA
 $V/2\ \text{k}\Omega = -3$ mA $\Rightarrow V = -6$ V
 :::answer
 $\ans{I = 3\ \text{mA} + V/2\ \text{k}\Omega}$: a straight line through $(0,\ 3\ \text{mA})$ and $(-6\ \text{V},\ 0)$, rising with slope 0.5 mA per volt.
+:::remember **V = 0 gives the source current; I = 0 gives the open voltage.**
 ```
 
 ```example Same number, two sources
@@ -3972,6 +4122,7 @@ $\ans{I = 3\ \text{mA} + V/2\ \text{k}\Omega}$: a straight line through $(0,\ 3\
 A resistor $R$ connected to an ideal current source of $I$ amperes takes $\given{32\ \text{W}}$. Connected to an ideal voltage source of the **same number** of volts it takes $\given{8\ \text{W}}$.
 :::find
 $R$ and $I$.
+:::idea A current source fixes I: heat is I²R. A voltage source fixes V: heat is V²/R. With equal numbers, dividing one by the other leaves only R².
 :::step Current source forces the current
 $I^2R = 32$
 :::step Voltage source forces the voltage ($V = I$ in number)
@@ -3982,6 +4133,7 @@ $R^2 = 32/8 = 4 \Rightarrow R = 2$ Ω
 $I^2 = 16 \Rightarrow I = 4$ A
 :::answer
 $\ans{R = 2\ \Omega,\ I = 4\ \text{A}}$. Check: $16/2 = 8$ W ✓.
+:::remember **Fixed I: P ∝ R. Fixed V: P ∝ 1/R.**
 ```
 
 ## Summary of this section
@@ -4278,6 +4430,7 @@ A **dependent source** is an ideal voltage or current source whose value is a fi
 In a circuit, the voltage across a certain resistor is $\given{v_x = 0.2\ \text{V}}$ and the current in a certain wire is $\given{i_x = 3\ \text{mA}}$.
 :::find
 The value of (a) a VCVS with $\mu = 50$, (b) a CCVS with $r = 2\ \text{k}\Omega$, (c) a VCCS with $g = 0.04$ S, (d) a CCCS with $\beta = 100$.
+:::idea A controlled source is a servant: it looks at one voltage or current and gives a fixed multiple of it. First see **what** controls, then multiply.
 :::step (a) $v = \mu v_x$
 $v = 50\times0.2 = 10$ V
 :::step (b) $v = r\,i_x$
@@ -4288,6 +4441,7 @@ $i = 0.04\times0.2 = 0.008$ A $= 8$ mA
 $i = 100\times3 = 300$ mA
 :::answer
 $\ans{10\ \text{V},\ 6\ \text{V},\ 8\ \text{mA},\ 300\ \text{mA}}$. Units check: kΩ × mA = V, and S × V = A.
+:::remember **μ, β: plain numbers. r in Ω, g in S.**
 ```
 
 ### A real device drawn with a dependent source
@@ -4303,6 +4457,7 @@ Look at what joins the two sides: **no wire**. Nothing flows from the input to t
 In the model above, $\given{v_{in} = 0.05\ \text{V}}$, $\given{\mu = 200}$, $\given{r_{out} = 10\ \Omega}$ and $\given{R_L = 90\ \Omega}$.
 :::find
 The load voltage.
+:::idea The amplifier makes 200 times the small input, but part of it is lost inside in its own resistance. So first multiply, then divide by the divider rule.
 :::step Value of the VCVS
 $\mu v_{in} = 200\times0.05 = 10$ V
 :::step Divider between $r_{out}$ and $R_L$
@@ -4311,6 +4466,7 @@ $v_L = 10\times\dfrac{90}{10 + 90}$
 $v_L = 9$ V
 :::answer
 $\ans{v_L = 9\ \text{V}}$, an overall voltage gain of $9/0.05 = 180$. A small control voltage produced a large output, with the energy coming from the supply.
+:::remember **Gain first, then the loss at the output.**
 ```
 
 ## Rules that still apply
@@ -4330,6 +4486,7 @@ These rules decide whether a circuit with dependent sources is **realizable** (p
 A $\given{5\ \text{V}}$ independent source (+ at top) is in parallel with a VCVS $\given{v = k\,V_s}$, where $V_s$ is the 5 V source''s own voltage.
 :::find
 The allowed $k$ (a) when the VCVS is drawn with + at the top, (b) with + at the bottom.
+:::idea Two voltage sources side by side must agree, or there is a contradiction. So ask what k makes the servant say the same as the master.
 :::step Parallel ⇒ same voltage, top measured against bottom
 (a) $k\times5 = 5$
 :::step Solve
@@ -4338,6 +4495,7 @@ $k = 1$
 $-k\times5 = 5 \Rightarrow k = -1$
 :::answer
 $\ans{(a)\ k = 1;\ (b)\ k = -1}$. Any other $k$ makes two parallel voltage sources disagree, and the circuit is impossible.
+:::remember **V sources in parallel: equal, with sign.**
 ```
 
 ```example Series current sources must agree round the loop
@@ -4345,6 +4503,7 @@ $\ans{(a)\ k = 1;\ (b)\ k = -1}$. Any other $k$ makes two parallel voltage sourc
 A $\given{2\ \text{A}}$ independent current source $I_s$ and a CCCS $\given{i = \beta I_s}$ form a loop of just two elements.
 :::find
 The allowed $\beta$ (a) when both arrows point **up**, (b) when one points up and the other down.
+:::idea In one loop there is only one current. Trace it once round, then see whether each arrow goes with it or against it.
 :::step Two elements in one loop carry one loop current
 Going round, the current goes **up** through one element and **down** through the other
 :::step (a) Both arrows up: the CCCS arrow is against the loop direction
@@ -4353,6 +4512,7 @@ $\beta I_s = -I_s \Rightarrow \beta = -1$
 $\beta I_s = I_s \Rightarrow \beta = +1$
 :::answer
 $\ans{(a)\ \beta = -1;\ (b)\ \beta = +1}$. Always trace the loop before comparing arrows.
+:::remember **Trace the loop first, arrows afterwards.**
 ```
 
 ```example A voltage source with a VCCS
@@ -4360,12 +4520,14 @@ $\ans{(a)\ \beta = -1;\ (b)\ \beta = +1}$. Always trace the loop before comparin
 An independent voltage source $\given{V_D}$ in parallel with a VCCS $\given{i = g V_D}$.
 :::find
 Which values of $g$ are allowed.
+:::idea The voltage source fixes only the voltage, the current source only the current: they never quarrel.
 :::step The voltage is fixed by $V_D$
 The VCCS has no voltage of its own to argue about
 :::step The current is fixed by the VCCS
 KCL gives the voltage source''s current: it absorbs the difference
 :::answer
 $\ans{\text{any } g}$. A voltage source and a current source in parallel never clash. The same holds for a current source with a dependent voltage source across it.
+:::remember **V beside I: always allowed.**
 ```
 
 ## How to solve a circuit with a dependent source
@@ -4384,6 +4546,7 @@ The method is the same as for any circuit, with one extra line:
 A $\given{12\ \text{V}}$ source, a $\given{2\ \Omega}$ resistor and a CCVS $\given{4\,i_x}$ in one loop. $i_x$ is the loop current, flowing out of the source''s + end, through the resistor, and into the + end of the CCVS.
 :::find
 $i_x$, and the power of each element.
+:::idea The loop current also controls the source. A voltage 4i that stands against i acts just like a 4 Ω resistor. So add 2 and 4.
 :::step KVL round the loop: rise in the source = drops
 $12 = 2i_x + 4i_x$
 :::step Solve
@@ -4396,6 +4559,7 @@ $p = 8\times2 = 16$ W absorbed
 $12\times2 = 24$ W delivered
 :::answer
 $\ans{i_x = 2\ \text{A}}$; $24 = 8 + 16$ ✓. Here the CCVS absorbs power, just like a $4\ \Omega$ resistor would: a CCVS controlled by its **own** current acts as a resistance $r$.
+:::remember **CCVS with its own current = a resistor of r ohms.**
 ```
 
 ```example A node with a VCCS
@@ -4403,6 +4567,7 @@ $\ans{i_x = 2\ \text{A}}$; $24 = 8 + 16$ ✓. Here the CCVS absorbs power, just 
 A $\given{2\ \text{A}}$ source feeds a node that has a $\given{5\ \Omega}$ resistor (voltage $v$, + at the top) and a VCCS of $\given{0.3\,v}$ pointing down, both to the reference node.
 :::find
 $v$ and the power of each element.
+:::idea The same at a node: a current 0.3v that leaves the node acts like a conductance of 0.3 S beside the resistor.
 :::step KCL at the top node: in = out
 $2 = \dfrac{v}{5} + 0.3v$
 :::step Collect
@@ -4413,6 +4578,7 @@ $p_R = 4^2/5 = 3.2$ W absorbed
 $p = 4\times1.2 = 4.8$ W absorbed
 :::answer
 $\ans{v = 4\ \text{V}}$; source delivers $2\times4 = 8$ W $= 3.2 + 4.8$ ✓. A VCCS controlled by its **own** voltage acts as a conductance $g$, here $1/0.3 \approx 3.33\ \Omega$.
+:::remember **VCCS with its own voltage = a conductance g.**
 ```
 
 ## Power of a dependent source
@@ -4424,6 +4590,7 @@ Use the passive sign convention exactly as before: absorbed power $= vi$ when cu
 A CCCS $\given{i = 0.25\,i_x}$, with $\given{i_x = 8\ \text{A}}$, pushes its current upward, and the voltage across it is $\given{6\ \text{V}}$ with + at the top.
 :::find
 The power it absorbs or delivers.
+:::idea First the size from its controller, then the direction: does the current come out of +?
 :::step Value of the source
 $i = 0.25\times8 = 2$ A, upward
 :::step Upward current leaves the + (top) terminal
@@ -4432,6 +4599,7 @@ the source is delivering
 $p = 6\times2 = 12$ W
 :::answer
 $\ans{\text{delivers } 12\ \text{W}}$ (absorbed power $= -12$ W).
+:::remember **Out at +: gives. The controller''s current is not its own.**
 ```
 
 ```watchout
@@ -4667,12 +4835,14 @@ The same reasoning works for any **closed surface** (a "supernode" or "cut"): dr
 Three wires connect box A to box B. Currents from A to B are $\given{2\ \text{A}}$ in wire 1 and $\given{-5\ \text{A}}$ in wire 2.
 :::find
 The current from A to B in wire 3.
+:::idea Put a bag round a whole box. Nothing piles up inside, so what goes out by some wires must come in by the others.
 :::step Surround box A; all three currents point out of the surface
 $2 + (-5) + i_3 = 0$
 :::step Solve
 $i_3 = 0 - 2 + 5$
 :::answer
 $\ans{i_3 = 3\ \text{A}}$ from A to B. Wire 2 actually carries 5 A from B to A, and wires 1 and 3 carry it back.
+:::remember **KCL holds for any closed bag, not only a point.**
 ```
 
 ### Consequence: series elements carry the same current
@@ -4704,12 +4874,14 @@ Practical method: walk round the loop in one direction. Add a voltage when you g
 A loop has a $\given{12\ \text{V}}$ source, a resistor with $\given{8\ \text{V}}$ across it, and a second resistor with unknown voltage $v$. Walking clockwise you go up through the source (− to +) and then through both resistors from + to −.
 :::find
 $v$.
+:::idea Walk once round and come back: you are at the same height. So all climbs equal all drops.
 :::step Rises = drops
 $12 = 8 + v$
 :::step Solve
 $v = 4$ V
 :::answer
 $\ans{v = 4\ \text{V}}$. Check by heights: 0 → 12 → 4 → 0, back to the start ✓.
+:::remember **Rises = drops.**
 ```
 
 ### Consequence: parallel elements have the same voltage
@@ -4736,6 +4908,7 @@ Remember from the sources lessons: each ideal source fixes **one** quantity, and
 One loop contains: an ideal $\given{6\ \text{V}}$ source (+ at the top, on the left), a $\given{3\ \Omega}$ resistor along the top, and an ideal $\given{2\ \text{A}}$ current source on the right with its arrow pointing **up**.
 :::find
 The voltage across the current source (top with respect to bottom), and a power check.
+:::idea The current source fixes the current; its voltage is unknown and must come from walking round the loop. Give each corner its height.
 :::step The current source fixes the loop current
 2 A up through it, **left** along the top through 3 Ω, **down** through the 6 V source (entering its +)
 :::step Ohm''s law for the resistor; current flows from + to −, so its right end is higher
@@ -4748,6 +4921,7 @@ delivers $12\times2 = 24$ W
 absorb $2^2\times3 = 12$ W and $6\times2 = 12$ W
 :::answer
 $\ans{12\ \text{V}}$ across the current source. $24 = 12 + 12$ ✓: the 6 V source is being **charged**.
+:::remember **Never say 0 V across a current source.**
 ```
 
 ```example Example 3 (KCL with a dependent source)
@@ -4755,6 +4929,7 @@ $\ans{12\ \text{V}}$ across the current source. $24 = 12 + 12$ ✓: the 6 V sour
 At one node, a current $I$ arrives through resistor $R_1$, a CCCS injects $\given{0.5\,I}$ into the node, and the only path out is a resistor carrying $\given{9\ \text{A}}$ away. $R_1$ is fed from an ideal $\given{40\ \text{V}}$ source whose current is this same $I$, leaving its + terminal.
 :::find
 $I$ and the power supplied by the 40 V source.
+:::idea A dependent source is simply one more stream into the node. Write in = out, and put in its rule.
 :::step KCL at the node: in = out
 $I + 0.5I = 9$
 :::step Solve
@@ -4763,6 +4938,7 @@ $1.5I = 9 \Rightarrow I = 6$ A
 $40\times6 = 240$ W
 :::answer
 $\ans{I = 6\ \text{A};\ 240\ \text{W supplied}}$. The dependent source is just one more current in the KCL sum; then add its control rule.
+:::remember **KCL first, control rule second.**
 ```
 
 ```example Example 4 (a node voltage that makes a branch current zero)
@@ -4770,6 +4946,7 @@ $\ans{I = 6\ \text{A};\ 240\ \text{W supplied}}$. The dependent source is just o
 A node X connects: an ideal $\given{10\ \text{V}}$ source through a resistor of $\given{\alpha\ \Omega}$ (to ground), a $\given{2\ \Omega}$ resistor from X to ground, and an ideal $\given{5\ \text{A}}$ current source feeding X.
 :::find
 $V_X$, and the power of the 10 V source.
+:::idea Look before you calculate: is there a voltage at which one branch carries nothing? At 10 V the source and the node are level, so α does not matter.
 :::step KCL at X: currents leaving = 5 A arriving
 $\dfrac{V_X - 10}{\alpha} + \dfrac{V_X}{2} = 5$
 :::step Try $V_X = 10$ V
@@ -4778,6 +4955,7 @@ first term $= 0$; second term $= 10/2 = 5$ ✓
 $(10 - 10)/\alpha = 0$ A
 :::answer
 $\ans{V_X = 10\ \text{V for every}\ \alpha}$; the 10 V source carries no current and supplies **zero** power. Spot such "balance" cases before doing heavy algebra.
+:::remember **Level on both ends: no current, whatever the resistor.**
 ```
 
 ```example Example 5 (element laws + KCL at one node)
@@ -4785,6 +4963,7 @@ $\ans{V_X = 10\ \text{V for every}\ \alpha}$; the 10 V source carries no current
 A node has four branches: a $\given{3\ \text{A}}$ current source feeding the node; a resistor branch bringing in $\given{1\ \text{A}}$; a $\given{0.5\ \text{F}}$ capacitor leaving the node, with $\given{v_C = 2\sin4t}$ V (+ at the node); an inductor of $\given{1\ \text{H}}$ leaving the node to ground, with $v_L$ + at the node.
 :::find
 $i_L$ and $v_L$.
+:::idea At each moment the currents balance. The capacitor''s comes from the slope of its voltage; what is left goes through the coil.
 :::step Capacitor current out of the node, $i_C = C\,dv_C/dt$
 $i_C = 0.5\times8\cos4t = 4\cos4t$ A
 :::step KCL: in = out
@@ -4795,6 +4974,7 @@ $i_L = 4 - 4\cos4t$ A
 $v_L = 1\times16\sin4t = 16\sin4t$ V
 :::answer
 $\ans{i_L = 4 - 4\cos4t\ \text{A},\ v_L = 16\sin4t\ \text{V}}$. KCL holds at every instant, even with sines; each branch keeps its own element law.
+:::remember **C: slope of v. L: slope of i. KCL at every instant.**
 ```
 
 ```example Example 6 (KVL with element laws)
@@ -4802,6 +4982,7 @@ $\ans{i_L = 4 - 4\cos4t\ \text{A},\ v_L = 16\sin4t\ \text{V}}$. KCL holds at eve
 A battery $\given{E}$, a resistor $\given{R}$ and a capacitor $\given{C}$ are in series, carrying current $i$.
 :::find
 The equation that describes the loop.
+:::idea The battery''s push is shared by resistor and capacitor. Written with the current it has an integral; one differentiation removes it.
 :::step Drops: $v_R = iR$ and $v_C = \frac1C\int i\,dt$
 rise $E$ = the two drops
 :::step KVL round the loop
@@ -4812,6 +4993,7 @@ $R\,\dfrac{di}{dt} + \dfrac{i}{C} = 0$
 $\dfrac{di}{dt} + \dfrac{1}{RC}\,i = 0$
 :::answer
 $\ans{iR + \frac1C\int i\,dt = E,\ \text{or}\ \frac{di}{dt} + \frac{i}{RC} = 0}$. Both forms are correct descriptions of the same circuit. This is the starting point of Chapter 5 (transients).
+:::remember **RC loop: τ = RC.**
 ```
 
 ## Power balance in a part of a circuit
@@ -4823,6 +5005,7 @@ KCL and KVL together guarantee a **power balance** (Lesson 2): in a complete cir
 Three batteries meet at one node. $\given{7\ \text{A}}$ flows **into** the node through a $\given{40\ \text{V}}$ battery, entering that battery at its + terminal. $\given{4\ \text{A}}$ flows **out** of the node through a $\given{20\ \text{V}}$ battery, entering that battery at its − terminal. The remaining 3 A flows out through a $\given{10\ \text{V}}$ battery, entering at its + terminal.
 :::find
 The total power absorbed by the three batteries.
+:::idea Do each battery alone: current into + takes, into − gives. KCL gives the missing current.
 :::step KCL check at the node
 $7 = 4 + 3$ ✓
 :::step 40 V: current enters + (absorbs)
@@ -4833,6 +5016,7 @@ $-20\times4 = -80$ W
 $+10\times3 = 30$ W
 :::answer
 $\ans{230\ \text{W absorbed}}$ by the three together; the rest of the circuit supplies it.
+:::remember **Power sign by the entry end, never by the kind of element.**
 ```
 
 ## Summary of this section
@@ -5066,6 +5250,7 @@ The four ideas that most questions in this chapter test:
 A $\given{4\ \text{H}}$ inductor''s current rises steadily from 0 to $\given{3\ \text{A}}$ in $\given{2\ \text{s}}$.
 :::find
 The voltage, the power at the end, and the energy stored.
+:::idea The current climbs evenly, so the voltage is steady; the power grows with the current. The stored energy depends only on the last current.
 :::step $v = L\,di/dt$
 $v = 4\times\dfrac{3}{2} = 6$ V
 :::step Power at the end, $p = vi$
@@ -5074,6 +5259,7 @@ $p = 6\times3 = 18$ W
 $w = \tfrac12\times4\times9 = 18$ J
 :::answer
 $\ans{6\ \text{V},\ 18\ \text{W},\ 18\ \text{J}}$. Check by area: power rises in a straight line from 0 to 18 W over 2 s, so the area is $\tfrac12\times2\times18 = 18$ J ✓.
+:::remember **v = L · slope, w = ½Li².**
 ```
 
 ```example Source with a load line
@@ -5081,6 +5267,7 @@ $\ans{6\ \text{V},\ 18\ \text{W},\ 18\ \text{J}}$. Check by area: power rises in
 A source has $\given{V_{oc} = 24\ \text{V}}$ and $\given{I_{sc} = 8\ \text{A}}$. It feeds $\given{R_L = 3\ \Omega}$.
 :::find
 The load current and the load power.
+:::idea Open voltage and short current give the inner resistance. Then it is one simple loop.
 :::step Internal resistance
 $r = 24/8 = 3$ Ω
 :::step Operating point
@@ -5089,6 +5276,7 @@ $I = 24/(3 + 3) = 4$ A
 $P = 4^2\times3 = 48$ W
 :::answer
 $\ans{4\ \text{A},\ 48\ \text{W}}$. Here $R_L = r$, so this is the maximum: $E^2/4r = 576/12 = 48$ W ✓.
+:::remember **r = V_oc/I_sc. Load equal to r: most power.**
 ```
 
 ```example A capacitor at DC
@@ -5096,12 +5284,14 @@ $\ans{4\ \text{A},\ 48\ \text{W}}$. Here $R_L = r$, so this is the maximum: $E^2
 A $\given{10\ \mu\text{F}}$ capacitor in parallel with $\given{2\ \text{k}\Omega}$ is fed by a $\given{5\ \text{mA}}$ current source, long after switch-on.
 :::find
 The capacitor voltage and its stored energy.
+:::idea After a long time at DC the capacitor is full and takes nothing. All current goes through the resistor.
 :::step DC steady state: the capacitor is open, all current goes through R
 $v = 5\ \text{mA}\times2\ \text{k}\Omega = 10$ V
 :::step Energy
 $w = \tfrac12\times10\times10^{-6}\times100$
 :::answer
 $\ans{10\ \text{V},\ 0.5\ \text{mJ}}$. Units trick: mA × kΩ = V.
+:::remember **mA · kΩ = V.**
 ```
 
 ## Working without a calculator
@@ -5121,12 +5311,14 @@ For a quadratic or a non-linear element, put each option back into the equation.
 A source $\given{V = 3 - 2I}$ feeds an element with $\given{V = I^2}$. Options for $I$: 0.5 A, 1 A, 1.5 A, 3 A.
 :::find
 The current.
+:::idea Both rules must give the same V. With options given, trying them is faster than solving.
 :::step Try $I = 1$ in the source
 $V = 3 - 2 = 1$
 :::step Same $I$ in the element
 $V = 1^2 = 1$ ✓
 :::answer
 $\ans{I = 1\ \text{A}}$, found without solving the quadratic.
+:::remember **Two curves, one common point: test the options.**
 ```
 
 ### 3. Use ratios, not full values
@@ -5301,6 +5493,7 @@ A source and three resistors are all connected between one long top wire and one
 One top wire, one bottom wire, four elements (V, R1, R2, R3) each joining the two wires.
 :::find
 The number of nodes, branches and meshes.
+:::idea A wire is one point, however long and bent. Colour each wire: the number of colours is the number of nodes.
 :::step Points joined by plain wire are one node: the whole top wire
 node 1
 :::step The whole bottom wire
@@ -5312,6 +5505,7 @@ $3$ meshes
 :::answer
 **2 nodes**, 4 branches, 3 meshes. The eight corners do not matter: a corner is not a node.
 Sense check: all four elements have the same two ends, so they are all in parallel. That is only possible if there are just two nodes ✓.
+:::remember **Corners are not nodes.**
 ```
 
 ## Kirchhoff''s Current Law (KCL) in full
@@ -5350,6 +5544,7 @@ At a node: $i_1 = 2$ A (arrow in), $i_2 = 3$ A (arrow out), $i_3 = -4$ A (arrow 
 $\given{i_1 = 2}$ A in, $\given{i_2 = 3}$ A out, $\given{i_3 = -4}$ A in.
 :::find
 $\find{i_4}$ (arrow out), and the real direction of branch 4.
+:::idea Keep the arrows as drawn and put the numbers in with their signs. A minus in the answer only says: really the other way.
 :::step Sum of arrows in
 $2 + (-4) = -2$
 :::step Sum of arrows out
@@ -5361,6 +5556,7 @@ $i_4 = -2 - 3 = \ans{-5\text{ A}}$
 :::answer
 $i_4 = -5$ A. The real current in branch 4 is **5 A into** the node.
 Sense check with real directions: really in: 2 A (branch 1) + 5 A (branch 4) = 7 A. Really out: 3 A (branch 2) + 4 A (branch 3) = 7 A ✓.
+:::remember **Arrows stay, numbers carry the sign.**
 ```
 
 ### KCL for a closed surface (cut set)
@@ -5382,6 +5578,7 @@ Two networks are joined by only three wires. From network 1 to network 2, wire 1
 $\given{3}$ A and $\given{-1}$ A from left to right in two of the wires.
 :::find
 $\find{i_3}$, the current from left to right in the third wire.
+:::idea Put a bag round one network. Three wires cross it, and their sum must be zero.
 :::step Draw a boundary round network 1. Sum leaving = 0
 $3 + (-1) + i_3 = 0$
 :::step Add the known values
@@ -5391,6 +5588,7 @@ $i_3 = \ans{-2\text{ A}}$
 :::answer
 $i_3 = -2$ A from left to right, that is, **2 A from right to left**.
 Sense check: whatever goes into network 2 must come back out of it, so the three wires must add to zero ✓.
+:::remember **What goes in must come out.**
 ```
 
 The next example is a classic GATE idea. Look for it whenever two parts of a circuit are joined by only two or three paths.
@@ -5401,6 +5599,7 @@ Two networks are joined by only two paths. The top path is a 2 Ω resistor from 
 $\given{V_A - V_B = 6}$ V across the top $\given{2\ \Omega}$; bottom: $\given{1\ \Omega}$ in parallel with $\given{2}$ A (C to D).
 :::find
 $\find{V_C - V_D}$.
+:::idea Do not try to look inside the networks. Only two paths join them, so the current that goes over at the top must come back at the bottom.
 :::step Current in the top 2 Ω, from A to B (left to right)
 $6 / 2 = 3$ A
 :::step Boundary round the whole left network: 3 A leaves at the top, so 3 A must come back through the bottom pair, right to left
@@ -5414,6 +5613,7 @@ $V_C - V_D = \ans{-5\text{ V}}$
 :::answer
 $V_C - V_D = -5$ V. Nothing else inside either network (its sources and resistors) mattered.
 Sense check: net current across the cut: 3 A out at the top; at the bottom 5 A in through the 1 Ω and 2 A out through the source, net 3 A in ✓.
+:::remember **Cut the picture between the halves and use KCL.**
 ```
 
 ## Kirchhoff''s Voltage Law (KVL) in full
@@ -5457,6 +5657,7 @@ One loop has a 24 V source and three resistors in series. The loop current is 2 
 Source $\given{24}$ V, drops $\given{10}$ V and $\given{6}$ V, current $\given{2}$ A.
 :::find
 The third drop $\find{V_3}$, and a check that power supplied = power used.
+:::idea The source lifts 24 V, the three resistors take it down again. Two drops are known; the rest is the third.
 :::step KVL: rises = drops
 $24 = 10 + 6 + V_3$
 :::step Add the known drops
@@ -5472,6 +5673,7 @@ $48$ W
 :::answer
 The third drop is **8 V**. Power check: 48 W supplied = 48 W used ✓.
 The power check is the energy form of KVL: multiply "24 = 10 + 6 + 8" by the common current 2 A and you get "48 = 20 + 12 + 16".
+:::remember **KVL times the current = power balance.**
 ```
 
 ### KVL along an open path (finding the voltage between two points)
@@ -5486,12 +5688,14 @@ Measured from ground, node a is at 12 V and node c is at −3 V.
 $\given{V_a = 12}$ V, $\given{V_c = -3}$ V (both from ground).
 :::find
 $\find{V_{ac}}$.
+:::idea Both heights are measured from the same ground. Subtract them, as with a hill and a cellar.
 :::step $V_{ac}$ means $V_a - V_c$
 $12 - (-3)$
 :::step Subtracting a negative adds
 $12 + 3 = \ans{15\text{ V}}$
 :::answer
 $V_{ac} = 15$ V: a is 15 V higher than c. Like heights: 12 m above sea level is 15 m above a point 3 m below sea level ✓.
+:::remember **V_ac = V_a − V_c.**
 ```
 
 ```example Walking from B to A
@@ -5500,6 +5704,7 @@ From B to A the path has: a 5 V source, crossed from its − to its + terminal; 
 Source $\given{5}$ V (− to +), resistor $\given{2\ \Omega}$ carrying $\given{1}$ A from A to B.
 :::find
 $\find{V_A - V_B}$.
+:::idea Walk from B to A and note each climb. Through the source from − to +: up. Against the current in a resistor: up too, since current runs downhill.
 :::step The source, − to +: a rise
 $+5$ V
 :::step In the resistor, current flows from A to B, so A is its + end. Walking from B to A goes from − to +: a rise of $IR$
@@ -5508,6 +5713,7 @@ $+1\times2 = +2$ V
 $5 + 2 = \ans{7\text{ V}}$
 :::answer
 $V_A - V_B = 7$ V. Sense check: current flows from A to B through the resistor, so A must be the higher point ✓.
+:::remember **Against the current: +IR. With it: −IR.**
 ```
 
 ## How many independent equations?
@@ -5537,6 +5743,7 @@ A connected circuit has 6 branches and 4 nodes.
 $\given{b = 6}$, $\given{n = 4}$.
 :::find
 The number of independent KCL and KVL equations.
+:::idea A tree that joins all nodes uses n − 1 branches: so many node rules. Each further branch closes one new loop: so many loop rules.
 :::step KCL: $n - 1$
 $4 - 1 = \ans{3}$
 :::step KVL: $b - n + 1$
@@ -5545,6 +5752,7 @@ $6 - 4 + 1 = \ans{3}$
 $12 = 2\times6$ ✓
 :::answer
 3 KCL and 3 KVL equations. The total, 12, matches the 12 unknowns (6 currents and 6 voltages).
+:::remember **KCL n − 1, KVL b − n + 1.**
 ```
 
 ## Ideal sources and the two laws
@@ -5562,6 +5770,7 @@ One loop carries a clockwise current $i$. Walking clockwise you meet: a 12 V sou
 $\given{12}$ V rise, $\given{4\ \Omega}$, dependent rise $\given{2V_o}$, $\given{4}$ V drop, $\given{6\ \Omega}$ with $V_o$.
 :::find
 $\find{i}$ and $\find{V_o}$.
+:::idea First write the controller with the loop current ($V_o = 6i$). Then the loop has only one unknown.
 :::step Express $V_o$ through $i$: current enters the + end of the 6 Ω, so
 $V_o = 6i$
 :::step KVL clockwise (rises +, drops −)
@@ -5581,6 +5790,7 @@ $V_o = 6\times(-4) = \ans{-24\text{ V}}$
 :::answer
 $i = -4$ A: the current is really **4 A anticlockwise**. A negative answer is not an error; it just means the current flows against the chosen arrow.
 Check with KVL as rises = drops: rises $12 + 2V_o = 12 - 48 = -36$; drops $4i + 4 + 6i = -16 + 4 - 24 = -36$ ✓.
+:::remember **Dependent source: replace the controller first.** A minus: it runs the other way.
 ```
 
 ## Power balance as a check
@@ -5744,6 +5954,7 @@ Four facts follow directly, each with its reason:
 $\given{R_1 = 2}$, $\given{R_2 = 3}$, $\given{R_3 = 5}$ Ω; $\given{V = 20}$ V.
 :::find
 $\find{R_{eq}}$, $\find{I}$, each voltage and each power.
+:::idea One behind the other, everything goes through all three: one current. So add the ohms, find that current, then share.
 :::step $R_{eq} = 2 + 3 + 5$
 $10\ \Omega$
 :::step $I = V/R_{eq} = 20/10$
@@ -5756,6 +5967,7 @@ $20$ V ✓
 $8$ W, $12$ W, $20$ W
 :::answer
 $R_{eq} = 10$ Ω, $I = 2$ A, voltages 4, 6, 10 V, powers 8, 12, 20 W. The 5 Ω takes the biggest voltage and the biggest power, as "power in proportion to $R$" says.
+:::remember **Series: V and P both go with R.**
 ```
 
 ## Parallel connection
@@ -5806,6 +6018,7 @@ Find $2 \parallel 3 \parallel 6$ (all in Ω).
 $\given{2}$, $\given{3}$, $\given{6}$ Ω in parallel.
 :::find
 $\find{R_{eq}}$.
+:::idea In parallel each path helps. How well a path lets current through is its conductance; these add.
 :::step Conductances: $\tfrac12$, $\tfrac13$, $\tfrac16$ S. Common denominator 6
 $\tfrac36 + \tfrac26 + \tfrac16$
 :::step Add the tops: $3 + 2 + 1$
@@ -5814,6 +6027,7 @@ $\tfrac66 = 1$ S
 $\ans{1\ \Omega}$
 :::answer
 $R_{eq} = 1$ Ω, which is smaller than the smallest (2 Ω) ✓.
+:::remember **Parallel: less than the smallest.**
 ```
 
 ```example Taking out a common factor
@@ -5822,6 +6036,7 @@ Find $600 \parallel 900$ (Ω).
 $\given{600}$ Ω and $\given{900}$ Ω in parallel.
 :::find
 $\find{R_{eq}}$.
+:::idea 600 and 900 are 300 times 2 and 3. Do the small sum and multiply back.
 :::step Both are 300 times a small number
 $600 = 300\times2$, $900 = 300\times3$
 :::step So $R_{eq} = 300\times(2 \parallel 3)$. Product over sum: $2\times3/(2 + 3)$
@@ -5830,6 +6045,7 @@ $6/5 = 1.2$
 $300\times1.2 = \ans{360\ \Omega}$
 :::answer
 360 Ω. A common factor comes out of a parallel combination just as it does out of a series one, because every resistance in the network is scaled by the same number.
+:::remember **Take out the common factor.**
 ```
 
 ```example Two resistors from their series and parallel values
@@ -5838,12 +6054,14 @@ Two resistors give 9 Ω in series and 2 Ω in parallel. Find them.
 $\given{R_1 + R_2 = 9}$, $\given{\dfrac{R_1R_2}{R_1 + R_2} = 2}$.
 :::find
 $\find{R_1}$, $\find{R_2}$.
+:::idea Parallel value times series value is the product of the two. Then look for two numbers with this sum and product.
 :::step Parallel × series gives the product: $R_1R_2 = 2\times9$
 $R_1R_2 = 18$
 :::step Two numbers with sum 9 and product 18: try factor pairs of 18 (1, 18), (2, 9), (3, 6)
 $3 + 6 = 9$ ✓
 :::answer
 $\ans{3\ \Omega}$ and $\ans{6\ \Omega}$. Check: $3 \parallel 6 = 18/9 = 2$ Ω ✓.
+:::remember **Sum 9, product 18: 3 and 6.**
 ```
 
 ```example Power shares in parallel
@@ -5852,12 +6070,14 @@ A 2 Ω and a 6 Ω resistor are in parallel. The 2 Ω dissipates 18 W.
 $\given{2\ \Omega}$ with $\given{18}$ W, in parallel with $\given{6\ \Omega}$.
 :::find
 $\find{P_6}$.
+:::idea Side by side both have the same voltage. Three times the resistance lets a third of the current through, so a third of the heat.
 :::step Same voltage, so $P$ goes as $1/R$: $P_6 = P_2\times\dfrac{2}{6}$
 $18\times\dfrac13$
 :::step Divide
 $\ans{6\text{ W}}$
 :::answer
 6 W. Second way: $V^2 = 18\times2 = 36$, so $V = 6$ V, and $P_6 = 36/6 = 6$ W ✓.
+:::remember **Parallel: P ∝ 1/R.**
 ```
 
 ## Finding the equivalent resistance of a network
@@ -5878,6 +6098,7 @@ From A, a 4 Ω resistor goes to node M. From M to the bottom wire B there are a 
 A–M: $\given{4\ \Omega}$; M–B: $\given{6\ \Omega}$, $\given{3\ \Omega}$ and a plain wire; $\given{5\ \Omega}$ from M to a free end.
 :::find
 $\find{R_{AB}}$.
+:::idea A plain wire makes its two ends one point. What hangs between them carries nothing, and a loose end carries nothing either.
 :::step Name nodes: the plain wire joins M to B, so they get the same letter
 M = B
 :::step The 6 Ω and 3 Ω now have both ends on one node: shorted, delete
@@ -5888,6 +6109,7 @@ M = B
 $\ans{4\ \Omega}$
 :::answer
 $R_{AB} = 4$ Ω. Same result by the rule $R \parallel 0 = 0$: $6 \parallel 3 \parallel 0 = 0$, so $R_{AB} = 4 + 0$ ✓.
+:::remember **Look for shorts and loose ends before any calculation.**
 ```
 
 ```example A network reduced step by step
@@ -5896,6 +6118,7 @@ From A: 1 Ω to node P. Between P and the bottom node S: 3 Ω and 6 Ω. From P: 
 The network in the figure below, panel (a).
 :::find
 $\find{R_{AB}}$.
+:::idea Start at the far end, away from the terminals, and fold the network up step by step towards them. Redraw after each step.
 :::step Start farthest from A and B: the three paths from Q to S. $1 + 1$
 $2\ \Omega$
 :::step $3 \parallel 6$ (product over sum: $18/9$)
@@ -5912,6 +6135,7 @@ $1.2\ \Omega$ (panel c)
 $\ans{3\ \Omega}$ (panel d)
 :::answer
 $R_{AB} = 3$ Ω. Sense check: it must be more than the series parts alone ($1 + 0.8 = 1.8$ Ω) and less than if the P–S part were open, so it is reasonable ✓.
+:::remember **From the end towards the terminals.**
 ```
 
 ![The same network reduced in stages: (a) as given, (b) Q–S combined, (c) P–S combined, (d) one resistor](fig:c2-reduce-steps)
@@ -5941,6 +6165,7 @@ The same two laws give the rules for inductors and capacitors (uncoupled, that i
 $\given{2}$ µF ∥ $\given{3}$ µF, then in series with $\given{5}$ µF.
 :::find
 $\find{C_{eq}}$.
+:::idea For capacitors the rules are swapped: side by side they add (more plate), in a row they share.
 :::step Parallel capacitors add: $2 + 3$
 $5$ µF
 :::step Series: product over sum, $5\times5/(5 + 5)$
@@ -5949,6 +6174,7 @@ $25/10$
 $\ans{2.5\ \mu\text{F}}$
 :::answer
 2.5 µF. Sense check: in series the result is smaller than either part (smaller than 5 µF) ✓.
+:::remember **C is the reverse of R.**
 ```
 
 ## Sources in series and in parallel
@@ -5971,6 +6197,7 @@ A node has a 2.5 A source feeding it, a 2.5 A source and a 5 A source drawing fr
 Into the node: $\given{2.5}$ A. Out of it: $\given{2.5}$ A and $\given{5}$ A. Two $\given{5\ \Omega}$ resistors to the bottom node.
 :::find
 The voltage $\find{V}$ of the node.
+:::idea First balance all sources: what do they push into the node in total? That current must come back through the resistors.
 :::step Net current pushed into the node by the sources: $2.5 - 2.5 - 5$
 $-5$ A
 :::step That current must go down through the resistors: $5 \parallel 5$
@@ -5979,6 +6206,7 @@ $2.5\ \Omega$
 $-5\times2.5 = \ans{-12.5\text{ V}}$
 :::answer
 $V = -12.5$ V: the top node is 12.5 V **below** the bottom one. The resistors carry 5 A **up** (bottom to top), which is what the sources take out of the node.
+:::remember **Add the current sources to one, then V = I · R.**
 ```
 
 ```example A resistor across an ideal source
@@ -5987,6 +6215,7 @@ An ideal 12 V source feeds a 3 Ω load. A 5 Ω resistor is then also connected d
 Ideal $\given{12}$ V, load $\given{3\ \Omega}$, extra $\given{5\ \Omega}$ across the source.
 :::find
 The current in the 3 Ω, before and after.
+:::idea The ideal source keeps its 12 V. The first load does not feel the second one at all.
 :::step Before: $12/3$
 $4$ A
 :::step After: the load still has the source''s 12 V across it, so again $12/3$
@@ -5995,6 +6224,7 @@ $\ans{4\text{ A}}$
 $4 + 2.4 = 6.4$ A
 :::answer
 The load current stays 4 A. Only the source''s own current rises (to 6.4 A).
+:::remember **Parallel on an ideal V source: no influence.**
 ```
 
 ## Without a calculator
@@ -6066,6 +6296,7 @@ Why should this be so? Think of water pushed through a long pipe made of section
 $\given{R_1 = 80\ \Omega}$, $\given{R_2 = 20\ \Omega}$, $\given{V = 25}$ V.
 :::find
 $\find{V_{80}}$ and $\find{V_{20}}$.
+:::idea The voltage is shared like the ohms. 80 of 100 ohms get 80% of the volts.
 :::step Total resistance: $80 + 20$
 $100\ \Omega$
 :::step Fraction for the 80 Ω: $80/100$
@@ -6076,6 +6307,7 @@ $\ans{20\text{ V}}$
 $\ans{5\text{ V}}$
 :::answer
 20 V and 5 V. Ratio check: $80 : 20 = 4 : 1$, and $20 : 5 = 4 : 1$ ✓.
+:::remember **My ohms ÷ all ohms.**
 ```
 
 ```example All resistors halved
@@ -6084,12 +6316,14 @@ $n$ identical resistors $R$ are in series across a d.c. voltage $V$. Every resis
 $n$ equal resistors, first $\given{R}$ each, then $\given{R/2}$ each, supply $\given{V}$.
 :::find
 The voltage across each resistor after the change.
+:::idea If everybody becomes half, the shares stay the same. Only the current changes.
 :::step Divider for one resistor out of $n$ equal ones: $V\times\dfrac{R}{nR}$
 $V/n$
 :::step After halving: $V\times\dfrac{R/2}{n\cdot R/2}$
 $V/n$ (the $R/2$ cancels)
 :::answer
 Still $\ans{V/n}$. The share depends only on the **ratio** of the resistances, and halving all of them keeps every ratio. Only the current changes (it doubles).
+:::remember **A share depends on ratios only.**
 ```
 
 ### Capacitors divide the other way
@@ -6114,6 +6348,7 @@ This is natural once you remember that a capacitor''s "opposition" goes as $1/C$
 $\given{C_1 = 2}$ µF, $\given{C_2 = 6}$ µF, $\given{V = 80}$ V.
 :::find
 $\find{V_1}$ across the 2 µF.
+:::idea Both hold the same charge, and the smaller one rises higher for it. So the **other** one goes on top.
 :::step The other capacitor goes on top: $C_2/(C_1 + C_2) = 6/(2 + 6)$
 $0.75$
 :::step $V_1 = 80\times0.75$
@@ -6122,6 +6357,7 @@ $\ans{60\text{ V}}$
 $20$ V
 :::answer
 60 V across the 2 µF, 20 V across the 6 µF. Check the charges: $2\times60 = 120$ µC and $6\times20 = 120$ µC, equal as series capacitors must be ✓.
+:::remember **C divider: the other C ÷ sum.**
 ```
 
 ### A loaded divider
@@ -6141,6 +6377,7 @@ Since $R_2 \parallel R_L$ is smaller than $R_2$ (parallel is smaller than the sm
 $\given{R_1 = R_2 = 10}$ kΩ, $\given{V = 12}$ V, $\given{R_L = 10}$ kΩ.
 :::find
 $\find{V_{out}}$ without and with the load.
+:::idea The load lies beside the lower resistor and makes that part smaller. So its share of the voltage falls.
 :::step No load: $12\times10/20$
 $6$ V
 :::step With load, lower part: $10 \parallel 10$ (equal pair: half)
@@ -6151,6 +6388,7 @@ $15$ kΩ
 $\ans{4\text{ V}}$
 :::answer
 The output falls from 6 V to 4 V when the load is connected.
+:::remember **Loading a divider lowers its output.**
 ```
 
 ```example A voltmeter that loads the circuit
@@ -6159,6 +6397,7 @@ Two 50 Ω resistors in series are across 100 V. A voltmeter of resistance 50 Ω 
 $\given{50}$ Ω and $\given{50}$ Ω across $\given{100}$ V; meter $\given{50\ \Omega}$.
 :::find
 The meter reading.
+:::idea A voltmeter is a resistor too. Here it is as small as the thing it measures, so it changes the circuit while measuring.
 :::step The true voltage (no meter): $100\times50/100$
 $50$ V
 :::step With the meter, lower part: $50 \parallel 50$
@@ -6169,6 +6408,7 @@ $75\ \Omega$
 $\ans{33.3\text{ V}}$
 :::answer
 The meter reads about 33.3 V instead of the true 50 V. A meter whose resistance is not much larger than the circuit''s resistances changes what it measures.
+:::remember **Meter resistance: at least 100 times larger.**
 ```
 
 ## The current divider
@@ -6204,6 +6444,7 @@ $$I_k = I\,\frac{G_k}{G_1 + G_2 + \dots + G_n}, \qquad G = \frac1R$$
 $\given{I = 12}$ A, $\given{R_1 = 4\ \Omega}$, $\given{R_2 = 2\ \Omega}$.
 :::find
 $\find{I_4}$ and $\find{I_2}$.
+:::idea Two roads: more cars take the easier one. The share of one branch has the resistance of the **other** on top.
 :::step Cross-over for the 4 Ω: $12\times\dfrac{2}{4 + 2}$
 $12\times\dfrac{2}{6}$
 :::step Multiply
@@ -6212,6 +6453,7 @@ $\ans{4\text{ A}}$
 $\ans{8\text{ A}}$
 :::answer
 4 A in the 4 Ω, 8 A in the 2 Ω. Check: both have the same voltage, $4\times4 = 16$ V and $8\times2 = 16$ V ✓.
+:::remember **I divider: the other R ÷ sum.**
 ```
 
 ```example Three branches, by conductances
@@ -6220,6 +6462,7 @@ $\ans{8\text{ A}}$
 $\given{I = 9.75}$ A; $\given{4}$, $\given{2}$, $\given{8}$ Ω in parallel.
 :::find
 $\find{I_8}$, the current in the 8 Ω.
+:::idea With three roads "the other one" does not work any more. Use conductances: each takes its part of the total ease.
 :::step Conductances in eighths of a siemens: $\tfrac14 = \tfrac28$, $\tfrac12 = \tfrac48$, $\tfrac18$
 $2, 4, 1$ eighths
 :::step Total: $2 + 4 + 1$
@@ -6230,6 +6473,7 @@ $\tfrac17$
 $\dfrac{9.75}{7} = \dfrac{39}{28} \approx \ans{1.39\text{ A}}$
 :::answer
 About 1.39 A. The 8 Ω, the largest resistor, takes the smallest share ✓.
+:::remember **G of the branch ÷ total G.**
 ```
 
 ## Using power ratios (very common in APSC and GATE)
@@ -6247,12 +6491,14 @@ A 4 Ω and a 12 Ω are in series. The 4 Ω dissipates 8 W.
 $\given{4\ \Omega}$: $\given{8}$ W; in series with $\given{12\ \Omega}$.
 :::find
 $\find{P_{12}}$.
+:::idea Same current in both, so the heat goes with the ohms: three times the ohms, three times the heat.
 :::step Series: $P$ in proportion to $R$. Ratio $12/4$
 $3$
 :::step $P_{12} = 8\times3$
 $\ans{24\text{ W}}$
 :::answer
 24 W. Check: $I^2 = 8/4 = 2$, so $P_{12} = 2\times12 = 24$ W ✓.
+:::remember **Series: P ∝ R.**
 ```
 
 ```example Heat in a mixed group (GATE 2016 type)
@@ -6261,6 +6507,7 @@ A 4 Ω and a 6 Ω are in series, and this pair is in parallel with a 5 Ω. The 5
 Branch 1: $\given{4} + \given{6}$ Ω; branch 2: $\given{5\ \Omega}$ with $\given{10}$ cal/s.
 :::find
 Heat in the $\find{4\ \Omega}$.
+:::idea Two steps: first share between the branches (same voltage: 1/R), then inside the branch (same current: R).
 :::step The two branches are in parallel, so they have the same $V$. For the 5 Ω, $V^2 = P\times R$ (in heat units)
 $V^2 = 10\times5 = 50$
 :::step Heat in the 4 + 6 branch: $V^2/10$
@@ -6271,6 +6518,7 @@ $0.4$
 $\ans{2\text{ cal/s}}$
 :::answer
 2 calories per second. Sense check: the 6 Ω gets $5 - 2 = 3$ cal/s, and $2 : 3 = 4 : 6$ ✓.
+:::remember **Between branches 1/R, inside a branch R.**
 ```
 
 ## Finding an unknown resistor
@@ -6285,6 +6533,7 @@ A 100 V source feeds a 12 Ω series resistor, followed by a 14 Ω in parallel wi
 $\given{100}$ V, $\given{12\ \Omega}$ in series, $\given{14\ \Omega} \parallel R$, $\given{I_R = 4}$ A.
 :::find
 $\find{R}$.
+:::idea Only R is unknown. Say every current with R, then let the voltages add to 100. In an exam try the options: the right one fits at once.
 :::step Voltage across the parallel pair (Ohm''s law for $R$)
 $4R$
 :::step Current in the 14 Ω
@@ -6302,6 +6551,7 @@ $R = 14/2 = \ans{7\ \Omega}$
 :::answer
 $R = 7$ Ω.
 Faster: **test the options.** With $R = 7$: pair voltage $4\times7 = 28$ V; current in 14 Ω is $28/14 = 2$ A; total 6 A; drop in 12 Ω is $6\times12 = 72$ V; $72 + 28 = 100$ ✓.
+:::remember **From the known current outward: V, I, total I, total V.**
 ```
 
 ## Without a calculator
@@ -6433,12 +6683,14 @@ Change 15 V in series with 4 Ω into a current source.
 $\given{E = 15}$ V, $\given{R = 4\ \Omega}$ in series.
 :::find
 The equivalent $\find{I_s}$ in parallel with $R$.
+:::idea Two boxes are the same for the outside if they give the same current when shorted and the same voltage when open. Shorted, the first gives E/R; the resistor is not changed.
 :::step $I_s = E/R = 15/4$
 $\ans{3.75\text{ A}}$
 :::step $R$ stays the same, now in parallel
 $4\ \Omega$
 :::answer
 3.75 A in parallel with 4 Ω, arrow towards the old + terminal. Check: a short across either form draws 3.75 A; either form on open circuit shows $3.75\times4 = 15$ V ✓.
+:::remember **E in series with R → E/R beside R.**
 ```
 
 ```example Current form to voltage form
@@ -6447,10 +6699,12 @@ Change a 6 A source in parallel with 5 Ω into a voltage source.
 $\given{I_s = 6}$ A, $\given{R = 5\ \Omega}$ in parallel.
 :::find
 The equivalent $\find{E}$ in series with $R$.
+:::idea Backwards: left open, the 6 A must all go through the 5 Ω and make 30 V there. That is the voltage of the other box.
 :::step $E = I_sR = 6\times5$
 $\ans{30\text{ V}}$
 :::answer
 30 V in series with 5 Ω, with + at the terminal the arrow pointed to.
+:::remember **I beside R → I·R in series with R.**
 ```
 
 ```example Same outside, different inside
@@ -6459,6 +6713,7 @@ A 10 V source in series with 2 Ω is replaced by its equivalent 5 A source in pa
 Voltage form $\given{10}$ V, $\given{2\ \Omega}$; current form $\given{5}$ A, $\given{2\ \Omega}$; load $\given{3\ \Omega}$.
 :::find
 Load current, and the power lost in the internal 2 Ω, for each form.
+:::idea The two boxes are twins only from outside. Inside, the currents are different, so the heat inside is different too.
 :::step Voltage form: $I = 10/(2 + 3)$
 $2$ A
 :::step Loss inside: $I^2R = 2^2\times2$
@@ -6471,6 +6726,7 @@ $3$ A
 $18$ W
 :::answer
 The load gets 2 A (12 W) from both forms, but the internal losses are **8 W** and **18 W**. Equivalent outside, not inside.
+:::remember **Transform for the load, never for the loss inside.**
 ```
 
 ## Why it helps
@@ -6489,6 +6745,7 @@ A 15 V source with 4 Ω in series feeds a node X. From X to ground there are: a 
 $\given{15}$ V with $\given{4\ \Omega}$; $\given{2\ \Omega}$; $\given{6}$ A into X; $\given{3} + \given{5}$ Ω.
 :::find
 $\find{I_5}$, the current in the 5 Ω.
+:::idea A voltage source and a current source feed the same point. Turn the first into a current source; then currents simply add and one divider is left.
 :::step Transform 15 V with 4 Ω: $15/4$
 $3.75$ A in parallel with 4 Ω (panel b)
 :::step Current sources in parallel add: $3.75 + 6$
@@ -6501,6 +6758,7 @@ $7$ eighths
 $\dfrac{39}{28} \approx \ans{1.39\text{ A}}$
 :::answer
 About 1.39 A through the 5 Ω (it is in series with the 3 Ω, so the 8 Ω path''s current is the 5 Ω''s current). This is the same divider as in lesson 3.
+:::remember **Many branches on one node: make them all current sources.**
 ```
 
 ```example Two current sources become one loop
@@ -6509,6 +6767,7 @@ A 5 A current source in parallel with 4 Ω forms the left end, and a 10 A source
 Left: $\given{5}$ A ∥ $\given{4\ \Omega}$; right: $\given{10}$ A ∥ $\given{6\ \Omega}$; middle $\given{5\ \Omega}$.
 :::find
 The current in the $\find{5\ \Omega}$.
+:::idea Two ends with current sources and a resistor between. As voltage sources everything becomes one loop, and one loop is easy.
 :::step Left end to voltage form: $5\times4$
 $20$ V in series with 4 Ω, + at the top
 :::step Right end: $10\times6$
@@ -6521,6 +6780,7 @@ $15\ \Omega$
 $\ans{2.67\text{ A}}$
 :::answer
 About 2.67 A through the 5 Ω, flowing from the 10 A (stronger) side towards the 5 A side.
+:::remember **In a chain: make them all voltage sources.**
 ```
 
 ## Millman''s theorem: many sources in parallel
@@ -6557,6 +6817,7 @@ Four branches, each a battery with a series resistor: 200 V with 50 Ω, 160 V wi
 $\given{200/50}$, $\given{160/40}$, $\given{100/25}$, $\given{80/20}$ (V/Ω), and $\given{20\ \Omega}$ alone.
 :::find
 The bus voltage $\find{V}$ and the current in the plain 20 Ω.
+:::idea Every battery tries to push the bus to its own voltage; the easier its path, the stronger its word. The bus settles at the fair mean.
 :::step Each battery branch gives $E/R$: $200/50$, $160/40$, $100/25$, $80/20$
 $4$ A each
 :::step Top: $4\times4$
@@ -6571,6 +6832,7 @@ $\approx \ans{86.5\text{ V}}$
 $\approx \ans{4.32\text{ A}}$
 :::answer
 About 86.5 V on the bus and 4.32 A in the 20 Ω load. (Not a weighted average of the batteries here, because the plain 20 Ω branch pulls the voltage down.)
+:::remember **Millman: sum of E/R ÷ sum of 1/R.** A plain resistor counts only below.
 ```
 
 ```example Two sources and one middle resistor
@@ -6579,6 +6841,7 @@ About 86.5 V on the bus and 4.32 A in the 20 Ω load. (Not a weighted average of
 $\given{8}$ V, $\given{12\ \Omega}$; $\given{2}$ V, $\given{8\ \Omega}$; $\given{8\ \Omega}$ alone.
 :::find
 $\find{V_M}$ and the current in the middle 8 Ω.
+:::idea The same mean with two batteries and a plain resistor. Choose a common denominator and the fractions disappear.
 :::step Work in 24ths: $\tfrac1{12} = \tfrac{2}{24}$, $\tfrac18 = \tfrac{3}{24}$
 unit $= \tfrac1{24}$ S
 :::step Top: $8\times\tfrac{2}{24} + 2\times\tfrac{3}{24}$
@@ -6591,6 +6854,7 @@ $22/8 = \ans{2.75\text{ V}}$
 $\approx \ans{0.34\text{ A}}$ from M to N
 :::answer
 $V_M = 2.75$ V; about 0.34 A flows down the middle 8 Ω.
+:::remember **Work in 24ths: top 22, bottom 8.**
 ```
 
 ```example A quick Millman
@@ -6599,6 +6863,7 @@ Three branches between the same two nodes: 12 V with 3 Ω, 6 V with 6 Ω (both +
 $\given{12/3}$, $\given{6/6}$ (V/Ω), and $\given{6\ \Omega}$.
 :::find
 $\find{V}$ of the top node.
+:::idea Add what each source would push into a short, then divide by all conductances.
 :::step Top: $12/3 + 6/6$
 $4 + 1 = 5$ A
 :::step Bottom: $\tfrac13 + \tfrac16 + \tfrac16$ (in sixths: $2 + 1 + 1$)
@@ -6607,6 +6872,7 @@ $\tfrac46 = \tfrac23$ S
 $\ans{7.5\text{ V}}$
 :::answer
 7.5 V. Sense check: it lies below the larger source (12 V), and the plain resistor pulls it down, as it should ✓.
+:::remember **The plain resistor pulls the voltage down.**
 ```
 
 ## Without a calculator
@@ -6724,6 +6990,7 @@ A delta has $R_a = 20$ Ω (between b and c), $R_b = 10$ Ω (between c and a) and
 $\given{R_a = 20}$, $\given{R_b = 10}$, $\given{R_c = 10}$ Ω.
 :::find
 The star arms $\find{R_1}$, $\find{R_2}$, $\find{R_3}$.
+:::idea To feel the same from outside, each star arm is made of the two delta sides that touch its corner: multiply them, divide by the sum of all three.
 :::step Sum of the sides (same bottom for all three arms): $20 + 10 + 10$
 $S = 40\ \Omega$
 :::step Arm at a: sides touching a are $R_b$ and $R_c$: $10\times10/40$
@@ -6735,6 +7002,7 @@ $R_3 = 200/40 = \ans{5\ \Omega}$
 :::answer
 2.5 Ω, 5 Ω, 5 Ω. Check pair a–b: star $2.5 + 5 = 7.5$; delta $10 \parallel (20 + 10) = 300/40 = 7.5$ ✓.
 Without a calculator: node a touches the two 10 Ω sides, so its arm is the smallest; b and c each touch the 20 Ω side and are equal.
+:::remember **Δ → Y: neighbours multiplied ÷ sum.**
 ```
 
 ## Star to delta, fully derived
@@ -6776,6 +7044,7 @@ A star has arms $R_1 = 2$ Ω (to a), $R_2 = 2$ Ω (to b) and $R_3 = 4$ Ω (to c)
 $\given{R_1 = 2}$, $\given{R_2 = 2}$, $\given{R_3 = 4}$ Ω.
 :::find
 The delta sides, especially $\find{R_{ab}}$.
+:::idea Backwards: add the three products once. Each side is that sum divided by the arm **opposite** to it.
 :::step Products two at a time: $2\times2$, $2\times4$, $4\times2$
 $4$, $8$, $8$
 :::step Add
@@ -6789,6 +7058,7 @@ $R_{ca} = 10\ \Omega$
 :::answer
 $R_{ab} = 5$ Ω, $R_{bc} = R_{ca} = 10$ Ω.
 Check by going back to a star: sum $5 + 10 + 10 = 25$; arm at a $= R_{ab}R_{ca}/25 = 50/25 = 2$ Ω ✓.
+:::remember **Y → Δ: sum of products ÷ opposite arm.**
 ```
 
 ## Special cases to remember
@@ -6809,12 +7079,14 @@ Three 9 Ω resistors in delta are converted to star. Separately, a star of three
 Delta $\given{9, 9, 9}$ Ω; star $\given{4, 4, 4}$ Ω.
 :::find
 The star arm $\find{R_Y}$ and the delta side $\find{R_\Delta}$.
+:::idea If all are equal nothing need be worked out: the star is a third of the delta.
 :::step Equal delta to star: $9/3$
 $R_Y = \ans{3\ \Omega}$
 :::step Equal star to delta: $3\times4$
 $R_\Delta = \ans{12\ \Omega}$
 :::answer
 3 Ω and 12 Ω. Check the first with the formula: $9\times9/27 = 81/27 = 3$ ✓.
+:::remember **Star small, delta large: 1 : 3.**
 ```
 
 ```example Scaling a delta (GATE 2013 type)
@@ -6823,6 +7095,7 @@ Every element of a delta is multiplied by $k$ ($k > 0$). By what factor do the e
 Each delta side $\to$ $\given{kR}$.
 :::find
 The factor for each star arm.
+:::idea If every ohm grows k times, every result in ohms must grow k times too. The formula just confirms it.
 :::step New top, e.g. for $R_1$: $(kR_b)(kR_c)$
 $k^2R_bR_c$
 :::step New bottom: $kR_a + kR_b + kR_c$
@@ -6831,6 +7104,7 @@ $k(R_a + R_b + R_c)$
 $\ans{k}$ times the old arm
 :::answer
 Every star arm is multiplied by $k$. Resistive networks scale linearly.
+:::remember **Ohm in, ohm out: scales with k.**
 ```
 
 ## Using it: an unbalanced bridge, both ways
@@ -6845,6 +7119,7 @@ Between A and B: 10 Ω (A–C), 20 Ω (A–D), 10 Ω (C–D), 30 Ω (C–B), 20 
 A–C $\given{10}$, A–D $\given{20}$, C–D $\given{10}$, C–B $\given{30}$, D–B $\given{20}$ (Ω).
 :::find
 $\find{R_{AB}}$.
+:::idea First test the balance. It fails, so turn one triangle of the bridge into a star; then only series and parallel are left.
 :::step Check balance: products of opposite arms, $10\times20$ and $30\times20$
 $200 \ne 600$: not balanced
 :::step Take the delta A–C–D (sides 10, 10, 20). Sum
@@ -6865,6 +7140,7 @@ $812.5/57.5 \approx 14.13\ \Omega$
 $R_{AB} \approx \ans{19.1\ \Omega}$
 :::answer
 $R_{AB} \approx 19.1$ Ω. Sense check: it lies between the "middle open" value $(10 + 30) \parallel (20 + 20) = 40 \parallel 40 = 20$ Ω and the "middle shorted" value $(10 \parallel 20) + (30 \parallel 20) = 6.67 + 12 = 18.67$ Ω, as a real middle resistor must ✓.
+:::remember **Bridge not balanced: one delta → star.**
 ```
 
 ![Star to delta: (a) the star at C marked; (b) replaced by a delta A–D–B, which falls into parallel pairs](fig:c2-bridge-star-delta)
@@ -6875,6 +7151,7 @@ Same bridge. This time convert the **star** at node C (arms C–A 10 Ω, C–D 1
 Star at C: to A $\given{10}$, to D $\given{10}$, to B $\given{30}$ (Ω).
 :::find
 $\find{R_{AB}}$ again.
+:::idea The other door to the same room: turn a star at one corner into a delta. The answer must agree, which is a good check.
 :::step Products two at a time: $10\times10$, $10\times30$, $30\times10$
 $100$, $300$, $300$
 :::step Add
@@ -6895,6 +7172,7 @@ $26.33\ \Omega$
 $R_{AB} \approx \ans{19.1\ \Omega}$
 :::answer
 The same 19.1 Ω, as it must be: both conversions describe the same network.
+:::remember **Take the way with the easier numbers.** Δ → Y is usually shorter.
 ```
 
 ## Without a calculator
@@ -6969,6 +7247,7 @@ In a bridge, $P = 4$ Ω (A–C), $Q = 8$ Ω (C–B), $R = 6$ Ω (A–D). Find $S
 $\given{P = 4}$, $\given{Q = 8}$, $\given{R = 6}$ Ω.
 :::find
 $\find{S}$.
+:::idea Nothing flows in the middle when both mid-points are at the same height. That needs the same ratio on both sides.
 :::step Balance: $PS = QR$
 $4S = 8\times6$
 :::step Multiply
@@ -6977,6 +7256,7 @@ $4S = 48$
 $S = \ans{12\ \Omega}$
 :::answer
 12 Ω. Ratio check: $P/Q = 4/8 = 0.5$ and $R/S = 6/12 = 0.5$ ✓.
+:::remember **P/Q = R/S.**
 ```
 
 ```example Wheatstone bridge
@@ -6985,12 +7265,14 @@ A Wheatstone bridge is balanced when $P/Q = R/S$. With $P = 1$ kΩ, $Q = 100$ Ω
 $\given{P = 1000}$, $\given{Q = 100}$, $\given{S = 47}$ Ω.
 :::find
 $\find{R}$.
+:::idea The ratio arms say "ten times". So the unknown is ten times the known one.
 :::step $R = S\times\dfrac{P}{Q}$
 $47\times\dfrac{1000}{100}$
 :::step The ratio arm gives 10
 $47\times10 = \ans{470\ \Omega}$
 :::answer
 470 Ω. This is how a Wheatstone bridge measures resistance: the ratio arms $P/Q$ multiply the known $S$.
+:::remember **Unknown = known × ratio.**
 ```
 
 ## What to do with a balanced bridge
@@ -7010,6 +7292,7 @@ All five resistors of a bridge are 10 Ω.
 $\given{P = Q = R = S = 10}$ Ω, middle $\given{10\ \Omega}$.
 :::find
 $\find{R_{AB}}$.
+:::idea Equal arms: surely balanced. The middle one sleeps, so take it out.
 :::step Balance: $10\times10 = 10\times10$
 balanced
 :::step Remove the middle: each path $10 + 10$
@@ -7018,6 +7301,7 @@ $20\ \Omega$
 $\ans{10\ \Omega}$
 :::answer
 10 Ω. Check by shorting the middle: $(10 \parallel 10) + (10 \parallel 10) = 5 + 5 = 10$ Ω ✓.
+:::remember **Balanced: cut or short the middle, same answer.**
 ```
 
 ```example Current in the middle of a balanced bridge (GATE 2009 type)
@@ -7026,6 +7310,7 @@ A bridge has 1 kΩ in all four arms and 2 kΩ in the middle branch, with 6 V acr
 Arms $\given{1}$ kΩ each, middle $\given{2}$ kΩ, $\given{6}$ V.
 :::find
 The current in the $\find{2\text{ k}\Omega}$.
+:::idea Two equal halves on each side, so both mid-points sit at 3 V. Without a difference no current, whatever the resistor.
 :::step Balance: $1\times1 = 1\times1$
 balanced
 :::step So C and D are at the same potential; voltage across the middle
@@ -7034,6 +7319,7 @@ $0$ V
 $\ans{0\text{ mA}}$
 :::answer
 0 mA. The 2 kΩ value and the 6 V supply are both distractors.
+:::remember **First test the balance; the rest may be a trap.**
 ```
 
 ```example A balanced bridge with unequal arms
@@ -7042,6 +7328,7 @@ Arms 2 Ω (A–C) and 4 Ω (C–B) on one path, 3 Ω (A–D) and 6 Ω (D–B) on
 $\given{P = 2}$, $\given{Q = 4}$, $\given{R = 3}$, $\given{S = 6}$ Ω; middle $\given{5\ \Omega}$.
 :::find
 $\find{R_{AB}}$.
+:::idea The arms are unequal, but the ratio 2 : 4 equals 3 : 6. That is enough for balance.
 :::step Products of opposite arms: $2\times6$ and $4\times3$
 $12 = 12$: balanced
 :::step Open the middle: paths $2 + 4$ and $3 + 6$
@@ -7052,6 +7339,7 @@ $\ans{3.6\ \Omega}$
 $1.2 + 2.4 = 3.6\ \Omega$ ✓
 :::answer
 3.6 Ω either way; the 5 Ω does not enter.
+:::remember **The ratio counts, not equal values.**
 ```
 
 ## Voltage between the middle points of an unbalanced bridge
@@ -7064,6 +7352,7 @@ If the bridge is not balanced and the middle is **open** (just two terminals to 
 $\given{10}$ V; left $\given{10}$, $\given{20}$ Ω; right $\given{30}$, $\given{40}$ Ω.
 :::find
 $\find{V_{AB}}$.
+:::idea Two dividers side by side on the same supply. Work out each mid-point alone, then subtract.
 :::step Take the − end as 0 V. Left mid-point: the 20 Ω below it, $10\times\dfrac{20}{30}$
 $V_A = 6.67$ V
 :::step Right mid-point: the 40 Ω below it, $10\times\dfrac{40}{70}$
@@ -7072,6 +7361,7 @@ $V_B = 5.71$ V
 $V_{AB} = 6.67 - 5.71 \approx \ans{0.95\text{ V}}$
 :::answer
 About 0.95 V. Without a calculator: $\tfrac23 - \tfrac47 = \tfrac{14 - 12}{21} = \tfrac{2}{21}$, and $10\times\tfrac{2}{21} \approx 0.95$.
+:::remember **V_AB = V_A − V_B, both from the − end.**
 ```
 
 If the middle branch has a resistor and the bridge is unbalanced, use star–delta (lesson 5), Thevenin (Chapter 4) or node analysis (Chapter 3).
@@ -7100,6 +7390,7 @@ A 5 V source is on the left side of a square (top-left corner + at 5 V, bottom-l
 Left corners $\given{5}$ V and $\given{0}$ V; sides and diagonals $\given{1\ \Omega}$; right side $\given{2\ \Omega}$.
 :::find
 The current $\find{i}$ in the 2 Ω.
+:::idea Each right corner is pulled by the same resistor towards 5 V and towards 0 V: a tug of war without a winner. Both stand at 2.5 V.
 :::step Top-right corner: joined to the 5 V corner (top side) and to the 0 V corner (a diagonal), each by 1 Ω
 equal pull both ways
 :::step Bottom-right corner: joined to the 0 V corner (bottom side) and to the 5 V corner (the other diagonal), each by 1 Ω
@@ -7112,6 +7403,7 @@ $0$ V
 $\ans{0}$
 :::answer
 $i = 0$. Both right corners are at 2.5 V, so the 2 Ω has nothing to drive a current, and connecting it changes nothing.
+:::remember **Take out the asked branch and compare its two ends.**
 ```
 
 ![The crossed square: each right corner is tied by equal resistors to 5 V and 0 V, so both sit at 2.5 V and the 2 Ω carries nothing](fig:c2-crossed-square)
@@ -7122,6 +7414,7 @@ Four equal resistors $R$ form the sides of a square ABCD, and two more $R$ form 
 Six equal resistors $\given{R}$; every corner joined to every other corner.
 :::find
 $\find{R_{AB}}$.
+:::idea C and D are in the same position towards A and B: swap them and nothing changes. So they have equal voltage and the piece between them is useless.
 :::step C and D are each joined to A by one $R$ and to B by one $R$. Swapping C and D leaves the network unchanged
 $V_C = V_D$
 :::step So the C–D resistor carries nothing: remove it. What is left: A–B direct, A–C–B, A–D–B
@@ -7134,6 +7427,7 @@ $R \parallel R = \ans{R/2}$
 $\ans{2\ \Omega}$
 :::answer
 $R_{AB} = R/2$, which is 2 Ω for 4 Ω resistors. C and D both sit at $V/2$, half-way between A and B.
+:::remember **Symmetry: equal points, no current between them.**
 ```
 
 ![Square with both diagonals: C and D look the same from A and B, so both sit at V/2 and the C–D resistor carries nothing](fig:c2-k4)
@@ -7161,6 +7455,7 @@ Twelve 6 Ω resistors form the edges of a cube. Find the resistance between diag
 Twelve edges of $\given{R = 6\ \Omega}$.
 :::find
 $\find{R_{AB}}$ across the cube''s long diagonal.
+:::idea The current splits into 3 equal streams, then 6, then 3 again. Points with the same share are at the same level, so join them.
 :::step A to the three blue corners: 3 edges in parallel, $6/3$
 $2\ \Omega$
 :::step Blue to orange: 6 edges in parallel, $6/6$
@@ -7171,6 +7466,7 @@ $2\ \Omega$
 $\ans{5\ \Omega}$
 :::answer
 5 Ω, which is $\tfrac56\times6$ ✓.
+:::remember **Cube, far corners: R(⅓ + ⅙ + ⅓) = ⅚R.**
 ```
 
 **For interest: other pairs of corners.** Two more cube results are sometimes asked; both come from symmetry.
@@ -7293,6 +7589,7 @@ From the input: a 2 Ω series, a 3 Ω shunt, a 1 Ω series and a 6 Ω shunt (las
 $\given{2}$ series, $\given{3}$ shunt, $\given{1}$ series, $\given{6}$ shunt (Ω).
 :::find
 $\find{R_{in}}$.
+:::idea At the input everything hangs together, but at the far end the last two are simply in series. Start there and fold towards the input.
 :::step Far end: the 1 Ω series leads only into the 6 Ω shunt, so they are in series: $1 + 6$
 $7\ \Omega$ (panel b)
 :::step This 7 Ω hangs across the same two rails as the 3 Ω shunt: parallel, $3\times7/(3 + 7)$
@@ -7301,6 +7598,7 @@ $21/10 = 2.1\ \Omega$ (panel c)
 $R_{in} = \ans{4.1\ \Omega}$ (panel d)
 :::answer
 $R_{in} = 4.1$ Ω. Bounds check: more than the first series resistor (2 Ω), less than 2 Ω + 3 Ω = 5 Ω (the most the rest could add, since the rest is in parallel with 3 Ω) ✓.
+:::remember **Fold from the far end.**
 ```
 
 ```example Another finite ladder
@@ -7309,6 +7607,7 @@ From the input: a 5 Ω series, a 12 Ω shunt, a 2 Ω series and a 4 Ω shunt (la
 $\given{5}$ series, $\given{12}$ shunt, $\given{2}$ series, $\given{4}$ shunt (Ω).
 :::find
 $\find{R_{in}}$.
+:::idea The same folding. If one resistor is double the other, two thirds of the smaller one is the answer.
 :::step Far end in series: $2 + 4$
 $6\ \Omega$
 :::step In parallel with 12 Ω ($R \parallel 2R = \tfrac23\times6$)
@@ -7317,6 +7616,7 @@ $4\ \Omega$
 $R_{in} = \ans{9\ \Omega}$
 :::answer
 9 Ω. The ratio shortcut $R \parallel 2R = \tfrac23R$ (lesson 2) saved the product over sum.
+:::remember **R ∥ 2R = ⅔R.**
 ```
 
 ### Working backwards for voltages (the "assume 1 V" trick)
@@ -7336,6 +7636,7 @@ Ladder: 1 Ω series, 1 Ω shunt, 1 Ω series, 1 Ω shunt (last), fed with 13 V.
 All four resistors $\given{1\ \Omega}$; input $\given{13}$ V.
 :::find
 The voltage $\find{V_{out}}$ across the last shunt.
+:::idea Forward one would have to find many currents. Backward it is only counting: suppose 1 V at the end, walk to the input, then scale.
 :::step Assume 1 V across the last shunt. Its current: $1/1$
 $1$ A
 :::step The series 1 Ω before it carries the same 1 A; its drop: $1\times1$
@@ -7356,6 +7657,7 @@ $k = 2.6$
 $V_{out} = \ans{2.6\text{ V}}$
 :::answer
 2.6 V. Check by the forward way: $R_{in} = 1 + 1 \parallel (1 + 1) = 1 + \tfrac23 = \tfrac53$ Ω; input current $13\div\tfrac53 = 7.8$ A; middle node $13 - 7.8 = 5.2$ V; last shunt gets half of that, $2.6$ V ✓.
+:::remember **Assume 1, walk back, scale.**
 ```
 
 ```example A 2 Ω ladder fed with 15 V
@@ -7364,6 +7666,7 @@ Ladder: 2 Ω series, 2 Ω shunt, 2 Ω series, 2 Ω shunt (last), fed with 15 V.
 All four resistors $\given{2\ \Omega}$; input $\given{15}$ V.
 :::find
 $\find{V_{out}}$ across the last shunt.
+:::idea The same walk with 2 Ω. The voltages come out the same as before, because only ratios matter.
 :::step Assume 1 V at the end. Last shunt current: $1/2$
 $0.5$ A
 :::step Series drop before it: $0.5\times2$
@@ -7384,6 +7687,7 @@ $k = 3$
 $V_{out} = \ans{3\text{ V}}$
 :::answer
 3 V. Notice the ratio input : output is 5 : 1 for **any** ladder of four equal resistors of this shape, whatever their value, because scaling every resistor changes no ratio (lesson 3).
+:::remember **Equal resistors: always 5 : 1 for two sections.**
 ```
 
 ## The infinite ladder
@@ -7418,6 +7722,7 @@ Every section has a 2 Ω series resistor followed by a 1 Ω shunt.
 $\given{R_s = 2\ \Omega}$, $\given{R_p = 1\ \Omega}$.
 :::find
 $\find{R_{in}}$.
+:::idea An endless ladder without its first section is still endless: it looks the same. So put R itself in place of the rest.
 :::step Equation: $R^2 - R_sR - R_sR_p = 0$ with $R_s = 2$, $R_sR_p = 2$
 $R^2 - 2R - 2 = 0$
 :::step Quadratic formula: $R = \dfrac{2 + \sqrt{4 + 8}}{2}$
@@ -7428,6 +7733,7 @@ $R = 1 + \sqrt3$
 $R \approx \ans{2.73\ \Omega}$
 :::answer
 $1 + \sqrt3 \approx 2.73$ Ω. Bounds check: between $R_s = 2$ and $R_s + R_p = 3$ ✓.
+:::remember **R = R_s + (R_p ∥ R).**
 ```
 
 ```example The same ladder, but starting with a shunt (GATE 2016 type)
@@ -7436,6 +7742,7 @@ Ladder A is the infinite ladder of the last example (2 Ω series first, then 1 �
 $\given{R_A = 1 + \sqrt3}$ Ω; ladder B = 1 Ω shunt, then ladder A.
 :::find
 $\find{R_B}$ in terms of $R_A$.
+:::idea Behind the first shunt stands the whole old ladder, with its known R. Just put 1 Ω beside it.
 :::step Everything after the first 1 Ω shunt is exactly ladder A, connected across the same two rails
 $R_B = 1 \parallel R_A$
 :::step Product over sum
@@ -7444,6 +7751,7 @@ $R_B = \dfrac{1\times R_A}{1 + R_A} = \dfrac{R_A}{1 + R_A}$
 $R_B \approx \ans{0.73\ \Omega}$
 :::answer
 $R_B = \dfrac{R_A}{1 + R_A} \approx 0.73$ Ω, so $R_B < R_A$. A shunt at the input can only lower the resistance (parallel is smaller than the smallest).
+:::remember **Use what you already have.**
 ```
 
 ```example All sections equal: the golden ratio
@@ -7452,6 +7760,7 @@ Every series and every shunt resistor is $R$. Find the input resistance $R_{in}$
 $\given{R_s = R_p = R}$.
 :::find
 $\find{R_{in}}$ as a multiple of $R$.
+:::idea With all equal, only the multiple x is unknown. Taking R out leaves a small quadratic.
 :::step Write $R_{in} = xR$. The equation becomes $x^2R^2 - R\cdot xR - R\cdot R = 0$; divide by $R^2$
 $x^2 - x - 1 = 0$
 :::step Quadratic formula
@@ -7460,6 +7769,7 @@ $x = \dfrac{1 + \sqrt{1 + 4}}{2} = \dfrac{1 + \sqrt5}{2}$
 $x \approx 1.618$
 :::answer
 $R_{in} = \dfrac{1 + \sqrt5}{2}R \approx 1.618R$, the golden ratio. For 1 Ω resistors, $R_{in} \approx 1.618$ Ω.
+:::remember **Golden ratio: 1.618 R.**
 ```
 
 ```example Testing options instead of solving
@@ -7468,12 +7778,14 @@ An infinite ladder has a 1 Ω series resistor followed by a 2 Ω shunt in every 
 $\given{R_s = 1\ \Omega}$, $\given{R_p = 2\ \Omega}$.
 :::find
 $\find{R_{in}}$.
+:::idea In an exam: limit first, then try. R must be more than the first resistor and less than the first two together.
 :::step Bounds: between $R_s$ and $R_s + R_p$
 between 1 and 3: (A), (C) out
 :::step Test (B) in $R = R_s + (R_p \parallel R)$: right side $= 1 + (2 \parallel 2)$
 $1 + 1 = 2$ ✓
 :::answer
 $R_{in} = \ans{2\ \Omega}$, option (B). The quadratic agrees: $R^2 - R - 2 = 0$ factors as $(R - 2)(R + 1) = 0$.
+:::remember **Between R_s and R_s + R_p.**
 ```
 
 **For interest: the voltage falls by the same factor in every section.** In an infinite ladder, each node looks into the same resistance $R$ as the input. So each section is the same divider: the voltage at the next node is the voltage at this node times
@@ -7701,6 +8013,7 @@ Two small facts follow at once. Each branch has two ends, so when you add up the
 The bridge circuit in the figure above (five resistors and one voltage source).
 :::find
 Number of nodes, junctions and branches.
+:::idea A node is a point where elements meet, a branch is one element. Count both slowly on the drawing.
 :::step Mark every joining point: the left corner, the top, the right corner, the bottom
 $N = 4$ nodes
 :::step Count elements at each node: node 1 has R1, R4 and the source; node 2 has R1, R2, R3; node 3 has R2, R5 and the source; node 0 has R3, R4, R5
@@ -7710,6 +8023,7 @@ $B = 5 + 1 = 6$ branches
 :::answer
 $\ans{N = 4}$ nodes, all 4 of them junctions, and $\ans{B = 6}$ branches.
 Sense check: sum of degrees $= 3\times4 = 12 = 2\times6$ ✓. If the drawing had a plain corner in a wire (only two elements meeting), it would be a node but **not** a junction. That is the usual trap in "count the junctions" questions.
+:::remember **Check: the degrees add up to twice the branches.**
 ```
 
 ## Trees, twigs and links
@@ -7792,6 +8106,7 @@ $$\underbrace{(N - 1)}_{\text{KCL}} + \underbrace{(B - N + 1)}_{\text{KVL}} = B$
 A graph has $\given{N = 8}$ nodes and $\given{5}$ independent loops.
 :::find
 $\find{B}$, the number of branches.
+:::idea A tree joins all nodes with N − 1 branches. Each branch beyond it closes one loop.
 :::step Independent loops = links
 $L = B - N + 1$
 :::step Put in the numbers
@@ -7803,6 +8118,7 @@ $B = 12$
 :::answer
 $\ans{B = 12}$ branches.
 Check: twigs $= N - 1 = 7$, links $= 5$, total $7 + 5 = 12$ ✓. The usual wrong answer, 13, comes from $B = L + N$, forgetting the "−1".
+:::remember **L = B − N + 1.**
 ```
 
 ```example Links in a circuit
@@ -7810,6 +8126,7 @@ Check: twigs $= N - 1 = 7$, links $= 5$, total $7 + 5 = 12$ ✓. The usual wrong
 The bridge circuit of the first figure: $N = 4$, $B = 6$ (the source counted as a branch).
 :::find
 Number of twigs, links (chords), node equations and loop equations.
+:::idea Twigs are the branches of the tree, links are the rest. Twigs give node equations, links give loop equations.
 :::step Twigs
 $N - 1 = 4 - 1 = 3$
 :::step Links
@@ -7817,6 +8134,7 @@ $B - N + 1 = 6 - 4 + 1 = 3$
 :::answer
 3 twigs and $\ans{3}$ links; 3 independent KCL equations and 3 independent KVL equations.
 Here both counts happen to be 3. Do not mix up the two formulas: with $B = 7$ the links would be 4 while the twigs stay 3.
+:::remember **Twigs N − 1, links B − N + 1.**
 ```
 
 ## Writing the equations by matrices
@@ -7906,6 +8224,7 @@ One more fact links the last two. A loop that crosses a cut-set going out must c
 A connected graph has $\given{N = 4}$ nodes and $\given{B = 7}$ branches.
 :::find
 The size of the reduced incidence matrix, the tie-set matrix and the cut-set matrix.
+:::idea Each matrix has a column for every branch. Its rows are nodes (without the reference), links or twigs.
 :::step Rows of A: nodes minus the reference
 $N - 1 = 3$, so $A$ is $3\times7$
 :::step Rows of the tie-set matrix: links
@@ -7915,6 +8234,7 @@ $N - 1 = 3$, so $Q$ is $3\times7$
 :::answer
 $A$: $\ans{3\times7}$; tie-set: $\ans{4\times7}$; cut-set: $\ans{3\times7}$.
 Check: $3 + 4 = 7$ = number of branches, as it must be (twigs + links = branches).
+:::remember **A and cut-set: N − 1 rows. Tie-set: links.**
 ```
 
 ## How many trees does a graph have?
@@ -7936,6 +8256,7 @@ The proof (the "matrix-tree theorem") is beyond GATE level. Use the result, and 
 Three nodes 1, 2, 3. Nodes 1 and 2 are joined by **two** branches (a and b); branch c joins 2 and 3; branch d joins 3 and 1. So $N = 3$, $B = 4$.
 :::find
 The number of trees, by listing and by $\det(AA^T)$.
+:::idea A tree must join all three nodes without a loop. With so few branches just list the pairs and drop the one that makes a loop.
 :::step Each tree has $N - 1 = 2$ twigs. Ways to choose 2 branches out of 4
 $\dfrac{4\times3}{2} = 6$
 :::step Which pair makes a loop? Only a with b (both join 1 and 2)
@@ -7948,6 +8269,7 @@ $2$, so the off-diagonal entry is $-2$
 $3\times3 - (-2)\times(-2) = 9 - 4 = 5$
 :::answer
 $\ans{5}$ trees, by both methods ✓.
+:::remember **Number of trees = det(AAᵀ).**
 ```
 
 ```example Trees of the bridge graph
@@ -7955,6 +8277,7 @@ $\ans{5}$ trees, by both methods ✓.
 The bridge graph: 4 nodes, every pair joined by one branch (a complete graph).
 :::find
 The number of trees.
+:::idea If every node is joined to every other, there is a ready formula.
 :::step Complete graph formula $N^{N-2}$
 $4^{4-2} = 4^2 = 16$
 :::step Check by the matrix: every node has degree 3, every pair has one branch between them
@@ -7965,6 +8288,7 @@ $3\times8 - 4 - 4$
 $24 - 8 = 16$
 :::answer
 $\ans{16}$ trees. The two trees drawn in this lesson, the "star" round node 2 and the "path" $1 - 0 - 2 - 3$, are two of these 16.
+:::remember **Complete graph: N^(N−2). Four nodes: 16.**
 ```
 
 Two more quick counts, by reasoning alone: a single closed ring of $B$ branches has $B$ trees (remove any one branch and the rest is a tree), and two nodes joined by $k$ parallel branches have $k$ trees (keep any one of them).
@@ -8496,6 +8820,7 @@ In the picture, the left end of the 2 Ω resistor sits on the + terminal of the 
 A 10 V source in series with 2 Ω feeds node 1; 4 Ω from node 1 to ground; 4 Ω from node 1 to node 2; a 2 A source into node 2; 4 Ω from node 2 to ground (figure above).
 :::find
 $\find{V_1}$ and $\find{V_2}$.
+:::idea Only two heights are unknown. At each node write: all currents going out add up to what the source brings in. Each current is height difference ÷ resistance.
 :::step KCL at node 1, all currents leaving
 $\dfrac{V_1 - 10}{2} + \dfrac{V_1}{4} + \dfrac{V_1 - V_2}{4} = 0$
 :::step Multiply every term by 4 (the LCM of 2 and 4)
@@ -8526,6 +8851,7 @@ $V_1 = 48/7 = 6.86$ V
 $\ans{V_1 = 6.86\ \text{V}}$, $\ans{V_2 = 7.43\ \text{V}}$.
 Check node 2: 2 A enters; leaving: $(7.43 - 6.86)/4 + 7.43/4 = 0.14 + 1.86 = 2$ A ✓.
 Sense check: $V_2$ is higher than $V_1$ because the 2 A source pumps current into node 2, so the middle 4 Ω carries a small current from node 2 to node 1.
+:::remember **Assume all currents leave; the signs do the rest.**
 ```
 
 ## The "by inspection" method: the conductance matrix
@@ -8555,6 +8881,7 @@ $$[G][V] = [I], \qquad G_{kj} = G_{jk}\ \text{(symmetric)}$$
 The same circuit: 10 V with 2 Ω into node 1; 4 Ω node 1 to ground; 4 Ω between nodes 1 and 2; 4 Ω node 2 to ground; 2 A into node 2.
 :::find
 $V_1$, $V_2$ by the conductance matrix and Cramer''s rule.
+:::idea The same equations can be read straight off the drawing. Diagonal: all conductances at the node. Beside it: minus the one between the two nodes.
 :::step $G_{11}$: 2 Ω, 4 Ω, 4 Ω touch node 1
 $0.5 + 0.25 + 0.25 = 1$ S
 :::step $G_{22}$: the two 4 Ω resistors touch node 2
@@ -8576,6 +8903,7 @@ $(1\times2 + 0.25\times5)/0.4375 = 3.25\times16/7 = 52/7 = 7.43$ V
 :::answer
 Same answers, $\ans{6.86\ \text{V}}$ and $\ans{7.43\ \text{V}}$, with no algebra: the matrix was written just by looking at the circuit.
 Multiply the first row by 4: $4V_1 - V_2 = 20$, exactly equation (i) of the first method ✓.
+:::remember **G matrix: own ones plus, shared ones minus.**
 ```
 
 The method pays off on bigger circuits, where writing each KCL by hand is slow.
@@ -8587,6 +8915,7 @@ The method pays off on bigger circuits, where writing each KCL by hand is slow.
 9 A into node 1; 1 Ω from each node to ground; 2 Ω between nodes 1 and 2; 2 Ω between nodes 2 and 3; 6 A into node 3 (figure above).
 :::find
 $V_1$, $V_2$, $V_3$.
+:::idea Three nodes, the same reading. Clear the halves first, then put rows 1 and 3 into row 2.
 :::step Self-conductances: node 1 (1 Ω, 2 Ω), node 2 (2 Ω, 1 Ω, 2 Ω), node 3 (2 Ω, 1 Ω)
 $G_{11} = 1.5,\ G_{22} = 2,\ G_{33} = 1.5$ S
 :::step Mutual: 1-2 and 2-3 have 2 Ω each; 1-3 have nothing
@@ -8608,6 +8937,7 @@ $V_1 = 21/3 = 7$ V, $\quad V_3 = 15/3 = 5$ V
 :::answer
 $\ans{V_1 = 7\ \text{V},\ V_2 = 3\ \text{V},\ V_3 = 5\ \text{V}}$.
 Check node 2: in from node 1: $(7 - 3)/2 = 2$ A; in from node 3: $(5 - 3)/2 = 1$ A; out to ground: $3/1 = 3$ A; $2 + 1 = 3$ ✓.
+:::remember **No resistor between two nodes: 0.**
 ```
 
 ## Voltage sources in nodal analysis
@@ -8623,6 +8953,7 @@ A current source fits nodal analysis perfectly: its current goes straight into K
 A 12 V source (+ at top) connects node 1 to ground directly. 2 Ω from node 1 to node 2; two 4 Ω resistors from node 2 to ground.
 :::find
 $V_2$.
+:::idea Node 1 is held at 12 V by the source, so nothing is unknown there. One node, one equation.
 :::step Node 1 is fixed by the source
 $V_1 = 12$ V (no equation needed)
 :::step KCL at node 2, all leaving
@@ -8633,6 +8964,7 @@ $2V_2 - 24 + V_2 + V_2 = 0$
 $4V_2 = 24$
 :::answer
 $\ans{V_2 = 6\ \text{V}}$, from **one** equation. Sense check: the two 4 Ω in parallel make 2 Ω, equal to the series 2 Ω, so the 12 V divides equally ✓.
+:::remember **V source to ground: that node is known.**
 ```
 
 **Case 3: a voltage source between two non-reference nodes.** This needs a new idea, the **supernode**.
@@ -8665,6 +8997,7 @@ The source current does not appear. Each voltage source removes one KCL equation
 6 A into node 1; 2 Ω from node 1 to ground; a 4 V source from node 1 (+) to node 2; 2 Ω from node 2 to ground (figure above).
 :::find
 $V_1$, $V_2$ and the current $i$ through the 4 V source.
+:::idea Nobody knows the current through a voltage source between two nodes. So put both nodes in one bag; the source''s current stays inside.
 :::step Constraint from the source
 $V_1 = V_2 + 4$
 :::step KCL for the supernode: 6 A enters; the two 2 Ω resistors carry current out
@@ -8682,6 +9015,7 @@ $i = 6 - 8/2 = 6 - 4 = 2$ A (from node 1 to node 2)
 :::answer
 $\ans{V_1 = 8\ \text{V},\ V_2 = 4\ \text{V},\ i = 2\ \text{A}}$.
 Check node 2: 2 A arrives through the source, $V_2/2 = 2$ A leaves through its resistor ✓.
+:::remember **Supernode: one KCL + V₁ − V₂ = E.**
 ```
 
 ```watchout
@@ -8705,6 +9039,7 @@ A dependent source (Chapter 1) is a source whose value is set by some other volt
 A 12 V source feeds node X through 2 Ω; $I$ is the current in this 2 Ω, flowing towards X. A 1 A source pushes current up into X. From X, a 3 Ω resistor goes to a dependent source $4I$ (+ at top) whose other end is ground (figure above).
 :::find
 $\find{I}$ and $V_X$.
+:::idea The source is controlled by I, so first say I with node voltages. Then it is ordinary KCL.
 :::step Write the controlling current through the node voltage
 $I = \dfrac{12 - V_X}{2}$, so $V_X = 12 - 2I$
 :::step The top of the dependent source is at $4I$. Current leaving X through 3 Ω
@@ -8722,6 +9057,7 @@ $I = 1$ A, $\ V_X = 12 - 2\times1 = 10$ V
 :::answer
 $\ans{I = 1\ \text{A}}$, $V_X = 10$ V.
 Check: the 3 Ω carries $(10 - 4)/3 = 2$ A out of X, and $1 + 1 = 2$ A comes in ✓. Forgetting the 1 A source is the usual slip; it gives a wrong $I$.
+:::remember **Controller first in terms of node voltages.**
 ```
 
 ### Why the matrix is no longer symmetric
@@ -8733,6 +9069,7 @@ Take a dependent **current** source and watch what happens to the "by inspection
 6 A into node 1; 2 Ω from node 1 to ground; 2 Ω between nodes 1 and 2; 4 Ω from node 2 to ground; and a dependent current source of $0.125V_1$ that draws current out of node 2 to ground.
 :::find
 $V_1$, $V_2$, and the matrix form.
+:::idea A controlled current source belongs in the KCL like any other. As it follows only V₁, the matrix is no longer the same on both sides of its diagonal.
 :::step KCL at node 1: 6 A in
 $6 = \dfrac{V_1}{2} + \dfrac{V_1 - V_2}{2}$
 :::step Multiply by 2
@@ -8751,6 +9088,7 @@ $\begin{bmatrix}1 & -0.5\\ -0.375 & 0.75\end{bmatrix}\begin{bmatrix}V_1\\V_2\end
 $\ans{V_1 = 8\ \text{V},\ V_2 = 4\ \text{V}}$.
 The off-diagonal entries are $-0.5$ and $-0.375$: **not equal**. The $0.125V_1$ term moved into row 2 only. So with dependent sources, write plain KCL (or write the matrix for the resistors and then add the dependent terms by hand).
 Check node 2: in from node 1: $(8 - 4)/2 = 2$ A; out: $4/4 = 1$ A plus the dependent source''s $0.125\times8 = 1$ A ✓.
+:::remember **Dependent source: matrix not symmetric.**
 ```
 
 A typical exam twist asks for the value of a dependent source''s gain that makes some voltage zero. The trick: **put the given condition in first**; the circuit then becomes much simpler.
@@ -8760,6 +9098,7 @@ A typical exam twist asks for the value of a dependent source''s gain that makes
 An 8 V source feeds node $V_x$ through 1 Ω. 2 Ω from $V_x$ to ground; 2 Ω from $V_x$ to node $V_y$; a 1 A source into $V_y$; from $V_y$ a 4 Ω resistor to a dependent source $\beta V_x$ (+ at top) whose other end is ground.
 :::find
 $\find{\beta}$ that makes $V_y = 0$.
+:::idea The result is given (V_y = 0), the gain is asked. Put the zero in first: then every current is quickly known, and the gain comes last.
 :::step Put $V_y = 0$ first. KCL at $V_x$: current in through 1 Ω = currents out through the two 2 Ω
 $\dfrac{8 - V_x}{1} = \dfrac{V_x}{2} + \dfrac{V_x - 0}{2}$
 :::step The right side is $V_x/2 + V_x/2$
@@ -8775,6 +9114,7 @@ $\dfrac{-4\beta}{4} = 3$, so $-\beta = 3$
 :::answer
 $\ans{\beta = -3}$.
 Sense check: to pull 3 A **out** of a node at 0 V, the far end of the 4 Ω must sit **below** zero: $\beta V_x = -12$ V ✓. A sign slip gives $+3$, the usual wrong option.
+:::remember **Start from what is given, not from the source.**
 ```
 
 ## Doing it fast without a calculator
@@ -8857,6 +9197,7 @@ Walk round mesh $k$ in the direction of its own current $I_k$ (clockwise). Use t
 Mesh 1: a 10 V source (+ at top), 2 Ω, and the shared 3 Ω. Mesh 2: the shared 3 Ω and 6 Ω (figure above).
 :::find
 The mesh currents $\find{I_1}$ and $\find{I_2}$.
+:::idea Imagine a current circling in each window. In the shared resistor both flow, against each other, so the difference counts.
 :::step Mesh 1: walking clockwise, up through the source (− to +) is a rise of 10 V; drops in 2 Ω and in the shared 3 Ω
 $10 = 2I_1 + 3(I_1 - I_2)$
 :::step Open the bracket
@@ -8878,6 +9219,7 @@ $I_1 = 3\times0.833 = 2.5$ A
 :::answer
 $\ans{I_1 = 2.5\ \text{A}}$, $\ans{I_2 = 0.833\ \text{A}}$. The 3 Ω carries $I_1 - I_2 = 1.667$ A downwards.
 Check by reduction: the source sees $2 + (3\parallel6) = 2 + 2 = 4$ Ω, so $10/4 = 2.5$ A ✓. Also $3\times1.667 = 5$ V $= 6\times0.833$ ✓ (the 3 Ω and 6 Ω are in parallel).
+:::remember **Own R · I minus shared R · neighbour''s I.**
 ```
 
 ## The "by inspection" method: the resistance matrix
@@ -8910,6 +9252,7 @@ For the two-mesh example: $R_{11} = 2 + 3 = 5$, $R_{22} = 3 + 6 = 9$, $R_{12} = 
 Mesh 1: 12 V (+ at top) on the left, 2 Ω on top, shared 2 Ω with mesh 2. Mesh 2: 1 Ω on top, shared 2 Ω with mesh 3. Mesh 3: right branch with 4 Ω and a 2 V source whose + is at the bottom (figure above).
 :::find
 $I_1$, $I_2$, $I_3$.
+:::idea Three windows, three circling currents. The table can be read off: own resistances plus, shared ones minus, sources as a rise when walking clockwise.
 :::step Self-resistances: mesh 1 (2 + 2), mesh 2 (2 + 1 + 2), mesh 3 (2 + 4)
 $R_{11} = 4,\ R_{22} = 5,\ R_{33} = 6$ Ω
 :::step Mutual: meshes 1-2 share 2 Ω, meshes 2-3 share 2 Ω, meshes 1-3 share nothing
@@ -8936,6 +9279,7 @@ $I_1 = 8/2 = 4$ A, $\quad I_3 = 3/3 = 1$ A
 $\ans{I_1 = 4\ \text{A},\ I_2 = 2\ \text{A},\ I_3 = 1\ \text{A}}$.
 Check mesh 1 by walking: drops $2\times4 = 8$ V and $2\times(4 - 2) = 4$ V; $8 + 4 = 12$ V = the source ✓.
 Check mesh 3: shared 2 Ω carries $I_3 - I_2 = -1$ A, a drop of $-2$ V; 4 Ω drops $4$ V; total $2$ V = the source rise ✓.
+:::remember **R matrix: like the G matrix, with ohms.**
 ```
 
 ## Current sources in mesh analysis
@@ -8949,6 +9293,7 @@ A voltage source fits mesh analysis perfectly: its voltage goes straight into KV
 The two-mesh circuit of the first figure, but the 6 Ω on the right is replaced by a 1 A current source pointing **down** (the same way as the clockwise $I_2$ on that side).
 :::find
 $I_1$.
+:::idea A current source on the outer edge says what its window current is. One unknown less.
 :::step Mesh 2 has the source on its outer edge
 $I_2 = 1$ A (no equation needed)
 :::step KVL round mesh 1
@@ -8959,6 +9304,7 @@ $10 = 5I_1 - 3$
 $5I_1 = 13$, so $I_1 = 2.6$ A
 :::answer
 $\ans{I_1 = 2.6\ \text{A}}$, from **one** equation. The shared 3 Ω carries $2.6 - 1 = 1.6$ A.
+:::remember **I source on the edge: mesh current known.**
 ```
 
 **Case 2: a current source shared by two meshes.** This needs the mirror of the supernode: the **supermesh**.
@@ -8989,6 +9335,7 @@ The source voltage does not appear. Each current source removes one KVL equation
 Mesh 1: 20 V (+ at top) on the left and 2 Ω on top. The shared middle branch is a 2 A source pointing **up**. Mesh 2: 3 Ω on top and 1 Ω on the right (figure above).
 :::find
 $I_1$, $I_2$ and the voltage $v$ across the current source.
+:::idea Nobody knows the voltage of a current source that is shared by two windows. So walk round the outside of both, where it does not stand.
 :::step In the middle branch, clockwise $I_2$ goes up and clockwise $I_1$ goes down. The source pushes 2 A up
 $I_2 - I_1 = 2$
 :::step KVL round the outside: up through the 20 V (a rise), drops in 2 Ω (carrying $I_1$), 3 Ω and 1 Ω (carrying $I_2$)
@@ -9006,6 +9353,7 @@ $v = (3 + 1)\times4 = 16$ V
 :::answer
 $\ans{I_1 = 2\ \text{A},\ I_2 = 4\ \text{A}}$, $v = 16$ V.
 Check from the left-hand path: $20 - 2\times2 = 16$ V ✓ (both paths from the bottom wire to the top of the source must give the same voltage).
+:::remember **Supermesh: one KVL outside + the source''s own rule.**
 ```
 
 ```watchout
@@ -9025,6 +9373,7 @@ The two moves are the same as in nodal analysis: treat the dependent source like
 Mesh 1: 12 V (+ at top) and 2 Ω on top. Shared: 2 Ω, with $I_x$ its current downwards. Mesh 2: 1 Ω on top and, on the right, a dependent source $2I_x$ with its **+ at the bottom** (figure above).
 :::find
 $I_1$, $I_2$ and $I_x$.
+:::idea The controller $I_x$ is the difference of the two window currents. Write that first; then only two unknowns are left.
 :::step The controlling current in mesh currents: down the shared branch, $I_1$ goes down and $I_2$ goes up
 $I_x = I_1 - I_2$
 :::step Mesh 1
@@ -9047,6 +9396,7 @@ $I_x = 5 - 4 = 1$ A, so the dependent source is $2$ V
 $\ans{I_1 = 5\ \text{A},\ I_2 = 4\ \text{A},\ I_x = 1\ \text{A}}$.
 Check mesh 2: drops $1\times4 + 2\times(4 - 5) = 4 - 2 = 2$ V = rise of the 2 V dependent source ✓.
 In matrix form the rows are $4I_1 - 2I_2 = 12$ and $-4I_1 + 5I_2 = 0$: the off-diagonal entries $-2$ and $-4$ are **not equal**, because the dependent source added $-2I_1$ and $+2I_2$ to row 2 only.
+:::remember **Controller first in terms of mesh currents.**
 ```
 
 ## Nodal or mesh? Count the equations first
@@ -9068,6 +9418,7 @@ In the circuit above, $N = 3$ (the top-left corner, the top wire, the bottom wir
 The first circuit of this lesson: 10 V, 2 Ω, then 3 Ω and 6 Ω in parallel.
 :::find
 $I_1$ and $I_2$ again, by nodal analysis, and compare the work.
+:::idea The same circuit has two unknown window currents but only one unknown height. So nodal is half the work.
 :::step Count: $N = 3$ (the source top, the middle top node, the bottom), $B = 4$, one voltage source
 nodal: $3 - 1 - 1 = 1$ equation; mesh: $4 - 3 + 1 = 2$ equations
 :::step KCL at the middle top node, voltage $V$, all leaving
@@ -9080,6 +9431,7 @@ $6V = 30$, so $V = 5$ V
 $I_1 = \dfrac{10 - 5}{2} = 2.5$ A, $\quad I_2 = \dfrac{5}{6} = 0.833$ A
 :::answer
 The same $\ans{2.5\ \text{A}}$ and $\ans{0.833\ \text{A}}$, with one equation instead of two. Counting first saved half the work.
+:::remember **Count before you start.**
 ```
 
 ```example Choosing by counting
@@ -9087,12 +9439,14 @@ The same $\ans{2.5\ \text{A}}$ and $\ans{0.833\ \text{A}}$, with one equation in
 A planar circuit has $N = 6$ nodes and $B = 10$ branches, including 2 voltage sources and 1 current source.
 :::find
 How many equations each method needs, and which to use.
+:::idea Each voltage source saves nodal an equation, each current source saves mesh one. Count both and take the smaller.
 :::step Nodal
 $(6 - 1) - 2 = 5 - 2 = 3$
 :::step Mesh
 $(10 - 6 + 1) - 1 = 5 - 1 = 4$
 :::answer
 Nodal needs $\ans{3}$, mesh needs $\ans{4}$: choose **nodal**.
+:::remember **Nodal: N − 1 − V sources. Mesh: B − N + 1 − I sources.**
 ```
 
 Some rules of thumb that follow from the counting:
@@ -9194,12 +9548,14 @@ Together these two rules are called the **principle of superposition**. A circui
 In a resistive circuit with one source, a 10 V source makes 2 A flow in resistor $R$.
 :::find
 Current in $R$ if the source becomes 25 V.
+:::idea In a linear circuit everything grows together. 2.5 times the source, 2.5 times every current; no resistor needs to be known.
 :::step Scale factor of the source
 $25/10 = 2.5$
 :::step Every current scales by the same factor
 $2\times2.5 = 5$ A
 :::answer
 5 A. We did not need to know any resistor value. Sense check: 2.5 times the push, 2.5 times the flow ✓.
+:::remember **One source: just scale.**
 ```
 
 ## Why a linear circuit obeys superposition
@@ -9262,6 +9618,7 @@ The picture shows the circuit we solved above, split into its two "one source" c
 The circuit in the picture: 12 V source with 4 Ω in series feeding node A; a 3 A current source into A; 2 Ω from A to ground.
 :::find
 Current in the 2 Ω resistor.
+:::idea Let each source work alone and send the other home: a voltage source at home is a wire, a current source at home is a gap. Then add.
 :::step 12 V alone (3 A source opened): one loop, 4 Ω and 2 Ω in series
 $4 + 2 = 6\ \Omega$
 :::step Loop current
@@ -9274,6 +9631,7 @@ $3\times\dfrac{4}{6} = 2$ A downward
 $2 + 2 = 4$ A
 :::answer
 4 A downward in the 2 Ω. Check with the nodal answer above: $V_A = 8$ V, and $8/2 = 4$ A ✓. Also look at the 4 Ω: with 12 V alone it carries 2 A towards A; with 3 A alone it carries 1 A away from A. Net $2 - 1 = 1$ A towards A, and indeed $(12 - 8)/4 = 1$ A ✓.
+:::remember **V off: short. I off: open.**
 ```
 
 ```example Two voltage sources: signs matter
@@ -9281,6 +9639,7 @@ $2 + 2 = 4$ A
 A 10 V source with 2 Ω in series feeds node A from the left. A 4 V source with 2 Ω in series feeds node A from the right. Both sources have their + side towards A. A 4 Ω resistor goes from A down to ground.
 :::find
 Current in the 4 Ω resistor. Then the same if the 4 V source is turned round.
+:::idea Each battery alone pushes its share down. If one is turned round, its share comes from below and must be taken away.
 :::step 10 V alone (4 V shorted): resistance seen by the 10 V source $= 2 + (2\parallel4)$
 $2\parallel4 = \dfrac{2\times4}{2+4} = 1.333\ \Omega$
 :::step Total
@@ -9299,6 +9658,7 @@ $1 + 0.4 = 1.4$ A
 $1 - 0.4 = 0.6$ A down
 :::answer
 1.4 A down; 0.6 A down if the 4 V source is reversed. Check by nodal analysis: $\dfrac{V-10}{2} + \dfrac{V-4}{2} + \dfrac{V}{4} = 0$; multiply by 4: $2V - 20 + 2V - 8 + V = 0$, so $5V = 28$, $V = 5.6$ V, and $5.6/4 = 1.4$ A ✓.
+:::remember **Add with signs.**
 ```
 
 ### The "black box" question
@@ -9310,6 +9670,7 @@ Because every response is $a_1 \times$ (source 1) $+ a_2 \times$ (source 2), we 
 A linear circuit has two sources $V_1$ and $V_2$. With $V_1 = 10$ V and $V_2 = 0$, the current in a branch is 2 A. With $V_1 = 0$ and $V_2 = 10$ V, it is 1 A.
 :::find
 The current when $V_1 = 20$ V and $V_2 = -10$ V.
+:::idea The box is closed, but it is linear. Each volt of V₁ gives so many amperes, each volt of V₂ so many. Two tests tell both numbers.
 :::step The current must be $I = a_1V_1 + a_2V_2$. The first test gives $a_1$
 $a_1 = 2/10 = 0.2$ A per volt
 :::step The second test gives $a_2$
@@ -9322,6 +9683,7 @@ $0.1\times(-10) = -1$ A
 $4 + (-1) = 3$ A
 :::answer
 3 A. Sense check: doubling $V_1$ doubles its 2 A to 4 A; reversing $V_2$ reverses its 1 A; $4 - 1 = 3$ ✓.
+:::remember **I = a₁V₁ + a₂V₂.**
 ```
 
 ```remember
@@ -9353,6 +9715,7 @@ $$P_{total} = \left(\sqrt{P_1} \pm \sqrt{P_2}\right)^2$$
 Resistor $R$ takes 2 W with source $V$ alone and 8 W with source $I$ alone; both currents flow in the same direction.
 :::find
 Power with both sources.
+:::idea Currents may be added, powers not, because power goes with the square. Go back to the currents, add, and square again.
 :::step Current from $V$ alone
 $i_1 = \sqrt{2/R}$
 :::step Current from $I$ alone
@@ -9365,6 +9728,7 @@ $P = 9\times2 = 18$ W
 $(\sqrt2 + \sqrt8)^2 = (1.414 + 2.828)^2 = 4.243^2 = 18$ W
 :::answer
 18 W, **not** 2 + 8 = 10 W. If the currents were opposite: total $2i_1 - i_1 = i_1$, so $P = 2$ W.
+:::remember **P = (√P₁ ± √P₂)².**
 ```
 
 ### The one case where powers do add: different frequencies
@@ -9378,6 +9742,7 @@ $$P_{avg} = P_1 + P_2 \quad(\text{different frequencies only})$$
 A 2 Ω resistor carries a DC current of 3 A and, at the same time, a 50 Hz current of 4 A (rms).
 :::find
 The average power and the rms value of the total current.
+:::idea DC and AC have different rhythms: once they help, once they hinder, and on average it cancels. Only then the powers add.
 :::step Power of the DC part
 $3^2\times2 = 18$ W
 :::step Power of the AC part (the rms value gives the average power)
@@ -9390,6 +9755,7 @@ $I_{rms}^2 = 25$
 $I_{rms} = 5$ A
 :::answer
 50 W and 5 A rms. Note that $3 + 4 = 7$ A would be wrong: the two parts add like the sides of a right triangle, $\sqrt{3^2 + 4^2} = 5$ ✓.
+:::remember **Different frequencies: powers add, rms as √(a² + b²).**
 ```
 
 ```watchout
@@ -9417,6 +9783,7 @@ It does **not** hold if the network has dependent sources (transistor models, op
 A T-network: left arm 2 Ω, middle arm (to the bottom wire) 4 Ω, right arm 4 Ω. Case 1: 10 V at the left, an ammeter shorting the right end. Case 2: 10 V at the right, the ammeter at the left.
 :::find
 The ammeter reading in both cases.
+:::idea Swap source and ammeter: the reading stays the same, though the circuit looks quite different from the other side.
 :::step Case 1: resistance seen by the source $= 2 + (4\parallel4)$
 $2 + 2 = 4\ \Omega$
 :::step Source current
@@ -9431,6 +9798,7 @@ $10/5.333 = 1.875$ A
 $1.875\times\dfrac{4}{4+2} = 1.25$ A
 :::answer
 1.25 A both times, even though the source currents (2.5 A and 1.875 A) are different ✓.
+:::remember **Reciprocity: one source, only R, L, C.**
 ```
 
 ### Tellegen''s theorem: power always balances
@@ -9618,6 +9986,7 @@ Transformation is useful because it lets us use the easy rules: voltage sources 
 Two branches in parallel across terminals a–b: 10 V with 2 Ω in series, and 6 V with 3 Ω in series (both + towards a).
 :::find
 One equivalent source.
+:::idea Two batteries side by side cannot be added directly. As current sources they can; then go back.
 :::step First branch → current source
 $10/2 = 5$ A in parallel with 2 Ω
 :::step Second branch → current source
@@ -9630,6 +9999,7 @@ $\dfrac{2\times3}{2+3} = \dfrac{6}{5} = 1.2\ \Omega$
 $7\times1.2 = 8.4$ V in series with 1.2 Ω
 :::answer
 8.4 V in series with 1.2 Ω. Sense check: the answer lies between 6 V and 10 V, closer to 10 V because the 10 V branch has the smaller resistance ✓.
+:::remember **Parallel: as I sources. Series: as V sources.**
 ```
 
 ```example A load current by repeated transformation
@@ -9637,6 +10007,7 @@ $7\times1.2 = 8.4$ V in series with 1.2 Ω
 An 18 V source with 3 Ω in series feeds node A. A 6 Ω resistor goes from A to ground. A 2 A current source pushes current into A from ground. From A, a 2 Ω resistor leads to node B, and a 4 Ω load goes from B to ground.
 :::find
 The load current.
+:::idea Roll the circuit up towards the load: current form when things lie side by side, voltage form when they lie in a row.
 :::step 18 V with 3 Ω → current source
 $18/3 = 6$ A in parallel with 3 Ω
 :::step Now at node A: 6 A and 2 A in parallel, both into A
@@ -9651,6 +10022,7 @@ $8\ \Omega$
 $16/8 = 2$ A
 :::answer
 2 A. Check by nodal analysis at A, with the load path $2 + 4 = 6\ \Omega$: $\dfrac{V_A - 18}{3} + \dfrac{V_A}{6} + \dfrac{V_A}{6} = 2$; multiply by 6: $2V_A - 36 + V_A + V_A = 12$, so $V_A = 12$ V and the load current $= 12/6 = 2$ A ✓.
+:::remember **Change the form at each step towards the load.**
 ```
 
 ### Millman''s theorem: many sources in parallel
@@ -9694,6 +10066,7 @@ Two rules save a lot of work. Both come straight from the promise of the ideal s
 A 10 Ω resistor is in parallel with an ideal 20 V source, and the pair feeds a 5 Ω load.
 :::find
 The load current with and without the 10 Ω, and the source current in both cases.
+:::idea A resistor straight across an ideal voltage source changes nothing for the others. Cross it out.
 :::step The load has the source''s 20 V across it in both cases
 $20/5 = 4$ A
 :::step With the 10 Ω: its own current
@@ -9704,6 +10077,7 @@ $4 + 2 = 6$ A
 $4$ A
 :::answer
 Load current 4 A in both cases: the 10 Ω makes no difference outside. Only the source works harder (6 A instead of 4 A) and gives 40 W more.
+:::remember **Beside a V source or in series with an I source: redundant.**
 ```
 
 ```example Thevenin voltage with a redundant resistor
@@ -9711,6 +10085,7 @@ Load current 4 A in both cases: the 10 Ω makes no difference outside. Only the 
 A 4 V source has a 3 Ω resistor across it. From its + terminal a 2 Ω resistor goes to node N. A 5 A current source pushes current up into N, returning to the source''s − terminal (the bottom wire). A 3 Ω resistor goes from N to output terminal a; the output is open. Find $V_{TH}$, the voltage of a above the bottom wire. (This is the circuit of GATE 2020.)
 :::find
 $V_{TH}$.
+:::idea First cross out what does not matter: the resistor across the source, and the one that carries no current. What is left is one drop.
 :::step Output open → no current in the output 3 Ω, so no drop across it
 $V_a = V_N$
 :::step The 3 Ω across the 4 V source is redundant (rule 1)
@@ -9721,6 +10096,7 @@ $5\times2 = 10$ V
 $V_N = 4 + 10 = 14$ V
 :::answer
 $V_{TH} = 14$ V. Sense check: the current source pushes current "uphill" into N, so N must sit above the 4 V terminal ✓.
+:::remember **Open output: no current, no drop.**
 ```
 
 ## Voltage sources fix node voltages directly
@@ -9732,6 +10108,7 @@ If ideal voltage sources connect node to node, their values give the node voltag
 With node W as reference: a 100 V source from W to X (X higher); a 20 V source from X to Y (Y higher); a 20 V source from W to Z (Z higher); some resistors across these sources. (GATE 2026.)
 :::find
 Thevenin voltage and resistance between Y and Z.
+:::idea Only sources lie between the points, so just climb from height to height. With the sources shorted all points are one.
 :::step Walk W → X
 $V_X = 100$ V
 :::step Walk X → Y
@@ -9744,6 +10121,7 @@ $120 - 20 = 100$ V
 Y and Z are shorted together → $R_{TH} = 0$
 :::answer
 $V_{TH} = 100$ V, $R_{TH} = 0$. The resistors all sit across ideal sources, so they play no part (rule 1).
+:::remember **Only ideal V sources between: R_Th = 0.**
 ```
 
 ```remember
@@ -9894,6 +10272,7 @@ $$V_{Th} = I_N\,Z_{Th}, \qquad Z_{Th} = \frac{V_{oc}}{I_{sc}}$$
 12 V source; 4 Ω in series; 12 Ω across terminals a–b (the picture above).
 :::find
 $V_{Th}$, $R_{Th}$, and the current in a 6 Ω load.
+:::idea Any linear box looks from outside like one battery with one resistor. The battery: the voltage with nothing connected. The resistor: what one sees with the sources switched off.
 :::step Remove the load. Open-circuit voltage (voltage divider): $12\times\dfrac{12}{4+12}$
 $12\times0.75 = 9$ V
 :::step Short the 12 V source. Looking in from a–b, 4 Ω and 12 Ω are in parallel
@@ -9904,6 +10283,7 @@ $9\ \Omega$
 $\dfrac{9}{9} = 1$ A
 :::answer
 $V_{Th} = 9$ V, $R_{Th} = 3\ \Omega$, $I_{load} = 1$ A. Now any other load is one line of work: a 3 Ω load takes $9/6 = 1.5$ A, a 15 Ω load takes $9/18 = 0.5$ A.
+:::remember **V_Th open, R_Th with sources off.**
 ```
 
 ![Norton step by step: short a-b, so the 12 ohm carries nothing and the short carries 12 / 4 = 3 A; the Norton form is 3 A in parallel with 3 ohm](fig:ec4-norton-steps)
@@ -9913,6 +10293,7 @@ $V_{Th} = 9$ V, $R_{Th} = 3\ \Omega$, $I_{load} = 1$ A. Now any other load is on
 The same circuit.
 :::find
 The Norton equivalent, and a check of $R_{Th}$.
+:::idea Norton is the same box as a current source: the current when the two terminals are joined by a wire.
 :::step Short a–b: the 12 Ω now has 0 V across it, so it carries nothing. All current goes through the short
 $I_N = 12/4 = 3$ A
 :::step $R_N = R_{Th}$
@@ -9921,6 +10302,7 @@ $3\ \Omega$
 $9/3 = 3\ \Omega$ ✓
 :::answer
 3 A in parallel with 3 Ω. Transform back: $3\times3 = 9$ V in series with 3 Ω ✓, the same as the Thevenin form.
+:::remember **I_N = V_Th/R_Th, the resistor is the same.**
 ```
 
 ```example Finding the equivalent by measurement
@@ -9928,6 +10310,7 @@ $9/3 = 3\ \Omega$ ✓
 A car battery reads 12 V with nothing connected. When it gives 10 A, its terminal voltage drops to 11.5 V.
 :::find
 Its Thevenin equivalent, and the current into a 0.55 Ω load.
+:::idea Nobody can look into a battery, but two readings are enough: one without load, one with. The drop between them happens inside.
 :::step The open-circuit reading is $V_{Th}$
 $V_{Th} = 12$ V
 :::step Voltage lost inside at 10 A
@@ -9938,6 +10321,7 @@ $0.5/10 = 0.05\ \Omega$
 $12/0.6 = 20$ A
 :::answer
 12 V in series with 0.05 Ω; 20 A into 0.55 Ω. Sense check: at 20 A the terminal voltage is $12 - 20\times0.05 = 11$ V, and $11/0.55 = 20$ A ✓.
+:::remember **R_Th = lost volts ÷ amperes.**
 ```
 
 ### A harder one: the unbalanced bridge
@@ -9951,6 +10335,7 @@ Thevenin is the neat way to find the current in the **middle** branch of a bridg
 A 10 V source between node A (+) and node B (−). Arms: A–C 4 Ω, C–B 6 Ω, A–D 6 Ω, D–B 4 Ω. A galvanometer of 5.2 Ω is connected between C and D.
 :::find
 The galvanometer current.
+:::idea A bridge out of balance has no simple series or parallel. So take the meter out, find what the box offers between C and D, and put it back.
 :::step Remove the galvanometer. Left path A–C–B is a divider: voltage of C above B
 $10\times\dfrac{6}{4+6} = 6$ V
 :::step Right path A–D–B: voltage of D above B
@@ -9967,6 +10352,7 @@ $R_{Th} = 2.4 + 2.4 = 4.8\ \Omega$
 $\dfrac{2}{4.8 + 5.2} = \dfrac{2}{10} = 0.2$ A
 :::answer
 0.2 A from C to D. Sense check: if the bridge were balanced ($V_C = V_D$), $V_{Th}$ would be 0 and no current would flow, as it should ✓.
+:::remember **Unbalanced bridge: Thevenin seen by the meter.**
 ```
 
 ## Thevenin with AC (impedances)
@@ -9978,6 +10364,7 @@ With AC sources everything is the same, but $Z_{Th}$ is a **complex** impedance 
 Source $100\angle0^\circ$ V in series with $Z_1 = 10\angle-60^\circ\ \Omega$; $Z_2 = 10\angle60^\circ\ \Omega$ across to the return line; then $Z_3 = 50\angle53.13^\circ\ \Omega$ in series to terminal a.
 :::find
 $Z_{Th}$.
+:::idea The same rules hold with phasors. Only add in x + jy form, multiply in size-and-angle form.
 :::step Short the source: $Z_1 \parallel Z_2$. Sum in rectangular form: $10\cos60^\circ = 5$ each, and $\pm j8.66$ cancel
 $Z_1 + Z_2 = 5 + 5 = 10$
 :::step Product: magnitudes multiply, angles add
@@ -9990,6 +10377,7 @@ $50\times0.6 + j50\times0.8 = 30 + j40$
 $10 + 30 + j40 = 40 + j40$
 :::answer
 $Z_{Th} = 40\sqrt2\angle45^\circ = 56.6\angle45^\circ\ \Omega$. Adding magnitudes ($10 + 50 = 60$) would be wrong.
+:::remember **Never add the sizes of impedances.**
 ```
 
 ### What does an impedance "look like"?
@@ -10003,12 +10391,14 @@ At one frequency $\omega$ (rad/s), any impedance $Z = R + jX$ can be built from:
 $Z_0 = 2.38 - j0.667\ \Omega$ at $\omega = 5$ rad/s.
 :::find
 What two elements realise it, and their values.
+:::idea A minus in the imaginary part means a capacitor. One R and one C are enough.
 :::step The imaginary part is negative
 capacitive
 :::step $C = 1/(\omega|X|)$
 $1/(5\times0.667) = 1/3.33 = 0.3$ F
 :::answer
 A 2.38 Ω resistor in series with a 0.3 F capacitor: **a resistor and a capacitor**. ("Minimal" means no extra elements.)
+:::remember **−j: C. +j: L.**
 ```
 
 ## When there is no Thevenin or Norton form
@@ -10032,6 +10422,7 @@ That is exactly the current a source $I\Delta R$ drives round the changed loop, 
 The divider above: $V_{Th} = 9$ V, $R_{Th} = 3\ \Omega$, load 6 Ω carrying 1 A. The load changes to 7.5 Ω.
 :::find
 The change in load current, by compensation, and a direct check.
+:::idea A change of the load acts like a small extra battery against the old current. So one can find the change alone, without solving anew.
 :::step $\Delta R$
 $7.5 - 6 = 1.5\ \Omega$
 :::step Compensation voltage $I\Delta R$
@@ -10042,6 +10433,7 @@ $\Delta I = -1.5/10.5 = -0.143$ A
 $9/(3 + 7.5) = 9/10.5 = 0.857$ A
 :::answer
 The current falls by 0.143 A, from 1 A to 0.857 A, by both routes ✓.
+:::remember **ΔI = −I·ΔR ÷ (new total).**
 ```
 
 ## How the exam asks it
@@ -10156,6 +10548,7 @@ Let us prove it with numbers: solve a circuit directly, then by superposition do
 A 20 V source with 4 Ω in series feeds node A. A 4 A current source pushes current into A. From A to ground: a 2 Ω resistor carrying $i_x$ (downward), and a dependent current source that draws $0.5\,i_x$ from A to ground.
 :::find
 $i_x$ directly, by superposition (keeping the dependent source), and by the wrong way (killing it).
+:::idea A dependent source is a servant: it works whenever its master is there. If you send it home in superposition, the answer is wrong.
 :::step Direct: KCL at A (out through 4 Ω + out through 2 Ω + out through the dependent source = 4 A in), with $i_x = V_A/2$
 $\dfrac{V_A - 20}{4} + \dfrac{V_A}{2} + 0.5\times\dfrac{V_A}{2} = 4$
 :::step Collect: $0.25V_A + 0.5V_A + 0.25V_A$
@@ -10186,6 +10579,7 @@ $i_x = 4\times\dfrac{4}{6} = 2.67$ A
 $3.33 + 2.67 = 6$ A ✗
 :::answer
 $i_x = 4.5$ A. Keeping the dependent source in each sub-circuit gives the right answer; removing it gives 6 A, which is simply wrong.
+:::remember **Switch off only independent sources.**
 ```
 
 ![Superposition with a dependent source: in each one-source circuit the 0.5 ix source stays; only the independent 20 V and 4 A sources are switched off](fig:ec4-dep-keep)
@@ -10216,6 +10610,7 @@ Remember the line from lesson 3: at the terminals, $V = V_{oc} - R_{Th}I$. $R_{T
 A 5 A current source and a 10 Ω resistor are in parallel between node P and ground (b). From P, a 2 Ω resistor and a dependent voltage source $3i_x$ are in series up to terminal a. $i_x$ is the current flowing **into** terminal a and down through 2 Ω, the source and 10 Ω. The source''s voltage $3i_x$ adds to the drop in the same direction as the 2 Ω drop.
 :::find
 $V_{Th}$ and $R_{Th}$ at a–b.
+:::idea For R_Th one cannot simply look, because the servant works on. So push a test current in and see how much voltage it needs.
 :::step Open circuit: nothing flows into a
 $i_x = 0$, so the dependent source gives $3\times0 = 0$ V and the 2 Ω has no drop
 :::step All 5 A flows through 10 Ω
@@ -10232,6 +10627,7 @@ $V = 15I$
 $R_{Th} = V/I = 15\ \Omega$
 :::answer
 50 V in series with 15 Ω. If you wrongly switch off the dependent source you get only $2 + 10 = 12\ \Omega$.
+:::remember **R_Th = V_test/I_test.**
 ```
 
 Now a twist: what if the controlling current is **not** the terminal current? Then the dependent source is alive even with the terminals open. GATE 2021 asked exactly this shape.
@@ -10241,6 +10637,7 @@ Now a twist: what if the controlling current is **not** the terminal current? Th
 A 4 A current source and a 5 Ω resistor are in parallel between node P and ground (b); $i_1$ is the current **down through the 5 Ω**. From P, a dependent voltage source $2i_1$ (+ on the side away from P) and then a 1 Ω resistor lead to terminal a.
 :::find
 $V_{Th}$, $R_{Th}$, and a check by $V_{oc}/I_{sc}$.
+:::idea With the output open, the control current still flows inside, so the servant adds its part to V_Th as well.
 :::step Open circuit: no current in the 1 Ω or the dependent source, so all 4 A goes down the 5 Ω
 $i_1 = 4$ A
 :::step Voltage of P
@@ -10269,6 +10666,7 @@ $i_1 = 4/8 = 0.5$ A, so $I_{sc} = 7\times0.5 = 3.5$ A
 $28/3.5 = 8\ \Omega$ ✓
 :::answer
 28 V in series with 8 Ω, found two ways. Killing the dependent source would give $5 + 1 = 6\ \Omega$ and 20 V: both wrong.
+:::remember **Check: V_oc/I_sc must give the same R.**
 ```
 
 ## A dependent source that acts like a resistor
@@ -10289,6 +10687,7 @@ The same idea explains the transistor "emitter follower" trick, which GATE likes
 Between node 1 and node 2: a 200 Ω resistor; a path of 5 kΩ in which current $i_b$ flows from node 2 into node 1; and a dependent current source $49\,i_b$ that pushes current from node 2 into node 1.
 :::find
 The resistance seen between nodes 1 and 2.
+:::idea For each unit that goes through the 5 kΩ, the servant takes 49 more. So the path looks fifty times easier.
 :::step Apply a test voltage $V$ at node 1 (node 2 = 0 V). Current in the 5 kΩ path, from 2 to 1
 $i_b = -\dfrac{V}{5000}$
 :::step The path and the source together carry $(1 + 49)i_b$ from 2 into 1, so the current leaving node 1 through them is
@@ -10301,6 +10700,7 @@ $I = \dfrac{V}{100} + \dfrac{V}{200} = \dfrac{3V}{200}$
 $\dfrac{200}{3} = 66.7\ \Omega$
 :::answer
 66.7 Ω. The 5 kΩ path looks like $5000/50 = 100\ \Omega$, and 100 Ω in parallel with 200 Ω is 66.7 Ω ✓. Ignoring the source would give about 192 Ω.
+:::remember **R divided by (1 + β).**
 ```
 
 ## Negative Thevenin resistance
@@ -10314,6 +10714,7 @@ A normal network''s line **falls**: draw more current, and the terminal voltage 
 A 5 Ω resistor is connected across terminals a–b. A dependent current source pushes $0.3\,v_{ab}$ amperes **into** terminal a (from b), where $v_{ab}$ is the voltage of a above b.
 :::find
 $R_{Th}$.
+:::idea The servant pushes in more than the resistor takes away. So current comes out against the voltage: a resistance below zero.
 :::step No independent source, so use a test voltage $V$ at a–b. Current taken by the 5 Ω
 $V/5 = 0.2V$
 :::step The dependent source supplies into a
@@ -10324,6 +10725,7 @@ $I = 0.2V - 0.3V = -0.1V$
 $\dfrac{V}{-0.1V} = -10\ \Omega$
 :::answer
 $-10\ \Omega$. The dependent source pushes in more current than the resistor can take, so the network sends current back out.
+:::remember **Negative R: the source gives energy.**
 ```
 
 A negative resistance gives out power, so it needs a hidden energy supply: the battery of the transistor or op-amp that the dependent source models. Oscillators use it to cancel the losses of a tuned circuit.
@@ -10344,6 +10746,7 @@ Thevenin/Norton thinking also explains an op-amp circuit: a load placed **inside
 $V$ is divided by $R_1$ and $R_2$ and fed to the + input. The load is in the feedback path (output to − input); a resistor $r$ goes from the − input to ground.
 :::find
 What the circuit is, seen by the load.
+:::idea The op-amp holds both inputs at the same height. So the voltage on r is fixed, and with it the current, and all of it comes through the load.
 :::step + input voltage (divider; no current enters the input)
 $V_+ = \dfrac{R_2}{R_1 + R_2}V$
 :::step Virtual short: the − input is also at $V_+$, so the voltage across $r$ is
@@ -10354,6 +10757,7 @@ $I = \dfrac{V_+}{r}$
 $I_{load} = \dfrac{R_2}{R_1 + R_2}\cdot\dfrac{V}{r}$
 :::answer
 The load current does not depend on the load: the circuit is a **current source** of $\dfrac{R_2V}{(R_1+R_2)r}$ (Norton form with $R_N = \infty$). It is also called a voltage-to-current converter.
+:::remember **Load in the feedback path: current source.**
 ```
 
 ## How the exam asks it
@@ -10417,6 +10821,7 @@ Zero at one end, zero at the other end, and positive in between. So somewhere in
 $V = 12$ V, $R_s = 3\ \Omega$.
 :::find
 Load power for $R_L$ = 1, 3 and 9 Ω.
+:::idea A small load gets much current but little voltage; a large one the reverse. In between lies the best: load equal to the inner resistance.
 :::step $R_L = 1$: $I = 12/(3+1) = 12/4 = 3$ A
 $P = 3^2\times1 = 9\times1 = 9$ W
 :::step $R_L = 3$: $I = 12/(3+3) = 12/6 = 2$ A
@@ -10425,6 +10830,7 @@ $P = 2^2\times3 = 4\times3 = 12$ W
 $P = 1^2\times9 = 9$ W
 :::answer
 The most power (12 W $= 12^2/(4\times3)$ ✓) comes at $R_L = R_s = 3\ \Omega$. A smaller or a larger load both get less.
+:::remember **R_L = R_s: P = V²/4R_s.**
 ```
 
 ## Deriving the condition
@@ -10480,12 +10886,14 @@ At $R_L = R_s$: $\eta = \dfrac{R_s}{2R_s} = \dfrac12$. Equal resistances in seri
 Under maximum power transfer, a source delivers 30 W to its load.
 :::find
 The power generated by the source.
+:::idea At the match, load and inner resistance are equal and carry the same current. So the same heat is lost inside.
 :::step At the match, the internal resistance takes the same power as the load
 $30$ W lost inside
 :::step Power generated
 $30 + 30 = 60$ W
 :::answer
 60 W (efficiency $30/60 = 50\%$).
+:::remember **Match: 50% efficiency.**
 ```
 
 ## Using it on a real circuit: Thevenin first
@@ -10497,6 +10905,7 @@ The theorem talks about $R_{Th}$, so first reduce the circuit to its Thevenin fo
 12 V source, 4 Ω in series, 12 Ω across terminals a–b; a variable load $R_L$ across a–b.
 :::find
 $R_L$ for maximum power, and that power.
+:::idea First make the box into one battery with one resistor. Only then does the rule "load = inner resistance" hold.
 :::step Thevenin voltage (divider)
 $12\times\dfrac{12}{16} = 9$ V
 :::step Thevenin resistance (source shorted): $4\parallel12$
@@ -10507,6 +10916,7 @@ $R_L = 3\ \Omega$
 $\dfrac{9^2}{4\times3} = \dfrac{81}{12} = 6.75$ W
 :::answer
 $R_L = 3\ \Omega$, 6.75 W. Note: the best load is **not** 4 Ω (the resistor next to the source) and not 12 Ω. It is what the load "sees" looking back.
+:::remember **Match to R_Th, not to the nearest resistor.**
 ```
 
 The same works with dependent sources, as long as $R_{Th}$ is positive. In lesson 4 we found 28 V with 8 Ω, so the best load there is 8 Ω and $P_{max} = 28^2/(4\times8) = 784/32 = 24.5$ W. (With a negative $R_{Th}$ there is no maximum: the formula would give a negative "best load", which no real resistor can be.)
@@ -10536,6 +10946,7 @@ With the reactances gone, we are back to the DC problem, so $R_L = R_s$.
 A source of 100 V (rms) with $Z_s = 3 + j4\ \Omega$.
 :::find
 The best load and the maximum power.
+:::idea A coil inside holds the current back. A capacitor of equal size in the load cancels it; then match the resistances.
 :::step Conjugate of $Z_s$
 $Z_L = 3 - j4\ \Omega$
 :::step Loop impedance: reactances cancel
@@ -10548,6 +10959,7 @@ $16.67^2\times3 = 277.8\times3 = 833$ W
 $\dfrac{100^2}{4\times3} = \dfrac{10000}{12} = 833$ W ✓
 :::answer
 $Z_L = 3 - j4\ \Omega$ (a resistor with a capacitor), 833 W.
+:::remember **Z_L = Z_s* (sign of j turned).**
 ```
 
 ```watchout
@@ -10577,6 +10989,7 @@ So a resistive load should equal the **size** of the source impedance, not its r
 $Z_s = 4 + j3\ \Omega$; the load must be purely resistive; source voltage $V$ (rms).
 :::find
 Best $R_L$, and how much power it gets compared with $R_L = 4\ \Omega$ and with a conjugate load.
+:::idea If the load may only be a resistor, it cannot cancel the coil. The best it can do is to be as large as the **size** of the inner impedance.
 :::step $|Z_s|^2 = 4^2 + 3^2$
 $16 + 9 = 25$
 :::step Square root
@@ -10589,6 +11002,7 @@ $64 + 9 = 73$, so $P = 4V^2/73 = 0.0548\,V^2$
 $0.0625\,V^2$
 :::answer
 $R_L = 5\ \Omega$ = the magnitude of $Z_s$. It beats 4 Ω (the real part). The conjugate $4 - j3$ would give more, but it is not resistive, so it is not allowed here.
+:::remember **Only R allowed: R_L = |Z_s|.**
 ```
 
 ```remember
@@ -10604,6 +11018,7 @@ The theorem answers "which **load**?" for a **fixed** source. If instead the **l
 10 V source → 6 Ω in series → 3 Ω load. A variable $R$ is connected across (in parallel with) the 6 Ω.
 :::find
 $R$ for maximum load power.
+:::idea Here the load is fixed and the source side can be changed. More current is always better, so make the source side as small as possible.
 :::step The load is fixed; load power $= I^2\times3$ grows with the current
 we want the smallest series resistance
 :::step $R$ in parallel with 6 Ω is smallest (zero) when $R = 0$
@@ -10614,6 +11029,7 @@ $10$ V
 $10^2/3 = 100/3 = 33.3$ W
 :::answer
 $R = 0$. (Using "$R_L = R_s$" here, to make the source side 3 Ω, would give only $10^2\times3/36 = 8.3$ W, which is wrong.)
+:::remember **Matching only when the LOAD varies.**
 ```
 
 ## Variable resistance with a fixed reactance
@@ -10871,6 +11287,7 @@ The circuit in the figure: a 12 V source, a switch S, a 2 Ω resistor, then a ca
 $\given{V = 12\text{ V}}$, series $\given{2\ \Omega}$, $\given{C = 50\ \mu\text{F}}$ in parallel with $\given{6\ \Omega}$; S opens at $t = 0$.
 :::find
 $\find{v_C(0^+)}$, the capacitor current $\find{i_C(0^+)}$, and the final values.
+:::idea Draw three pictures: just before, just after, long after. The capacitor''s voltage is the same in the first two, because a tank cannot empty in no time.
 :::step Picture (a), $t = 0^-$: C is open, so the source sees $2 + 6$
 $8\ \Omega$
 :::step Current $= 12/8$
@@ -10890,6 +11307,7 @@ $v_C(\infty) = 0$, all currents $= 0$
 :::answer
 $\ans{v_C(0^+) = 9\text{ V}}$, $\ans{i_C(0^+) = -1.5\text{ A}}$ (it jumped from 0), and everything ends at 0.
 Sense check: the capacitor **voltage** stayed at 9 V across the switching instant; its **current** jumped from 0 to −1.5 A. That is exactly the rule.
+:::remember **C: voltage carries over. Its current may jump.**
 ```
 
 ## An inductor when its supply is cut: the "kick"
@@ -10904,6 +11322,7 @@ A 12 V source, a switch S, a 3 Ω resistor, then an inductor $L = 2$ H in parall
 $\given{V = 12\text{ V}}$, series $\given{3\ \Omega}$, $\given{L = 2\text{ H}}$ in parallel with $\given{6\ \Omega}$; S opens at $t = 0$.
 :::find
 $\find{i_L(0^+)}$, $\find{v_L(0^+)}$ and $\find{di_L/dt}$ at $0^+$.
+:::idea The coil''s current must go on in the same way, even when the switch cuts its path. It forces itself through the 6 Ω and makes whatever voltage that needs.
 :::step Picture (a), $t = 0^-$: L is a short, so it shorts the 6 Ω; the source sees only
 $3\ \Omega$
 :::step $i_L(0^-) = 12/3$
@@ -10921,6 +11340,7 @@ $-12$ A/s
 :::answer
 $\ans{i_L(0^+) = 4\text{ A}}$, $\ans{v_L(0^+) = -24\text{ V}}$, $\ans{di_L/dt = -12\text{ A/s}}$ (the current starts to fall).
 Look at what happened: $v_L$ jumped from 0 to −24 V, **twice the supply voltage**. The current in the 6 Ω jumped from 0 to 4 A.
+:::remember **L: current carries over. Its voltage may jump: the spark.**
 ```
 
 This is the **inductive kick**. The inductor insists on keeping its current, and it raises whatever voltage is needed to push that current through the only path left. A bigger resistor in that path means a bigger voltage. With **no** path at all (a switch simply opening an inductive circuit), the voltage rises until the air across the switch contacts breaks down: that is the spark you see when you pull the plug of a running motor. It is also why relay coils have a diode across them, and how a car''s ignition coil makes a spark from a 12 V battery.
@@ -10933,6 +11353,7 @@ A unit step voltage (0 before $t = 0$, 1 V after) is applied to a series R–L c
 $\given{v = 1\text{ V}}$ for $t > 0$; $\given{i_L(0^-) = 0}$.
 :::find
 The voltage across R at $0^+$, and the steady state.
+:::idea At the first moment the coil lets nothing through, so the resistor has no voltage and the coil has all of it. Later it is just a wire.
 :::step Continuity of the inductor current
 $i(0^+) = i(0^-) = 0$
 :::step $v_R(0^+) = R\times i(0^+) = R\times0$
@@ -10945,6 +11366,7 @@ $i(\infty) = 1/R$
 $1$ V and $0$ V
 :::answer
 $\ans{v_R(0^+) = 0}$. Three more facts: the current **cannot oscillate** (oscillation needs both L and C, topic 3); it does **not** fall back to zero (it settles at $1/R$); and the inductor ends up storing $\tfrac12L(1/R)^2$, which is not zero.
+:::remember **L: first a gap, at last a wire.**
 ```
 
 ```example Final voltage of a capacitor (a divider)
@@ -10953,6 +11375,7 @@ A 20 V source is connected through a switch and a 10 Ω series resistor to a 10 
 $\given{V = 20\text{ V}}$, series $\given{10\ \Omega}$, parallel $\given{10\ \Omega}$ and $\given{C = 20\ \mu\text{F}}$; $v_C(0^-) = 0$.
 :::find
 The source current at $0^+$ and $\find{v_C(\infty)}$.
+:::idea At the first moment the empty capacitor is a wire and even shorts the resistor beside it. At the end it is full, a gap, and the two resistors just share the voltage.
 :::step $t = 0^+$: the uncharged C is a short; it also shorts the parallel 10 Ω, so the source sees only
 $10\ \Omega$
 :::step Source current at $0^+$ $= 20/10$
@@ -10963,6 +11386,7 @@ $v_C = 20\times\dfrac{10}{10 + 10}$
 $20\times0.5 = 10$ V
 :::answer
 $\ans{i(0^+) = 2\text{ A}}$, $\ans{v_C(\infty) = 10\text{ V}}$. Trap: 20 V forgets the parallel resistor; 0 V is the value at $0^+$, not at $\infty$. (Topic 2 finds how fast it gets there: the time constant is 100 µs.)
+:::remember **Empty C: first a wire, at last a gap.**
 ```
 
 ```example Both stores at once (harder)
@@ -10971,6 +11395,7 @@ A 12 A DC current source feeds a top node, and three branches go from that node 
 $\given{I = 12\text{ A}}$; $\given{R_1 = 3\ \Omega}$ with L; $\given{R_2 = 1\ \Omega}$ with C; K with $\given{R_3 = 6\ \Omega}$.
 :::find
 $\find{v_L(0^+)}$.
+:::idea Each store keeps one thing over the switching: the coil its current, the capacitor its voltage. Find these two before, then draw the picture just after and use KCL and KVL.
 :::step $t = 0^-$: C open (branch 2 carries nothing), L short; 12 A splits between 3 Ω and 6 Ω. $i_L = 12\times\dfrac{6}{3 + 6}$
 $12\times\dfrac{6}{9} = 8$ A
 :::step Node voltage $= 8\times3$
@@ -10985,6 +11410,7 @@ $28$ V
 $28 - 24 = 4$ V
 :::answer
 $\ans{v_L(0^+) = 4\text{ V}}$. Trap: "an inductor is a short in DC, so $v_L = 0$". That was true only **before** switching. At $0^+$ the inductor is a current source, and its voltage can be anything.
+:::remember **Before: i_L and v_C. After: everything else.**
 ```
 
 ## Current from voltage, voltage from current: the integral forms
@@ -11004,12 +11430,14 @@ A voltage $v(t) = 12t^2$ V ($t$ in seconds) is applied across a 1 H inductor tha
 $\given{v_L = 12t^2\text{ V}}$, $\given{L = 1\text{ H}}$, $\given{i(0) = 0}$.
 :::find
 $\find{i(t)}$.
+:::idea The coil''s current is the area under its voltage. For t² the area is t³/3.
 :::step Integrate: $\int_0^t12t^2\,dt = 12\times\dfrac{t^3}{3}$
 $4t^3$
 :::step Divide by $L = 1$ and add $i(0) = 0$
 $4t^3$
 :::answer
 $\ans{i(t) = 4t^3\text{ A}}$. Check by differentiating back: $L\,di/dt = 1\times12t^2$ ✓.
+:::remember **i = i₀ + area/L.**
 ```
 
 ## The slopes at $t = 0^+$
@@ -11030,6 +11458,7 @@ A 10 V DC source is switched onto a series circuit of $R = 2\ \Omega$ and $L = 0
 $\given{V = 10\text{ V}}$, $\given{R = 2\ \Omega}$, $\given{L = 0.5\text{ H}}$, $i(0^-) = 0$.
 :::find
 $\find{di/dt}$ at $0^+$.
+:::idea At the first instant no current flows yet, so the resistor takes nothing and the coil feels the whole 10 V.
 :::step $i(0^+) = 0$, so the drop on R
 $v_R(0^+) = 2\times0 = 0$
 :::step KVL: $v_L(0^+) = 10 - 0$
@@ -11038,6 +11467,7 @@ $10$ V
 $20$ A/s
 :::answer
 $\ans{20\text{ A/s}}$. In symbols this is $V/L$: at the first instant R plays no part, because no current flows through it yet.
+:::remember **Starting slope: V/L.**
 ```
 
 ```example dv/dt of a capacitor at switching
@@ -11046,12 +11476,14 @@ An uncharged 10 µF capacitor in series with 1 kΩ is switched onto 5 V.
 $\given{V = 5\text{ V}}$, $\given{R = 1000\ \Omega}$, $\given{C = 10\ \mu\text{F}}$, $v_C(0^-) = 0$.
 :::find
 $\find{dv_C/dt}$ at $0^+$.
+:::idea The same story turned round: the empty capacitor takes no voltage, so the resistor alone fixes the current, and the current fixes the slope.
 :::step $0^+$: C is a short, so $i(0^+) = 5/1000$
 $5\times10^{-3}$ A
 :::step $\dfrac{dv_C}{dt} = \dfrac{i_C}{C} = \dfrac{5\times10^{-3}}{10\times10^{-6}}$
 $500$ V/s
 :::answer
 $\ans{500\text{ V/s}}$, which is $V/(RC)$ in symbols.
+:::remember **Starting slope: V/RC.**
 ```
 
 ### The second derivative
@@ -11070,6 +11502,7 @@ Same circuit as the di/dt example: $V = 10$ V, $R = 2\ \Omega$, $L = 0.5$ H.
 $\given{\dfrac{di}{dt}(0^+) = 20\text{ A/s}}$ (from before).
 :::find
 $\find{\dfrac{d^2i}{dt^2}}$ at $0^+$.
+:::idea As the current grows, the resistor takes more and the coil gets less, so the climb slows down. That slowing is the second derivative, and it is negative.
 :::step $R/L = 2/0.5$
 $4$ per second
 :::step $\dfrac{d^2i}{dt^2} = -\dfrac RL\times\dfrac{di}{dt} = -4\times20$
@@ -11078,6 +11511,7 @@ $-80$ A/s²
 $-20/0.25 = -80$ A/s² ✓
 :::answer
 $\ans{-80\text{ A/s}^2}$.
+:::remember **i″ = −(R/L)·i′.**
 ```
 
 ## When the continuity rules break (ideal circuits only)
@@ -11237,6 +11671,7 @@ A 10 V source charges an uncharged 5 µF capacitor through 2 kΩ.
 $\given{V = 10\text{ V}}$, $\given{R = 2000\ \Omega}$, $\given{C = 5\ \mu\text{F}}$.
 :::find
 $\find{\tau}$, the starting current, $v_C$ at 10 ms and at 50 ms.
+:::idea The fuller the tank, the slower it fills. In one τ it does 63% of the way that is left, after five it is as good as full.
 :::step $\tau = RC = 2000\times5\times10^{-6}$
 $10\,000\times10^{-6} = 0.01$ s $= 10$ ms
 :::step Starting current $= V/R = 10/2000$
@@ -11247,6 +11682,7 @@ $6.32$ V
 $9.93$ V
 :::answer
 $\ans{\tau = 10\text{ ms}}$, $\ans{i(0) = 5\text{ mA}}$, $\ans{6.32\text{ V}}$ and $\ans{9.93\text{ V}}$. Sense check: after 5τ it is "practically full" ✓.
+:::remember **τ = RC. 1τ: 63%, 3τ: 95%, 5τ: 99%.**
 ```
 
 ## Discharging a capacitor
@@ -11290,6 +11726,7 @@ A 12 V source is switched onto $R = 4\ \Omega$ in series with $L = 2$ H.
 $\given{V = 12\text{ V}}$, $\given{R = 4\ \Omega}$, $\given{L = 2\text{ H}}$, $i(0^-) = 0$.
 :::find
 $\find{\tau}$, the final current, and $i$ and $v_L$ at $t = 1$ s.
+:::idea A heavy cart picks up speed: quickly at first, then towards its final speed. The final value is where the coil is just a wire.
 :::step $\tau = L/R = 2/4$
 $0.5$ s
 :::step Final current $= V/R = 12/4$
@@ -11304,6 +11741,7 @@ $2.59$ A
 $1.62$ V
 :::answer
 $\ans{\tau = 0.5\text{ s}}$, $\ans{i(1\text{ s}) = 2.59\text{ A}}$, $\ans{v_L = 1.62\text{ V}}$. KVL check: $4\times2.59 + 1.62 = 10.36 + 1.62 = 11.98 \approx 12$ V ✓.
+:::remember **τ = L/R: large R is quicker.**
 ```
 
 ## One formula for every first-order circuit
@@ -11348,6 +11786,7 @@ In topic 1 (the inductor kick), $L = 2$ H carried 4 A and, after the switch open
 $\given{i_L(0^+) = 4\text{ A}}$, $\given{v_L(0^+) = -24\text{ V}}$, $L = 2$ H, only the 6 Ω left in the loop.
 :::find
 $\find{i_L(t)}$ and $\find{v_L(t)}$.
+:::idea With no source left everything dies out to 0, and all things in the circuit with the same τ.
 :::step Final values: no source left
 $i_L(\infty) = 0$, $v_L(\infty) = 0$
 :::step $R_{th}$ seen by L (the switch is open, so the 3 Ω is cut off)
@@ -11360,6 +11799,7 @@ $4e^{-3t}$ A
 $-24e^{-3t}$ V
 :::answer
 $\ans{i_L = 4e^{-3t}\text{ A}}$, $\ans{v_L = -24e^{-3t}\text{ V}}$. Check: $L\,di_L/dt = 2\times(-12e^{-3t}) = -24e^{-3t}$ ✓. And $v_L$ started from its $0^+$ value −24 V, **not** from its $0^-$ value 0.
+:::remember **Only start, end and τ are needed.**
 ```
 
 ## Finding τ: the resistance seen by C or L
@@ -11378,6 +11818,7 @@ The circuit of the figure (the "final voltage of a capacitor" example of topic 1
 $\given{v_C(0^+) = 0}$ and $\given{v_C(\infty) = 10\text{ V}}$ (from topic 1); $\given{C = 20\ \mu\text{F}}$.
 :::find
 $\find{\tau}$ and $\find{v_C(t)}$.
+:::idea τ belongs to what the **capacitor** sees, not the source. With the source shorted, both resistors lie across it, side by side.
 :::step Source off (a wire): the two 10 Ω are both across C''s terminals, so they are in parallel. $R_{th} = \dfrac{10\times10}{10 + 10}$
 $100/20 = 5\ \Omega$
 :::step $\tau = R_{th}C = 5\times20\times10^{-6}$
@@ -11386,6 +11827,7 @@ $100\times10^{-6}$ s $= 100\ \mu$s
 $10\left(1 - e^{-t/100\,\mu\text{s}}\right)$ V
 :::answer
 $\ans{\tau = 100\ \mu\text{s}}$, $\ans{v_C(t) = 10(1 - e^{-t/100\,\mu s})\text{ V}}$. Trap: taking only the series 10 Ω gives 200 µs. The parallel 10 Ω also drains the capacitor, so it counts.
+:::remember **R in τ: seen from C, sources off.**
 ```
 
 ```example Resistance seen by an inductor
@@ -11394,6 +11836,7 @@ A 1 H inductor; looking into the circuit from its terminals (sources switched of
 $\given{L = 1\text{ H}}$; $R_{th} = 1 + (1 \parallel 1)$.
 :::find
 $\find{\tau}$.
+:::idea Stand at the coil and look in: one resistor, then two side by side.
 :::step $1 \parallel 1 = \dfrac{1\times1}{1 + 1}$
 $0.5\ \Omega$
 :::step Add the series 1 Ω
@@ -11402,6 +11845,7 @@ $R_{th} = 1.5\ \Omega$
 $0.67$ s
 :::answer
 $\ans{\tau = 2/3\text{ s}}$.
+:::remember **τ = L/R_Th.**
 ```
 
 **Several inductors or several capacitors.** If after switching there are several inductors that can be combined into one (series or parallel), combine them first. Inductors combine **like resistors** (series add; parallel: product over sum). Capacitors combine the **opposite** way (parallel add; series: product over sum). Then it is still one store, and still first order.
@@ -11412,6 +11856,7 @@ A DC current source feeds a network of inductors and resistors. After the switch
 Resistors $\given{1\ \Omega}$ and $\given{2\ \Omega}$; inductors $\given{1\text{ H}}$, $\given{1\text{ H}}$ and $\given{2\text{ H} \parallel 2\text{ H}}$, all in one loop.
 :::find
 $\find{\tau}$.
+:::idea In one loop there is one τ. First join the coils to one L, the resistors to one R.
 :::step Two parallel 2 H: $\dfrac{2\times2}{2 + 2}$
 $1$ H
 :::step Total inductance in series $= 1 + 1 + 1$
@@ -11422,6 +11867,7 @@ $3\ \Omega$
 $1$ s
 :::answer
 $\ans{\tau = 1\text{ s}}$. Trap: adding the two parallel inductors as $2 + 2 = 4$ H gives 6/3 = 2 s.
+:::remember **Coils join like resistors.**
 ```
 
 ## Switching between two sources
@@ -11432,6 +11878,7 @@ A capacitor C, with a resistor R in series, is connected to a source $V_1$ for a
 $\given{v_C(0^-) = V_1}$ (fully charged by the first source); new circuit: $V_2$, R, R, C in one loop.
 :::find
 $\find{v_C(t)}$.
+:::idea The capacitor starts from the old voltage and goes to the new one, the gap shrinking with τ.
 :::step Before: steady state, C charged to
 $v_C(0^-) = V_1$
 :::step Continuity
@@ -11446,6 +11893,7 @@ $v_C = V_2 + (V_1 - V_2)e^{-t/2RC}$
 $v_C = (V_2 - V_1)\left(1 - e^{-t/2RC}\right) + V_1$
 :::answer
 $\ans{v_C(t) = (V_2 - V_1)(1 - e^{-t/2RC}) + V_1}$. Check both ends: $t = 0$ gives $V_1$ ✓, $t = \infty$ gives $V_2$ ✓. If only one R were in the path, τ would be $RC$.
+:::remember **v = end + (start − end)e^(−t/τ).**
 ```
 
 ## How long to reach a given value?
@@ -11467,6 +11915,7 @@ How long does the capacitor of the "charging numbers" example ($\tau = 10$ ms, $
 $\given{\tau = 10\text{ ms}}$, $\given{v_C(0^+) = 0}$, $\given{v_C(\infty) = 10\text{ V}}$.
 :::find
 $\find{t}$ when $v_C = 9$ V.
+:::idea Ask how much of the gap is still open: from 10 V down to 1 V, that is a tenth. The time for this is τ · ln 10.
 :::step Starting gap $= 0 - 10$
 $-10$ V
 :::step Gap at that moment $= 9 - 10$
@@ -11477,6 +11926,7 @@ $10$
 $23$ ms
 :::answer
 $\ans{t \approx 23\text{ ms}}$ (about 2.3τ). Sense check: between τ (63 %) and 3τ (95 %) ✓.
+:::remember **t = τ ln(gap at start ÷ gap now). To 90%: 2.3τ.**
 ```
 
 ## Energy: charging a capacitor always wastes half
@@ -11499,6 +11949,7 @@ A 10 µF capacitor is charged from a 100 V battery through a resistor.
 $\given{C = 10\ \mu\text{F}}$, $\given{V = 100\text{ V}}$.
 :::find
 Energy from the source, stored, and lost.
+:::idea The battery pays the full 100 V for each coulomb, the capacitor keeps on average half of it.
 :::step $Q = CV = 10\times10^{-6}\times100$
 $10^{-3}$ C
 :::step Source energy $= QV = 10^{-3}\times100$
@@ -11509,6 +11960,7 @@ $0.05$ J
 $0.05$ J
 :::answer
 $\ans{0.1\text{ J}}$ given, $\ans{0.05\text{ J}}$ stored, $\ans{0.05\text{ J}}$ lost as heat.
+:::remember **Half stored, half lost, for any R.**
 ```
 
 ## How the exam asks it
@@ -11756,6 +12208,7 @@ A series RLC has $v_C(0^-) = 4$ V and $i(0^-) = 0$. It is switched onto a 10 V s
 $\given{v_C(0^-) = 4\text{ V}}$, $\given{i(0^-) = 0}$, $\given{V = 10\text{ V}}$, $\given{L = 2\text{ H}}$.
 :::find
 $\find{di/dt}$ at $0^+$.
+:::idea At the start the coil stops any current and the capacitor keeps its 4 V. So the coil has to take the rest, and that fixes the slope.
 :::step Continuity: $i(0^+) = 0$, so the drop on R
 $v_R = 0$
 :::step Continuity: $v_C(0^+)$
@@ -11766,6 +12219,7 @@ $6$ V
 $3$ A/s
 :::answer
 $\ans{3\text{ A/s}}$. The value of R did not matter at this instant, because no current flowed through it yet.
+:::remember **First moment: L takes what is left.**
 ```
 
 ## Solving complete problems, one of each kind
@@ -11776,6 +12230,7 @@ A series RLC with $R = 5\ \Omega$, $L = 1$ H, $C = 0.25$ F, starting from rest (
 $\given{R = 5\ \Omega}$, $\given{L = 1\text{ H}}$, $\given{C = 0.25\text{ F}}$, $\given{V = 10\text{ V}}$, at rest.
 :::find
 $\find{v_C(t)}$.
+:::idea Coil and capacitor want to swing, the resistor brakes. Compare the brake α with the swing ω₀: here the brake wins, so two dying exponentials and no overshoot.
 :::step $\alpha = R/(2L) = 5/2$
 $2.5$ /s
 :::step $\omega_0^2 = 1/(LC) = 1/0.25$
@@ -11796,6 +12251,7 @@ $-3A_2 = -10$, so $A_2 = 10/3$
 $-40/3$
 :::answer
 $\ans{v_C = 10 - \tfrac{40}{3}e^{-t} + \tfrac{10}{3}e^{-4t}\text{ V}}$. Checks: at $t = 0$, $10 - 13.33 + 3.33 = 0$ ✓; at $t = \infty$, 10 V ✓. The current $i = C\,dv_C/dt = \tfrac{10}{3}(e^{-t} - e^{-4t})$ starts at 0, rises, and dies: it never reverses, so no oscillation.
+:::remember **ζ > 1: slow, no swing.**
 ```
 
 ```example Critically damped
@@ -11804,6 +12260,7 @@ A series RLC with $R = 2\ \Omega$, $L = 1$ H, $C = 1$ F, starting from rest, is 
 $\given{R = 2\ \Omega}$, $\given{L = 1\text{ H}}$, $\given{C = 1\text{ F}}$, $\given{V = 1\text{ V}}$.
 :::find
 The type of response and $\find{v_C(t)}$.
+:::idea Brake and swing are just equal: the quickest way to the goal without overshooting. A double root brings the factor t.
 :::step Critical resistance $2\sqrt{L/C} = 2\sqrt{1/1}$
 $2\ \Omega$, equal to R: critically damped
 :::step $\alpha = R/(2L) = 2/2$
@@ -11816,6 +12273,7 @@ $1 + A_1 = 0$, so $A_1 = -1$
 $A_2 - A_1 = 0$, so $A_2 = -1$
 :::answer
 $\ans{v_C = 1 - (1 + t)e^{-t}\text{ V}}$. Check: at $t = 0$, $1 - 1 = 0$ ✓; at $t = \infty$, 1 V ✓.
+:::remember **R = 2√(L/C): critical.**
 ```
 
 ### The underdamped step response, and its overshoot
@@ -11850,6 +12308,7 @@ A series RLC with $R = 10\ \Omega$, $L = 1$ mH, $C = 10\ \mu$F is switched onto 
 $\given{R = 10\ \Omega}$, $\given{L = 10^{-3}\text{ H}}$, $\given{C = 10^{-5}\text{ F}}$.
 :::find
 The type of response, $\find{\omega_0}$, $\find{\zeta}$, $\omega_d$ and the overshoot.
+:::idea The brake is weaker than the swing: it shoots over the goal and rocks back. Only ζ decides how far.
 :::step $LC = 10^{-3}\times10^{-5}$
 $10^{-8}$
 :::step $\omega_0 = 1/\sqrt{10^{-8}}$
@@ -11868,6 +12327,7 @@ $0.163$
 $0.363$ ms
 :::answer
 $\ans{\text{underdamped},\ \zeta = 0.5}$, $\ans{\omega_0 = 10^4\text{ rad/s}}$; the capacitor voltage overshoots by about $\ans{16\ \%}$, first peak at 0.36 ms, ringing at 8660 rad/s. Cross-check: $\alpha = R/(2L) = 10/0.002 = 5000$, and $\alpha/\omega_0 = 0.5$ ✓.
+:::remember **ζ = 0.5: about 16% over.**
 ```
 
 ## The undamped LC circuit: swinging up to 2V
@@ -11884,6 +12344,7 @@ A 100 V DC source is switched onto an uncharged 1 µF capacitor in series with a
 $\given{V = 100\text{ V}}$, $\given{L = 10^{-2}\text{ H}}$, $\given{C = 10^{-6}\text{ F}}$, $R = 0$.
 :::find
 The frequency of oscillation and the largest capacitor voltage.
+:::idea Without any resistor nothing stops the swing. The capacitor goes as far beyond 100 V as it began below: up to 200 V.
 :::step $LC = 10^{-2}\times10^{-6}$
 $10^{-8}$
 :::step $\omega_0 = 1/\sqrt{10^{-8}}$
@@ -11894,6 +12355,7 @@ $1592$ Hz
 $200$ V
 :::answer
 $\ans{f \approx 1.59\text{ kHz}}$, $\ans{v_{C,\max} = 200\text{ V}}$. This is why a capacitor rated just above the supply voltage can fail in a lightly damped LC circuit.
+:::remember **LC on DC: up to twice the voltage.**
 ```
 
 ## Parallel RLC
@@ -11924,6 +12386,7 @@ A parallel RLC has $R = 500\ \Omega$, $L = 0.2$ H, $C = 5\ \mu$F.
 $\given{R = 500\ \Omega}$, $\given{L = 0.2\text{ H}}$, $\given{C = 5\times10^{-6}\text{ F}}$.
 :::find
 $\find{\alpha}$, $\find{\omega_0}$, $\find{\zeta}$, the type of response, and the R for critical damping.
+:::idea In parallel the resistor brakes by carrying current away, so a **large** R brakes little. Just the reverse of series.
 :::step $RC = 500\times5\times10^{-6}$
 $2.5\times10^{-3}$ s
 :::step $\alpha = 1/(2RC) = 1/(5\times10^{-3})$
@@ -11940,6 +12403,7 @@ $\sqrt{960\,000} = 980$ rad/s
 $0.5\times200 = 100\ \Omega$
 :::answer
 $\ans{\alpha = 200\text{ /s}}$, $\ans{\omega_0 = 1000\text{ rad/s}}$, $\ans{\zeta = 0.2}$ (underdamped). Critical damping needs $\ans{R = 100\ \Omega}$: **smaller** R gives **more** damping here. Check: $\zeta = \frac{1}{2\times500}\times200 = 0.2$ ✓.
+:::remember **Series α = R/2L, parallel α = 1/2RC.**
 ```
 
 ## State equations: the same circuit as two first-order equations
@@ -12160,6 +12624,7 @@ A series circuit with $R = 3.77\ \Omega$ and $L = 10$ mH is switched onto $v = 1
 $\given{R = 3.77\ \Omega}$, $\given{L = 0.01\text{ H}}$, $\given{\omega = 377\text{ rad/s}}$, $\given{V_m = 150\text{ V}}$.
 :::find
 $\find{\theta}$ for no DC offset and for the maximum DC offset; the size of that offset.
+:::idea The coil''s current must start at 0. If the steady current would be 0 just then, nothing more is needed. If it would be at its peak, an offset must fill the gap.
 :::step $\omega L = 377\times0.01$
 $3.77\ \Omega$
 :::step $\tan\phi = \omega L/R = 3.77/3.77$
@@ -12174,6 +12639,7 @@ $5.33\ \Omega$
 $28.1$ A
 :::answer
 No offset at $\ans{\theta = 45^\circ}$; maximum offset at $\ans{\theta = -45^\circ}$ (or 135°), starting at about 28 A. Trap: $\theta = 45^\circ$ is the angle that gives **zero** offset, not the largest.
+:::remember **θ = φ: no offset. θ = φ ± 90°: largest.**
 ```
 
 ## The doubling effect
@@ -12202,6 +12668,7 @@ A circuit with $R = 1\ \Omega$ and $\omega L = 10\ \Omega$ is switched onto a so
 $\given{R = 1\ \Omega}$, $\given{X = \omega L = 10\ \Omega}$, $\given{V_m = 100\text{ V}}$.
 :::find
 $\find{I_m}$, the worst switching angle, and the first peak.
+:::idea The offset lifts the whole wave and dies out slowly. So the first peak is the highest, nearly double if R is small.
 :::step $Z = \sqrt{1^2 + 10^2} = \sqrt{101}$
 $10.05\ \Omega$
 :::step $I_m = 100/10.05$
@@ -12218,6 +12685,7 @@ $0.730$
 $17.2$ A
 :::answer
 $\ans{I_m = 9.95\text{ A}}$; worst angle about $\ans{-5.7^\circ}$; first peak about $\ans{17.2\text{ A} = 1.73\,I_m}$. Sense check: $X/R = 10$ is large, so the factor is well above 1 but below 2 ✓.
+:::remember **First peak up to 2, usually 1.8 times.**
 ```
 
 ```example Pure inductor switched at voltage zero
@@ -12226,6 +12694,7 @@ A 0.1 H inductor (no resistance) is switched onto $v = 314\sin(314t)$, that is, 
 $\given{L = 0.1\text{ H}}$, $\given{V_m = 314\text{ V}}$, $\given{\omega = 314\text{ rad/s}}$, $\theta = 0$, $R = 0$.
 :::find
 $\find{i(t)}$ and its largest value.
+:::idea At a voltage zero the push in the first half wave is all in one direction, and nothing removes the current again. So it swings between 0 and twice the peak.
 :::step With $R = 0$: $i = \dfrac1L\int_0^tv\,dt = \dfrac{1}{0.1}\int_0^t314\sin(314t)\,dt$
 $10\times314\times\dfrac{1 - \cos314t}{314}$
 :::step Simplify
@@ -12234,6 +12703,7 @@ $i = 10(1 - \cos314t)$ A
 $10\times2 = 20$ A
 :::answer
 $\ans{i = 10(1 - \cos314t)\text{ A}}$, swinging between 0 and $\ans{20\text{ A}}$, never negative. The normal peak is $V_m/(\omega L) = 314/31.4 = 10$ A, so the peak is exactly **doubled**, and the 10 A offset never dies (with $R = 0$, $\tau = L/R$ is infinite). Closing at the voltage peak instead ($\theta = 90^\circ = \phi$) would give $i = 10\sin314t$: no offset at all.
+:::remember **L switched at voltage zero: double. At voltage peak: normal.**
 ```
 
 ## Why breakers have a "making current" rating
@@ -12254,10 +12724,12 @@ A breaker has a symmetrical breaking current of 20 kA (rms).
 $\given{I = 20\text{ kA rms}}$.
 :::find
 Its rated making current.
+:::idea If a breaker closes on a fault, it feels the first, offset peak. So its making current is given as a peak: rms × √2 × 1.8.
 :::step Making $= 2.55\times20$
 $51$ kA (peak)
 :::answer
 $\ans{51\text{ kA peak}}$. Equivalently, $1.8\times\sqrt2\times20 = 1.8\times28.3 = 51$ kA ✓.
+:::remember **Making = 2.55 × breaking.**
 ```
 
 ## The same idea elsewhere
@@ -12470,6 +12942,7 @@ $v(t) = V_m\sin(\omega t + \theta)$, $\omega = 2\pi f$, $T = 1/f$.
 230 V, 50 Hz mains.
 :::given $\given{V = 230\ \text{V (rms)}},\ \given{f = 50\ \text{Hz}}$
 :::find $\find{V_m}$, $\find{V_{avg}}$, $\find{\omega}$
+:::idea 230 V is the heating value. The wire really goes up to 325 V, 50 times a second.
 :::step Peak $= \sqrt2\times$ rms
 $V_m = 1.414\times230 = 325\ \text{V}$
 :::step Half-cycle average $= 0.637\times$ peak
@@ -12477,6 +12950,7 @@ $V_{avg} = 0.637\times325 = 207\ \text{V}$
 :::step Angular frequency
 $\omega = 2\times3.1416\times50 = 314\ \text{rad/s}$
 :::answer $\ans{V_m = 325\ \text{V},\ V_{avg} = 207\ \text{V},\ \omega = 314\ \text{rad/s}}$. Sense check: $207/230 = 0.9$, the average-to-rms ratio ✓.
+:::remember **Peak = 1.414 · rms, mean = 0.9 · rms.**
 ```
 
 ## The rotating arrow: where phasors come from
@@ -12530,6 +13004,7 @@ Multiply: lengths multiply, angles add. Divide: lengths divide, angles subtract.
 ```example Writing a current phasor (GATE 2011)
 :::given $\given{v = 100\sqrt2\cos(100\pi t)}$ V (reference), $\given{i = 10\sqrt2\sin(100\pi t + 45^\circ)}$ A
 :::find The current phasor $\find{\mathbf I}$
+:::idea Angles can only be compared if both are cosines (or both sines). A sine is a cosine that comes 90° later.
 :::step Voltage is a cosine, so turn the current into a cosine: $\sin x = \cos(x - 90^\circ)$
 $\sin(100\pi t + 45^\circ) = \cos(100\pi t + 45^\circ - 90^\circ)$
 :::step Simplify the angle
@@ -12537,12 +13012,14 @@ $\cos(100\pi t - 45^\circ)$
 :::step RMS magnitude $=$ peak $\div\sqrt2$
 $10\sqrt2/\sqrt2 = 10\ \text{A}$
 :::answer $\ans{\mathbf I = 10\angle-45^\circ\ \text{A}}$. The current lags the voltage by 45°, so the load is R–L. Trap: forgetting the −90° gives $+45^\circ$; forgetting rms gives $10\sqrt2$.
+:::remember **sin x = cos(x − 90°). Phasor length = rms.**
 ```
 
 ```example Adding two voltages with arrows
 Two voltages in series: $v_1 = 100\sqrt2\cos\omega t$ and $v_2 = 100\sqrt2\cos(\omega t - 90^\circ)$.
 :::given $\given{\mathbf V_1 = 100\angle0^\circ}$, $\given{\mathbf V_2 = 100\angle-90^\circ}$ (rms)
 :::find The total $\find{v = v_1 + v_2}$
+:::idea Two swings that are not in step do not add like numbers, but like two walks: 100 m east, then 100 m south.
 :::step Rectangular form of each
 $\mathbf V_1 = 100 + j0, \quad \mathbf V_2 = 0 - j100$
 :::step Add across parts and up parts
@@ -12554,6 +13031,7 @@ $\tan^{-1}(-100/100) = -45^\circ$
 :::step Back to time: peak $= 141.4\times\sqrt2$
 $v = 200\cos(\omega t - 45^\circ)\ \text{V}$
 :::answer $\ans{\mathbf V = 141.4\angle-45^\circ\ \text{V}}$. A meter on the pair reads 141.4 V, **not** 100 + 100 = 200 V: the two are 90° apart.
+:::remember **Add as arrows, not as numbers.**
 ```
 
 ## Why $d/dt$ becomes $j\omega$
@@ -12618,11 +13096,13 @@ Series: $Z = Z_1 + Z_2 + \ldots$; parallel: $\dfrac1Z = \dfrac1{Z_1} + \dfrac1{Z
 A capacitor offers 5 Ω at 50 Hz. The frequency is lowered to 25 Hz.
 :::given $\given{X_{C1} = 5\ \Omega}$ at $\given{f_1 = 50\ \text{Hz}}$; $\given{f_2 = 25\ \text{Hz}}$
 :::find $\find{X_{C2}}$
+:::idea A capacitor opposes less the faster things change. Half the frequency: twice the opposition.
 :::step $X_C = 1/(2\pi fC)$, so $X_C\times f$ stays the same
 $X_{C2} = X_{C1}\times\dfrac{f_1}{f_2}$
 :::step Put in numbers
 $X_{C2} = 5\times\dfrac{50}{25} = 5\times2$
 :::answer $\ans{X_{C2} = 10\ \Omega}$. Lower frequency, slower change, less current, more opposition ✓. Trap: an inductor would go the other way (2.5 Ω).
+:::remember **X_C ∝ 1/f, X_L ∝ f.**
 ```
 
 ## Series and parallel impedances; admittance
@@ -12655,6 +13135,7 @@ $G = 1/R$ only when $X = 0$.
 A coil has $\mathbf Z = 3 + j4\ \Omega$.
 :::given $\given{R = 3\ \Omega},\ \given{X = 4\ \Omega}$
 :::find $\find{\mathbf Y = G + jB}$
+:::idea Admittance is "how easily". Turn the complex number over: top and bottom times the conjugate; the sign of j changes.
 :::step $R^2 + X^2$
 $9 + 16 = 25$
 :::step $G = R/25$
@@ -12662,12 +13143,14 @@ $3/25 = 0.12\ \text{S}$
 :::step $B = -X/25$
 $-4/25 = -0.16\ \text{S}$
 :::answer $\ans{\mathbf Y = 0.12 - j0.16\ \text{S}}$. Check: $|\mathbf Y| = \sqrt{0.0144 + 0.0256} = 0.2 = 1/|\mathbf Z| = 1/5$ ✓. Note $G = 0.12 \ne 1/3$.
+:::remember **Y = (R − jX)/|Z|².** So G is not simply 1/R.
 ```
 
 ```example Total impedance from branch currents (APDCL 2023)
 A voltage $(3 + j4)$ V is applied across two parallel impedances. The branch currents are $(1 + j1)$ A and $(0.2 - j0.6)$ A.
 :::given $\given{\mathbf V = 3 + j4\ \text{V}}$, $\given{\mathbf I_1 = 1 + j1}$, $\given{\mathbf I_2 = 0.2 - j0.6}$ A
 :::find Total impedance $\find{\mathbf Z}$
+:::idea Side by side the branch currents add. Then Z is just total voltage over total current, as with DC, only with arrows.
 :::step KCL: add the branch currents (across parts, then up parts)
 $\mathbf I = (1 + 0.2) + j(1 - 0.6) = 1.2 + j0.4\ \text{A}$
 :::step $\mathbf Z = \mathbf V/\mathbf I$: multiply top and bottom by the conjugate $1.2 - j0.4$
@@ -12681,6 +13164,7 @@ $5.2 + j3.6$
 :::step Divide by 1.6
 $3.25 + j2.25\ \Omega$
 :::answer $\ans{\mathbf Z = 3.25 + j2.25\ \Omega}$. Sense check: $|\mathbf V| = 5$ V, $|\mathbf I| = 1.265$ A, $5/1.265 = 3.95$, and $\sqrt{3.25^2 + 2.25^2} = 3.95$ ✓. Trap: adding the impedances of the branches instead of their currents.
+:::remember **Divide: multiply by the conjugate below.**
 ```
 
 ## Phasor diagrams of RL, RC and RLC circuits
@@ -12713,6 +13197,7 @@ Voltages across R and C (or L) do **not** add arithmetically: they are 90° apar
 A series circuit has $R = 30\ \Omega$, $X_L = 80\ \Omega$, $X_C = 40\ \Omega$ across a 100 V (rms) supply.
 :::given $\given{R = 30},\ \given{X_L = 80},\ \given{X_C = 40}\ \Omega$; $\given{V = 100\ \text{V}}$
 :::find $\find{I}$, the angle $\find{\phi}$, and the voltage across each part
+:::idea Coil and capacitor pull in opposite directions, so only their difference remains. With R it forms a right triangle.
 :::step Net reactance $X = X_L - X_C$
 $80 - 40 = 40\ \Omega$ (inductive)
 :::step $|\mathbf Z| = \sqrt{R^2 + X^2}$
@@ -12728,12 +13213,14 @@ $2\times80 = 160\ \text{V}$
 :::step $V_C = IX_C$
 $2\times40 = 80\ \text{V}$
 :::answer $\ans{I = 2\ \text{A lagging by } 53.13^\circ;\ V_R = 60,\ V_L = 160,\ V_C = 80\ \text{V}}$. Check with arrows: $\sqrt{60^2 + (160 - 80)^2} = \sqrt{3600 + 6400} = 100$ V ✓. The inductor has 160 V across it on a 100 V supply; adding the readings ($60 + 160 + 80 = 300$ V) is wrong.
+:::remember **Part voltages may exceed the supply: arrows.**
 ```
 
 ```example Capacitor loading a signal generator (GATE 2021)
 A generator with 50 Ω internal resistance gives 10 V peak-to-peak at 1 kHz on open circuit. A capacitor connected across its terminals brings this down to 8 V peak-to-peak. Find $C$.
 :::given $\given{R = 50\ \Omega}$, $\given{f = 1\ \text{kHz}}$, open-circuit $\given{10\ \text{V}}$, loaded $\given{8\ \text{V}}$ (both p-p)
 :::find $\find{C}$
+:::idea R and C stand at right angles, so the share is taken with Pythagoras, not with plain addition.
 :::step Picture: the 50 Ω and the capacitor form a divider; the capacitor voltage is the output. Ratio of sizes:
 $\dfrac{X_C}{|R - jX_C|} = \dfrac{8}{10} = 0.8$
 :::step $|R - jX_C| = \sqrt{50^2 + X_C^2}$ (arrows at right angles), so
@@ -12747,6 +13234,7 @@ $X_C^2 = 4444.4,\quad X_C = 66.67\ \Omega$
 :::step $C = \dfrac{1}{2\pi fX_C} = \dfrac{1}{2\times3.1416\times1000\times66.67}$
 $\dfrac{1}{418\,900} = 2.39\times10^{-6}\ \text{F}$
 :::answer $\ans{C = 2.39\ \mu\text{F}}$. Trap: an ordinary divider $X_C/(50 + X_C) = 0.8$ gives $X_C = 200\ \Omega$, which is wrong because R and C are 90° apart. Peak-to-peak or rms does not matter here: only the ratio is used.
+:::remember **|V_C|/V = X_C/√(R² + X_C²).**
 ```
 
 ## KCL, KVL, node, mesh and Thevenin with phasors
@@ -12770,6 +13258,7 @@ We now solve **one circuit with two methods**, so you can see they agree. A 10 V
 ```example Node voltage method
 :::given $\given{\mathbf V_s = 10\angle0^\circ\ \text{V}}$; $\given{2\ \Omega}$ series; $\given{-j4\ \Omega}$ and $\given{4\ \Omega}$ from node $a$ to the reference
 :::find The node voltage $\find{\mathbf V_a}$
+:::idea The same KCL as in DC, only the resistances are complex numbers. Clear the fractions, collect, divide.
 :::step KCL at node $a$: currents leaving through the three branches add to zero
 $\dfrac{\mathbf V_a - 10}{2} + \dfrac{\mathbf V_a}{-j4} + \dfrac{\mathbf V_a}{4} = 0$
 :::step Use $\dfrac{1}{-j} = j$, so $\dfrac{\mathbf V_a}{-j4} = \dfrac{j\mathbf V_a}{4}$; multiply every term by 4
@@ -12783,6 +13272,7 @@ $\mathbf V_a = 6 - j2\ \text{V}$
 :::step Polar form: $\sqrt{36 + 4}$, $\tan^{-1}(-2/6)$
 $6.32\angle-18.4^\circ\ \text{V}$
 :::answer $\ans{\mathbf V_a = 6 - j2 = 6.32\angle-18.4^\circ\ \text{V}}$. Sense check: smaller than 10 V and lagging a little, as a divider with a capacitor should be ✓.
+:::remember **1/(−j) = +j.**
 ```
 
 Suppose we want to study the **load** (the 4 Ω) for many values. Thevenin''s theorem replaces everything else by one source $\mathbf V_{th}$ in series with one impedance $\mathbf Z_{th}$, exactly as in Chapter 4.
@@ -12792,6 +13282,7 @@ Suppose we want to study the **load** (the 4 Ω) for many values. Thevenin''s th
 ```example Thevenin equivalent
 :::given The node-method circuit; the 4 Ω is the load
 :::find $\find{\mathbf V_{th}}$, $\find{\mathbf Z_{th}}$, then $\mathbf V_a$ again
+:::idea Cut out the load, find the open voltage and the impedance looking in, then put it back.
 :::step Remove the load. Open-circuit voltage = divider of 2 Ω and $-j4$
 $\mathbf V_{th} = 10\times\dfrac{-j4}{2 - j4}$
 :::step Multiply top and bottom by $2 + j4$; denominator $4 + 16 = 20$
@@ -12809,6 +13300,7 @@ $\text{top} = 179.2 + j25.6 - j89.6 + 12.8 = 192 - j64$
 :::step Divide by 32
 $\mathbf V_a = 6 - j2\ \text{V}$
 :::answer $\ans{\mathbf V_{th} = 8 - j4\ \text{V},\ \ \mathbf Z_{th} = 1.6 - j0.8\ \Omega}$, and $\mathbf V_a = 6 - j2$ V, the same as the node method ✓. Lesson 2 uses this Thevenin circuit for maximum power transfer.
+:::remember **AC Thevenin = DC Thevenin with Z.**
 ```
 
 Now a two-loop circuit for the mesh method. A 10 V source drives mesh 1 through 2 Ω; an inductor of $j2\ \Omega$ is shared by the two meshes; mesh 2 also has a capacitor of $-j2\ \Omega$ and a 2 Ω load.
@@ -12818,6 +13310,7 @@ Now a two-loop circuit for the mesh method. A 10 V source drives mesh 1 through 
 ```example Mesh current method
 :::given $\given{\mathbf V_s = 10\angle0^\circ}$ V; mesh 1: $\given{2\ \Omega}$ and shared $\given{j2\ \Omega}$; mesh 2: shared $\given{j2}$, $\given{-j2\ \Omega}$, $\given{2\ \Omega}$
 :::find Mesh currents $\find{\mathbf I_1}$, $\find{\mathbf I_2}$ (both clockwise)
+:::idea Two windows, two currents. The coil in the middle is shared, so its impedance goes with the difference.
 :::step KVL mesh 1: own impedances × $\mathbf I_1$, minus shared × $\mathbf I_2$
 $(2 + j2)\mathbf I_1 - j2\,\mathbf I_2 = 10$
 :::step KVL mesh 2 (no source): own impedances $j2 - j2 + 2 = 2$
@@ -12831,6 +13324,7 @@ $\mathbf I_1 = \dfrac{10(4 - j2)}{20} = 2 - j1\ \text{A}$
 :::step $\mathbf I_2 = j(2 - j1)$
 $\mathbf I_2 = j2 + 1 = 1 + j2\ \text{A}$
 :::answer $\ans{\mathbf I_1 = 2 - j1 = 2.24\angle-26.6^\circ\ \text{A},\ \ \mathbf I_2 = 1 + j2 = 2.24\angle63.4^\circ\ \text{A}}$. Check: the shared inductor carries $\mathbf I_1 - \mathbf I_2 = 1 - j3$, so its voltage is $j2(1 - j3) = 6 + j2$ V. The same voltage must push $\mathbf I_2$ through $2 - j2$: $(2 - j2)(1 + j2) = 2 + j4 - j2 + 4 = 6 + j2$ ✓.
+:::remember **Own Z plus, shared Z minus.**
 ```
 
 ```watchout
@@ -13112,6 +13606,7 @@ $$P = \frac{V_mI_m}{2}\cos\phi = V_{rms}I_{rms}\cos\phi, \qquad \phi = \theta_v 
 $v = 200\cos(\omega t + 30^\circ)$ V and $i = 10\cos(\omega t - 30^\circ)$ A.
 :::given $\given{V_m = 200\ \text{V}},\ \given{\theta_v = 30^\circ}$; $\given{I_m = 10\ \text{A}},\ \given{\theta_i = -30^\circ}$
 :::find Average power $\find{P}$, and the largest and smallest $p$
+:::idea Power swings up and down twice in each cycle around its mean. The angle between voltage and current decides how large this mean is.
 :::step $\phi = \theta_v - \theta_i$
 $30^\circ - (-30^\circ) = 60^\circ$
 :::step $\dfrac{V_mI_m}{2}$
@@ -13123,6 +13618,7 @@ $500 + 1000 = 1500\ \text{W}$
 :::step Smallest when the cosine is $-1$
 $500 - 1000 = -500\ \text{W}$
 :::answer $\ans{P = 500\ \text{W}}$; $p$ swings between 1500 W and −500 W. For part of each cycle the load returns energy to the source. Trap: $V_mI_m/2 = 1000$ is the apparent power, not the real power.
+:::remember **P = ½V_mI_m cos φ; swing ± ½V_mI_m.**
 ```
 
 ## The three special cases: R, L and C alone
@@ -13145,11 +13641,13 @@ $500 - 1000 = -500\ \text{W}$
 A current of 5 A (rms) flows through $\mathbf Z = 6 + j8\ \Omega$.
 :::given $\given{I = 5\ \text{A}}$, $\given{R = 6\ \Omega}$, $\given{X = 8\ \Omega}$
 :::find Real power $\find{P}$
+:::idea Coils and capacitors borrow energy and give it back. Only the resistor keeps it.
 :::step Only the resistive part takes average power: $P = I^2R$
 $5^2\times6 = 25\times6$
 :::step Multiply
 $150\ \text{W}$
 :::answer $\ans{P = 150\ \text{W}}$. Check the long way: $|\mathbf Z| = 10\ \Omega$, $V = 5\times10 = 50$ V, $\cos\phi = R/|\mathbf Z| = 0.6$, $P = 50\times5\times0.6 = 150$ W ✓.
+:::remember **P = I²R, with rms I.**
 ```
 
 ## Splitting the current: real, reactive and apparent power
@@ -13198,6 +13696,7 @@ The first part is a one-way flow, like the resistor''s. The second part is pure 
 A load draws 10 A at 230 V with a power factor of 0.8 lagging.
 :::given $\given{V = 230\ \text{V}},\ \given{I = 10\ \text{A}},\ \given{\cos\phi = 0.8}$ lagging
 :::find $\find{S}$, $\find{P}$, $\find{Q}$
+:::idea S is the whole glass, P the drink, Q the foam. They form a right triangle.
 :::step $S = VI$
 $230\times10 = 2300\ \text{VA}$
 :::step $P = S\cos\phi$
@@ -13207,12 +13706,14 @@ $0.6$
 :::step $Q = S\sin\phi$
 $2300\times0.6 = 1380\ \text{VAR}$
 :::answer $\ans{S = 2300\ \text{VA},\ P = 1840\ \text{W},\ Q = 1380\ \text{VAR}}$ (inductive). Check: $\sqrt{1840^2 + 1380^2} = 2300$ ✓. In a multiple-choice question all three numbers appear as options; the real power is 1840 W.
+:::remember **pf 0.8 ↔ 0.6: the 3-4-5 triangle.**
 ```
 
 ```example Current from P and Q
 A 200 V (rms) source supplies 600 W and 800 VAR.
 :::given $\given{V = 200\ \text{V}},\ \given{P = 600\ \text{W}},\ \given{Q = 800\ \text{VAR}}$
 :::find Current $\find{I}$ and power factor
+:::idea P and Q stand at right angles, so first find S by Pythagoras; S gives the current.
 :::step $S = \sqrt{P^2 + Q^2} = \sqrt{360\,000 + 640\,000}$
 $\sqrt{1\,000\,000} = 1000\ \text{VA}$
 :::step $I = S/V$
@@ -13220,6 +13721,7 @@ $1000/200 = 5\ \text{A}$
 :::step $\cos\phi = P/S$
 $600/1000 = 0.6$
 :::answer $\ans{I = 5\ \text{A at pf } 0.6\ \text{lagging}}$ (lagging since $Q > 0$). Trap: $(600 + 800)/200 = 7$ A adds $P$ and $Q$ as if they were in step; they are at right angles.
+:::remember **Never add W and VAR.**
 ```
 
 ## Why a low power factor is bad, and how to correct it
@@ -13251,6 +13753,7 @@ A capacitor on voltage $V$ takes current $V/X_C = V\omega C$, so it supplies $Q_
 A 10 kW load works at pf 0.6 lagging on 230 V, 50 Hz. Find the capacitor that raises the pf to 0.9 lagging, and the line current before and after.
 :::given $\given{P = 10\ \text{kW}},\ \given{\cos\phi_1 = 0.6},\ \given{\cos\phi_2 = 0.9},\ \given{V = 230\ \text{V}},\ \given{f = 50\ \text{Hz}}$
 :::find $\find{Q_C}$, $\find{C}$, $\find{I_1}$, $\find{I_2}$
+:::idea The useful kW stay. The capacitor supplies part of the kVAR on the spot, so the line need not bring them.
 :::step $\tan\phi_1$: for pf 0.6, $\sin\phi_1 = 0.8$
 $\tan\phi_1 = 0.8/0.6 = 1.333$
 :::step $\tan\phi_2$: for pf 0.9, $\sin\phi_2 = \sqrt{1 - 0.81} = 0.436$
@@ -13266,6 +13769,7 @@ $10\,000/(230\times0.6) = 10\,000/138 = 72.5\ \text{A}$
 :::step $I_2 = P/(V\cos\phi_2)$
 $10\,000/(230\times0.9) = 10\,000/207 = 48.3\ \text{A}$
 :::answer $\ans{Q_C = 8.49\ \text{kVAR},\ C \approx 511\ \mu\text{F}}$; the line current falls from 72.5 A to 48.3 A for the same 10 kW. Line losses fall to $(48.3/72.5)^2 = 0.44$ of before.
+:::remember **Q_C = P(tan φ₁ − tan φ₂).**
 ```
 
 ## Balanced three-phase power: a first look
@@ -13306,17 +13810,20 @@ $\phi$ is the angle between **phase** voltage and **phase** current (the load im
 A balanced three-phase load takes 10 kW at pf 0.8 from a 400 V (line) supply.
 :::given $\given{P = 10\,000\ \text{W}},\ \given{V_L = 400\ \text{V}},\ \given{\cos\phi = 0.8}$
 :::find Line current $\find{I_L}$
+:::idea Three phases share the work. With line values the factor is √3.
 :::step $I_L = \dfrac{P}{\sqrt3V_L\cos\phi}$; denominator
 $1.732\times400\times0.8 = 554.3$
 :::step Divide
 $10\,000/554.3 = 18.0\ \text{A}$
 :::answer $\ans{I_L = 18.0\ \text{A}}$. Trap: using $3V_LI_L\cos\phi$ gives 10.4 A (wrong); $\sqrt3V_LI_L$ without $\cos\phi$ is the apparent power (12.5 kVA here).
+:::remember **P = √3 V_L I_L cos φ.**
 ```
 
 ```example Star or delta?
 Three 40 Ω resistors on a 400 V three-phase supply.
 :::given $\given{R = 40\ \Omega}$ each, $\given{V_L = 400\ \text{V}}$
 :::find Total power in star and in delta
+:::idea In delta each resistor gets the full 400 V, in star only 231 V. The square of √3 is 3.
 :::step Star: each resistor gets $400/\sqrt3$
 $230.9\ \text{V}$
 :::step Star: $P_Y = 3\times230.9^2/40 = 3\times53\,333/40$
@@ -13324,6 +13831,7 @@ $3\times1333 = 4000\ \text{W}$
 :::step Delta: each resistor gets 400 V; $P_\Delta = 3\times400^2/40$
 $3\times4000 = 12\,000\ \text{W}$
 :::answer $\ans{P_Y = 4\ \text{kW},\ P_\Delta = 12\ \text{kW}}$: delta takes 3 times as much ✓. This is why a star-delta starter starts a motor in star (less current and torque), then switches to delta.
+:::remember **P_Δ = 3 P_Y.**
 ```
 
 ## Maximum power transfer in AC
@@ -13362,6 +13870,7 @@ At the conjugate match the efficiency is only 50 %: the source''s $R_{th}$ waste
 Lesson 1 found $\mathbf V_{th} = 8 - j4$ V and $\mathbf Z_{th} = 1.6 - j0.8\ \Omega$. Its 4 Ω load took 10 W.
 :::given $\given{\mathbf V_{th} = 8 - j4\ \text{V}}$, $\given{\mathbf Z_{th} = 1.6 - j0.8\ \Omega}$
 :::find The best load $\find{\mathbf Z_L}$ and $\find{P_{max}}$; the best pure resistance and its power
+:::idea The best load cancels the reactance and equals the resistance. If only a resistor is allowed, take the size of Z.
 :::step $|\mathbf V_{th}|^2 = 8^2 + 4^2$
 $64 + 16 = 80$
 :::step Conjugate match
@@ -13375,6 +13884,7 @@ $12.13$
 :::step $P = 80\times1.79/12.13$
 $143.1/12.13 = 11.8\ \text{W}$
 :::answer $\ans{\mathbf Z_L = 1.6 + j0.8\ \Omega,\ P_{max} = 12.5\ \text{W}}$; the best pure resistance (1.79 Ω) gets 11.8 W, and the 4 Ω got 10 W. The order 12.5 > 11.8 > 10 makes sense: the conjugate load is the best possible ✓.
+:::remember **Conjugate: V²/4R. Pure R: |Z|.**
 ```
 
 ## Lamps in series
@@ -13393,6 +13903,7 @@ A **higher**-wattage lamp (same rated voltage) has a **lower** resistance. (We t
 ```example 40 W and 60 W bulbs in series
 :::given Two bulbs rated $\given{40\ \text{W}}$ and $\given{60\ \text{W}}$ (same rated voltage $V$) connected in series across $V$.
 :::find Which is brighter, and the total power.
+:::idea In a row both have the same current, so the larger resistance, the weaker bulb, glows brighter. Together they take less than either alone.
 :::step Resistances $R = V^2/P$
 $R_{40} = \dfrac{V^2}{40}$, $R_{60} = \dfrac{V^2}{60}$, so $R_{40}$ is larger
 :::step Same current in series: power $I^2R$ is larger in the larger $R$
@@ -13402,12 +13913,14 @@ $\dfrac{1}{1/40 + 1/60}$
 :::step $\dfrac1{40} + \dfrac1{60} = \dfrac{3}{120} + \dfrac{2}{120} = \dfrac{5}{120}$
 $\dfrac{120}{5} = 24\ \text{W}$
 :::answer $\ans{\text{The 40 W bulb glows brighter; together they take only 24 W.}}$ In general $P_{total} = \dfrac{P_1P_2}{P_1 + P_2}$ for two lamps of the same rated voltage in series on that voltage. Sense check: the total is less than either rating ✓. (Split: the 40 W lamp gets $24\times\tfrac{60}{100} = 14.4$ W, the 60 W lamp 9.6 W.)
+:::remember **P = P₁P₂/(P₁ + P₂), like parallel resistors.**
 ```
 
 ```example Which lamp fuses?
 A 100 W, 220 V lamp and a 25 W, 220 V lamp are connected in series across 440 V.
 :::given $\given{100\ \text{W}, 220\ \text{V}}$ and $\given{25\ \text{W}, 220\ \text{V}}$; supply $\given{440\ \text{V}}$
 :::find The voltage across each lamp
+:::idea The weak lamp has the larger resistance and grabs most of the 440 V: more than it can bear.
 :::step $R_{100} = 220^2/100 = 48\,400/100$
 $484\ \Omega$
 :::step $R_{25} = 48\,400/25$
@@ -13419,6 +13932,7 @@ $88\ \text{V}$
 :::step $V_{25} = 0.182\times1936$
 $352\ \text{V}$
 :::answer $\ans{\text{The 25 W lamp gets 352 V (far above its 220 V) and fuses}}$; then the circuit opens and both go dark. Two equal lamps would share 440 V equally and be safe; unequal lamps share it in the ratio of their resistances.
+:::remember **Series: the smaller wattage gets the larger voltage.**
 ```
 
 **A lamp on a higher AC voltage.** To run a lamp on a supply higher than its rating, put something in series to take the extra voltage. A resistor would work but wastes power as heat. An inductor (a "choke") or a capacitor takes voltage **without** taking real power. But remember lesson 1: the lamp''s voltage and the choke''s voltage are 90° apart, so they add as arrows, not as plain numbers.
@@ -13427,6 +13941,7 @@ $352\ \text{V}$
 A lamp rated 100 V, 60 W is to run on 230 V, 50 Hz mains with a pure inductor in series.
 :::given Lamp $\given{100\ \text{V}, 60\ \text{W}}$; supply $\given{230\ \text{V}, 50\ \text{Hz}}$
 :::find $\find{L}$, and the power a series resistor would waste instead
+:::idea The choke drops voltage without burning power. Its voltage stands at right angles to the lamp''s, so use Pythagoras to find it.
 :::step Lamp current $I = P/V$
 $60/100 = 0.6\ \text{A}$
 :::step Lamp and choke voltages are at right angles: $V_L = \sqrt{230^2 - 100^2}$
@@ -13438,6 +13953,7 @@ $1.10\ \text{H}$
 :::step With a resistor instead, it must drop $230 - 100 = 130$ V (in step with the lamp)
 $130\times0.6 = 78\ \text{W wasted}$
 :::answer $\ans{L \approx 1.10\ \text{H}}$. The choke needs 207 V, not 130 V, because its voltage is at 90° to the lamp''s; but it wastes no power, while a resistor would waste 78 W, more than the lamp itself uses.
+:::remember **Choke: √(230² − 100²), no heat. Resistor: 78 W wasted.**
 ```
 
 ## How the exam asks it
@@ -13759,6 +14275,7 @@ Notice: a bigger $L$ or a bigger $C$ gives a **lower** resonant frequency, like 
 ```example Resonant frequency of a series circuit
 :::given $\given{R = 10\ \Omega,\ L = 0.1\ \text{H},\ C = 10\ \mu\text{F}}$
 :::find $\find{\omega_0}$ and $\find{f_0}$
+:::idea A coil likes slow changes, a capacitor fast ones. At one frequency their oppositions are equal and cancel: like a swing pushed in its own rhythm.
 :::step Multiply $L$ and $C$: $0.1\times10\times10^{-6}$
 $LC = 10^{-6}\ \text{s}^2$
 :::step Square root
@@ -13768,11 +14285,13 @@ $\omega_0 = 1/10^{-3} = 1000$ rad/s
 :::step $f_0 = \omega_0/2\pi = 1000/6.283$
 $f_0 = 159.2$ Hz
 :::answer $\ans{\omega_0 = 1000\ \text{rad/s},\ f_0 \approx 159\ \text{Hz}}$. Sense check: at 1000 rad/s, $X_L = 1000\times0.1 = 100\ \Omega$ and $X_C = 1/(1000\times10^{-5}) = 100\ \Omega$, equal ✓. $R = 10\ \Omega$ played no part.
+:::remember **ω₀ = 1/√(LC).** R does not matter for it.
 ```
 
 ```example Choosing C for resonance at 50 Hz
 :::given $\given{L = 0.1\ \text{H}}$, supply $\given{50\ \text{Hz}}$
 :::find The capacitance $\find{C}$ that makes the circuit resonate at 50 Hz
+:::idea The rhythm is given, 50 Hz, and the coil too. So choose the capacitor whose opposition just equals that of the coil.
 :::step $\omega_0 = 2\pi\times50$
 $314.16$ rad/s
 :::step From $\omega_0^2 LC = 1$, rearrange
@@ -13784,6 +14303,7 @@ $9869.6$
 :::step $C = 1/9869.6$
 $1.013\times10^{-4}$ F
 :::answer $\ans{C \approx 101\ \mu\text{F}}$. Sense check: $X_L = 314.16\times0.1 = 31.4\ \Omega$ and $X_C = 1/(314.16\times101.3\times10^{-6}) = 31.4\ \Omega$ ✓.
+:::remember **C = 1/(ω²L).**
 ```
 
 ## What happens at resonance
@@ -13859,6 +14379,7 @@ $V_L$ and $V_C$ are each 90° out of phase with the supply (which is in phase wi
 ```example Current and element voltages at resonance
 :::given $\given{R = 10\ \Omega,\ L = 0.1\ \text{H},\ C = 10\ \mu\text{F}}$ (so $\omega_0 = 1000$ rad/s), supply $\given{V = 10\ \text{V}}$ at resonance
 :::find $\find{I_0}$, $\find{V_L}$, $\find{V_C}$ and $\find{Q}$
+:::idea At resonance only R holds the current back, so it is large. This large current makes large voltages on L and C, which hide each other.
 :::step $I_0 = V/R = 10/10$
 $1$ A
 :::step $X_L = \omega_0L = 1000\times0.1$
@@ -13872,11 +14393,13 @@ $10$
 :::step Check with $Q = \frac1R\sqrt{L/C}$: $L/C = 0.1/10^{-5}$
 $10^4$, $\sqrt{10^4} = 100$, $100/10 = 10$ ✓
 :::answer $\ans{I_0 = 1\ \text{A},\ V_L = V_C = 100\ \text{V},\ Q = 10}$. A 10 V supply puts 100 V across the coil and 100 V across the capacitor, ten times the supply, and still $V_R = 1\times10 = 10$ V $= V$ ✓.
+:::remember **V_L = V_C = Q·V.** Dangerous for the capacitor.
 ```
 
 ```example Away from resonance the current falls fast
 :::given Same circuit, $\given{V = 10\ \text{V}}$, but now $\given{\omega = 500\ \text{rad/s}}$ (half of $\omega_0$)
 :::find The current $\find{I}$ and the character of the circuit
+:::idea Off the rhythm the two no longer cancel, and the rest is far larger than R. Below resonance the capacitor wins.
 :::step $X_L = 500\times0.1$
 $50\ \Omega$
 :::step $X_C = 1/(500\times10^{-5}) = 1/0.005$
@@ -13888,6 +14411,7 @@ $22\,600$, so $|Z| = 150.3\ \Omega$
 :::step $I = V/|Z| = 10/150.3$
 $0.0665$ A
 :::answer $\ans{I \approx 0.067\ \text{A, capacitive}}$, about one fifteenth of the 1 A at resonance. Halving the frequency cut the current by a factor of 15: that is how sharply a $Q = 10$ circuit picks its own rhythm.
+:::remember **Below: capacitive. Above: inductive.**
 ```
 
 ```watchout
@@ -13958,6 +14482,7 @@ $$\omega_{1,2} = \mp\frac{R}{2L} + \sqrt{\left(\frac{R}{2L}\right)^2 + \omega_0^
 ```example Half-power frequencies and bandwidth
 :::given $\given{R = 10\ \Omega,\ L = 0.1\ \text{H},\ C = 10\ \mu\text{F}}$ ($\omega_0 = 1000$ rad/s, $Q = 10$)
 :::find $\find{\omega_1}$, $\find{\omega_2}$, the bandwidth in rad/s and Hz
+:::idea The band is where the power is still at least half. The sharper the peak (large Q), the narrower the band.
 :::step $R/2L = 10/0.2$
 $50$ rad/s
 :::step $(R/2L)^2 + \omega_0^2 = 2500 + 1\,000\,000$
@@ -13975,16 +14500,19 @@ $15.9$ Hz
 :::step Check the geometric mean: $\omega_1\omega_2 = (a - b)(a + b) = a^2 - b^2$
 $1\,002\,500 - 2500 = 1\,000\,000 = \omega_0^2$ ✓
 :::answer $\ans{\omega_1 = 951\ \text{rad/s},\ \omega_2 = 1051\ \text{rad/s},\ BW = 100\ \text{rad/s} = 15.9\ \text{Hz}}$. Also $Q = \omega_0/BW = 1000/100 = 10$, the same as $\omega_0L/R$ ✓. The arithmetic mean $(951.25 + 1051.25)/2 = 1001.25$ is within 0.13 % of $\omega_0$, because $Q$ is high.
+:::remember **BW = ω₀/Q = R/L.**
 ```
 
 ```example Voltage across L from the bandwidth (GATE 1999)
 :::given Series RLC, $\given{10\ \text{V}}$ supply of variable frequency, resonance at $\given{100\ \text{Hz}}$, 3-dB bandwidth $\given{5\ \text{Hz}}$
 :::find Voltage across $L$ at resonance, $\find{V_L}$
+:::idea A narrow band means a high Q, and Q says how many times the supply appears on the coil.
 :::step $Q = f_0/BW = 100/5$
 $20$
 :::step $V_L = QV = 20\times10$
 $200$ V
 :::answer $\ans{V_L = 200\ \text{V}}$, twenty times the supply. Sense check: a narrow 5 Hz band out of 100 Hz means a sharp, high-Q circuit, so a large magnification is expected ✓.
+:::remember **Q = f₀/BW, V_L = Q·V.**
 ```
 
 ## Selectivity: how sharply the circuit chooses
@@ -14020,6 +14548,7 @@ The overall $Q$ is always **smaller than the smaller** of the two (the same rule
 ```example Inductor and capacitor with finite Q (GATE 2022)
 :::given An inductor with $\given{Q_L = 60}$ in series with a capacitor with $\given{Q_C = 240}$
 :::find The overall quality factor $\find{Q}$
+:::idea Both parts have losses. Losses add, and 1/Q measures the loss.
 :::step $\dfrac1Q = \dfrac1{60} + \dfrac1{240}$; common denominator 240
 $\dfrac{4}{240} + \dfrac{1}{240}$
 :::step Add
@@ -14027,6 +14556,7 @@ $\dfrac{5}{240}$
 :::step Invert: $Q = 240/5$
 $48$
 :::answer $\ans{Q = 48}$. Sense check: 48 is below the smaller value 60 ✓. Adding the Q values (300) or averaging them (150) is the trap.
+:::remember **1/Q = 1/Q_L + 1/Q_C: less than the smaller.**
 ```
 
 ## Where exactly are $V_C$ and $V_L$ largest?
@@ -14054,6 +14584,7 @@ Also $\omega_C\,\omega_L = \omega_0^2$. For high $Q$ (say above 5), $\omega_C \a
 ```example Peak capacitor voltage in a low-Q circuit
 :::given $\given{R = 50\ \Omega,\ L = 0.1\ \text{H},\ C = 10\ \mu\text{F},\ V = 10\ \text{V}}$
 :::find The frequency of maximum $V_C$, and $\find{V_{C,\max}}$
+:::idea The capacitor''s own voltage peaks a little **before** resonance, since at lower frequency its opposition is larger. With small Q one can see it.
 :::step $\omega_0 = 1/\sqrt{LC}$ (as before)
 $1000$ rad/s
 :::step $Q = \omega_0L/R = 100/50$
@@ -14067,6 +14598,7 @@ $0.9375$, and $\sqrt{0.9375} = 0.9682$
 :::step $V_{C,\max} = QV/0.9682 = 20/0.9682$
 $20.66$ V
 :::answer $\ans{\omega_C \approx 935\ \text{rad/s},\ V_{C,\max} \approx 20.7\ \text{V}}$, against $QV = 20$ V at $\omega_0$. Also $\omega_L = 1000/0.9354 = 1069$ rad/s. With $Q = 2$ the shift is visible; with $Q = 10$ it would be only about 0.25 %.
+:::remember **V_C peaks below ω₀, V_L above.**
 ```
 
 ## How the exam asks it
@@ -14435,6 +14967,7 @@ $Q = f_0/BW$ holds for **every** resonant circuit, series or parallel.
 ```example A parallel RLC tank fed by a current source
 :::given $\given{R = 1\ \text{k}\Omega,\ L = 10\ \text{mH},\ C = 1\ \mu\text{F}}$ in parallel, fed by $\given{I = 10\ \text{mA}}$ at resonance
 :::find $\find{\omega_0}$, the tank voltage $\find{V}$, $\find{I_C}$, $\find{Q}$ and the bandwidth
+:::idea Now L and C stand side by side and hand the same current to each other in a circle. The source has to feed only R.
 :::step $LC = 10\times10^{-3}\times1\times10^{-6}$
 $10^{-8}$
 :::step $\omega_0 = 1/\sqrt{10^{-8}}$
@@ -14452,16 +14985,19 @@ $10$ ✓
 :::step $BW = 1/(RC) = 1/(1000\times10^{-6})$
 $1000$ rad/s
 :::answer $\ans{\omega_0 = 10^4\ \text{rad/s},\ V = 10\ \text{V},\ I_C = I_L = 100\ \text{mA},\ Q = 10,\ BW = 1000\ \text{rad/s}}$. A 10 mA supply keeps 100 mA swinging in the tank. Check: $\omega_0/BW = 10^4/1000 = 10 = Q$ ✓.
+:::remember **Parallel: currents are magnified. Q = R√(C/L).**
 ```
 
 ```example Q from bandwidth (GATE 2022)
 :::given A network resonant at $\given{f_0 = 150\ \text{kHz}}$ with bandwidth $\given{600\ \text{Hz}}$
 :::find The quality factor $\find{Q}$
+:::idea Q is just "how many bandwidths fit into f₀". Both in the same unit first.
 :::step Same units: $150\ \text{kHz} = 150\,000$ Hz
 $f_0 = 150\,000$ Hz
 :::step $Q = f_0/BW = 150\,000/600$
 $250$
 :::answer $\ans{Q = 250}$. A very narrow band (0.4 % of $f_0$), so a very selective circuit. The trap is dividing 150 by 600 and getting 0.25.
+:::remember **kHz into Hz before dividing.**
 ```
 
 ## The ideal tank: pure L in parallel with pure C
@@ -14493,6 +15029,7 @@ The series $L$–$C$ is the exact opposite: $Z = j\left(\omega L - \dfrac{1}{\om
 ```example Ideal tank below and above resonance
 :::given $\given{L = 1\ \text{mH},\ C = 1\ \mu\text{F}}$ in parallel (no resistance)
 :::find $\find{\omega_0}$ and $Z$ at $\omega = 10^4$ and $10^5$ rad/s
+:::idea Below resonance the coil is the easier way and rules; above, the capacitor. At resonance itself nothing gets through.
 :::step $LC = 10^{-3}\times10^{-6}$
 $10^{-9}$, so $\omega_0 = 1/\sqrt{10^{-9}} = 31\,623$ rad/s
 :::step At $\omega = 10^4$: $\omega^2LC = 10^8\times10^{-9}$
@@ -14508,6 +15045,7 @@ $100\ \Omega$
 :::step $Z = \dfrac{j100}{1 - 10} = \dfrac{j100}{-9}$
 $-j11.1\ \Omega$ (capacitive)
 :::answer $\ans{\omega_0 \approx 31\,600\ \text{rad/s};\ Z = +j11.1\ \Omega \text{ below},\ -j11.1\ \Omega \text{ above}}$. Below $\omega_0$ inductive, above capacitive, just as the curve shows ✓. (The two sizes match because $10^4$ and $10^5$ are the same factor, about 3.16, either side of $\omega_0$.)
+:::remember **Parallel: below inductive, above capacitive. The reverse of series.**
 ```
 
 ## The practical tank: a real coil in parallel with C
@@ -14555,6 +15093,7 @@ Where do $Z_D \approx Q^2R$ and the current magnification come from? When $R$ is
 ```example Dynamic impedance of a radio tank
 :::given A coil $\given{L = 0.25\ \text{mH}}$ with $\given{R = 10\ \Omega}$, in parallel with $\given{C = 100\ \text{pF}}$
 :::find $\find{f_0}$ and $\find{Z_D}$
+:::idea The better the coil, the higher the wall the tank puts up at its frequency. That is how a radio picks one station.
 :::step $LC = 0.25\times10^{-3}\times100\times10^{-12}$
 $2.5\times10^{-14}$
 :::step $\dfrac{1}{LC} = 1/(2.5\times10^{-14})$
@@ -14572,11 +15111,13 @@ $\dfrac{0.25\times10^{-3}}{10^{-9}} = 2.5\times10^5\ \Omega$
 :::step Check by $Q^2R$: $Q = \omega_0L/R = 6.32\times10^6\times0.25\times10^{-3}/10$
 $Q = 1581/10 = 158$, and $158^2\times10 \approx 250\,000\ \Omega$ ✓
 :::answer $\ans{f_0 \approx 1\ \text{MHz},\ Z_D = 250\ \text{k}\Omega}$. A coil of only 10 Ω resistance makes a tank that looks like a quarter of a megohm to the supply at 1 MHz.
+:::remember **Z_D = L/CR.**
 ```
 
 ```example A lossy coil shifts the resonance
 :::given Coil $\given{L = 10\ \text{mH},\ R = 50\ \Omega}$, in parallel with $\given{C = 1\ \mu\text{F}}$, supply $\given{V = 10\ \text{V}}$ at resonance
 :::find $\find{\omega_0}$, $\find{Z_D}$, the line current and $I_C$
+:::idea With a poor coil the coil''s current lags less than 90°, so the balance is found at a lower frequency.
 :::step $\dfrac{1}{LC} = \dfrac{1}{10^{-2}\times10^{-6}}$
 $10^8$
 :::step $\dfrac{R^2}{L^2} = \dfrac{2500}{10^{-4}}$
@@ -14594,6 +15135,7 @@ $0.0866$ A
 :::step Magnification $I_C/I = 0.0866/0.05$
 $1.73$, and the coil''s $Q = \omega_0L/R = 86.6/50 = 1.73$ ✓
 :::answer $\ans{\omega_0 = 8660\ \text{rad/s},\ Z_D = 200\ \Omega,\ I = 50\ \text{mA},\ I_C = 86.6\ \text{mA}}$. The resistance pulled $\omega_0$ down by 13 %. Check that resonance is possible: $\sqrt{L/C} = \sqrt{0.01/10^{-6}} = 100\ \Omega$, and $R = 50\ \Omega$ is below it ✓.
+:::remember **ω₀² = 1/LC − R²/L².**
 ```
 
 ```watchout
@@ -14910,6 +15452,7 @@ $$V = \frac{V_m}{\sqrt2} = 0.707\,V_m, \qquad V_m = \sqrt2\,V = 1.414\,V$$
 House supply $\given{V = 230}$ V (RMS), 50 Hz.
 :::find
 $\find{V_m}$, and the instant voltage at $t = 2.5$ ms if $v = V_m\sin\omega t$.
+:::idea The number on the socket is the heating value. The wave itself reaches √2 times as high.
 :::step Peak $= \sqrt2\times$ RMS
 $V_m = 1.414\times230 = 325.3$ V
 :::step $\omega t$ at 2.5 ms, with $\omega = 314.16$
@@ -14919,6 +15462,7 @@ $325.3\times0.7071 = 230$ V
 :::answer
 $\ans{V_m \approx 325\text{ V}}$; at 45° the instant value happens to equal the RMS value, 230 V.
 Sense check: an insulator on a 230 V circuit must stand 325 V, not 230 V, because it sees the peak twice in every cycle.
+:::remember **At 45° the sine is just at its rms value.**
 ```
 
 ### RMS of other waves
@@ -14979,6 +15523,7 @@ Why does anyone care? Cheap meters measure the **average** of the rectified wave
 A triangular voltage with peak $\given{V_m = 12}$ V across $\given{R = 4\ \Omega}$.
 :::find
 $\find{V}$ (RMS), the average value, form factor, and the power.
+:::idea rms: square, average, root. For a triangle this gives peak over √3, whatever its slope.
 :::step RMS $= V_m/\sqrt3$, so first $V^2 = V_m^2/3$
 $V^2 = 144/3 = 48$
 :::step Root
@@ -14992,6 +15537,7 @@ $48/4 = 12$ W
 :::answer
 $\ans{V = 6.93\text{ V},\ V_{av} = 6\text{ V},\ \text{FF} = 1.155,\ P = 12\text{ W}}$.
 Sense check: 6.93 V lies between the average (6 V) and the peak (12 V), as an RMS value always does for such a wave ✓.
+:::remember **Sine √2, triangle √3, square 1.**
 ```
 
 ```example A pulse
@@ -14999,12 +15545,14 @@ Sense check: 6.93 V lies between the average (6 V) and the peak (12 V), as an RM
 A voltage is $\given{10}$ V for 25% of each period and 0 V for the rest.
 :::find
 $\find{V}$ (RMS) and the average.
+:::idea The heat comes only in a quarter of the time. So the mean of the square is a quarter, and its root a half.
 :::step RMS $= V_m\sqrt D$
 $10\times\sqrt{0.25} = 10\times0.5 = 5$ V
 :::step Average $= DV_m$
 $0.25\times10 = 2.5$ V
 :::answer
 $\ans{V = 5\text{ V},\ V_{av} = 2.5\text{ V}}$. The RMS is twice the average: short tall pulses heat far more than their average suggests.
+:::remember **rms = V√D, mean = V·D.**
 ```
 
 ### RMS of a mixed wave: DC plus harmonics
@@ -15044,6 +15592,7 @@ The Pythagoras rule is only for **different** frequencies. Two sines of the **sa
 $\given{i = 3 + 4\sqrt2\sin\omega t}$ A flows in $\given{R = 2\ \Omega}$.
 :::find
 $\find{I}$ (RMS) and the power.
+:::idea DC and sine heat independently of each other. So their squares add.
 :::step DC part
 $I_0 = 3$ A
 :::step RMS of the sine part $= 4\sqrt2/\sqrt2$
@@ -15054,6 +15603,7 @@ $\sqrt{9 + 16} = \sqrt{25} = 5$ A
 $25\times2 = 50$ W
 :::answer
 $\ans{I = 5\text{ A},\ P = 50\text{ W}}$. Not $3 + 4 = 7$ A: the DC and the sine do not add directly.
+:::remember **√(DC² + rms²).** Turn the peak into rms first.
 ```
 
 ```example Power when the current has a harmonic the voltage lacks
@@ -15061,6 +15611,7 @@ $\ans{I = 5\text{ A},\ P = 50\text{ W}}$. Not $3 + 4 = 7$ A: the DC and the sine
 $\given{v = 10 + 20\sqrt2\sin\omega t}$ V and $\given{i = 2 + 4\sqrt2\sin(\omega t - 60^\circ) + 1.5\sin3\omega t}$ A.
 :::find
 $\find{P}$ (average power).
+:::idea Only voltage and current of the **same** rhythm make power on average. A harmonic without a partner makes none.
 :::step DC pair: $V_0I_0$
 $10\times2 = 20$ W
 :::step Fundamental pair: $V_1 = 20$ V, $I_1 = 4$ A, $\phi_1 = 0 - (-60^\circ)$
@@ -15073,6 +15624,7 @@ $0$ W
 $20 + 40 + 0 = 60$ W
 :::answer
 $\ans{P = 60\text{ W}}$. The third-harmonic current adds heating in the wires (it raises the RMS current) but carries no average power from this source.
+:::remember **Pair them: DC with DC, 1st with 1st.**
 ```
 
 ## Instantaneous power: what happens at every moment
@@ -15127,6 +15679,7 @@ $p$ swings between $P - VI$ and $P + VI$.
 $\given{v = 120\sin(314t + 45^\circ)}$ V, $\given{i = 10\sin(314t - 10^\circ)}$ A.
 :::find
 $\find{P}$, and the largest and smallest values of $p$.
+:::idea The angle between them is all that matters. Power swings about its mean with the size ½VI(peak).
 :::step Both are sines of the same frequency, so the angle between them is simply
 $\phi = 45^\circ - (-10^\circ) = 55^\circ$
 :::step $\fx{P = \tfrac12V_mI_m\cos\phi}$: first $\tfrac12V_mI_m$
@@ -15142,6 +15695,7 @@ $344 - 600 = -256$ W
 :::answer
 $\ans{P = 344\text{ W}}$. For part of each cycle $p$ is negative (down to −256 W): the load sends energy back.
 Sense check: forgetting the ½ gives 688 W, one of the wrong options.
+:::remember **φ = difference of the two angles.**
 ```
 
 ```example Power into an impedance (GATE 2012)
@@ -15149,6 +15703,7 @@ Sense check: forgetting the ½ gives 688 W, one of the wrong options.
 Current $\given{5\cos(100\pi t + 100)}$ A through $\given{Z = 4 - j3\ \Omega}$.
 :::find
 $\find{P}$.
+:::idea Only the 4 Ω keeps energy. The −j3 borrows and gives back.
 :::step RMS current $= 5/\sqrt2$, so $I^2$
 $I^2 = 25/2 = 12.5$
 :::step Only $R = 4\ \Omega$ takes average power: $\fx{P = I^2R}$
@@ -15164,6 +15719,7 @@ $62.5\times0.8 = 50$ W
 :::answer
 $\ans{P = 50\text{ W}}$. The phase "100" of the current does not matter.
 Traps: $I^2|Z| = 62.5$ W uses the whole $Z$; $I_m^2R = 100$ W uses the peak.
+:::remember **P = ½I_m²R.** The phase of the current does not matter.
 ```
 
 ## Reactive power: the energy that goes back and forth
@@ -15209,6 +15765,7 @@ $$Q = 2\omega(W_m - W_e)\qquad(W_m, W_e = \text{average magnetic and electric st
 A coil of reactance $\given{X_L = 10\ \Omega}$ (no resistance) on $\given{230}$ V, 50 Hz.
 :::find
 $\find{I}$, $\find{P}$, $\find{Q}$, and check $Q = 2\omega W_m$.
+:::idea The coil takes energy for a quarter cycle and returns it in the next. Nothing is used, but the wires must carry the current.
 :::step $I = V/X_L$
 $230/10 = 23$ A
 :::step No resistance
@@ -15223,6 +15780,7 @@ $0.5\times0.03183\times529 = 8.42$ J
 $2\times314.16\times8.42 = 5290$ VAR ✓
 :::answer
 $\ans{I = 23\text{ A},\ P = 0,\ Q = 5290\text{ VAR}}$. 23 A flows in the wires and heats them, yet the coil uses no energy at all.
+:::remember **Q = I²X. pf 0.**
 ```
 
 ### Apparent power and the power triangle
@@ -15244,6 +15802,7 @@ $$P = S\cos\phi,\qquad Q = S\sin\phi,\qquad S^2 = P^2 + Q^2,\qquad \tan\phi = \f
 A circuit takes $\given{P = 30}$ W and $\given{Q = 30}$ VAR (lagging) at 230 V, 50 Hz.
 :::find
 $\find{\text{power factor}}$.
+:::idea P and Q equal: a triangle with two equal sides, so 45°.
 :::step $S = \sqrt{P^2 + Q^2}$
 $\sqrt{900 + 900} = \sqrt{1800} = 42.43$ VA
 :::step $\cos\phi = P/S$
@@ -15251,6 +15810,7 @@ $30/42.43 = 0.707$
 :::answer
 $\ans{0.707\text{ lagging}}$ (VAR lagging means an inductive load). The 230 V and 50 Hz are not needed.
 Sense check: $P = Q$ means a 45° triangle, and $\cos45^\circ = 0.707$ ✓.
+:::remember **P = Q: pf 0.707.**
 ```
 
 ```example Current from P and Q
@@ -15258,6 +15818,7 @@ Sense check: $P = Q$ means a 45° triangle, and $\cos45^\circ = 0.707$ ✓.
 A $\given{200}$ V supply gives $\given{600}$ W and $\given{800}$ VAR.
 :::find
 $\find{I}$ and the power factor.
+:::idea First the long side of the triangle, S. The supply must deliver this.
 :::step $S = \sqrt{600^2 + 800^2}$
 $\sqrt{360000 + 640000} = \sqrt{1000000} = 1000$ VA
 :::step $I = S/V$
@@ -15266,6 +15827,7 @@ $1000/200 = 5$ A
 $600/1000 = 0.6$
 :::answer
 $\ans{I = 5\text{ A at pf } 0.6\text{ lagging}}$ (Q is positive).
+:::remember **6-8-10 triangle.**
 ```
 
 ## Complex power: S = V I*
@@ -15311,6 +15873,7 @@ Power factor of a load $Z = R + jX$: $\;\cos\phi = \dfrac{R}{|Z|}$.
 $\given{\mathbf V = 100\angle0^\circ}$ V across $\given{Z = 6 + j8\ \Omega}$.
 :::find
 $\find{\mathbf S}$ by $\mathbf V\mathbf I^*$, by $I^2Z$ and by $V^2/Z^*$.
+:::idea Complex power packs P and Q into one number. The star (turning the sign of the current''s angle) makes sure that only the difference of the angles counts.
 :::step $|Z| = \sqrt{36 + 64}$, angle $\tan^{-1}(8/6)$
 $10\angle53.13^\circ\ \Omega$
 :::step $\mathbf I = \mathbf V/Z$
@@ -15324,6 +15887,7 @@ $\dfrac{10000(6 + j8)}{36 + 64} = 100(6 + j8) = 600 + j800$ VA
 :::answer
 $\ans{\mathbf S = 600 + j800\text{ VA}}$: 600 W, 800 VAR absorbed (inductive), 1000 VA, pf 0.6 lagging.
 Trap: $V^2/Z = 10000/(6 + j8) = 600 - j800$, which gets the sign of $Q$ wrong.
+:::remember **S = V·I\*. +Q: inductive.**
 ```
 
 ### Who absorbs and who delivers?
@@ -15340,6 +15904,7 @@ If the current is given **leaving** the element, reverse it first: multiply by �
 Load voltage $\given{100\angle60^\circ}$ V. The current flowing **from the load to the source** is $\given{10\angle-150^\circ}$ A.
 :::find
 Does the load absorb or deliver $P$ and $Q$?
+:::idea The rule holds for current going **into** the load. Here it is given coming out, so turn it round by 180° first.
 :::step We need the current **into** the load: add 180° to the angle
 $-150^\circ + 180^\circ = 30^\circ$, so $\mathbf I = 10\angle30^\circ$
 :::step Conjugate
@@ -15351,6 +15916,7 @@ $866 + j500$
 :::answer
 $\ans{\text{The load absorbs both: } 866\text{ W and } 500\text{ VAR}}$ (an inductive load).
 Trap: using $10\angle-150^\circ$ as it is gives $1000\angle210^\circ = -866 - j500$, "delivers both", which is wrong.
+:::remember **P > 0 and Q > 0: load takes both.**
 ```
 
 ### Conservation of complex power
@@ -15378,6 +15944,7 @@ But the apparent powers do **not** add: $S \ne S_1 + S_2$ (in general).
 $\given{100\angle0^\circ}$ V feeds two parallel branches: $\given{6 + j8\ \Omega}$ and $\given{-j20\ \Omega}$ (a capacitor).
 :::find
 Power in each element, and the source''s $\find{\mathbf S}$.
+:::idea P''s add, Q''s add with sign, for each element, and must equal what the source gives. Apparent powers do not add.
 :::step Branch 1 current (from the last example)
 $\mathbf I_1 = 6 - j8$ A, $I_1 = 10$ A
 :::step 6 Ω: $I_1^2R$
@@ -15396,6 +15963,7 @@ $6 - j8 + j5 = 6 - j3$ A
 $600 + j300$ VA ✓
 :::answer
 $\ans{\mathbf S = 600 + j300\text{ VA}}$ both ways. Apparent powers: branch 1 has 1000 VA and branch 2 has 500 VA, but the source gives only $\sqrt{600^2 + 300^2} = 671$ VA, not 1500 VA. The capacitor supplied 500 of the coil''s 800 VAR locally.
+:::remember **Never add VA.**
 ```
 
 ```example Two loads in parallel (AEGCL 2023)
@@ -15403,6 +15971,7 @@ $\ans{\mathbf S = 600 + j300\text{ VA}}$ both ways. Apparent powers: branch 1 ha
 A 230 V source feeds two parallel loads. Load 1: $\given{10}$ kW at $\given{0.8}$ leading. Load 2: $\given{10}$ kVA at $\given{0.8}$ lagging.
 :::find
 The total complex power $\find{\mathbf S}$.
+:::idea Mind the units: kW is P, kVA is S. Find P and Q of each load, then add P with P and Q with Q.
 :::step pf 0.8 gives $\phi = 36.87^\circ$ (the 3-4-5 triangle)
 $\sin\phi = 0.6$, $\tan\phi = 0.75$
 :::step Load 1: 10 kW is $P$ already; $Q_1 = -P\tan\phi$ (leading, so negative)
@@ -15416,6 +15985,7 @@ $(10 + 8) + j(-7.5 + 6) = 18 - j1.5$ kVA
 :::answer
 $\ans{\mathbf S = 18 - j1.5\text{ kVA}}$: slightly leading overall, pf $= 18/\sqrt{18^2 + 1.5^2} = 18/18.06 = 0.997$.
 Trap: one load is given in kW and the other in kVA; treating both as kW gives $20 \pm j1.5$.
+:::remember **Leading: Q negative.**
 ```
 
 ## Power factor
@@ -15450,6 +16020,7 @@ $$I = \frac{P}{V\cos\phi},\qquad \text{line loss} = I^2R_{\text{line}} = \frac{P
 A $\given{10}$ kW load on $\given{230}$ V, fed by a cable of total resistance $\given{0.2\ \Omega}$ (go and return).
 :::find
 Current and cable loss at pf 1 and at pf 0.6.
+:::idea The same useful power at a poor power factor needs more current, and the cable''s heat goes with its square.
 :::step pf 1: $I = 10000/(230\times1)$
 $43.5$ A
 :::step pf 1: loss $= 0.2\times43.5^2$
@@ -15462,6 +16033,7 @@ $0.2\times5250 = 1050$ W
 $1050/378 = 2.78$, and $1/0.6^2 = 1/0.36 = 2.78$ ✓
 :::answer
 $\ans{43.5\text{ A and } 378\text{ W at pf 1};\ 72.5\text{ A and } 1050\text{ W at pf 0.6}}$. The same useful 10 kW costs almost three times the cable loss.
+:::remember **pf 0.6: loss 1/0.6² = 2.8 times.**
 ```
 
 ### Correcting the power factor with a parallel capacitor
@@ -15490,6 +16062,7 @@ $V$ is the RMS voltage across the capacitor. $P$ is unchanged; the line current 
 Load $\given{10}$ kW at $\given{0.6}$ lagging on $\given{230}$ V, 50 Hz.
 :::find
 $\find{C}$ to correct to unity pf.
+:::idea The capacitor gives on the spot all the kVAR the motor asks for. Then the line brings only kW.
 :::step $\cos\phi_1 = 0.6$ gives $\sin\phi_1 = 0.8$, so $\tan\phi_1 = 0.8/0.6$
 $1.333$
 :::step $Q_1 = P\tan\phi_1$
@@ -15504,6 +16077,7 @@ $16.62\times10^6$
 $802\times10^{-6}$ F
 :::answer
 $\ans{C \approx 802\ \mu\text{F}}$. The line current falls from 72.5 A to 43.5 A.
+:::remember **Unity: Q_C = P tan φ₁.**
 ```
 
 ```example Correct only to 0.9 lagging
@@ -15511,6 +16085,7 @@ $\ans{C \approx 802\ \mu\text{F}}$. The line current falls from 72.5 A to 43.5 A
 The same load ($\given{10}$ kW, 0.6 lagging, 230 V, 50 Hz), corrected to $\given{0.9}$ lagging.
 :::find
 $\find{C}$ and the new line current.
+:::idea The first kVAR help most. Going to 0.9 needs only two thirds of the capacitor.
 :::step $\cos\phi_2 = 0.9$ gives $\phi_2 = 25.84^\circ$
 $\tan\phi_2 = 0.4843$
 :::step $Q_2 = P\tan\phi_2$
@@ -15524,6 +16099,7 @@ $48.3$ A
 :::answer
 $\ans{C \approx 511\ \mu\text{F},\ I = 48.3\text{ A}}$.
 Compare: 511 µF (64% of the full capacitor) already cuts the current from 72.5 A to 48.3 A. The remaining 291 µF only takes it from 48.3 A to 43.5 A. This is why industry usually corrects to about 0.9 to 0.95, not to unity.
+:::remember **Q_C = P(tan φ₁ − tan φ₂).**
 ```
 
 ```example Adding a given capacitor, and over-correcting
@@ -15531,6 +16107,7 @@ Compare: 511 µF (64% of the full capacitor) already cuts the current from 72.5 
 A load takes $\given{4}$ kW at $\given{0.8}$ lagging. A capacitor bank of (a) $\given{2}$ kVAR, (b) $\given{5}$ kVAR is added in parallel.
 :::find
 The new power factor in each case.
+:::idea The kW stay, only Q changes. If the capacitor is larger than needed, Q turns over and the pf falls again.
 :::step Load: $Q = P\tan\phi = 4\times0.75$
 $3$ kVAR
 :::step (a) New $Q = 3 - 2$
@@ -15547,6 +16124,7 @@ $4.47$ kVA
 $0.894$ **leading**
 :::answer
 $\ans{\text{(a) } 0.970\text{ lagging};\ \text{(b) } 0.894\text{ leading}}$. Too much capacitor overshoots: the pf gets worse again, now on the leading side.
+:::remember **Too much capacitor: leading, and worse again.**
 ```
 
 ```watchout
@@ -15595,6 +16173,7 @@ Put $X_{th} = 0$ in this and it becomes $R_L = R_{th}$, the DC answer: a good ch
 $\given{\mathbf V_{th} = 20}$ V (RMS), $\given{Z_{th} = 4 + j3\ \Omega}$.
 :::find
 (a) $Z_L$ for maximum power and $\find{P_{max}}$; (b) the best pure resistance and its power.
+:::idea The best load cancels j3 by −j3. If it may only be a resistor, take the size of the impedance.
 :::step (a) Conjugate: $Z_L = Z_{th}^*$
 $4 - j3\ \Omega$
 :::step (a) Total impedance $= (4 + j3) + (4 - j3)$
@@ -15616,6 +16195,7 @@ $22.2$ W
 :::answer
 $\ans{\text{(a) } Z_L = 4 - j3\ \Omega,\ 25\text{ W};\ \text{(b) } R_L = 5\ \Omega,\ 22.2\text{ W}}$.
 Sense check: the resistive load cannot cancel the $j3$, so it must get less than 25 W ✓. If the 20 V were a peak value, (a) would give $20^2/(8\times4) = 12.5$ W.
+:::remember **3-4-5: |4 + j3| = 5.**
 ```
 
 ## How the exam asks it
@@ -16044,6 +16624,7 @@ A surprising fact: **$M_{12} = M_{21}$ always**, even if the coils are of very d
 ```example Mutual inductance from flux
 :::given Coil 2 has $\given{N_2 = 200}$ turns. A current $\given{i_1 = 2\ \text{A}}$ in coil 1 sends $\given{\phi_{21} = 0.5\ \text{mWb}}$ through coil 2. Coil 1''s total flux is $\given{\phi_1 = 0.8\ \text{mWb}}$.
 :::find $\find{M}$, and the fraction of coil 1''s flux that reaches coil 2
+:::idea M tells how much flux linkage coil 2 gets for each ampere in coil 1. Count: turns × flux that really arrives ÷ current.
 :::step Flux linkage of coil 2: $\lambda_{21} = N_2\phi_{21}$
 $200 \times 0.5\times10^{-3} = 0.1$ Wb-turn
 :::step $M = \lambda_{21}/i_1$
@@ -16051,6 +16632,7 @@ $0.1 / 2 = 0.05$ H
 :::step Fraction reaching coil 2: $\phi_{21}/\phi_1$
 $0.5/0.8 = 0.625$
 :::answer $\ans{M = 50\ \text{mH}}$; 62.5 % of coil 1''s flux reaches coil 2. Sense check: if coil 1''s current changes at 10 A/s, coil 2 gets $0.05 \times 10 = 0.5$ V without any wire joining them.
+:::remember **M = N₂φ₂₁/i₁.**
 ```
 
 ## How tight is the link: the coupling coefficient k
@@ -16083,6 +16665,7 @@ $k$ is at most 1 because each of $k_1$, $k_2$ is a fraction of a whole. ($k = 1$
 ```example M from k (the classic one-mark question)
 :::given $\given{L_1 = 4\ \text{mH}},\ \given{L_2 = 9\ \text{mH}},\ \given{k = 0.5}$
 :::find $\find{M}$
+:::idea The most possible is the root of the product. k is the part that is really shared.
 :::step $L_1L_2$
 $4 \times 9 = 36\ \text{mH}^2$
 :::step $\sqrt{L_1L_2}$
@@ -16090,11 +16673,13 @@ $\sqrt{36} = 6$ mH
 :::step $M = k\sqrt{L_1L_2}$
 $0.5 \times 6 = 3$ mH
 :::answer $\ans{M = 3\ \text{mH}}$. Sense check: $M$ is less than $\sqrt{L_1L_2} = 6$ mH, as it must be.
+:::remember **M = k√(L₁L₂).**
 ```
 
 ```example k from measured values
 :::given $\given{L_1 = 0.2\ \text{H}},\ \given{L_2 = 0.8\ \text{H}},\ \given{M = 0.3\ \text{H}}$
 :::find $\find{k}$
+:::idea Turn the same formula round: M over the best possible M.
 :::step $L_1L_2$
 $0.2 \times 0.8 = 0.16$
 :::step Square root
@@ -16102,6 +16687,7 @@ $\sqrt{0.16} = 0.4$ H
 :::step $k = M/\sqrt{L_1L_2}$
 $0.3/0.4 = 0.75$
 :::answer $\ans{k = 0.75}$, a tightly coupled pair. If someone claimed $M = 0.5$ H for these coils, you would know at once it is impossible ($0.5 > 0.4$).
+:::remember **k > 1: impossible, check the numbers.**
 ```
 
 ## The two voltage equations
@@ -16164,6 +16750,7 @@ For each coil we take the voltage $v$ with **+ at the end where its current ente
 ```example Voltage on an open coil
 :::given $\given{M = 0.1\ \text{H}}$. $\given{i_1 = 2\sin 100t}$ A enters the dotted end of coil 1. Coil 2 is open.
 :::find $\find{v_2}$, taken + at the dotted end of coil 2
+:::idea Coil 2 carries no current, so it has only what comes over from coil 1: M times the change there.
 :::step Coil 2 is open, so its self term is zero
 $v_2 = M\,\dfrac{di_1}{dt}$ (+ sign: $i_1$ enters the dot, so the dotted end of coil 2 is positive)
 :::step Differentiate $i_1$
@@ -16171,6 +16758,7 @@ $\dfrac{di_1}{dt} = 2 \times 100\cos 100t = 200\cos 100t$ A/s
 :::step Multiply by $M$
 $v_2 = 0.1 \times 200\cos 100t = 20\cos 100t$ V
 :::answer $\ans{v_2 = 20\cos 100t\ \text{V}}$. Check with phasors: $\omega M = 100 \times 0.1 = 10\ \Omega$; $|V_2| = \omega M|I_1| = 10 \times 2 = 20$ V ✓. The voltage leads the current by 90°, as for any inductive voltage.
+:::remember **Current into the dot: plus at the other dot.**
 ```
 
 ## Coupled coils in series
@@ -16204,6 +16792,7 @@ Can $L_{opp}$ ever be negative? No. Using $M \le \sqrt{L_1L_2}$: $L_1 + L_2 - 2M
 ```example Measuring M (GATE 2014)
 :::given Two identical coupled coils in series measure $\given{380\ \mu\text{H}}$ one way and $\given{240\ \mu\text{H}}$ the other way.
 :::find $\find{M}$, and $k$
+:::idea One way M helps (+2M), the other way it hinders (−2M). The gap between the two readings is 4M.
 :::step The bigger value is the aiding connection; the difference is $4M$
 $380 - 240 = 140\ \mu$H
 :::step $M = 140/4$
@@ -16215,11 +16804,13 @@ $L = 310/2 = 155\ \mu$H
 :::step $k = M/\sqrt{L_1L_2} = M/L$ (equal coils)
 $35/155 = 0.23$
 :::answer $\ans{M = 35\ \mu\text{H}}$, $k \approx 0.23$ (loosely coupled). Trap: dividing the difference by 2 gives 70 µH, which is wrong.
+:::remember **M = difference ÷ 4.**
 ```
 
 ```example Both connections from k
 :::given $\given{L_1 = 6\ \text{mH}},\ \given{L_2 = 4\ \text{mH}},\ \given{k = 0.5}$
 :::find $\find{L_{aid}}$ and $\find{L_{opp}}$
+:::idea First M from k, then add or subtract it twice.
 :::step $\sqrt{L_1L_2}$
 $\sqrt{24} = 4.90$ mH
 :::step $M = k\sqrt{L_1L_2}$
@@ -16231,6 +16822,7 @@ $6 + 4 + 4.90 = 14.9$ mH
 :::step $L_{opp} = L_1 + L_2 - 2M$
 $6 + 4 - 4.90 = 5.10$ mH
 :::answer $\ans{L_{aid} = 14.9\ \text{mH},\ L_{opp} = 5.1\ \text{mH}}$. Check: $(14.9 - 5.1)/4 = 2.45$ mH $= M$ ✓.
+:::remember **Check: (aid − opp)/4 = M.**
 ```
 
 ## Coupled coils in parallel
@@ -16263,6 +16855,7 @@ Parallel **opposing**: $\;L = \dfrac{L_1L_2 - M^2}{L_1 + L_2 + 2M}$
 ```example Parallel coils
 :::given $\given{L_1 = 6\ \text{mH}},\ \given{L_2 = 4\ \text{mH}},\ \given{M = 2\ \text{mH}}$
 :::find $\find{L}$ for parallel aiding and parallel opposing
+:::idea Side by side each coil also feels the other''s current. If they help, each opposes change more, so the total is larger.
 :::step Top: $L_1L_2 - M^2$
 $6\times4 - 2\times2 = 24 - 4 = 20\ \text{mH}^2$
 :::step Bottom, aiding: $L_1 + L_2 - 2M$
@@ -16274,6 +16867,7 @@ $6 + 4 + 4 = 14$ mH
 :::step $L_{opposing}$
 $20/14 = 1.43$ mH
 :::answer $\ans{3.33\ \text{mH (aiding)},\ 1.43\ \text{mH (opposing)}}$. Compare with no coupling: $24/10 = 2.4$ mH. Aiding raises it, opposing lowers it, just as in series ✓.
+:::remember **(L₁L₂ − M²)/(L₁ + L₂ ∓ 2M).**
 ```
 
 ## Energy stored in coupled coils
@@ -16321,6 +16915,7 @@ If $M$ were bigger than $\sqrt{L_1L_2}$, we could pick currents that make the st
 ```example Stored energy
 :::given $\given{L_1 = 0.4\ \text{H}},\ \given{L_2 = 0.9\ \text{H}},\ \given{M = 0.3\ \text{H}}$; $\given{i_1 = 5\ \text{A}}$, $\given{i_2 = 2\ \text{A}}$
 :::find $\find{W}$ when both currents enter the dots, and when one enters the undotted end
+:::idea Each coil stores its own energy, and together they store M·i₁·i₂ more or less, as their fluxes help or fight.
 :::step $\frac12L_1i_1^2$
 $0.5 \times 0.4 \times 25 = 5$ J
 :::step $\frac12L_2i_2^2$
@@ -16332,6 +16927,7 @@ $5 + 1.8 + 3 = 9.8$ J
 :::step Opposing: subtract the mutual part
 $5 + 1.8 - 3 = 3.8$ J
 :::answer $\ans{9.8\ \text{J aiding},\ 3.8\ \text{J opposing}}$. Check $k$: $\sqrt{0.4\times0.9} = \sqrt{0.36} = 0.6$, so $k = 0.3/0.6 = 0.5 \le 1$, and the opposing energy stays positive ✓.
+:::remember **½L₁i₁² + ½L₂i₂² ± Mi₁i₂.**
 ```
 
 ## The T-equivalent: removing the coupling
@@ -16364,6 +16960,7 @@ $$v_1 = L_1\frac{di_1}{dt} - \frac{M^2}{L_2}\frac{di_1}{dt} \quad\Rightarrow\qua
 ```example Shorted secondary, two ways
 :::given $\given{L_1 = 10\ \text{mH}},\ \given{L_2 = 6\ \text{mH}},\ \given{M = 4\ \text{mH}}$, dots at the same ends, coil 2 shorted.
 :::find $\find{L_{in}}$ seen at coil 1
+:::idea Replace the pair by three plain coils in a T. Then a short at the end is just a parallel pair.
 :::step T arms: $L_1 - M$, $L_2 - M$, shunt $M$
 $10 - 4 = 6$ mH, $\;6 - 4 = 2$ mH, $\;4$ mH
 :::step Shorting coil 2 puts the 2 mH arm in parallel with the 4 mH shunt
@@ -16373,6 +16970,7 @@ $6 + 1.333 = 7.333$ mH
 :::step Second way: $L_1 - M^2/L_2$
 $10 - 16/6 = 10 - 2.667 = 7.333$ mH
 :::answer $\ans{L_{in} = 7.33\ \text{mH}}$ both ways ✓. Third check: $k^2 = 16/60 = 0.267$, and $10\times(1 - 0.267) = 7.33$ mH ✓.
+:::remember **Shorted: L₁(1 − k²).**
 ```
 
 ## Mesh analysis with coupled coils
@@ -16395,6 +16993,7 @@ A safe way to get the signs right: **replace the coupling by controlled voltage 
 ```example Mesh analysis, step by step
 :::given The circuit in (a): $\given{V_s = 10\angle0^\circ\ \text{V}}$, $\given{R_1 = 2\ \Omega}$, $\given{\omega L_1 = 5\ \Omega}$, $\given{\omega L_2 = 8\ \Omega}$, $\given{\omega M = 4\ \Omega}$, $\given{R_2 = 8\ \Omega}$; both dots at the top; mesh currents $I_1$, $I_2$ clockwise.
 :::find $\find{I_1}$, $\find{I_2}$, the power in $R_2$
+:::idea Two loops, tied only by the flux. Write KVL for each, with ±jωM for the voltage from the other loop; the dots give the sign.
 :::step Directions: $I_1$ flows down through coil 1, entering its dot. $I_2$ flows up through coil 2, so it leaves its dot
 one enters, one leaves → mutual terms are $-j4$
 :::step KVL, mesh 1: source = drops in $R_1$ and coil 1
@@ -16425,6 +17024,7 @@ $0.49 + 0.01 = 0.5$
 $0.5 \times 8 = 4$ W
 :::answer $\ans{I_1 = 2\angle{-53.1^\circ}\ \text{A},\ I_2 = 0.707\angle{-8.1^\circ}\ \text{A},\ P_{R_2} = 4\ \text{W}}$.
 Power check: the source gives $\text{Re}(V_sI_1^*) = 10 \times 1.2 = 12$ W. $R_1$ takes $|I_1|^2R_1 = 4\times2 = 8$ W and $R_2$ takes 4 W: $8 + 4 = 12$ W ✓. The coupled coils take no real power; they only pass it across.
+:::remember **One in, one out of the dot: −jωM.**
 ```
 
 Two things to notice in this example:
@@ -16898,6 +17498,7 @@ $$V_{rms} = \frac{2\pi}{\sqrt2}fN\phi_m = 4.44\,fN\phi_m$$
 ```example Volts per turn
 :::given A 50 Hz transformer core carries a peak flux $\given{\phi_m = 2\ \text{mWb}}$. Primary $\given{N_1 = 500}$ turns, secondary $\given{N_2 = 100}$ turns.
 :::find $\find{V_1}$, $\find{V_2}$ (rms)
+:::idea The same flux runs through both coils, so every turn, here or there, gives the same voltage.
 :::step $V_1 = 4.44\,fN_1\phi_m$
 $4.44 \times 50 \times 500 \times 0.002$
 :::step $4.44 \times 50$
@@ -16911,6 +17512,7 @@ $222/500 = 0.444$ V per turn
 :::step $V_2$ = volts per turn × $N_2$
 $0.444 \times 100 = 44.4$ V
 :::answer $\ans{V_1 = 222\ \text{V},\ V_2 = 44.4\ \text{V}}$. Check with the ratio: $n = 100/500 = 0.2$, and $0.2 \times 222 = 44.4$ V ✓.
+:::remember **V = 4.44 f N Φ. Volts per turn are equal.**
 ```
 
 **The same result from lesson 1.** The inductance of a coil on a core is $L = N^2/\mathcal R$, where $\mathcal R$ is the **reluctance** of the core (its "magnetic resistance", in ampere-turns per weber; flux = ampere-turns ÷ reluctance, just as current = voltage ÷ resistance). With perfect coupling, $M = N_1N_2/\mathcal R$. Then $M/L_1 = N_2/N_1 = n$, and $M = \sqrt{L_1L_2}$ (that is, $k = 1$). With the secondary open, lesson 1 gives $V_2 = j\omega MI_1$ and $V_1 = j\omega L_1I_1$, so $V_2/V_1 = M/L_1 = n$. The same answer from the coupled-coil equations ✓.
@@ -16935,6 +17537,7 @@ In the other notation ($a = N_1/N_2$): $\;V_1/V_2 = a$, $\;I_1/I_2 = 1/a$.
 ```example A step-down transformer
 :::given $\given{V_1 = 230\ \text{V}}$, $\given{N_1 = 1000}$, $\given{N_2 = 50}$; the secondary feeds a load that takes $\given{I_2 = 2\ \text{A}}$.
 :::find $\find{V_2}$, $\find{I_1}$, and the power on each side
+:::idea Half the volts, double the amperes: power in equals power out.
 :::step $n = N_2/N_1$
 $50/1000 = 0.05$
 :::step $V_2 = nV_1$
@@ -16946,6 +17549,7 @@ $230 \times 0.1 = 23$ W
 :::step Power out
 $11.5 \times 2 = 23$ W
 :::answer $\ans{V_2 = 11.5\ \text{V},\ I_1 = 0.1\ \text{A}}$, 23 W on both sides ✓. The low-voltage side always carries the bigger current, which is why it has the thicker wire.
+:::remember **V with N, I against N.**
 ```
 
 ## Dot polarity in the equations
@@ -16966,6 +17570,7 @@ The ratios above have a sign, and the sign comes from the dots, exactly as in le
 ```example A dot at the other end
 :::given A $\given{1 : 4}$ ideal transformer. $\given{V_1 = 50\angle0^\circ\ \text{V}}$, + at the primary''s dot. The secondary dot is at the **bottom**, but $V_2$ is measured + at the **top**.
 :::find $\find{V_2}$
+:::idea The dots go plus together. Measured from the undotted end the voltage is turned over.
 :::step With both + at the dots, it would be $nV_1$
 $4 \times 50 = 200$ V
 :::step $V_2$ is taken + at the undotted end, so the sign flips
@@ -16973,6 +17578,7 @@ $V_2 = -200$ V
 :::step As a phasor
 $200\angle180^\circ$ V
 :::answer $\ans{V_2 = 200\angle 180^\circ\ \text{V}}$. Same size, opposite phase. The power delivered to a load is unaffected.
+:::remember **Wrong end: 180°.**
 ```
 
 ## Impedance reflection: what the primary sees
@@ -17001,6 +17607,7 @@ An impedance looks **bigger on the side with more turns**, by the square of the 
 ```example Matching a speaker
 :::given An $\given{8\ \Omega}$ speaker must look like $\given{800\ \Omega}$ to an amplifier.
 :::find The turns ratio $\find{N_1 : N_2}$
+:::idea The transformer works like a magnifying glass for ohms: with the square of the ratio.
 :::step $Z_{in} = Z_L/n^2$, so $n^2 = Z_L/Z_{in}$
 $n^2 = 8/800 = 0.01$
 :::step $n = \sqrt{0.01}$
@@ -17008,26 +17615,31 @@ $n = 0.1$, so $N_2/N_1 = 0.1$
 :::step Flip to get $N_1 : N_2$
 $N_1/N_2 = 1/0.1 = 10$
 :::answer $\ans{N_1 : N_2 = 10 : 1}$ (step-down). Check: $8 \times 10^2 = 800\ \Omega$ ✓. The speaker sits on the side with fewer turns, so it looks bigger from the side with more turns. This gives maximum power transfer (impedance matching), as we see below.
+:::remember **Ratio = √(large ÷ small).**
 ```
 
 ```example Step-down transformer, seen from the primary
 :::given A $\given{10\ \Omega}$ load on the secondary of an ideal $\given{5 : 1}$ step-down transformer ($N_1 : N_2 = 5 : 1$).
 :::find $\find{Z_{in}}$
+:::idea Voltage times 5, current a fifth: their ratio, the ohms, is 25 times.
 :::step $a = N_1/N_2$
 $5$
 :::step $Z_{in} = a^2Z_L$
 $25 \times 10 = 250\ \Omega$
 :::answer $\ans{Z_{in} = 250\ \Omega}$. Sense check: the primary has more turns, so the load must look bigger from there ✓.
+:::remember **From the side with more turns: larger.**
 ```
 
 ```example A capacitor across the secondary
 :::given A $\given{1 : 2}$ ideal transformer with a $\given{10\ \mu\text{F}}$ capacitor on the secondary.
 :::find The capacitance seen at the primary
+:::idea Impedance becomes a quarter. For a capacitor a smaller impedance means a **larger** capacitance.
 :::step $n^2$
 $2^2 = 4$
 :::step A capacitor reflects as $n^2C$
 $4 \times 10 = 40\ \mu$F
 :::answer $\ans{40\ \mu\text{F}}$. Check with impedance: the impedance becomes $1/4$, and a capacitor with $1/4$ of the impedance has 4 times the capacitance ✓. (Trap: answering $10/4 = 2.5\ \mu$F.)
+:::remember **C goes the other way: n²C.**
 ```
 
 ## Moving whole circuits across: reflecting sources too
@@ -17058,6 +17670,7 @@ The rule for current sources follows from the current ratio: currents go the opp
 ```example Solve it from both sides
 :::given $\given{V_s = 100\angle0^\circ\ \text{V}}$, $\given{R_s = 1\ \Omega}$, ideal $\given{1 : 2}$ transformer, load $\given{Z_L = 20 + j32\ \Omega}$; dots at the same ends.
 :::find $\find{I_1}$, $\find{I_2}$, the load power
+:::idea Bring the load over to the source side; then there is one simple loop. Afterwards go back with the ratio.
 :::step Load seen from the primary: $Z_L/n^2$
 $(20 + j32)/4 = 5 + j8\ \Omega$
 :::step Total impedance in the primary loop
@@ -17077,6 +17690,7 @@ $4 \times 1 = 4\ \Omega$
 :::step Secondary loop impedance and current
 $4 + 20 + j32 = 24 + j32$, size $\sqrt{576 + 1024} = 40\ \Omega$; $\;I_2 = 200/40 = 5$ A ✓
 :::answer $\ans{I_1 = 10\angle{-53.1^\circ}\ \text{A},\ I_2 = 5\angle{-53.1^\circ}\ \text{A},\ P_L = 500\ \text{W}}$. A third check: the reflected load''s resistance carries $I_1$, and $10^2 \times 5 = 500$ W ✓. The power is the same whichever side you calculate on, because the ideal transformer loses nothing.
+:::remember **Z over, solve, then I and V back.**
 ```
 
 ## Maximum power transfer by choosing the turns ratio
@@ -17102,6 +17716,7 @@ $$n = \frac{N_2}{N_1} = \sqrt{\frac{R_L}{R_s}}, \qquad P_{max} = \frac{V_s^2}{4R
 ```example Speaker matching, with and without the transformer
 :::given Amplifier: $\given{V_s = 20\ \text{V}}$ (rms), $\given{R_s = 800\ \Omega}$. Speaker: $\given{R_L = 8\ \Omega}$.
 :::find The best $\find{n}$, $\find{P_{max}}$, and the power without a transformer
+:::idea Most power when the load looks like 800 Ω to the amplifier. The transformer makes 8 look like 800.
 :::step $n = \sqrt{R_L/R_s}$
 $\sqrt{8/800} = \sqrt{0.01} = 0.1$
 :::step So $N_1 : N_2$
@@ -17115,6 +17730,7 @@ $0.0248^2 \times 8 = 0.000613 \times 8 = 0.0049$ W
 :::step Compare
 $0.125/0.0049 \approx 25$
 :::answer $\ans{n = 0.1\ (N_1 : N_2 = 10 : 1),\ P_{max} = 0.125\ \text{W}}$. Connected directly, the speaker gets only 0.0049 W, about 25 times less. That is why audio amplifiers with valves used an output transformer.
+:::remember **Without it: 25 times less.**
 ```
 
 **Making an input look purely resistive.** Sometimes the turns are chosen so that reactances cancel and the resistance comes out right. Reflect each element to the input, one transformer at a time, then set the imaginary part to zero (resonance) and the real part to the required value.
@@ -17124,6 +17740,7 @@ $0.125/0.0049 \approx 25$
 ```example Purely resistive input (a two-transformer chain)
 :::given The chain above: $\given{C = 50\ \mu\text{F}}$, first transformer $\given{1 : b}$, $\given{L = 5\ \text{mH}}$, second transformer $\given{1 : a}$, $\given{R = 8\ \Omega}$; $\given{\omega = 1000\ \text{rad/s}}$.
 :::find $\find{a}$ and $\find{b}$ so that $Z_{in}$ is a pure $2\ \Omega$
+:::idea Start at the far end and bring each part over to the left. The coil''s j must in the end cancel the capacitor''s −j.
 :::step Reactance of $C$: $X_C = 1/(\omega C)$
 $1/(1000 \times 50\times10^{-6}) = 1/0.05 = 20\ \Omega$
 :::step Reactance of $L$: $X_L = \omega L$
@@ -17141,6 +17758,7 @@ $8/a^2 = 2 \times 0.25 = 0.5$
 :::step Solve for $a$
 $a^2 = 8/0.5 = 16$, so $a = 4$
 :::answer $\ans{a = 4,\ b = 0.5}$. Check: $8/16 = 0.5\ \Omega$; middle $= 0.5 + j5$; divided by $0.25$ gives $2 + j20$; add $-j20$: $Z_{in} = 2\ \Omega$ ✓. (This is exactly the method of the GATE 2015 question on this chapter, with different numbers.)
+:::remember **Real and imaginary part: one equation each.**
 ```
 
 ## The linear (non-ideal) transformer
@@ -17172,6 +17790,7 @@ $Z_{11} = R_1 + j\omega L_1$; $\;Z_{22} = R_2 + j\omega L_2 + Z_L$. The dots do 
 ```example A linear transformer
 :::given $\given{V_s = 50\angle0^\circ\ \text{V}}$, $\given{R_1 = R_2 = 0}$, $\given{\omega L_1 = 16\ \Omega}$, $\given{\omega L_2 = 8\ \Omega}$, $\given{\omega M = 10\ \Omega}$, $\given{Z_L = 6\ \Omega}$.
 :::find $\find{Z_{in}}$, $\find{I_1}$, $\find{I_2}$, the load power
+:::idea The source feels the second loop only as an extra impedance in its own. It is turned over: a coil there looks like a capacitor here.
 :::step $Z_{22} = j\omega L_2 + Z_L$
 $6 + j8\ \Omega$
 :::step $\omega^2M^2$
@@ -17192,6 +17811,7 @@ $-16.26^\circ$
 $25 \times 6 = 150$ W
 :::answer $\ans{Z_{in} = 6 + j8\ \Omega,\ I_1 = 5\angle{-53.1^\circ}\ \text{A},\ I_2 = 5\angle{-16.3^\circ}\ \text{A},\ P_L = 150\ \text{W}}$.
 Checks: $k = 10/\sqrt{16 \times 8} = 10/11.3 = 0.88$, below 1 ✓. Power in $= \text{Re}(Z_{in})|I_1|^2 = 6 \times 25 = 150$ W, all of it reaching the load since there is no winding resistance ✓. The inductive secondary reflected as $-j8$, capacitive ✓.
+:::remember **Z_R = ω²M²/Z₂₂.**
 ```
 
 ### How the ideal transformer grows out of the linear one
@@ -17592,6 +18212,7 @@ The T and the Z matrix fit each other perfectly: the shared arm $Z_c$ is the "tr
 T network: input series arm $\given{10\ \Omega}$, shunt arm $\given{50\ \Omega}$, output series arm $\given{5\ \Omega}$.
 :::find
 $\find{Z_{11}}$, $\find{Z_{12}}$, $\find{Z_{21}}$, $\find{Z_{22}}$.
+:::idea Z parameters are found with ports left **open**. Send a current in at one side and ask what voltage appears on each side.
 :::step $Z_{11}$: output open, so the input sees the 10 Ω and the 50 Ω in series
 $Z_{11} = 10 + 50 = 60\ \Omega$
 :::step $Z_{21}$: output open, $V_2$ = drop on the 50 Ω shunt (no drop on the 5 Ω, it carries no current)
@@ -17603,6 +18224,7 @@ $V_1 = 50\times I_2$, so $Z_{12} = 50\ \Omega$
 :::answer
 $\ans{Z_{11} = 60\ \Omega,\ Z_{12} = Z_{21} = 50\ \Omega,\ Z_{22} = 55\ \Omega}$.
 Sense check: $Z_{12} = Z_{21}$, as it must be for a network of plain resistors (see reciprocity below). The common trap is $Z_{12} = 55$: adding the output arm, which carries no current when the output is open.
+:::remember **T network: Z₁₁ = left + middle, Z₂₂ = right + middle, Z₁₂ = middle.**
 ```
 
 ### Z parameters of a π network
@@ -17619,6 +18241,7 @@ $$Z_{11} = \frac{Z_A(Z_B + Z_C)}{\Sigma},\qquad Z_{22} = \frac{Z_B(Z_A + Z_C)}{\
 π network: shunt $\given{10\ \Omega}$ at port 1, series $\given{5\ \Omega}$, shunt $\given{20\ \Omega}$ at port 2.
 :::find
 The Z parameters.
+:::idea The same two tests. With port 2 open, the current splits into the first arm and the long way round.
 :::step Total of the three arms
 $\Sigma = 10 + 5 + 20 = 35\ \Omega$
 :::step $Z_{11}$: 10 Ω in parallel with $(5 + 20)$
@@ -17632,6 +18255,7 @@ $\dfrac{20\times15}{35} = \dfrac{300}{35} = 8.57\ \Omega$
 :::answer
 $\ans{Z_{11} = 7.14,\ Z_{12} = Z_{21} = 5.71,\ Z_{22} = 8.57\ \Omega}$.
 Sense check: each of $Z_{11}$ and $Z_{22}$ is smaller than the shunt arm on its own side, as a parallel combination must be.
+:::remember **π by Z: Z₁₂ = product of the shunts ÷ sum of all.**
 ```
 
 ### A harder one: a bridged T
@@ -17643,6 +18267,7 @@ When a resistor bridges across the T, the open test still works. You just follow
 From terminal 1 a $\given{6\ \Omega}$ goes to node N, and a $\given{2\ \Omega}$ goes from N to terminal 2. A $\given{4\ \Omega}$ goes from N to the bottom wire. A $\given{1\ \Omega}$ bridges terminal 1 to terminal 2 directly.
 :::find
 $\find{Z_{21}}$.
+:::idea Follow the current. It has two ways to N, then all of it goes down the 4 Ω. Terminal 2 is not at N: the drop on the 2 Ω comes on top.
 :::step Port 2 open: $I_1$ can reach N by the 6 Ω, or by the 1 Ω then the 2 Ω
 path A $= 6\ \Omega$, path B $= 1 + 2 = 3\ \Omega$
 :::step Current divider: share in path B $= I_1\times\dfrac{6}{6 + 3}$
@@ -17655,6 +18280,7 @@ $2\times\dfrac{2}{3}I_1 = \dfrac{4}{3}I_1$
 $V_2 = 4I_1 + \dfrac43 I_1 = \dfrac{16}{3}I_1$
 :::answer
 $\ans{Z_{21} = 16/3 = 5.33\ \Omega}$. The trap: taking $V_2 = V_N$ (forgetting the drop in the 2 Ω) gives 4 Ω. Lesson 2 gets the same answer a second way, by adding Y matrices.
+:::remember **V₂ is measured at the terminal, not at the inner node.**
 ```
 
 **When Z does not exist.** Take a single impedance $Z$ in the top wire between the ports (bottom wire common). Open port 2: there is now no closed path at all, so $I_1 = 0$ whatever $V_1$ is. $Z_{11} = V_1/0$ is infinite. So a pure **series** element has **no Z parameters**.
@@ -17701,6 +18327,7 @@ Notice the pattern: the π fits Y just as neatly as the T fits Z.
 The same π: shunt $\given{10\ \Omega}$ at port 1, series $\given{5\ \Omega}$, shunt $\given{20\ \Omega}$ at port 2.
 :::find
 The Y parameters.
+:::idea Y parameters are found with ports **shorted**. For a π they can be read off: what touches the port adds, what lies between gives a minus.
 :::step Convert each arm to admittance: $1/10$, $1/5$, $1/20$
 $Y_a = 0.1$ S, $Y_c = 0.2$ S, $Y_b = 0.05$ S
 :::step $Y_{11} = Y_a + Y_c$
@@ -17712,6 +18339,7 @@ $-0.2$ S
 :::answer
 $\ans{Y_{11} = 0.3,\ Y_{12} = Y_{21} = -0.2,\ Y_{22} = 0.25\ \text{S}}$.
 Notice $Y_{11} = 0.3$ S while $1/Z_{11} = 1/7.14 = 0.14$ S. They are **not** reciprocals of each other, because they are measured with port 2 in different states (shorted for Y, open for Z).
+:::remember **π: Y₁₁ = Y_a + Y_c, Y₁₂ = −Y_c.**
 ```
 
 ### Y parameters of a T network
@@ -17723,6 +18351,7 @@ The T is not as neat in Y, but the short test still works step by step.
 The T from before: series $\given{10\ \Omega}$, shunt $\given{50\ \Omega}$, series $\given{5\ \Omega}$.
 :::find
 $\find{Y_{11}}$, $\find{Y_{21}}$, $\find{Y_{22}}$.
+:::idea A T with the far end shorted: the last arm falls beside the middle one. So first the parallel pair, then the share of the current.
 :::step Port 2 shorted: the 5 Ω now sits in parallel with the 50 Ω
 $\dfrac{50\times5}{50 + 5} = \dfrac{250}{55} = 4.545\ \Omega$
 :::step Input sees 10 Ω in series with that
@@ -17740,6 +18369,7 @@ $0.075$ S
 :::answer
 $\ans{Y_{11} = 0.06875,\ Y_{12} = Y_{21} = -0.0625,\ Y_{22} = 0.075\ \text{S}}$.
 Again $Y_{11} \ne 1/Z_{11}$ ($1/60 = 0.0167$). Lesson 2 shows that the whole Y matrix is the matrix inverse of the whole Z matrix.
+:::remember **Y₁₁ is not 1/Z₁₁: one is shorted, the other open.**
 ```
 
 **When Y does not exist.** Take a single impedance $Z$ connected **across** the line (shunt), with plain wires running from port 1 to port 2. Short port 2: that short also shorts port 1, so $V_1$ must be 0 whatever current flows. $Y_{11} = I_1/0$ is infinite. So a pure **shunt** element has **no Y parameters**. (Its Z parameters are all equal to $Z$.)
@@ -17769,6 +18399,7 @@ They are called **hybrid** (mixed) because the four numbers have different kinds
 The T: series $\given{10\ \Omega}$, shunt $\given{50\ \Omega}$, series $\given{5\ \Omega}$.
 :::find
 $\find{h_{11}}$, $\find{h_{21}}$, $\find{h_{12}}$, $\find{h_{22}}$.
+:::idea h is a mixture: short the output for h₁₁ and h₂₁, open the input for h₁₂ and h₂₂.
 :::step Short port 2. The input sees 10 Ω + (50 parallel 5), found above
 $h_{11} = 14.545\ \Omega$
 :::step Same test: the current into the short is $\dfrac{50}{55}I_1$, and it comes out of port 2
@@ -17780,6 +18411,7 @@ $h_{22} = \dfrac{1}{55} = 0.0182$ S
 :::answer
 $\ans{h_{11} = 14.55\ \Omega,\ h_{12} = 0.909,\ h_{21} = -0.909,\ h_{22} = 0.0182\ \text{S}}$.
 Sense check: $h_{12} = -h_{21}$. That is the reciprocity rule for h (proved below).
+:::remember **h₁₁ in Ω, h₂₂ in S, the other two plain numbers.**
 ```
 
 A **dependent source** inside the box changes the answers, often in a surprising way. Always include it in the KCL.
@@ -17789,6 +18421,7 @@ A **dependent source** inside the box changes the answers, often in a surprising
 From port 1 a $\given{1\ \Omega}$ carries $I_1$ to node X. From X, a $\given{2\ \Omega}$ goes down to the bottom wire, and another $\given{2\ \Omega}$ goes to port 2. A dependent current source of value $\given{0.5\,I_1}$ sits across this last 2 Ω, pushing current from X towards port 2.
 :::find
 $\find{h_{11}}$.
+:::idea Short the output, then ordinary KCL at X. The controlled source takes away half of the current, so less is left to make a voltage.
 :::step Short port 2 ($V_2 = 0$). Now both 2 Ω resistors go from X to 0 V. KCL at X: current in = current out
 $I_1 = \dfrac{V_X}{2} + \dfrac{V_X}{2} + 0.5I_1$
 :::step Collect
@@ -17797,6 +18430,7 @@ $I_1 - 0.5I_1 = V_X$, so $V_X = 0.5\,I_1$
 $V_1 = 1\times I_1 + 0.5I_1 = 1.5\,I_1$
 :::answer
 $\ans{h_{11} = 1.5\ \Omega}$. Without the source it would be $1 + (2\parallel2) = 2\ \Omega$. The source carries away half of $I_1$ by itself, so the resistors pass less current and the input looks smaller. A dependent source can make an input impedance smaller than the series resistor alone, even zero or negative.
+:::remember **Controlled source: keep it in, follow the current.**
 ```
 
 **g parameters** are the h set turned around: causes $V_1$ and $I_2$, so $I_1 = g_{11}V_1 + g_{12}I_2$ and $V_2 = g_{21}V_1 + g_{22}I_2$. The g matrix is the inverse of the h matrix. They suit an amplifier driven by a voltage, but exams rarely ask them.
@@ -17827,6 +18461,7 @@ A quick way to remember the units: $B$ multiplies a current to give a voltage, s
 The T: series $\given{10\ \Omega}$, shunt $\given{50\ \Omega}$, series $\given{5\ \Omega}$.
 :::find
 $\find{A, B, C, D}$.
+:::idea ABCD says what is needed at the **sending** end for something at the receiving end. Open end: A and C. Shorted end: B and D.
 :::step Port 2 open: $I_1$ flows through 10 Ω and 50 Ω; $V_2$ is the drop on the 50 Ω
 $V_1 = 60I_1$ and $V_2 = 50I_1$
 :::step $A = V_1/V_2 = 60/50$
@@ -17840,6 +18475,7 @@ $1.1$
 :::answer
 $\ans{A = 1.2,\ B = 16\ \Omega,\ C = 0.02\ \text{S},\ D = 1.1}$.
 Check: $AD - BC = 1.2\times1.1 - 16\times0.02 = 1.32 - 0.32 = 1$ ✓ (reciprocal). $A \ne D$, so not symmetric, as expected with unequal 10 Ω and 5 Ω arms.
+:::remember **T: AD − BC = 1 is the check.**
 ```
 
 Doing the same tests with letters gives the general results. For the π, the series arm is in one piece, so $B$ comes out as just that arm; for the T, the shunt arm is in one piece, so $C$ comes out as just that arm.
@@ -17895,6 +18531,7 @@ Now translate the theorem into each parameter set.
 A simple amplifier model: port 1 is a $\given{5\ \Omega}$ resistor to the bottom wire. Port 2 is a $\given{2\ \Omega}$ resistor in series with a dependent voltage source $\given{10\,I_1}$ (+ at the top).
 :::find
 The Z parameters, and whether the box is reciprocal.
+:::idea Write down the two voltages directly and read off the factors. From left to right something goes over, from right to left nothing.
 :::step Port 1 side: whatever happens at port 2, $V_1$ is just the drop on the 5 Ω
 $V_1 = 5I_1 + 0\times I_2$
 :::step Port 2 side: walk down through the 2 Ω and the source
@@ -17903,6 +18540,7 @@ $V_2 = 10I_1 + 2I_2$
 $Z_{11} = 5,\ Z_{12} = 0,\ Z_{21} = 10,\ Z_{22} = 2\ \Omega$
 :::answer
 $\ans{Z_{12} = 0 \ne Z_{21} = 10}$: **not reciprocal.** A signal at port 1 reaches port 2, but nothing at port 2 comes back to port 1. That is exactly what an amplifier is meant to do.
+:::remember **Z₁₂ ≠ Z₂₁: a one-way box (amplifier).**
 ```
 
 ## Symmetry: do the two ends look the same?
@@ -17927,6 +18565,7 @@ This is 1 exactly when $Z_{11} = Z_{22}$. So the h test for symmetry is $\mathbf
 A T with both series arms $\given{4\ \Omega}$ and shunt arm $\given{8\ \Omega}$.
 :::find
 ABCD, and check both conditions.
+:::idea Two questions: is it the same seen from both ends? Does a signal pass equally both ways?
 :::step $A = 1 + Z_a/Z_c = 1 + 4/8$
 $1.5$
 :::step $B = Z_a + Z_b + Z_aZ_b/Z_c = 4 + 4 + 16/8$
@@ -17939,6 +18578,7 @@ $1.5$
 $2.25 - 1.25 = 1$
 :::answer
 $\ans{A = D = 1.5,\ B = 10\ \Omega,\ C = 0.125\ \text{S}}$: reciprocal ($AD - BC = 1$) ✓ and symmetric ($A = D$) ✓. In Z: $Z_{11} = Z_{22} = 12\ \Omega$, $Z_{12} = Z_{21} = 8\ \Omega$.
+:::remember **Symmetric A = D. Reciprocal AD − BC = 1.**
 ```
 
 ```remember
@@ -18318,6 +18958,7 @@ Notice that $Z_{11}$ comes from $Y_{22}$, not from $1/Y_{11}$. This is the matri
 From lesson 1, the T (10 Ω, 50 Ω shunt, 5 Ω) has $\given{Z_{11} = 60,\ Z_{12} = Z_{21} = 50,\ Z_{22} = 55\ \Omega}$.
 :::find
 The Y parameters.
+:::idea Y is Z turned over, but as a whole matrix: swap the diagonal, change the sign of the others, divide by the determinant.
 :::step Determinant $\Delta_Z = Z_{11}Z_{22} - Z_{12}Z_{21} = 60\times55 - 50\times50$
 $3300 - 2500 = 800\ \Omega^2$
 :::step $Y_{11} = Z_{22}/\Delta_Z = 55/800$
@@ -18328,6 +18969,7 @@ $-0.0625$ S
 $0.075$ S
 :::answer
 $\ans{Y_{11} = 0.06875,\ Y_{12} = Y_{21} = -0.0625,\ Y_{22} = 0.075\ \text{S}}$: exactly what the short-circuit tests gave in lesson 1 ✓. Two routes, one answer.
+:::remember **Never turn over single entries.**
 ```
 
 ```example Z of the π network by inverting Y
@@ -18335,6 +18977,7 @@ $\ans{Y_{11} = 0.06875,\ Y_{12} = Y_{21} = -0.0625,\ Y_{22} = 0.075\ \text{S}}$:
 From lesson 1, the π (10 Ω shunt, 5 Ω series, 20 Ω shunt) has $\given{Y_{11} = 0.3,\ Y_{12} = Y_{21} = -0.2,\ Y_{22} = 0.25\ \text{S}}$.
 :::find
 The Z parameters.
+:::idea The way back is the same recipe with Y in place of Z.
 :::step $\Delta_Y = 0.3\times0.25 - (-0.2)\times(-0.2)$
 $0.075 - 0.04 = 0.035\ \text{S}^2$
 :::step $Z_{11} = Y_{22}/\Delta_Y = 0.25/0.035$
@@ -18345,6 +18988,7 @@ $5.71\ \Omega$
 $8.57\ \Omega$
 :::answer
 $\ans{Z_{11} = 7.14,\ Z_{12} = Z_{21} = 5.71,\ Z_{22} = 8.57\ \Omega}$: the same as the open-circuit tests in lesson 1 ✓.
+:::remember **Two boxes, same recipe, both directions.**
 ```
 
 **When the inverse fails.** If the determinant is zero, we cannot divide by it, and the other set does not exist. A single shunt impedance $Z$ has $Z_{11} = Z_{12} = Z_{21} = Z_{22} = Z$, so $\Delta_Z = Z^2 - Z^2 = 0$: no Y parameters, just as lesson 1 found by the short test.
@@ -18374,6 +19018,7 @@ Each result makes physical sense. $C = 1/Z_{21}$: with port 2 open, $V_2 = Z_{21
 $\given{Z_{11} = 60,\ Z_{12} = Z_{21} = 50,\ Z_{22} = 55\ \Omega}$, $\Delta_Z = 800$.
 :::find
 $\find{A, B, C, D}$.
+:::idea Everything is divided by Z₂₁, because A and C are "input per output".
 :::step $A = Z_{11}/Z_{21} = 60/50$
 $1.2$
 :::step $B = \Delta_Z/Z_{21} = 800/50$
@@ -18385,6 +19030,7 @@ $1.1$
 :::answer
 $\ans{A = 1.2,\ B = 16\ \Omega,\ C = 0.02\ \text{S},\ D = 1.1}$, the same as the direct tests of lesson 1 ✓.
 Notice: if $Z_{21} = 0$ (port 1 cannot affect port 2 at all), ABCD does not exist.
+:::remember **A = Z₁₁/Z₂₁, C = 1/Z₂₁.**
 ```
 
 ## h from Z
@@ -18407,6 +19053,7 @@ All four are divided by $Z_{22}$, because $I_2$ was taken out of the $Z_{22}$ eq
 $\given{Z_{11} = 60,\ Z_{12} = Z_{21} = 50,\ Z_{22} = 55\ \Omega}$, $\Delta_Z = 800$.
 :::find
 The h parameters.
+:::idea For h everything is divided by Z₂₂.
 :::step $h_{11} = \Delta_Z/Z_{22} = 800/55$
 $14.55\ \Omega$
 :::step $h_{12} = Z_{12}/Z_{22} = 50/55$
@@ -18417,6 +19064,7 @@ $-0.909$
 $0.0182$ S
 :::answer
 $\ans{h_{11} = 14.55\ \Omega,\ h_{12} = 0.909,\ h_{21} = -0.909,\ h_{22} = 0.0182\ \text{S}}$, matching lesson 1 ✓. Also $h_{12} = -h_{21}$ ✓ (reciprocal).
+:::remember **h: ÷ Z₂₂. ABCD: ÷ Z₂₁.**
 ```
 
 The same method, used on the other sets, fills the whole table below. You do not need to learn it by heart: in the exam, write down the two equations you have and rearrange them, as we just did. The table is for revision and for checking.
@@ -18485,6 +19133,7 @@ and the same for $V_2$. So the whole box has $Z_{11} = Z_{11a} + Z_{11b}$, and s
 A T with arms $\given{10\ \Omega}$, $\given{5\ \Omega}$ and shunt $\given{40\ \Omega}$, and a separate $\given{10\ \Omega}$ resistor put into the common bottom wire (in series–series with the T).
 :::find
 The Z matrix of the combination.
+:::idea Boxes in series share the current, so voltages add, and so do the Z''s. The common 10 Ω is felt in all four tests.
 :::step Z of the T: $Z_{11} = 10 + 40$, $Z_{22} = 5 + 40$, $Z_{12} = Z_{21} = 40$
 $\begin{bmatrix}50 & 40\\ 40 & 45\end{bmatrix}$
 :::step A lone resistor $R$ in the common wire: every open test sees it, so all four terms are $R$
@@ -18493,6 +19142,7 @@ $\begin{bmatrix}10 & 10\\ 10 & 10\end{bmatrix}$
 $\begin{bmatrix}60 & 50\\ 50 & 55\end{bmatrix}$
 :::answer
 $\ans{Z_{11} = 60,\ Z_{12} = Z_{21} = 50,\ Z_{22} = 55\ \Omega}$. Sense check: the 10 Ω in the common wire is simply in series with the 40 Ω shunt, which gives our old T with a 50 Ω shunt ✓.
+:::remember **Series: Z adds.**
 ```
 
 ### Parallel–parallel: add the Y matrices
@@ -18515,6 +19165,7 @@ This gives a neat second method for a **bridged T**: it is a plain T in parallel
 The bridged T of lesson 1: T arms $\given{6\ \Omega}$ (port 1 side), $\given{2\ \Omega}$ (port 2 side), shunt $\given{4\ \Omega}$; bridge $\given{1\ \Omega}$.
 :::find
 $\find{Z_{21}}$ of the whole.
+:::idea The bridge lies beside the T, same voltages on both. So add the Y''s and turn back to Z.
 :::step Z of the T alone: $Z_{11} = 6 + 4$, $Z_{22} = 2 + 4$, $Z_{12} = Z_{21} = 4$
 $\begin{bmatrix}10 & 4\\ 4 & 6\end{bmatrix}$
 :::step $\Delta_Z = 10\times6 - 4\times4$
@@ -18531,6 +19182,7 @@ $\dfrac{2700 - 2304}{1936} = \dfrac{396}{1936}$
 $\dfrac{48\times44}{396} = \dfrac{2112}{396} = 5.33\ \Omega$
 :::answer
 $\ans{Z_{21} = 5.33\ \Omega}$, the same $16/3$ we got in lesson 1 by following the current ✓. The direct route was quicker here; the Y route never needs you to guess how the current splits.
+:::remember **Parallel: Y adds. Cascade: ABCD multiply.**
 ```
 
 ### Series–parallel: add the h matrices
@@ -18566,6 +19218,7 @@ Matrix multiplication is not like ordinary multiplication: **the order matters**
 A series $\given{2\ \Omega}$ and a shunt $\given{4\ \Omega}$ (shunt admittance $0.25$ S).
 :::find
 ABCD with (i) the series arm first, (ii) the shunt arm first.
+:::idea In a chain what leaves the first box enters the second: multiply, in the order of the chain. Turned round it is another circuit.
 :::step Series element: $\begin{bmatrix}1 & 2\\0 & 1\end{bmatrix}$; shunt element: $\begin{bmatrix}1 & 0\\ 0.25 & 1\end{bmatrix}$
 (lesson 1 table)
 :::step (i) $A = 1\times1 + 2\times0.25$
@@ -18583,6 +19236,7 @@ $C = 0.25\ \text{S},\ D = 1.5$
 :::answer
 (i) $\ans{A = 1.5, B = 2, C = 0.25, D = 1}$; (ii) $\ans{A = 1, B = 2, C = 0.25, D = 1.5}$.
 Sense check by the open test: in (i), with the output open, the 2 Ω and 4 Ω form a potential divider, $V_2 = V_1\times4/6$, so $A = 6/4 = 1.5$ ✓. In (ii), the series 2 Ω carries no current when the output is open, so $V_2 = V_1$ and $A = 1$ ✓. Both have $AD - BC = 1$ ✓.
+:::remember **Order matters: series first ≠ shunt first.**
 ```
 
 Multiply three matrices (series $Z_a$, shunt $1/Z_c$, series $Z_b$) and you get the T row of the lesson 1 ABCD table. A long chain of identical sections, such as a ladder filter or a line split into many small pieces, is just one matrix raised to a power.
@@ -18603,6 +19257,7 @@ Why reciprocal only? A T or π of plain elements has three arms, so it can match
 The T with $\given{Y_{11} = 55/800,\ Y_{12} = Y_{21} = -50/800,\ Y_{22} = 60/800\ \text{S}}$ (from the first example).
 :::find
 The equivalent π, as resistances.
+:::idea Read the π backward from Y: the bridge is −Y₁₂, the shunts are what is left at each port.
 :::step Series arm $Y_c = -Y_{12} = 50/800$ S
 $R_c = 800/50 = 16\ \Omega$
 :::step Port 1 shunt $Y_a = Y_{11} + Y_{12} = (55 - 50)/800 = 5/800$ S
@@ -18612,6 +19267,7 @@ $R_b = 800/10 = 80\ \Omega$
 :::answer
 $\ans{\pi:\ 160\ \Omega\ \text{(port 1 shunt)},\ 16\ \Omega\ \text{(series)},\ 80\ \Omega\ \text{(port 2 shunt)}}$.
 Sense check with star–delta (the T is a star, the π a delta): $\Sigma(\text{products}) = 10\times5 + 5\times50 + 50\times10 = 800$. Each delta arm = 800 ÷ the opposite star arm: $800/50 = 16$, $800/5 = 160$, $800/10 = 80$ ✓.
+:::remember **T → π is just star → delta.**
 ```
 
 ## A two-port between a source and a load
@@ -18645,6 +19301,7 @@ Two checks to trust the formula. Load removed ($Z_L \to \infty$): $Z_{in} \to A/
 The T (10 Ω, 50 Ω shunt, 5 Ω): $A = 1.2$, $B = 16\ \Omega$, $C = 0.02$ S, $D = 1.1$. Source $\given{V_s = 140\ \text{V}}$, $\given{Z_s = 10\ \Omega}$; load $\given{Z_L = 20\ \Omega}$.
 :::find
 $\find{Z_{in}}$, $\find{V_2}$, $\find{Z_{out}}$.
+:::idea At the input the box with its load looks like one impedance. Then it is a simple loop. From the output side A and D change places.
 :::step $AZ_L + B = 1.2\times20 + 16$
 $24 + 16 = 40\ \Omega$
 :::step $CZ_L + D = 0.02\times20 + 1.1$
@@ -18662,6 +19319,7 @@ $27/1.4 = 19.29\ \Omega$
 :::answer
 $\ans{Z_{in} = 26.67\ \Omega,\ V_2 = 50.9\ \text{V},\ Z_{out} = 19.29\ \Omega}$.
 Check by plain circuit sense: looking in, $10 + 50\parallel(5 + 20) = 10 + 16.67 = 26.67$ ✓. Looking back from the load, $5 + 50\parallel(10 + 10) = 5 + 14.29 = 19.29$ ✓. Thevenin: $V_{Th} = 50\times140/70 = 100$ V, so $V_2 = 100\times20/39.29 = 50.9$ V ✓.
+:::remember **Z_in = (AZ_L + B)/(CZ_L + D).**
 ```
 
 ## Standard two-ports to know
@@ -18710,12 +19368,14 @@ A power line is the classic ABCD two-port: port 1 is the sending end (S), port 2
 A line has $\given{A = 0.96}$ (taken as a real number) and is fed at $\given{V_S = 220\ \text{kV}}$. The load is switched off.
 :::find
 $\find{V_R}$ at no load.
+:::idea With no load V_S = A·V_R, and A is a little below 1. So the far end is higher than the start: the line''s capacitance pushes it up.
 :::step Port 2 open, so $V_S = A\,V_R$
 $V_R = V_S/A$
 :::step Divide
 $220/0.96 = 229.2$ kV
 :::answer
 $\ans{V_R \approx 229\ \text{kV}}$: higher than the sending voltage, because $A < 1$. This rise at no load (from the line''s own capacitance) is the Ferranti effect of the power systems chapter.
+:::remember **No load: V_R = V_S/A (Ferranti).**
 ```
 
 ## How the exam asks it
@@ -19047,6 +19707,7 @@ This is the bicycle with three riders. A three-phase motor gets a steady torque 
 A balanced resistive load ($\phi = 0$): $V = 230$ V and $I = 10$ A per phase.
 :::find
 $p_A$, $p_B$, $p_C$ and their total at the instant $\omega t = 0$.
+:::idea Each phase pulses, but when one is at zero the other two are high. Together they give an even push.
 :::step With $\phi = 0$ each phase gives $p = VI[1 - \cos(2\omega t - \text{shift})]$. First $VI$
 $230\times10 = 2300$ W
 :::step Phase A: shift 0°, so $\cos(0^\circ) = 1$
@@ -19059,6 +19720,7 @@ $p_C = 2300\times(1 + 0.5) = 3450$ W
 $0 + 3450 + 3450 = 6900$ W
 :::answer
 $\ans{p = 6900\ \text{W}}$. Sense check: $3VI\cos\phi = 3\times2300\times1 = 6900$ W ✓. At this instant phase A gives nothing, and phases B and C make up for it.
+:::remember **Three-phase power is constant: motors run smoothly.**
 ```
 
 ## Reason 2: less copper for the same job
@@ -19083,12 +19745,14 @@ $$\frac{\text{three-phase copper}}{\text{single-phase copper}} = \frac{1.5}{2} =
 A single-phase 2-wire line needs 1200 kg of copper.
 :::find
 Copper for a three-phase 3-wire line doing the same job.
+:::idea Three phases share the wires better: for the same job and loss only three quarters of the copper.
 :::step Three-phase needs $\tfrac34$ of the copper
 $1200\times0.75$
 :::step Multiply
 $900$ kg
 :::answer
 $\ans{900\ \text{kg}}$: a saving of 300 kg, one quarter.
+:::remember **3-phase 3-wire: 75% of single phase.**
 ```
 
 ```remember
@@ -19159,6 +19823,7 @@ So the familiar "400 V three-phase" is the line voltage, and each house gets the
 Balanced star, sequence ABC, $\given{V_{AN} = 20\angle10^\circ\ \text{V}}$.
 :::find
 $\find{V_{AB}}$, $\find{V_{BC}}$ and $\find{V_{CA}}$.
+:::idea The line voltage is the gap between two star arms 120° apart: √3 as long and turned 30° ahead.
 :::step Size of a line voltage: $\sqrt3\times20$
 $34.64$ V
 :::step Angle of $V_{AB}$: 30° ahead of $V_{AN}$
@@ -19172,6 +19837,7 @@ $-80^\circ - 120^\circ = -200^\circ$, the same as $+160^\circ$
 :::answer
 $\ans{V_{AB} = 20\sqrt3\angle40^\circ}$, $\ans{V_{BC} = 20\sqrt3\angle-80^\circ}$, $\ans{V_{CA} = 20\sqrt3\angle160^\circ}$ V.
 Sense check: the three angles 40°, −80°, 160° are 120° apart, as a balanced set must be ✓.
+:::remember **V_L = √3 V_ph, 30° ahead (ABC).**
 ```
 
 ## Delta (Δ) connection
@@ -19232,6 +19898,7 @@ $\phi$ = angle between the **phase** voltage and the **phase** current = angle o
 Balanced star load, $\given{Z = 10\angle36.87^\circ\ \Omega}$ per phase, on a $\given{400\ \text{V}}$ (line) supply.
 :::find
 Line current $\find{I_L}$, power $\find{P}$ and reactive power $\find{Q}$.
+:::idea Take one phase alone, with its 231 V. What is found there is true for all three; then times 3.
 :::step Phase voltage in star: $400/\sqrt3$
 $230.9$ V
 :::step Phase current $= V_{ph}/|Z|$: $230.9/10$
@@ -19249,6 +19916,7 @@ $9600$ var
 :::answer
 $\ans{I_L = 23.1\ \text{A}}$, $\ans{P = 12.8\ \text{kW}}$, $\ans{Q = 9.6\ \text{kvar}}$.
 Sense check by heat in the resistance: $R = 10\times0.8 = 8\ \Omega$, and $3\times23.09^2\times8 = 3\times533.3\times8 = 12\,800$ W ✓.
+:::remember **Star: I_L = I_ph, V_ph = V_L/√3.**
 ```
 
 ```example The same three impedances in delta
@@ -19256,6 +19924,7 @@ Sense check by heat in the resistance: $R = 10\times0.8 = 8\ \Omega$, and $3\tim
 The same three $\given{10\angle36.87^\circ\ \Omega}$ impedances, now in **delta** on $\given{400\ \text{V}}$.
 :::find
 Phase current, line current and power.
+:::idea The same impedances now feel the full 400 V. √3 more voltage, √3 more current, and the line carries √3 more again.
 :::step Delta: each impedance has the full line voltage
 $V_{ph} = 400$ V
 :::step Phase current $400/10$
@@ -19267,6 +19936,7 @@ $3\times1600\times8 = 38\,400$ W
 :::answer
 $I_{ph} = 40$ A, $\ans{I_L = 69.3\ \text{A}}$, $\ans{P = 38.4\ \text{kW}}$.
 Sense check: $38.4/12.8 = 3$. In delta each impedance gets $\sqrt3$ times the voltage, so $(\sqrt3)^2 = 3$ times the power. **The same impedances take 3 times the power in delta as in star.** (Star-delta starters of motors use exactly this to cut the starting current.)
+:::remember **Delta: I_L = √3 I_ph. Power three times star.**
 ```
 
 ```example Angle between line voltage and line current at unity pf
@@ -19274,12 +19944,14 @@ Sense check: $38.4/12.8 = 3$. In delta each impedance gets $\sqrt3$ times the vo
 A balanced star load at unity power factor ($\phi = 0$), sequence ABC.
 :::find
 The angle between the line voltage $V_{AB}$ and the line current $I_A$.
+:::idea The power factor speaks about **phase** quantities. The line voltage is already 30° ahead of the phase voltage.
 :::step Unity pf: $I_A$ is in phase with the **phase** voltage $V_{AN}$
 angle of $I_A$ = angle of $V_{AN}$
 :::step Star, ABC: $V_{AB}$ is 30° ahead of $V_{AN}$
 so $V_{AB}$ is 30° ahead of $I_A$
 :::answer
 $\ans{30^\circ}$, not 0°. A common trap: "unity pf" is about phase quantities, not line quantities.
+:::remember **Unity pf: V_L and I_L still 30° apart.**
 ```
 
 ## The per-phase method and star-delta conversion
@@ -19315,6 +19987,7 @@ $$Z_Y = \frac{Z_\Delta}{3}, \qquad Z_\Delta = 3Z_Y$$
 A $\given{173.2\ \text{V}}$ ($= 100\sqrt3$ V) three-phase supply feeds two balanced loads at once: a delta of $\given{Z_1 = 9 + j12\ \Omega}$ per phase and a star of $\given{Z_2 = 3 + j4\ \Omega}$ per phase.
 :::find
 The current in each supply line.
+:::idea Turn the delta into a star (a third), then both loads lie side by side in each phase.
 :::step Delta to star: $Z_1/3$
 $(9 + j12)/3 = 3 + j4\ \Omega$
 :::step Per phase, two equal $3 + j4$ in parallel: half of one
@@ -19328,6 +20001,7 @@ $40$ A
 :::answer
 $\ans{I_L = 40\ \text{A}}$.
 Sense check by loads: the star takes $100/5 = 20$ A; the delta takes $\sqrt3\times(173.2/15) = \sqrt3\times11.55 = 20$ A; both at the same angle (53.13°), so they add straight: 40 A ✓. Using 173.2 V across a star impedance would give an answer $\sqrt3$ times too big.
+:::remember **Two loads: all in star first.**
 ```
 
 ## The two-wattmeter method
@@ -19418,6 +20092,7 @@ $W_2 = V_LI_L\cos(30^\circ + \phi)$ falls as $\phi$ grows. A cosine becomes zero
 Balanced load on $\given{V_L = 400\ \text{V}}$, $\given{I_L = 10\ \text{A}}$, pf $\given{0.8}$ lagging.
 :::find
 $\find{W_1}$, $\find{W_2}$, and check their sum.
+:::idea The two meters see angles of 30° − φ and 30° + φ. So they differ, but their sum is the total.
 :::step $\phi = \cos^{-1}0.8$
 $36.87^\circ$
 :::step $V_LI_L = 400\times10$
@@ -19435,6 +20110,7 @@ $3971 + 1571 = 5542$ W
 :::answer
 $\ans{W_1 = 3971\ \text{W}}$, $\ans{W_2 = 1571\ \text{W}}$.
 Sense check: $\sqrt3\times400\times10\times0.8 = 1.732\times3200 = 5542$ W ✓.
+:::remember **W₁ + W₂ = P.**
 ```
 
 ```example Power factor from a 2 : 1 ratio
@@ -19442,6 +20118,7 @@ Sense check: $\sqrt3\times400\times10\times0.8 = 1.732\times3200 = 5542$ W ✓.
 Two-wattmeter readings $\given{W_1 = 8\ \text{kW}}$ and $\given{W_2 = 4\ \text{kW}}$ on a balanced load.
 :::find
 Total power, reactive power and power factor.
+:::idea The sum tells P, the difference tells Q. The larger the difference, the poorer the power factor.
 :::step $P = W_1 + W_2$
 $8 + 4 = 12$ kW
 :::step $W_1 - W_2$
@@ -19456,6 +20133,7 @@ $30^\circ$
 $0.866$
 :::answer
 $\ans{P = 12\ \text{kW}}$, $\ans{Q = 6.93\ \text{kvar}}$, $\ans{\text{pf} = 0.866}$. Any 2 : 1 ratio gives 0.866, as the table says ✓.
+:::remember **tan φ = √3 (W₁ − W₂)/(W₁ + W₂). 2 : 1 → 0.866.**
 ```
 
 ```example One meter reads negative
@@ -19463,6 +20141,7 @@ $\ans{P = 12\ \text{kW}}$, $\ans{Q = 6.93\ \text{kvar}}$, $\ans{\text{pf} = 0.86
 On a balanced load, $W_1 = 5$ kW. $W_2$ gave a backward kick; after reversing its current coil it read 1 kW. So $\given{W_2 = -1\ \text{kW}}$.
 :::find
 Total power and power factor.
+:::idea A meter that had to be reversed counts as minus. So sum and difference change places in size.
 :::step $P = W_1 + W_2 = 5 + (-1)$
 $4$ kW
 :::step $W_1 - W_2 = 5 - (-1)$
@@ -19476,6 +20155,7 @@ $0.359$
 :::answer
 $\ans{P = 4\ \text{kW}}$, $\ans{\text{pf} = 0.36}$ lagging.
 Sense check: a negative reading means pf below 0.5, and 0.36 is below 0.5 ✓. Forgetting the minus sign gives $P = 6$ kW and pf 0.76, both wrong.
+:::remember **One negative: pf below 0.5.**
 ```
 
 ```example One meter reads zero
@@ -19483,12 +20163,14 @@ Sense check: a negative reading means pf below 0.5, and 0.36 is below 0.5 ✓. F
 In a two-wattmeter test one meter reads zero.
 :::find
 The power factor.
+:::idea cos(30° + φ) is zero at 60°.
 :::step Zero reading: $W_2 = V_LI_L\cos(30^\circ + \phi) = 0$
 $30^\circ + \phi = 90^\circ$
 :::step So
 $\phi = 60^\circ$
 :::answer
 $\ans{\text{pf} = \cos60^\circ = 0.5}$. By the tan formula: $\tan\phi = \sqrt3(W_1 - 0)/(W_1 + 0) = \sqrt3$, so $\phi = 60^\circ$ ✓.
+:::remember **One meter 0: pf 0.5. Both equal: pf 1.**
 ```
 
 ### Reactive power with one wattmeter
@@ -19507,12 +20189,14 @@ $$W = V_LI_L\sin\phi, \qquad Q = \sqrt3\,W$$
 A wattmeter with its current coil in line A and its pressure coil across B and C reads $\given{2\ \text{kW}}$ (balanced load).
 :::find
 The reactive power of the load.
+:::idea This meter''s voltage comes from the two **other** lines, turned by 90°. So it measures the reactive part.
 :::step $Q = \sqrt3\times W$
 $1.732\times2$
 :::step Multiply
 $3.464$ kvar
 :::answer
 $\ans{Q = 3.46\ \text{kvar}}$. The meter''s scale says "watts", but connected this way it measures $V_LI_L\sin\phi$, which is a reactive quantity.
+:::remember **Q = √3 × reading.**
 ```
 
 ## How the exam asks it
@@ -19921,6 +20605,7 @@ Each phase works on its own; the neutral carries the phasor sum (often called $I
 Phase voltage $\given{230\ \text{V}}$, sequence ABC, resistive loads $\given{Z_A = 23\ \Omega}$, $\given{Z_B = 46\ \Omega}$, $\given{Z_C = 23\ \Omega}$, with neutral.
 :::find
 The three line currents and the neutral current.
+:::idea With a neutral each phase lives alone with its own 230 V. What the three do not cancel among themselves flows back in the neutral.
 :::step $I_A = 230\angle0^\circ/23$
 $10\angle0^\circ = 10 + j0$ A
 :::step $I_B = 230\angle-120^\circ/46$
@@ -19938,6 +20623,7 @@ $60^\circ$
 :::answer
 $I_A = 10$ A, $I_B = 5$ A, $I_C = 10$ A, and $\ans{I_N = 5\angle60^\circ\ \text{A}}$.
 Sense check: if phase B also took 10 A, the load would be balanced and $I_N = 0$. Phase B is "short" by 5 A, and the neutral carries exactly 5 A, pointing opposite to the missing 5 A ($-5\angle-120^\circ = 5\angle60^\circ$) ✓. Adding plain numbers ($10 + 5 + 10 = 25$ A) is the classic mistake.
+:::remember **I_N = sum as arrows.**
 ```
 
 Notice: with the neutral present, a fault in one phase (an open circuit, say) only kills that phase. The other two keep their normal 230 V. That is why house supplies are always four-wire.
@@ -19984,6 +20670,7 @@ This is **Millman''s theorem**: the voltage of a common point is the admittance-
 Phase voltage $\given{100\ \text{V}}$, sequence ABC, no neutral. Resistive load $\given{Z_A = 10\ \Omega}$, $\given{Z_B = Z_C = 20\ \Omega}$.
 :::find
 $\find{V_{N''N}}$ and the voltage across each load phase.
+:::idea Without a neutral the star point is pulled towards the heavy phase. So the heavy one gets too little voltage and the light ones too much.
 :::step Admittances $Y = 1/Z$
 $Y_A = 0.1$ S, $Y_B = Y_C = 0.05$ S
 :::step Top, phase A: $100\angle0^\circ\times0.1$
@@ -20005,6 +20692,7 @@ $\sqrt{13125} = 114.6$ V
 :::answer
 $\ans{V_{N''N} = 25\ \text{V}}$; the heavy phase A gets $\ans{75\ \text{V}}$, phases B and C get $\ans{114.6\ \text{V}}$ each (C by the same working with $+j86.6$).
 Sense check by KCL: $I_A = 75/10 = 7.5$ A; $I_B = (-75 - j86.6)/20 = -3.75 - j4.33$; $I_C = -3.75 + j4.33$. Sum: $7.5 - 3.75 - 3.75 = 0$ and $-4.33 + 4.33 = 0$ ✓.
+:::remember **Broken neutral: light phases burn out.**
 ```
 
 ### A special case: one phase open, no neutral
@@ -20018,6 +20706,7 @@ If phase C opens, $Z_C = \infty$, so $Y_C = 0$. Now no current can flow in C, so
 Phase voltage $\given{100\ \text{V}}$ (ABC); $\given{Z_A = Z_B = 10\ \Omega}$; $\given{Z_C = \infty}$ (phase C open); no neutral.
 :::find
 The voltage across $Z_A$, and the voltage across the open gap in phase C.
+:::idea With one phase gone the other two are simply in a row across the line voltage.
 :::step With C open, $Z_A$ and $Z_B$ are in series across the line voltage
 $|V_{AB}| = \sqrt3\times100 = 173.2$ V
 :::step Equal impedances share it equally
@@ -20033,6 +20722,7 @@ $\sqrt{22500} = 150$ V
 :::answer
 $\ans{86.6\ \text{V}}$ across $Z_A$ (not 100 V: the star point has shifted to the middle of line AB). The open gap sees $\ans{150\ \text{V}}$, which is $1.5$ times the phase voltage.
 With a neutral, $Z_A$ would still get its full 100 V.
+:::remember **Each gets half of V_L: 86.6%.**
 ```
 
 ### When is there no shift even though the load is unbalanced?
@@ -20048,6 +20738,7 @@ In words: the three currents that would flow if N'' sat at N must already add to
 Supply phase voltage $V$ (ABC). $\given{Z_A = 20\ \Omega}$, $\given{Z_B = 40\angle60^\circ\ \Omega}$, no neutral.
 :::find
 $\find{Z_C}$ so that $V_{N''N} = 0$.
+:::idea The star point stays put if the three currents already add to zero with the full voltages. So demand that and find the last one.
 :::step Take $V_{AN} = V\angle0^\circ$. $Y_A = 1/20$
 $0.05$ S, so $V_{AN}Y_A = 0.05V$
 :::step $Y_B = 1/(40\angle60^\circ)$
@@ -20065,6 +20756,7 @@ $40\angle-60^\circ\ \Omega$
 :::answer
 $\ans{Z_C = 40\angle-60^\circ\ \Omega}$ (a capacitive load).
 Trap: guessing $Z_C = Z_B$. Equal $Z_B$ and $Z_C$ with a different $Z_A$ always shifts the neutral.
+:::remember **Choose Y_C so that ΣVY = 0.** The size alone is not enough, the angle too.
 ```
 
 ## Unbalanced delta load
@@ -20083,6 +20775,7 @@ A delta has no star point, so there is **nothing to shift**. Each load still sit
 Line voltage $\given{100\ \text{V}}$, sequence ABC: $V_{AB} = 100\angle0^\circ$, $V_{BC} = 100\angle-120^\circ$, $V_{CA} = 100\angle120^\circ$. Loads $\given{Z_{AB} = Z_{BC} = 10\ \Omega}$; side CA is **open**.
 :::find
 The three line currents.
+:::idea Find the current in each side with its own line voltage. A line carries the difference of the two sides that meet there.
 :::step $I_{AB} = 100\angle0^\circ/10$
 $10 + j0$ A
 :::step $I_{BC} = 100\angle-120^\circ/10$
@@ -20098,6 +20791,7 @@ $5 + j8.66$; size 10 A
 :::answer
 $\ans{I_A = 10\ \text{A}}$, $\ans{I_B = 17.3\ \text{A}}$, $\ans{I_C = 10\ \text{A}}$. Line B feeds both loads, so it carries the most.
 Sense check: $10 + (-15 - j8.66) + (5 + j8.66) = 0$ ✓ (KCL).
+:::remember **Line at the common corner: √3 times.**
 ```
 
 For an unbalanced load, the **two-wattmeter method still gives the total power** (Blondel''s proof in topic 1 never assumed balance). But the formula $\tan\phi = \sqrt3(W_1 - W_2)/(W_1 + W_2)$ is meaningless here, because the three phases do not share one angle $\phi$.
@@ -20129,6 +20823,7 @@ The star point moves up and to the left, **towards corner C**. So the lamp on C 
 $\given{V_{ph} = 100\ \text{V}}$, sequence ABC; capacitor on A with $X_C = R$; lamps of resistance $R$ on B and C. So $V_{N''N} = 100(-0.2 + j0.6) = -20 + j60$ V.
 :::find
 The voltage across each lamp.
+:::idea The capacitor pushes the star point to one side, so one lamp gets much and the other little. Which one, tells the order of the phases.
 :::step $V_{BN} = 100\angle-120^\circ$
 $-50 - j86.6$
 :::step $V_{BN''} = V_{BN} - V_{N''N} = (-50 - j86.6) - (-20 + j60)$
@@ -20144,6 +20839,7 @@ $\sqrt{1608} = 40.1$ V
 :::answer
 Lamp on B: $\ans{149.6\ \text{V}}$ (bright). Lamp on C: $\ans{40.1\ \text{V}}$ (dim). Ratio about 3.7 : 1, easy to see.
 **Rule:** with the capacitor on A, the **bright lamp is on the phase that comes next after A**. If B is bright, the sequence is ABC; if C is bright, it is ACB.
+:::remember **Capacitor on A: bright lamp is B.**
 ```
 
 ## Polyphase systems in general
@@ -20166,12 +20862,14 @@ Check: $n = 3$ gives $2\sin60^\circ = \sqrt3$ ✓. $n = 6$ gives $2\sin30^\circ 
 Six-phase balanced star, $\given{V_{ph} = 100\ \text{V}}$.
 :::find
 The voltage between neighbouring lines.
+:::idea The more phases, the nearer the neighbours. At 60° apart, tip, tip and centre make an equal-sided triangle.
 :::step Spacing $360^\circ/6$
 $60^\circ$
 :::step $V_L = 2\times100\times\sin(180^\circ/6) = 200\sin30^\circ$
 $200\times0.5 = 100$ V
 :::answer
 $\ans{V_L = 100\ \text{V}}$, the same as the phase voltage. Sense check: neighbouring tips and the centre form an equilateral triangle (60° at the centre, two equal sides), so all three sides are equal ✓.
+:::remember **V_L = 2V sin(180°/n).**
 ```
 
 ### Why two-phase uses 90°, not 180°
@@ -20196,6 +20894,7 @@ A **two-phase three-wire** system shares one wire as a common return for both ph
 Phase a: $v_a = 100\sin\omega t$ V, $i_a = 4\sin\omega t$ A. Phase b: $v_b = 100\cos\omega t$ V, $i_b = 4\cos\omega t$ A.
 :::find
 The total instantaneous power from source to load.
+:::idea Sine squared and cosine squared fill each other''s gaps.
 :::step $p = v_ai_a + v_bi_b$
 $400\sin^2\omega t + 400\cos^2\omega t$
 :::step Take 400 out
@@ -20205,6 +20904,7 @@ $400$ W
 :::answer
 $\ans{p = 400\ \text{W}}$, **constant**. Each phase alone pulses between 0 and 400 W; together they never move.
 Trap: looking at one phase only ($400\sin^2\omega t$) and calling that the answer.
+:::remember **Two phases at 90°: constant power too.**
 ```
 
 ```example When are two-phase currents balanced?
@@ -20212,6 +20912,7 @@ Trap: looking at one phase only ($400\sin^2\omega t$) and calling that the answe
 $i_1 = I_m\sin(\omega t - 20^\circ)$ and $i_2 = I_m\cos(\omega t - \phi_2)$.
 :::find
 $\phi_2$ for a balanced two-phase set.
+:::idea Bring both to sine first; a cosine is a sine 90° earlier. Then the gap between them must be exactly 90°.
 :::step Write $i_2$ as a sine: $\cos\theta = \sin(\theta + 90^\circ)$
 $i_2 = I_m\sin(\omega t - \phi_2 + 90^\circ)$
 :::step Phase of $i_2$ minus phase of $i_1$
@@ -20223,6 +20924,7 @@ $\phi_2 = 20^\circ$
 :::answer
 $\ans{\phi_2 = 20^\circ}$, the same angle as in $i_1$. In general $I_m\sin(\omega t - \phi_1)$ and $I_m\cos(\omega t - \phi_2)$ are balanced when $\phi_1 = \phi_2$.
 Trap: thinking "balanced" means 120° apart. That is for three-phase.
+:::remember **Compare only like with like.**
 ```
 
 ```example Current in the common wire
@@ -20230,12 +20932,14 @@ Trap: thinking "balanced" means 120° apart. That is for three-phase.
 Balanced two-phase three-wire system, each phase current $\given{10\ \text{A}}$.
 :::find
 The current in the common wire.
+:::idea Two equal currents at right angles: the diagonal of a square.
 :::step Two equal currents 90° apart: sum $= \sqrt{10^2 + 10^2}$
 $\sqrt{200}$
 :::step Work it out
 $14.14$ A
 :::answer
 $\ans{14.1\ \text{A}}$ ($\sqrt2$ times a phase current), so the common wire must be thicker than the other two.
+:::remember **Common wire: √2 · I.**
 ```
 
 ## How many wattmeters? (Blondel''s theorem)
@@ -20259,12 +20963,14 @@ For a balanced load, one meter between a line and the neutral reads one phase''s
 A three-phase, four-wire, unbalanced load.
 :::find
 The minimum number of wattmeters to measure its total power.
+:::idea The last wire serves as the common point for all meters, so one less than the wires is enough.
 :::step Count the wires
 $n = 4$
 :::step Blondel: $n - 1$
 $4 - 1 = 3$
 :::answer
 $\ans{3}$ wattmeters. Two are not enough here: with a neutral, $i_A + i_B + i_C$ is not zero (it equals $i_N$), so the $i_C$ term no longer drops out.
+:::remember **Blondel: wires − 1.**
 ```
 
 ## How the exam asks it

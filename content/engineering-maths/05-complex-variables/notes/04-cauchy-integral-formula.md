@@ -15,49 +15,61 @@ Cauchy's integral formula is the tool for the most common GATE question in this 
 Find $\displaystyle\oint_{|z| = 2} \frac{e^z}{z - 1}\,dz$.
 :::given $f(z) = e^z$, $a = 1$, $|1| < 2$ so $a$ is inside
 :::find $2\pi i\,f(1)$
+:::idea The value at the fenced-in point is all that counts.
 :::answer $\ans{2\pi i e}$
+:::remember **∮f/(z − a)dz = 2πi f(a).**
 ```
 
 ```example Worked example 2: a polynomial on top
 Find $\displaystyle\oint_{|z| = 3} \frac{z^2 + 1}{z - 2}\,dz$.
 :::given $f(z) = z^2 + 1$, $a = 2$, inside $|z| = 3$
 :::find $2\pi i\,f(2)$
+:::idea The same: put a into the top.
 :::step $f(2) = 4 + 1 = 5$.
 :::answer $\ans{10\pi i}$
+:::remember **f(2) = 5 → 10πi.**
 ```
 
 ```example Worked example 3: the point is outside
 Find $\displaystyle\oint_{|z| = 1} \frac{\cos z}{z - \pi}\,dz$.
 :::given the only zero of the bottom is $z = \pi \approx 3.14$, outside $|z| = 1$
 :::find by Cauchy's theorem
+:::idea First look: is the point inside at all?
 :::answer $\ans{0}$
+:::remember **Outside → 0.**
 ```
 
 ```example Worked example 4: a factorised bottom, one point inside
 Find $\displaystyle\oint_C \frac{dz}{z^2 + 1}$ where $C$ is $|z - i| = 1$, counter-clockwise.
 :::given $z^2 + 1 = (z - i)(z + i)$. Distance of $i$ from the centre $i$: 0, inside. Distance of $-i$: $2$, outside.
 :::find take $f(z) = \dfrac{1}{z + i}$ and $a = i$
+:::idea Two points, one inside. Put the other factor into f.
 :::step $f(i) = \dfrac{1}{2i}$.
 $2\pi i \times \dfrac{1}{2i}$
 :::answer $\ans{\pi}$
+:::remember **Factor first; distance from the centre.**
 ```
 
 ```example Worked example 5: both points inside
 Find $\displaystyle\oint_{|z| = 2} \frac{z}{z^2 - 1}\,dz$.
 :::given $z = 1$ and $z = -1$ are both inside $|z| = 2$
 :::find partial fractions
+:::idea Both inside: break into two simple ones.
 :::step $\dfrac{z}{(z - 1)(z + 1)} = \dfrac{1/2}{z - 1} + \dfrac{1/2}{z + 1}$.
 Each piece gives $2\pi i \times \tfrac12 = \pi i$.
 :::answer $\ans{2\pi i}$
+:::remember **2πi × sum.**
 ```
 
 ```example Worked example 6: a cube in the bottom
 Find $\displaystyle\oint_{|z| = 2} \frac{e^{2z}}{(z - 1)^3}\,dz$.
 :::given $f(z) = e^{2z}$, $a = 1$ inside, $n + 1 = 3$ so $n = 2$
 :::find $\dfrac{2\pi i}{2!}f''(1)$
+:::idea A higher power asks for derivatives.
 :::step $f''(z) = 4e^{2z}$, so $f''(1) = 4e^2$.
 $\dfrac{2\pi i}{2} \times 4e^2$
 :::answer $\ans{4\pi i e^2}$
+:::remember **2πi f⁽ⁿ⁾(a)/n!, power n + 1.**
 ```
 
 ```remember

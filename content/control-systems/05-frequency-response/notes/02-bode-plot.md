@@ -145,6 +145,7 @@ The last two lines follow straight from the blocks: far to the right every pole 
 $G(s) = \dfrac{1}{1 + s/5}$.
 :::find
 The exact magnitude and phase at $\omega = 5$ and $\omega = 50$, and the error of the straight-line plot.
+:::idea The straight lines are only off near the corner.
 :::step At $\omega = 5$: $\omega/a = 1$, size $= 1/\sqrt{1 + 1}$
 $0.707 = -3$ dB (line says 0 dB)
 :::step Phase at $\omega = 5$
@@ -159,6 +160,7 @@ $-20$ dB
 $-\tan^{-1}10 = -84.3^\circ$ (line says $-90^\circ$)
 :::answer
 At the corner the straight line is 3 dB too high; one decade later it is almost exact (error 0.04 dB). The phase line is off by 5.7° at $10a$. **The straight lines are worst right at the corner.**
+:::remember **At the corner −3 dB and −45°.**
 ```
 
 ```example A lightly damped quadratic
@@ -166,6 +168,7 @@ At the corner the straight line is 3 dB too high; one decade later it is almost 
 $G(s) = \dfrac{100}{s^2 + 4s + 100}$.
 :::find
 $\omega_n$, $\zeta$ and the true magnitude at $\omega_n$.
+:::idea With little damping the true curve jumps up above the lines.
 :::step Compare with $\dfrac{\omega_n^2}{s^2 + 2\zeta\omega_ns + \omega_n^2}$: $\omega_n^2 = 100$
 $\omega_n = 10$ rad/s
 :::step $2\zeta\omega_n = 4$
@@ -176,6 +179,7 @@ $\dfrac{1}{0.4} = 2.5$
 $+8$ dB
 :::answer
 **$\omega_n = 10$ rad/s, $\zeta = 0.2$, true value $+8$ dB at 10 rad/s** while the straight lines say 0 dB. Phase there: $-90^\circ$.
+:::remember **At ω_n: 1/(2ζ).**
 ```
 
 ```example Slope of a 4th-order system
@@ -183,10 +187,12 @@ $+8$ dB
 A 4th-order all-pole system.
 :::find
 High-frequency slope.
+:::idea Each pole brings 20 dB per decade down and 90° back.
 :::step Each pole adds −20 dB/dec
 $4\times(-20)$
 :::answer
 **−80 dB/decade** (and, if minimum phase, a final phase of $-360^\circ$).
+:::remember **n poles: −20n, −90°n.**
 ```
 
 ## Drawing an asymptotic Bode plot, step by step
@@ -211,6 +217,7 @@ Draw each one, then add the dB values point by point (and the angles point by po
 $G(s) = \dfrac{10}{s(1 + s)(1 + s/10)}$.
 :::find
 The straight-line magnitude at $\omega = 0.1, 1, 10, 100$, and the phase at $\omega = 1$ and $\omega = \sqrt{10}$.
+:::idea Begin at the left with the integrator, and bend by 20 dB at each corner.
 :::step At $\omega = 0.1$: $20 + (+20) + 0 + 0$
 $40$ dB
 :::step From 0.1 to 1 only $1/s$ is falling ($-20$ per decade)
@@ -227,6 +234,7 @@ $72.4 + 17.6 = 90^\circ$
 $-90 - 90 = -180^\circ$
 :::answer
 **40, 20, −20, −80 dB; phase $-140.7^\circ$ at 1 rad/s and exactly $-180^\circ$ at 3.16 rad/s.** (Two angles whose tangents multiply to 1, here $3.16\times0.316 = 1$, always add to $90^\circ$.) This $-180^\circ$ point will matter in lesson 4.
+:::remember **Add phases one by one; tan⁻¹x + tan⁻¹(1/x) = 90°.**
 ```
 
 ![The final straight-line plot with the exact curve: 3 dB below at each corner](fig:ct5-bode)
@@ -249,6 +257,7 @@ Exams often give the straight-line plot and ask for $G(s)$. Run the drawing step
 A straight-line Bode magnitude with $32$ dB at 1 rad/s and $-8$ dB at 10 rad/s; phase always negative.
 :::find
 $G(s)$.
+:::idea The slope tells the number of integrators, the height at ω = 1 the gain.
 :::step Slope over one decade
 $-8 - 32 = -40$ dB/dec, so two poles at the origin
 :::step At $\omega = 1$ the line $K/\omega^2$ equals $K$: $20\log K = 32$
@@ -257,6 +266,7 @@ $\log K = 1.6$
 $39.8$
 :::answer
 **$G(s) = \dfrac{39.8}{s^2}$.** Check: it crosses 0 dB at $\sqrt{39.8} = 6.3$ rad/s, which is between 1 and 10 ✓.
+:::remember **At ω = 1: 20 log K.**
 ```
 
 ```example Reading a type-1 plot
@@ -264,6 +274,7 @@ $39.8$
 $G(s) = \dfrac{100}{s(1 + s/10)}$.
 :::find
 Magnitude at $\omega = 1$, slopes, gain crossover (asymptotic).
+:::idea Walk along the lines to zero dB.
 :::step At $\omega = 1$ (below the corner): $20\log100$
 $40$ dB, slope −20 dB/dec
 :::step At $\omega = 10$ (corner): fall of 20 dB per decade
@@ -272,6 +283,7 @@ $40 - 20 = 20$ dB, slope becomes −40 dB/dec
 $\omega_{gc} = 10\times10^{0.5} = 31.6$ rad/s
 :::answer
 **40 dB at 1 rad/s; −20 then −40 dB/dec; gain crossover ≈ 31.6 rad/s.** (The starting line alone would cross 0 dB at $\omega = K = 100$; the corner at 10 bends it down earlier.)
+:::remember **Part of a decade = dB/slope.**
 ```
 
 ```example Finding G(s) when there is a zero
@@ -279,6 +291,7 @@ $\omega_{gc} = 10\times10^{0.5} = 31.6$ rad/s
 A straight-line magnitude plot starts at $-20$ dB/dec, becomes flat at 2 rad/s at a level of 20 dB, and falls at $-20$ dB/dec again from 20 rad/s.
 :::find
 $G(s)$.
+:::idea Each bend is a corner: up a zero, down a pole.
 :::step Starting slope $-20$: one pole at the origin
 type 1
 :::step Slope change $+20$ at 2 rad/s
@@ -291,6 +304,7 @@ $20\log\dfrac{K}{2} = 20$
 $\dfrac{K}{2} = 10$, $K = 20$
 :::answer
 **$G(s) = \dfrac{20(1 + s/2)}{s(1 + s/20)}$.** Check: the starting line $20/\omega$, if extended, crosses 0 dB at $\omega = K = 20$ ✓.
+:::remember **Get K from one point before the first corner.**
 ```
 
 ## Resonance peak in an RLC circuit
@@ -304,6 +318,7 @@ This is the quadratic block, with $\omega_0 = 1/\sqrt{LC}$ (here $\omega_n$ is u
 $L = 1$ mH, $C = 250$ µF, peak 26 dB at 2000 rad/s.
 :::find
 $R$.
+:::idea The height of the peak is Q.
 :::step Check $\omega_0 = 1/\sqrt{LC}$: $LC = 10^{-3}\times250\times10^{-6}$
 $2.5\times10^{-7}$, root $= 5\times10^{-4}$, so $\omega_0 = 2000$ rad/s ✓
 :::step $26$ dB as a ratio
@@ -314,6 +329,7 @@ $R = 2000\times10^{-3}/20$
 $2/20 = 0.1\ \Omega$
 :::answer
 **R = 0.10 Ω.** Sense check: $\zeta = \dfrac{1}{2Q} = 0.025$, very light damping, so a tall sharp peak is right ✓.
+:::remember **26 dB = 20. R = ω₀L/Q.**
 ```
 
 ```watchout

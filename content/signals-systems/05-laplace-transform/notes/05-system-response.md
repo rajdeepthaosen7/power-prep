@@ -28,6 +28,7 @@ Circuits and machines are described by differential equations. The differentiati
 $\dfrac{dy}{dt} + 3y = 2x$, system at rest.
 :::find
 $H(s)$ and $h(t)$.
+:::idea Write s for each derivative; then it is only algebra.
 :::step Transform each term ($dy/dt \to sY$)
 $sY + 3Y = 2X$
 :::step Take $Y$ out as a common factor
@@ -38,6 +39,7 @@ $\dfrac{2}{s+3}$
 $2e^{-3t}u(t)$
 :::answer
 $h(t) = 2e^{-3t}u(t)$. (GATE 2023.) The option $2e^{-3t}$ without $u(t)$ would exist before $t = 0$ too: not causal. Time constant $= 1/3$ s.
+:::remember **H = Y/X at rest.** h is its inverse, with u(t).
 ```
 
 The same steps work for any order. For
@@ -58,6 +60,7 @@ $$H(s) = \frac{b_ms^m + \cdots + b_1s + b_0}{a_ns^n + \cdots + a_1s + a_0}$$
 $y'' + 3y' + 2y = x$, at rest.
 :::find
 $h(t)$.
+:::idea Two poles, two parts that die.
 :::step Transform
 $s^2Y + 3sY + 2Y = X$
 :::step $H = \dfrac{1}{s^2 + 3s + 2}$; factor (1 and 2 multiply to 2 and add to 3)
@@ -66,6 +69,7 @@ $\dfrac{1}{(s+1)(s+2)}$
 $1$ and $-1$
 :::answer
 $h(t) = (e^{-t} - e^{-2t})u(t)$: two poles, two exponential terms, both dying out.
+:::remember **h = sum of one exponential per pole.**
 ```
 
 ```example Derivatives on the input side
@@ -73,12 +77,14 @@ $h(t) = (e^{-t} - e^{-2t})u(t)$: two poles, two exponential terms, both dying ou
 $y' + 2y = x' + 3x$, at rest.
 :::find
 $h(t)$.
+:::idea Derivatives of the input on the top. Equal degrees: part goes straight through.
 :::step Transform both sides
 $(s + 2)Y = (s + 3)X$
 :::step $H = \dfrac{s+3}{s+2}$: equal degrees, so divide
 $1 + \dfrac{1}{s+2}$
 :::answer
 $h(t) = \delta(t) + e^{-2t}u(t)$. Part of the input passes straight through (the impulse), because the input's derivative appears on the right.
+:::remember **Divide → δ(t).**
 ```
 
 ## Impulse response and step response
@@ -102,12 +108,14 @@ For $H(s) = \dfrac{2}{s+3}$: $Y_{step} = \dfrac{2}{s(s+3)} = \dfrac{2/3}{s} - \d
 The unit step response has transform $\dfrac{1}{s^2 + 4s}$.
 :::find
 The impulse response.
+:::idea The impulse is the slope of the step.
 :::step $H = s\times Y_{step}$; factor the bottom $s^2 + 4s = s(s+4)$
 $\dfrac{s}{s(s+4)}$
 :::step Cancel $s$
 $\dfrac{1}{s+4}$
 :::answer
 $h(t) = e^{-4t}u(t)$. (APGCL 2023. The option $\tfrac14(1 - e^{-4t})u(t)$ is the step response itself. APSC's provisional key gave $-e^{-4t}u(t)$, but $1/(s+4)$ has no minus sign: $e^{-4t}u(t)$ is right.)
+:::remember **H = s × step response.**
 ```
 
 ```example DC gain
@@ -115,10 +123,12 @@ $h(t) = e^{-4t}u(t)$. (APGCL 2023. The option $\tfrac14(1 - e^{-4t})u(t)$ is the
 $H(s) = \dfrac{1}{s + 2}$.
 :::find
 Its dc gain.
+:::idea A steady input is s = 0.
 :::step The pole $-2$ is in the left half, so the step response settles; dc gain $= H(0)$
 $\dfrac{1}{0 + 2}$
 :::answer
 $0.5$. A steady input of 1 V ends up as 0.5 V at the output.
+:::remember **DC gain = H(0), if stable.**
 ```
 
 ## Output for any input: forced part and natural part
@@ -128,6 +138,7 @@ $0.5$. A steady input of 1 V ends up as 0.5 V at the output.
 $\dfrac{dy}{dt} + \dfrac16y = 3x$, input $x = 3e^{-t/3}u(t)$, system at rest.
 :::find
 $y(t)$.
+:::idea Multiply in s, then break it up.
 :::step Transfer function: $(s + \tfrac16)Y = 3X$
 $H = \dfrac{3}{s + 1/6}$
 :::step Input transform
@@ -140,6 +151,7 @@ $54$
 $-54$
 :::answer
 $y(t) = 54\left(e^{-t/6} - e^{-t/3}\right)u(t)$. Check: $y(0) = 0$ ✓ (gap 2).
+:::remember **Y = H·X.** One part from the system, one from the input.
 ```
 
 Look at where each term came from. $54e^{-t/6}$ came from the pole at $-1/6$, which belongs to the **system**. $-54e^{-t/3}$ came from the pole at $-1/3$, which belongs to the **input**. This is always so, because partial fractions give one term per pole of $Y = HX$, and the poles of $Y$ are the poles of $H$ plus the poles of $X$:
@@ -186,6 +198,7 @@ The size is multiplied by $|H(j\omega_0)|$ and the phase is shifted by $\angle H
 $h = e^{-5t}u(t)$; output $y = (e^{-3t} - e^{-5t})u(t)$.
 :::find
 The input $x(t)$.
+:::idea Going back: divide.
 :::step $Y = \dfrac{1}{s+3} - \dfrac{1}{s+5}$; common denominator, top $(s+5) - (s+3)$
 $\dfrac{2}{(s+3)(s+5)}$
 :::step System
@@ -194,6 +207,7 @@ $H = \dfrac{1}{s+5}$
 $\dfrac{2}{(s+3)(s+5)}\times(s+5) = \dfrac{2}{s+3}$
 :::answer
 $x(t) = 2e^{-3t}u(t)$. (GATE 2014; missing the 2 from the subtraction picks $e^{-3t}u(t)$.)
+:::remember **X = Y/H.**
 ```
 
 ```example Feeding a system its own impulse response
@@ -201,12 +215,14 @@ $x(t) = 2e^{-3t}u(t)$. (GATE 2014; missing the 2 from the subtraction picks $e^{
 $h = e^{-2t}u(t)$; wanted output $te^{-2t}u(t)$.
 :::find
 The input.
+:::idea The input has the same pole as the system, so the pole is double.
 :::step Transforms
 $Y = \dfrac{1}{(s+2)^2}$, $H = \dfrac{1}{s+2}$
 :::step $X = Y/H$
 $\dfrac{1}{s+2}$
 :::answer
 $x = e^{-2t}u(t)$. (GATE 1995.) A first-order system fed its own impulse response gives $t\,h(t)$: the input sits exactly on the system's pole, making a double pole (resonance).
+:::remember **Then a factor t comes in.**
 ```
 
 ## When the system does not start at rest
@@ -218,6 +234,7 @@ Then we use the full differentiation rule, with the initial values, and the answ
 $\dfrac{dy}{dt} + 2y = 4u(t)$, with $y(0^-) = 1$.
 :::find
 $y(t)$.
+:::idea The stored value goes in at the derivative.
 :::step Transform, keeping the initial value: $\mathcal L\{y'\} = sY - y(0^-)$
 $sY - 1 + 2Y = \dfrac4s$
 :::step Move the 1 across and take $Y$ out
@@ -231,6 +248,7 @@ $y = 2 - e^{-2t}$
 :::answer
 $y(t) = 2 - e^{-2t}$ for $t \ge 0$. Checks: $y(0) = 2 - 1 = 1$ ✓ (the stored value); $y(\infty) = 2 = 4\times H(0) = 4\times\dfrac12$ ✓.
 The two parts: from the stored value alone, $\dfrac{1}{s+2} \to e^{-2t}$ (**zero-input response**); from the input alone, $\dfrac{4}{s(s+2)} \to 2 - 2e^{-2t}$ (**zero-state response**). Their sum is the answer.
+:::remember **y′ → sY − y(0).**
 ```
 
 ## Systems joined together
@@ -244,6 +262,7 @@ The two parts: from the stored value alone, $\dfrac{1}{s+2} \to e^{-2t}$ (**zero
 A system G has impulse response $g(t)$ = a rectangular pulse of height 1 from $t = 0$ to $t = 1$. Two G blocks are cascaded.
 :::find
 The largest value of the overall impulse response.
+:::idea Box times box in a row makes a triangle.
 :::step $G(s)$, the pulse of width 1 (lesson 1)
 $\dfrac{1 - e^{-s}}{s}$
 :::step Cascade: $H = G^2$; expand $(1 - e^{-s})^2 = 1 - 2e^{-s} + e^{-2s}$
@@ -256,6 +275,7 @@ $h(1) = 1$
 triangle
 :::answer
 A triangle from 0 to 2 with peak **1** at $t = 1$. (GATE 2015.) Sense check: the peak equals the full overlap area of the two unit pulses, $1\times1 = 1$.
+:::remember **Each block multiplies in s.**
 ```
 
 ![The three delayed ramps of G squared add up to a triangle with peak 1 at t = 1](fig:ss5-cascade-tri)
@@ -291,6 +311,7 @@ $$H(j\omega) = \frac{e^{-j\omega T/2}\left(e^{j\omega T/2} - e^{-j\omega T/2}\ri
 Window $T$; a sine input of frequency $\dfrac{1}{2T}$ Hz.
 :::find
 The phase lag of the output, in steady state.
+:::idea An average over a window looks back by half the window.
 :::step Angular frequency $\omega = 2\pi f = 2\pi\times\dfrac{1}{2T}$
 $\dfrac{\pi}{T}$
 :::step Lag $= \omega T/2 = \dfrac{\pi}{T}\times\dfrac{T}{2}$
@@ -299,6 +320,7 @@ $\dfrac{\pi}{2}$ rad
 no extra 180°
 :::answer
 $90^\circ$. (GATE 2015.) The size is multiplied by $\dfrac{\sin(\pi/2)}{\pi/2} = \dfrac{2}{\pi} \approx 0.64$. Trap: the window is $T$ but the delay is only $T/2$.
+:::remember **Lag = ωT/2.**
 ```
 
 ## How the exam asks it

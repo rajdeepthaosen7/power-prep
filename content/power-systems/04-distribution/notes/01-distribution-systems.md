@@ -55,6 +55,7 @@ So the loss is proportional to $1/V^2$ (and also to $1/\cos^2\phi$, which is why
 A load of $\given{100\ \text{kW}}$ at unity power factor is to be carried over the same 3-phase line, first at $\given{400\ \text{V}}$ and then at $\given{11\ \text{kV}}$. Compare the line currents and the losses.
 :::given $P = 100$ kW, unity pf, same wire both times
 :::find current in each case, and how many times larger the loss is at 400 V
+:::idea The same power at a high voltage needs little current, and the loss goes with its square.
 :::step Current at 400 V, from $\fx{I = P / (\sqrt{3} V)}$
 $100000 \div (1.732 \times 400) = 144.3$ A
 :::step Current at 11 kV
@@ -62,6 +63,7 @@ $100000 \div (1.732 \times 11000) = 5.25$ A
 :::step Loss goes as current squared, so the ratio is $(144.3 / 5.25)^2 = (11000/400)^2$
 $27.5^2 \approx 756$
 :::answer $\ans{144\ \text{A against}\ 5.25\ \text{A; the loss at 400 V is about 756 times larger}}$
+:::remember **Loss ∝ 1/V². So bring 11 kV close to the houses.**
 ```
 
 That is the whole reason for the layout: carry power at 11 kV for kilometres, and step down to 400/230 V only in the last few hundred metres, close to the consumers.
@@ -123,6 +125,7 @@ Because the load changes through the day, a single efficiency figure at one load
 A $\given{100\ \text{kVA}}$ distribution transformer has core loss $\given{1\ \text{kW}}$ and full-load copper loss $\given{2\ \text{kW}}$. In a day it supplies full load at unity pf for $\given{6\ \text{h}}$ and half load at unity pf for $\given{10\ \text{h}}$, and no load for the rest. Find the all-day efficiency.
 :::given 100 kVA, $P_i = 1$ kW, $P_{cu,fl} = 2$ kW
 :::find $\eta_{\text{all-day}}$
+:::idea Count energy for the whole day: the iron works 24 hours, the copper only when loaded.
 :::step Output energy
 $100 \times 6 + 50 \times 10 = 1100$ kWh
 :::step Core loss runs all 24 hours, loaded or not
@@ -132,6 +135,7 @@ $12 + 5 = 17$ kWh
 :::step $\fx{\eta = \text{out} / (\text{out} + \text{losses})}$
 $1100 \div (1100 + 24 + 17) = 1100 \div 1141$
 :::answer $\ans{\eta_{\text{all-day}} \approx 96.4\ \%}$
+:::remember **Copper: x² × hours.**
 ```
 
 Notice that the core loss (24 kWh) is bigger than the copper loss (17 kWh) over the day, even though the core loss is only half the full-load copper loss. That is the "all day" effect, and it is exactly why designers keep the core loss small.

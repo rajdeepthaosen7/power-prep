@@ -47,6 +47,7 @@ Bigger $K_p$ → smaller error, but never zero, and usually more overshoot.
 Car speed model $G(s) = \dfrac{1}{s + 1}$ (so $G(0) = 1$). Target speed 1 (per unit). P controller.
 :::find
 Steady error for $K_p = 4$ and for $K_p = 9$.
+:::idea P only acts if there is an error. So some error must stay.
 :::step $K_p = 4$: $e_{ss} = 1/(1 + 4\times1)$
 $1/5 = 0.2$
 :::step Final speed
@@ -55,6 +56,7 @@ $1 - 0.2 = 0.8$
 $1/10 = 0.1$
 :::answer
 $\ans{0.2 \text{ and } 0.1}$. Sense check: with $K_p = 4$ the effort is $4\times0.2 = 0.8$, and the plant turns 0.8 of effort into $0.8\times G(0) = 0.8$ of speed ✓. More gain halves the error but cannot remove it.
+:::remember **1/(1 + K_pG(0)).**
 ```
 
 ## I: remember the past until the error is gone
@@ -84,6 +86,7 @@ $$e_{ss}(\text{step}) = 0, \qquad K_v = K_iG(0), \qquad e_{ss}(\text{ramp}) = \f
 Plant $G(s) = \dfrac{1}{(s + 1)(s + 2)}$, PI with $K_p = 10$, unity feedback.
 :::find
 The range of $K_i$ for stability.
+:::idea Memory that is too strong runs over the goal.
 :::step Characteristic equation $1 + \dfrac{10s + K_i}{s(s + 1)(s + 2)} = 0$
 $s(s^2 + 3s + 2) + 10s + K_i = 0$
 :::step Expand
@@ -96,6 +99,7 @@ $K_i$
 $36 - K_i > 0$ and $K_i > 0$
 :::answer
 $\ans{0 < K_i < 36}$. With $K_i = 8$ the loop is stable but overshoots 29% (P alone: 22%). Too much memory makes the loop "overdo" its corrections.
+:::remember **Routh: 3 × 12 > K_i.**
 ```
 
 ```example PI control of an unstable plant
@@ -103,6 +107,7 @@ $\ans{0 < K_i < 36}$. With $K_i = 8$ the loop is stable but overshoots 29% (P al
 Plant $G(s) = \dfrac{1}{s - 1}$, PI controller $3 + \dfrac1s$, unity feedback, unit step reference.
 :::find
 Final plant output and final controller output.
+:::idea At rest the error is zero, and the integrator alone holds what the plant needs.
 :::step Open loop $\dfrac{3s + 1}{s}\cdot\dfrac{1}{s - 1}$; characteristic equation $s(s - 1) + 3s + 1 = 0$
 $s^2 + 2s + 1 = 0$ → stable (double pole at $-1$)
 :::step The loop is stable and contains an integrator, so the step error is zero
@@ -113,6 +118,7 @@ $y = -u$
 $u(\infty) = -1$
 :::answer
 $\ans{\text{plant output } 1,\ \text{controller output } -1}$. Sense check: the error is zero, so the P part is zero; the whole $-1$ is held by the integrator's memory, exactly as in the car picture.
+:::remember **u = y/G(0).**
 ```
 
 ```example Ramp error with PI
@@ -120,6 +126,7 @@ $\ans{\text{plant output } 1,\ \text{controller output } -1}$. Sense check: the 
 Plant $G(s) = \dfrac{1}{(s + 1)(s + 2)}$, PI with $K_i = 8$.
 :::find
 Steady error for a unit ramp.
+:::idea The integrator makes it type 1.
 :::step $G(0) = 1/(1\times2)$
 $0.5$
 :::step $K_v = K_iG(0) = 8\times0.5$
@@ -128,6 +135,7 @@ $4\ \text{s}^{-1}$
 $1/4 = 0.25$
 :::answer
 $\ans{0.25}$. Sense check: without the integrator ($K_i = 0$) the type would be 0 and the ramp error would grow without limit; PI makes it finite.
+:::remember **K_v = K_i·G(0).**
 ```
 
 ## D: look ahead and brake early
@@ -161,6 +169,7 @@ On the s-plane the closed-loop poles slide **along the circle of radius $\omega_
 $G(s) = \dfrac{4}{s(s + 1)}$ with unity feedback; then a PD controller $1 + 0.5s$ is added.
 :::find
 Damping ratio and settling time before and after.
+:::idea D looks at how fast it comes and brakes in time.
 :::step Before: $s^2 + s + 4 = 0$; $\omega_n = \sqrt4$
 $\omega_n = 2$
 :::step $2\zeta\omega_n = 1$, so $\zeta = 1/(2\times2)$
@@ -175,6 +184,7 @@ $8$ s
 $2.7$ s
 :::answer
 $\ans{\zeta: 0.25 \to 0.75}$ with $\omega_n$ unchanged; settling time falls from about 8 s to 2.7 s. Sense check with the formula: $0.25 + 0.5\times\sqrt4/2 = 0.25 + 0.5 = 0.75$ ✓. (The PD zero at $-2$ adds a little extra overshoot, 8% instead of the 3% a plain $\zeta = 0.75$ would give.)
+:::remember **D raises ζ, not ω_n.**
 ```
 
 **D does not change the steady-state error.** At $s \to 0$, $K_p + K_ds \to K_p$. The error constants, and the type, are exactly as with P alone. D only acts while things are **changing**.
@@ -190,12 +200,14 @@ In the maths: with $G_c = K_ds$ on a type-0 plant, $K_{pos} = \lim_{s\to0}K_ds\,
 Plant $\dfrac{1}{(s + 1)(s + 2)}$, controller $4s$ only, unity feedback, unit step.
 :::find
 Final output.
+:::idea At the end nothing changes any more, so D has nothing to say.
 :::step Closed loop $\dfrac{4s}{(s + 1)(s + 2) + 4s}$
 $\dfrac{4s}{s^2 + 7s + 2}$ (stable)
 :::step Final value $= \lim_{s\to0} s\cdot\dfrac1s\cdot\dfrac{4s}{s^2 + 7s + 2}$
 $0/2 = 0$
 :::answer
 $\ans{0}$: the output rises to about 0.5 and dies away completely. A controller that only watches the slope forgets the target itself.
+:::remember **Never D alone.**
 ```
 
 ### Two practical troubles of D: noise and derivative kick
@@ -273,6 +285,7 @@ The result is a steady swing between the two limits, called a **limit cycle**. I
 Room heater, set 22 °C with a band of ±1 °C (on at 21, off at 23). Heater on: the room warms 0.5 °C/min. Heater off: it cools 0.25 °C/min.
 :::find
 ON time, OFF time and cycles per hour; then the same for a band of ±0.5 °C.
+:::idea A narrow band keeps the temperature better but switches more often.
 :::step Swing each way $= 23 - 21$
 $2$ °C
 :::step ON time $= 2/0.5$
@@ -285,6 +298,7 @@ $12$ min, so $60/12 = 5$ cycles per hour
 $2 + 4 = 6$ min, so 10 cycles per hour
 :::answer
 $\ans{\text{4 min on, 8 min off, 5 cycles/h; halving the band doubles it to 10 cycles/h}}$. Sense check: halving the band halves both times, so the switching rate doubles ✓.
+:::remember **Time = swing/rate. Half the band, twice as often.**
 ```
 
 ```remember

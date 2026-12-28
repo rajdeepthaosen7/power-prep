@@ -84,6 +84,7 @@ Classify each, with the reason: (a) a geyser whose heater runs for a fixed 20 mi
 Four systems.
 :::find
 Open or closed loop, and why.
+:::idea Ask only this: does the result come back and change the input?
 :::step (a) Does the timer look at the water temperature?
 No. It switches off after 20 minutes whatever the temperature.
 open loop
@@ -98,6 +99,7 @@ closed loop
 :::answer
 (a) open, (b) closed, (c) open, (d) closed.
 Sense check: the float valve has no electronics, yet it is closed loop. Feedback means "the output affects the action", not "it has a computer".
+:::remember **Output is looked at → closed loop.** Electronics are not needed.
 ```
 
 ## How feedback fights a disturbance
@@ -120,6 +122,7 @@ Find $c$ in each case when a load $d = 2$ comes on.
 $c = 10u - d$; open loop $u = 1$; closed loop $u = 50(r - c)$; $d = 2$.
 :::find
 $c$ with the load, both ways.
+:::idea In open loop no one notices the load. In closed loop the error grows a little and the controller at once gives more.
 :::step Open loop, no load
 $c = 10\times1 - 0 = 10$
 :::step Open loop, load $d = 2$
@@ -141,6 +144,7 @@ $c = 5008/501 = 9.996$
 :::answer
 Open loop: 10 → 8 (20 % fall). Closed loop: 10 → 9.996 (0.04 % fall).
 Sense check: in the closed loop the disturbance was divided by 501, which is $1 + 10\times50$, "one plus the loop gain". You will meet this $1 + GH$ again and again in this chapter.
+:::remember **Disturbance ÷ (1 + GK).**
 ```
 
 The same numbers show the second big benefit: **insensitivity to changes in the plant**. Suppose the plant ages and its gain falls from 10 to 9.
@@ -151,6 +155,7 @@ Same system as Worked example 2, no load. The plant gain falls from 10 to 9 ($c 
 Plant $c = 9u$; open loop $u = 1$; closed loop $u = 50(r - c)$ with $r = 10.02$.
 :::find
 New $c$, and the per cent change.
+:::idea The same with a tired plant: the loop makes up for it.
 :::step Open loop
 $c = 9\times1 = 9$, a fall of 10 %
 :::step Closed loop: $c = 9\times50(r - c)$
@@ -162,6 +167,7 @@ $c = 4509/451 = 9.998$
 :::answer
 Open loop: 10 % change. Closed loop: 0.02 % change.
 Sense check: the closed loop cares about the plant gain only weakly, because the loop keeps correcting until the error is tiny. This is "reduced sensitivity" (topic 6 makes it exact).
+:::remember **Feedback: the plant hardly matters, H does.**
 ```
 
 ## Open loop vs closed loop: the table, with the reason for every row

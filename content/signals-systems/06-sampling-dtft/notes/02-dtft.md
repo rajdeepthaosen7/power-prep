@@ -88,6 +88,7 @@ So $\omega = 1.8\pi$ gives the **same samples** as $\omega = 0.2\pi$. A frequenc
 ```example Digital frequency and its alias
 :::given $\given{x(t) = \cos(2\pi\times900t)}$ sampled at $\given{f_s = 1000\ \text{Hz}}$
 :::find $\find{\omega}$, and the lowest frequency with the same samples
+:::idea Frequency is now counted per sample, and past π it folds back.
 :::step $\omega = 2\pi f/f_s$
 $2\pi\times900/1000 = 1.8\pi$ rad/sample
 :::step It is above $\pi$, so use $2\pi - \omega$
@@ -95,6 +96,7 @@ $2\pi - 1.8\pi = 0.2\pi$ rad/sample
 :::step Back to hertz: $f = \omega f_s/2\pi$
 $0.2\pi\times1000/2\pi = 100$ Hz
 :::answer $\ans{\omega = 1.8\pi,\ \text{same samples as } 0.2\pi \ (100\ \text{Hz})}$. Check with lesson 1's rule: $|900 - 1000| = 100$ Hz ✓.
+:::remember **ω = 2πf/f_s; above π take 2π − ω.**
 ```
 
 ## Getting x[n] back: the inverse DTFT
@@ -172,6 +174,7 @@ This is the discrete cousin of "rectangle in time, sinc in frequency" from Chapt
 ```example DTFT of a short sequence
 :::given $\given{x[n] = \{1, 2, 1\}}$ at $n = -1, 0, 1$
 :::find $\find{X(e^{j\omega})}$, its value at $\omega = 0$ and $\omega = \pi$
+:::idea One term for each sample.
 :::step One term per sample, $x[n]e^{-j\omega n}$
 $1\cdot e^{j\omega} + 2\cdot e^{0} + 1\cdot e^{-j\omega}$
 :::step $e^{j\omega} + e^{-j\omega} = 2\cos\omega$
@@ -181,6 +184,7 @@ $2 + 2 = 4$
 :::step At $\omega = \pi$: $\cos\pi = -1$
 $2 - 2 = 0$
 :::answer $\ans{X(e^{j\omega}) = 2 + 2\cos\omega}$; $\ans{4}$ at $\omega = 0$, $\ans{0}$ at $\omega = \pi$. Checks: at $\omega = 0$ the DTFT is just the sum of samples, $1 + 2 + 1 = 4$ ✓; at $\omega = \pi$ it is the alternating sum $1 - 2 + 1 = 0$ ✓. The result is real because the sequence is symmetric about $n = 0$.
+:::remember **ω = 0: sum. ω = π: sum with changing signs.**
 ```
 
 ## Key properties, each derived
@@ -228,11 +232,13 @@ $$Y = \sum_k x[k]e^{-j\omega k}\sum_m h[m]e^{-j\omega m} = X(e^{j\omega})H(e^{j\
 ```example Using the shift property
 :::given $\given{x[n] = (0.5)^{n-2}u[n - 2]}$
 :::find $\find{X(e^{j\omega})}$
+:::idea A delay only turns the angle.
 :::step It is $(0.5)^nu[n]$ delayed by $k = 2$ samples. Transform of the undelayed one
 $\dfrac{1}{1 - 0.5e^{-j\omega}}$
 :::step A delay of 2 multiplies by $e^{-j\omega k}$ with $k = 2$
 $e^{-j2\omega}$
 :::answer $\ans{X(e^{j\omega}) = \dfrac{e^{-j2\omega}}{1 - 0.5e^{-j\omega}}}$. Sense check: the size is the same as for $(0.5)^nu[n]$ (a delay never changes size), $|X| = 2$ at $\omega = 0$ ✓.
+:::remember **k samples → e^(−jωk).**
 ```
 
 ## Frequency response of discrete systems
@@ -254,6 +260,7 @@ The size is scaled by $|H|$ and the phase shifted by $\angle H$.
 ```example Two-point averager
 :::given $\given{h[n] = \{1, 1\}}$ at $n = 0, 1$, i.e. $y[n] = x[n] + x[n-1]$
 :::find $\find{|H(e^{j\omega})|}$ and the phase
+:::idea Take out half the delay, and a cosine is left.
 :::step DTFT, one term per sample
 $H(e^{j\omega}) = 1 + e^{-j\omega}$
 :::step Take $e^{-j\omega/2}$ out of both terms
@@ -265,6 +272,7 @@ $2$
 :::step $|H|$ at $\omega = \pi$: $2\cos(\pi/2)$
 $0$
 :::answer $\ans{|H| = 2|\cos(\omega/2)|}$: a **cosine-shaped low-pass**, with linear phase $-\omega/2$ (a delay of half a sample, the middle of the two points). Sense check: adding two neighbours doubles a constant, and cancels $1, -1, 1, -1$ completely ✓.
+:::remember **|H| = 2|cos(ω/2)|: low-pass.**
 ```
 
 Change the plus to a minus: $h[n] = \{1, -1\}$, $y[n] = x[n] - x[n-1]$. The same steps give $1 - e^{-j\omega} = e^{-j\omega/2}(e^{j\omega/2} - e^{-j\omega/2}) = 2j\sin(\omega/2)e^{-j\omega/2}$, so $|H| = 2|\sin(\omega/2)|$: zero at $\omega = 0$ and 2 at $\omega = \pi$. A difference kills a constant and doubles a flip-flop: **high-pass**.
@@ -274,6 +282,7 @@ Change the plus to a minus: $h[n] = \{1, -1\}$, $y[n] = x[n] - x[n-1]$. The same
 ```example A tone through the averager
 :::given $\given{y[n] = x[n] + x[n-1]}$, input $\given{x[n] = \cos(\pi n/2)}$
 :::find $\find{y[n]}$
+:::idea The tone goes through; only size and angle change.
 :::step Here $\omega_0 = \pi/2$. Size: $2\cos(\omega_0/2) = 2\cos(\pi/4)$
 $2\times0.707 = 1.414 = \sqrt2$
 :::step Phase: $-\omega_0/2$
@@ -281,6 +290,7 @@ $-\pi/4$
 :::step Output = size × cosine with the phase added
 $y[n] = \sqrt2\cos(\pi n/2 - \pi/4)$
 :::answer $\ans{y[n] = \sqrt2\cos(\pi n/2 - \pi/4)}$. Check at $n = 0$ directly: $x[0] + x[-1] = \cos 0 + \cos(-\pi/2) = 1 + 0 = 1$; formula: $\sqrt2\cos(-\pi/4) = \sqrt2\times0.707 = 1$ ✓.
+:::remember **Put ω₀ into H.**
 ```
 
 ### The M-point moving average
@@ -300,6 +310,7 @@ It is 1 at $\omega = 0$ (a constant passes unchanged), falls with frequency (low
 ```example A three-point average removes a tone
 :::given Centred average $\given{y[n] = \tfrac13(x[n+1] + x[n] + x[n-1])}$, input $\given{x[n] = \cos(2\pi n/3)}$
 :::find $\find{H(e^{j\omega})}$ and $\find{y[n]}$
+:::idea Three samples in one turn add up to zero, so the average of three kills this tone.
 :::step DTFT of $h = \{1/3, 1/3, 1/3\}$ at $n = -1, 0, 1$
 $\tfrac13(e^{j\omega} + 1 + e^{-j\omega})$
 :::step $e^{j\omega} + e^{-j\omega} = 2\cos\omega$
@@ -307,6 +318,7 @@ $H = \tfrac13(1 + 2\cos\omega)$
 :::step At $\omega = 2\pi/3$: $\cos(2\pi/3) = -0.5$
 $\tfrac13(1 + 2\times(-0.5)) = \tfrac13(1 - 1) = 0$
 :::answer $\ans{H = \tfrac13(1 + 2\cos\omega),\ y[n] = 0}$. Check by hand: the input runs $1, -0.5, -0.5, 1, -0.5, -0.5, \dots$ and any three neighbours add to $1 - 0.5 - 0.5 = 0$ ✓.
+:::remember **H = ⅓(1 + 2 cos ω).**
 ```
 
 ### A first-order feedback system

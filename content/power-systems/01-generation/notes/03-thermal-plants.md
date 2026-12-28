@@ -119,6 +119,7 @@ $$\text{coal (kg/h)} = \frac{P\ (\text{kW})\times 860}{\eta_{\text{overall}}\tim
 A 50 MW station has an overall efficiency of 25 % and burns coal of calorific value 5000 kcal/kg.
 :::find
 Coal burnt per hour, and the heat rate.
+:::idea One unit is worth 860 kcal. At 25 % the boiler needs four times as much.
 :::step Heat needed per hour
 50 000 kW × 860 / 0.25 = 43 000 000 / 0.25 = 172 000 000 kcal/h
 :::step Divide by the heat in each kg of coal
@@ -127,6 +128,7 @@ Coal burnt per hour, and the heat rate.
 860 / 0.25 = 3440 kcal/kWh
 :::answer
 About **34.4 tonnes of coal per hour**; heat rate **3440 kcal/kWh**. Without a calculator: 860/0.25 = 3440 and 50 000/5000 = 10, so 3440 × 10 = 34 400 kg.
+:::remember **Heat rate = 860/η; coal = heat/calorific value.**
 ```
 
 ```example Overall efficiency of a station
@@ -134,10 +136,12 @@ About **34.4 tonnes of coal per hour**; heat rate **3440 kcal/kWh**. Without a c
 Boiler efficiency 85 %, turbine (thermal) efficiency 42 %, generator efficiency 97 %.
 :::find
 Overall efficiency.
+:::idea Each stage passes on only its share.
 :::step The stages are in a chain, so multiply
 0.85 × 0.42 × 0.97 = 0.357 × 0.97 ≈ 0.346
 :::answer
 Overall efficiency ≈ **35 %**.
+:::remember **In a chain efficiencies multiply.**
 ```
 
 ## Supercritical plants

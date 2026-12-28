@@ -48,6 +48,7 @@ $$V_{rms} = \frac{2\pi}{\sqrt2}fN\phi_m = 4.44\,fN\phi_m$$
 ```example Volts per turn
 :::given A 50 Hz transformer core carries a peak flux $\given{\phi_m = 2\ \text{mWb}}$. Primary $\given{N_1 = 500}$ turns, secondary $\given{N_2 = 100}$ turns.
 :::find $\find{V_1}$, $\find{V_2}$ (rms)
+:::idea The same flux runs through both coils, so every turn, here or there, gives the same voltage.
 :::step $V_1 = 4.44\,fN_1\phi_m$
 $4.44 \times 50 \times 500 \times 0.002$
 :::step $4.44 \times 50$
@@ -61,6 +62,7 @@ $222/500 = 0.444$ V per turn
 :::step $V_2$ = volts per turn × $N_2$
 $0.444 \times 100 = 44.4$ V
 :::answer $\ans{V_1 = 222\ \text{V},\ V_2 = 44.4\ \text{V}}$. Check with the ratio: $n = 100/500 = 0.2$, and $0.2 \times 222 = 44.4$ V ✓.
+:::remember **V = 4.44 f N Φ. Volts per turn are equal.**
 ```
 
 **The same result from lesson 1.** The inductance of a coil on a core is $L = N^2/\mathcal R$, where $\mathcal R$ is the **reluctance** of the core (its "magnetic resistance", in ampere-turns per weber; flux = ampere-turns ÷ reluctance, just as current = voltage ÷ resistance). With perfect coupling, $M = N_1N_2/\mathcal R$. Then $M/L_1 = N_2/N_1 = n$, and $M = \sqrt{L_1L_2}$ (that is, $k = 1$). With the secondary open, lesson 1 gives $V_2 = j\omega MI_1$ and $V_1 = j\omega L_1I_1$, so $V_2/V_1 = M/L_1 = n$. The same answer from the coupled-coil equations ✓.
@@ -85,6 +87,7 @@ In the other notation ($a = N_1/N_2$): $\;V_1/V_2 = a$, $\;I_1/I_2 = 1/a$.
 ```example A step-down transformer
 :::given $\given{V_1 = 230\ \text{V}}$, $\given{N_1 = 1000}$, $\given{N_2 = 50}$; the secondary feeds a load that takes $\given{I_2 = 2\ \text{A}}$.
 :::find $\find{V_2}$, $\find{I_1}$, and the power on each side
+:::idea Half the volts, double the amperes: power in equals power out.
 :::step $n = N_2/N_1$
 $50/1000 = 0.05$
 :::step $V_2 = nV_1$
@@ -96,6 +99,7 @@ $230 \times 0.1 = 23$ W
 :::step Power out
 $11.5 \times 2 = 23$ W
 :::answer $\ans{V_2 = 11.5\ \text{V},\ I_1 = 0.1\ \text{A}}$, 23 W on both sides ✓. The low-voltage side always carries the bigger current, which is why it has the thicker wire.
+:::remember **V with N, I against N.**
 ```
 
 ## Dot polarity in the equations
@@ -116,6 +120,7 @@ The ratios above have a sign, and the sign comes from the dots, exactly as in le
 ```example A dot at the other end
 :::given A $\given{1 : 4}$ ideal transformer. $\given{V_1 = 50\angle0^\circ\ \text{V}}$, + at the primary's dot. The secondary dot is at the **bottom**, but $V_2$ is measured + at the **top**.
 :::find $\find{V_2}$
+:::idea The dots go plus together. Measured from the undotted end the voltage is turned over.
 :::step With both + at the dots, it would be $nV_1$
 $4 \times 50 = 200$ V
 :::step $V_2$ is taken + at the undotted end, so the sign flips
@@ -123,6 +128,7 @@ $V_2 = -200$ V
 :::step As a phasor
 $200\angle180^\circ$ V
 :::answer $\ans{V_2 = 200\angle 180^\circ\ \text{V}}$. Same size, opposite phase. The power delivered to a load is unaffected.
+:::remember **Wrong end: 180°.**
 ```
 
 ## Impedance reflection: what the primary sees
@@ -151,6 +157,7 @@ An impedance looks **bigger on the side with more turns**, by the square of the 
 ```example Matching a speaker
 :::given An $\given{8\ \Omega}$ speaker must look like $\given{800\ \Omega}$ to an amplifier.
 :::find The turns ratio $\find{N_1 : N_2}$
+:::idea The transformer works like a magnifying glass for ohms: with the square of the ratio.
 :::step $Z_{in} = Z_L/n^2$, so $n^2 = Z_L/Z_{in}$
 $n^2 = 8/800 = 0.01$
 :::step $n = \sqrt{0.01}$
@@ -158,26 +165,31 @@ $n = 0.1$, so $N_2/N_1 = 0.1$
 :::step Flip to get $N_1 : N_2$
 $N_1/N_2 = 1/0.1 = 10$
 :::answer $\ans{N_1 : N_2 = 10 : 1}$ (step-down). Check: $8 \times 10^2 = 800\ \Omega$ ✓. The speaker sits on the side with fewer turns, so it looks bigger from the side with more turns. This gives maximum power transfer (impedance matching), as we see below.
+:::remember **Ratio = √(large ÷ small).**
 ```
 
 ```example Step-down transformer, seen from the primary
 :::given A $\given{10\ \Omega}$ load on the secondary of an ideal $\given{5 : 1}$ step-down transformer ($N_1 : N_2 = 5 : 1$).
 :::find $\find{Z_{in}}$
+:::idea Voltage times 5, current a fifth: their ratio, the ohms, is 25 times.
 :::step $a = N_1/N_2$
 $5$
 :::step $Z_{in} = a^2Z_L$
 $25 \times 10 = 250\ \Omega$
 :::answer $\ans{Z_{in} = 250\ \Omega}$. Sense check: the primary has more turns, so the load must look bigger from there ✓.
+:::remember **From the side with more turns: larger.**
 ```
 
 ```example A capacitor across the secondary
 :::given A $\given{1 : 2}$ ideal transformer with a $\given{10\ \mu\text{F}}$ capacitor on the secondary.
 :::find The capacitance seen at the primary
+:::idea Impedance becomes a quarter. For a capacitor a smaller impedance means a **larger** capacitance.
 :::step $n^2$
 $2^2 = 4$
 :::step A capacitor reflects as $n^2C$
 $4 \times 10 = 40\ \mu$F
 :::answer $\ans{40\ \mu\text{F}}$. Check with impedance: the impedance becomes $1/4$, and a capacitor with $1/4$ of the impedance has 4 times the capacitance ✓. (Trap: answering $10/4 = 2.5\ \mu$F.)
+:::remember **C goes the other way: n²C.**
 ```
 
 ## Moving whole circuits across: reflecting sources too
@@ -208,6 +220,7 @@ The rule for current sources follows from the current ratio: currents go the opp
 ```example Solve it from both sides
 :::given $\given{V_s = 100\angle0^\circ\ \text{V}}$, $\given{R_s = 1\ \Omega}$, ideal $\given{1 : 2}$ transformer, load $\given{Z_L = 20 + j32\ \Omega}$; dots at the same ends.
 :::find $\find{I_1}$, $\find{I_2}$, the load power
+:::idea Bring the load over to the source side; then there is one simple loop. Afterwards go back with the ratio.
 :::step Load seen from the primary: $Z_L/n^2$
 $(20 + j32)/4 = 5 + j8\ \Omega$
 :::step Total impedance in the primary loop
@@ -227,6 +240,7 @@ $4 \times 1 = 4\ \Omega$
 :::step Secondary loop impedance and current
 $4 + 20 + j32 = 24 + j32$, size $\sqrt{576 + 1024} = 40\ \Omega$; $\;I_2 = 200/40 = 5$ A ✓
 :::answer $\ans{I_1 = 10\angle{-53.1^\circ}\ \text{A},\ I_2 = 5\angle{-53.1^\circ}\ \text{A},\ P_L = 500\ \text{W}}$. A third check: the reflected load's resistance carries $I_1$, and $10^2 \times 5 = 500$ W ✓. The power is the same whichever side you calculate on, because the ideal transformer loses nothing.
+:::remember **Z over, solve, then I and V back.**
 ```
 
 ## Maximum power transfer by choosing the turns ratio
@@ -252,6 +266,7 @@ $$n = \frac{N_2}{N_1} = \sqrt{\frac{R_L}{R_s}}, \qquad P_{max} = \frac{V_s^2}{4R
 ```example Speaker matching, with and without the transformer
 :::given Amplifier: $\given{V_s = 20\ \text{V}}$ (rms), $\given{R_s = 800\ \Omega}$. Speaker: $\given{R_L = 8\ \Omega}$.
 :::find The best $\find{n}$, $\find{P_{max}}$, and the power without a transformer
+:::idea Most power when the load looks like 800 Ω to the amplifier. The transformer makes 8 look like 800.
 :::step $n = \sqrt{R_L/R_s}$
 $\sqrt{8/800} = \sqrt{0.01} = 0.1$
 :::step So $N_1 : N_2$
@@ -265,6 +280,7 @@ $0.0248^2 \times 8 = 0.000613 \times 8 = 0.0049$ W
 :::step Compare
 $0.125/0.0049 \approx 25$
 :::answer $\ans{n = 0.1\ (N_1 : N_2 = 10 : 1),\ P_{max} = 0.125\ \text{W}}$. Connected directly, the speaker gets only 0.0049 W, about 25 times less. That is why audio amplifiers with valves used an output transformer.
+:::remember **Without it: 25 times less.**
 ```
 
 **Making an input look purely resistive.** Sometimes the turns are chosen so that reactances cancel and the resistance comes out right. Reflect each element to the input, one transformer at a time, then set the imaginary part to zero (resonance) and the real part to the required value.
@@ -274,6 +290,7 @@ $0.125/0.0049 \approx 25$
 ```example Purely resistive input (a two-transformer chain)
 :::given The chain above: $\given{C = 50\ \mu\text{F}}$, first transformer $\given{1 : b}$, $\given{L = 5\ \text{mH}}$, second transformer $\given{1 : a}$, $\given{R = 8\ \Omega}$; $\given{\omega = 1000\ \text{rad/s}}$.
 :::find $\find{a}$ and $\find{b}$ so that $Z_{in}$ is a pure $2\ \Omega$
+:::idea Start at the far end and bring each part over to the left. The coil's j must in the end cancel the capacitor's −j.
 :::step Reactance of $C$: $X_C = 1/(\omega C)$
 $1/(1000 \times 50\times10^{-6}) = 1/0.05 = 20\ \Omega$
 :::step Reactance of $L$: $X_L = \omega L$
@@ -291,6 +308,7 @@ $8/a^2 = 2 \times 0.25 = 0.5$
 :::step Solve for $a$
 $a^2 = 8/0.5 = 16$, so $a = 4$
 :::answer $\ans{a = 4,\ b = 0.5}$. Check: $8/16 = 0.5\ \Omega$; middle $= 0.5 + j5$; divided by $0.25$ gives $2 + j20$; add $-j20$: $Z_{in} = 2\ \Omega$ ✓. (This is exactly the method of the GATE 2015 question on this chapter, with different numbers.)
+:::remember **Real and imaginary part: one equation each.**
 ```
 
 ## The linear (non-ideal) transformer
@@ -322,6 +340,7 @@ $Z_{11} = R_1 + j\omega L_1$; $\;Z_{22} = R_2 + j\omega L_2 + Z_L$. The dots do 
 ```example A linear transformer
 :::given $\given{V_s = 50\angle0^\circ\ \text{V}}$, $\given{R_1 = R_2 = 0}$, $\given{\omega L_1 = 16\ \Omega}$, $\given{\omega L_2 = 8\ \Omega}$, $\given{\omega M = 10\ \Omega}$, $\given{Z_L = 6\ \Omega}$.
 :::find $\find{Z_{in}}$, $\find{I_1}$, $\find{I_2}$, the load power
+:::idea The source feels the second loop only as an extra impedance in its own. It is turned over: a coil there looks like a capacitor here.
 :::step $Z_{22} = j\omega L_2 + Z_L$
 $6 + j8\ \Omega$
 :::step $\omega^2M^2$
@@ -342,6 +361,7 @@ $-16.26^\circ$
 $25 \times 6 = 150$ W
 :::answer $\ans{Z_{in} = 6 + j8\ \Omega,\ I_1 = 5\angle{-53.1^\circ}\ \text{A},\ I_2 = 5\angle{-16.3^\circ}\ \text{A},\ P_L = 150\ \text{W}}$.
 Checks: $k = 10/\sqrt{16 \times 8} = 10/11.3 = 0.88$, below 1 ✓. Power in $= \text{Re}(Z_{in})|I_1|^2 = 6 \times 25 = 150$ W, all of it reaching the load since there is no winding resistance ✓. The inductive secondary reflected as $-j8$, capacitive ✓.
+:::remember **Z_R = ω²M²/Z₂₂.**
 ```
 
 ### How the ideal transformer grows out of the linear one

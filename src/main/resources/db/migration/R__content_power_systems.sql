@@ -218,10 +218,12 @@ So a very high voltage is worth it only when the line is **long** and the **powe
 A line carries 100 MW at 220 kV with a loss of 4 MW. The same power is now sent at 440 kV on the same line.
 :::find
 The new loss.
+:::idea Twice the voltage needs half the current, and heat goes with the current squared.
 :::step Current halves, loss goes as current squared
 loss ∝ 1/V², so new loss = 4 × (220/440)² = 4 × (1/2)²
 :::answer
 New loss = 4 × 1/4 = **1 MW**.
+:::remember **Loss ∝ 1/V².**
 ```
 
 ```example A 10 % rise in voltage
@@ -229,10 +231,12 @@ New loss = 4 × 1/4 = **1 MW**.
 The voltage of a line is raised by 10 %; the power sent is the same.
 :::find
 By how much does the loss fall?
+:::idea The same rule with a small step: 1.1 squared is 1.21.
 :::step Use loss ∝ 1/V²
 new loss / old loss = 1 / 1.1² = 1 / 1.21 ≈ 0.83
 :::answer
 The loss falls to about 0.83 of its old value, about **17 % less**. A small rise in voltage gives a bigger fall in loss, because of the square.
+:::remember **1/1.21 = 0.83: 17 % less.**
 ```
 
 ```example Conductor needed at double voltage
@@ -240,10 +244,12 @@ The loss falls to about 0.83 of its old value, about **17 % less**. A small rise
 A line is to be rebuilt to carry the same power, with the same loss and length, at twice the voltage.
 :::find
 The conductor area needed, as a fraction of the old one.
+:::idea Half the current may meet four times the resistance for the same loss. So a quarter of the metal.
 :::step Area ∝ 1/V²
 new area / old area = (1/2)² = 1/4
 :::answer
 **One quarter** of the old area (and of the old weight of metal).
+:::remember **Area ∝ 1/V².**
 ```
 
 ## Voltage levels used in India
@@ -300,10 +306,12 @@ A simple way to keep them apart: reliability asks "**is** the power there?"; qua
 "The ability to serve all demands without failure over long periods, due to interconnection and line redundancy, is called …"
 :::find
 The correct word.
+:::idea Look at the key words: "without failure", "long time". Can I rely on it?
 :::step It is about supply without failure over a long time
 That is the definition of reliability, not reserve (a tool) and not quality (how clean the supply is).
 :::answer
 **Reliability.**
+:::remember **Security = survives a sudden fault. Reliability = over the years.**
 ```
 
 ## Summary of this topic
@@ -442,10 +450,12 @@ $$\text{Demand factor} = \frac{\text{maximum demand}}{\text{connected load}} \qq
 Connected load = 400 kW; maximum demand = 300 kW.
 :::find
 Demand factor.
+:::idea One never switches on everything at once. How much of it at most?
 :::step MD ÷ connected load
 300 / 400
 :::answer
 Demand factor = **0.75**.
+:::remember **Demand factor = MD/connected load, below 1.**
 ```
 
 ### 2. Load factor (the most important one)
@@ -466,6 +476,7 @@ So **annual load factor** $= \dfrac{\text{units generated per year}}{\text{MD}\t
 A consumer takes 300 kW for 8 hours and 100 kW for the other 16 hours of the day.
 :::find
 Daily load factor.
+:::idea How full was the road on average, compared with its busiest hour?
 :::step Energy = sum of power × time
 300 × 8 + 100 × 16 = 2400 + 1600 = 4000 kWh
 :::step Average load = energy ÷ 24
@@ -474,6 +485,7 @@ Daily load factor.
 166.7 / 300 = 0.556
 :::answer
 Load factor ≈ **0.56**. Without a calculator: 4000 / (300 × 24) = 4000 / 7200 = 5/9 ≈ 0.56.
+:::remember **LF = energy/(MD × hours).**
 ```
 
 ```example Equal times at each level (a shortcut)
@@ -481,10 +493,12 @@ Load factor ≈ **0.56**. Without a calculator: 4000 / (300 × 24) = 4000 / 7200
 Load = 2 units for half the day and 1 unit for the other half.
 :::find
 Load factor.
+:::idea With equal times the average is just the middle.
 :::step Equal times, so the average is the plain average of the levels
 average = (2 + 1) / 2 = 1.5 units; maximum = 2 units
 :::answer
 Load factor = 1.5 / 2 = **0.75**. This shortcut works only when the load stays at each level for **equal** times.
+:::remember **Only for equal times!**
 ```
 
 ```watchout
@@ -506,10 +520,12 @@ $$\text{Diversity factor} = \frac{\text{sum of the individual maximum demands}}{
 Three consumers have maximum demands of 50, 40 and 30 kW. The maximum demand of the three together (at the feeder) is 80 kW.
 :::find
 Diversity factor.
+:::idea The three do not peak at the same time. So the sum of the peaks is more than the peak of the sum.
 :::step Sum of individual MDs ÷ group MD
 (50 + 40 + 30) / 80 = 120 / 80
 :::answer
 Diversity factor = **1.5**.
+:::remember **Diversity factor = ΣMD/MD of the group, above 1.**
 ```
 
 A higher diversity factor means the station needs a **smaller** capacity to serve the same consumers. Domestic lighting loads (all peak at night) have low diversity; a mix of domestic, commercial, industrial and agricultural loads has high diversity.
@@ -563,6 +579,7 @@ It is like the capacity factor, but only the running hours count. A peak plant t
 A station of 125 MW capacity has a maximum demand of 100 MW and produces 438 000 MWh in a year.
 :::find
 Average load, load factor, capacity factor, utilisation factor and reserve.
+:::idea All start from three numbers: average, maximum, capacity. Each factor is one of them over another.
 :::step Average load = yearly energy ÷ 8760
 438 000 / 8760 = 50 MW
 :::step Load factor = average ÷ MD
@@ -575,6 +592,7 @@ Average load, load factor, capacity factor, utilisation factor and reserve.
 125 − 100 = 25 MW
 :::answer
 Average 50 MW, load factor **0.5**, capacity factor **0.4**, utilisation **0.8**, reserve **25 MW**. Tip: 8760 = 365 × 24 and 438 000 = 50 × 8760. Many exam numbers are built this way, so try dividing by 8760 in your head first.
+:::remember **CF = LF × UF. A year = 8760 h.**
 ```
 
 ```example From feeders to the station
@@ -582,12 +600,14 @@ Average 50 MW, load factor **0.5**, capacity factor **0.4**, utilisation **0.8**
 A station supplies four feeders with maximum demands 10, 8, 6 and 6 MW. The diversity factor is 1.5 and the annual load factor is 0.6.
 :::find
 The station''s maximum demand and its annual energy.
+:::idea The feeders do not peak together, so the station needs less than their sum.
 :::step Station MD = sum of MDs ÷ diversity factor
 (10 + 8 + 6 + 6) / 1.5 = 30 / 1.5 = 20 MW
 :::step Energy = MD × load factor × 8760
 20 × 0.6 × 8760 = 12 × 8760
 :::answer
 Station MD = **20 MW**; energy = **105 120 MWh** a year.
+:::remember **MD = ΣMD/DF; energy = MD × LF × 8760.**
 ```
 
 ## Why high load factor and high diversity mean cheap power
@@ -830,6 +850,7 @@ $$\text{coal (kg/h)} = \frac{P\ (\text{kW})\times 860}{\eta_{\text{overall}}\tim
 A 50 MW station has an overall efficiency of 25 % and burns coal of calorific value 5000 kcal/kg.
 :::find
 Coal burnt per hour, and the heat rate.
+:::idea One unit is worth 860 kcal. At 25 % the boiler needs four times as much.
 :::step Heat needed per hour
 50 000 kW × 860 / 0.25 = 43 000 000 / 0.25 = 172 000 000 kcal/h
 :::step Divide by the heat in each kg of coal
@@ -838,6 +859,7 @@ Coal burnt per hour, and the heat rate.
 860 / 0.25 = 3440 kcal/kWh
 :::answer
 About **34.4 tonnes of coal per hour**; heat rate **3440 kcal/kWh**. Without a calculator: 860/0.25 = 3440 and 50 000/5000 = 10, so 3440 × 10 = 34 400 kg.
+:::remember **Heat rate = 860/η; coal = heat/calorific value.**
 ```
 
 ```example Overall efficiency of a station
@@ -845,10 +867,12 @@ About **34.4 tonnes of coal per hour**; heat rate **3440 kcal/kWh**. Without a c
 Boiler efficiency 85 %, turbine (thermal) efficiency 42 %, generator efficiency 97 %.
 :::find
 Overall efficiency.
+:::idea Each stage passes on only its share.
 :::step The stages are in a chain, so multiply
 0.85 × 0.42 × 0.97 = 0.357 × 0.97 ≈ 0.346
 :::answer
 Overall efficiency ≈ **35 %**.
+:::remember **In a chain efficiencies multiply.**
 ```
 
 ## Supercritical plants
@@ -1007,10 +1031,12 @@ The output of a hydro plant depends on **head, discharge and efficiency**. Not o
 $Q = 100$ m³/s, $H = 50$ m, $\eta = 0.8$.
 :::find
 Electrical output.
+:::idea Falling water: how many tonnes per second, from how high, times g, less the losses.
 :::step P = 9.81 Q H η
 9.81 × 100 × 50 × 0.8 = 9.81 × 4000
 :::answer
 $P_e = 39\,240$ kW ≈ **39 MW**. Without a calculator: take g ≈ 10 to get 40 000 kW, then take off 2 % (9.81 is about 2 % less than 10): about 39 000 kW.
+:::remember **P = 9.81·Q·H·η in kW.**
 ```
 
 ```example Water needed for 100 MW
@@ -1018,12 +1044,14 @@ $P_e = 39\,240$ kW ≈ **39 MW**. Without a calculator: take g ≈ 10 to get 40 
 Output 100 MW, head 200 m, efficiency 90 %.
 :::find
 Discharge $Q$.
+:::idea The same formula, turned round. A high head needs little water.
 :::step Turn the formula round
 Q = P / (9.81 H η) = 100 000 / (9.81 × 200 × 0.9)
 :::step Bottom line
 9.81 × 180 ≈ 1766
 :::answer
 $Q \approx 100\,000 / 1766 \approx$ **57 m³/s**.
+:::remember **Q = P/(9.81·H·η).**
 ```
 
 ```watchout
@@ -1135,12 +1163,14 @@ Low head → high specific speed (Kaplan); high head → low specific speed (Pel
 A turbine runs at 300 rpm, gives 1000 kW under a head of 16 m.
 :::find
 Its specific speed and type.
+:::idea The specific speed tells the turbine''s nature: few jets for high heads, a propeller for low ones.
 :::step Head to the power 5/4
 $16^{5/4} = (16^{1/4})^5 = 2^5 = 32$
 :::step Put in the formula
 N_s = 300 × √1000 / 32 ≈ 300 × 31.6 / 32 ≈ 296
 :::answer
 $N_s \approx$ **296**: at the top of the Francis range and close to Kaplan. With only 16 m of head, a **Kaplan** (or a fast Francis) suits it.
+:::remember **N_s = N√P/H^(5/4): Pelton < Francis < Kaplan.**
 ```
 
 ## Advantages and disadvantages of hydro plants
@@ -1372,12 +1402,14 @@ $$\eta_{\text{combined}} = \eta_1 + \eta_2(1 - \eta_1)$$
 Gas turbine efficiency 35 %; the steam cycle turns 30 % of the exhaust heat into work.
 :::find
 Overall efficiency of the combined cycle.
+:::idea The gas turbine''s hot exhaust is a free gift. The steam cycle works with what was left over.
 :::step Work from the gas turbine
 0.35 of the fuel heat
 :::step Heat left in the exhaust, then work from the steam cycle
 (1 − 0.35) × 0.30 = 0.65 × 0.30 = 0.195
 :::answer
 η = 0.35 + 0.195 = **0.545, about 55 %**. Two modest machines in series beat either one alone, because the second one feeds on what the first threw away.
+:::remember **η = η₁ + (1 − η₁)η₂.**
 ```
 
 A combined-cycle plant can be used for base or intermediate load.
@@ -1564,12 +1596,14 @@ These lines are called **screening curves**. The crossing point tells the number
 Coal plant: fixed ₹6000 per kW per year, fuel ₹0.5 per kWh. Gas turbine: fixed ₹2000 per kW per year, fuel ₹1.8 per kWh.
 :::find
 The yearly running hours above which coal is cheaper.
+:::idea Dear to buy and cheap to run, or cheap to buy and dear to run? It depends on how many hours.
 :::step Write each yearly cost of 1 kW
 coal = 6000 + 0.5h; gas = 2000 + 1.8h
 :::step Set them equal
 6000 + 0.5h = 2000 + 1.8h → 4000 = 1.3h
 :::answer
 $h \approx$ **3100 hours** a year. Load needed for more than about 3100 hours a year (about 8.5 hours a day) is cheaper from coal; peaks needed for less than that are cheaper from the gas turbine.
+:::remember **h = difference in fixed cost/difference in running cost.**
 ```
 
 ## What a base load plant needs
@@ -1609,10 +1643,12 @@ Base load → low running cost, high capital cost OK, slow start OK. Peak load �
 (i) nuclear, (ii) run-of-river, (iii) pumped storage, (iv) diesel.
 :::find
 Which are base load plants?
+:::idea Base load means: runs always. So cheap fuel, and no liking for stops.
 :::step Ask of each: is it cheap to run and does it like to run all the time?
 Nuclear: lowest running cost, slow to change, yes. Run-of-river: water cannot be stored, use it as it comes, yes. Pumped storage: buys night power to sell at the peak, no. Diesel: costly fuel, no.
 :::answer
 **(i) and (ii).**
+:::remember **Nuclear, run-of-river, large coal. Peak: gas, diesel, storage.**
 ```
 
 ```example The classic peak plant
@@ -1620,10 +1656,12 @@ Nuclear: lowest running cost, slow to change, yes. Run-of-river: water cannot be
 Nuclear, steam, hydro, gas turbine.
 :::find
 The plant most suitable for supplying peak loads.
+:::idea A peak plant stands still for most of the year. So it must be cheap to build and quick to start.
 :::step Look for low capital cost and a quick start
 Nuclear and steam start slowly. Hydro starts fast but costs a lot to build. The gas turbine is cheapest to build and starts in minutes.
 :::answer
 The **gas turbine** is the textbook answer. (Storage hydro is also good, but among these, gas turbine fits best.)
+:::remember **Peak load: gas turbine.**
 ```
 
 ## Reserves
@@ -1777,6 +1815,7 @@ One cell gives only about 0.5 V, far too little to be useful. So a **module** (p
 36 cells in series. Each cell: $V_{oc} = 0.6$ V, $I_{sc} = 5$ A. Fill factor = 0.75. $V_{mp} = 0.8\,V_{oc}$.
 :::find
 Module $V_{oc}$, $I_{sc}$, maximum power and $I_{mp}$.
+:::idea Cells in a row add their voltage like torch batteries; the current stays. The curve is not a full rectangle, hence the fill factor.
 :::step Series cells add voltage, keep current
 V_oc = 36 × 0.6 = 21.6 V; I_sc = 5 A
 :::step Maximum power
@@ -1785,6 +1824,7 @@ P_max = FF × V_oc × I_sc = 0.75 × 21.6 × 5 = 81 W
 I_mp = P_max / V_mp = FF × I_sc / (V_mp/V_oc) = 0.75 × 5 / 0.8
 :::answer
 $V_{oc} = 21.6$ V, $I_{sc} = 5$ A, $P_{max} =$ **81 W**, $I_{mp} = 4.69$ A. Note that the number of cells cancels out of $I_{mp}$: $0.75/0.8 = 15/16$, and $5 \times 15/16 = 4.69$.
+:::remember **P_max = FF·V_oc·I_sc.**
 ```
 
 ## Wind power
@@ -1811,12 +1851,14 @@ The cube is the key fact: one $V$ comes from "more air arrives each second", and
 Air density 1.2 kg/m³, swept area 100 m², wind speed 10 m/s, power coefficient of the turbine 0.4.
 :::find
 Power in the wind and power from the turbine.
+:::idea The wind''s energy comes from air mass and speed. A turbine may take only a part, never above 59 %.
 :::step P = ½ρAV³
 0.5 × 1.2 × 100 × 10³ = 0.5 × 1.2 × 100 × 1000 = 60 000 W
 :::step Turbine takes Cp of it
 0.4 × 60 kW
 :::answer
 Power in the wind = 60 kW; turbine output = **24 kW**.
+:::remember **P = ½ρAV³·C_p.**
 ```
 
 ```example 10 % more wind
@@ -1824,10 +1866,12 @@ Power in the wind = 60 kW; turbine output = **24 kW**.
 Wind speed rises by 10 %.
 :::find
 Change in power.
+:::idea Faster wind brings more air **and** each bit has more energy: the cube.
 :::step Power ∝ V³
 1.1³ = 1.331
 :::answer
 Power rises by about **33 %**.
+:::remember **+10 % wind = +33 % power.**
 ```
 
 ### The Betz limit, and why it is 16/27
@@ -2037,6 +2081,7 @@ The curve flattens out at high load factor: going from 0.2 to 0.4 halves the fix
 Maximum demand 100 MW, fixed cost ₹87.6 crore per year, running cost ₹3 per kWh.
 :::find
 Cost per kWh at load factor 0.5 and at 0.8.
+:::idea The fixed cost is like a rent: the more units share it, the less each one pays.
 :::step Units a year at load factor LF
 100 000 kW × 8760 h × LF = 87.6 × 10⁷ × LF kWh
 :::step Fixed cost per unit
@@ -2045,6 +2090,7 @@ Cost per kWh at load factor 0.5 and at 0.8.
 1/0.5 + 3 = 2 + 3 = 5; 1/0.8 + 3 = 1.25 + 3 = 4.25
 :::answer
 **₹5 per kWh** at LF 0.5 and **₹4.25 per kWh** at LF 0.8: the higher load factor saves 75 paise on every unit. Tip: in the exam, write the energy as $P_m \times 8760 \times LF$ and look for such cancellations before multiplying.
+:::remember **Cost per unit = fixed/units + running.**
 ```
 
 So, as said in *Load curves and load factors*: **high load factor and high diversity factor both give cheaper energy.**
@@ -2085,6 +2131,7 @@ The yearly amount is **smaller** than in the straight-line method, because the i
 A plant costs ₹50 crore, will last 25 years and will be sold for ₹5 crore as scrap. Interest 10 % a year.
 :::find
 Yearly depreciation by both methods.
+:::idea Straight line: put aside the same sum. Sinking fund: the sum grows with interest, so less is enough.
 :::step Straight line
 (50 − 5) / 25 = 45 / 25 = 1.8 crore a year
 :::step Sinking fund: growth factor
@@ -2093,6 +2140,7 @@ $(1.1)^{25} \approx 10.83$, so $(1.1)^{25} - 1 \approx 9.83$
 A = 45 × 0.1 / 9.83 ≈ 0.46 crore a year
 :::answer
 Straight line: **₹1.8 crore** a year. Sinking fund: about **₹0.46 crore** a year, because 25 years of compound interest make up the rest.
+:::remember **A = (P − S)·i/((1 + i)ⁿ − 1).**
 ```
 
 ## Tariffs: how consumers are charged
@@ -2124,6 +2172,7 @@ The best tariffs simply copy the **shape of the cost**: the supplier has a cost 
 Tariff: ₹200 per kW of maximum demand per month + ₹5 per kWh. A consumer has MD 10 kW and uses 1500 kWh in the month.
 :::find
 The bill and the average cost per unit; and the bill if the same units are used with an MD of only 5 kW.
+:::idea You pay for the size of the pipe and for the water. A small peak makes the pipe cheaper.
 :::step Demand part + energy part
 200 × 10 + 5 × 1500 = 2000 + 7500 = 9500
 :::step Average cost per unit
@@ -2132,6 +2181,7 @@ The bill and the average cost per unit; and the bill if the same units are used 
 200 × 5 + 5 × 1500 = 1000 + 7500 = 8500
 :::answer
 Bill **₹9500** (about ₹6.33 a unit). Spreading the same use more evenly (higher load factor, MD 5 kW) cuts it to **₹8500**.
+:::remember **Bill = a·kW + b·kWh.**
 ```
 
 ```example Why kVA charging pushes up the power factor
@@ -2139,10 +2189,12 @@ Bill **₹9500** (about ₹6.33 a unit). Spreading the same use more evenly (hig
 A load takes 80 kW. The demand charge is per kVA.
 :::find
 The kVA demand at pf 0.8 and at pf 1.0.
+:::idea At a poor pf one needs more kVA for the same kW, and pays for them.
 :::step kVA = kW / pf
 80 / 0.8 = 100 kVA; 80 / 1.0 = 80 kVA
 :::answer
 Raising the pf from 0.8 to 1 cuts the demand part of the bill by **20 %**.
+:::remember **kVA = kW/pf.**
 ```
 
 ## Summary of this topic
@@ -2284,12 +2336,14 @@ So for the same job, aluminium is **half the weight**. Lighter wire means lighte
 A copper line needs a conductor of 100 mm² area. Take $\rho_\text{Al}/\rho_\text{Cu} = 1.6$ and density ratio 2.7 / 8.9.
 :::find
 Area and relative weight of an aluminium conductor with the same resistance.
+:::idea Aluminium conducts worse but is so light that it still wins.
 :::step Same R means area in the ratio of resistivity
 $A_\text{Al} = 1.6 \times 100 = 160$ mm²
 :::step Weight ratio = area ratio × density ratio
 $1.6 \times 2.7 / 8.9 = 1.6 \times 0.303 = 0.49$
 :::answer
 Aluminium needs **160 mm²** but weighs only **about half** as much as the copper conductor.
+:::remember **Al: 1.6 × area, half the weight.**
 ```
 
 ### ACSR: two metals, each doing what it is good at
@@ -2329,12 +2383,14 @@ The diameter rule comes from the same picture: going straight across the centre 
 A stranded conductor has 3 layers (including the centre), each strand 3 mm in diameter.
 :::find
 Number of strands and overall diameter.
+:::idea Each layer has six strands more than the one inside.
 :::step Count: 1 + 6 + 12
 $N = 3(3)^2 - 3(3) + 1 = 27 - 9 + 1 = 19$
 :::step Diameter: (2n − 1) strand widths
 $D = (2 \times 3 - 1) \times 3 = 15$ mm
 :::answer
 **19 strands**, overall diameter **15 mm**.
+:::remember **N = 3n² − 3n + 1: 1, 7, 19, 37. D = (2n − 1)d.**
 ```
 
 ```remember
@@ -2491,11 +2547,13 @@ Read the formula like a story: a heavier wire ($w$ up) sags more; a tighter wire
 A conductor weighs 0.6 kg/m. The span is 200 m and the working tension is 1500 kg. Find the sag.
 :::given $\given{w = 0.6\ \text{kg/m}},\ \given{l = 200\ \text{m}},\ \given{T = 1500\ \text{kg}}$
 :::find $S$
+:::idea A washing line: heavier or longer, it hangs lower; pulled tighter, higher.
 :::step Formula for equal supports.
 $S = \dfrac{wl^2}{8T}$
 :::step Put in the values. $l^2 = 40\,000$.
 $S = \dfrac{0.6 \times 40\,000}{8 \times 1500} = \dfrac{24\,000}{12\,000}$
 :::answer $\ans{S = 2\ \text{m}}$
+:::remember **S = wl²/8T.**
 ```
 
 ### Where the length formula comes from
@@ -2515,6 +2573,7 @@ This has a surprising lesson. On a 200 m span with 2 m sag, $L = 200 + 8(4)/600 
 Span 200 m. On a cold morning the sag is 2 m. By afternoon the wire has expanded so that its length is 200.090 m (ignore any change in stretch).
 :::find
 The new sag.
+:::idea The wire is almost straight, so a little extra length must go down, not along.
 :::step Extra length over the span
 $L - l = 0.090$ m
 :::step Use $L - l = 8S^2/3l$
@@ -2523,6 +2582,7 @@ $S^2 = \dfrac{3 \times 200 \times 0.090}{8} = 6.75$
 $S = 2.6$ m
 :::answer
 Only 3.7 cm more wire than the morning''s 200.053 m, yet the sag grows from 2 m to about **2.6 m**.
+:::remember **L = l + 8S²/3l.** Small ΔL, large ΔS.
 ```
 
 ## Supports at different levels
@@ -2551,6 +2611,7 @@ The shift $Th/(wl)$ makes sense: a bigger height difference $h$ pushes O further
 Span 300 m, $w = 1$ kg/m, $T = 2250$ kg, one support 6 m higher than the other. Find the sag from the lower support.
 :::given $\given{l = 300\ \text{m}},\ \given{w = 1\ \text{kg/m}},\ \given{T = 2250\ \text{kg}},\ \given{h = 6\ \text{m}}$
 :::find $S_1$
+:::idea With unequal supports the lowest point moves toward the lower tower. Treat each side as half a span.
 :::step Shift of the lowest point from mid-span.
 $\dfrac{Th}{wl} = \dfrac{2250 \times 6}{1 \times 300} = 45\ \text{m}$
 :::step Distance of O from the lower support.
@@ -2558,6 +2619,7 @@ $x_1 = 150 - 45 = 105\ \text{m}$
 :::step Sag from the lower support.
 $S_1 = \dfrac{1 \times 105^2}{2 \times 2250} = \dfrac{11\,025}{4500} = 2.45\ \text{m}$
 :::answer $\ans{S_1 = 2.45\ \text{m}}$ (check: $x_2 = 195$ m, $S_2 = 8.45$ m, and $S_2 - S_1 = 6$ m ✓)
+:::remember **x₁ = l/2 − Th/wl, S₁ = wx₁²/2T.**
 ```
 
 ```watchout
@@ -2589,6 +2651,7 @@ Multiply by the density of ice to get its weight per metre.
 The line of example 1 ($w = 0.6$ kg/m, $l = 200$ m, $T = 1500$ kg) carries ice weighing 0.4 kg/m and feels a wind force of 0.75 kg/m.
 :::given $\given{w + w_i = 1.0\ \text{kg/m}},\ \given{w_w = 0.75\ \text{kg/m}}$
 :::find Slant sag and vertical sag
+:::idea Ice pulls down, wind pushes sideways. Together they pull at a slant.
 :::step Resultant weight by Pythagoras.
 $w_t = \sqrt{1.0^2 + 0.75^2} = \sqrt{1.5625} = 1.25\ \text{kg/m}$
 :::step Slant sag.
@@ -2596,6 +2659,7 @@ $S = \dfrac{1.25 \times 40\,000}{8 \times 1500} = 4.17\ \text{m}$
 :::step Vertical part.
 $\cos\theta = \dfrac{1.0}{1.25} = 0.8$, so $S\cos\theta = 3.33\ \text{m}$
 :::answer $\ans{S = 4.17\ \text{m}}$ along the tilt, $\ans{3.33\ \text{m}}$ vertically, against 2 m on a calm, ice-free day. This worst case is what sets the tower height.
+:::remember **w = √((w + w_i)² + w_w²). Vertical = S·cos θ.**
 ```
 
 ```watchout
@@ -2749,10 +2813,12 @@ $$\text{Safety factor} = \frac{\text{puncture strength}}{\text{flashover voltage
 A pin insulator flashes over at 80 kV. Its body punctures at 800 kV.
 :::find
 Safety factor.
+:::idea It is better if the spark goes outside over the surface than through the body. The body must hold much longer.
 :::step Puncture ÷ flashover
 800 / 80
 :::answer
 Safety factor = **10**. A surge would have to be ten times above the flashover level before it damaged the insulator itself.
+:::remember **Safety factor = puncture/flashover.**
 ```
 
 ## Why sheds, and why insulators fear moisture
@@ -2813,6 +2879,7 @@ The suspension string avoids all three. Every disc is the **same small standard 
 A 132 kV three-phase line; each disc is good for about 11 kV.
 :::find
 A rough number of discs per string.
+:::idea The string hangs between a phase and earth, so phase voltage. Then a few for safety.
 :::step A string sits between one phase and the earthed tower, so it sees the phase voltage
 $132 / \sqrt{3} = 76.2$ kV
 :::step Divide by the rating of one disc
@@ -2821,6 +2888,7 @@ $132 / \sqrt{3} = 76.2$ kV
 7 + 2 = 9
 :::answer
 About **9 discs**, which is what 132 kV strings in India commonly use. The same reasoning gives 13 to 14 discs at 220 kV and 23 to 24 at 400 kV.
+:::remember **132 kV: 76 kV/11 ≈ 7, + 2 = 9.**
 ```
 
 ```remember
@@ -2943,6 +3011,7 @@ Numbering from the cross-arm (top) down to the line:
 Two identical discs, each of capacitance $C$, form a string. The link to earth capacitance is also $C$. Find the string efficiency.
 :::given $\given{n = 2},\ \given{m = 1}$
 :::find $\eta$
+:::idea Some current leaks to the tower at each joint, so the disc near the line carries most.
 :::step Upper disc voltage $V_1$; lower disc.
 $V_2 = V_1(1 + m) = 2V_1$
 :::step Total.
@@ -2950,12 +3019,14 @@ $V = V_1 + 2V_1 = 3V_1$
 :::step Efficiency.
 $\eta = \dfrac{3V_1}{2 \times 2V_1} = \dfrac{3}{4}$
 :::answer $\ans{\eta = 75\%}$
+:::remember **Lowest disc: most. η = V/(n·V_lowest).**
 ```
 
 ```example Worked example 2: three-disc string on a 33 kV line
 A three-disc string with $m = 0.1$ hangs on a 33 kV three-phase line. Find the voltage across each disc and the string efficiency.
 :::given $\given{n = 3},\ \given{m = 0.1},\ \given{V_L = 33\ \text{kV}}$
 :::find $V_1, V_2, V_3$, $\eta$
+:::idea Write each disc in terms of the top one, add them, divide.
 :::step Phase voltage.
 $V = 33/\sqrt3 = 19.05\ \text{kV}$
 :::step Disc voltages in terms of $V_1$.
@@ -2965,6 +3036,7 @@ $V_1 = 19.05/3.41 = 5.59\ \text{kV}$, $V_2 = 6.15\ \text{kV}$, $V_3 = 7.32\ \tex
 :::step Efficiency.
 $\eta = \dfrac{19.05}{3 \times 7.32} = 0.867$
 :::answer $\ans{\eta \approx 86.7\%}$
+:::remember **V₂ = (1 + m)V₁, V₃ = (1 + 3m + m²)V₁.** Phase voltage!
 ```
 
 ![Voltage across each disc of the 33 kV string: the line-end disc takes 7.32 kV against an equal share of 6.35 kV](fig:c-ps2-disc-share)
@@ -2990,12 +3062,14 @@ So $C_1 = C$, $C_2 = C(1 + m)$, $C_3 = C(1 + 3m)$, and so on. The **largest capa
 A three-disc string with $m = 0.1$; the top disc has capacitance $C$.
 :::find
 Capacitances of discs 2 and 3 for equal voltage on all three.
+:::idea Give the lower discs more capacitance, just as much as leaks away above them.
 :::step Link 1 is at V: disc 2 must also carry the leak there
 $C_2 = C + 0.1C \times 1 = 1.1C$
 :::step Link 2 is at 2V
 $C_3 = 1.1C + 0.1C \times 2 = 1.3C$
 :::answer
 $C_2 = $ **1.1 C**, $C_3 = $ **1.3 C**. Then every disc takes exactly one third of the voltage: 100% efficiency.
+:::remember **Each step: + m·C × number of discs above.**
 ```
 
 **3. Static shielding with a guard ring.** A metal ring round the bottom of the string, connected to the **line conductor**. The ring has its own capacitance to each link. Through these, the ring feeds each link exactly the charging current that the link leaks to the tower. The discs then no longer have to carry the leaks, so they all carry the same current and share the voltage equally. It is like a second pipe that tops up each hole in the hose from outside, so the hose itself carries a steady flow. The ring also spreads the field at the line end, which reduces corona there.
@@ -3175,33 +3249,39 @@ $$\delta = \frac{b}{76}\times\frac{298}{273 + t} = \frac{3.92\,b}{273 + t}$$
 A line has a corona loss of 1 kW/km per phase at 50 Hz. Find the loss at 60 Hz, all else the same.
 :::given $\given{P_{50} = 1\ \text{kW/km/phase}}$
 :::find $P_{60}$
+:::idea Each half cycle the air glows a little. More cycles, more loss, and the 25 is from Peek''s tests.
 :::step Peek: loss $\propto (f + 25)$.
 $\dfrac{P_{60}}{P_{50}} = \dfrac{60 + 25}{50 + 25} = \dfrac{85}{75}$
 :::step Multiply.
 $P_{60} = 1 \times 1.133$
 :::answer $\ans{P_{60} \approx 1.13\ \text{kW/km per phase}}$
+:::remember **P ∝ (f + 25).**
 ```
 
 ```example Worked example 2: critical disruptive voltage
 A three-phase line has conductors of radius 1 cm placed 100 cm apart (equilateral). Take $m_0 = 0.9$, $\delta = 1$ and $\ln 100 = 4.6$. Find the critical disruptive line voltage.
 :::given $\given{r = 1\ \text{cm}},\ \given{d = 100\ \text{cm}},\ \given{m_0 = 0.9},\ \given{\delta = 1}$
 :::find $V_d$ (line value)
+:::idea The field is strongest at the wire''s skin. When it breaks the air there, corona starts.
 :::step Phase value.
 $V_d = 0.9 \times 21.1 \times 1 \times 1 \times \ln 100 = 18.99 \times 4.6 \approx 87.4\ \text{kV}$
 :::step Line value $= \sqrt3 \times$ phase value.
 $\sqrt3 \times 87.4 \approx 151\ \text{kV}$
 :::answer $\ans{V_{d,\text{line}} \approx 151\ \text{kV}}$
+:::remember **V_d = 21.1·m₀δ·r·ln(d/r), phase rms, r in cm.**
 ```
 
 ```example Worked example 3: the same line in the hills
 The line of example 2 is built at a hill site where the pressure is 65 cm of mercury and the temperature is 15 °C.
 :::given $\given{b = 65\ \text{cm}},\ \given{t = 15\ ^\circ\text{C}}$
 :::find $\delta$ and the new $V_d$ (line value)
+:::idea Up in the hills the air is thinner and breaks sooner.
 :::step Air density factor.
 $\delta = \dfrac{3.92 \times 65}{273 + 15} = \dfrac{254.8}{288} = 0.885$
 :::step $V_d$ is proportional to $\delta$.
 $151 \times 0.885 \approx 134\ \text{kV}$
 :::answer $\ans{\delta \approx 0.885}$, so corona now starts at about $\ans{134\ \text{kV}}$ instead of 151 kV. Thin air is why hill lines need fatter conductors.
+:::remember **δ = 3.92b/(273 + t); V_d ∝ δ.**
 ```
 
 ## How big should the conductor be?
@@ -3219,6 +3299,7 @@ In real lines $r$ is a centimetre or two and $d$ is several metres, so $r \ll d/
 Spacing 100 cm. Compare $r = 0.5$ cm with $r = 1$ cm ($\ln 200 = 5.30$, $\ln 100 = 4.61$).
 :::find
 How much $V_d$ rises.
+:::idea A thick wire has a gentle curve and so a weaker field at its skin.
 :::step $r \ln(d/r)$ for the thin wire
 $0.5 \times 5.30 = 2.65$
 :::step $r \ln(d/r)$ for the thick wire
@@ -3227,6 +3308,7 @@ $1 \times 4.61 = 4.61$
 4.61 / 2.65 = 1.74
 :::answer
 Doubling the radius raises the corona starting voltage by about **74%**. This is why EHV lines use thick ACSR, hollow conductors and bundles.
+:::remember **V_d ∝ r ln(d/r). So bundles.**
 ```
 
 ```remember
@@ -3472,6 +3554,7 @@ About thirty times more capacitance per kilometre. And the conductors are close 
 A 132 kV cable has a capacitance of 0.3 μF/km. Its conductor can carry 700 A.
 :::find
 How many kilometres of cable use up the whole current rating in charging current alone.
+:::idea A cable is a long capacitor. It draws current even with no load, more with every km.
 :::step Phase voltage
 $132 / \sqrt3 = 76.2$ kV
 :::step Charging current per km, $I = \omega C V$
@@ -3480,6 +3563,7 @@ $314 \times 0.3 \times 10^{-6} \times 76\,200 = 7.2$ A per km
 700 / 7.2 = 97 km
 :::answer
 After about **100 km** the cable is full of its own charging current and can carry no load at all. Long submarine links therefore use **d.c.** (chapter 17), where there is no steady charging current.
+:::remember **I_c = ωCV per km. Long: use DC.**
 ```
 
 ## Parts of a cable
@@ -3708,6 +3792,7 @@ The $1/x$ tells a story: the inner rings are narrow, so they give most of the re
 A single-core cable has a conductor diameter of 1 cm and insulation 0.4 cm thick. Resistivity of the insulation $5 \times 10^{12}$ Ω·m. Find the insulation resistance of 2 km. Take $\ln 1.8 = 0.588$.
 :::given $\given{r = 0.5\ \text{cm}},\ \given{R = 0.9\ \text{cm}},\ \given{\rho = 5 \times 10^{12}\ \Omega\text{m}},\ \given{l = 2000\ \text{m}}$
 :::find $R_{\text{ins}}$
+:::idea The leak goes outward through the insulation. A longer cable has more places to leak.
 :::step Ratio of radii.
 $\dfrac{R}{r} = \dfrac{0.9}{0.5} = 1.8,\ \ln 1.8 = 0.588$
 :::step $\dfrac{\rho}{2\pi l} = \dfrac{5 \times 10^{12}}{2\pi \times 2000}$.
@@ -3715,6 +3800,7 @@ $= \dfrac{5 \times 10^{12}}{12\,566} = 3.98 \times 10^{8}\ \Omega$
 :::step Multiply.
 $3.98 \times 10^{8} \times 0.588 = 2.34 \times 10^{8}\ \Omega$
 :::answer $\ans{R_{\text{ins}} \approx 234\ \text{M}\Omega}$
+:::remember **R = ρ/(2πl)·ln(R/r). Longer: less.**
 ```
 
 **Why longer means less resistance.** A longer cable gives the leakage current a longer strip of insulation to cross, side by side. It is like a leaky pipe: a pipe twice as long has twice as many places to leak, so twice the leakage at the same pressure. Twice the current at the same voltage means half the resistance. The conductor is the opposite, because there the current has to travel along the whole length.
@@ -3732,6 +3818,7 @@ $3.98 \times 10^{8} \times 0.588 = 2.34 \times 10^{8}\ \Omega$
 Cable 1: conductor 0.7 Ω, insulation 600 MΩ. Cable 2: conductor 0.5 Ω, insulation 900 MΩ. They are joined in series. Find the ratio (insulation resistance)/(conductor resistance).
 :::given $\given{R_{c1} = 0.7},\ \given{R_{c2} = 0.5},\ \given{R_{i1} = 600\ \text{M}\Omega},\ \given{R_{i2} = 900\ \text{M}\Omega}$
 :::find ratio
+:::idea End to end, conductors are in series, but the leak paths lie side by side.
 :::step Conductors in series.
 $R_c = 0.7 + 0.5 = 1.2\ \Omega$
 :::step Insulation in parallel.
@@ -3739,6 +3826,7 @@ $R_i = \dfrac{600 \times 900}{600 + 900} = 360\ \text{M}\Omega$
 :::step Ratio.
 $\dfrac{360 \times 10^6}{1.2}$
 :::answer $\ans{3 \times 10^{8}\ (= 300 \times 10^{6})}$
+:::remember **Conductor adds, insulation in parallel.**
 ```
 
 ## Measuring insulation resistance
@@ -3755,11 +3843,13 @@ $\dfrac{360 \times 10^6}{1.2}$
 A 1000 V d.c. supply has two single-core leads with insulation resistances to earth of 4 MΩ (positive) and 6 MΩ (negative). A voltmeter of 50 kΩ is connected between the positive core and earth. Find its reading.
 :::given $\given{V = 1000\ \text{V}},\ \given{R_+ = 4\ \text{M}\Omega},\ \given{R_- = 6\ \text{M}\Omega},\ \given{R_V = 50\ \text{k}\Omega}$
 :::find voltmeter reading
+:::idea The voltmeter bridges the good insulation. Nearly all voltage then stands over the other one.
 :::step Voltmeter in parallel with 4 MΩ.
 $4\ \text{M} \parallel 50\ \text{k} = \dfrac{4000 \times 50}{4050}\ \text{k} = 49.4\ \text{k}\Omega$
 :::step The circuit is: positive core → (49.4 kΩ) → earth → (6 MΩ) → negative core. Divider:
 $V_V = 1000 \times \dfrac{49.4}{49.4 + 6000}$
 :::answer $\ans{V_V \approx 8.2\ \text{V}}$
+:::remember **It is a simple divider: 49 kΩ against 6 MΩ.**
 ```
 
 ```watchout
@@ -3858,6 +3948,7 @@ Capacitance is charge per volt, so per metre $C = q/V = 2\pi\varepsilon / \ln(R/
 A single-core cable, 4 km long, has core radius 0.75 cm, sheath inner radius 1.5 cm and $\varepsilon_r = 3.5$. It works at 6.6 kV (core to sheath), 50 Hz. Find $C$ and the charging current. Take $\ln 2 = 0.693$.
 :::given $\given{l = 4000\ \text{m}},\ \given{r = 0.75\ \text{cm}},\ \given{R = 1.5\ \text{cm}},\ \given{\varepsilon_r = 3.5},\ \given{V = 6.6\ \text{kV}}$
 :::find $C$, $I_c$
+:::idea Two tubes, one in the other: the thinner the gap, the more capacitance.
 :::step $2\pi\varepsilon_0\varepsilon_r l = 2\pi \times 8.854 \times 10^{-12} \times 3.5 \times 4000$.
 $= 7.79 \times 10^{-7}$
 :::step Divide by $\ln(R/r) = \ln 2 = 0.693$.
@@ -3865,6 +3956,7 @@ $C = 1.12 \times 10^{-6}\ \text{F} = 1.12\ \mu\text{F}$
 :::step Charging current.
 $I_c = 2\pi \times 50 \times 1.12 \times 10^{-6} \times 6600 = 2.33\ \text{A}$
 :::answer $\ans{C \approx 1.12\ \mu\text{F},\ I_c \approx 2.3\ \text{A}}$
+:::remember **C = 2πεl/ln(R/r), I = ωCV_ph.**
 ```
 
 ## Dielectric stress
@@ -3886,11 +3978,13 @@ $I_c = 2\pi \times 50 \times 1.12 \times 10^{-6} \times 6600 = 2.33\ \text{A}$
 A cable has core diameter 2 cm and sheath inner diameter 5 cm. It works at 66 kV between core and sheath. Take $\ln 2.5 = 0.916$.
 :::given $\given{r = 1\ \text{cm}},\ \given{R = 2.5\ \text{cm}},\ \given{V = 66\ \text{kV}}$
 :::find $g_{\max}$, $g_{\min}$
+:::idea The same flux crowds on the small core and spreads at the sheath.
 :::step At the core.
 $g_{\max} = \dfrac{66}{1 \times 0.916} = 72.1\ \text{kV/cm}$
 :::step At the sheath ($R/r = 2.5$ times smaller).
 $g_{\min} = \dfrac{72.1}{2.5} = 28.8\ \text{kV/cm}$
 :::answer $\ans{g_{\max} \approx 72\ \text{kV/cm},\ g_{\min} \approx 29\ \text{kV/cm}}$
+:::remember **g_max = V/(r ln(R/r)) at the core; ÷ R/r at the sheath.**
 ```
 
 ## Most economical conductor size
@@ -3921,11 +4015,13 @@ and then $\ln(R/r) = 1$, so $R = e\,r$.
 Find the most economical conductor diameter and sheath diameter for a single-core cable working at 50 kV, if the dielectric strength of the insulation is 40 kV/cm (both taken as the same kind of value, here rms).
 :::given $\given{V = 50\ \text{kV}},\ \given{g_{\max} = 40\ \text{kV/cm}}$
 :::find $d$, $D$
+:::idea A thin core crowds the field, a thick one leaves little insulation. The best is in between.
 :::step Economical condition $R/r = e$ gives $d = 2V/g_{\max}$.
 $d = \dfrac{2 \times 50}{40} = 2.5\ \text{cm}$
 :::step Sheath diameter.
 $D = e \times 2.5 = 6.8\ \text{cm}$
 :::answer $\ans{d = 2.5\ \text{cm},\ D = 2.5e \approx 6.8\ \text{cm}}$
+:::remember **R/r = e, r = V/g_max.**
 ```
 
 ```watchout
@@ -4026,6 +4122,7 @@ The area under the stress curve is the voltage, because voltage is stress added 
 Core radius 1 cm, sheath radius 2.5 cm, safe peak stress 60 kV/cm. Graded cable: inner layer $\varepsilon_r = 5$ up to 1.25 cm, outer layer $\varepsilon_r = 4$ (from example 1). Ungraded cable: one material, same size. Take $\ln 1.25 = 0.223$, $\ln 2 = 0.693$, $\ln 2.5 = 0.916$.
 :::find
 Safe working voltage of each.
+:::idea In a plain cable only the innermost layer works hard. Grading lets the outer ones work too.
 :::step Ungraded: $V = g_{\max}\,r\ln(R/r)$
 $60 \times 1 \times 0.916 = 55.0$ kV
 :::step Graded, layer 1: peak 60 at $r = 1$
@@ -4036,6 +4133,7 @@ $V_2 = 60 \times 1.25 \times \ln 2 = 52.0$ kV
 $13.4 + 52.0 = 65.4$ kV
 :::answer
 Grading raises the safe voltage from **55 kV** to about **65 kV**, nearly 19% more, from the same size of cable.
+:::remember **V = Σ g·r·ln: each layer from its own inner radius.**
 ```
 
 ## Intersheath grading
@@ -4053,6 +4151,7 @@ One kind of insulation is used, but thin **metallic intersheaths** are placed in
 A 66 kV cable (core to sheath) has core radius 1 cm and sheath radius 2.5 cm. One intersheath is placed at 1.5 cm. Take $\ln 1.5 = 0.405$ and $\ln(2.5/1.5) = 0.511$.
 :::find
 The voltage to hold the intersheath at, so the two layers have equal peak stress, and that peak.
+:::idea A thin metal tube held at a chosen voltage makes both layers bear equally.
 :::step Peak in each layer: $V_a / (1 \times 0.405)$ and $V_b / (1.5 \times 0.511)$
 Equal peaks mean $V_a / 0.405 = V_b / 0.766$
 :::step With $V_a + V_b = 66$
@@ -4061,6 +4160,7 @@ $V_a = 66 \times \dfrac{0.405}{0.405 + 0.766} = 22.8$ kV, $V_b = 43.2$ kV
 $22.8 / 0.405 = 56.3$ kV/cm
 :::answer
 The intersheath is held at **43.2 kV** (66 − 22.8). The peak stress falls from **72 kV/cm** (ungraded, lesson 3 example 2) to about **56 kV/cm**.
+:::remember **V_a/(r ln) = V_b/(r₁ ln), V_a + V_b = V.**
 ```
 
 ```remember
@@ -4074,9 +4174,11 @@ The intersheath is held at **43.2 kV** (66 − 22.8). The peak stress falls from
 A cable has a core of radius 1 cm and two insulation layers: inner $\varepsilon_r = 5$, outer $\varepsilon_r = 4$. The maximum stress must be the same in both layers. Find the radius where the outer layer starts.
 :::given $\given{r = 1\ \text{cm}},\ \given{\varepsilon_1 = 5},\ \given{\varepsilon_2 = 4}$
 :::find $r_1$
+:::idea The high ε goes inside, where the field crowds.
 :::step Equal maximum stress: $\varepsilon_1 r = \varepsilon_2 r_1$.
 $5 \times 1 = 4 \times r_1$
 :::answer $\ans{r_1 = 1.25\ \text{cm}}$
+:::remember **ε₁r = ε₂r₁ (same safe stress).**
 ```
 
 ```watchout
@@ -4172,6 +4274,7 @@ So, as far as core R''s current goes, the two $C_c$''s look like one capacitor o
 An 11 kV, 50 Hz three-core cable has $C_c = 0.25\ \mu$F between cores and $C_s = 0.5\ \mu$F from each core to the sheath. Find the charging current per phase.
 :::given $\given{V_L = 11\ \text{kV}},\ \given{C_c = 0.25\ \mu\text{F}},\ \given{C_s = 0.5\ \mu\text{F}}$
 :::find $I_c$
+:::idea The capacitors between the cores form a delta. Turned into a star each counts three times.
 :::step Capacitance to neutral.
 $C_N = 0.5 + 3 \times 0.25 = 1.25\ \mu\text{F}$
 :::step Phase voltage.
@@ -4179,6 +4282,7 @@ $V_{\text{ph}} = 11\,000/\sqrt3 = 6351\ \text{V}$
 :::step $I_c = \omega C_N V_{\text{ph}}$.
 $314.16 \times 1.25 \times 10^{-6} \times 6351 = 2.49\ \text{A}$
 :::answer $\ans{I_c \approx 2.5\ \text{A per phase}}$
+:::remember **C_N = C_s + 3C_c. Phase voltage.**
 ```
 
 ## Measuring Cc and Cs
@@ -4202,6 +4306,7 @@ From these: $C_s = \dfrac{C_1}{3}$, $C_c = \dfrac{C_2 - C_s}{2}$, and $C_N = C_s
 Test 1 (three cores bunched to sheath) gives 1.8 μF; test 2 (two cores joined to the sheath, third core to sheath) gives 1.0 μF. Find $C_s$, $C_c$ and $C_N$.
 :::given $\given{C_1 = 1.8\ \mu\text{F}},\ \given{C_2 = 1.0\ \mu\text{F}}$
 :::find $C_s$, $C_c$, $C_N$
+:::idea Bunch the cores and only the three sheath capacitors are left. The second test brings in two core capacitors.
 :::step First test.
 $C_s = 1.8/3 = 0.6\ \mu\text{F}$
 :::step Second test: $C_2 = C_s + 2C_c$.
@@ -4209,6 +4314,7 @@ $C_c = (1.0 - 0.6)/2 = 0.2\ \mu\text{F}$
 :::step Capacitance to neutral.
 $C_N = 0.6 + 3 \times 0.2 = 1.2\ \mu\text{F}$ (check: $1.5 \times 1.0 - 1.8/6 = 1.2$ ✓)
 :::answer $\ans{C_s = 0.6,\ C_c = 0.2,\ C_N = 1.2\ \mu\text{F}}$
+:::remember **C₁ = 3C_s, C₂ = C_s + 2C_c.**
 ```
 
 ```watchout
@@ -4372,6 +4478,7 @@ For three single-core cables in a three-phase system, each has $V_\text{ph}$ acr
 A 66 kV three-phase system uses single-core cables with $C = 0.2\ \mu$F/km and $\tan\delta = 0.003$. Find the dielectric loss per km in one cable. Take $66/\sqrt3 = 38.1$.
 :::given $\given{V_{\text{ph}} = 38.1\ \text{kV}},\ \given{C = 0.2\ \mu\text{F/km}},\ \given{\tan\delta = 0.003},\ \given{f = 50\ \text{Hz}}$
 :::find $P$ per km
+:::idea The insulation gets a little warm even with no load, as it is never a perfect capacitor.
 :::step $\omega C = 314.16 \times 0.2 \times 10^{-6}$.
 $= 6.28 \times 10^{-5}$
 :::step $V^2 = (38\,100)^2$.
@@ -4379,6 +4486,7 @@ $= 1.452 \times 10^{9}$
 :::step Multiply with $\tan\delta$.
 $6.28 \times 10^{-5} \times 1.452 \times 10^{9} \times 0.003 = 274\ \text{W}$
 :::answer $\ans{P \approx 274\ \text{W/km per cable}}$
+:::remember **P = V²ωC tan δ per phase.**
 ```
 
 ## Sheath losses and cross-bonding
@@ -4415,6 +4523,7 @@ Everything in the rating rules falls out of this: hotter soil (bigger $\theta_a$
 A cable has conductor resistance $6 \times 10^{-5}$ Ω/m and a total thermal resistance (insulation + serving + soil) of 1.2 °C·m/W. XLPE limit 90 °C, soil at 30 °C. Ignore dielectric loss.
 :::find
 The current rating, and the rating when grouping with other cables raises the thermal resistance to 1.8 °C·m/W.
+:::idea A cable carries what it can lose as heat. Bedded among others it loses heat badly.
 :::step Temperature room
 $90 - 30 = 60$ °C
 :::step Rating alone
@@ -4423,6 +4532,7 @@ $I = \sqrt{\dfrac{60}{6 \times 10^{-5} \times 1.2}} = \sqrt{833\,000} = 913$ A
 $I = \sqrt{\dfrac{60}{6 \times 10^{-5} \times 1.8}} = \sqrt{556\,000} = 745$ A
 :::answer
 About **913 A** alone and **745 A** when grouped: the same cable loses nearly a fifth of its rating just from sitting next to its neighbours.
+:::remember **I = √(Δθ/(R·S)).** Wire Ω law: heat instead of current.
 ```
 
 ```remember
@@ -4435,11 +4545,13 @@ About **913 A** alone and **745 A** when grouped: the same cable loses nearly a 
 A wiring cable gives a 1 V drop every 12 m when carrying 20 A. Find the drop in a 100 m run carrying 10 A.
 :::given $\given{1\ \text{V per } 12\ \text{m at } 20\ \text{A}}$
 :::find drop for 100 m at 10 A
+:::idea Twice the length, twice the drop; half the current, half the drop.
 :::step Drop is proportional to length.
 $100/12 = 8.33\ \text{V at } 20\ \text{A}$
 :::step Drop is proportional to current.
 $8.33 \times 10/20$
 :::answer $\ans{\approx 4.2\ \text{V}}$
+:::remember **mV per ampere and metre: just scale.**
 ```
 
 ```watchout
@@ -4644,6 +4756,7 @@ So the loss is proportional to $1/V^2$ (and also to $1/\cos^2\phi$, which is why
 A load of $\given{100\ \text{kW}}$ at unity power factor is to be carried over the same 3-phase line, first at $\given{400\ \text{V}}$ and then at $\given{11\ \text{kV}}$. Compare the line currents and the losses.
 :::given $P = 100$ kW, unity pf, same wire both times
 :::find current in each case, and how many times larger the loss is at 400 V
+:::idea The same power at a high voltage needs little current, and the loss goes with its square.
 :::step Current at 400 V, from $\fx{I = P / (\sqrt{3} V)}$
 $100000 \div (1.732 \times 400) = 144.3$ A
 :::step Current at 11 kV
@@ -4651,6 +4764,7 @@ $100000 \div (1.732 \times 11000) = 5.25$ A
 :::step Loss goes as current squared, so the ratio is $(144.3 / 5.25)^2 = (11000/400)^2$
 $27.5^2 \approx 756$
 :::answer $\ans{144\ \text{A against}\ 5.25\ \text{A; the loss at 400 V is about 756 times larger}}$
+:::remember **Loss ∝ 1/V². So bring 11 kV close to the houses.**
 ```
 
 That is the whole reason for the layout: carry power at 11 kV for kilometres, and step down to 400/230 V only in the last few hundred metres, close to the consumers.
@@ -4712,6 +4826,7 @@ Because the load changes through the day, a single efficiency figure at one load
 A $\given{100\ \text{kVA}}$ distribution transformer has core loss $\given{1\ \text{kW}}$ and full-load copper loss $\given{2\ \text{kW}}$. In a day it supplies full load at unity pf for $\given{6\ \text{h}}$ and half load at unity pf for $\given{10\ \text{h}}$, and no load for the rest. Find the all-day efficiency.
 :::given 100 kVA, $P_i = 1$ kW, $P_{cu,fl} = 2$ kW
 :::find $\eta_{\text{all-day}}$
+:::idea Count energy for the whole day: the iron works 24 hours, the copper only when loaded.
 :::step Output energy
 $100 \times 6 + 50 \times 10 = 1100$ kWh
 :::step Core loss runs all 24 hours, loaded or not
@@ -4721,6 +4836,7 @@ $12 + 5 = 17$ kWh
 :::step $\fx{\eta = \text{out} / (\text{out} + \text{losses})}$
 $1100 \div (1100 + 24 + 17) = 1100 \div 1141$
 :::answer $\ans{\eta_{\text{all-day}} \approx 96.4\ \%}$
+:::remember **Copper: x² × hours.**
 ```
 
 Notice that the core loss (24 kWh) is bigger than the copper loss (17 kWh) over the day, even though the core loss is only half the full-load copper loss. That is the "all day" effect, and it is exactly why designers keep the core loss small.
@@ -4863,6 +4979,7 @@ Use the **loop** resistance (go and return wire) for a 2-wire DC distributor, be
 A DC distributor fed at end A has loads of $\given{50\ \text{A}}$ at $\given{100\ \text{m}}$ and $\given{30\ \text{A}}$ at $\given{200\ \text{m}}$. The loop resistance is $\given{0.1\ \Omega}$ per 100 m. Find the voltage drop at the far end.
 :::given loads 50 A and 30 A; 0.1 Ω per 100 m section
 :::find drop at the far end
+:::idea Each piece of wire carries all loads that lie **behind** it. Drop by drop, then add.
 :::step First section carries both loads
 $50 + 30 = 80$ A, drop $80 \times 0.1 = 8$ V
 :::step Second section carries only the far load
@@ -4870,6 +4987,7 @@ $30 \times 0.1 = 3$ V
 :::step $\fx{\text{drop} = \sum IR}$
 $8 + 3 = 11$ V
 :::answer $\ans{11\ \text{V}}$
+:::remember **Σ (current in the piece × its R).**
 ```
 
 Notice that the near section, with 80 A in it, causes most of the drop. That is the pattern for every distributor.
@@ -4916,6 +5034,7 @@ The quarter comes from two halvings working together. Each feeding point now sup
 A $\given{500\ \text{m}}$ distributor carries a uniform load of $\given{0.4\ \text{A/m}}$. Its loop resistance is $\given{0.05\ \Omega}$ per 100 m. Find the maximum drop when fed (a) at one end, (b) at both ends at equal voltage.
 :::given $i = 0.4$ A/m, $\ell = 500$ m, $r = 0.0005$ Ω/m
 :::find $V_{drop,max}$ for both cases
+:::idea With an even load the current falls to zero toward the end, so on average it is half. Fed from both ends each side has half the load and half the way.
 :::step Total load and total resistance
 $I = 0.4 \times 500 = 200$ A, $R = 0.0005 \times 500 = 0.25$ Ω
 :::step One end: $\fx{IR/2}$
@@ -4923,6 +5042,7 @@ $200 \times 0.25 \div 2 = 25$ V
 :::step Both ends: a quarter of that
 $25 \div 4 = 6.25$ V
 :::answer $\ans{(a)\ 25\ \text{V},\ (b)\ 6.25\ \text{V}}$
+:::remember **One end IR/2, both ends IR/8.**
 ```
 
 With one end, 25 V is more than 6 % of 230 V (13.8 V), so the far houses would get poor voltage. Fed from both ends, the same wire is well inside the limit. That is why feeding from both ends is such a cheap fix.
@@ -4935,6 +5055,7 @@ When the two ends are at **different** voltages, the symmetry is gone, so we can
 A $\given{300\ \text{m}}$ distributor AB is fed at A at $\given{230\ \text{V}}$ and at B at $\given{228\ \text{V}}$. It has loads of $\given{40\ \text{A}}$ at C, $\given{100\ \text{m}}$ from A, and $\given{60\ \text{A}}$ at D, $\given{200\ \text{m}}$ from A. The loop resistance is $\given{0.1\ \Omega}$ per 100 m. Find the current from each end and the lowest voltage.
 :::given three 100 m sections, each 0.1 Ω; loads 40 A at C and 60 A at D
 :::find $I_A$, $I_B$ and the point of lowest voltage
+:::idea Call the first current I_A, take off each load on the way. The drops must add up to the difference of the two ends.
 :::step Section currents in terms of $I_A$ (subtract each load as you pass it)
 AC: $I_A$, CD: $I_A - 40$, DB: $I_A - 100$
 :::step Drop from A to B equals $V_A - V_B$
@@ -4950,6 +5071,7 @@ $224.67 - 13.33 \times 0.1 = 223.33$ V
 :::step Check from the B side: section DB carries 46.67 A from B
 $228 - 46.67 \times 0.1 = 223.33$ V, the same
 :::answer $\ans{I_A = 53.33\ \text{A},\ I_B = 46.67\ \text{A, lowest voltage 223.33 V at D}}$
+:::remember **Lowest voltage: where the two streams meet.**
 ```
 
 ![Voltage along the distributor: it falls from both ends and is lowest at D](fig:c-ps4-two-end)
@@ -4964,6 +5086,7 @@ A ring main is often **run as a radial system** with one switch left open (the t
 A ring ABC is fed at A. Loads: $\given{60\ \text{A}}$ at B and $\given{40\ \text{A}}$ at C. Resistances: AB $\given{0.1\ \Omega}$, BC $\given{0.1\ \Omega}$, CA $\given{0.2\ \Omega}$. Find the currents in the closed ring, and compare the losses when each branch is opened.
 :::given loads 60 A at B, 40 A at C; AB 0.1 Ω, BC 0.1 Ω, CA 0.2 Ω
 :::find branch currents and losses
+:::idea Once round the ring the drops must cancel, as you are back where you began.
 :::step Let $x$ amperes flow from A to B, and subtract each load as you pass it
 AB: $x$, BC: $x - 60$, CA: $x - 100$
 :::step Going round the closed loop, the drops must add to zero (KVL)
@@ -4979,6 +5102,7 @@ $360 + 320 = 680$ W
 :::step Open AB: AC carries 100 A, CB carries 60 A
 $2000 + 360 = 2360$ W
 :::answer $\ans{\text{AB 65 A, BC 5 A, AC 35 A; opening BC (least current) costs only 10 W extra}}$
+:::remember **Open the ring where least current flows.**
 ```
 
 ![Closed ring: the least current flows in BC, so that is the branch to open](fig:c-ps4-ring)
@@ -5015,6 +5139,7 @@ $$\fx{Pa = \frac{Q}{a} \quad\Rightarrow\quad a = \sqrt{\frac{Q}{P}}}$$
 For a feeder, the yearly interest and depreciation that depend on size come to $\given{₹ 40}$ per mm² of cross-section, and the yearly cost of energy lost is $\given{1.6 \times 10^6 / a}$ rupees, with $a$ in mm². Find the most economical cross-section.
 :::given $P = 40$ ₹/mm² per year, $Q = 1.6 \times 10^6$ ₹·mm² per year
 :::find the economical $a$
+:::idea A thick wire costs interest, a thin one costs losses. The sum is least where both are equal.
 :::step $\fx{a = \sqrt{Q/P}}$
 $\sqrt{1.6 \times 10^6 \div 40} = \sqrt{40000}$
 :::step So
@@ -5022,6 +5147,7 @@ $a = 200$ mm²
 :::step Check: both costs are equal there
 $40 \times 200 = 8000$ ₹ and $1.6 \times 10^6 \div 200 = 8000$ ₹
 :::answer $\ans{a = 200\ \text{mm}^2,\ \text{each yearly cost}\ ₹\ 8000}$
+:::remember **Kelvin: a = √(Q/P).**
 ```
 
 It is the same "two terms, one rising and one falling, least where they are equal" idea as the transformer''s best-efficiency load in the previous topic. Kelvin''s law gives the cheapest size, but it ignores voltage drop and heating, so the size is always checked against both afterwards. For a distributor, the voltage-drop check usually wins.
@@ -5205,6 +5331,7 @@ It is smaller (worse) for higher frequency, lower resistivity and higher permeab
 Find the skin depth in aluminium ($\given{\rho = 2.8\times10^{-8}\ \Omega\text{m}}$, non-magnetic so $\mu = \mu_0$) at $\given{50\ \text{Hz}}$.
 :::given $\rho = 2.8\times10^{-8}$ Ω m, $\mu_0 = 4\pi\times10^{-7}$ H/m, $\omega = 314.16$ rad/s
 :::find $\delta$
+:::idea AC does not like the middle of a wire; it stays in the skin.
 :::step $\omega\mu_0$
 $314.16 \times 1.2566\times10^{-6} = 3.948\times10^{-4}$
 :::step $\fx{\delta = \sqrt{2\rho / (\omega\mu)}}$
@@ -5212,6 +5339,7 @@ $\sqrt{5.6\times10^{-8} \div 3.948\times10^{-4}} = \sqrt{1.418\times10^{-4}}$
 :::step Work it out
 $0.0119$ m
 :::answer $\ans{\delta \approx 12\ \text{mm}}$ (copper, with its lower resistivity, gives about 9.3 mm)
+:::remember **δ = √(2ρ/ωμ): about 9 mm in copper, 12 mm in aluminium.**
 ```
 
 This number explains the practice. A conductor of radius well under 12 mm uses nearly all its area at 50 Hz, so skin effect hardly matters. A very fat conductor would waste its centre, so large conductors are **stranded** or hollow, and ACSR puts its steel (which carries little current anyway) right at the centre where the current would not go. Nearby conductors also push the current to one side (**proximity effect**), for the same reason.
@@ -5285,6 +5413,7 @@ $$\fx{L_{loop} = 4\times10^{-7}\ln\frac{D}{r''}}\ \text{H/m}$$
 A single-phase line is $\given{10\ \text{km}}$ long. The conductors are $\given{1\ \text{cm}}$ in diameter and $\given{1.5\ \text{m}}$ apart. Find the loop inductance.
 :::given $r = 0.5$ cm, $D = 150$ cm, length $10^4$ m
 :::find $L_{loop}$
+:::idea The field between the two wires grows with their distance. The wire counts with a slightly smaller radius, for the flux inside it.
 :::step $\fx{r'' = 0.7788r}$
 $0.7788 \times 0.5 = 0.389$ cm
 :::step $\ln(D/r'')$
@@ -5294,6 +5423,7 @@ $4\times10^{-7} \times 5.955 = 2.38\times10^{-6}$ H/m
 :::step Multiply by the length
 $2.38\times10^{-6} \times 10^4 = 0.0238$ H
 :::answer $\ans{23.8\ \text{mH}}$
+:::remember **Loop: 4·10⁻⁷ ln(D/r′), r′ = 0.7788r.**
 ```
 
 ## Three-phase line, equal spacing
@@ -5336,6 +5466,7 @@ $$\fx{D_{eq} = \sqrt[3]{D_{ab}D_{bc}D_{ca}}}, \qquad L = 2\times10^{-7}\ln\frac{
 A transposed 3-phase, 50 Hz line has conductors of radius $\given{1\ \text{cm}}$ with spacings $\given{2\ \text{m}}$, $\given{2.5\ \text{m}}$ and $\given{4.5\ \text{m}}$. Find the inductance and the reactance per km per phase.
 :::given $r = 1$ cm; spacings 2, 2.5, 4.5 m
 :::find $L$ and $X$ per km
+:::idea The wires change places along the way, so each sees the same average distance.
 :::step $\fx{D_{eq} = \sqrt[3]{D_{ab}D_{bc}D_{ca}}}$
 $\sqrt[3]{2 \times 2.5 \times 4.5} = \sqrt[3]{22.5} = 2.823$ m
 :::step $r'' = 0.7788$ cm; ratio $D_{eq}/r''$
@@ -5345,6 +5476,7 @@ $2\times10^{-7} \times 5.893 \times 1000 = 1.18\times10^{-3}$ H
 :::step $X = \omega L$
 $314.16 \times 1.18\times10^{-3} = 0.37$ Ω
 :::answer $\ans{L = 1.18\ \text{mH/km},\ X = 0.37\ \Omega\text{/km per phase}}$, the typical figures for an overhead line
+:::remember **D_eq = ³√(D₁D₂D₃), L = 2·10⁻⁷ ln(D_eq/r′).**
 ```
 
 **Why L changes so slowly.** Spacing enters only through a logarithm. If the spacings in this example were all doubled, $\ln(D_{eq}/r'')$ would go from 5.893 to $5.893 + \ln 2 = 6.586$: the inductance rises by only about 12 % for twice the spacing. That is why almost every overhead line, from 33 kV to 400 kV, ends up near 1 mH/km.
@@ -5515,6 +5647,7 @@ That is all a GMD is: it lets one distance stand for many, inside the same logar
 Four equal strands of radius $\given{r}$ touch each other with their centres on the corners of a square of side $\given{2r}$. Find the GMR.
 :::given 4 strands, side $2r$, diagonal $2\sqrt2 r$
 :::find $D_s$
+:::idea GMR is a kind of average distance of the strands from each other, themselves included.
 :::step From one strand: itself $0.7788r$, two neighbours $2r$ each, the diagonal $2.828r$; product
 $0.7788 \times 2 \times 2 \times 2.828\ r^4 = 8.81r^4$
 :::step All four strands give the same product, so take the 16th root of $(8.81r^4)^4$
@@ -5522,6 +5655,7 @@ $(8.81)^{1/4}\,r$
 :::step Work it out
 $1.723r$
 :::answer $\ans{D_s = 1.723r}$
+:::remember **Itself r′, others the distances; root of the product.**
 ```
 
 ![Seven-strand conductor: the distances from one outer strand](fig:c-ps5-seven)
@@ -5551,6 +5685,7 @@ For capacitance, use $r$ in place of $r''$.
 Each sub-conductor has radius $\given{1\ \text{cm}}$; the two are $\given{40\ \text{cm}}$ apart. The phases are transposed with $\given{D_{eq} = 10\ \text{m}}$. Compare a single conductor with the twin bundle for L, C, surge impedance and surge impedance loading at $\given{400\ \text{kV}}$.
 :::given $r = 1$ cm, $r'' = 0.7788$ cm, $d = 40$ cm, $D_{eq} = 1000$ cm
 :::find $L$, $C$, $Z_c$ and SIL, single against bundle
+:::idea Two wires act like one very thick wire: less L, more C, so more load.
 :::step Equivalent radius for L, $\fx{D_s = \sqrt{r''d}}$
 $\sqrt{0.7788 \times 40} = 5.58$ cm (single: 0.7788 cm)
 :::step $L = 2\times10^{-7}\ln(D_{eq}/D_s)$ per km
@@ -5564,6 +5699,7 @@ single $\sqrt{1.43\times10^{-3} \div 8.05\times10^{-9}} = 422$ Ω; bundle 307 Ω
 :::step $\text{SIL} = V^2 / Z_c$
 single $400^2 \div 422 = 379$ MW; bundle $400^2 \div 307 = 521$ MW
 :::answer $\ans{\text{L falls 27 \%, C rises 36 \%, SIL rises from about 380 MW to 520 MW}}$
+:::remember **L: √(r′d). C: √(rd).**
 ```
 
 So a second sub-conductor, 40 cm away, lets the same line carry about 37 % more power at its natural loading, and (as the corona topic showed) it also lowers the surface gradient because the charge is shared over two surfaces.
@@ -5615,6 +5751,7 @@ Useful number: $2\pi\varepsilon_0 = 2\pi \times 8.854\times10^{-12} = 55.6\times
 For the line of the previous topic ($\given{r = 1\ \text{cm}}$, $\given{D_{eq} = 2.823\ \text{m}}$), find the capacitance to neutral per km.
 :::given $r = 1$ cm, $D_{eq} = 282.3$ cm
 :::find $C_n$ per km
+:::idea Charge sits on the outside only, so here the real radius counts.
 :::step $\ln(D_{eq}/r)$ (actual radius, not $r''$)
 $\ln 282.3 = 5.643$
 :::step $\fx{C_n = 2\pi\varepsilon_0 / \ln(D_{eq}/r)}$
@@ -5622,6 +5759,7 @@ $55.6\times10^{-12} \div 5.643 = 9.86\times10^{-12}$ F/m
 :::step Per km
 $9.86\times10^{-9}$ F
 :::answer $\ans{C_n \approx 0.0099\ \mu\text{F/km}}$
+:::remember **C_n = 2πε₀/ln(D_eq/r). Not r′.**
 ```
 
 ## L and C together: why waves travel at the speed of light
@@ -5653,6 +5791,7 @@ It is just $I = V/X_C$ with $X_C = 1/(\omega C)$ for the whole line''s capacitan
 A $\given{132\ \text{kV}}$, 50 Hz, 3-phase line is $\given{100\ \text{km}}$ long with $\given{C_n = 0.01\ \mu\text{F/km}}$. Find the charging current per phase.
 :::given $V_L = 132$ kV, $C = 0.01 \times 100 = 1\ \mu$F
 :::find $I_c$
+:::idea The line is a long capacitor and draws current even when empty.
 :::step $V_{ph} = V_L/\sqrt3$
 $132 \div 1.732 = 76.2$ kV
 :::step $\fx{I_c = V_{ph}\omega C}$
@@ -5660,6 +5799,7 @@ $76200 \times 314.16 \times 10^{-6}$
 :::step Work it out
 $23.9$ A
 :::answer $\ans{\approx 24\ \text{A per phase}}$
+:::remember **I_c = ωCV_ph.**
 ```
 
 Compare this with the cable chapter: a 132 kV cable draws about 7.2 A for every km, this overhead line only about 0.24 A per km. The cable''s conductors are millimetres apart with a solid dielectric, the line''s are metres apart in air, so the cable''s capacitance is about thirty times larger.
@@ -5845,6 +5985,7 @@ The charging current of a capacitor is $I_C = V/X_C = V\cdot 2\pi f C$. So it gr
 Line A: 33 kV, 30 km. Line B: 400 kV, 300 km. Both about 0.01 µF/km, 50 Hz ($2\pi f \approx 314$).
 :::find
 The charging current of each line, compared with a normal load current.
+:::idea Compare the charging current with the load current. When it is tiny, forget it.
 :::step Line A total capacitance
 $0.01\times30 = 0.3\ \mu\text{F}$
 :::step Line A: $2\pi fC = 314\times0.3\times10^{-6}$
@@ -5865,6 +6006,7 @@ $217$ A
 Line A: about 2 A, while its load current is a few hundred amperes. Ignoring it changes nothing.
 Line B: about 220 A, the same size as a real load current. Ignoring it would be a big mistake.
 The reason: line B has 10 times the length **and** 12 times the voltage, so about 120 times the charging current.
+:::remember **Short: below 80 km, C left out.**
 ```
 
 So the rule is not about kilometres for their own sake. **Longer and higher-voltage lines have more charging current, so their capacitance matters more.** That gives three classes of line:
@@ -5933,6 +6075,7 @@ $$|V_S| \approx V_R + I(R\cos\phi_R - X\sin\phi_R) \qquad (\text{leading pf: } I
 Short line, per phase: $R = 3\ \Omega$, $X = 4\ \Omega$. Load: $V_R = 6000$ V (phase), $I = 100$ A at pf 0.8 lagging.
 :::find
 $V_S$ by the shortcut, and how good the shortcut is.
+:::idea Only the parts of the drops along the voltage count much; the sideways part hardly makes it longer.
 :::step $\sin\phi_R$ for pf 0.8 (the 3-4-5 triangle)
 $\sin\phi_R = 0.6$
 :::step $R\cos\phi_R$
@@ -5951,6 +6094,7 @@ $100\times(3.2 - 1.8) = 140$ V
 $140^2/(2\times6480) = 19600/12960 \approx 1.5$ V
 :::answer
 $V_S \approx 6480$ V. The exact answer is 6481.5 V: the sideways 140 V added only 1.5 V, just like the 5 m step in the walk.
+:::remember **V_S ≈ V_R + I(R cos φ + X sin φ).**
 ```
 
 ## Voltage regulation: how much the town''s voltage moves
@@ -6019,6 +6163,7 @@ Calculus gives the same answer: differentiate $R\cos\phi + X\sin\phi$ and set it
 A distribution feeder has $R/X = 5$ (mostly resistance, as low-voltage cables are).
 :::find
 The load power factor that gives the **maximum** voltage drop.
+:::idea The drop is greatest when the load has the same angle as the line.
 :::step Maximum drop when $\tan\phi = X/R$
 $\tan\phi = 1/5 = 0.2$
 :::step $\cos\phi = 1/\sqrt{1 + \tan^2\phi}$
@@ -6027,6 +6172,7 @@ $1/\sqrt{1.04}$
 $\cos\phi \approx 1/1.02 = 0.98$
 :::answer
 pf ≈ 0.98 lagging. Sense check: a feeder that is mostly resistance has the angle of its $Z$ close to 0°, so its worst load is one close to unity pf ✓.
+:::remember **tan φ = X/R lagging.**
 ```
 
 ## Line losses and efficiency
@@ -6058,6 +6204,7 @@ Read this one formula slowly. Three exam facts come out of it, each with its rea
 110 kV line, load 150 MVA, line loss 15 MW.
 :::find
 Resistance per phase.
+:::idea Take the current out of the loss formula, and only power, voltage and R stay.
 :::step Rearrange $\text{Loss} = S^2R/V_L^2$
 $R = \text{Loss}\times V_L^2/S^2$
 :::step Use kV and MVA directly (kV²/MVA² × MW comes out in Ω): $(110/150)^2$
@@ -6066,6 +6213,7 @@ $(0.7333)^2 = 0.5378$
 $8.07\ \Omega$
 :::answer
 About 8 Ω. Sense check: $I = 150\text{ M}/(1.732\times110\text{ k}) = 787$ A, and $3\times787^2\times8.07 \approx 15$ MW ✓.
+:::remember **R = Loss·V²/S², in kV and MVA.**
 ```
 
 ```example Efficiency
@@ -6073,6 +6221,7 @@ About 8 Ω. Sense check: $I = 150\text{ M}/(1.732\times110\text{ k}) = 787$ A, a
 A line delivers 30 MW; current 200 A; $R = 10\ \Omega$ per phase.
 :::find
 Efficiency.
+:::idea What arrives, over what was sent.
 :::step Loss $= 3I^2R$
 $3\times200^2\times10 = 3\times40000\times10$
 :::step Multiply
@@ -6083,6 +6232,7 @@ $30 + 1.2 = 31.2$ MW
 $30/31.2 = 0.9615$
 :::answer
 96.2 %. Hand trick: $1.2/31.2 \approx 0.04$, so about 4 % is lost and 96 % arrives.
+:::remember **Loss = 3I²R.**
 ```
 
 ## How the exam asks it
@@ -6377,6 +6527,7 @@ So if power is fed from the other end, $A$ and $D$ swap places. For a line that 
 Nominal π: $A = D = 1 + \dfrac{YZ}{2}$, $B = Z$, $C = Y\left(1 + \dfrac{YZ}{4}\right)$.
 :::find
 $AD - BC$.
+:::idea A line is a passive box that works alike from both ends.
 :::step $AD = \left(1 + \dfrac{YZ}{2}\right)^2$
 $1 + YZ + \dfrac{Y^2Z^2}{4}$
 :::step $BC = Z\,Y\left(1 + \dfrac{YZ}{4}\right)$
@@ -6385,6 +6536,7 @@ $YZ + \dfrac{Y^2Z^2}{4}$
 $1$
 :::answer
 $AD - BC = 1$ ✓. For the short line: $1\times1 - Z\times0 = 1$ ✓.
+:::remember **AD − BC = 1: a check for every line.** Here also A = D.
 ```
 
 ### Networks in a row (cascade)
@@ -6409,6 +6561,7 @@ $$\begin{bmatrix}A & B\\ C & D\end{bmatrix} = \begin{bmatrix}A_1 & B_1\\ C_1 & D
 Two short lines with impedances $Z_1$ and $Z_2$, joined end to end.
 :::find
 The ABCD of the pair.
+:::idea In a row the matrices multiply, and out comes just the sum of the impedances.
 :::step $A = A_1A_2 + B_1C_2 = 1\times1 + Z_1\times0$
 $1$
 :::step $B = A_1B_2 + B_1D_2 = 1\times Z_2 + Z_1\times1$
@@ -6419,6 +6572,7 @@ $0$
 $1$
 :::answer
 A short line of impedance $Z_1 + Z_2$, exactly as common sense says for two impedances in series ✓.
+:::remember **Cascade: multiply ABCD.**
 ```
 
 ## Using A: the no-load voltage and regulation
@@ -6437,6 +6591,7 @@ Notice something new: in a medium line $A = 1 + YZ/2$. With $Y$ positive-imagina
 Nominal π: $Z = 100\angle80^\circ\ \Omega$ (take it as almost $j100$), each shunt branch $-j3300\ \Omega$. $V_S = 400$ kV, load removed.
 :::find
 $V_R$ at no load.
+:::idea Empty, the line''s own capacitance draws a leading current, and this pushes the far end up.
 :::step Each shunt admittance $Y/2 = 1/(-j3300)$
 $j\,3.03\times10^{-4}$ S
 :::step $YZ/2 = (Y/2)\times Z = j3.03\times10^{-4}\times j100$
@@ -6448,6 +6603,7 @@ $412.5$ kV
 :::answer
 About 412 kV: **higher** than the sending voltage.
 A second way, by plain circuit sense: at no load the circuit is just $j100$ in series with $-j3300$ (the receiving capacitor). By the potential divider, $V_R = 400\times\dfrac{3300}{3300 - 100} = 400\times1.03125 = 412.5$ kV ✓. The capacitor''s voltage is bigger than the source''s because the inductor and the capacitor partly cancel, leaving a smaller total impedance.
+:::remember **V_R0 = V_S/|A|; |A| below 1 → rise.**
 ```
 
 ```example Regulation from A
@@ -6455,6 +6611,7 @@ A second way, by plain circuit sense: at no load the circuit is just $j100$ in s
 A medium line has $|A| = 0.96$. At full load $V_S = 138$ kV and $V_R = 132$ kV (line values).
 :::find
 Voltage regulation.
+:::idea Regulation compares no load with full load at the **far** end.
 :::step No-load receiving voltage $= V_S/|A| = 138/0.96$
 $13800/96 = 143.75$ kV
 :::step Rise when the load is removed
@@ -6463,6 +6620,7 @@ $143.75 - 132 = 11.75$ kV
 $11.75/132 = 0.089$
 :::answer
 About 8.9 %. Notice: using $(V_S - V_R)/V_R = 6/132 = 4.5\ \%$ would be wrong here, because at no load the receiving voltage is not $V_S$ but $V_S/A$.
+:::remember **(V_S/|A| − V_R)/V_R.**
 ```
 
 ## Efficiency of a medium line
@@ -6476,6 +6634,7 @@ Efficiency is still power received ÷ power sent, $\eta = P_R/P_S$. Now $P_S$ is
 132 kV, 3-phase, 100 km line; capacitance 0.01 µF/km per phase; 50 Hz.
 :::find
 Charging current per phase, and the reactive power the line makes (whole capacitance taken at full voltage, a rough value).
+:::idea The line makes reactive power like a big capacitor.
 :::step Total $C$
 $0.01\times100 = 1\ \mu\text{F}$
 :::step $X_C = 1/(2\pi fC) = 1/(314\times10^{-6})$
@@ -6488,6 +6647,7 @@ $23.9$ A
 $5.5$ MVAr
 :::answer
 About 24 A per phase, and the line makes about 5.5 MVAr all by itself, even at no load. It grows with **voltage** (both $V$ and $I_C$ rise) and with **length**. Topic 4 builds on this VAR.
+:::remember **Q = V²ωC (V line, C per phase).**
 ```
 
 ## How the exam asks it
@@ -6819,12 +6979,14 @@ A **cable** has its conductors very close together (small $D/r$, small log) and 
 Lossless line: $l = 1.6$ mH/km, $c = 10$ nF/km.
 :::find
 $Z_c$.
+:::idea The wave sees neither L nor C alone, only their balance.
 :::step Ratio $l/c = 1.6\times10^{-3}/(10\times10^{-9})$
 $1.6\times10^{5}$
 :::step Write it as a perfect square: $16\times10^4$
 $\sqrt{16\times10^4} = 4\times10^2$
 :::answer
 $Z_c = 400\ \Omega$. (Notice how $1.6\times10^5 = 16\times10^4$ makes the root easy without a calculator.)
+:::remember **Z_c = √(l/c): length does not matter.** About 400 Ω.
 ```
 
 The same formula works with whole-line values: $Z_c = \sqrt{Z/Y}$, where $Z$ = total series impedance and $Y$ = **total** shunt admittance. The length cancels in the ratio, so you get the same answer.
@@ -6834,6 +6996,7 @@ The same formula works with whole-line values: $Z_c = \sqrt{Z/Y}$, where $Z$ = t
 Nominal π: $Z = 100\angle80^\circ\ \Omega$; each shunt branch has reactance $3300\ \Omega$.
 :::find
 $|Z_c|$.
+:::idea The π has half of Y at each end. Take the whole.
 :::step One shunt branch is only $Y/2$
 $|Y/2| = 1/3300$ S
 :::step Total shunt admittance
@@ -6844,6 +7007,7 @@ $100\times3300/2 = 165000$
 $\sqrt{165000} \approx 406$
 :::answer
 $|Z_c| \approx 406\ \Omega$. Sense check: close to the usual 400 Ω of an overhead line.
+:::remember **Z_c = √(Z/Y), Y = 2 × one branch.**
 ```
 
 ## The propagation constant: how waves move along the line
@@ -6878,6 +7042,7 @@ Overhead line at 50 Hz: $v \approx 3\times10^5$ km/s, $\lambda \approx 6000$ km.
 Lossless line: $l = 1$ mH/km, $c = 11.1$ nF/km, 50 Hz.
 :::find
 $v$, $\beta$, $\lambda$ and $Z_c$.
+:::idea From l and c come speed, wavelength and Z_c. Without losses it is the speed of light.
 :::step $lc = 10^{-3}\times11.1\times10^{-9}$
 $11.1\times10^{-12} = 1.11\times10^{-11}$
 :::step $\sqrt{lc}$ (note $1.11\times10^{-11} = 11.1\times10^{-12}$, and $\sqrt{11.1}\approx3.33$)
@@ -6892,6 +7057,7 @@ $6000$ km
 $300\ \Omega$
 :::answer
 $v = 3\times10^5$ km/s, $\beta \approx 1.05\times10^{-3}$ rad/km, $\lambda = 6000$ km, $Z_c = 300\ \Omega$.
+:::remember **v = 1/√(lc), λ = v/f = 6000 km.**
 ```
 
 ## What the long-line equations tell us at no load
@@ -6903,6 +7069,7 @@ At no load $I_R = 0$, so $V_S = \cos(\beta\ell)\,V_R$ for a lossless line, and $
 The line of the example above, 300 km long, $V_S = 400$ kV, no load.
 :::find
 $V_R$.
+:::idea The voltage along an empty line follows a cosine backward: highest at the open end.
 :::step $\beta\ell = 1.047\times10^{-3}\times300$
 $0.314$ rad
 :::step In degrees ($\pi$ rad = 180°, and $0.314 = \pi/10$)
@@ -6913,6 +7080,7 @@ $0.951$
 $420.6$ kV
 :::answer
 About 421 kV, a rise of about 5 %. Topic 4 explains where this rise comes from.
+:::remember **V_R = V_S/cos βl. 0.06° per km.**
 ```
 
 ## The equivalent π: a lumped circuit that is exact
@@ -7153,12 +7321,14 @@ At SIL:
 400 kV line, $Z_c = 400\ \Omega$.
 :::find
 SIL.
+:::idea At this load the line makes as much reactive power as it uses, and the voltage stays flat.
 :::step $V_L^2$ in kV²
 $400\times400 = 160000$
 :::step Divide by $Z_c$
 $160000/400 = 400$
 :::answer
 SIL = 400 MW.
+:::remember **SIL = V²/Z_c.**
 ```
 
 ```formula
@@ -7225,12 +7395,14 @@ So the load-carrying capability of a long AC line is set mainly by **stability**
 A line has maximum power transfer $P$ at 800 kV. It is run at 400 kV with $X$ unchanged.
 :::find
 New maximum power.
+:::idea Both end voltages are halved, and they multiply.
 :::step $P_{max} = V_SV_R/X$, and both voltages are halved
 $P_{max} \propto V^2$
 :::step Ratio $= (400/800)^2$
 $(1/2)^2 = 1/4$
 :::answer
 $P/4$.
+:::remember **P_max ∝ V².**
 ```
 
 ### Ways to raise the power limit
@@ -7247,6 +7419,7 @@ Every method attacks the formula $P_{max} = V_SV_R/X$:
 A 500 MW power station, 300 km from the load centre.
 :::find
 Which line suits best?
+:::idea Compare the power with what one circuit can do, then ask what happens if it fails.
 :::step SIL of one 400 kV circuit
 $400$ MW (from the table)
 :::step At 300 km a line can carry roughly 1.3 to 1.4 SIL (loadability curve)
@@ -7257,6 +7430,7 @@ not reliable enough
 each carries 250 MW normally; if one trips, the other can carry the full 500 MW
 :::answer
 A **400 kV double-circuit** line. A 220 kV line (SIL about 121 MW) would need many circuits; 765 kV (SIL about 1460 MW) would be far bigger than needed for 500 MW.
+:::remember **A big station needs two circuits.**
 ```
 
 ## The Ferranti effect
@@ -7302,6 +7476,7 @@ The rise grows with the **square of the length** and with **frequency squared**.
 Overhead line at 50 Hz, wavelength 6000 km, length 300 km.
 :::find
 Approximate Ferranti rise.
+:::idea The angle of the line in radians, squared and halved.
 :::step $\beta$ in degrees per km ($360^\circ$ per $6000$ km)
 $0.06^\circ$/km
 :::step $\beta\ell = 0.06\times300$
@@ -7312,6 +7487,7 @@ $0.314$ rad
 $0.314^2/2 = 0.0987/2 = 0.049$
 :::answer
 About 5 % rise (it agrees with 400 → 420.6 kV in topic 3). At 600 km it would be about four times larger (about 20 %).
+:::remember **Rise ≈ (βl)²/2: 5 % at 300 km, 20 % at 600 km.**
 ```
 
 ### The cure: shunt reactors
@@ -7526,6 +7702,7 @@ $$V = I\times\frac{Z_c}{2}, \qquad \text{each wave carries } \frac{I}{2}\ \text{
 Stroke current 10 kA (peak); $Z_c = 250\ \Omega$.
 :::find
 Over-voltage of the travelling waves.
+:::idea The stroke pushes its current both ways; it sees two lines side by side.
 :::step The line seen from the stroke point: two $Z_c$ in parallel
 $250/2 = 125\ \Omega$
 :::step Voltage $= 10\ \text{kA}\times125\ \Omega$
@@ -7534,6 +7711,7 @@ $10\,000\times125$ V
 $1250$ kV
 :::answer
 1250 kV, travelling both ways, each wave carrying 5 kA. Check: $5\ \text{kA}\times250\ \Omega = 1250$ kV ✓. Even a modest stroke gives a voltage far above the line''s normal voltage, which is why lines need earth wires and arresters.
+:::remember **V = I·Z_c/2.**
 ```
 
 ## What happens at a junction
@@ -7609,12 +7787,14 @@ A capacitor at the end makes the voltage rise **slowly**. That is why surge capa
 A 1 pu step wave reaches a line terminated in a reactor.
 :::find
 Voltage across the reactor at the instant the wave arrives.
+:::idea A coil lets no current start at once, so in the first moment it is like an open end.
 :::step Reactor at the first instant behaves like an open end
 $\Gamma = +1$
 :::step Voltage = incident + reflected
 $1 + 1 = 2$ pu
 :::answer
 2 pu (then it decays towards zero with time constant $L/Z_1$).
+:::remember **Coil: first open (2V). Capacitor: first short (0).**
 ```
 
 ```example Matched end
@@ -7622,10 +7802,12 @@ $1 + 1 = 2$ pu
 $Z_1 = 300\ \Omega$ terminated in a 300 Ω resistor.
 :::find
 Reflection coefficient.
+:::idea The wave meets the same Z as before and notices no end.
 :::step $\Gamma = (300 - 300)/(300 + 300)$
 $0$
 :::answer
 0: the wave is fully absorbed, nothing comes back.
+:::remember **R = Z_c: no reflection.**
 ```
 
 ```example Overhead line meets a cable
@@ -7633,6 +7815,7 @@ $0$
 Line $Z_1 = 400\ \Omega$, cable $Z_2 = 100\ \Omega$, incoming surge 50 kV.
 :::find
 Transmitted and reflected waves.
+:::idea The cable is a low-Z road, so most of the voltage is thrown back.
 :::step $\tau = 2\times100/(400 + 100)$
 $200/500 = 0.4$
 :::step Transmitted
@@ -7643,6 +7826,7 @@ $-300/500 = -0.6$
 $-0.6\times50 = -30$ kV
 :::answer
 20 kV goes into the cable; −30 kV comes back. Check: $50 + (-30) = 20$ ✓ (same voltage both sides).
+:::remember **τ = 2Z₂/(Z₁ + Z₂), Γ = τ − 1.**
 ```
 
 ## Many reflections: the Bewley lattice diagram
@@ -7656,6 +7840,7 @@ On a line of finite length, the reflected wave travels back to the source end an
 A source of EMF $E$ with internal resistance $R_s = Z_c/3$ is switched onto an open-ended line. The travel time along the line is $T$.
 :::find
 The voltage at the open end over time.
+:::idea The wave runs to and fro; each end gives it back with its own factor. Add up at the open end.
 :::step Wave launched: the source sees $Z_c$, so by the potential divider $V = E\,\dfrac{Z_c}{Z_c + Z_c/3}$
 $V = \tfrac34E$; take $V = 100$ kV, so $E = 133.3$ kV
 :::step Source-end reflection coefficient $\Gamma_S = \dfrac{R_s - Z_c}{R_s + Z_c} = \dfrac{1/3 - 1}{1/3 + 1}$
@@ -7670,6 +7855,7 @@ $100 + 50 = 150$ kV
 $150 - 25 = 125$ kV
 :::answer
 200, 100, 150, 125, … The swings shrink by half each round trip, and the voltage settles at **133.3 kV**, which is the source EMF $E$, as it must be: in the end no current flows into an open line, so the source''s internal resistance drops nothing. For a 300 km overhead line, $T = 300/(3\times10^5)$ s $= 1$ ms, so all this is over in about 10 ms.
+:::remember **Open end doubles each arriving wave. End value: plain divider.**
 ```
 
 ## Protecting equipment from surges
@@ -7911,6 +8097,7 @@ So real power depends almost only on the **angle**, and reactive power almost on
 Two buses are joined by $\given{X = 0.5\ \text{pu}}$. Case (a): both voltages are 1.0 pu and $V_S$ leads by $\given{10^\circ}$. Case (b): no angle, but $V_S = \given{1.05\ \text{pu}}$ and $V_R = 1.0$ pu. Find P and $Q_R$ in each case.
 :::given $X = 0.5$ pu
 :::find $P$ and $Q_R$ for both cases
+:::idea Angle moves P, a difference in size moves Q. They are two separate handles.
 :::step (a) $\fx{P = V_SV_R\sin\delta / X}$
 $1 \times 1 \times \sin10^\circ \div 0.5 = 0.347$ pu
 :::step (a) $Q_R = (V_SV_R\cos\delta - V_R^2)/X$
@@ -7920,6 +8107,7 @@ $P = 0$
 :::step (b) $Q_R = (1.05 - 1) \div 0.5$
 $0.10$ pu
 :::answer $\ans{(a)\ P = 0.35,\ Q\ \text{only}\ 0.03;\ (b)\ P = 0,\ Q = 0.10\ \text{pu}}$
+:::remember **P ~ δ, Q ~ ΔV.**
 ```
 
 ![A 10° angle moves a lot of real power and almost no reactive power; a 5 % voltage gap moves reactive power and no real power](fig:c-ps7-decouple)
@@ -7936,11 +8124,13 @@ This is why the grid controls them separately. Governors adjust the turbines'' p
 Two buses $\given{V_1 = 100\angle30^\circ\ \text{V}}$ and $\given{V_2 = 100\angle0^\circ\ \text{V}}$ are joined by $\given{j5\ \Omega}$. Find the real and reactive power supplied by bus 1.
 :::given $V_1 = V_2 = 100$ V, $\delta = 30^\circ$, $X = 5$ Ω
 :::find $P$ and $Q_1$
+:::idea P depends on sin δ, Q on what is left of V² after the cosine part.
 :::step $\fx{P = V_1V_2\sin\delta / X}$
 $2000 \times 0.5 = 1000$ W
 :::step $Q_1 = (V_1^2 - V_1V_2\cos\delta)/X$
 $(10000 - 8660) \div 5 = 268$ VAr
 :::answer $\ans{1000\ \text{W and}\ 268\ \text{VAr (sent by bus 1)}}$
+:::remember **P = V₁V₂ sin δ/X, Q₁ = (V₁² − V₁V₂ cos δ)/X.**
 ```
 
 Both voltages are equal, yet bus 1 sends 268 VAr. With equal voltages, bus 2 also sends in 268 VAr from its side; together they feed the line''s own $I^2X$.
@@ -7965,9 +8155,11 @@ $$\fx{P_{max} = \frac{V_SV_R}{X}}\ \text{at}\ \delta = 90^\circ$$
 An 800 kV line can transfer at most $\given{P}$. It is run at $\given{400\ \text{kV}}$ with the same reactance. Find the new maximum.
 :::given voltage halved, same $X$
 :::find new $P_{max}$
+:::idea Two voltages, both halved.
 :::step $P_{max} \propto V^2$: ratio $(400/800)^2$
 $0.25$
 :::answer $\ans{0.25P}$
+:::remember **¼.**
 ```
 
 ## Ways to raise power transfer
@@ -7978,6 +8170,7 @@ Each of these is just a way to make $V_SV_R/X$ bigger.
 A $\given{400\ \text{kV}}$ line has $\given{X = 100\ \Omega}$ and carries $\given{800\ \text{MW}}$. Find the maximum power and the operating angle, before and after adding series capacitors that cancel $\given{40\ \%}$ of $X$.
 :::given $V_S = V_R = 400$ kV, $X = 100$ Ω, $P = 800$ MW
 :::find $P_{max}$ and $\delta$ both ways
+:::idea The series capacitor takes away part of X. So the ceiling rises and the angle shrinks.
 :::step $\fx{P_{max} = V^2/X}$ before
 $400^2 \div 100 = 1600$ MW
 :::step $\sin\delta = P / P_{max}$
@@ -7987,6 +8180,7 @@ $P_{max} = 400^2 \div 60 = 2667$ MW
 :::step New angle
 $\sin\delta = 800 \div 2667 = 0.3$, $\delta = 17.5^\circ$
 :::answer $\ans{P_{max}\ 1600 \to 2667\ \text{MW};\ \delta\ 30^\circ \to 17.5^\circ}$
+:::remember **P_max = V²/(X_L − X_C).**
 ```
 
 ![Series compensation lifts the whole power-angle curve: the same 800 MW needs a much smaller angle](fig:c-ps7-pmax-comp)
@@ -8155,11 +8349,13 @@ On a transmission line $X$ is several times $R$, so the $XQ$ term dominates: **c
 An $\given{11\ \text{kV}}$ feeder has $\given{R = 1\ \Omega}$ and $\given{X = 2\ \Omega}$ per phase. It supplies $\given{3\ \text{MW}}$ and $\given{2\ \text{MVAr}}$. Find the voltage drop, then find it again with a $\given{1.5\ \text{MVAr}}$ capacitor at the load.
 :::given $R = 1$ Ω, $X = 2$ Ω, $V = 11$ kV, $P = 3$ MW, $Q = 2$ MVAr
 :::find $\Delta V$ without and with the capacitor
+:::idea Reactive current on a long X makes the drop. The capacitor gives it on the spot, so it need not travel.
 :::step $\fx{\Delta V = (RP + XQ)/V}$, MW × Ω ÷ kV gives kV
 $(1 \times 3 + 2 \times 2) \div 11 = 0.636$ kV, that is 5.8 %
 :::step With the capacitor the feeder carries only $2 - 1.5 = 0.5$ MVAr
 $(3 + 2 \times 0.5) \div 11 = 0.364$ kV, that is 3.3 %
 :::answer $\ans{\text{drop falls from 5.8 \% to 3.3 \%}}$
+:::remember **ΔV ≈ (RP + XQ)/V.**
 ```
 
 ## Shunt compensation
@@ -8183,22 +8379,26 @@ Reactive power of fixed shunt elements:
 A $\given{50\ \text{MVAR}}$, $\given{400\ \text{kV}}$ shunt reactor is at a bus whose voltage is $\given{360\ \text{kV}}$. Find the reactive power it absorbs.
 :::given rated 50 MVAR at 400 kV; actual 360 kV
 :::find $Q$
+:::idea A reactor''s VAr go with the voltage squared.
 :::step $Q \propto V^2$: $(360/400)^2$
 $0.81$
 :::step $50\times0.81$
 $40.5$ MVAR
 :::answer $\ans{40.5\ \text{MVAR}}$
+:::remember **Q = Q_r·(V/V_r)².**
 ```
 
 ```example Worked example 3: reactor at off-nominal voltage and frequency
 A $\given{100\ \text{MVAR}}$ reactor runs at $\given{98\ \%}$ voltage and $\given{96\ \%}$ frequency. Find the reactive power absorbed.
 :::given $V = 0.98$ pu, $f = 0.96$ pu
 :::find $Q$
+:::idea At lower frequency the coil resists less, so it takes more.
 :::step $Q \propto V^2/f$: $0.98^2/0.96$
 $0.9604/0.96 = 1.0004$
 :::step $100\times1.0004$
 $100.04$ MVAR
 :::answer $\ans{100.04\ \text{MVAR}}$
+:::remember **Reactor: V²/f. Capacitor: V²·f.**
 ```
 
 **The weak point of a shunt capacitor.** Its output goes as $V^2$. When the voltage sags by 10 %, it gives $0.9^2 = 0.81$, that is 19 % less reactive power, just when the system needs more. A STATCOM, which behaves like a controlled current source, loses output only in proportion to $V$, so it holds up better in a deep sag.
@@ -8223,6 +8423,7 @@ For the same $P$, the current goes as $1/\text{pf}$, so the line loss goes as $1
 A motor draws $\given{12\ \text{MW}}$ at $\given{0.6}$ lagging. Find the capacitor needed to improve the pf to $\given{0.8}$ lagging, and the effect on line loss.
 :::given $P = 12$ MW, $\cos\phi_1 = 0.6$, $\cos\phi_2 = 0.8$
 :::find $Q_C$ and the change in loss
+:::idea The motor still needs its 16 MVAr, but now 7 come from next door.
 :::step $\tan\phi_1 = 0.8/0.6$
 $1.333$, so $Q_1 = 16$ MVAR
 :::step $\tan\phi_2 = 0.6/0.8$
@@ -8232,12 +8433,14 @@ $16 - 9 = 7$ MVAR
 :::step Loss goes as $1/\text{pf}^2$: $(0.6/0.8)^2$
 $0.5625$
 :::answer $\ans{7\ \text{MVAR; the line loss falls to about 56 \% of what it was}}$
+:::remember **Q_C = P(tan φ₁ − tan φ₂). Loss ∝ 1/pf².**
 ```
 
 ```example Worked example 5: capacitor goes out of service
 A $\given{4\ \text{MW}}$ load is held at $\given{0.97}$ lagging by a $\given{2\ \text{MVAR}}$ capacitor. Find the power factor if the capacitor trips.
 :::given $P = 4$ MW, pf 0.97 with the capacitor, $Q_C = 2$ MVAR
 :::find pf without the capacitor
+:::idea The capacitor hid part of the load''s Q. Without it, all of it shows.
 :::step Net Q at 0.97: $4\tan(\cos^{-1}0.97)$
 $4\times0.2506 = 1.0$ MVAR
 :::step Load''s own Q $= 1.0 + 2$
@@ -8245,6 +8448,7 @@ $3$ MVAR
 :::step $\cos\phi = 4/\sqrt{16 + 9}$
 $0.80$
 :::answer $\ans{0.80\ \text{lagging}}$
+:::remember **Q_load = Q_net + Q_C.**
 ```
 
 ## Series compensation
@@ -8465,11 +8669,13 @@ $$Z_{pu} = \frac{Z_\Omega}{Z_B} = Z_\Omega\frac{S_B}{V_B^2}$$
 A system uses a 3-phase base of $\given{100\ \text{MVA}}$ and, in one zone, a base current of $\given{437.38\ \text{A}}$. A star load in that zone is at $\given{0.9\ \text{pu}}$ voltage. Find its line-to-line voltage in kV.
 :::given $S_B = 100$ MVA, $I_B = 437.38$ A, $V = 0.9$ pu
 :::find line-to-line voltage in kV
+:::idea Any two bases give the third. Then pu times base is the real value.
 :::step Turn $\fx{I_B = S_B/(\sqrt3V_B)}$ round for $V_B$
 $V_B = 100\times10^6 \div (1.732 \times 437.38) = 132$ kV
 :::step Actual voltage = pu value × base
 $0.9 \times 132 = 118.8$ kV
 :::answer $\ans{118.8\ \text{kV}}$
+:::remember **S_B = √3V_BI_B.**
 ```
 
 ## Gift 1: the $\sqrt3$ disappears
@@ -8535,6 +8741,7 @@ Read it in words: a bigger MVA base makes the pu value bigger (the base impedanc
 A generator has $\given{X = 0.25\ \text{pu}}$ on its own rating of $\given{50\ \text{MVA, 11 kV}}$. The system base is $\given{100\ \text{MVA, 11 kV}}$. Find $X$ on the system base.
 :::given $X_{old} = 0.25$ pu; 50 → 100 MVA; 11 → 11 kV
 :::find $X$ on 100 MVA, 11 kV
+:::idea On a double-size ruler for MVA the same reactance looks twice as large.
 :::step MVA ratio $S_{new}/S_{old}$
 $100 \div 50 = 2$
 :::step kV ratio squared $(V_{old}/V_{new})^2$
@@ -8542,12 +8749,14 @@ $(11 \div 11)^2 = 1$
 :::step $\fx{X_{new} = X_{old}\times2\times1}$
 $0.25 \times 2 = 0.5$ pu
 :::answer $\ans{0.5\ \text{pu}}$
+:::remember **X_new = X_old·(S_new/S_old)·(V_old/V_new)².**
 ```
 
 ```example Worked example 3: when the kV does not match (off-nominal)
 A generator has $\given{X = 0.2\ \text{pu}}$ on its rating of $\given{50\ \text{MVA, 10.5 kV}}$. It is placed in a zone whose base is $\given{100\ \text{MVA, 11 kV}}$. Find $X$ on the system base.
 :::given $X_{old} = 0.2$ pu; 50 → 100 MVA; 10.5 → 11 kV
 :::find $X$ on 100 MVA, 11 kV
+:::idea The plate says 10.5 kV, the zone 11 kV. The square of this ratio must come in.
 :::step MVA ratio
 $100 \div 50 = 2$
 :::step kV ratio squared
@@ -8555,17 +8764,20 @@ $(10.5 \div 11)^2 = 0.9545^2 = 0.911$
 :::step $\fx{X_{new} = 0.2 \times 2 \times 0.911}$
 $0.364$ pu
 :::answer $\ans{0.364\ \text{pu (not 0.4: the kV factor matters)}}$
+:::remember **Never forget the kV factor.**
 ```
 
 ```example Worked example 4: both bases halved
 An impedance is $\given{0.30\ \text{pu}}$. The base kV and the base MVA are both halved. Find the new pu value.
 :::given $Z = 0.30$ pu; $S_B$ and $V_B$ both × 0.5
 :::find new pu value
+:::idea S halved: factor ½. V halved: factor 4.
 :::step $Z_{pu} = Z_\Omega\,S_B/V_B^2$, so the factor is $0.5 \div 0.5^2$
 $0.5 \div 0.25 = 2$
 :::step New value
 $0.30 \times 2 = 0.60$ pu
 :::answer $\ans{0.60\ \text{pu}}$
+:::remember **Z_pu ∝ S_B/V_B².**
 ```
 
 ## Putting it together: a whole system in pu
@@ -8578,6 +8790,7 @@ Here is where all three gifts pay off at once. A 50 MVA, 11 kV generator feeds a
 $\given{G: 50\ \text{MVA, 11 kV}, X = 0.2\ \text{pu}}$. $\given{T_1: 50\ \text{MVA, 11/132 kV}, X = 0.1\ \text{pu}}$. $\given{\text{Line}: X = 50\ \Omega}$. $\given{T_2: 40\ \text{MVA, 132/33 kV}, X = 0.08\ \text{pu}}$. Use a 100 MVA base, 11 kV in the generator zone. With the generator EMF at 1.0 pu, find the current for a 3-phase short circuit at the 33 kV load bus.
 :::given $S_B = 100$ MVA; kV bases 11, 132, 33 (by the turns ratios)
 :::find fault current in pu and in amperes at 33 kV
+:::idea Bring everything to one base, then it is one plain chain of numbers.
 :::step Generator: MVA ratio 2, kV same
 $0.2 \times 2 = 0.4$ pu
 :::step $T_1$: MVA ratio 2
@@ -8595,6 +8808,7 @@ $100\times10^6 \div (1.732 \times 33000) = 1749.5$ A
 :::step Actual current
 $0.920 \times 1749.5 = 1610$ A
 :::answer $\ans{0.92\ \text{pu, about 1610 A at 33 kV}}$
+:::remember **I_f = 1/ΣX, × base current at the fault''s voltage.**
 ```
 
 Notice what we did **not** do: we never referred an ohm value through a transformer. And the same 0.92 pu current is true in every zone. At 11 kV the base current is 5249 A, so the generator carries $0.92 \times 5249 \approx 4830$ A. On the 132 kV line the base is 437 A, so the line carries about 402 A. Check with the real turns ratio: $4830 \div 12 = 402$ A. The pu system did the transformer arithmetic for us.
@@ -8786,6 +9000,7 @@ So you never need to "derive" Y-bus in an exam. You build it **by inspection**: 
 Lines: $\given{1\text{-}2:\ j0.1}$, $\given{1\text{-}3:\ j0.2}$, $\given{2\text{-}3:\ j0.25}$ pu. Line 1-2 has total charging admittance $\given{j0.04}$ pu. Build $Y_{bus}$.
 :::given three lines; charging only on line 1-2
 :::find all entries of $Y_{bus}$
+:::idea The diagonal: everything that is tied to the bus. Off the diagonal: what lies between two buses, with minus.
 :::step Series admittances $y = 1/(jX)$
 $y_{12} = -j10,\ y_{13} = -j5,\ y_{23} = -j4$
 :::step Half the charging at each end of line 1-2
@@ -8799,6 +9014,7 @@ $-j5 - j4 = -j9$
 :::step $\fx{Y_{ik} = -y_{ik}}$
 $Y_{12} = j10,\ Y_{13} = j5,\ Y_{23} = j4$
 :::answer $\ans{Y_{bus} = \begin{bmatrix}-j14.98 & j10 & j5\\ j10 & -j13.98 & j4\\ j5 & j4 & -j9\end{bmatrix}}$
+:::remember **Y_ii = Σy, Y_ik = −y_ik.**
 ```
 
 **What an entry means physically.** Put $V_1 = 1$ and short buses 2 and 3 to ground ($V_2 = V_3 = 0$). Then $\mathbf I = \mathbf Y_{bus}\mathbf V$ gives $I_1 = Y_{11}$ and $I_2 = Y_{21}$. So $Y_{11}$ is the current you must push into bus 1 to raise it by 1 V with every other bus held at zero (the admittance "looking into" bus 1). $Y_{21}$ is the current then injected at bus 2. It is **negative**, because current actually flows out of bus 2 down its short. That is the reason for the minus sign on every off-diagonal entry.
@@ -8807,6 +9023,7 @@ $Y_{12} = j10,\ Y_{13} = j5,\ Y_{23} = j4$
 Two identical lines join buses 1 and 2, and $\given{Y_{bus} = \begin{bmatrix}-j8 & j20\\ j20 & -j8\end{bmatrix}}$. Find the series reactance of each line.
 :::given two identical parallel lines; $Y_{12} = j20$, $Y_{11} = -j8$
 :::find $X$ of each line
+:::idea Side by side the admittances add.
 :::step Each line''s $y = 1/(jX) = -j/X$; two in parallel
 $Y_{12} = -(y + y) = j2/X$
 :::step Set $j2/X = j20$
@@ -8814,6 +9031,7 @@ $X = 0.1$ pu
 :::step Shunt check: $Y_{11} - (\text{series part})$
 $-j8 - (-j20) = j12$ (total line charging at bus 1)
 :::answer $\ans{X = 0.1\ \text{pu per line}}$
+:::remember **Y₁₂ = −(sum of the lines between).**
 ```
 
 ## Why Y-bus is symmetric and sparse
@@ -8837,11 +9055,13 @@ $N$ = buses, $b$ = branches joining different pairs of buses.
 A $\given{1000\times1000}$ Y-bus has $\given{8000}$ non-zero elements. Find the number of branches.
 :::given $N = 1000$, non-zero = 8000
 :::find $b$
+:::idea Each line gives two entries, above and below the diagonal; each bus gives one.
 :::step $\fx{8000 = N + 2b}$
 $2b = 8000 - 1000 = 7000$
 :::step Divide by 2
 $b = 3500$
 :::answer $\ans{3500\ \text{branches}}$
+:::remember **non-zero = N + 2b.**
 ```
 
 **Why $Z_{bus}$ is full.** $Z_{bus} = Y_{bus}^{-1}$ answers the opposite question: inject 1 A at one bus, how much does the voltage rise **everywhere**? In a connected grid every bus feels it a little, through some chain of lines. So every entry of $Z_{bus}$ is non-zero. $Z_{bus}$ is full; it is used in fault studies, where we need the voltage at all buses for a current at one.
@@ -9138,6 +9358,7 @@ Go bus by bus, and always use the **latest** values of the other voltages ("Seid
 Use the test system: $\given{V_1 = 1\angle0^\circ}$, $\given{Y_{22} = -j4,\ Y_{21} = j4}$, $\given{P_2 - jQ_2 = -0.5 + j0.2}$. Start from $V_2 = 1$.
 :::given flat start $V_2^{(0)} = 1$; $1/Y_{22} = j0.25$
 :::find $V_2$ after one and two steps
+:::idea Guess the voltage, find the current it would need, correct the voltage, and again.
 :::step Step 1: power term with $(V_2^{(0)})^* = 1$
 $(-0.5 + j0.2) \div 1 = -0.5 + j0.2$
 :::step Subtract $Y_{21}V_1 = j4$
@@ -9149,6 +9370,7 @@ $(-0.5 + j0.2) \div (0.95 + j0.125) = -0.490 + j0.275$
 :::step Subtract $j4$, multiply by $j0.25$
 $V_2^{(2)} = 0.931 - j0.123 = 0.939\angle{-7.50^\circ}$
 :::answer $\ans{0.958 \to 0.939\ \text{pu, heading for the exact}\ 0.938\angle{-7.66^\circ}}$
+:::remember **Gauss–Seidel: simple, but many small steps.**
 ```
 
 Each step is cheap: a few multiplications per bus. But each step only gets about one more digit right (see the figure below), and on a big grid with long chains of buses it can take hundreds of steps, because a change at one end reaches the other end only one bus per sweep.
@@ -9168,6 +9390,7 @@ $$x_1 = x_0 - \frac{f(x_0)}{f''(x_0)}$$
 Solve $\given{f(x) = x^2 - 2 = 0}$ starting from $\given{x_0 = 1}$. The true answer is 1.4142136.
 :::given $f''(x) = 2x$, $x_0 = 1$
 :::find $x_1$, $x_2$, $x_3$
+:::idea Follow the tangent down to the axis and start again there.
 :::step $\fx{x_1 = x_0 - f(x_0)/f''(x_0)}$
 $1 - (-1) \div 2 = 1.5$
 :::step $x_2 = 1.5 - (0.25 \div 3)$
@@ -9175,6 +9398,7 @@ $1.41667$
 :::step $x_3 = 1.41667 - (0.006944 \div 2.83333)$
 $1.414216$
 :::answer $\ans{\text{errors } 0.086,\ 0.0025,\ 0.000002: \text{ each one is roughly the square of the last}}$
+:::remember **Newton: the number of right digits doubles each time.**
 ```
 
 Why does the error get **squared**? Near the answer a smooth curve is almost a straight line, and the tangent is the best straight line. The only error left is the small bend of the curve, which is proportional to (distance from the answer)². So an error of 0.01 becomes about 0.0001, then 0.00000001. The number of correct digits **doubles** each step. This is called **quadratic convergence**.
@@ -9193,6 +9417,7 @@ $$J = \frac{1}{X}\begin{bmatrix}|V_2|\cos\delta_2 & \sin\delta_2\\ |V_2|\sin\del
 Same system: $\given{X = 0.25}$, $\given{P_2 = -0.5,\ Q_2 = -0.2}$. Start from the flat start $\delta_2 = 0$, $|V_2| = 1$.
 :::given flat start; $1/X = 4$
 :::find the corrected $V_2$ after one step
+:::idea How much power is still missing? Divide by the slope, and correct angle and voltage in one go.
 :::step Calculated power at flat start
 $P_{calc} = 4 \times 1 \times \sin0 = 0;\ Q_{calc} = 4(1 - 1) = 0$
 :::step Mismatches $\Delta P = P_{given} - P_{calc}$
@@ -9204,6 +9429,7 @@ $-0.125$ rad $= -7.16^\circ$
 :::step $\Delta|V| = -0.2 \div 4$
 $-0.05$, so $|V_2| = 0.95$
 :::answer $\ans{V_2 = 0.95\angle{-7.16^\circ}\ \text{after one step}}$
+:::remember **Mismatch = given − calculated. P moves δ, Q moves |V|.**
 ```
 
 The next two steps give $0.9380\angle{-7.65^\circ}$ and then $0.93776\angle{-7.660^\circ}$, already correct to 7 digits. After the fourth step the error is $10^{-14}$. Compare the two methods side by side on the same problem:
@@ -9228,17 +9454,20 @@ $$\text{Jacobian size} = (N - 1) + N_{PQ} = 2N_{PQ} + N_{PV}$$
 A system has $\given{100\ \text{buses}}$, including $\given{10\ \text{generator buses}}$, one of which is the slack. Find the size of the NR Jacobian.
 :::given $N = 100$; 10 generators, one is slack
 :::find Jacobian size
+:::idea Each bus gives as many equations as it has unknowns: a PQ bus two (δ, V), a PV bus one (δ).
 :::step Bus counts
 slack 1, PV 9, PQ 90
 :::step $\fx{2N_{PQ} + N_{PV}}$
 $2 \times 90 + 9 = 189$
 :::answer $\ans{189 \times 189}$
+:::remember **2·N_PQ + N_PV. The slack none.**
 ```
 
 ```example Worked example 5: a generator at its Q limit
 A 10-bus system: G1 is the slack; G2 has hit its Q limit; G3 and G4 are generators; L3 and L4 are voltage-controlled loads; L1, L2, L5 and L6 are plain loads. Find the number of NR equations.
 :::given G2 at Q limit, so it is PQ
 :::find number of equations
+:::idea A generator that has no more Q to give cannot hold its voltage: it turns into a PQ bus.
 :::step PV buses
 G3, G4, L3, L4: 4
 :::step PQ buses (G2 now PQ)
@@ -9246,6 +9475,7 @@ G2, L1, L2, L5, L6: 5
 :::step $2N_{PQ} + N_{PV} = 2\times5 + 4$
 $14$
 :::answer $\ans{14\ \text{equations}}$
+:::remember **PV at its Q limit → PQ: one equation more.**
 ```
 
 ```remember
@@ -9274,6 +9504,7 @@ That is exactly Ohm''s law, with angle playing the part of voltage and $P$ the p
 Use the 3-bus network of the previous note: $\given{X_{12} = 0.1,\ X_{13} = 0.2,\ X_{23} = 0.25}$ pu. Bus 1 is the slack ($\delta_1 = 0$). Bus 2 has a load of $\given{1.0\ \text{pu}}$ and bus 3 a load of $\given{0.8\ \text{pu}}$. Find the angles and the line flows.
 :::given $1/X$: 10, 5, 4; $P_2 = -1.0$, $P_3 = -0.8$
 :::find $\delta_2$, $\delta_3$ and the three flows
+:::idea Forget losses and voltages, keep only the angles. Then it is a plain set of equations.
 :::step $B$ for buses 2 and 3 (same rule as $Y_{bus}$)
 $B_{22} = 10 + 4 = 14,\ B_{33} = 5 + 4 = 9,\ B_{23} = -4$
 :::step Equations $\fx{\mathbf P = \mathbf B\boldsymbol\delta}$
@@ -9289,6 +9520,7 @@ $P_{12} = 0.1109 \div 0.1 = 1.109;\ P_{13} = 0.1382 \div 0.2 = 0.691;\ P_{23} = 
 :::step Check bus 3: power in
 $0.691 + 0.109 = 0.800$ ✓
 :::answer $\ans{P_{12} = 1.109,\ P_{13} = 0.691,\ P_{23} = 0.109\ \text{pu; slack supplies 1.8 pu}}$
+:::remember **P = Bδ, flow = (δ_i − δ_k)/X.** Angles in radians.
 ```
 
 ![DC load flow: power runs downhill in angle, like current downhill in voltage](fig:c-ps9-dcflow)
@@ -9492,6 +9724,7 @@ within each unit''s limits $P_{i,min} \le P_i \le P_{i,max}$.
 Two units have $\given{\lambda_1 = 2.0 + 0.01P_1}$ and $\given{\lambda_2 = 1.6 + 0.02P_2}$ (Rs/MWh), and $\given{P_1 + P_2 = 200\ \text{MW}}$. Find $P_1$, $P_2$ and λ.
 :::given IC lines; total 200 MW
 :::find $P_1$, $P_2$, λ
+:::idea Give each next MW to the unit that makes it cheapest. This goes on until both cost the same for one more.
 :::step Put $P_2 = 200 - P_1$ into $\fx{\lambda_1 = \lambda_2}$
 $2.0 + 0.01P_1 = 1.6 + 0.02(200 - P_1)$
 :::step Open the bracket on the right
@@ -9503,6 +9736,7 @@ $P_1 = 120$ MW, $P_2 = 80$ MW
 :::step λ from either unit
 $2.0 + 1.2 = 3.2$ (check: $1.6 + 1.6 = 3.2$ ✓)
 :::answer $\ans{P_1 = 120\ \text{MW},\ P_2 = 80\ \text{MW},\ \lambda = 3.2\ \text{Rs/MWh}}$
+:::remember **Equal IC.** Not equal power.
 ```
 
 **A formula for λ with many units.** From $\lambda = 2a_iP_i + b_i$, each unit''s output is $P_i = (\lambda - b_i)/(2a_i)$. Add them all up and set the total to $P_D$:
@@ -9513,6 +9747,7 @@ Check with the example: IC slopes 0.01 and 0.02, so $\lambda = (200 + 200 + 80)/
 $\given{\lambda_1 = 40 + 0.2P_1}$, $\given{\lambda_2 = 32 + 0.4P_2}$, load $\given{260\ \text{MW}}$. Find $P_1$ and $P_2$.
 :::given IC lines; total 260 MW
 :::find $P_1$, $P_2$
+:::idea One equation from equal λ, one from the sum.
 :::step Equal λ with $P_2 = 260 - P_1$
 $40 + 0.2P_1 = 32 + 104 - 0.4P_1$
 :::step Collect
@@ -9520,6 +9755,7 @@ $0.6P_1 = 96$
 :::step Solve
 $P_1 = 160$ MW, $P_2 = 100$ MW
 :::answer $\ans{160\ \text{MW and}\ 100\ \text{MW}\ (\lambda = 72)}$
+:::remember **P₁ = (Δb + c₂P_D)/(c₁ + c₂), with the slopes c.** Check λ.
 ```
 
 In a multiple-choice question you can often skip the algebra: put each option into both IC formulas, and only the right one makes them equal.
@@ -9536,6 +9772,7 @@ From $\Delta P_i = \Delta\lambda/(2a_i)$, each unit''s share is in proportion to
 Same two units: IC slopes $\given{0.01}$ and $\given{0.02}$. The load rises by $\given{30\ \text{MW}}$. How is the extra 30 MW shared?
 :::given $\Delta P_D = 30$ MW
 :::find $\Delta P_1$, $\Delta P_2$
+:::idea The flatter unit takes more of the extra, as its price rises slower.
 :::step $\fx{\Delta P_i = \Delta\lambda / \text{slope}_i}$, add them up
 $\Delta\lambda(100 + 50) = 30$
 :::step Solve
@@ -9543,6 +9780,7 @@ $\Delta\lambda = 0.2$, so λ goes 3.2 → 3.4
 :::step Shares
 $\Delta P_1 = 0.2 \div 0.01 = 20$ MW; $\Delta P_2 = 0.2 \div 0.02 = 10$ MW
 :::answer $\ans{\text{unit 1 takes 20 MW, unit 2 takes 10 MW}}$
+:::remember **Shares go as 1/slope.**
 ```
 
 ## When a unit hits its limit
@@ -9553,6 +9791,7 @@ Every unit has a minimum and a maximum output. If equal IC asks a unit for more 
 Same two units and 200 MW load, but unit 1 can give at most $\given{110\ \text{MW}}$. Find the dispatch.
 :::given $P_{1,max} = 110$ MW
 :::find $P_1$, $P_2$ and the ICs
+:::idea The cheap unit is full. It stays at its limit and the other takes the rest.
 :::step Equal IC wants $P_1 = 120$ MW
 above the 110 MW limit, so fix $P_1 = 110$ MW
 :::step Unit 2 takes the rest
@@ -9560,6 +9799,7 @@ $P_2 = 200 - 110 = 90$ MW
 :::step ICs now
 $\lambda_1 = 2.0 + 1.1 = 3.1;\ \lambda_2 = 1.6 + 1.8 = 3.4$
 :::answer $\ans{P_1 = 110,\ P_2 = 90\ \text{MW; the ICs are no longer equal}}$
+:::remember **At a limit: fix it, solve for the others.**
 ```
 
 The ICs are not equal here, and that is fine: unit 1 would gladly make more for 3.1, but it cannot. The equal-IC rule applies only among units that are **free to move**.
@@ -9590,6 +9830,7 @@ A unit whose output causes more loss has $L_i > 1$, so it is "penalised" and run
 Plant 1 is beside the load and causes no loss. Plant 2 is far away, with $\given{P_L = 0.001P_2^2}$ MW. $\given{IC_1 = 0.02P_1 + 16}$, $\given{IC_2 = 0.04P_2 + 20}$ (Rs/MWh). The system λ is $\given{26\ \text{Rs/MWh}}$. Find $P_1$, $P_2$, the losses and the load.
 :::given $\partial P_L/\partial P_1 = 0$; $\partial P_L/\partial P_2 = 0.002P_2$
 :::find $P_1$, $P_2$, $P_L$, $P_D$
+:::idea A far plant loses part on the way, so its MW is really dearer. The penalty factor says how much.
 :::step Plant 1: $L_1 = 1$, so $IC_1 = 26$
 $0.02P_1 = 10$, so $P_1 = 500$ MW
 :::step Plant 2: $\fx{IC_2 \times L_2 = \lambda}$
@@ -9605,6 +9846,7 @@ $500 + 65.2 - 4.25 = 561$ MW
 :::step Check: $L_2 = 1/(1 - 0.130)$, $IC_2 = 22.6$
 $22.6 \times 1.15 = 26.0$ ✓
 :::answer $\ans{P_1 = 500,\ P_2 = 65.2,\ P_L = 4.25,\ P_D \approx 561\ \text{MW}}$
+:::remember **IC·L = λ, L = 1/(1 − ∂P_L/∂P).**
 ```
 
 Plant 2 runs at an IC of only 22.6 while plant 1 runs at 26. Without the penalty, plant 2 would look cheaper and be pushed harder, but much of its extra output would be lost on the way.
@@ -9819,11 +10061,13 @@ $\Delta P/S$ is the imbalance in pu of the system rating; $H$ in seconds.
 A grid with $\given{H = 5\ \text{s}}$ at $\given{50\ \text{Hz}}$ suddenly loses $\given{10\ \%}$ of its generation. Find the initial rate of fall, and the same with half the inertia.
 :::given $\Delta P/S = -0.1$ pu, $f = 50$ Hz
 :::find $df/dt$ for $H = 5$ s and $H = 2.5$ s
+:::idea The missing power is first taken from the turning rotors, and they slow down. Heavy rotors slow down later.
 :::step $\fx{df/dt = (\Delta P/S) \cdot f/(2H)}$ with $H = 5$
 $-0.1 \times 50 \div 10 = -0.5$ Hz/s
 :::step With $H = 2.5$ s
 $-0.1 \times 50 \div 5 = -1.0$ Hz/s
 :::answer $\ans{0.5\ \text{Hz/s, and twice as fast (1 Hz/s) with half the inertia}}$
+:::remember **df/dt = ΔP·f/(2H).**
 ```
 
 ![Less stored energy, faster fall](fig:c-ps11-rocof)
@@ -9858,6 +10102,7 @@ In MW per Hz, a unit''s stiffness is $\dfrac{1}{R} = \dfrac{\text{rating (MW)}}{
 A generator runs at $\given{100\ \text{MW, 50 Hz}}$. A load rise makes it give $\given{+10\ \text{MW}}$ as the frequency falls to $\given{49.75\ \text{Hz}}$. Later the frequency is $\given{49.25\ \text{Hz}}$. Find the output then.
 :::given 10 MW per 0.25 Hz
 :::find output at 49.25 Hz
+:::idea The droop line is straight: so many MW for each hertz.
 :::step Droop slope
 $10 \div 0.25 = 40$ MW per Hz
 :::step Total fall from 50 Hz
@@ -9865,6 +10110,7 @@ $50 - 49.25 = 0.75$ Hz
 :::step Extra output $= 0.75\times40$
 $30$ MW
 :::answer $\ans{130\ \text{MW}}$
+:::remember **Count from the 50 Hz point.**
 ```
 
 ## Several units: who takes how much?
@@ -9886,6 +10132,7 @@ $\beta = \sum 1/R + D$ is the **area frequency response characteristic** (MW per
 $\given{R_1 = 0.1\ \text{pu}}$, $\given{R_2 = 0.08\ \text{pu}}$ (same base), load rise $\given{0.09\ \text{pu}}$, $\given{D = 0}$. Find the frequency change and each unit''s share.
 :::given $D = 0$; $f = 50$ Hz
 :::find $\Delta f$, $\Delta P_1$, $\Delta P_2$
+:::idea All units feel the same frequency. The one with the smaller droop answers more.
 :::step $\fx{\beta = 1/R_1 + 1/R_2}$
 $10 + 12.5 = 22.5$
 :::step $\Delta f = -0.09 \div 22.5$
@@ -9893,12 +10140,14 @@ $-0.004$ pu $= -0.2$ Hz
 :::step Shares $\Delta P_i = 0.004/R_i$
 $0.004 \times 10 = 0.04$ pu; $0.004 \times 12.5 = 0.05$ pu
 :::answer $\ans{\Delta f = -0.2\ \text{Hz; unit 1 takes 0.04 pu, unit 2 takes 0.05 pu}}$
+:::remember **Δf = −ΔP/(D + Σ1/R), share ∝ 1/R.**
 ```
 
 ```example Worked example 4: a whole area, with load damping
 An area has $\given{2000\ \text{MW}}$ of running generation, all with $\given{5\ \%}$ droop, and load damping $\given{D = 1\ \text{pu}}$ on 2000 MW. The load rises by $\given{100\ \text{MW}}$. Find the frequency fall and where the 100 MW comes from.
 :::given $f = 50$ Hz; ratings 2000 MW
 :::find $\Delta f$; generator share and load relief
+:::idea When the frequency falls, governors give more and motors take a little less. Both help.
 :::step Governors $\fx{1/R = \text{rating}/(R_{pu} \times 50)}$
 $2000 \div (0.05 \times 50) = 800$ MW/Hz
 :::step Damping $D$ in MW/Hz
@@ -9912,6 +10161,7 @@ $95.2$ MW
 :::step Load relief: $40 \times 0.119$
 $4.8$ MW (95.2 + 4.8 = 100 ✓)
 :::answer $\ans{\Delta f = -0.119\ \text{Hz; governors give 95.2 MW, the load drops 4.8 MW}}$
+:::remember **β = 1/R + D in MW/Hz.**
 ```
 
 ## Primary control leaves an error: why
@@ -9957,6 +10207,7 @@ Why $B = \beta$? Because then an area whose own load did **not** change sees its
 Two equal areas, each with $\given{\beta = 840\ \text{MW/Hz}}$ and $\given{B = \beta}$. The load in area 2 rises by $\given{100\ \text{MW}}$. Find $\Delta f$, the tie flow after primary control, and each area''s ACE.
 :::given total $\beta = 1680$ MW/Hz
 :::find $\Delta f$, $\Delta P_{tie}$, $ACE_1$, $ACE_2$
+:::idea Both areas help at once, but only the one where the load rose should put it right for good. Its error alone is not zero.
 :::step $\Delta f = -100 \div 1680$
 $-0.0595$ Hz
 :::step Area 1''s response $\beta_1 \times 0.0595$
@@ -9966,6 +10217,7 @@ $50 + 840 \times (-0.0595) = 50 - 50 = 0$
 :::step $ACE_2$ (area 2 imports 50 MW)
 $-50 - 50 = -100$ MW
 :::answer $\ans{ACE_1 = 0:\ \text{area 1 does nothing; } ACE_2 = -100:\ \text{area 2 raises 100 MW}}$
+:::remember **ACE = ΔP_tie + BΔf: tells whose fault it is.**
 ```
 
 ## The two loops: P–f and Q–V
@@ -10206,11 +10458,13 @@ Units: MJ/MVA (= kW-s/kVA = seconds). Typical: 2–9 s (steam turbo-generators h
 A $\given{20\ \text{MVA}}$ generator has $\given{H = 9\ \text{kW-s/kVA}}$. Find the energy stored in its rotor at synchronous speed.
 :::given $S = 20$ MVA, $H = 9$ s
 :::find kinetic energy
+:::idea H says for how many seconds the rotor alone could give full power.
 :::step $KE = H\times S$
 $9\times20 = 180$ MJ
 :::step Meaning: at full 20 MVA, this lasts
 $180\div20 = 9$ s
 :::answer $\ans{180\ \text{MJ}}$
+:::remember **KE = H·S in MJ.**
 ```
 
 **Changing the base.** The stored energy $H S$ is a real amount of energy, so it cannot change when we change the MVA base. Only the number we divide by changes: $H_{old}S_{machine} = H_{new}S_{base}$.
@@ -10225,11 +10479,13 @@ $$H_{eq} = \frac{H_1S_1 + H_2S_2}{S_{base}}$$
 Two units in one station swing together. Unit 1 is $\given{500\ \text{MVA}, H = 5}$ and unit 2 is $\given{200\ \text{MVA}, H = 5}$. Find $H_{eq}$ on a $\given{100\ \text{MVA}}$ base.
 :::given $S_1 = 500$, $S_2 = 200$ MVA, both $H = 5$
 :::find $H_{eq}$ on 100 MVA
+:::idea H cannot simply be added; the stored energies can.
 :::step Total stored energy $5\times500 + 5\times200$
 $3500$ MJ
 :::step Divide by the base
 $3500\div100 = 35$
 :::answer $\ans{H_{eq} = 35\ \text{MJ/MVA}}$ on 100 MVA
+:::remember **H_eq = ΣH·S/S_base.**
 ```
 
 ## Deriving the swing equation
@@ -10271,6 +10527,7 @@ For a machine on an infinite bus: $P_e = P_{max}\sin\delta$.
 A $\given{50\ \text{Hz}}$ machine has $\given{H = 5\ \text{s}}$. It runs at $P_m = P_e = 1.0$ pu. A fault suddenly cuts $P_e$ to $\given{0.4\ \text{pu}}$ while $P_m$ stays 1.0 pu. Find the rotor''s starting acceleration and how far $\delta$ moves in the first 0.1 s.
 :::given $H = 5$ s, $f = 50$ Hz, $P_m = 1.0$, $P_e = 0.4$ pu
 :::find $d^2\delta/dt^2$ and the angle gained in 0.1 s
+:::idea More goes in than comes out, so the rotor speeds up.
 :::step Accelerating power $P_a = 1.0 - 0.4$
 $0.6$ pu
 :::step From $\dfrac{H}{180f}\dfrac{d^2\delta}{dt^2} = P_a$: $\dfrac{d^2\delta}{dt^2} = \dfrac{180\times50}{5}\times0.6$
@@ -10278,6 +10535,7 @@ $1080$ elec. deg/s²
 :::step Starting from rest (relative to the reference), angle $= \tfrac12 a t^2 = \tfrac12\times1080\times0.1^2$
 $5.4°$
 :::answer $\ans{1080\ \text{elec. deg/s}^2}$; about 5.4° gained in the first 0.1 s
+:::remember **d²δ/dt² = 180f·P_a/H in degrees.**
 ```
 
 ## Why the rotor swings back and forth: a spring
@@ -10301,6 +10559,7 @@ Natural frequency of the rotor swing: $$\omega_n = \sqrt{\frac{\omega_s P_s}{2H}
 A $\given{50\ \text{Hz}}$ machine with $\given{H = 5\ \text{s}}$ sends $\given{1\ \text{pu}}$ over a link with $\given{P_{max} = 2\ \text{pu}}$. Find how often the rotor swings after a small disturbance.
 :::given $H = 5$ s, $P_m = 1$, $P_{max} = 2$ pu, $f = 50$ Hz
 :::find $f_n$
+:::idea Around its angle the rotor swings like a mass on a spring. The steeper the power curve, the stiffer the spring.
 :::step Operating angle $\sin\delta_0 = 1/2$
 $\delta_0 = 30^\circ$
 :::step Spring stiffness $P_s = 2\cos30^\circ$
@@ -10310,6 +10569,7 @@ $7.38$ rad/s
 :::step $f_n = 7.38/2\pi$
 $1.17$ Hz (one swing about every 0.85 s)
 :::answer $\ans{f_n \approx 1.17\ \text{Hz}}$
+:::remember **ω_n = √(ω_s P_s/2H), P_s = P_max cos δ₀.** About 1 Hz.
 ```
 
 Two things follow from the spring picture:
@@ -10436,6 +10696,7 @@ The turbine input jumps from $P_{m0}$ to $P_{m1}$. The rotor was resting at $\de
 A machine with $\given{P_{max} = 2\ \text{pu}}$ sends $\given{0.5\ \text{pu}}$. The input is suddenly raised to $\given{1.0\ \text{pu}}$. Find how far the rotor swings and whether it stays in step.
 :::given $P_{max} = 2$, $P_m$: 0.5 → 1.0 pu
 :::find the farthest angle $\delta_2$
+:::idea Going up to the new angle the rotor gathers speed (A₁); beyond it brakes (A₂). It turns back when both areas are equal.
 :::step Old angle $\sin\delta_0 = 0.5/2$
 $\delta_0 = 14.48^\circ$ (0.2527 rad)
 :::step New balance $\sin\delta_1 = 1/2$
@@ -10447,6 +10708,7 @@ $\delta_2 \approx 46.4^\circ$
 :::step Compare with the limit $\delta_{max} = 180^\circ - 30^\circ$
 $46.4^\circ$ is far below $150^\circ$
 :::answer $\ans{\text{stable}}$: the rotor rocks between 14.5° and 46.4° and settles at 30°
+:::remember **Overshoots, but turns before 180° − δ₁: stable.**
 ```
 
 Notice the overshoot: the rotor swings about as far past 30° as it started below it. A step that looks safe for the new steady point can still throw the rotor beyond 90° on the way.
@@ -10455,6 +10717,7 @@ Notice the overshoot: the rotor swings about as far past 30° as it started belo
 A machine on an infinite bus runs at no load ($\given{\delta_0 = 0}$), $P_e = P_{max}\sin\delta$. Find the largest sudden step of $P_m$ that keeps it stable.
 :::given $\delta_0 = 0$, $P_m = P_{max}\sin\delta_1$
 :::find the largest $P_m$
+:::idea A sudden load makes the rotor overshoot, so one cannot go up to the peak.
 :::step At the limit the swing just reaches $\delta_{max} = \pi - \delta_1$ with $A_1 = A_2$, so the whole area from 0 to $\delta_{max}$ cancels:
 $P_m\,\delta_{max} = \int_0^{\delta_{max}}P_{max}\sin\delta\,d\delta = P_{max}(1 - \cos\delta_{max})$
 :::step Put $P_m = P_{max}\sin\delta_1$ and $\delta_{max} = \pi - \delta_1$
@@ -10464,6 +10727,7 @@ $\delta_1 \approx 46.4^\circ$
 :::step $P_m = P_{max}\sin46.4^\circ$
 $0.724P_{max}$
 :::answer $\ans{\text{about } 72\%\text{ of } P_{max}}$, less than the steady-state limit
+:::remember **Sudden step from zero: 72 % of P_max.**
 ```
 
 ## A fault, and the race against the breaker
@@ -10499,6 +10763,7 @@ $$t_{cr} = \sqrt{\frac{4H(\delta_{cr} - \delta_0)}{\omega_sP_m}}$$
 A $\given{50\ \text{Hz}}$ generator with $\given{H = 5\ \text{s}}$ sends $\given{1\ \text{pu}}$ over a link with $\given{P_{max} = 2\ \text{pu}}$. A three-phase fault at its terminals stops all power transfer until cleared; the link is the same afterwards. Find the critical clearing angle and time.
 :::given $P_m = 1$, $P_{max} = 2$ pu, $H = 5$ s, $f = 50$ Hz
 :::find $\delta_{cr}$ and $t_{cr}$
+:::idea During the fault it only speeds up. The brakes after clearing must just suffice.
 :::step $\sin\delta_0 = 1/2$
 $\delta_0 = 30^\circ = 0.5236$ rad
 :::step $\fx{\cos\delta_{cr} = (\pi - 2\delta_0)\sin\delta_0 - \cos\delta_0} = (2.0944)(0.5) - 0.8660$
@@ -10510,6 +10775,7 @@ $2.0945 - 1.2294 = 0.865$ (equal, as it should be)
 :::step $\fx{t_{cr} = \sqrt{4H(\delta_{cr} - \delta_0)/\omega_sP_m}} = \sqrt{4\times5\times0.865/314.16}$
 $\sqrt{0.0551} = 0.235$ s
 :::answer $\ans{\delta_{cr} = 79.6^\circ,\ t_{cr} \approx 0.235\ \text{s}}$ (about 12 cycles)
+:::remember **cos δ_cr = (π − 2δ₀) sin δ₀ − cos δ₀. Radians!**
 ```
 
 ![During the fault the angle runs away faster and faster; it reaches 79.6° at 0.235 s](fig:c-ps12-clock)
@@ -10532,6 +10798,7 @@ with $\delta_{max} = 180^\circ - \sin^{-1}(P_m/P_3)$. Put $P_2 = 0$ and $P_3 = P
 Before the fault $\given{P_{max} = 2}$ and $\given{P_m = 1}$ pu. During the fault the link can carry $\given{P_2 = 0.5\sin\delta}$. The faulted line is then tripped, leaving $\given{P_3 = 1.5\sin\delta}$. Find the critical clearing angle.
 :::given $P_m = 1$, $\delta_0 = 30^\circ$, $P_2 = 0.5$, $P_3 = 1.5$
 :::find $\delta_{cr}$
+:::idea Three curves: before, during, after. Take each for its part of the way.
 :::step Post-fault limit $\delta_{max} = 180^\circ - \sin^{-1}(1/1.5)$
 $180^\circ - 41.81^\circ = 138.19^\circ$ (2.4119 rad)
 :::step Numerator $1\times(2.4119 - 0.5236) + 1.5\cos138.19^\circ - 0.5\cos30^\circ$
@@ -10539,6 +10806,7 @@ $1.8883 - 1.1180 - 0.4330 = 0.3372$
 :::step Divide by $P_3 - P_2 = 1.0$
 $\cos\delta_{cr} = 0.3372$
 :::answer $\ans{\delta_{cr} \approx 70.3^\circ}$
+:::remember **cos δ_cr = (P_m(δ_max − δ₀) + P₃cos δ_max − P₂cos δ₀)/(P₃ − P₂).**
 ```
 
 Compare with 79.6° for the same machine with the line intact after the fault. Losing a line lowers the post-fault curve, shrinks the room for $A_2$, and so the breaker must act earlier even though some power gets out during the fault.
@@ -10684,6 +10952,7 @@ $P_{max} = EV/X$, so raise $E$ or $V$, or lower $X$. A taller curve helps twice.
 A $\given{50\ \text{Hz}}$ machine with $\given{H = 5\ \text{s}}$, $\given{E = 1.2,\ V = 1.0\ \text{pu}}$ sends $\given{1\ \text{pu}}$ through $\given{X = 0.6\ \text{pu}}$. A series capacitor cuts the reactance to $\given{0.4\ \text{pu}}$. For a three-phase terminal fault ($P_e = 0$), compare the critical clearing time before and after.
 :::given $E = 1.2$, $V = 1$, $P_m = 1$ pu; $X$: 0.6 → 0.4; $H = 5$ s
 :::find $t_{cr}$ in both cases
+:::idea Less X gives a higher curve: the rotor starts at a smaller angle and has more room to brake.
 :::step Before: $P_{max} = 1.2/0.6 = 2$, $\delta_0 = 30^\circ$; from the previous lesson
 $\delta_{cr} = 79.56^\circ$, $t_{cr} = 0.235$ s
 :::step After: $P_{max} = 1.2/0.4$
@@ -10693,6 +10962,7 @@ $-0.1222$, so $\delta_{cr} = 97.02^\circ$
 :::step $t_{cr} = \sqrt{4\times5\times(97.02^\circ - 19.47^\circ)/314.16}$ with the angle 1.3534 rad
 $\sqrt{0.0862} = 0.294$ s
 :::answer $\ans{0.235\ \text{s} \to 0.294\ \text{s}}$: the breaker gets about 3 more cycles
+:::remember **Smaller X, longer t_cr.**
 ```
 
 Ways to raise the curve, and why each works:
@@ -10733,9 +11003,11 @@ From $t_{cr} = \sqrt{4H(\delta_{cr} - \delta_0)/\omega_sP_m}$, the critical clea
 The machine above ($P_{max} = 2$, $P_m = 1$) has $t_{cr} = \given{0.235\ \text{s}}$ with $\given{H = 5\ \text{s}}$. What is $t_{cr}$ if $H$ were $\given{10\ \text{s}}$?
 :::given $t_{cr} = 0.235$ s at $H = 5$ s
 :::find $t_{cr}$ at $H = 10$ s
+:::idea A heavy rotor gathers speed slowly. The angle stays the same, only the time grows.
 :::step $t_{cr}$ is proportional to $\sqrt{H}$, so multiply by $\sqrt{10/5}$
 $0.235\times1.414$
 :::answer $\ans{t_{cr} \approx 0.332\ \text{s}}$ (same $\delta_{cr} = 79.6^\circ$)
+:::remember **t_cr ∝ √H.**
 ```
 
 Heavier rotors cost a lot, so this is a design choice, not something added later.
@@ -10755,6 +11027,7 @@ Why 30–45° and not closer to 90°? Two reasons from this chapter. Near 90° t
 A machine has $\given{E = 1.2\ \text{pu}}$, $\given{V = 1.0\ \text{pu}}$, $\given{X = 0.6\ \text{pu}}$ and carries $\given{1.0\ \text{pu}}$. Find the operating angle and the steady-state margin.
 :::given $E = 1.2$, $V = 1.0$, $X = 0.6$, $P_0 = 1.0$ pu
 :::find $\delta_0$ and the margin
+:::idea How far are we below the top?
 :::step $P_{max} = EV/X = 1.2/0.6$
 $2.0$ pu
 :::step $\sin\delta_0 = 1.0/2.0$
@@ -10762,6 +11035,7 @@ $\delta_0 = 30^\circ$
 :::step Margin $= (2.0 - 1.0)/2.0$
 $50\%$
 :::answer $\ans{\delta_0 = 30^\circ;\ \text{margin } 50\%}$
+:::remember **Margin = (P_max − P₀)/P_max.**
 ```
 
 ## How the exam asks it
@@ -10861,6 +11135,7 @@ For a nearly pure inductance $\theta \approx 90^\circ$, so maximum offset happen
 A fault closes $\given{v = 150\sin(377t + \alpha)}$ onto $\given{R = 3.77\ \Omega}$ in series with $\given{L = 10\ \text{mH}}$. Find $\alpha$ for zero DC offset and for maximum DC offset.
 :::given $R = 3.77\ \Omega$, $L = 10$ mH, $\omega = 377$ rad/s
 :::find $\alpha$ for zero and maximum offset
+:::idea The current in a coil cannot jump. Where the steady wave would not start at zero, a DC part fills the gap.
 :::step $\omega L = 377\times0.01$
 $3.77\ \Omega$
 :::step $\theta = \tan^{-1}(3.77/3.77)$
@@ -10870,6 +11145,7 @@ $45^\circ$
 :::step Maximum offset: $\alpha - \theta = -90^\circ$ (or $+90^\circ$)
 $\alpha = -45^\circ$ (or $135^\circ$)
 :::answer $\ans{\alpha = 45^\circ}$ for no offset; $\alpha = -45^\circ$ (equivalently $135^\circ$) for maximum offset
+:::remember **α = θ: none. α = θ ± 90°: most.**
 ```
 
 ![Short circuit at a voltage zero: the current has a decaying DC offset](fig:c-ps13-offset)
@@ -10902,6 +11178,7 @@ Typical values (pu): $X_d'''' \approx 0.1$–0.25, $X_d'' \approx 0.2$–0.35, $
 A machine has $\given{X_l = 0.1}$, $\given{X_{ad} = 1.0}$, $\given{X_f = 0.15}$ and $\given{X_{kd} = 0.05}$ pu. Find $X_d$, $X_d''$ and $X_d''''$, and the three currents after a terminal short at 1 pu.
 :::given $X_l = 0.1$, $X_{ad} = 1.0$, $X_f = 0.15$, $X_{kd} = 0.05$ pu
 :::find $X_d$, $X_d''$, $X_d''''$ and $I''''$, $I''$, $I_{ss}$
+:::idea In the first moment damper and field windings hold the flux and help the current. One after the other they give up.
 :::step $X_d = 0.1 + 1.0$
 $1.1$ pu
 :::step $X_d'' = 0.1 + \dfrac{1\times0.15}{1 + 0.15}$
@@ -10911,6 +11188,7 @@ $0.1 + 0.036 = 0.136$ pu
 :::step Currents $1/0.136,\ 1/0.230,\ 1/1.1$
 $7.35,\ 4.35,\ 0.91$ pu
 :::answer $\ans{X_d'''' = 0.136,\ X_d'' = 0.230,\ X_d = 1.1\ \text{pu}}$: the current starts about 8 times its final value
+:::remember **X″ < X′ < X_d: parallel branches fall away.**
 ```
 
 Notice that the final steady fault current (0.91 pu) is **less than full-load current**. A generator''s own short-circuit current settles very low because $X_d$ is so large. That is why relays and breakers are set from the first cycles, not the steady state.
@@ -10919,6 +11197,7 @@ Notice that the final steady fault current (0.91 pu) is **less than full-load cu
 A 50 MVA alternator with $\given{X_s = 1.0\ \text{pu}}$ and $\given{X_d'''' = 0.2\ \text{pu}}$ runs unloaded at rated voltage when a 3-phase short occurs at its terminals. Find the ratio of the initial symmetrical (rms) fault current to the final steady-state fault current.
 :::given $E = 1$ pu, $X_d'''' = 0.2$, $X_d = 1.0$ pu
 :::find $I''''/I_{ss}$
+:::idea First only X″ is in the way, at last the whole X_d.
 :::step Initial: $I'''' = 1/0.2$
 $5$ pu
 :::step Final: $I_{ss} = 1/1.0$
@@ -10926,12 +11205,14 @@ $1$ pu
 :::step Ratio
 $5/1 = 5$
 :::answer $\ans{5}$ (the generator size does not matter: both are on the same base)
+:::remember **Ratio = X_d/X″. The size does not matter.**
 ```
 
 ```example Breaking and making current in amperes
 The same $\given{50\ \text{MVA}}$, $\given{11\ \text{kV}}$ alternator ($X_d'''' = 0.2$ pu) is shorted at its terminals. Find the initial rms symmetrical current in kA and the peak current a breaker must be able to close on.
 :::given 50 MVA, 11 kV, $X_d'''' = 0.2$ pu
 :::find $I''''$ in kA and the making current
+:::idea The breaker must close onto the first, highest peak: √2 for the peak, × 1.8 for the DC part.
 :::step $I_{base} = \dfrac{50\times10^6}{\sqrt3\times11\times10^3}$
 $2624$ A
 :::step $I'''' = 5\times2624$
@@ -10939,6 +11220,7 @@ $13.1$ kA rms
 :::step Making current $\approx 2.55\times13.1$
 $33.5$ kA peak
 :::answer $\ans{I'''' \approx 13.1\ \text{kA rms; making} \approx 33.5\ \text{kA peak}}$
+:::remember **Making ≈ 2.55 × rms.**
 ```
 
 ```remember
@@ -11135,6 +11417,7 @@ $X_f$ = fault impedance (0 for a bolted fault).
 A $\given{100\ \text{MVA}}$, 11 kV generator ($X'''' = 0.2$ pu) feeds an 11/132 kV transformer ($\given{0.1\ \text{pu}}$) and a 132 kV line ($\given{0.2\ \text{pu}}$), all on 100 MVA. A bolted 3-phase fault occurs at the far end of the line. Find the fault current in the line and in the generator.
 :::given $X'''' = 0.2$, $X_T = 0.1$, $X_L = 0.2$ pu on 100 MVA; 11 kV and 132 kV
 :::find fault current in amperes on both sides
+:::idea One chain of reactances, one pu current. In amperes it is different on each side.
 :::step $X_{th} = 0.2 + 0.1 + 0.2$
 $0.5$ pu
 :::step $I_f = 1/0.5$
@@ -11144,6 +11427,7 @@ $437.4$ A, so $I_f = 875$ A
 :::step Generator side: $I_{base} = \dfrac{100\times10^6}{\sqrt3\times11\times10^3}$
 $5249$ A, so $I_f = 10.5$ kA
 :::answer $\ans{875\ \text{A in the line},\ 10.5\ \text{kA in the generator}}$; fault MVA $= 100/0.5 = 200$ MVA
+:::remember **I_f = 1/X_th; base current per voltage level.**
 ```
 
 The pu number is the same on both sides; only the base current changes, in the turns ratio 132/11 = 12.
@@ -11166,6 +11450,7 @@ When sources are in **parallel** their reactances combine in parallel, so $1/X_{
 Five alternators, each $\given{5\ \text{MVA}}$, 13.2 kV, reactance $\given{25\ \%}$ on its own base, are on one busbar. Find the short-circuit MVA at the busbar.
 :::given 5 machines, 5 MVA each, $X = 0.25$ pu on own base
 :::find SC MVA at the bus
+:::idea Each machine brings its own fault MVA; side by side they add.
 :::step SC MVA of one machine $= 5/0.25$
 $20$ MVA
 :::step In parallel, fault MVAs add
@@ -11173,12 +11458,14 @@ $5\times20 = 100$ MVA
 :::step Check on a common 25 MVA base: each machine $0.25\times\dfrac{25}{5}$
 $1.25$ pu; five in parallel $1.25/5 = 0.25$ pu; $25/0.25 = 100$ MVA
 :::answer $\ans{100\ \text{MVA}}$
+:::remember **SC MVA = S/X_pu, parallel: add.**
 ```
 
 ```example Fault current in kA
 A 33 kV bus has a Thevenin reactance of $\given{0.2\ \text{pu}}$ on a $\given{100\ \text{MVA}}$ base. Find the 3-phase fault current.
 :::given $X_{th} = 0.2$ pu, 100 MVA, 33 kV
 :::find $I_f$ in kA
+:::idea Pu current times base current.
 :::step $I_f = 1/0.2$
 $5$ pu
 :::step $I_{base} = 100/(\sqrt3\times33)$
@@ -11186,6 +11473,7 @@ $1.75$ kA
 :::step Multiply
 $5\times1.75 = 8.75$ kA
 :::answer $\ans{8.75\ \text{kA}}$ (check: fault MVA $= 100/0.2 = 500$ MVA, and $\sqrt3\times33\times8.75 = 500$)
+:::remember **I_base = S/(√3V). Fault MVA = S_B/X.**
 ```
 
 ## Current-limiting reactors
@@ -11207,6 +11495,7 @@ If the fault level of a bus is too high for the available breakers, a **reactor*
 The 33 kV bus above has a fault level of $\given{500\ \text{MVA}}$ ($X_{th} = 0.2$ pu on 100 MVA). The feeder breakers are rated $\given{250\ \text{MVA}}$. Find the feeder reactor needed, in pu and in ohms, and the bus voltage during a feeder fault just past the reactor.
 :::given $X_{th} = 0.2$ pu on 100 MVA, 33 kV; breakers 250 MVA
 :::find reactor $X$ and the bus voltage during the fault
+:::idea A reactor puts more in the way, so the breaker is safe and the bus keeps some voltage.
 :::step Total reactance for 250 MVA: $100/250$
 $0.4$ pu
 :::step Reactor $= 0.4 - 0.2$
@@ -11216,6 +11505,7 @@ $10.89\ \Omega$, so reactor $= 0.2\times10.89 = 2.18\ \Omega$
 :::step Fault current $1/0.4$; bus voltage = drop across the reactor $= 0.2\times2.5$
 $0.5$ pu
 :::answer $\ans{0.2\ \text{pu} = 2.18\ \Omega}$; the bus holds 0.5 pu instead of falling to zero
+:::remember **X_needed = S_B/MVA_breaker.**
 ```
 
 ## Using the "fault current at another bus"
@@ -11226,6 +11516,7 @@ Because the network is linear, the voltage at any bus during a fault is $1 - (\t
 The 3-phase fault current is $\given{10\ \text{pu}}$ for a fault at bus A and $\given{8\ \text{pu}}$ for a fault at bus B. When the fault is at A, the voltage at B is $\given{0.8\ \text{pu}}$. Find the voltage at A when the fault is at B.
 :::given $I_{fA} = 10$, $I_{fB} = 8$ pu; $V_B = 0.8$ pu for a fault at A
 :::find $V_A$ for a fault at B
+:::idea A fault at A pulls B down just as an equal current at B pulls A down.
 :::step Fault at A: drop at B $= 1 - 0.8 = 0.2 = Z_{BA}\times10$
 $Z_{BA} = 0.02$ pu
 :::step Reciprocity: $Z_{AB} = Z_{BA}$
@@ -11235,6 +11526,7 @@ $0.16$
 :::step $V_A = 1 - 0.16$
 $0.84$ pu
 :::answer $\ans{V_A = 0.84\ \text{pu}}$ (this is the bus-impedance idea of the next topic)
+:::remember **Z_AB = Z_BA.**
 ```
 
 ## How the exam asks it
@@ -11347,6 +11639,7 @@ So a fault at bus $k$ needs only **column $k$** of $Z_{bus}$: the diagonal gives
 A 3-bus network has $Z_{bus}$ (pu, all $j$) with rows $\given{(0.059,\ 0.061,\ 0.038)}$, $\given{(0.061,\ 0.093,\ 0.066)}$ and $\given{(0.038,\ 0.066,\ 0.110)}$. A fault occurs at bus 2 through $\given{j0.007\ \text{pu}}$. Find the fault current and the voltages at buses 1, 2 and 3.
 :::given column 2 of $Z_{bus}$: $j0.061$, $j0.093$, $j0.066$; $Z_f = j0.007$
 :::find $I_f$, $V_1$, $V_2$, $V_3$
+:::idea The column of the faulted bus tells how much each other bus sinks.
 :::step $Z_{22} + Z_f = j0.093 + j0.007$
 $j0.100$
 :::step $I_f = 1/j0.1$
@@ -11358,6 +11651,7 @@ $0.66$, so $V_3 = 0.34$ pu
 :::step Bus 2: $V_2 = Z_f/(Z_{22} + Z_f) = 0.007/0.1$
 $0.07$ pu
 :::answer $\ans{I_f = 10\ \text{pu};\ V_1 = 0.39,\ V_2 = 0.07,\ V_3 = 0.34\ \text{pu}}$
+:::remember **V_i = 1 − Z_ik·I_f, I_f = 1/(Z_kk + Z_f).**
 ```
 
 The bus nearest the fault in the electrical sense (largest transfer impedance to bus 2) drops the most. Here that is bus 3, with $Z_{32} = 0.066$.
@@ -11366,11 +11660,13 @@ The bus nearest the fault in the electrical sense (largest transfer impedance to
 Using the same $Z_{bus}$, find which bus has the highest fault level and its bolted fault current.
 :::given diagonals $Z_{11} = 0.059$, $Z_{22} = 0.093$, $Z_{33} = 0.110$ pu
 :::find the strongest bus
+:::idea The diagonal is the Thevenin impedance of the bus.
 :::step Fault current $= 1/Z_{kk}$, so the smallest diagonal wins
 $Z_{11} = 0.059$
 :::step $I_f = 1/0.059$
 $\approx 17$ pu
 :::answer $\ans{\text{bus 1, about 17 pu}}$
+:::remember **Smallest Z_kk = strongest bus.**
 ```
 
 ## How the exam asks it
@@ -11468,6 +11764,7 @@ The same holds for currents.
 A 4-wire supply has only phase a loaded: $\given{I_a = 30\angle0^\circ\ \text{A}}$, $\given{I_b = I_c = 0}$. Find the sequence currents and the neutral current.
 :::given $I_a = 30\angle0^\circ$ A, $I_b = I_c = 0$
 :::find $I_0$, $I_1$, $I_2$ and $I_n$
+:::idea A single current is split into three equal parts: forward, backward and all in step.
 :::step $I_0 = \frac13(30 + 0 + 0)$
 $10$ A
 :::step $I_1 = \frac13(30 + a\cdot0 + a^2\cdot0)$
@@ -11477,6 +11774,7 @@ $10$ A
 :::step Neutral $= 3I_0$
 $30$ A (all of phase a''s current returns by the neutral)
 :::answer $\ans{I_0 = I_1 = I_2 = 10\angle0^\circ\ \text{A}}$
+:::remember **One phase only: I₀ = I₁ = I₂ = I/3; neutral 3I₀.**
 ```
 
 Equal sequence currents is the fingerprint of a **single line-to-ground** fault (topic 3), which is exactly "current in one phase only".
@@ -11485,6 +11783,7 @@ Equal sequence currents is the fingerprint of a **single line-to-ground** fault 
 A supply loses phase c: $\given{V_a = 1\angle0^\circ}$, $\given{V_b = 1\angle-120^\circ}$, $\given{V_c = 0}$ pu. Find its sequence components.
 :::given $V_a = 1$, $V_b = a^2$, $V_c = 0$ pu
 :::find $V_0$, $V_1$, $V_2$
+:::idea Use 1 + a + a² = 0 and a³ = 1; then the sums fold up.
 :::step $V_0 = \frac13(1 + a^2)$; and $1 + a^2 = -a$
 $\frac13\angle-60^\circ$ pu
 :::step $V_1 = \frac13(1 + a\cdot a^2)$
@@ -11492,6 +11791,7 @@ $\frac13(1 + 1) = 0.667\angle0^\circ$ pu
 :::step $V_2 = \frac13(1 + a^2\cdot a^2) = \frac13(1 + a)$; and $1 + a = -a^2$
 $\frac13\angle60^\circ$ pu
 :::answer $\ans{V_1 = 0.667,\ V_2 = 0.333\angle60^\circ,\ V_0 = 0.333\angle-60^\circ\ \text{pu}}$
+:::remember **Lost phase: ⅔ forward, ⅓ backward, ⅓ zero.**
 ```
 
 Check by adding back for phase a: $0.667 + 0.333\angle60^\circ + 0.333\angle-60^\circ = 0.667 + 0.333 = 1$ ✓. A motor fed from such a supply sees a large negative-sequence voltage, which drives a backward-turning field and overheats the rotor. That is why motors have negative-sequence (phase-loss) protection.
@@ -11500,11 +11800,13 @@ Check by adding back for phase a: $0.667 + 0.333\angle60^\circ + 0.333\angle-60^
 A balanced set of bus voltages is shifted in phase by a small angle $\Delta\theta$, magnitudes unchanged. Find the zero-sequence component before and after.
 :::given a balanced set, all three turned by the same $\Delta\theta$
 :::find $V_0$ before and after
+:::idea If all three turn alike, the picture stays the same.
 :::step Before: balanced, so $V_a + V_b + V_c = 0$
 $V_0 = 0$
 :::step After: still three equal phasors 120° apart (all turned by the same angle)
 $V_0 = 0$
 :::answer $\ans{V_0 = 0}$ both times: only unequal sizes or unequal angle gaps create $V_0$ and $V_2$
+:::remember **Balanced → no zero and no negative part.**
 ```
 
 ## Power in terms of sequence components
@@ -11649,22 +11951,26 @@ $$Z_s = \frac{Z_0 + 2Z_1}{3}, \qquad Z_m = \frac{Z_0 - Z_1}{3}$$
 A transposed line has $\given{X_s = 0.4\ \Omega/\text{km}}$ and $\given{X_m = 0.1\ \Omega/\text{km}}$. Find $X_1$ and $X_0$.
 :::given $X_s = 0.4$, $X_m = 0.1\ \Omega$/km
 :::find $X_1$ and $X_0$
+:::idea In balance the neighbours'' currents add up to minus one''s own, so they help. In step, they all hinder.
 :::step $X_1 = 0.4 - 0.1$
 $0.3\ \Omega$/km
 :::step $X_0 = 0.4 + 2\times0.1$
 $0.6\ \Omega$/km
 :::answer $\ans{X_1 = 0.3,\ X_0 = 0.6\ \Omega/\text{km}}$
+:::remember **X₁ = X_s − X_m, X₀ = X_s + 2X_m.**
 ```
 
 ```example Back from sequence to phase values
 A line has $\given{Z_1 = 15\ \Omega}$ and $\given{Z_0 = 48\ \Omega}$. Find $Z_s$ and $Z_m$.
 :::given $Z_1 = 15$, $Z_0 = 48\ \Omega$
 :::find $Z_s$ and $Z_m$
+:::idea The same two lines, turned round.
 :::step $Z_0 - Z_1 = 3Z_m$, so $Z_m = (48 - 15)/3$
 $11\ \Omega$
 :::step $Z_s = Z_1 + Z_m = 15 + 11$
 $26\ \Omega$
 :::answer $\ans{Z_s = 26\ \Omega,\ Z_m = 11\ \Omega}$
+:::remember **Z_m = (Z₀ − Z₁)/3.**
 ```
 
 ## Synchronous machines
@@ -11826,6 +12132,7 @@ $$I_1 = I_2 = I_0 = \frac{E}{Z_1 + Z_2 + Z_0 + 3Z_f}, \qquad I_f = I_a = 3I_1 = 
 A $\given{125\ \text{MVA}}$, $\given{15.5\ \text{kV}}$ generator has $\given{X_1 = 0.1}$, $\given{X_2 = 0.05}$, $\given{X_0 = 0.01}$ pu and its neutral is grounded through $\given{X_n = 0.01\ \text{pu}}$. It is unloaded at rated voltage. Find the LG fault current at its terminals.
 :::given $X_1 = 0.1$, $X_2 = 0.05$, $X_0 = 0.01$, $X_n = 0.01$ pu; 125 MVA, 15.5 kV
 :::find $I_f$ in kA
+:::idea At an earth fault all three networks lie in series. The neutral impedance carries three times I₀.
 :::step Zero-sequence path includes $3X_n$: $0.01 + 0.03$
 $0.04$
 :::step Total: $0.1 + 0.05 + 0.04$
@@ -11837,6 +12144,7 @@ $4.656$ kA
 :::step Multiply
 $15.79\times4.656 = 73.5$ kA
 :::answer $\ans{I_f \approx 73.5\ \text{kA}}$
+:::remember **LG: I_f = 3E/(X₁ + X₂ + X₀ + 3X_n).**
 ```
 
 ## Line-to-line (LL) fault between phases b and c
@@ -11878,6 +12186,7 @@ The split of $I_1$ between $I_2$ and $I_0$ is the ordinary current-divider rule:
 A solidly grounded generator has $\given{X_1 = X_2 = 0.2}$ and $\given{X_0 = 0.05}$ pu, with $\given{E = 1}$. Find the sequence currents and the ground current for a bolted LLG fault.
 :::given $X_1 = X_2 = 0.2$, $X_0 = 0.05$ pu
 :::find $I_1$, $I_2$, $I_0$ and $I_n$
+:::idea Here negative and zero network lie side by side behind the positive one.
 :::step $X_2 \parallel X_0 = \dfrac{0.2\times0.05}{0.25}$
 $0.04$
 :::step $I_1 = 1/(0.2 + 0.04)$
@@ -11889,6 +12198,7 @@ $0$ ✓
 :::step Ground current $3I_0$
 $10$ pu
 :::answer $\ans{I_1 = 4.17,\ I_2 = -0.83,\ I_0 = -3.33\ \text{pu};\ I_n = 10\ \text{pu}}$ (each faulted phase carries about 6.6 pu)
+:::remember **LLG: I₁ = E/(X₁ + X₂∥X₀), ground 3I₀.**
 ```
 
 ## Recognising the fault from sequence currents
@@ -11906,11 +12216,13 @@ $10$ pu
 A fault gives $\given{I_1 = j1.5}$, $\given{I_2 = -j0.5}$ and $\given{I_0 = -j1}$ pu. Find the type of fault.
 :::given $I_1 = j1.5$, $I_2 = -j0.5$, $I_0 = -j1$ pu
 :::find the fault type
+:::idea Look at I₀ first: none → no earth. Then: all equal, or do they add up to zero?
 :::step Sum
 $j1.5 - j0.5 - j1 = 0$
 :::step All three non-zero
 not LG (unequal), not LL ($I_0 \ne 0$)
 :::answer $\ans{\text{LLG}}$
+:::remember **LG: equal. LL: I₁ = −I₂. LLG: sum zero, all there.**
 ```
 
 ## Comparing fault currents at a generator terminal
@@ -11919,6 +12231,7 @@ not LG (unequal), not LL ($I_0 \ne 0$)
 A solidly grounded generator has $\given{X_1 = X_2 = 0.2}$ and $\given{X_0 = 0.05}$ pu, with $\given{E = 1}$. Find the 3-phase, LG and LL fault currents at its terminals.
 :::given $X_1 = X_2 = 0.2$, $X_0 = 0.05$ pu
 :::find the three fault currents
+:::idea At the generator itself X₀ is very small, so the earth fault is the worst one.
 :::step 3-phase: $1/0.2$
 $5$ pu
 :::step LG: $3/(0.2 + 0.2 + 0.05)$
@@ -11926,6 +12239,7 @@ $3/0.45 = 6.67$ pu
 :::step LL: $\sqrt3/(0.2 + 0.2)$
 $1.732/0.4 = 4.33$ pu
 :::answer $\ans{\text{LG } 6.67 > \text{3-phase } 5 > \text{LL } 4.33\ \text{pu}}$
+:::remember **LL = 0.866 × 3-phase (X₁ = X₂). LG larger if X₀ < X₁.**
 ```
 
 **Why the LG fault wins at a generator.** Compare $3/(X_1 + X_2 + X_0)$ with $1/X_1$. With $X_1 = X_2$, the LG fault is bigger whenever $X_0 < X_1$, and a machine''s $X_0$ is very small (its zero-sequence fields cancel). That is why generator neutrals are grounded through a reactance or resistance: it adds $3Z_n$ to $X_0$ and brings the LG current down. Out on a line it is the other way round, because a line''s $Z_0$ is large.
@@ -12032,11 +12346,13 @@ Why care where the neutral sits? Because the insulation of every phase is built 
 An ungrounded $\given{11\ \text{kV}}$ system has an earth fault on one phase. Find the voltage to earth of the healthy phases.
 :::given 11 kV line voltage, neutral not grounded
 :::find voltage of healthy phases to earth
+:::idea The faulted phase pulls earth up to itself. The other two are now a full line voltage away from earth.
 :::step Normal phase-to-earth voltage $11/\sqrt3$
 $6.35$ kV
 :::step After the fault each healthy phase sits at line voltage
 $\sqrt3\times6.35 = 11$ kV
 :::answer $\ans{11\ \text{kV}}$, so the insulation of every phase must stand full line voltage, not 6.35 kV.
+:::remember **Ungrounded: × √3.**
 ```
 
 **2. Arcing ground.** With the neutral free, the only path for earth-fault current is the line''s capacitance to earth. That current is small, so the arc at the fault goes out at a current zero. But the capacitances are left charged, the voltage across the gap builds up again, and the arc restrikes. Each strike-and-quench cycle can leave more charge behind, like pushing a swing in time with its motion, and transient overvoltages of 5 to 6 times normal can build up.
@@ -12080,6 +12396,7 @@ $C$ = capacitance of each line to earth. Equivalently, $X_L = \dfrac{1}{3\omega 
 A $\given{50\ \text{Hz}}$ line has a capacitance to earth of $\given{1\ \mu\text{F}}$ per phase. Find the inductance of the Peterson coil.
 :::given $f = 50$ Hz, $C = 1\ \mu$F per phase
 :::find $L$
+:::idea The coil draws just as much lagging current as the line''s capacitors lead.
 :::step $\omega^2 = (314)^2$
 $98\,596$
 :::step $3\omega^2C = 3\times98\,596\times10^{-6}$
@@ -12087,6 +12404,7 @@ $0.2958$
 :::step $L = 1/0.2958$
 $3.38$ H
 :::answer $\ans{L \approx 3.4\ \text{H}}$. Then the fault current is almost zero and the arc puts itself out.
+:::remember **ωL = 1/(3ωC).**
 ```
 
 ```remember
@@ -12242,6 +12560,7 @@ Using PSM instead of amperes lets one printed curve serve every relay, whatever 
 A relay rated $\given{5\ \text{A}}$ has a plug setting of $\given{125\ \%}$ on a CT of ratio $\given{400/5}$. The fault current is $\given{4000\ \text{A}}$. Find the PSM.
 :::given relay 5 A, plug setting 125 %, CT 400/5, $I_f = 4000$ A
 :::find PSM
+:::idea How many times its own setting does the relay see?
 :::step Relay current setting
 $5\times1.25 = 6.25$ A
 :::step Fault current in the relay coil
@@ -12249,6 +12568,7 @@ $4000\times\dfrac{5}{400} = 50$ A
 :::step PSM
 $\dfrac{50}{6.25} = 8$
 :::answer $\ans{\text{PSM} = 8}$. Read the time at PSM 8 from the relay curve and multiply by the TSM.
+:::remember **PSM = I_f × CT/(setting).**
 ```
 
 The standard (normal inverse) IDMT curve is the formula form of that printed curve:
@@ -12263,6 +12583,7 @@ The small power 0.02 makes the curve flatten at high PSM: $8^{0.02}$ is only 1.0
 Continue the last example: PSM $\given{= 8}$ and TMS $\given{= 0.2}$. Find the operating time.
 :::given PSM 8, TMS 0.2
 :::find $t$
+:::idea The more it is over the limit, the sooner it trips.
 :::step $8^{0.02} = e^{0.02\ln8}$
 $1.0425$
 :::step Time at TMS 1: $0.14/(1.0425 - 1)$
@@ -12270,6 +12591,7 @@ $3.30$ s
 :::step Multiply by TMS
 $0.2\times3.30 = 0.66$ s
 :::answer $\ans{t \approx 0.66\ \text{s}}$
+:::remember **t = TMS·0.14/(PSM^0.02 − 1).**
 ```
 
 ## Types of relays by operating principle
@@ -12331,6 +12653,7 @@ The **grading margin** (about 0.3–0.5 s) must cover: the downstream breaker''s
 A radial feeder A–B–C–D has relays R1 at A, R2 at B and R3 at C. R3 is set to trip in $\given{0.2\ \text{s}}$ for a fault beyond C. Use a grading margin of $\given{0.4\ \text{s}}$. Find the settings of R2 and R1 for that fault, and say what happens if R3''s breaker fails.
 :::given R3 time 0.2 s, margin 0.4 s
 :::find times of R2 and R1
+:::idea The relay nearest the fault goes first; each one nearer the source waits a little longer.
 :::step R2 waits one margin longer
 $0.2 + 0.4 = 0.6$ s
 :::step R1 waits one more margin
@@ -12338,6 +12661,7 @@ $0.6 + 0.4 = 1.0$ s
 :::step If C''s breaker fails
 R2 trips at 0.6 s, losing only section B–C as well
 :::answer $\ans{R2 = 0.6\ \text{s},\ R1 = 1.0\ \text{s}}$. Each relay is the back-up of the one below it.
+:::remember **Add 0.4 s per step toward the source.** Drawback: slowest where the current is largest.
 ```
 
 The price of grading is speed: the relay nearest the source, where fault current is largest, is the slowest. Inverse relays soften this, because the larger current near the source makes them faster.
@@ -12503,11 +12827,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 A line has impedance $\given{0.4\ \text{pu}}$, and $\given{E = 1\ \text{pu}}$. Compare (a) a strong source, $\given{Z_s = 0.1}$, with a fault at the far end, and (b) a weak source, $\given{Z_s = 0.4}$, with a fault one quarter of the way along.
 :::given line 0.4 pu, $E = 1$; (a) $Z_s = 0.1$, fault at 100 %; (b) $Z_s = 0.4$, fault at 25 %
 :::find the fault current in each case
+:::idea Current alone cannot tell where the fault is; it depends on the source as well.
 :::step (a) $1/(0.1 + 0.4)$
 $2$ pu
 :::step (b) $1/(0.4 + 0.1)$
 $2$ pu
 :::answer $\ans{\text{both } 2\ \text{pu}}$. An overcurrent relay sees the same current for faults 75 % of a line apart.
+:::remember **V/I shows the distance, I does not.**
 ```
 
 A **distance relay** measures the **impedance** from the relay to the fault. At the relay, the voltage is the drop along the line up to the fault: $V = I\cdot zx$ (for a solid fault). Divide by $I$ and the source disappears:
@@ -12531,11 +12857,13 @@ Because $Z = V/I$ does not depend on source strength, the reach stays fixed. Nor
 A lossless line has reactance $\given{0.2\ \text{pu}}$. The relay at the generator bus is set to cover $\given{80\ \%}$ of the line. The generator voltage is $\given{1\ \text{pu}}$, with no source at the far end. Find the smallest fault current (solid 3-phase fault) for which the relay operates.
 :::given $X = 0.2$ pu, reach 80 %, $V = 1$ pu
 :::find threshold fault current
+:::idea At the edge of its reach the relay sees V/I = 0.16. More current means nearer.
 :::step Reach of the relay
 $0.8\times0.2 = 0.16$ pu
 :::step Fault exactly at the reach point: current
 $I = \dfrac{V}{X_{reach}} = \dfrac{1}{0.16} = 6.25$ pu
 :::answer $\ans{6.25\ \text{pu}}$. A fault inside the reach gives more current and the relay operates; a fault beyond gives less.
+:::remember **I = V/(0.8X).**
 ```
 
 ## The R–X diagram
@@ -12568,6 +12896,7 @@ A real fault often has an arc, or a path through a tower and its footing to eart
 A mho relay has reach $\given{8\ \Omega}$ at $\given{75^\circ}$. A fault occurs at $\given{5\ \Omega}$ along the line (same angle), through an arc of $\given{4\ \Omega}$. Does the mho relay operate? Would a reactance relay set to the same reactance operate?
 :::given $Z_{set} = 8\angle75^\circ\ \Omega$, fault at $5\angle75^\circ\ \Omega$, $R_f = 4\ \Omega$
 :::find mho and reactance decisions
+:::idea The arc adds resistance and pushes the point sideways, out of the mho''s circle. The reactance relay looks only at the height.
 :::step Fault impedance: $5\cos75^\circ + j5\sin75^\circ$
 $1.29 + j4.83\ \Omega$
 :::step Add arc resistance
@@ -12577,6 +12906,7 @@ $\sqrt{4.25^2 + 0.97^2} = 4.37 > 4$: outside
 :::step Reactance setting $8\sin75^\circ$
 $7.73\ \Omega > 4.83$: inside
 :::answer $\ans{\text{mho does not operate; reactance relay operates}}$
+:::remember **Short line, much arc: reactance relay. Long line: mho.**
 ```
 
 ```watchout
@@ -12602,6 +12932,7 @@ Zone 2''s delay is the same idea as grading in note 01: it reaches into the next
 Line AB is $\given{10\ \Omega}$, the next line BC is $\given{8\ \Omega}$, and the line after that, CD, is $\given{8\ \Omega}$. Set the zones of the relay at A using 80 % for zone 1, AB + 50 % of BC for zone 2, and AB + BC + 25 % of CD for zone 3.
 :::given AB 10 Ω, BC 8 Ω, CD 8 Ω
 :::find reach of zones 1, 2, 3
+:::idea Zone 1 stops short of the end, to be sure it is on its own line. The later zones reach farther and wait.
 :::step Zone 1: $0.8\times10$
 $8\ \Omega$, instant
 :::step Zone 2: $10 + 0.5\times8$
@@ -12609,6 +12940,7 @@ $14\ \Omega$, about 0.3 s
 :::step Zone 3: $10 + 8 + 0.25\times8$
 $20\ \Omega$, about 1 s
 :::answer $\ans{8\ \Omega,\ 14\ \Omega,\ 20\ \Omega}$
+:::remember **80 %, then + 50 % of the next, then beyond it.**
 ```
 
 Zone 1 at the two ends overlap in the middle of the line, so the middle of every line gets instant tripping from both ends. The ends (last 10–20 %) are cleared by zone 2 of the far relay, unless a **carrier (pilot) scheme** is used to speed it up.
@@ -12690,11 +13022,13 @@ This is why differential protection is so selective: a fault outside the unit, h
 An alternator winding has an internal high-resistance earth fault. Current at the line end is $\given{250\ \text{A}}$ and at the neutral end $\given{220\ \text{A}}$ (both in phase). CTs of ratio $\given{400/5\ \text{A}}$ are fitted at both ends. Find the operating coil current.
 :::given $I_1 = 250$ A, $I_2 = 220$ A, CT 400/5
 :::find operating coil current
+:::idea What goes in must come out. The missing 30 A went to earth.
 :::step Difference of primary currents
 $250 - 220 = 30$ A
 :::step Refer to the CT secondary
 $30\times\dfrac{5}{400} = 0.375$ A
 :::answer $\ans{0.375\ \text{A}}$ flows in the operating coil.
+:::remember **Operating coil = (I₁ − I₂) × CT.**
 ```
 
 ### The percentage (biased) differential relay
@@ -12713,11 +13047,13 @@ Trip when $\quad |I_1 - I_2| > k\cdot\dfrac{|I_1 + I_2|}{2}$, $\quad k$ = bias (
 A biased differential relay has a slope of $\given{30\ \%}$. On the CT secondary side, case (a) a through-fault gives $\given{I_1 = 10\ \text{A}}$, $\given{I_2 = 9\ \text{A}}$ (CT error); case (b) an internal fault gives $\given{I_1 = 10\ \text{A}}$, $\given{I_2 = 2\ \text{A}}$. Decide in each case.
 :::given slope 0.3; (a) 10 A and 9 A; (b) 10 A and 2 A
 :::find trip or not
+:::idea The larger the current passing through, the more error the CTs make. So the relay demands more difference.
 :::step (a) operate $10 - 9$, restraint $(10 + 9)/2$
 $1$ A against $0.3\times9.5 = 2.85$ A: no trip
 :::step (b) operate $10 - 2$, restraint $(10 + 2)/2$
 $8$ A against $0.3\times6 = 1.8$ A: trip
 :::answer $\ans{\text{(a) stays stable, (b) trips}}$
+:::remember **Trip if |I₁ − I₂| > k(I₁ + I₂)/2.**
 ```
 
 ```remember
@@ -12748,11 +13084,13 @@ This follows from chapter 14: in an LL fault the faulted-phase current is $I_b =
 A negative sequence relay has a plug setting of $\given{0.2\ \text{A}}$ on a CT of ratio $\given{5:1}$. Find the smallest line-to-line fault current that operates it.
 :::given setting 0.2 A, CT 5:1
 :::find smallest LL fault current
+:::idea First back to the primary, then from I₂ to the fault current.
 :::step Primary negative-sequence current needed
 $0.2\times5 = 1$ A
 :::step For an LL fault $I_f = \sqrt3|I_2|$
 $\sqrt3\times1 = 1.732$ A
 :::answer $\ans{1.732\ \text{A}}$
+:::remember **LL: I_f = √3·I₂.**
 ```
 
 **Loss of excitation:** when the field fails, the internal emf collapses. The machine keeps turning, so it runs as an induction generator and draws large reactive power from the grid instead of supplying it. Drawing reactive power means the current now leads the terminal voltage, so $V/I$ moves into the **negative reactance** region of the R–X plane. An **offset mho relay** (a mho circle shifted down along the −X axis, usually by about $X''_d/2$) waits there. The offset keeps the circle away from the origin, so ordinary faults and swings near the origin do not enter it. This is the most common relay for loss of field.
@@ -12782,6 +13120,7 @@ That is why the rule is: **CTs in delta on the star side, and in star on the del
 A $\given{33/11\ \text{kV}}$ delta-star transformer has CTs of ratio $\given{500/5}$ on its 33 kV (delta) side, connected in star. Find the ratio of the CTs on the 11 kV (star) side, which are connected in delta.
 :::given 33/11 kV, delta–star; 33 kV CTs 500/5 in star
 :::find ratio of 11 kV CTs
+:::idea The CTs must undo the transformer''s 30°: star side gets delta CTs. These give √3 times as much, so take √3 less.
 :::step Line current on 11 kV side when 33 kV side carries 500 A: $500\times33/11$
 $1500$ A
 :::step Delta-connected CTs: line output $= \sqrt3\times$ CT secondary; it must equal 5 A
@@ -12789,6 +13128,7 @@ CT secondary $= 5/\sqrt3 = 2.887$ A
 :::step Ratio
 $1500 : 2.887$
 :::answer $\ans{1500 : 5/\sqrt3\ \ (\approx 520:1)}$
+:::remember **Delta CTs: 5/√3 A.**
 ```
 
 **4. Magnetising inrush.** When a transformer is switched on, the core flux cannot jump. If the switch closes near a voltage zero, the flux has to swing to about twice its normal peak (plus any flux left over from the last switch-off) to follow the voltage. The core saturates deeply, and the primary draws a huge, peaky current for a few cycles: often many times full-load current. It flows only in the primary, so the differential relay sees it as an internal fault.
@@ -13002,6 +13342,7 @@ The average form is the peak ($2V_m$) divided by the time to reach it ($\pi\sqrt
 The inductance up to the breaker is $\given{L = 6\ \text{mH}}$ and the stray capacitance is $\given{C = 0.01\ \mu\text{F}}$. Find the natural frequency of the restriking voltage.
 :::given $L = 6$ mH, $C = 0.01\ \mu$F
 :::find $f_n$
+:::idea When the arc goes out, the energy swings between the line''s L and the small C, very quickly.
 :::step Product $LC$
 $6\times10^{-3}\times0.01\times10^{-6} = 6\times10^{-11}$
 :::step $\sqrt{LC}$
@@ -13009,12 +13350,14 @@ $7.75\times10^{-6}$ s
 :::step $f_n = 1/(2\pi\sqrt{LC})$
 $\dfrac{1}{2\pi\times7.75\times10^{-6}} = 20.5$ kHz
 :::answer $\ans{f_n \approx 20.5\ \text{kHz}}$
+:::remember **f = 1/(2π√(LC)).**
 ```
 
 ```example Peak TRV and RRRV
 Use the same $\given{L = 6\ \text{mH}}$ and $\given{C = 0.01\ \mu\text{F}}$ on a $\given{132\ \text{kV}}$ system. Find the peak restriking voltage, the time to reach it, and the average and maximum RRRV.
 :::given $\sqrt{LC} = 7.75\ \mu$s, 132 kV line
 :::find peak TRV, time, RRRV
+:::idea The voltage swings over its goal and reaches twice the peak. How steeply it climbs decides whether the arc comes back.
 :::step Peak phase voltage $V_m = 132\times\sqrt2/\sqrt3$
 $107.8$ kV
 :::step Peak TRV $= 2V_m$
@@ -13026,6 +13369,7 @@ $8.87$ kV/µs
 :::step Maximum RRRV $= V_m/\sqrt{LC} = 107.8/7.75$
 $13.9$ kV/µs
 :::answer $\ans{215.6\ \text{kV in } 24.3\ \mu\text{s};\ \text{RRRV } 8.9\ \text{(average)},\ 13.9\ \text{kV}/\mu\text{s (max)}}$
+:::remember **TRV = 2V_m, after π√(LC).** Phase peak!
 ```
 
 **Resistance switching** tames the TRV: a resistor connected across the contacts damps the $LC$ ringing, so the voltage rises more slowly and overshoots less. With $R = \frac12\sqrt{L/C}$ the ringing is critically damped and the overshoot disappears. For the circuit above, $\sqrt{L/C} = \sqrt{6\times10^{-3}/10^{-8}} = 775\ \Omega$, so $R \approx 387\ \Omega$.
@@ -13049,6 +13393,7 @@ Because $L$ (a transformer''s magnetising inductance) is large and $C$ is small,
 A breaker chops a magnetising current of $\given{2\ \text{A}}$. The magnetising inductance is $\given{10\ \text{H}}$ and the stray capacitance $\given{0.01\ \mu\text{F}}$. Find the voltage across the contacts.
 :::given $i = 2$ A, $L = 10$ H, $C = 0.01\ \mu$F
 :::find $V$
+:::idea The current is cut off before zero. Its energy in the coil has nowhere to go but into the tiny C.
 :::step $L/C = 10/10^{-8}$
 $10^9\ \Omega^2$
 :::step $\sqrt{L/C}$
@@ -13056,6 +13401,7 @@ $31\,623\ \Omega$
 :::step $V = 2\times31\,623$
 $63.2$ kV
 :::answer $\ans{V \approx 63\ \text{kV}}$ from just 2 A
+:::remember **½Li² = ½CV² → V = i√(L/C).** Cure: opening resistor.
 ```
 
 ![Current chopping: the current is forced to zero early and the inductor''s energy rings into C](fig:c-ps16-chop)
@@ -13286,9 +13632,11 @@ Why low resistivity? A fuse that conducts well can be thin for a given rating, s
 A fuse rated $\given{10\ \text{A}}$ melts only when the current reaches $\given{14\ \text{A}}$. Find its fusing factor.
 :::given rating 10 A, minimum fusing current 14 A
 :::find fusing factor
+:::idea How much more than its rating does it take until the wire melts?
 :::step $14/10$
 $1.4$
 :::answer $\ans{1.4}$. It carries its rated current safely and blows on a 40 % overload.
+:::remember **Fusing factor = melting/rated, always above 1.**
 ```
 
 ## Isolators and earthing switches
@@ -13416,9 +13764,11 @@ Rough rule: asymmetrical breaking current ≈ 1.2–1.4 × symmetrical.
 At contact separation the AC component is $\given{20\ \text{kA}}$ rms and the DC component is $\given{15\ \text{kA}}$. Find the asymmetrical breaking current.
 :::given $I_{ac} = 20$ kA, $I_{dc} = 15$ kA
 :::find $I_{asym}$
+:::idea Steady and swinging parts heat independently, so add their squares.
 :::step $\sqrt{20^2 + 15^2} = \sqrt{625}$
 $25$ kA
 :::answer $\ans{I_{asym} = 25\ \text{kA}}$, which is 1.25 times the symmetrical value
+:::remember **√(I_ac² + I_dc²).**
 ```
 
 ## 2. Making capacity
@@ -13452,6 +13802,7 @@ The rms current the breaker can carry continuously without overheating, e.g. 120
 A 3-phase, $\given{33\ \text{kV}}$ oil circuit breaker is rated $\given{1200\ \text{A}}$, $\given{2000\ \text{MVA}}$, $\given{3\ \text{s}}$. Find the rated normal current, symmetrical breaking current, making current and short-time rating.
 :::given 33 kV, 1200 A, 2000 MVA, 3 s
 :::find the four ratings
+:::idea One MVA figure gives all: breaking current, then making current.
 :::step Rated normal current (directly from the nameplate)
 $1200$ A
 :::step Symmetrical breaking current $= \text{MVA}/(\sqrt3V)$
@@ -13461,6 +13812,7 @@ $2.55\times35 = 89.3$ kA (peak)
 :::step Short-time rating
 $35$ kA for $3$ s
 :::answer $\ans{\text{normal } 1200\ \text{A};\ \text{breaking } 35\ \text{kA rms};\ \text{making } 89.3\ \text{kA peak};\ 35\ \text{kA for } 3\ \text{s}}$
+:::remember **I = MVA/(√3V), making 2.55 ×.**
 ```
 
 ```watchout
@@ -13481,6 +13833,7 @@ The breaker at that bus must have breaking capacity **at least** this value.
 The base is $\given{100\ \text{MVA}}$, the Thevenin reactance at the bus is $\given{0.05\ \text{pu}}$ and the voltage is $\given{33\ \text{kV}}$. Find the breaking capacity and breaking current needed.
 :::given base 100 MVA, $X_{th} = 0.05$ pu, 33 kV
 :::find breaking capacity and current
+:::idea Find the fault level first; the breaker must be at least as strong.
 :::step Fault MVA $= 100/0.05$
 $2000$ MVA
 :::step Breaking current $= 2000/(\sqrt3\times33)$
@@ -13488,6 +13841,7 @@ $35$ kA
 :::step Making current needed $= 2.55\times35$
 $89.3$ kA peak
 :::answer $\ans{\text{at least } 2000\ \text{MVA } (35\ \text{kA})}$, which the nameplate breaker above just meets
+:::remember **MVA = S_B/X_th.**
 ```
 
 ## How the exam asks it
@@ -13537,6 +13891,7 @@ The line''s reactance grows with its length ($X = \omega L \times$ length). Doub
 A 132 kV, three-phase cable has $\given{C = 0.3\ \mu\text{F/km}}$ per phase. Find the charging current per kilometre, and for a 100 km run.
 :::given $V_L = 132$ kV, $C = 0.3\ \mu$F/km, $f = 50$ Hz
 :::find $I_c$ per km and for 100 km
+:::idea AC must fill and empty the cable 100 times a second; DC fills it once.
 :::step Phase voltage
 $V_{ph} = 132/\sqrt3 = 76.2$ kV
 :::step Charging current per km, $I_c = \omega C V_{ph}$
@@ -13544,6 +13899,7 @@ $314.16 \times 0.3\times10^{-6} \times 76\,200 = 7.18$ A/km
 :::step For 100 km
 $7.18 \times 100 = 718$ A
 :::answer $\ans{I_c \approx 718\ \text{A}}$ for 100 km. A cable of this size may be rated for about this much, so a 100 km AC cable is full of charging current before it delivers anything. As DC, the same cable carries no charging current at all.
+:::remember **Long cable → DC.**
 ```
 
 Think of a long garden hose made of stretchy rubber. If you push water back and forth through it (AC), much of your effort goes into swelling and shrinking the hose walls, and little water comes out of the far end. If you push steadily (DC), the walls swell once and then every bit of push moves water.
@@ -13592,11 +13948,13 @@ Plot both against distance and you get two straight lines. AC starts lower but c
 To see the idea with round, made-up figures: an AC link costs $\given{200 + 1.0\,d}$ crore and a DC link costs $\given{600 + 0.5\,d}$ crore, where $d$ is in km. Find the break-even distance.
 :::given AC: $200 + 1.0d$; DC: $600 + 0.5d$ (crore, $d$ in km)
 :::find $d$ where the costs are equal
+:::idea AC: cheap ends, dear line. DC: dear ends, cheap line. At some length they meet.
 :::step Set the costs equal
 $200 + 1.0d = 600 + 0.5d$
 :::step Solve
 $0.5d = 400 \Rightarrow d = 800$ km
 :::answer $\ans{d = 800\ \text{km}}$. Below it AC is cheaper, above it DC is cheaper.
+:::remember **Set both costs equal.**
 ```
 
 ```remember
@@ -13653,6 +14011,7 @@ $$V_d = 1.35V_L\cos\alpha - \frac{3}{\pi}\omega L_cI_d = 1.35V_L\cos\alpha - \fr
 A six-pulse rectifier is fed at $\given{V_L = 110\ \text{kV}}$, fires at $\given{\alpha = 15°}$, has commutating reactance $\given{X_c = 5\ \Omega}$ and carries $\given{I_d = 2\ \text{kA}}$. Find the DC output voltage and power.
 :::given $V_L = 110$ kV, $\alpha = 15°$, $X_c = 5\ \Omega$, $I_d = 2$ kA
 :::find $V_d$ and $P_d$
+:::idea The bridge gives 1.35 of the line voltage, less for firing late, less for the overlap.
 :::step No-load voltage at this α, $1.35V_L\cos\alpha$
 $1.35 \times 110 \times 0.9659 = 143.4$ kV
 :::step Overlap drop, $\frac{3}{\pi}X_cI_d$
@@ -13662,6 +14021,7 @@ $143.4 - 9.55 = 133.9$ kV
 :::step DC power
 $133.9 \times 2 = 267.8$ MW
 :::answer $\ans{V_d \approx 133.9\ \text{kV}, \; P_d \approx 268\ \text{MW}}$
+:::remember **V_d = 1.35V_L cos α − 3X_cI_d/π.**
 ```
 
 ### The inverter: same bridge, α beyond 90°
@@ -13745,6 +14105,7 @@ Each FACTS device grips one of the quantities in it.
 A line has $\given{X = 0.5\ \text{pu}}$, with $\given{V_1 = V_2 = 1\ \text{pu}}$ and $\given{\delta = 30°}$. A TCSC cancels 40 % of the reactance. Find the power before and after.
 :::given $X = 0.5$ pu, $V_1 = V_2 = 1$ pu, $\delta = 30°$, 40 % compensation
 :::find $P$ before and after
+:::idea Take away part of X, and the same angle carries more.
 :::step Before, $P = \frac{V_1V_2}{X}\sin\delta$
 $\frac{1 \times 1}{0.5} \times 0.5 = 1.0$ pu
 :::step New reactance
@@ -13752,6 +14113,7 @@ $X'' = 0.5 \times (1 - 0.4) = 0.3$ pu
 :::step After
 $\frac{1}{0.3} \times 0.5 = 1.67$ pu
 :::answer $\ans{P: 1.0 \to 1.67\ \text{pu}}$ at the same angle, so the line carries two-thirds more power with the same stability margin.
+:::remember **P ∝ 1/X: ÷ 0.6.**
 ```
 
 ```remember

@@ -32,12 +32,14 @@ $\mathbf J_d = \dfrac{\partial\mathbf D}{\partial t}$ = **displacement current d
 $\mathbf E = 10\sin(10^6t)$ V/m in air.
 :::find
 Peak displacement current density.
+:::idea A changing electric field acts like a current, though no charge moves. The faster it changes, the more.
 :::step $D = \varepsilon_0E$; $\dfrac{\partial D}{\partial t} = \varepsilon_0\times10\times10^6\cos(10^6t)$
 peak $= 8.854\times10^{-12}\times10^7$
 :::step Multiply
 $8.85\times10^{-5}$ A/m²
 :::answer
 About 88.5 µA/m².
+:::remember **J_d = ε dE/dt, peak ωεE.**
 ```
 
 ## Maxwell's equations

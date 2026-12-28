@@ -36,6 +36,7 @@ The 8085 has five hardware interrupt pins:
 Device A must have the highest priority and C the lowest. Each is joined to a maskable vectored interrupt pin. Which pins?
 :::given A highest, B middle, C lowest
 :::find a pin for each device
+:::idea The larger the number of the RST, the louder its voice.
 :::step Maskable, vectored pins in order of priority.
 RST 7.5 > RST 6.5 > RST 5.5
 :::step The highest device takes the highest pin.
@@ -44,6 +45,7 @@ A → RST 7.5
 B → RST 6.5, C → RST 5.5
 :::answer $\ans{A: RST 7.5,\ B: RST 6.5,\ C: RST 5.5}$
 Sense check: TRAP is left out because it cannot be masked.
+:::remember **TRAP > 7.5 > 6.5 > 5.5 > INTR.** TRAP cannot be switched off.
 ```
 
 ### When the processor looks at its request pins
@@ -86,6 +88,7 @@ So CS-bar = 0 only when every plain input line is 1 and every bubbled line is 0.
 In the figure, A15 goes in through a bubble and A14, A13, A12 go in directly. A11–A0 go to the chip. Find the address range.
 :::given A15 bubbled; A14, A13, A12 direct
 :::find address range of the chip
+:::idea The NAND says 0 only if all inputs are 1. The bubble turns A15, so it must be 0.
 :::step CS-bar = 0 needs every NAND input at 1.
 A15 = 0, A14 = 1, A13 = 1, A12 = 1
 :::step Write the top hex digit from A15 A14 A13 A12.
@@ -94,6 +97,7 @@ $0111 = 7$
 $000H$ to $FFFH$
 :::answer $\ans{7000H \text{ to } 7FFFH}$ (4 KB).
 Sense check: 12 free lines give $2^{12} = 4096$ addresses = 4 KB.
+:::remember **Fixed lines give the first digit, free lines 0…0 to F…F.**
 ```
 
 ### Decoding with a 3-to-8 decoder (74LS138)
@@ -104,6 +108,7 @@ A 3-line to 8-line decoder has three select inputs (I2 I1 I0), eight active-low 
 I2 = A15, I1 = A14, I0 = A13. E1 = A12, E2-bar = A11, E3-bar = IO/M-bar. The port is driven by output 5. Its other address lines are not used. Find its address.
 :::given I2 I1 I0 = A15 A14 A13, output 5
 :::find address of the port
+:::idea The decoder's output number is the code on its three select lines. Add what the enables ask for.
 :::step Output 5 is selected when I2 I1 I0 = 101.
 A15 = 1, A14 = 0, A13 = 1
 :::step Enables: E1 needs a 1, E2-bar needs a 0.
@@ -114,6 +119,7 @@ a memory-mapped port
 $1011\,0000\,0000\,0000$
 :::answer $\ans{B000H}$
 Sense check: IO/M-bar = 0 means it is used with memory instructions, so it has a 16-bit address.
+:::remember **Output 5 = 101. Write the bits in fours.**
 ```
 
 ```watchout
