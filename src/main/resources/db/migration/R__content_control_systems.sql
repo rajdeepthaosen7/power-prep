@@ -15877,39 +15877,59 @@ $\approx 0.241$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A linear time-invariant system initially at rest, when subjected to a unit-step input, gives a response $y(t) = te^{-t}$, $t 0$. The transfer function of...', 'A linear time-invariant system initially at rest, when subjected to a unit-step input, gives a response $y(t) = te^{-t}$, $t > 0$. The transfer function of the system is:
-', '**Idea used:** from a step response, $G(s) = Y(s) \div \tfrac1s = s\,Y(s)$ (see *Transfer function, poles, zeros, order and type → Worked example 2*).
+', '**Answer: (C) $\dfrac{s}{(s + 1)^2}$.**
 
-```example Working
-:::given $y(t) = te^{-t}$ for a unit step
-:::find $G(s)$
-:::step Transform the output. $\fx{te^{-at} \to \frac{1}{(s + a)^2}}$
-$Y(s) = \dfrac{1}{(s + 1)^2}$
-:::step Divide by $R(s) = 1/s$.
-$G(s) = s \times \dfrac{1}{(s + 1)^2} = \dfrac{s}{(s + 1)^2}$
-:::answer $\ans{G(s) = \dfrac{s}{(s + 1)^2}}$
+### The idea
+We know the answer of the system to a **step**. We want the system. In the $s$ world: output = system × input. So system = output ÷ input. The step is $\frac1s$, and dividing by $\frac1s$ means **multiplying by $s$**.
+
+```formula
+$$G(s) = \frac{Y(s)}{1/s} = s\,Y(s),\qquad te^{-at}\to\frac{1}{(s+a)^2}$$
 ```
 
-**Trap:** (A) is $Y(s)$ itself, the transform of the **step** response, not the transfer function.
+### This question, step by step
+1. $Y(s) = \dfrac{1}{(s+1)^2}$
+2. $G(s) = \dfrac{s}{(s+1)^2}$. Option **(C)**.
 
-**Answer: (C).** *(Our solution; GATE 2000 key not in the dump.)*
+**Check:** after a long time $te^{-t}\to0$, so the DC gain must be 0. $G(0) = 0$ ✓ Only (C) does this.
+
+### Why not the others
+- **(A)** is $Y(s)$ itself. It would be right if the input were an **impulse**. The trap.
+- **(B)** divides by $s$ in place of multiplying.
+- **(D)** has a single pole at −1, which cannot give $te^{-t}$.
+
+```remember
+Impulse response → $G(s)$ directly. **Step response → multiply by $s$.** Ramp response → multiply by $s^2$.
+```
+
+**Asked before (APSC):** Forest 2025 Q71.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2000-1-25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A linear time-invariant system initially at rest, when subjected to a unit-step input, gives a response $y(t) = te^{-t}$, $t 0$. The transfer function of...'), stem_md = 'A linear time-invariant system initially at rest, when subjected to a unit-step input, gives a response $y(t) = te^{-t}$, $t > 0$. The transfer function of the system is:
-', solution_md = '**Idea used:** from a step response, $G(s) = Y(s) \div \tfrac1s = s\,Y(s)$ (see *Transfer function, poles, zeros, order and type → Worked example 2*).
+', solution_md = '**Answer: (C) $\dfrac{s}{(s + 1)^2}$.**
 
-```example Working
-:::given $y(t) = te^{-t}$ for a unit step
-:::find $G(s)$
-:::step Transform the output. $\fx{te^{-at} \to \frac{1}{(s + a)^2}}$
-$Y(s) = \dfrac{1}{(s + 1)^2}$
-:::step Divide by $R(s) = 1/s$.
-$G(s) = s \times \dfrac{1}{(s + 1)^2} = \dfrac{s}{(s + 1)^2}$
-:::answer $\ans{G(s) = \dfrac{s}{(s + 1)^2}}$
+### The idea
+We know the answer of the system to a **step**. We want the system. In the $s$ world: output = system × input. So system = output ÷ input. The step is $\frac1s$, and dividing by $\frac1s$ means **multiplying by $s$**.
+
+```formula
+$$G(s) = \frac{Y(s)}{1/s} = s\,Y(s),\qquad te^{-at}\to\frac{1}{(s+a)^2}$$
 ```
 
-**Trap:** (A) is $Y(s)$ itself, the transform of the **step** response, not the transfer function.
+### This question, step by step
+1. $Y(s) = \dfrac{1}{(s+1)^2}$
+2. $G(s) = \dfrac{s}{(s+1)^2}$. Option **(C)**.
 
-**Answer: (C).** *(Our solution; GATE 2000 key not in the dump.)*
+**Check:** after a long time $te^{-t}\to0$, so the DC gain must be 0. $G(0) = 0$ ✓ Only (C) does this.
+
+### Why not the others
+- **(A)** is $Y(s)$ itself. It would be right if the input were an **impulse**. The trap.
+- **(B)** divides by $s$ in place of multiplying.
+- **(D)** has a single pole at −1, which cannot give $te^{-t}$.
+
+```remember
+Impulse response → $G(s)$ directly. **Step response → multiply by $s$.** Ramp response → multiply by $s^2$.
+```
+
+**Asked before (APSC):** Forest 2025 Q71.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2000-1-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '1.25', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15936,19 +15956,51 @@ $G(s) = s \times \dfrac{1}{(s + 1)^2} = \dfrac{s}{(s + 1)^2}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The transfer function of the system described by $\dfrac{d^2y}{dt^2} + \dfrac{dy}{dt} = \dfrac{du}{dt} + 2u$ with $u$ as input and $y$ as output is', 'The transfer function of the system described by $\dfrac{d^2y}{dt^2} + \dfrac{dy}{dt} = \dfrac{du}{dt} + 2u$ with $u$ as input and $y$ as output is
-', '**Idea used:** $d/dt \to s$ with zero initial conditions (see *Transfer function, poles, zeros, order and type → Worked example 1*).
+', '**Answer: (A) $\dfrac{(s + 2)}{(s^2 + s)}$.**
 
-Left: $(s^2 + s)Y(s)$. Right: $(s + 2)U(s)$. So $\dfrac{Y}{U} = \dfrac{s + 2}{s^2 + s}$.
+### The idea
+With nothing stored at the start, each $\dfrac{d}{dt}$ becomes an $s$. Then the equation is plain algebra, and the transfer function is output over input.
 
-**Answer: (A).** *(Our solution; GATE 2002 key not in the dump.)*
+### This question, step by step
+1. Left: $(s^2+s)Y$. Right: $(s+2)U$.
+2. $\dfrac{Y}{U} = \dfrac{s+2}{s^2+s}$. Option **(A)**.
+
+Short way: numbers beside the **output** go below, numbers beside the **input** go on top.
+
+### Why not the others
+- **(B)** writes $s+1$: it takes the $2u$ for $u$.
+- **(C)** forgets $\dfrac{du}{dt}$.
+- **(D)** multiplies $s$ and 2, where they are added.
+
+```remember
+$\dfrac{d}{dt}\to s$, $\dfrac{d^2}{dt^2}\to s^2$, zero initial conditions. **Output side below, input side above.**
+```
+
+**Asked before (APSC):** EI / PED 2024 Q51, the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2002-2-19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The transfer function of the system described by $\dfrac{d^2y}{dt^2} + \dfrac{dy}{dt} = \dfrac{du}{dt} + 2u$ with $u$ as input and $y$ as output is'), stem_md = 'The transfer function of the system described by $\dfrac{d^2y}{dt^2} + \dfrac{dy}{dt} = \dfrac{du}{dt} + 2u$ with $u$ as input and $y$ as output is
-', solution_md = '**Idea used:** $d/dt \to s$ with zero initial conditions (see *Transfer function, poles, zeros, order and type → Worked example 1*).
+', solution_md = '**Answer: (A) $\dfrac{(s + 2)}{(s^2 + s)}$.**
 
-Left: $(s^2 + s)Y(s)$. Right: $(s + 2)U(s)$. So $\dfrac{Y}{U} = \dfrac{s + 2}{s^2 + s}$.
+### The idea
+With nothing stored at the start, each $\dfrac{d}{dt}$ becomes an $s$. Then the equation is plain algebra, and the transfer function is output over input.
 
-**Answer: (A).** *(Our solution; GATE 2002 key not in the dump.)*
+### This question, step by step
+1. Left: $(s^2+s)Y$. Right: $(s+2)U$.
+2. $\dfrac{Y}{U} = \dfrac{s+2}{s^2+s}$. Option **(A)**.
+
+Short way: numbers beside the **output** go below, numbers beside the **input** go on top.
+
+### Why not the others
+- **(B)** writes $s+1$: it takes the $2u$ for $u$.
+- **(C)** forgets $\dfrac{du}{dt}$.
+- **(D)** multiplies $s$ and 2, where they are added.
+
+```remember
+$\dfrac{d}{dt}\to s$, $\dfrac{d^2}{dt^2}\to s^2$, zero initial conditions. **Output side below, input side above.**
+```
+
+**Asked before (APSC):** EI / PED 2024 Q51, the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2002-2-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '2.19', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15978,13 +16030,23 @@ Left: $(s^2 + s)Y(s)$. Right: $(s + 2)U(s)$. So $\dfrac{Y}{U} = \dfrac{s + 2}{s^
 $$\frac{d^2y(t)}{dt^2} + 4y(t) = 6r(t)$$
 
 The poles of this system are at
-', '**Idea used:** poles are the roots of the characteristic equation (see *Transfer function, poles, zeros, order and type → Worked example 4*).
+', '**Answer: (A) $+2j, -2j$.**
 
-$G(s) = \dfrac{6}{s^2 + 4}$; $s^2 + 4 = 0$ gives $s^2 = -4$, $s = \pm j2$. (Marginally stable: a steady oscillation at 2 rad/s.)
+### The idea
+This is a mass on a spring with **no friction**. There is $\frac{d^2y}{dt^2}$ (mass) and $4y$ (spring), but no $\frac{dy}{dt}$ (friction). Push it, and it swings for ever. A swing for ever means poles **on** the imaginary axis.
 
-**Trap:** $s^2 + 4 = 0$ is not $s = \pm 2$ (that would be $s^2 - 4 = 0$).
+### This question, step by step
+1. $(s^2+4)Y = 6R$, so $G = \dfrac{6}{s^2+4}$
+2. $s^2 = -4\Rightarrow s = \pm2j$. Option **(A)**.
 
-**Answer: (A).** *(Our solution; the official key is not in the dump yet.)*
+### Why not the others
+- **(B) ±2** solves $s^2 = +4$. The sign is lost. A pole at +2 would run away, and a spring does not do that.
+- **(D) ±4j** forgets the root: $\sqrt4 = 2$.
+- **(C) ±4** has both slips.
+
+```remember
+$s^2+\omega^2 = 0\to\pm j\omega$: a steady swing at $\omega$. $s^2-a^2 = 0\to\pm a$: unstable. The 6 on top does not touch the poles.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2020-10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider a linear time-invariant system whose input $r(t)$ and output $y(t)$ are related by the following differential equation: $$\frac{d^2y(t)}{dt^2} +...'), stem_md = 'Consider a linear time-invariant system whose input $r(t)$ and output $y(t)$ are related by the following differential equation:
@@ -15992,13 +16054,23 @@ $G(s) = \dfrac{6}{s^2 + 4}$; $s^2 + 4 = 0$ gives $s^2 = -4$, $s = \pm j2$. (Marg
 $$\frac{d^2y(t)}{dt^2} + 4y(t) = 6r(t)$$
 
 The poles of this system are at
-', solution_md = '**Idea used:** poles are the roots of the characteristic equation (see *Transfer function, poles, zeros, order and type → Worked example 4*).
+', solution_md = '**Answer: (A) $+2j, -2j$.**
 
-$G(s) = \dfrac{6}{s^2 + 4}$; $s^2 + 4 = 0$ gives $s^2 = -4$, $s = \pm j2$. (Marginally stable: a steady oscillation at 2 rad/s.)
+### The idea
+This is a mass on a spring with **no friction**. There is $\frac{d^2y}{dt^2}$ (mass) and $4y$ (spring), but no $\frac{dy}{dt}$ (friction). Push it, and it swings for ever. A swing for ever means poles **on** the imaginary axis.
 
-**Trap:** $s^2 + 4 = 0$ is not $s = \pm 2$ (that would be $s^2 - 4 = 0$).
+### This question, step by step
+1. $(s^2+4)Y = 6R$, so $G = \dfrac{6}{s^2+4}$
+2. $s^2 = -4\Rightarrow s = \pm2j$. Option **(A)**.
 
-**Answer: (A).** *(Our solution; the official key is not in the dump yet.)*
+### Why not the others
+- **(B) ±2** solves $s^2 = +4$. The sign is lost. A pole at +2 would run away, and a spring does not do that.
+- **(D) ±4j** forgets the root: $\sqrt4 = 2$.
+- **(C) ±4** has both slips.
+
+```remember
+$s^2+\omega^2 = 0\to\pm j\omega$: a steady swing at $\omega$. $s^2-a^2 = 0\to\pm a$: unstable. The 6 on top does not touch the poles.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2020-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '10', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16028,25 +16100,31 @@ $G(s) = \dfrac{6}{s^2 + 4}$; $s^2 + 4 = 0$ gives $s^2 = -4$, $s = \pm j2$. (Marg
 $$GH(s) = \frac{5}{s(s + 4)}$$
 
 The closed-loop poles are
-', '**Idea used:** closed-loop poles are the roots of $1 + G(s)H(s) = 0$ (see *Block diagram reduction → The three basic rules* and *Transfer function, poles, zeros, order and type*).
+', '**Answer: (A) $-2 + j$ and $-2 - j$.**
 
-```example Working
-:::given $GH = \dfrac{5}{s(s + 4)}$, unity feedback
-:::find the closed-loop poles
-:::step Characteristic equation. $\fx{1 + GH = 0}$
-$1 + \dfrac{5}{s(s + 4)} = 0 \Rightarrow s(s + 4) + 5 = 0$
-$s^2 + 4s + 5 = 0$
-:::step Quadratic formula.
-$s = \dfrac{-4 \pm \sqrt{16 - 20}}{2} = \dfrac{-4 \pm \sqrt{-4}}{2} = \dfrac{-4 \pm j2}{2}$
-$s = -2 \pm j1$
-:::answer $\ans{-2 \pm j}$
+### The idea
+The question gives the **open** loop and asks the poles of the **closed** loop. When we close the loop the poles move. The new places come from *one plus loop = 0*.
+
+```formula
+$$1+GH = 0\quad\Rightarrow\quad\text{denominator}+\text{numerator} = 0$$
 ```
 
-**Option elimination:** (B) gives the **open-loop** poles; a second-order system has two closed-loop poles, so (C) is out; (D) would be unstable, impossible here since all coefficients of $s^2 + 4s + 5$ are positive.
+### This question, step by step
+1. $s(s+4)+5 = s^2+4s+5 = 0$
+2. $s = \dfrac{-4\pm\sqrt{16-20}}{2} = -2\pm j$. Option **(A)**.
 
-**Asked before:** ESE (E&T) 2014 Paper 2, with other numbers.
+**Check:** sum $= -4$ ✓, product $= 4+1 = 5$ ✓
 
-**Answer: (A).** *(Our solution; APSC key not yet in the dump.)*
+### Why not the others
+- **(B) 0 and −4** are the **open-loop** poles. The great trap.
+- **(D) $2\pm j$** has the wrong sign: unstable.
+- **(C)** has three poles. The equation is of second order: two.
+
+```remember
+Closed-loop poles: **bottom + top = 0**. Sum of roots = −(middle number), product = last number: this checks the options without the root formula.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q47.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'aegcl-2023-47', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The open-loop transfer function of a unit feedback control system is $$GH(s) = \frac{5}{s(s + 4)}$$ The closed-loop poles are'), stem_md = 'The open-loop transfer function of a unit feedback control system is
@@ -16054,25 +16132,31 @@ $s = -2 \pm j1$
 $$GH(s) = \frac{5}{s(s + 4)}$$
 
 The closed-loop poles are
-', solution_md = '**Idea used:** closed-loop poles are the roots of $1 + G(s)H(s) = 0$ (see *Block diagram reduction → The three basic rules* and *Transfer function, poles, zeros, order and type*).
+', solution_md = '**Answer: (A) $-2 + j$ and $-2 - j$.**
 
-```example Working
-:::given $GH = \dfrac{5}{s(s + 4)}$, unity feedback
-:::find the closed-loop poles
-:::step Characteristic equation. $\fx{1 + GH = 0}$
-$1 + \dfrac{5}{s(s + 4)} = 0 \Rightarrow s(s + 4) + 5 = 0$
-$s^2 + 4s + 5 = 0$
-:::step Quadratic formula.
-$s = \dfrac{-4 \pm \sqrt{16 - 20}}{2} = \dfrac{-4 \pm \sqrt{-4}}{2} = \dfrac{-4 \pm j2}{2}$
-$s = -2 \pm j1$
-:::answer $\ans{-2 \pm j}$
+### The idea
+The question gives the **open** loop and asks the poles of the **closed** loop. When we close the loop the poles move. The new places come from *one plus loop = 0*.
+
+```formula
+$$1+GH = 0\quad\Rightarrow\quad\text{denominator}+\text{numerator} = 0$$
 ```
 
-**Option elimination:** (B) gives the **open-loop** poles; a second-order system has two closed-loop poles, so (C) is out; (D) would be unstable, impossible here since all coefficients of $s^2 + 4s + 5$ are positive.
+### This question, step by step
+1. $s(s+4)+5 = s^2+4s+5 = 0$
+2. $s = \dfrac{-4\pm\sqrt{16-20}}{2} = -2\pm j$. Option **(A)**.
 
-**Asked before:** ESE (E&T) 2014 Paper 2, with other numbers.
+**Check:** sum $= -4$ ✓, product $= 4+1 = 5$ ✓
 
-**Answer: (A).** *(Our solution; APSC key not yet in the dump.)*
+### Why not the others
+- **(B) 0 and −4** are the **open-loop** poles. The great trap.
+- **(D) $2\pm j$** has the wrong sign: unstable.
+- **(C)** has three poles. The equation is of second order: two.
+
+```remember
+Closed-loop poles: **bottom + top = 0**. Sum of roots = −(middle number), product = last number: this checks the options without the root formula.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q47.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '47', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16098,27 +16182,49 @@ $s = -2 \pm j1$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following statements is most appropriate?', 'Which of the following statements is most appropriate?
-', '**Idea used:** order, type and pole positions (see *Transfer function, poles, zeros, order and type → Poles, zeros, order and type* and *Where the poles lie*).
+', '**Answer: (D) All of the above.**
 
-- (A) is the definition of **type**. True.
-- (B) is the definition of **order**. True.
-- (C) A right-half pole gives a growing term $e^{+at}$ in the system''s response, so the response increases with time. (Strictly, it oscillates only if the right-half poles are a complex pair; a single real right-half pole grows without oscillating. The statement is meant in the broad sense "grows, unstable".)
+### The idea
+Test each sentence by itself.
 
-Since (A) and (B) are exact and (C) is broadly true, the question-bank answer is "All of the above".
+- **(A) type** = number of poles at the **origin**, that is, how many $\frac1s$ (integrators). Right. It decides the steady-state error.
+- **(B) order** = total number of poles, the highest power of $s$ below. Right.
+- **(C)** a pole on the right, $s = +a$, gives $e^{+at}$. It grows and grows. If the right-hand poles are a pair, it also swings. Right in the usual sense.
 
-**Answer: (D).** *(Our solution; APSC key not yet in the dump.)*
+### This question
+All three → **(D)**. Example: $\dfrac{10}{s^2(s+3)}$ has type 2 and order 3.
+
+### Why one may stumble
+(C) is not perfectly exact. A single real pole on the right grows **without** swinging. One who sees this may mark (A) or (B). But the question says *most appropriate*, and two sentences are fully right. So one alone cannot be the answer.
+
+```remember
+**Type: poles at 0. Order: all poles.** Type is read from the *open* loop. When two options are surely right, go to *All of the above*.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q91.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-91', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following statements is most appropriate?'), stem_md = 'Which of the following statements is most appropriate?
-', solution_md = '**Idea used:** order, type and pole positions (see *Transfer function, poles, zeros, order and type → Poles, zeros, order and type* and *Where the poles lie*).
+', solution_md = '**Answer: (D) All of the above.**
 
-- (A) is the definition of **type**. True.
-- (B) is the definition of **order**. True.
-- (C) A right-half pole gives a growing term $e^{+at}$ in the system''s response, so the response increases with time. (Strictly, it oscillates only if the right-half poles are a complex pair; a single real right-half pole grows without oscillating. The statement is meant in the broad sense "grows, unstable".)
+### The idea
+Test each sentence by itself.
 
-Since (A) and (B) are exact and (C) is broadly true, the question-bank answer is "All of the above".
+- **(A) type** = number of poles at the **origin**, that is, how many $\frac1s$ (integrators). Right. It decides the steady-state error.
+- **(B) order** = total number of poles, the highest power of $s$ below. Right.
+- **(C)** a pole on the right, $s = +a$, gives $e^{+at}$. It grows and grows. If the right-hand poles are a pair, it also swings. Right in the usual sense.
 
-**Answer: (D).** *(Our solution; APSC key not yet in the dump.)*
+### This question
+All three → **(D)**. Example: $\dfrac{10}{s^2(s+3)}$ has type 2 and order 3.
+
+### Why one may stumble
+(C) is not perfectly exact. A single real pole on the right grows **without** swinging. One who sees this may mark (A) or (B). But the question says *most appropriate*, and two sentences are fully right. So one alone cannot be the answer.
+
+```remember
+**Type: poles at 0. Order: all poles.** Type is read from the *open* loop. When two options are surely right, go to *All of the above*.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q91.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-91', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '91', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17170,41 +17276,65 @@ $$\frac{C}{R} = \frac{G_1G_2G_3}{1 + G_2G_3H_2 + G_1G_2H_1}$$
     VALUES (subj, tid, 'NUMERICAL', 'The overall transfer function of the system shown in the figure below is', 'The overall transfer function of the system shown in the figure below is
 
 ![W splits into two identical branches. In each branch, a summing point adds W and the output of G fed back through H (both +), followed by block G. The two branch outputs are added (+, +) to give Y](fig:q-apgcl2023-51)
-', '**Idea used:** positive feedback loop $\frac{G}{1 - GH}$, then two equal blocks in parallel add (see *Block diagram reduction → The three basic rules*).
+', '**Answer: (B) $\dfrac{2G}{1 - GH}$.**
 
-```example Working
-:::given two identical branches, each a positive feedback loop ($G$ forward, $H$ back, both signs +)
-:::find $Y/W$
-:::step One branch. $\fx{\frac{G}{1 - GH}}$ (positive feedback)
-$\dfrac{G}{1 - GH}$
-:::step Two equal branches in parallel, outputs added.
-$\dfrac{G}{1 - GH} + \dfrac{G}{1 - GH} = \dfrac{2G}{1 - GH}$
-:::answer $\ans{\dfrac{Y}{W} = \dfrac{2G}{1 - GH}}$
+### The idea
+Do not be afraid of the picture. Look for things that **repeat**. There are two branches, and they are twins. So solve one, and double it, because at the end they are added.
+
+One branch is a simple loop: $G$ forward, $H$ back, with a **plus** sign.
+
+```formula
+$$\text{loop} = \frac{G}{1\mp GH}:\quad\text{feedback } + \to 1-GH,\qquad\text{feedback } - \to 1+GH$$
 ```
 
-**Asked before:** GATE EE 1992 (traced in our APSC 2023 analysis).
+### This question, step by step
+1. One branch: $\dfrac{G}{1-GH}$ (plus feedback, so minus below).
+2. Two in parallel, added: $\dfrac{G}{1-GH}+\dfrac{G}{1-GH} = \dfrac{2G}{1-GH}$. Option **(B)**.
 
-**Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
+### Why the sign turns round
+Let the branch output be $y$. $y = G(W + Hy)$. Bring $GHy$ to the left: $y(1-GH) = GW$ ✓
+
+### Why not the others
+- **(A)** is one branch only. The trap for one who stops too early.
+- **(C)** and **(D)** have $GH$ on top. That is the signal in the feedback path, not the output.
+
+```remember
+Find the twins first. Series → multiply. Parallel → add. Loop → $\dfrac{\text{forward}}{1\mp\text{loop}}$, with the **sign opposite** to the feedback.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q51, the same as GATE 1992 Q1.5.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apgcl-2023-51', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The overall transfer function of the system shown in the figure below is'), stem_md = 'The overall transfer function of the system shown in the figure below is
 
 ![W splits into two identical branches. In each branch, a summing point adds W and the output of G fed back through H (both +), followed by block G. The two branch outputs are added (+, +) to give Y](fig:q-apgcl2023-51)
-', solution_md = '**Idea used:** positive feedback loop $\frac{G}{1 - GH}$, then two equal blocks in parallel add (see *Block diagram reduction → The three basic rules*).
+', solution_md = '**Answer: (B) $\dfrac{2G}{1 - GH}$.**
 
-```example Working
-:::given two identical branches, each a positive feedback loop ($G$ forward, $H$ back, both signs +)
-:::find $Y/W$
-:::step One branch. $\fx{\frac{G}{1 - GH}}$ (positive feedback)
-$\dfrac{G}{1 - GH}$
-:::step Two equal branches in parallel, outputs added.
-$\dfrac{G}{1 - GH} + \dfrac{G}{1 - GH} = \dfrac{2G}{1 - GH}$
-:::answer $\ans{\dfrac{Y}{W} = \dfrac{2G}{1 - GH}}$
+### The idea
+Do not be afraid of the picture. Look for things that **repeat**. There are two branches, and they are twins. So solve one, and double it, because at the end they are added.
+
+One branch is a simple loop: $G$ forward, $H$ back, with a **plus** sign.
+
+```formula
+$$\text{loop} = \frac{G}{1\mp GH}:\quad\text{feedback } + \to 1-GH,\qquad\text{feedback } - \to 1+GH$$
 ```
 
-**Asked before:** GATE EE 1992 (traced in our APSC 2023 analysis).
+### This question, step by step
+1. One branch: $\dfrac{G}{1-GH}$ (plus feedback, so minus below).
+2. Two in parallel, added: $\dfrac{G}{1-GH}+\dfrac{G}{1-GH} = \dfrac{2G}{1-GH}$. Option **(B)**.
 
-**Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
+### Why the sign turns round
+Let the branch output be $y$. $y = G(W + Hy)$. Bring $GHy$ to the left: $y(1-GH) = GW$ ✓
+
+### Why not the others
+- **(A)** is one branch only. The trap for one who stops too early.
+- **(C)** and **(D)** have $GH$ on top. That is the signal in the feedback path, not the output.
+
+```remember
+Find the twins first. Series → multiply. Parallel → add. Loop → $\dfrac{\text{forward}}{1\mp\text{loop}}$, with the **sign opposite** to the feedback.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q51, the same as GATE 1992 Q1.5.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '51', qid, NULL, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17327,15 +17457,47 @@ Select the correct sequence for the above steps.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Signal flow graph is used to obtain the', 'Signal flow graph is used to obtain the
-', '**Idea used:** see *Signal flow graphs and Mason''s gain formula → watch-out box*. Mason''s gain formula applied to a signal flow graph gives the **transfer function**.
+', '**Answer: (B) transfer function of a system.**
 
-**Answer: (B).** *(Our solution; GATE 1992 key not in the dump.)*
+### The idea
+A signal flow graph is a road map of the system. Points are signals, arrows are gains. If you want to know how the input reaches the output, you follow the roads. **Mason''s formula** counts all roads and all round trips, and gives **output ÷ input** in one step.
+
+```formula
+$$T = \frac{\sum P_k\Delta_k}{\Delta},\qquad\Delta = 1-\sum(\text{loops})+\sum(\text{pairs that do not touch})-\dots$$
+```
+
+### This question
+Output ÷ input = **transfer function**. Option **(B)**.
+
+### Why not the others
+- **(A) stability** is found later, *from* the transfer function: Routh, Nyquist, Bode. The trap, since $\Delta = 0$ is the characteristic equation. But the graph itself does not tell the answer.
+- **(C)** and **(D)** are tested with the state matrices A, B, C (Kalman).
+
+```remember
+Block diagram and signal flow graph do the same work. In the graph there is no summing block: a **node adds** all that comes in.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1992-6-6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Signal flow graph is used to obtain the'), stem_md = 'Signal flow graph is used to obtain the
-', solution_md = '**Idea used:** see *Signal flow graphs and Mason''s gain formula → watch-out box*. Mason''s gain formula applied to a signal flow graph gives the **transfer function**.
+', solution_md = '**Answer: (B) transfer function of a system.**
 
-**Answer: (B).** *(Our solution; GATE 1992 key not in the dump.)*
+### The idea
+A signal flow graph is a road map of the system. Points are signals, arrows are gains. If you want to know how the input reaches the output, you follow the roads. **Mason''s formula** counts all roads and all round trips, and gives **output ÷ input** in one step.
+
+```formula
+$$T = \frac{\sum P_k\Delta_k}{\Delta},\qquad\Delta = 1-\sum(\text{loops})+\sum(\text{pairs that do not touch})-\dots$$
+```
+
+### This question
+Output ÷ input = **transfer function**. Option **(B)**.
+
+### Why not the others
+- **(A) stability** is found later, *from* the transfer function: Routh, Nyquist, Bode. The trap, since $\Delta = 0$ is the characteristic equation. But the graph itself does not tell the answer.
+- **(C)** and **(D)** are tested with the state matrices A, B, C (Kalman).
+
+```remember
+Block diagram and signal flow graph do the same work. In the graph there is no summing block: a **node adds** all that comes in.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1992-6-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1993'), '6.6', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -18193,15 +18355,69 @@ $T \approx 4.86$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The electrical resistance is analogous to', 'The electrical resistance is analogous to
-', '**Idea used:** the analogy table (see *Mechanical systems and electrical analogies → The two electrical analogies*). Resistance and the viscous damper are both the energy-wasting elements ($v = Ri$, $F = Bv$). The spring corresponds to $1/C$, inertia (mass) to $L$, and fluid capacity (a tank) to a capacitor.
+', '**Answer: (B) viscous damper.**
 
-**Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
+### The idea
+Ask of each part: *does it store energy or waste it?* A resistor **wastes**: electric energy becomes heat. In mechanics, which part wastes? The **damper**, an oil pot with a piston, like the one that closes a door softly. Its force goes with the speed, as the voltage of a resistor goes with the current.
+
+```formula
+$$v = R\,i\quad\longleftrightarrow\quad F = B\,\dot x$$
+```
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) spring** stores energy by being pressed: like a **capacitor** ($K\leftrightarrow\frac1C$).
+- **(D) inertia** (mass) stores energy by moving: like an **inductor**. Both hate sudden change.
+- **(C) fluid capacity** (a tank) is the capacitor of the water world.
+
+| Force–voltage | |
+|---|---|
+| force | voltage |
+| speed | current |
+| mass | L |
+| damper | **R** |
+| spring $K$ | $1/C$ |
+
+```remember
+**Wastes ↔ wastes, stores ↔ stores.** In the force–current analogy: mass ↔ C, damper ↔ 1/R, spring ↔ 1/L.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q73.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-73', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The electrical resistance is analogous to'), stem_md = 'The electrical resistance is analogous to
-', solution_md = '**Idea used:** the analogy table (see *Mechanical systems and electrical analogies → The two electrical analogies*). Resistance and the viscous damper are both the energy-wasting elements ($v = Ri$, $F = Bv$). The spring corresponds to $1/C$, inertia (mass) to $L$, and fluid capacity (a tank) to a capacitor.
+', solution_md = '**Answer: (B) viscous damper.**
 
-**Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
+### The idea
+Ask of each part: *does it store energy or waste it?* A resistor **wastes**: electric energy becomes heat. In mechanics, which part wastes? The **damper**, an oil pot with a piston, like the one that closes a door softly. Its force goes with the speed, as the voltage of a resistor goes with the current.
+
+```formula
+$$v = R\,i\quad\longleftrightarrow\quad F = B\,\dot x$$
+```
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) spring** stores energy by being pressed: like a **capacitor** ($K\leftrightarrow\frac1C$).
+- **(D) inertia** (mass) stores energy by moving: like an **inductor**. Both hate sudden change.
+- **(C) fluid capacity** (a tank) is the capacitor of the water world.
+
+| Force–voltage | |
+|---|---|
+| force | voltage |
+| speed | current |
+| mass | L |
+| damper | **R** |
+| spring $K$ | $1/C$ |
+
+```remember
+**Wastes ↔ wastes, stores ↔ stores.** In the force–current analogy: mass ↔ C, damper ↔ 1/R, spring ↔ 1/L.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q73.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-73', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '73', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21885,13 +22101,29 @@ Type 0, unit step: error $= \dfrac{1}{1 + G(0)}$. Output and error always add up
 P: $\dfrac{15}{s^2+5s+15}$; Q: $\dfrac{25}{s^2+10s+25}$; R: $\dfrac{35}{s^2+18s+35}$
 
 I: Overdamped; II: Critically damped; III: Underdamped
-', '**Idea:** Compare $2\zeta\omega_n$ with $2\omega_n$, i.e. check if $(\text{s-coefficient})^2$ is less, equal or more than $4\times$constant.
+', '**Answer: (C) P-III, Q-II, R-I.**
 
-**Steps:** P: $25 < 60$, underdamped. Q: $100 = 100$, critical. R: $324 > 140$, overdamped. So **P-III, Q-II, R-I**.
+### The idea
+Push a door with a closer. It may swing past and back (**under**damped), close in the quickest way without swinging (**critical**), or creep (**over**damped). Which it is depends on how strong the brake is against the spring. In $s^2+bs+c$ the brake is $b$, the spring $c$. And we know the test from school: $b^2$ against $4c$.
 
-**Trap:** None; the discriminant test is fastest.
+```formula
+$$b^2<4c:\text{ under},\qquad b^2 = 4c:\text{ critical},\qquad b^2>4c:\text{ over}$$
+```
 
-**Also remember:** $\zeta = \dfrac{b}{2\sqrt{c}}$ for $s^2+bs+c$.
+### This question, step by step
+- P: $25<60$ → under → III
+- Q: $100 = 100$ → critical → II
+- R: $324>140$ → over → I
+
+Option **(C)**.
+
+### Why not the others
+- **(A)** changes under and over: the trap, for *big $b$* is *over*.
+- **(B)** and **(D)** do not have Q as critical. $s^2+10s+25 = (s+5)^2$ is plain to see. This one alone leaves only (A) and (C).
+
+```remember
+$\zeta = \dfrac{b}{2\sqrt c}$. **Two equal real roots = critical.** Start with the perfect square.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2018-9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Match the transfer functions of the second-order systems with the nature of the systems. P: $\dfrac{15}{s^2+5s+15}$; Q: $\dfrac{25}{s^2+10s+25}$; R:...'), stem_md = 'Match the transfer functions of the second-order systems with the nature of the systems.
@@ -21899,13 +22131,29 @@ I: Overdamped; II: Critically damped; III: Underdamped
 P: $\dfrac{15}{s^2+5s+15}$; Q: $\dfrac{25}{s^2+10s+25}$; R: $\dfrac{35}{s^2+18s+35}$
 
 I: Overdamped; II: Critically damped; III: Underdamped
-', solution_md = '**Idea:** Compare $2\zeta\omega_n$ with $2\omega_n$, i.e. check if $(\text{s-coefficient})^2$ is less, equal or more than $4\times$constant.
+', solution_md = '**Answer: (C) P-III, Q-II, R-I.**
 
-**Steps:** P: $25 < 60$, underdamped. Q: $100 = 100$, critical. R: $324 > 140$, overdamped. So **P-III, Q-II, R-I**.
+### The idea
+Push a door with a closer. It may swing past and back (**under**damped), close in the quickest way without swinging (**critical**), or creep (**over**damped). Which it is depends on how strong the brake is against the spring. In $s^2+bs+c$ the brake is $b$, the spring $c$. And we know the test from school: $b^2$ against $4c$.
 
-**Trap:** None; the discriminant test is fastest.
+```formula
+$$b^2<4c:\text{ under},\qquad b^2 = 4c:\text{ critical},\qquad b^2>4c:\text{ over}$$
+```
 
-**Also remember:** $\zeta = \dfrac{b}{2\sqrt{c}}$ for $s^2+bs+c$.
+### This question, step by step
+- P: $25<60$ → under → III
+- Q: $100 = 100$ → critical → II
+- R: $324>140$ → over → I
+
+Option **(C)**.
+
+### Why not the others
+- **(A)** changes under and over: the trap, for *big $b$* is *over*.
+- **(B)** and **(D)** do not have Q as critical. $s^2+10s+25 = (s+5)^2$ is plain to see. This one alone leaves only (A) and (C).
+
+```remember
+$\zeta = \dfrac{b}{2\sqrt c}$. **Two equal real roots = critical.** Start with the perfect square.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2018-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22308,23 +22556,51 @@ Rise 2.2, settle 4 (times the time constant). Pole at $-a$: time constant $1/a$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A unity feedback system has open loop transfer function $G(s)$. The steady-state error is zero for', 'A unity feedback system has open loop transfer function $G(s)$. The steady-state error is zero for
-', '**Idea:** Each integrator in $G(s)$ removes the error for one more input order.
+', '**Answer: (A) step input and type-1 $G(s)$.**
 
-**Steps:** Type 1: zero error for step, finite for ramp. Answer: **step input, type 1**.
+### The idea
+Count two numbers: the number of integrators in $G$ (the **type**) and how hard the input is (step 0, ramp 1, parabola 2). If the type is **bigger**, the error is zero. If equal, the error is a constant. If smaller, it grows for ever.
 
-**Trap:** Type 1 with ramp gives a finite (non-zero) error.
+| | step | ramp | parabola |
+|---|---|---|---|
+| type 0 | constant | ∞ | ∞ |
+| **type 1** | **0** | constant | ∞ |
+| type 2 | 0 | 0 | constant |
 
-**Also remember:** type 2: zero error for step and ramp, finite for parabola.
+### This question
+Step (0) and type 1: $1>0$ → zero. Option **(A)**.
+
+### Why not the others
+- **(B) ramp, type 1** is the trap. Equal numbers: a constant error $\dfrac{1}{K_v}$. The output runs behind the ramp at a fixed distance.
+- **(C)** equal too: $\dfrac{1}{1+K_p}$. **(D)**: endless.
+
+```remember
+**Zeros below the diagonal, constants on it, infinities above.** All of this only if the closed loop is stable.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2000-1-24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A unity feedback system has open loop transfer function $G(s)$. The steady-state error is zero for'), stem_md = 'A unity feedback system has open loop transfer function $G(s)$. The steady-state error is zero for
-', solution_md = '**Idea:** Each integrator in $G(s)$ removes the error for one more input order.
+', solution_md = '**Answer: (A) step input and type-1 $G(s)$.**
 
-**Steps:** Type 1: zero error for step, finite for ramp. Answer: **step input, type 1**.
+### The idea
+Count two numbers: the number of integrators in $G$ (the **type**) and how hard the input is (step 0, ramp 1, parabola 2). If the type is **bigger**, the error is zero. If equal, the error is a constant. If smaller, it grows for ever.
 
-**Trap:** Type 1 with ramp gives a finite (non-zero) error.
+| | step | ramp | parabola |
+|---|---|---|---|
+| type 0 | constant | ∞ | ∞ |
+| **type 1** | **0** | constant | ∞ |
+| type 2 | 0 | 0 | constant |
 
-**Also remember:** type 2: zero error for step and ramp, finite for parabola.
+### This question
+Step (0) and type 1: $1>0$ → zero. Option **(A)**.
+
+### Why not the others
+- **(B) ramp, type 1** is the trap. Equal numbers: a constant error $\dfrac{1}{K_v}$. The output runs behind the ramp at a fixed distance.
+- **(C)** equal too: $\dfrac{1}{1+K_p}$. **(D)**: endless.
+
+```remember
+**Zeros below the diagonal, constants on it, infinities above.** All of this only if the closed loop is stable.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2000-1-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '1.24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22392,23 +22668,49 @@ Rise 2.2, settle 4 (times the time constant). Pole at $-a$: time constant $1/a$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Introduction of integral action in the forward path of a unity feedback system results in a', 'Introduction of integral action in the forward path of a unity feedback system results in a
-', '**Idea:** An integrator raises the system type by one.
+', '**Answer: (B) system with no steady state error.**
 
-**Steps:** Type rises, so the step error becomes zero: **no steady state error** (for the step input).
+### The idea
+A plain amplifier acts only while there is an error. A little error must remain, or it would stop pushing. An **integrator** has memory. It goes on adding as long as there is **any** error, however small. It rests only when the error is exactly zero. So at the end no error is left.
 
-**Trap:** Integral action **reduces** stability margin and slows the response.
+```formula
+Type goes up by one: $\;K_p = \infty\Rightarrow e_{ss} = \dfrac{1}{1+K_p} = 0$ (for a step)
+```
 
-**Also remember:** PI = lag-type; PD = lead-type (faster, more stable).
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(C) increased stability margin** is just the opposite. An integrator brings 90° of lag, so the margin **falls**.
+- **(D) better speed** is the gift of **derivative** action. Integral action is slow.
+- **(A) marginally stable** may happen if one is careless, but it is not the rule.
+
+```remember
+**P** speeds up, leaves an error. **I** removes the error, harms stability. **D** calms the swinging, does not touch the steady error.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1997-1-15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Introduction of integral action in the forward path of a unity feedback system results in a'), stem_md = 'Introduction of integral action in the forward path of a unity feedback system results in a
-', solution_md = '**Idea:** An integrator raises the system type by one.
+', solution_md = '**Answer: (B) system with no steady state error.**
 
-**Steps:** Type rises, so the step error becomes zero: **no steady state error** (for the step input).
+### The idea
+A plain amplifier acts only while there is an error. A little error must remain, or it would stop pushing. An **integrator** has memory. It goes on adding as long as there is **any** error, however small. It rests only when the error is exactly zero. So at the end no error is left.
 
-**Trap:** Integral action **reduces** stability margin and slows the response.
+```formula
+Type goes up by one: $\;K_p = \infty\Rightarrow e_{ss} = \dfrac{1}{1+K_p} = 0$ (for a step)
+```
 
-**Also remember:** PI = lag-type; PD = lead-type (faster, more stable).
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(C) increased stability margin** is just the opposite. An integrator brings 90° of lag, so the margin **falls**.
+- **(D) better speed** is the gift of **derivative** action. Integral action is slow.
+- **(A) marginally stable** may happen if one is careless, but it is not the rule.
+
+```remember
+**P** speeds up, leaves an error. **I** removes the error, harms stability. **D** calms the swinging, does not touch the steady error.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1997-1-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '1.15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27007,27 +27309,55 @@ Count the $j\omega$ factors below: each gives −20 dB/decade (the same as −6 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The transfer function $\dfrac{1 + 0.5s}{1 + s}$ represents a', 'The transfer function $\dfrac{1 + 0.5s}{1 + s}$ represents a
-', '**Idea:** Compare zero and pole: the one nearer the origin dominates at low frequency.
+', '**Answer: (A) lag network.**
 
-**Steps:** Zero at $-2$, pole at $-1$ → **pole nearer the origin** → phase lag → **lag network**.
+### The idea
+A network with one zero and one pole. Going from the origin to the left, whom do you meet **first**?
+- First the **pole**: the output is held back → **lag**.
+- First the **zero**: the output is pushed forward → **lead**.
 
-**Trap:** Reading only the numerator.
+### This question, step by step
+1. Zero: $1+0.5s = 0\Rightarrow s = -2$.
+2. Pole: $1+s = 0\Rightarrow s = -1$.
+3. The pole is nearer → **lag**. Option **(A)**.
 
-**Also remember:** lead: $\dfrac{1 + aTs}{1 + Ts}$ with $a > 1$ (zero nearer origin).
+**Check by the gain:** at DC $\frac11 = 1$, at high frequency $\frac{0.5}{1} = 0.5$. It passes low frequencies better: a lag network is a low-pass ✓
 
-**Asked before:** BSNL JE (TTA) 2016, the same question.
+### Why not the others
+- **(B) lead** is the trap for one who compares 0.5 and 1 in a hurry. The **bigger time constant** sits nearer to the origin: here 1, below.
+- **(C)** would have no $s$. **(D)** needs two zeros and two poles.
+
+```remember
+$\dfrac{1+aTs}{1+Ts}$: **$a>1$ lead, $a<1$ lag**. Bigger number on top → lead, below → lag.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q53.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-53', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The transfer function $\dfrac{1 + 0.5s}{1 + s}$ represents a'), stem_md = 'The transfer function $\dfrac{1 + 0.5s}{1 + s}$ represents a
-', solution_md = '**Idea:** Compare zero and pole: the one nearer the origin dominates at low frequency.
+', solution_md = '**Answer: (A) lag network.**
 
-**Steps:** Zero at $-2$, pole at $-1$ → **pole nearer the origin** → phase lag → **lag network**.
+### The idea
+A network with one zero and one pole. Going from the origin to the left, whom do you meet **first**?
+- First the **pole**: the output is held back → **lag**.
+- First the **zero**: the output is pushed forward → **lead**.
 
-**Trap:** Reading only the numerator.
+### This question, step by step
+1. Zero: $1+0.5s = 0\Rightarrow s = -2$.
+2. Pole: $1+s = 0\Rightarrow s = -1$.
+3. The pole is nearer → **lag**. Option **(A)**.
 
-**Also remember:** lead: $\dfrac{1 + aTs}{1 + Ts}$ with $a > 1$ (zero nearer origin).
+**Check by the gain:** at DC $\frac11 = 1$, at high frequency $\frac{0.5}{1} = 0.5$. It passes low frequencies better: a lag network is a low-pass ✓
 
-**Asked before:** BSNL JE (TTA) 2016, the same question.
+### Why not the others
+- **(B) lead** is the trap for one who compares 0.5 and 1 in a hurry. The **bigger time constant** sits nearer to the origin: here 1, below.
+- **(C)** would have no $s$. **(D)** needs two zeros and two poles.
+
+```remember
+$\dfrac{1+aTs}{1+Ts}$: **$a>1$ lead, $a<1$ lag**. Bigger number on top → lead, below → lag.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q53.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '53', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27053,23 +27383,51 @@ Count the $j\omega$ factors below: each gives −20 dB/decade (the same as −6 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The transfer functions of two compensators are $C1 = \dfrac{10(s + 1)}{s + 10}$ and $C2 = \dfrac{s + 10}{10(s + 1)}$. Which one of the following statements...', 'The transfer functions of two compensators are $C_1 = \dfrac{10(s + 1)}{s + 10}$ and $C_2 = \dfrac{s + 10}{10(s + 1)}$. Which one of the following statements is correct?
-', '**Idea:** Lead: zero closer to origin than the pole.
+', '**Answer: (A) $C_1$ is a lead compensator and $C_2$ is a lag compensator.**
 
-**Steps:** $C_1$: zero $-1$, pole $-10$ → **lead**. $C_2$: pole $-1$, zero $-10$ → **lag**.
+### The idea
+Look who is nearer to the origin. **Zero first → lead. Pole first → lag.** Constant factors like 10 do not matter: a number does not turn a phase.
 
-**Trap:** Ignoring that the gain factor (10) does not decide lead/lag.
+### This question, step by step
+- $C_1$: zero at −1, pole at −10. Zero first → **lead**.
+- $C_2$: pole at −1, zero at −10. Pole first → **lag**.
 
-**Also remember:** a lead network is a high-pass; a lag network is a low-pass.
+Option **(A)**.
+
+And note: $C_2 = \dfrac{1}{C_1}$. What one pushes forward, the other holds back by the same angle. So they can never be of the same kind: (C) and (D) are out at once.
+
+### Why not the others
+- **(B)** turns the rule round. The trap.
+
+```remember
+**L-e-a-d: zero leads** (stands first). Lead = high-pass, quicker, more margin, but more noise. Lag = low-pass, less steady-state error, slower. PD is a kind of lead, PI a kind of lag.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q61 and APDCL 2023 electrical Q93. First in GATE 2008 Q65.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-61', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The transfer functions of two compensators are $C1 = \dfrac{10(s + 1)}{s + 10}$ and $C2 = \dfrac{s + 10}{10(s + 1)}$. Which one of the following statements...'), stem_md = 'The transfer functions of two compensators are $C_1 = \dfrac{10(s + 1)}{s + 10}$ and $C_2 = \dfrac{s + 10}{10(s + 1)}$. Which one of the following statements is correct?
-', solution_md = '**Idea:** Lead: zero closer to origin than the pole.
+', solution_md = '**Answer: (A) $C_1$ is a lead compensator and $C_2$ is a lag compensator.**
 
-**Steps:** $C_1$: zero $-1$, pole $-10$ → **lead**. $C_2$: pole $-1$, zero $-10$ → **lag**.
+### The idea
+Look who is nearer to the origin. **Zero first → lead. Pole first → lag.** Constant factors like 10 do not matter: a number does not turn a phase.
 
-**Trap:** Ignoring that the gain factor (10) does not decide lead/lag.
+### This question, step by step
+- $C_1$: zero at −1, pole at −10. Zero first → **lead**.
+- $C_2$: pole at −1, zero at −10. Pole first → **lag**.
 
-**Also remember:** a lead network is a high-pass; a lag network is a low-pass.
+Option **(A)**.
+
+And note: $C_2 = \dfrac{1}{C_1}$. What one pushes forward, the other holds back by the same angle. So they can never be of the same kind: (C) and (D) are out at once.
+
+### Why not the others
+- **(B)** turns the rule round. The trap.
+
+```remember
+**L-e-a-d: zero leads** (stands first). Lead = high-pass, quicker, more margin, but more noise. Lag = low-pass, less steady-state error, slower. PD is a kind of lead, PI a kind of lag.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q61 and APDCL 2023 electrical Q93. First in GATE 2008 Q65.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '61', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27097,23 +27455,47 @@ Count the $j\omega$ factors below: each gives −20 dB/decade (the same as −6 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A lead compensator used for a closed loop controller has the transfer function $K\dfrac{1 + s/a}{1 + s/b}$. For such a lead compensator', 'A lead compensator used for a closed loop controller has the transfer function $K\dfrac{1 + s/a}{1 + s/b}$. For such a lead compensator
-', '**Idea:** Zero at $-a$, pole at $-b$; lead needs the zero nearer the origin.
+', '**Answer: (A) $a < b$.**
 
-**Steps:** **$a < b$**.
+### The idea
+Lead means: the **zero** acts before the pole. Coming from low frequencies, we must meet the zero first. The zero is at frequency $a$ and the pole at $b$. So $a$ must be the smaller.
 
-**Trap:** The gain K does not enter the lead/lag test.
+```formula
+$$K\frac{1+s/a}{1+s/b}:\ \text{zero at } -a,\ \text{pole at } -b;\qquad\phi = \tan^{-1}\frac\omega a-\tan^{-1}\frac\omega b>0\iff a<b$$
+```
 
-**Also remember:** maximum lead $\phi_m = \sin^{-1}\dfrac{b - a}{b + a}$ at $\omega_m = \sqrt{ab}$.
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B)** is a lag compensator.
+- **(C)** and **(D)** bring in $K$. The gain lifts the whole curve but does not turn the phase. The trap: $a<Kb$ may be true by chance, but it is no condition.
+
+```remember
+Watch how it is written: $(1+s/a)$ → corner at **$a$**. $(1+as)$ → corner at **$1/a$**. Greatest lead at $\omega = \sqrt{ab}$, with $\sin\phi_m = \dfrac{b-a}{b+a}$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2003-22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A lead compensator used for a closed loop controller has the transfer function $K\dfrac{1 + s/a}{1 + s/b}$. For such a lead compensator'), stem_md = 'A lead compensator used for a closed loop controller has the transfer function $K\dfrac{1 + s/a}{1 + s/b}$. For such a lead compensator
-', solution_md = '**Idea:** Zero at $-a$, pole at $-b$; lead needs the zero nearer the origin.
+', solution_md = '**Answer: (A) $a < b$.**
 
-**Steps:** **$a < b$**.
+### The idea
+Lead means: the **zero** acts before the pole. Coming from low frequencies, we must meet the zero first. The zero is at frequency $a$ and the pole at $b$. So $a$ must be the smaller.
 
-**Trap:** The gain K does not enter the lead/lag test.
+```formula
+$$K\frac{1+s/a}{1+s/b}:\ \text{zero at } -a,\ \text{pole at } -b;\qquad\phi = \tan^{-1}\frac\omega a-\tan^{-1}\frac\omega b>0\iff a<b$$
+```
 
-**Also remember:** maximum lead $\phi_m = \sin^{-1}\dfrac{b - a}{b + a}$ at $\omega_m = \sqrt{ab}$.
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B)** is a lag compensator.
+- **(C)** and **(D)** bring in $K$. The gain lifts the whole curve but does not turn the phase. The trap: $a<Kb$ may be true by chance, but it is no condition.
+
+```remember
+Watch how it is written: $(1+s/a)$ → corner at **$a$**. $(1+as)$ → corner at **$1/a$**. Greatest lead at $\omega = \sqrt{ab}$, with $\sin\phi_m = \dfrac{b-a}{b+a}$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2003-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '22', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27139,23 +27521,43 @@ Count the $j\omega$ factors below: each gives −20 dB/decade (the same as −6 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The phase lead compensation is used to', 'The phase lead compensation is used to
-', '**Idea:** Lead adds phase near crossover (more PM) and raises bandwidth.
+', '**Answer: (B) decrease both rise time and overshoot.**
 
-**Steps:** More bandwidth → **faster** (smaller rise time); more phase margin → **less overshoot**. **(B)**.
+### The idea
+A lead compensator looks ahead, like a driver who sees the curve and turns the wheel in good time. Two things follow.
+- It lifts the gain at higher frequencies → more **bandwidth** → quicker: **rise time falls**.
+- It adds phase near the crossover → more **phase margin** → less swinging: **overshoot falls**.
 
-**Trap:** Lag compensation is the one that slows the response.
+### This question
+Both fall. Option **(B)**.
 
-**Also remember:** lead improves transient response; lag improves steady-state error.
+### Why not the others
+- **(D) quick but more overshoot** is the trap. That is what happens if you only turn up the **gain**. Lead is better than plain gain just because it gives both gifts.
+- **(A)** and **(C)** are slower: that is lag.
+
+```remember
+**Lead: transient (quick and calm). Lag: steady state (small error), but slower.** The price of lead: it also lifts the noise.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1998-1-14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The phase lead compensation is used to'), stem_md = 'The phase lead compensation is used to
-', solution_md = '**Idea:** Lead adds phase near crossover (more PM) and raises bandwidth.
+', solution_md = '**Answer: (B) decrease both rise time and overshoot.**
 
-**Steps:** More bandwidth → **faster** (smaller rise time); more phase margin → **less overshoot**. **(B)**.
+### The idea
+A lead compensator looks ahead, like a driver who sees the curve and turns the wheel in good time. Two things follow.
+- It lifts the gain at higher frequencies → more **bandwidth** → quicker: **rise time falls**.
+- It adds phase near the crossover → more **phase margin** → less swinging: **overshoot falls**.
 
-**Trap:** Lag compensation is the one that slows the response.
+### This question
+Both fall. Option **(B)**.
 
-**Also remember:** lead improves transient response; lag improves steady-state error.
+### Why not the others
+- **(D) quick but more overshoot** is the trap. That is what happens if you only turn up the **gain**. Lead is better than plain gain just because it gives both gifts.
+- **(A)** and **(C)** are slower: that is lag.
+
+```remember
+**Lead: transient (quick and calm). Lag: steady state (small error), but slower.** The price of lead: it also lifts the noise.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1998-1-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '1.14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27985,23 +28387,45 @@ Repeated root → a $t$ appears. The input matrix $B$ and $u$ play **no** role i
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Given the homogeneous state-space equation $\dot x = \begin{bmatrix}-3 & 1\\ 0 & -2\end{bmatrix}x$, the steady state value $x{ss} = \lim{t\to\infty}x(t)$,...', 'Given the homogeneous state-space equation $\dot x = \begin{bmatrix}-3 & 1\\ 0 & -2\end{bmatrix}x$, the steady state value $x_{ss} = \lim_{t\to\infty}x(t)$, given the initial state $x(0) = [10\ \ -10]^T$, is
-', '**Idea:** Eigenvalues of a triangular A are its diagonal entries.
+', '**Answer: (A) $\begin{bmatrix}0\\0\end{bmatrix}$.**
 
-**Steps:** $-3$ and $-2$: both negative → every mode decays → **$x \to 0$**.
+### The idea
+*Homogeneous* means: no input. The system was pushed once and is now left alone. Does it come to rest? Look at the eigenvalues of $A$: they are the poles. For a triangular matrix they stand on the diagonal, ready to read.
 
-**Trap:** The initial value does not matter for a stable free system.
+### This question, step by step
+1. Eigenvalues: $-3$ and $-2$. Both negative.
+2. All parts look like $e^{-3t}$ and $e^{-2t}$. Both die.
+3. $x\to0$, whatever the start was. Option **(A)**.
 
-**Also remember:** eigenvalues of A = poles of the system.
+### Why not the others
+- **(C)** plays with the starting values. The trap. For a stable system without input the start is forgotten.
+- **(B)** writes down the eigenvalues themselves.
+- **(D) infinity** would need a positive one.
+
+```remember
+**Triangular → eigenvalues on the diagonal.** All negative, no input → **zero**. With a steady input: $x_{ss} = -A^{-1}Bu$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2001-1-15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Given the homogeneous state-space equation $\dot x = \begin{bmatrix}-3 & 1\\ 0 & -2\end{bmatrix}x$, the steady state value $x{ss} = \lim{t\to\infty}x(t)$,...'), stem_md = 'Given the homogeneous state-space equation $\dot x = \begin{bmatrix}-3 & 1\\ 0 & -2\end{bmatrix}x$, the steady state value $x_{ss} = \lim_{t\to\infty}x(t)$, given the initial state $x(0) = [10\ \ -10]^T$, is
-', solution_md = '**Idea:** Eigenvalues of a triangular A are its diagonal entries.
+', solution_md = '**Answer: (A) $\begin{bmatrix}0\\0\end{bmatrix}$.**
 
-**Steps:** $-3$ and $-2$: both negative → every mode decays → **$x \to 0$**.
+### The idea
+*Homogeneous* means: no input. The system was pushed once and is now left alone. Does it come to rest? Look at the eigenvalues of $A$: they are the poles. For a triangular matrix they stand on the diagonal, ready to read.
 
-**Trap:** The initial value does not matter for a stable free system.
+### This question, step by step
+1. Eigenvalues: $-3$ and $-2$. Both negative.
+2. All parts look like $e^{-3t}$ and $e^{-2t}$. Both die.
+3. $x\to0$, whatever the start was. Option **(A)**.
 
-**Also remember:** eigenvalues of A = poles of the system.
+### Why not the others
+- **(C)** plays with the starting values. The trap. For a stable system without input the start is forgotten.
+- **(B)** writes down the eigenvalues themselves.
+- **(D) infinity** would need a positive one.
+
+```remember
+**Triangular → eigenvalues on the diagonal.** All negative, no input → **zero**. With a steady input: $x_{ss} = -A^{-1}Bu$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2001-1-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '1.15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;

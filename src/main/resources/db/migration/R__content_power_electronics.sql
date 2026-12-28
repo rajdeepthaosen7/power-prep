@@ -13623,19 +13623,57 @@ A MOSFET has a body diode that conducts from source to drain, so on its own it c
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which among the following is an example for a voltage bidirectional two-quadrant switch?', 'Which among the following is an example for a voltage bidirectional two-quadrant switch?
-', '**Idea used:** see *Power electronics and power switches → Switch quadrants*. The SCR conducts one way but blocks both forward and reverse voltage. A BJT or MOSFET blocks only forward voltage; a diode blocks only reverse voltage.
+', '**Answer: (A) SCR.**
 
-**Asked before:** TSPSC AEE 2023 Paper II (traced in our APSC 2023 analysis).
+### The idea
+Put two questions to a switch. *Which way can current pass when it is on? Which voltage can it hold back when it is off?* Each "yes" to a sign gives one quadrant.
 
-**Answer: (A).** *(Our solution; APSC key not in the dump.)*
+| Device | Current | Holds back voltage |
+|---|---|---|
+| Diode | one way | only reverse |
+| BJT, MOSFET | one way | only forward |
+| **SCR** | one way | **both** forward and reverse |
+
+### This question
+*Voltage bidirectional* = holds back both signs. Only the SCR does. Option **(A)**.
+
+### Why not the others
+- **(D) MOSFET** is the trap. It is a two-quadrant switch too, but **current** bidirectional, for its body diode lets current flow back. Read the word *voltage*.
+- **(B) BJT** breaks down at a few volts of reverse voltage.
+- **(C) Diode** cannot stop a forward voltage at all. It is a one-quadrant switch.
+
+```remember
+Two-quadrant: **SCR = voltage** both ways, **MOSFET/IGBT with diode = current** both ways. Four-quadrant: TRIAC, or two in anti-series.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q69.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-69', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which among the following is an example for a voltage bidirectional two-quadrant switch?'), stem_md = 'Which among the following is an example for a voltage bidirectional two-quadrant switch?
-', solution_md = '**Idea used:** see *Power electronics and power switches → Switch quadrants*. The SCR conducts one way but blocks both forward and reverse voltage. A BJT or MOSFET blocks only forward voltage; a diode blocks only reverse voltage.
+', solution_md = '**Answer: (A) SCR.**
 
-**Asked before:** TSPSC AEE 2023 Paper II (traced in our APSC 2023 analysis).
+### The idea
+Put two questions to a switch. *Which way can current pass when it is on? Which voltage can it hold back when it is off?* Each "yes" to a sign gives one quadrant.
 
-**Answer: (A).** *(Our solution; APSC key not in the dump.)*
+| Device | Current | Holds back voltage |
+|---|---|---|
+| Diode | one way | only reverse |
+| BJT, MOSFET | one way | only forward |
+| **SCR** | one way | **both** forward and reverse |
+
+### This question
+*Voltage bidirectional* = holds back both signs. Only the SCR does. Option **(A)**.
+
+### Why not the others
+- **(D) MOSFET** is the trap. It is a two-quadrant switch too, but **current** bidirectional, for its body diode lets current flow back. Read the word *voltage*.
+- **(B) BJT** breaks down at a few volts of reverse voltage.
+- **(C) Diode** cannot stop a forward voltage at all. It is a one-quadrant switch.
+
+```remember
+Two-quadrant: **SCR = voltage** both ways, **MOSFET/IGBT with diode = current** both ways. Four-quadrant: TRIAC, or two in anti-series.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q69.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-69', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '69', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -13661,15 +13699,43 @@ A MOSFET has a body diode that conducts from source to drain, so on its own it c
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The uncontrolled electronic switch employed in power electronic converters is:', 'The uncontrolled electronic switch employed in power electronic converters is:
-', '**Idea used:** see *Power electronics and power switches → Three kinds of switch by control*. The diode has no control terminal.
+', '**Answer: (C) diode.**
 
-**Answer: (C).** *(Our solution; GATE 1998 key not in the dump.)*
+### The idea
+A switch is *controlled* if it has a third leg on which we can give an order. Count the legs.
+- **Diode:** two legs. It turns on by itself when the voltage is forward and off when the current ends. No one can give it an order: **uncontrolled**.
+- **Thyristor:** the gate can say *on*, not *off*: **half** controlled.
+- **BJT, MOSFET:** the base or gate can say *on* and *off*: **fully** controlled.
+
+### This question
+Uncontrolled → **diode**. Option **(C)**.
+
+### Why not the others
+(A) is the near one: it is not fully controlled, but the moment of turning on **is** ours. (B) and (D) obey completely.
+
+```remember
+Diode: none. SCR, TRIAC: on only. BJT, MOSFET, IGBT, GTO: on and off. So a **diode** rectifier gives a fixed DC, a **thyristor** rectifier an adjustable one.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1998-1-23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The uncontrolled electronic switch employed in power electronic converters is:'), stem_md = 'The uncontrolled electronic switch employed in power electronic converters is:
-', solution_md = '**Idea used:** see *Power electronics and power switches → Three kinds of switch by control*. The diode has no control terminal.
+', solution_md = '**Answer: (C) diode.**
 
-**Answer: (C).** *(Our solution; GATE 1998 key not in the dump.)*
+### The idea
+A switch is *controlled* if it has a third leg on which we can give an order. Count the legs.
+- **Diode:** two legs. It turns on by itself when the voltage is forward and off when the current ends. No one can give it an order: **uncontrolled**.
+- **Thyristor:** the gate can say *on*, not *off*: **half** controlled.
+- **BJT, MOSFET:** the base or gate can say *on* and *off*: **fully** controlled.
+
+### This question
+Uncontrolled → **diode**. Option **(C)**.
+
+### Why not the others
+(A) is the near one: it is not fully controlled, but the moment of turning on **is** ours. (B) and (D) obey completely.
+
+```remember
+Diode: none. SCR, TRIAC: on only. BJT, MOSFET, IGBT, GTO: on and off. So a **diode** rectifier gives a fixed DC, a **thyristor** rectifier an adjustable one.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1998-1-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '1.23', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -13695,15 +13761,51 @@ A MOSFET has a body diode that conducts from source to drain, so on its own it c
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'For the power semiconductor devices IGBT, MOSFET, Diode and Thyristor, which one of the following statements is TRUE?', 'For the power semiconductor devices IGBT, MOSFET, Diode and Thyristor, which one of the following statements is TRUE?
-', '**Idea used:** see *Power electronics and power switches → Three kinds of switch by control*. Only the MOSFET carries current by one type of carrier. The IGBT has a MOS gate but a bipolar (minority-carrier) output, so (C) is the trap.
+', '**Answer: (D) MOSFET is majority carrier device, whereas IGBT, Diode, Thyristor are minority carrier devices.**
 
-**Answer: (D).** *(Our solution; GATE 2017 key not in the dump.)*
+### The idea
+*Majority carrier device*: only one kind of carrier does the work, the kind that is at home there. *Minority carrier device*: across a p-n junction, foreign carriers are pushed in, and both kinds work together.
+
+So look: **must the main current cross a forward p-n junction?**
+- Diode: it **is** a p-n junction. Yes.
+- Thyristor: p-n-p-n. Yes.
+- IGBT: a p layer at the collector. Yes.
+- MOSFET: the current goes through a channel of one type only. **No.**
+
+### This question
+Only the MOSFET is of the majority kind. Option **(D)**.
+
+### Why not the others
+- **(C)** is the trap. The IGBT has the same **gate** as the MOSFET, so one puts them together. But its body is that of a transistor.
+- **(A)** and **(B)** put all in one basket.
+
+```remember
+Minority carriers: low drop, high power, but **slow** (stored charge). Majority: **fast**, but the on-resistance grows with voltage. The Schottky diode is the one diode of the majority kind.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2017_1-15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For the power semiconductor devices IGBT, MOSFET, Diode and Thyristor, which one of the following statements is TRUE?'), stem_md = 'For the power semiconductor devices IGBT, MOSFET, Diode and Thyristor, which one of the following statements is TRUE?
-', solution_md = '**Idea used:** see *Power electronics and power switches → Three kinds of switch by control*. Only the MOSFET carries current by one type of carrier. The IGBT has a MOS gate but a bipolar (minority-carrier) output, so (C) is the trap.
+', solution_md = '**Answer: (D) MOSFET is majority carrier device, whereas IGBT, Diode, Thyristor are minority carrier devices.**
 
-**Answer: (D).** *(Our solution; GATE 2017 key not in the dump.)*
+### The idea
+*Majority carrier device*: only one kind of carrier does the work, the kind that is at home there. *Minority carrier device*: across a p-n junction, foreign carriers are pushed in, and both kinds work together.
+
+So look: **must the main current cross a forward p-n junction?**
+- Diode: it **is** a p-n junction. Yes.
+- Thyristor: p-n-p-n. Yes.
+- IGBT: a p layer at the collector. Yes.
+- MOSFET: the current goes through a channel of one type only. **No.**
+
+### This question
+Only the MOSFET is of the majority kind. Option **(D)**.
+
+### Why not the others
+- **(C)** is the trap. The IGBT has the same **gate** as the MOSFET, so one puts them together. But its body is that of a transistor.
+- **(A)** and **(B)** put all in one basket.
+
+```remember
+Minority carriers: low drop, high power, but **slow** (stored charge). Majority: **fast**, but the on-resistance grows with voltage. The Schottky diode is the one diode of the majority kind.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017_1-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -13763,23 +13865,51 @@ A MOSFET has a body diode that conducts from source to drain, so on its own it c
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A charger supplies 100 W at 20 V for charging the battery of a laptop. The power devices, used in the converter inside the charger, operate at a switching...', 'A charger supplies 100 W at 20 V for charging the battery of a laptop. The power devices, used in the converter inside the charger, operate at a switching frequency of 200 kHz. Which power device is best suited for this purpose?
-', '**Idea used:** low voltage and very high frequency: the MOSFET (see *Power electronics and power switches → Choosing a device*).
+', '**Answer: (C) MOSFET.**
 
-200 kHz is too fast for an IGBT, BJT or thyristor; at 20 V the MOSFET''s on-resistance is tiny.
+### The idea
+Two numbers in the question decide. *How fast? How high the voltage?*
+- **200 kHz** is very fast. The switch opens and closes 2 lakh times a second. Each time, a slow device loses energy. An IGBT gets too hot beyond some 20 to 50 kHz, a BJT earlier, a thyristor at about 1 kHz.
+- **20 V, 100 W** (5 A) is small. Here the on-resistance of a MOSFET is only a few milliohm, so it hardly gets warm.
 
-**Answer: (C).** *(Our solution; GATE 2022 key not in the dump. APGCL 2023 Q76 copied this question with the options IGBT, MOSFET, SCR, BJT: answer MOSFET.)*
+### This question
+Low voltage and high frequency: made for the **MOSFET**. Option **(C)**.
 
-**APSC key:** APGCL 2023 Q76 printed the options as IGBT, MOSFET, SCR, BJT; APSC''s provisional key (B) MOSFET is the same answer.
+### Why not the others
+(A) IGBT is the next best and the trap. It is for high voltage (above 600 V) at medium frequency, such as motor drives. (B) and (D) are too slow.
+
+### Why does the charger want 200 kHz?
+The higher the frequency, the smaller the transformer and the coils. This is why a laptop charger fits into the hand.
+
+```remember
+**MOSFET:** < 250 V or so, > 50 kHz. **IGBT:** 600 V up, 1 to 50 kHz. **SCR/GTO:** very high power, 50 Hz to 1 kHz.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q76, the same question with the options in another order: there MOSFET is (B), and APSC''s provisional key says the same.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2022-22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A charger supplies 100 W at 20 V for charging the battery of a laptop. The power devices, used in the converter inside the charger, operate at a switching...'), stem_md = 'A charger supplies 100 W at 20 V for charging the battery of a laptop. The power devices, used in the converter inside the charger, operate at a switching frequency of 200 kHz. Which power device is best suited for this purpose?
-', solution_md = '**Idea used:** low voltage and very high frequency: the MOSFET (see *Power electronics and power switches → Choosing a device*).
+', solution_md = '**Answer: (C) MOSFET.**
 
-200 kHz is too fast for an IGBT, BJT or thyristor; at 20 V the MOSFET''s on-resistance is tiny.
+### The idea
+Two numbers in the question decide. *How fast? How high the voltage?*
+- **200 kHz** is very fast. The switch opens and closes 2 lakh times a second. Each time, a slow device loses energy. An IGBT gets too hot beyond some 20 to 50 kHz, a BJT earlier, a thyristor at about 1 kHz.
+- **20 V, 100 W** (5 A) is small. Here the on-resistance of a MOSFET is only a few milliohm, so it hardly gets warm.
 
-**Answer: (C).** *(Our solution; GATE 2022 key not in the dump. APGCL 2023 Q76 copied this question with the options IGBT, MOSFET, SCR, BJT: answer MOSFET.)*
+### This question
+Low voltage and high frequency: made for the **MOSFET**. Option **(C)**.
 
-**APSC key:** APGCL 2023 Q76 printed the options as IGBT, MOSFET, SCR, BJT; APSC''s provisional key (B) MOSFET is the same answer.
+### Why not the others
+(A) IGBT is the next best and the trap. It is for high voltage (above 600 V) at medium frequency, such as motor drives. (B) and (D) are too slow.
+
+### Why does the charger want 200 kHz?
+The higher the frequency, the smaller the transformer and the coils. This is why a laptop charger fits into the hand.
+
+```remember
+**MOSFET:** < 250 V or so, > 50 kHz. **IGBT:** 600 V up, 1 to 50 kHz. **SCR/GTO:** very high power, 50 Hz to 1 kHz.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q76, the same question with the options in another order: there MOSFET is (B), and APSC''s provisional key says the same.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2022-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '22', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -13806,15 +13936,45 @@ A MOSFET has a body diode that conducts from source to drain, so on its own it c
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'If the following switching devices have similar power ratings, which one of them is the fastest?', 'If the following switching devices have similar power ratings, which one of them is the fastest?
-', '**Idea used:** majority-carrier device, no stored charge (see *Power electronics and power switches → Choosing a device*).
+', '**Answer: (D) Power MOSFET.**
 
-**Answer: (D).** *(Our solution; GATE 2024 key not in the dump.)*
+### The idea
+All four can be of the same power, so the question is only: *who can stop quickest?* A device that has filled itself with charge must first empty itself, like a bus that must let all people out before it can go to the garage. SCR, GTO and IGBT fill themselves with holes and electrons. The MOSFET stores no such charge. It has only small capacitances to charge and discharge.
+
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(C) IGBT** has a MOS gate and turns on fast. But turning off it leaves a *tail* of current. Second place.
+- **(B) GTO** can be turned off by a big negative gate current, slowly.
+- **(A) SCR** cannot be turned off by its gate at all.
+
+```remember
+Order of speed: **MOSFET > IGBT > GTO > SCR**. Turn-off in ns, about 1 µs, 10 µs, 100 µs.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q72 asks the same idea.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2024-27', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If the following switching devices have similar power ratings, which one of them is the fastest?'), stem_md = 'If the following switching devices have similar power ratings, which one of them is the fastest?
-', solution_md = '**Idea used:** majority-carrier device, no stored charge (see *Power electronics and power switches → Choosing a device*).
+', solution_md = '**Answer: (D) Power MOSFET.**
 
-**Answer: (D).** *(Our solution; GATE 2024 key not in the dump.)*
+### The idea
+All four can be of the same power, so the question is only: *who can stop quickest?* A device that has filled itself with charge must first empty itself, like a bus that must let all people out before it can go to the garage. SCR, GTO and IGBT fill themselves with holes and electrons. The MOSFET stores no such charge. It has only small capacitances to charge and discharge.
+
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(C) IGBT** has a MOS gate and turns on fast. But turning off it leaves a *tail* of current. Second place.
+- **(B) GTO** can be turned off by a big negative gate current, slowly.
+- **(A) SCR** cannot be turned off by its gate at all.
+
+```remember
+Order of speed: **MOSFET > IGBT > GTO > SCR**. Turn-off in ns, about 1 µs, 10 µs, 100 µs.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q72 asks the same idea.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2024-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '27', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -13840,19 +14000,49 @@ A MOSFET has a body diode that conducts from source to drain, so on its own it c
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which is the power semiconductor device having highest switching speed?', 'Which is the power semiconductor device having highest switching speed?
-', '**Idea used:** see *Power electronics and power switches → Choosing a device*. CMOS is a logic technology, not a power device.
+', '**Answer: (D) MOSFET.**
 
-**Asked before:** GATE EE 2024 Q27 asks the same idea ("which one is the fastest": power MOSFET).
+### The idea
+Why is one switch slow and another fast? Think of closing a shop. If the shop is full of customers, you must first wait till they leave. In an SCR, BJT or IGBT the body is filled with extra carriers (holes and electrons) while it is on. To switch off, they must first go away. This takes time.
 
-**Answer: (D).** *(Our solution; APSC key not in the dump.)*
+A **MOSFET** carries current with only **one** kind, the majority carriers. No crowd is stored. Take away the gate voltage and it is off.
+
+### This question
+Fastest power device → **MOSFET**. Option **(D)**.
+
+### Why not the others
+- **(B) CMOS** is the trap: it is fast, but it is a way of building **logic chips**, not a power switch.
+- **(C) IGBT** has a MOS gate but a bipolar body, so it has a tail current when it turns off.
+- **(A) SCR** is the slowest here, and its gate cannot turn it off.
+
+```remember
+Speed: **MOSFET > IGBT > BJT > GTO > SCR**. Power: exactly the other way round.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q72. GATE 2024 Q27 asks the same.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-72', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which is the power semiconductor device having highest switching speed?'), stem_md = 'Which is the power semiconductor device having highest switching speed?
-', solution_md = '**Idea used:** see *Power electronics and power switches → Choosing a device*. CMOS is a logic technology, not a power device.
+', solution_md = '**Answer: (D) MOSFET.**
 
-**Asked before:** GATE EE 2024 Q27 asks the same idea ("which one is the fastest": power MOSFET).
+### The idea
+Why is one switch slow and another fast? Think of closing a shop. If the shop is full of customers, you must first wait till they leave. In an SCR, BJT or IGBT the body is filled with extra carriers (holes and electrons) while it is on. To switch off, they must first go away. This takes time.
 
-**Answer: (D).** *(Our solution; APSC key not in the dump.)*
+A **MOSFET** carries current with only **one** kind, the majority carriers. No crowd is stored. Take away the gate voltage and it is off.
+
+### This question
+Fastest power device → **MOSFET**. Option **(D)**.
+
+### Why not the others
+- **(B) CMOS** is the trap: it is fast, but it is a way of building **logic chips**, not a power switch.
+- **(C) IGBT** has a MOS gate but a bipolar body, so it has a tail current when it turns off.
+- **(A) SCR** is the slowest here, and its gate cannot turn it off.
+
+```remember
+Speed: **MOSFET > IGBT > BJT > GTO > SCR**. Power: exactly the other way round.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q72. GATE 2024 Q27 asks the same.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-72', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '72', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15007,19 +15197,45 @@ In (D) the outer diode conducts when the voltage reverses, which is fine: only $
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A p-n junction acts as a', 'A p-n junction acts as a
-', '**Idea used:** a p-n junction (a diode) lets current flow one way only and has no control terminal (see *Power electronics and power switches → Three kinds of switch by control*).
+', '**Answer: (C) unidirectional switch.**
 
-**Trap:** "controlled" needs a gate; "bidirectional" needs current both ways.
+### The idea
+A p-n junction is a **diode**. It is like a door that opens only outward. From p to n the current passes, from n to p it is stopped. One way only: **unidirectional**. And it opens by itself when it is pushed from the right side.
 
-**Answer: (C).** *(Our solution; question number as printed in the scanned paper.)*
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A) controlled**: there is no gate, nobody can tell it when. This is the trap.
+- **(B) bidirectional** needs current both ways, as in a TRIAC.
+- **(D)** is not needed.
+
+```remember
+Diode: uncontrolled, one way. SCR: controlled, one way. TRIAC: controlled, both ways. DIAC: both ways, no gate.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q71.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-71', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A p-n junction acts as a'), stem_md = 'A p-n junction acts as a
-', solution_md = '**Idea used:** a p-n junction (a diode) lets current flow one way only and has no control terminal (see *Power electronics and power switches → Three kinds of switch by control*).
+', solution_md = '**Answer: (C) unidirectional switch.**
 
-**Trap:** "controlled" needs a gate; "bidirectional" needs current both ways.
+### The idea
+A p-n junction is a **diode**. It is like a door that opens only outward. From p to n the current passes, from n to p it is stopped. One way only: **unidirectional**. And it opens by itself when it is pushed from the right side.
 
-**Answer: (C).** *(Our solution; question number as printed in the scanned paper.)*
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A) controlled**: there is no gate, nobody can tell it when. This is the trap.
+- **(B) bidirectional** needs current both ways, as in a TRIAC.
+- **(D)** is not needed.
+
+```remember
+Diode: uncontrolled, one way. SCR: controlled, one way. TRIAC: controlled, both ways. DIAC: both ways, no gate.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q71.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-71', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '71', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15045,15 +15261,43 @@ In (D) the outer diode conducts when the voltage reverses, which is fine: only $
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Thyristor is nothing but a/an', 'Thyristor is nothing but a/an
-', '**Idea used:** a thyristor is used only as a switch, never as an amplifier; the gate decides when it turns on (see *Power electronics and power switches → Three kinds of switch by control*).
+', '**Answer: (A) controlled switch.**
 
-**Answer: (A).** *(Our solution; question number as printed in the scanned paper.)*
+### The idea
+A switch knows two states: open and closed. An amplifier knows all the states between. A thyristor has **only two**. Either it blocks, or it is fully on with 1 to 2 V across it. It cannot stay half on, for its two inner transistors drive each other to the end. So it is a **switch**. And the gate says when it closes, so it is **controlled**.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B) controlled transistor** is the trap. Inside there are indeed two transistors, but together they latch.
+- **(C)** and **(D)** call it an amplifier. A small gate current does start a big anode current, but double the gate current and the anode current stays the same. That is no amplifying.
+
+```remember
+**SCR = silicon controlled rectifier** = switch + rectifier + gate for *on*. Off only when the current falls below the **holding** current.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q79.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-79', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Thyristor is nothing but a/an'), stem_md = 'Thyristor is nothing but a/an
-', solution_md = '**Idea used:** a thyristor is used only as a switch, never as an amplifier; the gate decides when it turns on (see *Power electronics and power switches → Three kinds of switch by control*).
+', solution_md = '**Answer: (A) controlled switch.**
 
-**Answer: (A).** *(Our solution; question number as printed in the scanned paper.)*
+### The idea
+A switch knows two states: open and closed. An amplifier knows all the states between. A thyristor has **only two**. Either it blocks, or it is fully on with 1 to 2 V across it. It cannot stay half on, for its two inner transistors drive each other to the end. So it is a **switch**. And the gate says when it closes, so it is **controlled**.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B) controlled transistor** is the trap. Inside there are indeed two transistors, but together they latch.
+- **(C)** and **(D)** call it an amplifier. A small gate current does start a big anode current, but double the gate current and the anode current stays the same. That is no amplifying.
+
+```remember
+**SCR = silicon controlled rectifier** = switch + rectifier + gate for *on*. Off only when the current falls below the **holding** current.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q79.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-79', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '79', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15487,19 +15731,49 @@ Peaks: $R_1$ highest, then $R_3$, then $R_2$. The decay rates agree: $R_1$''s cu
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A switched-mode power supply operating at 20 kHz to 100 kHz range uses which of the following as the main switching element?', 'A switched-mode power supply operating at 20 kHz to 100 kHz range uses which of the following as the main switching element?
-', '**Idea used:** at tens of kHz only a fast, majority-carrier device keeps switching loss low (see *Power transistors: BJT, MOSFET and IGBT → Why the MOSFET is the fastest switch*).
+', '**Answer: (D) MOSFET.**
 
-A thyristor and a TRIAC cannot be turned off by the gate and are slow; a UJT is a trigger device, not a power switch.
+### The idea
+20 to 100 **kHz** means: open and close up to one lakh times a second. For this you need (1) a switch that obeys both *on* and *off*, and (2) a fast one. The MOSFET stores no charge, so it lets go in less than a microsecond.
 
-**Answer: (D).** *(Our solution; question number as printed in the scanned paper.)*
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(A) thyristor** and **(B) TRIAC**: the gate can only say *on*. In a DC-fed supply they would never go off. And they are slow, made for 50 Hz.
+- **(C) UJT** is the trap. It does run at high frequency, but it is a small **trigger** device. It gives gate pulses to an SCR and cannot carry the power.
+
+### Why so high a frequency?
+The transformer and the filter become small and light. And above 20 kHz our ear does not hear the hum.
+
+```remember
+SMPS → **MOSFET**. Fan regulator, lamp dimmer → TRIAC. Big rectifier → SCR. Motor drive, inverter → IGBT.
+```
+
+**Asked before (APSC):** Forest 2025 Q85.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-85', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A switched-mode power supply operating at 20 kHz to 100 kHz range uses which of the following as the main switching element?'), stem_md = 'A switched-mode power supply operating at 20 kHz to 100 kHz range uses which of the following as the main switching element?
-', solution_md = '**Idea used:** at tens of kHz only a fast, majority-carrier device keeps switching loss low (see *Power transistors: BJT, MOSFET and IGBT → Why the MOSFET is the fastest switch*).
+', solution_md = '**Answer: (D) MOSFET.**
 
-A thyristor and a TRIAC cannot be turned off by the gate and are slow; a UJT is a trigger device, not a power switch.
+### The idea
+20 to 100 **kHz** means: open and close up to one lakh times a second. For this you need (1) a switch that obeys both *on* and *off*, and (2) a fast one. The MOSFET stores no charge, so it lets go in less than a microsecond.
 
-**Answer: (D).** *(Our solution; question number as printed in the scanned paper.)*
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(A) thyristor** and **(B) TRIAC**: the gate can only say *on*. In a DC-fed supply they would never go off. And they are slow, made for 50 Hz.
+- **(C) UJT** is the trap. It does run at high frequency, but it is a small **trigger** device. It gives gate pulses to an SCR and cannot carry the power.
+
+### Why so high a frequency?
+The transformer and the filter become small and light. And above 20 kHz our ear does not hear the hum.
+
+```remember
+SMPS → **MOSFET**. Fan regulator, lamp dimmer → TRIAC. Big rectifier → SCR. Motor drive, inverter → IGBT.
+```
+
+**Asked before (APSC):** Forest 2025 Q85.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-85', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '85', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15563,19 +15837,57 @@ Linear (active): base-emitter forward, base-collector reverse. Cut-off: both rev
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A MOSFET is used as a switch, switches between', 'A MOSFET is used as a switch, switches between
-', '**Idea used:** a MOSFET switch is OFF in cut-off and ON in the ohmic region, where it behaves like a small resistor $R_{DS(on)}$. For a MOSFET this ohmic region is also called the linear region (see *Power transistors: BJT, MOSFET and IGBT → Which regions a MOSFET switch uses*).
+', '**Answer: (A) cut-off and linear regions.**
 
-**Trap:** for a **BJT** the ON state is called saturation, and many question banks copy that word and give (B). For a MOSFET, "saturation" is the region where the drain current stops rising with $V_{DS}$; a switch sitting there would have a large voltage across it and a large loss.
+### The idea
+A good switch is either fully open or like a piece of wire. For a MOSFET:
+- **Off:** cut-off, no channel.
+- **On:** the channel is wide open and behaves like a very small **resistor** $R_{DS(on)}$. Here $V$ and $I$ go in a straight line. So this region is called **ohmic** or **linear**.
 
-**Answer: (A).** *(Our solution; some books give (B). Question number as printed in the scanned paper.)*
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B) cut-off and saturation** is the great trap. For a **BJT** the *on* state is called saturation. For a MOSFET the word *saturation* means something else: the current is held constant and a big voltage stands on the device. There it is an **amplifier**, and it would burn as a switch.
+- **(C)** never turns off. **(D)** is no switching at all.
+
+| | Off | On |
+|---|---|---|
+| BJT | cut-off | saturation |
+| MOSFET | cut-off | **linear (ohmic)** |
+
+```remember
+**Same word, other meaning.** BJT saturation = MOSFET linear: low voltage across the device.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q78.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'jmapgcl-2023-78', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A MOSFET is used as a switch, switches between'), stem_md = 'A MOSFET is used as a switch, switches between
-', solution_md = '**Idea used:** a MOSFET switch is OFF in cut-off and ON in the ohmic region, where it behaves like a small resistor $R_{DS(on)}$. For a MOSFET this ohmic region is also called the linear region (see *Power transistors: BJT, MOSFET and IGBT → Which regions a MOSFET switch uses*).
+', solution_md = '**Answer: (A) cut-off and linear regions.**
 
-**Trap:** for a **BJT** the ON state is called saturation, and many question banks copy that word and give (B). For a MOSFET, "saturation" is the region where the drain current stops rising with $V_{DS}$; a switch sitting there would have a large voltage across it and a large loss.
+### The idea
+A good switch is either fully open or like a piece of wire. For a MOSFET:
+- **Off:** cut-off, no channel.
+- **On:** the channel is wide open and behaves like a very small **resistor** $R_{DS(on)}$. Here $V$ and $I$ go in a straight line. So this region is called **ohmic** or **linear**.
 
-**Answer: (A).** *(Our solution; some books give (B). Question number as printed in the scanned paper.)*
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B) cut-off and saturation** is the great trap. For a **BJT** the *on* state is called saturation. For a MOSFET the word *saturation* means something else: the current is held constant and a big voltage stands on the device. There it is an **amplifier**, and it would burn as a switch.
+- **(C)** never turns off. **(D)** is no switching at all.
+
+| | Off | On |
+|---|---|---|
+| BJT | cut-off | saturation |
+| MOSFET | cut-off | **linear (ohmic)** |
+
+```remember
+**Same word, other meaning.** BJT saturation = MOSFET linear: low voltage across the device.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q78.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-78', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '78', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15601,19 +15913,49 @@ Linear (active): base-emitter forward, base-collector reverse. Cut-off: both rev
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'MOSFET is a', 'MOSFET is a
-', '**Idea used:** the gate is insulated by oxide, so the gate-source **voltage** controls the channel and almost no gate current flows (see *Power electronics and power switches → Current-controlled and voltage-controlled devices*).
+', '**Answer: (A) voltage-controlled device.**
 
-A BJT is current controlled and bipolar; a MOSFET is unipolar (majority carriers only).
+### The idea
+The gate of a MOSFET lies on a thin sheet of glass (silicon oxide). Nothing can flow through glass. So the gate takes **no current** in steady state. What does the work is the **voltage** on it: its field pulls carriers together under the glass and makes a channel. More voltage, wider channel.
 
-**Answer: (A).** *(Our solution; question number as printed in the scanned paper.)*
+A BJT is different. It needs a steady **base current**, about $\frac{I_C}{\beta}$.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B) current-controlled** is the BJT (and the SCR''s gate).
+- **(C) passive** are R, L and C. A MOSFET can amplify, so it is active.
+- **(D) bipolar** uses both holes and electrons: BJT, IGBT. A MOSFET uses one kind: **unipolar**.
+
+```remember
+**Voltage: MOSFET, IGBT, JFET. Current: BJT, SCR, GTO.** IGBT is the mixture: voltage-controlled *and* bipolar. A small gate current flows only while the gate capacitance is charged.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q85.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-85', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'MOSFET is a'), stem_md = 'MOSFET is a
-', solution_md = '**Idea used:** the gate is insulated by oxide, so the gate-source **voltage** controls the channel and almost no gate current flows (see *Power electronics and power switches → Current-controlled and voltage-controlled devices*).
+', solution_md = '**Answer: (A) voltage-controlled device.**
 
-A BJT is current controlled and bipolar; a MOSFET is unipolar (majority carriers only).
+### The idea
+The gate of a MOSFET lies on a thin sheet of glass (silicon oxide). Nothing can flow through glass. So the gate takes **no current** in steady state. What does the work is the **voltage** on it: its field pulls carriers together under the glass and makes a channel. More voltage, wider channel.
 
-**Answer: (A).** *(Our solution; question number as printed in the scanned paper.)*
+A BJT is different. It needs a steady **base current**, about $\frac{I_C}{\beta}$.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B) current-controlled** is the BJT (and the SCR''s gate).
+- **(C) passive** are R, L and C. A MOSFET can amplify, so it is active.
+- **(D) bipolar** uses both holes and electrons: BJT, IGBT. A MOSFET uses one kind: **unipolar**.
+
+```remember
+**Voltage: MOSFET, IGBT, JFET. Current: BJT, SCR, GTO.** IGBT is the mixture: voltage-controlled *and* bipolar. A small gate current flows only while the gate capacitance is charged.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q85.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-85', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '85', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15639,19 +15981,51 @@ A BJT is current controlled and bipolar; a MOSFET is unipolar (majority carriers
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'An SCR is considered to be a semi-controlled device because', 'An SCR is considered to be a semi-controlled device because
-', '**Idea used:** see *The thyristor (SCR): characteristics and triggering → V-I characteristic*. Once latched, the gate loses control; the circuit must bring the current below the holding current.
+', '**Answer: (C) it can be turned ON but not OFF with a gate pulse.**
 
-**Asked before (APSC):** APSC AE (PHE) 2024 (paper AE/PHE/EE/II/24) Q30, word for word.
+### The idea
+The gate of an SCR is like the first push that starts a stone rolling downhill. After that it rolls by itself, and pulling back your hand does not stop it. Inside there are two transistors, and each one keeps the other on. The gate has lost its power.
 
-**Answer: (C).** *(Our solution; GATE 2009 key not in the dump. APDCL 2023 Q17 copied this question word for word.)*
+How do we stop it? Only by taking the current away, below the **holding current**. In AC this happens by itself at each zero. In DC we need a commutation circuit.
+
+So the gate has **half** the control: on, but not off. *Semi-controlled*.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A)** turns it round.
+- **(B)** and **(D)** speak of half-cycles. It is true that an SCR conducts in only one half of an AC wave. But a diode does so too. It is not the reason for the word *semi-controlled*. This is the trap.
+
+```remember
+Uncontrolled: diode. **Semi: SCR, TRIAC (on only).** Fully: GTO, BJT, MOSFET, IGBT. To latch, the current must first pass the **latching** current. To go off, fall below the **holding** current (latching > holding).
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q17 and AE PHE 2024 Q30, word for word.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2009-16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'An SCR is considered to be a semi-controlled device because'), stem_md = 'An SCR is considered to be a semi-controlled device because
-', solution_md = '**Idea used:** see *The thyristor (SCR): characteristics and triggering → V-I characteristic*. Once latched, the gate loses control; the circuit must bring the current below the holding current.
+', solution_md = '**Answer: (C) it can be turned ON but not OFF with a gate pulse.**
 
-**Asked before (APSC):** APSC AE (PHE) 2024 (paper AE/PHE/EE/II/24) Q30, word for word.
+### The idea
+The gate of an SCR is like the first push that starts a stone rolling downhill. After that it rolls by itself, and pulling back your hand does not stop it. Inside there are two transistors, and each one keeps the other on. The gate has lost its power.
 
-**Answer: (C).** *(Our solution; GATE 2009 key not in the dump. APDCL 2023 Q17 copied this question word for word.)*
+How do we stop it? Only by taking the current away, below the **holding current**. In AC this happens by itself at each zero. In DC we need a commutation circuit.
+
+So the gate has **half** the control: on, but not off. *Semi-controlled*.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A)** turns it round.
+- **(B)** and **(D)** speak of half-cycles. It is true that an SCR conducts in only one half of an AC wave. But a diode does so too. It is not the reason for the word *semi-controlled*. This is the trap.
+
+```remember
+Uncontrolled: diode. **Semi: SCR, TRIAC (on only).** Fully: GTO, BJT, MOSFET, IGBT. To latch, the current must first pass the **latching** current. To go off, fall below the **holding** current (latching > holding).
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q17 and AE PHE 2024 Q30, word for word.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2009-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -19908,15 +20282,57 @@ $20$ mJ
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In half-wave rectifier, if the supply frequency is 60 Hz, then what is the AC ripple at output?', 'In half-wave rectifier, if the supply frequency is 60 Hz, then what is the AC ripple at output?
-', '**Idea used:** see *Single-phase diode rectifiers → Ripple frequency*, Worked example 2, which is this question. A half-wave output has one hump per supply cycle, so it repeats at the supply frequency.
+', '**Answer: (A) 60 Hz.**
 
-**Answer: (A) 60 Hz.** *(Our solution.)* A full-wave rectifier would give 120 Hz.
+### The idea
+Count the humps. A half-wave rectifier lets only the upper half of each cycle pass. So **one hump per cycle**. 60 cycles a second → 60 humps a second. The ripple repeats 60 times.
+
+A full-wave rectifier turns the lower half up too: two humps per cycle, 120 Hz.
+
+```formula
+$$f_{ripple} = \text{pulses per cycle}\times f_{supply}$$
+```
+
+### This question
+$1\times60 = 60$ Hz. Option **(A)**.
+
+### Why not the others
+- 120 Hz (full wave) is not offered, so no danger there.
+- **(B) 30 Hz** is the trap: *half*-wave, so half the frequency. But half means half of the **wave**, not of the frequency.
+- **(C)** has no reason. **(D) 0 Hz** would be pure DC.
+
+```remember
+Pulses: half-wave 1, full-wave 2, three-phase half-wave 3, three-phase bridge **6**. At 50 Hz: 50, 100, 150, 300 Hz. Higher ripple frequency → smaller filter.
+```
+
+**Asked before (APSC):** Forest 2025 Q88.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-88', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In half-wave rectifier, if the supply frequency is 60 Hz, then what is the AC ripple at output?'), stem_md = 'In half-wave rectifier, if the supply frequency is 60 Hz, then what is the AC ripple at output?
-', solution_md = '**Idea used:** see *Single-phase diode rectifiers → Ripple frequency*, Worked example 2, which is this question. A half-wave output has one hump per supply cycle, so it repeats at the supply frequency.
+', solution_md = '**Answer: (A) 60 Hz.**
 
-**Answer: (A) 60 Hz.** *(Our solution.)* A full-wave rectifier would give 120 Hz.
+### The idea
+Count the humps. A half-wave rectifier lets only the upper half of each cycle pass. So **one hump per cycle**. 60 cycles a second → 60 humps a second. The ripple repeats 60 times.
+
+A full-wave rectifier turns the lower half up too: two humps per cycle, 120 Hz.
+
+```formula
+$$f_{ripple} = \text{pulses per cycle}\times f_{supply}$$
+```
+
+### This question
+$1\times60 = 60$ Hz. Option **(A)**.
+
+### Why not the others
+- 120 Hz (full wave) is not offered, so no danger there.
+- **(B) 30 Hz** is the trap: *half*-wave, so half the frequency. But half means half of the **wave**, not of the frequency.
+- **(C)** has no reason. **(D) 0 Hz** would be pure DC.
+
+```remember
+Pulses: half-wave 1, full-wave 2, three-phase half-wave 3, three-phase bridge **6**. At 50 Hz: 50, 100, 150, 300 Hz. Higher ripple frequency → smaller filter.
+```
+
+**Asked before (APSC):** Forest 2025 Q88.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-88', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '88', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27604,29 +28020,57 @@ SMPS = **regulated dc**, light, efficient, MOSFET at high frequency. Out: dc. If
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A boost converter is operated in the continuous conduction mode in steady state with a constant duty ratio D. If $Vo$ is the magnitude of the DC output...', 'A boost converter is operated in the continuous conduction mode in steady state with a constant duty ratio D. If $V_o$ is the magnitude of the DC output voltage and $V_s$ is the magnitude of the DC input voltage, then the ratio $V_o/V_s$ is given by
-', '**Idea used:** see *Step-up (boost) chopper → How the boost chopper works*, Worked example 1, which is this question.
+', '**Answer: (C) $\dfrac{1}{1 - D}$.**
 
-1. Switch on: $v_L = V_s$ for $DT$. Switch off: $v_L = V_s - V_o$ for $(1 - D)T$.
-2. Volt-second balance: $V_sD + (V_s - V_o)(1 - D) = 0$, so $V_o = V_s/(1 - D)$.
+### The idea
+A boost converter lifts the voltage. How, with only a coil and a switch? Like a man who bends his knees and then jumps. **Switch on:** the coil sits across the source and fills with energy. **Switch off:** the coil must keep its current going, so it pushes from behind the source, and source + coil together feed the output. So the output is **higher** than the source.
 
-**Note:** options (B) and (D) are hard to read in our copy of the paper; we have written the usual ones. The answer, $1/(1 - D)$, is clear.
+```formula
+In steady state the average coil voltage is zero (what it takes in volt-seconds it gives back):
+$$V_sD + (V_s - V_o)(1-D) = 0\ \Rightarrow\ \frac{V_o}{V_s} = \frac{1}{1-D}$$
+```
 
-**Trap:** $D$ is the buck ratio and $D/(1 - D)$ the buck-boost ratio.
+### This question
+Option **(C)**. Test: $D = 0$ (never on) → $V_o = V_s$ ✓. $D = 0.5$ → double ✓.
 
-**Answer: (C).** *(Our solution.)*
+### Why not the others
+Use the test: a boost must never give less than $V_s$, for any $D$ from 0 to 1.
+- **(A) $D$** is always below 1: this is the **buck**.
+- **(D) $\frac{D}{1-D}$** is below 1 for $D<0.5$: the **buck-boost**.
+- **(B) $\frac1D$** says *less on-time, more voltage*. At $D = 0$ it would be infinite.
+
+```remember
+Buck $D$. Boost $\dfrac{1}{1-D}$. Buck-boost $\dfrac{D}{1-D}$ = buck × boost.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q38.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-38', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A boost converter is operated in the continuous conduction mode in steady state with a constant duty ratio D. If $Vo$ is the magnitude of the DC output...'), stem_md = 'A boost converter is operated in the continuous conduction mode in steady state with a constant duty ratio D. If $V_o$ is the magnitude of the DC output voltage and $V_s$ is the magnitude of the DC input voltage, then the ratio $V_o/V_s$ is given by
-', solution_md = '**Idea used:** see *Step-up (boost) chopper → How the boost chopper works*, Worked example 1, which is this question.
+', solution_md = '**Answer: (C) $\dfrac{1}{1 - D}$.**
 
-1. Switch on: $v_L = V_s$ for $DT$. Switch off: $v_L = V_s - V_o$ for $(1 - D)T$.
-2. Volt-second balance: $V_sD + (V_s - V_o)(1 - D) = 0$, so $V_o = V_s/(1 - D)$.
+### The idea
+A boost converter lifts the voltage. How, with only a coil and a switch? Like a man who bends his knees and then jumps. **Switch on:** the coil sits across the source and fills with energy. **Switch off:** the coil must keep its current going, so it pushes from behind the source, and source + coil together feed the output. So the output is **higher** than the source.
 
-**Note:** options (B) and (D) are hard to read in our copy of the paper; we have written the usual ones. The answer, $1/(1 - D)$, is clear.
+```formula
+In steady state the average coil voltage is zero (what it takes in volt-seconds it gives back):
+$$V_sD + (V_s - V_o)(1-D) = 0\ \Rightarrow\ \frac{V_o}{V_s} = \frac{1}{1-D}$$
+```
 
-**Trap:** $D$ is the buck ratio and $D/(1 - D)$ the buck-boost ratio.
+### This question
+Option **(C)**. Test: $D = 0$ (never on) → $V_o = V_s$ ✓. $D = 0.5$ → double ✓.
 
-**Answer: (C).** *(Our solution.)*
+### Why not the others
+Use the test: a boost must never give less than $V_s$, for any $D$ from 0 to 1.
+- **(A) $D$** is always below 1: this is the **buck**.
+- **(D) $\frac{D}{1-D}$** is below 1 for $D<0.5$: the **buck-boost**.
+- **(B) $\frac1D$** says *less on-time, more voltage*. At $D = 0$ it would be infinite.
+
+```remember
+Buck $D$. Boost $\dfrac{1}{1-D}$. Buck-boost $\dfrac{D}{1-D}$ = buck × boost.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q38.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '38', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -32284,25 +32728,55 @@ Multiples of 3 (triplen harmonics) are in step in all three phases, so they neve
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The output voltage waveform of a three-phase square-wave inverter contains', 'The output voltage waveform of a three-phase square-wave inverter contains
-', '**Idea used:** see *Three-phase inverters → The harmonics in 180° mode*, Worked example 3, which is this question.
+', '**Answer: (C) only odd harmonics.**
 
-1. Every output wave has half-wave symmetry, so there are no even harmonics.
-2. In the line voltage even the triplens cancel; what is left is $6k \pm 1$ (5, 7, 11, 13 ...).
+### The idea
+Look at the wave: whatever it does in the first half cycle, it does upside down in the second half. This is **half-wave symmetry**. Even harmonics do the same thing in both halves, so they do not fit into such a wave. Only odd ones remain.
 
-**Trap:** "only triplen" is the opposite of what the line voltage has.
+Of the odd ones, the multiples of three (3, 9, 15) are alike in all three phases. In the **line** voltage we subtract two phases, and they vanish.
 
-**Answer: (C).** *(APGCL 2023 key.)*
+```formula
+Line voltage: $\;n = 6k\pm1 = 5, 7, 11, 13, \dots$
+```
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(D) only triplen** is just what is **missing**. The trap for one who remembers the word *triplen* and not the sentence.
+- **(A)**, **(B)** even harmonics need a wave whose two halves differ, as after a half-wave rectifier.
+
+```remember
+**Same upside down → no even harmonics. Three-wire → no triplens.** The size of the $n$-th is $\dfrac1n$ of the first.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q92.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2005-30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The output voltage waveform of a three-phase square-wave inverter contains'), stem_md = 'The output voltage waveform of a three-phase square-wave inverter contains
-', solution_md = '**Idea used:** see *Three-phase inverters → The harmonics in 180° mode*, Worked example 3, which is this question.
+', solution_md = '**Answer: (C) only odd harmonics.**
 
-1. Every output wave has half-wave symmetry, so there are no even harmonics.
-2. In the line voltage even the triplens cancel; what is left is $6k \pm 1$ (5, 7, 11, 13 ...).
+### The idea
+Look at the wave: whatever it does in the first half cycle, it does upside down in the second half. This is **half-wave symmetry**. Even harmonics do the same thing in both halves, so they do not fit into such a wave. Only odd ones remain.
 
-**Trap:** "only triplen" is the opposite of what the line voltage has.
+Of the odd ones, the multiples of three (3, 9, 15) are alike in all three phases. In the **line** voltage we subtract two phases, and they vanish.
 
-**Answer: (C).** *(APGCL 2023 key.)*
+```formula
+Line voltage: $\;n = 6k\pm1 = 5, 7, 11, 13, \dots$
+```
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(D) only triplen** is just what is **missing**. The trap for one who remembers the word *triplen* and not the sentence.
+- **(A)**, **(B)** even harmonics need a wave whose two halves differ, as after a half-wave rectifier.
+
+```remember
+**Same upside down → no even harmonics. Three-wire → no triplens.** The size of the $n$-th is $\dfrac1n$ of the first.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q92.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2005-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '30', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -32993,25 +33467,45 @@ VSI: anti-parallel diode, current both ways. CSI: series diode (or a thyristor),
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Force-commutated current source inverters need', 'Force-commutated current source inverters need
-', '**Idea used:** see *Current source inverters, resonant converters and UPS → The capacitor-commutated current source inverter*, Worked example 2, which is this question.
+', '**Answer: (A) capacitors for their commutation.**
 
-1. A thyristor turns off only when a reverse voltage is held across it for its turn-off time.
-2. In a CSI, capacitors charged by the link current supply that reverse voltage (the auto-sequential commutated inverter).
+### The idea
+A thyristor on DC does not go off by itself. Somebody must push a voltage **against** it for some microseconds. Who can hold a voltage ready and give it in a moment? A charged **capacitor**. In the current source inverter, capacitors stand between the thyristors. The steady link current charges them. When the next thyristor is fired, the charged capacitor lies across the old one with the wrong polarity, and it goes off. This is *forced* commutation.
 
-**Trap:** the big inductor is the current source, not the commutating element; the diodes only isolate the capacitors.
+### This question
+Option **(A)**.
 
-**Answer: (A).** *(APDCL 2023 key.)*
+### Why not the others
+- **(B) inductors** is the trap. A big inductor is indeed there, but in the **DC link**: it makes the source a *current* source. It turns nobody off.
+- **(C) diodes** are in the circuit too, to keep the charge from leaking to the load. They help, they do not commutate.
+- **(D)** resistors store nothing.
+
+```remember
+**CSI: big L in the link, C for commutation.** VSI: big C in the link. A CSI does not fear a short circuit at the load.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q25.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Force-commutated current source inverters need'), stem_md = 'Force-commutated current source inverters need
-', solution_md = '**Idea used:** see *Current source inverters, resonant converters and UPS → The capacitor-commutated current source inverter*, Worked example 2, which is this question.
+', solution_md = '**Answer: (A) capacitors for their commutation.**
 
-1. A thyristor turns off only when a reverse voltage is held across it for its turn-off time.
-2. In a CSI, capacitors charged by the link current supply that reverse voltage (the auto-sequential commutated inverter).
+### The idea
+A thyristor on DC does not go off by itself. Somebody must push a voltage **against** it for some microseconds. Who can hold a voltage ready and give it in a moment? A charged **capacitor**. In the current source inverter, capacitors stand between the thyristors. The steady link current charges them. When the next thyristor is fired, the charged capacitor lies across the old one with the wrong polarity, and it goes off. This is *forced* commutation.
 
-**Trap:** the big inductor is the current source, not the commutating element; the diodes only isolate the capacitors.
+### This question
+Option **(A)**.
 
-**Answer: (A).** *(APDCL 2023 key.)*
+### Why not the others
+- **(B) inductors** is the trap. A big inductor is indeed there, but in the **DC link**: it makes the source a *current* source. It turns nobody off.
+- **(C) diodes** are in the circuit too, to keep the charge from leaking to the load. They help, they do not commutate.
+- **(D)** resistors store nothing.
+
+```remember
+**CSI: big L in the link, C for commutation.** VSI: big C in the link. A CSI does not fear a short circuit at the load.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q25.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '25', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33243,21 +33737,61 @@ VSI: anti-parallel diode, current both ways. CSI: series diode (or a thyristor),
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'What will be the backup time of a UPS if it is backed by a 150 Ah, 12 V battery driving a load of 150 W?', 'What will be the backup time of a UPS if it is backed by a 150 Ah, 12 V battery driving a load of 150 W?
-', '**Idea used:** see *Current source inverters, resonant converters and UPS → Uninterruptible power supply (UPS)*, Worked example 7, which is this question.
+', '**Answer: (C) 12 h.**
 
-1. Energy stored $= 12 \times 150 = 1800$ Wh.
-2. Backup $= 1800/150 = 12$ h (ideal battery and inverter).
+### The idea
+A battery is a tank of energy. *150 Ah* tells how much charge is in it, *12 V* tells how much work each bit of charge does. Multiply them: the energy in watt-hour. Then divide by how fast we use it.
 
-**Answer: (C) 12 h.** *(Our solution.)*
+```formula
+$$\text{time (h)} = \frac{\text{V}\times\text{Ah}}{\text{W}}$$
+```
+
+### This question, step by step
+1. Energy $= 12\times150 = 1800$ Wh.
+2. Time $= \dfrac{1800}{150} = 12$ h. Option **(C)**.
+
+**Another way:** 150 W from 12 V needs 12.5 A. $150/12.5 = 12$ h ✓
+
+### In real life
+The inverter loses some (say 85% efficiency) and we do not empty the battery fully. So a real one runs perhaps 6 to 8 hours. The question gives no efficiency, so take the ideal case.
+
+### Why not the others
+(A) 14 h and (B) 16 h need more energy than there is. (D) 10 h would need an efficiency of 83%, and the question says nothing about it.
+
+```remember
+**Ah × V = Wh.** Wh ÷ W = hours. If an efficiency is given, multiply the energy by it.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q2.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'What will be the backup time of a UPS if it is backed by a 150 Ah, 12 V battery driving a load of 150 W?'), stem_md = 'What will be the backup time of a UPS if it is backed by a 150 Ah, 12 V battery driving a load of 150 W?
-', solution_md = '**Idea used:** see *Current source inverters, resonant converters and UPS → Uninterruptible power supply (UPS)*, Worked example 7, which is this question.
+', solution_md = '**Answer: (C) 12 h.**
 
-1. Energy stored $= 12 \times 150 = 1800$ Wh.
-2. Backup $= 1800/150 = 12$ h (ideal battery and inverter).
+### The idea
+A battery is a tank of energy. *150 Ah* tells how much charge is in it, *12 V* tells how much work each bit of charge does. Multiply them: the energy in watt-hour. Then divide by how fast we use it.
 
-**Answer: (C) 12 h.** *(Our solution.)*
+```formula
+$$\text{time (h)} = \frac{\text{V}\times\text{Ah}}{\text{W}}$$
+```
+
+### This question, step by step
+1. Energy $= 12\times150 = 1800$ Wh.
+2. Time $= \dfrac{1800}{150} = 12$ h. Option **(C)**.
+
+**Another way:** 150 W from 12 V needs 12.5 A. $150/12.5 = 12$ h ✓
+
+### In real life
+The inverter loses some (say 85% efficiency) and we do not empty the battery fully. So a real one runs perhaps 6 to 8 hours. The question gives no efficiency, so take the ideal case.
+
+### Why not the others
+(A) 14 h and (B) 16 h need more energy than there is. (D) 10 h would need an efficiency of 83%, and the question says nothing about it.
+
+```remember
+**Ah × V = Wh.** Wh ÷ W = hours. If an efficiency is given, multiply the energy by it.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q2.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '2', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;

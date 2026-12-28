@@ -20785,57 +20785,57 @@ A choke coil must have a large inductance. $L = \mu_0\mu_r N^2 A/l$, so an iron 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Calculate the reluctance of a magnetic coil which is wounded uniformly on an iron core provided that the relative permeability of the iron core is 1400....', 'Calculate the reluctance of a magnetic coil which is wounded uniformly on an iron core provided that the relative permeability of the iron core is 1400. Also, the length of the magnetic circuit is 70 cm and the cross-sectional area of the core is 5 cm².
-', '**Idea used:** $S = \dfrac{l}{\mu_0 \mu_r A}$ (see *The magnetic circuit and reluctance → Reluctance*).
+', '**Answer: (B) $7.9 \times 10^{5}$ AT/Wb.**
 
-```example Working
-:::given $\mu_r = \given{1400}$, $l = \given{70\ \text{cm}}$, $A = \given{5\ \text{cm}^2}$
-:::find reluctance $S$
-:::step Change to SI units.
-$l = 70\ \text{cm} = 0.7\ \text{m}$
-$A = 5\ \text{cm}^2 = 5 \times 10^{-4}\ \text{m}^2$
-:::step Bottom of the formula. $\fx{\mu_0 \mu_r A}$
-$\mu_0 \mu_r = 12.566 \times 10^{-7} \times 1400 = 17\,592 \times 10^{-7} = 1.759 \times 10^{-3}$
-$\mu_0 \mu_r A = 1.759 \times 10^{-3} \times 5 \times 10^{-4} = 8.796 \times 10^{-7}$
-:::step Divide. $\fx{S = l \div (\mu_0\mu_r A)}$
-$S = 0.7 \div (8.796 \times 10^{-7})$
-$= (0.7 \div 8.796) \times 10^{7}$
-$0.7 \div 8.796 = 0.0796$
-$S = 0.0796 \times 10^{7} = 7.96 \times 10^{5}\ \text{AT/Wb}$
-:::answer $\ans{S \approx 7.9 \times 10^{5}\ \text{AT/Wb}}$
+### The idea
+Reluctance is the *resistance* that a magnetic path offers to flux. Think of a pipe: a **long** pipe is harder, a **wide** pipe is easier, and a smooth material (high $\mu$) is easier.
+
+```formula
+$$S = \frac{l}{\mu_0\mu_rA}\qquad\text{like } R = \frac{l}{\sigma A}$$
 ```
 
-**Without a calculator:** $4\pi \times 1400 \approx 12.6 \times 1400 \approx 17\,600$, so the bottom is about $1.76 \times 10^{-3} \times 5 \times 10^{-4} \approx 8.8 \times 10^{-7}$. $0.7 \div 8.8 \approx 0.08$, giving $8 \times 10^{5}$. Only (B) is near. Options C and D come from forgetting to change cm or cm² to m.
+### This question, step by step
+1. Metres: $l = 0.7$ m, $A = 5\ \text{cm}^2 = 5\times10^{-4}\ \text{m}^2$.
+2. $\mu_0\mu_r = 4\pi\times10^{-7}\times1400 = 1.76\times10^{-3}$
+3. Below: $1.76\times10^{-3}\times5\times10^{-4} = 8.8\times10^{-7}$
+4. $S = \dfrac{0.7}{8.8\times10^{-7}} = 7.96\times10^5$ AT/Wb. Option **(B)**.
 
-**Asked before:** UPRVUNL JE (Electrical) 2014, with the same numbers and options.
+### Why not the others
+- **(C) $7.9\times10^8$** has the right digits and a wrong power of ten: the cm² are not changed properly. The trap.
+- **(A)** and **(D)** have other digits. They do not follow from these numbers.
 
-**Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
+```remember
+1 cm² = **$10^{-4}$** m², not $10^{-2}$. Without the iron ($\mu_r = 1$) it would be 1400 times as big: that is why we use a core.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q97.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-97', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Calculate the reluctance of a magnetic coil which is wounded uniformly on an iron core provided that the relative permeability of the iron core is 1400....'), stem_md = 'Calculate the reluctance of a magnetic coil which is wounded uniformly on an iron core provided that the relative permeability of the iron core is 1400. Also, the length of the magnetic circuit is 70 cm and the cross-sectional area of the core is 5 cm².
-', solution_md = '**Idea used:** $S = \dfrac{l}{\mu_0 \mu_r A}$ (see *The magnetic circuit and reluctance → Reluctance*).
+', solution_md = '**Answer: (B) $7.9 \times 10^{5}$ AT/Wb.**
 
-```example Working
-:::given $\mu_r = \given{1400}$, $l = \given{70\ \text{cm}}$, $A = \given{5\ \text{cm}^2}$
-:::find reluctance $S$
-:::step Change to SI units.
-$l = 70\ \text{cm} = 0.7\ \text{m}$
-$A = 5\ \text{cm}^2 = 5 \times 10^{-4}\ \text{m}^2$
-:::step Bottom of the formula. $\fx{\mu_0 \mu_r A}$
-$\mu_0 \mu_r = 12.566 \times 10^{-7} \times 1400 = 17\,592 \times 10^{-7} = 1.759 \times 10^{-3}$
-$\mu_0 \mu_r A = 1.759 \times 10^{-3} \times 5 \times 10^{-4} = 8.796 \times 10^{-7}$
-:::step Divide. $\fx{S = l \div (\mu_0\mu_r A)}$
-$S = 0.7 \div (8.796 \times 10^{-7})$
-$= (0.7 \div 8.796) \times 10^{7}$
-$0.7 \div 8.796 = 0.0796$
-$S = 0.0796 \times 10^{7} = 7.96 \times 10^{5}\ \text{AT/Wb}$
-:::answer $\ans{S \approx 7.9 \times 10^{5}\ \text{AT/Wb}}$
+### The idea
+Reluctance is the *resistance* that a magnetic path offers to flux. Think of a pipe: a **long** pipe is harder, a **wide** pipe is easier, and a smooth material (high $\mu$) is easier.
+
+```formula
+$$S = \frac{l}{\mu_0\mu_rA}\qquad\text{like } R = \frac{l}{\sigma A}$$
 ```
 
-**Without a calculator:** $4\pi \times 1400 \approx 12.6 \times 1400 \approx 17\,600$, so the bottom is about $1.76 \times 10^{-3} \times 5 \times 10^{-4} \approx 8.8 \times 10^{-7}$. $0.7 \div 8.8 \approx 0.08$, giving $8 \times 10^{5}$. Only (B) is near. Options C and D come from forgetting to change cm or cm² to m.
+### This question, step by step
+1. Metres: $l = 0.7$ m, $A = 5\ \text{cm}^2 = 5\times10^{-4}\ \text{m}^2$.
+2. $\mu_0\mu_r = 4\pi\times10^{-7}\times1400 = 1.76\times10^{-3}$
+3. Below: $1.76\times10^{-3}\times5\times10^{-4} = 8.8\times10^{-7}$
+4. $S = \dfrac{0.7}{8.8\times10^{-7}} = 7.96\times10^5$ AT/Wb. Option **(B)**.
 
-**Asked before:** UPRVUNL JE (Electrical) 2014, with the same numbers and options.
+### Why not the others
+- **(C) $7.9\times10^8$** has the right digits and a wrong power of ten: the cm² are not changed properly. The trap.
+- **(A)** and **(D)** have other digits. They do not follow from these numbers.
 
-**Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
+```remember
+1 cm² = **$10^{-4}$** m², not $10^{-2}$. Without the iron ($\mu_r = 1$) it would be 1400 times as big: that is why we use a core.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q97.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-97', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '97', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21406,23 +21406,51 @@ Working the core at a lower flux density means less stretching and shrinking in 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The laws of electromagnetic induction (Faraday''s and Lenz''s law) are summarized in the following equation:', 'The laws of electromagnetic induction (Faraday''s and Lenz''s law) are summarized in the following equation:
-', '**Idea used:** Faraday''s second law with Lenz''s minus sign (see *Induced EMF and inductance → Faraday''s laws and Lenz''s law*).
+', '**Answer: (C) $e = -\dfrac{d\psi}{dt}$.**
 
-The EMF equals the rate of change of flux linkage (Faraday); the minus sign says it opposes the change (Lenz). With the flux linkage written $\psi$ (the same as our $\lambda = N\phi$): $e = -\dfrac{d\psi}{dt} = -N\dfrac{d\phi}{dt}$.
+### The idea
+Two men, two halves of one line.
+- **Faraday** said how **much**: the emf is the rate at which the flux linkage $\psi$ changes. Faster change, bigger emf.
+- **Lenz** said which **way**: against the change. The current tries to keep things as they were. This is the **minus** sign.
 
-**Option elimination:** $e = iR$ is Ohm''s law; $e = L\,di/dt$ is the size of a self-induced EMF only (it has no minus sign and covers only flux made by the coil''s own current).
+```formula
+$$e = \underbrace{-}_{\text{Lenz}}\underbrace{\frac{d\psi}{dt}}_{\text{Faraday}} = -N\frac{d\phi}{dt}$$
+```
 
-**Answer: (C).** *(Our solution; GATE 1998 key not in the dump.)*
+### This question
+Both in one → option **(C)**.
+
+### Why not the others
+- **(B) $e = L\frac{di}{dt}$** is the trap. It is a child of the law, for the special case where the coil''s own current makes the flux. And it does not show Lenz''s sign.
+- **(A) $e = iR$** is Ohm''s law.
+
+```remember
+Why the minus? If the current **helped** the change, the flux would grow by itself for ever: energy from nothing. Lenz = energy is conserved.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1998-faraday-lenz', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The laws of electromagnetic induction (Faraday''s and Lenz''s law) are summarized in the following equation:'), stem_md = 'The laws of electromagnetic induction (Faraday''s and Lenz''s law) are summarized in the following equation:
-', solution_md = '**Idea used:** Faraday''s second law with Lenz''s minus sign (see *Induced EMF and inductance → Faraday''s laws and Lenz''s law*).
+', solution_md = '**Answer: (C) $e = -\dfrac{d\psi}{dt}$.**
 
-The EMF equals the rate of change of flux linkage (Faraday); the minus sign says it opposes the change (Lenz). With the flux linkage written $\psi$ (the same as our $\lambda = N\phi$): $e = -\dfrac{d\psi}{dt} = -N\dfrac{d\phi}{dt}$.
+### The idea
+Two men, two halves of one line.
+- **Faraday** said how **much**: the emf is the rate at which the flux linkage $\psi$ changes. Faster change, bigger emf.
+- **Lenz** said which **way**: against the change. The current tries to keep things as they were. This is the **minus** sign.
 
-**Option elimination:** $e = iR$ is Ohm''s law; $e = L\,di/dt$ is the size of a self-induced EMF only (it has no minus sign and covers only flux made by the coil''s own current).
+```formula
+$$e = \underbrace{-}_{\text{Lenz}}\underbrace{\frac{d\psi}{dt}}_{\text{Faraday}} = -N\frac{d\phi}{dt}$$
+```
 
-**Answer: (C).** *(Our solution; GATE 1998 key not in the dump.)*
+### This question
+Both in one → option **(C)**.
+
+### Why not the others
+- **(B) $e = L\frac{di}{dt}$** is the trap. It is a child of the law, for the special case where the coil''s own current makes the flux. And it does not show Lenz''s sign.
+- **(A) $e = iR$** is Ohm''s law.
+
+```remember
+Why the minus? If the current **helped** the change, the flux would grow by itself for ever: energy from nothing. Lenz = energy is conserved.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1998-faraday-lenz', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '1.5', qid, 1, TRUE, 'https://questions.examside.com/past-years/gate/question/the-laws-of-electromagnetic-induction-faradays-and-lenzs-law-gate-ee-1998-marks-1-5a9d8c26726a4.htm') ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21448,51 +21476,51 @@ The EMF equals the rate of change of flux linkage (Faraday); the minus sign says
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A coil of 300 turns is wound on a non-magnetic core having a mean circumference of 300 mm and a cross-sectional area of 300 mm². The inductance of the coil...', 'A coil of 300 turns is wound on a non-magnetic core having a mean circumference of 300 mm and a cross-sectional area of 300 mm². The inductance of the coil corresponding to a magnetizing current of 3 A will be (Given that $\mu_0 = 4\pi \times 10^{-7}$ H/m)
-', '**Idea used:** $L = \dfrac{\mu_0 N^2 A}{l}$ for a non-magnetic core; it does not depend on the current (see *Induced EMF and inductance → Inductance from the magnetic circuit*, Worked example 5).
+', '**Answer: (B) 113.04 μH.**
 
-```example Working
-:::given $N = \given{300}$, $l = \given{300\ \text{mm}}$, $A = \given{300\ \text{mm}^2}$, $\mu_r = 1$
-:::find inductance $L$
-:::step SI units.
-$l = 0.3\ \text{m}$, $A = 300 \times 10^{-6} = 3 \times 10^{-4}\ \text{m}^2$
-:::step $N^2$.
-$300^2 = 90\,000 = 9 \times 10^{4}$
-:::step $\fx{L = \mu_0 N^2 A / l}$
-$N^2 A / l = 9 \times 10^{4} \times 3 \times 10^{-4} \div 0.3$
-$= 27 \div 0.3 = 90$
-$L = 4\pi \times 10^{-7} \times 90 = 360\pi \times 10^{-7}$
-$360 \times 3.14 = 1130.4$
-$L = 1130.4 \times 10^{-7} = 113.04 \times 10^{-6}\ \text{H}$
-:::answer $\ans{L = 113.04\ \mu\text{H}}$
+### The idea
+A non-magnetic core is like air. There the flux grows in step with the current: double the current, double the flux. So the inductance is the **same** for 1 A and for 3 A. The 3 A in the question are only there to confuse.
+
+```formula
+$$L = \frac{\mu_0N^2A}{l}$$
 ```
 
-The 3 A is not needed: with a non-magnetic core, $L$ is the same at every current. (The options use $\pi = 3.14$.) Option A forgets one factor of 3; C and D are a thousand times too big.
+### This question, step by step
+1. $l = 0.3$ m, $A = 300\times10^{-6} = 3\times10^{-4}\ \text{m}^2$, $N^2 = 9\times10^4$
+2. $L = \dfrac{4\pi\times10^{-7}\times9\times10^4\times3\times10^{-4}}{0.3} = 1.13\times10^{-4}$ H
+3. $= 113\ \mu$H. Option **(B)**.
 
-**Answer: (B).** *(Our solution.)*
+### Why not the others
+- **(A) 37.68 μH** is $113.04\div3$: it divides by the current. The trap.
+- **(D)** and **(C)** have the same digits in **mH**: 1000 times too big, a slip in mm².
+
+```remember
+Air core: $L$ does not know the current. **1 mm² = $10^{-6}$ m².** With iron, $L$ falls when the core saturates.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2008-25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A coil of 300 turns is wound on a non-magnetic core having a mean circumference of 300 mm and a cross-sectional area of 300 mm². The inductance of the coil...'), stem_md = 'A coil of 300 turns is wound on a non-magnetic core having a mean circumference of 300 mm and a cross-sectional area of 300 mm². The inductance of the coil corresponding to a magnetizing current of 3 A will be (Given that $\mu_0 = 4\pi \times 10^{-7}$ H/m)
-', solution_md = '**Idea used:** $L = \dfrac{\mu_0 N^2 A}{l}$ for a non-magnetic core; it does not depend on the current (see *Induced EMF and inductance → Inductance from the magnetic circuit*, Worked example 5).
+', solution_md = '**Answer: (B) 113.04 μH.**
 
-```example Working
-:::given $N = \given{300}$, $l = \given{300\ \text{mm}}$, $A = \given{300\ \text{mm}^2}$, $\mu_r = 1$
-:::find inductance $L$
-:::step SI units.
-$l = 0.3\ \text{m}$, $A = 300 \times 10^{-6} = 3 \times 10^{-4}\ \text{m}^2$
-:::step $N^2$.
-$300^2 = 90\,000 = 9 \times 10^{4}$
-:::step $\fx{L = \mu_0 N^2 A / l}$
-$N^2 A / l = 9 \times 10^{4} \times 3 \times 10^{-4} \div 0.3$
-$= 27 \div 0.3 = 90$
-$L = 4\pi \times 10^{-7} \times 90 = 360\pi \times 10^{-7}$
-$360 \times 3.14 = 1130.4$
-$L = 1130.4 \times 10^{-7} = 113.04 \times 10^{-6}\ \text{H}$
-:::answer $\ans{L = 113.04\ \mu\text{H}}$
+### The idea
+A non-magnetic core is like air. There the flux grows in step with the current: double the current, double the flux. So the inductance is the **same** for 1 A and for 3 A. The 3 A in the question are only there to confuse.
+
+```formula
+$$L = \frac{\mu_0N^2A}{l}$$
 ```
 
-The 3 A is not needed: with a non-magnetic core, $L$ is the same at every current. (The options use $\pi = 3.14$.) Option A forgets one factor of 3; C and D are a thousand times too big.
+### This question, step by step
+1. $l = 0.3$ m, $A = 300\times10^{-6} = 3\times10^{-4}\ \text{m}^2$, $N^2 = 9\times10^4$
+2. $L = \dfrac{4\pi\times10^{-7}\times9\times10^4\times3\times10^{-4}}{0.3} = 1.13\times10^{-4}$ H
+3. $= 113\ \mu$H. Option **(B)**.
 
-**Answer: (B).** *(Our solution.)*
+### Why not the others
+- **(A) 37.68 μH** is $113.04\div3$: it divides by the current. The trap.
+- **(D)** and **(C)** have the same digits in **mH**: 1000 times too big, a slip in mm².
+
+```remember
+Air core: $L$ does not know the current. **1 mm² = $10^{-6}$ m².** With iron, $L$ falls when the core saturates.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2008-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '25', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21518,57 +21546,55 @@ The 3 A is not needed: with a non-magnetic core, $L$ is the same at every curren
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The inductance of a long solenoid of length 1000 mm wound uniformly with 3000 turns on a cylindrical paper tube of 60 mm diameter is', 'The inductance of a long solenoid of length 1000 mm wound uniformly with 3000 turns on a cylindrical paper tube of 60 mm diameter is
-', '**Idea used:** long solenoid in air: $L = \dfrac{\mu_0 N^2 A}{l}$, $A = \dfrac{\pi d^2}{4}$ (a paper tube is non-magnetic) (see *Induced EMF and inductance → Inductance from the magnetic circuit*).
+', '**Answer: (C) 32.0 mH.**
 
-```example Working
-:::given $l = \given{1000\ \text{mm}}$, $N = \given{3000}$, $d = \given{60\ \text{mm}}$
-:::find inductance $L$
-:::step SI units and area.
-$l = 1\ \text{m}$, $d = 0.06\ \text{m}$, radius $r = 0.03\ \text{m}$
-$A = \pi r^2 = \pi \times 0.0009 = 9\pi \times 10^{-4}\ \text{m}^2$
-:::step $N^2$.
-$3000^2 = 9 \times 10^{6}$
-:::step $\fx{L = \mu_0 N^2 A / l}$
-$L = 4\pi \times 10^{-7} \times 9 \times 10^{6} \times 9\pi \times 10^{-4} \div 1$
-$4 \times 9 \times 9 = 324$, and $\pi \times \pi = 9.87$
-$10^{-7} \times 10^{6} \times 10^{-4} = 10^{-5}$
-$L = 324 \times 9.87 \times 10^{-5} = 3198 \times 10^{-5}$
-$= 0.032\ \text{H} = 32\ \text{mH}$
-:::answer $\ans{L \approx 32\ \text{mH}}$
+### The idea
+Inductance tells how much flux linkage a coil makes for each ampere. For a long solenoid: more turns help **twice** (more push, and more turns that catch the flux), a wide tube helps, a long tube hurts. A paper tube is like air: $\mu_r = 1$.
+
+```formula
+$$L = \frac{\mu_0N^2A}{l},\qquad A = \frac{\pi d^2}{4}$$
 ```
 
-**Without a calculator:** $L = 324\pi^2 \times 10^{-5} \approx 324 \times 10 \times 10^{-5} \approx 0.032$ H. The options differ by factors of 10, so a rough value is enough.
+### This question, step by step
+1. $A = \dfrac{\pi\times0.06^2}{4} = 2.83\times10^{-3}\ \text{m}^2$
+2. $N^2 = 9\times10^6$, $l = 1$ m
+3. $L = 4\pi\times10^{-7}\times9\times10^6\times2.83\times10^{-3} = 0.032$ H $= 32$ mH. Option **(C)**.
 
-**Asked before:** GATE EE 2004 (1 mark), the same question.
+### Why not the others
+- They all have the digits 32, only the power of ten differs. So the question tests the **units**. (B) 3.2 mH and (D) 3.2 H are slips by 10 and 100.
+- If you take the diameter for the radius you get 128 mH, not in the list.
 
-**Answer: (C).** *(Our solution; APSC key not yet in the dump.)*
+```remember
+$L\propto N^2$. mm → m first, and use the **radius or $d^2/4$**. In a paper or air core $\mu_r = 1$.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q100, the same as GATE 2004 Q3.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-100', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The inductance of a long solenoid of length 1000 mm wound uniformly with 3000 turns on a cylindrical paper tube of 60 mm diameter is'), stem_md = 'The inductance of a long solenoid of length 1000 mm wound uniformly with 3000 turns on a cylindrical paper tube of 60 mm diameter is
-', solution_md = '**Idea used:** long solenoid in air: $L = \dfrac{\mu_0 N^2 A}{l}$, $A = \dfrac{\pi d^2}{4}$ (a paper tube is non-magnetic) (see *Induced EMF and inductance → Inductance from the magnetic circuit*).
+', solution_md = '**Answer: (C) 32.0 mH.**
 
-```example Working
-:::given $l = \given{1000\ \text{mm}}$, $N = \given{3000}$, $d = \given{60\ \text{mm}}$
-:::find inductance $L$
-:::step SI units and area.
-$l = 1\ \text{m}$, $d = 0.06\ \text{m}$, radius $r = 0.03\ \text{m}$
-$A = \pi r^2 = \pi \times 0.0009 = 9\pi \times 10^{-4}\ \text{m}^2$
-:::step $N^2$.
-$3000^2 = 9 \times 10^{6}$
-:::step $\fx{L = \mu_0 N^2 A / l}$
-$L = 4\pi \times 10^{-7} \times 9 \times 10^{6} \times 9\pi \times 10^{-4} \div 1$
-$4 \times 9 \times 9 = 324$, and $\pi \times \pi = 9.87$
-$10^{-7} \times 10^{6} \times 10^{-4} = 10^{-5}$
-$L = 324 \times 9.87 \times 10^{-5} = 3198 \times 10^{-5}$
-$= 0.032\ \text{H} = 32\ \text{mH}$
-:::answer $\ans{L \approx 32\ \text{mH}}$
+### The idea
+Inductance tells how much flux linkage a coil makes for each ampere. For a long solenoid: more turns help **twice** (more push, and more turns that catch the flux), a wide tube helps, a long tube hurts. A paper tube is like air: $\mu_r = 1$.
+
+```formula
+$$L = \frac{\mu_0N^2A}{l},\qquad A = \frac{\pi d^2}{4}$$
 ```
 
-**Without a calculator:** $L = 324\pi^2 \times 10^{-5} \approx 324 \times 10 \times 10^{-5} \approx 0.032$ H. The options differ by factors of 10, so a rough value is enough.
+### This question, step by step
+1. $A = \dfrac{\pi\times0.06^2}{4} = 2.83\times10^{-3}\ \text{m}^2$
+2. $N^2 = 9\times10^6$, $l = 1$ m
+3. $L = 4\pi\times10^{-7}\times9\times10^6\times2.83\times10^{-3} = 0.032$ H $= 32$ mH. Option **(C)**.
 
-**Asked before:** GATE EE 2004 (1 mark), the same question.
+### Why not the others
+- They all have the digits 32, only the power of ten differs. So the question tests the **units**. (B) 3.2 mH and (D) 3.2 H are slips by 10 and 100.
+- If you take the diameter for the radius you get 128 mH, not in the list.
 
-**Answer: (C).** *(Our solution; APSC key not yet in the dump.)*
+```remember
+$L\propto N^2$. mm → m first, and use the **radius or $d^2/4$**. In a paper or air core $\mu_r = 1$.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q100, the same as GATE 2004 Q3.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-100', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '100', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22005,19 +22031,53 @@ $v_{AB} = 800/\pi\ \text{V}$ (a square wave of $\pm 800/\pi$ V)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The force experienced by a conductor of length $L$ carrying a current of $i$ amp which is lying parallel to a magnetic field $B$ is', 'The force experienced by a conductor of length $L$ carrying a current of $i$ amp which is lying parallel to a magnetic field $B$ is
-', '**Idea used:** $F = BiL\sin\theta$, where θ is the angle between the conductor and the field (see *Force, torque and stored energy → Force on a current-carrying conductor*).
+', '**Answer: (A) zero.**
 
-Lying **parallel** to the field means $\theta = 0$, and $\sin 0 = 0$, so $F = 0$.
+### The idea
+A wire feels a push only when it **crosses** the field lines. If it lies along them, it cuts nothing, and there is no push. Think of rain falling straight down: hold a stick flat and it gets wet all along, hold it upright and only the tip.
 
-**Answer: (A).** *(Our solution; APSC key not yet in the dump.)*
+```formula
+$$F = BiL\sin\theta\qquad(\theta = \text{angle between wire and field})$$
+```
+
+### This question
+Parallel: $\theta = 0$, $\sin0 = 0$, so $F = 0$. Option **(A)**.
+
+### Why not the others
+- **(B) $BiL$** is the largest force, at a right angle. The trap for one who does not read *parallel*.
+- **(C) $BiL\sin\theta$** is the general formula. True, but the question gives the angle, so go to the end.
+- **(D) $\cos\theta$** would give the largest force when parallel. Wrong function.
+
+```remember
+**Parallel 0, perpendicular full.** For the flux through a **surface** it is $\cos$, with the angle to the normal: do not mix them.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q90.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-90', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The force experienced by a conductor of length $L$ carrying a current of $i$ amp which is lying parallel to a magnetic field $B$ is'), stem_md = 'The force experienced by a conductor of length $L$ carrying a current of $i$ amp which is lying parallel to a magnetic field $B$ is
-', solution_md = '**Idea used:** $F = BiL\sin\theta$, where θ is the angle between the conductor and the field (see *Force, torque and stored energy → Force on a current-carrying conductor*).
+', solution_md = '**Answer: (A) zero.**
 
-Lying **parallel** to the field means $\theta = 0$, and $\sin 0 = 0$, so $F = 0$.
+### The idea
+A wire feels a push only when it **crosses** the field lines. If it lies along them, it cuts nothing, and there is no push. Think of rain falling straight down: hold a stick flat and it gets wet all along, hold it upright and only the tip.
 
-**Answer: (A).** *(Our solution; APSC key not yet in the dump.)*
+```formula
+$$F = BiL\sin\theta\qquad(\theta = \text{angle between wire and field})$$
+```
+
+### This question
+Parallel: $\theta = 0$, $\sin0 = 0$, so $F = 0$. Option **(A)**.
+
+### Why not the others
+- **(B) $BiL$** is the largest force, at a right angle. The trap for one who does not read *parallel*.
+- **(C) $BiL\sin\theta$** is the general formula. True, but the question gives the angle, so go to the end.
+- **(D) $\cos\theta$** would give the largest force when parallel. Wrong function.
+
+```remember
+**Parallel 0, perpendicular full.** For the flux through a **surface** it is $\cos$, with the angle to the normal: do not mix them.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q90.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-90', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '90', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22043,23 +22103,51 @@ Lying **parallel** to the field means $\theta = 0$, and $\sin 0 = 0$, so $F = 0$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In an electromechanical energy conversion device, the developed torque depends upon', 'In an electromechanical energy conversion device, the developed torque depends upon
-', '**Idea used:** $T \propto F_s F_r \sin\delta$ (see *Force, torque and stored energy → Electromechanical energy conversion*).
+', '**Answer: (C) stator field strength, rotor field strength and torque angle.**
 
-The torque needs both fields and the angle between them. Take away any one (no stator field, no rotor field, or δ = 0) and the torque is zero. Only (C) names all three.
+### The idea
+Hold two magnets near each other. One wants to turn till it lies in line with the other. How strong is the pull? It depends on the **first** magnet, on the **second** magnet, and on **how far** they are out of line. A motor is just this: the stator is one magnet, the rotor the other.
 
-**Asked before:** UPRVUNL JE (Electrical) 2014, with the same four options.
+```formula
+$$T\propto F_s\,F_r\,\sin\delta$$
+```
 
-**Answer: (C).** *(Our solution; APSC key not yet in the dump.)*
+### This question
+Three things → option **(C)**. Test: take away any one (no stator field, no rotor field, or $\delta = 0$) and the torque is zero.
+
+### Why not the others
+- **(B)** has both fields but forgets the angle. The trap. Two strong magnets that already lie in line give no turning.
+- **(A)** forgets the rotor. **(D)** forgets two things.
+
+```remember
+Torque is largest at $\delta = 90°$, zero when the fields are in line. The two fields must stand **still to each other**, else the average torque is zero.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q8.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In an electromechanical energy conversion device, the developed torque depends upon'), stem_md = 'In an electromechanical energy conversion device, the developed torque depends upon
-', solution_md = '**Idea used:** $T \propto F_s F_r \sin\delta$ (see *Force, torque and stored energy → Electromechanical energy conversion*).
+', solution_md = '**Answer: (C) stator field strength, rotor field strength and torque angle.**
 
-The torque needs both fields and the angle between them. Take away any one (no stator field, no rotor field, or δ = 0) and the torque is zero. Only (C) names all three.
+### The idea
+Hold two magnets near each other. One wants to turn till it lies in line with the other. How strong is the pull? It depends on the **first** magnet, on the **second** magnet, and on **how far** they are out of line. A motor is just this: the stator is one magnet, the rotor the other.
 
-**Asked before:** UPRVUNL JE (Electrical) 2014, with the same four options.
+```formula
+$$T\propto F_s\,F_r\,\sin\delta$$
+```
 
-**Answer: (C).** *(Our solution; APSC key not yet in the dump.)*
+### This question
+Three things → option **(C)**. Test: take away any one (no stator field, no rotor field, or $\delta = 0$) and the torque is zero.
+
+### Why not the others
+- **(B)** has both fields but forgets the angle. The trap. Two strong magnets that already lie in line give no turning.
+- **(A)** forgets the rotor. **(D)** forgets two things.
+
+```remember
+Torque is largest at $\delta = 90°$, zero when the fields are in line. The two fields must stand **still to each other**, else the average torque is zero.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q8.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '8', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22448,19 +22536,45 @@ the radial $B$ and the vertical conductor.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The function of oil in a transformer is', 'The function of oil in a transformer is
-', '**Idea used:** parts of a transformer (see *The transformer: principle and construction → Parts of a transformer*).
+', '**Answer: (A) to provide insulation and cooling.**
 
-Transformer oil does two jobs: it **insulates** the windings from each other and from the tank and core, and it **cools** them by carrying heat to the tank walls and radiators. There is nothing to lubricate in a static machine, and protection against lightning and short circuits comes from surge arresters and relays, not from the oil.
+### The idea
+In a big transformer two dangers live: the high voltage may jump, and the heat may burn the paper. One liquid helps against both.
+- **Insulation:** oil holds back about 30 to 40 kV in a gap of 2.5 mm, air only about 7. It also fills every small hole in the paper.
+- **Cooling:** warm oil rises, goes to the radiators, cools, sinks, and comes back. It moves by itself.
 
-**Answer: (A).** *(Our solution; GATE 1996 key not in the dump.)*
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(D) lubrication** is the trap, for oil usually means grease. But nothing turns in a transformer.
+- **(B) lightning** is the work of the **surge arrester**.
+- **(C) short circuit** is the work of relays and breakers. (Gas bubbles in the oil do work the Buchholz relay, but the oil itself protects from nothing.)
+
+```remember
+Enemies of the oil: **moisture** and air. So: conservator, breather with silica gel (blue when dry, pink when wet). Test: breakdown voltage.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1996-transformer-oil', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The function of oil in a transformer is'), stem_md = 'The function of oil in a transformer is
-', solution_md = '**Idea used:** parts of a transformer (see *The transformer: principle and construction → Parts of a transformer*).
+', solution_md = '**Answer: (A) to provide insulation and cooling.**
 
-Transformer oil does two jobs: it **insulates** the windings from each other and from the tank and core, and it **cools** them by carrying heat to the tank walls and radiators. There is nothing to lubricate in a static machine, and protection against lightning and short circuits comes from surge arresters and relays, not from the oil.
+### The idea
+In a big transformer two dangers live: the high voltage may jump, and the heat may burn the paper. One liquid helps against both.
+- **Insulation:** oil holds back about 30 to 40 kV in a gap of 2.5 mm, air only about 7. It also fills every small hole in the paper.
+- **Cooling:** warm oil rises, goes to the radiators, cools, sinks, and comes back. It moves by itself.
 
-**Answer: (A).** *(Our solution; GATE 1996 key not in the dump.)*
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(D) lubrication** is the trap, for oil usually means grease. But nothing turns in a transformer.
+- **(B) lightning** is the work of the **surge arrester**.
+- **(C) short circuit** is the work of relays and breakers. (Gas bubbles in the oil do work the Buchholz relay, but the oil itself protects from nothing.)
+
+```remember
+Enemies of the oil: **moisture** and air. So: conservator, breather with silica gel (blue when dry, pink when wet). Test: breakdown voltage.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1996-transformer-oil', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '1.13', qid, 1, TRUE, 'https://questions.examside.com/past-years/gate/question/the-function-of-oil-in-a-transformer-is-1996-marks-1-pqw2uxi19sbdtrip.htm') ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23825,19 +23939,55 @@ Eddy loss: $V^2$, whatever the frequency. Hysteresis loss: $V^{1.6}f^{-0.6}$, so
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'When load on a transformer is increased, eddy current loss', 'When load on a transformer is increased, eddy current loss
-', '**Idea used:** core loss is a constant loss (see *Core losses: hysteresis and eddy current → Where the iron wastes energy*).
+', '**Answer: (B) remains unchanged.**
 
-The core flux is set by the supply voltage and frequency, not by the load, so the eddy current loss (and the hysteresis loss) stays the same from no load to full load. It is the copper loss that rises with load.
+### The idea
+What makes eddy currents in the core? The changing **flux**. What fixes the flux? The supply **voltage** and the frequency, for the winding must make a back emf equal to the voltage. Does the load change the voltage? No. So the flux is the same with no load and with full load.
 
-**Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
+Then where does the load current go? Its mmf on the secondary is cancelled at once by an extra current in the primary. The core does not notice.
+
+```formula
+$$V\approx4.44fN\phi_m,\qquad P_{eddy}\propto f^2B_m^2\ \text{(no load current in it)}$$
+```
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) increased** is the trap: more load, more loss. True for the **copper** loss, $I^2R$.
+- **(C)** the flux does fall by a very little, because of the drop in the primary. It is not counted.
+
+```remember
+**Iron loss = constant loss. Copper loss = load squared.** Best efficiency when they are equal.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q26.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-26', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'When load on a transformer is increased, eddy current loss'), stem_md = 'When load on a transformer is increased, eddy current loss
-', solution_md = '**Idea used:** core loss is a constant loss (see *Core losses: hysteresis and eddy current → Where the iron wastes energy*).
+', solution_md = '**Answer: (B) remains unchanged.**
 
-The core flux is set by the supply voltage and frequency, not by the load, so the eddy current loss (and the hysteresis loss) stays the same from no load to full load. It is the copper loss that rises with load.
+### The idea
+What makes eddy currents in the core? The changing **flux**. What fixes the flux? The supply **voltage** and the frequency, for the winding must make a back emf equal to the voltage. Does the load change the voltage? No. So the flux is the same with no load and with full load.
 
-**Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
+Then where does the load current go? Its mmf on the secondary is cancelled at once by an extra current in the primary. The core does not notice.
+
+```formula
+$$V\approx4.44fN\phi_m,\qquad P_{eddy}\propto f^2B_m^2\ \text{(no load current in it)}$$
+```
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) increased** is the trap: more load, more loss. True for the **copper** loss, $I^2R$.
+- **(C)** the flux does fall by a very little, because of the drop in the primary. It is not counted.
+
+```remember
+**Iron loss = constant loss. Copper loss = load squared.** Best efficiency when they are equal.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q26.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '26', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -32697,23 +32847,49 @@ Input: 220 × 40 = 8800 W. Heat in the armature: 40² × 0.5 = 800 W. Turned int
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The dc motor which can provide zero speed regulation at full load without any controller is', 'The dc motor which can provide zero speed regulation at full load without any controller is
-', '**Idea:** Speed $N \propto (V - I_aR_a)/\phi$. Load raises $I_aR_a$ (speed falls) but in a differential compound motor the series field **weakens** the flux (speed rises).
+', '**Answer: (D) differential compound.**
 
-**Steps:** The two effects can cancel, so speed at full load equals no-load speed: **differential compound**.
+### The idea
+*Zero speed regulation* = the same speed at full load as at no load. When load comes, the armature drop pulls the speed **down**. To hold it up, something must push it **up** at the same time. Weaker flux does this. So we need a motor whose flux gets **weaker** with load. In the **differential** compound motor the series field works **against** the shunt field. More load → more of this → less flux → speed up. The two effects can just cancel.
 
-**Trap:** A shunt motor still droops a little; cumulative compound droops more.
+```formula
+$$N\propto\frac{V-I_aR_a\ (\downarrow)}{\phi\ (\downarrow)}$$
+```
 
-**Also remember:** differential compound motors are rarely used: at heavy load the flux can collapse and the motor runs away.
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(B) shunt** is the trap: *nearly* constant, it still falls by 5 to 10%.
+- **(C) cumulative**: the flux grows with load, so the speed falls more.
+- **(A) series**: falls most of all.
+
+```remember
+Fall of speed: differential < shunt < cumulative < series. The differential motor is hardly used: with a big overload the flux nearly vanishes and it becomes **unstable**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2007-16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The dc motor which can provide zero speed regulation at full load without any controller is'), stem_md = 'The dc motor which can provide zero speed regulation at full load without any controller is
-', solution_md = '**Idea:** Speed $N \propto (V - I_aR_a)/\phi$. Load raises $I_aR_a$ (speed falls) but in a differential compound motor the series field **weakens** the flux (speed rises).
+', solution_md = '**Answer: (D) differential compound.**
 
-**Steps:** The two effects can cancel, so speed at full load equals no-load speed: **differential compound**.
+### The idea
+*Zero speed regulation* = the same speed at full load as at no load. When load comes, the armature drop pulls the speed **down**. To hold it up, something must push it **up** at the same time. Weaker flux does this. So we need a motor whose flux gets **weaker** with load. In the **differential** compound motor the series field works **against** the shunt field. More load → more of this → less flux → speed up. The two effects can just cancel.
 
-**Trap:** A shunt motor still droops a little; cumulative compound droops more.
+```formula
+$$N\propto\frac{V-I_aR_a\ (\downarrow)}{\phi\ (\downarrow)}$$
+```
 
-**Also remember:** differential compound motors are rarely used: at heavy load the flux can collapse and the motor runs away.
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(B) shunt** is the trap: *nearly* constant, it still falls by 5 to 10%.
+- **(C) cumulative**: the flux grows with load, so the speed falls more.
+- **(A) series**: falls most of all.
+
+```remember
+Fall of speed: differential < shunt < cumulative < series. The differential motor is hardly used: with a big overload the flux nearly vanishes and it becomes **unstable**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2007-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -32739,27 +32915,49 @@ Input: 220 × 40 = 8800 W. Heat in the armature: 40² × 0.5 = 800 W. Turned int
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A 4-point starter is used to start and control the speed of a', 'A 4-point starter is used to start and control the speed of a
-', '**Idea:** In a 3-point starter the hold-on coil is in series with the field, so a weak field current lets the arm fall back.
+', '**Answer: (B) dc shunt motor with field weakening control.**
 
-**Steps:** The 4-point starter connects the hold-on coil directly across the supply, so field control (field weakening) does not release it: **shunt motor with field weakening**.
+### The idea
+In a **3-point** starter the arm is held in the *run* position by a small magnet, and the magnet is in **series with the field**. If we weaken the field to run faster, the magnet becomes weak too, lets the arm go, and the motor stops. Very annoying.
 
-**Trap:** Series motors use a 2-point starter.
+The **4-point** starter gives the magnet its **own way** across the supply, through a resistor. Now we can weaken the field as we like.
 
-**Also remember:** starters limit the starting current ($E_b = 0$ at start).
+### This question
+4-point → shunt motor with **field weakening**. Option **(B)**.
 
-**Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q75 and APSC JE (PHE) 2025 Q72, word for word.
+### Why not the others
+- **(A) armature resistance control** lowers the speed and leaves the field in peace. For this the 3-point starter is enough. The trap.
+- **(C) series motor**: 2-point starter.
+- **(D) compound motor** can use it, but the special reason for the fourth point is field control.
+
+```remember
+**4-point = holding coil free from the field.** Its price: if the field **breaks**, it does not notice, and the motor may run away. The 3-point one does notice.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q75 and JE PHE 2025 Q72, word for word.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2011-5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A 4-point starter is used to start and control the speed of a'), stem_md = 'A 4-point starter is used to start and control the speed of a
-', solution_md = '**Idea:** In a 3-point starter the hold-on coil is in series with the field, so a weak field current lets the arm fall back.
+', solution_md = '**Answer: (B) dc shunt motor with field weakening control.**
 
-**Steps:** The 4-point starter connects the hold-on coil directly across the supply, so field control (field weakening) does not release it: **shunt motor with field weakening**.
+### The idea
+In a **3-point** starter the arm is held in the *run* position by a small magnet, and the magnet is in **series with the field**. If we weaken the field to run faster, the magnet becomes weak too, lets the arm go, and the motor stops. Very annoying.
 
-**Trap:** Series motors use a 2-point starter.
+The **4-point** starter gives the magnet its **own way** across the supply, through a resistor. Now we can weaken the field as we like.
 
-**Also remember:** starters limit the starting current ($E_b = 0$ at start).
+### This question
+4-point → shunt motor with **field weakening**. Option **(B)**.
 
-**Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q75 and APSC JE (PHE) 2025 Q72, word for word.
+### Why not the others
+- **(A) armature resistance control** lowers the speed and leaves the field in peace. For this the 3-point starter is enough. The trap.
+- **(C) series motor**: 2-point starter.
+- **(D) compound motor** can use it, but the special reason for the fourth point is field control.
+
+```remember
+**4-point = holding coil free from the field.** Its price: if the field **breaks**, it does not notice, and the motor may run away. The 3-point one does notice.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q75 and JE PHE 2025 Q72, word for word.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2011-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -32913,23 +33111,47 @@ Input: 220 × 40 = 8800 W. Heat in the armature: 40² × 0.5 = 800 W. Turned int
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A differentially compounded d.c. motor with interpoles and with brushes on the neutral axis is to be driven as a generator in the same direction with the...', 'A differentially compounded d.c. motor with interpoles and with brushes on the neutral axis is to be driven as a generator in the same direction with the same polarity of the terminal voltage. It will then
-', '**Idea:** Same terminal polarity means the shunt field current is unchanged, but the **armature current reverses** (generator gives current out).
+', '**Answer: (B) be a cumulatively compounded generator without reversing the interpole coil connections.**
 
-**Steps:** The series field carries armature current, so its mmf reverses: differential becomes **cumulative**. The interpoles also carry armature current, so their polarity reverses by itself, which is exactly what generator action needs. No reconnection.
+### The idea
+What changes when a motor becomes a generator, with the same rotation and the same terminal polarity? Only one thing: the **armature current turns round**. Before it flowed in, now it flows out. So ask of each winding: *does it carry armature current?*
 
-**Trap:** Thinking interpoles must be rewired.
+- **Shunt field:** no, it hangs on the terminals. Unchanged.
+- **Series field:** yes. It turns round. It worked against the shunt field, now it works **with** it: differential → **cumulative**.
+- **Interpoles:** yes. They turn round too. And a generator needs just the opposite interpole polarity from a motor. So they put themselves right.
 
-**Also remember:** generator interpole polarity = next main pole ahead; motor = main pole behind.
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A)** is the trap: cumulative is right, but one thinks a man with a spanner must change the interpoles.
+- **(C)** and **(D)** forget that the series field also turns round.
+
+```remember
+Motor ↔ generator: **cumulative ↔ differential**, by itself. Interpoles and compensating winding are in series with the armature and always follow.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-1995-1-11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A differentially compounded d.c. motor with interpoles and with brushes on the neutral axis is to be driven as a generator in the same direction with the...'), stem_md = 'A differentially compounded d.c. motor with interpoles and with brushes on the neutral axis is to be driven as a generator in the same direction with the same polarity of the terminal voltage. It will then
-', solution_md = '**Idea:** Same terminal polarity means the shunt field current is unchanged, but the **armature current reverses** (generator gives current out).
+', solution_md = '**Answer: (B) be a cumulatively compounded generator without reversing the interpole coil connections.**
 
-**Steps:** The series field carries armature current, so its mmf reverses: differential becomes **cumulative**. The interpoles also carry armature current, so their polarity reverses by itself, which is exactly what generator action needs. No reconnection.
+### The idea
+What changes when a motor becomes a generator, with the same rotation and the same terminal polarity? Only one thing: the **armature current turns round**. Before it flowed in, now it flows out. So ask of each winding: *does it carry armature current?*
 
-**Trap:** Thinking interpoles must be rewired.
+- **Shunt field:** no, it hangs on the terminals. Unchanged.
+- **Series field:** yes. It turns round. It worked against the shunt field, now it works **with** it: differential → **cumulative**.
+- **Interpoles:** yes. They turn round too. And a generator needs just the opposite interpole polarity from a motor. So they put themselves right.
 
-**Also remember:** generator interpole polarity = next main pole ahead; motor = main pole behind.
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A)** is the trap: cumulative is right, but one thinks a man with a spanner must change the interpoles.
+- **(C)** and **(D)** forget that the series field also turns round.
+
+```remember
+Motor ↔ generator: **cumulative ↔ differential**, by itself. Interpoles and compensating winding are in series with the armature and always follow.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-1995-1-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '1.11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -32955,23 +33177,47 @@ Input: 220 × 40 = 8800 W. Heat in the armature: 40² × 0.5 = 800 W. Turned int
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The compensating winding in a dc machine', 'The compensating winding in a dc machine
-', '**Idea:** Compensating winding sits in slots in the **main pole faces** and carries armature current to cancel armature reaction under the poles.
+', '**Answer: (C) is located on pole shoes for avoiding the flashover at the commutator surface.**
 
-**Steps:** Uncancelled armature reaction distorts the flux, raising the voltage between some commutator segments and causing **flashover**. Answer: pole shoes, to avoid flashover.
+### The idea
+Two different troubles, two different helpers.
 
-**Trap:** Sparking at brushes is cured by **interpoles**.
+1. **Flashover.** The armature current bends the flux under the main pole. At one tip it is too dense. The coil there makes too much voltage between its two commutator segments. An arc may jump and run round the whole commutator. Helper: the **compensating winding**, in slots of the **pole shoe**, carrying the armature current backwards. It wipes the bending out.
+2. **Sparking at the brushes**, when a coil''s current has to turn round. Helper: **interpoles**.
 
-**Also remember:** used in large machines with heavy or fast-changing load.
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(D)** is the trap: the right place, the wrong trouble.
+- **(B)** describes the interpoles.
+- **(A)** *in armature slots*: the armature is the cause, the cure stands opposite to it, in the pole.
+
+```remember
+**Compensating: pole face, flashover. Interpole: between poles, sparking.** Both in series with the armature. Costly, so only in big machines with a quickly changing load (rolling mills).
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2000-1-8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The compensating winding in a dc machine'), stem_md = 'The compensating winding in a dc machine
-', solution_md = '**Idea:** Compensating winding sits in slots in the **main pole faces** and carries armature current to cancel armature reaction under the poles.
+', solution_md = '**Answer: (C) is located on pole shoes for avoiding the flashover at the commutator surface.**
 
-**Steps:** Uncancelled armature reaction distorts the flux, raising the voltage between some commutator segments and causing **flashover**. Answer: pole shoes, to avoid flashover.
+### The idea
+Two different troubles, two different helpers.
 
-**Trap:** Sparking at brushes is cured by **interpoles**.
+1. **Flashover.** The armature current bends the flux under the main pole. At one tip it is too dense. The coil there makes too much voltage between its two commutator segments. An arc may jump and run round the whole commutator. Helper: the **compensating winding**, in slots of the **pole shoe**, carrying the armature current backwards. It wipes the bending out.
+2. **Sparking at the brushes**, when a coil''s current has to turn round. Helper: **interpoles**.
 
-**Also remember:** used in large machines with heavy or fast-changing load.
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(D)** is the trap: the right place, the wrong trouble.
+- **(B)** describes the interpoles.
+- **(A)** *in armature slots*: the armature is the cause, the cure stands opposite to it, in the pole.
+
+```remember
+**Compensating: pole face, flashover. Interpole: between poles, sparking.** Both in series with the armature. Costly, so only in big machines with a quickly changing load (rolling mills).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2000-1-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '1.8', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33001,13 +33247,28 @@ Input: 220 × 40 = 8800 W. Heat in the armature: 40² × 0.5 = 800 W. Turned int
 Group I: P. Field control; Q. Armature control
 
 Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Below base torque
-', '**Idea:** $N \propto V/\phi$.
+', '**Answer: (B) P-2, Q-1.**
 
-**Steps:** Armature voltage control (rated flux) gives speeds **below** base speed at constant torque. Field weakening gives speeds **above** base speed at constant power. So **P-2, Q-1**.
+### The idea
+A motor''s **base speed** is the speed at full voltage and full flux. How can we leave it?
 
-**Trap:** Weakening the field cannot reduce speed below base.
+- **Lower the armature voltage:** the speed falls. We cannot go above the rated voltage, so this works only **below** base speed.
+- **Weaken the field:** the speed rises. We cannot make the field stronger than its rated value (the iron is full), so this works only **above** base speed.
 
-**Also remember:** below base: constant torque region; above base: constant power region.
+```formula
+$$N\propto\frac{V\ (\text{only down})}{\phi\ (\text{only down})}$$
+```
+
+### This question
+P field → above (2). Q armature → below (1). Option **(B)**.
+
+### Why not the others
+- **(A)** and **(D)** have the field below base speed. The trap: *less field, less speed*. The opposite is true.
+- **(C)** gives *above base torque* to the armature. At rated current and flux the torque is just the rated one, not above.
+
+```remember
+**Armature: below, constant torque. Field: above, constant power.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2003-29', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the control methods of a dc motor (Group I) with their speed/torque regimes (Group II). Group I: P. Field control; Q. Armature control Group II: 1....'), stem_md = 'Match the control methods of a dc motor (Group I) with their speed/torque regimes (Group II).
@@ -33015,13 +33276,28 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
 Group I: P. Field control; Q. Armature control
 
 Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Below base torque
-', solution_md = '**Idea:** $N \propto V/\phi$.
+', solution_md = '**Answer: (B) P-2, Q-1.**
 
-**Steps:** Armature voltage control (rated flux) gives speeds **below** base speed at constant torque. Field weakening gives speeds **above** base speed at constant power. So **P-2, Q-1**.
+### The idea
+A motor''s **base speed** is the speed at full voltage and full flux. How can we leave it?
 
-**Trap:** Weakening the field cannot reduce speed below base.
+- **Lower the armature voltage:** the speed falls. We cannot go above the rated voltage, so this works only **below** base speed.
+- **Weaken the field:** the speed rises. We cannot make the field stronger than its rated value (the iron is full), so this works only **above** base speed.
 
-**Also remember:** below base: constant torque region; above base: constant power region.
+```formula
+$$N\propto\frac{V\ (\text{only down})}{\phi\ (\text{only down})}$$
+```
+
+### This question
+P field → above (2). Q armature → below (1). Option **(B)**.
+
+### Why not the others
+- **(A)** and **(D)** have the field below base speed. The trap: *less field, less speed*. The opposite is true.
+- **(C)** gives *above base torque* to the armature. At rated current and flux the torque is just the rated one, not above.
+
+```remember
+**Armature: below, constant torque. Field: above, constant power.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2003-29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '29', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33047,27 +33323,57 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 4-pole dynamo with wave-wound armature has 51 slots containing 20 conductors in each slot. The induced e.m.f. is 357 volts and the speed is 8500 r.p.m....', 'A 4-pole dynamo with wave-wound armature has 51 slots containing 20 conductors in each slot. The induced e.m.f. is 357 volts and the speed is 8500 r.p.m. The flux per pole will be
-', '**Idea:** $E = \dfrac{P\phi Z N}{60A}$; wave winding $A = 2$.
+', '**Answer: (B) 1.2 mWb.**
 
-**Steps:** $Z = 51\times20 = 1020$. $\phi = \dfrac{357\times60\times2}{4\times1020\times8500} = 1.23\times10^{-3}$ Wb $\approx$ **1.2 mWb**.
+### The idea
+Three things make the voltage of a DC machine: how much flux, how fast, and how many conductors stand **in series**. The winding decides the last. A **wave** winding makes only **2** parallel paths, whatever the number of poles. So half of all conductors are in series.
 
-**Trap:** Taking $A = P = 4$ (lap) doubles the answer.
+```formula
+$$E = \frac{P\phi ZN}{60A},\qquad\text{wave } A = 2,\ \text{lap } A = P$$
+```
 
-**Also remember:** lap: $A = P$; wave: $A = 2$.
+### This question, step by step
+1. $Z = 51\times20 = 1020$
+2. $\phi = \dfrac{60AE}{PZN} = \dfrac{60\times2\times357}{4\times1020\times8500}$
+3. $= \dfrac{42840}{34.68\times10^6} = 1.24\times10^{-3}$ Wb ≈ 1.2 mWb. Option **(B)**.
 
-**Asked before:** GATE EE 1996 (1 mark), same question.
+### Why not the others
+- 2.5 mWb comes with lap ($A = 4$), not offered.
+- With 850 rpm in place of 8500 you would get 12 mWb, near **(C) 14**: count the zeros.
+- **(A)** and **(D)** do not fit.
+
+```remember
+Word **wave → A = 2**, word **lap → A = P**. In kilo and milli, count the zeros twice.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q25, the same as GATE 1996 Q1.17.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apgcl-2023-25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 4-pole dynamo with wave-wound armature has 51 slots containing 20 conductors in each slot. The induced e.m.f. is 357 volts and the speed is 8500 r.p.m....'), stem_md = 'A 4-pole dynamo with wave-wound armature has 51 slots containing 20 conductors in each slot. The induced e.m.f. is 357 volts and the speed is 8500 r.p.m. The flux per pole will be
-', solution_md = '**Idea:** $E = \dfrac{P\phi Z N}{60A}$; wave winding $A = 2$.
+', solution_md = '**Answer: (B) 1.2 mWb.**
 
-**Steps:** $Z = 51\times20 = 1020$. $\phi = \dfrac{357\times60\times2}{4\times1020\times8500} = 1.23\times10^{-3}$ Wb $\approx$ **1.2 mWb**.
+### The idea
+Three things make the voltage of a DC machine: how much flux, how fast, and how many conductors stand **in series**. The winding decides the last. A **wave** winding makes only **2** parallel paths, whatever the number of poles. So half of all conductors are in series.
 
-**Trap:** Taking $A = P = 4$ (lap) doubles the answer.
+```formula
+$$E = \frac{P\phi ZN}{60A},\qquad\text{wave } A = 2,\ \text{lap } A = P$$
+```
 
-**Also remember:** lap: $A = P$; wave: $A = 2$.
+### This question, step by step
+1. $Z = 51\times20 = 1020$
+2. $\phi = \dfrac{60AE}{PZN} = \dfrac{60\times2\times357}{4\times1020\times8500}$
+3. $= \dfrac{42840}{34.68\times10^6} = 1.24\times10^{-3}$ Wb ≈ 1.2 mWb. Option **(B)**.
 
-**Asked before:** GATE EE 1996 (1 mark), same question.
+### Why not the others
+- 2.5 mWb comes with lap ($A = 4$), not offered.
+- With 850 rpm in place of 8500 you would get 12 mWb, near **(C) 14**: count the zeros.
+- **(A)** and **(D)** do not fit.
+
+```remember
+Word **wave → A = 2**, word **lap → A = P**. In kilo and milli, count the zeros twice.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q25, the same as GATE 1996 Q1.17.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '25', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33094,27 +33400,55 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 4-pole, wave-wound d.c. machine armature has 880 conductors and delivers 120 A. The brushes have been displaced through 3 angular degrees from the...', 'A 4-pole, wave-wound d.c. machine armature has 880 conductors and delivers 120 A. The brushes have been displaced through 3 angular degrees from the geometrical axes. The demagnetizing amp-turns per pole is
-', '**Idea:** Demagnetising AT per pole $= Z I_c \dfrac{\theta_m}{360}$, with $\theta_m$ in mechanical degrees and $I_c$ the conductor current.
+', '**Answer: (A) 440.**
 
-**Steps:** Wave: $I_c = 120/2 = 60$ A. $880\times60\times3/360 = $ **440 AT**.
+### The idea
+When the brushes are moved by an angle $\theta$, a small belt of conductors comes to lie so that its mmf works **straight against** the main poles. This belt is $2\theta$ wide at each brush. Count the ampere-turns in it.
 
-**Trap:** Using $I_a$ instead of $I_c$ doubles it.
+```formula
+$$AT_d\text{ per pole} = Z\,I_c\,\frac{\theta_m}{360},\qquad I_c = \frac{I_a}{A}\ (\text{current in ONE conductor})$$
+```
 
-**Also remember:** cross-magnetising AT/pole $= Z I_c (1/2P - \theta_m/360)$.
+### This question, step by step
+1. Wave: $A = 2$, so $I_c = \dfrac{120}{2} = 60$ A.
+2. $AT_d = 880\times60\times\dfrac{3}{360} = 440$. Option **(A)**.
 
-**Asked before:** UPPCL AE (Electrical) 2019, the same question with different numbers.
+### Why not the others
+- **(B) 880** uses the full 120 A in each conductor. The trap.
+- **(D) 6160** is the **cross**-magnetizing part: all ampere-turns per pole are $\dfrac{880\times60}{2\times4} = 6600$, and $6600-440 = 6160$.
+- **(C) 1460** fits nothing.
+
+```remember
+Total per pole $= \dfrac{ZI_c}{2P}$ = demagnetizing + cross. **Electrical degrees = mechanical × P/2**: here the 3° are mechanical. No brush shift, no demagnetizing part.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q69.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-69', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 4-pole, wave-wound d.c. machine armature has 880 conductors and delivers 120 A. The brushes have been displaced through 3 angular degrees from the...'), stem_md = 'A 4-pole, wave-wound d.c. machine armature has 880 conductors and delivers 120 A. The brushes have been displaced through 3 angular degrees from the geometrical axes. The demagnetizing amp-turns per pole is
-', solution_md = '**Idea:** Demagnetising AT per pole $= Z I_c \dfrac{\theta_m}{360}$, with $\theta_m$ in mechanical degrees and $I_c$ the conductor current.
+', solution_md = '**Answer: (A) 440.**
 
-**Steps:** Wave: $I_c = 120/2 = 60$ A. $880\times60\times3/360 = $ **440 AT**.
+### The idea
+When the brushes are moved by an angle $\theta$, a small belt of conductors comes to lie so that its mmf works **straight against** the main poles. This belt is $2\theta$ wide at each brush. Count the ampere-turns in it.
 
-**Trap:** Using $I_a$ instead of $I_c$ doubles it.
+```formula
+$$AT_d\text{ per pole} = Z\,I_c\,\frac{\theta_m}{360},\qquad I_c = \frac{I_a}{A}\ (\text{current in ONE conductor})$$
+```
 
-**Also remember:** cross-magnetising AT/pole $= Z I_c (1/2P - \theta_m/360)$.
+### This question, step by step
+1. Wave: $A = 2$, so $I_c = \dfrac{120}{2} = 60$ A.
+2. $AT_d = 880\times60\times\dfrac{3}{360} = 440$. Option **(A)**.
 
-**Asked before:** UPPCL AE (Electrical) 2019, the same question with different numbers.
+### Why not the others
+- **(B) 880** uses the full 120 A in each conductor. The trap.
+- **(D) 6160** is the **cross**-magnetizing part: all ampere-turns per pole are $\dfrac{880\times60}{2\times4} = 6600$, and $6600-440 = 6160$.
+- **(C) 1460** fits nothing.
+
+```remember
+Total per pole $= \dfrac{ZI_c}{2P}$ = demagnetizing + cross. **Electrical degrees = mechanical × P/2**: here the 3° are mechanical. No brush shift, no demagnetizing part.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q69.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-69', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '69', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33140,27 +33474,53 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The current drawn by a 220 V d.c. motor of armature resistance 0.5 Ω and back e.m.f. 200 V is', 'The current drawn by a 220 V d.c. motor of armature resistance 0.5 Ω and back e.m.f. 200 V is
-', '**Idea:** $I_a = (V - E_b)/R_a$.
+', '**Answer: (A) 40 A.**
 
-**Steps:** $(220 - 200)/0.5 = $ **40 A**.
+### The idea
+A turning motor is also a generator. It makes a voltage **against** the supply, the back emf. So the supply does not push with 220 V. Only the difference is left to push current through the armature.
 
-**Trap:** 440 A is $V/R_a$, the current at standstill.
+```formula
+$$I_a = \frac{V-E_b}{R_a}$$
+```
 
-**Also remember:** for a generator, $E = V + I_aR_a$.
+### This question, step by step
+$\dfrac{220-200}{0.5} = \dfrac{20}{0.5} = 40$ A. Option **(A)**.
 
-**Asked before (APSC):** APSC JM (AEGCL) 2023 Q34: 250 V, 2 Ω, back emf 225 V gives 12.5 A, same method.
+### Why not the others
+- **(D) 440 A** is $\dfrac{220}{0.5}$: no back emf. This is the current when the motor stands still. The great trap, and the reason for the **starter**.
+- **(C) 400 A** is $\dfrac{200}{0.5}$.
+- **(B) 44 A** is $\dfrac{220}{5}$, a slip of the point.
+
+```remember
+Motor: $V = E_b+I_aR_a$. Generator: $E = V+I_aR_a$. Useful power $= E_bI_a = 8$ kW, armature loss $I_a^2R_a = 0.8$ kW.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q9. JM AEGCL 2023 Q34 is the same with 250 V, 225 V and 2 Ω: 12.5 A.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The current drawn by a 220 V d.c. motor of armature resistance 0.5 Ω and back e.m.f. 200 V is'), stem_md = 'The current drawn by a 220 V d.c. motor of armature resistance 0.5 Ω and back e.m.f. 200 V is
-', solution_md = '**Idea:** $I_a = (V - E_b)/R_a$.
+', solution_md = '**Answer: (A) 40 A.**
 
-**Steps:** $(220 - 200)/0.5 = $ **40 A**.
+### The idea
+A turning motor is also a generator. It makes a voltage **against** the supply, the back emf. So the supply does not push with 220 V. Only the difference is left to push current through the armature.
 
-**Trap:** 440 A is $V/R_a$, the current at standstill.
+```formula
+$$I_a = \frac{V-E_b}{R_a}$$
+```
 
-**Also remember:** for a generator, $E = V + I_aR_a$.
+### This question, step by step
+$\dfrac{220-200}{0.5} = \dfrac{20}{0.5} = 40$ A. Option **(A)**.
 
-**Asked before (APSC):** APSC JM (AEGCL) 2023 Q34: 250 V, 2 Ω, back emf 225 V gives 12.5 A, same method.
+### Why not the others
+- **(D) 440 A** is $\dfrac{220}{0.5}$: no back emf. This is the current when the motor stands still. The great trap, and the reason for the **starter**.
+- **(C) 400 A** is $\dfrac{200}{0.5}$.
+- **(B) 44 A** is $\dfrac{220}{5}$, a slip of the point.
+
+```remember
+Motor: $V = E_b+I_aR_a$. Generator: $E = V+I_aR_a$. Useful power $= E_bI_a = 8$ kW, armature loss $I_a^2R_a = 0.8$ kW.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q9. JM AEGCL 2023 Q34 is the same with 250 V, 225 V and 2 Ω: 12.5 A.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '9', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33186,27 +33546,53 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The purpose of inserting external resistance in series with the armature winding at the time of starting a d.c. motor is to', 'The purpose of inserting external resistance in series with the armature winding at the time of starting a d.c. motor is to
-', '**Idea:** At start the back emf is zero, so $I_a = V/R_a$ is huge.
+', '**Answer: (D) reduce the starting current.**
 
-**Steps:** Extra resistance limits this: **reduce the starting current**.
+### The idea
+At the first moment the motor stands still. No motion, no back emf. The whole supply voltage lies on the tiny armature resistance.
 
-**Trap:** It does not raise torque; it actually lowers the starting current and so the torque.
+```formula
+$$I_{start} = \frac{V-0}{R_a}\quad\text{e.g. }\frac{220}{0.5} = 440\text{ A, where 40 A is normal}$$
+```
+This would burn the commutator and pull down the voltage of the neighbours. So we put a resistor in series, only for the start. As the motor picks up speed, the back emf grows and does the same work. Then the resistor is taken out step by step.
 
-**Also remember:** the resistance is cut out step by step as the back emf builds up.
+### This question
+Option **(D)**.
 
-**Asked before (APSC):** APSC JM (AEGCL) 2023 Q31 and APSC Forest Ranger 2025 Q41 ask the same idea (why a starter is needed).
+### Why not the others
+- **(A) increase the torque** is the trap. Torque goes with the current, so it is even **less** than without the resistor. (In a slip-ring **induction** motor a rotor resistance does raise the starting torque. Do not mix the two.)
+- **(B)**, **(C)** armature flux is not the aim.
+
+```remember
+**No speed, no back emf.** That one sentence explains every starter.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q12, JM AEGCL 2023 Q31 and Forest 2025 Q41.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The purpose of inserting external resistance in series with the armature winding at the time of starting a d.c. motor is to'), stem_md = 'The purpose of inserting external resistance in series with the armature winding at the time of starting a d.c. motor is to
-', solution_md = '**Idea:** At start the back emf is zero, so $I_a = V/R_a$ is huge.
+', solution_md = '**Answer: (D) reduce the starting current.**
 
-**Steps:** Extra resistance limits this: **reduce the starting current**.
+### The idea
+At the first moment the motor stands still. No motion, no back emf. The whole supply voltage lies on the tiny armature resistance.
 
-**Trap:** It does not raise torque; it actually lowers the starting current and so the torque.
+```formula
+$$I_{start} = \frac{V-0}{R_a}\quad\text{e.g. }\frac{220}{0.5} = 440\text{ A, where 40 A is normal}$$
+```
+This would burn the commutator and pull down the voltage of the neighbours. So we put a resistor in series, only for the start. As the motor picks up speed, the back emf grows and does the same work. Then the resistor is taken out step by step.
 
-**Also remember:** the resistance is cut out step by step as the back emf builds up.
+### This question
+Option **(D)**.
 
-**Asked before (APSC):** APSC JM (AEGCL) 2023 Q31 and APSC Forest Ranger 2025 Q41 ask the same idea (why a starter is needed).
+### Why not the others
+- **(A) increase the torque** is the trap. Torque goes with the current, so it is even **less** than without the resistor. (In a slip-ring **induction** motor a rotor resistance does raise the starting torque. Do not mix the two.)
+- **(B)**, **(C)** armature flux is not the aim.
+
+```remember
+**No speed, no back emf.** That one sentence explains every starter.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q12, JM AEGCL 2023 Q31 and Forest 2025 Q41.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '12', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33233,27 +33619,57 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'If the field winding of a d.c. motor is opened while running, then', 'If the field winding of a d.c. motor is opened while running, then
-', '**Idea:** $N \propto 1/\phi$.
+', '**Answer: (C) the motor will attain dangerously high speed.**
 
-**Steps:** With the field open only residual flux is left, so the speed rises very high: **dangerous overspeed**.
+### The idea
+What holds a motor''s speed? The back emf. It must nearly equal the supply voltage. With normal flux this needs normal speed. Now the field wire breaks. Only the little residual flux is left, say 3%. To make the same back emf with 3% of the flux, the motor must turn some 30 times as fast. It tries. The windings fly out before.
 
-**Trap:** The armature current actually rises sharply too.
+```formula
+$$N\propto\frac{E_b}{\phi}:\quad\phi\to\text{very small}\Rightarrow N\to\text{very high}$$
+```
 
-**Also remember:** a shunt motor needs a field failure (no-volt) trip; a series motor must never run without load.
+### This question
+Option **(C)**.
 
-**Asked before (APSC):** APSC JM (AEGCL) 2023 Q32 and APSC JE (PHE) 2025 Q60, same question.
+### Why not the others
+- **(B) speed falls** is what common sense says: less field, less strength. The trap.
+- **(A) armature current falls**: no. The back emf vanishes at first, so it shoots up.
+- **(D)** the field is a main player, not an extra.
+
+(With a heavy load it may also stop and draw a huge current. Either way it must be switched off.)
+
+```remember
+**Weak field = fast.** So the starter has a **no-volt coil** in the field circuit: field gone → arm falls back → motor off.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q10, JM AEGCL 2023 Q32 and JE PHE 2025 Q60.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If the field winding of a d.c. motor is opened while running, then'), stem_md = 'If the field winding of a d.c. motor is opened while running, then
-', solution_md = '**Idea:** $N \propto 1/\phi$.
+', solution_md = '**Answer: (C) the motor will attain dangerously high speed.**
 
-**Steps:** With the field open only residual flux is left, so the speed rises very high: **dangerous overspeed**.
+### The idea
+What holds a motor''s speed? The back emf. It must nearly equal the supply voltage. With normal flux this needs normal speed. Now the field wire breaks. Only the little residual flux is left, say 3%. To make the same back emf with 3% of the flux, the motor must turn some 30 times as fast. It tries. The windings fly out before.
 
-**Trap:** The armature current actually rises sharply too.
+```formula
+$$N\propto\frac{E_b}{\phi}:\quad\phi\to\text{very small}\Rightarrow N\to\text{very high}$$
+```
 
-**Also remember:** a shunt motor needs a field failure (no-volt) trip; a series motor must never run without load.
+### This question
+Option **(C)**.
 
-**Asked before (APSC):** APSC JM (AEGCL) 2023 Q32 and APSC JE (PHE) 2025 Q60, same question.
+### Why not the others
+- **(B) speed falls** is what common sense says: less field, less strength. The trap.
+- **(A) armature current falls**: no. The back emf vanishes at first, so it shoots up.
+- **(D)** the field is a main player, not an extra.
+
+(With a heavy load it may also stop and draw a huge current. Either way it must be switched off.)
+
+```remember
+**Weak field = fast.** So the starter has a **no-volt coil** in the field circuit: field gone → arm falls back → motor off.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q10, JM AEGCL 2023 Q32 and JE PHE 2025 Q60.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '10', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33280,27 +33696,49 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'If a d.c. motor is disconnected from the source and its armature circuit is short-circuited through a suitable resistance, the process is called', 'If a d.c. motor is disconnected from the source and its armature circuit is short-circuited through a suitable resistance, the process is called
-', '**Idea:** The running motor becomes a generator and its energy is burnt in the resistor.
+', '**Answer: (C) dynamic (rheostatic) braking.**
 
-**Steps:** That is **dynamic (rheostatic) braking**.
+### The idea
+Cut the motor from the supply. It still turns, for the load is heavy. With the field on, a turning armature is a **generator**. Put a resistor across it: it sends current, and the resistor gets hot. The energy of the motion becomes heat, and the machine slows down.
 
-**Trap:** Regenerative braking returns energy to the supply; plugging reverses the supply.
+It is like braking a bicycle by switching on its dynamo.
 
-**Also remember:** dynamic braking weakens as speed falls.
+### This question
+Off the supply + resistor → **dynamic**, also called **rheostatic**. Option **(C)**.
 
-*Note:* in the AEGCL paper, (B) read "rheostatic braking" and (C) "dynamic braking". Both names mean the same method; the options here are made unambiguous.
+### Why not the others
+- **(A) regenerative**: the energy goes back **into the supply**. But here the supply is cut off.
+- **(B) plugging**: the supply is turned round, not taken away.
+- **(D)** nonsense.
+
+```remember
+Where does the energy go? **Resistor → dynamic. Supply → regenerative. Resistor plus extra from the supply → plugging.** Dynamic braking gets weak at low speed and cannot hold a standing load.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q11. In that paper the two names stood as two options, (B) *rheostatic* and (C) *dynamic*. Both are the same method, and the key took (C).
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If a d.c. motor is disconnected from the source and its armature circuit is short-circuited through a suitable resistance, the process is called'), stem_md = 'If a d.c. motor is disconnected from the source and its armature circuit is short-circuited through a suitable resistance, the process is called
-', solution_md = '**Idea:** The running motor becomes a generator and its energy is burnt in the resistor.
+', solution_md = '**Answer: (C) dynamic (rheostatic) braking.**
 
-**Steps:** That is **dynamic (rheostatic) braking**.
+### The idea
+Cut the motor from the supply. It still turns, for the load is heavy. With the field on, a turning armature is a **generator**. Put a resistor across it: it sends current, and the resistor gets hot. The energy of the motion becomes heat, and the machine slows down.
 
-**Trap:** Regenerative braking returns energy to the supply; plugging reverses the supply.
+It is like braking a bicycle by switching on its dynamo.
 
-**Also remember:** dynamic braking weakens as speed falls.
+### This question
+Off the supply + resistor → **dynamic**, also called **rheostatic**. Option **(C)**.
 
-*Note:* in the AEGCL paper, (B) read "rheostatic braking" and (C) "dynamic braking". Both names mean the same method; the options here are made unambiguous.
+### Why not the others
+- **(A) regenerative**: the energy goes back **into the supply**. But here the supply is cut off.
+- **(B) plugging**: the supply is turned round, not taken away.
+- **(D)** nonsense.
+
+```remember
+Where does the energy go? **Resistor → dynamic. Supply → regenerative. Resistor plus extra from the supply → plugging.** Dynamic braking gets weak at low speed and cannot hold a standing load.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q11. In that paper the two names stood as two options, (B) *rheostatic* and (C) *dynamic*. Both are the same method, and the key took (C).
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '11', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33326,27 +33764,55 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Reversing the supply connections of a running motor as a method of electric braking is called', 'Reversing the supply connections of a running motor as a method of electric braking is called
-', '**Idea:** Reversed supply makes the motor develop torque against the rotation.
+', '**Answer: (C) plugging or counter-current braking.**
 
-**Steps:** That is **plugging** (counter-current braking). It stops fastest.
+### The idea
+A car runs forward and the driver puts in the reverse gear. It stops very hard. **Plugging** is this: while the motor turns forward, the armature supply is turned round. Now supply and back emf push in the **same** direction, the current is huge and turned round, and the torque works against the motion.
 
-**Trap:** The motor must be switched off at zero speed, or it starts running backwards.
+```formula
+$$I_a = \frac{-(V+E_b)}{R_a+R_{ext}}\approx\frac{-2V}{R}$$
+```
+That is why an extra resistor must go in.
 
-**Also remember:** plugging draws a very high current; extra resistance is added.
+### This question
+Reversed supply → option **(C)**.
 
-**Asked before (APSC):** APSC UTO (Electrical) 2025 Q61: interchanging the terminals of a DC machine gives plugging.
+### Why not the others
+- **(B) dynamic**: supply taken away, resistor across.
+- **(A) regenerative**: the motor feeds the supply, no reversing.
+- **(D)** is no method.
+
+```remember
+Plugging: **hardest stop, most waste** (energy of the motion + energy from the supply, all heat). Switch off at zero speed, or it runs backwards.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q75. UTO 2025 Q61 asks the same idea.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-75', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Reversing the supply connections of a running motor as a method of electric braking is called'), stem_md = 'Reversing the supply connections of a running motor as a method of electric braking is called
-', solution_md = '**Idea:** Reversed supply makes the motor develop torque against the rotation.
+', solution_md = '**Answer: (C) plugging or counter-current braking.**
 
-**Steps:** That is **plugging** (counter-current braking). It stops fastest.
+### The idea
+A car runs forward and the driver puts in the reverse gear. It stops very hard. **Plugging** is this: while the motor turns forward, the armature supply is turned round. Now supply and back emf push in the **same** direction, the current is huge and turned round, and the torque works against the motion.
 
-**Trap:** The motor must be switched off at zero speed, or it starts running backwards.
+```formula
+$$I_a = \frac{-(V+E_b)}{R_a+R_{ext}}\approx\frac{-2V}{R}$$
+```
+That is why an extra resistor must go in.
 
-**Also remember:** plugging draws a very high current; extra resistance is added.
+### This question
+Reversed supply → option **(C)**.
 
-**Asked before (APSC):** APSC UTO (Electrical) 2025 Q61: interchanging the terminals of a DC machine gives plugging.
+### Why not the others
+- **(B) dynamic**: supply taken away, resistor across.
+- **(A) regenerative**: the motor feeds the supply, no reversing.
+- **(D)** is no method.
+
+```remember
+Plugging: **hardest stop, most waste** (energy of the motion + energy from the supply, all heat). Switch off at zero speed, or it runs backwards.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q75. UTO 2025 Q61 asks the same idea.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-75', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '75', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33372,23 +33838,55 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Plugging of DC motors is normally achieved by', 'Plugging of DC motors is normally achieved by
-', '**Idea:** Torque direction depends on field × armature current; reverse only one of them.
+', '**Answer: (B) reversing the armature polarity.**
 
-**Steps:** In practice the **armature** supply is reversed (the field has high inductance and reverses slowly).
+### The idea
+To brake, the torque must turn round. Torque = flux × armature current. Turn round **one** of them. Which one in practice?
 
-**Trap:** Reversing both keeps the torque direction the same.
+- The **field** has very many turns: a large inductance. Its current changes slowly. And on its way it passes **zero** flux, where the motor could run away. Also a high voltage appears when it is cut.
+- The **armature** has little inductance. It turns round at once.
 
-**Also remember:** connecting a resistor across the armature is dynamic braking.
+So the armature.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) field** would work on paper. The trap. The word *normally* asks for what is really done.
+- **(C) both**: minus times minus, the torque stays as it was.
+- **(D) resistance across the armature** is dynamic braking.
+
+```remember
+Plugging = **armature reversed + resistor in series**. The armature sees $V+E_b\approx2V$.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q23.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Plugging of DC motors is normally achieved by'), stem_md = 'Plugging of DC motors is normally achieved by
-', solution_md = '**Idea:** Torque direction depends on field × armature current; reverse only one of them.
+', solution_md = '**Answer: (B) reversing the armature polarity.**
 
-**Steps:** In practice the **armature** supply is reversed (the field has high inductance and reverses slowly).
+### The idea
+To brake, the torque must turn round. Torque = flux × armature current. Turn round **one** of them. Which one in practice?
 
-**Trap:** Reversing both keeps the torque direction the same.
+- The **field** has very many turns: a large inductance. Its current changes slowly. And on its way it passes **zero** flux, where the motor could run away. Also a high voltage appears when it is cut.
+- The **armature** has little inductance. It turns round at once.
 
-**Also remember:** connecting a resistor across the armature is dynamic braking.
+So the armature.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) field** would work on paper. The trap. The word *normally* asks for what is really done.
+- **(C) both**: minus times minus, the torque stays as it was.
+- **(D) resistance across the armature** is dynamic braking.
+
+```remember
+Plugging = **armature reversed + resistor in series**. The armature sees $V+E_b\approx2V$.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q23.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '23', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33414,23 +33912,53 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The polarity of a d.c. generator can be reversed by', 'The polarity of a d.c. generator can be reversed by
-', '**Idea:** Generated emf direction depends on flux direction and rotation direction.
+', '**Answer: (A) reversing the field current.**
 
-**Steps:** Reverse **one** of them: reversing the **field current** reverses the polarity.
+### The idea
+The voltage of a generator depends on two things with a direction: which way the **flux** points and which way the machine **turns**. Turn **one** round, and the voltage turns round. Turn **both**, and minus times minus is plus: nothing changes.
 
-**Trap:** Reversing both brings the polarity back.
+```formula
+$$E\propto\phi\,N:\quad(-\phi)(N) = -E,\qquad(-\phi)(-N) = +E$$
+```
 
-**Also remember:** a self-excited generator run backwards fails to build up (residual flux gets cancelled).
+### This question
+Field alone → option **(A)**.
+
+### Why not the others
+- **(C) both** is the trap: *twice as sure*. No, it cancels.
+- **(B) increasing** makes the voltage bigger, with the same sign.
+- **(D) any** falls with (B) and (C).
+
+```remember
+**One changes, two cancel.** The same for the direction of a motor: field *or* armature. Care: a **self-excited** generator that is run backwards does not build up, for the field current then kills the residual flux.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q70.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-70', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The polarity of a d.c. generator can be reversed by'), stem_md = 'The polarity of a d.c. generator can be reversed by
-', solution_md = '**Idea:** Generated emf direction depends on flux direction and rotation direction.
+', solution_md = '**Answer: (A) reversing the field current.**
 
-**Steps:** Reverse **one** of them: reversing the **field current** reverses the polarity.
+### The idea
+The voltage of a generator depends on two things with a direction: which way the **flux** points and which way the machine **turns**. Turn **one** round, and the voltage turns round. Turn **both**, and minus times minus is plus: nothing changes.
 
-**Trap:** Reversing both brings the polarity back.
+```formula
+$$E\propto\phi\,N:\quad(-\phi)(N) = -E,\qquad(-\phi)(-N) = +E$$
+```
 
-**Also remember:** a self-excited generator run backwards fails to build up (residual flux gets cancelled).
+### This question
+Field alone → option **(A)**.
+
+### Why not the others
+- **(C) both** is the trap: *twice as sure*. No, it cancels.
+- **(B) increasing** makes the voltage bigger, with the same sign.
+- **(D) any** falls with (B) and (C).
+
+```remember
+**One changes, two cancel.** The same for the direction of a motor: field *or* armature. Care: a **self-excited** generator that is run backwards does not build up, for the field current then kills the residual flux.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q70.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-70', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '70', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33456,23 +33984,49 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A DC shunt generator driven at normal speed in the normal direction fails to build up armature voltage because', 'A DC shunt generator driven at normal speed in the normal direction fails to build up armature voltage because
-', '**Idea:** Self-excitation starts from the small emf made by residual flux.
+', '**Answer: (D) there is no residual magnetism.**
 
-**Steps:** No residual magnetism, no starting emf, so **no build-up**. Cure: flash the field from a battery.
+### The idea
+A shunt generator feeds its own field. But the field needs voltage, and the voltage needs a field. Who begins? The little magnetism left in the iron from yesterday, the **residual magnetism**. It gives a few volts, these send a small current in the field, the flux grows, more volts, and so on. Without the first spark there is no fire.
 
-**Trap:** Other causes (field resistance above critical, reversed field) also exist, but here the only valid option is residual magnetism.
+### This question
+Normal speed, normal direction, so those are in order. What is left: no residual magnetism. Option **(D)**.
 
-**Also remember:** field resistance must be below the critical resistance.
+**Cure:** connect a battery to the field for a moment (*flashing the field*).
+
+### Why not the others
+- **(A) field current not high enough** is the trap. That is what we see, not why. It is the **result**.
+- **(B) armature resistance** makes the voltage fall under load, but the building up happens at no load.
+- **(C)** a generator has no DC supply.
+
+```remember
+To build up: 1. residual magnetism, 2. field connected the right way, 3. field resistance **below** the critical, 4. speed **above** the critical.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q31.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A DC shunt generator driven at normal speed in the normal direction fails to build up armature voltage because'), stem_md = 'A DC shunt generator driven at normal speed in the normal direction fails to build up armature voltage because
-', solution_md = '**Idea:** Self-excitation starts from the small emf made by residual flux.
+', solution_md = '**Answer: (D) there is no residual magnetism.**
 
-**Steps:** No residual magnetism, no starting emf, so **no build-up**. Cure: flash the field from a battery.
+### The idea
+A shunt generator feeds its own field. But the field needs voltage, and the voltage needs a field. Who begins? The little magnetism left in the iron from yesterday, the **residual magnetism**. It gives a few volts, these send a small current in the field, the flux grows, more volts, and so on. Without the first spark there is no fire.
 
-**Trap:** Other causes (field resistance above critical, reversed field) also exist, but here the only valid option is residual magnetism.
+### This question
+Normal speed, normal direction, so those are in order. What is left: no residual magnetism. Option **(D)**.
 
-**Also remember:** field resistance must be below the critical resistance.
+**Cure:** connect a battery to the field for a moment (*flashing the field*).
+
+### Why not the others
+- **(A) field current not high enough** is the trap. That is what we see, not why. It is the **result**.
+- **(B) armature resistance** makes the voltage fall under load, but the building up happens at no load.
+- **(C)** a generator has no DC supply.
+
+```remember
+To build up: 1. residual magnetism, 2. field connected the right way, 3. field resistance **below** the critical, 4. speed **above** the critical.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q31.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '31', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33498,27 +34052,53 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The parts of the armature electric circuit which take active part in electromotive force generation are', 'The parts of the armature electric circuit which take active part in electromotive force generation are
-', '**Idea:** Emf is induced where conductors cut the flux.
+', '**Answer: (A) the coil sides inside the slots.**
 
-**Steps:** Only the **coil sides in the slots** lie under the poles. The overhangs only join them.
+### The idea
+Voltage is made where a conductor **cuts** flux. Where is the flux? Under the poles, in the slots of the armature. The straight parts of the coil lie there: the **coil sides**. The bent parts outside the iron, the **overhangs**, only lead from one side to the other. They are out of the field.
 
-**Trap:** Overhangs add resistance and leakage, not emf.
+```formula
+$$e = Blv\qquad(l = \text{only the length inside the field})$$
+```
 
-**Also remember:** $e = Blv$ per conductor.
+### This question
+Option **(A)**.
 
-**Asked before:** SSC JE (Electrical) 2018, 24 Jan shift 2, Q155, the same question.
+### Why not the others
+- **(B) overhangs** make no voltage. They only add copper, resistance and leakage.
+- **(C) both** is the trap: they are one wire, so one thinks all of it works.
+- **(D) commutator segments** collect the voltage and turn it to DC. They do not make it.
+
+```remember
+Coil side = **active**. Overhang = **inactive**. A machine with many poles has a short overhang, so it needs less copper.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q21.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The parts of the armature electric circuit which take active part in electromotive force generation are'), stem_md = 'The parts of the armature electric circuit which take active part in electromotive force generation are
-', solution_md = '**Idea:** Emf is induced where conductors cut the flux.
+', solution_md = '**Answer: (A) the coil sides inside the slots.**
 
-**Steps:** Only the **coil sides in the slots** lie under the poles. The overhangs only join them.
+### The idea
+Voltage is made where a conductor **cuts** flux. Where is the flux? Under the poles, in the slots of the armature. The straight parts of the coil lie there: the **coil sides**. The bent parts outside the iron, the **overhangs**, only lead from one side to the other. They are out of the field.
 
-**Trap:** Overhangs add resistance and leakage, not emf.
+```formula
+$$e = Blv\qquad(l = \text{only the length inside the field})$$
+```
 
-**Also remember:** $e = Blv$ per conductor.
+### This question
+Option **(A)**.
 
-**Asked before:** SSC JE (Electrical) 2018, 24 Jan shift 2, Q155, the same question.
+### Why not the others
+- **(B) overhangs** make no voltage. They only add copper, resistance and leakage.
+- **(C) both** is the trap: they are one wire, so one thinks all of it works.
+- **(D) commutator segments** collect the voltage and turn it to DC. They do not make it.
+
+```remember
+Coil side = **active**. Overhang = **inactive**. A machine with many poles has a short overhang, so it needs less copper.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q21.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '21', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33544,27 +34124,55 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'For which of the following applications is a d.c. motor preferred over an a.c. motor?', 'For which of the following applications is a d.c. motor preferred over an a.c. motor?
-', '**Idea:** A DC motor''s speed is easy to vary over a wide range (armature voltage and field).
+', '**Answer: (C) Variable-speed operation.**
 
-**Steps:** Answer: **variable-speed** drives.
+### The idea
+A DC motor is dearer than an AC motor and needs care: commutator, brushes, sparks. Why then would anyone take it? For its one great gift: its speed can be set easily and finely.
 
-**Trap:** For constant speed an induction or synchronous motor is cheaper.
+```formula
+$$N\propto\frac{V-I_aR_a}{\phi}:\quad\text{change } V\ (\text{below base speed})\text{ or }\phi\ (\text{above})$$
+```
 
-**Also remember:** today VFD-fed induction motors have replaced many DC drives.
+An induction motor on a fixed 50 Hz supply is nearly bound to its synchronous speed.
 
-**Asked before:** EKT (Electrical) Jan 2014, Paper 1, the same question.
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(D) constant speed**: here the AC motor is better: induction (nearly) or synchronous (exactly), cheap and strong.
+- **(B) high speed**: the commutator does not like it. **(A) low speed** alone is no reason.
+
+```remember
+DC motor = **speed control** (lifts, cranes, rolling mills, trains). Today the induction motor with a variable-frequency drive (VFD) takes over more and more.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q71.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-71', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For which of the following applications is a d.c. motor preferred over an a.c. motor?'), stem_md = 'For which of the following applications is a d.c. motor preferred over an a.c. motor?
-', solution_md = '**Idea:** A DC motor''s speed is easy to vary over a wide range (armature voltage and field).
+', solution_md = '**Answer: (C) Variable-speed operation.**
 
-**Steps:** Answer: **variable-speed** drives.
+### The idea
+A DC motor is dearer than an AC motor and needs care: commutator, brushes, sparks. Why then would anyone take it? For its one great gift: its speed can be set easily and finely.
 
-**Trap:** For constant speed an induction or synchronous motor is cheaper.
+```formula
+$$N\propto\frac{V-I_aR_a}{\phi}:\quad\text{change } V\ (\text{below base speed})\text{ or }\phi\ (\text{above})$$
+```
 
-**Also remember:** today VFD-fed induction motors have replaced many DC drives.
+An induction motor on a fixed 50 Hz supply is nearly bound to its synchronous speed.
 
-**Asked before:** EKT (Electrical) Jan 2014, Paper 1, the same question.
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(D) constant speed**: here the AC motor is better: induction (nearly) or synchronous (exactly), cheap and strong.
+- **(B) high speed**: the commutator does not like it. **(A) low speed** alone is no reason.
+
+```remember
+DC motor = **speed control** (lifts, cranes, rolling mills, trains). Today the induction motor with a variable-frequency drive (VFD) takes over more and more.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q71.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-71', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '71', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33590,27 +34198,55 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'DC series motors are used in those applications where it is desired to have', 'DC series motors are used in those applications where it is desired to have
-', '**Idea:** Series motor: $T \propto I_a^2$ (before saturation).
+', '**Answer: (D) high starting torque.**
 
-**Steps:** Very **high starting torque**, so used for traction, cranes, hoists, car starters.
+### The idea
+In a series motor the same current goes through the field and the armature. So a big starting current makes a big **flux** and at the same time a big **armature current**. Both push. Torque goes with the **square**.
 
-**Trap:** Its speed is far from constant and it must never run at no load.
+```formula
+$$T\propto\phi I_a\propto I_a^2\ (\text{before saturation}):\ \text{double current} → \text{4 times torque}$$
+```
+A train standing with a thousand people needs just this.
 
-**Also remember:** shunt motor = nearly constant speed (lathes, fans).
+### This question
+Option **(D)**.
 
-**Asked before (APSC):** APSC JE (PHE) 2025 Q59, Forest Ranger 2025 Q29 (cranes and hoists) and JM (AEGCL) 2023 Q33 (car starter) ask the same.
+### Why not the others
+- **(A) low starting torque** is the opposite.
+- **(B) constant speed** is the **shunt** motor. The series motor slows down much under load.
+- **(C) high no-load speed** is true as a fact, but nobody *desires* it. It is the danger: with no load it runs away and flies apart. The trap.
+
+```remember
+Series: trains, cranes, hoists. **Never without load, never by belt.** Shunt: lathes, fans. Compound: presses, lifts.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q74 and JM AEGCL 2023 Q33. JE PHE 2025 Q59 and Forest 2025 Q29 ask the same idea.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-74', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'DC series motors are used in those applications where it is desired to have'), stem_md = 'DC series motors are used in those applications where it is desired to have
-', solution_md = '**Idea:** Series motor: $T \propto I_a^2$ (before saturation).
+', solution_md = '**Answer: (D) high starting torque.**
 
-**Steps:** Very **high starting torque**, so used for traction, cranes, hoists, car starters.
+### The idea
+In a series motor the same current goes through the field and the armature. So a big starting current makes a big **flux** and at the same time a big **armature current**. Both push. Torque goes with the **square**.
 
-**Trap:** Its speed is far from constant and it must never run at no load.
+```formula
+$$T\propto\phi I_a\propto I_a^2\ (\text{before saturation}):\ \text{double current} → \text{4 times torque}$$
+```
+A train standing with a thousand people needs just this.
 
-**Also remember:** shunt motor = nearly constant speed (lathes, fans).
+### This question
+Option **(D)**.
 
-**Asked before (APSC):** APSC JE (PHE) 2025 Q59, Forest Ranger 2025 Q29 (cranes and hoists) and JM (AEGCL) 2023 Q33 (car starter) ask the same.
+### Why not the others
+- **(A) low starting torque** is the opposite.
+- **(B) constant speed** is the **shunt** motor. The series motor slows down much under load.
+- **(C) high no-load speed** is true as a fact, but nobody *desires* it. It is the danger: with no load it runs away and flies apart. The trap.
+
+```remember
+Series: trains, cranes, hoists. **Never without load, never by belt.** Shunt: lathes, fans. Compound: presses, lifts.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q74 and JM AEGCL 2023 Q33. JE PHE 2025 Q59 and Forest 2025 Q29 ask the same idea.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-74', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '74', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33637,27 +34273,47 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The direction of rotation of a DC series motor can be reversed', 'The direction of rotation of a DC series motor can be reversed
-', '**Idea:** Reverse the current in field **or** armature, not both.
+', '**Answer: (B) by interchanging the field terminals.**
 
-**Steps:** Interchanging the supply terminals reverses both, so rotation stays the same. **Interchanging the field terminals** works.
+### The idea
+In a series motor field and armature are one chain. If I change the two supply wires, the current turns round **everywhere**: in the field and in the armature. Both together → same torque. The motor goes on turning the same way.
 
-**Trap:** Option A looks natural but does nothing.
+To turn it round, one of them must change **alone**. So open the chain and change the two ends of the field only (or of the armature only).
 
-**Also remember:** a series motor even runs on AC for the same reason (universal motor).
+### This question
+Option **(B)**.
 
-**Asked before (APSC):** APSC JE (PHE) 2025 Q61 asks the same for a shunt motor (reverse the armature connection).
+### Why not the others
+- **(A) supply terminals** is the great trap. For a toy motor with a permanent magnet it works, since there the field stays. Not here.
+- **(C) either** falls with (A).
+
+```remember
+**Supply reversed: nothing happens.** For the same reason a series motor runs on AC. To reverse any DC motor: field **or** armature, not both.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q29. JE PHE 2025 Q61 asks it for a shunt motor.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-29', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The direction of rotation of a DC series motor can be reversed'), stem_md = 'The direction of rotation of a DC series motor can be reversed
-', solution_md = '**Idea:** Reverse the current in field **or** armature, not both.
+', solution_md = '**Answer: (B) by interchanging the field terminals.**
 
-**Steps:** Interchanging the supply terminals reverses both, so rotation stays the same. **Interchanging the field terminals** works.
+### The idea
+In a series motor field and armature are one chain. If I change the two supply wires, the current turns round **everywhere**: in the field and in the armature. Both together → same torque. The motor goes on turning the same way.
 
-**Trap:** Option A looks natural but does nothing.
+To turn it round, one of them must change **alone**. So open the chain and change the two ends of the field only (or of the armature only).
 
-**Also remember:** a series motor even runs on AC for the same reason (universal motor).
+### This question
+Option **(B)**.
 
-**Asked before (APSC):** APSC JE (PHE) 2025 Q61 asks the same for a shunt motor (reverse the armature connection).
+### Why not the others
+- **(A) supply terminals** is the great trap. For a toy motor with a permanent magnet it works, since there the field stays. Not here.
+- **(C) either** falls with (A).
+
+```remember
+**Supply reversed: nothing happens.** For the same reason a series motor runs on AC. To reverse any DC motor: field **or** armature, not both.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q29. JE PHE 2025 Q61 asks it for a shunt motor.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '29', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33683,27 +34339,55 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A DC series motor is accidentally connected to a single-phase AC supply. The torque produced will be', 'A DC series motor is accidentally connected to a single-phase AC supply. The torque produced will be
-', '**Idea:** Field and armature currents reverse together every half cycle.
+', '**Answer: (D) pulsating and unidirectional.**
 
-**Steps:** $T \propto \phi I_a$ keeps the same sign but varies at twice supply frequency: **pulsating and unidirectional**.
+### The idea
+On AC the current turns round 100 times a second. Does the push turn round? In a series motor field and armature are one wire. Both turn round **together**. Minus times minus is plus: the push stays in the same direction. But it is not steady. It is strong at the peak of the current and zero when the current passes zero.
 
-**Trap:** It does not average to zero.
+```formula
+$$T\propto i^2 = I_m^2\sin^2\omega t = \frac{I_m^2}{2}(1-\cos2\omega t)$$
+Never negative, and it pulses at twice the supply frequency.
+```
 
-**Also remember:** this is the universal motor (mixers, drills).
+### This question
+Option **(D)**.
 
-**Asked before:** AP PGECET 2024, the same question.
+### Why not the others
+- **(C) steady** is what DC gives. Half right, the trap.
+- **(A) zero average** would come in a **separately** excited or permanent-magnet motor, where only one of the two turns round.
+- **(B) oscillating** means forward and back: the same mistake.
+
+```remember
+This is the **universal motor**: mixer, drill, vacuum cleaner. For AC its iron must be laminated.
+```
+
+**Asked before (APSC):** Forest 2025 Q36.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A DC series motor is accidentally connected to a single-phase AC supply. The torque produced will be'), stem_md = 'A DC series motor is accidentally connected to a single-phase AC supply. The torque produced will be
-', solution_md = '**Idea:** Field and armature currents reverse together every half cycle.
+', solution_md = '**Answer: (D) pulsating and unidirectional.**
 
-**Steps:** $T \propto \phi I_a$ keeps the same sign but varies at twice supply frequency: **pulsating and unidirectional**.
+### The idea
+On AC the current turns round 100 times a second. Does the push turn round? In a series motor field and armature are one wire. Both turn round **together**. Minus times minus is plus: the push stays in the same direction. But it is not steady. It is strong at the peak of the current and zero when the current passes zero.
 
-**Trap:** It does not average to zero.
+```formula
+$$T\propto i^2 = I_m^2\sin^2\omega t = \frac{I_m^2}{2}(1-\cos2\omega t)$$
+Never negative, and it pulses at twice the supply frequency.
+```
 
-**Also remember:** this is the universal motor (mixers, drills).
+### This question
+Option **(D)**.
 
-**Asked before:** AP PGECET 2024, the same question.
+### Why not the others
+- **(C) steady** is what DC gives. Half right, the trap.
+- **(A) zero average** would come in a **separately** excited or permanent-magnet motor, where only one of the two turns round.
+- **(B) oscillating** means forward and back: the same mistake.
+
+```remember
+This is the **universal motor**: mixer, drill, vacuum cleaner. For AC its iron must be laminated.
+```
+
+**Asked before (APSC):** Forest 2025 Q36.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '36', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33729,27 +34413,47 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Wave winding is employed in a DC machine of', 'Wave winding is employed in a DC machine of
-', '**Idea:** Wave winding has only 2 parallel paths, so more conductors are in series per path.
+', '**Answer: (B) low current and high voltage rating.**
 
-**Steps:** More voltage, less current per path: **low current, high voltage**.
+### The idea
+You have 100 small cells. Put them in 2 long rows: high voltage, but only 2 roads for the current. Put them in 8 short rows: low voltage, but much current.
 
-**Trap:** Lap winding ($A = P$) suits high current, low voltage.
+A **wave** winding makes always **2** rows. So many conductors stand in series: **high voltage, low current**. A **lap** winding makes as many rows as there are poles: low voltage, high current.
 
-**Also remember:** lap windings need equaliser rings.
+### This question
+Option **(B)**.
 
-**Asked before:** SSC JE (Electrical) 2018, 22 Jan morning shift, the same question.
+### Why not the others
+- **(A) high current, low voltage** is the **lap** winding. The trap if the two names are mixed.
+- **(C)** and **(D)**: with the same copper you cannot have both high, nor would you want both low. It is a trade.
+
+```remember
+**Wave: 2 paths, high V.** (A wave runs long and far.) **Lap: P paths, high I.** Lap needs equaliser rings and as many brushes as poles, wave can work with 2 brushes.
+```
+
+**Asked before (APSC):** EI / PED 2024 Q86.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-86', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Wave winding is employed in a DC machine of'), stem_md = 'Wave winding is employed in a DC machine of
-', solution_md = '**Idea:** Wave winding has only 2 parallel paths, so more conductors are in series per path.
+', solution_md = '**Answer: (B) low current and high voltage rating.**
 
-**Steps:** More voltage, less current per path: **low current, high voltage**.
+### The idea
+You have 100 small cells. Put them in 2 long rows: high voltage, but only 2 roads for the current. Put them in 8 short rows: low voltage, but much current.
 
-**Trap:** Lap winding ($A = P$) suits high current, low voltage.
+A **wave** winding makes always **2** rows. So many conductors stand in series: **high voltage, low current**. A **lap** winding makes as many rows as there are poles: low voltage, high current.
 
-**Also remember:** lap windings need equaliser rings.
+### This question
+Option **(B)**.
 
-**Asked before:** SSC JE (Electrical) 2018, 22 Jan morning shift, the same question.
+### Why not the others
+- **(A) high current, low voltage** is the **lap** winding. The trap if the two names are mixed.
+- **(C)** and **(D)**: with the same copper you cannot have both high, nor would you want both low. It is a trade.
+
+```remember
+**Wave: 2 paths, high V.** (A wave runs long and far.) **Lap: P paths, high I.** Lap needs equaliser rings and as many brushes as poles, wave can work with 2 brushes.
+```
+
+**Asked before (APSC):** EI / PED 2024 Q86.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-86', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '86', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33881,27 +34585,53 @@ $$V = E - I_aR_a \quad\Rightarrow\quad E = V + I_aR_a$$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The torque-speed characteristic of a DC shunt motor is', 'The torque-speed characteristic of a DC shunt motor is
-', '**Idea:** Constant flux: $\omega = V/K - (R_a/K^2) T$.
+', '**Answer: (B) a drooping straight line.**
 
-**Steps:** A straight line falling slightly with torque: **drooping straight line**.
+### The idea
+In a shunt motor the flux is fixed. So everything goes in straight proportion. More torque needs more current, more current makes more drop in the armature, and the speed falls a little, evenly.
 
-**Trap:** Rectangular hyperbola is the series motor (roughly $N \propto 1/\sqrt{T}$).
+```formula
+$$\omega = \underbrace{\frac{V}{K}}_{\text{no-load speed}}-\underbrace{\frac{R_a}{K^2}}_{\text{small slope}}T$$
+This is $y = c-mx$: a straight line that goes down.
+```
 
-**Also remember:** shunt motor speed regulation is about 5 to 10 %.
+### This question
+Option **(B)**.
 
-**Asked before:** UPSSSC JE (Electrical) 2016, Paper 2, the same question.
+### Why not the others
+- **(A) rectangular hyperbola** is the **series** motor: very fast at small torque, slow at big torque. The trap.
+- **(C) parabola** is the torque-**current** curve of the series motor, $T\propto I^2$.
+
+```remember
+Shunt: **straight, slightly down** (5 to 10%). Series: **hyperbola**. A resistance in the armature makes the line steeper, a lower voltage moves it down in parallel.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q53.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-53', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The torque-speed characteristic of a DC shunt motor is'), stem_md = 'The torque-speed characteristic of a DC shunt motor is
-', solution_md = '**Idea:** Constant flux: $\omega = V/K - (R_a/K^2) T$.
+', solution_md = '**Answer: (B) a drooping straight line.**
 
-**Steps:** A straight line falling slightly with torque: **drooping straight line**.
+### The idea
+In a shunt motor the flux is fixed. So everything goes in straight proportion. More torque needs more current, more current makes more drop in the armature, and the speed falls a little, evenly.
 
-**Trap:** Rectangular hyperbola is the series motor (roughly $N \propto 1/\sqrt{T}$).
+```formula
+$$\omega = \underbrace{\frac{V}{K}}_{\text{no-load speed}}-\underbrace{\frac{R_a}{K^2}}_{\text{small slope}}T$$
+This is $y = c-mx$: a straight line that goes down.
+```
 
-**Also remember:** shunt motor speed regulation is about 5 to 10 %.
+### This question
+Option **(B)**.
 
-**Asked before:** UPSSSC JE (Electrical) 2016, Paper 2, the same question.
+### Why not the others
+- **(A) rectangular hyperbola** is the **series** motor: very fast at small torque, slow at big torque. The trap.
+- **(C) parabola** is the torque-**current** curve of the series motor, $T\propto I^2$.
+
+```remember
+Shunt: **straight, slightly down** (5 to 10%). Series: **hyperbola**. A resistance in the armature makes the line steeper, a lower voltage moves it down in parallel.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q53.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '53', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33927,23 +34657,49 @@ $$V = E - I_aR_a \quad\Rightarrow\quad E = V + I_aR_a$$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Interpoles are used in DC machines to', 'Interpoles are used in DC machines to
-', '**Idea:** Interpoles sit between main poles and carry armature current.
+', '**Answer: (A) neutralize the effect of armature reaction in the interpolar region.**
 
-**Steps:** They cancel armature reaction **in the commutating zone** and supply a small reversing emf, giving sparkless commutation.
+### The idea
+The brushes stand between the poles, in the **interpolar region**. There a coil is short-circuited by the brush for a moment, and its current must turn round. This place should have no flux. But the armature''s own flux is strong just there. It makes a voltage in the coil that holds the old current. Result: sparks.
 
-**Trap:** Armature reaction under the main poles is handled by the compensating winding.
+A small pole at that place, fed by the armature current itself, cancels this flux, and adds a little more to push the current round.
 
-**Also remember:** interpole winding is in series with the armature.
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(D) demagnetizing effect** is the trap. It weakens the main pole and is made good by some extra turns on the main field.
+- **(C)** the bending under the main poles is the work of the **compensating** winding.
+- **(B)** interpoles do not add to the useful emf.
+
+```remember
+Interpole polarity: **generator = the next main pole ahead, motor = the main pole behind** (in the direction of rotation). It is in series with the armature.
+```
+
+**Asked before (APSC):** UTO 2025 Q65.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-65', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Interpoles are used in DC machines to'), stem_md = 'Interpoles are used in DC machines to
-', solution_md = '**Idea:** Interpoles sit between main poles and carry armature current.
+', solution_md = '**Answer: (A) neutralize the effect of armature reaction in the interpolar region.**
 
-**Steps:** They cancel armature reaction **in the commutating zone** and supply a small reversing emf, giving sparkless commutation.
+### The idea
+The brushes stand between the poles, in the **interpolar region**. There a coil is short-circuited by the brush for a moment, and its current must turn round. This place should have no flux. But the armature''s own flux is strong just there. It makes a voltage in the coil that holds the old current. Result: sparks.
 
-**Trap:** Armature reaction under the main poles is handled by the compensating winding.
+A small pole at that place, fed by the armature current itself, cancels this flux, and adds a little more to push the current round.
 
-**Also remember:** interpole winding is in series with the armature.
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(D) demagnetizing effect** is the trap. It weakens the main pole and is made good by some extra turns on the main field.
+- **(C)** the bending under the main poles is the work of the **compensating** winding.
+- **(B)** interpoles do not add to the useful emf.
+
+```remember
+Interpole polarity: **generator = the next main pole ahead, motor = the main pole behind** (in the direction of rotation). It is in series with the armature.
+```
+
+**Asked before (APSC):** UTO 2025 Q65.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '65', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33969,23 +34725,53 @@ $$V = E - I_aR_a \quad\Rightarrow\quad E = V + I_aR_a$$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The speed of a DC shunt motor can be increased by', 'The speed of a DC shunt motor can be increased by
-', '**Idea:** More field resistance gives less field current and less flux; $N \propto 1/\phi$.
+', '**Answer: (B) increasing the resistance in field circuit.**
 
-**Steps:** **Increase the field resistance**.
+### The idea
+More resistance in the field → less field current → less flux. And with less flux the motor must turn **faster** to make its back emf.
 
-**Trap:** Adding armature resistance lowers speed.
+```formula
+$$R_f\uparrow\ \to\ I_f\downarrow\ \to\ \phi\downarrow\ \to\ N\uparrow\qquad\left(N\propto\frac{V-I_aR_a}{\phi}\right)$$
+```
 
-**Also remember:** field control works only above base speed.
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(C) less field resistance** → more flux → **slower**. The trap: *more field, more speed*.
+- **(A) resistance in the armature** → more drop → slower. And it wastes power.
+- **(D) lower supply voltage** does not raise the speed.
+
+```remember
+**Resistance in the field: faster. Resistance in the armature: slower.** The field carries a small current, so its control wastes little.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q30.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The speed of a DC shunt motor can be increased by'), stem_md = 'The speed of a DC shunt motor can be increased by
-', solution_md = '**Idea:** More field resistance gives less field current and less flux; $N \propto 1/\phi$.
+', solution_md = '**Answer: (B) increasing the resistance in field circuit.**
 
-**Steps:** **Increase the field resistance**.
+### The idea
+More resistance in the field → less field current → less flux. And with less flux the motor must turn **faster** to make its back emf.
 
-**Trap:** Adding armature resistance lowers speed.
+```formula
+$$R_f\uparrow\ \to\ I_f\downarrow\ \to\ \phi\downarrow\ \to\ N\uparrow\qquad\left(N\propto\frac{V-I_aR_a}{\phi}\right)$$
+```
 
-**Also remember:** field control works only above base speed.
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(C) less field resistance** → more flux → **slower**. The trap: *more field, more speed*.
+- **(A) resistance in the armature** → more drop → slower. And it wastes power.
+- **(D) lower supply voltage** does not raise the speed.
+
+```remember
+**Resistance in the field: faster. Resistance in the armature: slower.** The field carries a small current, so its control wastes little.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q30.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '30', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -35440,23 +36226,53 @@ An American transformer (60 Hz) on our 50 Hz: at the same voltage the flux is 20
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The e.m.f. induced in the windings of a transformer will', 'The e.m.f. induced in the windings of a transformer will
-', '**Idea:** $e = -N\dfrac{d\phi}{dt}$. With $\phi = \phi_m\sin\omega t$, $e = -N\omega\phi_m\cos\omega t = N\omega\phi_m\sin(\omega t - 90^\circ)$.
+', '**Answer: (A) lag the core flux by 90°.**
 
-**Steps:** The induced emf **lags the flux by 90°**.
+### The idea
+A swing: at the highest point it stands still for a moment, and at the lowest point it is fastest. The voltage does not ask how big the flux is. It asks how **fast it changes**. When the flux is at its peak, it stands still: voltage zero. When the flux goes through zero, it changes fastest: voltage at its peak. So the two are a quarter of a cycle apart.
 
-**Trap:** The applied voltage leads the flux by 90° (it is balanced by $-e$).
+```formula
+$$\phi = \phi_m\sin\omega t,\qquad e = -N\frac{d\phi}{dt} = N\omega\phi_m\sin(\omega t-90°)$$
+```
+The minus sign of Lenz makes it **lag**.
 
-**Also remember:** the magnetising current is in phase with the flux.
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B)** and **(C)**, in phase or opposite, would need a voltage that follows the size of the flux.
+- **(D)** the flux is the very cause of the emf.
+
+```remember
+**Flux in the middle: applied voltage leads it by 90°, induced emf lags it by 90°.** The magnetising current is in phase with the flux.
+```
+
+**Asked before (APSC):** UTO 2025 Q68.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-68', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The e.m.f. induced in the windings of a transformer will'), stem_md = 'The e.m.f. induced in the windings of a transformer will
-', solution_md = '**Idea:** $e = -N\dfrac{d\phi}{dt}$. With $\phi = \phi_m\sin\omega t$, $e = -N\omega\phi_m\cos\omega t = N\omega\phi_m\sin(\omega t - 90^\circ)$.
+', solution_md = '**Answer: (A) lag the core flux by 90°.**
 
-**Steps:** The induced emf **lags the flux by 90°**.
+### The idea
+A swing: at the highest point it stands still for a moment, and at the lowest point it is fastest. The voltage does not ask how big the flux is. It asks how **fast it changes**. When the flux is at its peak, it stands still: voltage zero. When the flux goes through zero, it changes fastest: voltage at its peak. So the two are a quarter of a cycle apart.
 
-**Trap:** The applied voltage leads the flux by 90° (it is balanced by $-e$).
+```formula
+$$\phi = \phi_m\sin\omega t,\qquad e = -N\frac{d\phi}{dt} = N\omega\phi_m\sin(\omega t-90°)$$
+```
+The minus sign of Lenz makes it **lag**.
 
-**Also remember:** the magnetising current is in phase with the flux.
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B)** and **(C)**, in phase or opposite, would need a voltage that follows the size of the flux.
+- **(D)** the flux is the very cause of the emf.
+
+```remember
+**Flux in the middle: applied voltage leads it by 90°, induced emf lags it by 90°.** The magnetising current is in phase with the flux.
+```
+
+**Asked before (APSC):** UTO 2025 Q68.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-68', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '68', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -37093,23 +37909,47 @@ Sharing is decided by **Z**, not by the name plate. Equal p.u. Z → fair. Small
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which 3-phase connection can be used in a transformer to introduce a phase difference of 30° between its output and corresponding input line voltages?', 'Which 3-phase connection can be used in a transformer to introduce a phase difference of 30° between its output and corresponding input line voltages?
-', '**Idea:** In Y–Y and Δ–Δ, line voltages on both sides are made of the same kind of quantity, so the shift is 0° (or 180°).
+', '**Answer: (B) Star-delta.**
 
-**Steps:** In **star–delta**, a secondary line voltage equals a phase voltage that is in phase with a primary **phase** voltage, which is 30° away from the primary **line** voltage → **30° shift**.
+### The idea
+In a star, the line voltage is made of two phases and stands 30° away from the phase voltage. In a delta, line and phase voltage are the same. Each secondary **phase** follows its primary **phase**.
 
-**Trap:** Delta–zigzag gives 0°.
+So if both sides are star, both have the same 30°, and nothing is left. Both delta: 0 and 0. But star on one side and delta on the other: the 30° stand on one side only. They stay.
 
-**Also remember:** vector groups: Yd1 (−30°), Yd11 (+30°), Dy11 is the common distribution transformer.
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A)** and **(C)**: same on both sides, shift 0° (or 180° if one side is turned round).
+- **(D) delta-zigzag** is the trap, for the two names are different. The zigzag puts in another 30° and gives 0° in the end.
+
+```remember
+**Different → 30°. Same → 0°.** Yd, Dy, Yz: 30°. Yy, Dd, Dz: 0°. Two transformers of different groups must never work in parallel. The clock: Dy11 = +30°.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q25 and UTO 2025 Q25. First in GATE 2005 Q14.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which 3-phase connection can be used in a transformer to introduce a phase difference of 30° between its output and corresponding input line voltages?'), stem_md = 'Which 3-phase connection can be used in a transformer to introduce a phase difference of 30° between its output and corresponding input line voltages?
-', solution_md = '**Idea:** In Y–Y and Δ–Δ, line voltages on both sides are made of the same kind of quantity, so the shift is 0° (or 180°).
+', solution_md = '**Answer: (B) Star-delta.**
 
-**Steps:** In **star–delta**, a secondary line voltage equals a phase voltage that is in phase with a primary **phase** voltage, which is 30° away from the primary **line** voltage → **30° shift**.
+### The idea
+In a star, the line voltage is made of two phases and stands 30° away from the phase voltage. In a delta, line and phase voltage are the same. Each secondary **phase** follows its primary **phase**.
 
-**Trap:** Delta–zigzag gives 0°.
+So if both sides are star, both have the same 30°, and nothing is left. Both delta: 0 and 0. But star on one side and delta on the other: the 30° stand on one side only. They stay.
 
-**Also remember:** vector groups: Yd1 (−30°), Yd11 (+30°), Dy11 is the common distribution transformer.
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A)** and **(C)**: same on both sides, shift 0° (or 180° if one side is turned round).
+- **(D) delta-zigzag** is the trap, for the two names are different. The zigzag puts in another 30° and gives 0° in the end.
+
+```remember
+**Different → 30°. Same → 0°.** Yd, Dy, Yz: 30°. Yy, Dd, Dz: 0°. Two transformers of different groups must never work in parallel. The clock: Dy11 = +30°.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q25 and UTO 2025 Q25. First in GATE 2005 Q14.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '25', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -40202,27 +41042,43 @@ $$f_r = s\,f \qquad\qquad s = \frac{N_s - N}{N_s}$$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The crawling in the induction motor is caused by', 'The crawling in the induction motor is caused by
-', '**Idea:** Space harmonics (mainly the 7th) make their own small torque–speed curves.
+', '**Answer: (D) harmonics developed in the motor.**
 
-**Steps:** The 7th-harmonic torque has a dip near $N_s/7$; the motor can get stuck running at about 1/7 of speed: **crawling**, caused by **harmonics**.
+### The idea
+Sometimes an induction motor starts and then stays at a very low speed, about **one seventh** of the normal, and crawls. Why? The coils lie in slots, so the field in the gap is not a clean sine. It has extra small waves, harmonics. The 7th turns forward, seven times slower. It tries to run the rotor at $\dfrac{N_s}{7}$. If the load is heavy, the motor is caught there.
 
-**Trap:** Cogging (refusing to start) is due to slot locking, not crawling.
+### This question
+Option **(D)**.
 
-**Also remember:** skewing the rotor slots reduces both.
+### Why not the others
+- **(A) improper design** is the trap. A better design does help (skewed slots, short-pitched coils). But the **cause** is the harmonics.
+- **(B) low voltage** and **(C) high load** make it easier to be caught, they do not make the crawl.
 
-**Asked before (APSC):** UTO 2025 Q26 (skewing reduces slot-harmonic torques)
+```remember
+**Crawling: 7th harmonic, about $\frac{N_s}{7}$. Cogging: refuses to start, stator teeth and rotor teeth lock** (equal slot numbers). The 5th turns backwards. Cure for both: **skewed** rotor slots.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q20. UTO 2025 Q26 asks about skewing.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The crawling in the induction motor is caused by'), stem_md = 'The crawling in the induction motor is caused by
-', solution_md = '**Idea:** Space harmonics (mainly the 7th) make their own small torque–speed curves.
+', solution_md = '**Answer: (D) harmonics developed in the motor.**
 
-**Steps:** The 7th-harmonic torque has a dip near $N_s/7$; the motor can get stuck running at about 1/7 of speed: **crawling**, caused by **harmonics**.
+### The idea
+Sometimes an induction motor starts and then stays at a very low speed, about **one seventh** of the normal, and crawls. Why? The coils lie in slots, so the field in the gap is not a clean sine. It has extra small waves, harmonics. The 7th turns forward, seven times slower. It tries to run the rotor at $\dfrac{N_s}{7}$. If the load is heavy, the motor is caught there.
 
-**Trap:** Cogging (refusing to start) is due to slot locking, not crawling.
+### This question
+Option **(D)**.
 
-**Also remember:** skewing the rotor slots reduces both.
+### Why not the others
+- **(A) improper design** is the trap. A better design does help (skewed slots, short-pitched coils). But the **cause** is the harmonics.
+- **(B) low voltage** and **(C) high load** make it easier to be caught, they do not make the crawl.
 
-**Asked before (APSC):** UTO 2025 Q26 (skewing reduces slot-harmonic torques)
+```remember
+**Crawling: 7th harmonic, about $\frac{N_s}{7}$. Cogging: refuses to start, stator teeth and rotor teeth lock** (equal slot numbers). The 5th turns backwards. Cure for both: **skewed** rotor slots.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q20. UTO 2025 Q26 asks about skewing.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '20', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -40979,23 +41835,49 @@ No-load test: what remains at **V = 0** = mechanical. What rises with V² = iron
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a single-phase induction motor, the starting torque and the efficiency as compared to a 3-phase induction motor are respectively', 'In a single-phase induction motor, the starting torque and the efficiency as compared to a 3-phase induction motor are respectively
-', '**Idea:** A single winding gives a pulsating field: two equal opposite fields at standstill.
+', '**Answer: (C) zero, low.**
 
-**Steps:** Net starting torque **zero** (hence an auxiliary winding). The backward field adds losses → **lower efficiency**.
+### The idea
+One winding gives a field that only goes up and down. We can think of it as **two** fields turning in opposite directions, equally strong. At rest one pulls to the right, the other to the left. Tug of war, nobody moves: starting torque **zero**.
 
-**Trap:** "Low" starting torque is for the motor with its auxiliary winding.
+Push it by hand, and it runs in that direction. But the second field goes on working against it, makes losses and heat. So the **efficiency is lower** than in the three-phase motor.
 
-**Also remember:** once spun either way, it keeps running that way.
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(B) low, low** is the trap. *Low* starting torque belongs to real fans with a helper winding. The bare single-phase motor has exactly zero.
+- **(D) equal efficiency** forgets the backward field.
+- **(A)** no.
+
+```remember
+**One winding: no start.** Helpers: split phase, capacitor, shaded pole. It also trembles: the torque pulses at 100 Hz.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q28.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-28', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a single-phase induction motor, the starting torque and the efficiency as compared to a 3-phase induction motor are respectively'), stem_md = 'In a single-phase induction motor, the starting torque and the efficiency as compared to a 3-phase induction motor are respectively
-', solution_md = '**Idea:** A single winding gives a pulsating field: two equal opposite fields at standstill.
+', solution_md = '**Answer: (C) zero, low.**
 
-**Steps:** Net starting torque **zero** (hence an auxiliary winding). The backward field adds losses → **lower efficiency**.
+### The idea
+One winding gives a field that only goes up and down. We can think of it as **two** fields turning in opposite directions, equally strong. At rest one pulls to the right, the other to the left. Tug of war, nobody moves: starting torque **zero**.
 
-**Trap:** "Low" starting torque is for the motor with its auxiliary winding.
+Push it by hand, and it runs in that direction. But the second field goes on working against it, makes losses and heat. So the **efficiency is lower** than in the three-phase motor.
 
-**Also remember:** once spun either way, it keeps running that way.
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(B) low, low** is the trap. *Low* starting torque belongs to real fans with a helper winding. The bare single-phase motor has exactly zero.
+- **(D) equal efficiency** forgets the backward field.
+- **(A)** no.
+
+```remember
+**One winding: no start.** Helpers: split phase, capacitor, shaded pole. It also trembles: the torque pulses at 100 Hz.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q28.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '28', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -42819,27 +43701,51 @@ Generator: **lag = demagnetize** (V falls), **lead = magnetize** (V rises), unit
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The resultant flux density in the air gap of a synchronous generator is the lowest during', 'The resultant flux density in the air gap of a synchronous generator is the lowest during
-', '**Idea:** Short-circuit current is almost purely inductive (lagging 90°).
+', '**Answer: (B) solid short circuit.**
 
-**Steps:** Strong **demagnetizing** armature reaction cancels most of the field flux → air-gap flux is **lowest on short circuit** (the core is unsaturated).
+### The idea
+In the air gap two workers make flux: the field winding, and the armature current. In a short circuit the current meets nearly only reactance, so it lags by 90°. Such a current works **straight against** the field (demagnetizing). Nearly all the flux is wiped out. What is left is just enough to push the current through the leakage reactance and the resistance.
 
-**Trap:** Open circuit has the full field flux.
+```formula
+$$\text{gap emf} = I(R_a+jX_l)\quad\text{: small, since the terminal voltage is }0$$
+```
 
-**Also remember:** that is why the SC characteristic is a straight line.
+### This question
+Lowest → option **(B)**.
 
-**Asked before:** ISRO Scientist/Engineer (Electrical) 2018, Q38, the same question.
+### Why not the others
+- **(A) open circuit**: no armature current, the full field flux. The highest here. The trap for one who thinks *no current = nothing going on*.
+- **(C) full load** and **(D) half load**: between the two. The gap voltage is about the rated one.
+
+```remember
+**Short circuit: little flux → no saturation → the short-circuit curve is a straight line.** Lagging: weakens. Leading: strengthens. Unity: bends across.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q30.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The resultant flux density in the air gap of a synchronous generator is the lowest during'), stem_md = 'The resultant flux density in the air gap of a synchronous generator is the lowest during
-', solution_md = '**Idea:** Short-circuit current is almost purely inductive (lagging 90°).
+', solution_md = '**Answer: (B) solid short circuit.**
 
-**Steps:** Strong **demagnetizing** armature reaction cancels most of the field flux → air-gap flux is **lowest on short circuit** (the core is unsaturated).
+### The idea
+In the air gap two workers make flux: the field winding, and the armature current. In a short circuit the current meets nearly only reactance, so it lags by 90°. Such a current works **straight against** the field (demagnetizing). Nearly all the flux is wiped out. What is left is just enough to push the current through the leakage reactance and the resistance.
 
-**Trap:** Open circuit has the full field flux.
+```formula
+$$\text{gap emf} = I(R_a+jX_l)\quad\text{: small, since the terminal voltage is }0$$
+```
 
-**Also remember:** that is why the SC characteristic is a straight line.
+### This question
+Lowest → option **(B)**.
 
-**Asked before:** ISRO Scientist/Engineer (Electrical) 2018, Q38, the same question.
+### Why not the others
+- **(A) open circuit**: no armature current, the full field flux. The highest here. The trap for one who thinks *no current = nothing going on*.
+- **(C) full load** and **(D) half load**: between the two. The gap voltage is about the rated one.
+
+```remember
+**Short circuit: little flux → no saturation → the short-circuit curve is a straight line.** Lagging: weakens. Leading: strengthens. Unity: bends across.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q30.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '30', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -44888,23 +45794,41 @@ The angle between rotor poles and stator poles = **torque angle**. Option **(B)*
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a synchronous machine, hunting is predominantly damped by', 'In a synchronous machine, hunting is predominantly damped by
-', '**Idea:** During hunting the rotor speed swings around synchronous speed, so the damper bars see slip.
+', '**Answer: (D) copper losses in the rotor.**
 
-**Steps:** Induced currents in the **damper (rotor) bars** dissipate energy → **copper losses in the rotor** damp the oscillations.
+### The idea
+After a sudden load the rotor swings about its new place, like a pendulum: a bit faster than the field, a bit slower, again and again. This is **hunting**. To stop a pendulum we need friction. Here it is electric: in the pole faces lie copper **damper bars**. As long as the rotor runs exactly with the field, they cut no flux. When it swings, they do. Currents flow, the copper gets warm, and the energy of the swing is gone.
 
-**Trap:** Stator losses hardly depend on rotor swings.
+### This question
+Loss in the damper bars = copper loss in the **rotor**. Option **(D)**.
 
-**Also remember:** hunting = rotor oscillation about the new load angle after a sudden load change.
+### Why not the others
+- **(C) stator copper loss** goes on also without swinging and hardly depends on it. The trap.
+- **(A) mechanical losses** are small and steady.
+- **(B) iron losses in the rotor** help a little in solid rotors, but *predominantly* it is the damper copper.
+
+```remember
+**Damper winding: 1. kills hunting, 2. starts a synchronous motor as an induction motor.** In exact step it carries no current.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s3-11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a synchronous machine, hunting is predominantly damped by'), stem_md = 'In a synchronous machine, hunting is predominantly damped by
-', solution_md = '**Idea:** During hunting the rotor speed swings around synchronous speed, so the damper bars see slip.
+', solution_md = '**Answer: (D) copper losses in the rotor.**
 
-**Steps:** Induced currents in the **damper (rotor) bars** dissipate energy → **copper losses in the rotor** damp the oscillations.
+### The idea
+After a sudden load the rotor swings about its new place, like a pendulum: a bit faster than the field, a bit slower, again and again. This is **hunting**. To stop a pendulum we need friction. Here it is electric: in the pole faces lie copper **damper bars**. As long as the rotor runs exactly with the field, they cut no flux. When it swings, they do. Currents flow, the copper gets warm, and the energy of the swing is gone.
 
-**Trap:** Stator losses hardly depend on rotor swings.
+### This question
+Loss in the damper bars = copper loss in the **rotor**. Option **(D)**.
 
-**Also remember:** hunting = rotor oscillation about the new load angle after a sudden load change.
+### Why not the others
+- **(C) stator copper loss** goes on also without swinging and hardly depends on it. The trap.
+- **(A) mechanical losses** are small and steady.
+- **(B) iron losses in the rotor** help a little in solid rotors, but *predominantly* it is the damper copper.
+
+```remember
+**Damper winding: 1. kills hunting, 2. starts a synchronous motor as an induction motor.** In exact step it carries no current.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s3-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
