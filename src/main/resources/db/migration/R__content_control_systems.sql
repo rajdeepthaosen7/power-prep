@@ -15785,39 +15785,41 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'An open loop control system results in a response of $e^{-2t}(\sin 5t + \cos 5t)$ for a unit impulse input. The DC gain of the control system is .', 'An open loop control system results in a response of $e^{-2t}(\sin 5t + \cos 5t)$ for a unit impulse input. The DC gain of the control system is _______.
-', '**Idea used:** the transfer function is the Laplace transform of the impulse response; DC gain $= G(0)$ (see *Laplace transform: the toolkit for control → Worked example 2*, which is this signal).
+', '**Answer: (B) 0.24.**
 
-```example Working
-:::given $g(t) = e^{-2t}(\sin 5t + \cos 5t)$
-:::find $G(0)$
-:::step Transform (damped sine + damped cosine, $a = 2$, $\omega = 5$).
-$G(s) = \dfrac{5}{(s + 2)^2 + 25} + \dfrac{s + 2}{(s + 2)^2 + 25} = \dfrac{s + 7}{(s + 2)^2 + 25}$
-:::step Put $s = 0$.
-$G(0) = \dfrac{7}{4 + 25} = \dfrac{7}{29}$
-:::step Decimal (no calculator: $7/28 = 0.25$, a little less).
-$\approx 0.241$
-:::answer $\ans{\text{DC gain} \approx 0.24}$
+### The idea
+The answer to an impulse, taken to $s$, **is** the transfer function. DC gain: put $s = 0$.
+
+### This question, step by step
+1. $G = \dfrac{5+(s+2)}{(s+2)^2+25}$
+2. $G(0) = \dfrac{7}{29} = 0.24$. Option **(B)**.
+
+### Why not the others
+- **(C) 0.28** $= \dfrac{7}{25}$ forgets the $2^2$. The great trap.
+- **(A)** only the sine or cosine. **(D)** the value at $t = 0$.
+
+```remember
+**DC gain = area under the impulse response.**
 ```
-
-**Answer: 0.24** (accepted range 0.23 to 0.25). *(Official GATE 2015 key.)*
 ', 'READY', 'NAT', 0.23, 0.25, 2, 'OFFICIAL_KEY', 'gate-2015-s2-q34', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An open loop control system results in a response of $e^{-2t}(\sin 5t + \cos 5t)$ for a unit impulse input. The DC gain of the control system is .'), stem_md = 'An open loop control system results in a response of $e^{-2t}(\sin 5t + \cos 5t)$ for a unit impulse input. The DC gain of the control system is _______.
-', solution_md = '**Idea used:** the transfer function is the Laplace transform of the impulse response; DC gain $= G(0)$ (see *Laplace transform: the toolkit for control → Worked example 2*, which is this signal).
+', solution_md = '**Answer: (B) 0.24.**
 
-```example Working
-:::given $g(t) = e^{-2t}(\sin 5t + \cos 5t)$
-:::find $G(0)$
-:::step Transform (damped sine + damped cosine, $a = 2$, $\omega = 5$).
-$G(s) = \dfrac{5}{(s + 2)^2 + 25} + \dfrac{s + 2}{(s + 2)^2 + 25} = \dfrac{s + 7}{(s + 2)^2 + 25}$
-:::step Put $s = 0$.
-$G(0) = \dfrac{7}{4 + 25} = \dfrac{7}{29}$
-:::step Decimal (no calculator: $7/28 = 0.25$, a little less).
-$\approx 0.241$
-:::answer $\ans{\text{DC gain} \approx 0.24}$
+### The idea
+The answer to an impulse, taken to $s$, **is** the transfer function. DC gain: put $s = 0$.
+
+### This question, step by step
+1. $G = \dfrac{5+(s+2)}{(s+2)^2+25}$
+2. $G(0) = \dfrac{7}{29} = 0.24$. Option **(B)**.
+
+### Why not the others
+- **(C) 0.28** $= \dfrac{7}{25}$ forgets the $2^2$. The great trap.
+- **(A)** only the sine or cosine. **(D)** the value at $t = 0$.
+
+```remember
+**DC gain = area under the impulse response.**
 ```
-
-**Answer: 0.24** (accepted range 0.23 to 0.25). *(Official GATE 2015 key.)*
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.23, nat_max = 0.25, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s2-q34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q34', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15843,15 +15845,39 @@ $\approx 0.241$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A transfer function of a linear time-invariant system is defined to be the ratio of the Laplace transform of', 'A transfer function of a linear time-invariant system is defined to be the ratio of the Laplace transform of
-', '**Idea used:** definition (see *Transfer function, poles, zeros, order and type → The transfer function*). Output over input, with **zero** initial conditions, so that it describes the system alone.
+', '**Answer: (A) the output variable to the Laplace transform of the input variable, all initial conditions zero.**
 
-**Answer: (A).** *(Our solution; check with the UPSC key when available.)*
+### The idea
+The transfer function shall describe only the **system**, not what happened before. So: output ÷ input, starting at rest.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(C)** initial conditions *not zero*. The great trap: one small word.
+- **(B)**, **(D)** upside down.
+
+```remember
+**Out ÷ in, at rest, linear and time-invariant only.** It is the transform of the impulse response.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2025-98', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A transfer function of a linear time-invariant system is defined to be the ratio of the Laplace transform of'), stem_md = 'A transfer function of a linear time-invariant system is defined to be the ratio of the Laplace transform of
-', solution_md = '**Idea used:** definition (see *Transfer function, poles, zeros, order and type → The transfer function*). Output over input, with **zero** initial conditions, so that it describes the system alone.
+', solution_md = '**Answer: (A) the output variable to the Laplace transform of the input variable, all initial conditions zero.**
 
-**Answer: (A).** *(Our solution; check with the UPSC key when available.)*
+### The idea
+The transfer function shall describe only the **system**, not what happened before. So: output ÷ input, starting at rest.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(C)** initial conditions *not zero*. The great trap: one small word.
+- **(B)**, **(D)** upside down.
+
+```remember
+**Out ÷ in, at rest, linear and time-invariant only.** It is the transform of the impulse response.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2025-98', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2025'), '98', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16349,15 +16375,39 @@ A system with a right-half zero first goes the **wrong way**. When you turn a bo
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In minimum phase transfer function, the transfer functions have', 'In minimum phase transfer function, the transfer functions have
-', '**Idea used:** definition (see *Transfer function, poles, zeros, order and type → Minimum-phase and non-minimum-phase systems*).
+', '**Answer: (A) neither poles nor zeros in the right-half s-plane.**
 
-**Answer: (A).** *(Our solution; check with the UPSC key when available.)*
+### The idea
+A zero on the right turns the phase the wrong way: more delay for the same size. A system without such zeros has the **smallest possible phase**: hence the name.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(C)** a zero on the right: just that is *non-minimum*. The great trap: it is stable all the same.
+- **(B)**, **(D)** poles on the right: unstable.
+
+```remember
+**Right zero: the answer starts in the wrong direction first** (a car backing out). Dead time $e^{-sT}$ also belongs there.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2021-84', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In minimum phase transfer function, the transfer functions have'), stem_md = 'In minimum phase transfer function, the transfer functions have
-', solution_md = '**Idea used:** definition (see *Transfer function, poles, zeros, order and type → Minimum-phase and non-minimum-phase systems*).
+', solution_md = '**Answer: (A) neither poles nor zeros in the right-half s-plane.**
 
-**Answer: (A).** *(Our solution; check with the UPSC key when available.)*
+### The idea
+A zero on the right turns the phase the wrong way: more delay for the same size. A system without such zeros has the **smallest possible phase**: hence the name.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(C)** a zero on the right: just that is *non-minimum*. The great trap: it is stable all the same.
+- **(B)**, **(D)** poles on the right: unstable.
+
+```remember
+**Right zero: the answer starts in the wrong direction first** (a car backing out). Dead time $e^{-sT}$ also belongs there.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2021-84', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2021'), '84', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16389,11 +16439,20 @@ A system with a right-half zero first goes the **wrong way**. When you turn a bo
 3. The modulus of the phase response for a non-minimum phase system is always larger than that for a system with minimum phase behaviour, though both may have the same amplitude response.
 
 Which of the above statements are correct?
-', '**Idea used:** see *Transfer function, poles, zeros, order and type → Minimum-phase and non-minimum-phase systems*.
+', '**Answer: (D) 1, 2 and 3.**
 
-1 and 2 are the definitions. 3 is the reason for the name: among all systems with the same magnitude response, the minimum-phase one has the **least** phase shift, so a non-minimum-phase system always has a larger phase (in size). Example: $\frac{1 - s}{1 + s}$ and $1$ have the same magnitude (1) but the first has phase $-2\tan^{-1}\omega$.
+### The idea
+Take $\dfrac{s+1}{\ldots}$ and $\dfrac{1-s}{\ldots}$: both have the same size at every frequency. But the first zero turns the phase forward, the second back. So the *non-minimum* one always lags more.
 
-**Answer: (D).** *(Our solution; check with the UPSC key when available.)*
+### This question
+1 ✓ and 2 ✓ definitions, 3 ✓ the reason for the name. Option **(D)**.
+
+### Why not the others
+**(A)** doubts 3. The trap: the size can be the same, the phase not.
+
+```remember
+**Minimum phase: from the size alone (Bode) one can find the phase.** Otherwise not.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2022-111', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following statements for minimum and non-minimum phase systems: 1. Non-minimum phase systems have poles and/or zeros in the right half of the...'), stem_md = 'Consider the following statements for minimum and non-minimum phase systems:
@@ -16403,11 +16462,20 @@ Which of the above statements are correct?
 3. The modulus of the phase response for a non-minimum phase system is always larger than that for a system with minimum phase behaviour, though both may have the same amplitude response.
 
 Which of the above statements are correct?
-', solution_md = '**Idea used:** see *Transfer function, poles, zeros, order and type → Minimum-phase and non-minimum-phase systems*.
+', solution_md = '**Answer: (D) 1, 2 and 3.**
 
-1 and 2 are the definitions. 3 is the reason for the name: among all systems with the same magnitude response, the minimum-phase one has the **least** phase shift, so a non-minimum-phase system always has a larger phase (in size). Example: $\frac{1 - s}{1 + s}$ and $1$ have the same magnitude (1) but the first has phase $-2\tan^{-1}\omega$.
+### The idea
+Take $\dfrac{s+1}{\ldots}$ and $\dfrac{1-s}{\ldots}$: both have the same size at every frequency. But the first zero turns the phase forward, the second back. So the *non-minimum* one always lags more.
 
-**Answer: (D).** *(Our solution; check with the UPSC key when available.)*
+### This question
+1 ✓ and 2 ✓ definitions, 3 ✓ the reason for the name. Option **(D)**.
+
+### Why not the others
+**(A)** doubts 3. The trap: the size can be the same, the phase not.
+
+```remember
+**Minimum phase: from the size alone (Bode) one can find the phase.** Otherwise not.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2022-111', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2022'), '111', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16433,19 +16501,37 @@ Which of the above statements are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'What is the DC gain (zero frequency) for a system which has a transfer function of $G(s) = \dfrac{(s + 2)}{(s + 1)(s + 3)(s + 4)}$?', 'What is the DC gain (zero frequency) for a system which has a transfer function of $G(s) = \dfrac{(s + 2)}{(s + 1)(s + 3)(s + 4)}$?
-', '**Idea used:** DC gain $= G(0)$ (see *Transfer function, poles, zeros, order and type → DC gain*, which uses this function).
+', '**Answer: (A) 1/6.**
 
-$G(0) = \dfrac{2}{1 \times 3 \times 4} = \dfrac{2}{12} = \dfrac16$.
+### The idea
+DC means standing still: $s = 0$. So only the bare numbers stay.
 
-**Answer: (A).** *(Our solution; check with the UPSC key when available.)*
+### This question
+$\dfrac{2}{1\times3\times4} = \dfrac{2}{12} = \dfrac16$. Option **(A)**.
+
+### Why not the others
+- **(B) 2/3** forgets the 4. The trap. **(C)**, **(D)** other slips.
+
+```remember
+**DC gain = G(0).** With a factor $s$ below: infinite. That is the *type*.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2026-26', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'What is the DC gain (zero frequency) for a system which has a transfer function of $G(s) = \dfrac{(s + 2)}{(s + 1)(s + 3)(s + 4)}$?'), stem_md = 'What is the DC gain (zero frequency) for a system which has a transfer function of $G(s) = \dfrac{(s + 2)}{(s + 1)(s + 3)(s + 4)}$?
-', solution_md = '**Idea used:** DC gain $= G(0)$ (see *Transfer function, poles, zeros, order and type → DC gain*, which uses this function).
+', solution_md = '**Answer: (A) 1/6.**
 
-$G(0) = \dfrac{2}{1 \times 3 \times 4} = \dfrac{2}{12} = \dfrac16$.
+### The idea
+DC means standing still: $s = 0$. So only the bare numbers stay.
 
-**Answer: (A).** *(Our solution; check with the UPSC key when available.)*
+### This question
+$\dfrac{2}{1\times3\times4} = \dfrac{2}{12} = \dfrac16$. Option **(A)**.
+
+### Why not the others
+- **(B) 2/3** forgets the 4. The trap. **(C)**, **(D)** other slips.
+
+```remember
+**DC gain = G(0).** With a factor $s$ below: infinite. That is the *type*.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2026-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2026'), '26', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16764,51 +16850,45 @@ See: $E$ and the feedback signal must add up to $R$. $\dfrac{1}{1+GH} + \dfrac{G
     VALUES (subj, tid, 'NUMERICAL', 'For the block diagram shown in the figure, the transfer function $\dfrac{Y(s)}{R(s)}$ is', 'For the block diagram shown in the figure, the transfer function $\dfrac{Y(s)}{R(s)}$ is
 
 ![R(s) feeds block 2 into a first summing point (+) and block 3 into a second summing point (+). The first summing point''s output passes through 1/s into the second summing point (+), whose output is Y(s). Y(s) is fed back through block 1 to the first summing point (+)](fig:q-gate2023-12)
-', '**Idea used:** when paths are tangled, write one equation per summing point and solve (see *Block diagram reduction → Worked example 1*).
+', '**Answer: (B) $\dfrac{3s + 2}{s - 1}$.**
 
-```example Working
-:::given first summing point output $x$; second output $Y$
-:::find $Y/R$
-:::step First summing point: $2R$ and the fed-back $Y$ (both +).
-$x = 2R + Y$
-:::step Second summing point: $x$ through $1/s$, plus $3R$.
-$Y = \dfrac{x}{s} + 3R = \dfrac{2R + Y}{s} + 3R$
-:::step Multiply by $s$.
-$sY = 2R + Y + 3sR$
-:::step Collect $Y$.
-$sY - Y = (3s + 2)R$
-$Y(s - 1) = (3s + 2)R$
-:::answer $\ans{\dfrac{Y}{R} = \dfrac{3s + 2}{s - 1}}$
+### The idea
+When it is tangled: one equation for each summing point. And look at each **sign**: here the feedback is plus.
+
+### This question, step by step
+1. $x = 2R+Y$
+2. $Y = \dfrac xs+3R$
+3. $sY = 2R+Y+3sR\Rightarrow Y(s-1) = (3s+2)R$. Option **(B)**.
+
+### Why not the others
+- **(D)** $s+1$: feedback taken as minus by habit. The great trap.
+- **(A)** 2 and 3 exchanged. **(C)** upside down.
+
+```remember
+**Plus feedback → 1 − loop.** Pole at +1: unstable.
 ```
-
-**Note:** the feedback is **positive** (+ at the summing point), so the pole is at $s = +1$; the system is unstable, which is why the denominator is $s - 1$.
-
-**Answer: (B).** *(Our solution; the official key is not in the dump yet.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2023-12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For the block diagram shown in the figure, the transfer function $\dfrac{Y(s)}{R(s)}$ is'), stem_md = 'For the block diagram shown in the figure, the transfer function $\dfrac{Y(s)}{R(s)}$ is
 
 ![R(s) feeds block 2 into a first summing point (+) and block 3 into a second summing point (+). The first summing point''s output passes through 1/s into the second summing point (+), whose output is Y(s). Y(s) is fed back through block 1 to the first summing point (+)](fig:q-gate2023-12)
-', solution_md = '**Idea used:** when paths are tangled, write one equation per summing point and solve (see *Block diagram reduction → Worked example 1*).
+', solution_md = '**Answer: (B) $\dfrac{3s + 2}{s - 1}$.**
 
-```example Working
-:::given first summing point output $x$; second output $Y$
-:::find $Y/R$
-:::step First summing point: $2R$ and the fed-back $Y$ (both +).
-$x = 2R + Y$
-:::step Second summing point: $x$ through $1/s$, plus $3R$.
-$Y = \dfrac{x}{s} + 3R = \dfrac{2R + Y}{s} + 3R$
-:::step Multiply by $s$.
-$sY = 2R + Y + 3sR$
-:::step Collect $Y$.
-$sY - Y = (3s + 2)R$
-$Y(s - 1) = (3s + 2)R$
-:::answer $\ans{\dfrac{Y}{R} = \dfrac{3s + 2}{s - 1}}$
+### The idea
+When it is tangled: one equation for each summing point. And look at each **sign**: here the feedback is plus.
+
+### This question, step by step
+1. $x = 2R+Y$
+2. $Y = \dfrac xs+3R$
+3. $sY = 2R+Y+3sR\Rightarrow Y(s-1) = (3s+2)R$. Option **(B)**.
+
+### Why not the others
+- **(D)** $s+1$: feedback taken as minus by habit. The great trap.
+- **(A)** 2 and 3 exchanged. **(C)** upside down.
+
+```remember
+**Plus feedback → 1 − loop.** Pole at +1: unstable.
 ```
-
-**Note:** the feedback is **positive** (+ at the summing point), so the pole is at $s = +1$; the system is unstable, which is why the denominator is $s - 1$.
-
-**Answer: (B).** *(Our solution; the official key is not in the dump yet.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2023-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16876,47 +16956,45 @@ $Y(s - 1) = (3s + 2)R$
     VALUES (subj, tid, 'NUMERICAL', 'For the block-diagram shown in the figure, the transfer function $\dfrac{C(s)}{R(s)}$ is', 'For the block-diagram shown in the figure, the transfer function $\dfrac{C(s)}{R(s)}$ is
 
 ![R(s) enters a first summing point (+); C(s) is fed back to it with a minus sign. Its output enters a second summing point with a minus sign; C(s) is also fed back to the second summing point with a plus sign. The second summing point feeds G(s), whose output is C(s)](fig:q-gate2024-20)
-', '**Idea used:** one equation per summing point, watching each sign (see *Block diagram reduction*).
+', '**Answer: (D) $-\dfrac{G(s)}{1 - 2G(s)}$.**
 
-```example Working
-:::given first summing point: $e_1 = R - C$; second: $e_2 = -e_1 + C$; $C = Ge_2$
-:::find $C/R$
-:::step Put $e_2$ in $C = Ge_2$.
-$C = G(-e_1 + C) = -Ge_1 + GC$
-:::step Put $e_1 = R - C$.
-$C = -G(R - C) + GC = -GR + GC + GC = -GR + 2GC$
-:::step Collect $C$.
-$C - 2GC = -GR$
-$C(1 - 2G) = -GR$
-:::answer $\ans{\dfrac{C}{R} = -\dfrac{G}{1 - 2G}}$
+### The idea
+Again: an equation for each summing point, signs exactly as drawn.
+
+### This question, step by step
+1. $e_1 = R-C$
+2. $e_2 = -e_1+C = -R+2C$
+3. $C = Ge_2 = -GR+2GC\Rightarrow\dfrac CR = \dfrac{-G}{1-2G}$. Option **(D)**.
+
+### Why not the others
+- **(C)** loses the minus in front. The great trap.
+- **(A)**, **(B)** take the feedback as minus: but minus times minus is plus.
+
+```remember
+**Way from C back to G: over the first: (−)(−) = +; over the second: +.** Together $+2G$.
 ```
-
-**Check:** the inner loop alone (with $-e_1$ in) gives $\frac{-G}{1 - G}$ (positive feedback, so $1 - G$), and the outer loop adds one more $G$ to the $1 - \dots$ term.
-
-**Answer: (D).** *(Our solution; the official key is not in the dump yet.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2024-20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For the block-diagram shown in the figure, the transfer function $\dfrac{C(s)}{R(s)}$ is'), stem_md = 'For the block-diagram shown in the figure, the transfer function $\dfrac{C(s)}{R(s)}$ is
 
 ![R(s) enters a first summing point (+); C(s) is fed back to it with a minus sign. Its output enters a second summing point with a minus sign; C(s) is also fed back to the second summing point with a plus sign. The second summing point feeds G(s), whose output is C(s)](fig:q-gate2024-20)
-', solution_md = '**Idea used:** one equation per summing point, watching each sign (see *Block diagram reduction*).
+', solution_md = '**Answer: (D) $-\dfrac{G(s)}{1 - 2G(s)}$.**
 
-```example Working
-:::given first summing point: $e_1 = R - C$; second: $e_2 = -e_1 + C$; $C = Ge_2$
-:::find $C/R$
-:::step Put $e_2$ in $C = Ge_2$.
-$C = G(-e_1 + C) = -Ge_1 + GC$
-:::step Put $e_1 = R - C$.
-$C = -G(R - C) + GC = -GR + GC + GC = -GR + 2GC$
-:::step Collect $C$.
-$C - 2GC = -GR$
-$C(1 - 2G) = -GR$
-:::answer $\ans{\dfrac{C}{R} = -\dfrac{G}{1 - 2G}}$
+### The idea
+Again: an equation for each summing point, signs exactly as drawn.
+
+### This question, step by step
+1. $e_1 = R-C$
+2. $e_2 = -e_1+C = -R+2C$
+3. $C = Ge_2 = -GR+2GC\Rightarrow\dfrac CR = \dfrac{-G}{1-2G}$. Option **(D)**.
+
+### Why not the others
+- **(C)** loses the minus in front. The great trap.
+- **(A)**, **(B)** take the feedback as minus: but minus times minus is plus.
+
+```remember
+**Way from C back to G: over the first: (−)(−) = +; over the second: +.** Together $+2G$.
 ```
-
-**Check:** the inner loop alone (with $-e_1$ in) gives $\frac{-G}{1 - G}$ (positive feedback, so $1 - G$), and the outer loop adds one more $G$ to the $1 - \dots$ term.
-
-**Answer: (D).** *(Our solution; the official key is not in the dump yet.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16970,41 +17048,41 @@ $C(1 - 2G) = -GR$
     VALUES (subj, tid, 'NUMERICAL', 'For the block diagram shown in figure, the transfer function $\dfrac{C(s)}{R(s)}$ is equal to', 'For the block diagram shown in figure, the transfer function $\dfrac{C(s)}{R(s)}$ is equal to
 
 ![R(s) passes through 1/s into a summing point (+); R(s) also goes straight to that summing point (+). Its output passes through another 1/s into a second summing point (+), which also receives R(s) directly (+); the output is C(s)](fig:q-gate2004-72)
-', '**Idea used:** no loops here, only forward paths that add (see *Block diagram reduction → The three basic rules*).
+', '**Answer: (B) $\dfrac{s^2 + s + 1}{s^2}$.**
 
-```example Working
-:::given two integrators and two direct paths from $R$
-:::find $C/R$
-:::step First summing point.
-$x = \dfrac{R}{s} + R$
-:::step Second integrator and summing point.
-$C = \dfrac{x}{s} + R = \dfrac{R}{s^2} + \dfrac{R}{s} + R$
-:::step Common denominator $s^2$.
-$\dfrac{C}{R} = \dfrac{1 + s + s^2}{s^2}$
-:::answer $\ans{\dfrac{C}{R} = \dfrac{s^2 + s + 1}{s^2}}$
+### The idea
+No loop here, only three ways from in to out. They simply add.
+
+### This question
+Through two integrators: $\dfrac{1}{s^2}$. Through one: $\dfrac1s$. Straight: 1. Sum: $\dfrac{1+s+s^2}{s^2}$. Option **(B)**.
+
+### Why not the others
+- **(A)** forgets the middle way. The great trap.
+- **(C)** looks like a loop. **(D)** wrong bottom.
+
+```remember
+**No arrow backwards → no 1 + GH.** Just add the ways.
 ```
-
-**Answer: (B).** *(Our solution; GATE 2004 key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2004-72', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For the block diagram shown in figure, the transfer function $\dfrac{C(s)}{R(s)}$ is equal to'), stem_md = 'For the block diagram shown in figure, the transfer function $\dfrac{C(s)}{R(s)}$ is equal to
 
 ![R(s) passes through 1/s into a summing point (+); R(s) also goes straight to that summing point (+). Its output passes through another 1/s into a second summing point (+), which also receives R(s) directly (+); the output is C(s)](fig:q-gate2004-72)
-', solution_md = '**Idea used:** no loops here, only forward paths that add (see *Block diagram reduction → The three basic rules*).
+', solution_md = '**Answer: (B) $\dfrac{s^2 + s + 1}{s^2}$.**
 
-```example Working
-:::given two integrators and two direct paths from $R$
-:::find $C/R$
-:::step First summing point.
-$x = \dfrac{R}{s} + R$
-:::step Second integrator and summing point.
-$C = \dfrac{x}{s} + R = \dfrac{R}{s^2} + \dfrac{R}{s} + R$
-:::step Common denominator $s^2$.
-$\dfrac{C}{R} = \dfrac{1 + s + s^2}{s^2}$
-:::answer $\ans{\dfrac{C}{R} = \dfrac{s^2 + s + 1}{s^2}}$
+### The idea
+No loop here, only three ways from in to out. They simply add.
+
+### This question
+Through two integrators: $\dfrac{1}{s^2}$. Through one: $\dfrac1s$. Straight: 1. Sum: $\dfrac{1+s+s^2}{s^2}$. Option **(B)**.
+
+### Why not the others
+- **(A)** forgets the middle way. The great trap.
+- **(C)** looks like a loop. **(D)** wrong bottom.
+
+```remember
+**No arrow backwards → no 1 + GH.** Just add the ways.
 ```
-
-**Answer: (B).** *(Our solution; GATE 2004 key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2004-72', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '72', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17063,53 +17141,45 @@ $\dfrac{C}{R} = \dfrac{1 + s + s^2}{s^2}$
     VALUES (subj, tid, 'NUMERICAL', 'The block diagram of a control system is shown in Fig. Q77. The transfer function $G(s) = Y(s)/U(s)$ of the system is', 'The block diagram of a control system is shown in Fig. Q77. The transfer function $G(s) = Y(s)/U(s)$ of the system is
 
 ![u(t) enters a summing point (+) that also subtracts 9·y and 3 times the first integrator''s output. Then: Integrator, gain 2, a second summing point (+) that subtracts 12·y, a second Integrator, output y(t)](fig:q-gate2003-77)
-', '**Idea used:** close the two inner loops, then the outer loop (see *Block diagram reduction → usual order of work*).
+', '**Answer: (B) $\dfrac{1}{27\left(1 + \frac{s}{6}\right)\left(1 + \frac{s}{9}\right)}$.**
 
-```example Working
-:::given first integrator output $x_1$; $y$ = second integrator output
-:::find $Y/U$
-:::step First inner loop (integrator with feedback 3). $\fx{\frac{G}{1 + GH}}$
-$\dfrac{1/s}{1 + 3/s} = \dfrac{1}{s + 3}$
-:::step Second inner loop (integrator with feedback 12).
-$\dfrac{1}{s + 12}$
-:::step Forward path: $\frac{1}{s + 3} \times 2 \times \frac{1}{s + 12}$.
-$G_f = \dfrac{2}{(s + 3)(s + 12)}$
-:::step Outer loop with feedback 9.
-$\dfrac{G_f}{1 + 9G_f} = \dfrac{2}{(s + 3)(s + 12) + 18}$
-:::step Multiply out the denominator.
-$s^2 + 15s + 36 + 18 = s^2 + 15s + 54 = (s + 6)(s + 9)$
-:::step Write in the options'' form.
-$\dfrac{2}{54(1 + s/6)(1 + s/9)} = \dfrac{1}{27(1 + s/6)(1 + s/9)}$
-:::answer $\ans{\text{option (B)}}$
+### The idea
+From inside to outside. An integrator with feedback $a$ becomes $\dfrac{1}{s+a}$. Then the outer loop.
+
+### This question, step by step
+1. $\dfrac{1}{s+3}$, 2, $\dfrac{1}{s+12}$: forward $\dfrac{2}{(s+3)(s+12)}$
+2. Outer loop 9: $\dfrac{2}{s^2+15s+36+18} = \dfrac{2}{(s+6)(s+9)}$
+3. $= \dfrac{2}{54(1+\frac s6)(1+\frac s9)}$. Option **(B)**.
+
+### Why not the others
+- **(A)** keeps the poles 3 and 12: forgets that feedback **moves** them. The great trap.
+- **(C)**, **(D)** half of each.
+
+```remember
+**DC check:** $\dfrac{2/36}{1+9\cdot2/36} = \dfrac1{27}$ ✓: strikes out (A) at once.
 ```
-
-**Answer: (B).** *(Our solution; GATE 2003 key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2003-77', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The block diagram of a control system is shown in Fig. Q77. The transfer function $G(s) = Y(s)/U(s)$ of the system is'), stem_md = 'The block diagram of a control system is shown in Fig. Q77. The transfer function $G(s) = Y(s)/U(s)$ of the system is
 
 ![u(t) enters a summing point (+) that also subtracts 9·y and 3 times the first integrator''s output. Then: Integrator, gain 2, a second summing point (+) that subtracts 12·y, a second Integrator, output y(t)](fig:q-gate2003-77)
-', solution_md = '**Idea used:** close the two inner loops, then the outer loop (see *Block diagram reduction → usual order of work*).
+', solution_md = '**Answer: (B) $\dfrac{1}{27\left(1 + \frac{s}{6}\right)\left(1 + \frac{s}{9}\right)}$.**
 
-```example Working
-:::given first integrator output $x_1$; $y$ = second integrator output
-:::find $Y/U$
-:::step First inner loop (integrator with feedback 3). $\fx{\frac{G}{1 + GH}}$
-$\dfrac{1/s}{1 + 3/s} = \dfrac{1}{s + 3}$
-:::step Second inner loop (integrator with feedback 12).
-$\dfrac{1}{s + 12}$
-:::step Forward path: $\frac{1}{s + 3} \times 2 \times \frac{1}{s + 12}$.
-$G_f = \dfrac{2}{(s + 3)(s + 12)}$
-:::step Outer loop with feedback 9.
-$\dfrac{G_f}{1 + 9G_f} = \dfrac{2}{(s + 3)(s + 12) + 18}$
-:::step Multiply out the denominator.
-$s^2 + 15s + 36 + 18 = s^2 + 15s + 54 = (s + 6)(s + 9)$
-:::step Write in the options'' form.
-$\dfrac{2}{54(1 + s/6)(1 + s/9)} = \dfrac{1}{27(1 + s/6)(1 + s/9)}$
-:::answer $\ans{\text{option (B)}}$
+### The idea
+From inside to outside. An integrator with feedback $a$ becomes $\dfrac{1}{s+a}$. Then the outer loop.
+
+### This question, step by step
+1. $\dfrac{1}{s+3}$, 2, $\dfrac{1}{s+12}$: forward $\dfrac{2}{(s+3)(s+12)}$
+2. Outer loop 9: $\dfrac{2}{s^2+15s+36+18} = \dfrac{2}{(s+6)(s+9)}$
+3. $= \dfrac{2}{54(1+\frac s6)(1+\frac s9)}$. Option **(B)**.
+
+### Why not the others
+- **(A)** keeps the poles 3 and 12: forgets that feedback **moves** them. The great trap.
+- **(C)**, **(D)** half of each.
+
+```remember
+**DC check:** $\dfrac{2/36}{1+9\cdot2/36} = \dfrac1{27}$ ✓: strikes out (A) at once.
 ```
-
-**Answer: (B).** *(Our solution; GATE 2003 key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2003-77', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '77', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17187,25 +17257,47 @@ $\dfrac{2}{54(1 + s/6)(1 + s/9)} = \dfrac{1}{27(1 + s/6)(1 + s/9)}$
     VALUES (subj, tid, 'NUMERICAL', 'For block diagram shown in Fig. 2.13, $\dfrac{C(s)}{R(s)}$ is given by', 'For block diagram shown in Fig. 2.13, $\dfrac{C(s)}{R(s)}$ is given by
 
 ![R(s) → summing point (+) → G1 → summing point (+) → G2 → G3 → C(s). C(s) is fed back through H2 to the second summing point (−). The signal between G2 and G3 is fed back through H1 to the first summing point (−)](fig:q-gate1998-2-13)
-', '**Idea used:** moving a take-off point, or Mason''s formula (see *Block diagram reduction → Worked example 2*, which is this diagram).
+', '**Answer: (A) $\dfrac{G_1G_2G_3}{1 + H_2G_2G_3 + H_1G_1G_2}$.**
 
-Two loops: $-G_2G_3H_2$ and $-G_1G_2H_1$. They touch each other (both contain $G_2$) and the forward path $G_1G_2G_3$. Mason: $\Delta = 1 + G_2G_3H_2 + G_1G_2H_1$, $\Delta_1 = 1$.
+### The idea
+**Mason**: forward path above; below 1 minus all loops. So walk along and collect the loops.
 
-$$\frac{C}{R} = \frac{G_1G_2G_3}{1 + G_2G_3H_2 + G_1G_2H_1}$$
+### This question, step by step
+1. Forward: $G_1G_2G_3$
+2. Loop over $H_2$: $G_2G_3H_2$ (minus)
+3. Loop over $H_1$: $G_1G_2H_1$ (minus)
+4. Both touch in $G_2$: no product. Option **(A)**.
 
-**Answer: (A).** *(Our solution; GATE 1998 key not in the dump.)*
+### Why not the others
+- **(C)** lets both loops run through all three blocks. The great trap: see where each feedback starts.
+- **(B)**, **(D)** only one loop.
+
+```remember
+**Loop with minus → plus below.** For each loop ask: which blocks does it really pass?
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-1998-2-13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For block diagram shown in Fig. 2.13, $\dfrac{C(s)}{R(s)}$ is given by'), stem_md = 'For block diagram shown in Fig. 2.13, $\dfrac{C(s)}{R(s)}$ is given by
 
 ![R(s) → summing point (+) → G1 → summing point (+) → G2 → G3 → C(s). C(s) is fed back through H2 to the second summing point (−). The signal between G2 and G3 is fed back through H1 to the first summing point (−)](fig:q-gate1998-2-13)
-', solution_md = '**Idea used:** moving a take-off point, or Mason''s formula (see *Block diagram reduction → Worked example 2*, which is this diagram).
+', solution_md = '**Answer: (A) $\dfrac{G_1G_2G_3}{1 + H_2G_2G_3 + H_1G_1G_2}$.**
 
-Two loops: $-G_2G_3H_2$ and $-G_1G_2H_1$. They touch each other (both contain $G_2$) and the forward path $G_1G_2G_3$. Mason: $\Delta = 1 + G_2G_3H_2 + G_1G_2H_1$, $\Delta_1 = 1$.
+### The idea
+**Mason**: forward path above; below 1 minus all loops. So walk along and collect the loops.
 
-$$\frac{C}{R} = \frac{G_1G_2G_3}{1 + G_2G_3H_2 + G_1G_2H_1}$$
+### This question, step by step
+1. Forward: $G_1G_2G_3$
+2. Loop over $H_2$: $G_2G_3H_2$ (minus)
+3. Loop over $H_1$: $G_1G_2H_1$ (minus)
+4. Both touch in $G_2$: no product. Option **(A)**.
 
-**Answer: (A).** *(Our solution; GATE 1998 key not in the dump.)*
+### Why not the others
+- **(C)** lets both loops run through all three blocks. The great trap: see where each feedback starts.
+- **(B)**, **(D)** only one loop.
+
+```remember
+**Loop with minus → plus below.** For each loop ask: which blocks does it really pass?
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-1998-2-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '2.13', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17416,9 +17508,21 @@ Find the twins first. Series → multiply. Parallel → add. Loop → $\dfrac{\t
 - Step 4: Move summing junctions to the left or right of a block and tie points to the left or right
 
 Select the correct sequence for the above steps.
-', '**Idea used:** the usual order of work (see *Block diagram reduction → Moving summing points and take-off points*, last paragraph): series blocks, then parallel blocks, then inner (minor) loops, then move summing junctions and take-off (tie) points, and repeat.
+', '**Answer: (B) Step 1, Step 3, Step 2, Step 4.**
 
-**Answer: (B).** *(Our solution; check with the UPSC key when available.)*
+### The idea
+First the easy things, last the troublesome. Multiply what is in series, add what is in parallel, then close the small loops. Only if one is stuck, move points about.
+
+### This question
+Series (1), parallel (3), inner loops (2), move (4): option **(B)**.
+
+### Why not the others
+- **(A)** loops before parallel: the great trap, for it is simply in order of the numbers.
+- **(D)**, **(C)** start otherwise.
+
+```remember
+**Series ×, parallel +, loop $\dfrac{G}{1+GH}$, then shift.** With Mason one needs none of it.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2026-36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following and give the order of the steps to be followed in performing the block diagram reduction to get the final transfer function for that...'), stem_md = 'Consider the following and give the order of the steps to be followed in performing the block diagram reduction to get the final transfer function for that system:
@@ -17429,9 +17533,21 @@ Select the correct sequence for the above steps.
 - Step 4: Move summing junctions to the left or right of a block and tie points to the left or right
 
 Select the correct sequence for the above steps.
-', solution_md = '**Idea used:** the usual order of work (see *Block diagram reduction → Moving summing points and take-off points*, last paragraph): series blocks, then parallel blocks, then inner (minor) loops, then move summing junctions and take-off (tie) points, and repeat.
+', solution_md = '**Answer: (B) Step 1, Step 3, Step 2, Step 4.**
 
-**Answer: (B).** *(Our solution; check with the UPSC key when available.)*
+### The idea
+First the easy things, last the troublesome. Multiply what is in series, add what is in parallel, then close the small loops. Only if one is stuck, move points about.
+
+### This question
+Series (1), parallel (3), inner loops (2), move (4): option **(B)**.
+
+### Why not the others
+- **(A)** loops before parallel: the great trap, for it is simply in order of the numbers.
+- **(D)**, **(C)** start otherwise.
+
+```remember
+**Series ×, parallel +, loop $\dfrac{G}{1+GH}$, then shift.** With Mason one needs none of it.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2026-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2026'), '36', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17525,55 +17641,45 @@ Block diagram and signal flow graph do the same work. In the graph there is no s
     VALUES (subj, tid, 'NUMERICAL', 'The signal flow graph for a system is given below. The transfer function $\dfrac{Y(s)}{U(s)}$ for this system is', 'The signal flow graph for a system is given below. The transfer function $\dfrac{Y(s)}{U(s)}$ for this system is
 
 ![Nodes U(s), n1, n2, n3, Y(s) in a row with branch gains 1, s⁻¹, s⁻¹, 1. A second branch of gain 1 goes from n2 to n3 over the top. Feedback branches: −4 from n3 to n2, and −2 from n3 to n1](fig:q-gate2013-40)
-', '**Idea used:** Mason''s formula with a parallel branch, which doubles the paths and the loops (see *Signal flow graphs and Mason''s gain formula → Worked example 2*, the same pattern with other numbers).
+', '**Answer: (A) $\dfrac{s + 1}{5s^2 + 6s + 2}$.**
 
-```example Working
-:::given branches as in the figure
-:::find $Y/U$
-:::step Forward paths (via $s^{-1}$ or via the parallel 1 from $n_2$ to $n_3$).
-$P_1 = 1 \cdot s^{-1} \cdot s^{-1} \cdot 1 = \dfrac{1}{s^2}$
-$P_2 = 1 \cdot s^{-1} \cdot 1 \cdot 1 = \dfrac1s$
-:::step Loops $n_2 \to n_3 \to n_2$ (two).
-$L_1 = s^{-1}(-4) = -\dfrac4s$; $L_2 = 1 \cdot (-4) = -4$
-:::step Loops $n_1 \to n_2 \to n_3 \to n_1$ (two).
-$L_3 = s^{-1}s^{-1}(-2) = -\dfrac{2}{s^2}$; $L_4 = s^{-1} \cdot 1 \cdot (-2) = -\dfrac2s$
-:::step All loops share $n_2$ and $n_3$: no non-touching pairs.
-$\Delta = 1 + \dfrac4s + 4 + \dfrac{2}{s^2} + \dfrac2s = 5 + \dfrac6s + \dfrac{2}{s^2}$
-:::step Both paths touch every loop: $\Delta_1 = \Delta_2 = 1$. Multiply top and bottom by $s^2$.
-$T = \dfrac{\frac{1}{s^2} + \frac1s}{5 + \frac6s + \frac{2}{s^2}} = \dfrac{1 + s}{5s^2 + 6s + 2}$
-:::answer $\ans{\dfrac{Y}{U} = \dfrac{s + 1}{5s^2 + 6s + 2}}$
+### The idea
+From $n_2$ to $n_3$ there are **two** roads: $\frac1s$ and 1. So each path and each loop over this stretch exists twice. Take both roads as one: $\left(\dfrac1s+1\right)$.
+
+### This question, step by step
+1. Forward: $\dfrac1s\cdot\dfrac{1+s}{s}$
+2. Loops: $-4\cdot\dfrac{1+s}{s}$ and $-2\cdot\dfrac{1+s}{s^2}$
+3. Times $s^2$: $\dfrac{s+1}{s^2+4s+4s^2+2+2s}$. Option **(A)**.
+
+### Why not the others
+- **(B)**, **(C)** forget the loop over the road 1 (it gives $4s^2$). The great trap.
+- **(D)** forgets the second forward path.
+
+```remember
+**Parallel branches first melt into one.**
 ```
-
-**Trap:** forgetting the parallel branch''s loop $L_2 = -4$ gives $s^2 + 6s + 2$ (option B).
-
-**Answer: (A).** *(Our solution; the official key is not in the dump yet.)*
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2013-40', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The signal flow graph for a system is given below. The transfer function $\dfrac{Y(s)}{U(s)}$ for this system is'), stem_md = 'The signal flow graph for a system is given below. The transfer function $\dfrac{Y(s)}{U(s)}$ for this system is
 
 ![Nodes U(s), n1, n2, n3, Y(s) in a row with branch gains 1, s⁻¹, s⁻¹, 1. A second branch of gain 1 goes from n2 to n3 over the top. Feedback branches: −4 from n3 to n2, and −2 from n3 to n1](fig:q-gate2013-40)
-', solution_md = '**Idea used:** Mason''s formula with a parallel branch, which doubles the paths and the loops (see *Signal flow graphs and Mason''s gain formula → Worked example 2*, the same pattern with other numbers).
+', solution_md = '**Answer: (A) $\dfrac{s + 1}{5s^2 + 6s + 2}$.**
 
-```example Working
-:::given branches as in the figure
-:::find $Y/U$
-:::step Forward paths (via $s^{-1}$ or via the parallel 1 from $n_2$ to $n_3$).
-$P_1 = 1 \cdot s^{-1} \cdot s^{-1} \cdot 1 = \dfrac{1}{s^2}$
-$P_2 = 1 \cdot s^{-1} \cdot 1 \cdot 1 = \dfrac1s$
-:::step Loops $n_2 \to n_3 \to n_2$ (two).
-$L_1 = s^{-1}(-4) = -\dfrac4s$; $L_2 = 1 \cdot (-4) = -4$
-:::step Loops $n_1 \to n_2 \to n_3 \to n_1$ (two).
-$L_3 = s^{-1}s^{-1}(-2) = -\dfrac{2}{s^2}$; $L_4 = s^{-1} \cdot 1 \cdot (-2) = -\dfrac2s$
-:::step All loops share $n_2$ and $n_3$: no non-touching pairs.
-$\Delta = 1 + \dfrac4s + 4 + \dfrac{2}{s^2} + \dfrac2s = 5 + \dfrac6s + \dfrac{2}{s^2}$
-:::step Both paths touch every loop: $\Delta_1 = \Delta_2 = 1$. Multiply top and bottom by $s^2$.
-$T = \dfrac{\frac{1}{s^2} + \frac1s}{5 + \frac6s + \frac{2}{s^2}} = \dfrac{1 + s}{5s^2 + 6s + 2}$
-:::answer $\ans{\dfrac{Y}{U} = \dfrac{s + 1}{5s^2 + 6s + 2}}$
+### The idea
+From $n_2$ to $n_3$ there are **two** roads: $\frac1s$ and 1. So each path and each loop over this stretch exists twice. Take both roads as one: $\left(\dfrac1s+1\right)$.
+
+### This question, step by step
+1. Forward: $\dfrac1s\cdot\dfrac{1+s}{s}$
+2. Loops: $-4\cdot\dfrac{1+s}{s}$ and $-2\cdot\dfrac{1+s}{s^2}$
+3. Times $s^2$: $\dfrac{s+1}{s^2+4s+4s^2+2+2s}$. Option **(A)**.
+
+### Why not the others
+- **(B)**, **(C)** forget the loop over the road 1 (it gives $4s^2$). The great trap.
+- **(D)** forgets the second forward path.
+
+```remember
+**Parallel branches first melt into one.**
 ```
-
-**Trap:** forgetting the parallel branch''s loop $L_2 = -4$ gives $s^2 + 6s + 2$ (option B).
-
-**Answer: (A).** *(Our solution; the official key is not in the dump yet.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2013-40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '40', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17634,29 +17740,23 @@ $T = \dfrac{\frac{1}{s^2} + \frac1s}{5 + \frac6s + \frac{2}{s^2}} = \dfrac{1 + s
 ![Nodes U(s), n1 … n5, C(s) in a row with gains h0, 1, 1/s, 1, 1/s, 1. A branch h1 goes from U(s) over the top to n4. Feedback −a1 from n3 to n1 and −a0 from n5 to n1](fig:q-gate2014-s3-17)
 
 Assuming, $h_1 = b_1$ and $h_0 = b_0 - b_1a_1$, the input-output transfer function, $G(s) = \dfrac{C(s)}{U(s)}$ of the system is given by
-', '**Idea used:** Mason''s formula with a **non-touching loop** for the second path (see *Signal flow graphs and Mason''s gain formula → Mason''s gain formula*).
+', '**Answer: (C) $G(s) = \dfrac{b_1s + b_0}{s^2 + a_1s + a_0}$.**
 
-```example Working
-:::given paths and loops from the figure
-:::find $C/U$
-:::step Forward paths.
-$P_1 = h_0 \cdot 1 \cdot \tfrac1s \cdot 1 \cdot \tfrac1s \cdot 1 = \dfrac{h_0}{s^2}$
-$P_2 = h_1 \cdot \tfrac1s \cdot 1 = \dfrac{h_1}{s}$ (through $n_4$, $n_5$)
-:::step Loops.
-$L_1 = 1 \cdot \tfrac1s \cdot (-a_1) = -\dfrac{a_1}{s}$ (nodes $n_1, n_2, n_3$)
-$L_2 = 1 \cdot \tfrac1s \cdot 1 \cdot \tfrac1s \cdot (-a_0) = -\dfrac{a_0}{s^2}$ (nodes $n_1 \dots n_5$)
-:::step They touch, so no pairs.
-$\Delta = 1 + \dfrac{a_1}{s} + \dfrac{a_0}{s^2}$
-:::step $P_1$ touches both loops: $\Delta_1 = 1$. $P_2$ (nodes $U, n_4, n_5, C$) does **not** touch $L_1$.
-$\Delta_2 = 1 + \dfrac{a_1}{s}$
-:::step Mason, times $s^2$ top and bottom.
-$G = \dfrac{h_0 + h_1 s\left(1 + \frac{a_1}{s}\right)}{s^2 + a_1 s + a_0} = \dfrac{h_1 s + h_0 + h_1a_1}{s^2 + a_1 s + a_0}$
-:::step Put $h_1 = b_1$, $h_0 = b_0 - b_1a_1$.
-numerator $= b_1 s + b_0 - b_1a_1 + b_1a_1 = b_1 s + b_0$
-:::answer $\ans{G(s) = \dfrac{b_1s + b_0}{s^2 + a_1s + a_0}}$
+### The idea
+Two ways in: $h_0$ from the front, $h_1$ later. The second way does not touch the $a_1$ loop. Mason then multiplies it by (1 + that loop).
+
+### This question, step by step
+1. Below: $1+\dfrac{a_1}s+\dfrac{a_0}{s^2}$
+2. Above: $\dfrac{h_0}{s^2}+\dfrac{h_1}{s}\left(1+\dfrac{a_1}s\right)$
+3. Times $s^2$: $h_0+h_1s+h_1a_1 = b_1s+b_0$. Option **(C)**.
+
+### Why not the others
+- **(A)** exchanges the indices. The great trap.
+- **(B)**, **(D)** $a$ above, $b$ below.
+
+```remember
+**The strange $h_0 = b_0-b_1a_1$ is there just to cancel $h_1a_1$.** Good check.
 ```
-
-**Answer: (C).** *(Official GATE 2014 key.)*
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate-2014-s3-q17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The signal flow graph of a system is shown below. $U(s)$ is the input and $C(s)$ is the output. Assuming, $h1 = b1$ and $h0 = b0 - b1a1$, the input-output...'), stem_md = 'The signal flow graph of a system is shown below. $U(s)$ is the input and $C(s)$ is the output.
@@ -17664,29 +17764,23 @@ numerator $= b_1 s + b_0 - b_1a_1 + b_1a_1 = b_1 s + b_0$
 ![Nodes U(s), n1 … n5, C(s) in a row with gains h0, 1, 1/s, 1, 1/s, 1. A branch h1 goes from U(s) over the top to n4. Feedback −a1 from n3 to n1 and −a0 from n5 to n1](fig:q-gate2014-s3-17)
 
 Assuming, $h_1 = b_1$ and $h_0 = b_0 - b_1a_1$, the input-output transfer function, $G(s) = \dfrac{C(s)}{U(s)}$ of the system is given by
-', solution_md = '**Idea used:** Mason''s formula with a **non-touching loop** for the second path (see *Signal flow graphs and Mason''s gain formula → Mason''s gain formula*).
+', solution_md = '**Answer: (C) $G(s) = \dfrac{b_1s + b_0}{s^2 + a_1s + a_0}$.**
 
-```example Working
-:::given paths and loops from the figure
-:::find $C/U$
-:::step Forward paths.
-$P_1 = h_0 \cdot 1 \cdot \tfrac1s \cdot 1 \cdot \tfrac1s \cdot 1 = \dfrac{h_0}{s^2}$
-$P_2 = h_1 \cdot \tfrac1s \cdot 1 = \dfrac{h_1}{s}$ (through $n_4$, $n_5$)
-:::step Loops.
-$L_1 = 1 \cdot \tfrac1s \cdot (-a_1) = -\dfrac{a_1}{s}$ (nodes $n_1, n_2, n_3$)
-$L_2 = 1 \cdot \tfrac1s \cdot 1 \cdot \tfrac1s \cdot (-a_0) = -\dfrac{a_0}{s^2}$ (nodes $n_1 \dots n_5$)
-:::step They touch, so no pairs.
-$\Delta = 1 + \dfrac{a_1}{s} + \dfrac{a_0}{s^2}$
-:::step $P_1$ touches both loops: $\Delta_1 = 1$. $P_2$ (nodes $U, n_4, n_5, C$) does **not** touch $L_1$.
-$\Delta_2 = 1 + \dfrac{a_1}{s}$
-:::step Mason, times $s^2$ top and bottom.
-$G = \dfrac{h_0 + h_1 s\left(1 + \frac{a_1}{s}\right)}{s^2 + a_1 s + a_0} = \dfrac{h_1 s + h_0 + h_1a_1}{s^2 + a_1 s + a_0}$
-:::step Put $h_1 = b_1$, $h_0 = b_0 - b_1a_1$.
-numerator $= b_1 s + b_0 - b_1a_1 + b_1a_1 = b_1 s + b_0$
-:::answer $\ans{G(s) = \dfrac{b_1s + b_0}{s^2 + a_1s + a_0}}$
+### The idea
+Two ways in: $h_0$ from the front, $h_1$ later. The second way does not touch the $a_1$ loop. Mason then multiplies it by (1 + that loop).
+
+### This question, step by step
+1. Below: $1+\dfrac{a_1}s+\dfrac{a_0}{s^2}$
+2. Above: $\dfrac{h_0}{s^2}+\dfrac{h_1}{s}\left(1+\dfrac{a_1}s\right)$
+3. Times $s^2$: $h_0+h_1s+h_1a_1 = b_1s+b_0$. Option **(C)**.
+
+### Why not the others
+- **(A)** exchanges the indices. The great trap.
+- **(B)**, **(D)** $a$ above, $b$ below.
+
+```remember
+**The strange $h_0 = b_0-b_1a_1$ is there just to cancel $h_1a_1$.** Good check.
 ```
-
-**Answer: (C).** *(Official GATE 2014 key.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s3-q17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17753,47 +17847,45 @@ numerator $= b_1 s + b_0 - b_1a_1 + b_1a_1 = b_1 s + b_0$
     VALUES (subj, tid, 'NUMERICAL', 'For the signal-flow graph shown in the figure, which one of the following expressions is equal to the transfer function...', 'For the signal-flow graph shown in the figure, which one of the following expressions is equal to the transfer function $\left.\dfrac{Y(s)}{X_2(s)}\right|_{X_1(s) = 0}$?
 
 ![Nodes n1 → n2 → n3 → n4 → Y(s) with gains 1, G1, G2 and a final branch to Y. Input X1(s) enters n1 and input X2(s) enters n3. Feedback −1 from n3 to n1 and −1 from n4 to n2](fig:q-gate2015-s1-35)
-', '**Idea used:** Mason''s formula; with $X_1 = 0$ the input is $X_2$ at node $n_3$ (see *Signal flow graphs and Mason''s gain formula*).
+', '**Answer: (B) $\dfrac{G_2}{1 + G_1(1 + G_2)}$.**
 
-```example Working
-:::given input $X_2$ at $n_3$
-:::find $Y/X_2$
-:::step Forward path from $n_3$.
-$P_1 = G_2$ (through $n_4$ to $Y$)
-:::step Loops.
-$L_1 = 1 \cdot G_1 \cdot (-1) = -G_1$ ($n_1 \to n_2 \to n_3 \to n_1$)
-$L_2 = G_1 \cdot G_2 \cdot (-1) = -G_1G_2$ ($n_2 \to n_3 \to n_4 \to n_2$)
-:::step The loops share $n_2$ and $n_3$: no pairs.
-$\Delta = 1 + G_1 + G_1G_2$
-:::step The path passes $n_3$, which is in both loops.
-$\Delta_1 = 1$
-:::answer $\ans{\dfrac{Y}{X_2} = \dfrac{G_2}{1 + G_1 + G_1G_2} = \dfrac{G_2}{1 + G_1(1 + G_2)}}$
+### The idea
+Input at the middle ($n_3$). Forward from there is only $G_2$. The loops stay all, no matter where one enters.
+
+### This question, step by step
+1. Path: $G_2$
+2. Loops: $-G_1$ and $-G_1G_2$, touching
+3. $\dfrac{G_2}{1+G_1+G_1G_2}$. Option **(B)**.
+
+### Why not the others
+- **(D)** forgets the loop $G_1$. The great trap.
+- **(A)**, **(C)** $G_1$ above: not on the way.
+
+```remember
+**The bottom belongs to the graph, the top to the chosen input and output.**
 ```
-
-**Answer: (B).** *(Official GATE 2015 key.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2015-s1-q35', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For the signal-flow graph shown in the figure, which one of the following expressions is equal to the transfer function...'), stem_md = 'For the signal-flow graph shown in the figure, which one of the following expressions is equal to the transfer function $\left.\dfrac{Y(s)}{X_2(s)}\right|_{X_1(s) = 0}$?
 
 ![Nodes n1 → n2 → n3 → n4 → Y(s) with gains 1, G1, G2 and a final branch to Y. Input X1(s) enters n1 and input X2(s) enters n3. Feedback −1 from n3 to n1 and −1 from n4 to n2](fig:q-gate2015-s1-35)
-', solution_md = '**Idea used:** Mason''s formula; with $X_1 = 0$ the input is $X_2$ at node $n_3$ (see *Signal flow graphs and Mason''s gain formula*).
+', solution_md = '**Answer: (B) $\dfrac{G_2}{1 + G_1(1 + G_2)}$.**
 
-```example Working
-:::given input $X_2$ at $n_3$
-:::find $Y/X_2$
-:::step Forward path from $n_3$.
-$P_1 = G_2$ (through $n_4$ to $Y$)
-:::step Loops.
-$L_1 = 1 \cdot G_1 \cdot (-1) = -G_1$ ($n_1 \to n_2 \to n_3 \to n_1$)
-$L_2 = G_1 \cdot G_2 \cdot (-1) = -G_1G_2$ ($n_2 \to n_3 \to n_4 \to n_2$)
-:::step The loops share $n_2$ and $n_3$: no pairs.
-$\Delta = 1 + G_1 + G_1G_2$
-:::step The path passes $n_3$, which is in both loops.
-$\Delta_1 = 1$
-:::answer $\ans{\dfrac{Y}{X_2} = \dfrac{G_2}{1 + G_1 + G_1G_2} = \dfrac{G_2}{1 + G_1(1 + G_2)}}$
+### The idea
+Input at the middle ($n_3$). Forward from there is only $G_2$. The loops stay all, no matter where one enters.
+
+### This question, step by step
+1. Path: $G_2$
+2. Loops: $-G_1$ and $-G_1G_2$, touching
+3. $\dfrac{G_2}{1+G_1+G_1G_2}$. Option **(B)**.
+
+### Why not the others
+- **(D)** forgets the loop $G_1$. The great trap.
+- **(A)**, **(C)** $G_1$ above: not on the way.
+
+```remember
+**The bottom belongs to the graph, the top to the chosen input and output.**
 ```
-
-**Answer: (B).** *(Official GATE 2015 key.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s1-q35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q35', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -18263,15 +18355,41 @@ Negative feedback: gain **down**; sensitivity, distortion and disturbance **down
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'One of the primary purposes of using feedback in control systems is to', 'One of the primary purposes of using feedback in control systems is to
-', '**Idea used:** $S_G^T = \dfrac{1}{1 + GH}$ (see *Effects of feedback → Sensitivity*). Feedback divides the effect of a change in the forward path by $1 + GH$. It also reduces distortion and widens the bandwidth.
+', '**Answer: (B) reduce the sensitivity of the system to parameter variations.**
 
-**Answer: (B).** *(Our solution; check with the UPSC key when available.)*
+### The idea
+Feedback is like steering with open eyes: if a tyre loses air, the driver corrects without thinking. So errors of the forward part hardly show.
+
+### This question
+$S = \dfrac{1}{1+GH}$: small. Option **(B)**.
+
+### Why not the others
+- **(A)** the opposite.
+- **(D)** the bandwidth gets **larger**. The great trap.
+- **(C)** distortion gets smaller.
+
+```remember
+**Feedback: gain, sensitivity, distortion ÷ (1+GH); bandwidth × (1+GH).** Price: gain, and danger of oscillation.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2021-73', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'One of the primary purposes of using feedback in control systems is to'), stem_md = 'One of the primary purposes of using feedback in control systems is to
-', solution_md = '**Idea used:** $S_G^T = \dfrac{1}{1 + GH}$ (see *Effects of feedback → Sensitivity*). Feedback divides the effect of a change in the forward path by $1 + GH$. It also reduces distortion and widens the bandwidth.
+', solution_md = '**Answer: (B) reduce the sensitivity of the system to parameter variations.**
 
-**Answer: (B).** *(Our solution; check with the UPSC key when available.)*
+### The idea
+Feedback is like steering with open eyes: if a tyre loses air, the driver corrects without thinking. So errors of the forward part hardly show.
+
+### This question
+$S = \dfrac{1}{1+GH}$: small. Option **(B)**.
+
+### Why not the others
+- **(A)** the opposite.
+- **(D)** the bandwidth gets **larger**. The great trap.
+- **(C)** distortion gets smaller.
+
+```remember
+**Feedback: gain, sensitivity, distortion ÷ (1+GH); bandwidth × (1+GH).** Price: gain, and danger of oscillation.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2021-73', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2021'), '73', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;

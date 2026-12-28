@@ -17732,23 +17732,39 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The fundamental period of complex signal $x(t) = e^{j\omega0 t}$ is', 'The fundamental period of complex signal $x(t) = e^{j\omega_0 t}$ is
-', '**Idea used:** periods to remember (see *Kinds of signals: even, odd, periodic, causal → Periodic signals*).
+', '**Answer: (A) $2\pi/\omega_0$.**
 
-$e^{j\omega_0 t} = \cos\omega_0 t + j\sin\omega_0 t$. Both the cosine and the sine repeat when $\omega_0 t$ grows by $2\pi$, that is after $T_0 = 2\pi/\omega_0$.
+### The idea
+$e^{j\omega_0t}$ is a clock hand that turns at $\omega_0$ radian per second. The period is the time for one full round, $2\pi$ radian. Way ÷ speed.
 
-**Check with a number:** $\omega_0 = 2\pi \times 50$ rad/s gives $T_0 = 1/50 = 0.02$ s, the period of 50 Hz. ✓
+### This question
+$T = \dfrac{2\pi}{\omega_0}$. Option **(A)**.
 
-**Answer: (A).** *(Our solution; check with the UPSC key when available.)*
+### Why not the others
+- **(B)** half a round: the hand points the other way ($-1$). The great trap.
+- **(C)**, **(D)** multiply: a faster hand would need longer.
+
+```remember
+**$|\cdot|$ of it is always 1; its *square* or $|\cos|$ would have half the period.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2023-136', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The fundamental period of complex signal $x(t) = e^{j\omega0 t}$ is'), stem_md = 'The fundamental period of complex signal $x(t) = e^{j\omega_0 t}$ is
-', solution_md = '**Idea used:** periods to remember (see *Kinds of signals: even, odd, periodic, causal → Periodic signals*).
+', solution_md = '**Answer: (A) $2\pi/\omega_0$.**
 
-$e^{j\omega_0 t} = \cos\omega_0 t + j\sin\omega_0 t$. Both the cosine and the sine repeat when $\omega_0 t$ grows by $2\pi$, that is after $T_0 = 2\pi/\omega_0$.
+### The idea
+$e^{j\omega_0t}$ is a clock hand that turns at $\omega_0$ radian per second. The period is the time for one full round, $2\pi$ radian. Way ÷ speed.
 
-**Check with a number:** $\omega_0 = 2\pi \times 50$ rad/s gives $T_0 = 1/50 = 0.02$ s, the period of 50 Hz. ✓
+### This question
+$T = \dfrac{2\pi}{\omega_0}$. Option **(A)**.
 
-**Answer: (A).** *(Our solution; check with the UPSC key when available.)*
+### Why not the others
+- **(B)** half a round: the hand points the other way ($-1$). The great trap.
+- **(C)**, **(D)** multiply: a faster hand would need longer.
+
+```remember
+**$|\cdot|$ of it is always 1; its *square* or $|\cos|$ would have half the period.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2023-136', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2023'), '136', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17778,17 +17794,21 @@ $e^{j\omega_0 t} = \cos\omega_0 t + j\sin\omega_0 t$. Both the cosine and the si
 $$x[n] = x_c(nT_s), \text{ where } n \text{ is an integer.}$$
 
 Which one of the following statements is correct about $x[n]$?
-', '**Idea used:** periodic discrete signals; a DT period must be a **whole number** of samples (see *Kinds of signals: even, odd, periodic, causal → Periodic discrete signals*).
+', '**Answer: (D) $x[n]$ will be periodic if and only if $T/T_s$ is a rational number.**
 
-$x[n + N] = x_c(nT_s + NT_s)$. This equals $x_c(nT_s)$ for every $n$ when $NT_s$ is a whole number of periods: $NT_s = kT$ for whole numbers $N$ and $k$, that is
+### The idea
+Take a photo of a turning wheel every $T_s$ seconds. The photos repeat only if after some whole number of photos the wheel has made a whole number of turns: $NT_s = kT$.
 
-$$\frac{T}{T_s} = \frac{N}{k} \quad \text{(rational)}.$$
+### This question
+$\dfrac{T}{T_s} = \dfrac Nk$: a fraction of whole numbers. Option **(D)**.
 
-**Example:** $T = 1$ s, $T_s = 0.4$ s: $T/T_s = 5/2$, so $N = 5$ samples cover $2$ whole periods: periodic with $N_0 = 5$. With $T/T_s = \sqrt2$ no whole $N$ works (like $\cos n$, which never repeats).
+### Why not the others
+- **(A)** a period of 2.5 samples does not exist. The great trap: a discrete period must be a **whole** number.
+- **(B)** would mean constant. **(C)** too hard.
 
-**Option elimination:** (A) fails because $T/T_s$ need not be a whole number (5/2 above). (B) a period of 1 sample means a constant. (C) the example above is periodic.
-
-**Answer: (D).** *(Our solution; the official key is not in the dump yet.)*
+```remember
+$T/T_s = 2.5 = \frac52$: period **5 samples** (two turns). $\sqrt2$: never repeats.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2026-12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let $xc(t)$ be any continuous-time periodic signal with period $T$. It is sampled uniformly with a sampling period $Ts$ where $Ts \ne T$, resulting in the...'), stem_md = 'Let $x_c(t)$ be any continuous-time periodic signal with period $T$. It is sampled uniformly with a sampling period $T_s$ where $T_s \ne T$, resulting in the discrete sequence
@@ -17796,17 +17816,21 @@ $$\frac{T}{T_s} = \frac{N}{k} \quad \text{(rational)}.$$
 $$x[n] = x_c(nT_s), \text{ where } n \text{ is an integer.}$$
 
 Which one of the following statements is correct about $x[n]$?
-', solution_md = '**Idea used:** periodic discrete signals; a DT period must be a **whole number** of samples (see *Kinds of signals: even, odd, periodic, causal → Periodic discrete signals*).
+', solution_md = '**Answer: (D) $x[n]$ will be periodic if and only if $T/T_s$ is a rational number.**
 
-$x[n + N] = x_c(nT_s + NT_s)$. This equals $x_c(nT_s)$ for every $n$ when $NT_s$ is a whole number of periods: $NT_s = kT$ for whole numbers $N$ and $k$, that is
+### The idea
+Take a photo of a turning wheel every $T_s$ seconds. The photos repeat only if after some whole number of photos the wheel has made a whole number of turns: $NT_s = kT$.
 
-$$\frac{T}{T_s} = \frac{N}{k} \quad \text{(rational)}.$$
+### This question
+$\dfrac{T}{T_s} = \dfrac Nk$: a fraction of whole numbers. Option **(D)**.
 
-**Example:** $T = 1$ s, $T_s = 0.4$ s: $T/T_s = 5/2$, so $N = 5$ samples cover $2$ whole periods: periodic with $N_0 = 5$. With $T/T_s = \sqrt2$ no whole $N$ works (like $\cos n$, which never repeats).
+### Why not the others
+- **(A)** a period of 2.5 samples does not exist. The great trap: a discrete period must be a **whole** number.
+- **(B)** would mean constant. **(C)** too hard.
 
-**Option elimination:** (A) fails because $T/T_s$ need not be a whole number (5/2 above). (B) a period of 1 sample means a constant. (C) the example above is periodic.
-
-**Answer: (D).** *(Our solution; the official key is not in the dump yet.)*
+```remember
+$T/T_s = 2.5 = \frac52$: period **5 samples** (two turns). $\sqrt2$: never repeats.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2026-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17832,15 +17856,37 @@ $$\frac{T}{T_s} = \frac{N}{k} \quad \text{(rational)}.$$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A discrete time signal is said to be a unit sample sequence if', 'A discrete time signal is said to be a unit sample sequence if
-', '**Idea used:** definition of the unit sample (see *Basic signals: step, ramp, impulse, exponential → Discrete impulse and step*). "Unit" means its value at $n = 0$ is 1; every other sample is 0.
+', '**Answer: (A) $\delta(n) = 1$ for $n = 0$; $= 0$ for $n \ne 0$.**
 
-**Answer: (A).** *(Our solution; check with the UPSC key when available.)*
+### The idea
+*Unit* = one. *Sample* = a single dot. So: one dot of height 1, at zero, else nothing.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+Heights 2, −1, −2 are not *unit*.
+
+```remember
+**Discrete δ[n]: a harmless 1. Continuous δ(t): endlessly high, with area 1.** $\delta[n] = u[n]-u[n-1]$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2020-87', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A discrete time signal is said to be a unit sample sequence if'), stem_md = 'A discrete time signal is said to be a unit sample sequence if
-', solution_md = '**Idea used:** definition of the unit sample (see *Basic signals: step, ramp, impulse, exponential → Discrete impulse and step*). "Unit" means its value at $n = 0$ is 1; every other sample is 0.
+', solution_md = '**Answer: (A) $\delta(n) = 1$ for $n = 0$; $= 0$ for $n \ne 0$.**
 
-**Answer: (A).** *(Our solution; check with the UPSC key when available.)*
+### The idea
+*Unit* = one. *Sample* = a single dot. So: one dot of height 1, at zero, else nothing.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+Heights 2, −1, −2 are not *unit*.
+
+```remember
+**Discrete δ[n]: a harmless 1. Continuous δ(t): endlessly high, with area 1.** $\delta[n] = u[n]-u[n-1]$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2020-87', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2020'), '87', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17946,23 +17992,39 @@ The integral is the **area** = 1. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The relationship between the unit step and delta function is', 'The relationship between the unit step and delta function is
-', '**Idea used:** step and impulse (see *Basic signals: step, ramp, impulse, exponential → Properties of the impulse*, property 2).
+', '**Answer: (D) $\int \delta(t)\,dt = u(t)$.**
 
-The running area of $\delta$ is 0 before $t = 0$ and 1 after it, which is the unit step: $\int_{-\infty}^{t}\delta(\tau)\,d\tau = u(t)$. Going the other way, $du/dt = \delta(t)$.
+### The idea
+Integrating = collecting area. Before zero: nothing. At zero the impulse gives its whole 1 at a stroke. After that nothing more comes, it stays 1. That is the step.
 
-**Option elimination:** integrating the step gives the **ramp** ($\int u = r$), not $\delta$, so (A) is upside down; (B) mixes the two steps; (C) is false (the integral of a ramp is $t^2/2$).
+### This question
+Option **(D)**.
 
-**Answer: (D).** *(Our solution; check with the UPSC key when available.)*
+### Why not the others
+- **(A)** the wrong way: integrating the step gives the ramp. The great trap.
+- **(B)** one step too far. **(C)** the ramp gives a parabola.
+
+```remember
+**δ → u → r → parabola: each is the integral of the one before.** Backwards: differentiate.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2025-86', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The relationship between the unit step and delta function is'), stem_md = 'The relationship between the unit step and delta function is
-', solution_md = '**Idea used:** step and impulse (see *Basic signals: step, ramp, impulse, exponential → Properties of the impulse*, property 2).
+', solution_md = '**Answer: (D) $\int \delta(t)\,dt = u(t)$.**
 
-The running area of $\delta$ is 0 before $t = 0$ and 1 after it, which is the unit step: $\int_{-\infty}^{t}\delta(\tau)\,d\tau = u(t)$. Going the other way, $du/dt = \delta(t)$.
+### The idea
+Integrating = collecting area. Before zero: nothing. At zero the impulse gives its whole 1 at a stroke. After that nothing more comes, it stays 1. That is the step.
 
-**Option elimination:** integrating the step gives the **ramp** ($\int u = r$), not $\delta$, so (A) is upside down; (B) mixes the two steps; (C) is false (the integral of a ramp is $t^2/2$).
+### This question
+Option **(D)**.
 
-**Answer: (D).** *(Our solution; check with the UPSC key when available.)*
+### Why not the others
+- **(A)** the wrong way: integrating the step gives the ramp. The great trap.
+- **(B)** one step too far. **(C)** the ramp gives a parabola.
+
+```remember
+**δ → u → r → parabola: each is the integral of the one before.** Backwards: differentiate.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2025-86', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2025'), '86', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17988,39 +18050,39 @@ The running area of $\delta$ is 0 before $t = 0$ and 1 after it, which is the un
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which one of the following is a useful property of the unit impulse signal $\delta(t)$?', 'Which one of the following is a useful property of the unit impulse signal $\delta(t)$?
-', '**Idea used:** scaling property (see *Basic signals: step, ramp, impulse, exponential → Properties of the impulse*, property 5).
+', '**Answer: (D) $\delta(at) = \dfrac{1}{|a|}\,\delta(t)$.**
 
-$\delta(at)$ is the same narrow pulse squeezed in width by $|a|$, with the same height, so its area is $1/|a|$:
+### The idea
+Think of the impulse as a thin high box with area 1. Squeeze time by 2: the box keeps its height, but is half as wide. Its area is only ½.
 
-```example Working
-:::given $\delta(at)$, $a \ne 0$
-:::find its area
-:::step Substitute $\tau = at$ (take $a > 0$), so $dt = d\tau/a$.
-$\int_{-\infty}^{\infty}\delta(at)\,dt = \int_{-\infty}^{\infty}\delta(\tau)\,\dfrac{d\tau}{a} = \dfrac{1}{a}$
-:::step For $a < 0$ the limits swap and the sign comes back, giving $1/|a|$.
-area $= 1/|a|$
-:::answer $\ans{\delta(at) = \dfrac{1}{|a|}\delta(t)}$
+### This question
+Area $\dfrac{1}{|a|}$: option **(D)**.
+
+### Why not the others
+- **(A)** upside down. The great trap.
+- **(B)** true only for a = ±1. **(C)** a power of δ has no meaning.
+
+```remember
+**|a| with bars, for area is never negative:** $\delta(-t) = \delta(t)$. Example $\delta(2t-6) = \frac12\delta(t-3)$.
 ```
-
-**Answer: (D).** *(Our solution; check with the UPSC key when available.)*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2023-138', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following is a useful property of the unit impulse signal $\delta(t)$?'), stem_md = 'Which one of the following is a useful property of the unit impulse signal $\delta(t)$?
-', solution_md = '**Idea used:** scaling property (see *Basic signals: step, ramp, impulse, exponential → Properties of the impulse*, property 5).
+', solution_md = '**Answer: (D) $\delta(at) = \dfrac{1}{|a|}\,\delta(t)$.**
 
-$\delta(at)$ is the same narrow pulse squeezed in width by $|a|$, with the same height, so its area is $1/|a|$:
+### The idea
+Think of the impulse as a thin high box with area 1. Squeeze time by 2: the box keeps its height, but is half as wide. Its area is only ½.
 
-```example Working
-:::given $\delta(at)$, $a \ne 0$
-:::find its area
-:::step Substitute $\tau = at$ (take $a > 0$), so $dt = d\tau/a$.
-$\int_{-\infty}^{\infty}\delta(at)\,dt = \int_{-\infty}^{\infty}\delta(\tau)\,\dfrac{d\tau}{a} = \dfrac{1}{a}$
-:::step For $a < 0$ the limits swap and the sign comes back, giving $1/|a|$.
-area $= 1/|a|$
-:::answer $\ans{\delta(at) = \dfrac{1}{|a|}\delta(t)}$
+### This question
+Area $\dfrac{1}{|a|}$: option **(D)**.
+
+### Why not the others
+- **(A)** upside down. The great trap.
+- **(B)** true only for a = ±1. **(C)** a power of δ has no meaning.
+
+```remember
+**|a| with bars, for area is never negative:** $\delta(-t) = \delta(t)$. Example $\delta(2t-6) = \frac12\delta(t-3)$.
 ```
-
-**Answer: (D).** *(Our solution; check with the UPSC key when available.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2023-138', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2023'), '138', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -18255,53 +18317,45 @@ Needle: put the bracket = 0. Is that place inside the window? If not, the answer
     VALUES (subj, tid, 'NUMERICAL', 'The function shown in the figure can be represented as', 'The function shown in the figure can be represented as
 
 ![A waveform equal to 1 from t = 0 to T, dropping to 0 at t = T, rising as a straight line to 1 at t = 2T and staying at 1 after that](fig:q-gate2014-s1-33)
-', '**Idea used:** building waveforms from steps (for jumps) and ramps (for changes of slope) (see *Basic signals: step, ramp, impulse, exponential → Building waveforms from steps and ramps*).
+', '**Answer: (A) $u(t) - u(t - T) + \dfrac{(t - T)}{T}u(t - T) - \dfrac{(t - 2T)}{T}u(t - 2T)$.**
 
-```example Working
-:::given 1 on $(0, T)$; drops to 0 at $T$; ramp up to 1 at $2T$ (slope $1/T$); then 1
-:::find the sum of steps and ramps
-:::step Jump of +1 at $t = 0$.
-$+u(t)$
-:::step Jump of −1 at $t = T$.
-$-u(t - T)$
-:::step Slope changes from 0 to $1/T$ at $t = T$. $\fx{\Delta m\,(t - a)u(t - a)}$
-$+\dfrac{1}{T}(t - T)u(t - T)$
-:::step Slope changes from $1/T$ back to 0 at $t = 2T$.
-$-\dfrac{1}{T}(t - 2T)u(t - 2T)$
-:::step Check at $t = 3T$ (should be 1).
-$1 - 1 + \dfrac{2T}{T} - \dfrac{T}{T} = 0 + 2 - 1 = 1$ ✓
-:::answer $\ans{\text{option (A)}}$
+### The idea
+Walk along the drawing from left to right and write down each **event**: a jump gives a step, a change of slope gives a ramp. Each starts at its own time.
+
+### This question, step by step
+1. $t=0$: jump +1: $u(t)$
+2. $t=T$: jump −1, and slope starts: $-u(t-T)+\dfrac{t-T}{T}u(t-T)$
+3. $t=2T$: slope stops: $-\dfrac{t-2T}{T}u(t-2T)$. Option **(A)**.
+
+### Why not the others
+- **(C)** the same, but the ramps start already at 0. The great trap.
+- **(B)**, **(D)** without the fall at $T$.
+
+```remember
+**To stop a ramp, take off an equal one.** Test at one point: $t = 3T$: $1-1+2-1 = 1$ ✓.
 ```
-
-**Option elimination:** (B) at $t = 0.5T$ gives 1, fine, but at $t = 1.5T$ gives $1 + 1.5 = 2.5$, wrong. (C) uses $u(t)$ for the ramps, so they would start at $t = 0$. (D) has no drop at $T$.
-
-**Answer: (A).** *(Official GATE 2014 key.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2014-s1-q33', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The function shown in the figure can be represented as'), stem_md = 'The function shown in the figure can be represented as
 
 ![A waveform equal to 1 from t = 0 to T, dropping to 0 at t = T, rising as a straight line to 1 at t = 2T and staying at 1 after that](fig:q-gate2014-s1-33)
-', solution_md = '**Idea used:** building waveforms from steps (for jumps) and ramps (for changes of slope) (see *Basic signals: step, ramp, impulse, exponential → Building waveforms from steps and ramps*).
+', solution_md = '**Answer: (A) $u(t) - u(t - T) + \dfrac{(t - T)}{T}u(t - T) - \dfrac{(t - 2T)}{T}u(t - 2T)$.**
 
-```example Working
-:::given 1 on $(0, T)$; drops to 0 at $T$; ramp up to 1 at $2T$ (slope $1/T$); then 1
-:::find the sum of steps and ramps
-:::step Jump of +1 at $t = 0$.
-$+u(t)$
-:::step Jump of −1 at $t = T$.
-$-u(t - T)$
-:::step Slope changes from 0 to $1/T$ at $t = T$. $\fx{\Delta m\,(t - a)u(t - a)}$
-$+\dfrac{1}{T}(t - T)u(t - T)$
-:::step Slope changes from $1/T$ back to 0 at $t = 2T$.
-$-\dfrac{1}{T}(t - 2T)u(t - 2T)$
-:::step Check at $t = 3T$ (should be 1).
-$1 - 1 + \dfrac{2T}{T} - \dfrac{T}{T} = 0 + 2 - 1 = 1$ ✓
-:::answer $\ans{\text{option (A)}}$
+### The idea
+Walk along the drawing from left to right and write down each **event**: a jump gives a step, a change of slope gives a ramp. Each starts at its own time.
+
+### This question, step by step
+1. $t=0$: jump +1: $u(t)$
+2. $t=T$: jump −1, and slope starts: $-u(t-T)+\dfrac{t-T}{T}u(t-T)$
+3. $t=2T$: slope stops: $-\dfrac{t-2T}{T}u(t-2T)$. Option **(A)**.
+
+### Why not the others
+- **(C)** the same, but the ramps start already at 0. The great trap.
+- **(B)**, **(D)** without the fall at $T$.
+
+```remember
+**To stop a ramp, take off an equal one.** Test at one point: $t = 3T$: $1-1+2-1 = 1$ ✓.
 ```
-
-**Option elimination:** (B) at $t = 0.5T$ gives 1, fine, but at $t = 1.5T$ gives $1 + 1.5 = 2.5$, wrong. (C) uses $u(t)$ for the ramps, so they would start at $t = 0$. (D) has no drop at $T$.
-
-**Answer: (A).** *(Official GATE 2014 key.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s1-q33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q33', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -18345,43 +18399,37 @@ $1 - 1 + \dfrac{2T}{T} - \dfrac{T}{T} = 0 + 2 - 1 = 1$ ✓
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'If a discrete signal represented by $x(n) = a^n u(n)$, then what is the value of the signal $g(n) = x(n) - a\,x(n - 1)$?', 'If a discrete signal represented by $x(n) = a^n u(n)$, then what is the value of the signal $g(n) = x(n) - a\,x(n - 1)$?
-', '**Idea used:** $u[n] - u[n - 1] = \delta[n]$ and the product property (see *Basic signals: step, ramp, impulse, exponential → Worked example 3*).
+', '**Answer: (A) $g(n) = \delta(n)$.**
 
-```example Working
-:::given $x(n) = a^n u(n)$
-:::find $g(n) = x(n) - a\,x(n - 1)$
-:::step $a\,x(n - 1) = a \cdot a^{n - 1}u(n - 1)$.
-$= a^n u(n - 1)$
-:::step Subtract.
-$g(n) = a^n\{u(n) - u(n - 1)\} = a^n\delta(n)$
-:::step Only $n = 0$ survives, where $a^0 = 1$.
-$g(n) = \delta(n)$
-:::answer $\ans{g(n) = \delta(n)}$
+### The idea
+$a^nu(n)$: 1, a, a², a³ … Each value is $a$ times the one before. So if one takes off $a$ times the previous value, all vanishes, except the first: it has none before it.
+
+### This question
+$n=0$: $1-0 = 1$. $n=1$: $a-a = 0$. $n=2$: $a^2-a^2 = 0$. So $\delta(n)$. Option **(A)**.
+
+### Why not the others
+**(B)**, **(C)** one step late: they forget that $n=0$ survives. **(D)** no sense.
+
+```remember
+**This is $(1-az^{-1})\times\dfrac{1}{1-az^{-1}} = 1$.** Try $n = 0, 1, 2$: quickest way.
 ```
-
-**Check with numbers** ($a = 3$): $x = 1, 3, 9, 27, \dots$; $g(0) = 1$, $g(1) = 3 - 3 \times 1 = 0$, $g(2) = 9 - 3 \times 3 = 0$. ✓
-
-**Answer: (A).** *(Our solution; check with the UPSC key when available.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2022-132', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If a discrete signal represented by $x(n) = a^n u(n)$, then what is the value of the signal $g(n) = x(n) - a\,x(n - 1)$?'), stem_md = 'If a discrete signal represented by $x(n) = a^n u(n)$, then what is the value of the signal $g(n) = x(n) - a\,x(n - 1)$?
-', solution_md = '**Idea used:** $u[n] - u[n - 1] = \delta[n]$ and the product property (see *Basic signals: step, ramp, impulse, exponential → Worked example 3*).
+', solution_md = '**Answer: (A) $g(n) = \delta(n)$.**
 
-```example Working
-:::given $x(n) = a^n u(n)$
-:::find $g(n) = x(n) - a\,x(n - 1)$
-:::step $a\,x(n - 1) = a \cdot a^{n - 1}u(n - 1)$.
-$= a^n u(n - 1)$
-:::step Subtract.
-$g(n) = a^n\{u(n) - u(n - 1)\} = a^n\delta(n)$
-:::step Only $n = 0$ survives, where $a^0 = 1$.
-$g(n) = \delta(n)$
-:::answer $\ans{g(n) = \delta(n)}$
+### The idea
+$a^nu(n)$: 1, a, a², a³ … Each value is $a$ times the one before. So if one takes off $a$ times the previous value, all vanishes, except the first: it has none before it.
+
+### This question
+$n=0$: $1-0 = 1$. $n=1$: $a-a = 0$. $n=2$: $a^2-a^2 = 0$. So $\delta(n)$. Option **(A)**.
+
+### Why not the others
+**(B)**, **(C)** one step late: they forget that $n=0$ survives. **(D)** no sense.
+
+```remember
+**This is $(1-az^{-1})\times\dfrac{1}{1-az^{-1}} = 1$.** Try $n = 0, 1, 2$: quickest way.
 ```
-
-**Check with numbers** ($a = 3$): $x = 1, 3, 9, 27, \dots$; $g(0) = 1$, $g(1) = 3 - 3 \times 1 = 0$, $g(2) = 9 - 3 \times 3 = 0$. ✓
-
-**Answer: (A).** *(Our solution; check with the UPSC key when available.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2022-132', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2022'), '132', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -18407,29 +18455,43 @@ $g(n) = \delta(n)$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Given a sequence $x[n]$, to generate the sequence $y[n] = x[3 - 4n]$, which one of the following procedures would be correct?', 'Given a sequence $x[n]$, to generate the sequence $y[n] = x[3 - 4n]$, which one of the following procedures would be correct?
-', '**Idea used:** each step replaces $n$ in the current signal (see *Operations on signals: shift, reversal, scaling → Worked example 2*).
+', '**Answer: (B) First advance by 3, then pick every 4th sample, and finally time reverse.**
 
-**(B):** advance by 3: $z_1[n] = x[n + 3]$; every 4th sample: $z_2[n] = z_1[4n] = x[4n + 3]$; reverse: $z_2[-n] = x[-4n + 3] = x[3 - 4n]$. ✓
+### The idea
+Each act changes only the letter $n$ itself. Do them one after the other and look what the bracket becomes.
 
-**Check the others:**
-- (A): $x[n - 3] \to x[4n - 3] \to x[-4n - 3]$ ✗
-- (C): $x[4n] \to x[-4n] \to$ advance: $x[-4(n + 3)] = x[-4n - 12]$ ✗
-- (D): $x[4n] \to x[-4n] \to$ delay: $x[-4(n - 3)] = x[12 - 4n]$ ✗
+### This question, step by step
+1. Advance by 3: $x[n+3]$
+2. Every 4th: $x[4n+3]$
+3. Reverse ($n\to-n$): $x[-4n+3]$ ✓. Option **(B)**.
 
-**Answer: (B).** *(Our solution; the official key is not in the dump yet.)*
+### Why not the others
+- **(A)** delay: gives $-4n-3$. The great trap.
+- **(C)** shift last: $x[-4(n+3)] = x[-4n-12]$. **(D)** $x[-4n+12]$.
+
+```remember
+**Shift first, with the number as it stands in the bracket. Then scale, then turn.** Shifting last would need 3/4 of a sample.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2008-28', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Given a sequence $x[n]$, to generate the sequence $y[n] = x[3 - 4n]$, which one of the following procedures would be correct?'), stem_md = 'Given a sequence $x[n]$, to generate the sequence $y[n] = x[3 - 4n]$, which one of the following procedures would be correct?
-', solution_md = '**Idea used:** each step replaces $n$ in the current signal (see *Operations on signals: shift, reversal, scaling → Worked example 2*).
+', solution_md = '**Answer: (B) First advance by 3, then pick every 4th sample, and finally time reverse.**
 
-**(B):** advance by 3: $z_1[n] = x[n + 3]$; every 4th sample: $z_2[n] = z_1[4n] = x[4n + 3]$; reverse: $z_2[-n] = x[-4n + 3] = x[3 - 4n]$. ✓
+### The idea
+Each act changes only the letter $n$ itself. Do them one after the other and look what the bracket becomes.
 
-**Check the others:**
-- (A): $x[n - 3] \to x[4n - 3] \to x[-4n - 3]$ ✗
-- (C): $x[4n] \to x[-4n] \to$ advance: $x[-4(n + 3)] = x[-4n - 12]$ ✗
-- (D): $x[4n] \to x[-4n] \to$ delay: $x[-4(n - 3)] = x[12 - 4n]$ ✗
+### This question, step by step
+1. Advance by 3: $x[n+3]$
+2. Every 4th: $x[4n+3]$
+3. Reverse ($n\to-n$): $x[-4n+3]$ ✓. Option **(B)**.
 
-**Answer: (B).** *(Our solution; the official key is not in the dump yet.)*
+### Why not the others
+- **(A)** delay: gives $-4n-3$. The great trap.
+- **(C)** shift last: $x[-4(n+3)] = x[-4n-12]$. **(D)** $x[-4n+12]$.
+
+```remember
+**Shift first, with the number as it stands in the bracket. Then scale, then turn.** Shifting last would need 3/4 of a sample.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2008-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '28', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -18459,20 +18521,21 @@ $g(n) = \delta(n)$
 ![f(t) is 1 from t = 0 to t = 1 and zero elsewhere; g(t) is 1 from t = 3 to t = 5 and zero elsewhere](fig:q-gate2010-50)
 
 $g(t)$ can be expressed as
-', '**Idea used:** in $f(at + b)$ a point of $f$ at $t_x$ moves to $t = (t_x - b)/a$ (see *Operations on signals: shift, reversal, scaling → Worked example 1*).
+', '**Answer: (D) $g(t) = f\left(\dfrac{t}{2} - \dfrac{3}{2}\right)$.**
 
-$f$ is 1 while its bracket is between 0 and 1. For each option, find where the bracket is 0 and 1:
+### The idea
+$f$ is 1 while its bracket lies between 0 and 1. So put in the ends of $g$: at $t = 3$ the bracket must be 0, at $t = 5$ it must be 1.
 
-| Option | bracket = 0 at | bracket = 1 at | $g$ on |
-|---|---|---|---|
-| (A) $2t - 3$ | $t = 1.5$ | $t = 2$ | (1.5, 2) ✗ |
-| (B) $t/2 - 3$ | $t = 6$ | $t = 8$ | (6, 8) ✗ |
-| (C) $2t - 3/2$ | $t = 0.75$ | $t = 1.25$ | (0.75, 1.25) ✗ |
-| (D) $t/2 - 3/2$ | $t = 3$ | $t = 5$ | (3, 5) ✓ |
+### This question
+$\dfrac{3-3}{2} = 0$ ✓, $\dfrac{5-3}{2} = 1$ ✓. Option **(D)**.
 
-**Quick way:** $g$ is twice as wide as $f$, so the bracket must start with $t/2$ (B or D); then $t = 3$ must make it zero: $3/2 - 3/2 = 0$. ✓
+### Why not the others
+- **(B)** at $t=3$: −1.5. The great trap: right width, wrong shift (it lies from 6 to 8).
+- **(A)**, **(C)** with $2t$ squeeze: half as wide.
 
-**Answer: (D).** *(Our solution; the official key is not in the dump yet.)*
+```remember
+**$t/2$ stretches to double, $2t$ squeezes to half.** The shift is easiest seen as $f\!\left(\frac{t-3}{2}\right)$: starts at 3.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2010-50', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Common data for Questions 50 and 51: Given $f(t)$ and $g(t)$ as shown below: $g(t)$ can be expressed as'), stem_md = '**Common data for Questions 50 and 51:** Given $f(t)$ and $g(t)$ as shown below:
@@ -18480,20 +18543,21 @@ $f$ is 1 while its bracket is between 0 and 1. For each option, find where the b
 ![f(t) is 1 from t = 0 to t = 1 and zero elsewhere; g(t) is 1 from t = 3 to t = 5 and zero elsewhere](fig:q-gate2010-50)
 
 $g(t)$ can be expressed as
-', solution_md = '**Idea used:** in $f(at + b)$ a point of $f$ at $t_x$ moves to $t = (t_x - b)/a$ (see *Operations on signals: shift, reversal, scaling → Worked example 1*).
+', solution_md = '**Answer: (D) $g(t) = f\left(\dfrac{t}{2} - \dfrac{3}{2}\right)$.**
 
-$f$ is 1 while its bracket is between 0 and 1. For each option, find where the bracket is 0 and 1:
+### The idea
+$f$ is 1 while its bracket lies between 0 and 1. So put in the ends of $g$: at $t = 3$ the bracket must be 0, at $t = 5$ it must be 1.
 
-| Option | bracket = 0 at | bracket = 1 at | $g$ on |
-|---|---|---|---|
-| (A) $2t - 3$ | $t = 1.5$ | $t = 2$ | (1.5, 2) ✗ |
-| (B) $t/2 - 3$ | $t = 6$ | $t = 8$ | (6, 8) ✗ |
-| (C) $2t - 3/2$ | $t = 0.75$ | $t = 1.25$ | (0.75, 1.25) ✗ |
-| (D) $t/2 - 3/2$ | $t = 3$ | $t = 5$ | (3, 5) ✓ |
+### This question
+$\dfrac{3-3}{2} = 0$ ✓, $\dfrac{5-3}{2} = 1$ ✓. Option **(D)**.
 
-**Quick way:** $g$ is twice as wide as $f$, so the bracket must start with $t/2$ (B or D); then $t = 3$ must make it zero: $3/2 - 3/2 = 0$. ✓
+### Why not the others
+- **(B)** at $t=3$: −1.5. The great trap: right width, wrong shift (it lies from 6 to 8).
+- **(A)**, **(C)** with $2t$ squeeze: half as wide.
 
-**Answer: (D).** *(Our solution; the official key is not in the dump yet.)*
+```remember
+**$t/2$ stretches to double, $2t$ squeezes to half.** The shift is easiest seen as $f\!\left(\frac{t-3}{2}\right)$: starts at 3.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2010-50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '50', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -18552,21 +18616,22 @@ $f$ is 1 while its bracket is between 0 and 1. For each option, find where the b
 $$x_1(t) = \begin{cases} |t|, & -1 \le t \le 1 \\ 0, & \text{otherwise} \end{cases}, \qquad x_2(t) = \begin{cases} 1 - |t|, & -1 \le t \le 1 \\ 0, & \text{otherwise} \end{cases}$$
 
 These signals are sampled with a sampling period of $T = 0.25$ seconds to obtain discrete-time signals $x_1[n]$ and $x_2[n]$, respectively. Which one of the following statements is true?
-', '**Idea used:** energy of a discrete signal $E = \sum x^2[n]$ (see *Energy and power signals → Worked example 6*, which is this question worked in full).
+', '**Answer: (A) The energy of $x_1[n]$ is greater than the energy of $x_2[n]$.**
 
-```example Working
-:::given nine samples at $t = -1, -0.75, \dots, 1$
-:::find $E_1$ and $E_2$
-:::step $x_1$ samples: $1, 0.75, 0.5, 0.25, 0, 0.25, 0.5, 0.75, 1$.
-$E_1 = 2(1 + 0.5625 + 0.25 + 0.0625) = 2 \times 1.875 = 3.75$
-:::step $x_2$ samples: $0, 0.25, 0.5, 0.75, 1, 0.75, 0.5, 0.25, 0$.
-$E_2 = 1 + 2(0.5625 + 0.25 + 0.0625) = 1 + 1.75 = 2.75$
-:::answer $\ans{E_1 = 3.75 > E_2 = 2.75}$
+### The idea
+As **continuous** signals both have equal energy: one is a valley, the other a roof, the same triangles turned. But the samples hit the corners unequally: the valley has two samples of height 1 (at both ends), the roof only one (in the middle).
+
+### This question, step by step
+1. $x_1$: $2(1+0.5625+0.25+0.0625) = 3.75$
+2. $x_2$: $1+2(0.5625+0.25+0.0625) = 2.75$. Option **(A)**.
+
+### Why not the others
+- **(C)** true for the continuous ones. The great trap.
+- **(B)** reversed. **(D)** nine samples always have finite energy.
+
+```remember
+**Count the ones: 2 against 1.** All other samples pair up. Difference just 1.
 ```
-
-**Quick way:** both lists use the same values except that $x_1$ has the value 1 twice (and 0 once) while $x_2$ has 1 once (and 0 twice). So $E_1 - E_2 = 1$.
-
-**Answer: (A).** *(Official GATE 2018 key.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2018-38', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider the two continuous-time signals defined below: $$x1(t) = \begin{cases} |t|, & -1 \le t \le 1 \\ 0, & \text{otherwise} \end{cases}, \qquad x2(t) =...'), stem_md = 'Consider the two continuous-time signals defined below:
@@ -18574,21 +18639,22 @@ $E_2 = 1 + 2(0.5625 + 0.25 + 0.0625) = 1 + 1.75 = 2.75$
 $$x_1(t) = \begin{cases} |t|, & -1 \le t \le 1 \\ 0, & \text{otherwise} \end{cases}, \qquad x_2(t) = \begin{cases} 1 - |t|, & -1 \le t \le 1 \\ 0, & \text{otherwise} \end{cases}$$
 
 These signals are sampled with a sampling period of $T = 0.25$ seconds to obtain discrete-time signals $x_1[n]$ and $x_2[n]$, respectively. Which one of the following statements is true?
-', solution_md = '**Idea used:** energy of a discrete signal $E = \sum x^2[n]$ (see *Energy and power signals → Worked example 6*, which is this question worked in full).
+', solution_md = '**Answer: (A) The energy of $x_1[n]$ is greater than the energy of $x_2[n]$.**
 
-```example Working
-:::given nine samples at $t = -1, -0.75, \dots, 1$
-:::find $E_1$ and $E_2$
-:::step $x_1$ samples: $1, 0.75, 0.5, 0.25, 0, 0.25, 0.5, 0.75, 1$.
-$E_1 = 2(1 + 0.5625 + 0.25 + 0.0625) = 2 \times 1.875 = 3.75$
-:::step $x_2$ samples: $0, 0.25, 0.5, 0.75, 1, 0.75, 0.5, 0.25, 0$.
-$E_2 = 1 + 2(0.5625 + 0.25 + 0.0625) = 1 + 1.75 = 2.75$
-:::answer $\ans{E_1 = 3.75 > E_2 = 2.75}$
+### The idea
+As **continuous** signals both have equal energy: one is a valley, the other a roof, the same triangles turned. But the samples hit the corners unequally: the valley has two samples of height 1 (at both ends), the roof only one (in the middle).
+
+### This question, step by step
+1. $x_1$: $2(1+0.5625+0.25+0.0625) = 3.75$
+2. $x_2$: $1+2(0.5625+0.25+0.0625) = 2.75$. Option **(A)**.
+
+### Why not the others
+- **(C)** true for the continuous ones. The great trap.
+- **(B)** reversed. **(D)** nine samples always have finite energy.
+
+```remember
+**Count the ones: 2 against 1.** All other samples pair up. Difference just 1.
 ```
-
-**Quick way:** both lists use the same values except that $x_1$ has the value 1 twice (and 0 once) while $x_2$ has 1 once (and 0 twice). So $E_1 - E_2 = 1$.
-
-**Answer: (A).** *(Official GATE 2018 key.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2018-38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '38', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -18618,23 +18684,23 @@ $E_2 = 1 + 2(0.5625 + 0.25 + 0.0625) = 1 + 1.75 = 2.75$
 $$x(t) = [(t - 1)u(t - 1)] - [(t - 2)u(t - 2)] - [(t - 3)u(t - 3)] + [(t - 4)u(t - 4)]$$
 
 is
-', '**Idea used:** first draw the signal from its ramps, then add the energies of its pieces (see *Basic signals: step, ramp, impulse, exponential → Worked example 4* for the shape and *Energy and power signals → Worked example 3* for the energy).
+', '**Answer: (D) 5/3.**
 
-```example Working
-:::given four shifted ramps
-:::find the energy
-:::step Shape: slope +1 from 1 to 2, 0 from 2 to 3, −1 from 3 to 4.
-a trapezoid: ramp 0 → 1, flat at 1 for 1 s, ramp 1 → 0
-:::step Energy of the flat part. $\fx{A^2T}$
-$1^2 \times 1 = 1$
-:::step Energy of each ramp (0 to 1 in 1 s). $\fx{A^2T/3}$
-$1^2 \times 1/3 = 1/3$ each, two ramps: $2/3$
-:::step Add.
-$E = 1 + 2/3 = 5/3$
-:::answer $\ans{E = 5/3}$
+### The idea
+Four ramps, but the signal is a simple roof with a flat top: up from 1 to 2, flat 1 from 2 to 3, down from 3 to 4. First draw, then reckon.
+
+### This question, step by step
+1. A slope from 0 to 1 in one second: energy $\dfrac13$
+2. Flat part: 1
+3. $\dfrac13+1+\dfrac13 = \dfrac53$. Option **(D)**.
+
+### Why not the others
+- 2 (the area) is the trap: forgets to square.
+- **(C)** only one slope. **(B)**, **(A)** the flat part too long.
+
+```remember
+**Triangle side: $\dfrac{h^2\times\text{length}}{3}$. Box: $h^2\times$ length.**
 ```
-
-**Answer: (D).** *(Official GATE 2018 key.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2018-39', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The signal energy of the continuous-time signal $$x(t) = [(t - 1)u(t - 1)] - [(t - 2)u(t - 2)] - [(t - 3)u(t - 3)] + [(t - 4)u(t - 4)]$$ is'), stem_md = 'The signal energy of the continuous-time signal
@@ -18642,23 +18708,23 @@ $E = 1 + 2/3 = 5/3$
 $$x(t) = [(t - 1)u(t - 1)] - [(t - 2)u(t - 2)] - [(t - 3)u(t - 3)] + [(t - 4)u(t - 4)]$$
 
 is
-', solution_md = '**Idea used:** first draw the signal from its ramps, then add the energies of its pieces (see *Basic signals: step, ramp, impulse, exponential → Worked example 4* for the shape and *Energy and power signals → Worked example 3* for the energy).
+', solution_md = '**Answer: (D) 5/3.**
 
-```example Working
-:::given four shifted ramps
-:::find the energy
-:::step Shape: slope +1 from 1 to 2, 0 from 2 to 3, −1 from 3 to 4.
-a trapezoid: ramp 0 → 1, flat at 1 for 1 s, ramp 1 → 0
-:::step Energy of the flat part. $\fx{A^2T}$
-$1^2 \times 1 = 1$
-:::step Energy of each ramp (0 to 1 in 1 s). $\fx{A^2T/3}$
-$1^2 \times 1/3 = 1/3$ each, two ramps: $2/3$
-:::step Add.
-$E = 1 + 2/3 = 5/3$
-:::answer $\ans{E = 5/3}$
+### The idea
+Four ramps, but the signal is a simple roof with a flat top: up from 1 to 2, flat 1 from 2 to 3, down from 3 to 4. First draw, then reckon.
+
+### This question, step by step
+1. A slope from 0 to 1 in one second: energy $\dfrac13$
+2. Flat part: 1
+3. $\dfrac13+1+\dfrac13 = \dfrac53$. Option **(D)**.
+
+### Why not the others
+- 2 (the area) is the trap: forgets to square.
+- **(C)** only one slope. **(B)**, **(A)** the flat part too long.
+
+```remember
+**Triangle side: $\dfrac{h^2\times\text{length}}{3}$. Box: $h^2\times$ length.**
 ```
-
-**Answer: (D).** *(Official GATE 2018 key.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2018-39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '39', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -18684,43 +18750,39 @@ $E = 1 + 2/3 = 5/3$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'If the energy of a continuous-time signal $x(t)$ is $E$ and the energy of the signal $2x(2t - 1)$ is $cE$, then $c$ is (rounded off to 1 decimal place).', 'If the energy of a continuous-time signal $x(t)$ is $E$ and the energy of the signal $2x(2t - 1)$ is $cE$, then $c$ is _____ (rounded off to 1 decimal place).
-', '**Idea used:** energy of $A\,x(at + b)$ is $\dfrac{A^2}{|a|}E$ (see *Energy and power signals → Worked example 4*, which is this question).
+', '**Answer: (C) 2.0.**
 
-```example Working
-:::given $A = 2$, $a = 2$, $b = -1$
-:::find $c$
-:::step Shift: no change.
-$E$
-:::step Squeeze by 2: energy halves.
-$E/2$
-:::step Values doubled: energy × 4.
-$4 \times E/2 = 2E$
-:::answer $\ans{c = 2.0}$
+### The idea
+Three changes, one after the other. Shift: energy the same. Squeezed to half the time: half the energy. Double height: four times the energy.
+
+### This question
+$\dfrac{4}{2} = 2$. Option **(C)**.
+
+### Why not the others
+- **(B) 1** thinks double height and half time cancel. The great trap: height counts **squared**.
+- **(D)** forgets the squeezing. **(A)** the height.
+
+```remember
+**$Ax(at+b)$: energy × $\dfrac{A^2}{|a|}$.** The $b$ never matters.
 ```
-
-**Check by substitution:** $\int [2x(2t - 1)]^2 dt$; put $\tau = 2t - 1$, $dt = d\tau/2$: $4 \times \tfrac12\int x^2(\tau)\,d\tau = 2E$. ✓
-
-**Answer: 2.0.** *(Our solution; the official key is not in the dump yet.)*
 ', 'READY', 'NAT', 1.95, 2.05, 2, 'UNVERIFIED', 'gate-2024-53', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If the energy of a continuous-time signal $x(t)$ is $E$ and the energy of the signal $2x(2t - 1)$ is $cE$, then $c$ is (rounded off to 1 decimal place).'), stem_md = 'If the energy of a continuous-time signal $x(t)$ is $E$ and the energy of the signal $2x(2t - 1)$ is $cE$, then $c$ is _____ (rounded off to 1 decimal place).
-', solution_md = '**Idea used:** energy of $A\,x(at + b)$ is $\dfrac{A^2}{|a|}E$ (see *Energy and power signals → Worked example 4*, which is this question).
+', solution_md = '**Answer: (C) 2.0.**
 
-```example Working
-:::given $A = 2$, $a = 2$, $b = -1$
-:::find $c$
-:::step Shift: no change.
-$E$
-:::step Squeeze by 2: energy halves.
-$E/2$
-:::step Values doubled: energy × 4.
-$4 \times E/2 = 2E$
-:::answer $\ans{c = 2.0}$
+### The idea
+Three changes, one after the other. Shift: energy the same. Squeezed to half the time: half the energy. Double height: four times the energy.
+
+### This question
+$\dfrac{4}{2} = 2$. Option **(C)**.
+
+### Why not the others
+- **(B) 1** thinks double height and half time cancel. The great trap: height counts **squared**.
+- **(D)** forgets the squeezing. **(A)** the height.
+
+```remember
+**$Ax(at+b)$: energy × $\dfrac{A^2}{|a|}$.** The $b$ never matters.
 ```
-
-**Check by substitution:** $\int [2x(2t - 1)]^2 dt$; put $\tau = 2t - 1$, $dt = d\tau/2$: $4 \times \tfrac12\int x^2(\tau)\,d\tau = 2E$. ✓
-
-**Answer: 2.0.** *(Our solution; the official key is not in the dump yet.)*
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.95, nat_max = 2.05, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '53', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -18746,23 +18808,39 @@ $4 \times E/2 = 2E$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The energy contained of the signal $x(t) = e^{-2t}u(t)$ is', 'The energy contained of the signal $x(t) = e^{-2t}u(t)$ is
-', '**Idea used:** $E = \int x^2\,dt$; for $e^{-at}u(t)$, $E = 1/2a$ (see *Energy and power signals → Worked example 1*, which is this signal).
+', '**Answer: (C) $\dfrac14$.**
 
-$E = \int_0^{\infty} e^{-4t}\,dt = \dfrac14$.
+### The idea
+Energy = area under the **square**. The square of $e^{-2t}$ is $e^{-4t}$. The area under $e^{-4t}$ is $\dfrac14$.
 
-**Trap:** integrating $e^{-2t}$ instead of its square gives $\tfrac12$ (option A).
+### This question
+Option **(C)**.
 
-**Answer: (C).** *(Our solution; check with the UPSC key when available.)*
+### Why not the others
+- **(A) ½** forgets to square. The great trap.
+- **(B)**, **(D)** upside down.
+
+```remember
+**$e^{-at}u(t)$: energy $\dfrac{1}{2a}$.** With an amplitude $A$: times $A^2$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2023-137', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The energy contained of the signal $x(t) = e^{-2t}u(t)$ is'), stem_md = 'The energy contained of the signal $x(t) = e^{-2t}u(t)$ is
-', solution_md = '**Idea used:** $E = \int x^2\,dt$; for $e^{-at}u(t)$, $E = 1/2a$ (see *Energy and power signals → Worked example 1*, which is this signal).
+', solution_md = '**Answer: (C) $\dfrac14$.**
 
-$E = \int_0^{\infty} e^{-4t}\,dt = \dfrac14$.
+### The idea
+Energy = area under the **square**. The square of $e^{-2t}$ is $e^{-4t}$. The area under $e^{-4t}$ is $\dfrac14$.
 
-**Trap:** integrating $e^{-2t}$ instead of its square gives $\tfrac12$ (option A).
+### This question
+Option **(C)**.
 
-**Answer: (C).** *(Our solution; check with the UPSC key when available.)*
+### Why not the others
+- **(A) ½** forgets to square. The great trap.
+- **(B)**, **(D)** upside down.
+
+```remember
+**$e^{-at}u(t)$: energy $\dfrac{1}{2a}$.** With an amplitude $A$: times $A^2$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2023-137', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2023'), '137', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -18795,14 +18873,20 @@ $E = \int_0^{\infty} e^{-4t}\,dt = \dfrac14$.
 4. All finite periodic signals are power signals.
 
 Which of the above statements are correct?
-', '**Idea used:** definitions of energy and power signals (see *Energy and power signals → Where the formulas come from*).
+', '**Answer: (A) 1, 2, 3 and 4.**
 
-1. True: $P = \lim \frac{1}{2T}\int_{-T}^{T}x^2$ is the energy in the window divided by its length.
-2. True: finite energy divided by an endless time gives 0.
-3. True (for non-zero power): energy = power × endless time = ∞.
-4. True: a periodic signal has the same energy in every period, so its average power is the energy of one period ÷ the period, finite (and non-zero unless the signal is zero).
+### The idea
+**Energy** = the whole amount, **power** = amount per time. A one-time gift has energy, but spread over all eternity no power. A salary for ever has power, and an endless sum.
 
-**Answer: (A).** *(Our solution; check with the UPSC key when available.)*
+### This question
+1 ✓ (energy per time). 2 ✓ (finite ÷ ∞ = 0). 3 ✓ (power × ∞). 4 ✓ (every period brings the same). Option **(A)**.
+
+### Why not the others
+Each doubts a true sentence. **(C)** doubts 1: the trap.
+
+```remember
+**Energy signal: E finite, P = 0. Power signal: P finite, E = ∞. Never both.** Neither: the ramp.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2021-135', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following statements regarding power of a continuous-time and discrete-time signals: 1. Power is the time average of energy. 2. A signal with...'), stem_md = 'Consider the following statements regarding power of a continuous-time and discrete-time signals:
@@ -18813,14 +18897,20 @@ Which of the above statements are correct?
 4. All finite periodic signals are power signals.
 
 Which of the above statements are correct?
-', solution_md = '**Idea used:** definitions of energy and power signals (see *Energy and power signals → Where the formulas come from*).
+', solution_md = '**Answer: (A) 1, 2, 3 and 4.**
 
-1. True: $P = \lim \frac{1}{2T}\int_{-T}^{T}x^2$ is the energy in the window divided by its length.
-2. True: finite energy divided by an endless time gives 0.
-3. True (for non-zero power): energy = power × endless time = ∞.
-4. True: a periodic signal has the same energy in every period, so its average power is the energy of one period ÷ the period, finite (and non-zero unless the signal is zero).
+### The idea
+**Energy** = the whole amount, **power** = amount per time. A one-time gift has energy, but spread over all eternity no power. A salary for ever has power, and an endless sum.
 
-**Answer: (A).** *(Our solution; check with the UPSC key when available.)*
+### This question
+1 ✓ (energy per time). 2 ✓ (finite ÷ ∞ = 0). 3 ✓ (power × ∞). 4 ✓ (every period brings the same). Option **(A)**.
+
+### Why not the others
+Each doubts a true sentence. **(C)** doubts 1: the trap.
+
+```remember
+**Energy signal: E finite, P = 0. Power signal: P finite, E = ∞. Never both.** Neither: the ramp.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2021-135', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2021'), '135', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20006,51 +20096,45 @@ Any straight line from 0 to $A$, up or down: mean square $\dfrac{A^2}{3}$. Half 
     VALUES (subj, tid, 'NUMERICAL', 'The mean square value of the given periodic waveform $f(t)$ is', 'The mean square value of the given periodic waveform $f(t)$ is _______
 
 ![f(t) is 4 from −0.3 to 0.7, −2 from 0.7 to 2.7, 0 from 2.7 to 3.7, then 4 again from 3.7 to 4.7 and so on (it is −2 from −3.3 to −1.3 and 0 from −1.3 to −0.3)](fig:q-gate2017-s2-23)
-', '**Idea used:** mean square of flat pieces = $\sum (\text{level}^2 \times \text{fraction of period})$ (see *Average and RMS values of waveforms → The piece-by-piece method*).
+', '**Answer: (C) 6.**
 
-```example Working
-:::given levels 4 (1 s), −2 (2 s), 0 (1 s)
-:::find the mean square
-:::step Period: from −0.3 to 3.7.
-$T = 3.7 - (-0.3) = 4$ s
-:::step Area under $f^2$ in one period.
-$4^2 \times 1 = 16$
-$(-2)^2 \times 2 = 8$
-$0^2 \times 1 = 0$
-total $= 24$
-:::step Divide by the period.
-$24/4 = 6$
-:::answer $\ans{\text{mean square} = 6}$ (RMS $= \sqrt6 \approx 2.45$)
+### The idea
+*Mean square*: square each level, weigh it with the time it stands, divide by the period.
+
+### This question, step by step
+1. Period: from −0.3 to 3.7: 4 s
+2. $16\times1+4\times2+0\times1 = 24$
+3. $\dfrac{24}{4} = 6$. Option **(C)**.
+
+### Why not the others
+- **(A) 4** forgets the negative part. The great trap: squared it counts as plus.
+- **(D) 8** divides by 3 (forgets the pause). **(B)** no.
+
+```remember
+**Pauses count in the period.** And no root here: *mean square*, not r.m.s. ($\sqrt6 = 2.45$).
 ```
-
-**Trap:** the question asks for the **mean square**, not the RMS; do not take the square root.
-
-**Answer: 6.** *(Our solution; the official key is not in the dump yet.)*
 ', 'READY', 'NAT', 6, 6, 2, 'UNVERIFIED', 'gate-2017-s2-23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The mean square value of the given periodic waveform $f(t)$ is'), stem_md = 'The mean square value of the given periodic waveform $f(t)$ is _______
 
 ![f(t) is 4 from −0.3 to 0.7, −2 from 0.7 to 2.7, 0 from 2.7 to 3.7, then 4 again from 3.7 to 4.7 and so on (it is −2 from −3.3 to −1.3 and 0 from −1.3 to −0.3)](fig:q-gate2017-s2-23)
-', solution_md = '**Idea used:** mean square of flat pieces = $\sum (\text{level}^2 \times \text{fraction of period})$ (see *Average and RMS values of waveforms → The piece-by-piece method*).
+', solution_md = '**Answer: (C) 6.**
 
-```example Working
-:::given levels 4 (1 s), −2 (2 s), 0 (1 s)
-:::find the mean square
-:::step Period: from −0.3 to 3.7.
-$T = 3.7 - (-0.3) = 4$ s
-:::step Area under $f^2$ in one period.
-$4^2 \times 1 = 16$
-$(-2)^2 \times 2 = 8$
-$0^2 \times 1 = 0$
-total $= 24$
-:::step Divide by the period.
-$24/4 = 6$
-:::answer $\ans{\text{mean square} = 6}$ (RMS $= \sqrt6 \approx 2.45$)
+### The idea
+*Mean square*: square each level, weigh it with the time it stands, divide by the period.
+
+### This question, step by step
+1. Period: from −0.3 to 3.7: 4 s
+2. $16\times1+4\times2+0\times1 = 24$
+3. $\dfrac{24}{4} = 6$. Option **(C)**.
+
+### Why not the others
+- **(A) 4** forgets the negative part. The great trap: squared it counts as plus.
+- **(D) 8** divides by 3 (forgets the pause). **(B)** no.
+
+```remember
+**Pauses count in the period.** And no root here: *mean square*, not r.m.s. ($\sqrt6 = 2.45$).
 ```
-
-**Trap:** the question asks for the **mean square**, not the RMS; do not take the square root.
-
-**Answer: 6.** *(Our solution; the official key is not in the dump yet.)*
 ', status = 'READY', answer_type = 'NAT', nat_min = 6, nat_max = 6, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2017-s2-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '23', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20249,61 +20333,47 @@ Average and r.m.s. scale with $k$. **Power** scales with $k^2$. Adding a dc leve
     VALUES (subj, tid, 'NUMERICAL', 'The waveform shown in solid line is obtained by clipping a full-wave rectified sinusoid (shown dashed). The ratio of the RMS value of the full-wave...', 'The waveform shown in solid line is obtained by clipping a full-wave rectified sinusoid (shown dashed). The ratio of the RMS value of the full-wave rectified waveform to the RMS value of the clipped waveform is _____. (Round off to 2 decimal places.)
 
 ![A full-wave rectified sine of peak Vm (dashed) clipped flat at 0.707 Vm between ωt = π/4 and 3π/4 in each half cycle (solid)](fig:q-gate2021-48)
-', '**Idea used:** RMS from pieces of a sine, using $\sin^2\theta = \dfrac{1 - \cos2\theta}{2}$ (see *Average and RMS values of waveforms → Worked example 4*).
+', '**Answer: (B) 1.21.**
 
-The period is $\pi$. On $(0, \pi/4)$ and $(3\pi/4, \pi)$ the wave is $V_m\sin\theta$; on $(\pi/4, 3\pi/4)$ it is flat at $0.707V_m = V_m/\sqrt2$.
+### The idea
+The mean square of a full sine is ½. The clipped one loses its hilltops: in the middle half of the time it stands flat at $\sin^2 = \tfrac12$. Reckon its mean square and compare.
 
-```example Working
-:::given full-wave rectified sine, clipped at $V_m/\sqrt2$
-:::find $\dfrac{V_{\text{rms, full}}}{V_{\text{rms, clipped}}}$
-:::step RMS of the full-wave rectified sine (same as a sine).
-$V_m/\sqrt2$, mean square $V_m^2/2 = 0.5V_m^2$
-:::step Area under $\sin^2$ from 0 to $\pi/4$. $\fx{\int\sin^2 = \tfrac{\theta}{2} - \tfrac{\sin2\theta}{4}}$
-$\tfrac{\pi}{8} - \tfrac{\sin(\pi/2)}{4} = \tfrac{\pi}{8} - \tfrac14$
-two sine pieces: $2 \times (\tfrac{\pi}{8} - \tfrac14) = \tfrac{\pi}{4} - \tfrac12$ (times $V_m^2$)
-:::step Area under the flat part: height² × width.
-$\tfrac{V_m^2}{2} \times \tfrac{\pi}{2} = \tfrac{\pi}{4}V_m^2$
-:::step Mean square of the clipped wave (divide by the period $\pi$).
-$\left(\tfrac{\pi}{4} - \tfrac12 + \tfrac{\pi}{4}\right)V_m^2 \div \pi = \left(\tfrac{\pi}{2} - \tfrac12\right)\tfrac{V_m^2}{\pi}$
-$= \left(0.5 - \tfrac{1}{2\pi}\right)V_m^2 = (0.5 - 0.159)V_m^2 = 0.341V_m^2$
-:::step Ratio of the RMS values.
-$\sqrt{0.5/0.341} = \sqrt{1.467} \approx 1.21$
-:::answer $\ans{\approx 1.21}$
+### This question, step by step
+1. Period $\pi$. Flat part: length $\dfrac\pi2$, height ½: area $\dfrac\pi4 = 0.785$
+2. The two flanks: $2\left(\dfrac\pi8-\dfrac14\right) = 0.285$
+3. Mean: $\dfrac{1.07}{\pi} = 0.341$
+4. $\sqrt{\dfrac{0.5}{0.341}} = 1.21$. Option **(B)**.
+
+### Why not the others
+- **(D) 0.83** upside down. The great trap: the question says full : clipped.
+- **(A)** no loss. **(C)** $\sqrt2$, only the peaks.
+
+```remember
+$\int_0^{\pi/4}\sin^2 = \dfrac\pi8-\dfrac14$. Clipping lowers, so the ratio must be above 1, but below 1.41.
 ```
-
-**Sense check:** clipping removes only the tops, so the clipped RMS is a little below the full one; the ratio is a little above 1. ✓
-
-**Answer: 1.21.** *(Our solution; the official key is not in the dump yet.)*
 ', 'READY', 'NAT', 1.2, 1.22, 3, 'UNVERIFIED', 'gate-2021-48', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The waveform shown in solid line is obtained by clipping a full-wave rectified sinusoid (shown dashed). The ratio of the RMS value of the full-wave...'), stem_md = 'The waveform shown in solid line is obtained by clipping a full-wave rectified sinusoid (shown dashed). The ratio of the RMS value of the full-wave rectified waveform to the RMS value of the clipped waveform is _____. (Round off to 2 decimal places.)
 
 ![A full-wave rectified sine of peak Vm (dashed) clipped flat at 0.707 Vm between ωt = π/4 and 3π/4 in each half cycle (solid)](fig:q-gate2021-48)
-', solution_md = '**Idea used:** RMS from pieces of a sine, using $\sin^2\theta = \dfrac{1 - \cos2\theta}{2}$ (see *Average and RMS values of waveforms → Worked example 4*).
+', solution_md = '**Answer: (B) 1.21.**
 
-The period is $\pi$. On $(0, \pi/4)$ and $(3\pi/4, \pi)$ the wave is $V_m\sin\theta$; on $(\pi/4, 3\pi/4)$ it is flat at $0.707V_m = V_m/\sqrt2$.
+### The idea
+The mean square of a full sine is ½. The clipped one loses its hilltops: in the middle half of the time it stands flat at $\sin^2 = \tfrac12$. Reckon its mean square and compare.
 
-```example Working
-:::given full-wave rectified sine, clipped at $V_m/\sqrt2$
-:::find $\dfrac{V_{\text{rms, full}}}{V_{\text{rms, clipped}}}$
-:::step RMS of the full-wave rectified sine (same as a sine).
-$V_m/\sqrt2$, mean square $V_m^2/2 = 0.5V_m^2$
-:::step Area under $\sin^2$ from 0 to $\pi/4$. $\fx{\int\sin^2 = \tfrac{\theta}{2} - \tfrac{\sin2\theta}{4}}$
-$\tfrac{\pi}{8} - \tfrac{\sin(\pi/2)}{4} = \tfrac{\pi}{8} - \tfrac14$
-two sine pieces: $2 \times (\tfrac{\pi}{8} - \tfrac14) = \tfrac{\pi}{4} - \tfrac12$ (times $V_m^2$)
-:::step Area under the flat part: height² × width.
-$\tfrac{V_m^2}{2} \times \tfrac{\pi}{2} = \tfrac{\pi}{4}V_m^2$
-:::step Mean square of the clipped wave (divide by the period $\pi$).
-$\left(\tfrac{\pi}{4} - \tfrac12 + \tfrac{\pi}{4}\right)V_m^2 \div \pi = \left(\tfrac{\pi}{2} - \tfrac12\right)\tfrac{V_m^2}{\pi}$
-$= \left(0.5 - \tfrac{1}{2\pi}\right)V_m^2 = (0.5 - 0.159)V_m^2 = 0.341V_m^2$
-:::step Ratio of the RMS values.
-$\sqrt{0.5/0.341} = \sqrt{1.467} \approx 1.21$
-:::answer $\ans{\approx 1.21}$
+### This question, step by step
+1. Period $\pi$. Flat part: length $\dfrac\pi2$, height ½: area $\dfrac\pi4 = 0.785$
+2. The two flanks: $2\left(\dfrac\pi8-\dfrac14\right) = 0.285$
+3. Mean: $\dfrac{1.07}{\pi} = 0.341$
+4. $\sqrt{\dfrac{0.5}{0.341}} = 1.21$. Option **(B)**.
+
+### Why not the others
+- **(D) 0.83** upside down. The great trap: the question says full : clipped.
+- **(A)** no loss. **(C)** $\sqrt2$, only the peaks.
+
+```remember
+$\int_0^{\pi/4}\sin^2 = \dfrac\pi8-\dfrac14$. Clipping lowers, so the ratio must be above 1, but below 1.41.
 ```
-
-**Sense check:** clipping removes only the tops, so the clipped RMS is a little below the full one; the ratio is a little above 1. ✓
-
-**Answer: 1.21.** *(Our solution; the official key is not in the dump yet.)*
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.2, nat_max = 1.22, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2021-48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '48', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20360,23 +20430,21 @@ $\sqrt{0.5/0.341} = \sqrt{1.467} \approx 1.21$
 $$x(t) = 1 + 2\cos 2\pi t + 2\cos 4\pi t + 2\cos 6\pi t$$
 
 The mean square value of $x(t)$ over one period is _____ (rounded off to the nearest integer).
-', '**Idea used:** DC plus sinusoids of different frequencies: the mean squares add (see *Average and RMS values of waveforms → DC plus sinusoids*).
+', '**Answer: (C) 7.**
 
-```example Working
-:::given DC 1; three cosines of peak 2 at different frequencies (1, 2 and 3 Hz)
-:::find the mean square
-:::step DC part.
-$1^2 = 1$
-:::step Each cosine. $\fx{A^2/2}$
-$2^2/2 = 2$, three of them: $3 \times 2 = 6$
-:::step Add.
-$1 + 6 = 7$
-:::answer $\ans{7}$
+### The idea
+Waves of different frequency do not disturb each other: their mean squares simply add. DC counts in full, a cosine with half of its peak squared.
+
+### This question
+$1+\dfrac42+\dfrac42+\dfrac42 = 7$. Option **(C)**.
+
+### Why not the others
+- **(D) 13** forgets the halves. The great trap.
+- **(B) 4** forgets the squares. **(A)** no.
+
+```remember
+**In $c_k$ words (Parseval):** seven coefficients of 1 each (−3 to 3): sum 7. Neat.
 ```
-
-**Trap:** squaring the peak sum $(1 + 2 + 2 + 2)^2 = 49$ uses the value at $t = 0$ only, not the average.
-
-**Answer: 7.** *(Our solution; the official key is not in the dump yet.)*
 ', 'READY', 'NAT', 7, 7, 2, 'UNVERIFIED', 'gate-2025-30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A continuous time periodic signal $x(t)$ is $$x(t) = 1 + 2\cos 2\pi t + 2\cos 4\pi t + 2\cos 6\pi t$$ The mean square value of $x(t)$ over one period is...'), stem_md = 'A continuous time periodic signal $x(t)$ is
@@ -20384,23 +20452,21 @@ $1 + 6 = 7$
 $$x(t) = 1 + 2\cos 2\pi t + 2\cos 4\pi t + 2\cos 6\pi t$$
 
 The mean square value of $x(t)$ over one period is _____ (rounded off to the nearest integer).
-', solution_md = '**Idea used:** DC plus sinusoids of different frequencies: the mean squares add (see *Average and RMS values of waveforms → DC plus sinusoids*).
+', solution_md = '**Answer: (C) 7.**
 
-```example Working
-:::given DC 1; three cosines of peak 2 at different frequencies (1, 2 and 3 Hz)
-:::find the mean square
-:::step DC part.
-$1^2 = 1$
-:::step Each cosine. $\fx{A^2/2}$
-$2^2/2 = 2$, three of them: $3 \times 2 = 6$
-:::step Add.
-$1 + 6 = 7$
-:::answer $\ans{7}$
+### The idea
+Waves of different frequency do not disturb each other: their mean squares simply add. DC counts in full, a cosine with half of its peak squared.
+
+### This question
+$1+\dfrac42+\dfrac42+\dfrac42 = 7$. Option **(C)**.
+
+### Why not the others
+- **(D) 13** forgets the halves. The great trap.
+- **(B) 4** forgets the squares. **(A)** no.
+
+```remember
+**In $c_k$ words (Parseval):** seven coefficients of 1 each (−3 to 3): sum 7. Neat.
 ```
-
-**Trap:** squaring the peak sum $(1 + 2 + 2 + 2)^2 = 49$ uses the value at $t = 0$ only, not the average.
-
-**Answer: 7.** *(Our solution; the official key is not in the dump yet.)*
 ', status = 'READY', answer_type = 'NAT', nat_min = 7, nat_max = 7, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '30', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20428,21 +20494,41 @@ $1 + 6 = 7$
     VALUES (subj, tid, 'THEORY', 'The response of the system $y(n) = x(n)$ to the following input signal $$x(n) = \begin{cases} |n|, & -3 \le n \le 3 \\ 0, & \text{otherwise} \end{cases}$$', 'The response of the system $y(n) = x(n)$ to the following input signal
 
 $$x(n) = \begin{cases} |n|, & -3 \le n \le 3 \\ 0, & \text{otherwise} \end{cases}$$
-', '**Idea used:** reading an input-output relation (see *Signals and systems: the words → What a system is*).
+', '**Answer: (B) Is exactly same as the input.**
 
-$y(n) = x(n)$ is the **identity** system: every output sample equals the input sample at the same $n$. So for this input, $y(n) = \{3, 2, 1, 0, 1, 2, 3\}$ for $n = -3$ to $3$, exactly the input, with no delay or lead. (A delay would be $y(n) = x(n - 1)$, a lead $y(n) = x(n + 1)$.)
+### The idea
+$y(n) = x(n)$ is a piece of wire: what goes in comes out, at once.
 
-**Answer: (B).** *(Our solution; check with the UPSC key when available.)*
+### This question
+$\{3,2,1,0,1,2,3\}$ in, the same out. Option **(B)**.
+
+### Why not the others
+- **(A)** would be $x(n-1)$. **(C)** $x(n+1)$.
+- **(D)** sounds deep, but the rule is the same for every signal. The trap.
+
+```remember
+**Identity system: $h(n) = \delta(n)$.** The long input is only there to frighten.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2019-87', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The response of the system $y(n) = x(n)$ to the following input signal $$x(n) = \begin{cases} |n|, & -3 \le n \le 3 \\ 0, & \text{otherwise} \end{cases}$$'), stem_md = 'The response of the system $y(n) = x(n)$ to the following input signal
 
 $$x(n) = \begin{cases} |n|, & -3 \le n \le 3 \\ 0, & \text{otherwise} \end{cases}$$
-', solution_md = '**Idea used:** reading an input-output relation (see *Signals and systems: the words → What a system is*).
+', solution_md = '**Answer: (B) Is exactly same as the input.**
 
-$y(n) = x(n)$ is the **identity** system: every output sample equals the input sample at the same $n$. So for this input, $y(n) = \{3, 2, 1, 0, 1, 2, 3\}$ for $n = -3$ to $3$, exactly the input, with no delay or lead. (A delay would be $y(n) = x(n - 1)$, a lead $y(n) = x(n + 1)$.)
+### The idea
+$y(n) = x(n)$ is a piece of wire: what goes in comes out, at once.
 
-**Answer: (B).** *(Our solution; check with the UPSC key when available.)*
+### This question
+$\{3,2,1,0,1,2,3\}$ in, the same out. Option **(B)**.
+
+### Why not the others
+- **(A)** would be $x(n-1)$. **(C)** $x(n+1)$.
+- **(D)** sounds deep, but the rule is the same for every signal. The trap.
+
+```remember
+**Identity system: $h(n) = \delta(n)$.** The long input is only there to frighten.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2019-87', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2019'), '87', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20472,13 +20558,25 @@ $y(n) = x(n)$ is the **identity** system: every output sample equals the input s
 $$y(t) = \int_{-\infty}^{-2t} x(\tau)\,d\tau$$
 
 The system will be
-', '**Idea used:** tests for causality, time invariance and stability (see *Properties of systems*, Worked example 1 is this system''s causality).
+', '**Answer: (D) non-causal, time-variant and unstable.**
 
-- **Causal?** At $t = -1$ the upper limit is $+2$: $y(-1)$ needs future input. **Non-causal.**
-- **Time-invariant?** The upper limit is $-2t$, not $t$ + constant: time is reversed and scaled. With $x$ delayed by $t_0$, $y$ becomes $\int_{-\infty}^{-2t - t_0}x$, but $y(t - t_0) = \int_{-\infty}^{-2t + 2t_0}x$; not equal. **Time-variant.**
-- **Stable?** Take $x = 1$ (bounded): $y = \int_{-\infty}^{-2t}1\,d\tau = \infty$. **Unstable** (like any integrator).
+### The idea
+Three tests with simple questions:
+- **Causal?** Put in a time and see whether the future is needed.
+- **Time-invariant?** Does the clock time matter, not only the delay?
+- **Stable?** Feed a constant 1.
 
-**Answer: (D).** *(Our solution; the official key is not in the dump yet.)*
+### This question, step by step
+1. $t = -1$: upper limit +2: future. Non-causal
+2. Limit $-2t$: time turned and squeezed. Time-variant
+3. Input 1: area endless. Unstable. Option **(D)**.
+
+### Why not the others
+**(A)**, **(B)** causal: true only for $t\ge0$. The great trap: try **negative** times too. **(C)** no.
+
+```remember
+**Only limit = $t$ (or $t$ − constant) is time-invariant.** Anything like $-2t$, $5t$, $t^2$ is not.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2008-29', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A system with input $x(t)$ and output $y(t)$ is defined by the input-output relation: $$y(t) = \int{-\infty}^{-2t} x(\tau)\,d\tau$$ The system will be'), stem_md = 'A system with input $x(t)$ and output $y(t)$ is defined by the input-output relation:
@@ -20486,13 +20584,25 @@ The system will be
 $$y(t) = \int_{-\infty}^{-2t} x(\tau)\,d\tau$$
 
 The system will be
-', solution_md = '**Idea used:** tests for causality, time invariance and stability (see *Properties of systems*, Worked example 1 is this system''s causality).
+', solution_md = '**Answer: (D) non-causal, time-variant and unstable.**
 
-- **Causal?** At $t = -1$ the upper limit is $+2$: $y(-1)$ needs future input. **Non-causal.**
-- **Time-invariant?** The upper limit is $-2t$, not $t$ + constant: time is reversed and scaled. With $x$ delayed by $t_0$, $y$ becomes $\int_{-\infty}^{-2t - t_0}x$, but $y(t - t_0) = \int_{-\infty}^{-2t + 2t_0}x$; not equal. **Time-variant.**
-- **Stable?** Take $x = 1$ (bounded): $y = \int_{-\infty}^{-2t}1\,d\tau = \infty$. **Unstable** (like any integrator).
+### The idea
+Three tests with simple questions:
+- **Causal?** Put in a time and see whether the future is needed.
+- **Time-invariant?** Does the clock time matter, not only the delay?
+- **Stable?** Feed a constant 1.
 
-**Answer: (D).** *(Our solution; the official key is not in the dump yet.)*
+### This question, step by step
+1. $t = -1$: upper limit +2: future. Non-causal
+2. Limit $-2t$: time turned and squeezed. Time-variant
+3. Input 1: area endless. Unstable. Option **(D)**.
+
+### Why not the others
+**(A)**, **(B)** causal: true only for $t\ge0$. The great trap: try **negative** times too. **(C)** no.
+
+```remember
+**Only limit = $t$ (or $t$ − constant) is time-invariant.** Anything like $-2t$, $5t$, $t^2$ is not.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2008-29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '29', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20595,21 +20705,39 @@ Option **(D)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The system represented by the input-output relationship $y(t) = \displaystyle\int{-\infty}^{5t} x(\tau)\,d\tau$, $t 0$ is', 'The system represented by the input-output relationship $y(t) = \displaystyle\int_{-\infty}^{5t} x(\tau)\,d\tau$, $t > 0$ is
-', '**Idea used:** tests for linearity and causality (see *Properties of systems → 2. Causality* and *3. Linearity*).
+', '**Answer: (B) Linear but not causal.**
 
-- **Linear:** $x$ appears to the first power inside an integral. Zero input gives zero output; scaling or adding inputs scales or adds outputs. **Linear.**
-- **Causal?** For $t > 0$, $5t > t$. Example: $y(1)$ needs $x$ up to $\tau = 5$. **Not causal.**
+### The idea
+Adding and scaling pass through an integral untouched: **linear**. Causal: at time 1 the output needs $x$ up to time 5. But at time 1 no one knows it yet.
 
-**Answer: (B).** *(Our solution; the official key is not in the dump yet.)*
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A)** overlooks the 5. The great trap: an integral from $-\infty$ looks like *past only*.
+- **(C)**, **(D)** nonlinear: $x$ is neither squared nor has it a constant beside it.
+
+```remember
+**Linear: no $x^2$, no $|x|$, no + 3. Causal: nothing in the $x$ later than $t$.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The system represented by the input-output relationship $y(t) = \displaystyle\int{-\infty}^{5t} x(\tau)\,d\tau$, $t 0$ is'), stem_md = 'The system represented by the input-output relationship $y(t) = \displaystyle\int_{-\infty}^{5t} x(\tau)\,d\tau$, $t > 0$ is
-', solution_md = '**Idea used:** tests for linearity and causality (see *Properties of systems → 2. Causality* and *3. Linearity*).
+', solution_md = '**Answer: (B) Linear but not causal.**
 
-- **Linear:** $x$ appears to the first power inside an integral. Zero input gives zero output; scaling or adding inputs scales or adds outputs. **Linear.**
-- **Causal?** For $t > 0$, $5t > t$. Example: $y(1)$ needs $x$ up to $\tau = 5$. **Not causal.**
+### The idea
+Adding and scaling pass through an integral untouched: **linear**. Causal: at time 1 the output needs $x$ up to time 5. But at time 1 no one knows it yet.
 
-**Answer: (B).** *(Our solution; the official key is not in the dump yet.)*
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A)** overlooks the 5. The great trap: an integral from $-\infty$ looks like *past only*.
+- **(C)**, **(D)** nonlinear: $x$ is neither squared nor has it a constant beside it.
+
+```remember
+**Linear: no $x^2$, no $|x|$, no + 3. Causal: nothing in the $x$ later than $t$.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '4', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20635,21 +20763,39 @@ Option **(D)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The input $x(t)$ and output $y(t)$ of a system are related as $y(t) = \displaystyle\int{-\infty}^{t} x(\tau)\cos(3\tau)\,d\tau$. The system is', 'The input $x(t)$ and output $y(t)$ of a system are related as $y(t) = \displaystyle\int_{-\infty}^{t} x(\tau)\cos(3\tau)\,d\tau$. The system is
-', '**Idea used:** a weight tied to clock time makes a system time-varying; an integrator is unstable (see *Properties of systems → 4. Time invariance* and *5. Stability*).
+', '**Answer: (D) not time-invariant and not stable.**
 
-- **Time-invariant?** Delay the input: $\int_{-\infty}^{t}x(\tau - t_0)\cos(3\tau)\,d\tau$; put $\sigma = \tau - t_0$: $\int_{-\infty}^{t - t_0}x(\sigma)\cos(3\sigma + 3t_0)\,d\sigma$. The delayed output is $\int_{-\infty}^{t - t_0}x(\sigma)\cos(3\sigma)\,d\sigma$. The weights differ ($\cos(3\sigma + 3t_0) \ne \cos 3\sigma$). **Not time-invariant.**
-- **Stable?** Take the bounded input $x(t) = \cos 3t$: the integrand is $\cos^2 3\tau = \tfrac12 + \tfrac12\cos6\tau$, whose running integral grows like $t/2$ without limit. **Not stable.**
+### The idea
+$\cos3\tau$ is a weight tied to the wall clock: whether the input comes now or a second later makes a difference. So not time-invariant. Stable? Look for a bounded input that lets the integral grow for ever.
 
-**Answer: (D).** *(Official GATE 2012 key.)*
+### This question
+Take $x = \cos3\tau$. Then $\cos^2$ is under the integral: always plus, grows endlessly. Unstable. Option **(D)**.
+
+### Why not the others
+- **(B)** the great trap: with $x = 1$ the output stays bounded, and one thinks it is stable. **One** bad input is enough.
+- **(A)**, **(C)** no.
+
+```remember
+**The meanest input is one that beats in time with the weight** (resonance).
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2012-44', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The input $x(t)$ and output $y(t)$ of a system are related as $y(t) = \displaystyle\int{-\infty}^{t} x(\tau)\cos(3\tau)\,d\tau$. The system is'), stem_md = 'The input $x(t)$ and output $y(t)$ of a system are related as $y(t) = \displaystyle\int_{-\infty}^{t} x(\tau)\cos(3\tau)\,d\tau$. The system is
-', solution_md = '**Idea used:** a weight tied to clock time makes a system time-varying; an integrator is unstable (see *Properties of systems → 4. Time invariance* and *5. Stability*).
+', solution_md = '**Answer: (D) not time-invariant and not stable.**
 
-- **Time-invariant?** Delay the input: $\int_{-\infty}^{t}x(\tau - t_0)\cos(3\tau)\,d\tau$; put $\sigma = \tau - t_0$: $\int_{-\infty}^{t - t_0}x(\sigma)\cos(3\sigma + 3t_0)\,d\sigma$. The delayed output is $\int_{-\infty}^{t - t_0}x(\sigma)\cos(3\sigma)\,d\sigma$. The weights differ ($\cos(3\sigma + 3t_0) \ne \cos 3\sigma$). **Not time-invariant.**
-- **Stable?** Take the bounded input $x(t) = \cos 3t$: the integrand is $\cos^2 3\tau = \tfrac12 + \tfrac12\cos6\tau$, whose running integral grows like $t/2$ without limit. **Not stable.**
+### The idea
+$\cos3\tau$ is a weight tied to the wall clock: whether the input comes now or a second later makes a difference. So not time-invariant. Stable? Look for a bounded input that lets the integral grow for ever.
 
-**Answer: (D).** *(Official GATE 2012 key.)*
+### This question
+Take $x = \cos3\tau$. Then $\cos^2$ is under the integral: always plus, grows endlessly. Unstable. Option **(D)**.
+
+### Why not the others
+- **(B)** the great trap: with $x = 1$ the output stays bounded, and one thinks it is stable. **One** bad input is enough.
+- **(A)**, **(C)** no.
+
+```remember
+**The meanest input is one that beats in time with the weight** (resonance).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2012-44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '44', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20679,12 +20825,21 @@ Option **(D)**.
 $$y(t) = x(t)\cos(t)$$
 
 This system is
-', '**Idea used:** multiplying by a function of time keeps linearity but breaks time invariance (see *Properties of systems → 3. Linearity* and *4. Time invariance*).
+', '**Answer: (C) linear and time-varying.**
 
-- **Linear:** $a x_1 + b x_2 \to (a x_1 + b x_2)\cos t = a y_1 + b y_2$. ✓
-- **Time-varying:** a delayed input gives $x(t - t_0)\cos t$, but the delayed output is $x(t - t_0)\cos(t - t_0)$. Different. (It is an AM modulator: what it does depends on the clock.)
+### The idea
+Linear asks: is $x$ treated fairly (sum, factor)? Time-invariant asks: does the clock have a say? Here $x$ is only multiplied: linear. But the factor $\cos t$ depends on the clock.
 
-**Answer: (C).** *(Official GATE 2016 key.)*
+### This question
+Input at $t=0$: times 1. The same input at $t = 90°$: times 0. Different. Option **(C)**.
+
+### Why not the others
+- **(D)**, **(B)** *cos is not a line, so non-linear*: the great trap. The cosine is of $t$, not of $x$.
+- **(A)** no.
+
+```remember
+**$\cos(t)\,x$: linear, varying. $\cos(x)$: non-linear, invariant.** That is an AM modulator.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2016-s1-q8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider a continuous-time system with input $x(t)$ and output $y(t)$ given by $$y(t) = x(t)\cos(t)$$ This system is'), stem_md = 'Consider a continuous-time system with input $x(t)$ and output $y(t)$ given by
@@ -20692,12 +20847,21 @@ This system is
 $$y(t) = x(t)\cos(t)$$
 
 This system is
-', solution_md = '**Idea used:** multiplying by a function of time keeps linearity but breaks time invariance (see *Properties of systems → 3. Linearity* and *4. Time invariance*).
+', solution_md = '**Answer: (C) linear and time-varying.**
 
-- **Linear:** $a x_1 + b x_2 \to (a x_1 + b x_2)\cos t = a y_1 + b y_2$. ✓
-- **Time-varying:** a delayed input gives $x(t - t_0)\cos t$, but the delayed output is $x(t - t_0)\cos(t - t_0)$. Different. (It is an AM modulator: what it does depends on the clock.)
+### The idea
+Linear asks: is $x$ treated fairly (sum, factor)? Time-invariant asks: does the clock have a say? Here $x$ is only multiplied: linear. But the factor $\cos t$ depends on the clock.
 
-**Answer: (C).** *(Official GATE 2016 key.)*
+### This question
+Input at $t=0$: times 1. The same input at $t = 90°$: times 0. Different. Option **(C)**.
+
+### Why not the others
+- **(D)**, **(B)** *cos is not a line, so non-linear*: the great trap. The cosine is of $t$, not of $x$.
+- **(A)** no.
+
+```remember
+**$\cos(t)\,x$: linear, varying. $\cos(x)$: non-linear, invariant.** That is an AM modulator.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2016-s1-q8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q8', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20727,14 +20891,21 @@ This system is
 $$y[n] = (1 + (-1)^n)\,x[n]$$
 
 where, $x[n]$ is the input and $y[n]$ is the output. The system is
-', '**Idea used:** invertibility and time invariance (see *Properties of systems → 4* and *6*).
+', '**Answer: (D) non-invertible and time varying.**
 
-$1 + (-1)^n$ is 2 for even $n$ and 0 for odd $n$. So $y[n] = 2x[n]$ for even $n$ and $y[n] = 0$ for odd $n$.
+### The idea
+$1+(-1)^n$ is 2, 0, 2, 0 … So every second sample is thrown away. What is thrown away, no one brings back: not invertible. And whether a sample falls on an even or odd place makes a difference: time-varying.
 
-- **Non-invertible:** every odd-numbered sample of the input is multiplied by 0 and lost; two inputs that differ only at odd $n$ give the same output.
-- **Time-varying:** the multiplier depends on $n$ (on the clock). Delay $x = \delta[n]$ by one sample: $\delta[n]$ gives $2\delta[n]$, but $\delta[n - 1]$ gives $0$, not $2\delta[n - 1]$.
+### This question
+Option **(D)**.
 
-**Answer: (D).** *(Our solution; the official key is not in the dump yet.)*
+### Why not the others
+- **(B)** the great trap: division by the factor would undo it, but one cannot divide by 0.
+- **(A)**, **(C)** shift by one, and the kept sample is lost.
+
+```remember
+**Invertible: different inputs always give different outputs.** Here δ[n−1] and 0 both give 0.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2017-s1-7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the system with following input-output relation $$y[n] = (1 + (-1)^n)\,x[n]$$ where, $x[n]$ is the input and $y[n]$ is the output. The system is'), stem_md = 'Consider the system with following input-output relation
@@ -20742,14 +20913,21 @@ $1 + (-1)^n$ is 2 for even $n$ and 0 for odd $n$. So $y[n] = 2x[n]$ for even $n$
 $$y[n] = (1 + (-1)^n)\,x[n]$$
 
 where, $x[n]$ is the input and $y[n]$ is the output. The system is
-', solution_md = '**Idea used:** invertibility and time invariance (see *Properties of systems → 4* and *6*).
+', solution_md = '**Answer: (D) non-invertible and time varying.**
 
-$1 + (-1)^n$ is 2 for even $n$ and 0 for odd $n$. So $y[n] = 2x[n]$ for even $n$ and $y[n] = 0$ for odd $n$.
+### The idea
+$1+(-1)^n$ is 2, 0, 2, 0 … So every second sample is thrown away. What is thrown away, no one brings back: not invertible. And whether a sample falls on an even or odd place makes a difference: time-varying.
 
-- **Non-invertible:** every odd-numbered sample of the input is multiplied by 0 and lost; two inputs that differ only at odd $n$ give the same output.
-- **Time-varying:** the multiplier depends on $n$ (on the clock). Delay $x = \delta[n]$ by one sample: $\delta[n]$ gives $2\delta[n]$, but $\delta[n - 1]$ gives $0$, not $2\delta[n - 1]$.
+### This question
+Option **(D)**.
 
-**Answer: (D).** *(Our solution; the official key is not in the dump yet.)*
+### Why not the others
+- **(B)** the great trap: division by the factor would undo it, but one cannot divide by 0.
+- **(A)**, **(C)** shift by one, and the kept sample is lost.
+
+```remember
+**Invertible: different inputs always give different outputs.** Here δ[n−1] and 0 both give 0.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2017-s1-7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '7', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20841,21 +21019,39 @@ max, min, | |, square, + constant → **non-linear**. A $t$ outside $x$, or a nu
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Consider the system as shown below, $x(t) \to \boxed{\ \ } \to y(t)$, where $y(t) = x(e^{t})$. The system is', 'Consider the system as shown below, $x(t) \to \boxed{\ \ } \to y(t)$, where $y(t) = x(e^{t})$. The system is
-', '**Idea used:** changing the time inside $x$ keeps linearity; compare the argument with $t$ for causality (see *Properties of systems → 2. Causality* and *3. Linearity*).
+', '**Answer: (B) linear and non-causal.**
 
-- **Linear:** $a x_1(e^t) + b x_2(e^t) = a y_1 + b y_2$. ✓
-- **Non-causal:** $e^{t} > t$ for every $t$ (e.g. $t = 0$: $e^0 = 1 > 0$; $t = 1$: $e = 2.72 > 1$). So $y(t)$ always uses a **future** value of $x$.
+### The idea
+Something is done to the **time**, not to the value: that is always linear. Causal? Put in $t = 0$: $y(0) = x(e^0) = x(1)$: the future.
 
-**Answer: (B).** *(Our solution; the official key is not in the dump yet.)*
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(D)**, **(C)** *$e^t$ is curved, so non-linear*. The great trap: the curve is in the time.
+- **(A)** $e^t$ is always larger than $t$.
+
+```remember
+**$x(\text{anything of }t)$: linear. (anything of $x$): look closely.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2022-48', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the system as shown below, $x(t) \to \boxed{\ \ } \to y(t)$, where $y(t) = x(e^{t})$. The system is'), stem_md = 'Consider the system as shown below, $x(t) \to \boxed{\ \ } \to y(t)$, where $y(t) = x(e^{t})$. The system is
-', solution_md = '**Idea used:** changing the time inside $x$ keeps linearity; compare the argument with $t$ for causality (see *Properties of systems → 2. Causality* and *3. Linearity*).
+', solution_md = '**Answer: (B) linear and non-causal.**
 
-- **Linear:** $a x_1(e^t) + b x_2(e^t) = a y_1 + b y_2$. ✓
-- **Non-causal:** $e^{t} > t$ for every $t$ (e.g. $t = 0$: $e^0 = 1 > 0$; $t = 1$: $e = 2.72 > 1$). So $y(t)$ always uses a **future** value of $x$.
+### The idea
+Something is done to the **time**, not to the value: that is always linear. Causal? Put in $t = 0$: $y(0) = x(e^0) = x(1)$: the future.
 
-**Answer: (B).** *(Our solution; the official key is not in the dump yet.)*
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(D)**, **(C)** *$e^t$ is curved, so non-linear*. The great trap: the curve is in the time.
+- **(A)** $e^t$ is always larger than $t$.
+
+```remember
+**$x(\text{anything of }t)$: linear. (anything of $x$): look closely.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2022-48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '48', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20885,13 +21081,21 @@ max, min, | |, square, + constant → **non-linear**. A $t$ outside $x$, or a nu
 $$y(t) = e^{-t}\int_{-\infty}^{t} e^{\tau}x(\tau)\,d\tau, \qquad -\infty < t < \infty.$$
 
 The system is
-', '**Idea used:** take the outside factor inside the integral before judging time invariance (see *Properties of systems → Worked example 4*, which is this system).
+', '**Answer: (B) linear and time-invariant.**
 
-$y(t) = \int_{-\infty}^{t} e^{-(t - \tau)}x(\tau)\,d\tau$. The weight depends only on $t - \tau$ (how long ago), so the system is **time-invariant**; $x$ appears linearly, so it is **linear**; the integral stops at $t$, so it is **causal** (D is false).
+### The idea
+First pull $e^{-t}$ into the integral: $e^{-(t-\tau)}$. Now one sees: the weight depends only on **how long ago** the input was. A leaking tank, always the same leak.
 
-**Physical picture:** this is an RC low-pass filter with $RC = 1$ s (impulse response $e^{-t}u(t)$).
+### This question
+$y = \int_{-\infty}^te^{-(t-\tau)}x(\tau)d\tau$: convolution with $e^{-t}u(t)$. Option **(B)**.
 
-**Answer: (B).** *(Our solution; the official key is not in the dump yet.)*
+### Why not the others
+- **(C)** sees the single factors with the clock time. The great trap: together they leave only the difference.
+- **(A)**, **(D)** no.
+
+```remember
+**Only $t-\tau$ inside: LTI.** It is an RC filter: $H = \dfrac{1}{s+1}$, stable.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2024-37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The input $x(t)$ and the output $y(t)$ of a system are related as $$y(t) = e^{-t}\int{-\infty}^{t} e^{\tau}x(\tau)\,d\tau, \qquad -\infty < t < \infty.$$...'), stem_md = 'The input $x(t)$ and the output $y(t)$ of a system are related as
@@ -20899,13 +21103,21 @@ $y(t) = \int_{-\infty}^{t} e^{-(t - \tau)}x(\tau)\,d\tau$. The weight depends on
 $$y(t) = e^{-t}\int_{-\infty}^{t} e^{\tau}x(\tau)\,d\tau, \qquad -\infty < t < \infty.$$
 
 The system is
-', solution_md = '**Idea used:** take the outside factor inside the integral before judging time invariance (see *Properties of systems → Worked example 4*, which is this system).
+', solution_md = '**Answer: (B) linear and time-invariant.**
 
-$y(t) = \int_{-\infty}^{t} e^{-(t - \tau)}x(\tau)\,d\tau$. The weight depends only on $t - \tau$ (how long ago), so the system is **time-invariant**; $x$ appears linearly, so it is **linear**; the integral stops at $t$, so it is **causal** (D is false).
+### The idea
+First pull $e^{-t}$ into the integral: $e^{-(t-\tau)}$. Now one sees: the weight depends only on **how long ago** the input was. A leaking tank, always the same leak.
 
-**Physical picture:** this is an RC low-pass filter with $RC = 1$ s (impulse response $e^{-t}u(t)$).
+### This question
+$y = \int_{-\infty}^te^{-(t-\tau)}x(\tau)d\tau$: convolution with $e^{-t}u(t)$. Option **(B)**.
 
-**Answer: (B).** *(Our solution; the official key is not in the dump yet.)*
+### Why not the others
+- **(C)** sees the single factors with the clock time. The great trap: together they leave only the difference.
+- **(A)**, **(D)** no.
+
+```remember
+**Only $t-\tau$ inside: LTI.** It is an RC filter: $H = \dfrac{1}{s+1}$, stable.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '37', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20936,12 +21148,22 @@ $$\{T_1x\}[n] = x[0] + x[1] + \dots + x[n]$$
 $$\{T_2x\}[n] = x[0] + \frac12 x[1] + \dots + \frac{1}{2^n}x[n]$$
 
 Which one of the following statements is true?
-', '**Idea used:** BIBO test with the bounded input $x = 1$, and a geometric series bound (see *Properties of systems → Worked example 5*, which is $T_2$).
+', '**Answer: (D) $T_1$ is not BIBO stable but $T_2$ is BIBO stable.**
 
-- **$T_1$:** input $x[n] = 1$ gives $y[n] = n + 1$, growing without limit. **Not BIBO stable** (an accumulator).
-- **$T_2$:** if $|x| \le M$, then $|y[n]| \le M(1 + \tfrac12 + \tfrac14 + \dots) < 2M$. **BIBO stable.**
+### The idea
+Stable: a bounded input can never give an endless output. Feed ones. $T_1$ adds $1+1+1+\ldots$: endless. $T_2$ adds $1+\frac12+\frac14+\ldots$: never above 2.
 
-**Answer: (D).** *(Our solution; the official key is not in the dump yet.)*
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(C)** reversed.
+- **(B)** *both add for ever*: the great trap: an endless sum can be finite.
+- **(A)** no.
+
+```remember
+**Sum of the weights finite → stable.** ($T_2$ is not time-invariant, yet the test with $|x|\le M$ holds: output ≤ 2M.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2024-38', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the discrete-time systems $T1$ and $T2$ defined as follows: $$\{T1x\}[n] = x[0] + x[1] + \dots + x[n]$$ $$\{T2x\}[n] = x[0] + \frac12 x[1] + \dots...'), stem_md = 'Consider the discrete-time systems $T_1$ and $T_2$ defined as follows:
@@ -20950,12 +21172,22 @@ $$\{T_1x\}[n] = x[0] + x[1] + \dots + x[n]$$
 $$\{T_2x\}[n] = x[0] + \frac12 x[1] + \dots + \frac{1}{2^n}x[n]$$
 
 Which one of the following statements is true?
-', solution_md = '**Idea used:** BIBO test with the bounded input $x = 1$, and a geometric series bound (see *Properties of systems → Worked example 5*, which is $T_2$).
+', solution_md = '**Answer: (D) $T_1$ is not BIBO stable but $T_2$ is BIBO stable.**
 
-- **$T_1$:** input $x[n] = 1$ gives $y[n] = n + 1$, growing without limit. **Not BIBO stable** (an accumulator).
-- **$T_2$:** if $|x| \le M$, then $|y[n]| \le M(1 + \tfrac12 + \tfrac14 + \dots) < 2M$. **BIBO stable.**
+### The idea
+Stable: a bounded input can never give an endless output. Feed ones. $T_1$ adds $1+1+1+\ldots$: endless. $T_2$ adds $1+\frac12+\frac14+\ldots$: never above 2.
 
-**Answer: (D).** *(Our solution; the official key is not in the dump yet.)*
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(C)** reversed.
+- **(B)** *both add for ever*: the great trap: an endless sum can be finite.
+- **(A)** no.
+
+```remember
+**Sum of the weights finite → stable.** ($T_2$ is not time-invariant, yet the test with $|x|\le M$ holds: output ≤ 2M.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '38', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20981,23 +21213,39 @@ Which one of the following statements is true?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The continuous-time unit impulse signal is applied as an input to a continuous-time linear time-invariant system $\boldsymbol{S}$. The output is observed to...', 'The continuous-time unit impulse signal is applied as an input to a continuous-time linear time-invariant system $\boldsymbol{S}$. The output is observed to be the continuous-time unit step signal $u(t)$. Which one of the following statements is true?
-', '**Idea used:** a system whose impulse response is $u(t)$ is the integrator, which is not BIBO stable (see *Properties of systems → 5. Stability*).
+', '**Answer: (B) It is possible to find a bounded input signal which when applied to S results in an unbounded output signal.**
 
-The integrator turns $\delta(t)$ into $\int\delta = u(t)$, exactly as observed. Feed it the bounded input $u(t)$: the output is the ramp $t\,u(t)$, which grows without limit. So (B) is true and (A) is false.
+### The idea
+Impulse in, step out: this is an **integrator**, a tank without outlet. Each drop stays for ever.
 
-**Option elimination:** (C) is false (the step input already gives an unbounded output). (D) is false (the impulse input gave the bounded output $u(t)$; a short pulse also gives a bounded output).
+### This question
+A steady small stream (step, bounded) fills it without end: ramp, unbounded. Option **(B)**.
 
-**Answer: (B).** *(Our solution; the official key is not in the dump yet.)*
+### Why not the others
+- **(D)** *always* unbounded: the impulse itself gives a bounded step. The great trap.
+- **(A)**, **(C)** would be a stable system.
+
+```remember
+**Unstable = there is at least one bad input**, not: every input is bad. Test: $\int|h| = \int u = \infty$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2025-42', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The continuous-time unit impulse signal is applied as an input to a continuous-time linear time-invariant system $\boldsymbol{S}$. The output is observed to...'), stem_md = 'The continuous-time unit impulse signal is applied as an input to a continuous-time linear time-invariant system $\boldsymbol{S}$. The output is observed to be the continuous-time unit step signal $u(t)$. Which one of the following statements is true?
-', solution_md = '**Idea used:** a system whose impulse response is $u(t)$ is the integrator, which is not BIBO stable (see *Properties of systems → 5. Stability*).
+', solution_md = '**Answer: (B) It is possible to find a bounded input signal which when applied to S results in an unbounded output signal.**
 
-The integrator turns $\delta(t)$ into $\int\delta = u(t)$, exactly as observed. Feed it the bounded input $u(t)$: the output is the ramp $t\,u(t)$, which grows without limit. So (B) is true and (A) is false.
+### The idea
+Impulse in, step out: this is an **integrator**, a tank without outlet. Each drop stays for ever.
 
-**Option elimination:** (C) is false (the step input already gives an unbounded output). (D) is false (the impulse input gave the bounded output $u(t)$; a short pulse also gives a bounded output).
+### This question
+A steady small stream (step, bounded) fills it without end: ramp, unbounded. Option **(B)**.
 
-**Answer: (B).** *(Our solution; the official key is not in the dump yet.)*
+### Why not the others
+- **(D)** *always* unbounded: the impulse itself gives a bounded step. The great trap.
+- **(A)**, **(C)** would be a stable system.
+
+```remember
+**Unstable = there is at least one bad input**, not: every input is bad. Test: $\int|h| = \int u = \infty$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '42', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25199,23 +25447,39 @@ $x(t) * x(-t)$: even, highest at $t = 0$, and that height is the energy.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Two systems with impulse responses $h1(t)$ and $h2(t)$ are connected in cascade. Then the overall impulse response of the cascaded system is given by', 'Two systems with impulse responses $h_1(t)$ and $h_2(t)$ are connected in cascade. Then the overall impulse response of the cascaded system is given by
-', '**Idea:** The output of the first block is the input of the second.
+', '**Answer: (C) convolution of $h_1(t)$ and $h_2(t)$.**
 
-**Steps:** $y = (x * h_1) * h_2 = x * (h_1 * h_2)$ → overall $h = $ **$h_1 * h_2$** (convolution). In $s$: $H = H_1H_2$ (product of transfer functions).
+### The idea
+Give an impulse to the first: out comes $h_1$. This goes into the second, and what a system does with an input is convolution with its $h_2$.
 
-**Trap:** Product is true for **transfer functions**, not impulse responses.
+### This question
+Option **(C)**.
 
-**Also remember:** parallel blocks → impulse responses **add**.
+### Why not the others
+- **(A) product** is right for $H(s)$, not for $h(t)$. The great trap.
+- **(B) sum**: for **parallel** systems. **(D)** no.
+
+```remember
+**Cascade: $h$ convolve, $H$ multiply. Parallel: both add.** The order does not matter (LTI).
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Two systems with impulse responses $h1(t)$ and $h2(t)$ are connected in cascade. Then the overall impulse response of the cascaded system is given by'), stem_md = 'Two systems with impulse responses $h_1(t)$ and $h_2(t)$ are connected in cascade. Then the overall impulse response of the cascaded system is given by
-', solution_md = '**Idea:** The output of the first block is the input of the second.
+', solution_md = '**Answer: (C) convolution of $h_1(t)$ and $h_2(t)$.**
 
-**Steps:** $y = (x * h_1) * h_2 = x * (h_1 * h_2)$ → overall $h = $ **$h_1 * h_2$** (convolution). In $s$: $H = H_1H_2$ (product of transfer functions).
+### The idea
+Give an impulse to the first: out comes $h_1$. This goes into the second, and what a system does with an input is convolution with its $h_2$.
 
-**Trap:** Product is true for **transfer functions**, not impulse responses.
+### This question
+Option **(C)**.
 
-**Also remember:** parallel blocks → impulse responses **add**.
+### Why not the others
+- **(A) product** is right for $H(s)$, not for $h(t)$. The great trap.
+- **(B) sum**: for **parallel** systems. **(D)** no.
+
+```remember
+**Cascade: $h$ convolve, $H$ multiply. Parallel: both add.** The order does not matter (LTI).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '6', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25314,23 +25578,39 @@ At $t = 2$ only the first has come: $1+0 = 1$. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The impulse response of a system is $h(t) = t\,u(t)$. For an input $u(t - 1)$, the output is', 'The impulse response of a system is $h(t) = t\,u(t)$. For an input $u(t - 1)$, the output is
-', '**Idea:** Find the step response, then use time invariance (delay by 1).
+', '**Answer: (C) $\dfrac{(t - 1)^2}{2}u(t - 1)$.**
 
-**Steps:** Step response $= \int_0^t\tau\,d\tau = \dfrac{t^2}{2}u(t)$. Delay by 1: **$\dfrac{(t-1)^2}{2}u(t-1)$**.
+### The idea
+First the easy one: step at 0. The answer is the integral of $h$: $\dfrac{t^2}{2}$. Now the step comes one second later, so the **whole** answer comes one second later.
 
-**Trap:** (D) delays only the step, not the whole response.
+### This question
+Every $t$ becomes $t-1$: option **(C)**.
 
-**Also remember:** a delayed input gives an equally delayed output.
+### Why not the others
+- **(D)** and **(B)** shift only a part. The great trap.
+- **(A)** forgets the delay.
+
+```remember
+**Delay: replace every t.** In $s$: $\dfrac{1}{s^2}\cdot\dfrac{e^{-s}}{s}$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The impulse response of a system is $h(t) = t\,u(t)$. For an input $u(t - 1)$, the output is'), stem_md = 'The impulse response of a system is $h(t) = t\,u(t)$. For an input $u(t - 1)$, the output is
-', solution_md = '**Idea:** Find the step response, then use time invariance (delay by 1).
+', solution_md = '**Answer: (C) $\dfrac{(t - 1)^2}{2}u(t - 1)$.**
 
-**Steps:** Step response $= \int_0^t\tau\,d\tau = \dfrac{t^2}{2}u(t)$. Delay by 1: **$\dfrac{(t-1)^2}{2}u(t-1)$**.
+### The idea
+First the easy one: step at 0. The answer is the integral of $h$: $\dfrac{t^2}{2}$. Now the step comes one second later, so the **whole** answer comes one second later.
 
-**Trap:** (D) delays only the step, not the whole response.
+### This question
+Every $t$ becomes $t-1$: option **(C)**.
 
-**Also remember:** a delayed input gives an equally delayed output.
+### Why not the others
+- **(D)** and **(B)** shift only a part. The great trap.
+- **(A)** forgets the delay.
+
+```remember
+**Delay: replace every t.** In $s$: $\dfrac{1}{s^2}\cdot\dfrac{e^{-s}}{s}$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '4', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25356,23 +25636,39 @@ At $t = 2$ only the first has come: $1+0 = 1$. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Given two continuous time signals $x(t) = e^{-t}$ and $y(t) = e^{-2t}$ which exist for $t 0$, the convolution $z(t) = x(t) y(t)$ is', 'Given two continuous time signals $x(t) = e^{-t}$ and $y(t) = e^{-2t}$ which exist for $t > 0$, the convolution $z(t) = x(t) * y(t)$ is
-', '**Idea:** Use Laplace: convolution → product.
+', '**Answer: (A) $e^{-t} - e^{-2t}$.**
 
-**Steps:** $\dfrac{1}{s+1}\cdot\dfrac{1}{s+2} = \dfrac{1}{s+1} - \dfrac{1}{s+2}$ → **$e^{-t} - e^{-2t}$** ($t > 0$).
+### The idea
+Convolution in time is plain multiplication in $s$. Then split into partial fractions.
 
-**Trap:** $e^{-3t}$ multiplies the signals instead of convolving.
+### This question
+$\dfrac{1}{(s+1)(s+2)} = \dfrac{1}{s+1}-\dfrac{1}{s+2}$. Option **(A)**.
 
-**Also remember:** check $t = 0$: convolution of two finite signals starts at 0 ✓.
+### Why not the others
+- **(B) $e^{-3t}$** multiplies the signals. The great trap.
+- **(D)** plus: at $t=0$ it gives 2. **(C)** grows.
+
+```remember
+**A convolution of ordinary signals starts at 0:** only (A) does. General: $\dfrac{e^{-at}-e^{-bt}}{b-a}$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2011-17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Given two continuous time signals $x(t) = e^{-t}$ and $y(t) = e^{-2t}$ which exist for $t 0$, the convolution $z(t) = x(t) y(t)$ is'), stem_md = 'Given two continuous time signals $x(t) = e^{-t}$ and $y(t) = e^{-2t}$ which exist for $t > 0$, the convolution $z(t) = x(t) * y(t)$ is
-', solution_md = '**Idea:** Use Laplace: convolution → product.
+', solution_md = '**Answer: (A) $e^{-t} - e^{-2t}$.**
 
-**Steps:** $\dfrac{1}{s+1}\cdot\dfrac{1}{s+2} = \dfrac{1}{s+1} - \dfrac{1}{s+2}$ → **$e^{-t} - e^{-2t}$** ($t > 0$).
+### The idea
+Convolution in time is plain multiplication in $s$. Then split into partial fractions.
 
-**Trap:** $e^{-3t}$ multiplies the signals instead of convolving.
+### This question
+$\dfrac{1}{(s+1)(s+2)} = \dfrac{1}{s+1}-\dfrac{1}{s+2}$. Option **(A)**.
 
-**Also remember:** check $t = 0$: convolution of two finite signals starts at 0 ✓.
+### Why not the others
+- **(B) $e^{-3t}$** multiplies the signals. The great trap.
+- **(D)** plus: at $t=0$ it gives 2. **(C)** grows.
+
+```remember
+**A convolution of ordinary signals starts at 0:** only (A) does. General: $\dfrac{e^{-at}-e^{-bt}}{b-a}$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2011-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25398,23 +25694,39 @@ At $t = 2$ only the first has come: $1+0 = 1$. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Two discrete-time linear time-invariant systems with impulse responses $h1[n] = \delta[n - 1] + \delta[n + 1]$ and $h2[n] = \delta[n] + \delta[n - 1]$ are...', 'Two discrete-time linear time-invariant systems with impulse responses $h_1[n] = \delta[n - 1] + \delta[n + 1]$ and $h_2[n] = \delta[n] + \delta[n - 1]$ are connected in cascade, where $\delta[n]$ is the Kronecker delta. The impulse response of the cascaded system is
-', '**Idea:** $\delta[n - a] * \delta[n - b] = \delta[n - a - b]$ (shifts add).
+', '**Answer: (C) $\delta[n - 2] + \delta[n - 1] + \delta[n] + \delta[n + 1]$.**
 
-**Steps:** Multiply out: $(\delta_{n-1} + \delta_{n+1}) * (\delta_n + \delta_{n-1}) = \delta[n-1] + \delta[n-2] + \delta[n+1] + \delta[n]$ → **(C)**.
+### The idea
+Each δ is an echo with a delay. Echo of an echo: delays add. Multiply out like brackets.
 
-**Trap:** (B), (D) multiply deltas instead of convolving.
+### This question
+$(-1,0)\to-1$, $(-1,-1)\to-2$, $(+1,0)\to+1$, $(+1,-1)\to0$. Option **(C)**.
 
-**Also remember:** convolving with $\delta[n - k]$ just shifts by $k$.
+### Why not the others
+- **(B)**, **(D)** multiply the δs point by point: that gives 0. The great trap.
+- **(A)** lost the two middle ones.
+
+```remember
+$\delta[n-a]*\delta[n-b] = \delta[n-a-b]$. In $z$: $(z^{-1}+z)(1+z^{-1})$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2021-7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Two discrete-time linear time-invariant systems with impulse responses $h1[n] = \delta[n - 1] + \delta[n + 1]$ and $h2[n] = \delta[n] + \delta[n - 1]$ are...'), stem_md = 'Two discrete-time linear time-invariant systems with impulse responses $h_1[n] = \delta[n - 1] + \delta[n + 1]$ and $h_2[n] = \delta[n] + \delta[n - 1]$ are connected in cascade, where $\delta[n]$ is the Kronecker delta. The impulse response of the cascaded system is
-', solution_md = '**Idea:** $\delta[n - a] * \delta[n - b] = \delta[n - a - b]$ (shifts add).
+', solution_md = '**Answer: (C) $\delta[n - 2] + \delta[n - 1] + \delta[n] + \delta[n + 1]$.**
 
-**Steps:** Multiply out: $(\delta_{n-1} + \delta_{n+1}) * (\delta_n + \delta_{n-1}) = \delta[n-1] + \delta[n-2] + \delta[n+1] + \delta[n]$ → **(C)**.
+### The idea
+Each δ is an echo with a delay. Echo of an echo: delays add. Multiply out like brackets.
 
-**Trap:** (B), (D) multiply deltas instead of convolving.
+### This question
+$(-1,0)\to-1$, $(-1,-1)\to-2$, $(+1,0)\to+1$, $(+1,-1)\to0$. Option **(C)**.
 
-**Also remember:** convolving with $\delta[n - k]$ just shifts by $k$.
+### Why not the others
+- **(B)**, **(D)** multiply the δs point by point: that gives 0. The great trap.
+- **(A)** lost the two middle ones.
+
+```remember
+$\delta[n-a]*\delta[n-b] = \delta[n-a-b]$. In $z$: $(z^{-1}+z)(1+z^{-1})$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2021-7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '7', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25440,23 +25752,39 @@ At $t = 2$ only the first has come: $1+0 = 1$. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Consider a discrete-time LTI system $S$ with $S\{\delta[n]\} = 1$ for $n \in \{0, 1, 2\}$ and 0 otherwise. For an input signal $x[n]$, the output $y[n]$ is', 'Consider a discrete-time LTI system $S$ with $S\{\delta[n]\} = 1$ for $n \in \{0, 1, 2\}$ and 0 otherwise. For an input signal $x[n]$, the output $y[n]$ is
-', '**Idea:** $y[n] = \sum_k h[k]x[n - k]$.
+', '**Answer: (A) $x[n] + x[n - 1] + x[n - 2]$.**
 
-**Steps:** $h[0] = h[1] = h[2] = 1$ → $y[n] = x[n] + x[n-1] + x[n-2]$ **(A)**: a 3-point moving sum.
+### The idea
+A single clap gives three equal echoes: at once, one later, two later. So each output is made of the input **now**, one **ago** and two ago.
 
-**Trap:** (C) uses future inputs — it would need $h$ at negative $n$.
+### This question
+$h = \{1,1,1\}$ at 0, 1, 2: option **(A)**.
 
-**Also remember:** an FIR system like this is always BIBO stable.
+### Why not the others
+- **(C)** needs the future. The great trap: sign of the shift. Echo *later* means input *earlier*: $n-1$.
+- **(B)** half and half. **(D)** weight 2 in the middle: $h = \{1,2,1\}$.
+
+```remember
+$h[k]$ **is the weight of** $x[n-k]$. Read it straight off.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2025-20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider a discrete-time LTI system $S$ with $S\{\delta[n]\} = 1$ for $n \in \{0, 1, 2\}$ and 0 otherwise. For an input signal $x[n]$, the output $y[n]$ is'), stem_md = 'Consider a discrete-time LTI system $S$ with $S\{\delta[n]\} = 1$ for $n \in \{0, 1, 2\}$ and 0 otherwise. For an input signal $x[n]$, the output $y[n]$ is
-', solution_md = '**Idea:** $y[n] = \sum_k h[k]x[n - k]$.
+', solution_md = '**Answer: (A) $x[n] + x[n - 1] + x[n - 2]$.**
 
-**Steps:** $h[0] = h[1] = h[2] = 1$ → $y[n] = x[n] + x[n-1] + x[n-2]$ **(A)**: a 3-point moving sum.
+### The idea
+A single clap gives three equal echoes: at once, one later, two later. So each output is made of the input **now**, one **ago** and two ago.
 
-**Trap:** (C) uses future inputs — it would need $h$ at negative $n$.
+### This question
+$h = \{1,1,1\}$ at 0, 1, 2: option **(A)**.
 
-**Also remember:** an FIR system like this is always BIBO stable.
+### Why not the others
+- **(C)** needs the future. The great trap: sign of the shift. Echo *later* means input *earlier*: $n-1$.
+- **(B)** half and half. **(D)** weight 2 in the middle: $h = \{1,2,1\}$.
+
+```remember
+$h[k]$ **is the weight of** $x[n-k]$. Read it straight off.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2025-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25482,23 +25810,39 @@ At $t = 2$ only the first has come: $1+0 = 1$. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A function $y(t)$ satisfies the differential equation $\dfrac{dy(t)}{dt} + y(t) = \delta(t)$, where $\delta(t)$ is the delta function. Assuming zero initial...', 'A function $y(t)$ satisfies the differential equation $\dfrac{dy(t)}{dt} + y(t) = \delta(t)$, where $\delta(t)$ is the delta function. Assuming zero initial condition, and denoting the unit step function by $u(t)$, $y(t)$ can be of the form
-', '**Idea:** Take the Laplace transform.
+', '**Answer: (D) $e^{-t}u(t)$.**
 
-**Steps:** $(s + 1)Y = 1$ → $Y = \dfrac{1}{s+1}$ → **$e^{-t}u(t)$**.
+### The idea
+The impulse is a kick at $t=0$: it sets $y$ from 0 to 1 at a stroke. After that nothing drives, and $y$ dies as $e^{-t}$. Before it: rest.
 
-**Trap:** (A) without $u(t)$ is non-zero for $t < 0$, which a zero-initial-condition response cannot be.
+### This question
+$(s+1)Y = 1\Rightarrow y = e^{-t}u(t)$. Option **(D)**.
 
-**Also remember:** this $y$ is the impulse response of $H(s) = 1/(s + 1)$.
+### Why not the others
+- **(A)** without $u(t)$: not zero before the kick. The great trap.
+- **(B)**, **(C)** grow: $y'' = +y$.
+
+```remember
+**First order kicked: $\dfrac{1}{s+a}\leftrightarrow e^{-at}u(t)$.** Test: for $t>0$: $-e^{-t}+e^{-t} = 0$ ✓.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2008-7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A function $y(t)$ satisfies the differential equation $\dfrac{dy(t)}{dt} + y(t) = \delta(t)$, where $\delta(t)$ is the delta function. Assuming zero initial...'), stem_md = 'A function $y(t)$ satisfies the differential equation $\dfrac{dy(t)}{dt} + y(t) = \delta(t)$, where $\delta(t)$ is the delta function. Assuming zero initial condition, and denoting the unit step function by $u(t)$, $y(t)$ can be of the form
-', solution_md = '**Idea:** Take the Laplace transform.
+', solution_md = '**Answer: (D) $e^{-t}u(t)$.**
 
-**Steps:** $(s + 1)Y = 1$ → $Y = \dfrac{1}{s+1}$ → **$e^{-t}u(t)$**.
+### The idea
+The impulse is a kick at $t=0$: it sets $y$ from 0 to 1 at a stroke. After that nothing drives, and $y$ dies as $e^{-t}$. Before it: rest.
 
-**Trap:** (A) without $u(t)$ is non-zero for $t < 0$, which a zero-initial-condition response cannot be.
+### This question
+$(s+1)Y = 1\Rightarrow y = e^{-t}u(t)$. Option **(D)**.
 
-**Also remember:** this $y$ is the impulse response of $H(s) = 1/(s + 1)$.
+### Why not the others
+- **(A)** without $u(t)$: not zero before the kick. The great trap.
+- **(B)**, **(C)** grow: $y'' = +y$.
+
+```remember
+**First order kicked: $\dfrac{1}{s+a}\leftrightarrow e^{-at}u(t)$.** Test: for $t>0$: $-e^{-t}+e^{-t} = 0$ ✓.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2008-7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '7', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25524,23 +25868,39 @@ At $t = 2$ only the first has come: $1+0 = 1$. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A signal $e^{-\alpha t}\sin(\omega t)$ is the input to a real Linear Time Invariant system. Given $K$ and $\phi$ are constants, the output of the system...', 'A signal $e^{-\alpha t}\sin(\omega t)$ is the input to a real Linear Time Invariant system. Given $K$ and $\phi$ are constants, the output of the system will be of the form $Ke^{-\beta t}\sin(vt + \phi)$ where
-', '**Idea:** $e^{st}$ with complex $s = -\alpha \pm j\omega$ is an **eigenfunction** of an LTI system.
+', '**Answer: (C) $\beta$ equal to $\alpha$ and $v$ equal to $\omega$.**
 
-**Steps:** Output $= H(s)e^{st}$: only magnitude and phase change. So **$\beta = \alpha$ and $v = \omega$**.
+### The idea
+Not only pure sines pass unchanged, but all $e^{st}$, also with a complex $s$. A dying sine is $e^{(-\alpha\pm j\omega)t}$. So its dying and its beating stay.
 
-**Trap:** An LTI system never creates new frequencies.
+### This question
+Only $K$ and $\phi$ are new. Option **(C)**.
 
-**Also remember:** a real system gives $H(s^*) = H(s)^*$, so the sine stays a sine.
+### Why not the others
+- **(A)** thinks the system alters the damping. The great trap.
+- **(B)**, **(D)** a new frequency: never in LTI.
+
+```remember
+$e^{st}\to H(s)e^{st}$. **The system''s own modes come on top as transient; the forced form keeps $s$.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2008-3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A signal $e^{-\alpha t}\sin(\omega t)$ is the input to a real Linear Time Invariant system. Given $K$ and $\phi$ are constants, the output of the system...'), stem_md = 'A signal $e^{-\alpha t}\sin(\omega t)$ is the input to a real Linear Time Invariant system. Given $K$ and $\phi$ are constants, the output of the system will be of the form $Ke^{-\beta t}\sin(vt + \phi)$ where
-', solution_md = '**Idea:** $e^{st}$ with complex $s = -\alpha \pm j\omega$ is an **eigenfunction** of an LTI system.
+', solution_md = '**Answer: (C) $\beta$ equal to $\alpha$ and $v$ equal to $\omega$.**
 
-**Steps:** Output $= H(s)e^{st}$: only magnitude and phase change. So **$\beta = \alpha$ and $v = \omega$**.
+### The idea
+Not only pure sines pass unchanged, but all $e^{st}$, also with a complex $s$. A dying sine is $e^{(-\alpha\pm j\omega)t}$. So its dying and its beating stay.
 
-**Trap:** An LTI system never creates new frequencies.
+### This question
+Only $K$ and $\phi$ are new. Option **(C)**.
 
-**Also remember:** a real system gives $H(s^*) = H(s)^*$, so the sine stays a sine.
+### Why not the others
+- **(A)** thinks the system alters the damping. The great trap.
+- **(B)**, **(D)** a new frequency: never in LTI.
+
+```remember
+$e^{st}\to H(s)e^{st}$. **The system''s own modes come on top as transient; the forced form keeps $s$.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2008-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '3', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25780,23 +26140,37 @@ Absolute sum finite → option **(C)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which one of the following statements is NOT TRUE for a continuous time causal and stable LTI system?', 'Which one of the following statements is NOT TRUE for a continuous time causal and stable LTI system?
-', '**Idea:** For continuous time, the stability boundary is the **$j\omega$ axis**, not the unit circle.
+', '**Answer: (C) All the poles must lie within $|s| = 1$.**
 
-**Steps:** A pole at $s = -10$ is outside $|s| = 1$ yet stable → (C) is **not true**.
+### The idea
+Two worlds, two borders. Continuous ($s$): the border is the **vertical axis**, good is left. Discrete ($z$): the border is the **unit circle**, good is inside.
 
-**Trap:** The unit circle rule belongs to **discrete** time ($z$-plane).
+### This question
+*Not true* is asked. A pole at $-10$ dies very fast, is stable and lies outside the circle. So **(C)** is false.
 
-**Also remember:** zeros do not affect stability.
+### Why not the others
+**(A)**, **(D)** say the same rule in two ways. **(B)** true: zeros do not decide stability. The trap: one doubts it because of *minimum phase*.
+
+```remember
+$z = e^{sT}$ **bends the left half into the circle.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following statements is NOT TRUE for a continuous time causal and stable LTI system?'), stem_md = 'Which one of the following statements is NOT TRUE for a continuous time causal and stable LTI system?
-', solution_md = '**Idea:** For continuous time, the stability boundary is the **$j\omega$ axis**, not the unit circle.
+', solution_md = '**Answer: (C) All the poles must lie within $|s| = 1$.**
 
-**Steps:** A pole at $s = -10$ is outside $|s| = 1$ yet stable → (C) is **not true**.
+### The idea
+Two worlds, two borders. Continuous ($s$): the border is the **vertical axis**, good is left. Discrete ($z$): the border is the **unit circle**, good is inside.
 
-**Trap:** The unit circle rule belongs to **discrete** time ($z$-plane).
+### This question
+*Not true* is asked. A pole at $-10$ dies very fast, is stable and lies outside the circle. So **(C)** is false.
 
-**Also remember:** zeros do not affect stability.
+### Why not the others
+**(A)**, **(D)** say the same rule in two ways. **(B)** true: zeros do not decide stability. The trap: one doubts it because of *minimum phase*.
+
+```remember
+$z = e^{sT}$ **bends the left half into the circle.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25822,23 +26196,39 @@ Absolute sum finite → option **(C)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The symbols $a$ and $T$ represent positive quantities, and $u(t)$ is the unit step function. Which one of the following impulse responses is NOT the output...', 'The symbols $a$ and $T$ represent positive quantities, and $u(t)$ is the unit step function. Which one of the following impulse responses is NOT the output of a causal linear time-invariant system?
-', '**Idea:** Causal ⇔ $h(t) = 0$ for $t < 0$.
+', '**Answer: (C) $1 + e^{-at}u(t)$.**
 
-**Steps:** In (C), the "1" has no $u(t)$, so $h(t) = 1$ for $t < 0$ → **not causal**. The others are all multiplied by $u(t)$.
+### The idea
+Causal = no answer before the kick. So $h(t)$ must be zero for negative time. Look whether **every** part has its $u(t)$.
 
-**Trap:** (A) grows (unstable) but is still causal.
+### This question
+In (C) the 1 stands alone: it is there since ever. Not causal: option **(C)**.
 
-**Also remember:** causality and stability are separate properties.
+### Why not the others
+- **(A)** grows without end: unstable, but causal. The great trap.
+- **(B)**, **(D)** the $T$ stands only in the exponent: it changes the size, not the start.
+
+```remember
+**The $u$ decides on causality, the exponent on stability.** Two different questions.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2019-7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The symbols $a$ and $T$ represent positive quantities, and $u(t)$ is the unit step function. Which one of the following impulse responses is NOT the output...'), stem_md = 'The symbols $a$ and $T$ represent positive quantities, and $u(t)$ is the unit step function. Which one of the following impulse responses is NOT the output of a causal linear time-invariant system?
-', solution_md = '**Idea:** Causal ⇔ $h(t) = 0$ for $t < 0$.
+', solution_md = '**Answer: (C) $1 + e^{-at}u(t)$.**
 
-**Steps:** In (C), the "1" has no $u(t)$, so $h(t) = 1$ for $t < 0$ → **not causal**. The others are all multiplied by $u(t)$.
+### The idea
+Causal = no answer before the kick. So $h(t)$ must be zero for negative time. Look whether **every** part has its $u(t)$.
 
-**Trap:** (A) grows (unstable) but is still causal.
+### This question
+In (C) the 1 stands alone: it is there since ever. Not causal: option **(C)**.
 
-**Also remember:** causality and stability are separate properties.
+### Why not the others
+- **(A)** grows without end: unstable, but causal. The great trap.
+- **(B)**, **(D)** the $T$ stands only in the exponent: it changes the size, not the start.
+
+```remember
+**The $u$ decides on causality, the exponent on stability.** Two different questions.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '7', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25864,23 +26254,39 @@ Absolute sum finite → option **(C)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Let $z(t) = x(t) y(t)$, where $$ denotes convolution. Let $c$ be a positive real-valued constant. Choose the correct expression for $z(ct)$.', 'Let $z(t) = x(t) * y(t)$, where $*$ denotes convolution. Let $c$ be a positive real-valued constant. Choose the correct expression for $z(ct)$.
-', '**Idea:** Substitute in the convolution integral.
+', '**Answer: (A) $c\cdot x(ct) * y(ct)$.**
 
-**Steps:** $x(ct) * y(ct) = \int x(c\tau)y(ct - c\tau)d\tau$; put $\lambda = c\tau$: $= \dfrac1c\int x(\lambda)y(ct - \lambda)d\lambda = \dfrac1cz(ct)$. So $z(ct) = $ **$c\,x(ct) * y(ct)$**.
+### The idea
+Convolution is an area. If both signals are squeezed by $c$ and convolved, the area is squeezed too, and comes out $c$ times too small. So one must put $c$ in front.
 
-**Trap:** Forgetting the $1/c$ from $d\tau$.
+### This question
+$x(ct)*y(ct) = \dfrac1cz(ct)$. Option **(A)**.
 
-**Also remember:** check with widths: compressing both signals compresses $z$ and shrinks its area.
+### Why not the others
+- **(B)** forgets the $c$. The great trap.
+- **(C)**, **(D)** squeeze only one of them.
+
+```remember
+**Test with two boxes of width 1, height 1:** peak of $z$ is 1. Squeezed by 2: two boxes of ½: peak ½. So × 2.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2017-1-3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let $z(t) = x(t) y(t)$, where $$ denotes convolution. Let $c$ be a positive real-valued constant. Choose the correct expression for $z(ct)$.'), stem_md = 'Let $z(t) = x(t) * y(t)$, where $*$ denotes convolution. Let $c$ be a positive real-valued constant. Choose the correct expression for $z(ct)$.
-', solution_md = '**Idea:** Substitute in the convolution integral.
+', solution_md = '**Answer: (A) $c\cdot x(ct) * y(ct)$.**
 
-**Steps:** $x(ct) * y(ct) = \int x(c\tau)y(ct - c\tau)d\tau$; put $\lambda = c\tau$: $= \dfrac1c\int x(\lambda)y(ct - \lambda)d\lambda = \dfrac1cz(ct)$. So $z(ct) = $ **$c\,x(ct) * y(ct)$**.
+### The idea
+Convolution is an area. If both signals are squeezed by $c$ and convolved, the area is squeezed too, and comes out $c$ times too small. So one must put $c$ in front.
 
-**Trap:** Forgetting the $1/c$ from $d\tau$.
+### This question
+$x(ct)*y(ct) = \dfrac1cz(ct)$. Option **(A)**.
 
-**Also remember:** check with widths: compressing both signals compresses $z$ and shrinks its area.
+### Why not the others
+- **(B)** forgets the $c$. The great trap.
+- **(C)**, **(D)** squeeze only one of them.
+
+```remember
+**Test with two boxes of width 1, height 1:** peak of $z$ is 1. Squeezed by 2: two boxes of ½: peak ½. So × 2.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017-1-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '3', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25906,23 +26312,37 @@ Absolute sum finite → option **(C)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Suppose signal $y(t)$ is obtained by the time-reversal of signal $x(t)$, i.e., $y(t) = x(-t)$. Which one of the following options is always true for the...', 'Suppose signal $y(t)$ is obtained by the time-reversal of signal $x(t)$, i.e., $y(t) = x(-t)$. Which one of the following options is always true for the convolution of $x(t)$ and $y(t)$?
-', '**Idea:** $z(t) = \int x(\tau)x(\tau - t)d\tau$ is the **autocorrelation** of $x$.
+', '**Answer: (A) It is an even signal.**
 
-**Steps:** Replace $t$ by $-t$ and shift the variable: same integral → $z(-t) = z(t)$ → **even**.
+### The idea
+A signal convolved with its own mirror image: this measures how much the signal looks like itself when shifted by $t$ (**autocorrelation**). Shifting to the left or right by the same amount is the same comparison.
 
-**Trap:** Causality depends on where $x$ lives; evenness is always true.
+### This question
+$z(-t) = z(t)$: even. Option **(A)**.
 
-**Also remember:** autocorrelation peaks at $t = 0$.
+### Why not the others
+**(C)**, **(D)** if $x$ is causal, its mirror is anti-causal, and the result spreads over both sides: neither. **(B)** no; at $t = 0$ stands the energy.
+
+```remember
+**Autocorrelation: even, largest at 0, value there = energy.** In frequency: $|X|^2$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2024-15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Suppose signal $y(t)$ is obtained by the time-reversal of signal $x(t)$, i.e., $y(t) = x(-t)$. Which one of the following options is always true for the...'), stem_md = 'Suppose signal $y(t)$ is obtained by the time-reversal of signal $x(t)$, i.e., $y(t) = x(-t)$. Which one of the following options is always true for the convolution of $x(t)$ and $y(t)$?
-', solution_md = '**Idea:** $z(t) = \int x(\tau)x(\tau - t)d\tau$ is the **autocorrelation** of $x$.
+', solution_md = '**Answer: (A) It is an even signal.**
 
-**Steps:** Replace $t$ by $-t$ and shift the variable: same integral → $z(-t) = z(t)$ → **even**.
+### The idea
+A signal convolved with its own mirror image: this measures how much the signal looks like itself when shifted by $t$ (**autocorrelation**). Shifting to the left or right by the same amount is the same comparison.
 
-**Trap:** Causality depends on where $x$ lives; evenness is always true.
+### This question
+$z(-t) = z(t)$: even. Option **(A)**.
 
-**Also remember:** autocorrelation peaks at $t = 0$.
+### Why not the others
+**(C)**, **(D)** if $x$ is causal, its mirror is anti-causal, and the result spreads over both sides: neither. **(B)** no; at $t = 0$ stands the energy.
+
+```remember
+**Autocorrelation: even, largest at 0, value there = energy.** In frequency: $|X|^2$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2024-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25950,31 +26370,41 @@ Absolute sum finite → option **(C)**.
     VALUES (subj, tid, 'NUMERICAL', 'Assuming zero initial condition, the response $y(t)$ of the system given below to a unit step input $u(t)$ is $$U(s) \;\longrightarrow\;...', 'Assuming zero initial condition, the response $y(t)$ of the system given below to a unit step input $u(t)$ is
 
 $$U(s) \;\longrightarrow\; \boxed{\dfrac{1}{s}} \;\longrightarrow\; Y(s)$$
-', '**Idea:** $\dfrac1s$ is an integrator. Integrating a unit step gives a ramp.
+', '**Answer: (B) $t\,u(t)$.**
 
-**Steps:**
-1. $U(s) = \dfrac1s$ (unit step).
-2. $Y(s) = \dfrac1s \times \dfrac1s = \dfrac{1}{s^2}$.
-3. $\mathcal{L}^{-1}\{1/s^2\} = t\,u(t)$: option **B**.
+### The idea
+$\dfrac1s$ is an integrator: a tank with a tap opened at $t=0$. The level climbs evenly: a ramp.
 
-**Trap:** Option C is the answer if the input were a ramp (one more integration).
+### This question
+$\dfrac1s\times\dfrac1s = \dfrac1{s^2}\to t\,u(t)$. Option **(B)**.
 
-**Also remember:** $\dfrac{1}{s^n} \leftrightarrow \dfrac{t^{n-1}}{(n-1)!}u(t)$.
+### Why not the others
+- **(A)** the **impulse** response. The great trap.
+- **(C)** the ramp response. **(D)** a leaking tank, $\frac{1}{s+1}$.
+
+```remember
+$\dfrac{1}{s}\to1,\ \dfrac1{s^2}\to t,\ \dfrac1{s^3}\to\dfrac{t^2}2$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Assuming zero initial condition, the response $y(t)$ of the system given below to a unit step input $u(t)$ is $$U(s) \;\longrightarrow\;...'), stem_md = 'Assuming zero initial condition, the response $y(t)$ of the system given below to a unit step input $u(t)$ is
 
 $$U(s) \;\longrightarrow\; \boxed{\dfrac{1}{s}} \;\longrightarrow\; Y(s)$$
-', solution_md = '**Idea:** $\dfrac1s$ is an integrator. Integrating a unit step gives a ramp.
+', solution_md = '**Answer: (B) $t\,u(t)$.**
 
-**Steps:**
-1. $U(s) = \dfrac1s$ (unit step).
-2. $Y(s) = \dfrac1s \times \dfrac1s = \dfrac{1}{s^2}$.
-3. $\mathcal{L}^{-1}\{1/s^2\} = t\,u(t)$: option **B**.
+### The idea
+$\dfrac1s$ is an integrator: a tank with a tap opened at $t=0$. The level climbs evenly: a ramp.
 
-**Trap:** Option C is the answer if the input were a ramp (one more integration).
+### This question
+$\dfrac1s\times\dfrac1s = \dfrac1{s^2}\to t\,u(t)$. Option **(B)**.
 
-**Also remember:** $\dfrac{1}{s^n} \leftrightarrow \dfrac{t^{n-1}}{(n-1)!}u(t)$.
+### Why not the others
+- **(A)** the **impulse** response. The great trap.
+- **(C)** the ramp response. **(D)** a leaking tank, $\frac{1}{s+1}$.
+
+```remember
+$\dfrac{1}{s}\to1,\ \dfrac1{s^2}\to t,\ \dfrac1{s^3}\to\dfrac{t^2}2$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '3', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26001,30 +26431,40 @@ $$U(s) \;\longrightarrow\; \boxed{\dfrac{1}{s}} \;\longrightarrow\; Y(s)$$
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', '$x(t)$ is nonzero only for $Tx < t < Tx''$, and similarly, $y(t)$ is nonzero only for $Ty < t < Ty''$. Let $z(t)$ be convolution of $x(t)$ and $y(t)$. Which...', '$x(t)$ is nonzero only for $T_x < t < T_x''$, and similarly, $y(t)$ is nonzero only for $T_y < t < T_y''$. Let $z(t)$ be
 convolution of $x(t)$ and $y(t)$. Which one of the following statements is TRUE?
-', '**Idea:** Convolution of two finite pulses: the start times add and the end times add.
+', '**Answer: (C) $z(t)$ is zero outside of $T_x + T_y < t < T_x'' + T_y''$.**
 
-**Steps:**
-1. $z(t) = \int x(\tau)\,y(t-\tau)\,d\tau$ needs both $x(\tau) \ne 0$ ($T_x < \tau < T_x''$) and $y(t-\tau) \ne 0$ ($T_y < t - \tau < T_y''$).
-2. Adding the two ranges: $T_x + T_y < t < T_x'' + T_y''$.
-3. Outside this range no $\tau$ satisfies both, so $z(t) = 0$: option **C**.
+### The idea
+A song and its echo. The earliest sound: first note, earliest echo. The last sound: last note, latest echo. Before and after: silence.
 
-**Trap:** Option A: two finite-length signals can never give an unbounded result.
+### This question
+Starts add, ends add: option **(C)**.
 
-**Also remember:** width of $z$ = width of $x$ + width of $y$. Two equal rectangles give a triangle of double width.
+### Why not the others
+- **(A)** two finite pieces give a finite piece.
+- **(B)**, **(D)** say *nonzero* where it is silent. The trap: read zero and nonzero carefully.
+
+```remember
+**Start = sum of starts, end = sum of ends, length = sum of lengths.** Discrete: $N+M-1$ samples.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s1-9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '$x(t)$ is nonzero only for $Tx < t < Tx''$, and similarly, $y(t)$ is nonzero only for $Ty < t < Ty''$. Let $z(t)$ be convolution of $x(t)$ and $y(t)$. Which...'), stem_md = '$x(t)$ is nonzero only for $T_x < t < T_x''$, and similarly, $y(t)$ is nonzero only for $T_y < t < T_y''$. Let $z(t)$ be
 convolution of $x(t)$ and $y(t)$. Which one of the following statements is TRUE?
-', solution_md = '**Idea:** Convolution of two finite pulses: the start times add and the end times add.
+', solution_md = '**Answer: (C) $z(t)$ is zero outside of $T_x + T_y < t < T_x'' + T_y''$.**
 
-**Steps:**
-1. $z(t) = \int x(\tau)\,y(t-\tau)\,d\tau$ needs both $x(\tau) \ne 0$ ($T_x < \tau < T_x''$) and $y(t-\tau) \ne 0$ ($T_y < t - \tau < T_y''$).
-2. Adding the two ranges: $T_x + T_y < t < T_x'' + T_y''$.
-3. Outside this range no $\tau$ satisfies both, so $z(t) = 0$: option **C**.
+### The idea
+A song and its echo. The earliest sound: first note, earliest echo. The last sound: last note, latest echo. Before and after: silence.
 
-**Trap:** Option A: two finite-length signals can never give an unbounded result.
+### This question
+Starts add, ends add: option **(C)**.
 
-**Also remember:** width of $z$ = width of $x$ + width of $y$. Two equal rectangles give a triangle of double width.
+### Why not the others
+- **(A)** two finite pieces give a finite piece.
+- **(B)**, **(D)** say *nonzero* where it is silent. The trap: read zero and nonzero carefully.
+
+```remember
+**Start = sum of starts, end = sum of ends, length = sum of lengths.** Discrete: $N+M-1$ samples.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s1-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26056,18 +26496,23 @@ seconds is ______ (Round off to the nearest integer).
 
 (In words: $x(t) = 1$ for $-1 < t < 1$ and 0 elsewhere. $y(t)$ is 0 except for $1 < t < 5$, where it is a straight line
 from $-2$ at $t = 1$ up to $+2$ at $t = 5$, that is $y(t) = t - 3$.)
-', '**Idea:** Convolving with a unit pulse of width 2 centred at 0 is a **moving area**: $z(t) = \int_{t-1}^{t+1} y(\tau)\,d\tau$, the area of $y$ inside a window of width 2 centred at $t$.
+', '**Answer: (B) 4.**
 
-**Steps:**
-1. $y$ is negative for $1 < \tau < 3$, positive for $3 < \tau < 5$, zero after 5.
-2. Best window = the one that holds only positive area and the largest values: $[3, 5]$, centre $t = 4$.
-3. $z(4) = \int_3^5 (\tau - 3)\,d\tau = \dfrac{2^2}{2} = 2$.
-4. Check a neighbour: $z(4.2) = \int_{3.2}^{5}(\tau-3)d\tau = \dfrac{4 - 0.04}{2} = 1.98 < 2$; $z(3.8) = \int_{2.8}^{4.8} = \dfrac{1.8^2 - 0.2^2}{2} = 1.6 < 2$.
-5. $T_1 = $ **4**.
+### The idea
+Convolution with a box of height 1 and width 2 is a **window**: at each time one adds up what of $y$ lies in the window from $t-1$ to $t+1$. Where is the sum largest?
 
-**Trap:** Picking $t = 5$ (where $y$ is largest): the window $[4, 6]$ then holds the empty part after 5.
+### This question, step by step
+1. $y$ is negative from 1 to 3, positive from 3 to 5
+2. The best window covers just the positive part: 3 to 5
+3. Its middle: 4. Option **(B)**.
 
-**Also remember:** $x(t) * \text{rect}$ = running integral (moving average × width); the maximum sits where the window grabs the most area.
+### Why not the others
+- **(C) 5** where $y$ is highest. The great trap: there half of the window looks into nothing.
+- **(A) 3** the sum is 0. **(D)** the window only touches the end.
+
+```remember
+**Box = moving window.** Put it over the richest stretch.
+```
 ', 'READY', 'NAT', 4, 4, 2, 'UNVERIFIED', 'gate-2023-31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For the signals $x(t)$ and $y(t)$ shown in the figure, $z(t) = x(t) y(t)$ is maximum at $t = T1$. Then $T1$ in seconds is (Round off to the nearest...'), stem_md = 'For the signals $x(t)$ and $y(t)$ shown in the figure, $z(t) = x(t) * y(t)$ is maximum at $t = T_1$. Then $T_1$ in
@@ -26077,18 +26522,23 @@ seconds is ______ (Round off to the nearest integer).
 
 (In words: $x(t) = 1$ for $-1 < t < 1$ and 0 elsewhere. $y(t)$ is 0 except for $1 < t < 5$, where it is a straight line
 from $-2$ at $t = 1$ up to $+2$ at $t = 5$, that is $y(t) = t - 3$.)
-', solution_md = '**Idea:** Convolving with a unit pulse of width 2 centred at 0 is a **moving area**: $z(t) = \int_{t-1}^{t+1} y(\tau)\,d\tau$, the area of $y$ inside a window of width 2 centred at $t$.
+', solution_md = '**Answer: (B) 4.**
 
-**Steps:**
-1. $y$ is negative for $1 < \tau < 3$, positive for $3 < \tau < 5$, zero after 5.
-2. Best window = the one that holds only positive area and the largest values: $[3, 5]$, centre $t = 4$.
-3. $z(4) = \int_3^5 (\tau - 3)\,d\tau = \dfrac{2^2}{2} = 2$.
-4. Check a neighbour: $z(4.2) = \int_{3.2}^{5}(\tau-3)d\tau = \dfrac{4 - 0.04}{2} = 1.98 < 2$; $z(3.8) = \int_{2.8}^{4.8} = \dfrac{1.8^2 - 0.2^2}{2} = 1.6 < 2$.
-5. $T_1 = $ **4**.
+### The idea
+Convolution with a box of height 1 and width 2 is a **window**: at each time one adds up what of $y$ lies in the window from $t-1$ to $t+1$. Where is the sum largest?
 
-**Trap:** Picking $t = 5$ (where $y$ is largest): the window $[4, 6]$ then holds the empty part after 5.
+### This question, step by step
+1. $y$ is negative from 1 to 3, positive from 3 to 5
+2. The best window covers just the positive part: 3 to 5
+3. Its middle: 4. Option **(B)**.
 
-**Also remember:** $x(t) * \text{rect}$ = running integral (moving average × width); the maximum sits where the window grabs the most area.
+### Why not the others
+- **(C) 5** where $y$ is highest. The great trap: there half of the window looks into nothing.
+- **(A) 3** the sum is 0. **(D)** the window only touches the end.
+
+```remember
+**Box = moving window.** Put it over the richest stretch.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 4, nat_max = 4, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2023-31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '31', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26121,18 +26571,23 @@ P. If an LTI system is causal, it is stable.
 Q. A discrete time LTI system is causal if and only if its response to a step input $u[n]$ is 0 for $n < 0$.
 R. If a discrete time LTI system has an impulse response $h[n]$ of finite duration the system is stable.
 S. If the impulse response $0 < |h[n]| < 1$ for all $n$, then the LTI system is stable.
-', '**Idea:** Causal ⇔ $h[n] = 0$ for $n < 0$. Stable (BIBO) ⇔ $\sum |h[n]| < \infty$.
+', '**Answer: (A) Q and R only.**
 
-**Steps:**
-1. P false: $h[n] = u[n]$ is causal but $\sum |h| = \infty$ (unstable).
-2. Q true: step response $s[n] = \sum_{k \le n} h[k]$ and $h[n] = s[n] - s[n-1]$. So $h = 0$ for $n<0$ exactly when $s = 0$ for $n<0$.
-3. R true: finitely many finite terms always have a finite sum.
-4. S false: $h[n] = 0.5$ for all $n$ lies between 0 and 1, yet $\sum |h| = \infty$.
-5. True: **Q and R** → option **A**.
+### The idea
+**Causal**: $h = 0$ before zero. **Stable**: all $|h|$ added give a finite number. The two have nothing to do with each other.
 
-**Trap:** S: "each sample is small" is not enough; the **sum** must be finite.
+### This question
+- P ✗: $u[n]$ is causal, its sum endless
+- Q ✓: no step answer before 0 means no $h$ before 0
+- R ✓: finitely many finite numbers
+- S ✗: $h = 0.5$ for ever: each small, sum endless. Option **(A)**.
 
-**Also remember:** an FIR filter is always stable; an IIR filter is stable only if its poles are inside the unit circle.
+### Why not the others
+**(C)** holds S. The great trap: *each below 1* is not *sum finite*. **(B)** holds P. **(D)** leaves out R.
+
+```remember
+**FIR: always stable.** (GATE asked it as several-correct; here one answer.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2023-27', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following statements is/are true? (GATE asked this as multiple-select; here it is one answer.) P. If an LTI system is causal, it is stable. Q....'), stem_md = 'Which of the following statements is/are true? (GATE asked this as multiple-select; here it is one answer.)
@@ -26141,18 +26596,23 @@ P. If an LTI system is causal, it is stable.
 Q. A discrete time LTI system is causal if and only if its response to a step input $u[n]$ is 0 for $n < 0$.
 R. If a discrete time LTI system has an impulse response $h[n]$ of finite duration the system is stable.
 S. If the impulse response $0 < |h[n]| < 1$ for all $n$, then the LTI system is stable.
-', solution_md = '**Idea:** Causal ⇔ $h[n] = 0$ for $n < 0$. Stable (BIBO) ⇔ $\sum |h[n]| < \infty$.
+', solution_md = '**Answer: (A) Q and R only.**
 
-**Steps:**
-1. P false: $h[n] = u[n]$ is causal but $\sum |h| = \infty$ (unstable).
-2. Q true: step response $s[n] = \sum_{k \le n} h[k]$ and $h[n] = s[n] - s[n-1]$. So $h = 0$ for $n<0$ exactly when $s = 0$ for $n<0$.
-3. R true: finitely many finite terms always have a finite sum.
-4. S false: $h[n] = 0.5$ for all $n$ lies between 0 and 1, yet $\sum |h| = \infty$.
-5. True: **Q and R** → option **A**.
+### The idea
+**Causal**: $h = 0$ before zero. **Stable**: all $|h|$ added give a finite number. The two have nothing to do with each other.
 
-**Trap:** S: "each sample is small" is not enough; the **sum** must be finite.
+### This question
+- P ✗: $u[n]$ is causal, its sum endless
+- Q ✓: no step answer before 0 means no $h$ before 0
+- R ✓: finitely many finite numbers
+- S ✗: $h = 0.5$ for ever: each small, sum endless. Option **(A)**.
 
-**Also remember:** an FIR filter is always stable; an IIR filter is stable only if its poles are inside the unit circle.
+### Why not the others
+**(C)** holds S. The great trap: *each below 1* is not *sum finite*. **(B)** holds P. **(D)** leaves out R.
+
+```remember
+**FIR: always stable.** (GATE asked it as several-correct; here one answer.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2023-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '27', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26179,32 +26639,40 @@ S. If the impulse response $0 < |h[n]| < 1$ for all $n$, then the LTI system is 
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Let a signal $a1\sin(\omega1 t + \phi1)$ be applied to a stable linear time-invariant system. Let the corresponding steady state output be represented as...', 'Let a signal $a_1\sin(\omega_1 t + \phi_1)$ be applied to a stable linear time-invariant system. Let the corresponding
 steady state output be represented as $a_2 F(\omega_2 t + \phi_2)$. Then which of the following statements is true?
-', '**Idea:** Sinusoids are eigen-signals of LTI systems: a sinusoid goes in, the **same-frequency** sinusoid comes out, scaled by $|H(j\omega)|$ and shifted by $\angle H(j\omega)$.
+', '**Answer: (D) $F$ must be a “sine” or “cosine” function with $\omega_1 = \omega_2$.**
 
-**Steps:**
-1. Output $= a_1|H(j\omega_1)|\sin(\omega_1 t + \phi_1 + \angle H)$.
-2. Frequency is unchanged: $\omega_2 = \omega_1$.
-3. Amplitude and phase usually change ($a_2 \ne a_1$, $\phi_2 \ne \phi_1$), and a shifted sine can also be written as a cosine.
-4. So $F$ is a sine or cosine with $\omega_1 = \omega_2$: option **D**.
+### The idea
+Sing a steady tone into a room: the same tone comes back, louder or softer and a bit late. A linear time-invariant system changes only **size and phase**, never pitch or shape.
 
-**Trap:** B and C demand equal amplitude or phase; that is true only for special systems (all-pass, or zero phase).
+### This question
+Option **(D)**.
 
-**Also remember:** a **non-linear** system can create new frequencies (harmonics); an LTI system never can.
+### Why not the others
+- **(A)** another shape: would hold for a non-linear system. The great trap.
+- **(B)** same size, **(C)** same phase: just those may change.
+
+```remember
+**Sine in, sine out, same frequency.** Size × $|H|$, angle + $\angle H$. New frequencies prove: not LTI.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2007-9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let a signal $a1\sin(\omega1 t + \phi1)$ be applied to a stable linear time-invariant system. Let the corresponding steady state output be represented as...'), stem_md = 'Let a signal $a_1\sin(\omega_1 t + \phi_1)$ be applied to a stable linear time-invariant system. Let the corresponding
 steady state output be represented as $a_2 F(\omega_2 t + \phi_2)$. Then which of the following statements is true?
-', solution_md = '**Idea:** Sinusoids are eigen-signals of LTI systems: a sinusoid goes in, the **same-frequency** sinusoid comes out, scaled by $|H(j\omega)|$ and shifted by $\angle H(j\omega)$.
+', solution_md = '**Answer: (D) $F$ must be a “sine” or “cosine” function with $\omega_1 = \omega_2$.**
 
-**Steps:**
-1. Output $= a_1|H(j\omega_1)|\sin(\omega_1 t + \phi_1 + \angle H)$.
-2. Frequency is unchanged: $\omega_2 = \omega_1$.
-3. Amplitude and phase usually change ($a_2 \ne a_1$, $\phi_2 \ne \phi_1$), and a shifted sine can also be written as a cosine.
-4. So $F$ is a sine or cosine with $\omega_1 = \omega_2$: option **D**.
+### The idea
+Sing a steady tone into a room: the same tone comes back, louder or softer and a bit late. A linear time-invariant system changes only **size and phase**, never pitch or shape.
 
-**Trap:** B and C demand equal amplitude or phase; that is true only for special systems (all-pass, or zero phase).
+### This question
+Option **(D)**.
 
-**Also remember:** a **non-linear** system can create new frequencies (harmonics); an LTI system never can.
+### Why not the others
+- **(A)** another shape: would hold for a non-linear system. The great trap.
+- **(B)** same size, **(C)** same phase: just those may change.
+
+```remember
+**Sine in, sine out, same frequency.** Size × $|H|$, angle + $\angle H$. New frequencies prove: not LTI.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2007-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26600,23 +27068,39 @@ Mirror symmetry decides **sine or cosine**. Half-wave symmetry decides **odd or 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The period of the signal $x(t) = 8\sin\left(0.8\pi t + \dfrac\pi4\right)$ is', 'The period of the signal $x(t) = 8\sin\left(0.8\pi t + \dfrac\pi4\right)$ is
-', '**Idea:** $T = 2\pi/\omega$.
+', '**Answer: (D) 2.5 s.**
 
-**Steps:** $\omega = 0.8\pi$; $T = 2\pi/(0.8\pi) = $ **2.5 s**.
+### The idea
+A full round is $2\pi$. The speed is what stands before $t$: $0.8\pi$. Time = way ÷ speed.
 
-**Trap:** 1.25 s uses $\pi/\omega$.
+### This question
+$\dfrac{2\pi}{0.8\pi} = 2.5$ s. Option **(D)**.
 
-**Also remember:** a phase shift does not change the period.
+### Why not the others
+- **(C) 1.25** half a round. The great trap.
+- **(A)**, **(B)** contain π, but it cancels.
+
+```remember
+**Phase and amplitude do not touch the period.** $f = 0.4$ Hz.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The period of the signal $x(t) = 8\sin\left(0.8\pi t + \dfrac\pi4\right)$ is'), stem_md = 'The period of the signal $x(t) = 8\sin\left(0.8\pi t + \dfrac\pi4\right)$ is
-', solution_md = '**Idea:** $T = 2\pi/\omega$.
+', solution_md = '**Answer: (D) 2.5 s.**
 
-**Steps:** $\omega = 0.8\pi$; $T = 2\pi/(0.8\pi) = $ **2.5 s**.
+### The idea
+A full round is $2\pi$. The speed is what stands before $t$: $0.8\pi$. Time = way ÷ speed.
 
-**Trap:** 1.25 s uses $\pi/\omega$.
+### This question
+$\dfrac{2\pi}{0.8\pi} = 2.5$ s. Option **(D)**.
 
-**Also remember:** a phase shift does not change the period.
+### Why not the others
+- **(C) 1.25** half a round. The great trap.
+- **(A)**, **(B)** contain π, but it cancels.
+
+```remember
+**Phase and amplitude do not touch the period.** $f = 0.4$ Hz.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '3', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26642,23 +27126,39 @@ Mirror symmetry decides **sine or cosine**. Half-wave symmetry decides **odd or 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'For a periodic signal $v(t) = 30\sin100t + 10\cos300t + 6\sin(500t + \pi/4)$, the fundamental frequency in rad/s is', 'For a periodic signal $v(t) = 30\sin100t + 10\cos300t + 6\sin(500t + \pi/4)$, the fundamental frequency in rad/s is
-', '**Idea:** The fundamental is the HCF (GCD) of the component frequencies.
+', '**Answer: (A) 100.**
 
-**Steps:** GCD(100, 300, 500) = **100 rad/s**; the others are its 3rd and 5th harmonics.
+### The idea
+The fundamental is the largest number that fits into all frequencies a whole number of times. 100 fits into 100, 300, 500.
 
-**Trap:** 1500 is the LCM.
+### This question
+Option **(A)**. The others are 3rd and 5th harmonic.
 
-**Also remember:** fundamental period $= 2\pi/100$ s.
+### Why not the others
+- **(D) 1500** the smallest common multiple. The great trap: that is for **periods**, not frequencies.
+- **(B)**, **(C)** do not fit into 100.
+
+```remember
+**Frequencies: HCF. Periods: LCM.** With 200, 300, 500 it would be 100, though no part has it.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For a periodic signal $v(t) = 30\sin100t + 10\cos300t + 6\sin(500t + \pi/4)$, the fundamental frequency in rad/s is'), stem_md = 'For a periodic signal $v(t) = 30\sin100t + 10\cos300t + 6\sin(500t + \pi/4)$, the fundamental frequency in rad/s is
-', solution_md = '**Idea:** The fundamental is the HCF (GCD) of the component frequencies.
+', solution_md = '**Answer: (A) 100.**
 
-**Steps:** GCD(100, 300, 500) = **100 rad/s**; the others are its 3rd and 5th harmonics.
+### The idea
+The fundamental is the largest number that fits into all frequencies a whole number of times. 100 fits into 100, 300, 500.
 
-**Trap:** 1500 is the LCM.
+### This question
+Option **(A)**. The others are 3rd and 5th harmonic.
 
-**Also remember:** fundamental period $= 2\pi/100$ s.
+### Why not the others
+- **(D) 1500** the smallest common multiple. The great trap: that is for **periods**, not frequencies.
+- **(B)**, **(C)** do not fit into 100.
+
+```remember
+**Frequencies: HCF. Periods: LCM.** With 200, 300, 500 it would be 100, though no part has it.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26684,23 +27184,39 @@ Mirror symmetry decides **sine or cosine**. Half-wave symmetry decides **odd or 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'For a periodic square wave, which one of the following statements is TRUE?', 'For a periodic square wave, which one of the following statements is TRUE?
-', '**Idea:** Dirichlet conditions: a square wave is absolutely integrable with finite discontinuities, so its coefficients exist.
+', '**Answer: (C) The Fourier series coefficients exist and the reconstruction converges at most points.**
 
-**Steps:** The series converges to $x(t)$ wherever $x$ is continuous, and to the **average of the left and right values** at the jumps. So it converges at **most points**, not at the jumps.
+### The idea
+Add more and more smooth waves and they come ever closer to the square. Only at the jumps the smooth waves cannot follow: there they pass through the **middle**.
 
-**Trap:** "Every point" ignores the jumps (and the Gibbs overshoot near them).
+### This question
+Everywhere right except at the jumps: *most points*. Option **(C)**.
 
-**Also remember:** the Gibbs overshoot is about 9 % of the jump and does not shrink with more terms.
+### Why not the others
+- **(D)** *every point*: the great trap.
+- **(A)**, **(B)** the wave has a finite area and few jumps: Dirichlet is content.
+
+```remember
+**At a jump: the mean value.** Beside it a bump of about 9% stays (**Gibbs**), only getting narrower.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s1-10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For a periodic square wave, which one of the following statements is TRUE?'), stem_md = 'For a periodic square wave, which one of the following statements is TRUE?
-', solution_md = '**Idea:** Dirichlet conditions: a square wave is absolutely integrable with finite discontinuities, so its coefficients exist.
+', solution_md = '**Answer: (C) The Fourier series coefficients exist and the reconstruction converges at most points.**
 
-**Steps:** The series converges to $x(t)$ wherever $x$ is continuous, and to the **average of the left and right values** at the jumps. So it converges at **most points**, not at the jumps.
+### The idea
+Add more and more smooth waves and they come ever closer to the square. Only at the jumps the smooth waves cannot follow: there they pass through the **middle**.
 
-**Trap:** "Every point" ignores the jumps (and the Gibbs overshoot near them).
+### This question
+Everywhere right except at the jumps: *most points*. Option **(C)**.
 
-**Also remember:** the Gibbs overshoot is about 9 % of the jump and does not shrink with more terms.
+### Why not the others
+- **(D)** *every point*: the great trap.
+- **(A)**, **(B)** the wave has a finite area and few jumps: Dirichlet is content.
+
+```remember
+**At a jump: the mean value.** Beside it a bump of about 9% stays (**Gibbs**), only getting narrower.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s1-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q10', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26726,23 +27242,39 @@ Mirror symmetry decides **sine or cosine**. Half-wave symmetry decides **odd or 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A periodic waveform is $+1$ for $0 < t < T/2$ and $-1$ for $T/2 < t < T$ (repeating). The second harmonic component of this waveform has an amplitude of', 'A periodic waveform is $+1$ for $0 < t < T/2$ and $-1$ for $T/2 < t < T$ (repeating). The second harmonic component of this waveform has an amplitude of
-', '**Idea:** The wave has half-wave symmetry: $x(t + T/2) = -x(t)$.
+', '**Answer: (A) 0.**
 
-**Steps:** Half-wave symmetry → only odd harmonics → 2nd harmonic **0**.
+### The idea
+Shift the wave by half a period: it stands upside down. A second harmonic, shifted by half a period, would look the same. So it cannot be in there.
 
-**Trap:** $2/\pi$ is not any harmonic of this wave; the fundamental is $4/\pi$.
+### This question
+Half-wave symmetry: only 1, 3, 5 … Second: 0. Option **(A)**.
 
-**Also remember:** the square wave''s harmonics are $4/(n\pi)$ for odd $n$.
+### Why not the others
+- **(C) 2/π** $= \dfrac{4}{2\pi}$ puts $n = 2$ into the formula for odd $n$. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+$x\left(t+\frac T2\right) = -x(t)$ → **no even harmonics, no DC.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A periodic waveform is $+1$ for $0 < t < T/2$ and $-1$ for $T/2 < t < T$ (repeating). The second harmonic component of this waveform has an amplitude of'), stem_md = 'A periodic waveform is $+1$ for $0 < t < T/2$ and $-1$ for $T/2 < t < T$ (repeating). The second harmonic component of this waveform has an amplitude of
-', solution_md = '**Idea:** The wave has half-wave symmetry: $x(t + T/2) = -x(t)$.
+', solution_md = '**Answer: (A) 0.**
 
-**Steps:** Half-wave symmetry → only odd harmonics → 2nd harmonic **0**.
+### The idea
+Shift the wave by half a period: it stands upside down. A second harmonic, shifted by half a period, would look the same. So it cannot be in there.
 
-**Trap:** $2/\pi$ is not any harmonic of this wave; the fundamental is $4/\pi$.
+### This question
+Half-wave symmetry: only 1, 3, 5 … Second: 0. Option **(A)**.
 
-**Also remember:** the square wave''s harmonics are $4/(n\pi)$ for odd $n$.
+### Why not the others
+- **(C) 2/π** $= \dfrac{4}{2\pi}$ puts $n = 2$ into the formula for odd $n$. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+$x\left(t+\frac T2\right) = -x(t)$ → **no even harmonics, no DC.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '6', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26768,23 +27300,39 @@ Mirror symmetry decides **sine or cosine**. Half-wave symmetry decides **odd or 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A periodic pulse train $f(t)$ has height 1 and 50 % duty cycle (pulses of width $T/2$, zero in between), with one pulse centred at $t = 0$. Its Fourier...', 'A periodic pulse train $f(t)$ has height 1 and 50 % duty cycle (pulses of width $T/2$, zero in between), with one pulse centred at $t = 0$. Its Fourier series $f(t) = a_0 + \sum(a_n\cos n\omega t + b_n\sin n\omega t)$ will contain the following nonzero terms:
-', '**Idea:** Use symmetry.
+', '**Answer: (D) $a_0$ and $a_n$, $n = 1, 3, 5, \dots$.**
 
-**Steps:** Average 0.5 → $a_0 \ne 0$. Pulse centred at $t = 0$ → **even** → only cosines. Removing the DC leaves a ±0.5 square wave with half-wave symmetry → **odd** $n$ only. **$a_0$ and $a_n$, $n$ odd.**
+### The idea
+Three questions: Average? 0.5, so $a_0$. Mirror at $t=0$? Yes, so cosines. Take off the average: turns over after half a period? Yes, so only odd.
 
-**Trap:** Forgetting that 50 % duty kills the even harmonics.
+### This question
+Option **(D)**.
 
-**Also remember:** a different duty cycle would bring back even harmonics.
+### Why not the others
+- **(B)** all $n$. The great trap: the DC hides the half-wave symmetry; take it off first.
+- **(A)** sines: if the pulse began at $t = 0$. **(C)** no.
+
+```remember
+$a_n = \dfrac{2}{n\pi}\sin\dfrac{n\pi}{2}$: **zero for even n.** Only so with 50% duty.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2011-4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A periodic pulse train $f(t)$ has height 1 and 50 % duty cycle (pulses of width $T/2$, zero in between), with one pulse centred at $t = 0$. Its Fourier...'), stem_md = 'A periodic pulse train $f(t)$ has height 1 and 50 % duty cycle (pulses of width $T/2$, zero in between), with one pulse centred at $t = 0$. Its Fourier series $f(t) = a_0 + \sum(a_n\cos n\omega t + b_n\sin n\omega t)$ will contain the following nonzero terms:
-', solution_md = '**Idea:** Use symmetry.
+', solution_md = '**Answer: (D) $a_0$ and $a_n$, $n = 1, 3, 5, \dots$.**
 
-**Steps:** Average 0.5 → $a_0 \ne 0$. Pulse centred at $t = 0$ → **even** → only cosines. Removing the DC leaves a ±0.5 square wave with half-wave symmetry → **odd** $n$ only. **$a_0$ and $a_n$, $n$ odd.**
+### The idea
+Three questions: Average? 0.5, so $a_0$. Mirror at $t=0$? Yes, so cosines. Take off the average: turns over after half a period? Yes, so only odd.
 
-**Trap:** Forgetting that 50 % duty kills the even harmonics.
+### This question
+Option **(D)**.
 
-**Also remember:** a different duty cycle would bring back even harmonics.
+### Why not the others
+- **(B)** all $n$. The great trap: the DC hides the half-wave symmetry; take it off first.
+- **(A)** sines: if the pulse began at $t = 0$. **(C)** no.
+
+```remember
+$a_n = \dfrac{2}{n\pi}\sin\dfrac{n\pi}{2}$: **zero for even n.** Only so with 50% duty.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2011-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '4', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27259,23 +27807,41 @@ Even ↔ cosine ↔ **real**. Odd ↔ sine ↔ **imaginary**. Odd stays odd, eve
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A signal is $x(t) = 1$ for $|t| < 1$ and $0$ for $|t| 1$. The Fourier transform of the convolved signal $y(t) = x(2t) x(t/2)$ is', 'A signal is $x(t) = 1$ for $|t| < 1$ and $0$ for $|t| > 1$. The Fourier transform of the convolved signal $y(t) = x(2t) * x(t/2)$ is
-', '**Idea:** $X(\omega) = \dfrac{2\sin\omega}{\omega}$; scaling $x(at) \leftrightarrow \frac1{|a|}X(\omega/a)$; convolution → product.
+', '**Answer: (A) $\dfrac{4}{\omega^2}\sin\left(\dfrac\omega2\right)\sin(2\omega)$.**
 
-**Steps:** $x(2t) \leftrightarrow \frac12X(\omega/2) = \dfrac{2\sin(\omega/2)}{\omega}$. $x(t/2) \leftrightarrow 2X(2\omega) = \dfrac{2\sin2\omega}{\omega}$. Product: **$\dfrac{4}{\omega^2}\sin\dfrac\omega2\sin2\omega$**.
+### The idea
+Convolving = multiplying the transforms. $x(2t)$ is a box from −½ to ½, $x(t/2)$ a box from −2 to 2.
 
-**Trap:** Forgetting the $1/|a|$ factor.
+### This question, step by step
+1. Box from $-a$ to $a$: $\dfrac{2\sin a\omega}{\omega}$
+2. $\dfrac{2\sin\frac\omega2}{\omega}\times\dfrac{2\sin2\omega}{\omega}$. Option **(A)**.
 
-**Also remember:** compressing in time widens the spectrum.
+### Why not the others
+- **(D)** without scaling: twice the same box. The great trap.
+- **(B)**, **(C)** one sine missing.
+
+```remember
+**Check at 0:** areas $1\times4 = 4$; (A): $\dfrac{4}{\omega^2}\cdot\dfrac\omega2\cdot2\omega = 4$ ✓.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2014-s3-9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A signal is $x(t) = 1$ for $|t| < 1$ and $0$ for $|t| 1$. The Fourier transform of the convolved signal $y(t) = x(2t) x(t/2)$ is'), stem_md = 'A signal is $x(t) = 1$ for $|t| < 1$ and $0$ for $|t| > 1$. The Fourier transform of the convolved signal $y(t) = x(2t) * x(t/2)$ is
-', solution_md = '**Idea:** $X(\omega) = \dfrac{2\sin\omega}{\omega}$; scaling $x(at) \leftrightarrow \frac1{|a|}X(\omega/a)$; convolution → product.
+', solution_md = '**Answer: (A) $\dfrac{4}{\omega^2}\sin\left(\dfrac\omega2\right)\sin(2\omega)$.**
 
-**Steps:** $x(2t) \leftrightarrow \frac12X(\omega/2) = \dfrac{2\sin(\omega/2)}{\omega}$. $x(t/2) \leftrightarrow 2X(2\omega) = \dfrac{2\sin2\omega}{\omega}$. Product: **$\dfrac{4}{\omega^2}\sin\dfrac\omega2\sin2\omega$**.
+### The idea
+Convolving = multiplying the transforms. $x(2t)$ is a box from −½ to ½, $x(t/2)$ a box from −2 to 2.
 
-**Trap:** Forgetting the $1/|a|$ factor.
+### This question, step by step
+1. Box from $-a$ to $a$: $\dfrac{2\sin a\omega}{\omega}$
+2. $\dfrac{2\sin\frac\omega2}{\omega}\times\dfrac{2\sin2\omega}{\omega}$. Option **(A)**.
 
-**Also remember:** compressing in time widens the spectrum.
+### Why not the others
+- **(D)** without scaling: twice the same box. The great trap.
+- **(B)**, **(C)** one sine missing.
+
+```remember
+**Check at 0:** areas $1\times4 = 4$; (A): $\dfrac{4}{\omega^2}\cdot\dfrac\omega2\cdot2\omega = 4$ ✓.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s3-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27736,17 +28302,20 @@ Test at infinity first. If $H(\infty) = 0$: no high pass and no notch.
 $$x(t) = e^{-t^4}\cos t, \qquad -\infty < t < \infty.$$
 
 The value of the derivative of $X(\omega)$ at $\omega = 0$ is ______ (rounded off to 1 decimal place).
-', '**Idea:** $x(t)$ is real and **even** → $X(\omega)$ is real and even → an even function has zero slope at $\omega = 0$.
+', '**Answer: (A) 0.0.**
 
-**Steps:**
-1. $e^{-t^4}$ is even and $\cos t$ is even, so $x(t)$ is even.
-2. $\dfrac{dX}{d\omega} = \displaystyle\int_{-\infty}^{\infty}(-jt)\,x(t)\,e^{-j\omega t}\,dt$.
-3. At $\omega = 0$: $-j\displaystyle\int t\,x(t)\,dt$; $t\,x(t)$ is odd, so the integral is **0**.
-4. Answer **0.0**.
+### The idea
+$e^{-t^4}$ cannot be transformed by hand. But one need not: both factors are mirror symmetric, so $x$ is even, so $X(\omega)$ is even too. A smooth even curve lies flat at the middle.
 
-**Trap:** Trying to compute the transform of $e^{-t^4}$ (it has no simple form); symmetry alone settles it.
+### This question
+Slope at 0: 0. Option **(A)**.
 
-**Also remember:** $\dfrac{dX}{d\omega}\Big|_0 = -j\displaystyle\int t\,x(t)\,dt$ (the "first moment").
+### Why not the others
+**(B)**, **(C)**, **(D)** guess. **(C)** is $x(0)$. The trap: trying to integrate.
+
+```remember
+$X''(0) = -j\int t\,x(t)dt$: **t odd, x even: 0.** If something cannot be integrated, look for symmetry.
+```
 ', 'READY', 'NAT', 0, 0, 1, 'UNVERIFIED', 'gate-2024-33', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $X(\omega)$ be the Fourier transform of the signal $$x(t) = e^{-t^4}\cos t, \qquad -\infty < t < \infty.$$ The value of the derivative of $X(\omega)$ at...'), stem_md = 'Let $X(\omega)$ be the Fourier transform of the signal
@@ -27754,17 +28323,20 @@ The value of the derivative of $X(\omega)$ at $\omega = 0$ is ______ (rounded of
 $$x(t) = e^{-t^4}\cos t, \qquad -\infty < t < \infty.$$
 
 The value of the derivative of $X(\omega)$ at $\omega = 0$ is ______ (rounded off to 1 decimal place).
-', solution_md = '**Idea:** $x(t)$ is real and **even** → $X(\omega)$ is real and even → an even function has zero slope at $\omega = 0$.
+', solution_md = '**Answer: (A) 0.0.**
 
-**Steps:**
-1. $e^{-t^4}$ is even and $\cos t$ is even, so $x(t)$ is even.
-2. $\dfrac{dX}{d\omega} = \displaystyle\int_{-\infty}^{\infty}(-jt)\,x(t)\,e^{-j\omega t}\,dt$.
-3. At $\omega = 0$: $-j\displaystyle\int t\,x(t)\,dt$; $t\,x(t)$ is odd, so the integral is **0**.
-4. Answer **0.0**.
+### The idea
+$e^{-t^4}$ cannot be transformed by hand. But one need not: both factors are mirror symmetric, so $x$ is even, so $X(\omega)$ is even too. A smooth even curve lies flat at the middle.
 
-**Trap:** Trying to compute the transform of $e^{-t^4}$ (it has no simple form); symmetry alone settles it.
+### This question
+Slope at 0: 0. Option **(A)**.
 
-**Also remember:** $\dfrac{dX}{d\omega}\Big|_0 = -j\displaystyle\int t\,x(t)\,dt$ (the "first moment").
+### Why not the others
+**(B)**, **(C)**, **(D)** guess. **(C)** is $x(0)$. The trap: trying to integrate.
+
+```remember
+$X''(0) = -j\int t\,x(t)dt$: **t odd, x even: 0.** If something cannot be integrated, look for symmetry.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0, nat_max = 0, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2024-33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '33', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28356,23 +28928,39 @@ Final value of a stable equation with a constant input: drop all the derivatives
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The unilateral Laplace transform of $f(t)$ is $\dfrac{1}{s^2+s+1}$. The unilateral Laplace transform of $t\,f(t)$ is', 'The unilateral Laplace transform of $f(t)$ is $\dfrac{1}{s^2+s+1}$. The unilateral Laplace transform of $t\,f(t)$ is
-', '**Idea:** $\mathcal{L}\{t f(t)\} = -\dfrac{dF}{ds}$.
+', '**Answer: (D) $\dfrac{2s+1}{(s^2+s+1)^2}$.**
 
-**Steps:** $\dfrac{d}{ds}(s^2+s+1)^{-1} = -\dfrac{2s+1}{(s^2+s+1)^2}$. With the minus sign: **$\dfrac{2s+1}{(s^2+s+1)^2}$**.
+### The idea
+Times $t$ in time = differentiate in $s$, with a **minus**.
 
-**Trap:** Forgetting the minus sign picks option B.
+### This question
+$\dfrac{d}{ds}\dfrac{1}{s^2+s+1} = -\dfrac{2s+1}{(\ldots)^2}$, minus of it: option **(D)**.
 
-**Also remember:** $\mathcal{L}\{e^{-at}f(t)\} = F(s+a)$ (shift in $s$).
+### Why not the others
+- **(B)** forgets the minus. The great trap.
+- **(A)**, **(C)** differentiate $s^2+s$ wrongly.
+
+```remember
+**Test with $1\to t$:** $\dfrac1s\to\dfrac1{s^2}$: the derivative alone would give $-\dfrac{1}{s^2}$. So a minus belongs there.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2012-15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The unilateral Laplace transform of $f(t)$ is $\dfrac{1}{s^2+s+1}$. The unilateral Laplace transform of $t\,f(t)$ is'), stem_md = 'The unilateral Laplace transform of $f(t)$ is $\dfrac{1}{s^2+s+1}$. The unilateral Laplace transform of $t\,f(t)$ is
-', solution_md = '**Idea:** $\mathcal{L}\{t f(t)\} = -\dfrac{dF}{ds}$.
+', solution_md = '**Answer: (D) $\dfrac{2s+1}{(s^2+s+1)^2}$.**
 
-**Steps:** $\dfrac{d}{ds}(s^2+s+1)^{-1} = -\dfrac{2s+1}{(s^2+s+1)^2}$. With the minus sign: **$\dfrac{2s+1}{(s^2+s+1)^2}$**.
+### The idea
+Times $t$ in time = differentiate in $s$, with a **minus**.
 
-**Trap:** Forgetting the minus sign picks option B.
+### This question
+$\dfrac{d}{ds}\dfrac{1}{s^2+s+1} = -\dfrac{2s+1}{(\ldots)^2}$, minus of it: option **(D)**.
 
-**Also remember:** $\mathcal{L}\{e^{-at}f(t)\} = F(s+a)$ (shift in $s$).
+### Why not the others
+- **(B)** forgets the minus. The great trap.
+- **(A)**, **(C)** differentiate $s^2+s$ wrongly.
+
+```remember
+**Test with $1\to t$:** $\dfrac1s\to\dfrac1{s^2}$: the derivative alone would give $-\dfrac{1}{s^2}$. So a minus belongs there.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2012-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28579,23 +29167,41 @@ Output exponents = system exponents + input exponents. Take away the ones in $h(
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A moving average function is given by $y(t) = \dfrac{1}{T}\displaystyle\int{t-T}^{t} u(\tau)\,d\tau$. If the input $u$ is a sinusoidal signal of frequency...', 'A moving average function is given by $y(t) = \dfrac{1}{T}\displaystyle\int_{t-T}^{t} u(\tau)\,d\tau$. If the input $u$ is a sinusoidal signal of frequency $\dfrac{1}{2T}$ Hz, then in steady state, the output $y$ will lag $u$ (in degrees) by
-', '**Idea:** A moving average over $T$ has $H(j\omega) = \dfrac{1 - e^{-j\omega T}}{j\omega T}$, whose phase is $-\omega T/2$ (a pure delay of $T/2$).
+', '**Answer: (B) 90.**
 
-**Steps:** $\omega = 2\pi\cdot\dfrac{1}{2T} = \pi/T$. Lag $= \omega T/2 = \pi/2 = $ **90°**.
+### The idea
+Averaging over the last $T$ seconds: the average belongs to the **middle** of this stretch, so it is $\dfrac T2$ late.
 
-**Trap:** The averaging window is $T$ but the delay is only $T/2$.
+### This question, step by step
+1. Period of the sine: $2T$
+2. Late by $\dfrac T2$: a quarter of the period: 90°. Option **(B)**.
 
-**Also remember:** a moving average is a linear-phase low-pass filter.
+### Why not the others
+- **(D) 180** takes the whole $T$. The great trap.
+- **(A)**, **(C)** no.
+
+```remember
+**Moving average = delay of half the window.** That is true for every frequency (below the first zero).
+```
 ', 'READY', 'NAT', 90, 90, 2, 'OFFICIAL_KEY', 'gate-2015-s1-19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A moving average function is given by $y(t) = \dfrac{1}{T}\displaystyle\int{t-T}^{t} u(\tau)\,d\tau$. If the input $u$ is a sinusoidal signal of frequency...'), stem_md = 'A moving average function is given by $y(t) = \dfrac{1}{T}\displaystyle\int_{t-T}^{t} u(\tau)\,d\tau$. If the input $u$ is a sinusoidal signal of frequency $\dfrac{1}{2T}$ Hz, then in steady state, the output $y$ will lag $u$ (in degrees) by
-', solution_md = '**Idea:** A moving average over $T$ has $H(j\omega) = \dfrac{1 - e^{-j\omega T}}{j\omega T}$, whose phase is $-\omega T/2$ (a pure delay of $T/2$).
+', solution_md = '**Answer: (B) 90.**
 
-**Steps:** $\omega = 2\pi\cdot\dfrac{1}{2T} = \pi/T$. Lag $= \omega T/2 = \pi/2 = $ **90°**.
+### The idea
+Averaging over the last $T$ seconds: the average belongs to the **middle** of this stretch, so it is $\dfrac T2$ late.
 
-**Trap:** The averaging window is $T$ but the delay is only $T/2$.
+### This question, step by step
+1. Period of the sine: $2T$
+2. Late by $\dfrac T2$: a quarter of the period: 90°. Option **(B)**.
 
-**Also remember:** a moving average is a linear-phase low-pass filter.
+### Why not the others
+- **(D) 180** takes the whole $T$. The great trap.
+- **(A)**, **(C)** no.
+
+```remember
+**Moving average = delay of half the window.** That is true for every frequency (below the first zero).
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 90, nat_max = 90, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s1-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28621,23 +29227,39 @@ Output exponents = system exponents + input exponents. Take away the ones in $h(
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The Laplace transform of $f(t) = 2\sqrt{t/\pi}$ is $s^{-3/2}$. The Laplace transform of $g(t) = \sqrt{1/(\pi t)}$ is', 'The Laplace transform of $f(t) = 2\sqrt{t/\pi}$ is $s^{-3/2}$. The Laplace transform of $g(t) = \sqrt{1/(\pi t)}$ is
-', '**Idea:** $g(t) = f''(t)$, and $\mathcal{L}\{f''\} = sF(s) - f(0)$.
+', '**Answer: (B) $s^{-1/2}$.**
 
-**Steps:** $\dfrac{d}{dt}\,2\sqrt{t/\pi} = \dfrac{1}{\sqrt{\pi t}} = g(t)$, $f(0) = 0$. So $G = s\cdot s^{-3/2} = $ **$s^{-1/2}$**.
+### The idea
+Is $g$ perhaps the derivative of $f$? $\sqrt t$ differentiated gives $\dfrac{1}{2\sqrt t}$: yes, exactly. Then just multiply by $s$.
 
-**Trap:** Differentiating in $s$ instead of in $t$.
+### This question
+$s\cdot s^{-3/2} = s^{-1/2}$ (with $f(0) = 0$). Option **(B)**.
 
-**Also remember:** integration in time divides by $s$.
+### Why not the others
+- **(A)** differentiates in $s$: that would be $tf(t)$. The great trap.
+- **(C)**, **(D)** grow with $s$: no ordinary function does that.
+
+```remember
+**Derivative in time: × s. Times t: −d/ds.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2015-s2-14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The Laplace transform of $f(t) = 2\sqrt{t/\pi}$ is $s^{-3/2}$. The Laplace transform of $g(t) = \sqrt{1/(\pi t)}$ is'), stem_md = 'The Laplace transform of $f(t) = 2\sqrt{t/\pi}$ is $s^{-3/2}$. The Laplace transform of $g(t) = \sqrt{1/(\pi t)}$ is
-', solution_md = '**Idea:** $g(t) = f''(t)$, and $\mathcal{L}\{f''\} = sF(s) - f(0)$.
+', solution_md = '**Answer: (B) $s^{-1/2}$.**
 
-**Steps:** $\dfrac{d}{dt}\,2\sqrt{t/\pi} = \dfrac{1}{\sqrt{\pi t}} = g(t)$, $f(0) = 0$. So $G = s\cdot s^{-3/2} = $ **$s^{-1/2}$**.
+### The idea
+Is $g$ perhaps the derivative of $f$? $\sqrt t$ differentiated gives $\dfrac{1}{2\sqrt t}$: yes, exactly. Then just multiply by $s$.
 
-**Trap:** Differentiating in $s$ instead of in $t$.
+### This question
+$s\cdot s^{-3/2} = s^{-1/2}$ (with $f(0) = 0$). Option **(B)**.
 
-**Also remember:** integration in time divides by $s$.
+### Why not the others
+- **(A)** differentiates in $s$: that would be $tf(t)$. The great trap.
+- **(C)**, **(D)** grow with $s$: no ordinary function does that.
+
+```remember
+**Derivative in time: × s. Times t: −d/ds.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s2-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28663,23 +29285,39 @@ Output exponents = system exponents + input exponents. Take away the ones in $h(
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The inverse Laplace transform of $H(s) = \dfrac{s+3}{s^2+2s+1}$ for $t \ge 0$ is', 'The inverse Laplace transform of $H(s) = \dfrac{s+3}{s^2+2s+1}$ for $t \ge 0$ is
-', '**Idea:** Write $\dfrac{s+3}{(s+1)^2} = \dfrac{1}{s+1} + \dfrac{2}{(s+1)^2}$.
+', '**Answer: (C) $2te^{-t} + e^{-t}$.**
 
-**Steps:** $\mathcal{L}^{-1} = e^{-t} + 2te^{-t}$: **option C**.
+### The idea
+Below is $(s+1)^2$. So write the top also with $s+1$: $s+3 = (s+1)+2$.
 
-**Trap:** Taking the "3" straight from the numerator gives option A.
+### This question
+$\dfrac{1}{s+1}+\dfrac{2}{(s+1)^2}\to e^{-t}+2te^{-t}$. Option **(C)**.
 
-**Also remember:** $\dfrac{1}{(s+a)^2} \leftrightarrow te^{-at}$.
+### Why not the others
+- **(A)** takes the 3 as it stands. The great trap.
+- **(D)**, **(B)** no.
+
+```remember
+**Check at 0:** value $= \lim sH = 1$ ✓ ((B) gives 3). Then the slope decides.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2019-1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The inverse Laplace transform of $H(s) = \dfrac{s+3}{s^2+2s+1}$ for $t \ge 0$ is'), stem_md = 'The inverse Laplace transform of $H(s) = \dfrac{s+3}{s^2+2s+1}$ for $t \ge 0$ is
-', solution_md = '**Idea:** Write $\dfrac{s+3}{(s+1)^2} = \dfrac{1}{s+1} + \dfrac{2}{(s+1)^2}$.
+', solution_md = '**Answer: (C) $2te^{-t} + e^{-t}$.**
 
-**Steps:** $\mathcal{L}^{-1} = e^{-t} + 2te^{-t}$: **option C**.
+### The idea
+Below is $(s+1)^2$. So write the top also with $s+1$: $s+3 = (s+1)+2$.
 
-**Trap:** Taking the "3" straight from the numerator gives option A.
+### This question
+$\dfrac{1}{s+1}+\dfrac{2}{(s+1)^2}\to e^{-t}+2te^{-t}$. Option **(C)**.
 
-**Also remember:** $\dfrac{1}{(s+a)^2} \leftrightarrow te^{-at}$.
+### Why not the others
+- **(A)** takes the 3 as it stands. The great trap.
+- **(D)**, **(B)** no.
+
+```remember
+**Check at 0:** value $= \lim sH = 1$ ✓ ((B) gives 3). Then the slope decides.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '1', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28775,23 +29413,39 @@ $s\to0$ gives the **end**, $s\to\infty$ gives the **start**. Time and $s$ are op
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A system is described by $\dfrac{dy(t)}{dt} + 3y(t) = 2x(t)$, where $x(t)$ is the input voltage and $y(t)$ is the output voltage. The impulse response of...', 'A system is described by $\dfrac{dy(t)}{dt} + 3y(t) = 2x(t)$, where $x(t)$ is the input voltage and $y(t)$ is the output voltage. The impulse response of the system is
-', '**Idea:** $H(s) = \dfrac{2}{s+3}$.
+', '**Answer: (C) $2e^{-3t}u(t)$.**
 
-**Steps:** $h(t) = $ **$2e^{-3t}u(t)$**.
+### The idea
+$H = \dfrac{2}{s+3}$. The 3 beside $y$ is the speed of dying, the 2 beside $x$ the size.
 
-**Trap:** Option D drops $u(t)$, so it is not causal.
+### This question
+Option **(C)**.
 
-**Also remember:** first-order: time constant $= 1/3$ s.
+### Why not the others
+- **(A)**, **(B)** exchange 2 and 3. The great trap.
+- **(D)** without $u(t)$: not causal.
+
+```remember
+$y''+ay = bx\Rightarrow h = be^{-at}u(t)$. **Final value for a step: b/a.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2023-17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A system is described by $\dfrac{dy(t)}{dt} + 3y(t) = 2x(t)$, where $x(t)$ is the input voltage and $y(t)$ is the output voltage. The impulse response of...'), stem_md = 'A system is described by $\dfrac{dy(t)}{dt} + 3y(t) = 2x(t)$, where $x(t)$ is the input voltage and $y(t)$ is the output voltage. The impulse response of the system is
-', solution_md = '**Idea:** $H(s) = \dfrac{2}{s+3}$.
+', solution_md = '**Answer: (C) $2e^{-3t}u(t)$.**
 
-**Steps:** $h(t) = $ **$2e^{-3t}u(t)$**.
+### The idea
+$H = \dfrac{2}{s+3}$. The 3 beside $y$ is the speed of dying, the 2 beside $x$ the size.
 
-**Trap:** Option D drops $u(t)$, so it is not causal.
+### This question
+Option **(C)**.
 
-**Also remember:** first-order: time constant $= 1/3$ s.
+### Why not the others
+- **(A)**, **(B)** exchange 2 and 3. The great trap.
+- **(D)** without $u(t)$: not causal.
+
+```remember
+$y''+ay = bx\Rightarrow h = be^{-at}u(t)$. **Final value for a step: b/a.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2023-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -30101,23 +30755,39 @@ At least **double**. $2f_{max}$ = Nyquist **rate**. Too slow → aliasing, and n
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'For the signal $f(t) = 3\sin8\pi t + 6\sin12\pi t + \sin14\pi t$, the minimum sampling frequency (in Hz) satisfying the Nyquist criterion is', 'For the signal $f(t) = 3\sin8\pi t + 6\sin12\pi t + \sin14\pi t$, the minimum sampling frequency (in Hz) satisfying the Nyquist criterion is
-', '**Idea:** Highest frequency decides the Nyquist rate.
+', '**Answer: (C) 14.**
 
-**Steps:** $14\pi t$ → $f = 7$ Hz. $f_s = 2\times7 = $ **14 Hz**.
+### The idea
+Only the fastest wave counts, and it must be caught at least twice per round.
 
-**Trap:** Using $\omega = 14$ directly (28).
+### This question
+$14\pi = 2\pi\times7$: 7 Hz. Twice: 14 Hz. Option **(C)**.
 
-**Also remember:** $\omega = 2\pi f$.
+### Why not the others
+- **(D) 28** takes 14 as the frequency. The great trap.
+- **(A) 7** forgets the doubling. **(B)** the wave with the largest amplitude: size does not matter.
+
+```remember
+**The number before πt is already the Nyquist rate.** 14π → 14 Hz. Quick!
+```
 ', 'READY', 'NAT', 14, 14, 1, 'UNVERIFIED', 'gate-2014-s3-10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For the signal $f(t) = 3\sin8\pi t + 6\sin12\pi t + \sin14\pi t$, the minimum sampling frequency (in Hz) satisfying the Nyquist criterion is'), stem_md = 'For the signal $f(t) = 3\sin8\pi t + 6\sin12\pi t + \sin14\pi t$, the minimum sampling frequency (in Hz) satisfying the Nyquist criterion is
-', solution_md = '**Idea:** Highest frequency decides the Nyquist rate.
+', solution_md = '**Answer: (C) 14.**
 
-**Steps:** $14\pi t$ → $f = 7$ Hz. $f_s = 2\times7 = $ **14 Hz**.
+### The idea
+Only the fastest wave counts, and it must be caught at least twice per round.
 
-**Trap:** Using $\omega = 14$ directly (28).
+### This question
+$14\pi = 2\pi\times7$: 7 Hz. Twice: 14 Hz. Option **(C)**.
 
-**Also remember:** $\omega = 2\pi f$.
+### Why not the others
+- **(D) 28** takes 14 as the frequency. The great trap.
+- **(A) 7** forgets the doubling. **(B)** the wave with the largest amplitude: size does not matter.
+
+```remember
+**The number before πt is already the Nyquist rate.** 14π → 14 Hz. Quick!
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 14, nat_max = 14, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s3-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q10', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -30608,17 +31278,21 @@ the frequency spectrum of the sampled signal will be
 ![Original spectrum and four options](fig:q-gate2007-10)
 
 (In words: the original spectrum $|U(j\omega)|$ is a triangle centred at zero that reaches zero at 1 kHz.)
-', '**Idea:** Ideal sampling repeats the spectrum every $f_s = 1/T_s$. Here $f_s = 1/1\text{ ms} = 1$ kHz, but the triangle is 2 kHz wide (from −1 to +1 kHz). So the copies **overlap** (aliasing).
+', '**Answer: (B) A flat (constant) line at all frequencies.**
 
-**Steps:**
-1. Copies are centred at 0, ±1 kHz, ±2 kHz, ...; each spreads ±1 kHz.
-2. At any frequency exactly two copies overlap: one on its falling side, the next on its rising side.
-3. A falling straight edge plus a rising straight edge of the same slope add up to a **constant**.
-4. The sum is flat at every frequency: option **B**.
+### The idea
+Sampling repeats the spectrum every $f_s$ = 1 kHz. But the triangle is 2 kHz wide, so the neighbours overlap. Where one falls, the next rises just as steeply.
 
-**Trap:** A assumes no aliasing; that needs $f_s \ge 2 f_m = 2$ kHz.
+### This question
+Falling + rising = always the same. Flat. Option **(B)**.
 
-**Also remember:** Nyquist rate $= 2f_{max}$; sampling slower causes aliasing, and the overlapped parts cannot be separated by any filter.
+### Why not the others
+- **(D)** draws the overlap but does not add. The great trap.
+- **(A)** would need 2 kHz sampling. **(C)** no copies.
+
+```remember
+**Falling and rising triangle sides add to a constant.** Flat spectrum: only the sample at 0 is left; the signal''s zeros lie just at the other samples.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The frequency spectrum of a signal is shown in the figure. If this signal is ideally sampled at intervals of 1 ms, then the frequency spectrum of the...'), stem_md = 'The frequency spectrum of a signal is shown in the figure. If this signal is ideally sampled at intervals of 1 ms, then
@@ -30627,17 +31301,21 @@ the frequency spectrum of the sampled signal will be
 ![Original spectrum and four options](fig:q-gate2007-10)
 
 (In words: the original spectrum $|U(j\omega)|$ is a triangle centred at zero that reaches zero at 1 kHz.)
-', solution_md = '**Idea:** Ideal sampling repeats the spectrum every $f_s = 1/T_s$. Here $f_s = 1/1\text{ ms} = 1$ kHz, but the triangle is 2 kHz wide (from −1 to +1 kHz). So the copies **overlap** (aliasing).
+', solution_md = '**Answer: (B) A flat (constant) line at all frequencies.**
 
-**Steps:**
-1. Copies are centred at 0, ±1 kHz, ±2 kHz, ...; each spreads ±1 kHz.
-2. At any frequency exactly two copies overlap: one on its falling side, the next on its rising side.
-3. A falling straight edge plus a rising straight edge of the same slope add up to a **constant**.
-4. The sum is flat at every frequency: option **B**.
+### The idea
+Sampling repeats the spectrum every $f_s$ = 1 kHz. But the triangle is 2 kHz wide, so the neighbours overlap. Where one falls, the next rises just as steeply.
 
-**Trap:** A assumes no aliasing; that needs $f_s \ge 2 f_m = 2$ kHz.
+### This question
+Falling + rising = always the same. Flat. Option **(B)**.
 
-**Also remember:** Nyquist rate $= 2f_{max}$; sampling slower causes aliasing, and the overlapped parts cannot be separated by any filter.
+### Why not the others
+- **(D)** draws the overlap but does not add. The great trap.
+- **(A)** would need 2 kHz sampling. **(C)** no copies.
+
+```remember
+**Falling and rising triangle sides add to a constant.** Flat spectrum: only the sample at 0 is left; the signal''s zeros lie just at the other samples.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '10', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -31359,23 +32037,39 @@ Causal = **outside**, anti-causal = **inside**, two-sided = **ring**. Stable = t
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Consider the infinite-length, discrete-time sequence $x[n] = 0.9^{|n|}$, where $n$ is an integer. The region of convergence of its Z-transform $X(z)$ is...', 'Consider the infinite-length, discrete-time sequence $x[n] = 0.9^{|n|}$, where $n$ is an integer. The region of convergence of its Z-transform $X(z)$ is given by
-', '**Idea:** Two-sided signal = right-sided part + left-sided part; ROC is the overlap.
+', '**Answer: (C) $0.9 < |z| < 1/0.9$.**
 
-**Steps:** $0.9^nu[n]$ → $|z| > 0.9$. $0.9^{-n}$ for $n < 0$ → $|z| < 1/0.9$. Overlap: **$0.9 < |z| < 1.11$**.
+### The idea
+The signal dies away on **both** sides. The right half demands: outside 0.9. The left half: inside $\dfrac{1}{0.9}$. Both together: a ring.
 
-**Trap:** Taking only one side.
+### This question
+Option **(C)**.
 
-**Also remember:** a two-sided ROC is a ring (annulus).
+### Why not the others
+- **(A)** only the right half. The great trap.
+- **(D)** only the left one. **(B)** wrong side.
+
+```remember
+**Two-sided → ring.** With 1.1 instead of 0.9 there would be no ring at all: no transform. The unit circle lies inside ✓.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2026-11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the infinite-length, discrete-time sequence $x[n] = 0.9^{|n|}$, where $n$ is an integer. The region of convergence of its Z-transform $X(z)$ is...'), stem_md = 'Consider the infinite-length, discrete-time sequence $x[n] = 0.9^{|n|}$, where $n$ is an integer. The region of convergence of its Z-transform $X(z)$ is given by
-', solution_md = '**Idea:** Two-sided signal = right-sided part + left-sided part; ROC is the overlap.
+', solution_md = '**Answer: (C) $0.9 < |z| < 1/0.9$.**
 
-**Steps:** $0.9^nu[n]$ → $|z| > 0.9$. $0.9^{-n}$ for $n < 0$ → $|z| < 1/0.9$. Overlap: **$0.9 < |z| < 1.11$**.
+### The idea
+The signal dies away on **both** sides. The right half demands: outside 0.9. The left half: inside $\dfrac{1}{0.9}$. Both together: a ring.
 
-**Trap:** Taking only one side.
+### This question
+Option **(C)**.
 
-**Also remember:** a two-sided ROC is a ring (annulus).
+### Why not the others
+- **(A)** only the right half. The great trap.
+- **(D)** only the left one. **(B)** wrong side.
+
+```remember
+**Two-sided → ring.** With 1.1 instead of 0.9 there would be no ring at all: no transform. The unit circle lies inside ✓.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2026-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -31401,23 +32095,39 @@ Causal = **outside**, anti-causal = **inside**, two-sided = **ring**. Stable = t
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Z-transform of a discrete signal $x[n]$ is $X(z) = \dfrac{4z}{(z - \frac15)(z - \frac23)(z - 3)}$ with ROC = R. Which one of the following statements is...', 'The Z-transform of a discrete signal $x[n]$ is $X(z) = \dfrac{4z}{(z - \frac15)(z - \frac23)(z - 3)}$ with ROC = R. Which one of the following statements is true?
-', '**Idea:** DTFT exists iff the ROC contains the **unit circle**.
+', '**Answer: (B) The DTFT of $x[n]$ converges if R is $\frac23 < |z| < 3$.**
 
-**Steps:** Only the ring **$\frac23 < |z| < 3$** contains $|z| = 1$.
+### The idea
+The Fourier transform is the $z$-transform walked along the **unit circle**. So it exists only if the circle $|z| = 1$ lies in the region.
 
-**Trap:** $|z| > 3$ (causal) is outside the unit circle.
+### This question
+Is 1 between ⅔ and 3? Yes. Option **(B)**.
 
-**Also remember:** possible ROCs are the regions between consecutive pole radii.
+### Why not the others
+- **(A)** beyond 3: 1 is not in it. The great trap: *causal* sounds good.
+- **(C)** 1 is above ⅔. **(D)** wrong.
+
+```remember
+**Circle in the ROC = stable = DTFT exists.** Here: two-sided signal.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2023-19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Z-transform of a discrete signal $x[n]$ is $X(z) = \dfrac{4z}{(z - \frac15)(z - \frac23)(z - 3)}$ with ROC = R. Which one of the following statements is...'), stem_md = 'The Z-transform of a discrete signal $x[n]$ is $X(z) = \dfrac{4z}{(z - \frac15)(z - \frac23)(z - 3)}$ with ROC = R. Which one of the following statements is true?
-', solution_md = '**Idea:** DTFT exists iff the ROC contains the **unit circle**.
+', solution_md = '**Answer: (B) The DTFT of $x[n]$ converges if R is $\frac23 < |z| < 3$.**
 
-**Steps:** Only the ring **$\frac23 < |z| < 3$** contains $|z| = 1$.
+### The idea
+The Fourier transform is the $z$-transform walked along the **unit circle**. So it exists only if the circle $|z| = 1$ lies in the region.
 
-**Trap:** $|z| > 3$ (causal) is outside the unit circle.
+### This question
+Is 1 between ⅔ and 3? Yes. Option **(B)**.
 
-**Also remember:** possible ROCs are the regions between consecutive pole radii.
+### Why not the others
+- **(A)** beyond 3: 1 is not in it. The great trap: *causal* sounds good.
+- **(C)** 1 is above ⅔. **(D)** wrong.
+
+```remember
+**Circle in the ROC = stable = DTFT exists.** Here: two-sided signal.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2023-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -31443,23 +32153,39 @@ Causal = **outside**, anti-causal = **inside**, two-sided = **ring**. Stable = t
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'If $u(t)$ is the unit step function, then the region of convergence (ROC) of the Laplace transform of the signal $x(t) = e^{t^2}[u(t - 1) - u(t - 10)]$ is', 'If $u(t)$ is the unit step function, then the region of convergence (ROC) of the Laplace transform of the signal $x(t) = e^{t^2}[u(t - 1) - u(t - 10)]$ is
-', '**Idea:** A **finite-duration**, bounded signal has a transform that converges everywhere.
+', '**Answer: (A) $-\infty < \text{Re}(s) < \infty$.**
 
-**Steps:** $x(t)$ is non-zero only for $1 < t < 10$ (bounded there) → ROC = **entire s-plane**.
+### The idea
+$e^{t^2}$ grows terribly, faster than any $e^{-st}$ can hold. But here it lives only from 1 to 10. A finite piece of finite height always has a finite area.
 
-**Trap:** $e^{t^2}$ grows fast, but only over a finite window.
+### This question
+Converges for every $s$: option **(A)**.
 
-**Also remember:** same for finite-length sequences in $z$ (except possibly $z = 0$ or $\infty$).
+### Why not the others
+- **(B)**, **(D)** take the times 1 and 10 as borders for $s$. The great trap.
+- **(C)** likewise.
+
+```remember
+**Finite length → whole plane.** Without the cut: nowhere.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2024-16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If $u(t)$ is the unit step function, then the region of convergence (ROC) of the Laplace transform of the signal $x(t) = e^{t^2}[u(t - 1) - u(t - 10)]$ is'), stem_md = 'If $u(t)$ is the unit step function, then the region of convergence (ROC) of the Laplace transform of the signal $x(t) = e^{t^2}[u(t - 1) - u(t - 10)]$ is
-', solution_md = '**Idea:** A **finite-duration**, bounded signal has a transform that converges everywhere.
+', solution_md = '**Answer: (A) $-\infty < \text{Re}(s) < \infty$.**
 
-**Steps:** $x(t)$ is non-zero only for $1 < t < 10$ (bounded there) → ROC = **entire s-plane**.
+### The idea
+$e^{t^2}$ grows terribly, faster than any $e^{-st}$ can hold. But here it lives only from 1 to 10. A finite piece of finite height always has a finite area.
 
-**Trap:** $e^{t^2}$ grows fast, but only over a finite window.
+### This question
+Converges for every $s$: option **(A)**.
 
-**Also remember:** same for finite-length sequences in $z$ (except possibly $z = 0$ or $\infty$).
+### Why not the others
+- **(B)**, **(D)** take the times 1 and 10 as borders for $s$. The great trap.
+- **(C)** likewise.
+
+```remember
+**Finite length → whole plane.** Without the cut: nowhere.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2024-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -31584,28 +32310,40 @@ For "greater than" take the **largest** number, for "less than" take the **small
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Consider a signal $x[n] = \left(\dfrac12\right)^n 1[n]$, where $1[n] = 0$ if $n < 0$, and $1[n] = 1$ if $n \ge 0$. The z-transform of $x[n - k]$, $k 0$ is...', 'Consider a signal $x[n] = \left(\dfrac12\right)^n 1[n]$, where $1[n] = 0$ if $n < 0$, and $1[n] = 1$ if $n \ge 0$. The
 z-transform of $x[n - k]$, $k > 0$ is $\dfrac{z^{-k}}{1 - \frac12 z^{-1}}$ with region of convergence being
-', '**Idea:** A delay multiplies by $z^{-k}$. For $k > 0$ this adds a pole only at $z = 0$, which does not change an ROC of the form $|z| > a$.
+', '**Answer: (D) $|z| > 1/2$.**
 
-**Steps:**
-1. $x[n] = (1/2)^n u[n]$ → right-sided, pole at $z = 1/2$ → ROC $|z| > 1/2$.
-2. $x[n-k]$ is still right-sided (it starts at $n = k > 0$), so the ROC stays $|z| > 1/2$: option **D**.
+### The idea
+The region is decided by the poles and by whether the signal runs to the right. A delay changes neither: it brings only poles at $z = 0$, far inside.
 
-**Trap:** Option B uses $2 = 1/(1/2)$; the pole is at $z = 1/2$, not 2.
+### This question
+Pole ½, right-sided: outside ½. Option **(D)**.
 
-**Also remember:** a **left** shift ($k < 0$) can remove $z = \infty$ from the ROC, because $z^{|k|}$ blows up there.
+### Why not the others
+- **(B)**, **(A)** take 2: the great trap: writes $\frac12z^{-1}$ as pole 2.
+- **(C)** left-sided.
+
+```remember
+**Right-sided: outside the largest pole. Left-sided: inside the smallest.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2020-4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider a signal $x[n] = \left(\dfrac12\right)^n 1[n]$, where $1[n] = 0$ if $n < 0$, and $1[n] = 1$ if $n \ge 0$. The z-transform of $x[n - k]$, $k 0$ is...'), stem_md = 'Consider a signal $x[n] = \left(\dfrac12\right)^n 1[n]$, where $1[n] = 0$ if $n < 0$, and $1[n] = 1$ if $n \ge 0$. The
 z-transform of $x[n - k]$, $k > 0$ is $\dfrac{z^{-k}}{1 - \frac12 z^{-1}}$ with region of convergence being
-', solution_md = '**Idea:** A delay multiplies by $z^{-k}$. For $k > 0$ this adds a pole only at $z = 0$, which does not change an ROC of the form $|z| > a$.
+', solution_md = '**Answer: (D) $|z| > 1/2$.**
 
-**Steps:**
-1. $x[n] = (1/2)^n u[n]$ → right-sided, pole at $z = 1/2$ → ROC $|z| > 1/2$.
-2. $x[n-k]$ is still right-sided (it starts at $n = k > 0$), so the ROC stays $|z| > 1/2$: option **D**.
+### The idea
+The region is decided by the poles and by whether the signal runs to the right. A delay changes neither: it brings only poles at $z = 0$, far inside.
 
-**Trap:** Option B uses $2 = 1/(1/2)$; the pole is at $z = 1/2$, not 2.
+### This question
+Pole ½, right-sided: outside ½. Option **(D)**.
 
-**Also remember:** a **left** shift ($k < 0$) can remove $z = \infty$ from the ROC, because $z^{|k|}$ blows up there.
+### Why not the others
+- **(B)**, **(A)** take 2: the great trap: writes $\frac12z^{-1}$ as pole 2.
+- **(C)** left-sided.
+
+```remember
+**Right-sided: outside the largest pole. Left-sided: inside the smallest.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2020-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '4', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -31638,19 +32376,21 @@ z-transform of $x[n - k]$, $k > 0$ is $\dfrac{z^{-k}}{1 - \frac12 z^{-1}}$ with 
 Each of the three has zeros at $z = +1$ and $z = -1$.)
 
 Which one of the following is TRUE about the frequency selectivity of these systems?
-', '**Idea:** On the unit circle, $z = 1$ is $\omega = 0$ (DC), $z = -1$ is $\omega = \pi$ (highest frequency), $z = \pm j$ is $\omega = \pi/2$ (the middle). A zero on the circle kills that frequency; a pole near the circle boosts it.
+', '**Answer: (B) All three are band-pass filters.**
 
-**Steps:**
-1. All three plots have zeros at $z = +1$ **and** $z = -1$. So all three block DC and the highest frequency.
-2. What is left is the middle, around $\omega = \pi/2$: a **band-pass** shape.
-3. P: $H(z) = \dfrac{z^2 - 1}{z^2}$, so $|H| = |z^2 - 1|$. At $z = j$ this is $|-1 - 1| = 2$, the maximum. Band-pass.
-4. Q: poles at $\pm j0.5$ point towards $\pm j$ and boost the middle. Band-pass, sharper than P.
-5. R: poles at $\pm j$ are on the circle, so the gain there is very large. Band-pass, the sharpest.
-6. Answer **(B)**.
+### The idea
+Walk along the unit circle: $z = 1$ is DC, $z = -1$ the highest frequency, $z = \pm j$ the middle. A zero on the circle **kills** its frequency, a pole near it **lifts** it.
 
-**Trap:** looking only at the poles. The poles differ, but the zeros already decide the type of filter.
+### This question
+All three have zeros at +1 and −1: DC and top are dead. What is left is the middle: band-pass. Option **(B)**.
 
-**Also remember:** in the s-plane the frequency axis is the $j\omega$ axis; in the z-plane it is the unit circle.
+### Why not the others
+- **(D)** judges by the poles only. The great trap: poles make it sharper (P broad, Q narrower, R extremely sharp), not different.
+- **(A)**, **(C)** one end would have to live.
+
+```remember
+**First look at the zeros on the circle:** what is dead. (R with poles on the circle is not stable: an oscillator.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2017-2-4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The pole-zero plots of three discrete-time systems P, Q and R on the z-plane are shown below. (In words: P has two poles at $z = 0$. Q has poles at $z = \pm...'), stem_md = 'The pole-zero plots of three discrete-time systems P, Q and R on the z-plane are shown below.
@@ -31661,19 +32401,21 @@ Which one of the following is TRUE about the frequency selectivity of these syst
 Each of the three has zeros at $z = +1$ and $z = -1$.)
 
 Which one of the following is TRUE about the frequency selectivity of these systems?
-', solution_md = '**Idea:** On the unit circle, $z = 1$ is $\omega = 0$ (DC), $z = -1$ is $\omega = \pi$ (highest frequency), $z = \pm j$ is $\omega = \pi/2$ (the middle). A zero on the circle kills that frequency; a pole near the circle boosts it.
+', solution_md = '**Answer: (B) All three are band-pass filters.**
 
-**Steps:**
-1. All three plots have zeros at $z = +1$ **and** $z = -1$. So all three block DC and the highest frequency.
-2. What is left is the middle, around $\omega = \pi/2$: a **band-pass** shape.
-3. P: $H(z) = \dfrac{z^2 - 1}{z^2}$, so $|H| = |z^2 - 1|$. At $z = j$ this is $|-1 - 1| = 2$, the maximum. Band-pass.
-4. Q: poles at $\pm j0.5$ point towards $\pm j$ and boost the middle. Band-pass, sharper than P.
-5. R: poles at $\pm j$ are on the circle, so the gain there is very large. Band-pass, the sharpest.
-6. Answer **(B)**.
+### The idea
+Walk along the unit circle: $z = 1$ is DC, $z = -1$ the highest frequency, $z = \pm j$ the middle. A zero on the circle **kills** its frequency, a pole near it **lifts** it.
 
-**Trap:** looking only at the poles. The poles differ, but the zeros already decide the type of filter.
+### This question
+All three have zeros at +1 and −1: DC and top are dead. What is left is the middle: band-pass. Option **(B)**.
 
-**Also remember:** in the s-plane the frequency axis is the $j\omega$ axis; in the z-plane it is the unit circle.
+### Why not the others
+- **(D)** judges by the poles only. The great trap: poles make it sharper (P broad, Q narrower, R extremely sharp), not different.
+- **(A)**, **(C)** one end would have to live.
+
+```remember
+**First look at the zeros on the circle:** what is dead. (R with poles on the circle is not stable: an oscillator.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017-2-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '4', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;

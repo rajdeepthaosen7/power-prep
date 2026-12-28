@@ -1110,29 +1110,45 @@ Buchholz = gas in oil = inside faults only. Upper float: alarm. Lower float: tri
     VALUES (subj, tid, 'In a dual slope integrating type digital voltmeter, the first integration is carried out for 10 periods of the supply frequency of 50 Hz. If the reference...', 'In a dual slope integrating type digital voltmeter, the first integration is carried out for 10 periods of the
 supply frequency of 50 Hz. If the reference voltage used is 2 V, the total conversion time for an input of 1 V is
 ______ s
-', '**Idea used:** a dual slope DVM first integrates the input for a fixed time $T_1$, then integrates the reference
-(of opposite sign) until the output is back to zero. That second time is $T_2 = T_1 \dfrac{V_{in}}{V_{ref}}$.
+', '**Answer: (C) 0.3.**
 
-1. One period at 50 Hz is 20 ms, so $T_1 = 10 \times 20$ ms $= 0.2$ s.
-2. $T_2 = 0.2 \times \dfrac{1}{2} = 0.1$ s.
-3. Total conversion time $= T_1 + T_2 = 0.2 + 0.1 = 0.3$ s.
-4. 0.2 s (only $T_1$) and 0.1 s (only $T_2$) are the traps.
+### The idea
+A dual slope voltmeter fills a bucket for a fixed time with the unknown, then empties it with a known stream. The emptying time tells how much there was.
 
-**Answer: 0.3 s.**
+### This question, step by step
+1. Fill: 10 × 20 ms = 0.2 s
+2. Empty: the reference is twice as strong: half the time, 0.1 s
+3. Together 0.3 s. Option **(C)**.
+
+### Why not the others
+- **(A) 0.2** forgets the second slope. The great trap.
+- **(B)** only the second. **(D)** at $V_{in} = V_{ref}$.
+
+```remember
+$T = T_1\left(1+\dfrac{V_{in}}{V_{ref}}\right)$. **Whole mains periods as filling time:** the 50 Hz hum cancels itself. Accurate, but slow.
+```
 ', 'READY', 'NAT', 0.3, 0.3, 2, 'REVIEWED', 'gate1992-q2.8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In a dual slope integrating type digital voltmeter, the first integration is carried out for 10 periods of the supply frequency of 50 Hz. If the reference...'), stem_md = 'In a dual slope integrating type digital voltmeter, the first integration is carried out for 10 periods of the
 supply frequency of 50 Hz. If the reference voltage used is 2 V, the total conversion time for an input of 1 V is
 ______ s
-', solution_md = '**Idea used:** a dual slope DVM first integrates the input for a fixed time $T_1$, then integrates the reference
-(of opposite sign) until the output is back to zero. That second time is $T_2 = T_1 \dfrac{V_{in}}{V_{ref}}$.
+', solution_md = '**Answer: (C) 0.3.**
 
-1. One period at 50 Hz is 20 ms, so $T_1 = 10 \times 20$ ms $= 0.2$ s.
-2. $T_2 = 0.2 \times \dfrac{1}{2} = 0.1$ s.
-3. Total conversion time $= T_1 + T_2 = 0.2 + 0.1 = 0.3$ s.
-4. 0.2 s (only $T_1$) and 0.1 s (only $T_2$) are the traps.
+### The idea
+A dual slope voltmeter fills a bucket for a fixed time with the unknown, then empties it with a known stream. The emptying time tells how much there was.
 
-**Answer: 0.3 s.**
+### This question, step by step
+1. Fill: 10 × 20 ms = 0.2 s
+2. Empty: the reference is twice as strong: half the time, 0.1 s
+3. Together 0.3 s. Option **(C)**.
+
+### Why not the others
+- **(A) 0.2** forgets the second slope. The great trap.
+- **(B)** only the second. **(D)** at $V_{in} = V_{ref}$.
+
+```remember
+$T = T_1\left(1+\dfrac{V_{in}}{V_{ref}}\right)$. **Whole mains periods as filling time:** the 50 Hz hum cancels itself. Accurate, but slow.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.3, nat_max = 0.3, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1992-q2.8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1992'), '2.8', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -1861,27 +1877,39 @@ The Nyquist plot of $G$ encircles the origin
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A resistance is measured by the voltmeter-ammeter method employing d.c. excitation and a voltmeter of very high resistance connected directly across the...', 'A resistance is measured by the voltmeter-ammeter method employing d.c. excitation and a voltmeter of very high resistance connected directly across the unknown resistance. If the voltmeter and ammeter readings are subject to maximum possible errors of ±2.4% and ±1.0% respectively, then the magnitude of the maximum possible percentage error in the value of resistance deduced from the measurement is nearly
-', '**Idea used:** $R = \dfrac{V}{I}$. When quantities are multiplied or divided, their **percentage** limiting errors add up in the worst case.
+', '**Answer: (D) 3.4%.**
 
-1. The voltmeter resistance is very high, so it takes almost no current. There is no extra error from the connection.
-2. Worst case: $V$ is read 2.4% high while $I$ is read 1.0% low (or the reverse).
-3. Maximum error in $R = 2.4\% + 1.0\% = 3.4\%$.
+### The idea
+$R = \dfrac VI$. Quotient: percentages add in the worst case.
 
-**Trap:** do not subtract the errors (1.4%). The signs are unknown, so for the **maximum** error we take the worst case and add.
+### This question
+$2.4+1.0 = 3.4\%$. Option **(D)**. (The very high voltmeter resistance only says: no further error from the connection.)
 
-**Answer: (D).**
+### Why not the others
+- **(A) 1.4** subtracts. The great trap.
+- **(C) 2.4** only the larger. **(B) 1.7** the average.
+
+```remember
+**Voltmeter too high and ammeter too low at the same time**: just then R comes out 3.4% too high.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1992-q1.13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A resistance is measured by the voltmeter-ammeter method employing d.c. excitation and a voltmeter of very high resistance connected directly across the...'), stem_md = 'A resistance is measured by the voltmeter-ammeter method employing d.c. excitation and a voltmeter of very high resistance connected directly across the unknown resistance. If the voltmeter and ammeter readings are subject to maximum possible errors of ±2.4% and ±1.0% respectively, then the magnitude of the maximum possible percentage error in the value of resistance deduced from the measurement is nearly
-', solution_md = '**Idea used:** $R = \dfrac{V}{I}$. When quantities are multiplied or divided, their **percentage** limiting errors add up in the worst case.
+', solution_md = '**Answer: (D) 3.4%.**
 
-1. The voltmeter resistance is very high, so it takes almost no current. There is no extra error from the connection.
-2. Worst case: $V$ is read 2.4% high while $I$ is read 1.0% low (or the reverse).
-3. Maximum error in $R = 2.4\% + 1.0\% = 3.4\%$.
+### The idea
+$R = \dfrac VI$. Quotient: percentages add in the worst case.
 
-**Trap:** do not subtract the errors (1.4%). The signs are unknown, so for the **maximum** error we take the worst case and add.
+### This question
+$2.4+1.0 = 3.4\%$. Option **(D)**. (The very high voltmeter resistance only says: no further error from the connection.)
 
-**Answer: (D).**
+### Why not the others
+- **(A) 1.4** subtracts. The great trap.
+- **(C) 2.4** only the larger. **(B) 1.7** the average.
+
+```remember
+**Voltmeter too high and ammeter too low at the same time**: just then R comes out 3.4% too high.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1992-q1.13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1992'), '1.13', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -5465,19 +5493,39 @@ Option **(A)**. **Example:** RC circuit: step response $1-e^{-t}$, slope $e^{-t}
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The value of the integral $\displaystyle\int{-5}^{+6} e^{-2t}\,\delta(t - 1)\,dt$ is equal to', 'The value of the integral $\displaystyle\int_{-5}^{+6} e^{-2t}\,\delta(t - 1)\,dt$ is equal to ______
-', '**Idea used:** sifting property: $\int f(t)\delta(t - t_0)\,dt = f(t_0)$ when $t_0$ lies inside the limits.
+', '**Answer: (C) $e^{-2} = 0.135$.**
 
-1. $t_0 = 1$ is between −5 and 6, so the integral $= e^{-2 \times 1} = e^{-2} = 0.135$.
+### The idea
+The impulse is a needle: it is zero everywhere except at one moment, and there it picks out the value of the other function.
 
-**Answer: 0.135.**
+### This question
+Needle at $t = 1$, inside −5 to 6 ✓. Value there: $e^{-2}$. Option **(C)**.
+
+### Why not the others
+- **(A) 0** only if the needle lay outside the limits. Always check that first.
+- **(D)** needle at −1: the sign trap. **(B)** at 0.
+
+```remember
+$\int f(t)\,\delta(t-t_0)\,dt = f(t_0)$, **if $t_0$ is inside.** With $\delta(2t-2)$ it would be half.
+```
 ', 'READY', 'NAT', 0.13, 0.14, 1, 'REVIEWED', 'gate1994-q4.12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The value of the integral $\displaystyle\int{-5}^{+6} e^{-2t}\,\delta(t - 1)\,dt$ is equal to'), stem_md = 'The value of the integral $\displaystyle\int_{-5}^{+6} e^{-2t}\,\delta(t - 1)\,dt$ is equal to ______
-', solution_md = '**Idea used:** sifting property: $\int f(t)\delta(t - t_0)\,dt = f(t_0)$ when $t_0$ lies inside the limits.
+', solution_md = '**Answer: (C) $e^{-2} = 0.135$.**
 
-1. $t_0 = 1$ is between −5 and 6, so the integral $= e^{-2 \times 1} = e^{-2} = 0.135$.
+### The idea
+The impulse is a needle: it is zero everywhere except at one moment, and there it picks out the value of the other function.
 
-**Answer: 0.135.**
+### This question
+Needle at $t = 1$, inside −5 to 6 ✓. Value there: $e^{-2}$. Option **(C)**.
+
+### Why not the others
+- **(A) 0** only if the needle lay outside the limits. Always check that first.
+- **(D)** needle at −1: the sign trap. **(B)** at 0.
+
+```remember
+$\int f(t)\,\delta(t-t_0)\,dt = f(t_0)$, **if $t_0$ is inside.** With $\delta(2t-2)$ it would be half.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.13, nat_max = 0.14, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q4.12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '4.12', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -5776,39 +5824,45 @@ Cycloconverters drive very big, slow machines: cement mills, ship propellers. Th
     VALUES (subj, tid, 'A Lissajous pattern, as shown in the figure, is observed on the screen of a CRO when voltages of frequencies $fx$ and $fy$ are applied to the $x$ and $y$...', 'A Lissajous pattern, as shown in the figure, is observed on the screen of a CRO when voltages of frequencies $f_x$ and $f_y$ are applied to the $x$ and $y$ plates respectively. $f_x : f_y$ is then equal to
 
 ![An open curve in a rectangle. It starts at the upper right corner, dips to touch the bottom once, turns to touch the left side once, touches the top once, crosses itself near the right side and ends at the lower right corner](fig:q-gate1994-1-15)
-', '**Idea used:** in the time of one full pattern, the spot touches the **top** edge $f_y$ times and a **side** edge $f_x$ times. So $\dfrac{f_y}{f_x} = \dfrac{\text{touches on the top}}{\text{touches on a side}}$. When a curve **ends** on an edge (here in a corner), that end counts as **half** a touch.
+', '**Answer: (C) 2 : 3.**
 
-1. Top edge: one full touch in the middle, and one end in the upper right corner. Count $= 1 + \dfrac{1}{2} = \dfrac{3}{2}$.
-2. Left edge: one full touch. Count $= 1$.
-3. $\dfrac{f_y}{f_x} = \dfrac{3/2}{1} = \dfrac{3}{2}$.
-4. So $f_x : f_y = 2 : 3$.
+### The idea
+Count how often the curve touches the **top** (that is how often it goes up: $f_y$) and how often it touches a **side** ($f_x$). A free end in a corner counts half.
 
-**Quick check with the right edge:** the two ends lie in the two right corners. Two half touches $= 1$, the same as the left edge.
+### This question, step by step
+1. Top: one touch + one end = $1\frac12$
+2. Left side: 1
+3. $f_y:f_x = 3:2$, so $f_x:f_y = 2:3$. Option **(C)**.
 
-**Another check:** the curve $x = \cos 2\theta$, $y = \cos 3\theta$ starts at the upper right corner ($\theta = 0$) and ends at $x = 1,\ y = -1$, the lower right corner ($\theta = \pi$). This is exactly the picture.
+### Why not the others
+- **(A) 3 : 2** the ratio upside down. The great trap: top belongs to **y**.
+- **(B)**, **(D)** forget the half.
 
-**Trap:** counting only the full touches gives 1 : 1, which is wrong. An open curve has ends, and ends count as halves.
-
-**Answer: (C).**
+```remember
+**Top = y, side = x. End = ½.** Then read again which ratio is asked.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate1994-q1.15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A Lissajous pattern, as shown in the figure, is observed on the screen of a CRO when voltages of frequencies $fx$ and $fy$ are applied to the $x$ and $y$...'), stem_md = 'A Lissajous pattern, as shown in the figure, is observed on the screen of a CRO when voltages of frequencies $f_x$ and $f_y$ are applied to the $x$ and $y$ plates respectively. $f_x : f_y$ is then equal to
 
 ![An open curve in a rectangle. It starts at the upper right corner, dips to touch the bottom once, turns to touch the left side once, touches the top once, crosses itself near the right side and ends at the lower right corner](fig:q-gate1994-1-15)
-', solution_md = '**Idea used:** in the time of one full pattern, the spot touches the **top** edge $f_y$ times and a **side** edge $f_x$ times. So $\dfrac{f_y}{f_x} = \dfrac{\text{touches on the top}}{\text{touches on a side}}$. When a curve **ends** on an edge (here in a corner), that end counts as **half** a touch.
+', solution_md = '**Answer: (C) 2 : 3.**
 
-1. Top edge: one full touch in the middle, and one end in the upper right corner. Count $= 1 + \dfrac{1}{2} = \dfrac{3}{2}$.
-2. Left edge: one full touch. Count $= 1$.
-3. $\dfrac{f_y}{f_x} = \dfrac{3/2}{1} = \dfrac{3}{2}$.
-4. So $f_x : f_y = 2 : 3$.
+### The idea
+Count how often the curve touches the **top** (that is how often it goes up: $f_y$) and how often it touches a **side** ($f_x$). A free end in a corner counts half.
 
-**Quick check with the right edge:** the two ends lie in the two right corners. Two half touches $= 1$, the same as the left edge.
+### This question, step by step
+1. Top: one touch + one end = $1\frac12$
+2. Left side: 1
+3. $f_y:f_x = 3:2$, so $f_x:f_y = 2:3$. Option **(C)**.
 
-**Another check:** the curve $x = \cos 2\theta$, $y = \cos 3\theta$ starts at the upper right corner ($\theta = 0$) and ends at $x = 1,\ y = -1$, the lower right corner ($\theta = \pi$). This is exactly the picture.
+### Why not the others
+- **(A) 3 : 2** the ratio upside down. The great trap: top belongs to **y**.
+- **(B)**, **(D)** forget the half.
 
-**Trap:** counting only the full touches gives 1 : 1, which is wrong. An open curve has ends, and ends count as halves.
-
-**Answer: (C).**
+```remember
+**Top = y, side = x. End = ½.** Then read again which ratio is asked.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate1994-q1.15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '1.15', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -5945,18 +5999,24 @@ Cycloconverters drive very big, slow machines: cement mills, ship propellers. Th
 (T) $(t-1) \cdot u(t)$
 
 (U) $(t-1) \cdot u(t-1)$
-', '**Idea used:** the step $u(t - t_0)$ switches the function on at $t = t_0$. The factor in front gives the line after that. So ask two things: **when** does it start, and **at what value**?
+', '**Answer: (A) a-R, b-U, c-S, d-P.**
 
-1. (a) starts at $t = 0$ with value 0 and slope 1: $t\,u(t)$, which is **R**.
-2. (b) starts at $t = 1$ with value 0: a delayed ramp $(t-1)\,u(t-1)$, which is **U**.
-3. (c) starts at $t = 0$ with value 1, and is 2 at $t = 1$: $(t+1)\,u(t)$, which is **S**.
-4. (d) starts at $t = 1$ with value 1: at $t = 1$ the factor $t$ is 1, so $t\,u(t-1)$, which is **P**.
+### The idea
+Two questions for each graph: **When** does it start (this is in the step)? **At what height** (put that time in the factor)?
 
-**Quick check on the two left over:** Q would start at $t = 1$ with value 2. T would start at $t = 0$ with value $-1$. Neither is drawn.
+### This question, step by step
+1. a: at 0, height 0: $t\,u(t)$ R
+2. b: at 1, height 0: $(t-1)u(t-1)$ U
+3. c: at 0, height 1: $(t+1)u(t)$ S
+4. d: at 1, height 1: $t\,u(t-1)$ P. Option **(A)**.
 
-**Trap:** P and U both start at $t = 1$. P **jumps** to 1, U starts smoothly from 0.
+### Why not the others
+- **(B)** exchanges b and d. The great trap: $t\,u(t-1)$ is **not** a shifted ramp, but a ramp with its beginning cut off.
+- **(C)**, **(D)** use T or Q, which begin at −1 or 2.
 
-**Answer: (A).**
+```remember
+**Shifted: both brackets change. Cut off: only the step''s.** (Paper asked for pairs; the four options are ours.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1994-q3.1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Match the waveforms (a) to (d) in the figure with the correct mathematical description. (The paper asked for matched pairs; the four combined options are...'), stem_md = 'Match the waveforms (a) to (d) in the figure with the correct mathematical description. (The paper asked for matched pairs; the four combined options are ours.)
@@ -5974,18 +6034,24 @@ Cycloconverters drive very big, slow machines: cement mills, ship propellers. Th
 (T) $(t-1) \cdot u(t)$
 
 (U) $(t-1) \cdot u(t-1)$
-', solution_md = '**Idea used:** the step $u(t - t_0)$ switches the function on at $t = t_0$. The factor in front gives the line after that. So ask two things: **when** does it start, and **at what value**?
+', solution_md = '**Answer: (A) a-R, b-U, c-S, d-P.**
 
-1. (a) starts at $t = 0$ with value 0 and slope 1: $t\,u(t)$, which is **R**.
-2. (b) starts at $t = 1$ with value 0: a delayed ramp $(t-1)\,u(t-1)$, which is **U**.
-3. (c) starts at $t = 0$ with value 1, and is 2 at $t = 1$: $(t+1)\,u(t)$, which is **S**.
-4. (d) starts at $t = 1$ with value 1: at $t = 1$ the factor $t$ is 1, so $t\,u(t-1)$, which is **P**.
+### The idea
+Two questions for each graph: **When** does it start (this is in the step)? **At what height** (put that time in the factor)?
 
-**Quick check on the two left over:** Q would start at $t = 1$ with value 2. T would start at $t = 0$ with value $-1$. Neither is drawn.
+### This question, step by step
+1. a: at 0, height 0: $t\,u(t)$ R
+2. b: at 1, height 0: $(t-1)u(t-1)$ U
+3. c: at 0, height 1: $(t+1)u(t)$ S
+4. d: at 1, height 1: $t\,u(t-1)$ P. Option **(A)**.
 
-**Trap:** P and U both start at $t = 1$. P **jumps** to 1, U starts smoothly from 0.
+### Why not the others
+- **(B)** exchanges b and d. The great trap: $t\,u(t-1)$ is **not** a shifted ramp, but a ramp with its beginning cut off.
+- **(C)**, **(D)** use T or Q, which begin at −1 or 2.
 
-**Answer: (A).**
+```remember
+**Shifted: both brackets change. Cut off: only the step''s.** (Paper asked for pairs; the four options are ours.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q3.1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '3.1', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -6807,29 +6873,39 @@ If two vectors $u$ and $v$ in a plane are linearly independent, then they cannot
     VALUES (subj, tid, 'True or false? A precise measurement guarantees accuracy of the measured quantity.', 'True or false?
 
 A precise measurement guarantees accuracy of the measured quantity.
-', '**Idea used:** **precision** means the readings agree with each other. **Accuracy** means the readings are close to the true value.
+', '**Answer: (B) False.**
 
-1. Say the true voltage is 100 V.
-2. A meter reads 95.1, 95.0 and 95.1 V. The readings are very close to each other, so it is precise.
-3. All of them are about 5 V wrong, so it is not accurate. A zero error or a wrong calibration does this.
+### The idea
+A watch that is exactly ten minutes slow, every day: very **precise**, and always **wrong**. Precise = the readings agree with each other. Accurate = they agree with the truth.
 
-**Remember:** precision is necessary for accuracy, but it does not guarantee it.
+### This question
+Precision guarantees nothing about the truth: **false**. Option **(B)**.
 
-**Answer: False.**
+### Why not the others
+**(A)** is everyday language, where both words mean the same. The trap.
+
+```remember
+**The other way round it holds:** to be accurate every time, one must also be precise.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1994-q2.10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'True or false? A precise measurement guarantees accuracy of the measured quantity.'), stem_md = 'True or false?
 
 A precise measurement guarantees accuracy of the measured quantity.
-', solution_md = '**Idea used:** **precision** means the readings agree with each other. **Accuracy** means the readings are close to the true value.
+', solution_md = '**Answer: (B) False.**
 
-1. Say the true voltage is 100 V.
-2. A meter reads 95.1, 95.0 and 95.1 V. The readings are very close to each other, so it is precise.
-3. All of them are about 5 V wrong, so it is not accurate. A zero error or a wrong calibration does this.
+### The idea
+A watch that is exactly ten minutes slow, every day: very **precise**, and always **wrong**. Precise = the readings agree with each other. Accurate = they agree with the truth.
 
-**Remember:** precision is necessary for accuracy, but it does not guarantee it.
+### This question
+Precision guarantees nothing about the truth: **false**. Option **(B)**.
 
-**Answer: False.**
+### Why not the others
+**(A)** is everyday language, where both words mean the same. The trap.
+
+```remember
+**The other way round it holds:** to be accurate every time, one must also be precise.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q2.10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '2.10', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -6853,29 +6929,39 @@ A precise measurement guarantees accuracy of the measured quantity.
     VALUES (subj, tid, 'True or false? A piezo-electric pick-up is an example of an active transducer.', 'True or false?
 
 A piezo-electric pick-up is an example of an active transducer.
-', '**Idea used:** an **active** transducer makes its own electrical output from the quantity measured. A **passive** one needs an outside supply.
+', '**Answer: (A) True.**
 
-1. Pressing a piezo-electric crystal (quartz, Rochelle salt) makes charge appear on its faces.
-2. This gives a voltage without any battery.
-3. So it is active, also called self-generating.
+### The idea
+**Active** transducer: makes its own voltage, like a dynamo on a bicycle. **Passive**: only changes a resistance, coil or capacitor and needs a battery, like a dimmer.
 
-**Remember:** active: thermocouple, piezo-electric crystal, photovoltaic cell, tachogenerator. Passive: strain gauge, RTD, thermistor, LVDT.
+### This question
+Press a piezo crystal: charge appears by itself. A gas lighter sparks just so. Active: option **(A)**.
 
-**Answer: True.**
+### Why not the others
+**(B)** confuses *active* with *needs a supply*. The great trap: in electronics (transistor) the word is used that way, here it is just the opposite.
+
+```remember
+**Active: thermocouple, piezo, photovoltaic cell, tachogenerator. Passive: strain gauge, RTD, thermistor, LVDT.** Piezo cannot measure a steady force: the charge leaks away.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1994-q2.11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'True or false? A piezo-electric pick-up is an example of an active transducer.'), stem_md = 'True or false?
 
 A piezo-electric pick-up is an example of an active transducer.
-', solution_md = '**Idea used:** an **active** transducer makes its own electrical output from the quantity measured. A **passive** one needs an outside supply.
+', solution_md = '**Answer: (A) True.**
 
-1. Pressing a piezo-electric crystal (quartz, Rochelle salt) makes charge appear on its faces.
-2. This gives a voltage without any battery.
-3. So it is active, also called self-generating.
+### The idea
+**Active** transducer: makes its own voltage, like a dynamo on a bicycle. **Passive**: only changes a resistance, coil or capacitor and needs a battery, like a dimmer.
 
-**Remember:** active: thermocouple, piezo-electric crystal, photovoltaic cell, tachogenerator. Passive: strain gauge, RTD, thermistor, LVDT.
+### This question
+Press a piezo crystal: charge appears by itself. A gas lighter sparks just so. Active: option **(A)**.
 
-**Answer: True.**
+### Why not the others
+**(B)** confuses *active* with *needs a supply*. The great trap: in electronics (transistor) the word is used that way, here it is just the opposite.
+
+```remember
+**Active: thermocouple, piezo, photovoltaic cell, tachogenerator. Passive: strain gauge, RTD, thermistor, LVDT.** Piezo cannot measure a steady force: the charge leaks away.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q2.11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '2.11', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -9960,28 +10046,44 @@ Count: step needs 1 integrator for zero error, ramp needs 2, parabola needs 3. O
 its spectrum is
 
 ![Rectangular wave x(t), high from 0 to 2 ms and low from 2 to 4 ms, repeating](fig:q-gate1996-1-5)
-', '**Idea used:** the $n$th harmonic is $n$ times the fundamental, and the fundamental is $1/T$.
+', '**Answer: (D) 1250 Hz.**
 
-1. The wave repeats every 4 ms (high for 2 ms, low for 2 ms), so $T = 4$ ms.
-2. Fundamental $f_0 = 1/T = 250$ Hz.
-3. Fifth harmonic $= 5 \times 250 = 1250$ Hz. (This square wave has odd harmonics only, so the fifth is present.)
-4. 250 Hz is the fundamental, which is the trap.
+### The idea
+The period is until **everything repeats**: high part and low part together.
 
-**Answer: (D).**
+### This question, step by step
+1. $T = 4$ ms: 250 Hz
+2. Fifth: $5\times250 = 1250$ Hz. Option **(D)**.
+
+### Why not the others
+- 2500 (with $T = 2$ ms) is the great trap, not offered.
+- **(C)** the fundamental. **(A)**, **(B)** no.
+
+```remember
+**The square has the 5th** (only odd ones, size $\frac15$).
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1996-q1.5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A periodic rectangular signal $x(t)$ has the waveform shown in the figure. The frequency of the fifth harmonic of its spectrum is'), stem_md = 'A periodic rectangular signal $x(t)$ has the waveform shown in the figure. The frequency of the fifth harmonic of
 its spectrum is
 
 ![Rectangular wave x(t), high from 0 to 2 ms and low from 2 to 4 ms, repeating](fig:q-gate1996-1-5)
-', solution_md = '**Idea used:** the $n$th harmonic is $n$ times the fundamental, and the fundamental is $1/T$.
+', solution_md = '**Answer: (D) 1250 Hz.**
 
-1. The wave repeats every 4 ms (high for 2 ms, low for 2 ms), so $T = 4$ ms.
-2. Fundamental $f_0 = 1/T = 250$ Hz.
-3. Fifth harmonic $= 5 \times 250 = 1250$ Hz. (This square wave has odd harmonics only, so the fifth is present.)
-4. 250 Hz is the fundamental, which is the trap.
+### The idea
+The period is until **everything repeats**: high part and low part together.
 
-**Answer: (D).**
+### This question, step by step
+1. $T = 4$ ms: 250 Hz
+2. Fifth: $5\times250 = 1250$ Hz. Option **(D)**.
+
+### Why not the others
+- 2500 (with $T = 2$ ms) is the great trap, not offered.
+- **(C)** the fundamental. **(A)**, **(B)** no.
+
+```remember
+**The square has the 5th** (only odd ones, size $\frac15$).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1996-q1.5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '1.5', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -13207,17 +13309,23 @@ Instructions: (a) ANA r, (b) XRA r, (c) CMP r
 (T) $f_y$ = 200 Hz
 
 (U) $f_y$ = 300 Hz
-', '**Idea used:** $\dfrac{f_y}{f_x} = \dfrac{\text{number of touches on the top edge}}{\text{number of touches on one side edge}}$.
+', '**Answer: (D) a-P, b-S, c-U.**
 
-1. (a): top 1, side 2. $f_y = 100 \times \dfrac{1}{2} = 50$ Hz: **P**.
-2. (b): top 3, side 2. $f_y = 100 \times \dfrac{3}{2} = 150$ Hz: **S**.
-3. (c): top 3, side 1. $f_y = 100 \times \dfrac{3}{1} = 300$ Hz: **U**.
+### The idea
+Each time the spot goes up, it touches the top: that counts $f_y$. Each time it goes to the side, it touches the side: that counts $f_x$ = 100 Hz.
 
-**Memory aid:** while the spot goes up and down once, it touches the top once. So touches on the **top** count the **vertical** frequency.
+### This question, step by step
+1. (a) top 1, side 2: 50 Hz (P)
+2. (b) top 3, side 2: 150 Hz (S)
+3. (c) top 3, side 1: 300 Hz (U). Option **(D)**.
 
-**Trap:** turning the ratio over gives 200 Hz for (a), which is also in the list.
+### Why not the others
+- **(A)** 200 for (a): upside down. The great trap, and the value is on the list on purpose.
+- **(B)**, **(C)** 66.66 likewise.
 
-**Answer: (D).**
+```remember
+$f_y = f_x\times\dfrac{\text{top}}{\text{side}}$. (Paper asked for pairs; the four options are ours.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1996-q3.5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In an oscilloscope, the input to the horizontal plates is a 100 Hz voltage signal. The Lissajous patterns (a), (b) and (c) are generated when different...'), stem_md = 'In an oscilloscope, the input to the horizontal plates is a 100 Hz voltage signal. The Lissajous patterns (a), (b) and (c) are generated when different frequency voltage signals are applied to the vertical plates. Match each Lissajous pattern to the corresponding frequency $f_y$. (The paper asked for matched pairs; the four combined options are ours.)
@@ -13235,17 +13343,23 @@ Instructions: (a) ANA r, (b) XRA r, (c) CMP r
 (T) $f_y$ = 200 Hz
 
 (U) $f_y$ = 300 Hz
-', solution_md = '**Idea used:** $\dfrac{f_y}{f_x} = \dfrac{\text{number of touches on the top edge}}{\text{number of touches on one side edge}}$.
+', solution_md = '**Answer: (D) a-P, b-S, c-U.**
 
-1. (a): top 1, side 2. $f_y = 100 \times \dfrac{1}{2} = 50$ Hz: **P**.
-2. (b): top 3, side 2. $f_y = 100 \times \dfrac{3}{2} = 150$ Hz: **S**.
-3. (c): top 3, side 1. $f_y = 100 \times \dfrac{3}{1} = 300$ Hz: **U**.
+### The idea
+Each time the spot goes up, it touches the top: that counts $f_y$. Each time it goes to the side, it touches the side: that counts $f_x$ = 100 Hz.
 
-**Memory aid:** while the spot goes up and down once, it touches the top once. So touches on the **top** count the **vertical** frequency.
+### This question, step by step
+1. (a) top 1, side 2: 50 Hz (P)
+2. (b) top 3, side 2: 150 Hz (S)
+3. (c) top 3, side 1: 300 Hz (U). Option **(D)**.
 
-**Trap:** turning the ratio over gives 200 Hz for (a), which is also in the list.
+### Why not the others
+- **(A)** 200 for (a): upside down. The great trap, and the value is on the list on purpose.
+- **(B)**, **(C)** 66.66 likewise.
 
-**Answer: (D).**
+```remember
+$f_y = f_x\times\dfrac{\text{top}}{\text{side}}$. (Paper asked for pairs; the four options are ours.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1996-q3.5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '3.5', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -14923,37 +15037,45 @@ A ladder is climbed from the far end. There one current is known. Then step by s
     VALUES (subj, tid, 'In the circuit shown in the figure, for measuring resistance $R$, if the ammeter indicates 1 A and the voltmeter indicates 100 V, then the value of $R$ is...', 'In the circuit shown in the figure, for measuring resistance $R$, if the ammeter indicates 1 A and the voltmeter indicates 100 V, then the value of $R$ is ______ Ohms and the error in measurement using the ratio $V/I$ is ______ %. (The paper gave no options; these four are ours.)
 
 ![The current I passes through an ammeter of 1 milliohm and then splits between R and a voltmeter of 1 kilo-ohm connected across R](fig:q-gate1997-2-9)
-', '**Idea used:** here the voltmeter is directly across $R$. So its reading is right, but the ammeter also carries the voltmeter''s own current.
+', '**Answer: (D) 111.1 Ω, −10%.**
 
-1. Voltmeter current: $\dfrac{100}{1000} = 0.1$ A.
-2. Current in $R$: $1 - 0.1 = 0.9$ A.
-3. True $R = \dfrac{100}{0.9} = 111.1$ Ω.
-4. Value from the ratio: $\dfrac{V}{I} = \dfrac{100}{1} = 100$ Ω.
-5. Error $= \dfrac{100 - 111.1}{111.1} \times 100 = -10\%$.
+### The idea
+The voltmeter lies directly on $R$, so its value is right. But the ammeter also counts the current that the voltmeter drinks.
 
-**Without a calculator:** measured/true $= \dfrac{0.9}{1} = 0.9$. So the error is $-10\%$ at once.
+### This question, step by step
+1. Voltmeter drinks $\dfrac{100}{1000} = 0.1$ A
+2. So $R$ gets 0.9 A: true $R = \dfrac{100}{0.9} = 111.1\ \Omega$
+3. Measured 100: too small by 10%. Option **(D)**.
 
-**Trap:** the ammeter''s 1 mΩ does not matter here, because the voltmeter is not connected across the ammeter. Divide the error by the **true** value, not by 100.
+### Why not the others
+- **(A)** trusts the meters blindly. The great trap.
+- **(B)** corrects the wrong way. **(C)** no.
 
-**Answer: (D).**
+```remember
+**Voltmeter directly on R: result too low → good for small R. Ammeter inside: too high → good for large R.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1997-q2.9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown in the figure, for measuring resistance $R$, if the ammeter indicates 1 A and the voltmeter indicates 100 V, then the value of $R$ is...'), stem_md = 'In the circuit shown in the figure, for measuring resistance $R$, if the ammeter indicates 1 A and the voltmeter indicates 100 V, then the value of $R$ is ______ Ohms and the error in measurement using the ratio $V/I$ is ______ %. (The paper gave no options; these four are ours.)
 
 ![The current I passes through an ammeter of 1 milliohm and then splits between R and a voltmeter of 1 kilo-ohm connected across R](fig:q-gate1997-2-9)
-', solution_md = '**Idea used:** here the voltmeter is directly across $R$. So its reading is right, but the ammeter also carries the voltmeter''s own current.
+', solution_md = '**Answer: (D) 111.1 Ω, −10%.**
 
-1. Voltmeter current: $\dfrac{100}{1000} = 0.1$ A.
-2. Current in $R$: $1 - 0.1 = 0.9$ A.
-3. True $R = \dfrac{100}{0.9} = 111.1$ Ω.
-4. Value from the ratio: $\dfrac{V}{I} = \dfrac{100}{1} = 100$ Ω.
-5. Error $= \dfrac{100 - 111.1}{111.1} \times 100 = -10\%$.
+### The idea
+The voltmeter lies directly on $R$, so its value is right. But the ammeter also counts the current that the voltmeter drinks.
 
-**Without a calculator:** measured/true $= \dfrac{0.9}{1} = 0.9$. So the error is $-10\%$ at once.
+### This question, step by step
+1. Voltmeter drinks $\dfrac{100}{1000} = 0.1$ A
+2. So $R$ gets 0.9 A: true $R = \dfrac{100}{0.9} = 111.1\ \Omega$
+3. Measured 100: too small by 10%. Option **(D)**.
 
-**Trap:** the ammeter''s 1 mΩ does not matter here, because the voltmeter is not connected across the ammeter. Divide the error by the **true** value, not by 100.
+### Why not the others
+- **(A)** trusts the meters blindly. The great trap.
+- **(B)** corrects the wrong way. **(C)** no.
 
-**Answer: (D).**
+```remember
+**Voltmeter directly on R: result too low → good for small R. Ammeter inside: too high → good for large R.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1997-q2.9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '2.9', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -15010,39 +15132,45 @@ A ladder is climbed from the far end. There one current is known. Then step by s
     VALUES (subj, tid, 'For the circuit shown in the figure, the wattmeter reading will be W and the power dissipated in the load is W. (The paper gave no options; these four are...', 'For the circuit shown in the figure, the wattmeter reading will be ______ W and the power dissipated in the load is ______ W. (The paper gave no options; these four are ours.)
 
 ![A 200 V, single-phase, 50 Hz supply feeds a load of 4 + j3 ohm through the primary of a 50/5 A current transformer. The CT secondary feeds the current coil of a 250 V, 5 A wattmeter. The pressure coil is across the supply](fig:q-gate1997-2-10)
-', '**Idea used:** the pressure coil gets the full voltage. The current coil gets the line current divided by the CT ratio. So the wattmeter reads the load power divided by the CT ratio.
+', '**Answer: (A) 640 W, 6400 W.**
 
-1. $|Z| = \sqrt{4^2 + 3^2} = 5$ Ω.
-2. Load current: $\dfrac{200}{5} = 40$ A.
-3. Load power: $I^2R = 40^2 \times 4 = 1600 \times 4 = 6400$ W.
-4. CT ratio: $\dfrac{50}{5} = 10$. Current in the current coil: $\dfrac{40}{10} = 4$ A.
-5. Wattmeter reading: $200 \times 4 \times \cos\phi$ with $\cos\phi = \dfrac{4}{5} = 0.8$.
-6. Reading $= 800 \times 0.8 = 640$ W.
+### The idea
+40 A are too much for a 5 A wattmeter. So a current transformer makes them ten times smaller. The meter then shows a tenth of the truth, and one multiplies by ten.
 
-**Quick check:** $640 \times 10 = 6400$ W.
+### This question, step by step
+1. $|Z| = 5\ \Omega$: $I = \dfrac{200}{5} = 40$ A
+2. Load: $40^2\times4 = 6400$ W
+3. Meter: $\dfrac{6400}{10} = 640$ W. Option **(A)**.
 
-**Trap:** 800 and 8000 are volt-amperes. Do not forget the power factor.
+### Why not the others
+- **(B)** forgets the CT. The great trap.
+- **(D)** volt-amperes, without 0.8. **(C)** divides twice.
 
-**Answer: (A).**
+```remember
+**True power = reading × CT ratio (× PT ratio).** (The paper gave no options; these are ours.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1997-q2.10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For the circuit shown in the figure, the wattmeter reading will be W and the power dissipated in the load is W. (The paper gave no options; these four are...'), stem_md = 'For the circuit shown in the figure, the wattmeter reading will be ______ W and the power dissipated in the load is ______ W. (The paper gave no options; these four are ours.)
 
 ![A 200 V, single-phase, 50 Hz supply feeds a load of 4 + j3 ohm through the primary of a 50/5 A current transformer. The CT secondary feeds the current coil of a 250 V, 5 A wattmeter. The pressure coil is across the supply](fig:q-gate1997-2-10)
-', solution_md = '**Idea used:** the pressure coil gets the full voltage. The current coil gets the line current divided by the CT ratio. So the wattmeter reads the load power divided by the CT ratio.
+', solution_md = '**Answer: (A) 640 W, 6400 W.**
 
-1. $|Z| = \sqrt{4^2 + 3^2} = 5$ Ω.
-2. Load current: $\dfrac{200}{5} = 40$ A.
-3. Load power: $I^2R = 40^2 \times 4 = 1600 \times 4 = 6400$ W.
-4. CT ratio: $\dfrac{50}{5} = 10$. Current in the current coil: $\dfrac{40}{10} = 4$ A.
-5. Wattmeter reading: $200 \times 4 \times \cos\phi$ with $\cos\phi = \dfrac{4}{5} = 0.8$.
-6. Reading $= 800 \times 0.8 = 640$ W.
+### The idea
+40 A are too much for a 5 A wattmeter. So a current transformer makes them ten times smaller. The meter then shows a tenth of the truth, and one multiplies by ten.
 
-**Quick check:** $640 \times 10 = 6400$ W.
+### This question, step by step
+1. $|Z| = 5\ \Omega$: $I = \dfrac{200}{5} = 40$ A
+2. Load: $40^2\times4 = 6400$ W
+3. Meter: $\dfrac{6400}{10} = 640$ W. Option **(A)**.
 
-**Trap:** 800 and 8000 are volt-amperes. Do not forget the power factor.
+### Why not the others
+- **(B)** forgets the CT. The great trap.
+- **(D)** volt-amperes, without 0.8. **(C)** divides twice.
 
-**Answer: (A).**
+```remember
+**True power = reading × CT ratio (× PT ratio).** (The paper gave no options; these are ours.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1997-q2.10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '2.10', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -15103,41 +15231,47 @@ A ladder is climbed from the far end. There one current is known. Then step by s
     VALUES (subj, tid, 'In the capacitor divider arrangement shown in the figure, for measurement of high voltages, the minimum resistance of the voltmeter for 1% error is Ohms and...', 'In the capacitor divider arrangement shown in the figure, for measurement of high voltages, the minimum resistance of the voltmeter for 1% error is ______ Ohms and the voltage reading will be ______ V. (The paper gave no options; these four are ours.)
 
 ![A 400 kV, 50 Hz source feeds 1 pF in series with 1 microfarad to ground. A voltmeter is connected across the 1 microfarad capacitor](fig:q-gate1997-2-11)
-', '**Idea used:** the voltage divides in the **inverse** ratio of the capacitances. The voltmeter resistance $R$ is in parallel with the 1 μF and lowers the reading a little.
+', '**Answer: (D) about 22.3 kΩ, 0.4 V.**
 
-1. Ideal reading: $400\times10^3 \times \dfrac{1\ \text{pF}}{1\ \mu\text{F} + 1\ \text{pF}} \approx 400\times10^3 \times 10^{-6} = 0.4$ V.
-2. The 1 pF has a huge reactance, so it acts like a current source. That current is shared by the 1 μF and $R$.
-3. Reactance of 1 μF at 50 Hz: $X = \dfrac{1}{314 \times 10^{-6}} = 3183$ Ω.
-4. Parallel impedance: $|Z| = \dfrac{X}{\sqrt{1 + (X/R)^2}}$. Without the meter it is $X$.
-5. For 1% error: $\dfrac{1}{\sqrt{1 + (X/R)^2}} = 0.99$.
-6. So $(X/R)^2 = \dfrac{1}{0.99^2} - 1 \approx 0.0203$, and $\dfrac{X}{R} \approx 0.1425$.
-7. $R = \dfrac{3183}{0.1425} \approx 22.3\times10^3$ Ω.
+### The idea
+A capacitor divider: 1 pF above, 1 µF below. Nearly all voltage lies on the tiny one. The meter draws a little from the 1 µF and so lowers the voltage. But careful: the meter''s current is at a **right angle** to the capacitor''s current, so it does less harm than one thinks.
 
-**Without a calculator:** for a small error, $\dfrac{1}{2}(X/R)^2 \approx 0.01$, so $\dfrac{X}{R} \approx \sqrt{0.02} \approx 0.14$ and $R \approx 7X \approx 22$ kΩ.
+### This question, step by step
+1. $400\,000\times\dfrac{10^{-12}}{10^{-6}} = 0.4$ V
+2. $X = \dfrac{1}{314\times10^{-6}} = 3183\ \Omega$
+3. $\dfrac{1}{\sqrt{1+(X/R)^2}} = 0.99\Rightarrow\dfrac XR = 0.1425$
+4. $R = \dfrac{3183}{0.1425} = 22.3$ kΩ. Option **(D)**.
 
-**Trap:** the resistor current is at 90° to the capacitor current. They do not add directly, so $R$ does not have to be $100X$.
+### Why not the others
+- **(C) 318 kΩ** = 100 × X: adds straight, as with two resistors. The great trap.
+- **(A)** $R = X$: 29% error. **(B)** 400 V: factor 1000.
 
-**Answer: (D).**
+```remember
+**At a right angle a 14% share gives only 1% error** (half of the square). (The paper gave no options; these are ours.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate1997-q2.11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the capacitor divider arrangement shown in the figure, for measurement of high voltages, the minimum resistance of the voltmeter for 1% error is Ohms and...'), stem_md = 'In the capacitor divider arrangement shown in the figure, for measurement of high voltages, the minimum resistance of the voltmeter for 1% error is ______ Ohms and the voltage reading will be ______ V. (The paper gave no options; these four are ours.)
 
 ![A 400 kV, 50 Hz source feeds 1 pF in series with 1 microfarad to ground. A voltmeter is connected across the 1 microfarad capacitor](fig:q-gate1997-2-11)
-', solution_md = '**Idea used:** the voltage divides in the **inverse** ratio of the capacitances. The voltmeter resistance $R$ is in parallel with the 1 μF and lowers the reading a little.
+', solution_md = '**Answer: (D) about 22.3 kΩ, 0.4 V.**
 
-1. Ideal reading: $400\times10^3 \times \dfrac{1\ \text{pF}}{1\ \mu\text{F} + 1\ \text{pF}} \approx 400\times10^3 \times 10^{-6} = 0.4$ V.
-2. The 1 pF has a huge reactance, so it acts like a current source. That current is shared by the 1 μF and $R$.
-3. Reactance of 1 μF at 50 Hz: $X = \dfrac{1}{314 \times 10^{-6}} = 3183$ Ω.
-4. Parallel impedance: $|Z| = \dfrac{X}{\sqrt{1 + (X/R)^2}}$. Without the meter it is $X$.
-5. For 1% error: $\dfrac{1}{\sqrt{1 + (X/R)^2}} = 0.99$.
-6. So $(X/R)^2 = \dfrac{1}{0.99^2} - 1 \approx 0.0203$, and $\dfrac{X}{R} \approx 0.1425$.
-7. $R = \dfrac{3183}{0.1425} \approx 22.3\times10^3$ Ω.
+### The idea
+A capacitor divider: 1 pF above, 1 µF below. Nearly all voltage lies on the tiny one. The meter draws a little from the 1 µF and so lowers the voltage. But careful: the meter''s current is at a **right angle** to the capacitor''s current, so it does less harm than one thinks.
 
-**Without a calculator:** for a small error, $\dfrac{1}{2}(X/R)^2 \approx 0.01$, so $\dfrac{X}{R} \approx \sqrt{0.02} \approx 0.14$ and $R \approx 7X \approx 22$ kΩ.
+### This question, step by step
+1. $400\,000\times\dfrac{10^{-12}}{10^{-6}} = 0.4$ V
+2. $X = \dfrac{1}{314\times10^{-6}} = 3183\ \Omega$
+3. $\dfrac{1}{\sqrt{1+(X/R)^2}} = 0.99\Rightarrow\dfrac XR = 0.1425$
+4. $R = \dfrac{3183}{0.1425} = 22.3$ kΩ. Option **(D)**.
 
-**Trap:** the resistor current is at 90° to the capacitor current. They do not add directly, so $R$ does not have to be $100X$.
+### Why not the others
+- **(C) 318 kΩ** = 100 × X: adds straight, as with two resistors. The great trap.
+- **(A)** $R = X$: 29% error. **(B)** 400 V: factor 1000.
 
-**Answer: (D).**
+```remember
+**At a right angle a 14% share gives only 1% error** (half of the square). (The paper gave no options; these are ours.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate1997-q2.11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '2.11', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -17493,37 +17627,45 @@ Only 11 is in the list. Option **(C)**.
     VALUES (subj, tid, 'The figure shows the input attenuator of a multimeter. The meter reads full scale with 12 V at M, with the range switch at position ''q''. What is the...', 'The figure shows the input attenuator of a multimeter. The meter reads full scale with 12 V at M, with the range switch at position ''q''. What is the required voltage at M to obtain full-scale deflection with the range switch at position ''s''?
 
 ![A chain of resistors from M to ground: 2 megohm dc probe, tap p, 6 megohm, tap q, 1.2 megohm, tap r, 600 kilo-ohm, tap s, 120 kilo-ohm, tap t, 60 kilo-ohm, tap v, 20 kilo-ohm, ground](fig:q-gate1998-2-17)
-', '**Idea used:** the meter itself always needs the same voltage for full scale. The switch only chooses which part of the input voltage reaches it. That part is $\dfrac{\text{resistance from the tap to ground}}{\text{total resistance}}$.
+', '**Answer: (C) 120 V.**
 
-1. Resistance from s to ground: $120 + 60 + 20 = 200$ kΩ.
-2. Resistance from q to ground: $1200 + 600 + 200 = 2000$ kΩ.
-3. The total resistance is the same for both positions, so it cancels.
-4. Full-scale voltage at the meter is the same: $12 \times 2000 = V_M \times 200$.
-5. $V_M = 12 \times \dfrac{2000}{200} = 120$ V.
+### The idea
+The meter itself always wants the same small voltage. The switch only picks how large a slice of the input it gets. The lower the tap, the smaller the slice, the more input is needed.
 
-**Quick check:** total $= 2 + 6 + 2 = 10$ MΩ, a usual input resistance of electronic voltmeters. The voltage at the meter is $12 \times \dfrac{2}{10} = 2.4$ V, and $120 \times \dfrac{0.2}{10} = 2.4$ V.
+### This question, step by step
+1. From q to ground: $1200+600+120+60+20 = 2000$ kΩ
+2. From s to ground: $120+60+20 = 200$ kΩ
+3. Ten times less, so ten times more: $12\times10 = 120$ V. Option **(C)**.
 
-**Trap:** going down the chain gives a **smaller** part of the input, so the range gets larger. 1 V cannot be right.
+### Why not the others
+- **(A) 1 V** the wrong way round (nearly). The trap in direction: lower tap = **larger** range.
+- **(B)**, **(D)** a resistor forgotten.
 
-**Answer: (C).**
+```remember
+**Only the ratio of the two taps counts;** probe and total resistance cancel. Ranges: q 12 V, r 30 V, s 120 V.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1998-q2.17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The figure shows the input attenuator of a multimeter. The meter reads full scale with 12 V at M, with the range switch at position ''q''. What is the...'), stem_md = 'The figure shows the input attenuator of a multimeter. The meter reads full scale with 12 V at M, with the range switch at position ''q''. What is the required voltage at M to obtain full-scale deflection with the range switch at position ''s''?
 
 ![A chain of resistors from M to ground: 2 megohm dc probe, tap p, 6 megohm, tap q, 1.2 megohm, tap r, 600 kilo-ohm, tap s, 120 kilo-ohm, tap t, 60 kilo-ohm, tap v, 20 kilo-ohm, ground](fig:q-gate1998-2-17)
-', solution_md = '**Idea used:** the meter itself always needs the same voltage for full scale. The switch only chooses which part of the input voltage reaches it. That part is $\dfrac{\text{resistance from the tap to ground}}{\text{total resistance}}$.
+', solution_md = '**Answer: (C) 120 V.**
 
-1. Resistance from s to ground: $120 + 60 + 20 = 200$ kΩ.
-2. Resistance from q to ground: $1200 + 600 + 200 = 2000$ kΩ.
-3. The total resistance is the same for both positions, so it cancels.
-4. Full-scale voltage at the meter is the same: $12 \times 2000 = V_M \times 200$.
-5. $V_M = 12 \times \dfrac{2000}{200} = 120$ V.
+### The idea
+The meter itself always wants the same small voltage. The switch only picks how large a slice of the input it gets. The lower the tap, the smaller the slice, the more input is needed.
 
-**Quick check:** total $= 2 + 6 + 2 = 10$ MΩ, a usual input resistance of electronic voltmeters. The voltage at the meter is $12 \times \dfrac{2}{10} = 2.4$ V, and $120 \times \dfrac{0.2}{10} = 2.4$ V.
+### This question, step by step
+1. From q to ground: $1200+600+120+60+20 = 2000$ kΩ
+2. From s to ground: $120+60+20 = 200$ kΩ
+3. Ten times less, so ten times more: $12\times10 = 120$ V. Option **(C)**.
 
-**Trap:** going down the chain gives a **smaller** part of the input, so the range gets larger. 1 V cannot be right.
+### Why not the others
+- **(A) 1 V** the wrong way round (nearly). The trap in direction: lower tap = **larger** range.
+- **(B)**, **(D)** a resistor forgotten.
 
-**Answer: (C).**
+```remember
+**Only the ratio of the two taps counts;** probe and total resistance cancel. Ranges: q 12 V, r 30 V, s 120 V.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1998-q2.17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '2.17', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -25171,27 +25313,39 @@ $v = \dfrac QC = \dfrac5Cu(t)$. Option **(D)**.
     VALUES (subj, tid, 'Fourier Series for the waveform, f(t) shown in Fig.1.2 is', 'Fourier Series for the waveform, f(t) shown in Fig.1.2 is
 
 ![A triangular wave f(t): it is +1 at t = 0 and t = 2, and -1 at t = -1, 1 and 3, with straight lines in between (period 2)](fig:q-gate2002-1-2)
-', '**Idea used:** symmetry decides which terms appear. An **even** function, $f(-t) = f(t)$, has only cosine terms.
+', '**Answer: (C) cosines only: $\dfrac{8}{\pi^2}\left[\cos(\pi t) + \tfrac19\cos(3\pi t) + \tfrac{1}{25}\cos(5\pi t) + \dots\right]$.**
 
-1. The wave has its peak at $t = 0$ and is a mirror image about the vertical axis, so it is even: no sine terms.
-2. Options A, B and D all contain sines, so only C can be right.
-3. Check: the wave has zero average and half-wave symmetry, so only odd harmonics appear, with
-   $a_n = \dfrac{8}{\pi^2 n^2}$ for odd $n$ (period 2, so $\omega_0 = \pi$). That is exactly C.
+### The idea
+Look into the mirror at $t = 0$: left looks like right. Even. Such a function can only be built from even bricks: cosines.
 
-**Answer: (C).**
+### This question
+A, B, D all contain sines. Only **(C)** is left.
+
+### Why not the others
+**(A)** is the same triangle shifted by a quarter (then odd). The trap: right numbers, wrong bricks.
+
+```remember
+**Check at $t=0$:** $\dfrac{8}{\pi^2}\left(1+\dfrac19+\dfrac1{25}+\ldots\right) = 1$ ✓. Triangle: $\dfrac1{n^2}$. Square: $\dfrac1n$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2002-q1.2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Fourier Series for the waveform, f(t) shown in Fig.1.2 is'), stem_md = 'Fourier Series for the waveform, f(t) shown in Fig.1.2 is
 
 ![A triangular wave f(t): it is +1 at t = 0 and t = 2, and -1 at t = -1, 1 and 3, with straight lines in between (period 2)](fig:q-gate2002-1-2)
-', solution_md = '**Idea used:** symmetry decides which terms appear. An **even** function, $f(-t) = f(t)$, has only cosine terms.
+', solution_md = '**Answer: (C) cosines only: $\dfrac{8}{\pi^2}\left[\cos(\pi t) + \tfrac19\cos(3\pi t) + \tfrac{1}{25}\cos(5\pi t) + \dots\right]$.**
 
-1. The wave has its peak at $t = 0$ and is a mirror image about the vertical axis, so it is even: no sine terms.
-2. Options A, B and D all contain sines, so only C can be right.
-3. Check: the wave has zero average and half-wave symmetry, so only odd harmonics appear, with
-   $a_n = \dfrac{8}{\pi^2 n^2}$ for odd $n$ (period 2, so $\omega_0 = \pi$). That is exactly C.
+### The idea
+Look into the mirror at $t = 0$: left looks like right. Even. Such a function can only be built from even bricks: cosines.
 
-**Answer: (C).**
+### This question
+A, B, D all contain sines. Only **(C)** is left.
+
+### Why not the others
+**(A)** is the same triangle shifted by a quarter (then odd). The trap: right numbers, wrong bricks.
+
+```remember
+**Check at $t=0$:** $\dfrac{8}{\pi^2}\left(1+\dfrac19+\dfrac1{25}+\ldots\right) = 1$ ✓. Triangle: $\dfrac1{n^2}$. Square: $\dfrac1n$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2002-q1.2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '1.2', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -25603,30 +25757,46 @@ one of the options.
 phase sequence is RYB, the wattmeters would read.
 
 ![A balanced star load of 5∠60° Ω per phase on lines R, Y and B. Wattmeter W1 has its current coil in line R and its pressure coil from R to Y; wattmeter W2 has its current coil in line B and its pressure coil from B to Y](fig:q-gate2002-1-13)
-', '**Idea used:** two-wattmeter method: the readings are $V_LI_L\cos(30° + \phi)$ and $V_LI_L\cos(30° - \phi)$.
+', '**Answer: (C) W1 = 0 W and W2 = 1000 W.**
 
-1. Phase voltage $= 100/\sqrt3 = 57.7$ V, so $I_L = 57.7/5 = 11.55$ A and $\phi = 60°$ (lagging).
-2. $V_LI_L = 100 \times 11.55 = 1155$.
-3. With sequence RYB, the meter in line R (pressure coil R-Y) reads $1155\cos(30° + 60°) = 0$ W, and the meter in
-   line B (pressure coil B-Y) reads $1155\cos(30° - 60°) = 1155 \times 0.866 = 1000$ W.
-4. Check: total $= \sqrt3 \times 100 \times 11.55 \times \cos 60° = 1000$ W.
+### The idea
+Angle 60° means power factor 0.5. That is the famous post: **one wattmeter shows zero**. So (C) is nearly sure without reckoning. Only: which one?
 
-**Answer: (C) W1 = 0 W and W2 = 1000 W.**
+### This question, step by step
+1. $I = \dfrac{57.7}{5} = 11.55$ A, $V_LI_L = 1155$
+2. $W_1$ (R): $1155\cos(30+60) = 0$
+3. $W_2$ (B): $1155\cos(60-30) = 1000$ W. Option **(C)**.
+
+### Why not the others
+- **(B)** halves: only at pf 1. The great trap.
+- **(D)** does not fit 60°. **(A)** the sum too large.
+
+```remember
+**Common line Y, sequence RYB, lagging: the meter in R is the smaller.** Sum: $\sqrt3\times1155\times0.5 = 1000$ ✓.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2002-q1.13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The line-to-line input voltage to the 3 phase, 50 Hz, ac circuit shown in Fig.1.13 is 100 V rms. Assuming that the phase sequence is RYB, the wattmeters...'), stem_md = 'The line-to-line input voltage to the 3 phase, 50 Hz, ac circuit shown in Fig.1.13 is 100 V rms. Assuming that the
 phase sequence is RYB, the wattmeters would read.
 
 ![A balanced star load of 5∠60° Ω per phase on lines R, Y and B. Wattmeter W1 has its current coil in line R and its pressure coil from R to Y; wattmeter W2 has its current coil in line B and its pressure coil from B to Y](fig:q-gate2002-1-13)
-', solution_md = '**Idea used:** two-wattmeter method: the readings are $V_LI_L\cos(30° + \phi)$ and $V_LI_L\cos(30° - \phi)$.
+', solution_md = '**Answer: (C) W1 = 0 W and W2 = 1000 W.**
 
-1. Phase voltage $= 100/\sqrt3 = 57.7$ V, so $I_L = 57.7/5 = 11.55$ A and $\phi = 60°$ (lagging).
-2. $V_LI_L = 100 \times 11.55 = 1155$.
-3. With sequence RYB, the meter in line R (pressure coil R-Y) reads $1155\cos(30° + 60°) = 0$ W, and the meter in
-   line B (pressure coil B-Y) reads $1155\cos(30° - 60°) = 1155 \times 0.866 = 1000$ W.
-4. Check: total $= \sqrt3 \times 100 \times 11.55 \times \cos 60° = 1000$ W.
+### The idea
+Angle 60° means power factor 0.5. That is the famous post: **one wattmeter shows zero**. So (C) is nearly sure without reckoning. Only: which one?
 
-**Answer: (C) W1 = 0 W and W2 = 1000 W.**
+### This question, step by step
+1. $I = \dfrac{57.7}{5} = 11.55$ A, $V_LI_L = 1155$
+2. $W_1$ (R): $1155\cos(30+60) = 0$
+3. $W_2$ (B): $1155\cos(60-30) = 1000$ W. Option **(C)**.
+
+### Why not the others
+- **(B)** halves: only at pf 1. The great trap.
+- **(D)** does not fit 60°. **(A)** the sum too large.
+
+```remember
+**Common line Y, sequence RYB, lagging: the meter in R is the smaller.** Sum: $\sqrt3\times1155\times0.5 = 1000$ ✓.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2002-q1.13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '1.13', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -29168,22 +29338,42 @@ The help is $b\cos\theta$: full at 0°, none at 90°. Weak-field meters (electro
 capacitor is adjusted to 300 pF. A lossless capacitor of unknown value $C_x$ is then connected in parallel with the
 variable capacitor, and the same reading is obtained when the variable capacitor is readjusted to 200 pF. The value of
 $C_x$ in pF is
-', '**Idea used:** resonance at the same frequency needs the same total capacitance.
+', '**Answer: (A) 100.**
 
-1. $C_x + 200 = 300$, so $C_x = $ **100 pF**.
+### The idea
+In a Q-meter a coil and a capacitor are tuned to resonance. The same coil at the same frequency always needs the **same** total capacitance. If a foreign capacitor joins, one turns the own one back by just that much.
 
-**Answer: (A) 100.**
+### This question
+$300 = 200+C_x$: 100 pF. Option **(A)**.
+
+### Why not the others
+- **(D) 500** adds. The great trap.
+- **(B)**, **(C)** are the two settings.
+
+```remember
+**Substitution method:** the difference of two settings. The coil''s stray capacitance and the leads cancel. Same reading of Q: the capacitor has no loss.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2003-q26', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A reading of 120 is obtained when a standard inductor is connected in the circuit of a Q-meter and the variable capacitor is adjusted to 300 pF. A lossless...'), stem_md = 'A reading of 120 is obtained when a standard inductor is connected in the circuit of a Q-meter and the variable
 capacitor is adjusted to 300 pF. A lossless capacitor of unknown value $C_x$ is then connected in parallel with the
 variable capacitor, and the same reading is obtained when the variable capacitor is readjusted to 200 pF. The value of
 $C_x$ in pF is
-', solution_md = '**Idea used:** resonance at the same frequency needs the same total capacitance.
+', solution_md = '**Answer: (A) 100.**
 
-1. $C_x + 200 = 300$, so $C_x = $ **100 pF**.
+### The idea
+In a Q-meter a coil and a capacitor are tuned to resonance. The same coil at the same frequency always needs the **same** total capacitance. If a foreign capacitor joins, one turns the own one back by just that much.
 
-**Answer: (A) 100.**
+### This question
+$300 = 200+C_x$: 100 pF. Option **(A)**.
+
+### Why not the others
+- **(D) 500** adds. The great trap.
+- **(B)**, **(C)** are the two settings.
+
+```remember
+**Substitution method:** the difference of two settings. The coil''s stray capacitance and the leads cancel. Same reading of Q: the capacitor has no loss.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2003-q26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '26', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -30979,14 +31169,25 @@ Measurements: (P) Resistance in the milli-ohm range; (Q) Low values of capacitan
 are nearly equal; (S) Inductance of a coil with a large time constant.
 
 Bridges: (1) Wheatstone; (2) Kelvin double; (3) Schering; (4) Wien; (5) Hay; (6) Carey-Foster.
-', '**Idea used:** standard uses of the bridges.
+', '**Answer: (A) P-2, Q-3, R-6, S-5.**
 
-1. Very low resistance: **Kelvin double bridge** (2).
-2. Small capacitance (and its loss): **Schering bridge** (3).
-3. Two nearly equal resistances: **Carey-Foster bridge** (6).
-4. High-Q coil (large L/R time constant): **Hay''s bridge** (5).
+### The idea
+Each bridge was made for one trouble:
+- **Kelvin double**: very small resistance, where the leads disturb
+- **Schering**: capacitor and its loss
+- **Carey-Foster**: two nearly equal resistors, exchanged on a slide wire; the small difference shows
+- **Hay**: coils of high Q
 
-**Answer: (A).**
+### This question
+Large time constant $\dfrac LR$ = high Q: Hay. Option **(A)**.
+
+### Why not the others
+- **(C)** gives S to Wien, which is for frequency. The great trap.
+- **(B)** Carey-Foster for capacitors. **(D)** Wheatstone for milliohms.
+
+```remember
+**Maxwell: Q 1 to 10. Hay: Q above 10. Anderson: Q below 1. Wien: frequency. De Sauty: capacitor without loss.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2003-q78', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Match the measurement with the bridge. Measurements: (P) Resistance in the milli-ohm range; (Q) Low values of capacitance; (R) Comparison of resistances...'), stem_md = 'Match the measurement with the bridge.
@@ -30995,14 +31196,25 @@ Measurements: (P) Resistance in the milli-ohm range; (Q) Low values of capacitan
 are nearly equal; (S) Inductance of a coil with a large time constant.
 
 Bridges: (1) Wheatstone; (2) Kelvin double; (3) Schering; (4) Wien; (5) Hay; (6) Carey-Foster.
-', solution_md = '**Idea used:** standard uses of the bridges.
+', solution_md = '**Answer: (A) P-2, Q-3, R-6, S-5.**
 
-1. Very low resistance: **Kelvin double bridge** (2).
-2. Small capacitance (and its loss): **Schering bridge** (3).
-3. Two nearly equal resistances: **Carey-Foster bridge** (6).
-4. High-Q coil (large L/R time constant): **Hay''s bridge** (5).
+### The idea
+Each bridge was made for one trouble:
+- **Kelvin double**: very small resistance, where the leads disturb
+- **Schering**: capacitor and its loss
+- **Carey-Foster**: two nearly equal resistors, exchanged on a slide wire; the small difference shows
+- **Hay**: coils of high Q
 
-**Answer: (A).**
+### This question
+Large time constant $\dfrac LR$ = high Q: Hay. Option **(A)**.
+
+### Why not the others
+- **(C)** gives S to Wien, which is for frequency. The great trap.
+- **(B)** Carey-Foster for capacitors. **(D)** Wheatstone for milliohms.
+
+```remember
+**Maxwell: Q 1 to 10. Hay: Q above 10. Anderson: Q below 1. Wien: frequency. De Sauty: capacitor without loss.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2003-q78', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '78', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -31029,30 +31241,46 @@ Bridges: (1) Wheatstone; (2) Kelvin double; (3) Schering; (4) Wien; (5) Hay; (6)
 and the neutral of a symmetrical 3-phase system supplying a balanced star connected 0.8 pf inductive load. The phase
 sequence is RYB. What will the wattmeter read if its pressure coil alone is reconnected between the B and Y phases (all
 other connections as before)?
-', '**Idea used:** the voltage across Y and B is at 90° to $V_R$; then the reading is $\sqrt3V_{ph}I\sin\phi$.
+', '**Answer: (B) 519.6.**
 
-1. First reading: $V_{ph}I\cos\phi = 400$, so $V_{ph}I = 500$ VA.
-2. $V_{YB}$ lags $V_R$ by 90° and has size $\sqrt3V_{ph}$; $I_R$ lags $V_R$ by 36.87°, so the angle between them is $90° - 36.87° = 53.13°$.
-3. Reading $= \sqrt3 \times 500 \times \cos53.13° = \sqrt3 \times 500 \times 0.6 = \sqrt3 \times 300 = $ **519.6 W**.
+### The idea
+Current coil in R. If the pressure coil lies between the **other two** lines, its voltage stands at 90° to $V_R$. Then the meter does not show cos but **sin**: the reactive power, only with $\sqrt3$ in front.
 
-**Also remember:** this connection measures reactive power: $\sqrt3$ times the per-phase VAR (300).
+### This question, step by step
+1. $V_{ph}I\times0.8 = 400\Rightarrow V_{ph}I = 500$
+2. $\sin\phi = 0.6$
+3. $\sqrt3\times500\times0.6 = 519.6$. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(C) 300** forgets the √3. The great trap: between two lines is the line voltage.
+- **(D)** with 0.8. **(A)** unchanged.
+
+```remember
+**Pressure coil on the other two lines: $V_LI_L\sin\phi$.** Times √3 gives all of Q.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate2003-q80', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A wattmeter reads 400 W when its current coil is in the R phase and its pressure coil is connected between this phase and the neutral of a symmetrical...'), stem_md = 'A wattmeter reads 400 W when its current coil is in the R phase and its pressure coil is connected between this phase
 and the neutral of a symmetrical 3-phase system supplying a balanced star connected 0.8 pf inductive load. The phase
 sequence is RYB. What will the wattmeter read if its pressure coil alone is reconnected between the B and Y phases (all
 other connections as before)?
-', solution_md = '**Idea used:** the voltage across Y and B is at 90° to $V_R$; then the reading is $\sqrt3V_{ph}I\sin\phi$.
+', solution_md = '**Answer: (B) 519.6.**
 
-1. First reading: $V_{ph}I\cos\phi = 400$, so $V_{ph}I = 500$ VA.
-2. $V_{YB}$ lags $V_R$ by 90° and has size $\sqrt3V_{ph}$; $I_R$ lags $V_R$ by 36.87°, so the angle between them is $90° - 36.87° = 53.13°$.
-3. Reading $= \sqrt3 \times 500 \times \cos53.13° = \sqrt3 \times 500 \times 0.6 = \sqrt3 \times 300 = $ **519.6 W**.
+### The idea
+Current coil in R. If the pressure coil lies between the **other two** lines, its voltage stands at 90° to $V_R$. Then the meter does not show cos but **sin**: the reactive power, only with $\sqrt3$ in front.
 
-**Also remember:** this connection measures reactive power: $\sqrt3$ times the per-phase VAR (300).
+### This question, step by step
+1. $V_{ph}I\times0.8 = 400\Rightarrow V_{ph}I = 500$
+2. $\sin\phi = 0.6$
+3. $\sqrt3\times500\times0.6 = 519.6$. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(C) 300** forgets the √3. The great trap: between two lines is the line voltage.
+- **(D)** with 0.8. **(A)** unchanged.
+
+```remember
+**Pressure coil on the other two lines: $V_LI_L\sin\phi$.** Times √3 gives all of Q.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate2003-q80', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '80', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -31171,25 +31399,45 @@ Error = (shown − true) ÷ **true**, as for every meter. To repair it, makers w
     VALUES (subj, tid, 'The voltage-flux adjustment of a 1-phase 220 V induction watt-hour meter is altered so that the phase angle between the applied voltage and the flux due to...', 'The voltage-flux adjustment of a 1-phase 220 V induction watt-hour meter is altered so that the phase angle between
 the applied voltage and the flux due to it is 85° (instead of 90°). The errors introduced in the reading of this meter
 when the current is 5 A at power factors of unity and 0.5 lagging are respectively
-', '**Idea used:** the meter registers $VI\sin(\Delta - \phi)$; with $\Delta = 90°$ that is the true $VI\cos\phi$.
+', '**Answer: (C) −4.2 W, −85.1 W.**
 
-1. With $\Delta = 85°$: registered $= VI\sin(85° - \phi) = VI\cos(\phi + 5°)$.
-2. Unity pf: $1100(\cos5° - 1) = 1100(0.9962 - 1) = -4.2$ W.
-3. pf 0.5 ($\phi = 60°$): $1100(\cos65° - \cos60°) = 1100(0.4226 - 0.5) = -85.1$ W.
+### The idea
+An energy meter is right only if the voltage flux lags just 90°. If 5° are missing, the disc feels an angle of $\phi+5°$ instead of $\phi$. At unity this hardly matters (the cosine is flat at the top). At 60° it matters much (there it is steep).
 
-**Answer: (C).**
+### This question, step by step
+1. $VI = 220\times5 = 1100$
+2. Unity: $1100(\cos5°-1) = -4.2$ W
+3. pf 0.5: $1100(\cos65°-0.5) = -85.1$ W. Option **(C)**.
+
+### Why not the others
+- **(D)** the sign: the meter runs too **slow**. The great trap.
+- **(A)**, **(B)** milliwatts, factor 1000.
+
+```remember
+**Too small a lag angle → too slow at lagging pf.** Cure: the copper shading ring (lag adjustment), set at pf 0.5. In percent: −0.4% and −15%.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate2003-q83', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The voltage-flux adjustment of a 1-phase 220 V induction watt-hour meter is altered so that the phase angle between the applied voltage and the flux due to...'), stem_md = 'The voltage-flux adjustment of a 1-phase 220 V induction watt-hour meter is altered so that the phase angle between
 the applied voltage and the flux due to it is 85° (instead of 90°). The errors introduced in the reading of this meter
 when the current is 5 A at power factors of unity and 0.5 lagging are respectively
-', solution_md = '**Idea used:** the meter registers $VI\sin(\Delta - \phi)$; with $\Delta = 90°$ that is the true $VI\cos\phi$.
+', solution_md = '**Answer: (C) −4.2 W, −85.1 W.**
 
-1. With $\Delta = 85°$: registered $= VI\sin(85° - \phi) = VI\cos(\phi + 5°)$.
-2. Unity pf: $1100(\cos5° - 1) = 1100(0.9962 - 1) = -4.2$ W.
-3. pf 0.5 ($\phi = 60°$): $1100(\cos65° - \cos60°) = 1100(0.4226 - 0.5) = -85.1$ W.
+### The idea
+An energy meter is right only if the voltage flux lags just 90°. If 5° are missing, the disc feels an angle of $\phi+5°$ instead of $\phi$. At unity this hardly matters (the cosine is flat at the top). At 60° it matters much (there it is steep).
 
-**Answer: (C).**
+### This question, step by step
+1. $VI = 220\times5 = 1100$
+2. Unity: $1100(\cos5°-1) = -4.2$ W
+3. pf 0.5: $1100(\cos65°-0.5) = -85.1$ W. Option **(C)**.
+
+### Why not the others
+- **(D)** the sign: the meter runs too **slow**. The great trap.
+- **(A)**, **(B)** milliwatts, factor 1000.
+
+```remember
+**Too small a lag angle → too slow at lagging pf.** Cure: the copper shading ring (lag adjustment), set at pf 0.5. In percent: −0.4% and −15%.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate2003-q83', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '83', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -32963,18 +33211,23 @@ Group I: P: $\Phi = 0$. Q: $\Phi = \pi/2$. R: $\pi < \Phi < 3\pi/2$. S: $\Phi = 
 Group II:
 
 ![Six CRO patterns. 1: a straight line rising to the right. 2: a straight line falling to the right. 3: an ellipse tilted to the right, traced clockwise. 4: an upright ellipse traced anticlockwise. 5: an upright ellipse traced clockwise. 6: an ellipse tilted to the left, traced anticlockwise](fig:q-gate2003-q84)
-', '**Idea used:** the tilt of the pattern gives the size of the phase angle. The direction in which the spot moves tells whether Y leads or lags X.
+', '**Answer: (D) P-1, Q-5, R-6, S-4.**
 
-1. **P, $\Phi = 0$:** $V_y$ and $V_x$ rise together. A straight line rising to the right: figure **1**.
-2. **Q, $\Phi = \pi/2$:** $V_y = V_{ym}\cos\omega t$. At $t = 0$ the spot is at the top ($x = 0$, $y$ = maximum). Then $x$ grows, so the spot moves to the right. That is **clockwise**, with an upright ellipse: figure **5**.
-3. **S, $\Phi = 3\pi/2$:** $V_y = -V_{ym}\cos\omega t$. At $t = 0$ the spot is at the bottom, and it moves to the right. That is **anticlockwise**: figure **4**.
-4. **R, $\pi < \Phi < 3\pi/2$:** this is between the falling line ($\Phi = \pi$) and the anticlockwise ellipse ($3\pi/2$). So it is an ellipse tilted to the left, anticlockwise: figure **6**.
+### The idea
+Two equal frequencies draw a line or an ellipse. The **tilt** tells the size of the angle, the **direction of running** tells who is ahead.
 
-**Quick elimination:** $\Phi = 0$ must be figure 1, so (B) and (C) are out. $\Phi = \pi/2$ must be an **upright** ellipse, so (A), with figure 3, is out.
+### This question, step by step
+1. $\Phi = 0$: both rise together: line rising to the right (1)
+2. $\Phi = 90°$: at the start $y$ is at the top and $x$ goes right: clockwise, upright ellipse (5)
+3. $\Phi = 270°$: at the start at the bottom, goes right: anticlockwise (4)
+4. Between 180° and 270°: tilted left, anticlockwise (6). Option **(D)**.
 
-**Memory aid:** Y leads ($0 < \Phi < \pi$): clockwise. Y lags ($\pi < \Phi < 2\pi$): anticlockwise.
+### Why not the others
+**(B)**, **(C)** put 0° on the falling line (that is 180°). **(A)** takes a tilted ellipse for 90°. The trap: both upright ellipses look alike, only the arrow tells.
 
-**Answer: (D).**
+```remember
+**y ahead (0 to 180°): clockwise. y behind: anticlockwise. Tilt right: near 0°. Tilt left: near 180°.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q84', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Group II represents the figures obtained on a CRO screen when the voltage signals $Vx = V{xm}\sin\omega t$ and $Vy = V{ym}\sin(\omega t + \Phi)$ are given...'), stem_md = 'Group II represents the figures obtained on a CRO screen when the voltage signals $V_x = V_{xm}\sin\omega t$ and $V_y = V_{ym}\sin(\omega t + \Phi)$ are given to its X and Y plates respectively and $\Phi$ is changed. Choose the correct value of $\Phi$ from Group I to match with the corresponding figure of Group II.
@@ -32984,18 +33237,23 @@ Group I: P: $\Phi = 0$. Q: $\Phi = \pi/2$. R: $\pi < \Phi < 3\pi/2$. S: $\Phi = 
 Group II:
 
 ![Six CRO patterns. 1: a straight line rising to the right. 2: a straight line falling to the right. 3: an ellipse tilted to the right, traced clockwise. 4: an upright ellipse traced anticlockwise. 5: an upright ellipse traced clockwise. 6: an ellipse tilted to the left, traced anticlockwise](fig:q-gate2003-q84)
-', solution_md = '**Idea used:** the tilt of the pattern gives the size of the phase angle. The direction in which the spot moves tells whether Y leads or lags X.
+', solution_md = '**Answer: (D) P-1, Q-5, R-6, S-4.**
 
-1. **P, $\Phi = 0$:** $V_y$ and $V_x$ rise together. A straight line rising to the right: figure **1**.
-2. **Q, $\Phi = \pi/2$:** $V_y = V_{ym}\cos\omega t$. At $t = 0$ the spot is at the top ($x = 0$, $y$ = maximum). Then $x$ grows, so the spot moves to the right. That is **clockwise**, with an upright ellipse: figure **5**.
-3. **S, $\Phi = 3\pi/2$:** $V_y = -V_{ym}\cos\omega t$. At $t = 0$ the spot is at the bottom, and it moves to the right. That is **anticlockwise**: figure **4**.
-4. **R, $\pi < \Phi < 3\pi/2$:** this is between the falling line ($\Phi = \pi$) and the anticlockwise ellipse ($3\pi/2$). So it is an ellipse tilted to the left, anticlockwise: figure **6**.
+### The idea
+Two equal frequencies draw a line or an ellipse. The **tilt** tells the size of the angle, the **direction of running** tells who is ahead.
 
-**Quick elimination:** $\Phi = 0$ must be figure 1, so (B) and (C) are out. $\Phi = \pi/2$ must be an **upright** ellipse, so (A), with figure 3, is out.
+### This question, step by step
+1. $\Phi = 0$: both rise together: line rising to the right (1)
+2. $\Phi = 90°$: at the start $y$ is at the top and $x$ goes right: clockwise, upright ellipse (5)
+3. $\Phi = 270°$: at the start at the bottom, goes right: anticlockwise (4)
+4. Between 180° and 270°: tilted left, anticlockwise (6). Option **(D)**.
 
-**Memory aid:** Y leads ($0 < \Phi < \pi$): clockwise. Y lags ($\pi < \Phi < 2\pi$): anticlockwise.
+### Why not the others
+**(B)**, **(C)** put 0° on the falling line (that is 180°). **(A)** takes a tilted ellipse for 90°. The trap: both upright ellipses look alike, only the arrow tells.
 
-**Answer: (D).**
+```remember
+**y ahead (0 to 180°): clockwise. y behind: anticlockwise. Tilt right: near 0°. Tilt left: near 180°.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q84', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '84', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -36404,32 +36662,46 @@ At a corner where the phase is 45°, the bracket has the size √2. This pair (4
 voltage between P and Q as shown in the figure. The measured voltage will be
 
 ![A 10 V rms, 100 kHz source feeds two 100 kilo-ohm resistors in series; P and Q are across the lower resistor and go to the CRO through the probe](fig:q-gate2004-78)
-', '**Idea used:** replace the divider by its Thevenin equivalent (5 V, 50 kΩ) and put the probe across it.
+', '**Answer: (B) 4.37 V.**
 
-1. Thevenin: $V_{th} = 5$ V, $R_{th} = 100 \parallel 100 = 50$ kΩ.
-2. Probe admittance: $Y_p = \dfrac{1}{500\text{ k}} + j\omega C = 2\times10^{-6} + j(2\pi\times10^5\times10^{-11}) = (2 + j6.283)\times10^{-6}$ S.
-3. $V = \dfrac{V_{th}}{1 + R_{th}Y_p} = \dfrac{5}{1 + 0.1 + j0.314} = \dfrac{5}{1.1 + j0.314}$.
-4. $|V| = 5/\sqrt{1.21 + 0.0987} = 5/1.144 = $ **4.37 V**.
+### The idea
+The probe hangs on the circuit like a small load: 500 kΩ and, at 100 kHz, also its 10 pF ($159$ kΩ). Seen from P-Q the circuit is a source of 5 V with 50 kΩ inside (Thevenin). So some volts get lost.
 
-**Trap:** ignoring the capacitance gives $5/1.1 = 4.54$ V (option C); ignoring the probe gives 5 V.
+### This question, step by step
+1. $\omega C = 6.28\times10^{-6}$, $\dfrac{1}{500\text{k}} = 2\times10^{-6}$
+2. $V = \dfrac{5}{1+50\text{k}\,(2+j6.28)\times10^{-6}} = \dfrac{5}{1.1+j0.314}$
+3. $\dfrac{5}{1.144} = 4.37$ V. Option **(B)**.
 
-**Answer: (B) 4.37 V.**
+### Why not the others
+- **(C) 4.54** forgets the capacitor. The great trap.
+- **(D) 5** ignores the probe. **(A)** no.
+
+```remember
+**At high frequency the probe''s few pF weigh more than its megohms.** So one uses ×10 probes.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate2004-q78', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A CRO probe has an impedance of 500 kΩ in parallel with a capacitance of 10 pF. The probe is used to measure the voltage between P and Q as shown in the...'), stem_md = 'A CRO probe has an impedance of 500 kΩ in parallel with a capacitance of 10 pF. The probe is used to measure the
 voltage between P and Q as shown in the figure. The measured voltage will be
 
 ![A 10 V rms, 100 kHz source feeds two 100 kilo-ohm resistors in series; P and Q are across the lower resistor and go to the CRO through the probe](fig:q-gate2004-78)
-', solution_md = '**Idea used:** replace the divider by its Thevenin equivalent (5 V, 50 kΩ) and put the probe across it.
+', solution_md = '**Answer: (B) 4.37 V.**
 
-1. Thevenin: $V_{th} = 5$ V, $R_{th} = 100 \parallel 100 = 50$ kΩ.
-2. Probe admittance: $Y_p = \dfrac{1}{500\text{ k}} + j\omega C = 2\times10^{-6} + j(2\pi\times10^5\times10^{-11}) = (2 + j6.283)\times10^{-6}$ S.
-3. $V = \dfrac{V_{th}}{1 + R_{th}Y_p} = \dfrac{5}{1 + 0.1 + j0.314} = \dfrac{5}{1.1 + j0.314}$.
-4. $|V| = 5/\sqrt{1.21 + 0.0987} = 5/1.144 = $ **4.37 V**.
+### The idea
+The probe hangs on the circuit like a small load: 500 kΩ and, at 100 kHz, also its 10 pF ($159$ kΩ). Seen from P-Q the circuit is a source of 5 V with 50 kΩ inside (Thevenin). So some volts get lost.
 
-**Trap:** ignoring the capacitance gives $5/1.1 = 4.54$ V (option C); ignoring the probe gives 5 V.
+### This question, step by step
+1. $\omega C = 6.28\times10^{-6}$, $\dfrac{1}{500\text{k}} = 2\times10^{-6}$
+2. $V = \dfrac{5}{1+50\text{k}\,(2+j6.28)\times10^{-6}} = \dfrac{5}{1.1+j0.314}$
+3. $\dfrac{5}{1.144} = 4.37$ V. Option **(B)**.
 
-**Answer: (B) 4.37 V.**
+### Why not the others
+- **(C) 4.54** forgets the capacitor. The great trap.
+- **(D) 5** ignores the probe. **(A)** no.
+
+```remember
+**At high frequency the probe''s few pF weigh more than its megohms.** So one uses ×10 probes.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate2004-q78', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '78', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -36565,16 +36837,24 @@ phase sequence RYB. A wattmeter is connected in the system as shown in the figur
 0.8 lagging. The wattmeter will read
 
 ![Load Z = 100 ohm, 0.8 pf lagging, between lines R and Y; the wattmeter''s current coil is in line R and its pressure coil is between line B and the neutral N](fig:q-gate2004-82)
-', '**Idea used:** wattmeter reading $= V_{pc} I_{cc} \cos(\text{angle between them})$.
+', '**Answer: (B) −597 W.**
 
-1. Take $V_{RN} = 239.6\angle0°$. Then $V_{RY} = 415\angle30°$ and $V_{BN} = 239.6\angle120°$.
-2. $I_R = \dfrac{V_{RY}}{Z} = \dfrac{415\angle30°}{100\angle36.87°} = 4.15\angle-6.87°$ A.
-3. Angle between $V_{BN}$ and $I_R$ $= 120° + 6.87° = 126.87°$; $\cos 126.87° = -0.6$.
-4. $W = 239.6 \times 4.15 \times (-0.6) = $ **−597 W**.
+### The idea
+A wattmeter is honest but blind: it multiplies the voltage on its pressure coil by the current in its current coil and the cosine between them, whatever they belong to. Here they do not belong together at all, so draw the phasors.
 
-**Note:** the sign depends on which pressure-coil end goes to B; the paper''s figure gives the negative reading.
+### This question, step by step
+1. $V_{RN}$ at 0°: $V_{RY} = 415\angle30°$, $V_{BN} = 239.6\angle120°$
+2. $I = \dfrac{415\angle30°}{100\angle36.87°} = 4.15\angle-6.87°$
+3. Angle: 126.87°, cos = −0.6
+4. $239.6\times4.15\times(-0.6) = -597$ W. Option **(B)**.
 
-**Answer: (B) −597 W.**
+### Why not the others
+- **(A)**, **(D)** with 0.8, the load''s own factor. The great trap.
+- **(C)** the sign: angle above 90° means minus.
+
+```remember
+**Order: voltage, current, angle.** (The sign holds with the coil''s marked end at B, as in the figure.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate2004-q82', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A single-phase load is connected between the R and Y terminals of a 415 V, symmetrical, 3-phase, 4-wire system with phase sequence RYB. A wattmeter is...'), stem_md = 'A single-phase load is connected between the R and Y terminals of a 415 V, symmetrical, 3-phase, 4-wire system with
@@ -36582,16 +36862,24 @@ phase sequence RYB. A wattmeter is connected in the system as shown in the figur
 0.8 lagging. The wattmeter will read
 
 ![Load Z = 100 ohm, 0.8 pf lagging, between lines R and Y; the wattmeter''s current coil is in line R and its pressure coil is between line B and the neutral N](fig:q-gate2004-82)
-', solution_md = '**Idea used:** wattmeter reading $= V_{pc} I_{cc} \cos(\text{angle between them})$.
+', solution_md = '**Answer: (B) −597 W.**
 
-1. Take $V_{RN} = 239.6\angle0°$. Then $V_{RY} = 415\angle30°$ and $V_{BN} = 239.6\angle120°$.
-2. $I_R = \dfrac{V_{RY}}{Z} = \dfrac{415\angle30°}{100\angle36.87°} = 4.15\angle-6.87°$ A.
-3. Angle between $V_{BN}$ and $I_R$ $= 120° + 6.87° = 126.87°$; $\cos 126.87° = -0.6$.
-4. $W = 239.6 \times 4.15 \times (-0.6) = $ **−597 W**.
+### The idea
+A wattmeter is honest but blind: it multiplies the voltage on its pressure coil by the current in its current coil and the cosine between them, whatever they belong to. Here they do not belong together at all, so draw the phasors.
 
-**Note:** the sign depends on which pressure-coil end goes to B; the paper''s figure gives the negative reading.
+### This question, step by step
+1. $V_{RN}$ at 0°: $V_{RY} = 415\angle30°$, $V_{BN} = 239.6\angle120°$
+2. $I = \dfrac{415\angle30°}{100\angle36.87°} = 4.15\angle-6.87°$
+3. Angle: 126.87°, cos = −0.6
+4. $239.6\times4.15\times(-0.6) = -597$ W. Option **(B)**.
 
-**Answer: (B) −597 W.**
+### Why not the others
+- **(A)**, **(D)** with 0.8, the load''s own factor. The great trap.
+- **(C)** the sign: angle above 90° means minus.
+
+```remember
+**Order: voltage, current, angle.** (The sign holds with the coil''s marked end at B, as in the figure.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate2004-q82', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '82', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -39462,23 +39750,39 @@ $t \to \infty$ ↔ $s \to 0$. $t \to 0$ ↔ $s \to \infty$. Opposite ends. And a
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The Fourier series for the function $f(x) = \sin^2 x$ is', 'The Fourier series for the function $f(x) = \sin^2 x$ is
-', '**Idea used:** the identity $\sin^2x = \dfrac{1 - \cos2x}{2}$ already is a (finite) Fourier series.
+', '**Answer: (D) $0.5 - 0.5\cos 2x$.**
 
-1. $\sin^2x = 0.5 - 0.5\cos2x$: a dc term 0.5 and one cosine at twice the frequency.
+### The idea
+No integral needed. $\sin^2x$ swings between 0 and 1, twice as fast. So: a middle of 0.5 and a wave of size 0.5 with $2x$.
 
-**Check:** at $x = 0$, $\sin^20 = 0$ and $0.5 - 0.5 = 0$. Option (B) gives 0 too but is twice too big at $x = \pi/2$ (gives 2, not 1).
+### This question
+Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(B)** the same without the half: would go up to 2. The great trap.
+- **(A)**, **(C)** without a constant, but the average is not zero.
+
+```remember
+**Try $x = 90°$: must be 1.** (B) gives 2, (D) gives 1 ✓.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q48', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The Fourier series for the function $f(x) = \sin^2 x$ is'), stem_md = 'The Fourier series for the function $f(x) = \sin^2 x$ is
-', solution_md = '**Idea used:** the identity $\sin^2x = \dfrac{1 - \cos2x}{2}$ already is a (finite) Fourier series.
+', solution_md = '**Answer: (D) $0.5 - 0.5\cos 2x$.**
 
-1. $\sin^2x = 0.5 - 0.5\cos2x$: a dc term 0.5 and one cosine at twice the frequency.
+### The idea
+No integral needed. $\sin^2x$ swings between 0 and 1, twice as fast. So: a middle of 0.5 and a wave of size 0.5 with $2x$.
 
-**Check:** at $x = 0$, $\sin^20 = 0$ and $0.5 - 0.5 = 0$. Option (B) gives 0 too but is twice too big at $x = \pi/2$ (gives 2, not 1).
+### This question
+Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(B)** the same without the half: would go up to 2. The great trap.
+- **(A)**, **(C)** without a constant, but the average is not zero.
+
+```remember
+**Try $x = 90°$: must be 1.** (B) gives 2, (D) gives 1 ✓.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '48', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -40441,29 +40745,45 @@ Standing 8: $x$ is faster. Lying 8 (∞): $y$ is faster. Draw it with your finge
     VALUES (subj, tid, 'To measure a resistance R, the voltmeter is connected directly across R and the ammeter is in the line feeding both. The ammeter and voltmeter resistances...', 'To measure a resistance R, the voltmeter is connected directly across R and the ammeter is in the line feeding both.
 The ammeter and voltmeter resistances are 0.01 Ω and 2000 Ω respectively. Their readings are 2 A and 180 V, giving a
 measured resistance of 90 Ω. The percentage error in the measurement is
-', '**Idea used:** here the ammeter reads R''s current **plus** the voltmeter''s current, so the measured value is too low.
+', '**Answer: (C) 4.5%.**
 
-1. Voltmeter current $= 180/2000 = 0.09$ A.
-2. Current in R $= 2 - 0.09 = 1.91$ A, so true $R = 180/1.91 = 94.24$ Ω.
-3. Error $= \dfrac{90 - 94.24}{94.24} \times 100 = -4.5\%$ (the measured value is 4.5% low).
+### The idea
+Voltmeter on $R$: the ammeter reads too much, by what the voltmeter takes. The ammeter''s own 0.01 Ω does not matter here.
 
-**Trap:** dividing by the measured 90 Ω instead of the true value gives 4.71% (option D).
+### This question, step by step
+1. $\dfrac{180}{2000} = 0.09$ A
+2. True: $\dfrac{180}{1.91} = 94.24\ \Omega$
+3. $\dfrac{90-94.24}{94.24} = -4.5\%$. Option **(C)**.
 
-**Answer: (C) 4.5%.**
+### Why not the others
+- **(D) 4.71** divides by 90, the measured value. The great trap: error is counted on the **true** value.
+- **(A)**, **(B)** half.
+
+```remember
+**Short way: 0.09 ÷ 2 = 4.5%.** The share of the current that went astray.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q66', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'To measure a resistance R, the voltmeter is connected directly across R and the ammeter is in the line feeding both. The ammeter and voltmeter resistances...'), stem_md = 'To measure a resistance R, the voltmeter is connected directly across R and the ammeter is in the line feeding both.
 The ammeter and voltmeter resistances are 0.01 Ω and 2000 Ω respectively. Their readings are 2 A and 180 V, giving a
 measured resistance of 90 Ω. The percentage error in the measurement is
-', solution_md = '**Idea used:** here the ammeter reads R''s current **plus** the voltmeter''s current, so the measured value is too low.
+', solution_md = '**Answer: (C) 4.5%.**
 
-1. Voltmeter current $= 180/2000 = 0.09$ A.
-2. Current in R $= 2 - 0.09 = 1.91$ A, so true $R = 180/1.91 = 94.24$ Ω.
-3. Error $= \dfrac{90 - 94.24}{94.24} \times 100 = -4.5\%$ (the measured value is 4.5% low).
+### The idea
+Voltmeter on $R$: the ammeter reads too much, by what the voltmeter takes. The ammeter''s own 0.01 Ω does not matter here.
 
-**Trap:** dividing by the measured 90 Ω instead of the true value gives 4.71% (option D).
+### This question, step by step
+1. $\dfrac{180}{2000} = 0.09$ A
+2. True: $\dfrac{180}{1.91} = 94.24\ \Omega$
+3. $\dfrac{90-94.24}{94.24} = -4.5\%$. Option **(C)**.
 
-**Answer: (C) 4.5%.**
+### Why not the others
+- **(D) 4.71** divides by 90, the measured value. The great trap: error is counted on the **true** value.
+- **(A)**, **(B)** half.
+
+```remember
+**Short way: 0.09 ÷ 2 = 4.5%.** The share of the current that went astray.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q66', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '66', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -41921,29 +42241,41 @@ the amplifier is
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The following is true', 'The following is true
-', '**Idea used:** bounded means $|x(t)| \le M$ for all t, for some fixed M.
+', '**Answer: (D) A bounded signal is always finite.**
 
-1. (D) If $|x(t)| \le M$, no value can be infinite, so a bounded signal is always finite. True.
-2. (A) False: $x(t) = t$ is finite at every t but grows without limit.
-3. (B) False: $x(t) = 1$ is bounded but its energy is infinite.
-4. (C) False: $\sin t$ is bounded and never stays zero.
+### The idea
+**Bounded** = there is a ceiling the signal never breaks. **Finite** = at each moment the value is some number. A ceiling is the stronger demand.
 
-**Note:** the answer list printed in our copy says (B), but $x(t) = 1$ shows (B) is wrong.
+### This question
+Under a ceiling, no value can be infinite: **(D)** true.
 
-**Answer: (D).**
+### Why not the others
+- **(A)** $x = t$: each value finite, yet no ceiling. The great trap: the sentence turned round.
+- **(B)** $x = 1$: bounded, but endless energy.
+- **(C)** a sine is bounded and never ends.
+
+```remember
+**Bounded → finite, not back.** Test every *always* with $t$, 1 and $\sin t$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2006-q1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The following is true'), stem_md = 'The following is true
-', solution_md = '**Idea used:** bounded means $|x(t)| \le M$ for all t, for some fixed M.
+', solution_md = '**Answer: (D) A bounded signal is always finite.**
 
-1. (D) If $|x(t)| \le M$, no value can be infinite, so a bounded signal is always finite. True.
-2. (A) False: $x(t) = t$ is finite at every t but grows without limit.
-3. (B) False: $x(t) = 1$ is bounded but its energy is infinite.
-4. (C) False: $\sin t$ is bounded and never stays zero.
+### The idea
+**Bounded** = there is a ceiling the signal never breaks. **Finite** = at each moment the value is some number. A ceiling is the stronger demand.
 
-**Note:** the answer list printed in our copy says (B), but $x(t) = 1$ shows (B) is wrong.
+### This question
+Under a ceiling, no value can be infinite: **(D)** true.
 
-**Answer: (D).**
+### Why not the others
+- **(A)** $x = t$: each value finite, yet no ceiling. The great trap: the sentence turned round.
+- **(B)** $x = 1$: bounded, but endless energy.
+- **(C)** a sine is bounded and never ends.
+
+```remember
+**Bounded → finite, not back.** Test every *always* with $t$, 1 and $\sin t$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2006-q1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '1', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -42931,12 +43263,22 @@ figure. An unknown signal is connected to channel-2 (lower trace) of the scope. 
 channels are the same, the amplitude (p-p) and period of the unknown signal are respectively
 
 ![Oscilloscope screen of 10 by 8 divisions. Upper trace: a square wave 2 divisions high that changes level every 2 divisions (period 4 divisions). Lower trace: a triangular wave 3 divisions high with a period of 8 divisions](fig:q-gate2006-15)
-', '**Idea used:** use the known signal to find the scale of each axis.
+', '**Answer: (C) 7.5 V, 2 ms.**
 
-1. Time: 4 div = 1 ms, so 0.25 ms/div. Unknown period $= 8 \times 0.25 = 2$ ms.
-2. Voltage: 2 div = 5 V, so 2.5 V/div. Unknown p-p $= 3 \times 2.5 = 7.5$ V.
+### The idea
+The known signal is the ruler. From it get: how much is one square worth?
 
-**Answer: (C).**
+### This question, step by step
+1. Known: 4 squares = 1 ms, 2 squares = 5 V. So 0.25 ms and 2.5 V a square
+2. Unknown: 8 squares = 2 ms, 3 squares = 7.5 V. Option **(C)**.
+
+### Why not the others
+- **(B) 5 V** takes over the known amplitude.
+- **(A)**, **(D)** the known period. The trap: period and half period: the known wave changes every 2 squares, a whole period is 4.
+
+```remember
+**By ratio: 8 is twice 4, 3 is 1½ times 2.** No scale needed.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The time/div and voltage/div axes of an oscilloscope have been erased. A student connects a 1 kHz, 5 V p-p square wave calibration pulse to channel-1 of the...'), stem_md = 'The time/div and voltage/div axes of an oscilloscope have been erased. A student connects a 1 kHz, 5 V p-p square
@@ -42945,12 +43287,22 @@ figure. An unknown signal is connected to channel-2 (lower trace) of the scope. 
 channels are the same, the amplitude (p-p) and period of the unknown signal are respectively
 
 ![Oscilloscope screen of 10 by 8 divisions. Upper trace: a square wave 2 divisions high that changes level every 2 divisions (period 4 divisions). Lower trace: a triangular wave 3 divisions high with a period of 8 divisions](fig:q-gate2006-15)
-', solution_md = '**Idea used:** use the known signal to find the scale of each axis.
+', solution_md = '**Answer: (C) 7.5 V, 2 ms.**
 
-1. Time: 4 div = 1 ms, so 0.25 ms/div. Unknown period $= 8 \times 0.25 = 2$ ms.
-2. Voltage: 2 div = 5 V, so 2.5 V/div. Unknown p-p $= 3 \times 2.5 = 7.5$ V.
+### The idea
+The known signal is the ruler. From it get: how much is one square worth?
 
-**Answer: (C).**
+### This question, step by step
+1. Known: 4 squares = 1 ms, 2 squares = 5 V. So 0.25 ms and 2.5 V a square
+2. Unknown: 8 squares = 2 ms, 3 squares = 7.5 V. Option **(C)**.
+
+### Why not the others
+- **(B) 5 V** takes over the known amplitude.
+- **(A)**, **(D)** the known period. The trap: period and half period: the known wave changes every 2 squares, a whole period is 4.
+
+```remember
+**By ratio: 8 is twice 4, 3 is 1½ times 2.** No scale needed.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '15', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -43003,13 +43355,20 @@ measure the average power of a load. The peak to peak voltage of the square wave
 triangular wave of 5 A p-p as shown in the figure. The period is 20 ms. The reading in W will be
 
 ![Voltage: a square wave, low for the first half period and high for the second. Current: a triangular wave that rises while the voltage is low and falls by the same shape while it is high](fig:q-gate2006-16)
-', '**Idea used:** average power $= \dfrac1T\int v\,i\,dt$.
+', '**Answer: (A) 0 W.**
 
-1. First half: $v = +5$ V, and the current has some average $\bar i$.
-2. Second half: $v = -5$ V, and the current (the mirror image in time) has the **same** average $\bar i$.
-3. So $P = \tfrac12(5\bar i) + \tfrac12(-5\bar i) = 0$.
+### The idea
+Average power = average of $v\times i$. The voltage is only +5 or −5. So what matters is: how much current flows on average during plus, how much during minus?
 
-**Answer: (A) 0 W.**
+### This question
+The triangle rises in one half and falls the same way in the other. Its average is the same in both halves. Once times −5, once times +5: together **0**. Option **(A)**.
+
+### Why not the others
+**(B) 25**, **(C) 50** multiply peak or peak-to-peak values. The trap: *5 V × 5 A*.
+
+```remember
+**The triangle''s fundamental stands at 90° to the square''s:** only reactive power. Look for symmetry before integrating.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A sampling wattmeter (that computes power from simultaneously sampled values of voltage and current) is used to measure the average power of a load. The...'), stem_md = 'A sampling wattmeter (that computes power from simultaneously sampled values of voltage and current) is used to
@@ -43017,13 +43376,20 @@ measure the average power of a load. The peak to peak voltage of the square wave
 triangular wave of 5 A p-p as shown in the figure. The period is 20 ms. The reading in W will be
 
 ![Voltage: a square wave, low for the first half period and high for the second. Current: a triangular wave that rises while the voltage is low and falls by the same shape while it is high](fig:q-gate2006-16)
-', solution_md = '**Idea used:** average power $= \dfrac1T\int v\,i\,dt$.
+', solution_md = '**Answer: (A) 0 W.**
 
-1. First half: $v = +5$ V, and the current has some average $\bar i$.
-2. Second half: $v = -5$ V, and the current (the mirror image in time) has the **same** average $\bar i$.
-3. So $P = \tfrac12(5\bar i) + \tfrac12(-5\bar i) = 0$.
+### The idea
+Average power = average of $v\times i$. The voltage is only +5 or −5. So what matters is: how much current flows on average during plus, how much during minus?
 
-**Answer: (A) 0 W.**
+### This question
+The triangle rises in one half and falls the same way in the other. Its average is the same in both halves. Once times −5, once times +5: together **0**. Option **(A)**.
+
+### Why not the others
+**(B) 25**, **(C) 50** multiply peak or peak-to-peak values. The trap: *5 V × 5 A*.
+
+```remember
+**The triangle''s fundamental stands at 90° to the square''s:** only reactive power. Look for symmetry before integrating.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '16', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -43451,23 +43817,43 @@ through diode $D_2$ will be
     VALUES (subj, tid, '$x[n] = 0$ for $n < -1$, $n 0$; $x[-1] = -1$, $x[0] = 2$ is the input and $y[n] = 0$ for $n < -1$, $n 2$; $y[-1] = -1 = y[1]$, $y[0] = 3$, $y[2] = -2$ is...', '$x[n] = 0$ for $n < -1$, $n > 0$; $x[-1] = -1$, $x[0] = 2$ is the input and
 $y[n] = 0$ for $n < -1$, $n > 2$; $y[-1] = -1 = y[1]$, $y[0] = 3$, $y[2] = -2$ is the output of a discrete-time LTI
 system. The system impulse response $h[n]$ will be
-', '**Idea used:** $y = x * h$; the input $x[n] = -\delta[n+1] + 2\delta[n]$, so $y[n] = -h[n+1] + 2h[n]$.
+', '**Answer: (A) $h[0] = 1$, $h[1] = h[2] = -1$, zero elsewhere.**
 
-1. y runs from −1 to 2 and x from −1 to 0, so h runs from 0 to 2 (rules out B, D).
-2. Check (A): $y[-1] = -h[0] = -1$ ✓; $y[0] = -h[1] + 2h[0] = 1 + 2 = 3$ ✓; $y[1] = -h[2] + 2h[1] = 1 - 2 = -1$ ✓; $y[2] = 2h[2] = -2$ ✓.
+### The idea
+First only the **ends**: starts add, ends add. $x$ runs from −1 to 0, $y$ from −1 to 2. So $h$ runs from 0 to 2. Then the corners give the first and last value.
 
-**Answer: (A).**
+### This question, step by step
+1. Range 0 to 2: B, D out
+2. $h[0] = \dfrac{y[-1]}{x[-1]} = \dfrac{-1}{-1} = 1$: C out
+3. Check the end: $2h[2] = -2$ ✓. Option **(A)**.
+
+### Why not the others
+**(C)** $h[0] = -1$: forgets that $x[-1]$ is negative. The trap.
+
+```remember
+**First × first = first. Last × last = last.** Most such questions fall already there.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), '$x[n] = 0$ for $n < -1$, $n 0$; $x[-1] = -1$, $x[0] = 2$ is the input and $y[n] = 0$ for $n < -1$, $n 2$; $y[-1] = -1 = y[1]$, $y[0] = 3$, $y[2] = -2$ is...'), stem_md = '$x[n] = 0$ for $n < -1$, $n > 0$; $x[-1] = -1$, $x[0] = 2$ is the input and
 $y[n] = 0$ for $n < -1$, $n > 2$; $y[-1] = -1 = y[1]$, $y[0] = 3$, $y[2] = -2$ is the output of a discrete-time LTI
 system. The system impulse response $h[n]$ will be
-', solution_md = '**Idea used:** $y = x * h$; the input $x[n] = -\delta[n+1] + 2\delta[n]$, so $y[n] = -h[n+1] + 2h[n]$.
+', solution_md = '**Answer: (A) $h[0] = 1$, $h[1] = h[2] = -1$, zero elsewhere.**
 
-1. y runs from −1 to 2 and x from −1 to 0, so h runs from 0 to 2 (rules out B, D).
-2. Check (A): $y[-1] = -h[0] = -1$ ✓; $y[0] = -h[1] + 2h[0] = 1 + 2 = 3$ ✓; $y[1] = -h[2] + 2h[1] = 1 - 2 = -1$ ✓; $y[2] = 2h[2] = -2$ ✓.
+### The idea
+First only the **ends**: starts add, ends add. $x$ runs from −1 to 0, $y$ from −1 to 2. So $h$ runs from 0 to 2. Then the corners give the first and last value.
 
-**Answer: (A).**
+### This question, step by step
+1. Range 0 to 2: B, D out
+2. $h[0] = \dfrac{y[-1]}{x[-1]} = \dfrac{-1}{-1} = 1$: C out
+3. Check the end: $2h[2] = -2$ ✓. Option **(A)**.
+
+### Why not the others
+**(C)** $h[0] = -1$: forgets that $x[-1]$ is negative. The trap.
+
+```remember
+**First × first = first. Last × last = last.** Most such questions fall already there.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '21', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -44380,29 +44766,45 @@ Unity power factor: $Q_C = S\sin\phi$. Learn the pair 0.8 and 0.6: if one is the
     VALUES (subj, tid, 'An energy meter connected to an immersion heater (resistive) operating on an AC 230 V, 50 Hz single phase source reads 2.3 units (kWh) in 1 hour. The heater...', 'An energy meter connected to an immersion heater (resistive) operating on an AC 230 V, 50 Hz single phase source
 reads 2.3 units (kWh) in 1 hour. The heater is removed from the supply and now connected to a 400 V peak to peak
 square wave source of 150 Hz. The power in kW dissipated by the heater will be
-', '**Idea used:** a resistor''s power depends only on the rms voltage; the rms of a symmetric square wave equals its peak.
+', '**Answer: (B) 1.739.**
 
-1. $R = \dfrac{230^2}{2300} = 23$ Ω.
-2. 400 V p-p square wave: peak 200 V, rms 200 V.
-3. $P = \dfrac{200^2}{23} = 1739$ W = **1.739 kW**.
+### The idea
+A heater asks only for the r.m.s. Not for the frequency, not for the shape. A square wave has r.m.s. = peak, and the peak is **half** of peak-to-peak.
 
-**Note:** our copy prints "400 V peak square wave"; that would give 6.96 kW, which is not an option, so "peak to peak" (as in the paper) is meant.
+### This question, step by step
+1. $R = \dfrac{230^2}{2300} = 23\ \Omega$
+2. R.m.s. 200 V
+3. $\dfrac{40\,000}{23} = 1739$ W. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(D) 0.870** treats it as a sine (÷ 2). The great trap.
+- **(A)** double. **(C)** no. 400 V whole would give 6.96.
+
+```remember
+$2.3\times\left(\dfrac{200}{230}\right)^2 = 1.739$. **150 Hz is only there to disturb.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q35', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An energy meter connected to an immersion heater (resistive) operating on an AC 230 V, 50 Hz single phase source reads 2.3 units (kWh) in 1 hour. The heater...'), stem_md = 'An energy meter connected to an immersion heater (resistive) operating on an AC 230 V, 50 Hz single phase source
 reads 2.3 units (kWh) in 1 hour. The heater is removed from the supply and now connected to a 400 V peak to peak
 square wave source of 150 Hz. The power in kW dissipated by the heater will be
-', solution_md = '**Idea used:** a resistor''s power depends only on the rms voltage; the rms of a symmetric square wave equals its peak.
+', solution_md = '**Answer: (B) 1.739.**
 
-1. $R = \dfrac{230^2}{2300} = 23$ Ω.
-2. 400 V p-p square wave: peak 200 V, rms 200 V.
-3. $P = \dfrac{200^2}{23} = 1739$ W = **1.739 kW**.
+### The idea
+A heater asks only for the r.m.s. Not for the frequency, not for the shape. A square wave has r.m.s. = peak, and the peak is **half** of peak-to-peak.
 
-**Note:** our copy prints "400 V peak square wave"; that would give 6.96 kW, which is not an option, so "peak to peak" (as in the paper) is meant.
+### This question, step by step
+1. $R = \dfrac{230^2}{2300} = 23\ \Omega$
+2. R.m.s. 200 V
+3. $\dfrac{40\,000}{23} = 1739$ W. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(D) 0.870** treats it as a sine (÷ 2). The great trap.
+- **(A)** double. **(C)** no. 400 V whole would give 6.96.
+
+```remember
+$2.3\times\left(\dfrac{200}{230}\right)^2 = 1.739$. **150 Hz is only there to disturb.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '35', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -45772,23 +46174,43 @@ PMMC keeps the sign and gives the average. R.m.s. meters lose the sign and add t
     VALUES (subj, tid, 'A variable w is related to three other variables x, y, z as $w = xy/z$. The variables are measured with meters of accuracy ±0.5% reading, ±1% of full scale...', 'A variable w is related to three other variables x, y, z as $w = xy/z$. The variables are measured with meters of
 accuracy ±0.5% reading, ±1% of full scale value and ±1.5% reading. The actual readings of the three meters are 80, 20
 and 50 with 100 being the full scale value for all three. The maximum uncertainty in the measurement of w will be
-', '**Idea used:** for products and quotients, the worst-case % errors add.
+', '**Answer: (D) ±7.0% rdg.**
 
-1. x: 0.5%. y: 1% of 100 = ±1 at a reading of 20, which is 5%. z: 1.5%.
-2. Total $= 0.5 + 5 + 1.5 = 7\%$.
+### The idea
+Products and quotients: add the percentages, but all must be **of the reading**. One of the three is given of full scale: change it first.
 
-**Answer: (D).**
+### This question, step by step
+1. y: 1% of 100 = 1, on a reading of 20: **5%**
+2. $0.5+5+1.5 = 7\%$. Option **(D)**.
+
+### Why not the others
+- 3% ($0.5+1+1.5$) is the great trap, not offered.
+- **(B) 5.5** forgets z. **(C)**, **(A)** no.
+
+```remember
+**First: of what is the percent?** A reading at a fifth of the scale makes the error five times larger.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q54', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A variable w is related to three other variables x, y, z as $w = xy/z$. The variables are measured with meters of accuracy ±0.5% reading, ±1% of full scale...'), stem_md = 'A variable w is related to three other variables x, y, z as $w = xy/z$. The variables are measured with meters of
 accuracy ±0.5% reading, ±1% of full scale value and ±1.5% reading. The actual readings of the three meters are 80, 20
 and 50 with 100 being the full scale value for all three. The maximum uncertainty in the measurement of w will be
-', solution_md = '**Idea used:** for products and quotients, the worst-case % errors add.
+', solution_md = '**Answer: (D) ±7.0% rdg.**
 
-1. x: 0.5%. y: 1% of 100 = ±1 at a reading of 20, which is 5%. z: 1.5%.
-2. Total $= 0.5 + 5 + 1.5 = 7\%$.
+### The idea
+Products and quotients: add the percentages, but all must be **of the reading**. One of the three is given of full scale: change it first.
 
-**Answer: (D).**
+### This question, step by step
+1. y: 1% of 100 = 1, on a reading of 20: **5%**
+2. $0.5+5+1.5 = 7\%$. Option **(D)**.
+
+### Why not the others
+- 3% ($0.5+1+1.5$) is the great trap, not offered.
+- **(B) 5.5** forgets z. **(C)**, **(A)** no.
+
+```remember
+**First: of what is the percent?** A reading at a fifth of the scale makes the error five times larger.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '54', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -45815,24 +46237,44 @@ and 50 with 100 being the full scale value for all three. The maximum uncertaint
 current of 160 A on the primary, the ratio and phase errors of the CT are found to be −0.5% and 30 minutes
 respectively. If the number of secondary turns is reduced by 1, the new ratio error (%) and phase error (min) will be
 respectively
-', '**Idea used:** turns compensation: removing a secondary turn raises the secondary current by about $1/200 = 0.5\%$; it hardly changes the phase error.
+', '**Answer: (A) 0.0, 30.**
 
-1. Ratio error: $-0.5\% + 0.5\% = 0.0\%$.
-2. Phase error depends on the magnetising and loss parts of the exciting current, which do not change: still 30 minutes.
+### The idea
+A CT always gives a bit too little, for the core takes some current to be magnetised. Trick of the makers: wind one turn **less** on the secondary, and it gives a bit more. That mends the ratio. The angle stays as it was, for the core still takes the same.
 
-**Answer: (A).**
+### This question, step by step
+1. One turn of 200: $+0.5\%$
+2. $-0.5+0.5 = 0$; phase still 30 minutes. Option **(A)**.
+
+### Why not the others
+- **(C) −1.0** thinks fewer turns, less current. The great trap: ampere-turns are fixed, so fewer turns mean **more** current.
+- **(B)**, **(D)** change the angle.
+
+```remember
+**Turns compensation: mends the ratio, not the phase.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q55', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 200/1 current transformer (CT) is wound with 200 turns on the secondary on a toroidal core. When it carries a current of 160 A on the primary, the ratio...'), stem_md = 'A 200/1 current transformer (CT) is wound with 200 turns on the secondary on a toroidal core. When it carries a
 current of 160 A on the primary, the ratio and phase errors of the CT are found to be −0.5% and 30 minutes
 respectively. If the number of secondary turns is reduced by 1, the new ratio error (%) and phase error (min) will be
 respectively
-', solution_md = '**Idea used:** turns compensation: removing a secondary turn raises the secondary current by about $1/200 = 0.5\%$; it hardly changes the phase error.
+', solution_md = '**Answer: (A) 0.0, 30.**
 
-1. Ratio error: $-0.5\% + 0.5\% = 0.0\%$.
-2. Phase error depends on the magnetising and loss parts of the exciting current, which do not change: still 30 minutes.
+### The idea
+A CT always gives a bit too little, for the core takes some current to be magnetised. Trick of the makers: wind one turn **less** on the secondary, and it gives a bit more. That mends the ratio. The angle stays as it was, for the core still takes the same.
 
-**Answer: (A).**
+### This question, step by step
+1. One turn of 200: $+0.5\%$
+2. $-0.5+0.5 = 0$; phase still 30 minutes. Option **(A)**.
+
+### Why not the others
+- **(C) −1.0** thinks fewer turns, less current. The great trap: ampere-turns are fixed, so fewer turns mean **more** current.
+- **(B)**, **(D)** change the angle.
+
+```remember
+**Turns compensation: mends the ratio, not the phase.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '55', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -47186,24 +47628,42 @@ the initial acceleration in elect deg/sec², and the inertia constant in MJ-sec/
 shunt C, the ADC taking the capacitor voltage) with R = 1 Ω and C = 1 F. The ADC is designed to span a sinusoidal
 signal with peak to peak amplitude equal to the full scale range of the ADC. The transfer function of the filter and
 its roll off respectively are
-', '**Idea used:** output across the capacitor of a series RC is a first-order low-pass.
+', '**Answer: (A) $1/(1 + RCs)$, −20 dB/decade.**
 
-1. $H(s) = \dfrac{1/sC}{R + 1/sC} = \dfrac{1}{1 + RCs}$.
-2. One pole: roll-off −20 dB/decade.
+### The idea
+Output at the capacitor: slow voltages it follows, fast ones it swallows: low pass. One storage element: one pole: −20 dB per decade.
 
-**Answer: (A).**
+### This question
+$\dfrac{1/sC}{R+1/sC} = \dfrac{1}{1+RCs}$. Option **(A)**.
+
+### Why not the others
+- **(C) −40** would need two capacitors. The great trap.
+- **(D)** output at the resistor: high pass. **(B)** no fraction: would grow.
+
+```remember
+**Poles × 20 dB/decade.** Anti-aliasing: take off the high tones **before** sampling.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2006-q78', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'It is required to design an anti-aliasing filter for an 8 bit ADC. The filter is a first order RC filter (series R, shunt C, the ADC taking the capacitor...'), stem_md = 'It is required to design an anti-aliasing filter for an 8 bit ADC. The filter is a first order RC filter (series R,
 shunt C, the ADC taking the capacitor voltage) with R = 1 Ω and C = 1 F. The ADC is designed to span a sinusoidal
 signal with peak to peak amplitude equal to the full scale range of the ADC. The transfer function of the filter and
 its roll off respectively are
-', solution_md = '**Idea used:** output across the capacitor of a series RC is a first-order low-pass.
+', solution_md = '**Answer: (A) $1/(1 + RCs)$, −20 dB/decade.**
 
-1. $H(s) = \dfrac{1/sC}{R + 1/sC} = \dfrac{1}{1 + RCs}$.
-2. One pole: roll-off −20 dB/decade.
+### The idea
+Output at the capacitor: slow voltages it follows, fast ones it swallows: low pass. One storage element: one pole: −20 dB per decade.
 
-**Answer: (A).**
+### This question
+$\dfrac{1/sC}{R+1/sC} = \dfrac{1}{1+RCs}$. Option **(A)**.
+
+### Why not the others
+- **(C) −40** would need two capacitors. The great trap.
+- **(D)** output at the resistor: high pass. **(B)** no fraction: would grow.
+
+```remember
+**Poles × 20 dB/decade.** Anti-aliasing: take off the high tones **before** sampling.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2006-q78', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '78', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -48570,17 +49030,23 @@ Together: $-1 < K < \tfrac12$.
 $$x(t) = \begin{cases} 1, & -T/4 < t \le 3T/4 \\ -1, & 3T/4 < t \le 7T/4 \\ -x(t+T) & \end{cases}$$
 
 Which among the following gives the fundamental Fourier term of $x(t)$?
-', '**Idea used:** a $\pm1$ square wave has a fundamental of amplitude $4/\pi$. Its peak is at the middle of the positive half.
+', '**Answer: (A) $\dfrac4\pi\cos\left(\dfrac{\pi t}{T} - \dfrac\pi4\right)$.**
 
-1. The positive part lasts from $-T/4$ to $3T/4$, that is $T$. The negative part also lasts $T$. So the period is $2T$.
-2. Fundamental frequency: $\omega_0 = \dfrac{2\pi}{2T} = \dfrac{\pi}{T}$. (B) and (D) are out.
-3. Amplitude: $\dfrac4\pi$.
-4. Middle of the positive half: $\dfrac{-T/4 + 3T/4}{2} = \dfrac T4$. The cosine must peak there.
-5. $\dfrac4\pi\cos\left[\dfrac\pi T\left(t - \dfrac T4\right)\right] = \dfrac4\pi\cos\left(\dfrac{\pi t}{T} - \dfrac\pi4\right)$.
+### The idea
+A square of ±1 has a fundamental of size $\dfrac4\pi$ (a bit larger than the square). Its peak lies in the middle of the positive half. And careful: the period here is $2T$.
 
-**Quick check:** at $t = -T/4$ the wave jumps from $-1$ to $+1$, so the fundamental must be zero there: $\cos(-\pi/4 - \pi/4) = 0$ ✓.
+### This question, step by step
+1. $\omega = \dfrac{2\pi}{2T} = \dfrac\pi T$
+2. Middle of $-\dfrac T4\ldots\dfrac{3T}4$: $\dfrac T4$
+3. $\cos\dfrac\pi T\left(t-\dfrac T4\right)$: option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(C)** sine: zero at $\frac T4$. The great trap.
+- **(B)**, **(D)** size and frequency wrong.
+
+```remember
+**Cosine is anchored at its peak, sine at its zero.** 4/π = 1.27.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A signal $x(t)$ is given by $$x(t) = \begin{cases} 1, & -T/4 < t \le 3T/4 \\ -1, & 3T/4 < t \le 7T/4 \\ -x(t+T) & \end{cases}$$ Which among the following...'), stem_md = 'A signal $x(t)$ is given by
@@ -48588,17 +49054,23 @@ Which among the following gives the fundamental Fourier term of $x(t)$?
 $$x(t) = \begin{cases} 1, & -T/4 < t \le 3T/4 \\ -1, & 3T/4 < t \le 7T/4 \\ -x(t+T) & \end{cases}$$
 
 Which among the following gives the fundamental Fourier term of $x(t)$?
-', solution_md = '**Idea used:** a $\pm1$ square wave has a fundamental of amplitude $4/\pi$. Its peak is at the middle of the positive half.
+', solution_md = '**Answer: (A) $\dfrac4\pi\cos\left(\dfrac{\pi t}{T} - \dfrac\pi4\right)$.**
 
-1. The positive part lasts from $-T/4$ to $3T/4$, that is $T$. The negative part also lasts $T$. So the period is $2T$.
-2. Fundamental frequency: $\omega_0 = \dfrac{2\pi}{2T} = \dfrac{\pi}{T}$. (B) and (D) are out.
-3. Amplitude: $\dfrac4\pi$.
-4. Middle of the positive half: $\dfrac{-T/4 + 3T/4}{2} = \dfrac T4$. The cosine must peak there.
-5. $\dfrac4\pi\cos\left[\dfrac\pi T\left(t - \dfrac T4\right)\right] = \dfrac4\pi\cos\left(\dfrac{\pi t}{T} - \dfrac\pi4\right)$.
+### The idea
+A square of ±1 has a fundamental of size $\dfrac4\pi$ (a bit larger than the square). Its peak lies in the middle of the positive half. And careful: the period here is $2T$.
 
-**Quick check:** at $t = -T/4$ the wave jumps from $-1$ to $+1$, so the fundamental must be zero there: $\cos(-\pi/4 - \pi/4) = 0$ ✓.
+### This question, step by step
+1. $\omega = \dfrac{2\pi}{2T} = \dfrac\pi T$
+2. Middle of $-\dfrac T4\ldots\dfrac{3T}4$: $\dfrac T4$
+3. $\cos\dfrac\pi T\left(t-\dfrac T4\right)$: option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(C)** sine: zero at $\frac T4$. The great trap.
+- **(B)**, **(D)** size and frequency wrong.
+
+```remember
+**Cosine is anchored at its peak, sine at its zero.** 4/π = 1.27.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '37', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -48684,20 +49156,21 @@ can be reduced to the form
 ![Block X, then a summer, then Y, then P to the output, with feedback from the output through Z to the summer with a plus sign](fig:q-gate2007-q39-2)
 
 with
-', '**Idea used:** a signal that enters at the first summer passes through two integrators ($1/s^2$); one that enters at the second summer
-passes through only one ($1/s$). Write the output of the second integrator and collect terms.
+', '**Answer: (D) $X = c_1 s + c_0,\ Y = \dfrac{1}{s^2 + a_1 s + a_0},\ Z = b_1 s + b_0$.**
 
-1. Let $r$ be the input, $v$ the second integrator''s output, and $y = Pv$ the final output.
-2. First integrator output: $\dfrac1s(c_0 r + b_0 y - a_0 v)$.
-3. $v = \dfrac1s\left[\dfrac1s(c_0 r + b_0 y - a_0 v) + c_1 r + b_1 y - a_1 v\right]$.
-4. Multiply by $s^2$: $s^2 v = c_0 r + b_0 y - a_0 v + s(c_1 r + b_1 y - a_1 v)$.
-5. Collect: $(s^2 + a_1 s + a_0)\,v = (c_1 s + c_0)\,r + (b_1 s + b_0)\,y$.
-6. Compare with the second diagram, $v = Y(Xr + Zy)$: $X = c_1 s + c_0$, $Y = \dfrac{1}{s^2 + a_1 s + a_0}$, $Z = b_1 s + b_0$.
+### The idea
+What enters at the **first** summer passes two integrators ($\frac1{s^2}$). What enters at the second passes only one ($\frac1s$). Multiplied by $s^2$: first gets no $s$, second gets one $s$.
 
-**Quick elimination:** coefficients with index 1 pass one integrator less, so they must carry the $s$. That removes (A) and (B).
-The $b$ terms start from the final output, so they belong in the feedback block $Z$, which removes (C).
+### This question
+$c_0$ first, $c_1$ second: $c_1s+c_0$. The same for $a$ and $b$. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(A)**, **(B)** give $c_0$ the $s$. The great trap.
+- **(C)** puts $b$ into $Y$.
+
+```remember
+**Nearer to the output = higher power of $s$.** One letter is enough to decide.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q39', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The system shown in figure below can be reduced to the form with'), stem_md = 'The system shown in figure below
@@ -48709,20 +49182,21 @@ can be reduced to the form
 ![Block X, then a summer, then Y, then P to the output, with feedback from the output through Z to the summer with a plus sign](fig:q-gate2007-q39-2)
 
 with
-', solution_md = '**Idea used:** a signal that enters at the first summer passes through two integrators ($1/s^2$); one that enters at the second summer
-passes through only one ($1/s$). Write the output of the second integrator and collect terms.
+', solution_md = '**Answer: (D) $X = c_1 s + c_0,\ Y = \dfrac{1}{s^2 + a_1 s + a_0},\ Z = b_1 s + b_0$.**
 
-1. Let $r$ be the input, $v$ the second integrator''s output, and $y = Pv$ the final output.
-2. First integrator output: $\dfrac1s(c_0 r + b_0 y - a_0 v)$.
-3. $v = \dfrac1s\left[\dfrac1s(c_0 r + b_0 y - a_0 v) + c_1 r + b_1 y - a_1 v\right]$.
-4. Multiply by $s^2$: $s^2 v = c_0 r + b_0 y - a_0 v + s(c_1 r + b_1 y - a_1 v)$.
-5. Collect: $(s^2 + a_1 s + a_0)\,v = (c_1 s + c_0)\,r + (b_1 s + b_0)\,y$.
-6. Compare with the second diagram, $v = Y(Xr + Zy)$: $X = c_1 s + c_0$, $Y = \dfrac{1}{s^2 + a_1 s + a_0}$, $Z = b_1 s + b_0$.
+### The idea
+What enters at the **first** summer passes two integrators ($\frac1{s^2}$). What enters at the second passes only one ($\frac1s$). Multiplied by $s^2$: first gets no $s$, second gets one $s$.
 
-**Quick elimination:** coefficients with index 1 pass one integrator less, so they must carry the $s$. That removes (A) and (B).
-The $b$ terms start from the final output, so they belong in the feedback block $Z$, which removes (C).
+### This question
+$c_0$ first, $c_1$ second: $c_1s+c_0$. The same for $a$ and $b$. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(A)**, **(B)** give $c_0$ the $s$. The great trap.
+- **(C)** puts $b$ into $Y$.
+
+```remember
+**Nearer to the output = higher power of $s$.** One letter is enough to decide.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '39', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -49229,32 +49703,38 @@ Signs: $V$ plus, $I_1$ minus, $V_X$ minus. Only **(A)** has them.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'If $u(t)$, $r(t)$ denote the unit step and unit ramp functions respectively and $u(t) r(t)$ their convolution, then the function $u(t+1) r(t-2)$ is given by', 'If $u(t)$, $r(t)$ denote the unit step and unit ramp functions respectively and $u(t) * r(t)$ their convolution, then the function
 $u(t+1) * r(t-2)$ is given by
-', '**Idea used:** convolving with a unit step means integrating. Shifts simply add up in a convolution.
+', '**Answer: (C) $(1/2)(t-1)^2 u(t-1)$.**
 
-1. $u(t) * r(t) = \int_0^t \tau\,d\tau = \dfrac{t^2}{2}u(t)$.
-2. Shifts: $u$ is advanced by 1 ($+1$), $r$ is delayed by 2 ($-2$). Together: $+1 - 2 = -1$, a delay of 1.
-3. Replace $t$ by $t - 1$: $\dfrac12(t-1)^2 u(t-1)$.
+### The idea
+Convolving with a step = integrating. The ramp''s integral is $\dfrac{t^2}{2}$. The shifts simply add: $+1$ and $-2$ give $-1$.
 
-(Options (A) and (B) are printed the same in our copy of the paper.)
+### This question
+$\dfrac{(t-1)^2}{2}u(t-1)$. Option **(C)**.
 
-**Check in $s$:** $\dfrac{e^s}{s}\cdot\dfrac{e^{-2s}}{s^2} = \dfrac{e^{-s}}{s^3}$, which is $\dfrac{(t-1)^2}{2}u(t-1)$ ✓.
+### Why not the others
+**(A)**, **(B)** (printed the same in the paper) have two different shifts in one product and no $u$. The trap: each shift applied by itself.
 
-**Answer: (C).**
+```remember
+$x(t-a)*y(t-b) = z(t-a-b)$. In $s$: $\dfrac{e^{s}}{s}\cdot\dfrac{e^{-2s}}{s^2} = \dfrac{e^{-s}}{s^3}$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q51', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'If $u(t)$, $r(t)$ denote the unit step and unit ramp functions respectively and $u(t) r(t)$ their convolution, then the function $u(t+1) r(t-2)$ is given by'), stem_md = 'If $u(t)$, $r(t)$ denote the unit step and unit ramp functions respectively and $u(t) * r(t)$ their convolution, then the function
 $u(t+1) * r(t-2)$ is given by
-', solution_md = '**Idea used:** convolving with a unit step means integrating. Shifts simply add up in a convolution.
+', solution_md = '**Answer: (C) $(1/2)(t-1)^2 u(t-1)$.**
 
-1. $u(t) * r(t) = \int_0^t \tau\,d\tau = \dfrac{t^2}{2}u(t)$.
-2. Shifts: $u$ is advanced by 1 ($+1$), $r$ is delayed by 2 ($-2$). Together: $+1 - 2 = -1$, a delay of 1.
-3. Replace $t$ by $t - 1$: $\dfrac12(t-1)^2 u(t-1)$.
+### The idea
+Convolving with a step = integrating. The ramp''s integral is $\dfrac{t^2}{2}$. The shifts simply add: $+1$ and $-2$ give $-1$.
 
-(Options (A) and (B) are printed the same in our copy of the paper.)
+### This question
+$\dfrac{(t-1)^2}{2}u(t-1)$. Option **(C)**.
 
-**Check in $s$:** $\dfrac{e^s}{s}\cdot\dfrac{e^{-2s}}{s^2} = \dfrac{e^{-s}}{s^3}$, which is $\dfrac{(t-1)^2}{2}u(t-1)$ ✓.
+### Why not the others
+**(A)**, **(B)** (printed the same in the paper) have two different shifts in one product and no $u$. The trap: each shift applied by itself.
 
-**Answer: (C).**
+```remember
+$x(t-a)*y(t-b) = z(t-a-b)$. In $s$: $\dfrac{e^{s}}{s}\cdot\dfrac{e^{-2s}}{s^2} = \dfrac{e^{-s}}{s^3}$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '51', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -49283,15 +49763,22 @@ impulse response $h[n]$ defined by these two signals as
 $$h[n] = x[n-1] * y[n]$$
 
 where $*$ denotes discrete time convolution. Then the output of the system for the input $\delta[n-1]$
-', '**Idea used:** convolution in time is multiplication in $z$, and a delay of one sample multiplies by $z^{-1}$.
+', '**Answer: (B) equals $\delta[n-2] - 3\delta[n-3] + 2\delta[n-4] - 6\delta[n-5]$.**
 
-1. $H(z) = z^{-1}X(z)Y(z)$ (from $x[n-1]$).
-2. The input $\delta[n-1]$ has transform $z^{-1}$, so the output is $z^{-2}X(z)Y(z)$. So (A) is short by one delay.
-3. $X(z)Y(z) = (1 - 3z^{-1})(1 + 2z^{-2}) = 1 - 3z^{-1} + 2z^{-2} - 6z^{-3}$. So (C) has no delay at all.
-4. Multiply by $z^{-2}$: $z^{-2} - 3z^{-3} + 2z^{-4} - 6z^{-5}$.
-5. In time: $\delta[n-2] - 3\delta[n-3] + 2\delta[n-4] - 6\delta[n-5]$.
+### The idea
+In $z$ all is multiplying. One delay sits in $h$ (from $x[n-1]$), another in the input $\delta[n-1]$. Together two.
 
-**Answer: (B).**
+### This question, step by step
+1. $XY = (1-3z^{-1})(1+2z^{-2}) = 1-3z^{-1}+2z^{-2}-6z^{-3}$
+2. Times $z^{-2}$: option **(B)**.
+
+### Why not the others
+- **(A)** only one delay. The great trap.
+- **(C)** none.
+
+```remember
+$z^{-1}$ **= one step later.** Count the delays, then multiply out.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q53', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), '$X(z) = 1 - 3z^{-1}$, $Y(z) = 1 + 2z^{-2}$ are Z-transforms of two signals $x[n]$, $y[n]$ respectively. A linear time invariant system has the impulse...'), stem_md = '$X(z) = 1 - 3z^{-1}$, $Y(z) = 1 + 2z^{-2}$ are Z-transforms of two signals $x[n]$, $y[n]$ respectively. A linear time invariant system has the
@@ -49300,15 +49787,22 @@ impulse response $h[n]$ defined by these two signals as
 $$h[n] = x[n-1] * y[n]$$
 
 where $*$ denotes discrete time convolution. Then the output of the system for the input $\delta[n-1]$
-', solution_md = '**Idea used:** convolution in time is multiplication in $z$, and a delay of one sample multiplies by $z^{-1}$.
+', solution_md = '**Answer: (B) equals $\delta[n-2] - 3\delta[n-3] + 2\delta[n-4] - 6\delta[n-5]$.**
 
-1. $H(z) = z^{-1}X(z)Y(z)$ (from $x[n-1]$).
-2. The input $\delta[n-1]$ has transform $z^{-1}$, so the output is $z^{-2}X(z)Y(z)$. So (A) is short by one delay.
-3. $X(z)Y(z) = (1 - 3z^{-1})(1 + 2z^{-2}) = 1 - 3z^{-1} + 2z^{-2} - 6z^{-3}$. So (C) has no delay at all.
-4. Multiply by $z^{-2}$: $z^{-2} - 3z^{-3} + 2z^{-4} - 6z^{-5}$.
-5. In time: $\delta[n-2] - 3\delta[n-3] + 2\delta[n-4] - 6\delta[n-5]$.
+### The idea
+In $z$ all is multiplying. One delay sits in $h$ (from $x[n-1]$), another in the input $\delta[n-1]$. Together two.
 
-**Answer: (B).**
+### This question, step by step
+1. $XY = (1-3z^{-1})(1+2z^{-2}) = 1-3z^{-1}+2z^{-2}-6z^{-3}$
+2. Times $z^{-2}$: option **(B)**.
+
+### Why not the others
+- **(A)** only one delay. The great trap.
+- **(C)** none.
+
+```remember
+$z^{-1}$ **= one step later.** Count the delays, then multiply out.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '53', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -50281,35 +50775,45 @@ falling until some load trips.
     VALUES (subj, tid, 'A bridge circuit is shown in the figure below. Which one of the sequences given below is most suitable for balancing the bridge?', 'A bridge circuit is shown in the figure below. Which one of the sequences given below is most suitable for balancing the bridge?
 
 ![AC bridge: from the left supply corner, R1 with jX1 goes up to the top detector corner and R2 goes down to the bottom one; from the right supply corner, R3 goes up and R4 with −jX4 goes down. The ac source joins the left and right corners](fig:q-gate2007-q70)
-', '**Idea used:** a balanced ac bridge gives two equations (real and imaginary). Balancing is easy when the second adjustment does not disturb the
-condition already met by the first one.
+', '**Answer: (D) First adjust R₄, and then adjust R₂.**
 
-1. Balance: opposite arms multiply equally, $(R_1 + jX_1)(R_4 - jX_4) = R_2R_3$.
-2. Imaginary part: $X_1R_4 - R_1X_4 = 0$, so $X_1R_4 = R_1X_4$. ... (i)
-3. Real part: $R_1R_4 + X_1X_4 = R_2R_3$. ... (ii)
-4. $R_2$ and $R_3$ appear only in (ii). $R_4$ appears in both.
-5. So adjust $R_4$ first to satisfy (i). Then adjust $R_2$ to satisfy (ii). This second step does not touch (i), so the bridge balances at once.
+### The idea
+An AC bridge has **two** conditions (real and imaginary). It is like two taps for a shower. Good is it if the second tap does not disturb the first. So: first turn the one that stands in both, last the one that stands in only one.
 
-If $R_2$ came first, the later change of $R_4$ would upset (ii) again.
+### This question, step by step
+1. Imaginary: $X_1R_4 = R_1X_4$: contains $R_4$, not $R_2$
+2. Real: $R_1R_4+X_1X_4 = R_2R_3$
+3. So first $R_4$ (settles the first), then $R_2$ (settles the second, leaves the first in peace). Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(C)** the same two in the wrong order. The great trap: then $R_4$ spoils it again.
+- **(A)** both stand in both conditions. **(B)** both only in the real one.
+
+```remember
+**First the one in both equations, then the one in a single one.** Otherwise *sliding balance*: endless to and fro.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q70', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A bridge circuit is shown in the figure below. Which one of the sequences given below is most suitable for balancing the bridge?'), stem_md = 'A bridge circuit is shown in the figure below. Which one of the sequences given below is most suitable for balancing the bridge?
 
 ![AC bridge: from the left supply corner, R1 with jX1 goes up to the top detector corner and R2 goes down to the bottom one; from the right supply corner, R3 goes up and R4 with −jX4 goes down. The ac source joins the left and right corners](fig:q-gate2007-q70)
-', solution_md = '**Idea used:** a balanced ac bridge gives two equations (real and imaginary). Balancing is easy when the second adjustment does not disturb the
-condition already met by the first one.
+', solution_md = '**Answer: (D) First adjust R₄, and then adjust R₂.**
 
-1. Balance: opposite arms multiply equally, $(R_1 + jX_1)(R_4 - jX_4) = R_2R_3$.
-2. Imaginary part: $X_1R_4 - R_1X_4 = 0$, so $X_1R_4 = R_1X_4$. ... (i)
-3. Real part: $R_1R_4 + X_1X_4 = R_2R_3$. ... (ii)
-4. $R_2$ and $R_3$ appear only in (ii). $R_4$ appears in both.
-5. So adjust $R_4$ first to satisfy (i). Then adjust $R_2$ to satisfy (ii). This second step does not touch (i), so the bridge balances at once.
+### The idea
+An AC bridge has **two** conditions (real and imaginary). It is like two taps for a shower. Good is it if the second tap does not disturb the first. So: first turn the one that stands in both, last the one that stands in only one.
 
-If $R_2$ came first, the later change of $R_4$ would upset (ii) again.
+### This question, step by step
+1. Imaginary: $X_1R_4 = R_1X_4$: contains $R_4$, not $R_2$
+2. Real: $R_1R_4+X_1X_4 = R_2R_3$
+3. So first $R_4$ (settles the first), then $R_2$ (settles the second, leaves the first in peace). Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(C)** the same two in the wrong order. The great trap: then $R_4$ spoils it again.
+- **(A)** both stand in both conditions. **(B)** both only in the real one.
+
+```remember
+**First the one in both equations, then the one in a single one.** Otherwise *sliding balance*: endless to and fro.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q70', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '70', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -50723,34 +51227,46 @@ Series RLC: $\zeta = \frac R2\sqrt{C/L}$, more R = more brake. **ζ = 0.5 → 16
 the output $e_o$ is taken across C.
 
 If the above step response is to be observed on a non-storage CRO, then it would be best to have the $e_i$ as a
-', '**Idea used:** a non-storage CRO needs a picture that repeats, so use a square wave instead of a single step. Each half cycle must be long enough
-for the response to settle, but not so long that the interesting part is a thin sliver on the screen.
+', '**Answer: (C) square wave of frequency 300 Hz.**
 
-1. $\omega_n = \dfrac{1}{\sqrt{LC}} = \dfrac{1}{\sqrt{10^{-3} \times 10^{-5}}} = 10^4$ rad/s, and $\zeta = 0.5$.
-2. Settling time $\approx \dfrac{4}{\zeta\omega_n} = \dfrac{4}{5000} = 0.8$ ms.
-3. A single step (A) flashes once and is gone. Out.
-4. 2 kHz: half cycle $= 0.25$ ms, shorter than 0.8 ms, so the response is cut off. Out.
-5. 50 Hz: half cycle $= 10$ ms, more than ten times the settling time, so the ringing is squeezed into a small part and the picture is dim.
-6. 300 Hz: half cycle $= 1.67$ ms, about twice the settling time. The full response is seen and fills the screen well.
+### The idea
+An old CRO forgets at once, so the picture must repeat. A square wave is a step again and again. Its half period must be long enough for the ringing to die, but not so long that the ringing is only a thin line at the edge.
 
-**Answer: (C) square wave of 300 Hz.**
+### This question, step by step
+1. $\alpha = \dfrac{R}{2L} = \dfrac{10}{0.002} = 5000$ per s: settles in about $\dfrac{4}{5000} = 0.8$ ms
+2. 300 Hz: half period 1.67 ms: twice as long, good. Option **(C)**.
+
+### Why not the others
+- **(D) 2 kHz**: half period 0.25 ms, not finished.
+- **(B) 50 Hz**: 10 ms, picture squeezed to a twelfth. The great trap.
+- **(A)** a single step: seen once, gone.
+
+```remember
+**Half period ≈ twice the settling time.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q81', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Statement for Q80 and Q81: Consider the R-L-C circuit shown in figure: a source $ei$ in series with $R = 10\ \Omega$, $L = 1$ mH and $C = 10$ μF; the output...'), stem_md = '**Statement for Q80 and Q81:** Consider the R-L-C circuit shown in figure: a source $e_i$ in series with $R = 10\ \Omega$, $L = 1$ mH and $C = 10$ μF;
 the output $e_o$ is taken across C.
 
 If the above step response is to be observed on a non-storage CRO, then it would be best to have the $e_i$ as a
-', solution_md = '**Idea used:** a non-storage CRO needs a picture that repeats, so use a square wave instead of a single step. Each half cycle must be long enough
-for the response to settle, but not so long that the interesting part is a thin sliver on the screen.
+', solution_md = '**Answer: (C) square wave of frequency 300 Hz.**
 
-1. $\omega_n = \dfrac{1}{\sqrt{LC}} = \dfrac{1}{\sqrt{10^{-3} \times 10^{-5}}} = 10^4$ rad/s, and $\zeta = 0.5$.
-2. Settling time $\approx \dfrac{4}{\zeta\omega_n} = \dfrac{4}{5000} = 0.8$ ms.
-3. A single step (A) flashes once and is gone. Out.
-4. 2 kHz: half cycle $= 0.25$ ms, shorter than 0.8 ms, so the response is cut off. Out.
-5. 50 Hz: half cycle $= 10$ ms, more than ten times the settling time, so the ringing is squeezed into a small part and the picture is dim.
-6. 300 Hz: half cycle $= 1.67$ ms, about twice the settling time. The full response is seen and fills the screen well.
+### The idea
+An old CRO forgets at once, so the picture must repeat. A square wave is a step again and again. Its half period must be long enough for the ringing to die, but not so long that the ringing is only a thin line at the edge.
 
-**Answer: (C) square wave of 300 Hz.**
+### This question, step by step
+1. $\alpha = \dfrac{R}{2L} = \dfrac{10}{0.002} = 5000$ per s: settles in about $\dfrac{4}{5000} = 0.8$ ms
+2. 300 Hz: half period 1.67 ms: twice as long, good. Option **(C)**.
+
+### Why not the others
+- **(D) 2 kHz**: half period 0.25 ms, not finished.
+- **(B) 50 Hz**: 10 ms, picture squeezed to a twelfth. The great trap.
+- **(A)** a single step: seen once, gone.
+
+```remember
+**Half period ≈ twice the settling time.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q81', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '81', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -50775,34 +51291,40 @@ for the response to settle, but not so long that the interesting part is a thin 
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Statement for Q84 and Q85. A signal is processed by a causal filter with transfer function $G(s)$. For a distortion free output signal waveform, $G(s)$ must', '**Statement for Q84 and Q85.** A signal is processed by a causal filter with transfer function $G(s)$. For a distortion free output signal
 waveform, $G(s)$ must
-', '**Idea used:** "distortion free" means the output has the same shape, only scaled and delayed: $y(t) = k\,x(t - t_0)$.
+', '**Answer: (C) provide linear phase shift that is proportional to frequency.**
 
-1. Take the transform: $Y(s) = k\,e^{-st_0}X(s)$, so $G(j\omega) = k\,e^{-j\omega t_0}$.
-2. Size: $k$, the same at all frequencies.
-3. Phase: $-\omega t_0$, a straight line through the origin, proportional to frequency.
+### The idea
+Without distortion the wave may come out later, but all parts must be **equally late**. The same delay is for a fast wave a larger angle than for a slow one: angle = frequency × delay.
 
-**Why:** every frequency must be delayed by the *same time* $t_0$. A higher frequency covers more cycles in that time, so it needs
-proportionally more phase shift. A constant phase shift would delay each frequency by a different time.
+### This question
+$\angle G = -\omega t_0$. Option **(C)**.
 
-A causal filter always has some delay, so exactly zero phase (A) is not possible.
+### Why not the others
+- **(B)** same angle for all: then the slow ones come later than the fast. The great trap: *constant* sounds harmless.
+- **(A)** no delay: not possible for a real causal filter. **(D)** upside down.
 
-**Answer: (C).**
+```remember
+**Undistorted = $|G|$ constant + phase a straight line through 0.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate2007-q84', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Statement for Q84 and Q85. A signal is processed by a causal filter with transfer function $G(s)$. For a distortion free output signal waveform, $G(s)$ must'), stem_md = '**Statement for Q84 and Q85.** A signal is processed by a causal filter with transfer function $G(s)$. For a distortion free output signal
 waveform, $G(s)$ must
-', solution_md = '**Idea used:** "distortion free" means the output has the same shape, only scaled and delayed: $y(t) = k\,x(t - t_0)$.
+', solution_md = '**Answer: (C) provide linear phase shift that is proportional to frequency.**
 
-1. Take the transform: $Y(s) = k\,e^{-st_0}X(s)$, so $G(j\omega) = k\,e^{-j\omega t_0}$.
-2. Size: $k$, the same at all frequencies.
-3. Phase: $-\omega t_0$, a straight line through the origin, proportional to frequency.
+### The idea
+Without distortion the wave may come out later, but all parts must be **equally late**. The same delay is for a fast wave a larger angle than for a slow one: angle = frequency × delay.
 
-**Why:** every frequency must be delayed by the *same time* $t_0$. A higher frequency covers more cycles in that time, so it needs
-proportionally more phase shift. A constant phase shift would delay each frequency by a different time.
+### This question
+$\angle G = -\omega t_0$. Option **(C)**.
 
-A causal filter always has some delay, so exactly zero phase (A) is not possible.
+### Why not the others
+- **(B)** same angle for all: then the slow ones come later than the fast. The great trap: *constant* sounds harmless.
+- **(A)** no delay: not possible for a real causal filter. **(D)** upside down.
 
-**Answer: (C).**
+```remember
+**Undistorted = $|G|$ constant + phase a straight line through 0.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate2007-q84', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '84', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -50828,29 +51350,43 @@ A causal filter always has some delay, so exactly zero phase (A) is not possible
     VALUES (subj, tid, 'Statement for Q84 and Q85. A distortion-free causal filter gives a linear phase shift proportional to frequency. $G(z) = \alpha z^{-1} + \beta z^{-3}$ is a...', '**Statement for Q84 and Q85.** A distortion-free causal filter gives a linear phase shift proportional to frequency.
 
 $G(z) = \alpha z^{-1} + \beta z^{-3}$ is a low-pass digital filter with a phase characteristics same as that of the above question if
-', '**Idea used:** a digital filter has linear phase when its coefficients are symmetrical about their middle. A low-pass filter must also have a
-large gain at zero frequency ($z = 1$).
+', '**Answer: (A) $\alpha = \beta$.**
 
-1. Put $z = e^{j\omega}$ and take out the middle delay $e^{-j2\omega}$: $G = e^{-j2\omega}\left(\alpha e^{j\omega} + \beta e^{-j\omega}\right)$.
-2. With $\alpha = \beta$: $G = 2\alpha\cos\omega\;e^{-j2\omega}$. The phase is $-2\omega$, proportional to frequency ✓.
-3. At $\omega = 0$ the gain is $2\alpha$, the maximum: low-pass ✓.
-4. With $\alpha = -\beta$: $G = 2j\alpha\sin\omega\;e^{-j2\omega}$. The gain at $\omega = 0$ is zero, not low-pass, and there is an extra $90^\circ$. Out.
+### The idea
+Linear phase needs symmetry: the coefficients must look the same from front and back. And a low pass must let DC through.
 
-**Answer: (A) $\alpha = \beta$.**
+### This question, step by step
+1. $\alpha = \beta$: $2\alpha\cos\omega\,e^{-j2\omega}$: phase $-2\omega$, a straight line ✓
+2. At $\omega = 0$: gain $2\alpha$ ✓. Option **(A)**.
+
+### Why not the others
+- **(B)** $\alpha = -\beta$: also linear in phase, but gain 0 at DC. The great trap.
+- **(C)**, **(D)** exponents: no symmetry.
+
+```remember
+**Symmetric coefficients → linear phase; delay = the middle** (here 2 samples).
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q85', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Statement for Q84 and Q85. A distortion-free causal filter gives a linear phase shift proportional to frequency. $G(z) = \alpha z^{-1} + \beta z^{-3}$ is a...'), stem_md = '**Statement for Q84 and Q85.** A distortion-free causal filter gives a linear phase shift proportional to frequency.
 
 $G(z) = \alpha z^{-1} + \beta z^{-3}$ is a low-pass digital filter with a phase characteristics same as that of the above question if
-', solution_md = '**Idea used:** a digital filter has linear phase when its coefficients are symmetrical about their middle. A low-pass filter must also have a
-large gain at zero frequency ($z = 1$).
+', solution_md = '**Answer: (A) $\alpha = \beta$.**
 
-1. Put $z = e^{j\omega}$ and take out the middle delay $e^{-j2\omega}$: $G = e^{-j2\omega}\left(\alpha e^{j\omega} + \beta e^{-j\omega}\right)$.
-2. With $\alpha = \beta$: $G = 2\alpha\cos\omega\;e^{-j2\omega}$. The phase is $-2\omega$, proportional to frequency ✓.
-3. At $\omega = 0$ the gain is $2\alpha$, the maximum: low-pass ✓.
-4. With $\alpha = -\beta$: $G = 2j\alpha\sin\omega\;e^{-j2\omega}$. The gain at $\omega = 0$ is zero, not low-pass, and there is an extra $90^\circ$. Out.
+### The idea
+Linear phase needs symmetry: the coefficients must look the same from front and back. And a low pass must let DC through.
 
-**Answer: (A) $\alpha = \beta$.**
+### This question, step by step
+1. $\alpha = \beta$: $2\alpha\cos\omega\,e^{-j2\omega}$: phase $-2\omega$, a straight line ✓
+2. At $\omega = 0$: gain $2\alpha$ ✓. Option **(A)**.
+
+### Why not the others
+- **(B)** $\alpha = -\beta$: also linear in phase, but gain 0 at DC. The great trap.
+- **(C)**, **(D)** exponents: no symmetry.
+
+```remember
+**Symmetric coefficients → linear phase; delay = the middle** (here 2 samples).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q85', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '85', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -51337,32 +51873,42 @@ The two halves touch only at **one** wire. One bridge between two islands: nobod
 input to a Linear Time Invariant system whose impulse response $h(t) = \text{sinc}(\beta t)$ where $\beta$ is a real constant. If
 $\min(\alpha, \beta)$ denotes the minimum of $\alpha$ and $\beta$, and similarly $\max(\alpha, \beta)$ denotes the maximum of $\alpha$ and
 $\beta$, and $K$ is a constant, which one of the following statements is true about the **output of the system**?
-', '**Idea used:** convolution in time is multiplication in frequency, and a sinc in time is a rectangle in frequency.
+', '**Answer: (A) It will be of the form $K\,\text{sinc}(\gamma t)$ where $\gamma = \min(\alpha, \beta)$.**
 
-1. $\text{sinc}(\alpha t)$ has a flat spectrum from $-\alpha/2$ to $+\alpha/2$ hertz, and nothing outside.
-2. $\text{sinc}(\beta t)$ has a flat spectrum from $-\beta/2$ to $+\beta/2$, so the system is an ideal low pass filter.
-3. Multiply the two rectangles. The product is non-zero only where **both** are non-zero, that is over the narrower one.
-4. The result is again a rectangle, of width $\min(\alpha, \beta)$. Back in time this is $K\,\text{sinc}(\gamma t)$ with $\gamma = \min(\alpha, \beta)$.
+### The idea
+A sinc in time is a box in frequency. The system multiplies the two boxes. Two boxes one on the other: what is left is the **narrower**.
 
-**Think of it as:** two pipes joined end to end. The narrow pipe decides what gets through.
+### This question
+Narrow box = sinc with the smaller number. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(B)** the wider: the great trap: multiplying cannot make wider.
+- **(C)** only if $\alpha<\beta$. **(D)** wrong.
+
+```remember
+**Two sieves in a row: the finer one decides.** A sinc is an ideal low pass.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A signal $x(t) = \text{sinc}(\alpha t)$ where $\alpha$ is a real constant $\left(\text{sinc}(x) = \dfrac{\sin(\pi x)}{\pi x}\right)$ is the input to a...'), stem_md = 'A signal $x(t) = \text{sinc}(\alpha t)$ where $\alpha$ is a real constant $\left(\text{sinc}(x) = \dfrac{\sin(\pi x)}{\pi x}\right)$ is the
 input to a Linear Time Invariant system whose impulse response $h(t) = \text{sinc}(\beta t)$ where $\beta$ is a real constant. If
 $\min(\alpha, \beta)$ denotes the minimum of $\alpha$ and $\beta$, and similarly $\max(\alpha, \beta)$ denotes the maximum of $\alpha$ and
 $\beta$, and $K$ is a constant, which one of the following statements is true about the **output of the system**?
-', solution_md = '**Idea used:** convolution in time is multiplication in frequency, and a sinc in time is a rectangle in frequency.
+', solution_md = '**Answer: (A) It will be of the form $K\,\text{sinc}(\gamma t)$ where $\gamma = \min(\alpha, \beta)$.**
 
-1. $\text{sinc}(\alpha t)$ has a flat spectrum from $-\alpha/2$ to $+\alpha/2$ hertz, and nothing outside.
-2. $\text{sinc}(\beta t)$ has a flat spectrum from $-\beta/2$ to $+\beta/2$, so the system is an ideal low pass filter.
-3. Multiply the two rectangles. The product is non-zero only where **both** are non-zero, that is over the narrower one.
-4. The result is again a rectangle, of width $\min(\alpha, \beta)$. Back in time this is $K\,\text{sinc}(\gamma t)$ with $\gamma = \min(\alpha, \beta)$.
+### The idea
+A sinc in time is a box in frequency. The system multiplies the two boxes. Two boxes one on the other: what is left is the **narrower**.
 
-**Think of it as:** two pipes joined end to end. The narrow pipe decides what gets through.
+### This question
+Narrow box = sinc with the smaller number. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(B)** the wider: the great trap: multiplying cannot make wider.
+- **(C)** only if $\alpha<\beta$. **(D)** wrong.
+
+```remember
+**Two sieves in a row: the finer one decides.** A sinc is an ideal low pass.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '30', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -51387,30 +51933,40 @@ $\beta$, and $K$ is a constant, which one of the following statements is true ab
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Let $x(t)$ be a periodic signal with time period $T$. Let $y(t) = x(t - t0) + x(t + t0)$ for some $t0$. The Fourier Series coefficients of $y(t)$ are...', 'Let $x(t)$ be a periodic signal with time period $T$. Let $y(t) = x(t - t_0) + x(t + t_0)$ for some $t_0$. The Fourier Series
 coefficients of $y(t)$ are denoted by $b_k$. If $b_k = 0$ for all odd $k$, then $t_0$ can be equal to
-', '**Idea used:** a time shift by $t_0$ multiplies the $k$-th coefficient by $e^{-jk\omega_0t_0}$, where $\omega_0 = 2\pi/T$.
+', '**Answer: (B) $T/4$.**
 
-1. $b_k = a_k e^{-jk\omega_0t_0} + a_k e^{+jk\omega_0t_0} = 2a_k\cos(k\omega_0t_0)$.
-2. For this to vanish for every odd $k$, $\cos(k\omega_0t_0)$ must be 0 for $k = 1, 3, 5, \dots$
-3. Cosine is zero at odd multiples of $\pi/2$. So take $\omega_0t_0 = \dfrac{\pi}{2}$; then $k\omega_0t_0$ is an odd multiple of $\pi/2$ for every odd $k$.
-4. $\dfrac{2\pi}{T}t_0 = \dfrac{\pi}{2}$, so $t_0 = \dfrac{T}{4}$.
+### The idea
+Add a signal moved left and the same moved right. For each harmonic this gives a factor $2\cos(k\omega_0t_0)$. It shall be zero for 1, 3, 5 … So the angle for $k = 1$ must be 90°.
 
-**Quick check:** the two copies are $2t_0 = T/2$ apart. Half a period turns every odd harmonic upside down, so the copies cancel.
+### This question
+$\dfrac{2\pi t_0}{T} = \dfrac\pi2\Rightarrow t_0 = \dfrac T4$. Option **(B)**.
 
-**Answer: (B) $T/4$.**
+### Why not the others
+- **(C) T/2**: angle 180°, cos = −1: doubles instead. The great trap.
+- **(A)** 45°. **(D)** a whole number of periods.
+
+```remember
+**Between the two copies lies T/2:** for odd harmonics just opposite, they cancel.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Let $x(t)$ be a periodic signal with time period $T$. Let $y(t) = x(t - t0) + x(t + t0)$ for some $t0$. The Fourier Series coefficients of $y(t)$ are...'), stem_md = 'Let $x(t)$ be a periodic signal with time period $T$. Let $y(t) = x(t - t_0) + x(t + t_0)$ for some $t_0$. The Fourier Series
 coefficients of $y(t)$ are denoted by $b_k$. If $b_k = 0$ for all odd $k$, then $t_0$ can be equal to
-', solution_md = '**Idea used:** a time shift by $t_0$ multiplies the $k$-th coefficient by $e^{-jk\omega_0t_0}$, where $\omega_0 = 2\pi/T$.
+', solution_md = '**Answer: (B) $T/4$.**
 
-1. $b_k = a_k e^{-jk\omega_0t_0} + a_k e^{+jk\omega_0t_0} = 2a_k\cos(k\omega_0t_0)$.
-2. For this to vanish for every odd $k$, $\cos(k\omega_0t_0)$ must be 0 for $k = 1, 3, 5, \dots$
-3. Cosine is zero at odd multiples of $\pi/2$. So take $\omega_0t_0 = \dfrac{\pi}{2}$; then $k\omega_0t_0$ is an odd multiple of $\pi/2$ for every odd $k$.
-4. $\dfrac{2\pi}{T}t_0 = \dfrac{\pi}{2}$, so $t_0 = \dfrac{T}{4}$.
+### The idea
+Add a signal moved left and the same moved right. For each harmonic this gives a factor $2\cos(k\omega_0t_0)$. It shall be zero for 1, 3, 5 … So the angle for $k = 1$ must be 90°.
 
-**Quick check:** the two copies are $2t_0 = T/2$ apart. Half a period turns every odd harmonic upside down, so the copies cancel.
+### This question
+$\dfrac{2\pi t_0}{T} = \dfrac\pi2\Rightarrow t_0 = \dfrac T4$. Option **(B)**.
 
-**Answer: (B) $T/4$.**
+### Why not the others
+- **(C) T/2**: angle 180°, cos = −1: doubles instead. The great trap.
+- **(A)** 45°. **(D)** a whole number of periods.
+
+```remember
+**Between the two copies lies T/2:** for odd harmonics just opposite, they cancel.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '31', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -51436,41 +51992,43 @@ coefficients of $y(t)$ are denoted by $b_k$. If $b_k = 0$ for all odd $k$, then 
     VALUES (subj, tid, '$H(z)$ is a transfer function of a real system. When a signal $x[n] = (1 + j)^n$ is the input to such a system, the output is zero. Further, the Region of...', '$H(z)$ is a transfer function of a *real* system. When a signal $x[n] = (1 + j)^n$ is the input to such a system, the output is zero.
 Further, the Region of Convergence (ROC) of $\left(1 - \dfrac{1}{2}z^{-1}\right)H(z)$ is the entire Z-plane (except $z = 0$). It can then be
 inferred that $H(z)$ can have a minimum of
-', '**Idea used:** the input $z_0^n$ gives the output $H(z_0)z_0^n$. If the output is zero, $H(z_0) = 0$, so $z_0$ is a zero of $H(z)$.
+', '**Answer: (B) one pole and two zeros.**
 
-**Zeros**
-1. The output is zero for $z_0 = 1 + j$, so $H(z)$ has a zero at $1 + j$.
-2. The system is real, so complex zeros come in conjugate pairs. There is also a zero at $1 - j$.
-3. So there are at least two zeros. This removes (A) and (C).
+### The idea
+Input $z_0^n$ gives $H(z_0)z_0^n$. Output zero: $z_0 = 1+j$ is a **zero**. The system is real, so its mirror $1-j$ is a zero too.
 
-**Poles**
-4. After multiplying by $\left(1 - \frac{1}{2}z^{-1}\right)$ no pole is left except possibly at $z = 0$. So this factor cancels a pole of $H(z)$ at $z = \frac{1}{2}$.
-5. The smallest such function is $H(z) = \dfrac{(z - 1 - j)(z - 1 + j)}{z - \frac{1}{2}}$: one pole and two zeros.
+### This question, step by step
+1. Two zeros
+2. $\left(1-\tfrac12z^{-1}\right)$ makes $H$ harmless everywhere: so $H$ had one pole, at ½. Option **(B)**.
 
-**A fine point:** this smallest $H(z)$ has more zeros than poles, so it is not causal. If the system also had to be causal, an extra
-pole at $z = 0$ would be needed. The question does not ask for that, so the minimum is one pole.
+### Why not the others
+- **(A)** forgets the mirror zero. The great trap: the word *real*.
+- **(C)**, **(D)** nothing speaks for a second pole.
 
-**Answer: (B) one pole and two zeros.**
+```remember
+**Real system: complex zeros and poles come in pairs.** (Poles at $z=0$ are excepted in the question.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q32', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), '$H(z)$ is a transfer function of a real system. When a signal $x[n] = (1 + j)^n$ is the input to such a system, the output is zero. Further, the Region of...'), stem_md = '$H(z)$ is a transfer function of a *real* system. When a signal $x[n] = (1 + j)^n$ is the input to such a system, the output is zero.
 Further, the Region of Convergence (ROC) of $\left(1 - \dfrac{1}{2}z^{-1}\right)H(z)$ is the entire Z-plane (except $z = 0$). It can then be
 inferred that $H(z)$ can have a minimum of
-', solution_md = '**Idea used:** the input $z_0^n$ gives the output $H(z_0)z_0^n$. If the output is zero, $H(z_0) = 0$, so $z_0$ is a zero of $H(z)$.
+', solution_md = '**Answer: (B) one pole and two zeros.**
 
-**Zeros**
-1. The output is zero for $z_0 = 1 + j$, so $H(z)$ has a zero at $1 + j$.
-2. The system is real, so complex zeros come in conjugate pairs. There is also a zero at $1 - j$.
-3. So there are at least two zeros. This removes (A) and (C).
+### The idea
+Input $z_0^n$ gives $H(z_0)z_0^n$. Output zero: $z_0 = 1+j$ is a **zero**. The system is real, so its mirror $1-j$ is a zero too.
 
-**Poles**
-4. After multiplying by $\left(1 - \frac{1}{2}z^{-1}\right)$ no pole is left except possibly at $z = 0$. So this factor cancels a pole of $H(z)$ at $z = \frac{1}{2}$.
-5. The smallest such function is $H(z) = \dfrac{(z - 1 - j)(z - 1 + j)}{z - \frac{1}{2}}$: one pole and two zeros.
+### This question, step by step
+1. Two zeros
+2. $\left(1-\tfrac12z^{-1}\right)$ makes $H$ harmless everywhere: so $H$ had one pole, at ½. Option **(B)**.
 
-**A fine point:** this smallest $H(z)$ has more zeros than poles, so it is not causal. If the system also had to be causal, an extra
-pole at $z = 0$ would be needed. The question does not ask for that, so the minimum is one pole.
+### Why not the others
+- **(A)** forgets the mirror zero. The great trap: the word *real*.
+- **(C)**, **(D)** nothing speaks for a second pole.
 
-**Answer: (B) one pole and two zeros.**
+```remember
+**Real system: complex zeros and poles come in pairs.** (Poles at $z=0$ are excepted in the question.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '32', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -51494,31 +52052,39 @@ pole at $z = 0$ would be needed. The question does not ask for that, so the mini
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Given $X(z) = \dfrac{z}{(z - a)^2}$ with $|z| a$, the residue of $X(z)z^{n-1}$ at $z = a$ for $n \ge 0$ will be', 'Given $X(z) = \dfrac{z}{(z - a)^2}$ with $|z| > a$, the residue of $X(z)z^{n-1}$ at $z = a$ for $n \ge 0$ will be
-', '**Idea used:** at a double pole $z = a$, the residue is $\dfrac{d}{dz}\left[(z - a)^2 F(z)\right]$ at $z = a$.
+', '**Answer: (D) $na^{n-1}$.**
 
-1. $F(z) = X(z)z^{n-1} = \dfrac{z \cdot z^{n-1}}{(z - a)^2} = \dfrac{z^n}{(z - a)^2}$.
-2. Multiply by $(z - a)^2$: only $z^n$ is left.
-3. Differentiate: $nz^{n-1}$.
-4. Put $z = a$: residue $= na^{n-1}$.
+### The idea
+At a double pole: take the pole away, **differentiate** what is left, put in $z = a$.
 
-**Quick check:** this residue is also $x[n]$. For $n = 0$ it gives 0 and for $n = 1$ it gives 1. Divide out: $X(z) = z^{-1} + 2az^{-2} + \dots$, so
-$x[0] = 0$, $x[1] = 1$, $x[2] = 2a$. All match.
+### This question
+Left: $z\cdot z^{n-1} = z^n$. Derivative: $nz^{n-1}$, at $a$: $na^{n-1}$. Option **(D)**.
 
-**Answer: (D) $na^{n-1}$.**
+### Why not the others
+- **(B)** $a^n$: only puts in, as at a simple pole. The great trap.
+- **(C)** forgets that the power goes down. **(A)** forgets the $n$.
+
+```remember
+**The residue is just $x[n]$:** $\dfrac{z}{(z-a)^2}\leftrightarrow na^{n-1}u[n]$. Check: $x[0] = 0,\ x[1] = 1$ ✓.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q33', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Given $X(z) = \dfrac{z}{(z - a)^2}$ with $|z| a$, the residue of $X(z)z^{n-1}$ at $z = a$ for $n \ge 0$ will be'), stem_md = 'Given $X(z) = \dfrac{z}{(z - a)^2}$ with $|z| > a$, the residue of $X(z)z^{n-1}$ at $z = a$ for $n \ge 0$ will be
-', solution_md = '**Idea used:** at a double pole $z = a$, the residue is $\dfrac{d}{dz}\left[(z - a)^2 F(z)\right]$ at $z = a$.
+', solution_md = '**Answer: (D) $na^{n-1}$.**
 
-1. $F(z) = X(z)z^{n-1} = \dfrac{z \cdot z^{n-1}}{(z - a)^2} = \dfrac{z^n}{(z - a)^2}$.
-2. Multiply by $(z - a)^2$: only $z^n$ is left.
-3. Differentiate: $nz^{n-1}$.
-4. Put $z = a$: residue $= na^{n-1}$.
+### The idea
+At a double pole: take the pole away, **differentiate** what is left, put in $z = a$.
 
-**Quick check:** this residue is also $x[n]$. For $n = 0$ it gives 0 and for $n = 1$ it gives 1. Divide out: $X(z) = z^{-1} + 2az^{-2} + \dots$, so
-$x[0] = 0$, $x[1] = 1$, $x[2] = 2a$. All match.
+### This question
+Left: $z\cdot z^{n-1} = z^n$. Derivative: $nz^{n-1}$, at $a$: $na^{n-1}$. Option **(D)**.
 
-**Answer: (D) $na^{n-1}$.**
+### Why not the others
+- **(B)** $a^n$: only puts in, as at a simple pole. The great trap.
+- **(C)** forgets that the power goes down. **(A)** forgets the $n$.
+
+```remember
+**The residue is just $x[n]$:** $\dfrac{z}{(z-a)^2}\leftrightarrow na^{n-1}u[n]$. Check: $x[0] = 0,\ x[1] = 1$ ✓.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '33', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -51543,32 +52109,40 @@ $x[0] = 0$, $x[1] = 1$, $x[2] = 2a$. All match.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Let $x(t) = \text{rect}\left(t - \dfrac{1}{2}\right)$ (where $\text{rect}(x) = 1$ for $-\dfrac{1}{2} \le x \le \dfrac{1}{2}$ and zero otherwise). Then if...', 'Let $x(t) = \text{rect}\left(t - \dfrac{1}{2}\right)$ (where $\text{rect}(x) = 1$ for $-\dfrac{1}{2} \le x \le \dfrac{1}{2}$ and zero otherwise).
 Then if $\text{sinc}(x) = \dfrac{\sin(\pi x)}{\pi x}$, the Fourier Transform of $x(t) + x(-t)$ will be given by
-', '**Idea used:** shift property: a delay of $\frac{1}{2}$ multiplies the transform by $e^{-j\omega/2}$, an advance by $e^{+j\omega/2}$.
+', '**Answer: (C) $2\,\text{sinc}\left(\dfrac{\omega}{2\pi}\right)\cos\left(\dfrac{\omega}{2}\right)$.**
 
-1. $\text{rect}(t)$ has the transform $\text{sinc}\left(\dfrac{\omega}{2\pi}\right)$.
-2. $x(t)$ is the pulse from 0 to 1. Its transform is $\text{sinc}\left(\dfrac{\omega}{2\pi}\right)e^{-j\omega/2}$.
-3. $x(-t)$ is the pulse from −1 to 0. Its transform is $\text{sinc}\left(\dfrac{\omega}{2\pi}\right)e^{+j\omega/2}$.
-4. Add them: $e^{-j\omega/2} + e^{j\omega/2} = 2\cos\left(\dfrac{\omega}{2}\right)$, so the answer is $2\,\text{sinc}\left(\dfrac{\omega}{2\pi}\right)\cos\left(\dfrac{\omega}{2}\right)$.
+### The idea
+A box moved to the right by ½ and its mirror moved to the left by ½. Moving gives only a turning factor $e^{\mp j\omega/2}$. The two factors together make $2\cos\dfrac\omega2$.
 
-**Quick check by areas:** the sum is one pulse from −1 to 1, area 2, so the transform at $\omega = 0$ must be 2. That leaves (B) and (C).
-The pulse is 2 wide, so the first zero must be at $\omega = 2\pi/2 = \pi$. Only (C) is zero there ($\cos\frac{\pi}{2} = 0$).
+### This question
+Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(D)** sine would be the **difference** of the two.
+- **(B)** forgets the shift. The great trap. **(A)** also the 2.
+
+```remember
+**Other look:** together it is one box from −1 to 1: $\dfrac{2\sin\omega}{\omega}$: the same, since $\sin\omega = 2\sin\frac\omega2\cos\frac\omega2$ ✓. At ω = 0: area 2 ✓.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q39', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Let $x(t) = \text{rect}\left(t - \dfrac{1}{2}\right)$ (where $\text{rect}(x) = 1$ for $-\dfrac{1}{2} \le x \le \dfrac{1}{2}$ and zero otherwise). Then if...'), stem_md = 'Let $x(t) = \text{rect}\left(t - \dfrac{1}{2}\right)$ (where $\text{rect}(x) = 1$ for $-\dfrac{1}{2} \le x \le \dfrac{1}{2}$ and zero otherwise).
 Then if $\text{sinc}(x) = \dfrac{\sin(\pi x)}{\pi x}$, the Fourier Transform of $x(t) + x(-t)$ will be given by
-', solution_md = '**Idea used:** shift property: a delay of $\frac{1}{2}$ multiplies the transform by $e^{-j\omega/2}$, an advance by $e^{+j\omega/2}$.
+', solution_md = '**Answer: (C) $2\,\text{sinc}\left(\dfrac{\omega}{2\pi}\right)\cos\left(\dfrac{\omega}{2}\right)$.**
 
-1. $\text{rect}(t)$ has the transform $\text{sinc}\left(\dfrac{\omega}{2\pi}\right)$.
-2. $x(t)$ is the pulse from 0 to 1. Its transform is $\text{sinc}\left(\dfrac{\omega}{2\pi}\right)e^{-j\omega/2}$.
-3. $x(-t)$ is the pulse from −1 to 0. Its transform is $\text{sinc}\left(\dfrac{\omega}{2\pi}\right)e^{+j\omega/2}$.
-4. Add them: $e^{-j\omega/2} + e^{j\omega/2} = 2\cos\left(\dfrac{\omega}{2}\right)$, so the answer is $2\,\text{sinc}\left(\dfrac{\omega}{2\pi}\right)\cos\left(\dfrac{\omega}{2}\right)$.
+### The idea
+A box moved to the right by ½ and its mirror moved to the left by ½. Moving gives only a turning factor $e^{\mp j\omega/2}$. The two factors together make $2\cos\dfrac\omega2$.
 
-**Quick check by areas:** the sum is one pulse from −1 to 1, area 2, so the transform at $\omega = 0$ must be 2. That leaves (B) and (C).
-The pulse is 2 wide, so the first zero must be at $\omega = 2\pi/2 = \pi$. Only (C) is zero there ($\cos\frac{\pi}{2} = 0$).
+### This question
+Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(D)** sine would be the **difference** of the two.
+- **(B)** forgets the shift. The great trap. **(A)** also the 2.
+
+```remember
+**Other look:** together it is one box from −1 to 1: $\dfrac{2\sin\omega}{\omega}$: the same, since $\sin\omega = 2\sin\frac\omega2\cos\frac\omega2$ ✓. At ω = 0: area 2 ✓.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '39', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -53248,15 +53822,22 @@ figure displayed on the screen is shown below:
 ![A figure of eight standing upright: one loop above the X axis and one below, meeting at the origin. At the top of the upper loop the arrows point right; at the bottom of the lower loop they also point right](fig:q-gate2008-q69)
 
 The signal $q(\omega_2t)$ will be represented as
-', '**Idea used:** count the peaks. $\dfrac{f_y}{f_x} = \dfrac{\text{number of times the figure touches a horizontal line at the top}}{\text{number of times it touches a vertical line at the side}}$.
+', '**Answer: (D) $q(\omega_2t) = A\cos\omega_2t$, $\omega_2 = \omega_1/2$.**
 
-1. The figure touches the top line once and the side line twice. So $\dfrac{\omega_2}{\omega_1} = \dfrac{1}{2}$, that is $\omega_2 = \omega_1/2$.
-   This leaves (B) and (D).
-2. Use the arrows to choose between sine and cosine. At the top of the figure ($X = 0$, $Y = A$) the spot moves to the **right**.
-3. Take cosine: at $t = 0$, $X = A\sin 0 = 0$ and rising (moving right), $Y = A\cos 0 = A$. This is exactly the top point moving right.
-4. Take sine: $Y = A$ needs $\omega_2t = 90^\circ$, so $\omega_1t = 180^\circ$. There $X = 0$ but falling, so the spot would move left. This does not match.
+### The idea
+Two questions, one after the other: 1. The count of touches gives the frequency. 2. The start and the arrow give sine or cosine.
 
-**Answer: (D).**
+### This question, step by step
+1. An upright 8: top once, side twice. $f_y:f_x = 1:2$
+2. At $t = 0$: $x = 0$, moving right. In the figure that happens at the **top**: $y = A$: a cosine. Option **(D)**.
+
+### Why not the others
+- **(B)** sine: would start in the middle and draws a bow-tie curve with other shape, not this 8 with these arrows. The great trap.
+- **(A)**, **(C)** a lying 8: twice as fast.
+
+```remember
+**Standing 8: y is slower. Lying 8 (∞): y is faster.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q69', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Two sinusoidal signals $p(\omega1t) = A\sin\omega1t$ and $q(\omega2t)$ are applied to X and Y inputs of a dual channel CRO. The Lissajous figure displayed...'), stem_md = 'Two sinusoidal signals $p(\omega_1t) = A\sin\omega_1t$ and $q(\omega_2t)$ are applied to X and Y inputs of a dual channel CRO. The Lissajous
@@ -53265,15 +53846,22 @@ figure displayed on the screen is shown below:
 ![A figure of eight standing upright: one loop above the X axis and one below, meeting at the origin. At the top of the upper loop the arrows point right; at the bottom of the lower loop they also point right](fig:q-gate2008-q69)
 
 The signal $q(\omega_2t)$ will be represented as
-', solution_md = '**Idea used:** count the peaks. $\dfrac{f_y}{f_x} = \dfrac{\text{number of times the figure touches a horizontal line at the top}}{\text{number of times it touches a vertical line at the side}}$.
+', solution_md = '**Answer: (D) $q(\omega_2t) = A\cos\omega_2t$, $\omega_2 = \omega_1/2$.**
 
-1. The figure touches the top line once and the side line twice. So $\dfrac{\omega_2}{\omega_1} = \dfrac{1}{2}$, that is $\omega_2 = \omega_1/2$.
-   This leaves (B) and (D).
-2. Use the arrows to choose between sine and cosine. At the top of the figure ($X = 0$, $Y = A$) the spot moves to the **right**.
-3. Take cosine: at $t = 0$, $X = A\sin 0 = 0$ and rising (moving right), $Y = A\cos 0 = A$. This is exactly the top point moving right.
-4. Take sine: $Y = A$ needs $\omega_2t = 90^\circ$, so $\omega_1t = 180^\circ$. There $X = 0$ but falling, so the spot would move left. This does not match.
+### The idea
+Two questions, one after the other: 1. The count of touches gives the frequency. 2. The start and the arrow give sine or cosine.
 
-**Answer: (D).**
+### This question, step by step
+1. An upright 8: top once, side twice. $f_y:f_x = 1:2$
+2. At $t = 0$: $x = 0$, moving right. In the figure that happens at the **top**: $y = A$: a cosine. Option **(D)**.
+
+### Why not the others
+- **(B)** sine: would start in the middle and draws a bow-tie curve with other shape, not this 8 with these arrows. The great trap.
+- **(A)**, **(C)** a lying 8: twice as fast.
+
+```remember
+**Standing 8: y is slower. Lying 8 (∞): y is faster.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q69', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '69', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -53318,38 +53906,44 @@ The signal $q(\omega_2t)$ will be represented as
 $f = 2$ kHz, then the impedance $Z$ will be
 
 ![Bridge ABCD. AB: 500 Ω. BC: 0.398 μF in series with 300 Ω. AD: 15.91 mH in series with 300 Ω. DC: Z. Detector between A and C, oscillator between B and D](fig:q-gate2008-q70)
-', '**Idea used:** at balance the products of the opposite arms are equal: $Z_{AB} \cdot Z_{DC} = Z_{BC} \cdot Z_{AD}$.
+', '**Answer: (A) $(260+j0)$ Ω.**
 
-1. $\omega = 2\pi \times 2000 = 12566$ rad/s.
-2. Reactance of 0.398 μF: $\dfrac{1}{12566 \times 0.398 \times 10^{-6}} = 200$ Ω. So $Z_{BC} = 300 - j200$.
-3. Reactance of 15.91 mH: $12566 \times 0.01591 = 200$ Ω. So $Z_{AD} = 300 + j200$.
-4. $Z = \dfrac{(300 - j200)(300 + j200)}{500}$.
-5. The two factors are conjugates: $300^2 + 200^2 = 90000 + 40000 = 130000$.
-6. $Z = \dfrac{130000}{500} = 260$ Ω, a pure resistance.
+### The idea
+Balance: products of opposite arms are equal. Opposite to $Z$ stands the plain 500 Ω. The other two: one with a coil, one with a capacitor.
 
-**Without a calculator:** $15.91$ and $0.398$ are picked to give round numbers ($0.1591 = 1/2\pi$). Once you see equal and opposite
-reactances, the product is real, so only (A) is possible.
+### This question, step by step
+1. At 2 kHz: $X_C = 200\ \Omega$, $X_L = 200\ \Omega$
+2. $Z = \dfrac{(300-j200)(300+j200)}{500} = \dfrac{130\,000}{500} = 260\ \Omega$. Option **(A)**.
 
-**Answer: (A) $(260 + j0)$ Ω.**
+### Why not the others
+- **(C)**, **(D)** keep a reactance: they see only one arm. The trap.
+- **(B)** no.
+
+```remember
+$(a+jb)(a-jb) = a^2+b^2$: **the j vanishes.** Mirror arms give a plain resistor. (0.1591 = 1/2π shows: round numbers are meant.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q70', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The ac bridge shown in the figure is used to measure the impedance $Z$. If the bridge is balanced for oscillator frequency $f = 2$ kHz, then the impedance...'), stem_md = 'The ac bridge shown in the figure is used to measure the impedance $Z$. If the bridge is balanced for oscillator frequency
 $f = 2$ kHz, then the impedance $Z$ will be
 
 ![Bridge ABCD. AB: 500 Ω. BC: 0.398 μF in series with 300 Ω. AD: 15.91 mH in series with 300 Ω. DC: Z. Detector between A and C, oscillator between B and D](fig:q-gate2008-q70)
-', solution_md = '**Idea used:** at balance the products of the opposite arms are equal: $Z_{AB} \cdot Z_{DC} = Z_{BC} \cdot Z_{AD}$.
+', solution_md = '**Answer: (A) $(260+j0)$ Ω.**
 
-1. $\omega = 2\pi \times 2000 = 12566$ rad/s.
-2. Reactance of 0.398 μF: $\dfrac{1}{12566 \times 0.398 \times 10^{-6}} = 200$ Ω. So $Z_{BC} = 300 - j200$.
-3. Reactance of 15.91 mH: $12566 \times 0.01591 = 200$ Ω. So $Z_{AD} = 300 + j200$.
-4. $Z = \dfrac{(300 - j200)(300 + j200)}{500}$.
-5. The two factors are conjugates: $300^2 + 200^2 = 90000 + 40000 = 130000$.
-6. $Z = \dfrac{130000}{500} = 260$ Ω, a pure resistance.
+### The idea
+Balance: products of opposite arms are equal. Opposite to $Z$ stands the plain 500 Ω. The other two: one with a coil, one with a capacitor.
 
-**Without a calculator:** $15.91$ and $0.398$ are picked to give round numbers ($0.1591 = 1/2\pi$). Once you see equal and opposite
-reactances, the product is real, so only (A) is possible.
+### This question, step by step
+1. At 2 kHz: $X_C = 200\ \Omega$, $X_L = 200\ \Omega$
+2. $Z = \dfrac{(300-j200)(300+j200)}{500} = \dfrac{130\,000}{500} = 260\ \Omega$. Option **(A)**.
 
-**Answer: (A) $(260 + j0)$ Ω.**
+### Why not the others
+- **(C)**, **(D)** keep a reactance: they see only one arm. The trap.
+- **(B)** no.
+
+```remember
+$(a+jb)(a-jb) = a^2+b^2$: **the j vanishes.** Mirror arms give a plain resistor. (0.1591 = 1/2π shows: round numbers are meant.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q70', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '70', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -55578,37 +56172,39 @@ $\frac12J\omega^2 \div$ **MVA**. Usual values: turbo sets 2 to 9 s, hydro sets 2
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A cascade of 3 Linear Time Invariant systems is causal and unstable. From this, we conclude that', 'A cascade of 3 Linear Time Invariant systems is causal and unstable. From this, we conclude that
-', '**Idea used:** think about what the cascade could *not* be made of.
+', '**Answer: (B) at least one system is unstable and at least one system is causal.**
 
-1. **Stability:** if all three systems were stable, every bounded signal would stay bounded through each stage, and the cascade would be stable.
-   It is unstable, so **at least one** system is unstable. We cannot say more: one unstable system is enough.
-2. This removes (A), (C) and (D), which ask for more than one unstable system.
-3. **Causality:** the statement for the causal part in (B) is the weakest one offered: at least one is causal. (Three ordinary non-causal systems in a
-   row would give a non-causal cascade.)
+### The idea
+Think backwards: what could the chain **not** be made of? If all three were stable, the chain would be stable. If all three were non-causal, the chain could hardly be causal. So at least one of each.
 
-So the only safe conclusion is (B).
+### This question
+Option **(B)**.
 
-**Exam tip:** in "what can we conclude" questions, look for the weakest statement. "Each", "all" and "majority" need proof, and one counter-example
-removes them.
+### Why not the others
+- **(A)** *each*: too strong. One can delay what another advances. The great trap.
+- **(C)**, **(D)** *all*, *majority*: nothing proves it.
 
-**Answer: (B).**
+```remember
+**From the whole to the parts one may only say *at least one*.** Words like *each*, *all*, *majority* are usually wrong.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2009-q35', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A cascade of 3 Linear Time Invariant systems is causal and unstable. From this, we conclude that'), stem_md = 'A cascade of 3 Linear Time Invariant systems is causal and unstable. From this, we conclude that
-', solution_md = '**Idea used:** think about what the cascade could *not* be made of.
+', solution_md = '**Answer: (B) at least one system is unstable and at least one system is causal.**
 
-1. **Stability:** if all three systems were stable, every bounded signal would stay bounded through each stage, and the cascade would be stable.
-   It is unstable, so **at least one** system is unstable. We cannot say more: one unstable system is enough.
-2. This removes (A), (C) and (D), which ask for more than one unstable system.
-3. **Causality:** the statement for the causal part in (B) is the weakest one offered: at least one is causal. (Three ordinary non-causal systems in a
-   row would give a non-causal cascade.)
+### The idea
+Think backwards: what could the chain **not** be made of? If all three were stable, the chain would be stable. If all three were non-causal, the chain could hardly be causal. So at least one of each.
 
-So the only safe conclusion is (B).
+### This question
+Option **(B)**.
 
-**Exam tip:** in "what can we conclude" questions, look for the weakest statement. "Each", "all" and "majority" need proof, and one counter-example
-removes them.
+### Why not the others
+- **(A)** *each*: too strong. One can delay what another advances. The great trap.
+- **(C)**, **(D)** *all*, *majority*: nothing proves it.
 
-**Answer: (B).**
+```remember
+**From the whole to the parts one may only say *at least one*.** Words like *each*, *all*, *majority* are usually wrong.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2009-q35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '35', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -55634,37 +56230,43 @@ removes them.
     VALUES (subj, tid, 'The Fourier Series coefficients, of a periodic signal $x(t)$, expressed as $x(t) = \sum{k=-\infty}^{\infty}ake^{j2\pi kt/T}$ are given by $a{-2} = 2 - j1$;...', 'The Fourier Series coefficients, of a periodic signal $x(t)$, expressed as $x(t) = \sum_{k=-\infty}^{\infty}a_ke^{j2\pi kt/T}$ are given by
 $a_{-2} = 2 - j1$; $a_{-1} = 0.5 + j0.2$; $a_0 = j2$; $a_1 = 0.5 - j0.2$; $a_2 = 2 + j1$; and $a_k = 0$ for $|k| > 2$. Which of the following
 is true?
-', '**Idea used:** a signal is real when $a_{-k}$ is the complex conjugate of $a_k$ for every $k$.
+', '**Answer: (C) The imaginary part of $x(t)$ is constant.**
 
-1. $a_1 = 0.5 - j0.2$ and $a_{-1} = 0.5 + j0.2$: conjugates. This pair adds up to a real signal.
-2. $a_2 = 2 + j1$ and $a_{-2} = 2 - j1$: conjugates. This pair is also real.
-3. $a_0 = j2$ is a constant, and it is imaginary.
-4. So $x(t) = (\text{real signal}) + j2$. The imaginary part is always 2: **constant**. Statement (C) is true.
+### The idea
+If $a_{-k}$ is the mirror (conjugate) of $a_k$, the pair gives a **real** wave. So look which one breaks this rule.
 
-**Why the others fail**
-- (A) A periodic signal goes on for ever, so its energy is infinite (only its power is finite).
-- (B) The average value is $a_0 = j2$, not zero.
-- (D) The real part is $\cos$ **and** $\sin$ terms, because $a_1$ and $a_2$ have imaginary parts. So it is not even.
+### This question
+$a_{\pm1}$ ✓, $a_{\pm2}$ ✓ mirrored. Only $a_0 = j2$ is imaginary: a constant. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(D)** even would need real $a_k$; here they have imaginary parts, so sines appear. The great trap.
+- **(A)** periodic signals have endless energy.
+- **(B)** average is $a_0 = j2$.
+
+```remember
+**$a_{-k} = a_k^*$: real. $a_k$ real: even.** Two different tests.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2009-q36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The Fourier Series coefficients, of a periodic signal $x(t)$, expressed as $x(t) = \sum{k=-\infty}^{\infty}ake^{j2\pi kt/T}$ are given by $a{-2} = 2 - j1$;...'), stem_md = 'The Fourier Series coefficients, of a periodic signal $x(t)$, expressed as $x(t) = \sum_{k=-\infty}^{\infty}a_ke^{j2\pi kt/T}$ are given by
 $a_{-2} = 2 - j1$; $a_{-1} = 0.5 + j0.2$; $a_0 = j2$; $a_1 = 0.5 - j0.2$; $a_2 = 2 + j1$; and $a_k = 0$ for $|k| > 2$. Which of the following
 is true?
-', solution_md = '**Idea used:** a signal is real when $a_{-k}$ is the complex conjugate of $a_k$ for every $k$.
+', solution_md = '**Answer: (C) The imaginary part of $x(t)$ is constant.**
 
-1. $a_1 = 0.5 - j0.2$ and $a_{-1} = 0.5 + j0.2$: conjugates. This pair adds up to a real signal.
-2. $a_2 = 2 + j1$ and $a_{-2} = 2 - j1$: conjugates. This pair is also real.
-3. $a_0 = j2$ is a constant, and it is imaginary.
-4. So $x(t) = (\text{real signal}) + j2$. The imaginary part is always 2: **constant**. Statement (C) is true.
+### The idea
+If $a_{-k}$ is the mirror (conjugate) of $a_k$, the pair gives a **real** wave. So look which one breaks this rule.
 
-**Why the others fail**
-- (A) A periodic signal goes on for ever, so its energy is infinite (only its power is finite).
-- (B) The average value is $a_0 = j2$, not zero.
-- (D) The real part is $\cos$ **and** $\sin$ terms, because $a_1$ and $a_2$ have imaginary parts. So it is not even.
+### This question
+$a_{\pm1}$ ✓, $a_{\pm2}$ ✓ mirrored. Only $a_0 = j2$ is imaginary: a constant. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(D)** even would need real $a_k$; here they have imaginary parts, so sines appear. The great trap.
+- **(A)** periodic signals have endless energy.
+- **(B)** average is $a_0 = j2$.
+
+```remember
+**$a_{-k} = a_k^*$: real. $a_k$ real: even.** Two different tests.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2009-q36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '36', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -55689,36 +56291,40 @@ is true?
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The z-transform of a signal $x[n]$ is given by $4z^{-3} + 3z^{-1} + 2 - 6z^2 + 2z^3$. It is applied to a system, with a transfer function $H(z) = 3z^{-1} -...', 'The z-transform of a signal $x[n]$ is given by $4z^{-3} + 3z^{-1} + 2 - 6z^2 + 2z^3$. It is applied to a system, with a transfer function
 $H(z) = 3z^{-1} - 2$. Let the output be $y(n)$. Which of the following is true?
-', '**Idea used:** the coefficient of $z^{-n}$ is the sample at time $n$. A positive power $z^3$ is a sample at $n = -3$, before time zero.
+', '**Answer: (A) $y(n)$ is non causal with finite support.**
 
-1. $Y(z) = X(z)H(z)$. Multiplying powers adds the exponents, so only the two ends matter.
-2. Highest power: $2z^3 \times (-2) = -4z^3$. So $y(-3) = -4$. There are samples before $n = 0$: **non causal**.
-3. Lowest power: $4z^{-3} \times 3z^{-1} = 12z^{-4}$. So $y(4) = 12$.
-4. The output exists only from $n = -3$ to $n = 4$: **finite support**. Statement (A) is true.
+### The idea
+$z^{-n}$ is the sample at time $n$. So $z^{+3}$ is a sample at $n=-3$: before zero. And a finite number of powers times a finite number stays finite.
 
-**Why the others fail**
-- (B) is wrong on both counts.
-- (C) fails because $y(4) = 12$ is not zero.
-- (D) has it backwards. For a real signal the real part of the spectrum is even and the imaginary part is odd.
+### This question
+Highest: $2z^3\cdot(-2)$: at $n=-3$. Lowest: $4z^{-3}\cdot3z^{-1}$: at $n = 4$. From −3 to 4: option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(C)** forgets that the lower end moves to 4. The great trap.
+- **(B)** no. **(D)** exchanges real (even) and imaginary (odd).
+
+```remember
+**Only look at the two ends.** Plus powers: past. Minus powers: future.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2009-q37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The z-transform of a signal $x[n]$ is given by $4z^{-3} + 3z^{-1} + 2 - 6z^2 + 2z^3$. It is applied to a system, with a transfer function $H(z) = 3z^{-1} -...'), stem_md = 'The z-transform of a signal $x[n]$ is given by $4z^{-3} + 3z^{-1} + 2 - 6z^2 + 2z^3$. It is applied to a system, with a transfer function
 $H(z) = 3z^{-1} - 2$. Let the output be $y(n)$. Which of the following is true?
-', solution_md = '**Idea used:** the coefficient of $z^{-n}$ is the sample at time $n$. A positive power $z^3$ is a sample at $n = -3$, before time zero.
+', solution_md = '**Answer: (A) $y(n)$ is non causal with finite support.**
 
-1. $Y(z) = X(z)H(z)$. Multiplying powers adds the exponents, so only the two ends matter.
-2. Highest power: $2z^3 \times (-2) = -4z^3$. So $y(-3) = -4$. There are samples before $n = 0$: **non causal**.
-3. Lowest power: $4z^{-3} \times 3z^{-1} = 12z^{-4}$. So $y(4) = 12$.
-4. The output exists only from $n = -3$ to $n = 4$: **finite support**. Statement (A) is true.
+### The idea
+$z^{-n}$ is the sample at time $n$. So $z^{+3}$ is a sample at $n=-3$: before zero. And a finite number of powers times a finite number stays finite.
 
-**Why the others fail**
-- (B) is wrong on both counts.
-- (C) fails because $y(4) = 12$ is not zero.
-- (D) has it backwards. For a real signal the real part of the spectrum is even and the imaginary part is odd.
+### This question
+Highest: $2z^3\cdot(-2)$: at $n=-3$. Lowest: $4z^{-3}\cdot3z^{-1}$: at $n = 4$. From −3 to 4: option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(C)** forgets that the lower end moves to 4. The great trap.
+- **(B)** no. **(D)** exchanges real (even) and imaginary (odd).
+
+```remember
+**Only look at the two ends.** Plus powers: past. Minus powers: future.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2009-q37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '37', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -56112,32 +56718,46 @@ All three lie side by side. Who rules the voltage? The **voltage** source: 4 V, 
 of a wattmeter are connected to the load as shown, with the coil polarities suitably selected to ensure a positive deflection. The wattmeter reading will be
 
 ![Three phase supply to terminals a, b, c. Z1 = 100 + j0 Ω is between a and b. Z2 = 100 + j0 Ω in series with the current coil CC is between a and c. The pressure coil PC is between b and c](fig:q-gate2009-q48)
-', '**Idea used:** a wattmeter reads (voltage on PC) × (current in CC) × cos(angle between them).
+', '**Answer: (C) 800 Watt.**
 
-1. The current coil is in series with $Z_2$, which is across a and c: $I = \dfrac{400}{100} = 4$ A, in phase with $V_{ac}$ ($Z_2$ is a pure resistance).
-2. The pressure coil is across b and c: $V_{bc} = 400$ V.
-3. Angle between $V_{ac}$ and $V_{bc}$: three line voltages of a balanced supply form an equilateral triangle. Two sides that meet at the corner c make $60^\circ$.
-4. Reading: $400 \times 4 \times \cos 60^\circ = 1600 \times 0.5 = 800$ W.
+### The idea
+Current coil: the current of $Z_2$ (between a and c). Pressure coil: b to c. So voltage and current belong to different sides of the triangle. Two sides of an equal triangle meet at 60°.
 
-**Trap:** 1600 W is the power in $Z_2$. The meter would show it only if the pressure coil were across a and c too.
+### This question, step by step
+1. $I = \dfrac{400}{100} = 4$ A, in step with $V_{ac}$
+2. $V_{bc} = 400$ V, at 60° to it
+3. $400\times4\times0.5 = 800$ W. Option **(C)**.
 
-**Answer: (C) 800 W.**
+### Why not the others
+- **(B) 1600** the power in $Z_2$. The great trap: the pressure coil is not across it.
+- **(A)**, **(D)** no.
+
+```remember
+**First ask: whose voltage, whose current?** Both ending at the same corner (c): 60°.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2009-q48', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The figure shows a three-phase delta connected load supplied from a 400 V, 50 Hz, 3-phase balanced source. The pressure coil (PC) and current coil (CC) of a...'), stem_md = 'The figure shows a three-phase delta connected load supplied from a 400 V, 50 Hz, 3-phase balanced source. The pressure coil (PC) and current coil (CC)
 of a wattmeter are connected to the load as shown, with the coil polarities suitably selected to ensure a positive deflection. The wattmeter reading will be
 
 ![Three phase supply to terminals a, b, c. Z1 = 100 + j0 Ω is between a and b. Z2 = 100 + j0 Ω in series with the current coil CC is between a and c. The pressure coil PC is between b and c](fig:q-gate2009-q48)
-', solution_md = '**Idea used:** a wattmeter reads (voltage on PC) × (current in CC) × cos(angle between them).
+', solution_md = '**Answer: (C) 800 Watt.**
 
-1. The current coil is in series with $Z_2$, which is across a and c: $I = \dfrac{400}{100} = 4$ A, in phase with $V_{ac}$ ($Z_2$ is a pure resistance).
-2. The pressure coil is across b and c: $V_{bc} = 400$ V.
-3. Angle between $V_{ac}$ and $V_{bc}$: three line voltages of a balanced supply form an equilateral triangle. Two sides that meet at the corner c make $60^\circ$.
-4. Reading: $400 \times 4 \times \cos 60^\circ = 1600 \times 0.5 = 800$ W.
+### The idea
+Current coil: the current of $Z_2$ (between a and c). Pressure coil: b to c. So voltage and current belong to different sides of the triangle. Two sides of an equal triangle meet at 60°.
 
-**Trap:** 1600 W is the power in $Z_2$. The meter would show it only if the pressure coil were across a and c too.
+### This question, step by step
+1. $I = \dfrac{400}{100} = 4$ A, in step with $V_{ac}$
+2. $V_{bc} = 400$ V, at 60° to it
+3. $400\times4\times0.5 = 800$ W. Option **(C)**.
 
-**Answer: (C) 800 W.**
+### Why not the others
+- **(B) 1600** the power in $Z_2$. The great trap: the pressure coil is not across it.
+- **(A)**, **(D)** no.
+
+```remember
+**First ask: whose voltage, whose current?** Both ending at the same corner (c): 60°.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2009-q48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '48', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -57252,30 +57872,42 @@ Check with the question before: short current $= \dfrac{2.5}{1} = 2.5$ mA (short
 $\int_{-\infty}^{\infty}|X(\omega)|^2d\omega$ {where $X(\omega)$ is the Fourier transform of $x(t)$} is
 
 ![Rectangular pulse of height 1 from t = −1 to t = 1](fig:q-gate2010-q31)
-', '**Idea used:** Parseval''s theorem: energy is the same in time and in frequency, $\displaystyle\int|x(t)|^2dt = \dfrac{1}{2\pi}\int|X(\omega)|^2d\omega$. So there is no
-need to find $X(\omega)$.
+', '**Answer: (D) $4\pi$.**
 
-1. Energy in time: height squared × width $= 1^2 \times 2 = 2$.
-2. $\displaystyle\int|X(\omega)|^2d\omega = 2\pi \times 2 = 4\pi$.
+### The idea
+Energy is the same whether counted in time or in frequency (**Parseval**). In time it is child''s play: height² × width.
 
-**Trap:** (A) 2 forgets the factor $2\pi$, which is needed when the integral is over $\omega$ in rad/s.
+### This question
+$1\times2 = 2$. $\int|X|^2d\omega = 2\pi\times2 = 4\pi$. Option **(D)**.
 
-**Answer: (D) $4\pi$.**
+### Why not the others
+- **(A) 2** forgets the $2\pi$. The great trap.
+- **(C)** $X(0)^2$. **(B)** half.
+
+```remember
+$\int|x|^2dt = \dfrac{1}{2\pi}\int|X|^2d\omega$. **Over $f$ in hertz there is no 2π.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2010-q31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), '$x(t)$ is a positive rectangular pulse from $t = -1$ to $t = +1$ with unit height as shown in the figure. The value of...'), stem_md = '$x(t)$ is a positive rectangular pulse from $t = -1$ to $t = +1$ with unit height as shown in the figure. The value of
 $\int_{-\infty}^{\infty}|X(\omega)|^2d\omega$ {where $X(\omega)$ is the Fourier transform of $x(t)$} is
 
 ![Rectangular pulse of height 1 from t = −1 to t = 1](fig:q-gate2010-q31)
-', solution_md = '**Idea used:** Parseval''s theorem: energy is the same in time and in frequency, $\displaystyle\int|x(t)|^2dt = \dfrac{1}{2\pi}\int|X(\omega)|^2d\omega$. So there is no
-need to find $X(\omega)$.
+', solution_md = '**Answer: (D) $4\pi$.**
 
-1. Energy in time: height squared × width $= 1^2 \times 2 = 2$.
-2. $\displaystyle\int|X(\omega)|^2d\omega = 2\pi \times 2 = 4\pi$.
+### The idea
+Energy is the same whether counted in time or in frequency (**Parseval**). In time it is child''s play: height² × width.
 
-**Trap:** (A) 2 forgets the factor $2\pi$, which is needed when the integral is over $\omega$ in rad/s.
+### This question
+$1\times2 = 2$. $\int|X|^2d\omega = 2\pi\times2 = 4\pi$. Option **(D)**.
 
-**Answer: (D) $4\pi$.**
+### Why not the others
+- **(A) 2** forgets the $2\pi$. The great trap.
+- **(C)** $X(0)^2$. **(B)** half.
+
+```remember
+$\int|x|^2dt = \dfrac{1}{2\pi}\int|X|^2d\omega$. **Over $f$ in hertz there is no 2π.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2010-q31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '31', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -57318,21 +57950,22 @@ is
 $x[n] = \{1, -1\}$ → $h[n]$ → $y[n] = \{1, 0, 0, 0, -1\}$
 
 (In every sequence of this question the first number is the sample at $n = 0$.)
-', '**Idea used:** the output of the system is $y[n] = h[n] - h[n - 1]$, because the input is $1$ at $n = 0$ and $-1$ at $n = 1$. So $h[n] = y[n] + h[n - 1]$: $h$ is the
-running sum of $y$.
+', '**Answer: (C) $h[n] = \{1, 1, 1, 1\}$.**
 
-1. $h[0] = 1$.
-2. $h[1] = 0 + 1 = 1$.
-3. $h[2] = 0 + 1 = 1$.
-4. $h[3] = 0 + 1 = 1$.
-5. $h[4] = -1 + 1 = 0$. The response has ended.
+### The idea
+Input $\{1,-1\}$ means: the output is $h$ minus its delayed self. Only the first and last value survive, all in between cancels. That happens if all values of $h$ are equal.
 
-So $h[n] = \{1, 1, 1, 1\}$.
+### This question, step by step
+1. Length: $5 = 2+L-1\Rightarrow L = 4$
+2. $\{1,1,1,1\}$ minus $\{0,1,1,1,1\}$ = $\{1,0,0,0,-1\}$ ✓. Option **(C)**.
 
-**Fast way:** length of $y$ = length of $x$ + length of $h$ − 1. So $5 = 2 + L - 1$ and $L = 4$. Only (A) and (C) have 4 samples. For (A), $y[1] = h[1] - h[0] = -1$, but it should be
-0. So (C).
+### Why not the others
+- **(D)** three ones: the −1 comes one too early. The great trap.
+- **(A)** right length, but gives −1 in the second place. **(B)** no.
 
-**Answer: (C).**
+```remember
+**Long division:** $\dfrac{1-z^{-4}}{1-z^{-1}} = 1+z^{-1}+z^{-2}+z^{-3}$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2010-q32', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Given the finite length input $x[n]$ and the corresponding finite length output $y[n]$ of an LTI system as shown below, the impulse response $h[n]$ of the...'), stem_md = 'Given the finite length input $x[n]$ and the corresponding finite length output $y[n]$ of an LTI system as shown below, the impulse response $h[n]$ of the system
@@ -57341,21 +57974,22 @@ is
 $x[n] = \{1, -1\}$ → $h[n]$ → $y[n] = \{1, 0, 0, 0, -1\}$
 
 (In every sequence of this question the first number is the sample at $n = 0$.)
-', solution_md = '**Idea used:** the output of the system is $y[n] = h[n] - h[n - 1]$, because the input is $1$ at $n = 0$ and $-1$ at $n = 1$. So $h[n] = y[n] + h[n - 1]$: $h$ is the
-running sum of $y$.
+', solution_md = '**Answer: (C) $h[n] = \{1, 1, 1, 1\}$.**
 
-1. $h[0] = 1$.
-2. $h[1] = 0 + 1 = 1$.
-3. $h[2] = 0 + 1 = 1$.
-4. $h[3] = 0 + 1 = 1$.
-5. $h[4] = -1 + 1 = 0$. The response has ended.
+### The idea
+Input $\{1,-1\}$ means: the output is $h$ minus its delayed self. Only the first and last value survive, all in between cancels. That happens if all values of $h$ are equal.
 
-So $h[n] = \{1, 1, 1, 1\}$.
+### This question, step by step
+1. Length: $5 = 2+L-1\Rightarrow L = 4$
+2. $\{1,1,1,1\}$ minus $\{0,1,1,1,1\}$ = $\{1,0,0,0,-1\}$ ✓. Option **(C)**.
 
-**Fast way:** length of $y$ = length of $x$ + length of $h$ − 1. So $5 = 2 + L - 1$ and $L = 4$. Only (A) and (C) have 4 samples. For (A), $y[1] = h[1] - h[0] = -1$, but it should be
-0. So (C).
+### Why not the others
+- **(D)** three ones: the −1 comes one too early. The great trap.
+- **(A)** right length, but gives −1 in the second place. **(B)** no.
 
-**Answer: (C).**
+```remember
+**Long division:** $\dfrac{1-z^{-4}}{1-z^{-1}} = 1+z^{-1}+z^{-2}+z^{-3}$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2010-q32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '32', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -57470,31 +58104,43 @@ $V_1 = 1\cdot I_1+z_{11}I_1+z_{12}I_2$. Option **(C)**.
     VALUES (subj, tid, 'The Maxwell''s bridge shown in the figure is at balance. The parameters of the inductive coil are', 'The Maxwell''s bridge shown in the figure is at balance. The parameters of the inductive coil are
 
 ![Bridge: upper arms R + jωL and R3, lower arms R2 and the parallel pair R4 and −j/(ωC4). The detector joins the middle points and the ac source feeds the two ends](fig:q-gate2010-q35)
-', '**Idea used:** at balance the products of the opposite arms are equal: $(R + j\omega L)Z_4 = R_2R_3$.
+', '**Answer: (A) $R = R_2R_3/R_4$, $L = C_4R_2R_3$.**
 
-1. $Z_4$ is $R_4$ in parallel with $C_4$, so its admittance is simple: $Y_4 = \dfrac{1}{R_4} + j\omega C_4$.
-2. $R + j\omega L = R_2R_3 \times Y_4 = \dfrac{R_2R_3}{R_4} + j\omega C_4R_2R_3$.
-3. Real parts: $R = \dfrac{R_2R_3}{R_4}$.
-4. Imaginary parts: $L = C_4R_2R_3$.
+### The idea
+Maxwell''s trick: measure a coil with a **capacitor**, since good capacitors are easier to make. If $C_4$ lies parallel to $R_4$, the equation falls into two neat pieces.
 
-**Quick check by units:** $R_2R_3/R_4$ is Ω²/Ω = Ω, so it must be a resistance. $C \times R^2$ is F·Ω² = H, so it is an inductance. Only (A) has the right units.
+### This question, step by step
+1. $R+j\omega L = R_2R_3\left(\dfrac{1}{R_4}+j\omega C_4\right)$
+2. Real: $R = \dfrac{R_2R_3}{R_4}$. Imaginary: $L = C_4R_2R_3$. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(B)** exchanges R and L. The great trap; units show it: Ω²/Ω is an ohm.
+- **(C)**, **(D)** upside down.
+
+```remember
+**F · Ω² = H.** No $\omega$ in it: the bridge does not mind the frequency. Good for Q from 1 to 10.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2010-q35', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The Maxwell''s bridge shown in the figure is at balance. The parameters of the inductive coil are'), stem_md = 'The Maxwell''s bridge shown in the figure is at balance. The parameters of the inductive coil are
 
 ![Bridge: upper arms R + jωL and R3, lower arms R2 and the parallel pair R4 and −j/(ωC4). The detector joins the middle points and the ac source feeds the two ends](fig:q-gate2010-q35)
-', solution_md = '**Idea used:** at balance the products of the opposite arms are equal: $(R + j\omega L)Z_4 = R_2R_3$.
+', solution_md = '**Answer: (A) $R = R_2R_3/R_4$, $L = C_4R_2R_3$.**
 
-1. $Z_4$ is $R_4$ in parallel with $C_4$, so its admittance is simple: $Y_4 = \dfrac{1}{R_4} + j\omega C_4$.
-2. $R + j\omega L = R_2R_3 \times Y_4 = \dfrac{R_2R_3}{R_4} + j\omega C_4R_2R_3$.
-3. Real parts: $R = \dfrac{R_2R_3}{R_4}$.
-4. Imaginary parts: $L = C_4R_2R_3$.
+### The idea
+Maxwell''s trick: measure a coil with a **capacitor**, since good capacitors are easier to make. If $C_4$ lies parallel to $R_4$, the equation falls into two neat pieces.
 
-**Quick check by units:** $R_2R_3/R_4$ is Ω²/Ω = Ω, so it must be a resistance. $C \times R^2$ is F·Ω² = H, so it is an inductance. Only (A) has the right units.
+### This question, step by step
+1. $R+j\omega L = R_2R_3\left(\dfrac{1}{R_4}+j\omega C_4\right)$
+2. Real: $R = \dfrac{R_2R_3}{R_4}$. Imaginary: $L = C_4R_2R_3$. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(B)** exchanges R and L. The great trap; units show it: Ω²/Ω is an ohm.
+- **(C)**, **(D)** upside down.
+
+```remember
+**F · Ω² = H.** No $\omega$ in it: the bridge does not mind the frequency. Good for Q from 1 to 10.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2010-q35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '35', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -58674,16 +59320,21 @@ For the motor to deliver a torque of 2.5 Nm at 1400 rpm, the armature voltage to
 ![f(t): height 1 from 0 to 1. g(t): height 1 from 3 to 5](fig:q-gate2010-q51)
 
 The Laplace transform of $g(t)$ is
-', '**Idea used:** build the pulse from two steps. A step that starts at $t = a$ has the transform $\dfrac{e^{-as}}{s}$.
+', '**Answer: (C) $\dfrac{e^{-3s}}{s}\left(1 - e^{-2s}\right)$.**
 
-1. $g(t)$ goes up at 3 and down at 5: $g(t) = u(t - 3) - u(t - 5)$.
-2. $G(s) = \dfrac{e^{-3s}}{s} - \dfrac{e^{-5s}}{s}$.
-3. Take $e^{-3s}$ out: $G(s) = \dfrac{e^{-3s}}{s}\left(1 - e^{-2s}\right)$.
+### The idea
+A box = step up at the beginning, step down at the end. A step at $a$: $\dfrac{e^{-as}}{s}$.
 
-**Quick check:** put $s \to 0$: $1 - e^{-2s} \approx 2s$, so $G(0) = 2$, which is the area of the pulse ($1 \times 2$). Option (B) gives −2, so its sign is wrong. (A) and (D) have growing exponentials, which
-belong to pulses before $t = 0$.
+### This question
+$\dfrac{e^{-3s}-e^{-5s}}{s}$. Take out $e^{-3s}$: option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(B)** the sign turned. The great trap: looks nearly right.
+- **(A)**, **(D)** $e^{+}$: would be before time 0.
+
+```remember
+**Check: $s\to0$ gives the area, +2.** (B) gives −2.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2010-q51', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Common Data for Questions 50 and 51: Given $f(t)$ and $g(t)$ as shown below: The Laplace transform of $g(t)$ is'), stem_md = '**Common Data for Questions 50 and 51:** Given $f(t)$ and $g(t)$ as shown below:
@@ -58691,16 +59342,21 @@ belong to pulses before $t = 0$.
 ![f(t): height 1 from 0 to 1. g(t): height 1 from 3 to 5](fig:q-gate2010-q51)
 
 The Laplace transform of $g(t)$ is
-', solution_md = '**Idea used:** build the pulse from two steps. A step that starts at $t = a$ has the transform $\dfrac{e^{-as}}{s}$.
+', solution_md = '**Answer: (C) $\dfrac{e^{-3s}}{s}\left(1 - e^{-2s}\right)$.**
 
-1. $g(t)$ goes up at 3 and down at 5: $g(t) = u(t - 3) - u(t - 5)$.
-2. $G(s) = \dfrac{e^{-3s}}{s} - \dfrac{e^{-5s}}{s}$.
-3. Take $e^{-3s}$ out: $G(s) = \dfrac{e^{-3s}}{s}\left(1 - e^{-2s}\right)$.
+### The idea
+A box = step up at the beginning, step down at the end. A step at $a$: $\dfrac{e^{-as}}{s}$.
 
-**Quick check:** put $s \to 0$: $1 - e^{-2s} \approx 2s$, so $G(0) = 2$, which is the area of the pulse ($1 \times 2$). Option (B) gives −2, so its sign is wrong. (A) and (D) have growing exponentials, which
-belong to pulses before $t = 0$.
+### This question
+$\dfrac{e^{-3s}-e^{-5s}}{s}$. Take out $e^{-3s}$: option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(B)** the sign turned. The great trap: looks nearly right.
+- **(A)**, **(D)** $e^{+}$: would be before time 0.
+
+```remember
+**Check: $s\to0$ gives the area, +2.** (B) gives −2.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2010-q51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '51', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -59723,24 +60379,40 @@ and the value of $R_P = 1.25$ MΩ. Then the power loss and $\tan\delta$ of the l
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Let the Laplace transform of a function $f(t)$ which exists for $t 0$ be $F1(s)$ and the Laplace transform of its delayed version $f(t - \tau)$ be $F2(s)$....', 'Let the Laplace transform of a function $f(t)$ which exists for $t > 0$ be $F_1(s)$ and the Laplace transform of its delayed version $f(t - \tau)$ be $F_2(s)$. Let $F_1^*(s)$ be the complex conjugate of
 $F_1(s)$ with the Laplace variable set as $s = \sigma + j\omega$. If $G(s) = \dfrac{F_2(s) \cdot F_1^*(s)}{|F_1(s)|^2}$, then the inverse Laplace transform of $G(s)$ is
-', '**Idea used:** a number times its conjugate is its magnitude squared: $F_1F_1^* = |F_1|^2$. And a delay of $\tau$ multiplies the transform by $e^{-s\tau}$.
+', '**Answer: (B) an ideal delayed impulse $\delta(t - \tau)$.**
 
-1. $F_2(s) = e^{-s\tau}F_1(s)$.
-2. $G(s) = \dfrac{e^{-s\tau}F_1(s)F_1^*(s)}{|F_1(s)|^2} = e^{-s\tau}$.
-3. The transform of $\delta(t)$ is 1, so $e^{-s\tau}$ is $\delta(t)$ delayed by $\tau$: $\delta(t - \tau)$.
+### The idea
+$F_1$ times its mirror is just $|F_1|^2$: cancels with the bottom. What is left is only the trace of the delay.
 
-**Answer: (B).**
+### This question
+$G = e^{-s\tau}$: option **(B)**.
+
+### Why not the others
+- **(A)** forgets the delay. The great trap.
+- **(C)**, **(D)** a step would need $\dfrac1s$.
+
+```remember
+**1 ↔ δ(t). $e^{-s\tau}$ ↔ δ(t−τ).** So one finds the delay of an echo (radar, phase correlation).
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2011-q29', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Let the Laplace transform of a function $f(t)$ which exists for $t 0$ be $F1(s)$ and the Laplace transform of its delayed version $f(t - \tau)$ be $F2(s)$....'), stem_md = 'Let the Laplace transform of a function $f(t)$ which exists for $t > 0$ be $F_1(s)$ and the Laplace transform of its delayed version $f(t - \tau)$ be $F_2(s)$. Let $F_1^*(s)$ be the complex conjugate of
 $F_1(s)$ with the Laplace variable set as $s = \sigma + j\omega$. If $G(s) = \dfrac{F_2(s) \cdot F_1^*(s)}{|F_1(s)|^2}$, then the inverse Laplace transform of $G(s)$ is
-', solution_md = '**Idea used:** a number times its conjugate is its magnitude squared: $F_1F_1^* = |F_1|^2$. And a delay of $\tau$ multiplies the transform by $e^{-s\tau}$.
+', solution_md = '**Answer: (B) an ideal delayed impulse $\delta(t - \tau)$.**
 
-1. $F_2(s) = e^{-s\tau}F_1(s)$.
-2. $G(s) = \dfrac{e^{-s\tau}F_1(s)F_1^*(s)}{|F_1(s)|^2} = e^{-s\tau}$.
-3. The transform of $\delta(t)$ is 1, so $e^{-s\tau}$ is $\delta(t)$ delayed by $\tau$: $\delta(t - \tau)$.
+### The idea
+$F_1$ times its mirror is just $|F_1|^2$: cancels with the bottom. What is left is only the trace of the delay.
 
-**Answer: (B).**
+### This question
+$G = e^{-s\tau}$: option **(B)**.
+
+### Why not the others
+- **(A)** forgets the delay. The great trap.
+- **(C)**, **(D)** a step would need $\dfrac1s$.
+
+```remember
+**1 ↔ δ(t). $e^{-s\tau}$ ↔ δ(t−τ).** So one finds the delay of an echo (radar, phase correlation).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2011-q29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '29', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -60128,27 +60800,43 @@ relative speed.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The response $h(t)$ of a linear time invariant system to an impulse $\delta(t)$, under initially relaxed condition is $h(t) = e^{-t} + e^{-2t}$. The...', 'The response $h(t)$ of a linear time invariant system to an impulse $\delta(t)$, under initially relaxed condition is $h(t) = e^{-t} + e^{-2t}$. The response of this system for a unit step input $u(t)$ is
-', '**Idea used:** a step is the integral of an impulse. So the step response is the integral of the impulse response from 0 to $t$.
+', '**Answer: (C) $\left(1.5 - e^{-t} - 0.5e^{-2t}\right)u(t)$.**
 
-1. $\displaystyle\int_0^te^{-\tau}d\tau = 1 - e^{-t}$.
-2. $\displaystyle\int_0^te^{-2\tau}d\tau = \dfrac{1}{2}\left(1 - e^{-2t}\right)$.
-3. Add: $1.5 - e^{-t} - 0.5e^{-2t}$ for $t > 0$.
+### The idea
+A step is the sum (integral) of impulses. So the step answer is the integral of the impulse answer.
 
-**Quick check:** at $t = 0$: $1.5 - 1 - 0.5 = 0$, as it must be for a relaxed system without an impulse in the output. (A) gives 3 and (B) gives 2 at $t = 0$, so they are wrong.
+### This question, step by step
+1. $\int_0^te^{-\tau}d\tau = 1-e^{-t}$
+2. $\int_0^te^{-2\tau}d\tau = \tfrac12(1-e^{-2t})$
+3. Sum: option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(B)** the impulse answer once more. The great trap.
+- **(A)**, **(D)** differentiate or mix.
+
+```remember
+**Check the ends:** $t=0$: $1.5-1-0.5 = 0$ ✓. $t\to\infty$: $1+\frac12 = 1.5$ ✓ ($= H(0)$).
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2011-q41', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The response $h(t)$ of a linear time invariant system to an impulse $\delta(t)$, under initially relaxed condition is $h(t) = e^{-t} + e^{-2t}$. The...'), stem_md = 'The response $h(t)$ of a linear time invariant system to an impulse $\delta(t)$, under initially relaxed condition is $h(t) = e^{-t} + e^{-2t}$. The response of this system for a unit step input $u(t)$ is
-', solution_md = '**Idea used:** a step is the integral of an impulse. So the step response is the integral of the impulse response from 0 to $t$.
+', solution_md = '**Answer: (C) $\left(1.5 - e^{-t} - 0.5e^{-2t}\right)u(t)$.**
 
-1. $\displaystyle\int_0^te^{-\tau}d\tau = 1 - e^{-t}$.
-2. $\displaystyle\int_0^te^{-2\tau}d\tau = \dfrac{1}{2}\left(1 - e^{-2t}\right)$.
-3. Add: $1.5 - e^{-t} - 0.5e^{-2t}$ for $t > 0$.
+### The idea
+A step is the sum (integral) of impulses. So the step answer is the integral of the impulse answer.
 
-**Quick check:** at $t = 0$: $1.5 - 1 - 0.5 = 0$, as it must be for a relaxed system without an impulse in the output. (A) gives 3 and (B) gives 2 at $t = 0$, so they are wrong.
+### This question, step by step
+1. $\int_0^te^{-\tau}d\tau = 1-e^{-t}$
+2. $\int_0^te^{-2\tau}d\tau = \tfrac12(1-e^{-2t})$
+3. Sum: option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(B)** the impulse answer once more. The great trap.
+- **(A)**, **(D)** differentiate or mix.
+
+```remember
+**Check the ends:** $t=0$: $1.5-1-0.5 = 0$ ✓. $t\to\infty$: $1+\frac12 = 1.5$ ✓ ($= H(0)$).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2011-q41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '41', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -62040,27 +62728,41 @@ Choose the centre as zero. The two voltage sources then fix the left and the rig
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Let $y[n]$ denote the convolution of $h[n]$ and $g[n]$, where $h[n] = (1/2)^nu[n]$ and $g[n]$ is a causal sequence. If $y[0] = 1$ and $y[1] = 1/2$, then...', 'Let $y[n]$ denote the convolution of $h[n]$ and $g[n]$, where $h[n] = (1/2)^nu[n]$ and $g[n]$ is a causal sequence. If $y[0] = 1$ and $y[1] = 1/2$, then $g[1]$ equals
-', '**Idea used:** write the first two terms of the convolution sum. For causal sequences only a few products are left.
+', '**Answer: (A) 0.**
 
-1. $h[0] = 1$ and $h[1] = \frac{1}{2}$.
-2. $y[0] = h[0]\,g[0] \Rightarrow 1 = 1 \times g[0]$, so $g[0] = 1$.
-3. $y[1] = h[0]\,g[1] + h[1]\,g[0]$.
-4. $\frac{1}{2} = g[1] + \frac{1}{2} \times 1$.
-5. $g[1] = 0$.
+### The idea
+For causal sequences the beginning of a convolution is very short. $y[0]$ has one product, $y[1]$ two.
 
-**Answer: (A) 0.**
+### This question, step by step
+1. $1 = 1\cdot g[0]\Rightarrow g[0] = 1$
+2. $\tfrac12 = 1\cdot g[1]+\tfrac12\cdot1\Rightarrow g[1] = 0$. Option **(A)**.
+
+### Why not the others
+- **(B) ½** forgets that the ½ comes already from $h[1]g[0]$. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+$y[1] = h[0]g[1]+h[1]g[0]$: **the indices always add to 1.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2012-q31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Let $y[n]$ denote the convolution of $h[n]$ and $g[n]$, where $h[n] = (1/2)^nu[n]$ and $g[n]$ is a causal sequence. If $y[0] = 1$ and $y[1] = 1/2$, then...'), stem_md = 'Let $y[n]$ denote the convolution of $h[n]$ and $g[n]$, where $h[n] = (1/2)^nu[n]$ and $g[n]$ is a causal sequence. If $y[0] = 1$ and $y[1] = 1/2$, then $g[1]$ equals
-', solution_md = '**Idea used:** write the first two terms of the convolution sum. For causal sequences only a few products are left.
+', solution_md = '**Answer: (A) 0.**
 
-1. $h[0] = 1$ and $h[1] = \frac{1}{2}$.
-2. $y[0] = h[0]\,g[0] \Rightarrow 1 = 1 \times g[0]$, so $g[0] = 1$.
-3. $y[1] = h[0]\,g[1] + h[1]\,g[0]$.
-4. $\frac{1}{2} = g[1] + \frac{1}{2} \times 1$.
-5. $g[1] = 0$.
+### The idea
+For causal sequences the beginning of a convolution is very short. $y[0]$ has one product, $y[1]$ two.
 
-**Answer: (A) 0.**
+### This question, step by step
+1. $1 = 1\cdot g[0]\Rightarrow g[0] = 1$
+2. $\tfrac12 = 1\cdot g[1]+\tfrac12\cdot1\Rightarrow g[1] = 0$. Option **(A)**.
+
+### Why not the others
+- **(B) ½** forgets that the ½ comes already from $h[1]g[0]$. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+$y[1] = h[0]g[1]+h[1]g[0]$: **the indices always add to 1.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2012-q31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '31', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -62514,25 +63216,41 @@ where $y$ is the output and $u$ is the input. The system is controllable for
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The Fourier transform of a signal $h(t)$ is $H(j\omega) = (2\cos\omega)(\sin 2\omega)/\omega$. The value of $h(0)$ is', 'The Fourier transform of a signal $h(t)$ is $H(j\omega) = (2\cos\omega)(\sin 2\omega)/\omega$. The value of $h(0)$ is
-', '**Idea used:** $\dfrac{2\sin\omega T}{\omega}$ is the transform of a pulse of height 1 from $-T$ to $T$. Multiplying by $2\cos\omega$ makes two copies, moved by $\pm 1$.
+', '**Answer: (C) 1.**
 
-1. $\dfrac{\sin 2\omega}{\omega}$ is a pulse $p(t)$ of height $\dfrac{1}{2}$ from $-2$ to $2$.
-2. $2\cos\omega = e^{j\omega} + e^{-j\omega}$. So $h(t) = p(t + 1) + p(t - 1)$.
-3. At $t = 0$: $h(0) = p(1) + p(-1)$.
-4. Both 1 and $-1$ lie inside the pulse, so $h(0) = \dfrac{1}{2} + \dfrac{1}{2} = 1$.
+### The idea
+$\dfrac{\sin2\omega}{\omega}$ is a box of height ½ from −2 to 2. The factor $2\cos\omega$ makes two copies, one moved by 1 to the right, one to the left. What lies at $t = 0$?
 
-**Answer: (C) 1.**
+### This question, step by step
+1. Copies: from −1 to 3 and from −3 to 1
+2. Both cover 0: $\tfrac12+\tfrac12 = 1$. Option **(C)**.
+
+### Why not the others
+- **(B) ½** only one copy, or forgets that they overlap. The great trap.
+- **(D)** height taken as 1. **(A)** halved again.
+
+```remember
+$\dfrac{2\sin a\omega}{\omega}$: **height 1.** So $\dfrac{\sin a\omega}\omega$: height ½.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2012-q42', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The Fourier transform of a signal $h(t)$ is $H(j\omega) = (2\cos\omega)(\sin 2\omega)/\omega$. The value of $h(0)$ is'), stem_md = 'The Fourier transform of a signal $h(t)$ is $H(j\omega) = (2\cos\omega)(\sin 2\omega)/\omega$. The value of $h(0)$ is
-', solution_md = '**Idea used:** $\dfrac{2\sin\omega T}{\omega}$ is the transform of a pulse of height 1 from $-T$ to $T$. Multiplying by $2\cos\omega$ makes two copies, moved by $\pm 1$.
+', solution_md = '**Answer: (C) 1.**
 
-1. $\dfrac{\sin 2\omega}{\omega}$ is a pulse $p(t)$ of height $\dfrac{1}{2}$ from $-2$ to $2$.
-2. $2\cos\omega = e^{j\omega} + e^{-j\omega}$. So $h(t) = p(t + 1) + p(t - 1)$.
-3. At $t = 0$: $h(0) = p(1) + p(-1)$.
-4. Both 1 and $-1$ lie inside the pulse, so $h(0) = \dfrac{1}{2} + \dfrac{1}{2} = 1$.
+### The idea
+$\dfrac{\sin2\omega}{\omega}$ is a box of height ½ from −2 to 2. The factor $2\cos\omega$ makes two copies, one moved by 1 to the right, one to the left. What lies at $t = 0$?
 
-**Answer: (C) 1.**
+### This question, step by step
+1. Copies: from −1 to 3 and from −3 to 1
+2. Both cover 0: $\tfrac12+\tfrac12 = 1$. Option **(C)**.
+
+### Why not the others
+- **(B) ½** only one copy, or forgets that they overlap. The great trap.
+- **(D)** height taken as 1. **(A)** halved again.
+
+```remember
+$\dfrac{2\sin a\omega}{\omega}$: **height 1.** So $\dfrac{\sin a\omega}\omega$: height ½.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2012-q42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '42', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -63831,32 +64549,46 @@ Coil 2 Ω, capacitor 1 Ω: $V_2 = 2I$, $V_1 = I$, $V = I = V_2-V_1$. Option **(D
 During certain measurement when the bridge is excited by maximum permissible voltage and the strain gauge resistance is increased by 1% over the nominal value, the output voltage $V_0$ in mV is
 
 ![Bridge fed by Vi between the top and bottom corners. Rs is in the top left arm, R1 top right, R3 bottom left, R2 bottom right. The meter V0 is between the left corner (−) and the right corner (+)](fig:q-gate2013-q26)
-', '**Idea used:** the left side ($R_s$, $R_3$) and the right side ($R_1$, $R_2$) are two voltage dividers. The output is the difference of their middle points.
+', '**Answer: (C) 29.85.**
 
-1. Largest supply: at the nominal value the current is $\dfrac{V_i}{300 + 300} = 20$ mA, so $V_i = 0.02 \times 600 = 12$ V.
-2. Right corner: $12 \times \dfrac{300}{600} = 6$ V.
-3. The gauge becomes $300 \times 1.01 = 303$ Ω. Left corner: $12 \times \dfrac{300}{603} = 5.970$ V.
-4. $V_0 = 6 - 5.970 = 0.02985$ V $= 29.85$ mV.
+### The idea
+Two dividers side by side. At rest both middle points have half the supply. Now one resistor grows by 1%: its middle point shifts a little. The meter shows only this shift.
 
-**Without a calculator:** for a small change, $V_0 \approx \dfrac{V_i}{4} \times \dfrac{\Delta R}{R} = \dfrac{12}{4} \times 0.01 = 30$ mV. The true value is slightly less.
+### This question, step by step
+1. Supply: $0.02\times600 = 12$ V
+2. Right point: 6 V
+3. Left point: $12\times\dfrac{300}{603} = 5.970$ V
+4. 29.85 mV. Option **(C)**.
 
-**Answer: (C) 29.85 mV.**
+### Why not the others
+**(A)** near twice: the trap of $\dfrac{V}{2}\times1\%$ = 60 mV. **(B)**, **(D)** no.
+
+```remember
+$V_0\approx\dfrac{V_i}{4}\times\dfrac{\Delta R}{R}$: $3\times0.01 = 30$ mV. Two gauges: ÷ 2, four: ÷ 1.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2013-q26', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A strain gauge forms one arm of the bridge shown in the figure below and has a nominal resistance without any load as $Rs = 300$ Ω. Other bridge resistances...'), stem_md = 'A strain gauge forms one arm of the bridge shown in the figure below and has a nominal resistance without any load as $R_s = 300$ Ω. Other bridge resistances are $R_1 = R_2 = R_3 = 300$ Ω. The maximum permissible current through the strain gauge is 20 mA.
 During certain measurement when the bridge is excited by maximum permissible voltage and the strain gauge resistance is increased by 1% over the nominal value, the output voltage $V_0$ in mV is
 
 ![Bridge fed by Vi between the top and bottom corners. Rs is in the top left arm, R1 top right, R3 bottom left, R2 bottom right. The meter V0 is between the left corner (−) and the right corner (+)](fig:q-gate2013-q26)
-', solution_md = '**Idea used:** the left side ($R_s$, $R_3$) and the right side ($R_1$, $R_2$) are two voltage dividers. The output is the difference of their middle points.
+', solution_md = '**Answer: (C) 29.85.**
 
-1. Largest supply: at the nominal value the current is $\dfrac{V_i}{300 + 300} = 20$ mA, so $V_i = 0.02 \times 600 = 12$ V.
-2. Right corner: $12 \times \dfrac{300}{600} = 6$ V.
-3. The gauge becomes $300 \times 1.01 = 303$ Ω. Left corner: $12 \times \dfrac{300}{603} = 5.970$ V.
-4. $V_0 = 6 - 5.970 = 0.02985$ V $= 29.85$ mV.
+### The idea
+Two dividers side by side. At rest both middle points have half the supply. Now one resistor grows by 1%: its middle point shifts a little. The meter shows only this shift.
 
-**Without a calculator:** for a small change, $V_0 \approx \dfrac{V_i}{4} \times \dfrac{\Delta R}{R} = \dfrac{12}{4} \times 0.01 = 30$ mV. The true value is slightly less.
+### This question, step by step
+1. Supply: $0.02\times600 = 12$ V
+2. Right point: 6 V
+3. Left point: $12\times\dfrac{300}{603} = 5.970$ V
+4. 29.85 mV. Option **(C)**.
 
-**Answer: (C) 29.85 mV.**
+### Why not the others
+**(A)** near twice: the trap of $\dfrac{V}{2}\times1\%$ = 60 mV. **(B)**, **(D)** no.
+
+```remember
+$V_0\approx\dfrac{V_i}{4}\times\dfrac{\Delta R}{R}$: $3\times0.01 = 30$ mV. Two gauges: ÷ 2, four: ÷ 1.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2013-q26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '26', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -65685,27 +66417,41 @@ Formula in $n$ in the options? **Put $n = 1$, and then $n = 2$.** You need not d
     VALUES (subj, tid, 'Let $g: [0, \infty) \to [0, \infty)$ be a function defined by $g(x) = x - [x]$, where $[x]$ represents the integer part of $x$. (That is, it is the largest...', 'Let $g: [0, \infty) \to [0, \infty)$ be a function defined by $g(x) = x - [x]$, where $[x]$ represents the integer part of $x$. (That is, it is the largest integer which is less than or equal to $x$).
 
 The value of the constant term in the Fourier series expansion of $g(x)$ is _______
-', '**Idea used:** the constant term of a Fourier series is the **average** value over one period.
+', '**Answer: (B) 0.5.**
 
-1. $x - [x]$ is the part after the decimal point. For example $g(2.7) = 0.7$.
-2. It climbs from 0 to 1, then falls back to 0 at each whole number. It is a saw-tooth with period 1.
-3. The area of one tooth (a triangle): $\dfrac{1}{2} \times 1 \times 1 = 0.5$.
-4. Average $= \dfrac{0.5}{1} = 0.5$.
+### The idea
+The constant term is just the **average**. $x-[x]$ is what stands behind the decimal point: climbs from 0 to 1, falls, climbs again. A saw.
 
-**Answer: 0.5.**
+### This question
+Average: 0.5. Option **(B)**.
+
+### Why not the others
+- **(A)** no: it never goes negative.
+- **(C)** the peak. **(D)** no.
+
+```remember
+**a₀: look at the picture, do not integrate.** (In some books the term is written $\frac{a_0}{2}$; the constant itself is still 0.5.)
+```
 ', 'READY', 'NAT', 0.5, 0.5, 2, 'OFFICIAL_KEY', 'gate2014-s1-q26', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Let $g: [0, \infty) \to [0, \infty)$ be a function defined by $g(x) = x - [x]$, where $[x]$ represents the integer part of $x$. (That is, it is the largest...'), stem_md = 'Let $g: [0, \infty) \to [0, \infty)$ be a function defined by $g(x) = x - [x]$, where $[x]$ represents the integer part of $x$. (That is, it is the largest integer which is less than or equal to $x$).
 
 The value of the constant term in the Fourier series expansion of $g(x)$ is _______
-', solution_md = '**Idea used:** the constant term of a Fourier series is the **average** value over one period.
+', solution_md = '**Answer: (B) 0.5.**
 
-1. $x - [x]$ is the part after the decimal point. For example $g(2.7) = 0.7$.
-2. It climbs from 0 to 1, then falls back to 0 at each whole number. It is a saw-tooth with period 1.
-3. The area of one tooth (a triangle): $\dfrac{1}{2} \times 1 \times 1 = 0.5$.
-4. Average $= \dfrac{0.5}{1} = 0.5$.
+### The idea
+The constant term is just the **average**. $x-[x]$ is what stands behind the decimal point: climbs from 0 to 1, falls, climbs again. A saw.
 
-**Answer: 0.5.**
+### This question
+Average: 0.5. Option **(B)**.
+
+### Why not the others
+- **(A)** no: it never goes negative.
+- **(C)** the peak. **(D)** no.
+
+```remember
+**a₀: look at the picture, do not integrate.** (In some books the term is written $\frac{a_0}{2}$; the constant itself is still 0.5.)
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.5, nat_max = 0.5, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s1-q26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q26', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -65825,23 +66571,39 @@ The value of the constant term in the Fourier series expansion of $g(x)$ is ____
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Let $X(z) = \dfrac{1}{1 - z^{-3}}$ be the Z-transform of a causal signal $x[n]$. Then, the values of $x[2]$ and $x[3]$ are', 'Let $X(z) = \dfrac{1}{1 - z^{-3}}$ be the Z-transform of a causal signal $x[n]$. Then, the values of $x[2]$ and $x[3]$ are
-', '**Idea used:** open it as a series: $\dfrac{1}{1 - r} = 1 + r + r^2 + \dots$ with $r = z^{-3}$. The number in front of $z^{-n}$ is $x[n]$.
+', '**Answer: (B) 0 and 1.**
 
-1. $X(z) = 1 + z^{-3} + z^{-6} + z^{-9} + \dots$
-2. There is no $z^{-2}$ term: $x[2] = 0$.
-3. The $z^{-3}$ term has coefficient 1: $x[3] = 1$.
+### The idea
+Open it as a series: $\dfrac{1}{1-r} = 1+r+r^2+\ldots$ with $r = z^{-3}$. The number before $z^{-n}$ is $x[n]$.
 
-**Answer: (B) 0 and 1.**
+### This question
+$1+z^{-3}+z^{-6}+\ldots$: a 1 at every third place. $x[2] = 0$, $x[3] = 1$. Option **(B)**.
+
+### Why not the others
+- **(D)** the step ($z^{-1}$ instead of $z^{-3}$). The great trap.
+- **(A)**, **(C)** no.
+
+```remember
+$\dfrac{1}{1-z^{-N}}$: **a beat every N samples.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s1-q34', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Let $X(z) = \dfrac{1}{1 - z^{-3}}$ be the Z-transform of a causal signal $x[n]$. Then, the values of $x[2]$ and $x[3]$ are'), stem_md = 'Let $X(z) = \dfrac{1}{1 - z^{-3}}$ be the Z-transform of a causal signal $x[n]$. Then, the values of $x[2]$ and $x[3]$ are
-', solution_md = '**Idea used:** open it as a series: $\dfrac{1}{1 - r} = 1 + r + r^2 + \dots$ with $r = z^{-3}$. The number in front of $z^{-n}$ is $x[n]$.
+', solution_md = '**Answer: (B) 0 and 1.**
 
-1. $X(z) = 1 + z^{-3} + z^{-6} + z^{-9} + \dots$
-2. There is no $z^{-2}$ term: $x[2] = 0$.
-3. The $z^{-3}$ term has coefficient 1: $x[3] = 1$.
+### The idea
+Open it as a series: $\dfrac{1}{1-r} = 1+r+r^2+\ldots$ with $r = z^{-3}$. The number before $z^{-n}$ is $x[n]$.
 
-**Answer: (B) 0 and 1.**
+### This question
+$1+z^{-3}+z^{-6}+\ldots$: a 1 at every third place. $x[2] = 0$, $x[3] = 1$. Option **(B)**.
+
+### Why not the others
+- **(D)** the step ($z^{-1}$ instead of $z^{-3}$). The great trap.
+- **(A)**, **(C)** no.
+
+```remember
+$\dfrac{1}{1-z^{-N}}$: **a beat every N samples.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s1-q34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q34', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -68111,14 +68873,21 @@ It has initial conditions $X_1(0) = 1$; $X_2(0) = 0$. The pole locations of the 
 $$\frac{Y(z)}{X(z)} = \frac{1}{N}\left(\frac{1 - z^{-N}}{1 - z^{-1}}\right)$$
 
 where, N represents the number of samples per cycle. The output $y(n)$ of the system under steady state is
-', '**Idea used:** $\dfrac{1 - z^{-N}}{1 - z^{-1}} = 1 + z^{-1} + \dots + z^{-(N-1)}$. So the system gives the **average of the last N samples**.
+', '**Answer: (C) 2.**
 
-1. Signal frequency: $100\pi = 2\pi f$, so $f = 50$ Hz. Samples per cycle: $N = \dfrac{400}{50} = 8$.
-2. The system averages exactly one full cycle.
-3. The average of the sine over a full cycle is 0. The average of the constant 2 is 2.
-4. $y(n) = 2$.
+### The idea
+The system adds the last $N$ samples and divides by $N$: a moving average. If $N$ is just one full round of the sine, hills and valleys cancel. DC stays.
 
-**Answer: (C) 2.**
+### This question
+$N = \dfrac{400}{50} = 8$: one round. Sine → 0, DC → 2. Option **(C)**.
+
+### Why not the others
+- **(A) 0** forgets the DC. The great trap.
+- **(D)** the amplitude. **(B)** no.
+
+```remember
+**Averaging over whole periods kills the hum.** So work digital meters and relays.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s2-q34', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An input signal $x(t) = 2 + 5\sin(100\pi t)$ is sampled with a sampling frequency of 400 Hz and applied to the system whose transfer function is represented...'), stem_md = 'An input signal $x(t) = 2 + 5\sin(100\pi t)$ is sampled with a sampling frequency of 400 Hz and applied to the system whose transfer function is represented by
@@ -68126,14 +68895,21 @@ where, N represents the number of samples per cycle. The output $y(n)$ of the sy
 $$\frac{Y(z)}{X(z)} = \frac{1}{N}\left(\frac{1 - z^{-N}}{1 - z^{-1}}\right)$$
 
 where, N represents the number of samples per cycle. The output $y(n)$ of the system under steady state is
-', solution_md = '**Idea used:** $\dfrac{1 - z^{-N}}{1 - z^{-1}} = 1 + z^{-1} + \dots + z^{-(N-1)}$. So the system gives the **average of the last N samples**.
+', solution_md = '**Answer: (C) 2.**
 
-1. Signal frequency: $100\pi = 2\pi f$, so $f = 50$ Hz. Samples per cycle: $N = \dfrac{400}{50} = 8$.
-2. The system averages exactly one full cycle.
-3. The average of the sine over a full cycle is 0. The average of the constant 2 is 2.
-4. $y(n) = 2$.
+### The idea
+The system adds the last $N$ samples and divides by $N$: a moving average. If $N$ is just one full round of the sine, hills and valleys cancel. DC stays.
 
-**Answer: (C) 2.**
+### This question
+$N = \dfrac{400}{50} = 8$: one round. Sine → 0, DC → 2. Option **(C)**.
+
+### Why not the others
+- **(A) 0** forgets the DC. The great trap.
+- **(D)** the amplitude. **(B)** no.
+
+```remember
+**Averaging over whole periods kills the hum.** So work digital meters and relays.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s2-q34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q34', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -68157,29 +68933,41 @@ where, N represents the number of samples per cycle. The output $y(n)$ of the sy
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A 10 kHz even-symmetric square wave is passed through a bandpass filter with centre frequency at 30 kHz and 3 dB passband of 6 kHz. The filter output is', 'A 10 kHz even-symmetric square wave is passed through a bandpass filter with centre frequency at 30 kHz and 3 dB passband of 6 kHz. The filter output is
-', '**Idea used:** list the harmonics of the square wave, and see which ones pass.
+', '**Answer: (C) a nearly perfect cosine wave at 30 kHz.**
 
-1. A square wave has only odd harmonics: 10, 30, 50, 70 ... kHz.
-2. The filter passes from $30 - 3 = 27$ kHz to $30 + 3 = 33$ kHz. Only the 3rd harmonic (30 kHz) passes.
-3. **Even** symmetry means that the series has only cosine terms.
-4. So the output is a cosine wave at 30 kHz.
+### The idea
+A square wave of 10 kHz is a choir: 10, 30, 50, 70 kHz. The filter lets through only 27 to 33. One voice is left.
 
-**Remember:** even function → cosines; odd function → sines.
+### This question
+30 kHz; and as the wave is even, it is a cosine. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(D)** sine: overlooks *even-symmetric*. The great trap.
+- **(A)** the shape is lost with the other harmonics.
+- **(B)** no: a third of the fundamental remains.
+
+```remember
+**This is how one makes a frequency three times as high** (frequency multiplier).
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s2-q35', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 10 kHz even-symmetric square wave is passed through a bandpass filter with centre frequency at 30 kHz and 3 dB passband of 6 kHz. The filter output is'), stem_md = 'A 10 kHz even-symmetric square wave is passed through a bandpass filter with centre frequency at 30 kHz and 3 dB passband of 6 kHz. The filter output is
-', solution_md = '**Idea used:** list the harmonics of the square wave, and see which ones pass.
+', solution_md = '**Answer: (C) a nearly perfect cosine wave at 30 kHz.**
 
-1. A square wave has only odd harmonics: 10, 30, 50, 70 ... kHz.
-2. The filter passes from $30 - 3 = 27$ kHz to $30 + 3 = 33$ kHz. Only the 3rd harmonic (30 kHz) passes.
-3. **Even** symmetry means that the series has only cosine terms.
-4. So the output is a cosine wave at 30 kHz.
+### The idea
+A square wave of 10 kHz is a choir: 10, 30, 50, 70 kHz. The filter lets through only 27 to 33. One voice is left.
 
-**Remember:** even function → cosines; odd function → sines.
+### This question
+30 kHz; and as the wave is even, it is a cosine. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(D)** sine: overlooks *even-symmetric*. The great trap.
+- **(A)** the shape is lost with the other harmonics.
+- **(B)** no: a third of the fundamental remains.
+
+```remember
+**This is how one makes a frequency three times as high** (frequency multiplier).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s2-q35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q35', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -69910,29 +70698,39 @@ The paper has a **misprint**: with these values the first current is 1.7 A, not 
     VALUES (subj, tid, 'A continuous-time LTI system with system function $H(\omega)$ has the following pole-zero plot. For this system, which of the alternatives is TRUE?', 'A continuous-time LTI system with system function $H(\omega)$ has the following pole-zero plot. For this system, which of the alternatives is TRUE?
 
 ![Pole-zero plot on a circle centred at the origin. Going round: a pole at the upper left and a zero at the upper right at height ω2, a zero at the left and a pole at the right at height ω1, and the same mirrored below the real axis. Every zero faces a pole at the mirror position across the vertical axis](fig:q-gate2014-s3-q33)
-', '**Idea used:** $|H(\omega)|$ = (product of the distances from the point $j\omega$ to the zeros) ÷ (product of the distances to the poles).
+', '**Answer: (D) $|H(\omega)|$ = constant; $-\infty < \omega < \infty$.**
 
-1. In the plot every zero has a pole at its mirror position across the vertical ($j\omega$) axis.
-2. Any point on the $j\omega$ axis is equally far from both of them.
-3. So every distance on top cancels with one below. The magnitude is the same at all frequencies.
+### The idea
+$|H|$ = distances to the zeros ÷ distances to the poles, seen from a point on the vertical axis. If each zero has a pole as its mirror image across this axis, both are equally far. All cancels.
 
-This is an **all-pass** system: it changes only the phase.
+### This question
+**All-pass**: option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+**(A)**, **(B)**, **(C)** expect peaks near the poles. The trap: each peak is just undone by the zero opposite.
+
+```remember
+**All-pass changes only the phase.** Mirror in the $j\omega$ axis: that is its mark. In $z$: mirror at the circle.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s3-q33', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A continuous-time LTI system with system function $H(\omega)$ has the following pole-zero plot. For this system, which of the alternatives is TRUE?'), stem_md = 'A continuous-time LTI system with system function $H(\omega)$ has the following pole-zero plot. For this system, which of the alternatives is TRUE?
 
 ![Pole-zero plot on a circle centred at the origin. Going round: a pole at the upper left and a zero at the upper right at height ω2, a zero at the left and a pole at the right at height ω1, and the same mirrored below the real axis. Every zero faces a pole at the mirror position across the vertical axis](fig:q-gate2014-s3-q33)
-', solution_md = '**Idea used:** $|H(\omega)|$ = (product of the distances from the point $j\omega$ to the zeros) ÷ (product of the distances to the poles).
+', solution_md = '**Answer: (D) $|H(\omega)|$ = constant; $-\infty < \omega < \infty$.**
 
-1. In the plot every zero has a pole at its mirror position across the vertical ($j\omega$) axis.
-2. Any point on the $j\omega$ axis is equally far from both of them.
-3. So every distance on top cancels with one below. The magnitude is the same at all frequencies.
+### The idea
+$|H|$ = distances to the zeros ÷ distances to the poles, seen from a point on the vertical axis. If each zero has a pole as its mirror image across this axis, both are equally far. All cancels.
 
-This is an **all-pass** system: it changes only the phase.
+### This question
+**All-pass**: option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+**(A)**, **(B)**, **(C)** expect peaks near the poles. The trap: each peak is just undone by the zero opposite.
+
+```remember
+**All-pass changes only the phase.** Mirror in the $j\omega$ axis: that is its mark. In $z$: mirror at the circle.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-q33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q33', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -69980,26 +70778,42 @@ This is an **all-pass** system: it changes only the phase.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A sinusoid $x(t)$ of unknown frequency is sampled by an impulse train of period 20 ms. The resulting sample train is next applied to an ideal lowpass filter...', 'A sinusoid $x(t)$ of unknown frequency is sampled by an impulse train of period 20 ms. The resulting sample train is next applied to an ideal lowpass filter with a cutoff at 25 Hz. The filter output is seen to be a sinusoid of frequency 20 Hz. This means
 that $x(t)$ has a frequency of
-', '**Idea used:** sampling makes copies at $|nf_s \pm f|$. The low pass filter keeps the copy below 25 Hz.
+', '**Answer: (C) 30 Hz.**
 
-1. $f_s = \dfrac{1}{20\ \text{ms}} = 50$ Hz.
-2. The copy at 20 Hz must be $|50n - f| = 20$. With $n = 1$: $f = 30$ Hz or $f = 70$ Hz.
-3. Test the options: 10 Hz → 10 Hz stays 10. 60 Hz → $60 - 50 = 10$ Hz. 30 Hz → $50 - 30 = 20$ Hz. 90 Hz → $100 - 90 = 10$ Hz.
-4. Only 30 Hz gives 20 Hz.
+### The idea
+In films wheels seem to turn wrongly: too few pictures. A wave of $f$, sampled at 50 Hz, also shows up at $|50-f|$, $|100-f|$ … What gives 20?
 
-**Answer: (C) 30 Hz.**
+### This question, step by step
+1. $f_s = \dfrac{1}{0.02} = 50$ Hz
+2. $50-30 = 20$ ✓. Option **(C)**.
+
+### Why not the others
+- **(B) 60**: gives 10. The great trap: near.
+- **(A)** gives 10. **(D)** $100-90 = 10$.
+
+```remember
+**Try the options: distance to the nearest multiple of 50.** 70 Hz would also give 20.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s3-q34', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A sinusoid $x(t)$ of unknown frequency is sampled by an impulse train of period 20 ms. The resulting sample train is next applied to an ideal lowpass filter...'), stem_md = 'A sinusoid $x(t)$ of unknown frequency is sampled by an impulse train of period 20 ms. The resulting sample train is next applied to an ideal lowpass filter with a cutoff at 25 Hz. The filter output is seen to be a sinusoid of frequency 20 Hz. This means
 that $x(t)$ has a frequency of
-', solution_md = '**Idea used:** sampling makes copies at $|nf_s \pm f|$. The low pass filter keeps the copy below 25 Hz.
+', solution_md = '**Answer: (C) 30 Hz.**
 
-1. $f_s = \dfrac{1}{20\ \text{ms}} = 50$ Hz.
-2. The copy at 20 Hz must be $|50n - f| = 20$. With $n = 1$: $f = 30$ Hz or $f = 70$ Hz.
-3. Test the options: 10 Hz → 10 Hz stays 10. 60 Hz → $60 - 50 = 10$ Hz. 30 Hz → $50 - 30 = 20$ Hz. 90 Hz → $100 - 90 = 10$ Hz.
-4. Only 30 Hz gives 20 Hz.
+### The idea
+In films wheels seem to turn wrongly: too few pictures. A wave of $f$, sampled at 50 Hz, also shows up at $|50-f|$, $|100-f|$ … What gives 20?
 
-**Answer: (C) 30 Hz.**
+### This question, step by step
+1. $f_s = \dfrac{1}{0.02} = 50$ Hz
+2. $50-30 = 20$ ✓. Option **(C)**.
+
+### Why not the others
+- **(B) 60**: gives 10. The great trap: near.
+- **(A)** gives 10. **(D)** $100-90 = 10$.
+
+```remember
+**Try the options: distance to the nearest multiple of 50.** 70 Hz would also give 20.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-q34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q34', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -70023,25 +70837,39 @@ that $x(t)$ has a frequency of
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A differentiable non constant even function $x(t)$ has a derivative $y(t)$, and their respective Fourier Transforms are $X(\omega)$ and $Y(\omega)$. Which...', 'A differentiable non constant even function $x(t)$ has a derivative $y(t)$, and their respective Fourier Transforms are $X(\omega)$ and $Y(\omega)$. Which of the following statements is TRUE?
-', '**Idea used:** real and even signal → real transform. Real and odd signal → imaginary transform.
+', '**Answer: (B) $X(\omega)$ is real and $Y(\omega)$ is imaginary.**
 
-1. $x(t)$ is even, so $X(\omega)$ is real.
-2. The derivative of an even function is odd (example: $t^2 \to 2t$). So $Y(\omega)$ is imaginary.
+### The idea
+Real and even → transform real. Real and odd → imaginary. And differentiating turns even into odd ($t^2\to2t$, $\cos\to-\sin$).
 
-**Check:** $Y(\omega) = j\omega X(\omega)$. Real times $j$ is imaginary.
+### This question
+Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A)** thinks differentiating changes nothing. The great trap.
+- **(C)**, **(D)** put $x$ on the wrong side.
+
+```remember
+$Y = j\omega X$: **the $j$ does it.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s3-q35', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A differentiable non constant even function $x(t)$ has a derivative $y(t)$, and their respective Fourier Transforms are $X(\omega)$ and $Y(\omega)$. Which...'), stem_md = 'A differentiable non constant even function $x(t)$ has a derivative $y(t)$, and their respective Fourier Transforms are $X(\omega)$ and $Y(\omega)$. Which of the following statements is TRUE?
-', solution_md = '**Idea used:** real and even signal → real transform. Real and odd signal → imaginary transform.
+', solution_md = '**Answer: (B) $X(\omega)$ is real and $Y(\omega)$ is imaginary.**
 
-1. $x(t)$ is even, so $X(\omega)$ is real.
-2. The derivative of an even function is odd (example: $t^2 \to 2t$). So $Y(\omega)$ is imaginary.
+### The idea
+Real and even → transform real. Real and odd → imaginary. And differentiating turns even into odd ($t^2\to2t$, $\cos\to-\sin$).
 
-**Check:** $Y(\omega) = j\omega X(\omega)$. Real times $j$ is imaginary.
+### This question
+Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A)** thinks differentiating changes nothing. The great trap.
+- **(C)**, **(D)** put $x$ on the wrong side.
+
+```remember
+$Y = j\omega X$: **the $j$ does it.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-q35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q35', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -70516,17 +71344,26 @@ respectively, then $P_{max}$ (in pu) is ________.
 ![R(s) goes to a first summer, then 1/s, a second summer, G(s), then a block s, output C(s). C(s) is fed back to the second summer (−). The output of G(s) is fed back to both summers (−)](fig:q-gate2014-s3-q44)
 
 If the desired transfer function of the system is $\dfrac{C(s)}{R(s)} = \dfrac{s}{s^2 + s + 1}$ then $G(s)$ is
-', '**Idea used:** Mason''s rule. One forward path; every loop touches it, so $\dfrac{C}{R} = \dfrac{\text{forward path}}{1 - (\text{sum of loops})}$.
+', '**Answer: (B) $s$.**
 
-1. Forward path: $\dfrac{1}{s} \times G \times s = G$.
-2. Loop through both summers: $-\dfrac{G}{s}$. Loop of G back to the second summer: $-G$. Loop of C back to the second summer: $-sG$.
-3. $\dfrac{C}{R} = \dfrac{G}{1 + \frac{G}{s} + G + sG}$.
-4. Put $G = s$: $\dfrac{s}{1 + 1 + s + s^2} = \dfrac{s}{s^2 + s + 2}$.
-5. The numerator and the shape are the wanted ones. Only the constant differs (2 in place of 1).
+### The idea
+Mason: collect the forward path and three loops, then try the options.
 
-**The misprint:** for exactly $s^2 + s + 1$ the condition becomes $s = 0$, so no $G(s)$ can do it. $G = 1$ gives $\dfrac{s}{s^2 + 2s + 1}$ and $G = 1/s$ gives $\dfrac{s}{2s^2 + s + 1}$, which do not fit either. The official answer is $G(s) = s$.
+### This question, step by step
+1. Forward: $\dfrac1s\cdot G\cdot s = G$
+2. Loops: $-\dfrac Gs$, $-G$, $-sG$
+3. $\dfrac CR = \dfrac{G}{1+\frac Gs+G+sG}$; with $G = s$: $\dfrac{s}{s^2+s+2}$: the wanted shape. Option **(B)**.
 
-**Answer: (B), by the official key.**
+### Why not the others
+**(A)** gives $\dfrac{s}{s^2+2s+1}$, **(C)** $\dfrac{s}{2s^2+s+1}$: further off.
+
+```watchout
+**The question is misprinted.** For exactly $s^2+s+1$ no $G$ exists: with $G = s$ the last number is 2, not 1. The official answer is still $G = s$, for it alone fits the numerator and the $s^2+s$.
+```
+
+```remember
+**All loops touch the path: $\dfrac{P}{1-\Sigma L}$.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2014-s3-q44', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The block diagram of a system is shown in the figure If the desired transfer function of the system is $\dfrac{C(s)}{R(s)} = \dfrac{s}{s^2 + s + 1}$ then...'), stem_md = 'The block diagram of a system is shown in the figure
@@ -70534,17 +71371,26 @@ If the desired transfer function of the system is $\dfrac{C(s)}{R(s)} = \dfrac{s
 ![R(s) goes to a first summer, then 1/s, a second summer, G(s), then a block s, output C(s). C(s) is fed back to the second summer (−). The output of G(s) is fed back to both summers (−)](fig:q-gate2014-s3-q44)
 
 If the desired transfer function of the system is $\dfrac{C(s)}{R(s)} = \dfrac{s}{s^2 + s + 1}$ then $G(s)$ is
-', solution_md = '**Idea used:** Mason''s rule. One forward path; every loop touches it, so $\dfrac{C}{R} = \dfrac{\text{forward path}}{1 - (\text{sum of loops})}$.
+', solution_md = '**Answer: (B) $s$.**
 
-1. Forward path: $\dfrac{1}{s} \times G \times s = G$.
-2. Loop through both summers: $-\dfrac{G}{s}$. Loop of G back to the second summer: $-G$. Loop of C back to the second summer: $-sG$.
-3. $\dfrac{C}{R} = \dfrac{G}{1 + \frac{G}{s} + G + sG}$.
-4. Put $G = s$: $\dfrac{s}{1 + 1 + s + s^2} = \dfrac{s}{s^2 + s + 2}$.
-5. The numerator and the shape are the wanted ones. Only the constant differs (2 in place of 1).
+### The idea
+Mason: collect the forward path and three loops, then try the options.
 
-**The misprint:** for exactly $s^2 + s + 1$ the condition becomes $s = 0$, so no $G(s)$ can do it. $G = 1$ gives $\dfrac{s}{s^2 + 2s + 1}$ and $G = 1/s$ gives $\dfrac{s}{2s^2 + s + 1}$, which do not fit either. The official answer is $G(s) = s$.
+### This question, step by step
+1. Forward: $\dfrac1s\cdot G\cdot s = G$
+2. Loops: $-\dfrac Gs$, $-G$, $-sG$
+3. $\dfrac CR = \dfrac{G}{1+\frac Gs+G+sG}$; with $G = s$: $\dfrac{s}{s^2+s+2}$: the wanted shape. Option **(B)**.
 
-**Answer: (B), by the official key.**
+### Why not the others
+**(A)** gives $\dfrac{s}{s^2+2s+1}$, **(C)** $\dfrac{s}{2s^2+s+1}$: further off.
+
+```watchout
+**The question is misprinted.** For exactly $s^2+s+1$ no $G$ exists: with $G = s$ the last number is 2, not 1. The official answer is still $G = s$, for it alone fits the numerator and the $s^2+s$.
+```
+
+```remember
+**All loops touch the path: $\dfrac{P}{1-\Sigma L}$.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-q44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q44', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -70731,29 +71577,41 @@ The maximum phase angle $\phi_m$ and the corresponding gain $G_m$ respectively, 
     VALUES (subj, tid, 'In the bridge circuit shown, the capacitors are loss free. At balance, the value of capacitance $C1$ in microfarad is .', 'In the bridge circuit shown, the capacitors are loss free. At balance, the value of capacitance $C_1$ in microfarad is _________.
 
 ![Bridge fed by V sin(ωt). Left side: 35 kΩ on top and 105 kΩ below. Right side: C1 on top and 0.1 μF below. The galvanometer G joins the two middle points](fig:q-gate2014-s3-q48)
-', '**Idea used:** at balance the two sides divide the voltage in the same ratio: $\dfrac{Z_{top}}{Z_{bottom}}$ is equal on both sides.
+', '**Answer: (B) 0.3.**
 
-1. Left: $\dfrac{35}{105} = \dfrac{1}{3}$.
-2. Right: capacitor impedance is $\dfrac{1}{\omega C}$, so the ratio is $\dfrac{1/C_1}{1/0.1} = \dfrac{0.1}{C_1}$.
-3. $\dfrac{0.1}{C_1} = \dfrac{1}{3}$, so $C_1 = 0.3$ μF.
+### The idea
+Both sides must divide in the same ratio. Left: top is a third of the bottom. So right too: the top''s **impedance** a third of the bottom''s. With capacitors, a third of the impedance means three times the **capacitance**.
 
-**Trap:** (A) 0.033 comes from treating capacitors like resistors. The smaller impedance needs the **larger** capacitor.
+### This question
+$C_1 = 3\times0.1 = 0.3\ \mu$F. Option **(B)**.
 
-**Answer: 0.3 μF.**
+### Why not the others
+- **(A) 0.033** treats capacitors like resistors. The great trap.
+- **(C)** equal, only for equal resistors. **(D)** a lost zero.
+
+```remember
+$\dfrac{R_1}{R_2} = \dfrac{C_2}{C_1}$: **turned round.** De Sauty''s bridge.
+```
 ', 'READY', 'NAT', 0.3, 0.3, 2, 'OFFICIAL_KEY', 'gate2014-s3-q48', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the bridge circuit shown, the capacitors are loss free. At balance, the value of capacitance $C1$ in microfarad is .'), stem_md = 'In the bridge circuit shown, the capacitors are loss free. At balance, the value of capacitance $C_1$ in microfarad is _________.
 
 ![Bridge fed by V sin(ωt). Left side: 35 kΩ on top and 105 kΩ below. Right side: C1 on top and 0.1 μF below. The galvanometer G joins the two middle points](fig:q-gate2014-s3-q48)
-', solution_md = '**Idea used:** at balance the two sides divide the voltage in the same ratio: $\dfrac{Z_{top}}{Z_{bottom}}$ is equal on both sides.
+', solution_md = '**Answer: (B) 0.3.**
 
-1. Left: $\dfrac{35}{105} = \dfrac{1}{3}$.
-2. Right: capacitor impedance is $\dfrac{1}{\omega C}$, so the ratio is $\dfrac{1/C_1}{1/0.1} = \dfrac{0.1}{C_1}$.
-3. $\dfrac{0.1}{C_1} = \dfrac{1}{3}$, so $C_1 = 0.3$ μF.
+### The idea
+Both sides must divide in the same ratio. Left: top is a third of the bottom. So right too: the top''s **impedance** a third of the bottom''s. With capacitors, a third of the impedance means three times the **capacitance**.
 
-**Trap:** (A) 0.033 comes from treating capacitors like resistors. The smaller impedance needs the **larger** capacitor.
+### This question
+$C_1 = 3\times0.1 = 0.3\ \mu$F. Option **(B)**.
 
-**Answer: 0.3 μF.**
+### Why not the others
+- **(A) 0.033** treats capacitors like resistors. The great trap.
+- **(C)** equal, only for equal resistors. **(D)** a lost zero.
+
+```remember
+$\dfrac{R_1}{R_2} = \dfrac{C_2}{C_1}$: **turned round.** De Sauty''s bridge.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.3, nat_max = 0.3, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-q48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q48', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -72561,12 +73419,21 @@ What is the average of the marks obtained by the class in the examination?
 $$sgn(x) = \begin{cases} \dfrac{x}{|x|}; & x \ne 0 \\ 0; & x = 0 \end{cases}$$
 
 The Fourier series expansion of $sgn(\cos(t))$ has
-', '**Idea used:** sgn keeps only the sign. So $sgn(\cos t)$ is a square wave: +1 where the cosine is positive, −1 where it is negative.
+', '**Answer: (D) only cosine terms with odd numbered harmonics.**
 
-1. $\cos t$ is even, so the square wave is even. Even → **only cosine terms**. (A) and (C) are out.
-2. The wave turns upside down after half a period (half-wave symmetry). So → **only odd harmonics**.
+### The idea
+sgn keeps only the sign. So the smooth cosine becomes a square: +1 where it was plus, −1 where it was minus.
 
-**Answer: (D).**
+### This question
+Mirror symmetric like the cosine: only cosines. Turns over after half a period: only odd. Option **(D)**.
+
+### Why not the others
+- **(B)** all harmonics: overlooks the half-wave symmetry. The great trap.
+- **(A)**, **(C)** sines: would be sgn(sin t).
+
+```remember
+$\dfrac4\pi\left(\cos t-\dfrac13\cos3t+\dfrac15\cos5t-\ldots\right)$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2015-s1-q38', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The signum function is given by $$sgn(x) = \begin{cases} \dfrac{x}{|x|}; & x \ne 0 \\ 0; & x = 0 \end{cases}$$ The Fourier series expansion of...'), stem_md = 'The signum function is given by
@@ -72574,12 +73441,21 @@ The Fourier series expansion of $sgn(\cos(t))$ has
 $$sgn(x) = \begin{cases} \dfrac{x}{|x|}; & x \ne 0 \\ 0; & x = 0 \end{cases}$$
 
 The Fourier series expansion of $sgn(\cos(t))$ has
-', solution_md = '**Idea used:** sgn keeps only the sign. So $sgn(\cos t)$ is a square wave: +1 where the cosine is positive, −1 where it is negative.
+', solution_md = '**Answer: (D) only cosine terms with odd numbered harmonics.**
 
-1. $\cos t$ is even, so the square wave is even. Even → **only cosine terms**. (A) and (C) are out.
-2. The wave turns upside down after half a period (half-wave symmetry). So → **only odd harmonics**.
+### The idea
+sgn keeps only the sign. So the smooth cosine becomes a square: +1 where it was plus, −1 where it was minus.
 
-**Answer: (D).**
+### This question
+Mirror symmetric like the cosine: only cosines. Turns over after half a period: only odd. Option **(D)**.
+
+### Why not the others
+- **(B)** all harmonics: overlooks the half-wave symmetry. The great trap.
+- **(A)**, **(C)** sines: would be sgn(sin t).
+
+```remember
+$\dfrac4\pi\left(\cos t-\dfrac13\cos3t+\dfrac15\cos5t-\ldots\right)$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q38', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -72605,33 +73481,43 @@ The Fourier series expansion of $sgn(\cos(t))$ has
     VALUES (subj, tid, 'An unbalanced DC Wheatstone bridge is shown in the figure. At what value of $p$ will the magnitude of $V0$ be maximum?', 'An unbalanced DC Wheatstone bridge is shown in the figure. At what value of $p$ will the magnitude of $V_0$ be maximum?
 
 ![Bridge: from the left corner, pR goes up to the top corner and pR goes down to the bottom corner. From the right corner, R(1+x) goes to the top and R to the bottom. V0 is taken between the top and the bottom corner. The battery E is between the left and right corners](fig:q-gate2015-s1-q40)
-', '**Idea used:** each side of the bridge is a divider. Write $V_0$, then find where it is largest as $p$ changes.
+', '**Answer: (A) $\sqrt{1+x}$.**
 
-1. Top corner: $E\dfrac{1 + x}{p + 1 + x}$. Bottom corner: $E\dfrac{1}{p + 1}$ (measured from the right corner).
-2. Subtract: $V_0 = E\,\dfrac{(1 + x)(p + 1) - (p + 1 + x)}{(p + 1 + x)(p + 1)} = E\,\dfrac{xp}{(p + 1 + x)(p + 1)}$.
-3. Divide top and bottom by $p$: $V_0 = \dfrac{Ex}{p + (2 + x) + \dfrac{1 + x}{p}}$.
-4. This is largest when $p + \dfrac{1 + x}{p}$ is smallest. A sum of the form $p + \dfrac{a}{p}$ is smallest when the two parts are equal: $p^2 = 1 + x$.
-5. $p = \sqrt{1 + x}$.
+### The idea
+If $p$ is tiny, both points sit nearly at the supply: no difference. If $p$ is huge, both sit near zero: no difference either. In between lies the best. A sum *something + number ÷ something* is smallest when both parts are equal.
 
-**Quick check:** for a very small $x$, $p = 1$: four equal arms, the well known best case.
+### This question, step by step
+1. $V_0 = E\left(\dfrac{1+x}{p+1+x}-\dfrac{1}{p+1}\right) = \dfrac{Ex}{p+(2+x)+\frac{1+x}{p}}$
+2. Smallest bottom: $p = \dfrac{1+x}{p}\Rightarrow p = \sqrt{1+x}$. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(B)** is best for **one** divider alone ($p$ = its lower resistor). The great trap.
+- **(C)** upside down. **(D)** wrong sign.
+
+```remember
+**Best is the geometric mean of 1 and 1 + x.** For small $x$: $p = 1$: four equal arms are the most sensitive.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2015-s1-q40', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An unbalanced DC Wheatstone bridge is shown in the figure. At what value of $p$ will the magnitude of $V0$ be maximum?'), stem_md = 'An unbalanced DC Wheatstone bridge is shown in the figure. At what value of $p$ will the magnitude of $V_0$ be maximum?
 
 ![Bridge: from the left corner, pR goes up to the top corner and pR goes down to the bottom corner. From the right corner, R(1+x) goes to the top and R to the bottom. V0 is taken between the top and the bottom corner. The battery E is between the left and right corners](fig:q-gate2015-s1-q40)
-', solution_md = '**Idea used:** each side of the bridge is a divider. Write $V_0$, then find where it is largest as $p$ changes.
+', solution_md = '**Answer: (A) $\sqrt{1+x}$.**
 
-1. Top corner: $E\dfrac{1 + x}{p + 1 + x}$. Bottom corner: $E\dfrac{1}{p + 1}$ (measured from the right corner).
-2. Subtract: $V_0 = E\,\dfrac{(1 + x)(p + 1) - (p + 1 + x)}{(p + 1 + x)(p + 1)} = E\,\dfrac{xp}{(p + 1 + x)(p + 1)}$.
-3. Divide top and bottom by $p$: $V_0 = \dfrac{Ex}{p + (2 + x) + \dfrac{1 + x}{p}}$.
-4. This is largest when $p + \dfrac{1 + x}{p}$ is smallest. A sum of the form $p + \dfrac{a}{p}$ is smallest when the two parts are equal: $p^2 = 1 + x$.
-5. $p = \sqrt{1 + x}$.
+### The idea
+If $p$ is tiny, both points sit nearly at the supply: no difference. If $p$ is huge, both sit near zero: no difference either. In between lies the best. A sum *something + number ÷ something* is smallest when both parts are equal.
 
-**Quick check:** for a very small $x$, $p = 1$: four equal arms, the well known best case.
+### This question, step by step
+1. $V_0 = E\left(\dfrac{1+x}{p+1+x}-\dfrac{1}{p+1}\right) = \dfrac{Ex}{p+(2+x)+\frac{1+x}{p}}$
+2. Smallest bottom: $p = \dfrac{1+x}{p}\Rightarrow p = \sqrt{1+x}$. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(B)** is best for **one** divider alone ($p$ = its lower resistor). The great trap.
+- **(C)** upside down. **(D)** wrong sign.
+
+```remember
+**Best is the geometric mean of 1 and 1 + x.** For small $x$: $p = 1$: four equal arms are the most sensitive.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q40', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -72743,13 +73629,21 @@ respect to 5th harmonic component of voltage is _________.
 $$x[n] = (-0.25)^nu[n] + (0.5)^nu[-n - 1]$$
 
 The region of convergence of its Z-transform would be
-', '**Idea used:** a right-sided part converges **outside** its pole circle. A left-sided part converges **inside** its pole circle. Take the common region.
+', '**Answer: (C) the annular region between the two circles, with radii 0.25 and 0.5.**
 
-1. $(-0.25)^nu[n]$ is right-sided: $|z| > 0.25$.
-2. $(0.5)^nu[-n - 1]$ is left-sided: $|z| < 0.5$.
-3. Common region: $0.25 < |z| < 0.5$, a ring.
+### The idea
+Right-sided part: outside its circle. Left-sided part ($u[-n-1]$): inside its circle. Both must hold.
 
-**Answer: (C).**
+### This question
+$|z|>0.25$ and $|z|<0.5$: a ring. Option **(C)**.
+
+### Why not the others
+- **(A)**, **(B)** look at only one part. The great trap.
+- **(D)** only for finite signals.
+
+```remember
+**The minus in −0.25 does not matter: only the size.** The unit circle is not in the ring: no DTFT.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2015-s1-q45', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider a discrete time signal given by $$x[n] = (-0.25)^nu[n] + (0.5)^nu[-n - 1]$$ The region of convergence of its Z-transform would be'), stem_md = 'Consider a discrete time signal given by
@@ -72757,13 +73651,21 @@ The region of convergence of its Z-transform would be
 $$x[n] = (-0.25)^nu[n] + (0.5)^nu[-n - 1]$$
 
 The region of convergence of its Z-transform would be
-', solution_md = '**Idea used:** a right-sided part converges **outside** its pole circle. A left-sided part converges **inside** its pole circle. Take the common region.
+', solution_md = '**Answer: (C) the annular region between the two circles, with radii 0.25 and 0.5.**
 
-1. $(-0.25)^nu[n]$ is right-sided: $|z| > 0.25$.
-2. $(0.5)^nu[-n - 1]$ is left-sided: $|z| < 0.5$.
-3. Common region: $0.25 < |z| < 0.5$, a ring.
+### The idea
+Right-sided part: outside its circle. Left-sided part ($u[-n-1]$): inside its circle. Both must hold.
 
-**Answer: (C).**
+### This question
+$|z|>0.25$ and $|z|<0.5$: a ring. Option **(C)**.
+
+### Why not the others
+- **(A)**, **(B)** look at only one part. The great trap.
+- **(D)** only for finite signals.
+
+```remember
+**The minus in −0.25 does not matter: only the size.** The unit circle is not in the ring: no DTFT.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q45', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -73358,32 +74260,46 @@ fault occurs at the terminal of the generator. Assuming the input mechanical pow
 is ______.
 
 ![AC source v(t) in series with an 8 V battery, feeding 1 Ω in series with 1 H](fig:q-gate2015-s1-q55)
-', '**Idea used:** work out the DC part and the AC part separately. Total rms = $\sqrt{I_{dc}^2 + I_{ac,rms}^2}$.
+', '**Answer: (B) 10.**
 
-1. DC: the inductor is a short. $I_{dc} = \dfrac{8}{1} = 8$ A.
-2. AC: $\omega = 1$, so $X_L = 1$ Ω. $Z = \sqrt{1^2 + 1^2} = \sqrt2$ Ω.
-3. AC peak: $\dfrac{12}{\sqrt2}$ A. AC rms: $\dfrac{12}{\sqrt2 \times \sqrt2} = 6$ A.
-4. Total: $\sqrt{8^2 + 6^2} = \sqrt{100} = 10$ A.
+### The idea
+Two sources, two frequencies: 0 and 1 rad/s. Reckon each alone (superposition), then join the r.m.s. values like the sides of a right angle.
 
-**Trap:** (C) 14 adds the two rms values directly.
+### This question, step by step
+1. DC: coil is a wire: 8 A
+2. AC: $Z = \sqrt{1+1} = \sqrt2$. R.m.s. $\dfrac{12/\sqrt2}{\sqrt2} = 6$ A
+3. $\sqrt{64+36} = 10$ A. Option **(B)**.
 
-**Answer: 10 A.**
+### Why not the others
+- **(C) 14** adds straight. The great trap.
+- **(D) 16.5** with the peak. **(A)** only DC.
+
+```remember
+**6, 8, 10: the right triangle.** Different frequencies: squares add.
+```
 ', 'READY', 'NAT', 9.9, 10.1, 2, 'OFFICIAL_KEY', 'gate2015-s1-q55', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The circuit shown in the figure has two sources connected in series. The instantaneous voltage of the AC source (in Volt) is given by $v(t) = 12\sin t$. If...'), stem_md = 'The circuit shown in the figure has two sources connected in series. The instantaneous voltage of the AC source (in Volt) is given by $v(t) = 12\sin t$. If the circuit is in steady state, then the rms value of the current (in Ampere) flowing in the circuit
 is ______.
 
 ![AC source v(t) in series with an 8 V battery, feeding 1 Ω in series with 1 H](fig:q-gate2015-s1-q55)
-', solution_md = '**Idea used:** work out the DC part and the AC part separately. Total rms = $\sqrt{I_{dc}^2 + I_{ac,rms}^2}$.
+', solution_md = '**Answer: (B) 10.**
 
-1. DC: the inductor is a short. $I_{dc} = \dfrac{8}{1} = 8$ A.
-2. AC: $\omega = 1$, so $X_L = 1$ Ω. $Z = \sqrt{1^2 + 1^2} = \sqrt2$ Ω.
-3. AC peak: $\dfrac{12}{\sqrt2}$ A. AC rms: $\dfrac{12}{\sqrt2 \times \sqrt2} = 6$ A.
-4. Total: $\sqrt{8^2 + 6^2} = \sqrt{100} = 10$ A.
+### The idea
+Two sources, two frequencies: 0 and 1 rad/s. Reckon each alone (superposition), then join the r.m.s. values like the sides of a right angle.
 
-**Trap:** (C) 14 adds the two rms values directly.
+### This question, step by step
+1. DC: coil is a wire: 8 A
+2. AC: $Z = \sqrt{1+1} = \sqrt2$. R.m.s. $\dfrac{12/\sqrt2}{\sqrt2} = 6$ A
+3. $\sqrt{64+36} = 10$ A. Option **(B)**.
 
-**Answer: 10 A.**
+### Why not the others
+- **(C) 14** adds straight. The great trap.
+- **(D) 16.5** with the peak. **(A)** only DC.
+
+```remember
+**6, 8, 10: the right triangle.** Different frequencies: squares add.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 9.9, nat_max = 10.1, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q55', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -73899,21 +74815,41 @@ kVA) is _______.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The transfer function of a second order real system with a perfectly flat magnitude response of unity has a pole at $(2 - j3)$. List all the poles and zeroes.', 'The transfer function of a second order real system with a perfectly flat magnitude response of unity has a pole at $(2 - j3)$. List all the poles and zeroes.
-', '**Idea used:** two rules. (1) A real system has complex poles in conjugate pairs. (2) A flat magnitude (all-pass) needs a zero at the mirror image of every pole across the $j\omega$ axis.
+', '**Answer: (D) Poles at $(2 \pm j3)$, zeroes at $(-2 \pm j3)$.**
 
-1. Pole at $2 - j3$, so by rule 1 also at $2 + j3$.
-2. Mirror images: change the sign of the real part. Zeros at $-2 - j3$ and $-2 + j3$.
+### The idea
+Two rules. Real system: up-down mirror (conjugates come in pairs). Flat magnitude: left-right mirror (each pole has a zero opposite).
 
-**Answer: (D).**
+### This question, step by step
+1. Pole $2-j3$ → also $2+j3$
+2. Zeros at the mirror places: $-2\pm j3$. Option **(D)**.
+
+### Why not the others
+- **(C)** poles crosswise ($2-j3$, $-2+j3$): not conjugates, system not real. The great trap.
+- **(A)**, **(B)** without mirror zeros not flat.
+
+```remember
+**Up-down: pole with pole. Left-right: pole with zero.** (Poles on the right: unstable if causal, but that is not asked.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2015-s1-q63', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The transfer function of a second order real system with a perfectly flat magnitude response of unity has a pole at $(2 - j3)$. List all the poles and zeroes.'), stem_md = 'The transfer function of a second order real system with a perfectly flat magnitude response of unity has a pole at $(2 - j3)$. List all the poles and zeroes.
-', solution_md = '**Idea used:** two rules. (1) A real system has complex poles in conjugate pairs. (2) A flat magnitude (all-pass) needs a zero at the mirror image of every pole across the $j\omega$ axis.
+', solution_md = '**Answer: (D) Poles at $(2 \pm j3)$, zeroes at $(-2 \pm j3)$.**
 
-1. Pole at $2 - j3$, so by rule 1 also at $2 + j3$.
-2. Mirror images: change the sign of the real part. Zeros at $-2 - j3$ and $-2 + j3$.
+### The idea
+Two rules. Real system: up-down mirror (conjugates come in pairs). Flat magnitude: left-right mirror (each pole has a zero opposite).
 
-**Answer: (D).**
+### This question, step by step
+1. Pole $2-j3$ → also $2+j3$
+2. Zeros at the mirror places: $-2\pm j3$. Option **(D)**.
+
+### Why not the others
+- **(C)** poles crosswise ($2-j3$, $-2+j3$): not conjugates, system not real. The great trap.
+- **(A)**, **(B)** without mirror zeros not flat.
+
+```remember
+**Up-down: pole with pole. Left-right: pole with zero.** (Poles on the right: unstable if causal, but that is not asked.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q63', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -74892,14 +75828,21 @@ The diagonal parts of 1 km at 45° are 0.707 km each. And always compare with th
 $$x(t) = \begin{cases} e^{j10t} & \text{for } |t| \le 1 \\ 0 & \text{for } |t| > 1 \end{cases}$$
 
 Its Fourier Transform is
-', '**Idea used:** the signal is a pulse (1 from −1 to 1) times $e^{j10t}$. Multiplying by $e^{j\omega_0t}$ in time **shifts** the transform by $\omega_0$.
+', '**Answer: (A) $\dfrac{2\sin(\omega - 10)}{\omega - 10}$.**
 
-1. Pulse from −1 to 1: transform $\dfrac{2\sin\omega}{\omega}$.
-2. Put $\omega - 10$ in place of every $\omega$: $\dfrac{2\sin(\omega - 10)}{\omega - 10}$.
+### The idea
+Multiplying by $e^{j10t}$ in time = tuning up: the whole spectrum moves to the right by 10. The box from −1 to 1 has $\dfrac{2\sin\omega}{\omega}$.
 
-**Check:** at $\omega = 10$ the value is 2. Directly: $\int_{-1}^{1}e^{j10t}e^{-j10t}dt = 2$. Correct.
+### This question
+Put $\omega-10$ for **each** $\omega$: option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(C)** only below. The great trap.
+- **(D)** a factor $e^{j\ldots\omega}$ would be a shift in **time**. **(B)** both mixed.
+
+```remember
+**$e^{j\omega_0t}$ in time → shift in frequency. Shift in time → $e^{-j\omega t_0}$ in frequency.** Crosswise.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2015-s2-q39', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider a signal defined by $$x(t) = \begin{cases} e^{j10t} & \text{for } |t| \le 1 \\ 0 & \text{for } |t| 1 \end{cases}$$ Its Fourier Transform is'), stem_md = 'Consider a signal defined by
@@ -74907,14 +75850,21 @@ Its Fourier Transform is
 $$x(t) = \begin{cases} e^{j10t} & \text{for } |t| \le 1 \\ 0 & \text{for } |t| > 1 \end{cases}$$
 
 Its Fourier Transform is
-', solution_md = '**Idea used:** the signal is a pulse (1 from −1 to 1) times $e^{j10t}$. Multiplying by $e^{j\omega_0t}$ in time **shifts** the transform by $\omega_0$.
+', solution_md = '**Answer: (A) $\dfrac{2\sin(\omega - 10)}{\omega - 10}$.**
 
-1. Pulse from −1 to 1: transform $\dfrac{2\sin\omega}{\omega}$.
-2. Put $\omega - 10$ in place of every $\omega$: $\dfrac{2\sin(\omega - 10)}{\omega - 10}$.
+### The idea
+Multiplying by $e^{j10t}$ in time = tuning up: the whole spectrum moves to the right by 10. The box from −1 to 1 has $\dfrac{2\sin\omega}{\omega}$.
 
-**Check:** at $\omega = 10$ the value is 2. Directly: $\int_{-1}^{1}e^{j10t}e^{-j10t}dt = 2$. Correct.
+### This question
+Put $\omega-10$ for **each** $\omega$: option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(C)** only below. The great trap.
+- **(D)** a factor $e^{j\ldots\omega}$ would be a shift in **time**. **(B)** both mixed.
+
+```remember
+**$e^{j\omega_0t}$ in time → shift in frequency. Shift in time → $e^{-j\omega t_0}$ in frequency.** Crosswise.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q39', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -74941,34 +75891,46 @@ Its Fourier Transform is
 terminals is 30 V. The percentage error on the wattmeter reading is _________.
 
 ![Wattmeter with the pressure coil joined on the load side of the current coil, so the pressure coil is directly across the load](fig:q-gate2015-s2-q40)
-', '**Idea used:** the pressure coil is on the load side. So the current coil carries the load current **and** the small pressure coil current. The meter reads the load power plus the loss in the pressure coil.
+', '**Answer: (A) 0.15.**
 
-1. True power: $30 \times 25 \times 0.8 = 600$ W.
-2. Loss in the pressure coil: $\dfrac{30^2}{1000} = 0.9$ W.
-3. Error: $\dfrac{0.9}{600} \times 100 = 0.15\%$ (reads high).
+### The idea
+The pressure coil lies directly at the load. So its own small current also runs through the current coil. The meter counts the load **and** the little that its own pressure coil burns.
 
-**Trap:** (C) 1.04% is the error of the other connection, when the meter also counts the current coil loss: $25^2 \times 0.01 = 6.25$ W.
+### This question, step by step
+1. Load: $30\times25\times0.8 = 600$ W
+2. Pressure coil: $\dfrac{30^2}{1000} = 0.9$ W
+3. $\dfrac{0.9}{600} = 0.15\%$. Option **(A)**.
 
-**Remember:** pressure coil on the load side suits large currents (as here). Pressure coil on the supply side suits small currents.
+### Why not the others
+- **(C) 1.04** is the current coil''s loss (6.25 W): the other connection. The great trap.
+- **(D) 1.19** both. **(B) 0.90** the watts.
 
-**Answer: 0.15%** (official range 0.14 to 0.16).
+```remember
+**Large current: pressure coil on the load side. Small current: on the supply side.** Either way the meter reads a bit too much.
+```
 ', 'READY', 'NAT', 0.14, 0.16, 2, 'OFFICIAL_KEY', 'gate2015-s2-q40', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The coils of a wattmeter have resistances 0.01 Ω and 1000 Ω; their inductances may be neglected. The wattmeter is connected as shown in the figure, to...'), stem_md = 'The coils of a wattmeter have resistances 0.01 Ω and 1000 Ω; their inductances may be neglected. The wattmeter is connected as shown in the figure, to measure the power consumed by a load, which draws 25 A at power factor 0.8. The voltage across the load
 terminals is 30 V. The percentage error on the wattmeter reading is _________.
 
 ![Wattmeter with the pressure coil joined on the load side of the current coil, so the pressure coil is directly across the load](fig:q-gate2015-s2-q40)
-', solution_md = '**Idea used:** the pressure coil is on the load side. So the current coil carries the load current **and** the small pressure coil current. The meter reads the load power plus the loss in the pressure coil.
+', solution_md = '**Answer: (A) 0.15.**
 
-1. True power: $30 \times 25 \times 0.8 = 600$ W.
-2. Loss in the pressure coil: $\dfrac{30^2}{1000} = 0.9$ W.
-3. Error: $\dfrac{0.9}{600} \times 100 = 0.15\%$ (reads high).
+### The idea
+The pressure coil lies directly at the load. So its own small current also runs through the current coil. The meter counts the load **and** the little that its own pressure coil burns.
 
-**Trap:** (C) 1.04% is the error of the other connection, when the meter also counts the current coil loss: $25^2 \times 0.01 = 6.25$ W.
+### This question, step by step
+1. Load: $30\times25\times0.8 = 600$ W
+2. Pressure coil: $\dfrac{30^2}{1000} = 0.9$ W
+3. $\dfrac{0.9}{600} = 0.15\%$. Option **(A)**.
 
-**Remember:** pressure coil on the load side suits large currents (as here). Pressure coil on the supply side suits small currents.
+### Why not the others
+- **(C) 1.04** is the current coil''s loss (6.25 W): the other connection. The great trap.
+- **(D) 1.19** both. **(B) 0.90** the watts.
 
-**Answer: 0.15%** (official range 0.14 to 0.16).
+```remember
+**Large current: pressure coil on the load side. Small current: on the supply side.** Either way the meter reads a bit too much.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.14, nat_max = 0.16, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q40', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -75020,25 +75982,41 @@ terminals is 30 V. The percentage error on the wattmeter reading is _________.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'For linear time invariant systems, that are Bounded Input Bounded Output stable, which one of the following statements is TRUE?', 'For linear time invariant systems, that are Bounded Input Bounded Output stable, which one of the following statements is TRUE?
-', '**Idea used:** BIBO stable means: every bounded input gives a bounded output. A unit step is a bounded input.
+', '**Answer: (D) The unit step response will be bounded.**
 
-1. (D) So the step response must be bounded. True.
-2. (A) BIBO needs the impulse response to be **absolutely** integrable. False.
-3. (B) $e^{-t}u(t)$ is stable but never ends. False.
-4. (C) The step response usually settles at a constant (for example $1 - e^{-t}$ goes to 1), so its area is infinite. False.
+### The idea
+BIBO: each bounded input gives a bounded output. The unit step is a bounded input. Finished.
 
-**Answer: (D).**
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(C)** the step answer usually settles at a constant: its area is endless. The great trap.
+- **(A)** BIBO demands just **absolutely** integrable.
+- **(B)** $e^{-t}u(t)$ is stable and never ends.
+
+```remember
+**BIBO ⇔ $\int|h|dt$ finite.** The bars are the important thing.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2015-s2-q44', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For linear time invariant systems, that are Bounded Input Bounded Output stable, which one of the following statements is TRUE?'), stem_md = 'For linear time invariant systems, that are Bounded Input Bounded Output stable, which one of the following statements is TRUE?
-', solution_md = '**Idea used:** BIBO stable means: every bounded input gives a bounded output. A unit step is a bounded input.
+', solution_md = '**Answer: (D) The unit step response will be bounded.**
 
-1. (D) So the step response must be bounded. True.
-2. (A) BIBO needs the impulse response to be **absolutely** integrable. False.
-3. (B) $e^{-t}u(t)$ is stable but never ends. False.
-4. (C) The step response usually settles at a constant (for example $1 - e^{-t}$ goes to 1), so its area is infinite. False.
+### The idea
+BIBO: each bounded input gives a bounded output. The unit step is a bounded input. Finished.
 
-**Answer: (D).**
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(C)** the step answer usually settles at a constant: its area is endless. The great trap.
+- **(A)** BIBO demands just **absolutely** integrable.
+- **(B)** $e^{-t}u(t)$ is stable and never ends.
+
+```remember
+**BIBO ⇔ $\int|h|dt$ finite.** The bars are the important thing.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q44', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -75062,37 +76040,41 @@ terminals is 30 V. The percentage error on the wattmeter reading is _________.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The $z$-Transform of a sequence $x[n]$ is given as $X(z) = 2z + 4 - 4/z + 3/z^2$. If $y[n]$ is the first difference of $x[n]$, then $Y(z)$ is given by', 'The $z$-Transform of a sequence $x[n]$ is given as $X(z) = 2z + 4 - 4/z + 3/z^2$. If $y[n]$ is the first difference of $x[n]$, then $Y(z)$ is given by
-', '**Idea used:** first difference: $y[n] = x[n] - x[n - 1]$. So $Y(z) = X(z) - z^{-1}X(z)$.
+', '**Answer: (A) $2z + 2 - 8/z + 7/z^2 - 3/z^3$.**
 
-1. $z^{-1}X(z) = 2 + 4/z - 4/z^2 + 3/z^3$.
-2. Subtract term by term:
-   - $z$: $2z$
-   - constant: $4 - 2 = 2$
-   - $1/z$: $-4 - 4 = -8$
-   - $1/z^2$: $3 + 4 = 7$
-   - $1/z^3$: $-3$
-3. $Y(z) = 2z + 2 - 8/z + 7/z^2 - 3/z^3$.
+### The idea
+First difference = now minus one step before: $Y = X-z^{-1}X$.
 
-**Quick check:** the first term must stay $2z$ and the last must be $-3/z^3$. Only (A) has both.
+### This question, step by step
+1. $z^{-1}X = 2+4/z-4/z^2+3/z^3$
+2. Constant: $4-2 = 2$. $1/z$: $-4-4 = -8$. $1/z^2$: $3+4 = 7$. $1/z^3$: $-3$. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(C)** the other way (before minus now): all signs turned. The great trap.
+- **(B)**, **(D)** single slips.
+
+```remember
+**Check: $z = 1$ must give 0** (sum of differences): $2+2-8+7-3 = 0$ ✓. (B) gives −6.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2015-s2-q45', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The $z$-Transform of a sequence $x[n]$ is given as $X(z) = 2z + 4 - 4/z + 3/z^2$. If $y[n]$ is the first difference of $x[n]$, then $Y(z)$ is given by'), stem_md = 'The $z$-Transform of a sequence $x[n]$ is given as $X(z) = 2z + 4 - 4/z + 3/z^2$. If $y[n]$ is the first difference of $x[n]$, then $Y(z)$ is given by
-', solution_md = '**Idea used:** first difference: $y[n] = x[n] - x[n - 1]$. So $Y(z) = X(z) - z^{-1}X(z)$.
+', solution_md = '**Answer: (A) $2z + 2 - 8/z + 7/z^2 - 3/z^3$.**
 
-1. $z^{-1}X(z) = 2 + 4/z - 4/z^2 + 3/z^3$.
-2. Subtract term by term:
-   - $z$: $2z$
-   - constant: $4 - 2 = 2$
-   - $1/z$: $-4 - 4 = -8$
-   - $1/z^2$: $3 + 4 = 7$
-   - $1/z^3$: $-3$
-3. $Y(z) = 2z + 2 - 8/z + 7/z^2 - 3/z^3$.
+### The idea
+First difference = now minus one step before: $Y = X-z^{-1}X$.
 
-**Quick check:** the first term must stay $2z$ and the last must be $-3/z^3$. Only (A) has both.
+### This question, step by step
+1. $z^{-1}X = 2+4/z-4/z^2+3/z^3$
+2. Constant: $4-2 = 2$. $1/z$: $-4-4 = -8$. $1/z^2$: $3+4 = 7$. $1/z^3$: $-3$. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(C)** the other way (before minus now): all signs turned. The great trap.
+- **(B)**, **(D)** single slips.
+
+```remember
+**Check: $z = 1$ must give 0** (sum of differences): $2+2-8+7-3 = 0$ ✓. (B) gives −6.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q45', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -76684,33 +77666,39 @@ the transfer function Y(s)/U(s) is given by
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The Laplace Transform of $f(t) = e^{2t}\sin(5t)\,u(t)$ is', 'The Laplace Transform of $f(t) = e^{2t}\sin(5t)\,u(t)$ is
-', '**Idea used:** $\mathcal{L}\{\sin(\omega t)u(t)\} = \dfrac{\omega}{s^2 + \omega^2}$, and multiplying by $e^{at}$ replaces $s$ by $(s - a)$ (shifting in $s$).
+', '**Answer: (A) $\dfrac{5}{s^2 - 4s + 29}$.**
 
-1. $\mathcal{L}\{\sin 5t\} = \dfrac{5}{s^2 + 25}$.
-2. With $e^{2t}$: replace $s$ by $s - 2$: $\dfrac{5}{(s-2)^2 + 25}$.
-3. $(s-2)^2 + 25 = s^2 - 4s + 4 + 25 = s^2 - 4s + 29$.
+### The idea
+First the plain sine: $\dfrac{5}{s^2+25}$. Then $e^{2t}$: put $s-2$ for each $s$.
 
-So $F(s) = \dfrac{5}{s^2 - 4s + 29}$.
+### This question
+$(s-2)^2+25 = s^2-4s+29$. Option **(A)**.
 
-**Without a calculator:** a sine keeps its $\omega$ (here 5) on top, so (C) is out (that is the cosine form). The shift by 2 must
-show up as $-4s$ in the bottom, so (B) and (D) are out.
+### Why not the others
+- **(C)** $s-2$ on top: that is the **cosine**. The great trap.
+- **(B)** 5 instead of 25 and no shift. **(D)** no.
 
-**Answer: (A).**
+```remember
+**Sine: ω above. Cosine: s above.** Growing: $s-2$. Dying: $s+2$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2016-s1-q3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The Laplace Transform of $f(t) = e^{2t}\sin(5t)\,u(t)$ is'), stem_md = 'The Laplace Transform of $f(t) = e^{2t}\sin(5t)\,u(t)$ is
-', solution_md = '**Idea used:** $\mathcal{L}\{\sin(\omega t)u(t)\} = \dfrac{\omega}{s^2 + \omega^2}$, and multiplying by $e^{at}$ replaces $s$ by $(s - a)$ (shifting in $s$).
+', solution_md = '**Answer: (A) $\dfrac{5}{s^2 - 4s + 29}$.**
 
-1. $\mathcal{L}\{\sin 5t\} = \dfrac{5}{s^2 + 25}$.
-2. With $e^{2t}$: replace $s$ by $s - 2$: $\dfrac{5}{(s-2)^2 + 25}$.
-3. $(s-2)^2 + 25 = s^2 - 4s + 4 + 25 = s^2 - 4s + 29$.
+### The idea
+First the plain sine: $\dfrac{5}{s^2+25}$. Then $e^{2t}$: put $s-2$ for each $s$.
 
-So $F(s) = \dfrac{5}{s^2 - 4s + 29}$.
+### This question
+$(s-2)^2+25 = s^2-4s+29$. Option **(A)**.
 
-**Without a calculator:** a sine keeps its $\omega$ (here 5) on top, so (C) is out (that is the cosine form). The shift by 2 must
-show up as $-4s$ in the bottom, so (B) and (D) are out.
+### Why not the others
+- **(C)** $s-2$ on top: that is the **cosine**. The great trap.
+- **(B)** 5 instead of 25 and no shift. **(D)** no.
 
-**Answer: (A).**
+```remember
+**Sine: ω above. Cosine: s above.** Growing: $s-2$. Dying: $s+2$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q3', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -78123,19 +79111,21 @@ $s^2 + 5s + 6$ factors at sight.
 ![X1(jw): triangles of height 0.3 on -1 to 0, 1 on 0 to 1, 0.5 on 1 to 2. X2(jw): the mirror image, 0.5 on -2 to -1, 1 on -1 to 0, 0.3 on 0 to 1](fig:q-gate2016-s1-q34)
 
 Which one of the following statements is TRUE?
-', '**Idea used:** a signal is real only if its spectrum is conjugate-symmetric: $X(-\omega) = X^*(\omega)$. For a real-valued plot like
-these, that means the plot must be **mirror-symmetric** about $\omega = 0$.
+', '**Answer: (C) $x_1(t)$ and $x_2(t)$ are complex but $x_1(t)x_2(t)$ is real.**
 
-1. $X_1$ is not mirror-symmetric (0.3 on the left, 1 and 0.5 on the right), so $x_1(t)$ is **complex**. Same for $X_2$, so $x_2(t)$ is complex.
-2. But $X_2$ is exactly the mirror image of $X_1$: $X_2(\omega) = X_1(-\omega)$.
-3. The conjugate signal $x_1^*(t)$ has spectrum $X_1^*(-\omega)$. Since $X_1$ is real-valued, that is $X_1(-\omega) = X_2(\omega)$.
-   So $x_2(t) = x_1^*(t)$.
-4. Then $x_1(t)\,x_2(t) = x_1(t)\,x_1^*(t) = |x_1(t)|^2$, which is **real** (and never negative).
+### The idea
+A real signal has a spectrum that looks the same left and right. $X_1$ is lopsided: $x_1$ complex. $X_2$ is just its mirror image: then $x_2$ is the conjugate of $x_1$. And a number times its conjugate is real.
 
-**Without a calculator:** "two complex signals whose product is real" is the pattern of a signal times its conjugate, and the
-mirror-image spectra are the clue to it.
+### This question
+$x_1x_2 = |x_1|^2$. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(A)** complex × complex = complex: the great trap, not with conjugates.
+- **(B)** would need mirror symmetry in each. **(D)** no.
+
+```remember
+**Mirror the spectrum = conjugate the signal** (for a real drawn spectrum).
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2016-s1-q34', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Suppose $x1(t)$ and $x2(t)$ have the Fourier transforms as shown below. Which one of the following statements is TRUE?'), stem_md = 'Suppose $x_1(t)$ and $x_2(t)$ have the Fourier transforms as shown below.
@@ -78143,19 +79133,21 @@ mirror-image spectra are the clue to it.
 ![X1(jw): triangles of height 0.3 on -1 to 0, 1 on 0 to 1, 0.5 on 1 to 2. X2(jw): the mirror image, 0.5 on -2 to -1, 1 on -1 to 0, 0.3 on 0 to 1](fig:q-gate2016-s1-q34)
 
 Which one of the following statements is TRUE?
-', solution_md = '**Idea used:** a signal is real only if its spectrum is conjugate-symmetric: $X(-\omega) = X^*(\omega)$. For a real-valued plot like
-these, that means the plot must be **mirror-symmetric** about $\omega = 0$.
+', solution_md = '**Answer: (C) $x_1(t)$ and $x_2(t)$ are complex but $x_1(t)x_2(t)$ is real.**
 
-1. $X_1$ is not mirror-symmetric (0.3 on the left, 1 and 0.5 on the right), so $x_1(t)$ is **complex**. Same for $X_2$, so $x_2(t)$ is complex.
-2. But $X_2$ is exactly the mirror image of $X_1$: $X_2(\omega) = X_1(-\omega)$.
-3. The conjugate signal $x_1^*(t)$ has spectrum $X_1^*(-\omega)$. Since $X_1$ is real-valued, that is $X_1(-\omega) = X_2(\omega)$.
-   So $x_2(t) = x_1^*(t)$.
-4. Then $x_1(t)\,x_2(t) = x_1(t)\,x_1^*(t) = |x_1(t)|^2$, which is **real** (and never negative).
+### The idea
+A real signal has a spectrum that looks the same left and right. $X_1$ is lopsided: $x_1$ complex. $X_2$ is just its mirror image: then $x_2$ is the conjugate of $x_1$. And a number times its conjugate is real.
 
-**Without a calculator:** "two complex signals whose product is real" is the pattern of a signal times its conjugate, and the
-mirror-image spectra are the clue to it.
+### This question
+$x_1x_2 = |x_1|^2$. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(A)** complex × complex = complex: the great trap, not with conjugates.
+- **(B)** would need mirror symmetry in each. **(D)** no.
+
+```remember
+**Mirror the spectrum = conjugate the signal** (for a real drawn spectrum).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q34', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -78219,34 +79211,42 @@ mirror-image spectra are the clue to it.
 A signal $z(t)$ is called eigen-signal of the system $\boldsymbol{T}$, when $\boldsymbol{T}\{z(t)\} = \gamma\,z(t)$, where $\gamma$ is a
 complex number, in general, and is called an eigenvalue of $\boldsymbol{T}$. Suppose the impulse response of the system $\boldsymbol{T}$ is
 real and even. Which of the following statements is TRUE?
-', '**Idea used:** for an LTI system, $e^{j\omega t}$ goes in and $H(j\omega)e^{j\omega t}$ comes out. If $h(t)$ is **real and even**,
-then $H(j\omega)$ is **real and even**: $H(-j\omega) = H(j\omega)$, a plain real number with no phase.
+', '**Answer: (D) $\cos(t)$ and $\sin(t)$ are both eigen-signals with identical eigenvalues.**
 
-1. $\cos t = \tfrac12(e^{jt} + e^{-jt})$. Output: $\tfrac12\big(H(j1)e^{jt} + H(-j1)e^{-jt}\big) = H(j1)\cos t$.
-2. $\sin t = \tfrac{1}{2j}(e^{jt} - e^{-jt})$. Output: $\tfrac{1}{2j}\big(H(j1)e^{jt} - H(-j1)e^{-jt}\big) = H(j1)\sin t$.
-3. Both come out as themselves times the same real number $H(j1)$. Both are eigen-signals with the **same** eigenvalue.
+### The idea
+A sine normally comes out changed in size **and** shifted. Shifted means: no longer the same signal times a number. But if $h$ is real and even, $H(j\omega)$ is a plain real number: no shift. Then sine and cosine come out only larger or smaller.
 
-**Without a calculator:** a real, even impulse response means zero phase shift. A sinusoid then comes out with only its size
-changed and no shift, so $\cos$ stays $\cos$ and $\sin$ stays $\sin$, both scaled by the same gain.
+### This question
+Both have the frequency 1, so both get the same number $H(j1)$. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(B)** different numbers: the great trap. The size depends on frequency, not on whether it is sine or cosine.
+- **(A)**, **(C)** sine is just a shifted cosine; what holds for one holds for the other.
+
+```remember
+**In general only $e^{j\omega t}$ is an eigen-signal.** $h$ even → $H$ real → sine and cosine too.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s1-q35', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The output of a continuous-time, linear time-invariant system is denoted by $\boldsymbol{T}\{x(t)\}$ where $x(t)$ is the input signal. A signal $z(t)$ is...'), stem_md = 'The output of a continuous-time, linear time-invariant system is denoted by $\boldsymbol{T}\{x(t)\}$ where $x(t)$ is the input signal.
 A signal $z(t)$ is called eigen-signal of the system $\boldsymbol{T}$, when $\boldsymbol{T}\{z(t)\} = \gamma\,z(t)$, where $\gamma$ is a
 complex number, in general, and is called an eigenvalue of $\boldsymbol{T}$. Suppose the impulse response of the system $\boldsymbol{T}$ is
 real and even. Which of the following statements is TRUE?
-', solution_md = '**Idea used:** for an LTI system, $e^{j\omega t}$ goes in and $H(j\omega)e^{j\omega t}$ comes out. If $h(t)$ is **real and even**,
-then $H(j\omega)$ is **real and even**: $H(-j\omega) = H(j\omega)$, a plain real number with no phase.
+', solution_md = '**Answer: (D) $\cos(t)$ and $\sin(t)$ are both eigen-signals with identical eigenvalues.**
 
-1. $\cos t = \tfrac12(e^{jt} + e^{-jt})$. Output: $\tfrac12\big(H(j1)e^{jt} + H(-j1)e^{-jt}\big) = H(j1)\cos t$.
-2. $\sin t = \tfrac{1}{2j}(e^{jt} - e^{-jt})$. Output: $\tfrac{1}{2j}\big(H(j1)e^{jt} - H(-j1)e^{-jt}\big) = H(j1)\sin t$.
-3. Both come out as themselves times the same real number $H(j1)$. Both are eigen-signals with the **same** eigenvalue.
+### The idea
+A sine normally comes out changed in size **and** shifted. Shifted means: no longer the same signal times a number. But if $h$ is real and even, $H(j\omega)$ is a plain real number: no shift. Then sine and cosine come out only larger or smaller.
 
-**Without a calculator:** a real, even impulse response means zero phase shift. A sinusoid then comes out with only its size
-changed and no shift, so $\cos$ stays $\cos$ and $\sin$ stays $\sin$, both scaled by the same gain.
+### This question
+Both have the frequency 1, so both get the same number $H(j1)$. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(B)** different numbers: the great trap. The size depends on frequency, not on whether it is sine or cosine.
+- **(A)**, **(C)** sine is just a shifted cosine; what holds for one holds for the other.
+
+```remember
+**In general only $e^{j\omega t}$ is an eigen-signal.** $h$ even → $H$ real → sine and cosine too.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q35', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -80024,24 +81024,40 @@ No impulse at the input and a first-order system → the output cannot jump. Tes
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Suppose the maximum frequency in a band-limited signal $x(t)$ is 5 kHz. Then, the maximum frequency in $x(t)\cos(2000\pi t)$, in kHz, is .', 'Suppose the maximum frequency in a band-limited signal $x(t)$ is 5 kHz. Then, the maximum frequency in $x(t)\cos(2000\pi t)$, in kHz,
 is ________.
-', '**Idea used (modulation):** multiplying by $\cos(2\pi f_c t)$ shifts the spectrum up and down by $f_c$.
+', '**Answer: (B) 6.**
 
-1. $\cos(2000\pi t) = \cos(2\pi \times 1000\,t)$, so $f_c = 1$ kHz.
-2. The spectrum of $x(t)$ covers $-5$ to $+5$ kHz. Shifted by $\pm 1$ kHz it covers $-6$ to $+6$ kHz.
-3. Highest frequency $= 5 + 1 = 6$ kHz.
+### The idea
+Multiplying by a cosine of 1 kHz makes two copies of the spectrum: one moved up by 1, one down by 1.
 
-**Answer: 6 kHz.**
+### This question
+Highest: $5+1 = 6$ kHz. Option **(B)**.
+
+### Why not the others
+- **(D) 7** adds 2: takes 2000π as 2 kHz. The great trap.
+- **(C) 4** the lower copy. **(A)** no shift.
+
+```remember
+$2000\pi t = 2\pi\cdot1000\,t$: **always split off the 2π first.** Tones multiply → frequencies add and subtract.
+```
 ', 'READY', 'NAT', 6, 6, 1, 'OFFICIAL_KEY', 'gate2016-s2-q5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Suppose the maximum frequency in a band-limited signal $x(t)$ is 5 kHz. Then, the maximum frequency in $x(t)\cos(2000\pi t)$, in kHz, is .'), stem_md = 'Suppose the maximum frequency in a band-limited signal $x(t)$ is 5 kHz. Then, the maximum frequency in $x(t)\cos(2000\pi t)$, in kHz,
 is ________.
-', solution_md = '**Idea used (modulation):** multiplying by $\cos(2\pi f_c t)$ shifts the spectrum up and down by $f_c$.
+', solution_md = '**Answer: (B) 6.**
 
-1. $\cos(2000\pi t) = \cos(2\pi \times 1000\,t)$, so $f_c = 1$ kHz.
-2. The spectrum of $x(t)$ covers $-5$ to $+5$ kHz. Shifted by $\pm 1$ kHz it covers $-6$ to $+6$ kHz.
-3. Highest frequency $= 5 + 1 = 6$ kHz.
+### The idea
+Multiplying by a cosine of 1 kHz makes two copies of the spectrum: one moved up by 1, one down by 1.
 
-**Answer: 6 kHz.**
+### This question
+Highest: $5+1 = 6$ kHz. Option **(B)**.
+
+### Why not the others
+- **(D) 7** adds 2: takes 2000π as 2 kHz. The great trap.
+- **(C) 4** the lower copy. **(A)** no shift.
+
+```remember
+$2000\pi t = 2\pi\cdot1000\,t$: **always split off the 2π first.** Tones multiply → frequencies add and subtract.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 6, nat_max = 6, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q5', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -80065,25 +81081,39 @@ is ________.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Let $f(x)$ be a real, periodic function satisfying $f(-x) = -f(x)$. The general form of its Fourier series representation would be', 'Let $f(x)$ be a real, periodic function satisfying $f(-x) = -f(x)$. The general form of its Fourier series representation would be
-', '**Idea used:** $f(-x) = -f(x)$ means $f$ is **odd**. An odd function has no dc term and no cosine terms (they are even); only
-sine terms remain.
+', '**Answer: (B) $f(x) = \sum_{k=1}^{\infty} b_k\sin(kx)$.**
 
-1. $a_0 = 0$ and all $a_k = 0$: (A) and (C) are out.
-2. All sine harmonics may be present in general. (D) keeps only odd harmonics, which needs the extra half-wave symmetry
-   $f(x + T/2) = -f(x)$ that is not given.
+### The idea
+$f(-x) = -f(x)$: turn it round and it stands upside down: **odd**. Odd functions are built only from odd bricks: sines.
 
-**Answer: (B).**
+### This question
+No constant, no cosines, all sines allowed: option **(B)**.
+
+### Why not the others
+- **(D)** only odd harmonics. The great trap: *odd function* is not *odd harmonics*. The second needs half-wave symmetry.
+- **(A)**, **(C)** cosines: even function.
+
+```remember
+**Even → cosine. Odd → sine. Half-wave → only 1, 3, 5.** The saw is odd and has all harmonics.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2016-s2-q10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Let $f(x)$ be a real, periodic function satisfying $f(-x) = -f(x)$. The general form of its Fourier series representation would be'), stem_md = 'Let $f(x)$ be a real, periodic function satisfying $f(-x) = -f(x)$. The general form of its Fourier series representation would be
-', solution_md = '**Idea used:** $f(-x) = -f(x)$ means $f$ is **odd**. An odd function has no dc term and no cosine terms (they are even); only
-sine terms remain.
+', solution_md = '**Answer: (B) $f(x) = \sum_{k=1}^{\infty} b_k\sin(kx)$.**
 
-1. $a_0 = 0$ and all $a_k = 0$: (A) and (C) are out.
-2. All sine harmonics may be present in general. (D) keeps only odd harmonics, which needs the extra half-wave symmetry
-   $f(x + T/2) = -f(x)$ that is not given.
+### The idea
+$f(-x) = -f(x)$: turn it round and it stands upside down: **odd**. Odd functions are built only from odd bricks: sines.
 
-**Answer: (B).**
+### This question
+No constant, no cosines, all sines allowed: option **(B)**.
+
+### Why not the others
+- **(D)** only odd harmonics. The great trap: *odd function* is not *odd harmonics*. The second needs half-wave symmetry.
+- **(A)**, **(C)** cosines: even function.
+
+```remember
+**Even → cosine. Odd → sine. Half-wave → only 1, 3, 5.** The saw is odd and has all harmonics.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q10', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -80962,19 +81992,21 @@ shown in the figure below. In the figure, $h(t) = e^{-2|t|}$ denotes the impulse
 
 For the system shown above, the minimum sampling rate required to sample $y(t)$, so that $y(t)$ can be uniquely reconstructed from
 its samples, is
-', '**Idea used:** multiplying in time = convolving in frequency, and convolution **adds** the bandwidths. A filter can only
-**multiply** the spectrum, so it can never make it wider.
+', '**Answer: (B) $2(B_1 + B_2)$.**
 
-1. $x_1(t)\,x_2(t)$ has spectrum $X_1 * X_2$, spread over $-(B_1 + B_2)$ to $+(B_1 + B_2)$.
-2. $h(t) = e^{-2|t|}$ has $H(\omega) = \dfrac{4}{4 + \omega^2}$. This is non-zero everywhere, but $Y = H \times (X_1 * X_2)$ is still
-   zero wherever $X_1 * X_2$ is zero.
-3. So $y(t)$ is band-limited to $B_1 + B_2$.
-4. Nyquist rate $= 2(B_1 + B_2)$.
+### The idea
+Multiplying signals **adds** their bandwidths. A filter afterwards can only take away or weaken, never widen.
 
-**Without a calculator:** "multiply signals, add bandwidths; filter never widens." Option D is the trap: $H(\omega)$ is not
-band-limited, but that does not matter after multiplying.
+### This question
+$y$ reaches to $B_1+B_2$. Sample twice: option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(D) ∞** the great trap: $e^{-2|t|}$ itself has an endless spectrum. But the filter **multiplies** the spectrum; zero stays zero.
+- **(A)** forgets $B_2$. **(C)** doubles twice.
+
+```remember
+**× in time: widths add. Filter: the narrower wins.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s2-q28', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Let $x1(t) \leftrightarrow X1(\omega)$ and $x2(t) \leftrightarrow X2(\omega)$ be two signals whose Fourier Transforms are as shown in the figure below. In...'), stem_md = 'Let $x_1(t) \leftrightarrow X_1(\omega)$ and $x_2(t) \leftrightarrow X_2(\omega)$ be two signals whose Fourier Transforms are as
@@ -80984,19 +82016,21 @@ shown in the figure below. In the figure, $h(t) = e^{-2|t|}$ denotes the impulse
 
 For the system shown above, the minimum sampling rate required to sample $y(t)$, so that $y(t)$ can be uniquely reconstructed from
 its samples, is
-', solution_md = '**Idea used:** multiplying in time = convolving in frequency, and convolution **adds** the bandwidths. A filter can only
-**multiply** the spectrum, so it can never make it wider.
+', solution_md = '**Answer: (B) $2(B_1 + B_2)$.**
 
-1. $x_1(t)\,x_2(t)$ has spectrum $X_1 * X_2$, spread over $-(B_1 + B_2)$ to $+(B_1 + B_2)$.
-2. $h(t) = e^{-2|t|}$ has $H(\omega) = \dfrac{4}{4 + \omega^2}$. This is non-zero everywhere, but $Y = H \times (X_1 * X_2)$ is still
-   zero wherever $X_1 * X_2$ is zero.
-3. So $y(t)$ is band-limited to $B_1 + B_2$.
-4. Nyquist rate $= 2(B_1 + B_2)$.
+### The idea
+Multiplying signals **adds** their bandwidths. A filter afterwards can only take away or weaken, never widen.
 
-**Without a calculator:** "multiply signals, add bandwidths; filter never widens." Option D is the trap: $H(\omega)$ is not
-band-limited, but that does not matter after multiplying.
+### This question
+$y$ reaches to $B_1+B_2$. Sample twice: option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(D) ∞** the great trap: $e^{-2|t|}$ itself has an endless spectrum. But the filter **multiplies** the spectrum; zero stays zero.
+- **(A)** forgets $B_2$. **(C)** doubles twice.
+
+```remember
+**× in time: widths add. Filter: the narrower wins.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q28', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -82394,32 +83428,40 @@ generator only; 2 forgets the 3 in $3E$.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'An energy meter, having meter constant of 1200 revolutions/kWh, makes 20 revolutions in 30 seconds for a constant load. The load, in kW, is .', 'An energy meter, having meter constant of 1200 revolutions/kWh, makes 20 revolutions in 30 seconds for a constant load. The load,
 in kW, is _____________.
-', '**Idea used:** energy $= \dfrac{\text{revolutions}}{\text{meter constant}}$; power $=$ energy $\div$ time (in hours).
+', '**Answer: (A) 2.**
 
-1. Energy in 30 s $= \dfrac{20}{1200} = \dfrac{1}{60}$ kWh.
-2. 30 s $= \dfrac{1}{120}$ h.
-3. Power $= \dfrac{1/60}{1/120} = 2$ kW.
+### The idea
+1200 turns = 1 kWh. So count how many turns it would make in one hour, and divide.
 
-**Another way:** in one hour the disc would turn $20 \times 120 = 2400$ times, which is $2400/1200 = 2$ kWh per hour, so 2 kW.
+### This question
+20 in 30 s = 2400 in an hour. $\dfrac{2400}{1200} = 2$ kW. Option **(A)**.
 
-**Without a calculator:** two steps of easy division. Slip: 1 kW takes 30 s as 1/60 h.
+### Why not the others
+- **(C) 1** takes 30 s as a minute. The great trap.
+- **(B)** upside down. **(D)** doubled.
 
-**Answer: 2 kW.**
+```remember
+**Seconds → hour: 3600 ÷ 30 = 120.** Turns per hour ÷ constant = kW.
+```
 ', 'READY', 'NAT', 1.9, 2.1, 1, 'OFFICIAL_KEY', 'gate2016-s2-q54', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An energy meter, having meter constant of 1200 revolutions/kWh, makes 20 revolutions in 30 seconds for a constant load. The load, in kW, is .'), stem_md = 'An energy meter, having meter constant of 1200 revolutions/kWh, makes 20 revolutions in 30 seconds for a constant load. The load,
 in kW, is _____________.
-', solution_md = '**Idea used:** energy $= \dfrac{\text{revolutions}}{\text{meter constant}}$; power $=$ energy $\div$ time (in hours).
+', solution_md = '**Answer: (A) 2.**
 
-1. Energy in 30 s $= \dfrac{20}{1200} = \dfrac{1}{60}$ kWh.
-2. 30 s $= \dfrac{1}{120}$ h.
-3. Power $= \dfrac{1/60}{1/120} = 2$ kW.
+### The idea
+1200 turns = 1 kWh. So count how many turns it would make in one hour, and divide.
 
-**Another way:** in one hour the disc would turn $20 \times 120 = 2400$ times, which is $2400/1200 = 2$ kWh per hour, so 2 kW.
+### This question
+20 in 30 s = 2400 in an hour. $\dfrac{2400}{1200} = 2$ kW. Option **(A)**.
 
-**Without a calculator:** two steps of easy division. Slip: 1 kW takes 30 s as 1/60 h.
+### Why not the others
+- **(C) 1** takes 30 s as a minute. The great trap.
+- **(B)** upside down. **(D)** doubled.
 
-**Answer: 2 kW.**
+```remember
+**Seconds → hour: 3600 ÷ 30 = 120.** Turns per hour ÷ constant = kW.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.9, nat_max = 2.1, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q54', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -83117,16 +84159,22 @@ Both must have the **same** bottom, $A$. (A) and (B) have two different ones: ou
 $$\frac{d^2y}{dt^2} + 7\frac{dy}{dt} + 10y(t) = 4x(t) + 5\frac{dx(t)}{dt}$$
 
 where, $x(t)$ and $y(t)$ are the input and output respectively. The impulse response of the system is ($u(t)$ is the unit step function)
-', '**Idea used:** write the transfer function, then partial fractions.
+', '**Answer: (B) $-2e^{-2t}u(t) + 7e^{-5t}u(t)$.**
 
-1. $H(s) = \dfrac{5s + 4}{s^2 + 7s + 10} = \dfrac{5s + 4}{(s + 2)(s + 5)}$.
-2. At $s = -2$: $\dfrac{-10 + 4}{-2 + 5} = \dfrac{-6}{3} = -2$.
-3. At $s = -5$: $\dfrac{-25 + 4}{-5 + 2} = \dfrac{-21}{-3} = 7$.
-4. $h(t) = -2e^{-2t}u(t) + 7e^{-5t}u(t)$.
+### The idea
+Write $H(s)$ from the equation, split it into two simple parts, each gives an $e$.
 
-**Quick way:** $h(0^+) = \lim sH(s) = 5$. $-2 + 7 = 5$ and $7 - 2 = 5$, so (B) or (C). Then one coefficient (step 2) decides.
+### This question, step by step
+1. $H = \dfrac{5s+4}{(s+2)(s+5)}$
+2. At −2: $\dfrac{-6}{3} = -2$
+3. At −5: $\dfrac{-21}{-3} = 7$. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A)** both signs turned. **(D)**, **(C)** the numbers at the wrong $e$. The great trap.
+
+```remember
+**Quick check: $h(0^+)$ = 5** (highest coefficients): $-2+7 = 5$ ✓. Only (B) and (C) pass, (A), (D) give −5. Then one cover-up decides.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2017-s1-q30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Let a causal LTI system be characterized by the following differential equation, with initial rest condition $$\frac{d^2y}{dt^2} + 7\frac{dy}{dt} + 10y(t) =...'), stem_md = 'Let a causal LTI system be characterized by the following differential equation, with initial rest condition
@@ -83134,16 +84182,22 @@ where, $x(t)$ and $y(t)$ are the input and output respectively. The impulse resp
 $$\frac{d^2y}{dt^2} + 7\frac{dy}{dt} + 10y(t) = 4x(t) + 5\frac{dx(t)}{dt}$$
 
 where, $x(t)$ and $y(t)$ are the input and output respectively. The impulse response of the system is ($u(t)$ is the unit step function)
-', solution_md = '**Idea used:** write the transfer function, then partial fractions.
+', solution_md = '**Answer: (B) $-2e^{-2t}u(t) + 7e^{-5t}u(t)$.**
 
-1. $H(s) = \dfrac{5s + 4}{s^2 + 7s + 10} = \dfrac{5s + 4}{(s + 2)(s + 5)}$.
-2. At $s = -2$: $\dfrac{-10 + 4}{-2 + 5} = \dfrac{-6}{3} = -2$.
-3. At $s = -5$: $\dfrac{-25 + 4}{-5 + 2} = \dfrac{-21}{-3} = 7$.
-4. $h(t) = -2e^{-2t}u(t) + 7e^{-5t}u(t)$.
+### The idea
+Write $H(s)$ from the equation, split it into two simple parts, each gives an $e$.
 
-**Quick way:** $h(0^+) = \lim sH(s) = 5$. $-2 + 7 = 5$ and $7 - 2 = 5$, so (B) or (C). Then one coefficient (step 2) decides.
+### This question, step by step
+1. $H = \dfrac{5s+4}{(s+2)(s+5)}$
+2. At −2: $\dfrac{-6}{3} = -2$
+3. At −5: $\dfrac{-21}{-3} = 7$. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A)** both signs turned. **(D)**, **(C)** the numbers at the wrong $e$. The great trap.
+
+```remember
+**Quick check: $h(0^+)$ = 5** (highest coefficients): $-2+7 = 5$ ✓. Only (B) and (C) pass, (A), (D) give −5. Then one cover-up decides.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '30', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -83175,17 +84229,24 @@ be passed through an LTI system with frequency response $H(\omega)$, as given in
 ![Ideal low pass filter: H(ω) = 1 from −5000π to 5000π](fig:q-gate2017-s1-q31)
 
 The Fourier series representation of the output is given as
-', '**Idea used:** find the period and the harmonics of the impulse train. Then keep only those below $5000\pi$.
+', '**Answer: (C) $4000\cos(2000\pi t)$.**
 
-1. The impulses alternate +1, −1. The pattern repeats after two of them: $T = \dfrac{2}{2000} = \dfrac{1}{1000}$ s. $\omega_0 = 2000\pi$.
-2. Coefficients: in one period there is +1 at 0 and −1 at $T/2$: $c_k = \dfrac{1}{T}\left(1 - e^{-jk\pi}\right)$.
-3. Even $k$ (also $k = 0$): 0. Odd $k$: $\dfrac{2}{T} = 2000$.
-4. Harmonics present: $2000\pi$, $6000\pi$, ... Only $2000\pi$ passes the filter.
-5. Output: $2000e^{j2000\pi t} + 2000e^{-j2000\pi t} = 4000\cos(2000\pi t)$.
+### The idea
+Needles, one up, one down, one up … The pattern repeats after **two** needles. And as it turns over after half a period, there are only odd harmonics. The filter lets through only the first.
 
-**Quick elimination:** the average of +1, −1 is zero, so there is no constant: (A) and (B) are out.
+### This question, step by step
+1. $T = \dfrac{2}{2000}$ s: $\omega_0 = 2000\pi$
+2. $c_1 = \dfrac{1}{T}(1+1) = 2000$
+3. Third harmonic $6000\pi$: above 5000π, stopped
+4. $2\times2000\cos(2000\pi t)$. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(D) 2000** forgets that $c_1$ and $c_{-1}$ together give double. The great trap.
+- **(A)**, **(B)** contain DC and $4000\pi$: both even, both zero.
+
+```remember
+$c_k\to$ **cosine of size** $2|c_k|$. Alternating needles: average 0.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2017-s1-q31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Let the signal $$x(t) = \sum{k=-\infty}^{+\infty}(-1)^k\delta\left(t - \frac{k}{2000}\right)$$ be passed through an LTI system with frequency response...'), stem_md = 'Let the signal
@@ -83197,17 +84258,24 @@ be passed through an LTI system with frequency response $H(\omega)$, as given in
 ![Ideal low pass filter: H(ω) = 1 from −5000π to 5000π](fig:q-gate2017-s1-q31)
 
 The Fourier series representation of the output is given as
-', solution_md = '**Idea used:** find the period and the harmonics of the impulse train. Then keep only those below $5000\pi$.
+', solution_md = '**Answer: (C) $4000\cos(2000\pi t)$.**
 
-1. The impulses alternate +1, −1. The pattern repeats after two of them: $T = \dfrac{2}{2000} = \dfrac{1}{1000}$ s. $\omega_0 = 2000\pi$.
-2. Coefficients: in one period there is +1 at 0 and −1 at $T/2$: $c_k = \dfrac{1}{T}\left(1 - e^{-jk\pi}\right)$.
-3. Even $k$ (also $k = 0$): 0. Odd $k$: $\dfrac{2}{T} = 2000$.
-4. Harmonics present: $2000\pi$, $6000\pi$, ... Only $2000\pi$ passes the filter.
-5. Output: $2000e^{j2000\pi t} + 2000e^{-j2000\pi t} = 4000\cos(2000\pi t)$.
+### The idea
+Needles, one up, one down, one up … The pattern repeats after **two** needles. And as it turns over after half a period, there are only odd harmonics. The filter lets through only the first.
 
-**Quick elimination:** the average of +1, −1 is zero, so there is no constant: (A) and (B) are out.
+### This question, step by step
+1. $T = \dfrac{2}{2000}$ s: $\omega_0 = 2000\pi$
+2. $c_1 = \dfrac{1}{T}(1+1) = 2000$
+3. Third harmonic $6000\pi$: above 5000π, stopped
+4. $2\times2000\cos(2000\pi t)$. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(D) 2000** forgets that $c_1$ and $c_{-1}$ together give double. The great trap.
+- **(A)**, **(B)** contain DC and $4000\pi$: both even, both zero.
+
+```remember
+$c_k\to$ **cosine of size** $2|c_k|$. Alternating needles: average 0.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '31', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -83246,31 +84314,45 @@ The Fourier series representation of the output is given as
     VALUES (subj, tid, 'In the system whose signal flow graph is shown in the figure, $U1(s)$ and $U2(s)$ are inputs. The transfer function $\dfrac{Y(s)}{U1(s)}$ is', 'In the system whose signal flow graph is shown in the figure, $U_1(s)$ and $U_2(s)$ are inputs. The transfer function $\dfrac{Y(s)}{U_1(s)}$ is
 
 ![Signal flow graph: U1 to a node with gain 1, then 1/L, 1/s, k1, 1/J, 1/s, then 1 to Y. A branch −R goes back from after the first 1/s to the first node. A branch −k2 goes back from after the second 1/s to the first node. U2 enters with −1 before the second 1/s](fig:q-gate2017-s1-q32)
-', '**Idea used:** put $U_2 = 0$ and use Mason''s rule. (It is a DC motor: U₁ = voltage, U₂ = load torque.)
+', '**Answer: (A) $\dfrac{k_1}{JLs^2 + JRs + k_1k_2}$.**
 
-1. Forward path: $\dfrac{1}{L} \cdot \dfrac{1}{s} \cdot k_1 \cdot \dfrac{1}{J} \cdot \dfrac{1}{s} = \dfrac{k_1}{JLs^2}$.
-2. Loop 1: $-\dfrac{R}{Ls}$. Loop 2: $-\dfrac{k_1k_2}{JLs^2}$. They touch each other and the forward path.
-3. $\dfrac{Y}{U_1} = \dfrac{k_1/JLs^2}{1 + \dfrac{R}{Ls} + \dfrac{k_1k_2}{JLs^2}}$.
-4. Multiply by $JLs^2$: $\dfrac{k_1}{JLs^2 + JRs + k_1k_2}$.
+### The idea
+It is a DC motor in arrows: voltage → current ($L$, $R$) → torque ($k_1$) → speed ($J$) → back EMF ($k_2$). For $\frac{Y}{U_1}$ put the load $U_2 = 0$.
 
-**By elimination:** a transfer function of a linear system can never contain an input, so (C) and (D) are out. With negative feedback all signs are plus, so (B) is out.
+### This question, step by step
+1. Path: $\dfrac{k_1}{JLs^2}$
+2. Loops: $-\dfrac{R}{Ls}$, $-\dfrac{k_1k_2}{JLs^2}$, touching
+3. Times $JLs^2$: option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(C)**, **(D)** keep $U_2$ in the transfer function: never allowed. The great trap; strikes out both at once.
+- **(B)** minus signs: would be unstable, but a motor is stable.
+
+```remember
+**Several inputs: one at a time, the others zero.** All plus below: healthy machine.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2017-s1-q32', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the system whose signal flow graph is shown in the figure, $U1(s)$ and $U2(s)$ are inputs. The transfer function $\dfrac{Y(s)}{U1(s)}$ is'), stem_md = 'In the system whose signal flow graph is shown in the figure, $U_1(s)$ and $U_2(s)$ are inputs. The transfer function $\dfrac{Y(s)}{U_1(s)}$ is
 
 ![Signal flow graph: U1 to a node with gain 1, then 1/L, 1/s, k1, 1/J, 1/s, then 1 to Y. A branch −R goes back from after the first 1/s to the first node. A branch −k2 goes back from after the second 1/s to the first node. U2 enters with −1 before the second 1/s](fig:q-gate2017-s1-q32)
-', solution_md = '**Idea used:** put $U_2 = 0$ and use Mason''s rule. (It is a DC motor: U₁ = voltage, U₂ = load torque.)
+', solution_md = '**Answer: (A) $\dfrac{k_1}{JLs^2 + JRs + k_1k_2}$.**
 
-1. Forward path: $\dfrac{1}{L} \cdot \dfrac{1}{s} \cdot k_1 \cdot \dfrac{1}{J} \cdot \dfrac{1}{s} = \dfrac{k_1}{JLs^2}$.
-2. Loop 1: $-\dfrac{R}{Ls}$. Loop 2: $-\dfrac{k_1k_2}{JLs^2}$. They touch each other and the forward path.
-3. $\dfrac{Y}{U_1} = \dfrac{k_1/JLs^2}{1 + \dfrac{R}{Ls} + \dfrac{k_1k_2}{JLs^2}}$.
-4. Multiply by $JLs^2$: $\dfrac{k_1}{JLs^2 + JRs + k_1k_2}$.
+### The idea
+It is a DC motor in arrows: voltage → current ($L$, $R$) → torque ($k_1$) → speed ($J$) → back EMF ($k_2$). For $\frac{Y}{U_1}$ put the load $U_2 = 0$.
 
-**By elimination:** a transfer function of a linear system can never contain an input, so (C) and (D) are out. With negative feedback all signs are plus, so (B) is out.
+### This question, step by step
+1. Path: $\dfrac{k_1}{JLs^2}$
+2. Loops: $-\dfrac{R}{Ls}$, $-\dfrac{k_1k_2}{JLs^2}$, touching
+3. Times $JLs^2$: option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(C)**, **(D)** keep $U_2$ in the transfer function: never allowed. The great trap; strikes out both at once.
+- **(B)** minus signs: would be unstable, but a motor is stable.
+
+```remember
+**Several inputs: one at a time, the others zero.** All plus below: healthy machine.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '32', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -83393,36 +84475,48 @@ $$y(t) = \begin{bmatrix} 1 & 0 \end{bmatrix}\begin{bmatrix} x_1(t) \\ x_2(t) \en
 moved to position Y, the readings of the watt-meters in watts will be:
 
 ![Three wattmeters W1, W2, W3 in lines R, Y, B. Each pressure coil goes from its own line to a common point. The switch S joins this common point either to the neutral N or to line Y](fig:q-gate2017-s1-q34)
-', '**Idea used:** in position Y all pressure coils are connected to line Y. W₂ then has no voltage. W₁ and W₃ become the well known **two-wattmeter method**.
+', '**Answer: (D) W₁ = W₂ = 0 and W₃ = 1732.**
 
-1. Total power: $3 \times 577.35 = 1732$ W. Power factor: $\dfrac{1732}{3464} = 0.5$, so $\phi = 60^\circ$ lagging.
-2. W₂: voltage from Y to Y = 0. It reads 0.
-3. W₁ and W₃ together must read the total 1732 W.
-4. Line current: $\dfrac{3464}{\sqrt3 \times 400} = 5$ A.
-5. W₁ (voltage $V_{RY}$, current $I_R$): angle $30^\circ + 60^\circ = 90^\circ$. It reads 0.
-6. W₃ (voltage $V_{BY}$, current $I_B$): angle $60^\circ - 30^\circ = 30^\circ$. It reads $400 \times 5 \times \cos30^\circ = 1732$ W.
+### The idea
+With the switch at Y, all pressure coils end at line Y. $W_2$ starts and ends there: no voltage, zero. The other two become the **two-wattmeter method**, and together must show the whole power.
 
-**Remember:** in the two-wattmeter method one meter reads zero exactly at power factor 0.5. For a lagging load it is the meter whose voltage leads its phase voltage (here R, with $V_{RY}$).
+### This question, step by step
+1. Whole: $3\times577.35 = 1732$ W
+2. $\dfrac{1732}{3464} = 0.5$: 60° lagging. So one of the two shows 0
+3. It is the one in R: $\cos(30+60) = 0$. $W_3 = 1732$. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(C)** halves: only at pf 1.
+- **(A)** the wrong one: leading or other sequence. The great trap.
+- **(B)** $W_2$ has no voltage.
+
+```remember
+**First pf 0.5 → one is zero. Then: lagging, RYB, common Y → R is zero.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2017-s1-q34', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The load shown in the figure is supplied by a 400 V (line-to-line), 3-phase source (RYB sequence). The load is balanced and inductive, drawing 3464 VA. When...'), stem_md = 'The load shown in the figure is supplied by a 400 V (line-to-line), 3-phase source (RYB sequence). The load is balanced and inductive, drawing 3464 VA. When the switch S is in position N, the three watt-meters W₁, W₂ and W₃ read 577.35 W each. If the switch is
 moved to position Y, the readings of the watt-meters in watts will be:
 
 ![Three wattmeters W1, W2, W3 in lines R, Y, B. Each pressure coil goes from its own line to a common point. The switch S joins this common point either to the neutral N or to line Y](fig:q-gate2017-s1-q34)
-', solution_md = '**Idea used:** in position Y all pressure coils are connected to line Y. W₂ then has no voltage. W₁ and W₃ become the well known **two-wattmeter method**.
+', solution_md = '**Answer: (D) W₁ = W₂ = 0 and W₃ = 1732.**
 
-1. Total power: $3 \times 577.35 = 1732$ W. Power factor: $\dfrac{1732}{3464} = 0.5$, so $\phi = 60^\circ$ lagging.
-2. W₂: voltage from Y to Y = 0. It reads 0.
-3. W₁ and W₃ together must read the total 1732 W.
-4. Line current: $\dfrac{3464}{\sqrt3 \times 400} = 5$ A.
-5. W₁ (voltage $V_{RY}$, current $I_R$): angle $30^\circ + 60^\circ = 90^\circ$. It reads 0.
-6. W₃ (voltage $V_{BY}$, current $I_B$): angle $60^\circ - 30^\circ = 30^\circ$. It reads $400 \times 5 \times \cos30^\circ = 1732$ W.
+### The idea
+With the switch at Y, all pressure coils end at line Y. $W_2$ starts and ends there: no voltage, zero. The other two become the **two-wattmeter method**, and together must show the whole power.
 
-**Remember:** in the two-wattmeter method one meter reads zero exactly at power factor 0.5. For a lagging load it is the meter whose voltage leads its phase voltage (here R, with $V_{RY}$).
+### This question, step by step
+1. Whole: $3\times577.35 = 1732$ W
+2. $\dfrac{1732}{3464} = 0.5$: 60° lagging. So one of the two shows 0
+3. It is the one in R: $\cos(30+60) = 0$. $W_3 = 1732$. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(C)** halves: only at pf 1.
+- **(A)** the wrong one: leading or other sequence. The great trap.
+- **(B)** $W_2$ has no voltage.
+
+```remember
+**First pf 0.5 → one is zero. Then: lagging, RYB, common Y → R is zero.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '34', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -84425,28 +85519,44 @@ to the DC grid is _______. (Give the answer up to one decimal place.)
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Consider a causal and stable LTI system with rational transfer function $H(z)$, whose corresponding impulse response begins at $n = 0$. Furthermore, $H(1) =...', 'Consider a causal and stable LTI system with rational transfer function $H(z)$, whose corresponding impulse response begins at $n = 0$. Furthermore, $H(1) = \dfrac{5}{4}$. The poles of $H(z)$ are $p_k = \dfrac{1}{\sqrt2}\exp\left(j\dfrac{(2k - 1)\pi}{4}\right)$
 for $k = 1,2,3,4$. The zeros of $H(z)$ are all at $z = 0$. Let $g[n] = j^nh[n]$. The value of $g[8]$ equals ______________. (Give the answer up to three decimal places.)
-', '**Idea used:** the four poles are the four roots of one simple equation. Find $H(z)$, then expand it as a geometric series.
+', '**Answer: (B) 0.098.**
 
-1. For every pole: $p_k^4 = \dfrac{1}{4}e^{j(2k - 1)\pi} = -\dfrac{1}{4}$. So the denominator is $z^4 + \dfrac{1}{4}$.
-2. $H(z) = \dfrac{Kz^4}{z^4 + \frac{1}{4}} = \dfrac{K}{1 + \frac{1}{4}z^{-4}}$.
-3. $H(1) = \dfrac{K}{5/4} = \dfrac{5}{4}$, so $K = \dfrac{25}{16}$.
-4. Series: $H(z) = K\left(1 - \dfrac{1}{4}z^{-4} + \dfrac{1}{16}z^{-8} - \dots\right)$. So $h[8] = \dfrac{25}{16} \times \dfrac{1}{16} = \dfrac{25}{256}$.
-5. $j^8 = 1$, so $g[8] = \dfrac{25}{256} = 0.098$.
+### The idea
+Four poles, evenly spread on a circle: they are the four roots of **one** simple equation $z^4 = -\dfrac14$. So $H = \dfrac{K}{1+\frac14z^{-4}}$.
 
-**Answer: 0.098** (official range 0.09 to 0.1).
+### This question, step by step
+1. $H(1) = \dfrac{K}{1.25} = 1.25\Rightarrow K = 1.5625$
+2. Series: $h[4] = -\dfrac K4$, $h[8] = \dfrac K{16} = 0.0977$
+3. $j^8 = 1$: $g[8] = 0.098$. Option **(B)**.
+
+### Why not the others
+- **(C) 0.391** $= \dfrac K4$: one step too few. The great trap.
+- **(A) 0.063** $= \dfrac1{16}$ without K. **(D)** K itself.
+
+```remember
+**Poles evenly on a circle → $z^N = $ number.** Never multiply the four brackets.
+```
 ', 'READY', 'NAT', 0.09, 0.1, 3, 'OFFICIAL_KEY', 'gate2017-s1-q51', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider a causal and stable LTI system with rational transfer function $H(z)$, whose corresponding impulse response begins at $n = 0$. Furthermore, $H(1) =...'), stem_md = 'Consider a causal and stable LTI system with rational transfer function $H(z)$, whose corresponding impulse response begins at $n = 0$. Furthermore, $H(1) = \dfrac{5}{4}$. The poles of $H(z)$ are $p_k = \dfrac{1}{\sqrt2}\exp\left(j\dfrac{(2k - 1)\pi}{4}\right)$
 for $k = 1,2,3,4$. The zeros of $H(z)$ are all at $z = 0$. Let $g[n] = j^nh[n]$. The value of $g[8]$ equals ______________. (Give the answer up to three decimal places.)
-', solution_md = '**Idea used:** the four poles are the four roots of one simple equation. Find $H(z)$, then expand it as a geometric series.
+', solution_md = '**Answer: (B) 0.098.**
 
-1. For every pole: $p_k^4 = \dfrac{1}{4}e^{j(2k - 1)\pi} = -\dfrac{1}{4}$. So the denominator is $z^4 + \dfrac{1}{4}$.
-2. $H(z) = \dfrac{Kz^4}{z^4 + \frac{1}{4}} = \dfrac{K}{1 + \frac{1}{4}z^{-4}}$.
-3. $H(1) = \dfrac{K}{5/4} = \dfrac{5}{4}$, so $K = \dfrac{25}{16}$.
-4. Series: $H(z) = K\left(1 - \dfrac{1}{4}z^{-4} + \dfrac{1}{16}z^{-8} - \dots\right)$. So $h[8] = \dfrac{25}{16} \times \dfrac{1}{16} = \dfrac{25}{256}$.
-5. $j^8 = 1$, so $g[8] = \dfrac{25}{256} = 0.098$.
+### The idea
+Four poles, evenly spread on a circle: they are the four roots of **one** simple equation $z^4 = -\dfrac14$. So $H = \dfrac{K}{1+\frac14z^{-4}}$.
 
-**Answer: 0.098** (official range 0.09 to 0.1).
+### This question, step by step
+1. $H(1) = \dfrac{K}{1.25} = 1.25\Rightarrow K = 1.5625$
+2. Series: $h[4] = -\dfrac K4$, $h[8] = \dfrac K{16} = 0.0977$
+3. $j^8 = 1$: $g[8] = 0.098$. Option **(B)**.
+
+### Why not the others
+- **(C) 0.391** $= \dfrac K4$: one step too few. The great trap.
+- **(A) 0.063** $= \dfrac1{16}$ without K. **(D)** K itself.
+
+```remember
+**Poles evenly on a circle → $z^N = $ number.** Never multiply the four brackets.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.09, nat_max = 0.1, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '51', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -85502,33 +86612,47 @@ Only powers of ten differ. With **(C)** 1 mF: $b = 0.1$, hardly any effect.
     VALUES (subj, tid, 'The output $y(t)$ of the following system is to be sampled, so as to reconstruct it from its samples uniquely. The required minimum sampling rate is', 'The output $y(t)$ of the following system is to be sampled, so as to reconstruct it from its samples uniquely. The required minimum sampling rate is
 
 ![x(t) with a triangular spectrum from −1000π to 1000π is multiplied by cos(1000πt) and then filtered by h(t) = sin(1500πt)/(πt) to give y(t)](fig:q-gate2017-s2-q31)
-', '**Idea used:** follow the highest frequency through the system. Then sampling rate = 2 × highest frequency.
+', '**Answer: (B) 1500 samples/s.**
 
-1. $x(t)$: up to $1000\pi$ rad/s.
-2. Multiplying by $\cos1000\pi t$ shifts the spectrum by $\pm1000\pi$. Now it goes up to $2000\pi$.
-3. $h(t) = \dfrac{\sin1500\pi t}{\pi t}$ is an ideal low pass filter with cut-off $1500\pi$.
-4. So $y(t)$ goes up to $1500\pi$ rad/s = 750 Hz.
-5. Minimum rate: $2 \times 750 = 1500$ samples/s.
+### The idea
+Follow the highest frequency on its way through the blocks.
 
-**Trap:** (C) forgets the filter.
+### This question, step by step
+1. $x$: up to 1000π
+2. Times cosine: up to 2000π
+3. Low pass: cuts at 1500π
+4. $1500\pi$ = 750 Hz, twice: 1500. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(C) 2000** forgets the filter. The great trap.
+- **(D)** takes 1500 as hertz. **(A)** forgets the cosine.
+
+```remember
+$\dfrac{\sin Wt}{\pi t}$ **= low pass up to W.** Sampled is only what comes out at the end.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2017-s2-q31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The output $y(t)$ of the following system is to be sampled, so as to reconstruct it from its samples uniquely. The required minimum sampling rate is'), stem_md = 'The output $y(t)$ of the following system is to be sampled, so as to reconstruct it from its samples uniquely. The required minimum sampling rate is
 
 ![x(t) with a triangular spectrum from −1000π to 1000π is multiplied by cos(1000πt) and then filtered by h(t) = sin(1500πt)/(πt) to give y(t)](fig:q-gate2017-s2-q31)
-', solution_md = '**Idea used:** follow the highest frequency through the system. Then sampling rate = 2 × highest frequency.
+', solution_md = '**Answer: (B) 1500 samples/s.**
 
-1. $x(t)$: up to $1000\pi$ rad/s.
-2. Multiplying by $\cos1000\pi t$ shifts the spectrum by $\pm1000\pi$. Now it goes up to $2000\pi$.
-3. $h(t) = \dfrac{\sin1500\pi t}{\pi t}$ is an ideal low pass filter with cut-off $1500\pi$.
-4. So $y(t)$ goes up to $1500\pi$ rad/s = 750 Hz.
-5. Minimum rate: $2 \times 750 = 1500$ samples/s.
+### The idea
+Follow the highest frequency on its way through the blocks.
 
-**Trap:** (C) forgets the filter.
+### This question, step by step
+1. $x$: up to 1000π
+2. Times cosine: up to 2000π
+3. Low pass: cuts at 1500π
+4. $1500\pi$ = 750 Hz, twice: 1500. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(C) 2000** forgets the filter. The great trap.
+- **(D)** takes 1500 as hertz. **(A)** forgets the cosine.
+
+```remember
+$\dfrac{\sin Wt}{\pi t}$ **= low pass up to W.** Sampled is only what comes out at the end.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '31', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -85583,16 +86707,23 @@ Only powers of ten differ. With **(C)** 1 mF: $b = 0.1$, hardly any effect.
 ![x(n) goes through h1(n) and h2(n) to give y(n)](fig:q-gate2017-s2-q32)
 
 The input sequence $x(n)$ for which the cascade system produces an output sequence $y(n) = \{\underset{\uparrow}{1}, 2, 1, -1, -2, -1\}$ is
-', '**Idea used:** combine the two systems first. Then find $x$ step by step.
+', '**Answer: (D) $x(n) = \{1, 2, 2, 1\}$.**
 
-1. $(1 - z^{-1})(1 + z^{-1}) = 1 - z^{-2}$. So $y(n) = x(n) - x(n - 2)$.
-2. $x(0) = y(0) = 1$.
-3. $x(1) = y(1) = 2$.
-4. $x(2) = y(2) + x(0) = 1 + 1 = 2$.
-5. $x(3) = y(3) + x(1) = -1 + 2 = 1$.
-6. Check: $y(4) = 0 - x(2) = -2$ and $y(5) = 0 - x(3) = -1$. Correct.
+### The idea
+First melt the two systems into one: $(1-z^{-1})(1+z^{-1}) = 1-z^{-2}$. So $y(n) = x(n)-x(n-2)$. Then find $x$ one after the other.
 
-**Answer: (D).**
+### This question, step by step
+1. $x(0) = 1$, $x(1) = 2$
+2. $x(2) = 1+x(0) = 2$
+3. $x(3) = -1+x(1) = 1$. Option **(D)**.
+
+### Why not the others
+- **(B)**, **(C)** second value 1: but it must be 2.
+- **(A)** $x(2) = 1$: forgets to add $x(0)$. The great trap.
+
+```remember
+**Check by the end:** $y(5) = -x(3) = -1$ ✓. Sum test does not help here: $1-1 = 0$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2017-s2-q32', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A cascade system having the impulse responses $h1(n) = \{\underset{\uparrow}{1}, -1\}$ and $h2(n) = \{\underset{\uparrow}{1}, 1\}$ is shown in the figure...'), stem_md = 'A cascade system having the impulse responses $h_1(n) = \{\underset{\uparrow}{1}, -1\}$ and $h_2(n) = \{\underset{\uparrow}{1}, 1\}$ is shown in the figure below, where symbol ↑ denotes the time origin.
@@ -85600,16 +86731,23 @@ The input sequence $x(n)$ for which the cascade system produces an output sequen
 ![x(n) goes through h1(n) and h2(n) to give y(n)](fig:q-gate2017-s2-q32)
 
 The input sequence $x(n)$ for which the cascade system produces an output sequence $y(n) = \{\underset{\uparrow}{1}, 2, 1, -1, -2, -1\}$ is
-', solution_md = '**Idea used:** combine the two systems first. Then find $x$ step by step.
+', solution_md = '**Answer: (D) $x(n) = \{1, 2, 2, 1\}$.**
 
-1. $(1 - z^{-1})(1 + z^{-1}) = 1 - z^{-2}$. So $y(n) = x(n) - x(n - 2)$.
-2. $x(0) = y(0) = 1$.
-3. $x(1) = y(1) = 2$.
-4. $x(2) = y(2) + x(0) = 1 + 1 = 2$.
-5. $x(3) = y(3) + x(1) = -1 + 2 = 1$.
-6. Check: $y(4) = 0 - x(2) = -2$ and $y(5) = 0 - x(3) = -1$. Correct.
+### The idea
+First melt the two systems into one: $(1-z^{-1})(1+z^{-1}) = 1-z^{-2}$. So $y(n) = x(n)-x(n-2)$. Then find $x$ one after the other.
 
-**Answer: (D).**
+### This question, step by step
+1. $x(0) = 1$, $x(1) = 2$
+2. $x(2) = 1+x(0) = 2$
+3. $x(3) = -1+x(1) = 1$. Option **(D)**.
+
+### Why not the others
+- **(B)**, **(C)** second value 1: but it must be 2.
+- **(A)** $x(2) = 1$: forgets to add $x(0)$. The great trap.
+
+```remember
+**Check by the end:** $y(5) = -x(3) = -1$ ✓. Sum test does not help here: $1-1 = 0$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '32', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -86391,28 +87529,38 @@ If $u(t)$ is a unit step input and $\begin{bmatrix} x_1(0) \\ x_2(0) \end{bmatri
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A 10½ digit timer counter possesses a base clock of frequency 100 MHz. When measuring a particular input, the reading obtained is the same in: (i) Frequency...', 'A 10½ digit timer counter possesses a base clock of frequency 100 MHz. When measuring a particular input, the reading obtained is the same in: (i) Frequency mode of operation with a gating time of one second and (ii) Period mode of operation (in the × 10 ns scale).
 The frequency of the unknown input (reading obtained) in Hz is ______.
-', '**Idea used:** write the reading in both modes.
+', '**Answer: (B) 10000.**
 
-1. Frequency mode: the counter counts input cycles in 1 s. Reading $= f$.
-2. Period mode: the counter counts clock pulses (10 ns each) in one input period. Reading $= \dfrac{1/f}{10^{-8}} = \dfrac{10^8}{f}$.
-3. Equal: $f = \dfrac{10^8}{f}$, so $f^2 = 10^8$ and $f = 10^4$ Hz.
+### The idea
+Frequency mode: how many waves in one second? Reading $f$. Period mode: how many clock ticks in one wave? Reading $\dfrac{10^8}{f}$. A fast signal is large in the first, small in the second. Somewhere they are equal.
 
-**Remember:** below this frequency the period mode gives more digits. Above it, the frequency mode is better.
+### This question
+$f = \dfrac{10^8}{f}\Rightarrow f^2 = 10^8\Rightarrow f = 10^4$ Hz. Option **(B)**.
 
-**Answer: 10000 Hz.**
+### Why not the others
+**(A)**, **(C)**, **(D)** would give two different readings (1000 Hz: 1000 and 100 000). The trap: guessing by feeling; just try the options.
+
+```remember
+**Below this frequency measure the period, above it the frequency:** whichever gives the larger number is finer. $f = \sqrt{f_{clock}\,/\,\text{gate time}}$.
+```
 ', 'READY', 'NAT', 10000, 10000, 2, 'OFFICIAL_KEY', 'gate2017-s2-q47', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 10½ digit timer counter possesses a base clock of frequency 100 MHz. When measuring a particular input, the reading obtained is the same in: (i) Frequency...'), stem_md = 'A 10½ digit timer counter possesses a base clock of frequency 100 MHz. When measuring a particular input, the reading obtained is the same in: (i) Frequency mode of operation with a gating time of one second and (ii) Period mode of operation (in the × 10 ns scale).
 The frequency of the unknown input (reading obtained) in Hz is ______.
-', solution_md = '**Idea used:** write the reading in both modes.
+', solution_md = '**Answer: (B) 10000.**
 
-1. Frequency mode: the counter counts input cycles in 1 s. Reading $= f$.
-2. Period mode: the counter counts clock pulses (10 ns each) in one input period. Reading $= \dfrac{1/f}{10^{-8}} = \dfrac{10^8}{f}$.
-3. Equal: $f = \dfrac{10^8}{f}$, so $f^2 = 10^8$ and $f = 10^4$ Hz.
+### The idea
+Frequency mode: how many waves in one second? Reading $f$. Period mode: how many clock ticks in one wave? Reading $\dfrac{10^8}{f}$. A fast signal is large in the first, small in the second. Somewhere they are equal.
 
-**Remember:** below this frequency the period mode gives more digits. Above it, the frequency mode is better.
+### This question
+$f = \dfrac{10^8}{f}\Rightarrow f^2 = 10^8\Rightarrow f = 10^4$ Hz. Option **(B)**.
 
-**Answer: 10000 Hz.**
+### Why not the others
+**(A)**, **(C)**, **(D)** would give two different readings (1000 Hz: 1000 and 100 000). The trap: guessing by feeling; just try the options.
+
+```remember
+**Below this frequency measure the period, above it the frequency:** whichever gives the larger number is finer. $f = \sqrt{f_{clock}\,/\,\text{gate time}}$.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 10000, nat_max = 10000, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '47', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -87988,24 +89136,40 @@ The initial conditions are such that $x_1(0) < x_2(0) < \infty$. Let $x_{1f} = \
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The Fourier transform of a continuous-time signal $x(t)$ is given by $X(\omega) = \dfrac{1}{(10 + j\omega)^2}$, $-\infty < \omega < \infty$, where $j =...', 'The Fourier transform of a continuous-time signal $x(t)$ is given by $X(\omega) = \dfrac{1}{(10 + j\omega)^2}$, $-\infty < \omega < \infty$, where $j = \sqrt{-1}$ and ω denotes frequency. Then the value of $|\ln x(t)|$ at $t = 1$ is ___________ (up to 1
 decimal place). (ln denotes the logarithm to base e)
-', '**Idea used:** $te^{-at}u(t) \leftrightarrow \dfrac{1}{(a + j\omega)^2}$.
+', '**Answer: (C) 10.0.**
 
-1. $a = 10$: $x(t) = te^{-10t}$ for $t > 0$.
-2. $x(1) = e^{-10}$.
-3. $\ln x(1) = -10$, so $|\ln x(1)| = 10$.
+### The idea
+A double pole at −10 means: $te^{-10t}$. The $t$ in front comes from the square.
 
-**Answer: 10.0** (official range 9.5 to 10.5).
+### This question
+At $t = 1$: $1\cdot e^{-10}$. $|\ln| = 10$. Option **(C)**.
+
+### Why not the others
+- **(D) 20** doubles because of the square. The great trap.
+- **(B) 2.3** $= \ln10$. **(A)** no.
+
+```remember
+$\dfrac{1}{(a+j\omega)^2}\leftrightarrow te^{-at}u(t)$. At $t=1$ the factor $t$ is harmless: chosen on purpose.
+```
 ', 'READY', 'NAT', 9.5, 10.5, 2, 'OFFICIAL_KEY', 'gate2018-q40', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The Fourier transform of a continuous-time signal $x(t)$ is given by $X(\omega) = \dfrac{1}{(10 + j\omega)^2}$, $-\infty < \omega < \infty$, where $j =...'), stem_md = 'The Fourier transform of a continuous-time signal $x(t)$ is given by $X(\omega) = \dfrac{1}{(10 + j\omega)^2}$, $-\infty < \omega < \infty$, where $j = \sqrt{-1}$ and ω denotes frequency. Then the value of $|\ln x(t)|$ at $t = 1$ is ___________ (up to 1
 decimal place). (ln denotes the logarithm to base e)
-', solution_md = '**Idea used:** $te^{-at}u(t) \leftrightarrow \dfrac{1}{(a + j\omega)^2}$.
+', solution_md = '**Answer: (C) 10.0.**
 
-1. $a = 10$: $x(t) = te^{-10t}$ for $t > 0$.
-2. $x(1) = e^{-10}$.
-3. $\ln x(1) = -10$, so $|\ln x(1)| = 10$.
+### The idea
+A double pole at −10 means: $te^{-10t}$. The $t$ in front comes from the square.
 
-**Answer: 10.0** (official range 9.5 to 10.5).
+### This question
+At $t = 1$: $1\cdot e^{-10}$. $|\ln| = 10$. Option **(C)**.
+
+### Why not the others
+- **(D) 20** doubles because of the square. The great trap.
+- **(B) 2.3** $= \ln10$. **(A)** no.
+
+```remember
+$\dfrac{1}{(a+j\omega)^2}\leftrightarrow te^{-at}u(t)$. At $t=1$ the factor $t$ is harmless: chosen on purpose.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 9.5, nat_max = 10.5, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2018-q40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '40', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -89237,17 +90401,21 @@ Who rowed twice?
 $$f(t) = \begin{cases} A\sin t, & 0 \le t \le \pi \\ 0, & \pi < t < 2\pi \end{cases}$$
 
 the Fourier series coefficients $a_1$ and $b_1$ of $f(t)$ are
-', '**Idea used:** this is the half-wave rectified sine. Split it into half of the full sine and half of the full-wave rectified sine.
+', '**Answer: (D) $a_1 = 0;\ b_1 = \dfrac{A}{2}$.**
 
-1. $f(t) = \dfrac{A}{2}\sin t + \dfrac{A}{2}|\sin t|$. Check: for $\sin t > 0$ the sum is $A\sin t$. For $\sin t < 0$ it is 0.
-2. $|\sin t|$ has period π. So it has only DC and even harmonics, nothing at $n = 1$.
-3. So the first harmonic is only $\dfrac{A}{2}\sin t$: $a_1 = 0$, $b_1 = \dfrac{A}{2}$.
+### The idea
+A half-wave = **half of the sine** plus **half of the full-wave** hills. The full-wave hills repeat twice as fast, so they contain nothing of the first harmonic.
 
-**By the formula:** $b_1 = \dfrac{1}{\pi}\displaystyle\int_0^{\pi}A\sin^2t\,dt = \dfrac{A}{\pi} \times \dfrac{\pi}{2} = \dfrac{A}{2}$.
+### This question
+$f = \dfrac A2\sin t+\dfrac A2|\sin t|$: $b_1 = \dfrac A2$, $a_1 = 0$. Option **(D)**.
 
-**Trap:** (C) $\dfrac{A}{\pi}$ is the DC value $a_0$.
+### Why not the others
+- **(C) A/π** is the **average** $a_0$. The great trap.
+- **(A)**, **(B)** cosine: but the wave starts like a sine.
 
-**Answer: (D).**
+```remember
+**Half-wave: DC A/π, first A/2 sin t, then only even ones.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2019-q28', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A periodic function $f(t)$, with a period of 2π, is represented as its Fourier series, $f(t) = a0 + \sum{n=1}^{\infty}an\cos nt + \sum{n=1}^{\infty}bn\sin...'), stem_md = 'A periodic function $f(t)$, with a period of 2π, is represented as its Fourier series, $f(t) = a_0 + \sum_{n=1}^{\infty}a_n\cos nt + \sum_{n=1}^{\infty}b_n\sin nt$. If
@@ -89255,17 +90423,21 @@ the Fourier series coefficients $a_1$ and $b_1$ of $f(t)$ are
 $$f(t) = \begin{cases} A\sin t, & 0 \le t \le \pi \\ 0, & \pi < t < 2\pi \end{cases}$$
 
 the Fourier series coefficients $a_1$ and $b_1$ of $f(t)$ are
-', solution_md = '**Idea used:** this is the half-wave rectified sine. Split it into half of the full sine and half of the full-wave rectified sine.
+', solution_md = '**Answer: (D) $a_1 = 0;\ b_1 = \dfrac{A}{2}$.**
 
-1. $f(t) = \dfrac{A}{2}\sin t + \dfrac{A}{2}|\sin t|$. Check: for $\sin t > 0$ the sum is $A\sin t$. For $\sin t < 0$ it is 0.
-2. $|\sin t|$ has period π. So it has only DC and even harmonics, nothing at $n = 1$.
-3. So the first harmonic is only $\dfrac{A}{2}\sin t$: $a_1 = 0$, $b_1 = \dfrac{A}{2}$.
+### The idea
+A half-wave = **half of the sine** plus **half of the full-wave** hills. The full-wave hills repeat twice as fast, so they contain nothing of the first harmonic.
 
-**By the formula:** $b_1 = \dfrac{1}{\pi}\displaystyle\int_0^{\pi}A\sin^2t\,dt = \dfrac{A}{\pi} \times \dfrac{\pi}{2} = \dfrac{A}{2}$.
+### This question
+$f = \dfrac A2\sin t+\dfrac A2|\sin t|$: $b_1 = \dfrac A2$, $a_1 = 0$. Option **(D)**.
 
-**Trap:** (C) $\dfrac{A}{\pi}$ is the DC value $a_0$.
+### Why not the others
+- **(C) A/π** is the **average** $a_0$. The great trap.
+- **(A)**, **(B)** cosine: but the wave starts like a sine.
 
-**Answer: (D).**
+```remember
+**Half-wave: DC A/π, first A/2 sin t, then only even ones.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2019-q28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '28', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -91114,23 +92286,39 @@ Unity feedback: characteristic equation = **numerator + denominator**. Then $ab 
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Suppose for input $x(t)$ a linear time-invariant system with impulse response $h(t)$ produces output $y(t)$, so that $x(t) h(t) = y(t)$. Further, if $|x(t)|...', 'Suppose for input $x(t)$ a linear time-invariant system with impulse response $h(t)$ produces output $y(t)$, so that $x(t) * h(t) = y(t)$. Further, if $|x(t)| * |h(t)| = z(t)$, which of the following statements is true?
-', '**Idea used:** a sum of absolute values is never smaller than the sum with signs.
+', '**Answer: (C) For all $t$, $z(t) \ge y(t)$.**
 
-1. $y(t) = \displaystyle\int x(\tau)h(t - \tau)\,d\tau$. Some products may be negative and cancel others.
-2. $z(t) = \displaystyle\int|x(\tau)||h(t - \tau)|\,d\tau$. All products are positive. Nothing cancels.
-3. So $z(t) \ge |y(t)| \ge y(t)$ for **every** $t$.
+### The idea
+With signs, plus and minus can cancel each other. Without signs nothing cancels. So the sum of sizes is never less than the sum with signs.
 
-**Answer: (C).**
+### This question
+At every $t$: $z\ge|y|\ge y$. Option **(C)**.
+
+### Why not the others
+- **(D)** *some but not all*: the great trap: there is no $t$ where it fails.
+- **(A)**, **(B)** the wrong way.
+
+```remember
+$\left|\int f\right|\le\int|f|$: **the triangle rule.** Equality if nothing is negative.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2020-q37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Suppose for input $x(t)$ a linear time-invariant system with impulse response $h(t)$ produces output $y(t)$, so that $x(t) h(t) = y(t)$. Further, if $|x(t)|...'), stem_md = 'Suppose for input $x(t)$ a linear time-invariant system with impulse response $h(t)$ produces output $y(t)$, so that $x(t) * h(t) = y(t)$. Further, if $|x(t)| * |h(t)| = z(t)$, which of the following statements is true?
-', solution_md = '**Idea used:** a sum of absolute values is never smaller than the sum with signs.
+', solution_md = '**Answer: (C) For all $t$, $z(t) \ge y(t)$.**
 
-1. $y(t) = \displaystyle\int x(\tau)h(t - \tau)\,d\tau$. Some products may be negative and cancel others.
-2. $z(t) = \displaystyle\int|x(\tau)||h(t - \tau)|\,d\tau$. All products are positive. Nothing cancels.
-3. So $z(t) \ge |y(t)| \ge y(t)$ for **every** $t$.
+### The idea
+With signs, plus and minus can cancel each other. Without signs nothing cancels. So the sum of sizes is never less than the sum with signs.
 
-**Answer: (C).**
+### This question
+At every $t$: $z\ge|y|\ge y$. Option **(C)**.
+
+### Why not the others
+- **(D)** *some but not all*: the great trap: there is no $t$ where it fails.
+- **(A)**, **(B)** the wrong way.
+
+```remember
+$\left|\int f\right|\le\int|f|$: **the triangle rule.** Equality if nothing is negative.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2020-q37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '37', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -91154,23 +92342,43 @@ Unity feedback: characteristic equation = **numerator + denominator**. Then $ab 
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The causal realization of a system transfer function $H(s)$ having poles at (2, −1), (−2, 1) and zeroes at (2, 1), (−2, −1) will be', 'The causal realization of a system transfer function $H(s)$ having poles at (2, −1), (−2, 1) and zeroes at (2, 1), (−2, −1) will be
-', '**Idea used:** write the points as complex numbers. Poles: $2 - j$, $-2 + j$. Zeros: $2 + j$, $-2 - j$. Then make three checks.
+', '**Answer: (B) unstable, complex, allpass.**
 
-1. **Stable?** Causal needs all poles in the left half. $2 - j$ is in the right half: unstable.
-2. **Real?** Complex poles of a real system come in conjugate pairs. $2 - j$ has no partner $2 + j$ among the poles. So the system is complex.
-3. **Allpass?** Every pole must have a zero at its mirror image in the $j\omega$ axis. Pole $2 - j$ ↔ zero $-2 - j$. Pole $-2 + j$ ↔ zero $2 + j$. Yes: from every point on the $j\omega$ axis the distances are equal, so $|H| = $ constant.
+### The idea
+Write the points as numbers. Poles $2-j$, $-2+j$; zeros $2+j$, $-2-j$. Then three plain questions.
 
-**Answer: (B).**
+### This question, step by step
+1. A pole on the right, causal: **unstable**
+2. Poles are no up-down pair: **complex** system
+3. Each pole has a zero as left-right mirror: **all-pass**. Option **(B)**.
+
+### Why not the others
+- **(A)** *real*: takes each pole and the zero above it for a pair. The great trap: conjugate must be pole with **pole**.
+- **(C)**, **(D)** no filter shape.
+
+```remember
+**Order: stable? real? mirror?** The first strikes out half.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2020-q38', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The causal realization of a system transfer function $H(s)$ having poles at (2, −1), (−2, 1) and zeroes at (2, 1), (−2, −1) will be'), stem_md = 'The causal realization of a system transfer function $H(s)$ having poles at (2, −1), (−2, 1) and zeroes at (2, 1), (−2, −1) will be
-', solution_md = '**Idea used:** write the points as complex numbers. Poles: $2 - j$, $-2 + j$. Zeros: $2 + j$, $-2 - j$. Then make three checks.
+', solution_md = '**Answer: (B) unstable, complex, allpass.**
 
-1. **Stable?** Causal needs all poles in the left half. $2 - j$ is in the right half: unstable.
-2. **Real?** Complex poles of a real system come in conjugate pairs. $2 - j$ has no partner $2 + j$ among the poles. So the system is complex.
-3. **Allpass?** Every pole must have a zero at its mirror image in the $j\omega$ axis. Pole $2 - j$ ↔ zero $-2 - j$. Pole $-2 + j$ ↔ zero $2 + j$. Yes: from every point on the $j\omega$ axis the distances are equal, so $|H| = $ constant.
+### The idea
+Write the points as numbers. Poles $2-j$, $-2+j$; zeros $2+j$, $-2-j$. Then three plain questions.
 
-**Answer: (B).**
+### This question, step by step
+1. A pole on the right, causal: **unstable**
+2. Poles are no up-down pair: **complex** system
+3. Each pole has a zero as left-right mirror: **all-pass**. Option **(B)**.
+
+### Why not the others
+- **(A)** *real*: takes each pole and the zero above it for a pair. The great trap: conjugate must be pole with **pole**.
+- **(C)**, **(D)** no filter shape.
+
+```remember
+**Order: stable? real? mirror?** The first strikes out half.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2020-q38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '38', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -91196,31 +92404,43 @@ Unity feedback: characteristic equation = **numerator + denominator**. Then $ab 
     VALUES (subj, tid, 'Which of the following options is true for a linear time-invariant discrete time system that obeys the difference equation: $$y[n] - ay[n - 1] = b0x[n] -...', 'Which of the following options is true for a linear time-invariant discrete time system that obeys the difference equation:
 
 $$y[n] - ay[n - 1] = b_0x[n] - b_1x[n - 1]$$
-', '**Idea used:** the term $ay[n - 1]$ feeds the output back. The system remembers everything.
+', '**Answer: (C) The system impulse response is non-zero at infinitely many instants.**
 
-1. The impulse response contains $a^nu[n]$ terms. It never ends. This is an **IIR** (infinite impulse response) system. (C) is true.
-2. (A) False: old inputs live on inside $y[n - 1]$.
-3. (B) False: the same equation can also describe a non-causal system (solve it backwards in time). Causality must be given extra.
-4. (D) False: the start value of $y$ is also needed.
+### The idea
+$ay[n-1]$: the output is fed back. One kick, and it echoes on: $a, a^2, a^3\ldots$ never quite zero. **IIR** = infinite impulse response.
 
-(It is taken that $a \ne 0$ and that the pole is not cancelled by the zero.)
+### This question
+Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(B)** the same equation can also be solved backwards in time (anti-causal). *Necessarily* is too strong. The great trap.
+- **(D)** needs also the starting value $y[-1]$.
+- **(A)** old inputs live on inside $y[n-1]$.
+
+```remember
+**Old y on the left: IIR. Only x: FIR.** (Special case $b_1 = ab_0$ would cancel; it is not meant.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2020-q39', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Which of the following options is true for a linear time-invariant discrete time system that obeys the difference equation: $$y[n] - ay[n - 1] = b0x[n] -...'), stem_md = 'Which of the following options is true for a linear time-invariant discrete time system that obeys the difference equation:
 
 $$y[n] - ay[n - 1] = b_0x[n] - b_1x[n - 1]$$
-', solution_md = '**Idea used:** the term $ay[n - 1]$ feeds the output back. The system remembers everything.
+', solution_md = '**Answer: (C) The system impulse response is non-zero at infinitely many instants.**
 
-1. The impulse response contains $a^nu[n]$ terms. It never ends. This is an **IIR** (infinite impulse response) system. (C) is true.
-2. (A) False: old inputs live on inside $y[n - 1]$.
-3. (B) False: the same equation can also describe a non-causal system (solve it backwards in time). Causality must be given extra.
-4. (D) False: the start value of $y$ is also needed.
+### The idea
+$ay[n-1]$: the output is fed back. One kick, and it echoes on: $a, a^2, a^3\ldots$ never quite zero. **IIR** = infinite impulse response.
 
-(It is taken that $a \ne 0$ and that the pole is not cancelled by the zero.)
+### This question
+Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(B)** the same equation can also be solved backwards in time (anti-causal). *Necessarily* is too strong. The great trap.
+- **(D)** needs also the starting value $y[-1]$.
+- **(A)** old inputs live on inside $y[n-1]$.
+
+```remember
+**Old y on the left: IIR. Only x: FIR.** (Special case $b_1 = ab_0$ would cancel; it is not meant.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2020-q39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '39', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -91598,30 +92818,44 @@ at the terminal of the generator, the magnitude of the subtransient internal emf
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A non-ideal Si-based pn junction diode is tested by sweeping the bias applied across its terminals from −5 V to +5 V. The effective thermal voltage, $VT$,...', 'A non-ideal Si-based pn junction diode is tested by sweeping the bias applied across its terminals from −5 V to +5 V. The effective thermal voltage, $V_T$, for the diode is measured to be (29 ± 2) mV. The resolution of the voltage source in the measurement range is 1
 mV. The percentage uncertainty (rounded off to 2 decimal places) in the measured current at a bias voltage of 0.02 V is _____________.
-', '**Idea used:** $I = I_0\left(e^{V/V_T} - 1\right)$ depends on V and on $V_T$. Find the effect of each one. Then combine them as the square root of the sum of squares.
+', '**Answer: (C) 11.79.**
 
-1. $\dfrac{V}{V_T} = \dfrac{20}{29} = 0.690$ and $e^{0.690} = 1.993$. So $I = 0.993I_0$.
-2. **Effect of V** (±1 mV): $\Delta I = I_0 \times 1.993 \times \dfrac{1}{29} = 0.0687I_0$. In %: $\dfrac{0.0687}{0.993} = 6.92\%$.
-3. **Effect of $V_T$** (±2 mV): $\Delta I = I_0 \times 1.993 \times \dfrac{V}{V_T} \times \dfrac{\Delta V_T}{V_T} = I_0 \times 1.993 \times 0.690 \times \dfrac{2}{29} = 0.0948I_0$. In %: 9.55%.
-4. Together: $\sqrt{6.92^2 + 9.55^2} = \sqrt{139.1} = 11.79\%$.
+### The idea
+The current depends on two uncertain things, $V$ and $V_T$. Ask for each: how much does the current change if this one wobbles? Then join both as root of squares, for they are independent.
 
-**Trap:** (D) 16.47% simply adds the two. That is the worst case, not the uncertainty.
+### This question, step by step
+1. $x = \dfrac{V}{V_T} = \dfrac{20}{29} = 0.69$, $e^x = 1.99$, $\dfrac{e^x}{e^x-1} = 2.01$
+2. From $V$ (1 mV): $2.01\times\dfrac{1}{29} = 6.9\%$
+3. From $V_T$ (2 mV): $2.01\times0.69\times\dfrac{2}{29} = 9.6\%$
+4. $\sqrt{6.9^2+9.6^2} = 11.8\%$. Option **(C)**.
 
-**Answer: 11.79%** (official range 11.50 to 12.00).
+### Why not the others
+**(A)**, **(B)** are the two single parts, stopped too early. **(D) 16.5** adds them straight. The trap.
+
+```remember
+***Uncertainty* → root of squares. *Limiting error* → straight sum.**
+```
 ', 'READY', 'NAT', 11.5, 12, 3, 'OFFICIAL_KEY', 'gate2020-q52', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A non-ideal Si-based pn junction diode is tested by sweeping the bias applied across its terminals from −5 V to +5 V. The effective thermal voltage, $VT$,...'), stem_md = 'A non-ideal Si-based pn junction diode is tested by sweeping the bias applied across its terminals from −5 V to +5 V. The effective thermal voltage, $V_T$, for the diode is measured to be (29 ± 2) mV. The resolution of the voltage source in the measurement range is 1
 mV. The percentage uncertainty (rounded off to 2 decimal places) in the measured current at a bias voltage of 0.02 V is _____________.
-', solution_md = '**Idea used:** $I = I_0\left(e^{V/V_T} - 1\right)$ depends on V and on $V_T$. Find the effect of each one. Then combine them as the square root of the sum of squares.
+', solution_md = '**Answer: (C) 11.79.**
 
-1. $\dfrac{V}{V_T} = \dfrac{20}{29} = 0.690$ and $e^{0.690} = 1.993$. So $I = 0.993I_0$.
-2. **Effect of V** (±1 mV): $\Delta I = I_0 \times 1.993 \times \dfrac{1}{29} = 0.0687I_0$. In %: $\dfrac{0.0687}{0.993} = 6.92\%$.
-3. **Effect of $V_T$** (±2 mV): $\Delta I = I_0 \times 1.993 \times \dfrac{V}{V_T} \times \dfrac{\Delta V_T}{V_T} = I_0 \times 1.993 \times 0.690 \times \dfrac{2}{29} = 0.0948I_0$. In %: 9.55%.
-4. Together: $\sqrt{6.92^2 + 9.55^2} = \sqrt{139.1} = 11.79\%$.
+### The idea
+The current depends on two uncertain things, $V$ and $V_T$. Ask for each: how much does the current change if this one wobbles? Then join both as root of squares, for they are independent.
 
-**Trap:** (D) 16.47% simply adds the two. That is the worst case, not the uncertainty.
+### This question, step by step
+1. $x = \dfrac{V}{V_T} = \dfrac{20}{29} = 0.69$, $e^x = 1.99$, $\dfrac{e^x}{e^x-1} = 2.01$
+2. From $V$ (1 mV): $2.01\times\dfrac{1}{29} = 6.9\%$
+3. From $V_T$ (2 mV): $2.01\times0.69\times\dfrac{2}{29} = 9.6\%$
+4. $\sqrt{6.9^2+9.6^2} = 11.8\%$. Option **(C)**.
 
-**Answer: 11.79%** (official range 11.50 to 12.00).
+### Why not the others
+**(A)**, **(B)** are the two single parts, stopped too early. **(D) 16.5** adds them straight. The trap.
+
+```remember
+***Uncertainty* → root of squares. *Limiting error* → straight sum.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 11.5, nat_max = 12, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2020-q52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '52', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -92656,25 +93890,39 @@ $$Z_{in} = R_1+sL_1-\frac{(sM)^2}{sL_2+R_L}$$
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The causal signal with z-transform $z^2(z - a)^{-2}$ is ($u[n]$ is the unit step signal)', 'The causal signal with z-transform $z^2(z - a)^{-2}$ is ($u[n]$ is the unit step signal)
-', '**Idea used:** a product in z = a convolution in n.
+', '**Answer: (B) $(n + 1)a^nu[n]$.**
 
-1. $\dfrac{z^2}{(z - a)^2} = \dfrac{z}{z - a} \times \dfrac{z}{z - a}$, and $\dfrac{z}{z - a} \leftrightarrow a^nu[n]$.
-2. $a^nu[n] * a^nu[n] = \sum_{k=0}^na^ka^{n - k} = (n + 1)a^n$.
+### The idea
+A square in $z$ = the signal convolved with itself. $a^n$ with itself: $n+1$ products, each $a^n$.
 
-**Quick test with the first values:** $\dfrac{1}{(1 - az^{-1})^2} = 1 + 2az^{-1} + 3a^2z^{-2} + \dots$. The values 1, 2a, 3a² fit only (B).
+### This question
+Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- $na^n$ would be the great trap (with $z$ on top instead of $z^2$), and **(D)** plays on it.
+- **(A)** squares the signal. **(C)** infinite at $n=0$.
+
+```remember
+**Check $n = 0$:** $X(\infty) = 1$, so $x[0] = 1$ ✓. (D) gives 0. $n=1$: $2a$ ✓, (A) gives $a^2$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2021-q31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The causal signal with z-transform $z^2(z - a)^{-2}$ is ($u[n]$ is the unit step signal)'), stem_md = 'The causal signal with z-transform $z^2(z - a)^{-2}$ is ($u[n]$ is the unit step signal)
-', solution_md = '**Idea used:** a product in z = a convolution in n.
+', solution_md = '**Answer: (B) $(n + 1)a^nu[n]$.**
 
-1. $\dfrac{z^2}{(z - a)^2} = \dfrac{z}{z - a} \times \dfrac{z}{z - a}$, and $\dfrac{z}{z - a} \leftrightarrow a^nu[n]$.
-2. $a^nu[n] * a^nu[n] = \sum_{k=0}^na^ka^{n - k} = (n + 1)a^n$.
+### The idea
+A square in $z$ = the signal convolved with itself. $a^n$ with itself: $n+1$ products, each $a^n$.
 
-**Quick test with the first values:** $\dfrac{1}{(1 - az^{-1})^2} = 1 + 2az^{-1} + 3a^2z^{-2} + \dots$. The values 1, 2a, 3a² fit only (B).
+### This question
+Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- $na^n$ would be the great trap (with $z$ on top instead of $z^2$), and **(D)** plays on it.
+- **(A)** squares the signal. **(C)** infinite at $n=0$.
+
+```remember
+**Check $n = 0$:** $X(\infty) = 1$, so $x[0] = 1$ ✓. (D) gives 0. $n=1$: $2a$ ✓, (A) gives $a^2$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-q31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '31', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -92699,26 +93947,42 @@ $$Z_{in} = R_1+sL_1-\frac{(sM)^2}{sL_2+R_L}$$
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Let $f(t)$ be an even function, i.e. $f(-t) = f(t)$ for all t. Let the Fourier transform of $f(t)$ be defined as $F(\omega) =...', 'Let $f(t)$ be an even function, i.e. $f(-t) = f(t)$ for all t. Let the Fourier transform of $f(t)$ be defined as $F(\omega) = \displaystyle\int_{-\infty}^{\infty}f(t)e^{-j\omega t}dt$. Suppose $\dfrac{dF(\omega)}{d\omega} = -\omega F(\omega)$ for all ω, and
 $F(0) = 1$. Then
-', '**Idea used:** solve for $F(\omega)$. Then $f(0) = \dfrac{1}{2\pi}\displaystyle\int F(\omega)\,d\omega$ (area ÷ 2π).
+', '**Answer: (A) $f(0) < 1$.**
 
-1. $\dfrac{dF}{F} = -\omega\,d\omega$, so $F(\omega) = e^{-\omega^2/2}$ (with $F(0) = 1$).
-2. Area of this Gaussian: $\sqrt{2\pi} = 2.507$.
-3. $f(0) = \dfrac{2.507}{6.283} = 0.4$.
-4. $0.4 < 1$.
+### The idea
+$F'' = -\omega F$ is the equation of the bell curve: $F = e^{-\omega^2/2}$. And $f(0)$ is the area under $F$, divided by $2\pi$.
 
-**Answer: (A).**
+### This question, step by step
+1. Area of the bell: $\sqrt{2\pi} = 2.5$
+2. $f(0) = \dfrac{2.5}{6.28} = 0.4$. Option **(A)**.
+
+### Why not the others
+- **(C)** 1: because $F(0) = 1$. The great trap.
+- **(B)** forgets the $2\pi$: 2.5. **(D)** an area of a positive curve is never 0.
+
+```remember
+**$F(0)$ = area of f. $f(0)$ = area of F ÷ 2π.** The bell stays a bell: $f = \dfrac{1}{\sqrt{2\pi}}e^{-t^2/2}$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2021-q32', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Let $f(t)$ be an even function, i.e. $f(-t) = f(t)$ for all t. Let the Fourier transform of $f(t)$ be defined as $F(\omega) =...'), stem_md = 'Let $f(t)$ be an even function, i.e. $f(-t) = f(t)$ for all t. Let the Fourier transform of $f(t)$ be defined as $F(\omega) = \displaystyle\int_{-\infty}^{\infty}f(t)e^{-j\omega t}dt$. Suppose $\dfrac{dF(\omega)}{d\omega} = -\omega F(\omega)$ for all ω, and
 $F(0) = 1$. Then
-', solution_md = '**Idea used:** solve for $F(\omega)$. Then $f(0) = \dfrac{1}{2\pi}\displaystyle\int F(\omega)\,d\omega$ (area ÷ 2π).
+', solution_md = '**Answer: (A) $f(0) < 1$.**
 
-1. $\dfrac{dF}{F} = -\omega\,d\omega$, so $F(\omega) = e^{-\omega^2/2}$ (with $F(0) = 1$).
-2. Area of this Gaussian: $\sqrt{2\pi} = 2.507$.
-3. $f(0) = \dfrac{2.507}{6.283} = 0.4$.
-4. $0.4 < 1$.
+### The idea
+$F'' = -\omega F$ is the equation of the bell curve: $F = e^{-\omega^2/2}$. And $f(0)$ is the area under $F$, divided by $2\pi$.
 
-**Answer: (A).**
+### This question, step by step
+1. Area of the bell: $\sqrt{2\pi} = 2.5$
+2. $f(0) = \dfrac{2.5}{6.28} = 0.4$. Option **(A)**.
+
+### Why not the others
+- **(C)** 1: because $F(0) = 1$. The great trap.
+- **(B)** forgets the $2\pi$: 2.5. **(D)** an area of a positive curve is never 0.
+
+```remember
+**$F(0)$ = area of f. $f(0)$ = area of F ÷ 2π.** The bell stays a bell: $f = \dfrac{1}{\sqrt{2\pi}}e^{-t^2/2}$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-q32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '32', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -93318,26 +94582,40 @@ dielectric slab is pulled out completely, then the ratio of the new electric fie
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Consider a continuous-time signal $x(t)$ defined by $x(t) = 0$ for $|t| 1$, and $x(t) = 1 - |t|$ for $|t| \le 1$. Let the Fourier transform of $x(t)$ be...', 'Consider a continuous-time signal $x(t)$ defined by $x(t) = 0$ for $|t| > 1$, and $x(t) = 1 - |t|$ for $|t| \le 1$. Let the Fourier transform of $x(t)$ be defined as $X(\omega) = \displaystyle\int_{-\infty}^{\infty}x(t)e^{-j\omega t}dt$. The maximum magnitude of
 $X(\omega)$ is ______.
-', '**Idea used:** for a signal that is never negative, $|X(\omega)|$ is largest at $\omega = 0$. There it is the area of $x(t)$.
+', '**Answer: (B) 1.**
 
-1. Triangle: base 2, height 1.
-2. Area: $\dfrac{1}{2} \times 2 \times 1 = 1$.
+### The idea
+For a signal that is never negative the transform is largest at $\omega = 0$: there all parts pull together. And its value there is simply the **area**.
 
-(The full transform is $\left(\dfrac{\sin(\omega/2)}{\omega/2}\right)^2$, with maximum 1.)
+### This question
+Triangle: $\tfrac12\times2\times1 = 1$. Option **(B)**.
 
-**Answer: 1.**
+### Why not the others
+- **(C) 2** the base only, or a box. The great trap.
+- **(D)** with 2π. **(A)** half.
+
+```remember
+$X(0) = \int x\,dt$. For $\omega\ne0$ the parts turn and partly cancel.
+```
 ', 'READY', 'NAT', 1, 1, 2, 'OFFICIAL_KEY', 'gate2021-q43', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider a continuous-time signal $x(t)$ defined by $x(t) = 0$ for $|t| 1$, and $x(t) = 1 - |t|$ for $|t| \le 1$. Let the Fourier transform of $x(t)$ be...'), stem_md = 'Consider a continuous-time signal $x(t)$ defined by $x(t) = 0$ for $|t| > 1$, and $x(t) = 1 - |t|$ for $|t| \le 1$. Let the Fourier transform of $x(t)$ be defined as $X(\omega) = \displaystyle\int_{-\infty}^{\infty}x(t)e^{-j\omega t}dt$. The maximum magnitude of
 $X(\omega)$ is ______.
-', solution_md = '**Idea used:** for a signal that is never negative, $|X(\omega)|$ is largest at $\omega = 0$. There it is the area of $x(t)$.
+', solution_md = '**Answer: (B) 1.**
 
-1. Triangle: base 2, height 1.
-2. Area: $\dfrac{1}{2} \times 2 \times 1 = 1$.
+### The idea
+For a signal that is never negative the transform is largest at $\omega = 0$: there all parts pull together. And its value there is simply the **area**.
 
-(The full transform is $\left(\dfrac{\sin(\omega/2)}{\omega/2}\right)^2$, with maximum 1.)
+### This question
+Triangle: $\tfrac12\times2\times1 = 1$. Option **(B)**.
 
-**Answer: 1.**
+### Why not the others
+- **(C) 2** the base only, or a box. The great trap.
+- **(D)** with 2π. **(A)** half.
+
+```remember
+$X(0) = \int x\,dt$. For $\omega\ne0$ the parts turn and partly cancel.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1, nat_max = 1, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-q43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '43', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -94977,27 +96255,39 @@ plant 1 and plant 2 in MW, respectively, are
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Let a causal LTI system be governed by the following differential equation $y(t) + \dfrac{1}{4}\dfrac{dy}{dt} = 2x(t)$, where $x(t)$ and $y(t)$ are the...', 'Let a causal LTI system be governed by the following differential equation $y(t) + \dfrac{1}{4}\dfrac{dy}{dt} = 2x(t)$, where $x(t)$ and $y(t)$ are the input and output respectively. Its impulse response is
-', '**Idea used:** take the Laplace transform. $H(s) = \dfrac{Y}{X}$, then invert.
+', '**Answer: (D) $8e^{-4t}u(t)$.**
 
-1. $Y\left(1 + \dfrac{s}{4}\right) = 2X$.
-2. $H(s) = \dfrac{2}{1 + s/4} = \dfrac{8}{s + 4}$.
-3. $h(t) = 8e^{-4t}u(t)$.
+### The idea
+First free the derivative of its factor: times 4. Then read off.
 
-**Quick check:** the area of $h(t)$ is $\dfrac{8}{4} = 2$. This is the DC gain, as in the equation.
+### This question
+$y''+4y = 8x$: $h = 8e^{-4t}u(t)$. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(B)** multiplies only the left side. The great trap.
+- **(A)**, **(C)** take ¼ as the speed; ¼ s is the **time constant**.
+
+```remember
+**Area of h = DC gain = 2:** $\dfrac84 = 2$ ✓. (B) gives ½, (C) 32.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2022-q46', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Let a causal LTI system be governed by the following differential equation $y(t) + \dfrac{1}{4}\dfrac{dy}{dt} = 2x(t)$, where $x(t)$ and $y(t)$ are the...'), stem_md = 'Let a causal LTI system be governed by the following differential equation $y(t) + \dfrac{1}{4}\dfrac{dy}{dt} = 2x(t)$, where $x(t)$ and $y(t)$ are the input and output respectively. Its impulse response is
-', solution_md = '**Idea used:** take the Laplace transform. $H(s) = \dfrac{Y}{X}$, then invert.
+', solution_md = '**Answer: (D) $8e^{-4t}u(t)$.**
 
-1. $Y\left(1 + \dfrac{s}{4}\right) = 2X$.
-2. $H(s) = \dfrac{2}{1 + s/4} = \dfrac{8}{s + 4}$.
-3. $h(t) = 8e^{-4t}u(t)$.
+### The idea
+First free the derivative of its factor: times 4. Then read off.
 
-**Quick check:** the area of $h(t)$ is $\dfrac{8}{4} = 2$. This is the DC gain, as in the equation.
+### This question
+$y''+4y = 8x$: $h = 8e^{-4t}u(t)$. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(B)** multiplies only the left side. The great trap.
+- **(A)**, **(C)** take ¼ as the speed; ¼ s is the **time constant**.
+
+```remember
+**Area of h = DC gain = 2:** $\dfrac84 = 2$ ✓. (B) gives ½, (C) 32.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2022-q46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '46', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -95021,25 +96311,43 @@ plant 1 and plant 2 in MW, respectively, are
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Let an input $x(t) = 2\sin(10\pi t) + 5\cos(15\pi t) + 7\sin(42\pi t) + 4\cos(45\pi t)$ is passed through an LTI system having an impulse response, $h(t) =...', 'Let an input $x(t) = 2\sin(10\pi t) + 5\cos(15\pi t) + 7\sin(42\pi t) + 4\cos(45\pi t)$ is passed through an LTI system having an impulse response, $h(t) = 2\left(\dfrac{\sin(10\pi t)}{\pi t}\right)\cos(40\pi t)$. The output of the system is
-', '**Idea used:** $\dfrac{\sin(Wt)}{\pi t}$ is an ideal low pass filter (gain 1, cut-off W). Multiplying it by $2\cos(\omega_0t)$ moves it to $\pm\omega_0$ with gain 1.
+', '**Answer: (C) $7\sin(42\pi t) + 4\cos(45\pi t)$.**
 
-1. Low pass: from $-10\pi$ to $10\pi$.
-2. Moved to $40\pi$: it passes from $30\pi$ to $50\pi$ rad/s.
-3. The input has $10\pi$, $15\pi$, $42\pi$, $45\pi$. Only $42\pi$ and $45\pi$ are in the band.
-4. $y(t) = 7\sin(42\pi t) + 4\cos(45\pi t)$.
+### The idea
+$\dfrac{\sin Wt}{\pi t}$ is a low pass up to $W$. The factor $2\cos40\pi t$ moves it up to $40\pi$: a band pass.
 
-**Answer: (C).**
+### This question, step by step
+1. Low pass: ±10π
+2. Moved: 30π to 50π, gain 1
+3. 42π and 45π pass, 10π and 15π not. Option **(C)**.
+
+### Why not the others
+- **(A)** forgets the moving. The great trap.
+- **(B)**, **(D)** mix.
+
+```remember
+**The 2 before the cosine just mends the ½ of the modulation:** gain stays 1.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2022-q47', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Let an input $x(t) = 2\sin(10\pi t) + 5\cos(15\pi t) + 7\sin(42\pi t) + 4\cos(45\pi t)$ is passed through an LTI system having an impulse response, $h(t) =...'), stem_md = 'Let an input $x(t) = 2\sin(10\pi t) + 5\cos(15\pi t) + 7\sin(42\pi t) + 4\cos(45\pi t)$ is passed through an LTI system having an impulse response, $h(t) = 2\left(\dfrac{\sin(10\pi t)}{\pi t}\right)\cos(40\pi t)$. The output of the system is
-', solution_md = '**Idea used:** $\dfrac{\sin(Wt)}{\pi t}$ is an ideal low pass filter (gain 1, cut-off W). Multiplying it by $2\cos(\omega_0t)$ moves it to $\pm\omega_0$ with gain 1.
+', solution_md = '**Answer: (C) $7\sin(42\pi t) + 4\cos(45\pi t)$.**
 
-1. Low pass: from $-10\pi$ to $10\pi$.
-2. Moved to $40\pi$: it passes from $30\pi$ to $50\pi$ rad/s.
-3. The input has $10\pi$, $15\pi$, $42\pi$, $45\pi$. Only $42\pi$ and $45\pi$ are in the band.
-4. $y(t) = 7\sin(42\pi t) + 4\cos(45\pi t)$.
+### The idea
+$\dfrac{\sin Wt}{\pi t}$ is a low pass up to $W$. The factor $2\cos40\pi t$ moves it up to $40\pi$: a band pass.
 
-**Answer: (C).**
+### This question, step by step
+1. Low pass: ±10π
+2. Moved: 30π to 50π, gain 1
+3. 42π and 45π pass, 10π and 15π not. Option **(C)**.
+
+### Why not the others
+- **(A)** forgets the moving. The great trap.
+- **(B)**, **(D)** mix.
+
+```remember
+**The 2 before the cosine just mends the ½ of the modulation:** gain stays 1.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2022-q47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '47', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -95063,31 +96371,43 @@ plant 1 and plant 2 in MW, respectively, are
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The discrete time Fourier series representation of a signal $x[n]$ with period $N$ is written as $x[n] = \sum{k=0}^{N-1}ake^{j(2kn\pi/N)}$. A discrete time...', 'The discrete time Fourier series representation of a signal $x[n]$ with period $N$ is written as $x[n] = \sum_{k=0}^{N-1}a_ke^{j(2kn\pi/N)}$. A discrete time periodic signal with period $N = 3$, has the non-zero Fourier series coefficients: $a_{-3} = 2$ and $a_4 = 1$. The signal is
-', '**Idea used:** the coefficients repeat with period N: $a_{k+N} = a_k$.
+', '**Answer: (B) $1 + 2e^{\left(j\frac{2\pi}{6}n\right)}\cos\left(\frac{2\pi}{6}n\right)$.**
 
-1. $a_{-3} = a_0 = 2$. $a_4 = a_1 = 1$. $a_2 = 0$.
-2. $x[n] = 2 + e^{j2\pi n/3}$.
-3. Write $\theta = \dfrac{2\pi n}{6}$. Then $e^{j2\pi n/3} = e^{j2\theta}$.
-4. $1 + e^{j2\theta} = e^{j\theta}(e^{-j\theta} + e^{j\theta}) = 2e^{j\theta}\cos\theta$.
-5. $x[n] = 1 + (1 + e^{j2\theta}) = 1 + 2e^{j\theta}\cos\theta$.
+### The idea
+In discrete time the coefficients repeat like the days of the week, here with 3. $a_{-3}$ is $a_0$, $a_4$ is $a_1$.
 
-**Quick test:** at $n = 0$ the signal is $2 + 1 = 3$. (A) and (D) give 4. Then (B) or (C).
+### This question, step by step
+1. $x[n] = 2+e^{j2\pi n/3}$
+2. With $\theta = \dfrac{2\pi n}{6}$: $1+e^{j2\theta} = e^{j\theta}\cdot2\cos\theta$
+3. $x = 1+2e^{j\theta}\cos\theta$. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(D)** 2 in front: forgets that a 1 was used up. The great trap.
+- **(A)** sign. **(C)** wrong angle.
+
+```remember
+**Test at n = 0:** $2+1 = 3$. (B): $1+2 = 3$ ✓, (D): 4 ✗.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2022-q49', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The discrete time Fourier series representation of a signal $x[n]$ with period $N$ is written as $x[n] = \sum{k=0}^{N-1}ake^{j(2kn\pi/N)}$. A discrete time...'), stem_md = 'The discrete time Fourier series representation of a signal $x[n]$ with period $N$ is written as $x[n] = \sum_{k=0}^{N-1}a_ke^{j(2kn\pi/N)}$. A discrete time periodic signal with period $N = 3$, has the non-zero Fourier series coefficients: $a_{-3} = 2$ and $a_4 = 1$. The signal is
-', solution_md = '**Idea used:** the coefficients repeat with period N: $a_{k+N} = a_k$.
+', solution_md = '**Answer: (B) $1 + 2e^{\left(j\frac{2\pi}{6}n\right)}\cos\left(\frac{2\pi}{6}n\right)$.**
 
-1. $a_{-3} = a_0 = 2$. $a_4 = a_1 = 1$. $a_2 = 0$.
-2. $x[n] = 2 + e^{j2\pi n/3}$.
-3. Write $\theta = \dfrac{2\pi n}{6}$. Then $e^{j2\pi n/3} = e^{j2\theta}$.
-4. $1 + e^{j2\theta} = e^{j\theta}(e^{-j\theta} + e^{j\theta}) = 2e^{j\theta}\cos\theta$.
-5. $x[n] = 1 + (1 + e^{j2\theta}) = 1 + 2e^{j\theta}\cos\theta$.
+### The idea
+In discrete time the coefficients repeat like the days of the week, here with 3. $a_{-3}$ is $a_0$, $a_4$ is $a_1$.
 
-**Quick test:** at $n = 0$ the signal is $2 + 1 = 3$. (A) and (D) give 4. Then (B) or (C).
+### This question, step by step
+1. $x[n] = 2+e^{j2\pi n/3}$
+2. With $\theta = \dfrac{2\pi n}{6}$: $1+e^{j2\theta} = e^{j\theta}\cdot2\cos\theta$
+3. $x = 1+2e^{j\theta}\cos\theta$. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(D)** 2 in front: forgets that a 1 was used up. The great trap.
+- **(A)** sign. **(C)** wrong angle.
+
+```remember
+**Test at n = 0:** $2+1 = 3$. (B): $1+2 = 3$ ✓, (D): 4 ✗.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2022-q49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '49', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -96546,34 +97866,46 @@ The frequency at which this compensator produces maximum phase lead is 4 rad/s. 
 per phase is
 
 ![The current coil is in line R. The pressure coil has its + end (C) on line Y and its − end (V) on line B](fig:q-gate2023-q39)
-', '**Idea used:** with the current of R and the voltage $V_{YB}$ the wattmeter reads $V_LI_L\sin\phi$ (reactive power ÷ √3). The sign shows lag or lead.
+', '**Answer: (C) 0.866 leading.**
 
-1. Take $V_R$ at 0°. For the sequence R-Y-B, $V_{YB}$ is at $-90^\circ$.
-2. For a lagging angle φ, $I_R$ is at $-\phi$. The angle between $V_{YB}$ and $I_R$ is $90^\circ - \phi$.
-3. $W = 400 \times 2 \times \cos(90^\circ - \phi) = 800\sin\phi$.
-4. $800\sin\phi = -400$. So $\sin\phi = -0.5$ and $\phi = -30^\circ$: **leading**.
-5. Power factor: $\cos30^\circ = 0.866$ leading.
+### The idea
+Current of R, voltage between Y and B: the meter shows $V_LI_L\sin\phi$. Plus = lagging, minus = leading.
 
-**Trap:** (B) 0.5 is $\sin\phi$, not $\cos\phi$.
+### This question, step by step
+1. $400\times2\times\sin\phi = -400$
+2. $\sin\phi = -0.5$: 30°, leading
+3. $\cos30° = 0.866$. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(B) 0.5 leading** takes the sine as the power factor. The great trap.
+- **(A)** would read 0. **(D)** plus sign.
+
+```remember
+**Voltage at 90° → sine.** The sign tells lag or lead, the size tells $\sin\phi$, then go to the cosine.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2023-q39', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 3-phase, star-connected, balanced load is supplied from a 3-phase, 400 V (rms), balanced voltage source with phase sequence R-Y-B, as shown in the figure....'), stem_md = 'A 3-phase, star-connected, balanced load is supplied from a 3-phase, 400 V (rms), balanced voltage source with phase sequence R-Y-B, as shown in the figure. If the wattmeter reading is −400 W and the line current is $I_R$ = 2 A (rms), then the power factor of the load
 per phase is
 
 ![The current coil is in line R. The pressure coil has its + end (C) on line Y and its − end (V) on line B](fig:q-gate2023-q39)
-', solution_md = '**Idea used:** with the current of R and the voltage $V_{YB}$ the wattmeter reads $V_LI_L\sin\phi$ (reactive power ÷ √3). The sign shows lag or lead.
+', solution_md = '**Answer: (C) 0.866 leading.**
 
-1. Take $V_R$ at 0°. For the sequence R-Y-B, $V_{YB}$ is at $-90^\circ$.
-2. For a lagging angle φ, $I_R$ is at $-\phi$. The angle between $V_{YB}$ and $I_R$ is $90^\circ - \phi$.
-3. $W = 400 \times 2 \times \cos(90^\circ - \phi) = 800\sin\phi$.
-4. $800\sin\phi = -400$. So $\sin\phi = -0.5$ and $\phi = -30^\circ$: **leading**.
-5. Power factor: $\cos30^\circ = 0.866$ leading.
+### The idea
+Current of R, voltage between Y and B: the meter shows $V_LI_L\sin\phi$. Plus = lagging, minus = leading.
 
-**Trap:** (B) 0.5 is $\sin\phi$, not $\cos\phi$.
+### This question, step by step
+1. $400\times2\times\sin\phi = -400$
+2. $\sin\phi = -0.5$: 30°, leading
+3. $\cos30° = 0.866$. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(B) 0.5 leading** takes the sine as the power factor. The great trap.
+- **(A)** would read 0. **(D)** plus sign.
+
+```remember
+**Voltage at 90° → sine.** The sign tells lag or lead, the size tells $\sin\phi$, then go to the cosine.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '39', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -96644,15 +97976,23 @@ per phase is
 For $V_{in}$ = 1.9922 V, which of the following digital output, given in hex, is true ?
 
 ![Staircase: 00H up to 9.8 mV, then 01H. The middle of the steps is at 19.6, 39.2 and 58.8 mV](fig:q-gate2023-q40)
-', '**Idea used:** one step is 19.6 mV. The first change is at half a step (9.8 mV). So the ADC **rounds** to the nearest step.
+', '**Answer: (C) 66H.**
 
-1. $\dfrac{1992.2}{19.6} = 101.6$.
-2. Rounded: 102.
-3. In hex: $102 = 6 \times 16 + 6$, so 66H.
+### The idea
+Look at the staircase: the first step comes at **half** a step height (9.8 mV). So this converter does not cut off, it **rounds** to the nearest number.
 
-**Trap:** (B) 65H = 101 comes from cutting off the decimals. This ADC rounds.
+### This question, step by step
+1. $\dfrac{1992.2}{19.6} = 101.6$
+2. Rounded: 102
+3. $102 = 6\times16+6$: 66H. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(B) 65H** (101) cuts off. The great trap.
+- **(A)**, **(D)** one further away.
+
+```remember
+**First step at ½ LSB: round. At 1 LSB: cut off.** So the error is never more than half a step.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2023-q40', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An 8 bit ADC converts analog voltage in the range of 0 to +5 V to the corresponding digital code as per the conversion characteristics shown in figure. For...'), stem_md = 'An 8 bit ADC converts analog voltage in the range of 0 to +5 V to the corresponding digital code as per the conversion characteristics shown in figure.
@@ -96660,15 +98000,23 @@ For $V_{in}$ = 1.9922 V, which of the following digital output, given in hex, is
 For $V_{in}$ = 1.9922 V, which of the following digital output, given in hex, is true ?
 
 ![Staircase: 00H up to 9.8 mV, then 01H. The middle of the steps is at 19.6, 39.2 and 58.8 mV](fig:q-gate2023-q40)
-', solution_md = '**Idea used:** one step is 19.6 mV. The first change is at half a step (9.8 mV). So the ADC **rounds** to the nearest step.
+', solution_md = '**Answer: (C) 66H.**
 
-1. $\dfrac{1992.2}{19.6} = 101.6$.
-2. Rounded: 102.
-3. In hex: $102 = 6 \times 16 + 6$, so 66H.
+### The idea
+Look at the staircase: the first step comes at **half** a step height (9.8 mV). So this converter does not cut off, it **rounds** to the nearest number.
 
-**Trap:** (B) 65H = 101 comes from cutting off the decimals. This ADC rounds.
+### This question, step by step
+1. $\dfrac{1992.2}{19.6} = 101.6$
+2. Rounded: 102
+3. $102 = 6\times16+6$: 66H. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(B) 65H** (101) cuts off. The great trap.
+- **(A)**, **(D)** one further away.
+
+```remember
+**First step at ½ LSB: round. At 1 LSB: cut off.** So the error is never more than half a step.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '40', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -96990,29 +98338,45 @@ For the input, $\sin(\omega t)$, $\omega > 0$, the value of $\omega$ for which t
     VALUES (subj, tid, 'The period of the discrete-time signal $x[n]$ described by the equation below is $N$ = (Round off to the nearest integer). $$x[n] = 1 +...', 'The period of the discrete-time signal $x[n]$ described by the equation below is $N$ = ______________ (Round off to the nearest integer).
 
 $$x[n] = 1 + 3\sin\left(\frac{15\pi}{8}n + \frac{3\pi}{4}\right) - 5\sin\left(\frac{\pi}{3}n - \frac{\pi}{4}\right)$$
-', '**Idea used:** $\sin(\Omega n)$ is periodic if $\dfrac{\Omega}{2\pi} = \dfrac{k}{N}$ in lowest terms. The period is N.
+', '**Answer: (C) 48.**
 
-1. $\dfrac{15\pi/8}{2\pi} = \dfrac{15}{16}$: $N_1 = 16$.
-2. $\dfrac{\pi/3}{2\pi} = \dfrac{1}{6}$: $N_2 = 6$.
-3. LCM of 16 and 6 = 48.
+### The idea
+For each sine write $\dfrac{\Omega}{2\pi}$ as a shortened fraction. The **bottom** is its period. Then the smallest number that both share.
 
-**Trap:** do not write $N_1 = 16/15$. The period must be a whole number.
+### This question, step by step
+1. $\dfrac{15}{16}$: 16
+2. $\dfrac16$: 6
+3. LCM(16, 6) = 48. Option **(C)**.
 
-**Answer: 48.**
+### Why not the others
+- **(D) 96** = 16 × 6: they share a 2. The great trap.
+- **(A)**, **(B)** only one of them.
+
+```remember
+**The top (15) tells how many rounds, not how long.** The constant 1 does not matter.
+```
 ', 'READY', 'NAT', 48, 48, 2, 'OFFICIAL_KEY', 'gate2023-q49', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The period of the discrete-time signal $x[n]$ described by the equation below is $N$ = (Round off to the nearest integer). $$x[n] = 1 +...'), stem_md = 'The period of the discrete-time signal $x[n]$ described by the equation below is $N$ = ______________ (Round off to the nearest integer).
 
 $$x[n] = 1 + 3\sin\left(\frac{15\pi}{8}n + \frac{3\pi}{4}\right) - 5\sin\left(\frac{\pi}{3}n - \frac{\pi}{4}\right)$$
-', solution_md = '**Idea used:** $\sin(\Omega n)$ is periodic if $\dfrac{\Omega}{2\pi} = \dfrac{k}{N}$ in lowest terms. The period is N.
+', solution_md = '**Answer: (C) 48.**
 
-1. $\dfrac{15\pi/8}{2\pi} = \dfrac{15}{16}$: $N_1 = 16$.
-2. $\dfrac{\pi/3}{2\pi} = \dfrac{1}{6}$: $N_2 = 6$.
-3. LCM of 16 and 6 = 48.
+### The idea
+For each sine write $\dfrac{\Omega}{2\pi}$ as a shortened fraction. The **bottom** is its period. Then the smallest number that both share.
 
-**Trap:** do not write $N_1 = 16/15$. The period must be a whole number.
+### This question, step by step
+1. $\dfrac{15}{16}$: 16
+2. $\dfrac16$: 6
+3. LCM(16, 6) = 48. Option **(C)**.
 
-**Answer: 48.**
+### Why not the others
+- **(D) 96** = 16 × 6: they share a 2. The great trap.
+- **(A)**, **(B)** only one of them.
+
+```remember
+**The top (15) tells how many rounds, not how long.** The constant 1 does not matter.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 48, nat_max = 48, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '49', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -97042,16 +98406,23 @@ $x_p[n] = x[n]$, for $n = 0, 1, 2$
 $= 0$, for $n = 3, 4$
 
 Note that $x_p[n] = \sum_{k=0}^{N-1}a_ke^{j\frac{2\pi}{N}kn}$. The magnitude of the Fourier series coefficient $a_3$ is ________________ (Round off to 3 decimal places).
-', '**Idea used:** the series coefficients are samples of the transform of one period: $a_k = \dfrac{1}{N}X\left(\dfrac{2\pi k}{N}\right)$.
+', '**Answer: (A) 0.038.**
 
-1. $x[n]$ has values only at $n = 0, 1, 2$: $X = \dfrac{1}{2} + e^{-j\Omega} + \dfrac{1}{2}e^{-j2\Omega}$. So one period holds all of $x[n]$.
-2. $\Omega = \dfrac{2\pi \times 3}{5} = 216^\circ$.
-3. $1 + \cos216^\circ = 1 - 0.809 = 0.191$.
-4. $|a_3| = \dfrac{0.191}{5} = 0.038$.
+### The idea
+A periodic signal''s coefficients are **samples** of the transform of one period, divided by $N$.
 
-**Trap:** (B) 0.191 forgets $\dfrac{1}{N}$.
+### This question, step by step
+1. $\Omega = \dfrac{2\pi\cdot3}{5} = 216°$
+2. $|X| = 1+\cos216° = 1-0.809 = 0.191$
+3. $\dfrac{0.191}{5} = 0.038$. Option **(A)**.
 
-**Answer: 0.038** (official range 0.037 to 0.039).
+### Why not the others
+- **(B) 0.191** forgets the ÷ N. The great trap.
+- **(D) 0.362** and **(C) 0.262** belong to other $k$ or a wrong cosine.
+
+```remember
+$a_k = \dfrac1NX\!\left(\dfrac{2\pi k}N\right)$. The factor $e^{-j\Omega}$ has size 1: leave it out.
+```
 ', 'READY', 'NAT', 0.037, 0.039, 3, 'OFFICIAL_KEY', 'gate2023-q50', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The discrete-time Fourier transform of a signal $x[n]$ is $X(\Omega) = (1 + \cos\Omega)e^{-j\Omega}$. Consider that $xp[n]$ is a periodic signal of period N...'), stem_md = 'The discrete-time Fourier transform of a signal $x[n]$ is $X(\Omega) = (1 + \cos\Omega)e^{-j\Omega}$. Consider that $x_p[n]$ is a periodic signal of period N = 5 such that
@@ -97061,16 +98432,23 @@ $x_p[n] = x[n]$, for $n = 0, 1, 2$
 $= 0$, for $n = 3, 4$
 
 Note that $x_p[n] = \sum_{k=0}^{N-1}a_ke^{j\frac{2\pi}{N}kn}$. The magnitude of the Fourier series coefficient $a_3$ is ________________ (Round off to 3 decimal places).
-', solution_md = '**Idea used:** the series coefficients are samples of the transform of one period: $a_k = \dfrac{1}{N}X\left(\dfrac{2\pi k}{N}\right)$.
+', solution_md = '**Answer: (A) 0.038.**
 
-1. $x[n]$ has values only at $n = 0, 1, 2$: $X = \dfrac{1}{2} + e^{-j\Omega} + \dfrac{1}{2}e^{-j2\Omega}$. So one period holds all of $x[n]$.
-2. $\Omega = \dfrac{2\pi \times 3}{5} = 216^\circ$.
-3. $1 + \cos216^\circ = 1 - 0.809 = 0.191$.
-4. $|a_3| = \dfrac{0.191}{5} = 0.038$.
+### The idea
+A periodic signal''s coefficients are **samples** of the transform of one period, divided by $N$.
 
-**Trap:** (B) 0.191 forgets $\dfrac{1}{N}$.
+### This question, step by step
+1. $\Omega = \dfrac{2\pi\cdot3}{5} = 216°$
+2. $|X| = 1+\cos216° = 1-0.809 = 0.191$
+3. $\dfrac{0.191}{5} = 0.038$. Option **(A)**.
 
-**Answer: 0.038** (official range 0.037 to 0.039).
+### Why not the others
+- **(B) 0.191** forgets the ÷ N. The great trap.
+- **(D) 0.362** and **(C) 0.262** belong to other $k$ or a wrong cosine.
+
+```remember
+$a_k = \dfrac1NX\!\left(\dfrac{2\pi k}N\right)$. The factor $e^{-j\Omega}$ has size 1: leave it out.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.037, nat_max = 0.039, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '50', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -97816,27 +99194,41 @@ places).
     VALUES (subj, tid, 'A signal $x(t) = 2\cos(180\pi t)\cos(60\pi t)$ is sampled at 200 Hz and then passed through an ideal low pass filter having cut-off frequency of 100 Hz. The...', 'A signal $x(t) = 2\cos(180\pi t)\cos(60\pi t)$ is sampled at 200 Hz and then passed through an ideal low pass filter having cut-off frequency of 100 Hz.
 
 The maximum frequency present in the filtered signal in Hz is ______________ (Round off to the nearest integer).
-', '**Idea used:** first write the product as a sum. Then find the aliases $|f_s - f|$.
+', '**Answer: (B) 80.**
 
-1. $2\cos A\cos B = \cos(A + B) + \cos(A - B)$: $x(t) = \cos(240\pi t) + \cos(120\pi t)$.
-2. Frequencies: 120 Hz and 60 Hz.
-3. Sampled at 200 Hz: 120 Hz also appears at $200 - 120 = 80$ Hz. 60 Hz also appears at 140 Hz.
-4. After the 100 Hz filter: 60 Hz and 80 Hz remain. The maximum is 80 Hz.
+### The idea
+Product → sum: 120 Hz and 60 Hz. Sampling at 200 Hz lets 120 appear also at $200-120 = 80$ (it is above 100, the half). The filter keeps what lies below 100.
 
-**Answer: 80 Hz.**
+### This question
+Left: 60 and 80. Highest 80. Option **(B)**.
+
+### Why not the others
+- **(A) 60** thinks 120 is simply cut off. The great trap: its **alias** is inside.
+- **(C) 90** the factor $180\pi$. **(D)** the limit.
+
+```remember
+**Aliasing happens before the filter.** Therefore an anti-aliasing filter belongs **before** the sampler.
+```
 ', 'READY', 'NAT', 80, 80, 2, 'OFFICIAL_KEY', 'gate2023-q63', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A signal $x(t) = 2\cos(180\pi t)\cos(60\pi t)$ is sampled at 200 Hz and then passed through an ideal low pass filter having cut-off frequency of 100 Hz. The...'), stem_md = 'A signal $x(t) = 2\cos(180\pi t)\cos(60\pi t)$ is sampled at 200 Hz and then passed through an ideal low pass filter having cut-off frequency of 100 Hz.
 
 The maximum frequency present in the filtered signal in Hz is ______________ (Round off to the nearest integer).
-', solution_md = '**Idea used:** first write the product as a sum. Then find the aliases $|f_s - f|$.
+', solution_md = '**Answer: (B) 80.**
 
-1. $2\cos A\cos B = \cos(A + B) + \cos(A - B)$: $x(t) = \cos(240\pi t) + \cos(120\pi t)$.
-2. Frequencies: 120 Hz and 60 Hz.
-3. Sampled at 200 Hz: 120 Hz also appears at $200 - 120 = 80$ Hz. 60 Hz also appears at 140 Hz.
-4. After the 100 Hz filter: 60 Hz and 80 Hz remain. The maximum is 80 Hz.
+### The idea
+Product → sum: 120 Hz and 60 Hz. Sampling at 200 Hz lets 120 appear also at $200-120 = 80$ (it is above 100, the half). The filter keeps what lies below 100.
 
-**Answer: 80 Hz.**
+### This question
+Left: 60 and 80. Highest 80. Option **(B)**.
+
+### Why not the others
+- **(A) 60** thinks 120 is simply cut off. The great trap: its **alias** is inside.
+- **(C) 90** the factor $180\pi$. **(D)** the limit.
+
+```remember
+**Aliasing happens before the filter.** Therefore an anti-aliasing filter belongs **before** the sampler.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 80, nat_max = 80, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '63', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -98528,31 +99920,39 @@ The area of the shaded region is _______ cm².
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'If the Z-transform of a finite-duration discrete-time signal $x[n]$ is $X(z)$, then the Z-transform of the signal $y[n] = x[2n]$ is', 'If the Z-transform of a finite-duration discrete-time signal $x[n]$ is $X(z)$, then the Z-transform of the signal $y[n] = x[2n]$ is
-', '**Idea used:** $x[2n]$ keeps only the even samples. Test with a small signal.
+', '**Answer: (C) $Y(z) = \dfrac{1}{2}[X(z^{1/2}) + X(-z^{1/2})]$.**
 
-1. Take $x[n]$ = 1 at $n = 0$, and 1 at $n = 2$, and 1 at $n = 1$: $X(z) = 1 + z^{-1} + z^{-2}$.
-2. $y[0] = x[0] = 1$, $y[1] = x[2] = 1$: $Y(z) = 1 + z^{-1}$.
-3. (C): $X(z^{1/2}) = 1 + z^{-1/2} + z^{-1}$ and $X(-z^{1/2}) = 1 - z^{-1/2} + z^{-1}$. Half of the sum: $1 + z^{-1}$. Correct.
+### The idea
+Only the even samples stay. The trick: add $X$ and $X$ with $-z$: the odd ones cancel, the even ones double. Then halve, and count anew (every 2nd becomes every 1st).
 
-**Why:** the average of $X(w)$ and $X(-w)$ keeps the even powers. Then $w = z^{1/2}$ halves the powers.
+### This question
+Test: $x = \{1,1,1\}$: $X = 1+z^{-1}+z^{-2}$. Wanted $1+z^{-1}$. (C): $\tfrac12[2+2z^{-1}] = 1+z^{-1}$ ✓. Option **(C)**.
 
-**Trap:** (A) $X(z^2)$ puts zeros between the samples. That is the opposite operation.
+### Why not the others
+- **(A)** is $x$ with zeros put **between** (stretching). The great trap.
+- **(D)** the same, wrong power. **(B)** also turns time round.
 
-**Answer: (C).**
+```remember
+**Thin out: $z^{1/2}$ with two terms. Fill with zeros: $z^2$.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2024-q39', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'If the Z-transform of a finite-duration discrete-time signal $x[n]$ is $X(z)$, then the Z-transform of the signal $y[n] = x[2n]$ is'), stem_md = 'If the Z-transform of a finite-duration discrete-time signal $x[n]$ is $X(z)$, then the Z-transform of the signal $y[n] = x[2n]$ is
-', solution_md = '**Idea used:** $x[2n]$ keeps only the even samples. Test with a small signal.
+', solution_md = '**Answer: (C) $Y(z) = \dfrac{1}{2}[X(z^{1/2}) + X(-z^{1/2})]$.**
 
-1. Take $x[n]$ = 1 at $n = 0$, and 1 at $n = 2$, and 1 at $n = 1$: $X(z) = 1 + z^{-1} + z^{-2}$.
-2. $y[0] = x[0] = 1$, $y[1] = x[2] = 1$: $Y(z) = 1 + z^{-1}$.
-3. (C): $X(z^{1/2}) = 1 + z^{-1/2} + z^{-1}$ and $X(-z^{1/2}) = 1 - z^{-1/2} + z^{-1}$. Half of the sum: $1 + z^{-1}$. Correct.
+### The idea
+Only the even samples stay. The trick: add $X$ and $X$ with $-z$: the odd ones cancel, the even ones double. Then halve, and count anew (every 2nd becomes every 1st).
 
-**Why:** the average of $X(w)$ and $X(-w)$ keeps the even powers. Then $w = z^{1/2}$ halves the powers.
+### This question
+Test: $x = \{1,1,1\}$: $X = 1+z^{-1}+z^{-2}$. Wanted $1+z^{-1}$. (C): $\tfrac12[2+2z^{-1}] = 1+z^{-1}$ ✓. Option **(C)**.
 
-**Trap:** (A) $X(z^2)$ puts zeros between the samples. That is the opposite operation.
+### Why not the others
+- **(A)** is $x$ with zeros put **between** (stretching). The great trap.
+- **(D)** the same, wrong power. **(B)** also turns time round.
 
-**Answer: (C).**
+```remember
+**Thin out: $z^{1/2}$ with two terms. Fill with zeros: $z^2$.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2024-q39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '39', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -99107,40 +100507,50 @@ The secondary shows itself in the primary as $\dfrac{(\omega M)^2}{Z_2}$, turned
 watts is ____________ (rounded off to 2 decimal places).
 
 ![W1 has its current coil in line R and its pressure coil from R to B. W2 has its current coil in line Y and its pressure coil from Y to B. Z1 is between R and B, Z2 between R and Y](fig:q-gate2024-q50)
-', '**Idea used:** wattmeter = V × I × cos(angle between them). $W_1$: $V_{RB}$ and $I_R$. $W_2$: $V_{YB}$ and $I_Y$.
+', '**Answer: (C) 692.82.**
 
-1. Take $V_{RY} = 400\angle0^\circ$. Then $V_{YB} = 400\angle-120^\circ$ and $V_{RB} = -V_{BR} = 400\angle-60^\circ$.
-2. Current in $Z_1$: $\dfrac{400\angle-60^\circ}{50\angle-90^\circ} = 8\angle30^\circ$ A.
-3. Current in $Z_2$: $\dfrac{400\angle0^\circ}{200\angle-30^\circ} = 2\angle30^\circ$ A.
-4. $I_R = 8\angle30^\circ + 2\angle30^\circ = 10\angle30^\circ$ A.
-5. $W_1 = 400 \times 10 \times \cos(90^\circ) = 0$.
-6. $I_Y = -2\angle30^\circ = 2\angle-150^\circ$ A. Its angle with $V_{YB}$ is 30°.
-7. $W_2 = 400 \times 2 \times \cos30^\circ = 692.8$ W.
-8. Difference: 692.8 W.
+### The idea
+Do not think of a theorem, just take each meter: its voltage, its current, the angle. Take $V_{RY}$ at 0°; then with R-Y-B: $V_{RB}$ at −60° and $V_{YB}$ at −120°.
 
-**Check:** total power. $Z_1$ is a pure capacitor (0 W). $Z_2$: $2^2 \times 200\cos30^\circ = 692.8$ W $= W_1 + W_2$. Correct.
+### This question, step by step
+1. $Z_1$ (R to B): $\dfrac{400\angle-60°}{50\angle-90°} = 8\angle30°$
+2. $Z_2$ (R to Y): $\dfrac{400}{200\angle-30°} = 2\angle30°$
+3. $I_R = 10\angle30°$. $W_1 = 400\times10\times\cos90° = 0$
+4. $I_Y = -2\angle30° = 2\angle-150°$. $W_2 = 400\times2\times\cos30° = 692.8$ W
+5. Difference: 692.8. Option **(C)**.
 
-**Answer: 692.82 W** (official range 692 to 693).
+### Why not the others
+- **(D) 800** forgets cos 30°.
+- **(A)**, **(B)** a lost sign or angle (the trap: $I_Y$ flows back, so minus).
+
+```remember
+**Check by power:** $Z_1$ takes 0 (pure capacitor), $Z_2$: $2^2\times173.2 = 692.8$. $W_1+W_2$ ✓.
+```
 ', 'READY', 'NAT', 692, 693, 3, 'OFFICIAL_KEY', 'gate2024-q50', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown, $Z1 = 50\angle-90^\circ$ Ω and $Z2 = 200\angle-30^\circ$ Ω. It is supplied by a three phase 400 V source with the phase sequence being...'), stem_md = 'In the circuit shown, $Z_1 = 50\angle-90^\circ$ Ω and $Z_2 = 200\angle-30^\circ$ Ω. It is supplied by a three phase 400 V source with the phase sequence being R-Y-B. Assume the watt meters $W_1$ and $W_2$ to be ideal. The magnitude of the difference between the readings of $W_1$ and $W_2$ in
 watts is ____________ (rounded off to 2 decimal places).
 
 ![W1 has its current coil in line R and its pressure coil from R to B. W2 has its current coil in line Y and its pressure coil from Y to B. Z1 is between R and B, Z2 between R and Y](fig:q-gate2024-q50)
-', solution_md = '**Idea used:** wattmeter = V × I × cos(angle between them). $W_1$: $V_{RB}$ and $I_R$. $W_2$: $V_{YB}$ and $I_Y$.
+', solution_md = '**Answer: (C) 692.82.**
 
-1. Take $V_{RY} = 400\angle0^\circ$. Then $V_{YB} = 400\angle-120^\circ$ and $V_{RB} = -V_{BR} = 400\angle-60^\circ$.
-2. Current in $Z_1$: $\dfrac{400\angle-60^\circ}{50\angle-90^\circ} = 8\angle30^\circ$ A.
-3. Current in $Z_2$: $\dfrac{400\angle0^\circ}{200\angle-30^\circ} = 2\angle30^\circ$ A.
-4. $I_R = 8\angle30^\circ + 2\angle30^\circ = 10\angle30^\circ$ A.
-5. $W_1 = 400 \times 10 \times \cos(90^\circ) = 0$.
-6. $I_Y = -2\angle30^\circ = 2\angle-150^\circ$ A. Its angle with $V_{YB}$ is 30°.
-7. $W_2 = 400 \times 2 \times \cos30^\circ = 692.8$ W.
-8. Difference: 692.8 W.
+### The idea
+Do not think of a theorem, just take each meter: its voltage, its current, the angle. Take $V_{RY}$ at 0°; then with R-Y-B: $V_{RB}$ at −60° and $V_{YB}$ at −120°.
 
-**Check:** total power. $Z_1$ is a pure capacitor (0 W). $Z_2$: $2^2 \times 200\cos30^\circ = 692.8$ W $= W_1 + W_2$. Correct.
+### This question, step by step
+1. $Z_1$ (R to B): $\dfrac{400\angle-60°}{50\angle-90°} = 8\angle30°$
+2. $Z_2$ (R to Y): $\dfrac{400}{200\angle-30°} = 2\angle30°$
+3. $I_R = 10\angle30°$. $W_1 = 400\times10\times\cos90° = 0$
+4. $I_Y = -2\angle30° = 2\angle-150°$. $W_2 = 400\times2\times\cos30° = 692.8$ W
+5. Difference: 692.8. Option **(C)**.
 
-**Answer: 692.82 W** (official range 692 to 693).
+### Why not the others
+- **(D) 800** forgets cos 30°.
+- **(A)**, **(B)** a lost sign or angle (the trap: $I_Y$ flows back, so minus).
+
+```remember
+**Check by power:** $Z_1$ takes 0 (pure capacitor), $Z_2$: $2^2\times173.2 = 692.8$. $W_1+W_2$ ✓.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 692, nat_max = 693, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2024-q50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '50', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -100866,21 +102276,23 @@ Small triangle. Option **(C)**.
 $$x_1(t) = \begin{cases} 1, & t \in [0,1] \\ 2-t, & t \in [1,2] \\ 0, & \text{otherwise} \end{cases} \qquad \text{and} \qquad x_2(t) = \begin{cases} t, & t \in [0,1] \\ 2-t, & t \in [1,2] \\ 0, & \text{otherwise} \end{cases}$$
 
 Consider the convolution $y(t) = x_1(t) * x_2(t)$. Then $\int_{-\infty}^{\infty} y(t)\,dt$ is
-', '**Idea used:** the area under a convolution is the product of the two areas. There is no need to find $y(t)$.
+', '**Answer: (A) 1.5.**
 
-$$\int y\,dt = \left(\int x_1\,dt\right)\left(\int x_2\,dt\right)$$
+### The idea
+Do not convolve! The **area** of a convolution is the product of the two areas.
 
-**Why:** area is the Fourier transform at $\omega = 0$, and convolution in time is multiplication in frequency, so $Y(0) = X_1(0)\,X_2(0)$.
+### This question, step by step
+1. $x_1$: box 1 + triangle ½ = 1.5
+2. $x_2$: triangle with base 2 and height 1: 1
+3. $1.5\times1 = 1.5$. Option **(A)**.
 
-1. Area of $x_1$: a rectangle $1 \times 1 = 1$, plus a triangle $\dfrac{1}{2} \times 1 \times 1 = 0.5$. Total $1.5$.
-2. Area of $x_2$: a triangle with base 2 and height 1: $\dfrac{1}{2} \times 2 \times 1 = 1$.
-3. Area of $y$: $1.5 \times 1 = 1.5$.
+### Why not the others
+- **(B) 2.5** adds the areas. The great trap.
+- **(C)**, **(D)** no.
 
-**Trap:** do not add the areas ($1.5 + 1 = 2.5$, option B). They multiply.
-
-**Without a calculator:** two small sketches and one multiplication are enough.
-
-**Answer: (A).**
+```remember
+**Area = value at ω = 0,** and there the transforms multiply.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2025-q40', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Let continuous-time signals $x1(t)$ and $x2(t)$ be $$x1(t) = \begin{cases} 1, & t \in [0,1] \\ 2-t, & t \in [1,2] \\ 0, & \text{otherwise} \end{cases}...'), stem_md = 'Let continuous-time signals $x_1(t)$ and $x_2(t)$ be
@@ -100888,21 +102300,23 @@ $$\int y\,dt = \left(\int x_1\,dt\right)\left(\int x_2\,dt\right)$$
 $$x_1(t) = \begin{cases} 1, & t \in [0,1] \\ 2-t, & t \in [1,2] \\ 0, & \text{otherwise} \end{cases} \qquad \text{and} \qquad x_2(t) = \begin{cases} t, & t \in [0,1] \\ 2-t, & t \in [1,2] \\ 0, & \text{otherwise} \end{cases}$$
 
 Consider the convolution $y(t) = x_1(t) * x_2(t)$. Then $\int_{-\infty}^{\infty} y(t)\,dt$ is
-', solution_md = '**Idea used:** the area under a convolution is the product of the two areas. There is no need to find $y(t)$.
+', solution_md = '**Answer: (A) 1.5.**
 
-$$\int y\,dt = \left(\int x_1\,dt\right)\left(\int x_2\,dt\right)$$
+### The idea
+Do not convolve! The **area** of a convolution is the product of the two areas.
 
-**Why:** area is the Fourier transform at $\omega = 0$, and convolution in time is multiplication in frequency, so $Y(0) = X_1(0)\,X_2(0)$.
+### This question, step by step
+1. $x_1$: box 1 + triangle ½ = 1.5
+2. $x_2$: triangle with base 2 and height 1: 1
+3. $1.5\times1 = 1.5$. Option **(A)**.
 
-1. Area of $x_1$: a rectangle $1 \times 1 = 1$, plus a triangle $\dfrac{1}{2} \times 1 \times 1 = 0.5$. Total $1.5$.
-2. Area of $x_2$: a triangle with base 2 and height 1: $\dfrac{1}{2} \times 2 \times 1 = 1$.
-3. Area of $y$: $1.5 \times 1 = 1.5$.
+### Why not the others
+- **(B) 2.5** adds the areas. The great trap.
+- **(C)**, **(D)** no.
 
-**Trap:** do not add the areas ($1.5 + 1 = 2.5$, option B). They multiply.
-
-**Without a calculator:** two small sketches and one multiplication are enough.
-
-**Answer: (A).**
+```remember
+**Area = value at ω = 0,** and there the transforms multiply.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2025-q40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '40', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -101766,45 +103180,47 @@ $t = \tau\ln\dfrac{\text{way still to go at the start}}{\text{way still to go at
     VALUES (subj, tid, 'In an experiment to measure the active power drawn by a single-phase RL Load connected to an AC source through a 2 Ω resistor, three voltmeters are...', 'In an experiment to measure the active power drawn by a single-phase RL Load connected to an AC source through a 2 Ω resistor, three voltmeters are connected as shown in the figure below. The voltmeter readings are as follows: $V_{Source} = 200$ V, $V_R = 9$ V, $V_{Load} = 199$ V. Assuming perfect resistors and ideal voltmeters, the Load-active power measured in this experiment, in W, is ________ (round off to one decimal place).
 
 ![An AC source feeds an RL load through a 2 Ω series resistor. One voltmeter is across the source, one across the 2 Ω resistor and one across the load](fig:q-gate2025-q58)
-', '**Idea used:** the **three-voltmeter method**. The current is in phase with $V_R$. The source voltage is the phasor sum of $V_R$ and $V_{Load}$, so the power factor comes from the cosine rule.
+', '**Answer: (B) 79.5.**
 
-1. Phasor sum: $V_S^2 = V_R^2 + V_L^2 + 2V_RV_L\cos\phi$.
-2. $V_L\cos\phi$ is the part of the load voltage in phase with the current, and $I = \dfrac{V_R}{R}$. So the load power is $P = V_L I\cos\phi = \dfrac{V_RV_L\cos\phi}{R}$.
-3. From step 1: $V_RV_L\cos\phi = \dfrac{V_S^2 - V_R^2 - V_L^2}{2}$.
-4. So $P = \dfrac{V_S^2 - V_R^2 - V_L^2}{2R}$.
-5. $V_S^2 - V_L^2 = 200^2 - 199^2 = (200 - 199)(200 + 199) = 399$.
-6. $399 - V_R^2 = 399 - 81 = 318$.
-7. $P = \dfrac{318}{2 \times 2} = \dfrac{318}{4} = 79.5$ W.
+### The idea
+No wattmeter at hand? Three voltmeters and a known resistor do it. The drop on the resistor is in step with the current. The three voltages form a triangle, and the triangle holds the angle.
 
-**Quick check:** $I = 9/2 = 4.5$ A and $VI = 199 \times 4.5 = 895.5$ VA. So the power factor is $79.5/895.5 \approx 0.09$: a very inductive load. This is possible.
+### This question, step by step
+1. $V_S^2 = V_R^2+V_L^2+2V_RV_L\cos\phi$
+2. $P = \dfrac{V_S^2-V_R^2-V_L^2}{2R}$
+3. $40000-81-39601 = 318$
+4. $\dfrac{318}{4} = 79.5$ W. Option **(B)**.
 
-**Without a calculator:** $a^2 - b^2 = (a-b)(a+b)$ makes step 5 a one-line job.
+### Why not the others
+- **(C) 159** forgets the 2 of the cosine rule. The great trap.
+- **(A)** halves once too often. **(D)** $VI$: apparent power.
 
-**Trap:** (D) is the apparent power of the load, not the active power. (C) forgets the 2 in $2R$.
-
-**Answer: 79.5 W, option (B).**
+```remember
+**200² − 199² = 200 + 199 = 399.** In the head. Weak point: a small error in a voltmeter gives a large one in P.
+```
 ', 'READY', 'NAT', 78, 81, 2, 'OFFICIAL_KEY', 'gate2025-q58', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In an experiment to measure the active power drawn by a single-phase RL Load connected to an AC source through a 2 Ω resistor, three voltmeters are...'), stem_md = 'In an experiment to measure the active power drawn by a single-phase RL Load connected to an AC source through a 2 Ω resistor, three voltmeters are connected as shown in the figure below. The voltmeter readings are as follows: $V_{Source} = 200$ V, $V_R = 9$ V, $V_{Load} = 199$ V. Assuming perfect resistors and ideal voltmeters, the Load-active power measured in this experiment, in W, is ________ (round off to one decimal place).
 
 ![An AC source feeds an RL load through a 2 Ω series resistor. One voltmeter is across the source, one across the 2 Ω resistor and one across the load](fig:q-gate2025-q58)
-', solution_md = '**Idea used:** the **three-voltmeter method**. The current is in phase with $V_R$. The source voltage is the phasor sum of $V_R$ and $V_{Load}$, so the power factor comes from the cosine rule.
+', solution_md = '**Answer: (B) 79.5.**
 
-1. Phasor sum: $V_S^2 = V_R^2 + V_L^2 + 2V_RV_L\cos\phi$.
-2. $V_L\cos\phi$ is the part of the load voltage in phase with the current, and $I = \dfrac{V_R}{R}$. So the load power is $P = V_L I\cos\phi = \dfrac{V_RV_L\cos\phi}{R}$.
-3. From step 1: $V_RV_L\cos\phi = \dfrac{V_S^2 - V_R^2 - V_L^2}{2}$.
-4. So $P = \dfrac{V_S^2 - V_R^2 - V_L^2}{2R}$.
-5. $V_S^2 - V_L^2 = 200^2 - 199^2 = (200 - 199)(200 + 199) = 399$.
-6. $399 - V_R^2 = 399 - 81 = 318$.
-7. $P = \dfrac{318}{2 \times 2} = \dfrac{318}{4} = 79.5$ W.
+### The idea
+No wattmeter at hand? Three voltmeters and a known resistor do it. The drop on the resistor is in step with the current. The three voltages form a triangle, and the triangle holds the angle.
 
-**Quick check:** $I = 9/2 = 4.5$ A and $VI = 199 \times 4.5 = 895.5$ VA. So the power factor is $79.5/895.5 \approx 0.09$: a very inductive load. This is possible.
+### This question, step by step
+1. $V_S^2 = V_R^2+V_L^2+2V_RV_L\cos\phi$
+2. $P = \dfrac{V_S^2-V_R^2-V_L^2}{2R}$
+3. $40000-81-39601 = 318$
+4. $\dfrac{318}{4} = 79.5$ W. Option **(B)**.
 
-**Without a calculator:** $a^2 - b^2 = (a-b)(a+b)$ makes step 5 a one-line job.
+### Why not the others
+- **(C) 159** forgets the 2 of the cosine rule. The great trap.
+- **(A)** halves once too often. **(D)** $VI$: apparent power.
 
-**Trap:** (D) is the apparent power of the load, not the active power. (C) forgets the 2 in $2R$.
-
-**Answer: 79.5 W, option (B).**
+```remember
+**200² − 199² = 200 + 199 = 399.** In the head. Weak point: a small error in a voltmeter gives a large one in P.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 78, nat_max = 81, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2025-q58', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '58', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -101875,39 +103291,45 @@ $t = \tau\ln\dfrac{\text{way still to go at the start}}{\text{way still to go at
     VALUES (subj, tid, 'In the Wheatstone bridge shown below, the sensitivity of the bridge in terms of change in balancing voltage $E$ for unit change in the resistance $R$, in...', 'In the Wheatstone bridge shown below, the sensitivity of the bridge in terms of change in balancing voltage $E$ for unit change in the resistance $R$, in mV/Ω, is ______________ (round off to two decimal places).
 
 ![A Wheatstone bridge. The 10 V battery joins the top and bottom corners. R = 50 Ω is from the top to the left corner, S = 5 kΩ from the left to the bottom corner, P = 10 Ω from the top to the right corner, and Q = 1 kΩ from the right to the bottom corner. E is the voltage between the left and right corners](fig:q-gate2025-q59)
-', '**Idea used:** the voltage $E$ is the difference of two voltage dividers. Only the divider with $R$ changes. The sensitivity is $\dfrac{dE}{dR}$ at the balance point.
+', '**Answer: (C) 1.96.**
 
-1. Check the balance: $\dfrac{R}{S} = \dfrac{50}{5000} = 0.01$ and $\dfrac{P}{Q} = \dfrac{10}{1000} = 0.01$. Equal, so $E = 0$ at $R = 50\ \Omega$.
-2. The voltage across $R$: $V_R = 10 \times \dfrac{R}{R + S}$.
-3. Differentiate with respect to $R$: $\dfrac{dV_R}{dR} = 10 \times \dfrac{S}{(R+S)^2}$.
-4. $R + S = 50 + 5000 = 5050\ \Omega$.
-5. $\dfrac{dV_R}{dR} = \dfrac{10 \times 5000}{5050^2} = \dfrac{50000}{25502500}$.
-6. $= 1.96 \times 10^{-3}$ V/Ω $= 1.96$ mV/Ω.
+### The idea
+Only one divider contains $R$. The other point stands still. So: how much does the voltage across $R$ move, if $R$ grows by 1 Ω?
 
-**Second way (small change):** make $R = 51\ \Omega$. $V_R = 10 \times \dfrac{51}{5051} = 100.97$ mV. Before it was $10 \times \dfrac{50}{5050} = 99.01$ mV. The change is $1.96$ mV.
+### This question, step by step
+1. $V_R = 10\dfrac{R}{R+S}$
+2. $\dfrac{dV_R}{dR} = 10\dfrac{S}{(R+S)^2} = \dfrac{50\,000}{5050^2}$
+3. 1.96 mV/Ω. Option **(C)**.
 
-**Without a calculator:** $R$ is much smaller than $S$, so the current in this arm is about $\dfrac{10}{5000} = 2$ mA and stays almost the same. One extra ohm adds about $2$ mA × 1 Ω = 2 mV. The exact value is a little less (about 2 % less): 1.96.
+### Why not the others
+- **(B) 0.99** half. **(A)**, **(D)** a lost zero or factor.
+- 1.98 ($\frac{10}{5050}$) is the near trap: forgets that the current sinks a bit when $R$ grows.
 
-**Answer: 1.96 mV/Ω, option (C).**
+```remember
+**Try it:** $R = 51$: $\dfrac{510}{5051} = 100.97$ mV; $R = 50$: 99.01 mV. Difference 1.96 ✓.
+```
 ', 'READY', 'NAT', 1.94, 2.0, 2, 'OFFICIAL_KEY', 'gate2025-q59', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the Wheatstone bridge shown below, the sensitivity of the bridge in terms of change in balancing voltage $E$ for unit change in the resistance $R$, in...'), stem_md = 'In the Wheatstone bridge shown below, the sensitivity of the bridge in terms of change in balancing voltage $E$ for unit change in the resistance $R$, in mV/Ω, is ______________ (round off to two decimal places).
 
 ![A Wheatstone bridge. The 10 V battery joins the top and bottom corners. R = 50 Ω is from the top to the left corner, S = 5 kΩ from the left to the bottom corner, P = 10 Ω from the top to the right corner, and Q = 1 kΩ from the right to the bottom corner. E is the voltage between the left and right corners](fig:q-gate2025-q59)
-', solution_md = '**Idea used:** the voltage $E$ is the difference of two voltage dividers. Only the divider with $R$ changes. The sensitivity is $\dfrac{dE}{dR}$ at the balance point.
+', solution_md = '**Answer: (C) 1.96.**
 
-1. Check the balance: $\dfrac{R}{S} = \dfrac{50}{5000} = 0.01$ and $\dfrac{P}{Q} = \dfrac{10}{1000} = 0.01$. Equal, so $E = 0$ at $R = 50\ \Omega$.
-2. The voltage across $R$: $V_R = 10 \times \dfrac{R}{R + S}$.
-3. Differentiate with respect to $R$: $\dfrac{dV_R}{dR} = 10 \times \dfrac{S}{(R+S)^2}$.
-4. $R + S = 50 + 5000 = 5050\ \Omega$.
-5. $\dfrac{dV_R}{dR} = \dfrac{10 \times 5000}{5050^2} = \dfrac{50000}{25502500}$.
-6. $= 1.96 \times 10^{-3}$ V/Ω $= 1.96$ mV/Ω.
+### The idea
+Only one divider contains $R$. The other point stands still. So: how much does the voltage across $R$ move, if $R$ grows by 1 Ω?
 
-**Second way (small change):** make $R = 51\ \Omega$. $V_R = 10 \times \dfrac{51}{5051} = 100.97$ mV. Before it was $10 \times \dfrac{50}{5050} = 99.01$ mV. The change is $1.96$ mV.
+### This question, step by step
+1. $V_R = 10\dfrac{R}{R+S}$
+2. $\dfrac{dV_R}{dR} = 10\dfrac{S}{(R+S)^2} = \dfrac{50\,000}{5050^2}$
+3. 1.96 mV/Ω. Option **(C)**.
 
-**Without a calculator:** $R$ is much smaller than $S$, so the current in this arm is about $\dfrac{10}{5000} = 2$ mA and stays almost the same. One extra ohm adds about $2$ mA × 1 Ω = 2 mV. The exact value is a little less (about 2 % less): 1.96.
+### Why not the others
+- **(B) 0.99** half. **(A)**, **(D)** a lost zero or factor.
+- 1.98 ($\frac{10}{5050}$) is the near trap: forgets that the current sinks a bit when $R$ grows.
 
-**Answer: 1.96 mV/Ω, option (C).**
+```remember
+**Try it:** $R = 51$: $\dfrac{510}{5051} = 100.97$ mV; $R = 50$: 99.01 mV. Difference 1.96 ✓.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.94, nat_max = 2.0, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2025-q59', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '59', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -101971,18 +103393,21 @@ $t = \tau\ln\dfrac{\text{way still to go at the start}}{\text{way still to go at
 $$H(j\omega) = \begin{cases} 1, & |\omega| \le 200\pi \\ 0, & \text{otherwise} \end{cases}$$
 
 Let $h(t)$ be its time domain representation. Then $h(0) =$ ________ (round off to the nearest integer).
-', '**Idea used:** put $t = 0$ in the inverse Fourier transform. Then $h(0)$ is just the area under $H(j\omega)$ divided by $2\pi$.
+', '**Answer: (D) 200.**
 
-1. $h(t) = \dfrac{1}{2\pi}\displaystyle\int_{-\infty}^{\infty} H(j\omega)e^{j\omega t}\,d\omega$.
-2. At $t = 0$, $e^{0} = 1$: $h(0) = \dfrac{1}{2\pi} \times (\text{area under } H)$.
-3. Area: height 1, width from $-200\pi$ to $200\pi = 400\pi$. Area $= 400\pi$.
-4. $h(0) = \dfrac{400\pi}{2\pi} = 200$.
+### The idea
+$h(0)$ is the area under $H$, divided by $2\pi$. A box: width × height.
 
-**Quick check:** the full answer is $h(t) = \dfrac{\sin 200\pi t}{\pi t}$. For small $t$ this becomes $\dfrac{200\pi t}{\pi t} = 200$. Same.
+### This question
+Width $400\pi$, height 1: $\dfrac{400\pi}{2\pi} = 200$. Option **(D)**.
 
-**Trap:** the band is two-sided. Using only $0$ to $200\pi$ gives 100, which is wrong.
+### Why not the others
+- **(B) 100** takes only one side. The great trap.
+- **(C) 400** divides by π. **(A)** no.
 
-**Answer: 200, option (D).**
+```remember
+**In hertz: from −100 to 100: 200.** No 2π needed. $h = \dfrac{\sin200\pi t}{\pi t}$.
+```
 ', 'READY', 'NAT', 200, 200, 1, 'OFFICIAL_KEY', 'gate2025-q61', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An ideal low pass filter has frequency response given by $$H(j\omega) = \begin{cases} 1, & |\omega| \le 200\pi \\ 0, & \text{otherwise} \end{cases}$$ Let...'), stem_md = 'An ideal low pass filter has frequency response given by
@@ -101990,18 +103415,21 @@ Let $h(t)$ be its time domain representation. Then $h(0) =$ ________ (round off 
 $$H(j\omega) = \begin{cases} 1, & |\omega| \le 200\pi \\ 0, & \text{otherwise} \end{cases}$$
 
 Let $h(t)$ be its time domain representation. Then $h(0) =$ ________ (round off to the nearest integer).
-', solution_md = '**Idea used:** put $t = 0$ in the inverse Fourier transform. Then $h(0)$ is just the area under $H(j\omega)$ divided by $2\pi$.
+', solution_md = '**Answer: (D) 200.**
 
-1. $h(t) = \dfrac{1}{2\pi}\displaystyle\int_{-\infty}^{\infty} H(j\omega)e^{j\omega t}\,d\omega$.
-2. At $t = 0$, $e^{0} = 1$: $h(0) = \dfrac{1}{2\pi} \times (\text{area under } H)$.
-3. Area: height 1, width from $-200\pi$ to $200\pi = 400\pi$. Area $= 400\pi$.
-4. $h(0) = \dfrac{400\pi}{2\pi} = 200$.
+### The idea
+$h(0)$ is the area under $H$, divided by $2\pi$. A box: width × height.
 
-**Quick check:** the full answer is $h(t) = \dfrac{\sin 200\pi t}{\pi t}$. For small $t$ this becomes $\dfrac{200\pi t}{\pi t} = 200$. Same.
+### This question
+Width $400\pi$, height 1: $\dfrac{400\pi}{2\pi} = 200$. Option **(D)**.
 
-**Trap:** the band is two-sided. Using only $0$ to $200\pi$ gives 100, which is wrong.
+### Why not the others
+- **(B) 100** takes only one side. The great trap.
+- **(C) 400** divides by π. **(A)** no.
 
-**Answer: 200, option (D).**
+```remember
+**In hertz: from −100 to 100: 200.** No 2π needed. $h = \dfrac{\sin200\pi t}{\pi t}$.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 200, nat_max = 200, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2025-q61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '61', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -102995,21 +104423,22 @@ $$f(x) = \sum_{m=-\infty}^{\infty} g(x + 2\pi m), \quad \text{for all } x \in R$
 The sum of the coefficients of the third harmonics of the sine and cosine terms in the trigonometric Fourier series expansion of $f(x)$ is $\dfrac{2}{3\pi}$.
 
 What is the value of $k$?
-', '**Idea used:** adding copies of $g(x)$ shifted by $2\pi$ gives a repeating **square wave** between $-k$ and $+k$. It is an odd function, so it has only sine terms.
+', '**Answer: (B) $\dfrac{1}{2}$.**
 
-1. $f(-x) = -f(x)$: odd. So every cosine coefficient is zero, and $a_3 = 0$.
-2. For an odd wave of period $2\pi$: $b_n = \dfrac{2}{\pi}\displaystyle\int_0^{\pi} k\sin nx\,dx$.
-3. The integral: $\displaystyle\int_0^{\pi}\sin nx\,dx = \dfrac{1 - \cos n\pi}{n}$. For odd $n$ this is $\dfrac{2}{n}$.
-4. So $b_n = \dfrac{4k}{n\pi}$ for odd $n$.
-5. Third harmonic: $b_3 = \dfrac{4k}{3\pi}$.
-6. Sum of the two coefficients: $a_3 + b_3 = 0 + \dfrac{4k}{3\pi}$.
-7. This is given as $\dfrac{2}{3\pi}$, so $4k = 2$ and $k = \dfrac{1}{2}$.
+### The idea
+The repeated $g$ is just an old friend: the square wave between $-k$ and $+k$. Odd, so only sines, with $b_n = \dfrac{4k}{n\pi}$ for odd $n$.
 
-**Quick check:** the well-known square wave $\pm 1$ has the fundamental $\dfrac{4}{\pi}$ and the third harmonic $\dfrac{4}{3\pi}$. We are given half of that, so $k$ is half of 1.
+### This question, step by step
+1. $a_3 = 0$, $b_3 = \dfrac{4k}{3\pi}$
+2. $\dfrac{4k}{3\pi} = \dfrac{2}{3\pi}\Rightarrow k = \dfrac12$. Option **(B)**.
 
-**Trap:** do not lose time on the cosine term. Odd wave means no cosine term.
+### Why not the others
+- **(A) 1** uses $\dfrac{2k}{n\pi}$ (0-to-k square). The great trap.
+- **(C)**, **(D)** no.
 
-**Answer: (B).**
+```remember
+**±k: $\dfrac{4k}{n\pi}$. From 0 to k: $\dfrac{2k}{n\pi}$.** The height of the jump counts: $\dfrac{2\times\text{jump}}{n\pi}$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2026-q36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A time-limited waveform $g(x)$ is specified as follows: $$g(x) = \begin{cases} -k, & -\pi < x \le 0 \\ +k, & 0 < x \le \pi \\ 0, & \text{otherwise}...'), stem_md = 'A time-limited waveform $g(x)$ is specified as follows:
@@ -103023,21 +104452,22 @@ $$f(x) = \sum_{m=-\infty}^{\infty} g(x + 2\pi m), \quad \text{for all } x \in R$
 The sum of the coefficients of the third harmonics of the sine and cosine terms in the trigonometric Fourier series expansion of $f(x)$ is $\dfrac{2}{3\pi}$.
 
 What is the value of $k$?
-', solution_md = '**Idea used:** adding copies of $g(x)$ shifted by $2\pi$ gives a repeating **square wave** between $-k$ and $+k$. It is an odd function, so it has only sine terms.
+', solution_md = '**Answer: (B) $\dfrac{1}{2}$.**
 
-1. $f(-x) = -f(x)$: odd. So every cosine coefficient is zero, and $a_3 = 0$.
-2. For an odd wave of period $2\pi$: $b_n = \dfrac{2}{\pi}\displaystyle\int_0^{\pi} k\sin nx\,dx$.
-3. The integral: $\displaystyle\int_0^{\pi}\sin nx\,dx = \dfrac{1 - \cos n\pi}{n}$. For odd $n$ this is $\dfrac{2}{n}$.
-4. So $b_n = \dfrac{4k}{n\pi}$ for odd $n$.
-5. Third harmonic: $b_3 = \dfrac{4k}{3\pi}$.
-6. Sum of the two coefficients: $a_3 + b_3 = 0 + \dfrac{4k}{3\pi}$.
-7. This is given as $\dfrac{2}{3\pi}$, so $4k = 2$ and $k = \dfrac{1}{2}$.
+### The idea
+The repeated $g$ is just an old friend: the square wave between $-k$ and $+k$. Odd, so only sines, with $b_n = \dfrac{4k}{n\pi}$ for odd $n$.
 
-**Quick check:** the well-known square wave $\pm 1$ has the fundamental $\dfrac{4}{\pi}$ and the third harmonic $\dfrac{4}{3\pi}$. We are given half of that, so $k$ is half of 1.
+### This question, step by step
+1. $a_3 = 0$, $b_3 = \dfrac{4k}{3\pi}$
+2. $\dfrac{4k}{3\pi} = \dfrac{2}{3\pi}\Rightarrow k = \dfrac12$. Option **(B)**.
 
-**Trap:** do not lose time on the cosine term. Odd wave means no cosine term.
+### Why not the others
+- **(A) 1** uses $\dfrac{2k}{n\pi}$ (0-to-k square). The great trap.
+- **(C)**, **(D)** no.
 
-**Answer: (B).**
+```remember
+**±k: $\dfrac{4k}{n\pi}$. From 0 to k: $\dfrac{2k}{n\pi}$.** The height of the jump counts: $\dfrac{2\times\text{jump}}{n\pi}$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2026-q36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '36', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -104577,20 +106007,21 @@ Which of the following statements is/are correct about real power loss and react
 ![A Wheatstone bridge. P is from the left corner to the top, Q from the top to the right corner, R from the left corner to the bottom, and S (variable) from the bottom to the right corner. The galvanometer G joins the top and the bottom. The battery E joins the left and right corners](fig:q-gate2026-q57)
 
 The value of the resistance S for balanced condition is _____________ Ω *(Answer in integer)*
-', '**Idea used:** at balance no current flows in the galvanometer. Then the top and bottom points are at the same voltage, so $\dfrac{P}{R} = \dfrac{Q}{S}$.
+', '**Answer: (C) 750.**
 
-1. No galvanometer current: $P$ and $Q$ carry the same current $I_1$; $R$ and $S$ carry the same current $I_2$.
-2. The top and bottom points are at the same voltage: $I_1P = I_2R$ and $I_1Q = I_2S$.
-3. Divide: $\dfrac{P}{Q} = \dfrac{R}{S}$.
-4. $S = \dfrac{QR}{P} = \dfrac{500 \times 3000}{2000} = 750\ \Omega$.
+### The idea
+At balance no current flows in the galvanometer: top and bottom point have the same voltage. So both sides divide in the same ratio.
 
-**Quick check:** $\dfrac{P}{Q} = \dfrac{2000}{500} = 4$ and $\dfrac{R}{S} = \dfrac{3000}{750} = 4$. Same.
+### This question
+$\dfrac PQ = \dfrac{2000}{500} = 4$. So $\dfrac RS = 4$: $S = 750\ \Omega$. Option **(C)**.
 
-**Trap:** the battery voltage, its internal resistance and the galvanometer resistance do not change the balance. They change only the sensitivity. They are given to confuse you.
+### Why not the others
+- **(D) 12000** multiplies instead of dividing. The great trap: which stands opposite which?
+- **(A)** $\frac{PQ}{R}$. **(B)** no.
 
-**Without a calculator:** $Q$ is one fourth of $P$, so $S$ is one fourth of $R$: $3000/4 = 750$.
-
-**Answer: 750 Ω, option (C).**
+```remember
+**Battery, its resistance and the galvanometer do not matter at balance.** They only decide how sharply one sees it. Opposite arms: products equal ($PS = QR$).
+```
 ', 'READY', 'NAT', 750, 750, 1, 'OFFICIAL_KEY', 'gate2026-q57', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The resistance values of the Wheatstone bridge shown are: P = 2000 Ω, Q = 500 Ω, R = 3000 Ω. The battery voltage E = 50 V. The battery has an internal...'), stem_md = 'The resistance values of the Wheatstone bridge shown are: P = 2000 Ω, Q = 500 Ω, R = 3000 Ω. The battery voltage E = 50 V. The battery has an internal resistance of 1 Ω and the Galvanometer (G) has a resistance of 50 Ω.
@@ -104598,20 +106029,21 @@ The value of the resistance S for balanced condition is _____________ Ω *(Answe
 ![A Wheatstone bridge. P is from the left corner to the top, Q from the top to the right corner, R from the left corner to the bottom, and S (variable) from the bottom to the right corner. The galvanometer G joins the top and the bottom. The battery E joins the left and right corners](fig:q-gate2026-q57)
 
 The value of the resistance S for balanced condition is _____________ Ω *(Answer in integer)*
-', solution_md = '**Idea used:** at balance no current flows in the galvanometer. Then the top and bottom points are at the same voltage, so $\dfrac{P}{R} = \dfrac{Q}{S}$.
+', solution_md = '**Answer: (C) 750.**
 
-1. No galvanometer current: $P$ and $Q$ carry the same current $I_1$; $R$ and $S$ carry the same current $I_2$.
-2. The top and bottom points are at the same voltage: $I_1P = I_2R$ and $I_1Q = I_2S$.
-3. Divide: $\dfrac{P}{Q} = \dfrac{R}{S}$.
-4. $S = \dfrac{QR}{P} = \dfrac{500 \times 3000}{2000} = 750\ \Omega$.
+### The idea
+At balance no current flows in the galvanometer: top and bottom point have the same voltage. So both sides divide in the same ratio.
 
-**Quick check:** $\dfrac{P}{Q} = \dfrac{2000}{500} = 4$ and $\dfrac{R}{S} = \dfrac{3000}{750} = 4$. Same.
+### This question
+$\dfrac PQ = \dfrac{2000}{500} = 4$. So $\dfrac RS = 4$: $S = 750\ \Omega$. Option **(C)**.
 
-**Trap:** the battery voltage, its internal resistance and the galvanometer resistance do not change the balance. They change only the sensitivity. They are given to confuse you.
+### Why not the others
+- **(D) 12000** multiplies instead of dividing. The great trap: which stands opposite which?
+- **(A)** $\frac{PQ}{R}$. **(B)** no.
 
-**Without a calculator:** $Q$ is one fourth of $P$, so $S$ is one fourth of $R$: $3000/4 = 750$.
-
-**Answer: 750 Ω, option (C).**
+```remember
+**Battery, its resistance and the galvanometer do not matter at balance.** They only decide how sharply one sees it. Opposite arms: products equal ($PS = QR$).
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 750, nat_max = 750, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2026-q57', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '57', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
