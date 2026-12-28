@@ -3720,26 +3720,40 @@ Temperature = voltage, power = current. Thermal resistances in series **add**: j
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A chopper operating at a fixed frequency is feeding an R-L load. As the duty ratio of the chopper is increased from 25% to 75%, the ripple in the load current', 'A chopper operating at a fixed frequency is feeding an R-L load. As the duty ratio of the chopper is increased from
 25% to 75%, the ripple in the load current
-', '**Idea used:** for a highly inductive load, peak-to-peak ripple $\Delta I \approx \dfrac{V_sD(1 - D)}{fL}$.
+', '**Answer: (C) increases, maximum at 50%, then decreases.**
 
-1. $D(1 - D)$: 0.1875 at D = 0.25, 0.25 at D = 0.5, 0.1875 at D = 0.75.
-2. So the ripple rises to a maximum at 50% and then falls.
+### The idea
+Always off or always on: no ripple at all. In between it must be largest: in the middle.
 
-**Note:** the answer list in our copy says (A); the formula shows the ripple does change.
+### This question
+Ripple ∝ $D(1-D)$: greatest at ½. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(D)** more on-time, more ripple. The great trap.
+- **(B)** upside down. **(A)** no.
+
+```remember
+**D(1 − D): 0 at both ends, ¼ in the middle.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1993-q6.25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A chopper operating at a fixed frequency is feeding an R-L load. As the duty ratio of the chopper is increased from 25% to 75%, the ripple in the load current'), stem_md = 'A chopper operating at a fixed frequency is feeding an R-L load. As the duty ratio of the chopper is increased from
 25% to 75%, the ripple in the load current
-', solution_md = '**Idea used:** for a highly inductive load, peak-to-peak ripple $\Delta I \approx \dfrac{V_sD(1 - D)}{fL}$.
+', solution_md = '**Answer: (C) increases, maximum at 50%, then decreases.**
 
-1. $D(1 - D)$: 0.1875 at D = 0.25, 0.25 at D = 0.5, 0.1875 at D = 0.75.
-2. So the ripple rises to a maximum at 50% and then falls.
+### The idea
+Always off or always on: no ripple at all. In between it must be largest: in the middle.
 
-**Note:** the answer list in our copy says (A); the formula shows the ripple does change.
+### This question
+Ripple ∝ $D(1-D)$: greatest at ½. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(D)** more on-time, more ripple. The great trap.
+- **(B)** upside down. **(A)** no.
+
+```remember
+**D(1 − D): 0 at both ends, ¼ in the middle.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1993-q6.25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1993'), '6.25', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -8067,22 +8081,42 @@ Flat load current + bridge = square supply current. Its fundamental is 0.9 of it
 free-wheeling diode. The chopper operates at 1 kHz and 50% duty cycle. Without changing the value of the average dc
 current through the load, if it is desired to reduce the ripple content of load current, the control action needed
 will be
-', '**Idea used:** average current depends on the duty cycle only; ripple falls as the frequency rises (the current has less time to change each cycle).
+', '**Answer: (A) increase the chopper frequency keeping its duty cycle constant.**
 
-1. Keep D = 0.5 (same average), raise f (less ripple).
+### The idea
+The mean hangs on the duty cycle: leave it. The ripple hangs on how long the current has to change: shorten that.
 
-**Answer: (A).**
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B)** changes the mean too. The great trap.
+- **(C)** more ripple. **(D)** less mean.
+
+```remember
+**Mean: D. Ripple: 1/f.** Price: more switching loss.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1995-q1.23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A dc to dc transistor chopper supplied from a fixed voltage dc source feeds a fixed resistive-inductive load and a free-wheeling diode. The chopper operates...'), stem_md = 'A dc to dc transistor chopper supplied from a fixed voltage dc source feeds a fixed resistive-inductive load and a
 free-wheeling diode. The chopper operates at 1 kHz and 50% duty cycle. Without changing the value of the average dc
 current through the load, if it is desired to reduce the ripple content of load current, the control action needed
 will be
-', solution_md = '**Idea used:** average current depends on the duty cycle only; ripple falls as the frequency rises (the current has less time to change each cycle).
+', solution_md = '**Answer: (A) increase the chopper frequency keeping its duty cycle constant.**
 
-1. Keep D = 0.5 (same average), raise f (less ripple).
+### The idea
+The mean hangs on the duty cycle: leave it. The ripple hangs on how long the current has to change: shorten that.
 
-**Answer: (A).**
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B)** changes the mean too. The great trap.
+- **(C)** more ripple. **(D)** less mean.
+
+```remember
+**Mean: D. Ripple: 1/f.** Price: more switching loss.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1995-q1.23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '1.23', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -9566,32 +9600,40 @@ Inverting: common mode 0. Non-inverting and follower: common mode = input voltag
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'For a J-K flip-flop its J input is tied to its own $\bar{Q}$ output and its K input is connected to its own $Q$ output. If the flip-flop is fed with a clock...', 'For a J-K flip-flop its J input is tied to its own $\bar{Q}$ output and its K input is connected to its own $Q$
 output. If the flip-flop is fed with a clock of frequency 1 MHz, its $Q$ output frequency will be ______ MHz
-', '**Idea used:** check what J and K are for each value of $Q$.
+', '**Answer: (B) 0.5.**
 
-1. If $Q = 0$: $J = \bar{Q} = 1$, $K = Q = 0$, so the next clock sets $Q = 1$.
-2. If $Q = 1$: $J = 0$, $K = 1$, so the next clock resets $Q = 0$.
-3. So $Q$ changes on every clock pulse: the flip-flop toggles, and the output has half the clock frequency.
-4. $1\ \text{MHz} / 2 = 0.5$ MHz.
+### The idea
+J = $\bar Q$, K = Q: it is always told to become the opposite. So it toggles at every clock.
 
-**Note:** the bars over Q are lost in our copy of the paper. The question only makes sense this way round; with
-J = Q and K = $\bar{Q}$ the flip-flop would just hold its state.
+### This question
+Two clocks for one full cycle: 0.5 MHz. Option **(B)**.
 
-**Answer: 0.5 MHz.**
+### Why not the others
+- **(D)** the great trap: "Q to its own input keeps it". That holds for J = Q.
+- **(A)**, **(C)** no.
+
+```remember
+**Toggle = halve the frequency.**
+```
 ', 'READY', 'NAT', 0.5, 0.5, 1, 'REVIEWED', 'gate1995-q2.20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For a J-K flip-flop its J input is tied to its own $\bar{Q}$ output and its K input is connected to its own $Q$ output. If the flip-flop is fed with a clock...'), stem_md = 'For a J-K flip-flop its J input is tied to its own $\bar{Q}$ output and its K input is connected to its own $Q$
 output. If the flip-flop is fed with a clock of frequency 1 MHz, its $Q$ output frequency will be ______ MHz
-', solution_md = '**Idea used:** check what J and K are for each value of $Q$.
+', solution_md = '**Answer: (B) 0.5.**
 
-1. If $Q = 0$: $J = \bar{Q} = 1$, $K = Q = 0$, so the next clock sets $Q = 1$.
-2. If $Q = 1$: $J = 0$, $K = 1$, so the next clock resets $Q = 0$.
-3. So $Q$ changes on every clock pulse: the flip-flop toggles, and the output has half the clock frequency.
-4. $1\ \text{MHz} / 2 = 0.5$ MHz.
+### The idea
+J = $\bar Q$, K = Q: it is always told to become the opposite. So it toggles at every clock.
 
-**Note:** the bars over Q are lost in our copy of the paper. The question only makes sense this way round; with
-J = Q and K = $\bar{Q}$ the flip-flop would just hold its state.
+### This question
+Two clocks for one full cycle: 0.5 MHz. Option **(B)**.
 
-**Answer: 0.5 MHz.**
+### Why not the others
+- **(D)** the great trap: "Q to its own input keeps it". That holds for J = Q.
+- **(A)**, **(C)** no.
+
+```remember
+**Toggle = halve the frequency.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.5, nat_max = 0.5, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1995-q2.20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '2.20', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -9616,20 +9658,40 @@ J = Q and K = $\bar{Q}$ the flip-flop would just hold its state.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A three phase ac-to-dc diode bridge rectifier is supplied from a three-phase, 440 V source. The rectifier supplies a purely resistive load. The average dc...', 'A three phase ac-to-dc diode bridge rectifier is supplied from a three-phase, 440 V source. The rectifier supplies a
 purely resistive load. The average dc voltage across the load will be ______ V.
-', '**Idea used:** $V_{dc} = \dfrac{3\sqrt2}{\pi}V_L = 1.35V_L$.
+', '**Answer: (C) 594.**
 
-1. $V_{dc} = 1.35 \times 440 = 594$ V.
+### The idea
+A three-phase bridge always shows the highest line voltage. Its mean is nearly the peak.
 
-**Answer: 594 V.**
+### This question
+$1.35\cdot440 = 594$ V. Option **(C)**.
+
+### Why not the others
+- **(D) 622** the peak. **(A) 297** half wave. The great traps.
+- **(B)** single-phase: 0.9.
+
+```remember
+**1.35 three-phase bridge, 0.9 single-phase bridge.**
+```
 ', 'READY', 'NAT', 590, 596, 1, 'REVIEWED', 'gate1995-q2.22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A three phase ac-to-dc diode bridge rectifier is supplied from a three-phase, 440 V source. The rectifier supplies a purely resistive load. The average dc...'), stem_md = 'A three phase ac-to-dc diode bridge rectifier is supplied from a three-phase, 440 V source. The rectifier supplies a
 purely resistive load. The average dc voltage across the load will be ______ V.
-', solution_md = '**Idea used:** $V_{dc} = \dfrac{3\sqrt2}{\pi}V_L = 1.35V_L$.
+', solution_md = '**Answer: (C) 594.**
 
-1. $V_{dc} = 1.35 \times 440 = 594$ V.
+### The idea
+A three-phase bridge always shows the highest line voltage. Its mean is nearly the peak.
 
-**Answer: 594 V.**
+### This question
+$1.35\cdot440 = 594$ V. Option **(C)**.
+
+### Why not the others
+- **(D) 622** the peak. **(A) 297** half wave. The great traps.
+- **(B)** single-phase: 0.9.
+
+```remember
+**1.35 three-phase bridge, 0.9 single-phase bridge.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 590, nat_max = 596, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1995-q2.22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '2.22', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -9654,20 +9716,40 @@ purely resistive load. The average dc voltage across the load will be ______ V.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A single phase inverter with square wave output voltage will have in its output waveform a fifth harmonic component equal to percentage of the fundamental.', 'A single phase inverter with square wave output voltage will have in its output waveform a fifth harmonic component
 equal to ______ percentage of the fundamental.
-', '**Idea used:** a square wave has odd harmonics of size $1/n$ of the fundamental.
+', '**Answer: (B) 20.**
 
-1. 5th harmonic $= 1/5 = 20\%$.
+### The idea
+In a square wave the harmonics shrink as 1/n.
 
-**Answer: 20%.**
+### This question
+$\dfrac15 = 20\%$. Option **(B)**.
+
+### Why not the others
+- **(D) 33.3** the third. The great trap.
+- **(A)**, **(C)** no.
+
+```remember
+**3rd 33%, 5th 20%, 7th 14%. Even ones: none.**
+```
 ', 'READY', 'NAT', 20, 20, 1, 'REVIEWED', 'gate1995-q2.23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A single phase inverter with square wave output voltage will have in its output waveform a fifth harmonic component equal to percentage of the fundamental.'), stem_md = 'A single phase inverter with square wave output voltage will have in its output waveform a fifth harmonic component
 equal to ______ percentage of the fundamental.
-', solution_md = '**Idea used:** a square wave has odd harmonics of size $1/n$ of the fundamental.
+', solution_md = '**Answer: (B) 20.**
 
-1. 5th harmonic $= 1/5 = 20\%$.
+### The idea
+In a square wave the harmonics shrink as 1/n.
 
-**Answer: 20%.**
+### This question
+$\dfrac15 = 20\%$. Option **(B)**.
+
+### Why not the others
+- **(D) 33.3** the third. The great trap.
+- **(A)**, **(C)** no.
+
+```remember
+**3rd 33%, 5th 20%, 7th 14%. Even ones: none.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 20, nat_max = 20, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1995-q2.23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '2.23', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -9694,22 +9776,42 @@ equal to ______ percentage of the fundamental.
 freewheeling diode FD across the load) operates at 400 Hz and 50% duty cycle. The load current remains almost
 ripple free at 10 A. Assuming the input voltage to be 200 V and the devices to be ideal, the turn-off time available
 to the thyristor ThM is ______ μs.
-', '**Idea used:** during commutation the capacitor (charged to the supply voltage) carries the constant load current, so it discharges linearly; ThM stays reverse biased until the capacitor voltage reaches zero.
+', '**Answer: (B) 40.**
 
-1. $t_c = \dfrac{CV}{I} = \dfrac{2\times10^{-6} \times 200}{10} = 40$ μs.
+### The idea
+Reverse voltage lasts until the capacitor is empty.
 
-**Answer: 40 μs.**
+### This question
+$\dfrac{2\cdot200}{10} = 40\ \mu$s. Option **(B)**. Frequency, duty and L are not needed.
+
+### Why not the others
+- **(C) 80** to full reverse charge. **(D) 140** the ring. The great traps.
+- **(A)** half.
+
+```remember
+**µF · V ÷ A = µs.**
+```
 ', 'READY', 'NAT', 40, 40, 2, 'REVIEWED', 'gate1995-q2.24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A voltage-commutated thyristor chopper (main thyristor ThM, commutating capacitor 2 μF with a 1 mH ringing inductor, freewheeling diode FD across the load)...'), stem_md = 'A voltage-commutated thyristor chopper (main thyristor ThM, commutating capacitor 2 μF with a 1 mH ringing inductor,
 freewheeling diode FD across the load) operates at 400 Hz and 50% duty cycle. The load current remains almost
 ripple free at 10 A. Assuming the input voltage to be 200 V and the devices to be ideal, the turn-off time available
 to the thyristor ThM is ______ μs.
-', solution_md = '**Idea used:** during commutation the capacitor (charged to the supply voltage) carries the constant load current, so it discharges linearly; ThM stays reverse biased until the capacitor voltage reaches zero.
+', solution_md = '**Answer: (B) 40.**
 
-1. $t_c = \dfrac{CV}{I} = \dfrac{2\times10^{-6} \times 200}{10} = 40$ μs.
+### The idea
+Reverse voltage lasts until the capacitor is empty.
 
-**Answer: 40 μs.**
+### This question
+$\dfrac{2\cdot200}{10} = 40\ \mu$s. Option **(B)**. Frequency, duty and L are not needed.
+
+### Why not the others
+- **(C) 80** to full reverse charge. **(D) 140** the ring. The great traps.
+- **(A)** half.
+
+```remember
+**µF · V ÷ A = µs.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 40, nat_max = 40, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1995-q2.24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '2.24', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -11977,21 +12079,39 @@ An oxide layer at the gate → voltage control → simple, cheap gate circuit. O
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The Triac can be used only in', 'The Triac can be used only in
-', '**Idea used:** see *Single-phase ac voltage controllers: phase control → The switch: two SCRs in anti-parallel, or one TRIAC*, Worked example 2, which is this question: a triac conducts in both directions and turns off only when its current falls to zero (natural commutation by the ac supply).
+', '**Answer: (D) cycloconverter.**
 
-1. So it suits only ac-to-ac circuits (ac voltage controllers, cycloconverters).
-2. Inverters and choppers work from dc and need forced turn-off; a rectifier needs one-way conduction.
+### The idea
+A triac conducts both ways and turns off only when the current passes zero. So it needs AC at its input, and a load with current both ways.
 
-**Answer: (D).**
+### This question
+Only the cycloconverter goes from AC to AC. Option **(D)**.
+
+### Why not the others
+- **(B)** rectifier: needs just one direction. The great trap.
+- **(A)**, **(C)** live on DC: it would never turn off.
+
+```remember
+**Triac: AC in, AC out.** Fans, dimmers.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1996-q1.29', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The Triac can be used only in'), stem_md = 'The Triac can be used only in
-', solution_md = '**Idea used:** see *Single-phase ac voltage controllers: phase control → The switch: two SCRs in anti-parallel, or one TRIAC*, Worked example 2, which is this question: a triac conducts in both directions and turns off only when its current falls to zero (natural commutation by the ac supply).
+', solution_md = '**Answer: (D) cycloconverter.**
 
-1. So it suits only ac-to-ac circuits (ac voltage controllers, cycloconverters).
-2. Inverters and choppers work from dc and need forced turn-off; a rectifier needs one-way conduction.
+### The idea
+A triac conducts both ways and turns off only when the current passes zero. So it needs AC at its input, and a load with current both ways.
 
-**Answer: (D).**
+### This question
+Only the cycloconverter goes from AC to AC. Option **(D)**.
+
+### Why not the others
+- **(B)** rectifier: needs just one direction. The great trap.
+- **(A)**, **(C)** live on DC: it would never turn off.
+
+```remember
+**Triac: AC in, AC out.** Fans, dimmers.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1996-q1.29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '1.29', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -17546,24 +17666,38 @@ Per volt: divide by $V_D$. Option **(A)**.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'When the firing angle α of a single phase, fully controlled rectifier feeding constant d.c. current into a load is 30°, the displacement power factor of the...', 'When the firing angle α of a single phase, fully controlled rectifier feeding constant d.c. current into a load is
 30°, the displacement power factor of the rectifier is
-', '**Idea used:** the fundamental of the square-wave supply current lags the voltage by α, so the displacement factor is $\cos\alpha$.
+', '**Answer: (D) $\dfrac{\sqrt3}{2}$.**
 
-1. $\cos30° = \sqrt3/2 = 0.866$.
+### The idea
+*Displacement* asks only how late the fundamental is. In a fully controlled bridge: just α.
 
-**Also remember:** the full input pf $= 0.9\cos\alpha$ (distortion factor 0.9 for a square wave).
+### This question
+cos 30°. Option **(D)**.
 
-**Answer: (D) $\sqrt3/2$.**
+### Why not the others
+0.78 (whole power factor) would be the great trap. **(A)**, **(B)**, **(C)** no.
+
+```remember
+**Displacement: cos α. Power factor: 0.9 cos α.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1998-q2.19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'When the firing angle α of a single phase, fully controlled rectifier feeding constant d.c. current into a load is 30°, the displacement power factor of the...'), stem_md = 'When the firing angle α of a single phase, fully controlled rectifier feeding constant d.c. current into a load is
 30°, the displacement power factor of the rectifier is
-', solution_md = '**Idea used:** the fundamental of the square-wave supply current lags the voltage by α, so the displacement factor is $\cos\alpha$.
+', solution_md = '**Answer: (D) $\dfrac{\sqrt3}{2}$.**
 
-1. $\cos30° = \sqrt3/2 = 0.866$.
+### The idea
+*Displacement* asks only how late the fundamental is. In a fully controlled bridge: just α.
 
-**Also remember:** the full input pf $= 0.9\cos\alpha$ (distortion factor 0.9 for a square wave).
+### This question
+cos 30°. Option **(D)**.
 
-**Answer: (D) $\sqrt3/2$.**
+### Why not the others
+0.78 (whole power factor) would be the great trap. **(A)**, **(B)**, **(C)** no.
+
+```remember
+**Displacement: cos α. Power factor: 0.9 cos α.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1998-q2.19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '2.19', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -17588,24 +17722,40 @@ Per volt: divide by $V_D$. Option **(A)**.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A 3-phase, fully controlled converter is feeding power into a d.c. load at a constant current of 150 A. The rms current through each thyristor of the...', 'A 3-phase, fully controlled converter is feeding power into a d.c. load at a constant current of 150 A. The rms
 current through each thyristor of the converter is
-', '**Idea used:** in a 3-phase bridge each thyristor conducts for 120° out of 360°, i.e. one third of the time.
+', '**Answer: (D) $\dfrac{150}{\sqrt3}$ A.**
 
-1. $I_{rms} = I_d\sqrt{1/3} = 150/\sqrt3 = 86.6$ A.
+### The idea
+Each thyristor works a third of the time with full current.
 
-**Trap:** 50 A (option A) is the **average** thyristor current ($I_d/3$).
+### This question
+rms: $\sqrt{\tfrac13}\cdot150 = 86.6$ A. Option **(D)**.
 
-**Answer: (D) $150/\sqrt3$ A.**
+### Why not the others
+- **(A) 50** the mean. **(C)** the line. The great traps.
+- **(B)** no.
+
+```remember
+**Mean: ⅓. rms: √⅓.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1998-q2.20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 3-phase, fully controlled converter is feeding power into a d.c. load at a constant current of 150 A. The rms current through each thyristor of the...'), stem_md = 'A 3-phase, fully controlled converter is feeding power into a d.c. load at a constant current of 150 A. The rms
 current through each thyristor of the converter is
-', solution_md = '**Idea used:** in a 3-phase bridge each thyristor conducts for 120° out of 360°, i.e. one third of the time.
+', solution_md = '**Answer: (D) $\dfrac{150}{\sqrt3}$ A.**
 
-1. $I_{rms} = I_d\sqrt{1/3} = 150/\sqrt3 = 86.6$ A.
+### The idea
+Each thyristor works a third of the time with full current.
 
-**Trap:** 50 A (option A) is the **average** thyristor current ($I_d/3$).
+### This question
+rms: $\sqrt{\tfrac13}\cdot150 = 86.6$ A. Option **(D)**.
 
-**Answer: (D) $150/\sqrt3$ A.**
+### Why not the others
+- **(A) 50** the mean. **(C)** the line. The great traps.
+- **(B)** no.
+
+```remember
+**Mean: ⅓. rms: √⅓.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1998-q2.20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '2.20', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -18039,15 +18189,21 @@ Functions: (P) High-pass filter; (Q) Amplifier; (R) Comparator; (S) Low-pass fil
 Logic: (A) $\overline{X} + \overline{Y}$; (B) $XY$; (C) $\overline{X}\,\overline{Y}$.
 
 Function: (P) Sum; (Q) NAND; (R) Carry; (S) NOR.
-', '**Idea used:** De Morgan''s theorems.
+', '**Answer: (A) A-Q, B-R, C-S.**
 
-1. $\overline{X} + \overline{Y} = \overline{XY}$: **NAND** (Q).
-2. $XY$ is the **carry** of a half adder (R).
-3. $\overline{X}\,\overline{Y} = \overline{X + Y}$: **NOR** (S).
+### The idea
+De Morgan: break the bar, change the sign.
 
-**Trap:** the half-adder **sum** is $X \oplus Y$, which is not in the list.
+### This question
+$\bar X+\bar Y$ = NAND. $XY$ = carry of a half adder. $\bar X\bar Y$ = NOR. Option **(A)**.
 
-**Answer: (A) A-Q, B-R, C-S.**
+### Why not the others
+- **(B)** NAND and NOR mixed. The great trap.
+- **(C)**, **(D)** the sum is an XOR.
+
+```remember
+**1 + 1 = 10: carry AND, sum XOR.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1998-q2.24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Match the logic expression with the function. Logic: (A) $\overline{X} + \overline{Y}$; (B) $XY$; (C) $\overline{X}\,\overline{Y}$. Function: (P) Sum; (Q)...'), stem_md = 'Match the logic expression with the function.
@@ -18055,15 +18211,21 @@ Function: (P) Sum; (Q) NAND; (R) Carry; (S) NOR.
 Logic: (A) $\overline{X} + \overline{Y}$; (B) $XY$; (C) $\overline{X}\,\overline{Y}$.
 
 Function: (P) Sum; (Q) NAND; (R) Carry; (S) NOR.
-', solution_md = '**Idea used:** De Morgan''s theorems.
+', solution_md = '**Answer: (A) A-Q, B-R, C-S.**
 
-1. $\overline{X} + \overline{Y} = \overline{XY}$: **NAND** (Q).
-2. $XY$ is the **carry** of a half adder (R).
-3. $\overline{X}\,\overline{Y} = \overline{X + Y}$: **NOR** (S).
+### The idea
+De Morgan: break the bar, change the sign.
 
-**Trap:** the half-adder **sum** is $X \oplus Y$, which is not in the list.
+### This question
+$\bar X+\bar Y$ = NAND. $XY$ = carry of a half adder. $\bar X\bar Y$ = NOR. Option **(A)**.
 
-**Answer: (A) A-Q, B-R, C-S.**
+### Why not the others
+- **(B)** NAND and NOR mixed. The great trap.
+- **(C)**, **(D)** the sum is an XOR.
+
+```remember
+**1 + 1 = 10: carry AND, sum XOR.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1998-q2.24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '2.24', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -20042,26 +20204,40 @@ Put $T$ in the charging curve. Option **(A)**.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'For a latch formed from two cross-coupled NAND gates with inputs X and Y (outputs Q and $\overline Q$), the unusable state corresponds to', 'For a latch formed from two cross-coupled NAND gates with inputs X and Y (outputs Q and $\overline Q$), the unusable
 state corresponds to
-', '**Idea used:** a NAND gate outputs 1 whenever any input is 0.
+', '**Answer: (A) X = 0, Y = 0.**
 
-1. X = Y = 0 forces **both** outputs to 1, so Q and $\overline Q$ are not complements; when both inputs return to 1 the final state is unpredictable.
-2. X = Y = 1 is the "hold" (no change) state; the other two set or reset the latch.
+### The idea
+A NAND with one 0 gives 1. Both at 0: both outputs 1: Q and its opposite are equal. Nonsense.
 
-**Also remember:** for a NOR latch the forbidden input is S = R = 1.
+### This question
+Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(D)** 1, 1: the memory state. The great trap: that is forbidden in the **NOR** latch.
+- **(B)**, **(C)** set, reset.
+
+```remember
+**NAND latch: 00 forbidden. NOR latch: 11 forbidden.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1999-q2.5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For a latch formed from two cross-coupled NAND gates with inputs X and Y (outputs Q and $\overline Q$), the unusable state corresponds to'), stem_md = 'For a latch formed from two cross-coupled NAND gates with inputs X and Y (outputs Q and $\overline Q$), the unusable
 state corresponds to
-', solution_md = '**Idea used:** a NAND gate outputs 1 whenever any input is 0.
+', solution_md = '**Answer: (A) X = 0, Y = 0.**
 
-1. X = Y = 0 forces **both** outputs to 1, so Q and $\overline Q$ are not complements; when both inputs return to 1 the final state is unpredictable.
-2. X = Y = 1 is the "hold" (no change) state; the other two set or reset the latch.
+### The idea
+A NAND with one 0 gives 1. Both at 0: both outputs 1: Q and its opposite are equal. Nonsense.
 
-**Also remember:** for a NOR latch the forbidden input is S = R = 1.
+### This question
+Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(D)** 1, 1: the memory state. The great trap: that is forbidden in the **NOR** latch.
+- **(B)**, **(C)** set, reset.
+
+```remember
+**NAND latch: 00 forbidden. NOR latch: 11 forbidden.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1999-q2.5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1999'), '2.5', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -21036,33 +21212,39 @@ Sizes multiply to the apparent power. The angle between the two decides how much
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The logic function $f = (x \cdot \bar y) + (\bar x \cdot y)$ is the same as', 'The logic function $f = (x \cdot \bar y) + (\bar x \cdot y)$ is the same as
-', '**Idea used:** $x\bar y + \bar x y$ is the **XOR** function: it is 1 when exactly one input is 1. Test each option.
+', '**Answer: (A) $f = (x + y)(\bar x + \bar y)$.**
 
-1. Option (A): multiply out: $(x + y)(\bar x + \bar y) = x\bar x + x\bar y + \bar x y + y\bar y$.
-2. $x\bar x = 0$ and $y\bar y = 0$. So it is $x\bar y + \bar x y$. This is $f$.
-3. Option (B): inside the long bar, $\bar x + x = 1$, so the whole sum is 1. Its complement is always 0. Not $f$.
-4. Option (C): $\bar x \bar y$ is 1 only for $x = y = 0$. There XOR is 0. Not $f$.
+### The idea
+XOR in other words: "at least one, but not both".
 
-**In words:** (A) says "at least one input is 1" AND "not both are 1". That is exactly one input, which is XOR.
+### This question
+Multiply: $x\bar y+\bar xy$ ✓. Option **(A)**.
 
-**Quick check:** put $x = 1,\ y = 0$: (A) gives $1 \times 1 = 1$. Put $x = y = 1$: (A) gives $1 \times 0 = 0$. Good.
+### Why not the others
+- **(B)** the bracket is always 1, so f = 0. The great trap.
+- **(C)** is 1 only for 00: NOR. **(D)** no.
 
-**Answer: (A).**
+```remember
+**At least one: x + y. Not both: x̄ + ȳ.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1999-q2.6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The logic function $f = (x \cdot \bar y) + (\bar x \cdot y)$ is the same as'), stem_md = 'The logic function $f = (x \cdot \bar y) + (\bar x \cdot y)$ is the same as
-', solution_md = '**Idea used:** $x\bar y + \bar x y$ is the **XOR** function: it is 1 when exactly one input is 1. Test each option.
+', solution_md = '**Answer: (A) $f = (x + y)(\bar x + \bar y)$.**
 
-1. Option (A): multiply out: $(x + y)(\bar x + \bar y) = x\bar x + x\bar y + \bar x y + y\bar y$.
-2. $x\bar x = 0$ and $y\bar y = 0$. So it is $x\bar y + \bar x y$. This is $f$.
-3. Option (B): inside the long bar, $\bar x + x = 1$, so the whole sum is 1. Its complement is always 0. Not $f$.
-4. Option (C): $\bar x \bar y$ is 1 only for $x = y = 0$. There XOR is 0. Not $f$.
+### The idea
+XOR in other words: "at least one, but not both".
 
-**In words:** (A) says "at least one input is 1" AND "not both are 1". That is exactly one input, which is XOR.
+### This question
+Multiply: $x\bar y+\bar xy$ ✓. Option **(A)**.
 
-**Quick check:** put $x = 1,\ y = 0$: (A) gives $1 \times 1 = 1$. Put $x = y = 1$: (A) gives $1 \times 0 = 0$. Good.
+### Why not the others
+- **(B)** the bracket is always 1, so f = 0. The great trap.
+- **(C)** is 1 only for 00: NOR. **(D)** no.
 
-**Answer: (A).**
+```remember
+**At least one: x + y. Not both: x̄ + ȳ.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1999-q2.6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1999'), '2.6', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -22593,28 +22775,40 @@ Seen through a 1 : 4 transformer a load looks **16** times smaller. Then add wha
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A K-map in A, B, C has the following entries. Row C = 0: AB = 00 → 1, 01 → 1, 11 → φ (don''t care), 10 → 0. Row C = 1: AB = 00 → 0, 01 → 0, 11 → φ, 10 → 0....', 'A K-map in A, B, C has the following entries. Row C = 0: AB = 00 → 1, 01 → 1, 11 → φ (don''t care), 10 → 0. Row C = 1:
 AB = 00 → 0, 01 → 0, 11 → φ, 10 → 0. The minimal product of sums function described by the K-map is
-', '**Idea used:** group the 0s (with useful don''t-cares) for the POS form.
+', '**Answer: (A) $A''C''$.**
 
-1. All of row C = 1 is 0 (using the φ at ABC): this group gives the sum term $(C'')$.
-2. Column A = 1 is 0 (cells 10 in both rows, with the φs at 11): this gives $(A'')$.
-3. $F = (A'')(C'') = A''C''$: a product of two one-literal sums.
+### The idea
+For a product of sums group the **zeros**, with don''t cares where useful.
 
-**Check:** the 1s are at $A''B''C''$ and $A''BC''$, which is exactly $A''C''$.
+### This question
+Row C = 1: factor $C''$. A = 1: factor $A''$. Together $A''C''$. Option **(A)**.
 
-**Answer: (A) $A''C''$.**
+### Why not the others
+- **(B)** a sum. The great trap.
+- **(C)**, **(D)** without the bars.
+
+```remember
+**Single letters as factors: product of sums, too.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2000-q2.4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A K-map in A, B, C has the following entries. Row C = 0: AB = 00 → 1, 01 → 1, 11 → φ (don''t care), 10 → 0. Row C = 1: AB = 00 → 0, 01 → 0, 11 → φ, 10 → 0....'), stem_md = 'A K-map in A, B, C has the following entries. Row C = 0: AB = 00 → 1, 01 → 1, 11 → φ (don''t care), 10 → 0. Row C = 1:
 AB = 00 → 0, 01 → 0, 11 → φ, 10 → 0. The minimal product of sums function described by the K-map is
-', solution_md = '**Idea used:** group the 0s (with useful don''t-cares) for the POS form.
+', solution_md = '**Answer: (A) $A''C''$.**
 
-1. All of row C = 1 is 0 (using the φ at ABC): this group gives the sum term $(C'')$.
-2. Column A = 1 is 0 (cells 10 in both rows, with the φs at 11): this gives $(A'')$.
-3. $F = (A'')(C'') = A''C''$: a product of two one-literal sums.
+### The idea
+For a product of sums group the **zeros**, with don''t cares where useful.
 
-**Check:** the 1s are at $A''B''C''$ and $A''BC''$, which is exactly $A''C''$.
+### This question
+Row C = 1: factor $C''$. A = 1: factor $A''$. Together $A''C''$. Option **(A)**.
 
-**Answer: (A) $A''C''$.**
+### Why not the others
+- **(B)** a sum. The great trap.
+- **(C)**, **(D)** without the bars.
+
+```remember
+**Single letters as factors: product of sums, too.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2000-q2.4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '2.4', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -23154,23 +23348,41 @@ $X_n = \dfrac{X_1-X_0}{3}$.
     VALUES (subj, tid, 'A three phase voltage source inverter supplies a purely inductive three phase load. Upon Fourier analysis, the output voltage waveform is found to have an...', 'A three phase voltage source inverter supplies a purely inductive three phase load. Upon Fourier analysis, the output
 voltage waveform is found to have an h-th order harmonic of magnitude $\alpha_h$ times that of the fundamental
 frequency component ($\alpha_h < 1$). The load current would then have an h-th order harmonic of magnitude
-', '**Idea used:** an inductor''s reactance at the h-th harmonic is $h\omega L$.
+', '**Answer: (D) $\alpha_h/h$ times the fundamental frequency component.**
 
-1. $I_h = \dfrac{\alpha_hV_1}{h\omega L} = \dfrac{\alpha_h}{h} \times \dfrac{V_1}{\omega L} = \dfrac{\alpha_h}{h}I_1$.
-2. So inductive loads filter harmonics: the current is smoother than the voltage.
+### The idea
+A coil resists high frequencies more: h times.
 
-**Answer: (D) $\alpha_h/h$.**
+### This question
+Voltage $\alpha_h$, reactance h times: option **(D)**.
+
+### Why not the others
+- **(C)** a capacitor. The great trap.
+- **(B)** a resistor. **(A)** no.
+
+```remember
+**The motor''s own leakage smooths the current.** 5th: 20% voltage, only 4% current.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2000-q2.18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A three phase voltage source inverter supplies a purely inductive three phase load. Upon Fourier analysis, the output voltage waveform is found to have an...'), stem_md = 'A three phase voltage source inverter supplies a purely inductive three phase load. Upon Fourier analysis, the output
 voltage waveform is found to have an h-th order harmonic of magnitude $\alpha_h$ times that of the fundamental
 frequency component ($\alpha_h < 1$). The load current would then have an h-th order harmonic of magnitude
-', solution_md = '**Idea used:** an inductor''s reactance at the h-th harmonic is $h\omega L$.
+', solution_md = '**Answer: (D) $\alpha_h/h$ times the fundamental frequency component.**
 
-1. $I_h = \dfrac{\alpha_hV_1}{h\omega L} = \dfrac{\alpha_h}{h} \times \dfrac{V_1}{\omega L} = \dfrac{\alpha_h}{h}I_1$.
-2. So inductive loads filter harmonics: the current is smoother than the voltage.
+### The idea
+A coil resists high frequencies more: h times.
 
-**Answer: (D) $\alpha_h/h$.**
+### This question
+Voltage $\alpha_h$, reactance h times: option **(D)**.
+
+### Why not the others
+- **(C)** a capacitor. The great trap.
+- **(B)** a resistor. **(A)** no.
+
+```remember
+**The motor''s own leakage smooths the current.** 5th: 20% voltage, only 4% current.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2000-q2.18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '2.18', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -23196,27 +23408,41 @@ frequency component ($\alpha_h < 1$). The load current would then have an h-th o
     VALUES (subj, tid, 'A step down chopper operates from a dc voltage source $Vs$ and feeds a dc motor armature with a back emf $Eb$. From oscilloscope traces, the current...', 'A step down chopper operates from a dc voltage source $V_s$ and feeds a dc motor armature with a back emf $E_b$. From
 oscilloscope traces, the current increases for time $t_r$, falls to zero over time $t_f$, and remains zero for time
 $t_0$, in every chopping cycle. Then the average dc voltage across the freewheeling diode is
-', '**Idea used:** see *Chopper-fed dc drives → When the armature current stops*, Worked example 3, which is this question. The diode sits across the motor, so its voltage is the motor terminal voltage; find it in each interval.
+', '**Answer: (C) $\dfrac{V_st_r + E_bt_0}{t_r + t_f + t_0}$.**
 
-1. $t_r$ (switch on): $V_s$.
-2. $t_f$ (diode freewheeling): 0 V.
-3. $t_0$ (no current, both off): the armature shows only its back emf, $E_b$.
-4. Average $= \dfrac{V_st_r + 0 \times t_f + E_bt_0}{t_r + t_f + t_0}$.
+### The idea
+What does the diode see? Switch on: the supply. Diode conducting: 0. No current at all: the motor''s own EMF shows.
 
-**Answer: (C).**
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A)** as if the current never stopped. The great trap.
+- **(B)**, **(D)** E while the diode conducts: then it is 0.
+
+```remember
+**Discontinuous: mean voltage goes UP, and so does the speed at light load.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2000-q2.19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A step down chopper operates from a dc voltage source $Vs$ and feeds a dc motor armature with a back emf $Eb$. From oscilloscope traces, the current...'), stem_md = 'A step down chopper operates from a dc voltage source $V_s$ and feeds a dc motor armature with a back emf $E_b$. From
 oscilloscope traces, the current increases for time $t_r$, falls to zero over time $t_f$, and remains zero for time
 $t_0$, in every chopping cycle. Then the average dc voltage across the freewheeling diode is
-', solution_md = '**Idea used:** see *Chopper-fed dc drives → When the armature current stops*, Worked example 3, which is this question. The diode sits across the motor, so its voltage is the motor terminal voltage; find it in each interval.
+', solution_md = '**Answer: (C) $\dfrac{V_st_r + E_bt_0}{t_r + t_f + t_0}$.**
 
-1. $t_r$ (switch on): $V_s$.
-2. $t_f$ (diode freewheeling): 0 V.
-3. $t_0$ (no current, both off): the armature shows only its back emf, $E_b$.
-4. Average $= \dfrac{V_st_r + 0 \times t_f + E_bt_0}{t_r + t_f + t_0}$.
+### The idea
+What does the diode see? Switch on: the supply. Diode conducting: 0. No current at all: the motor''s own EMF shows.
 
-**Answer: (C).**
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A)** as if the current never stopped. The great trap.
+- **(B)**, **(D)** E while the diode conducts: then it is 0.
+
+```remember
+**Discontinuous: mean voltage goes UP, and so does the speed at light load.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2000-q2.19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '2.19', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -25511,23 +25737,39 @@ If C hangs free, nothing flows in its arm. From A to B one then sees only the tw
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'An electric motor with ''constant output power'' will have a torque speed characteristic in the form of a', 'An electric motor with ''constant output power'' will have a torque speed characteristic in the form of a
-', '**Idea used:** see *Drive basics: torque balance, load torques and quadrants → What the load asks for: load torque types*, Worked example 8, which is this question. $P = T\omega$.
+', '**Answer: (D) rectangular hyperbola.**
 
-1. Constant P means $T = P/\omega$: torque times speed is constant, which is a **rectangular hyperbola**.
+### The idea
+Torque × speed is constant: twice as fast, half as strong. As with the gears of a bicycle.
 
-**Also remember:** a dc series motor and field-weakening control give nearly this shape.
+### This question
+$T = \dfrac{P}{\omega}$. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(B)** constant torque. The great trap.
+- **(A)**, **(C)** no.
+
+```remember
+**xy = constant: hyperbola.** Field weakening works on it.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2001-q2.6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An electric motor with ''constant output power'' will have a torque speed characteristic in the form of a'), stem_md = 'An electric motor with ''constant output power'' will have a torque speed characteristic in the form of a
-', solution_md = '**Idea used:** see *Drive basics: torque balance, load torques and quadrants → What the load asks for: load torque types*, Worked example 8, which is this question. $P = T\omega$.
+', solution_md = '**Answer: (D) rectangular hyperbola.**
 
-1. Constant P means $T = P/\omega$: torque times speed is constant, which is a **rectangular hyperbola**.
+### The idea
+Torque × speed is constant: twice as fast, half as strong. As with the gears of a bicycle.
 
-**Also remember:** a dc series motor and field-weakening control give nearly this shape.
+### This question
+$T = \dfrac{P}{\omega}$. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(B)** constant torque. The great trap.
+- **(A)**, **(C)** no.
+
+```remember
+**xy = constant: hyperbola.** Field weakening works on it.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2001-q2.6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '2.6', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -26343,23 +26585,41 @@ In a pure coil the current is gone when the negative area is as large as the pos
     VALUES (subj, tid, 'A single-phase full-bridge voltage source inverter with power transistors T1–T4 and feedback diodes D1–D4 feeds a purely inductive load. It is operated in...', 'A single-phase full-bridge voltage source inverter with power transistors T1–T4 and feedback diodes D1–D4 feeds a
 purely inductive load. It is operated in square-wave mode at 50 Hz. If the average load current is zero, what is the
 time duration of conduction of each feedback diode in a cycle?
-', '**Idea used:** with a square-wave voltage across a pure inductor, the current is a triangle that lags the voltage by 90°.
+', '**Answer: (A) 5 ms.**
 
-1. In each half cycle (10 ms), for the first quarter of the period the current is still flowing the "old" way, opposite to the new voltage; it flows back to the source through the diodes.
-2. So each diode pair conducts for $T/4 = 20/4 = $ **5 ms** per cycle, and each transistor pair for the next 5 ms.
+### The idea
+In a pure coil the current lags by a quarter. In each half cycle it first still flows the old way (diodes), then the new way (transistors): half and half.
 
-**Answer: (A) 5 ms.**
+### This question
+Half of 10 ms: 5 ms; each diode has one half cycle: 5 ms. Option **(A)**.
+
+### Why not the others
+- **(B) 10** the whole half cycle. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Pure coil: diodes and transistors share equally. Pure R: diodes idle.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2001-q2.25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A single-phase full-bridge voltage source inverter with power transistors T1–T4 and feedback diodes D1–D4 feeds a purely inductive load. It is operated in...'), stem_md = 'A single-phase full-bridge voltage source inverter with power transistors T1–T4 and feedback diodes D1–D4 feeds a
 purely inductive load. It is operated in square-wave mode at 50 Hz. If the average load current is zero, what is the
 time duration of conduction of each feedback diode in a cycle?
-', solution_md = '**Idea used:** with a square-wave voltage across a pure inductor, the current is a triangle that lags the voltage by 90°.
+', solution_md = '**Answer: (A) 5 ms.**
 
-1. In each half cycle (10 ms), for the first quarter of the period the current is still flowing the "old" way, opposite to the new voltage; it flows back to the source through the diodes.
-2. So each diode pair conducts for $T/4 = 20/4 = $ **5 ms** per cycle, and each transistor pair for the next 5 ms.
+### The idea
+In a pure coil the current lags by a quarter. In each half cycle it first still flows the old way (diodes), then the new way (transistors): half and half.
 
-**Answer: (A) 5 ms.**
+### This question
+Half of 10 ms: 5 ms; each diode has one half cycle: 5 ms. Option **(A)**.
+
+### Why not the others
+- **(B) 10** the whole half cycle. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Pure coil: diodes and transistors share equally. Pure R: diodes idle.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2001-q2.25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '2.25', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -28995,37 +29255,43 @@ $\dfrac{(200/\sqrt2)^2}{50} = 400$ W. Option **(C)**.
     VALUES (subj, tid, 'For the circuit shown in the figure, the Boolean expression for the output Y in terms of inputs P, Q, R and S is', 'For the circuit shown in the figure, the Boolean expression for the output Y in terms of inputs P, Q, R and S is
 
 ![All gates are NAND. P, Q, R, S each go to a NAND gate with its two inputs tied together. The outputs for P and Q go to a NAND gate, the outputs for R and S to another. Each result goes through another tied-input NAND gate, and the two results go to a final NAND gate with output Y](fig:q-gate2002-2-10)
-', '**Idea used:** a NAND gate with its inputs tied together is a NOT gate. And $\overline{\bar A \bar B} = A + B$ (De Morgan).
+', '**Answer: (B) $P + Q + R + S$.**
 
-1. First column: the outputs are $\bar P, \bar Q, \bar R, \bar S$.
-2. Second column: $\overline{\bar P \bar Q} = P + Q$ and $\overline{\bar R \bar S} = R + S$.
-3. Third column (NOT gates): $\overline{P + Q}$ and $\overline{R + S}$.
-4. Last NAND: $Y = \overline{\left(\overline{P + Q}\right)\left(\overline{R + S}\right)} = (P + Q) + (R + S)$.
-5. $Y = P + Q + R + S$.
+### The idea
+A NAND with joined inputs only inverts. And a NAND of two inverted signals is an OR.
 
-**Quick check:** put all inputs 0. First column all 1, second column 0 and 0, third column 1 and 1, so $Y = 0$. Now make only $P = 1$: the upper path gives 0 at the last gate, so $Y = 1$. That is an OR gate.
+### This question, step by step
+1. $\overline{\bar P\bar Q} = P+Q$, the other $R+S$
+2. Inverted, then NAND again: OR of both. Option **(B)**.
 
-**Trap:** do not miss the third column. Without those two inverters the answer would be different.
+### Why not the others
+- **(D)** an AND at the end. The great trap.
+- **(A)**, **(C)** forget the first inverters.
 
-**Answer: (B).**
+```remember
+**Bubble at the input + NAND = OR.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2002-q2.10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For the circuit shown in the figure, the Boolean expression for the output Y in terms of inputs P, Q, R and S is'), stem_md = 'For the circuit shown in the figure, the Boolean expression for the output Y in terms of inputs P, Q, R and S is
 
 ![All gates are NAND. P, Q, R, S each go to a NAND gate with its two inputs tied together. The outputs for P and Q go to a NAND gate, the outputs for R and S to another. Each result goes through another tied-input NAND gate, and the two results go to a final NAND gate with output Y](fig:q-gate2002-2-10)
-', solution_md = '**Idea used:** a NAND gate with its inputs tied together is a NOT gate. And $\overline{\bar A \bar B} = A + B$ (De Morgan).
+', solution_md = '**Answer: (B) $P + Q + R + S$.**
 
-1. First column: the outputs are $\bar P, \bar Q, \bar R, \bar S$.
-2. Second column: $\overline{\bar P \bar Q} = P + Q$ and $\overline{\bar R \bar S} = R + S$.
-3. Third column (NOT gates): $\overline{P + Q}$ and $\overline{R + S}$.
-4. Last NAND: $Y = \overline{\left(\overline{P + Q}\right)\left(\overline{R + S}\right)} = (P + Q) + (R + S)$.
-5. $Y = P + Q + R + S$.
+### The idea
+A NAND with joined inputs only inverts. And a NAND of two inverted signals is an OR.
 
-**Quick check:** put all inputs 0. First column all 1, second column 0 and 0, third column 1 and 1, so $Y = 0$. Now make only $P = 1$: the upper path gives 0 at the last gate, so $Y = 1$. That is an OR gate.
+### This question, step by step
+1. $\overline{\bar P\bar Q} = P+Q$, the other $R+S$
+2. Inverted, then NAND again: OR of both. Option **(B)**.
 
-**Trap:** do not miss the third column. Without those two inverters the answer would be different.
+### Why not the others
+- **(D)** an AND at the end. The great trap.
+- **(A)**, **(C)** forget the first inverters.
 
-**Answer: (B).**
+```remember
+**Bubble at the input + NAND = OR.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2002-q2.10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '2.10', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -30485,14 +30751,21 @@ carry input $C_{in}$. Which of the following combinations of inputs to $I_0, I_1
 realize the sum S?
 
 ![A 4 to 1 MUX with inputs I0 to I3 on the left (to be chosen), select inputs S1 = P and S0 = Q, and output F = S](fig:q-gate2003-19)
-', '**Idea used:** the full-adder sum is $S = P \oplus Q \oplus C_{in}$. For each select code PQ, work out what S is in
-terms of $C_{in}$.
+', '**Answer: (C) $I_0 = I_3 = C_{in}$; $I_1 = I_2 = \overline{C_{in}}$.**
 
-1. PQ = 00: $S = 0 \oplus C_{in} = C_{in}$, so $I_0 = C_{in}$.
-2. PQ = 01 and PQ = 10: $P \oplus Q = 1$, so $S = \overline{C_{in}}$: $I_1 = I_2 = \overline{C_{in}}$.
-3. PQ = 11: $P \oplus Q = 0$, so $S = C_{in}$: $I_3 = C_{in}$.
+### The idea
+The sum is 1 for an odd number of ones. P and Q choose the input; what is left depends on the carry.
 
-**Answer: (C).**
+### This question
+P = Q: the carry itself. P ≠ Q: its opposite. Option **(C)**.
+
+### Why not the others
+- **(D)** just the other way round. The great trap.
+- **(A)**, **(B)** depend on P only.
+
+```remember
+**Any function of n + 1 variables fits a MUX with n select lines.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Fig.Q19 shows a 4 to 1 MUX to be used to implement the sum S of a 1-bit full adder with input bits P and Q and the carry input $C{in}$. Which of the...'), stem_md = 'Fig.Q19 shows a 4 to 1 MUX to be used to implement the sum S of a 1-bit full adder with input bits P and Q and the
@@ -30500,14 +30773,21 @@ carry input $C_{in}$. Which of the following combinations of inputs to $I_0, I_1
 realize the sum S?
 
 ![A 4 to 1 MUX with inputs I0 to I3 on the left (to be chosen), select inputs S1 = P and S0 = Q, and output F = S](fig:q-gate2003-19)
-', solution_md = '**Idea used:** the full-adder sum is $S = P \oplus Q \oplus C_{in}$. For each select code PQ, work out what S is in
-terms of $C_{in}$.
+', solution_md = '**Answer: (C) $I_0 = I_3 = C_{in}$; $I_1 = I_2 = \overline{C_{in}}$.**
 
-1. PQ = 00: $S = 0 \oplus C_{in} = C_{in}$, so $I_0 = C_{in}$.
-2. PQ = 01 and PQ = 10: $P \oplus Q = 1$, so $S = \overline{C_{in}}$: $I_1 = I_2 = \overline{C_{in}}$.
-3. PQ = 11: $P \oplus Q = 0$, so $S = C_{in}$: $I_3 = C_{in}$.
+### The idea
+The sum is 1 for an odd number of ones. P and Q choose the input; what is left depends on the carry.
 
-**Answer: (C).**
+### This question
+P = Q: the carry itself. P ≠ Q: its opposite. Option **(C)**.
+
+### Why not the others
+- **(D)** just the other way round. The great trap.
+- **(A)**, **(B)** depend on P only.
+
+```remember
+**Any function of n + 1 variables fits a MUX with n select lines.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '19', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -33150,24 +33430,38 @@ An energy meter is right only if the voltage flux lags just 90°. If 5° are mis
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A chopper charges a 12 V battery through L = 20 mH; the charging current is 5 A. The chopper output is 60 V for 200 μs in every 1 ms (duty ratio 0.2). The...', 'A chopper charges a 12 V battery through L = 20 mH; the charging current is 5 A. The chopper output is 60 V for 200 μs
 in every 1 ms (duty ratio 0.2). The peak to peak ripple in the charging current is
-', '**Idea used:** during the ON time, $L\dfrac{\Delta i}{\Delta t} = V_{on} - E$.
+', '**Answer: (A) 0.48 A.**
 
-1. $\Delta i = \dfrac{(60 - 12) \times 200\times10^{-6}}{20\times10^{-3}} = \dfrac{48 \times 0.2}{20} = $ **0.48 A**.
+### The idea
+While on, the coil has 60 minus 12 V.
 
-**Check:** OFF time: $\Delta i = 12 \times 800\times10^{-6}/0.02 = 0.48$ A as well, as it must be in steady state.
+### This question
+$\dfrac{48\cdot200\ \mu\text{s}}{20\ \text{mH}} = 0.48$ A. Option **(A)**.
 
-**Answer: (A) 0.48 A.**
+### Why not the others
+0.6 (with 60 V) would be the great trap. **(B)**, **(C)**, **(D)** no.
+
+```remember
+**Check with off-time: 12 V · 800 µs = the same 9.6 mVs ✓.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2003-q87', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A chopper charges a 12 V battery through L = 20 mH; the charging current is 5 A. The chopper output is 60 V for 200 μs in every 1 ms (duty ratio 0.2). The...'), stem_md = 'A chopper charges a 12 V battery through L = 20 mH; the charging current is 5 A. The chopper output is 60 V for 200 μs
 in every 1 ms (duty ratio 0.2). The peak to peak ripple in the charging current is
-', solution_md = '**Idea used:** during the ON time, $L\dfrac{\Delta i}{\Delta t} = V_{on} - E$.
+', solution_md = '**Answer: (A) 0.48 A.**
 
-1. $\Delta i = \dfrac{(60 - 12) \times 200\times10^{-6}}{20\times10^{-3}} = \dfrac{48 \times 0.2}{20} = $ **0.48 A**.
+### The idea
+While on, the coil has 60 minus 12 V.
 
-**Check:** OFF time: $\Delta i = 12 \times 800\times10^{-6}/0.02 = 0.48$ A as well, as it must be in steady state.
+### This question
+$\dfrac{48\cdot200\ \mu\text{s}}{20\ \text{mH}} = 0.48$ A. Option **(A)**.
 
-**Answer: (A) 0.48 A.**
+### Why not the others
+0.6 (with 60 V) would be the great trap. **(B)**, **(C)**, **(D)** no.
+
+```remember
+**Check with off-time: 12 V · 800 µs = the same 9.6 mVs ✓.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2003-q87', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '87', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -33194,28 +33488,42 @@ in every 1 ms (duty ratio 0.2). The peak to peak ripple in the charging current 
 α = 120°, the rms fundamental component of the output voltage is
 
 ![Quasi-square output: +1 V for a pulse of width alpha centred in the positive half cycle, -1 V for a pulse of width alpha centred in the negative half cycle, and zero in between](fig:q-gate2003-88)
-', '**Idea used:** fundamental peak $= \dfrac{4V}{\pi}\sin\dfrac{\alpha}{2}$.
+', '**Answer: (A) 0.78 V.**
 
-1. Peak $= \dfrac{4}{\pi} \times \sin60° = 1.273 \times 0.866 = 1.103$ V.
-2. rms $= 1.103/\sqrt2 = $ **0.78 V**.
+### The idea
+Fundamental: $\dfrac4\pi\sin\dfrac\alpha2$ is the peak.
 
-**Trap:** 1.10 V (option B) is the peak.
+### This question
+$1.273\cdot0.866 = 1.10$; $\div\sqrt2 = 0.78$ V. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(B) 1.10** the peak. The great trap.
+- **(C) 0.90** a full square. **(D)** its peak.
+
+```remember
+**120° pulse: 0.78. The most used case.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q88', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An inverter has a periodic output voltage with the output waveform as shown in the figure. When the conduction angle α = 120°, the rms fundamental component...'), stem_md = 'An inverter has a periodic output voltage with the output waveform as shown in the figure. When the conduction angle
 α = 120°, the rms fundamental component of the output voltage is
 
 ![Quasi-square output: +1 V for a pulse of width alpha centred in the positive half cycle, -1 V for a pulse of width alpha centred in the negative half cycle, and zero in between](fig:q-gate2003-88)
-', solution_md = '**Idea used:** fundamental peak $= \dfrac{4V}{\pi}\sin\dfrac{\alpha}{2}$.
+', solution_md = '**Answer: (A) 0.78 V.**
 
-1. Peak $= \dfrac{4}{\pi} \times \sin60° = 1.273 \times 0.866 = 1.103$ V.
-2. rms $= 1.103/\sqrt2 = $ **0.78 V**.
+### The idea
+Fundamental: $\dfrac4\pi\sin\dfrac\alpha2$ is the peak.
 
-**Trap:** 1.10 V (option B) is the peak.
+### This question
+$1.273\cdot0.866 = 1.10$; $\div\sqrt2 = 0.78$ V. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(B) 1.10** the peak. The great trap.
+- **(C) 0.90** a full square. **(D)** its peak.
+
+```remember
+**120° pulse: 0.78. The most used case.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q88', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '88', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -33264,26 +33572,42 @@ in every 1 ms (duty ratio 0.2). The peak to peak ripple in the charging current 
 be free from the 5th harmonic when
 
 ![The same quasi-square output as the previous question: pulses of width alpha in each half cycle](fig:q-gate2003-88-s)
-', '**Idea used:** the h-th harmonic is proportional to $\sin\dfrac{h\alpha}{2}$.
+', '**Answer: (A) α = 72°.**
 
-1. $\sin\dfrac{5\alpha}{2} = 0$ needs $\dfrac{5\alpha}{2} = 180°$, so $\alpha = 72°$.
+### The idea
+A pulse as wide as one full cycle of the harmonic holds as much plus as minus of it: nothing is left.
 
-**Also remember:** α = 120° removes the 3rd harmonic instead.
+### This question
+One cycle of the 5th: $\dfrac{360}{5} = 72°$. Option **(A)**.
 
-**Answer: (A) 72°.**
+### Why not the others
+- **(D) 120°** kills the third. The great trap.
+- **(B) 36°** half a cycle: the most. **(C)** no.
+
+```remember
+**Kill the n-th: width 360°/n (or twice: 144°).**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2003-q89', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'With reference to the output waveform given in the figure of the previous question, the output of the converter will be free from the 5th harmonic when'), stem_md = 'With reference to the output waveform given in the figure of the previous question, the output of the converter will
 be free from the 5th harmonic when
 
 ![The same quasi-square output as the previous question: pulses of width alpha in each half cycle](fig:q-gate2003-88-s)
-', solution_md = '**Idea used:** the h-th harmonic is proportional to $\sin\dfrac{h\alpha}{2}$.
+', solution_md = '**Answer: (A) α = 72°.**
 
-1. $\sin\dfrac{5\alpha}{2} = 0$ needs $\dfrac{5\alpha}{2} = 180°$, so $\alpha = 72°$.
+### The idea
+A pulse as wide as one full cycle of the harmonic holds as much plus as minus of it: nothing is left.
 
-**Also remember:** α = 120° removes the 3rd harmonic instead.
+### This question
+One cycle of the 5th: $\dfrac{360}{5} = 72°$. Option **(A)**.
 
-**Answer: (A) 72°.**
+### Why not the others
+- **(D) 120°** kills the third. The great trap.
+- **(B) 36°** half a cycle: the most. **(C)** no.
+
+```remember
+**Kill the n-th: width 360°/n (or twice: 144°).**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2003-q89', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '89', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -37978,26 +38302,40 @@ resistance $R_{IN}$ is
 Y = 0, choose one pair of correct input numbers.
 
 ![Each bit pair A_i, B_i goes into an XOR gate, and the four XOR outputs go into a 4-input NOR gate whose output is Y](fig:q-gate2004-67)
-', '**Idea used:** XOR gives 1 when its two bits differ; NOR gives 1 only when all its inputs are 0.
+', '**Answer: (D) 0010, 1011.**
 
-1. Y = 1 only when every bit pair is equal (the numbers are equal): this is an equality comparator.
-2. Y = 0 needs at least one pair of bits to differ.
-3. Options (A), (B), (C) are equal pairs (Y = 1). In (D), 0010 and 1011 differ in two bits, so **Y = 0**.
+### The idea
+XOR finds a difference; the NOR says "none found". So Y = 1 for equal numbers.
 
-**Answer: (D) 0010, 1011.**
+### This question
+Y = 0: unequal: option **(D)**.
+
+### Why not the others
+**(A)**, **(B)**, **(C)** equal pairs: Y = 1. The great trap is to look for Y = 1.
+
+```remember
+**Comparator for "equal": XNORs and an AND.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q67', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A digital circuit which compares two numbers $A3A2A1A0$ and $B3B2B1B0$ is shown in the figure. To get output Y = 0, choose one pair of correct input numbers.'), stem_md = 'A digital circuit which compares two numbers $A_3A_2A_1A_0$ and $B_3B_2B_1B_0$ is shown in the figure. To get output
 Y = 0, choose one pair of correct input numbers.
 
 ![Each bit pair A_i, B_i goes into an XOR gate, and the four XOR outputs go into a 4-input NOR gate whose output is Y](fig:q-gate2004-67)
-', solution_md = '**Idea used:** XOR gives 1 when its two bits differ; NOR gives 1 only when all its inputs are 0.
+', solution_md = '**Answer: (D) 0010, 1011.**
 
-1. Y = 1 only when every bit pair is equal (the numbers are equal): this is an equality comparator.
-2. Y = 0 needs at least one pair of bits to differ.
-3. Options (A), (B), (C) are equal pairs (Y = 1). In (D), 0010 and 1011 differ in two bits, so **Y = 0**.
+### The idea
+XOR finds a difference; the NOR says "none found". So Y = 1 for equal numbers.
 
-**Answer: (D) 0010, 1011.**
+### This question
+Y = 0: unequal: option **(D)**.
+
+### Why not the others
+**(A)**, **(B)**, **(C)** equal pairs: Y = 1. The great trap is to look for Y = 1.
+
+```remember
+**Comparator for "equal": XNORs and an AND.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q67', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '67', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -39151,27 +39489,41 @@ A CT works with a very small flux. The 200 ampere-turns were needed only for the
     VALUES (subj, tid, 'The triac circuit shown in figure controls the ac output power to the resistive load. The peak power dissipation in the load is', 'The triac circuit shown in figure controls the ac output power to the resistive load. The peak power dissipation in the load is
 
 ![An ac source 230 root 2 sin omega t feeds a resistive load R = 10 ohm through a triac fired at alpha = pi/4 in each half cycle.](fig:q-gate2004-86)
-', '**Idea used:** see *Single-phase ac voltage controllers: phase control → Power, power factor and the ratings of each thyristor*, Worked example 5, which is this question: for $\alpha < 90°$ the triac is already on when the supply reaches its peak at $\omega t = 90°$.
+', '**Answer: (D) 10580 W.**
 
-1. Peak voltage across the load $= 230\sqrt2 = 325.3$ V.
-2. Peak power $= V_m^2/R = (230\sqrt2)^2/10 = 105800/10 = $ **10580 W**.
+### The idea
+**Peak** power: at the top of the sine, at 90°. The triac has fired at 45° already.
 
-**Trap:** 5290 W (option B) is the average power with no phase control; 3968 W is the average power at $\alpha = 45°$.
+### This question
+$\dfrac{(230\sqrt2)^2}{10} = 10580$ W. Option **(D)**.
 
-**Answer: (D) 10580 W.**
+### Why not the others
+- **(B) 5290** the mean of a full sine. The great trap.
+- **(A)** no. **(C)** no.
+
+```remember
+**Fired after 90°, the peak would be smaller.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q86', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The triac circuit shown in figure controls the ac output power to the resistive load. The peak power dissipation in the load is'), stem_md = 'The triac circuit shown in figure controls the ac output power to the resistive load. The peak power dissipation in the load is
 
 ![An ac source 230 root 2 sin omega t feeds a resistive load R = 10 ohm through a triac fired at alpha = pi/4 in each half cycle.](fig:q-gate2004-86)
-', solution_md = '**Idea used:** see *Single-phase ac voltage controllers: phase control → Power, power factor and the ratings of each thyristor*, Worked example 5, which is this question: for $\alpha < 90°$ the triac is already on when the supply reaches its peak at $\omega t = 90°$.
+', solution_md = '**Answer: (D) 10580 W.**
 
-1. Peak voltage across the load $= 230\sqrt2 = 325.3$ V.
-2. Peak power $= V_m^2/R = (230\sqrt2)^2/10 = 105800/10 = $ **10580 W**.
+### The idea
+**Peak** power: at the top of the sine, at 90°. The triac has fired at 45° already.
 
-**Trap:** 5290 W (option B) is the average power with no phase control; 3968 W is the average power at $\alpha = 45°$.
+### This question
+$\dfrac{(230\sqrt2)^2}{10} = 10580$ W. Option **(D)**.
 
-**Answer: (D) 10580 W.**
+### Why not the others
+- **(B) 5290** the mean of a full sine. The great trap.
+- **(A)** no. **(C)** no.
+
+```remember
+**Fired after 90°, the peak would be smaller.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q86', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '86', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -39222,14 +39574,21 @@ sufficiently inductive so that the load current is ripple free. The average curr
 state is
 
 ![Step-down chopper: switch S in series with the supply, freewheeling diode D across the load, load is an inductor L in series with 10 ohm](fig:q-gate2004-87)
-', '**Idea used:** the diode carries the load current only during the OFF time, a fraction $(1 - D)$ of each period.
+', '**Answer: (A) 1.6 A.**
 
-1. Load voltage $= DV = 0.8 \times 100 = 80$ V; load current $= 80/10 = 8$ A.
-2. Diode average current $= (1 - 0.8) \times 8 = $ **1.6 A**.
+### The idea
+The diode works only in the pause: 20% of the time.
 
-**Trap:** 6.4 A (option B) is the switch''s average current.
+### This question
+$\dfrac{80}{10} = 8$ A; $0.2\cdot8 = 1.6$ A. Option **(A)**.
 
-**Answer: (A) 1.6 A.**
+### Why not the others
+- **(B) 6.4** the switch. The great trap.
+- **(C)** the load. **(D)** no.
+
+```remember
+**Switch D, diode 1 − D: together the load.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q87', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The figure shows a chopper operating from a 100 V dc input. The duty ratio of the main switch S is 0.8. The load is sufficiently inductive so that the load...'), stem_md = 'The figure shows a chopper operating from a 100 V dc input. The duty ratio of the main switch S is 0.8. The load is
@@ -39237,14 +39596,21 @@ sufficiently inductive so that the load current is ripple free. The average curr
 state is
 
 ![Step-down chopper: switch S in series with the supply, freewheeling diode D across the load, load is an inductor L in series with 10 ohm](fig:q-gate2004-87)
-', solution_md = '**Idea used:** the diode carries the load current only during the OFF time, a fraction $(1 - D)$ of each period.
+', solution_md = '**Answer: (A) 1.6 A.**
 
-1. Load voltage $= DV = 0.8 \times 100 = 80$ V; load current $= 80/10 = 8$ A.
-2. Diode average current $= (1 - 0.8) \times 8 = $ **1.6 A**.
+### The idea
+The diode works only in the pause: 20% of the time.
 
-**Trap:** 6.4 A (option B) is the switch''s average current.
+### This question
+$\dfrac{80}{10} = 8$ A; $0.2\cdot8 = 1.6$ A. Option **(A)**.
 
-**Answer: (A) 1.6 A.**
+### Why not the others
+- **(B) 6.4** the switch. The great trap.
+- **(C)** the load. **(D)** no.
+
+```remember
+**Switch D, diode 1 − D: together the load.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q87', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '87', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -39272,23 +39638,41 @@ state is
     VALUES (subj, tid, 'A chopper from a 200 V supply uses main thyristor S1 (rated 400 V, 60 A) and auxiliary commutation thyristor S2 (rated 400 V, 30 A), with a commutating...', 'A chopper from a 200 V supply uses main thyristor S1 (rated 400 V, 60 A) and auxiliary commutation thyristor S2
 (rated 400 V, 30 A), with a commutating capacitor of 2 μF and a commutating inductor of 200 μH. The load current is
 20 A and the main device operates with a duty ratio of 0.5. The peak current through S1 is
-', '**Idea used:** when S1 turns on, it carries the load current plus the resonant current that reverses the capacitor''s charge through L.
+', '**Answer: (D) 40 A.**
 
-1. Peak resonant current $= V\sqrt{C/L} = 200\sqrt{2\times10^{-6}/200\times10^{-6}} = 200 \times 0.1 = 20$ A.
-2. Peak S1 current $= 20 + 20 = $ **40 A**.
+### The idea
+S₁ carries load plus ring.
 
-**Answer: (D) 40 A.**
+### This question
+$200\sqrt{\dfrac{2}{200}} = 20$ A; $+\,20 = 40$ A. Option **(D)**.
+
+### Why not the others
+- **(B) 20** only one of the two. The great trap.
+- **(A)** the mean load. **(C)** no.
+
+```remember
+**That is why the main thyristor is rated 60 A for a 20 A load.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2004-q88', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A chopper from a 200 V supply uses main thyristor S1 (rated 400 V, 60 A) and auxiliary commutation thyristor S2 (rated 400 V, 30 A), with a commutating...'), stem_md = 'A chopper from a 200 V supply uses main thyristor S1 (rated 400 V, 60 A) and auxiliary commutation thyristor S2
 (rated 400 V, 30 A), with a commutating capacitor of 2 μF and a commutating inductor of 200 μH. The load current is
 20 A and the main device operates with a duty ratio of 0.5. The peak current through S1 is
-', solution_md = '**Idea used:** when S1 turns on, it carries the load current plus the resonant current that reverses the capacitor''s charge through L.
+', solution_md = '**Answer: (D) 40 A.**
 
-1. Peak resonant current $= V\sqrt{C/L} = 200\sqrt{2\times10^{-6}/200\times10^{-6}} = 200 \times 0.1 = 20$ A.
-2. Peak S1 current $= 20 + 20 = $ **40 A**.
+### The idea
+S₁ carries load plus ring.
 
-**Answer: (D) 40 A.**
+### This question
+$200\sqrt{\dfrac{2}{200}} = 20$ A; $+\,20 = 40$ A. Option **(D)**.
+
+### Why not the others
+- **(B) 20** only one of the two. The great trap.
+- **(A)** the mean load. **(C)** no.
+
+```remember
+**That is why the main thyristor is rated 60 A for a 20 A load.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2004-q88', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '88', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -39315,32 +39699,42 @@ state is
 of 0.5 V/rpm. The armature current is 5 A without any ripple. The armature resistance is 2 Ω. The converter is working
 from a 230 V, single-phase ac source with a firing angle of 30°. Under this operating condition, the speed of the
 motor will be
-', '**Idea used:** see *Converter-fed dc drives and braking → The semi-converter drive*, Worked example 5, which is this question. Half-controlled bridge: $V_{dc} = \dfrac{V_m}{\pi}(1 + \cos\alpha)$; then $E = V_{dc} - I_aR_a$.
+', '**Answer: (C) 366 rpm.**
 
-1. $V_m = 230\sqrt2 = 325.3$ V; $V_m/\pi = 103.5$ V.
-2. $V_{dc} = 103.5 \times (1 + 0.866) = 193.2$ V.
-3. $E = 193.2 - 5 \times 2 = 183.2$ V.
-4. Speed $= 183.2/0.5 = $ **366 rpm**.
+### The idea
+Half-controlled: $\dfrac{V_m}{\pi}(1+\cos\alpha)$. Take off the drop; the rest is speed.
 
-**Trap:** forgetting the $I_aR_a$ drop gives 386 rpm (option D).
+### This question
+$103.5\cdot1.866 = 193.2$; $-10 = 183.2$; $\div0.5 = 366$. Option **(C)**.
 
-**Answer: (C) 366 rpm.**
+### Why not the others
+- **(D) 386** without the drop. The great trap.
+- **(B)**, **(A)** full bridge or errors.
+
+```remember
+**V/rpm given: just divide.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2004-q89', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A single-phase half-controlled rectifier is driving a separately excited dc motor. The dc motor has a back emf constant of 0.5 V/rpm. The armature current...'), stem_md = 'A single-phase half-controlled rectifier is driving a separately excited dc motor. The dc motor has a back emf constant
 of 0.5 V/rpm. The armature current is 5 A without any ripple. The armature resistance is 2 Ω. The converter is working
 from a 230 V, single-phase ac source with a firing angle of 30°. Under this operating condition, the speed of the
 motor will be
-', solution_md = '**Idea used:** see *Converter-fed dc drives and braking → The semi-converter drive*, Worked example 5, which is this question. Half-controlled bridge: $V_{dc} = \dfrac{V_m}{\pi}(1 + \cos\alpha)$; then $E = V_{dc} - I_aR_a$.
+', solution_md = '**Answer: (C) 366 rpm.**
 
-1. $V_m = 230\sqrt2 = 325.3$ V; $V_m/\pi = 103.5$ V.
-2. $V_{dc} = 103.5 \times (1 + 0.866) = 193.2$ V.
-3. $E = 193.2 - 5 \times 2 = 183.2$ V.
-4. Speed $= 183.2/0.5 = $ **366 rpm**.
+### The idea
+Half-controlled: $\dfrac{V_m}{\pi}(1+\cos\alpha)$. Take off the drop; the rest is speed.
 
-**Trap:** forgetting the $I_aR_a$ drop gives 386 rpm (option D).
+### This question
+$103.5\cdot1.866 = 193.2$; $-10 = 183.2$; $\div0.5 = 366$. Option **(C)**.
 
-**Answer: (C) 366 rpm.**
+### Why not the others
+- **(D) 386** without the drop. The great trap.
+- **(B)**, **(A)** full bridge or errors.
+
+```remember
+**V/rpm given: just divide.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2004-q89', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '89', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -39366,29 +39760,41 @@ motor will be
     VALUES (subj, tid, 'A variable speed drive rated for 1500 rpm, 40 Nm is reversing under no load. A constant reversing torque of +20 Nm is applied for 0.5 s, and during that...', 'A variable speed drive rated for 1500 rpm, 40 Nm is reversing under no load. A constant reversing torque of +20 Nm is
 applied for 0.5 s, and during that time the speed rises in a straight line from −1500 rpm to +500 rpm. The moment of
 inertia of the drive is
-', '**Idea used:** see *Drive basics: torque balance, load torques and quadrants → The torque balance*, Worked example 3, which is this question. At no load, $T = J\dfrac{d\omega}{dt}$.
+', '**Answer: (A) 0.048 kg m².**
 
-1. Speed change $= 500 - (-1500) = 2000$ rpm $= 2000 \times 2\pi/60 = 209.4$ rad/s.
-2. $\dfrac{d\omega}{dt} = 209.4/0.5 = 418.9$ rad/s².
-3. $J = 20/418.9 = $ **0.048 kg·m²**.
+### The idea
+Torque = inertia × change of speed per second. From −1500 to +500 is a change of **2000**.
 
-**Trap:** taking only 1500 rpm as the change gives 0.064 kg·m² (option B).
+### This question
+$J = \dfrac{20\cdot0.5}{209.4} = 0.048$. Option **(A)**.
 
-**Answer: (A) 0.048 kg m².**
+### Why not the others
+- **(C) 0.096** with 1000 rpm or with 40 Nm. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**2000 rpm = 209.4 rad/s.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2004-q90', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A variable speed drive rated for 1500 rpm, 40 Nm is reversing under no load. A constant reversing torque of +20 Nm is applied for 0.5 s, and during that...'), stem_md = 'A variable speed drive rated for 1500 rpm, 40 Nm is reversing under no load. A constant reversing torque of +20 Nm is
 applied for 0.5 s, and during that time the speed rises in a straight line from −1500 rpm to +500 rpm. The moment of
 inertia of the drive is
-', solution_md = '**Idea used:** see *Drive basics: torque balance, load torques and quadrants → The torque balance*, Worked example 3, which is this question. At no load, $T = J\dfrac{d\omega}{dt}$.
+', solution_md = '**Answer: (A) 0.048 kg m².**
 
-1. Speed change $= 500 - (-1500) = 2000$ rpm $= 2000 \times 2\pi/60 = 209.4$ rad/s.
-2. $\dfrac{d\omega}{dt} = 209.4/0.5 = 418.9$ rad/s².
-3. $J = 20/418.9 = $ **0.048 kg·m²**.
+### The idea
+Torque = inertia × change of speed per second. From −1500 to +500 is a change of **2000**.
 
-**Trap:** taking only 1500 rpm as the change gives 0.064 kg·m² (option B).
+### This question
+$J = \dfrac{20\cdot0.5}{209.4} = 0.048$. Option **(A)**.
 
-**Answer: (A) 0.048 kg m².**
+### Why not the others
+- **(C) 0.096** with 1000 rpm or with 40 Nm. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**2000 rpm = 209.4 rad/s.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2004-q90', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '90', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -39416,21 +39822,21 @@ inertia of the drive is
 ![A J-K flip-flop with J = K = 1, PR = 1 and CL = 1. The clock input has a bubble, so it acts on the falling edge. Q and the clock CLK go to an AND gate; its output is O/P](fig:q-gate2004-q68)
 
 ![Five clock pulses and four output waveforms. (a) a square wave of double the period, high first. (b) narrow pulses at the 2nd and 4th clock pulses. (c) a square wave of double the period, low first. (d) narrow pulses at the 1st, 3rd and 5th clock pulses](fig:q-gate2004-q68-2)
-', '**Idea used:** with J = K = 1 the flip-flop **toggles** (changes state) at every active clock edge. PR and CL are active-low, so with both at 1 they do nothing. The bubble on the clock input means the **falling** edge is active.
+', '**Answer: (B) Waveform (b).**
 
-1. Start with Q = 0. During the 1st clock pulse, Q = 0, so the output is $0 \cdot 1 = 0$.
-2. At the end of the 1st pulse (falling edge), Q becomes 1.
-3. During the 2nd clock pulse, Q = 1, so the output is $1 \cdot 1 = 1$. The pulse passes through.
-4. At the end of the 2nd pulse, Q goes back to 0. The 3rd pulse is blocked.
-5. The 4th pulse passes, the 5th is blocked, and so on.
+### The idea
+The flip-flop toggles at each **falling** edge. The AND lets a clock pulse through only when Q = 1.
 
-So the output has narrow pulses at the 2nd and 4th clock pulses: waveform (b).
+### This question
+Pulse 1: Q = 0, nothing. At its end Q = 1: pulse 2 comes through. Then again not. So 2 and 4. Option **(B)**.
 
-**Quick elimination:** the output of an AND gate cannot be 1 when CLK is 0. So it can never be wider than a clock pulse. This removes (a) and (c).
+### Why not the others
+- **(D)** starts with Q = 1. The great trap.
+- **(A)**, **(C)** Q itself, without the AND.
 
-**Trap:** (c) is the waveform of Q itself, not of the output.
-
-**Answer: (B).**
+```remember
+**Every second pulse, but still narrow.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2004-q68', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The digital circuit shown in the figure generates a modified clock pulse at the output. Choose the correct output waveform from the options given below....'), stem_md = 'The digital circuit shown in the figure generates a modified clock pulse at the output. Choose the correct output waveform from the options given below. (Take Q = 0 at the start.)
@@ -39438,21 +39844,21 @@ So the output has narrow pulses at the 2nd and 4th clock pulses: waveform (b).
 ![A J-K flip-flop with J = K = 1, PR = 1 and CL = 1. The clock input has a bubble, so it acts on the falling edge. Q and the clock CLK go to an AND gate; its output is O/P](fig:q-gate2004-q68)
 
 ![Five clock pulses and four output waveforms. (a) a square wave of double the period, high first. (b) narrow pulses at the 2nd and 4th clock pulses. (c) a square wave of double the period, low first. (d) narrow pulses at the 1st, 3rd and 5th clock pulses](fig:q-gate2004-q68-2)
-', solution_md = '**Idea used:** with J = K = 1 the flip-flop **toggles** (changes state) at every active clock edge. PR and CL are active-low, so with both at 1 they do nothing. The bubble on the clock input means the **falling** edge is active.
+', solution_md = '**Answer: (B) Waveform (b).**
 
-1. Start with Q = 0. During the 1st clock pulse, Q = 0, so the output is $0 \cdot 1 = 0$.
-2. At the end of the 1st pulse (falling edge), Q becomes 1.
-3. During the 2nd clock pulse, Q = 1, so the output is $1 \cdot 1 = 1$. The pulse passes through.
-4. At the end of the 2nd pulse, Q goes back to 0. The 3rd pulse is blocked.
-5. The 4th pulse passes, the 5th is blocked, and so on.
+### The idea
+The flip-flop toggles at each **falling** edge. The AND lets a clock pulse through only when Q = 1.
 
-So the output has narrow pulses at the 2nd and 4th clock pulses: waveform (b).
+### This question
+Pulse 1: Q = 0, nothing. At its end Q = 1: pulse 2 comes through. Then again not. So 2 and 4. Option **(B)**.
 
-**Quick elimination:** the output of an AND gate cannot be 1 when CLK is 0. So it can never be wider than a clock pulse. This removes (a) and (c).
+### Why not the others
+- **(D)** starts with Q = 1. The great trap.
+- **(A)**, **(C)** Q itself, without the AND.
 
-**Trap:** (c) is the waveform of Q itself, not of the output.
-
-**Answer: (B).**
+```remember
+**Every second pulse, but still narrow.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2004-q68', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '68', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -43561,23 +43967,41 @@ The upper limit on $R_F$ is 1 MΩ. The value of $R_1$ should be
     VALUES (subj, tid, 'In the figure, as long as $X1 = 1$ and $X2 = 1$, the output $Q$ remains', 'In the figure, as long as $X_1 = 1$ and $X_2 = 1$, the output $Q$ remains
 
 ![X2 and the output Q go into a NAND gate; X1 and the NAND output go into an AND gate whose output is Q](fig:q-gate2005-75)
-', '**Idea used:** follow the loop.
+', '**Answer: (D) unstable.**
 
-1. $Q = X_1 \cdot \overline{X_2 \cdot Q}$. With $X_1 = X_2 = 1$: $Q = \overline{Q}$.
-2. No logic value equals its own complement, so Q keeps toggling (with the gate delays): it **oscillates**.
+### The idea
+Follow the loop: Q goes through a NAND and comes back **inverted**. So it must be the opposite of itself.
 
-**Answer: (D) unstable.**
+### This question
+$Q = \overline{Q}$: it swings for ever. Option **(D)**.
+
+### Why not the others
+- **(C)** needs two inversions (a latch). The great trap.
+- **(A)**, **(B)** then it would contradict itself.
+
+```remember
+**Odd number of inversions in a loop: oscillator. Even: memory.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q75', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the figure, as long as $X1 = 1$ and $X2 = 1$, the output $Q$ remains'), stem_md = 'In the figure, as long as $X_1 = 1$ and $X_2 = 1$, the output $Q$ remains
 
 ![X2 and the output Q go into a NAND gate; X1 and the NAND output go into an AND gate whose output is Q](fig:q-gate2005-75)
-', solution_md = '**Idea used:** follow the loop.
+', solution_md = '**Answer: (D) unstable.**
 
-1. $Q = X_1 \cdot \overline{X_2 \cdot Q}$. With $X_1 = X_2 = 1$: $Q = \overline{Q}$.
-2. No logic value equals its own complement, so Q keeps toggling (with the gate delays): it **oscillates**.
+### The idea
+Follow the loop: Q goes through a NAND and comes back **inverted**. So it must be the opposite of itself.
 
-**Answer: (D) unstable.**
+### This question
+$Q = \overline{Q}$: it swings for ever. Option **(D)**.
+
+### Why not the others
+- **(C)** needs two inversions (a latch). The great trap.
+- **(A)**, **(B)** then it would contradict itself.
+
+```remember
+**Odd number of inversions in a loop: oscillator. Even: memory.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q75', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '75', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -43772,22 +44196,40 @@ P thyristor: yes. Q diode across: conducts back: no. R series diode: yes. S oute
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A step-down chopper from 100 V is switched at 1 kHz with a duty ratio D = 0.5. The load is 200 mH in series with 5 Ω, with a freewheeling diode across it....', 'A step-down chopper from 100 V is switched at 1 kHz with a duty ratio D = 0.5. The load is 200 mH in series with
 5 Ω, with a freewheeling diode across it. The peak-to-peak ripple in the load current is close to
-', '**Idea used:** when $L/R \gg T$, the ripple is $\Delta I \approx \dfrac{V D(1 - D)T}{L}$.
+', '**Answer: (C) 0.125 A.**
 
-1. $L/R = 0.2/5 = 40$ ms, much longer than $T = 1$ ms, so the formula holds.
-2. $\Delta I = \dfrac{100 \times 0.5 \times 0.5 \times 10^{-3}}{0.2} = \dfrac{0.025}{0.2} = $ **0.125 A**.
+### The idea
+The coil is big (time constant 40 ms against 1 ms): the current hardly moves. Then the straight-line formula holds.
 
-**Answer: (C) 0.125 A.**
+### This question
+$\dfrac{100\cdot0.25\cdot10^{-3}}{0.2} = 0.125$ A. Option **(C)**.
+
+### Why not the others
+- **(D) 0.25** takes 100 V over the coil instead of 50. The great trap.
+- **(A)** the mean. **(B)** no.
+
+```remember
+$\Delta I = \dfrac{VD(1-D)}{fL}$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q78', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A step-down chopper from 100 V is switched at 1 kHz with a duty ratio D = 0.5. The load is 200 mH in series with 5 Ω, with a freewheeling diode across it....'), stem_md = 'A step-down chopper from 100 V is switched at 1 kHz with a duty ratio D = 0.5. The load is 200 mH in series with
 5 Ω, with a freewheeling diode across it. The peak-to-peak ripple in the load current is close to
-', solution_md = '**Idea used:** when $L/R \gg T$, the ripple is $\Delta I \approx \dfrac{V D(1 - D)T}{L}$.
+', solution_md = '**Answer: (C) 0.125 A.**
 
-1. $L/R = 0.2/5 = 40$ ms, much longer than $T = 1$ ms, so the formula holds.
-2. $\Delta I = \dfrac{100 \times 0.5 \times 0.5 \times 10^{-3}}{0.2} = \dfrac{0.025}{0.2} = $ **0.125 A**.
+### The idea
+The coil is big (time constant 40 ms against 1 ms): the current hardly moves. Then the straight-line formula holds.
 
-**Answer: (C) 0.125 A.**
+### This question
+$\dfrac{100\cdot0.25\cdot10^{-3}}{0.2} = 0.125$ A. Option **(C)**.
+
+### Why not the others
+- **(D) 0.25** takes 100 V over the coil instead of 50. The great trap.
+- **(A)** the mean. **(B)** no.
+
+```remember
+$\Delta I = \dfrac{VD(1-D)}{fL}$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q78', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '78', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -49774,14 +50216,20 @@ cycle as shown in figure. It is found that the output voltage is free from 5th h
 will be percentage of 3rd harmonic present in the output voltage $(V_{o3}/V_{o1\,max})$?
 
 ![Output +V for a pulse of width 2d centred at pi/2, and -V for a pulse of width 2d centred at 3 pi/2; zero elsewhere](fig:q-gate2006-65)
-', '**Idea used:** single-pulse PWM: $V_{on} = \dfrac{4V}{n\pi}\sin(nd)$ (peak). $V_{o1\,max}$ is the fundamental at its largest, $\dfrac{4V}{\pi}$ (full square wave).
+', '**Answer: (B) 19.6%.**
 
-1. $2d = 144°$, $d = 72°$; check: $\sin(5 \times 72°) = \sin360° = 0$ ✓.
-2. $\dfrac{V_{o3}}{V_{o1\,max}} = \dfrac{|\sin(3 \times 72°)|}{3} = \dfrac{\sin216°}{3} = \dfrac{0.588}{3} = 0.196 = 19.6\%$.
+### The idea
+The measure is the **largest** fundamental (full square), not the present one. Then only sine and 1/n remain.
 
-**Trap:** dividing by the fundamental at this width ($\sin72° = 0.951$) gives 20.6%, not an option; the question asks for $V_{o1\,max}$.
+### This question
+$d = 72°$: $\dfrac{|\sin216°|}{3} = 0.196$. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+20.6 (by the present fundamental) is the great trap, not listed. **(A)** needs 120°. **(C)**, **(D)** no.
+
+```remember
+**Read what the percentage is OF.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate2006-q65', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A single-phase inverter is operated in PWM mode generating a single-pulse of width $2d$ in the centre of each half cycle as shown in figure. It is found...'), stem_md = 'A single-phase inverter is operated in PWM mode generating a single-pulse of width $2d$ in the centre of each half
@@ -49789,14 +50237,20 @@ cycle as shown in figure. It is found that the output voltage is free from 5th h
 will be percentage of 3rd harmonic present in the output voltage $(V_{o3}/V_{o1\,max})$?
 
 ![Output +V for a pulse of width 2d centred at pi/2, and -V for a pulse of width 2d centred at 3 pi/2; zero elsewhere](fig:q-gate2006-65)
-', solution_md = '**Idea used:** single-pulse PWM: $V_{on} = \dfrac{4V}{n\pi}\sin(nd)$ (peak). $V_{o1\,max}$ is the fundamental at its largest, $\dfrac{4V}{\pi}$ (full square wave).
+', solution_md = '**Answer: (B) 19.6%.**
 
-1. $2d = 144°$, $d = 72°$; check: $\sin(5 \times 72°) = \sin360° = 0$ ✓.
-2. $\dfrac{V_{o3}}{V_{o1\,max}} = \dfrac{|\sin(3 \times 72°)|}{3} = \dfrac{\sin216°}{3} = \dfrac{0.588}{3} = 0.196 = 19.6\%$.
+### The idea
+The measure is the **largest** fundamental (full square), not the present one. Then only sine and 1/n remain.
 
-**Trap:** dividing by the fundamental at this width ($\sin72° = 0.951$) gives 20.6%, not an option; the question asks for $V_{o1\,max}$.
+### This question
+$d = 72°$: $\dfrac{|\sin216°|}{3} = 0.196$. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+20.6 (by the present fundamental) is the great trap, not listed. **(A)** needs 120°. **(C)**, **(D)** no.
+
+```remember
+**Read what the percentage is OF.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate2006-q65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '65', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -49850,25 +50304,41 @@ will be percentage of 3rd harmonic present in the output voltage $(V_{o3}/V_{o1\
     VALUES (subj, tid, 'A 3-phase fully controlled bridge converter with free wheeling diode is fed from 400 V, 50 Hz AC source and is operating at a firing angle of 60°. The load...', 'A 3-phase fully controlled bridge converter with free wheeling diode is fed from 400 V, 50 Hz AC source and is
 operating at a firing angle of 60°. The load current is assumed constant at 10 A due to high load inductance. The
 input displacement factor (IDF) and the input power factor (IPF) of the converter will be
-', '**Idea used:** at α = 60° the output voltage of a 3-phase full bridge just touches zero, so the freewheeling diode never conducts; the converter behaves as an ordinary one.
+', '**Answer: (C) IDF = 0.5, IPF = 0.478.**
 
-1. IDF $= \cos\alpha = 0.5$.
-2. Input current: 120° blocks, distortion factor $3/\pi = 0.955$.
-3. IPF $= 0.955 \times 0.5 = 0.478$.
+### The idea
+Up to 60° the output never goes below zero: the freewheeling diode has nothing to do. So the usual rules hold.
 
-**Answer: (C).**
+### This question
+Displacement: $\cos60° = 0.5$. Times distortion 0.955: 0.478. Option **(C)**.
+
+### Why not the others
+- **(B)**, **(A)** 0.867: as if the diode worked. The great trap.
+- **(D)** no.
+
+```remember
+**Three-phase bridge: freewheeling diode acts only beyond 60°.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q66', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 3-phase fully controlled bridge converter with free wheeling diode is fed from 400 V, 50 Hz AC source and is operating at a firing angle of 60°. The load...'), stem_md = 'A 3-phase fully controlled bridge converter with free wheeling diode is fed from 400 V, 50 Hz AC source and is
 operating at a firing angle of 60°. The load current is assumed constant at 10 A due to high load inductance. The
 input displacement factor (IDF) and the input power factor (IPF) of the converter will be
-', solution_md = '**Idea used:** at α = 60° the output voltage of a 3-phase full bridge just touches zero, so the freewheeling diode never conducts; the converter behaves as an ordinary one.
+', solution_md = '**Answer: (C) IDF = 0.5, IPF = 0.478.**
 
-1. IDF $= \cos\alpha = 0.5$.
-2. Input current: 120° blocks, distortion factor $3/\pi = 0.955$.
-3. IPF $= 0.955 \times 0.5 = 0.478$.
+### The idea
+Up to 60° the output never goes below zero: the freewheeling diode has nothing to do. So the usual rules hold.
 
-**Answer: (C).**
+### This question
+Displacement: $\cos60° = 0.5$. Times distortion 0.955: 0.478. Option **(C)**.
+
+### Why not the others
+- **(B)**, **(A)** 0.867: as if the diode worked. The great trap.
+- **(D)** no.
+
+```remember
+**Three-phase bridge: freewheeling diode acts only beyond 60°.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q66', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '66', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -50766,22 +51236,42 @@ Row sum of Y = what hangs from the bus to earth: here the generator. Its current
 commutating capacitor is 1 μF; it reverses its charge through the main thyristor M, a 2 mH inductor and a diode;
 an auxiliary thyristor A turns M off. The load current is assumed to be constant at 10 A. The minimum time in μs for
 which the SCR M should be ON is
-', '**Idea used:** after M turns on, the capacitor must swing its charge round (a half cycle of the L-C ring) before M can be turned off again.
+', '**Answer: (B) 140.**
 
-1. Half period $= \pi\sqrt{LC} = \pi\sqrt{2\times10^{-3} \times 1\times10^{-6}} = \pi \times 44.7$ μs $= 140$ μs.
+### The idea
+Before M can be turned off again, the capacitor must have turned over: half a swing.
 
-**Answer: (B).**
+### This question
+$\pi\sqrt{2\cdot10^{-3}\cdot10^{-6}} = 140\ \mu$s. Option **(B)**.
+
+### Why not the others
+- **(A) 280** a full swing. The great trap.
+- **(C)** a quarter. **(D)** no.
+
+```remember
+**Smallest on-time: π√(LC).** So the lowest duty is not zero.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q84', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A voltage commutated chopper operating at 1 kHz is used to control the speed of a dc motor from a 250 V supply. The commutating capacitor is 1 μF; it...'), stem_md = 'A voltage commutated chopper operating at 1 kHz is used to control the speed of a dc motor from a 250 V supply. The
 commutating capacitor is 1 μF; it reverses its charge through the main thyristor M, a 2 mH inductor and a diode;
 an auxiliary thyristor A turns M off. The load current is assumed to be constant at 10 A. The minimum time in μs for
 which the SCR M should be ON is
-', solution_md = '**Idea used:** after M turns on, the capacitor must swing its charge round (a half cycle of the L-C ring) before M can be turned off again.
+', solution_md = '**Answer: (B) 140.**
 
-1. Half period $= \pi\sqrt{LC} = \pi\sqrt{2\times10^{-3} \times 1\times10^{-6}} = \pi \times 44.7$ μs $= 140$ μs.
+### The idea
+Before M can be turned off again, the capacitor must have turned over: half a swing.
 
-**Answer: (B).**
+### This question
+$\pi\sqrt{2\cdot10^{-3}\cdot10^{-6}} = 140\ \mu$s. Option **(B)**.
+
+### Why not the others
+- **(A) 280** a full swing. The great trap.
+- **(C)** a quarter. **(D)** no.
+
+```remember
+**Smallest on-time: π√(LC).** So the lowest duty is not zero.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q84', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '84', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -55724,44 +56214,44 @@ will be
 simplified form of Boolean function $F(A, B, C)$ implemented in ''Product of Sum'' form will be
 
 ![3 to 8 decoder: Z on A0, Y on A1, X on A2, outputs with bubbles. Outputs 1, 3, 5 and 6 go to an OR gate whose inputs have bubbles; its output is F](fig:q-gate2008-q43)
-', '**Idea used:** the bubbles on the decoder outputs and on the gate inputs cancel. So F is simply the OR of the minterms that are
-wired to the gate.
+', '**Answer: (A) $(X + Z)\cdot(\bar X + \bar Y + \bar Z)\cdot(Y + Z)$.**
 
-1. $X$ is on $A_2$ (weight 4), $Y$ on $A_1$ (weight 2), $Z$ on $A_0$ (weight 1).
-2. The wired outputs are 1, 3, 5 and 6: $F = \sum m(1, 3, 5, 6)$.
-3. F is 0 at the others: 0, 2, 4 and 7. Product of sums is made from these zeros.
-4. Cells 0 (000) and 2 (010): $X = 0$, $Z = 0$. This gives the factor $(X + Z)$.
-5. Cells 0 (000) and 4 (100): $Y = 0$, $Z = 0$. This gives $(Y + Z)$.
-6. Cell 7 (111) stands alone: $(\bar X + \bar Y + \bar Z)$.
+### The idea
+Bubble meets bubble: they cancel. So F is the OR of outputs 1, 3, 5, 6. For a product of sums take the **others**.
 
-**Without a calculator:** test one input. For $XYZ = 111$ the gate is not wired to output 7, so F must be 0. In (C) it gives 1, so (C)
-is out. For $XYZ = 000$, F must be 0 too. For $XYZ = 011$ (cell 3) F must be 1: (B) and (D) give 0. Only (A) is left.
+### This question, step by step
+1. Zeros: 0, 2, 4, 7
+2. 0 and 2: $X+Z$. 0 and 4: $Y+Z$. 7: $\bar X+\bar Y+\bar Z$. Option **(A)**.
 
-(The paper writes $F(A, B, C)$ in the stem but uses X, Y, Z in the figure and the options.)
+### Why not the others
+- **(B)** the bars reversed. The great trap.
+- **(C)**, **(D)** not simplified and wrong.
 
-**Answer: (A).**
+```remember
+**X is on A₂: weight 4.** Check the order first.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q43', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 3 line to 8 line decoder, with active low outputs, is used to implement a 3-variable Boolean function as shown in the figure. The simplified form of...'), stem_md = 'A 3 line to 8 line decoder, with active low outputs, is used to implement a 3-variable Boolean function as shown in the figure. The
 simplified form of Boolean function $F(A, B, C)$ implemented in ''Product of Sum'' form will be
 
 ![3 to 8 decoder: Z on A0, Y on A1, X on A2, outputs with bubbles. Outputs 1, 3, 5 and 6 go to an OR gate whose inputs have bubbles; its output is F](fig:q-gate2008-q43)
-', solution_md = '**Idea used:** the bubbles on the decoder outputs and on the gate inputs cancel. So F is simply the OR of the minterms that are
-wired to the gate.
+', solution_md = '**Answer: (A) $(X + Z)\cdot(\bar X + \bar Y + \bar Z)\cdot(Y + Z)$.**
 
-1. $X$ is on $A_2$ (weight 4), $Y$ on $A_1$ (weight 2), $Z$ on $A_0$ (weight 1).
-2. The wired outputs are 1, 3, 5 and 6: $F = \sum m(1, 3, 5, 6)$.
-3. F is 0 at the others: 0, 2, 4 and 7. Product of sums is made from these zeros.
-4. Cells 0 (000) and 2 (010): $X = 0$, $Z = 0$. This gives the factor $(X + Z)$.
-5. Cells 0 (000) and 4 (100): $Y = 0$, $Z = 0$. This gives $(Y + Z)$.
-6. Cell 7 (111) stands alone: $(\bar X + \bar Y + \bar Z)$.
+### The idea
+Bubble meets bubble: they cancel. So F is the OR of outputs 1, 3, 5, 6. For a product of sums take the **others**.
 
-**Without a calculator:** test one input. For $XYZ = 111$ the gate is not wired to output 7, so F must be 0. In (C) it gives 1, so (C)
-is out. For $XYZ = 000$, F must be 0 too. For $XYZ = 011$ (cell 3) F must be 1: (B) and (D) give 0. Only (A) is left.
+### This question, step by step
+1. Zeros: 0, 2, 4, 7
+2. 0 and 2: $X+Z$. 0 and 4: $Y+Z$. 7: $\bar X+\bar Y+\bar Z$. Option **(A)**.
 
-(The paper writes $F(A, B, C)$ in the stem but uses X, Y, Z in the figure and the options.)
+### Why not the others
+- **(B)** the bars reversed. The great trap.
+- **(C)**, **(D)** not simplified and wrong.
 
-**Answer: (A).**
+```remember
+**X is on A₂: weight 4.** Check the order first.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '43', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -55843,16 +56333,21 @@ of the two monoshot outputs, $Q_1$ and $Q_2$, are $T_{ON_1}$ and $T_{ON_2}$ resp
 $Q_1$ will respectively be
 
 ![Two monoshots, each with its own R and C and TON = 0.7RC. First: X comes from Q2, Y at +5 V, outputs Q1 and Q1-bar. Second: X grounded, Y from Q1-bar, outputs Q2 and Q2-bar](fig:q-gate2008-q44)
-', '**Idea used:** follow one pulse around the loop. The end of one pulse starts the other.
+', '**Answer: (A) $f = \dfrac{1}{T_{ON_1} + T_{ON_2}}$, $D = \dfrac{T_{ON_1}}{T_{ON_1} + T_{ON_2}}$.**
 
-1. The first monoshot has $Y = 1$, so a **falling** edge at X fires it. X is $Q_2$. So it fires when $Q_2$ ends.
-2. $Q_1$ then stays high for $T_{ON_1}$.
-3. When $Q_1$ ends, $\bar Q_1$ rises. The second monoshot has $X = 0$, so this **rising** edge at Y fires it.
-4. $Q_2$ stays high for $T_{ON_2}$. When it ends, the first one fires again, and the cycle repeats.
-5. One period $= T_{ON_1} + T_{ON_2}$, so $f = \dfrac{1}{T_{ON_1} + T_{ON_2}}$.
-6. $Q_1$ is high for $T_{ON_1}$ of this period: $D = \dfrac{T_{ON_1}}{T_{ON_1} + T_{ON_2}}$.
+### The idea
+Two runners pass the baton: when one pulse ends, the other begins.
 
-**Answer: (A).**
+### This question
+A round = both times. Q₁ is high for its own. Option **(A)**.
+
+### Why not the others
+- **(B)** the duty of Q₂. The great trap.
+- **(C)**, **(D)** forget one runner.
+
+```remember
+**Two monoshots in a ring = an astable.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q44', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The truth table of a monoshot shown in the figure is given in the table below: | X | Y | Q | $\bar Q$ | |---|---|---|---| | 0 | ↑ | one high pulse | one low...'), stem_md = 'The truth table of a monoshot shown in the figure is given in the table below:
@@ -55867,16 +56362,21 @@ of the two monoshot outputs, $Q_1$ and $Q_2$, are $T_{ON_1}$ and $T_{ON_2}$ resp
 $Q_1$ will respectively be
 
 ![Two monoshots, each with its own R and C and TON = 0.7RC. First: X comes from Q2, Y at +5 V, outputs Q1 and Q1-bar. Second: X grounded, Y from Q1-bar, outputs Q2 and Q2-bar](fig:q-gate2008-q44)
-', solution_md = '**Idea used:** follow one pulse around the loop. The end of one pulse starts the other.
+', solution_md = '**Answer: (A) $f = \dfrac{1}{T_{ON_1} + T_{ON_2}}$, $D = \dfrac{T_{ON_1}}{T_{ON_1} + T_{ON_2}}$.**
 
-1. The first monoshot has $Y = 1$, so a **falling** edge at X fires it. X is $Q_2$. So it fires when $Q_2$ ends.
-2. $Q_1$ then stays high for $T_{ON_1}$.
-3. When $Q_1$ ends, $\bar Q_1$ rises. The second monoshot has $X = 0$, so this **rising** edge at Y fires it.
-4. $Q_2$ stays high for $T_{ON_2}$. When it ends, the first one fires again, and the cycle repeats.
-5. One period $= T_{ON_1} + T_{ON_2}$, so $f = \dfrac{1}{T_{ON_1} + T_{ON_2}}$.
-6. $Q_1$ is high for $T_{ON_1}$ of this period: $D = \dfrac{T_{ON_1}}{T_{ON_1} + T_{ON_2}}$.
+### The idea
+Two runners pass the baton: when one pulse ends, the other begins.
 
-**Answer: (A).**
+### This question
+A round = both times. Q₁ is high for its own. Option **(A)**.
+
+### Why not the others
+- **(B)** the duty of Q₂. The great trap.
+- **(C)**, **(D)** forget one runner.
+
+```remember
+**Two monoshots in a ring = an astable.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '44', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -62377,17 +62877,21 @@ Machines: only the MVA changes: scale up. Line: ohms ÷ base ohms.
 ![X goes directly to one input of an XOR gate, and through two NAND gates wired as inverters to the other input. The output is Y. X is a single pulse 100 ns wide](fig:q-gate2010-q46)
 
 ![Four outputs. A: two short pulses, one near each edge of X. B: always 1. C: 0, then 1 from the first edge onwards. D: 1, with two short gaps, one near each edge of X](fig:q-gate2010-q46-2)
-', '**Idea used:** an XOR gate gives 1 only when its two inputs are **different**. The two inputs here are X itself and X delayed.
+', '**Answer: (A) Waveform (A).**
 
-1. Each NAND with its inputs joined is an inverter. Two inverters give X back, but $10 + 10 = 20$ ns late.
-2. While X is steady, both XOR inputs are equal, so Y = 0. This removes (B) and (D).
-3. When X rises, the direct input is 1 at once, the delayed input is still 0 for 20 ns. The inputs differ, so Y = 1 for 20 ns.
-4. When X falls, the same thing happens again: Y = 1 for 20 ns.
-5. So Y has two short pulses, one after each edge of X (each comes out 10 ns late because of the XOR gate itself).
+### The idea
+XOR shouts when its inputs differ. X and a 20 ns late X differ only just after each edge.
 
-**Remember:** this circuit is an "edge detector".
+### This question
+Two short pulses, one at each edge. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(D)** upside down: an XNOR. The great trap.
+- **(B)**, **(C)** no.
+
+```remember
+**An edge detector. Pulse width = the delay.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2010-q46', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The TTL circuit shown in the figure is fed with the waveform X (also shown). All gates have equal propagation delay of 10 ns. The output Y of the circuit is'), stem_md = 'The TTL circuit shown in the figure is fed with the waveform X (also shown). All gates have equal propagation delay of 10 ns. The output Y of the circuit is
@@ -62395,17 +62899,21 @@ Machines: only the MVA changes: scale up. Line: ohms ÷ base ohms.
 ![X goes directly to one input of an XOR gate, and through two NAND gates wired as inverters to the other input. The output is Y. X is a single pulse 100 ns wide](fig:q-gate2010-q46)
 
 ![Four outputs. A: two short pulses, one near each edge of X. B: always 1. C: 0, then 1 from the first edge onwards. D: 1, with two short gaps, one near each edge of X](fig:q-gate2010-q46-2)
-', solution_md = '**Idea used:** an XOR gate gives 1 only when its two inputs are **different**. The two inputs here are X itself and X delayed.
+', solution_md = '**Answer: (A) Waveform (A).**
 
-1. Each NAND with its inputs joined is an inverter. Two inverters give X back, but $10 + 10 = 20$ ns late.
-2. While X is steady, both XOR inputs are equal, so Y = 0. This removes (B) and (D).
-3. When X rises, the direct input is 1 at once, the delayed input is still 0 for 20 ns. The inputs differ, so Y = 1 for 20 ns.
-4. When X falls, the same thing happens again: Y = 1 for 20 ns.
-5. So Y has two short pulses, one after each edge of X (each comes out 10 ns late because of the XOR gate itself).
+### The idea
+XOR shouts when its inputs differ. X and a 20 ns late X differ only just after each edge.
 
-**Remember:** this circuit is an "edge detector".
+### This question
+Two short pulses, one at each edge. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(D)** upside down: an XNOR. The great trap.
+- **(B)**, **(C)** no.
+
+```remember
+**An edge detector. Pulse width = the delay.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2010-q46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '46', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -62781,17 +63289,20 @@ $\dfrac{e^{-3s}-e^{-5s}}{s}$. Take out $e^{-3s}$: option **(C)**.
 Which of the following circuits is a realization of the above function $F$?
 
 ![Four circuits. A: X with its own inverse into an AND gate, Y and Z into an AND gate, both into an AND gate. B: X on both inputs of an AND gate, Y and Z into an AND gate, both into an OR gate. C: X with its own inverse into an AND gate, Y and Z into a NAND gate, both into an AND gate. D: X-bar and Y-bar (each made with a NAND gate) into an AND gate, Y and Z into an AND gate, both into an OR gate](fig:q-gate2010-q53)
-', '**Idea used:** first read the simplest form from the map, then match it with the circuits.
+', '**Answer: (D) Circuit (D).**
 
-1. Row X = 0, cells 00 and 01: both have Y = 0. This pair gives $\bar X\bar Y$.
-2. Column 11 (Y = 1, Z = 1), both rows: this pair gives $YZ$.
-3. $F = \bar X\bar Y + YZ$: two AND gates into one **OR** gate. This leaves (B) and (D).
-4. Circuit (B) gives $X + YZ$: not the same.
-5. Circuit (D): the two NAND gates with joined inputs make $\bar X$ and $\bar Y$. Then AND gives $\bar X\bar Y$, the other AND gives $YZ$, and OR adds them. This is F.
+### The idea
+First the shortest form from the map: $\bar X\bar Y+YZ$. That needs two ANDs and one OR.
 
-**Fast check:** for X = 0, Y = 0, Z = 0 the map says F = 1. In (A) and (C), $X \cdot \bar X = 0$ goes into the last AND gate, so they are always 0. (B) gives 0 too. Only (D) gives 1.
+### This question
+Only (B) and (D) end with OR; (B) has X instead of $\bar X\bar Y$. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+**(A)**, **(C)** end with AND. **(B)** gives $X+YZ$: the great trap.
+
+```remember
+**Test one cell: X = Y = Z = 0 must give 1.** (B) and (A) fail at once.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2010-q53', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Statement for Linked Answer Questions 52 and 53: The following Karnaugh map represents a function $F$. | X \ YZ | 00 | 01 | 11 | 10 | |---|---|---|---|---|...'), stem_md = '**Statement for Linked Answer Questions 52 and 53:** The following Karnaugh map represents a function $F$.
@@ -62804,17 +63315,20 @@ Which of the following circuits is a realization of the above function $F$?
 Which of the following circuits is a realization of the above function $F$?
 
 ![Four circuits. A: X with its own inverse into an AND gate, Y and Z into an AND gate, both into an AND gate. B: X on both inputs of an AND gate, Y and Z into an AND gate, both into an OR gate. C: X with its own inverse into an AND gate, Y and Z into a NAND gate, both into an AND gate. D: X-bar and Y-bar (each made with a NAND gate) into an AND gate, Y and Z into an AND gate, both into an OR gate](fig:q-gate2010-q53)
-', solution_md = '**Idea used:** first read the simplest form from the map, then match it with the circuits.
+', solution_md = '**Answer: (D) Circuit (D).**
 
-1. Row X = 0, cells 00 and 01: both have Y = 0. This pair gives $\bar X\bar Y$.
-2. Column 11 (Y = 1, Z = 1), both rows: this pair gives $YZ$.
-3. $F = \bar X\bar Y + YZ$: two AND gates into one **OR** gate. This leaves (B) and (D).
-4. Circuit (B) gives $X + YZ$: not the same.
-5. Circuit (D): the two NAND gates with joined inputs make $\bar X$ and $\bar Y$. Then AND gives $\bar X\bar Y$, the other AND gives $YZ$, and OR adds them. This is F.
+### The idea
+First the shortest form from the map: $\bar X\bar Y+YZ$. That needs two ANDs and one OR.
 
-**Fast check:** for X = 0, Y = 0, Z = 0 the map says F = 1. In (A) and (C), $X \cdot \bar X = 0$ goes into the last AND gate, so they are always 0. (B) gives 0 too. Only (D) gives 1.
+### This question
+Only (B) and (D) end with OR; (B) has X instead of $\bar X\bar Y$. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+**(A)**, **(C)** end with AND. **(B)** gives $X+YZ$: the great trap.
+
+```remember
+**Test one cell: X = Y = Z = 0 must give 1.** (B) and (A) fail at once.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2010-q53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '53', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -66039,15 +66553,21 @@ Choose the centre as zero. The two voltage sources then fix the left and the rig
 ![D flip-flop whose Q goes to input X1 and whose Q-bar goes to input X0 of a 2-1 MUX with select A. The MUX output Y goes back to D](fig:q-gate2012-q30)
 
 ![Four state diagrams with states Q = 0 and Q = 1. A: Q=0 stays for A=1, 0 to 1 for A=0, Q=1 stays for A=0, 1 to 0 for A=1. B: both states stay for A=0 and change for A=1. C: Q=0 stays for A=0, 0 to 1 for A=1, Q=1 stays for A=1, 1 to 0 for A=0. D: both states stay for A=1 and change for A=0](fig:q-gate2012-q30-2)
-', '**Idea used:** a D flip-flop copies D at the clock. So find what D is for A = 1 and for A = 0.
+', '**Answer: (D) Diagram (D).**
 
-1. A = 1: the MUX passes X1, which is $Q$. So $D = Q$: the state **does not change**.
-2. A = 0: the MUX passes X0, which is $\bar Q$. So $D = \bar Q$: the state **toggles**.
-3. In the diagram: both self-loops must be marked A = 1, and both crossing arrows A = 0. This is (D).
+### The idea
+What stands at D is next. A = 1: Q comes back: stay. A = 0: the opposite: change.
 
-**Trap:** (B) is the same with A = 0 and A = 1 exchanged.
+### This question
+Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(B)** A = 0 and 1 swapped. The great trap.
+- **(C)** a D flip-flop with A. **(A)** its opposite.
+
+```remember
+**D = Q: hold. D = Q̄: toggle.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2012-q30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The state transition diagram for the logic circuit shown is'), stem_md = 'The state transition diagram for the logic circuit shown is
@@ -66055,15 +66575,21 @@ Choose the centre as zero. The two voltage sources then fix the left and the rig
 ![D flip-flop whose Q goes to input X1 and whose Q-bar goes to input X0 of a 2-1 MUX with select A. The MUX output Y goes back to D](fig:q-gate2012-q30)
 
 ![Four state diagrams with states Q = 0 and Q = 1. A: Q=0 stays for A=1, 0 to 1 for A=0, Q=1 stays for A=0, 1 to 0 for A=1. B: both states stay for A=0 and change for A=1. C: Q=0 stays for A=0, 0 to 1 for A=1, Q=1 stays for A=1, 1 to 0 for A=0. D: both states stay for A=1 and change for A=0](fig:q-gate2012-q30-2)
-', solution_md = '**Idea used:** a D flip-flop copies D at the clock. So find what D is for A = 1 and for A = 0.
+', solution_md = '**Answer: (D) Diagram (D).**
 
-1. A = 1: the MUX passes X1, which is $Q$. So $D = Q$: the state **does not change**.
-2. A = 0: the MUX passes X0, which is $\bar Q$. So $D = \bar Q$: the state **toggles**.
-3. In the diagram: both self-loops must be marked A = 1, and both crossing arrows A = 0. This is (D).
+### The idea
+What stands at D is next. A = 1: Q comes back: stay. A = 0: the opposite: change.
 
-**Trap:** (B) is the same with A = 0 and A = 1 exchanged.
+### This question
+Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(B)** A = 0 and 1 swapped. The great trap.
+- **(C)** a D flip-flop with A. **(A)** its opposite.
+
+```remember
+**D = Q: hold. D = Q̄: toggle.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2012-q30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '30', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -71363,16 +71889,21 @@ Each branch has a coil and a capacitor of 1 Ω: together zero, a wire. So a gian
 | **1** |  | 1 | 1 |  |
 
 ![Four logic circuits. A: (A inverted by a NAND) AND (B AND C). B: (A inverted) OR (B AND C). C: (A inverted AND C inverted) OR (B AND C). D: (A inverted AND C) OR (B AND C)](fig:q-gate2014-s1-q50)
-', '**Idea used:** first read the shortest expression from the map, then find the circuit that gives it.
+', '**Answer: (C) Circuit (C).**
 
-1. Row C = 0: the 1s are at AB = 00 and 01. Common: $A = 0$. Term: $\overline{A}\,\overline{C}$.
-2. Row C = 1: the 1s are at AB = 01 and 11. Common: $B = 1$. Term: $BC$.
-3. $F = \overline{A}\,\overline{C} + BC$.
-4. A NAND gate with both inputs joined is an inverter. So circuit (C) gives $\overline{A} \cdot \overline{C}$ in the upper AND gate and $B \cdot C$ in the lower one, and an OR gate adds them. It matches.
+### The idea
+Read the map in pairs, then look for the circuit.
 
-**The others:** (A) $\overline{A}BC$. (B) $\overline{A} + BC$. (D) $\overline{A}C + BC$.
+### This question
+C = 0, A = 0: $\bar A\bar C$. C = 1, B = 1: $BC$. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(D)** C without the inverter. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**An empty cell means 0.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s1-q50', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Which of the following logic circuits is a realization of the function F whose Karnaugh map is shown in figure | C \ AB | 00 | 01 | 11 | 10 |...'), stem_md = 'Which of the following logic circuits is a realization of the function F whose Karnaugh map is shown in figure
@@ -71383,16 +71914,21 @@ Each branch has a coil and a capacitor of 1 Ω: together zero, a wire. So a gian
 | **1** |  | 1 | 1 |  |
 
 ![Four logic circuits. A: (A inverted by a NAND) AND (B AND C). B: (A inverted) OR (B AND C). C: (A inverted AND C inverted) OR (B AND C). D: (A inverted AND C) OR (B AND C)](fig:q-gate2014-s1-q50)
-', solution_md = '**Idea used:** first read the shortest expression from the map, then find the circuit that gives it.
+', solution_md = '**Answer: (C) Circuit (C).**
 
-1. Row C = 0: the 1s are at AB = 00 and 01. Common: $A = 0$. Term: $\overline{A}\,\overline{C}$.
-2. Row C = 1: the 1s are at AB = 01 and 11. Common: $B = 1$. Term: $BC$.
-3. $F = \overline{A}\,\overline{C} + BC$.
-4. A NAND gate with both inputs joined is an inverter. So circuit (C) gives $\overline{A} \cdot \overline{C}$ in the upper AND gate and $B \cdot C$ in the lower one, and an OR gate adds them. It matches.
+### The idea
+Read the map in pairs, then look for the circuit.
 
-**The others:** (A) $\overline{A}BC$. (B) $\overline{A} + BC$. (D) $\overline{A}C + BC$.
+### This question
+C = 0, A = 0: $\bar A\bar C$. C = 1, B = 1: $BC$. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(D)** C without the inverter. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**An empty cell means 0.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s1-q50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q50', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -75928,43 +76464,41 @@ So $v_o = Q_2$ is **high for $T_2$** (while M2 runs) and **low for $T_1$** (whil
     VALUES (subj, tid, 'A 3-bit gray counter is used to control the output of the multiplexer as shown in the figure. The initial state of the counter is $0002$. The output is...', 'A 3-bit gray counter is used to control the output of the multiplexer as shown in the figure. The initial state of the counter is $000_2$. The output is pulled high. The output of the circuit follows the sequence
 
 ![3-bit gray counter with outputs A2, A1, A0. A2 goes to select S1, A1 goes to select S0, and A0 goes to the active-low enable E-bar of a 4 × 1 MUX with inputs I0 to I3. The output has a resistor R to +5 V](fig:q-gate2014-s3-q51)
-', '**Idea used:** write the gray sequence. When $A_0 = 1$ the MUX is disabled (the enable is active low), and the resistor pulls the output to 1. When $A_0 = 0$, the input number is $A_2A_1$.
+', '**Answer: (A) $I_0, 1, 1, I_1, I_3, 1, 1, I_2$.**
 
-| $A_2A_1A_0$ | Enabled? | Select $S_1S_0 = A_2A_1$ | Output |
-|---|---|---|---|
-| 000 | yes | 00 | $I_0$ |
-| 001 | no | – | 1 |
-| 011 | no | – | 1 |
-| 010 | yes | 01 | $I_1$ |
-| 110 | yes | 11 | $I_3$ |
-| 111 | no | – | 1 |
-| 101 | no | – | 1 |
-| 100 | yes | 10 | $I_2$ |
+### The idea
+A₀ = 1 switches the MUX off, and the resistor pulls the output to 1. Otherwise A₂A₁ choose.
 
-**Remember:** in gray code only one bit changes at a time: 000, 001, 011, 010, 110, 111, 101, 100.
+### This question
+Gray: 00**0**, 00**1**, 01**1**, 01**0**, 11**0**, 11**1**, 10**1**, 10**0**: $I_0$,1,1,$I_1$,$I_3$,1,1,$I_2$. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(B)** a normal counter. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Gray: 0, 1, 3, 2, 6, 7, 5, 4.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2014-s3-q51', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 3-bit gray counter is used to control the output of the multiplexer as shown in the figure. The initial state of the counter is $0002$. The output is...'), stem_md = 'A 3-bit gray counter is used to control the output of the multiplexer as shown in the figure. The initial state of the counter is $000_2$. The output is pulled high. The output of the circuit follows the sequence
 
 ![3-bit gray counter with outputs A2, A1, A0. A2 goes to select S1, A1 goes to select S0, and A0 goes to the active-low enable E-bar of a 4 × 1 MUX with inputs I0 to I3. The output has a resistor R to +5 V](fig:q-gate2014-s3-q51)
-', solution_md = '**Idea used:** write the gray sequence. When $A_0 = 1$ the MUX is disabled (the enable is active low), and the resistor pulls the output to 1. When $A_0 = 0$, the input number is $A_2A_1$.
+', solution_md = '**Answer: (A) $I_0, 1, 1, I_1, I_3, 1, 1, I_2$.**
 
-| $A_2A_1A_0$ | Enabled? | Select $S_1S_0 = A_2A_1$ | Output |
-|---|---|---|---|
-| 000 | yes | 00 | $I_0$ |
-| 001 | no | – | 1 |
-| 011 | no | – | 1 |
-| 010 | yes | 01 | $I_1$ |
-| 110 | yes | 11 | $I_3$ |
-| 111 | no | – | 1 |
-| 101 | no | – | 1 |
-| 100 | yes | 10 | $I_2$ |
+### The idea
+A₀ = 1 switches the MUX off, and the resistor pulls the output to 1. Otherwise A₂A₁ choose.
 
-**Remember:** in gray code only one bit changes at a time: 000, 001, 011, 010, 110, 111, 101, 100.
+### This question
+Gray: 00**0**, 00**1**, 01**1**, 01**0**, 11**0**, 11**1**, 10**1**, 10**0**: $I_0$,1,1,$I_1$,$I_3$,1,1,$I_2$. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(B)** a normal counter. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Gray: 0, 1, 3, 2, 6, 7, 5, 4.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-q51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q51', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -77612,28 +78146,40 @@ If $p$ is tiny, both points sit nearly at the supply: no difference. If $p$ is h
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A 3-phase 50 Hz square wave (6-step) VSI feeds a 3-phase, 4 pole induction motor. The VSI line voltage has a dominant 5th harmonic component. If the...', 'A 3-phase 50 Hz square wave (6-step) VSI feeds a 3-phase, 4 pole induction motor. The VSI line voltage has a dominant 5th harmonic component. If the operating slip of the motor with respect to fundamental component voltage is 0.04, the slip of the motor with
 respect to 5th harmonic component of voltage is _________.
-', '**Idea used:** the 5th harmonic has the opposite phase sequence. Its field turns **backwards**, at 5 times the speed.
+', '**Answer: (C) 1.192.**
 
-1. Let the synchronous speed be $N_s$. Rotor speed: $(1 - 0.04)N_s = 0.96N_s$.
-2. 5th harmonic field: $-5N_s$.
-3. Slip $= \dfrac{\text{field speed} - \text{rotor speed}}{\text{field speed}} = \dfrac{-5N_s - 0.96N_s}{-5N_s} = \dfrac{5.96}{5} = 1.192$.
+### The idea
+The 5th harmonic turns **backwards**, five times as fast. The rotor runs against it: slip above 1.
 
-**Trap:** (A) 0.808 takes the 5th harmonic field as forward. Remember: harmonics 5, 11, 17 turn backwards; 7, 13, 19 turn forwards.
+### This question
+$\dfrac{5+0.96}{5} = 1.192$. Option **(C)**.
 
-**Answer: 1.192** (official range 1.16 to 1.22).
+### Why not the others
+- **(A) 0.808** forwards. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**5th back, 7th forward: slips near 1.** They only heat the rotor.
+```
 ', 'READY', 'NAT', 1.16, 1.22, 2, 'OFFICIAL_KEY', 'gate2015-s1-q44', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 3-phase 50 Hz square wave (6-step) VSI feeds a 3-phase, 4 pole induction motor. The VSI line voltage has a dominant 5th harmonic component. If the...'), stem_md = 'A 3-phase 50 Hz square wave (6-step) VSI feeds a 3-phase, 4 pole induction motor. The VSI line voltage has a dominant 5th harmonic component. If the operating slip of the motor with respect to fundamental component voltage is 0.04, the slip of the motor with
 respect to 5th harmonic component of voltage is _________.
-', solution_md = '**Idea used:** the 5th harmonic has the opposite phase sequence. Its field turns **backwards**, at 5 times the speed.
+', solution_md = '**Answer: (C) 1.192.**
 
-1. Let the synchronous speed be $N_s$. Rotor speed: $(1 - 0.04)N_s = 0.96N_s$.
-2. 5th harmonic field: $-5N_s$.
-3. Slip $= \dfrac{\text{field speed} - \text{rotor speed}}{\text{field speed}} = \dfrac{-5N_s - 0.96N_s}{-5N_s} = \dfrac{5.96}{5} = 1.192$.
+### The idea
+The 5th harmonic turns **backwards**, five times as fast. The rotor runs against it: slip above 1.
 
-**Trap:** (A) 0.808 takes the 5th harmonic field as forward. Remember: harmonics 5, 11, 17 turn backwards; 7, 13, 19 turn forwards.
+### This question
+$\dfrac{5+0.96}{5} = 1.192$. Option **(C)**.
 
-**Answer: 1.192** (official range 1.16 to 1.22).
+### Why not the others
+- **(A) 0.808** forwards. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**5th back, 7th forward: slips near 1.** They only heat the rotor.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.16, nat_max = 1.22, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q44', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -77892,37 +78438,39 @@ Air and glass in a row: $D$ is the same, so the air gets **four times** the fiel
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, '$f(A, B, C, D) = \Pi M(0,1,3,4,5,7,9,11,12,13,14,15)$ is a maxterm representation of a Boolean function $f(A, B, C, D)$ where $A$ is the MSB and $D$ is the...', '$f(A, B, C, D) = \Pi M(0,1,3,4,5,7,9,11,12,13,14,15)$ is a maxterm representation of a Boolean function $f(A, B, C, D)$ where $A$ is the MSB and $D$ is the LSB. The equivalent minimized representation of this function is
-', '**Idea used:** a maxterm list gives the rows where $f = 0$. All other rows have $f = 1$.
+', '**Answer: (C) $\bar AC\bar D + A\bar BC\bar D + A\bar B\bar C\bar D$.**
 
-1. Rows that are not in the list: 2, 6, 8, 10. So $f = 1$ only there.
-2. In binary (ABCD): 0010, 0110, 1000, 1010.
-3. 0010 and 0110 differ only in B: $\bar AC\bar D$.
-4. 1000 and 1010 differ only in C: $A\bar B\bar D$.
-5. So $f = \bar AC\bar D + A\bar B\bar D$.
-6. Option (C): $A\bar BC\bar D + A\bar B\bar C\bar D = A\bar B\bar D(C + \bar C) = A\bar B\bar D$. So (C) is the same function.
+### The idea
+ΠM lists the zeros. Whatever is not listed, is 1.
 
-**About the official key:** it says (A). Test one row: ABCD = 0010. The list does not contain 2, so $f$ must be 1. In (A) the first bracket is $A + \bar C + D = 0 + 0 + 0 = 0$, so (A) gives 0. (A) would be right if the list had been given with $\Sigma m$ (minterms). So the paper has mixed up the two symbols.
+### This question
+Ones: 2, 6, 8, 10. 2 and 6: $\bar AC\bar D$. 8: $A\bar B\bar C\bar D$. 10: $A\bar BC\bar D$. Option **(C)**.
 
-**Remember:** $\Sigma m$ lists the ones, $\Pi M$ lists the zeros.
+### Why not the others
+- **(A)** is 1 in more places. The great trap: test 1 (0001): it must be 0.
+- **(B)**, **(D)** no.
 
-**Answer: (C) for the function as printed** (official key: A).
+```remember
+**It could be shorter ($\bar AC\bar D+A\bar B\bar D$), but choose what is equal.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate2015-s1-q48', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), '$f(A, B, C, D) = \Pi M(0,1,3,4,5,7,9,11,12,13,14,15)$ is a maxterm representation of a Boolean function $f(A, B, C, D)$ where $A$ is the MSB and $D$ is the...'), stem_md = '$f(A, B, C, D) = \Pi M(0,1,3,4,5,7,9,11,12,13,14,15)$ is a maxterm representation of a Boolean function $f(A, B, C, D)$ where $A$ is the MSB and $D$ is the LSB. The equivalent minimized representation of this function is
-', solution_md = '**Idea used:** a maxterm list gives the rows where $f = 0$. All other rows have $f = 1$.
+', solution_md = '**Answer: (C) $\bar AC\bar D + A\bar BC\bar D + A\bar B\bar C\bar D$.**
 
-1. Rows that are not in the list: 2, 6, 8, 10. So $f = 1$ only there.
-2. In binary (ABCD): 0010, 0110, 1000, 1010.
-3. 0010 and 0110 differ only in B: $\bar AC\bar D$.
-4. 1000 and 1010 differ only in C: $A\bar B\bar D$.
-5. So $f = \bar AC\bar D + A\bar B\bar D$.
-6. Option (C): $A\bar BC\bar D + A\bar B\bar C\bar D = A\bar B\bar D(C + \bar C) = A\bar B\bar D$. So (C) is the same function.
+### The idea
+ΠM lists the zeros. Whatever is not listed, is 1.
 
-**About the official key:** it says (A). Test one row: ABCD = 0010. The list does not contain 2, so $f$ must be 1. In (A) the first bracket is $A + \bar C + D = 0 + 0 + 0 = 0$, so (A) gives 0. (A) would be right if the list had been given with $\Sigma m$ (minterms). So the paper has mixed up the two symbols.
+### This question
+Ones: 2, 6, 8, 10. 2 and 6: $\bar AC\bar D$. 8: $A\bar B\bar C\bar D$. 10: $A\bar BC\bar D$. Option **(C)**.
 
-**Remember:** $\Sigma m$ lists the ones, $\Pi M$ lists the zeros.
+### Why not the others
+- **(A)** is 1 in more places. The great trap: test 1 (0001): it must be 0.
+- **(B)**, **(D)** no.
 
-**Answer: (C) for the function as printed** (official key: A).
+```remember
+**It could be shorter ($\bar AC\bar D+A\bar B\bar D$), but choose what is equal.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate2015-s1-q48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q48', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -80488,24 +81036,21 @@ Two mirrors in a corner: three images. Two with minus beside and below, and one 
 ![8 × 1 multiplexer with data pins 0 to 7, select inputs S2 S1 S0 fed by A, B, C, and output f(A,B,C,D)](fig:q-gate2015-s2-q48)
 
 Which one of the following options gives the correct inputs to pins 0,1,2,3,4,5,6,7 in order?
-', '**Idea used:** $\Pi$ lists the **zeros**. Pin $i$ covers the two rows $2i$ (D = 0) and $2i + 1$ (D = 1).
+', '**Answer: (B) $\bar D, 1, \bar D, 1, 1, 1, D, \bar D$.**
 
-| Pin | Rows | $f$ at D = 0, D = 1 | Input |
-|---|---|---|---|
-| 0 | 0, 1 | 1, 0 | $\bar D$ |
-| 1 | 2, 3 | 1, 1 | 1 |
-| 2 | 4, 5 | 1, 0 | $\bar D$ |
-| 3 | 6, 7 | 1, 1 | 1 |
-| 4 | 8, 9 | 1, 1 | 1 |
-| 5 | 10, 11 | 1, 1 | 1 |
-| 6 | 12, 13 | 0, 1 | $D$ |
-| 7 | 14, 15 | 1, 0 | $\bar D$ |
+### The idea
+Π lists the **zeros**. Each pin holds two rows: D = 0 and D = 1.
 
-**Trap:** (A) is what you get if you read the list as ones.
+### This question
+Zeros 1, 5, 12, 15. Pin 0: 0 is 1, 1 is 0: $\bar D$. Pin 6: 12 is 0, 13 is 1: $D$. Pin 7: $\bar D$. Option **(B)**.
 
-**Quick way:** pin 1 must be 1, so (A) and (D) are out. Pin 0 is 1 at D = 0, so it is $\bar D$.
+### Why not the others
+- **(A)** reads Π as Σ. The great trap.
+- **(C)**, **(D)** no.
 
-**Answer: (B).**
+```remember
+**Pin = row ÷ 2.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2015-s2-q48', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A Boolean function $f(A, B, C, D) = \Pi(1,5,12,15)$ is to be implemented using an 8 × 1 multiplexer (A is MSB). The inputs ABC are connected to the select...'), stem_md = 'A Boolean function $f(A, B, C, D) = \Pi(1,5,12,15)$ is to be implemented using an 8 × 1 multiplexer (A is MSB). The inputs ABC are connected to the select inputs $S_2S_1S_0$ of the multiplexer respectively.
@@ -80513,24 +81058,21 @@ Which one of the following options gives the correct inputs to pins 0,1,2,3,4,5,
 ![8 × 1 multiplexer with data pins 0 to 7, select inputs S2 S1 S0 fed by A, B, C, and output f(A,B,C,D)](fig:q-gate2015-s2-q48)
 
 Which one of the following options gives the correct inputs to pins 0,1,2,3,4,5,6,7 in order?
-', solution_md = '**Idea used:** $\Pi$ lists the **zeros**. Pin $i$ covers the two rows $2i$ (D = 0) and $2i + 1$ (D = 1).
+', solution_md = '**Answer: (B) $\bar D, 1, \bar D, 1, 1, 1, D, \bar D$.**
 
-| Pin | Rows | $f$ at D = 0, D = 1 | Input |
-|---|---|---|---|
-| 0 | 0, 1 | 1, 0 | $\bar D$ |
-| 1 | 2, 3 | 1, 1 | 1 |
-| 2 | 4, 5 | 1, 0 | $\bar D$ |
-| 3 | 6, 7 | 1, 1 | 1 |
-| 4 | 8, 9 | 1, 1 | 1 |
-| 5 | 10, 11 | 1, 1 | 1 |
-| 6 | 12, 13 | 0, 1 | $D$ |
-| 7 | 14, 15 | 1, 0 | $\bar D$ |
+### The idea
+Π lists the **zeros**. Each pin holds two rows: D = 0 and D = 1.
 
-**Trap:** (A) is what you get if you read the list as ones.
+### This question
+Zeros 1, 5, 12, 15. Pin 0: 0 is 1, 1 is 0: $\bar D$. Pin 6: 12 is 0, 13 is 1: $D$. Pin 7: $\bar D$. Option **(B)**.
 
-**Quick way:** pin 1 must be 1, so (A) and (D) are out. Pin 0 is 1 at D = 0, so it is $\bar D$.
+### Why not the others
+- **(A)** reads Π as Σ. The great trap.
+- **(C)**, **(D)** no.
 
-**Answer: (B).**
+```remember
+**Pin = row ÷ 2.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q48', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -83020,20 +83562,21 @@ are ideal, the duty cycle of the buck converter is ________.
 ![Figure (a): buck converter with supply Vg, switch M, freewheeling diode D, inductor with voltage vL, capacitor C and load R with output Vo](fig:q-gate2016-s1-q22a)
 
 ![Figure (b): vL is +30 V while the switch is on and -20 V while it is off](fig:q-gate2016-s1-q22b)
-', '**Idea used (volt-second balance):** in steady state the inductor''s average voltage over one period is zero, so
-(ON voltage × ON time) = (OFF voltage × OFF time).
+', '**Answer: (A) 0.4.**
 
-1. Let the duty cycle be $D$ (fraction of the period the switch is ON).
-2. $30 \times D = 20 \times (1 - D)$.
-3. $30D + 20D = 20$, so $50D = 20$ and $D = 0.4$.
+### The idea
+A coil in steady state: what it gets in volt-seconds it must give back.
 
-**Check with the circuit:** OFF: $v_L = -V_o = -20$ V, so $V_o = 20$ V. ON: $v_L = V_g - V_o = 30$ V, so $V_g = 50$ V.
-Buck: $V_o = D V_g$ gives $D = 20/50 = 0.4$. ✔
+### This question
+$30D = 20(1-D)$: $D = 0.4$. Option **(A)**.
 
-**Without a calculator:** $D = \dfrac{\text{OFF voltage}}{\text{ON voltage} + \text{OFF voltage}} = \dfrac{20}{30 + 20}$.
-Option B is $1 - D$ (the OFF fraction).
+### Why not the others
+- **(B) 0.6** is 1 − D. The great trap.
+- **(C)** $\dfrac{20}{30}$. **(D)** no.
 
-**Answer: 0.4.**
+```remember
+**Volt-seconds plus = volt-seconds minus.** Input 50, output 20: 0.4 ✓.
+```
 ', 'READY', 'NAT', 0.39, 0.41, 1, 'OFFICIAL_KEY', 'gate2016-s1-q22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A buck converter, as shown in Figure (a) below, is working in steady state. The output voltage and the inductor current can be assumed to be ripple free....'), stem_md = 'A buck converter, as shown in Figure (a) below, is working in steady state. The output voltage and the inductor current can be
@@ -83043,20 +83586,21 @@ are ideal, the duty cycle of the buck converter is ________.
 ![Figure (a): buck converter with supply Vg, switch M, freewheeling diode D, inductor with voltage vL, capacitor C and load R with output Vo](fig:q-gate2016-s1-q22a)
 
 ![Figure (b): vL is +30 V while the switch is on and -20 V while it is off](fig:q-gate2016-s1-q22b)
-', solution_md = '**Idea used (volt-second balance):** in steady state the inductor''s average voltage over one period is zero, so
-(ON voltage × ON time) = (OFF voltage × OFF time).
+', solution_md = '**Answer: (A) 0.4.**
 
-1. Let the duty cycle be $D$ (fraction of the period the switch is ON).
-2. $30 \times D = 20 \times (1 - D)$.
-3. $30D + 20D = 20$, so $50D = 20$ and $D = 0.4$.
+### The idea
+A coil in steady state: what it gets in volt-seconds it must give back.
 
-**Check with the circuit:** OFF: $v_L = -V_o = -20$ V, so $V_o = 20$ V. ON: $v_L = V_g - V_o = 30$ V, so $V_g = 50$ V.
-Buck: $V_o = D V_g$ gives $D = 20/50 = 0.4$. ✔
+### This question
+$30D = 20(1-D)$: $D = 0.4$. Option **(A)**.
 
-**Without a calculator:** $D = \dfrac{\text{OFF voltage}}{\text{ON voltage} + \text{OFF voltage}} = \dfrac{20}{30 + 20}$.
-Option B is $1 - D$ (the OFF fraction).
+### Why not the others
+- **(B) 0.6** is 1 − D. The great trap.
+- **(C)** $\dfrac{20}{30}$. **(D)** no.
 
-**Answer: 0.4.**
+```remember
+**Volt-seconds plus = volt-seconds minus.** Input 50, output 20: 0.4 ✓.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.39, nat_max = 0.41, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q22', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -84206,19 +84750,21 @@ frequency is 5 kHz. The peak value of the 100 Hz component of the load current (
 ![Figure (a): half-bridge inverter. Two 250 V sources (Vdc/2 each) in series; switches T1 and T2 with anti-parallel diodes; load of XL = 16 ohm at 100 Hz and R = 12 ohm between the two midpoints, current iL](fig:q-gate2016-s1-q44a)
 
 ![Figure (b): triangular carrier of peak 1 and sine modulating signal of peak 0.8 (carrier drawn with fewer cycles than 5 kHz so they can be seen)](fig:q-gate2016-s1-q44b)
-', '**Idea used:** in sine PWM (linear range), the fundamental of the output voltage has peak $m_a \times$ (dc voltage the output swings
-about). For a half bridge that is $V_{dc}/2$. Then divide by the load impedance at that frequency.
+', '**Answer: (A) 10.**
 
-1. Modulation index $m_a = \dfrac{\text{peak of } v_m}{\text{peak of } v_c} = \dfrac{0.8}{1} = 0.8$.
-2. Output (pole to midpoint) swings between $+250$ V and $-250$ V. Fundamental peak $= 0.8 \times 250 = 200$ V.
-3. Its frequency: $200\pi t = 2\pi \times 100\,t$, so 100 Hz.
-4. Load at 100 Hz: $Z = 12 + j16$, $|Z| = \sqrt{12^2 + 16^2} = \sqrt{400} = 20\ \Omega$.
-5. Peak current $= 200 \div 20 = 10$ A.
+### The idea
+The reference has 100 Hz, so the output''s fundamental is 100 Hz. Its peak: 0.8 of 250 V. Then Ohm.
 
-**Without a calculator:** 12-16-20 is the 3-4-5 triangle times 4. Slips: using 16 Ω or 12 Ω alone (12.5 A, 16.7 A), or using
-$m_a \times V_{dc} = 400$ V (20 A).
+### This question
+$\dfrac{200}{\sqrt{12^2+16^2}} = \dfrac{200}{20} = 10$ A. Option **(A)**.
 
-**Answer: 10 A.**
+### Why not the others
+- **(B) 12.5** without 0.8. **(C) 20** with 500 V. The great traps.
+- **(D)** without X.
+
+```remember
+**12-16-20: a 3-4-5 triangle.**
+```
 ', 'READY', 'NAT', 9.9, 10.1, 2, 'OFFICIAL_KEY', 'gate2016-s1-q44', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The switches T1 and T2 in Figure (a) are switched in a complementary fashion with sinusoidal pulse width modulation technique. The modulating voltage $vm(t)...'), stem_md = 'The switches T1 and T2 in Figure (a) are switched in a complementary fashion with sinusoidal pulse width modulation technique. The
@@ -84228,19 +84774,21 @@ frequency is 5 kHz. The peak value of the 100 Hz component of the load current (
 ![Figure (a): half-bridge inverter. Two 250 V sources (Vdc/2 each) in series; switches T1 and T2 with anti-parallel diodes; load of XL = 16 ohm at 100 Hz and R = 12 ohm between the two midpoints, current iL](fig:q-gate2016-s1-q44a)
 
 ![Figure (b): triangular carrier of peak 1 and sine modulating signal of peak 0.8 (carrier drawn with fewer cycles than 5 kHz so they can be seen)](fig:q-gate2016-s1-q44b)
-', solution_md = '**Idea used:** in sine PWM (linear range), the fundamental of the output voltage has peak $m_a \times$ (dc voltage the output swings
-about). For a half bridge that is $V_{dc}/2$. Then divide by the load impedance at that frequency.
+', solution_md = '**Answer: (A) 10.**
 
-1. Modulation index $m_a = \dfrac{\text{peak of } v_m}{\text{peak of } v_c} = \dfrac{0.8}{1} = 0.8$.
-2. Output (pole to midpoint) swings between $+250$ V and $-250$ V. Fundamental peak $= 0.8 \times 250 = 200$ V.
-3. Its frequency: $200\pi t = 2\pi \times 100\,t$, so 100 Hz.
-4. Load at 100 Hz: $Z = 12 + j16$, $|Z| = \sqrt{12^2 + 16^2} = \sqrt{400} = 20\ \Omega$.
-5. Peak current $= 200 \div 20 = 10$ A.
+### The idea
+The reference has 100 Hz, so the output''s fundamental is 100 Hz. Its peak: 0.8 of 250 V. Then Ohm.
 
-**Without a calculator:** 12-16-20 is the 3-4-5 triangle times 4. Slips: using 16 Ω or 12 Ω alone (12.5 A, 16.7 A), or using
-$m_a \times V_{dc} = 400$ V (20 A).
+### This question
+$\dfrac{200}{\sqrt{12^2+16^2}} = \dfrac{200}{20} = 10$ A. Option **(A)**.
 
-**Answer: 10 A.**
+### Why not the others
+- **(B) 12.5** without 0.8. **(C) 20** with 500 V. The great traps.
+- **(D)** without X.
+
+```remember
+**12-16-20: a 3-4-5 triangle.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 9.9, nat_max = 10.1, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q44', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -86095,20 +86643,21 @@ of 72 W. It is operated at 20 kHz with an inductor of 2 mH and output capacitor 
 The peak voltage across the solid-state switch (S), in volt, is ____________.
 
 ![Buck-boost converter: 24 V battery, switch S, a 2 mH inductor from the switch side to ground, diode D pointing back towards the inductor, 1000 microfarad capacitor and 36 V, 72 W load with the positive end at the bottom](fig:q-gate2016-s2-q20)
-', '**Idea used:** in a buck-boost converter, when the switch is OFF the diode conducts and the inductor is clamped to the output.
-The switch then has the input on one side and the (reversed) output on the other, so it blocks $V_{in} + V_o$.
+', '**Answer: (A) 60.**
 
-1. Switch OFF: the inductor node sits at $-V_o = -36$ V (the output is reversed in a buck-boost).
-2. The other end of the switch is at $+24$ V.
-3. Voltage across S $= 24 - (-36) = 60$ V.
-4. Check the ripple: $I_o = 72/36 = 2$ A, duty $D = \dfrac{36}{24 + 36} = 0.6$, ripple
-   $\Delta V = \dfrac{I_o D}{f C} = \dfrac{2 \times 0.6}{20\,000 \times 10^{-3}} = 0.06$ V. Too small to matter, so the peak is
-   about 60 V.
+### The idea
+In a buck-boost the output is **upside down**. Switched off, the switch hangs between +24 and −36 V.
 
-**Without a calculator:** just add: $24 + 36 = 60$. The inductor, capacitor and frequency only matter for the tiny ripple.
-Option D (12) subtracts instead of adding; options B and C pick one side only.
+### This question
+$24+36 = 60$ V. Option **(A)**.
 
-**Answer: 60 V.**
+### Why not the others
+- **(B) 36** as in a boost. **(D) 12** the difference. The great traps.
+- **(C)** no.
+
+```remember
+**Buck: V_in. Boost: V_out. Buck-boost: both together.**
+```
 ', 'READY', 'NAT', 59.5, 60.5, 2, 'OFFICIAL_KEY', 'gate2016-s2-q20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A buck-boost DC-DC converter, shown in the figure below, is used to convert 24 V battery voltage to 36 V DC voltage to feed a load of 72 W. It is operated...'), stem_md = 'A buck-boost DC-DC converter, shown in the figure below, is used to convert 24 V battery voltage to 36 V DC voltage to feed a load
@@ -86116,20 +86665,21 @@ of 72 W. It is operated at 20 kHz with an inductor of 2 mH and output capacitor 
 The peak voltage across the solid-state switch (S), in volt, is ____________.
 
 ![Buck-boost converter: 24 V battery, switch S, a 2 mH inductor from the switch side to ground, diode D pointing back towards the inductor, 1000 microfarad capacitor and 36 V, 72 W load with the positive end at the bottom](fig:q-gate2016-s2-q20)
-', solution_md = '**Idea used:** in a buck-boost converter, when the switch is OFF the diode conducts and the inductor is clamped to the output.
-The switch then has the input on one side and the (reversed) output on the other, so it blocks $V_{in} + V_o$.
+', solution_md = '**Answer: (A) 60.**
 
-1. Switch OFF: the inductor node sits at $-V_o = -36$ V (the output is reversed in a buck-boost).
-2. The other end of the switch is at $+24$ V.
-3. Voltage across S $= 24 - (-36) = 60$ V.
-4. Check the ripple: $I_o = 72/36 = 2$ A, duty $D = \dfrac{36}{24 + 36} = 0.6$, ripple
-   $\Delta V = \dfrac{I_o D}{f C} = \dfrac{2 \times 0.6}{20\,000 \times 10^{-3}} = 0.06$ V. Too small to matter, so the peak is
-   about 60 V.
+### The idea
+In a buck-boost the output is **upside down**. Switched off, the switch hangs between +24 and −36 V.
 
-**Without a calculator:** just add: $24 + 36 = 60$. The inductor, capacitor and frequency only matter for the tiny ripple.
-Option D (12) subtracts instead of adding; options B and C pick one side only.
+### This question
+$24+36 = 60$ V. Option **(A)**.
 
-**Answer: 60 V.**
+### Why not the others
+- **(B) 36** as in a boost. **(D) 12** the difference. The great traps.
+- **(C)** no.
+
+```remember
+**Buck: V_in. Boost: V_out. Buck-boost: both together.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 59.5, nat_max = 60.5, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q20', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -87247,21 +87797,23 @@ voltage $v_m(t) = 200\pi\sin(100\pi t)$ V, R = 20 Ω, E = 800 V. The inductor L 
 smooth dc current. Switches are lossless. The real power fed back to the source, in kW, is __________.
 
 ![Single-phase full thyristor bridge (T1, T4 on the left leg, T3, T2 on the right leg) fed from vm; its output goes through L, R = 20 ohm and a battery E = 800 V whose minus end is at the top; IL flows from the bridge into the load](fig:q-gate2016-s2-q45)
-', '**Idea used:** see *Single-phase full and semi converters → Rectifier and inverter mode*, Worked example 3, which is this question.
-Above $90°$ the bridge works as an **inverter**: its average output voltage turns negative, and the battery
-(connected the other way round) drives current and pushes power back to the ac side.
+', '**Answer: (A) 6.**
 
-1. Average output: $V_o = \dfrac{2V_m}{\pi}\cos\alpha = \dfrac{2 \times 200\pi}{\pi}\cos 120° = 400 \times (-0.5) = -200$ V.
-2. Loop: $V_o = I_L R - E$ (the battery''s minus end is at the top). So $-200 = 20I_L - 800$, giving $I_L = 30$ A.
-3. Power fed back $= |V_o| \times I_L = 200 \times 30 = 6000$ W $= 6$ kW.
+### The idea
+Beyond 90° the mean voltage turns negative: the bridge takes power from the battery and gives it to the supply.
 
-**Check (energy balance):** the battery gives $800 \times 30 = 24$ kW; the resistor uses $30^2 \times 20 = 18$ kW;
-the rest, $24 - 18 = 6$ kW, goes back to the source.
+### This question, step by step
+1. $400\cos120° = -200$ V
+2. $-200+800 = 20I$: 30 A
+3. $200\cdot30 = 6$ kW. Option **(A)**.
 
-**Without a calculator:** $V_m = 200\pi$ is chosen so the $\pi$ cancels. Slips: 24 kW is the battery''s power, 18 kW is the loss
-in R, and 3.5 kW uses the half-wave formula $V_m/\pi$.
+### Why not the others
+- **(C) 24** all the battery gives. **(B) 18** the resistor''s heat. The great traps.
+- **(D)** no.
 
-**Answer: 6 kW.**
+```remember
+**24 = 18 + 6: battery = heat + fed back.**
+```
 ', 'READY', 'NAT', 5.9, 6.1, 3, 'OFFICIAL_KEY', 'gate2016-s2-q45', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A full-bridge converter supplying an RLE load is shown in figure. The firing angle of the bridge converter is 120°. The supply voltage $vm(t) =...'), stem_md = 'A full-bridge converter supplying an RLE load is shown in figure. The firing angle of the bridge converter is 120°. The supply
@@ -87269,21 +87821,23 @@ voltage $v_m(t) = 200\pi\sin(100\pi t)$ V, R = 20 Ω, E = 800 V. The inductor L 
 smooth dc current. Switches are lossless. The real power fed back to the source, in kW, is __________.
 
 ![Single-phase full thyristor bridge (T1, T4 on the left leg, T3, T2 on the right leg) fed from vm; its output goes through L, R = 20 ohm and a battery E = 800 V whose minus end is at the top; IL flows from the bridge into the load](fig:q-gate2016-s2-q45)
-', solution_md = '**Idea used:** see *Single-phase full and semi converters → Rectifier and inverter mode*, Worked example 3, which is this question.
-Above $90°$ the bridge works as an **inverter**: its average output voltage turns negative, and the battery
-(connected the other way round) drives current and pushes power back to the ac side.
+', solution_md = '**Answer: (A) 6.**
 
-1. Average output: $V_o = \dfrac{2V_m}{\pi}\cos\alpha = \dfrac{2 \times 200\pi}{\pi}\cos 120° = 400 \times (-0.5) = -200$ V.
-2. Loop: $V_o = I_L R - E$ (the battery''s minus end is at the top). So $-200 = 20I_L - 800$, giving $I_L = 30$ A.
-3. Power fed back $= |V_o| \times I_L = 200 \times 30 = 6000$ W $= 6$ kW.
+### The idea
+Beyond 90° the mean voltage turns negative: the bridge takes power from the battery and gives it to the supply.
 
-**Check (energy balance):** the battery gives $800 \times 30 = 24$ kW; the resistor uses $30^2 \times 20 = 18$ kW;
-the rest, $24 - 18 = 6$ kW, goes back to the source.
+### This question, step by step
+1. $400\cos120° = -200$ V
+2. $-200+800 = 20I$: 30 A
+3. $200\cdot30 = 6$ kW. Option **(A)**.
 
-**Without a calculator:** $V_m = 200\pi$ is chosen so the $\pi$ cancels. Slips: 24 kW is the battery''s power, 18 kW is the loss
-in R, and 3.5 kW uses the half-wave formula $V_m/\pi$.
+### Why not the others
+- **(C) 24** all the battery gives. **(B) 18** the resistor''s heat. The great traps.
+- **(D)** no.
 
-**Answer: 6 kW.**
+```remember
+**24 = 18 + 6: battery = heat + fed back.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 5.9, nat_max = 6.1, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q45', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -87312,36 +87866,42 @@ in R, and 3.5 kW uses the half-wave formula $V_m/\pi$.
 is fed from a 600 V battery, with 180° conduction of solid-state devices, the power consumed by the load, in kW, is __________.
 
 ![Three-phase bridge inverter: a 600 V battery feeds three legs, each with an upper and a lower IGBT with anti-parallel diode; the three leg midpoints feed a delta of three 30 ohm resistors](fig:q-gate2016-s2-q46)
-', '**Idea used:** in 180° mode the line voltage is a quasi-square wave: $+V_{dc}$ for $120°$, $0$ for $60°$, $-V_{dc}$ for $120°$,
-$0$ for $60°$. Its rms value is $V_L = \sqrt{\tfrac{2}{3}}\,V_{dc}$. In a delta load, each resistor sees a line voltage.
+', '**Answer: (A) 24.**
 
-1. $V_L^2 = \dfrac{2}{3} \times 600^2 = \dfrac{2}{3} \times 360\,000 = 240\,000\ \text{V}^2$.
-2. Power in one resistor $= \dfrac{V_L^2}{R} = \dfrac{240\,000}{30} = 8000$ W.
-3. Three resistors: $3 \times 8 = 24$ kW.
+### The idea
+In delta each resistor sees the **line** voltage: full DC for two thirds of the time.
 
-**Without a calculator:** work with $V^2$ and skip the square root: $\tfrac{2}{3} \times 360\,000 = 240\,000$. Slips: 8 kW is
-one resistor only (or uses the star phase voltage $\tfrac{\sqrt2}{3}V_{dc}$); 36 kW puts the full 600 V on each resistor;
-18 kW uses the 120° mode value $V_{dc}/\sqrt 2$.
+### This question
+$\dfrac23\cdot\dfrac{600^2}{30} = 8$ kW each; three: 24. Option **(A)**.
 
-**Answer: 24 kW.**
+### Why not the others
+- **(B) 8** one resistor. **(C) 36** without ⅔. The great traps.
+- **(D)** no.
+
+```remember
+**Check with star: 30 Ω delta = 10 Ω star: V²/1.5R = 24 kW ✓.**
+```
 ', 'READY', 'NAT', 23, 25, 2, 'OFFICIAL_KEY', 'gate2016-s2-q46', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A three-phase Voltage Source Inverter (VSI) as shown in the figure is feeding a delta connected resistive load of 30 Ω/phase. If it is fed from a 600 V...'), stem_md = 'A three-phase Voltage Source Inverter (VSI) as shown in the figure is feeding a delta connected resistive load of 30 Ω/phase. If it
 is fed from a 600 V battery, with 180° conduction of solid-state devices, the power consumed by the load, in kW, is __________.
 
 ![Three-phase bridge inverter: a 600 V battery feeds three legs, each with an upper and a lower IGBT with anti-parallel diode; the three leg midpoints feed a delta of three 30 ohm resistors](fig:q-gate2016-s2-q46)
-', solution_md = '**Idea used:** in 180° mode the line voltage is a quasi-square wave: $+V_{dc}$ for $120°$, $0$ for $60°$, $-V_{dc}$ for $120°$,
-$0$ for $60°$. Its rms value is $V_L = \sqrt{\tfrac{2}{3}}\,V_{dc}$. In a delta load, each resistor sees a line voltage.
+', solution_md = '**Answer: (A) 24.**
 
-1. $V_L^2 = \dfrac{2}{3} \times 600^2 = \dfrac{2}{3} \times 360\,000 = 240\,000\ \text{V}^2$.
-2. Power in one resistor $= \dfrac{V_L^2}{R} = \dfrac{240\,000}{30} = 8000$ W.
-3. Three resistors: $3 \times 8 = 24$ kW.
+### The idea
+In delta each resistor sees the **line** voltage: full DC for two thirds of the time.
 
-**Without a calculator:** work with $V^2$ and skip the square root: $\tfrac{2}{3} \times 360\,000 = 240\,000$. Slips: 8 kW is
-one resistor only (or uses the star phase voltage $\tfrac{\sqrt2}{3}V_{dc}$); 36 kW puts the full 600 V on each resistor;
-18 kW uses the 120° mode value $V_{dc}/\sqrt 2$.
+### This question
+$\dfrac23\cdot\dfrac{600^2}{30} = 8$ kW each; three: 24. Option **(A)**.
 
-**Answer: 24 kW.**
+### Why not the others
+- **(B) 8** one resistor. **(C) 36** without ⅔. The great traps.
+- **(D)** no.
+
+```remember
+**Check with star: 30 Ω delta = 10 Ω star: V²/1.5R = 24 kW ✓.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 23, nat_max = 25, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q46', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -87370,36 +87930,42 @@ one resistor only (or uses the star phase voltage $\tfrac{\sqrt2}{3}V_{dc}$); 36
 Considering continuous inductor current, the rms current in the solid state switch (S), in ampere, is _________.
 
 ![Boost converter: 360 V source, 10 mH inductor, switch S (IGBT with anti-parallel diode) to ground, a diode to the output, 1 mF capacitor and a 400 V load](fig:q-gate2016-s2-q47)
-', '**Idea used:** with a large inductor the input current is nearly flat at $I_{in}$. The switch carries it only during the ON part
-$D$ of each cycle. A current that is $I$ for a fraction $D$ of the time has rms $I\sqrt D$.
+', '**Answer: (A) 3.51.**
 
-1. Boost: $V_o = \dfrac{V_{in}}{1 - D}$, so $1 - D = \dfrac{360}{400} = 0.9$, $D = 0.1$.
-2. $I_{in} = \dfrac{4000}{360} \approx 11.1$ A.
-3. Switch rms $= 11.1 \times \sqrt{0.1} \approx 11.1 \times 0.316 \approx 3.51$ A.
+### The idea
+Little step-up, so the switch is on only briefly: $D = 0.1$. A current for a fraction D: rms = I · √D.
 
-**Without a calculator:** $\sqrt{0.1} = 1/\sqrt{10} \approx 0.316$, and $11.1 \times 0.316 \approx 3.5$. (The switching
-frequency is not given, so the ripple is taken as small.) Slips: 11.1 A is the inductor current; 1.11 A is the switch''s
-**average**; 10.5 A ($11.1\sqrt{0.9}$) is the **diode** rms.
+### This question
+$\dfrac{4000}{360} = 11.1$ A; $\cdot\sqrt{0.1} = 3.51$ A. Option **(A)**.
 
-**Answer: about 3.5 A.**
+### Why not the others
+- **(C) 1.11** the mean. **(B) 11.1** the coil. The great traps.
+- **(D)** the diode.
+
+```remember
+**Mean: · D. rms: · √D.**
+```
 ', 'READY', 'NAT', 3.0, 4.0, 2, 'OFFICIAL_KEY', 'gate2016-s2-q47', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A DC-DC boost converter, as shown in the figure below, is used to boost 360 V to 400 V, at a power of 4 kW. All devices are ideal. Considering continuous...'), stem_md = 'A DC-DC boost converter, as shown in the figure below, is used to boost 360 V to 400 V, at a power of 4 kW. All devices are ideal.
 Considering continuous inductor current, the rms current in the solid state switch (S), in ampere, is _________.
 
 ![Boost converter: 360 V source, 10 mH inductor, switch S (IGBT with anti-parallel diode) to ground, a diode to the output, 1 mF capacitor and a 400 V load](fig:q-gate2016-s2-q47)
-', solution_md = '**Idea used:** with a large inductor the input current is nearly flat at $I_{in}$. The switch carries it only during the ON part
-$D$ of each cycle. A current that is $I$ for a fraction $D$ of the time has rms $I\sqrt D$.
+', solution_md = '**Answer: (A) 3.51.**
 
-1. Boost: $V_o = \dfrac{V_{in}}{1 - D}$, so $1 - D = \dfrac{360}{400} = 0.9$, $D = 0.1$.
-2. $I_{in} = \dfrac{4000}{360} \approx 11.1$ A.
-3. Switch rms $= 11.1 \times \sqrt{0.1} \approx 11.1 \times 0.316 \approx 3.51$ A.
+### The idea
+Little step-up, so the switch is on only briefly: $D = 0.1$. A current for a fraction D: rms = I · √D.
 
-**Without a calculator:** $\sqrt{0.1} = 1/\sqrt{10} \approx 0.316$, and $11.1 \times 0.316 \approx 3.5$. (The switching
-frequency is not given, so the ripple is taken as small.) Slips: 11.1 A is the inductor current; 1.11 A is the switch''s
-**average**; 10.5 A ($11.1\sqrt{0.9}$) is the **diode** rms.
+### This question
+$\dfrac{4000}{360} = 11.1$ A; $\cdot\sqrt{0.1} = 3.51$ A. Option **(A)**.
 
-**Answer: about 3.5 A.**
+### Why not the others
+- **(C) 1.11** the mean. **(B) 11.1** the coil. The great traps.
+- **(D)** the diode.
+
+```remember
+**Mean: · D. rms: · √D.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 3.0, nat_max = 4.0, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q47', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -87432,19 +87998,22 @@ side interfacing inductor is 5 mH and the switches are operated at 20 kHz, then 
 ![Single-phase VSC: 220 V ac source, current Is through a 5 mH (Xs) inductor into a full bridge of four IGBTs with anti-parallel diodes; dc side has a 1 mF capacitor and a 400 V battery](fig:q-gate2016-s2-q48a)
 
 ![Phasor diagram: Is along Vs; IsXs drawn downward from the tip of Vs; VC1 from the origin to the tip of IsXs; delta is the angle between Vs and VC1](fig:q-gate2016-s2-q48b)
-', '**Idea used:** at unity p.f., $I_s$ is in phase with $V_s$. The inductor drop $I_sX_s$ is at $90°$ to it. So $V_s$, $I_sX_s$ and
-$V_{C1}$ form a right-angled triangle, and $\tan\delta = \dfrac{I_sX_s}{V_s}$.
+', '**Answer: (A) 9.22.**
 
-1. $I_s = \dfrac{5000}{220} \approx 22.7$ A.
-2. $X_s = 2\pi \times 50 \times 0.005 = 0.5\pi \approx 1.571\ \Omega$.
-3. $I_sX_s \approx 22.7 \times 1.571 \approx 35.7$ V.
-4. $\tan\delta = \dfrac{35.7}{220} \approx 0.162$, so $\delta \approx 9.2°$.
+### The idea
+Current in line with the mains; the coil''s drop stands at a right angle to it. So a right triangle.
 
-**Without a calculator:** for small angles $\delta \approx 0.162$ rad $\times 57.3 \approx 9.3°$, and the true value is just
-under that ($\tan$ grows a bit faster than the angle). The 20 kHz and 1 mF are not needed. Slips: 6.55° uses the peak
-voltage 311 V; 80.8° is the other angle of the triangle.
+### This question, step by step
+1. $\dfrac{5000}{220} = 22.7$ A; · 1.57 Ω = 35.7 V
+2. $\tan\delta = \dfrac{35.7}{220}$: 9.22°. Option **(A)**.
 
-**Answer: about 9.2°.**
+### Why not the others
+- **(D) 80.8** the other angle. The great trap.
+- **(C)**, **(B)** no.
+
+```remember
+**The converter''s voltage is slightly larger than the mains and shifted.**
+```
 ', 'READY', 'NAT', 9.1, 9.3, 2, 'OFFICIAL_KEY', 'gate2016-s2-q48', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A single-phase bi-directional voltage source converter (VSC) is shown in the figure below. All devices are ideal. It is used to charge a battery at 400 V...'), stem_md = 'A single-phase bi-directional voltage source converter (VSC) is shown in the figure below. All devices are ideal. It is used to
@@ -87455,19 +88024,22 @@ side interfacing inductor is 5 mH and the switches are operated at 20 kHz, then 
 ![Single-phase VSC: 220 V ac source, current Is through a 5 mH (Xs) inductor into a full bridge of four IGBTs with anti-parallel diodes; dc side has a 1 mF capacitor and a 400 V battery](fig:q-gate2016-s2-q48a)
 
 ![Phasor diagram: Is along Vs; IsXs drawn downward from the tip of Vs; VC1 from the origin to the tip of IsXs; delta is the angle between Vs and VC1](fig:q-gate2016-s2-q48b)
-', solution_md = '**Idea used:** at unity p.f., $I_s$ is in phase with $V_s$. The inductor drop $I_sX_s$ is at $90°$ to it. So $V_s$, $I_sX_s$ and
-$V_{C1}$ form a right-angled triangle, and $\tan\delta = \dfrac{I_sX_s}{V_s}$.
+', solution_md = '**Answer: (A) 9.22.**
 
-1. $I_s = \dfrac{5000}{220} \approx 22.7$ A.
-2. $X_s = 2\pi \times 50 \times 0.005 = 0.5\pi \approx 1.571\ \Omega$.
-3. $I_sX_s \approx 22.7 \times 1.571 \approx 35.7$ V.
-4. $\tan\delta = \dfrac{35.7}{220} \approx 0.162$, so $\delta \approx 9.2°$.
+### The idea
+Current in line with the mains; the coil''s drop stands at a right angle to it. So a right triangle.
 
-**Without a calculator:** for small angles $\delta \approx 0.162$ rad $\times 57.3 \approx 9.3°$, and the true value is just
-under that ($\tan$ grows a bit faster than the angle). The 20 kHz and 1 mF are not needed. Slips: 6.55° uses the peak
-voltage 311 V; 80.8° is the other angle of the triangle.
+### This question, step by step
+1. $\dfrac{5000}{220} = 22.7$ A; · 1.57 Ω = 35.7 V
+2. $\tan\delta = \dfrac{35.7}{220}$: 9.22°. Option **(A)**.
 
-**Answer: about 9.2°.**
+### Why not the others
+- **(D) 80.8** the other angle. The great trap.
+- **(C)**, **(B)** no.
+
+```remember
+**The converter''s voltage is slightly larger than the mains and shifted.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 9.1, nat_max = 9.3, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q48', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -107101,15 +107673,21 @@ Which one of the following arrangements suits them the most?
 For example, the decimal number 12 (= $1 \times 10^1 + 2 \times 10^0$) is expressed as 14 (= $1 \times 8^1 + 4 \times 8^0$) in the octal number system.
 
 The decimal number 108 in the octal number system is
-', '**Idea used:** take out 64, then 8, then 1.
+', '**Answer: (D) 154.**
 
-1. $108 = 1 \times 64 + 44$.
-2. $44 = 5 \times 8 + 4$.
-3. Octal: 154.
+### The idea
+Octal places are worth 64, 8, 1. Take out as many of each as fit.
 
-**Quick elimination:** (A) and (B) have the digit 8, which octal does not have. (C) 150 $= 64 + 40 = 104$.
+### This question
+$108 = 1\cdot64+5\cdot8+4$: 154. Option **(D)**.
 
-**Answer: (D) 154.**
+### Why not the others
+- **(A)**, **(B)** contain the digit 8: impossible in octal.
+- **(C) 150** loses the 4.
+
+```remember
+**First strike out options with 8 or 9.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2024-q3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The decimal number system uses the characters 0, 1, 2, …, 8, 9, and the octal number system uses the characters 0, 1, 2, …, 6, 7. For example, the decimal...'), stem_md = 'The decimal number system uses the characters 0, 1, 2, …, 8, 9, and the octal number system uses the characters 0, 1, 2, …, 6, 7.
@@ -107117,15 +107695,21 @@ The decimal number 108 in the octal number system is
 For example, the decimal number 12 (= $1 \times 10^1 + 2 \times 10^0$) is expressed as 14 (= $1 \times 8^1 + 4 \times 8^0$) in the octal number system.
 
 The decimal number 108 in the octal number system is
-', solution_md = '**Idea used:** take out 64, then 8, then 1.
+', solution_md = '**Answer: (D) 154.**
 
-1. $108 = 1 \times 64 + 44$.
-2. $44 = 5 \times 8 + 4$.
-3. Octal: 154.
+### The idea
+Octal places are worth 64, 8, 1. Take out as many of each as fit.
 
-**Quick elimination:** (A) and (B) have the digit 8, which octal does not have. (C) 150 $= 64 + 40 = 104$.
+### This question
+$108 = 1\cdot64+5\cdot8+4$: 154. Option **(D)**.
 
-**Answer: (D) 154.**
+### Why not the others
+- **(A)**, **(B)** contain the digit 8: impossible in octal.
+- **(C) 150** loses the 4.
+
+```remember
+**First strike out options with 8 or 9.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2024-q3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '3', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;

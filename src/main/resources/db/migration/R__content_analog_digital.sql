@@ -2248,43 +2248,43 @@ About 1.6 kHz; gain 3 ($R_3/R_4 = 2$).
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The octal equivalent of the HEX number AB.CD is', 'The octal equivalent of the HEX number **AB.CD** is
-', '**Idea used:** go through binary; group in 3s from the point outwards (see *Number systems and codes → Conversions*, Worked example 1, which is this question).
+', '**Answer: (B) 253.632.**
 
-```example Working
-:::given $\given{AB.CD_{16}}$
-:::find octal
-:::step Binary.
-$1010\,1011.1100\,1101$
-:::step Integer in 3s from the point: $010\ 101\ 011$.
-$253$
-:::step Fraction in 3s from the point: $110\ 011\ 010$.
-$.632$
-:::answer $\ans{253.632}$
+### The idea
+One octal digit = 3 bits, one hex digit = 4 bits. So go through binary, and group from the **point** outwards.
+
+### This question, step by step
+1. 1010 1011 . 1100 1101
+2. 10 101 011 . 110 011 01**0**
+3. 253.632. Option **(B)**.
+
+### Why not the others
+- **(A) 253.314** groups the fraction from the right end. The great trap.
+- **(C)**, **(D)** whole part grouped from the left.
+
+```remember
+**From the point: whole part leftwards, fraction rightwards. Fill with zeros at the ends.**
 ```
-
-(A) groups the fraction from the wrong end.
-
-**Answer: (B).** *(Our solution; GATE 2007 key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-33', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The octal equivalent of the HEX number AB.CD is'), stem_md = 'The octal equivalent of the HEX number **AB.CD** is
-', solution_md = '**Idea used:** go through binary; group in 3s from the point outwards (see *Number systems and codes → Conversions*, Worked example 1, which is this question).
+', solution_md = '**Answer: (B) 253.632.**
 
-```example Working
-:::given $\given{AB.CD_{16}}$
-:::find octal
-:::step Binary.
-$1010\,1011.1100\,1101$
-:::step Integer in 3s from the point: $010\ 101\ 011$.
-$253$
-:::step Fraction in 3s from the point: $110\ 011\ 010$.
-$.632$
-:::answer $\ans{253.632}$
+### The idea
+One octal digit = 3 bits, one hex digit = 4 bits. So go through binary, and group from the **point** outwards.
+
+### This question, step by step
+1. 1010 1011 . 1100 1101
+2. 10 101 011 . 110 011 01**0**
+3. 253.632. Option **(B)**.
+
+### Why not the others
+- **(A) 253.314** groups the fraction from the right end. The great trap.
+- **(C)**, **(D)** whole part grouped from the left.
+
+```remember
+**From the point: whole part leftwards, fraction rightwards. Fill with zeros at the ends.**
 ```
-
-(A) groups the fraction from the wrong end.
-
-**Answer: (B).** *(Our solution; GATE 2007 key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '33', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -2835,11 +2835,21 @@ In all these gates there is a state in which one switch is **powerless**. The qu
 ![From either state, inputs 0X or 10 lead to (or keep) Q = 1, and input 11 leads to (or keeps) Q = 0.](fig:q-gate2014-s3-q21)
 
 The logic gate represented by the state diagram is
-', '**Idea used:** the output is 0 only for input 11 (see *Logic gates → The basic gates*).
+', '**Answer: (D) NAND.**
 
-Inputs 00, 01, 10 give 1; input 11 gives 0: that is NAND.
+### The idea
+Look only where each input leads: 0X and 10 → 1; 11 → 0.
 
-**Answer: (D).** *(Official GATE 2014 key.)*
+### This question
+0 only for 11: NAND. Option **(D)**.
+
+### Why not the others
+- **(C) AND** the other way round. The great trap.
+- **(A)**, **(B)** 00 gives 1 here.
+
+```remember
+**"0X" = 00 and 01 together.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2014-s3-q21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A state diagram of a logic gate which exhibits a delay in the output is shown in the figure, where X is the don''t care condition, and Q is the output...'), stem_md = 'A state diagram of a logic gate which exhibits a delay in the output is shown in the figure, where X is the don''t care condition, and Q is the output representing the state.
@@ -2847,11 +2857,21 @@ Inputs 00, 01, 10 give 1; input 11 gives 0: that is NAND.
 ![From either state, inputs 0X or 10 lead to (or keep) Q = 1, and input 11 leads to (or keeps) Q = 0.](fig:q-gate2014-s3-q21)
 
 The logic gate represented by the state diagram is
-', solution_md = '**Idea used:** the output is 0 only for input 11 (see *Logic gates → The basic gates*).
+', solution_md = '**Answer: (D) NAND.**
 
-Inputs 00, 01, 10 give 1; input 11 gives 0: that is NAND.
+### The idea
+Look only where each input leads: 0X and 10 → 1; 11 → 0.
 
-**Answer: (D).** *(Official GATE 2014 key.)*
+### This question
+0 only for 11: NAND. Option **(D)**.
+
+### Why not the others
+- **(C) AND** the other way round. The great trap.
+- **(A)**, **(B)** 00 gives 1 here.
+
+```remember
+**"0X" = 00 and 01 together.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s3-q21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q21', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3024,41 +3044,41 @@ Four facts about EX-OR: with itself → 0, with its opposite → 1, with 0 → p
     VALUES (subj, tid, 'THEORY', 'A, B, C and D are input bits, and Y is the output bit in the XOR gate circuit of the figure below. Which of the following statements about the sum S of A,...', 'A, B, C and D are input bits, and Y is the output bit in the XOR gate circuit of the figure below. Which of the following statements about the sum S of A, B, C, D and Y is correct?
 
 ![A XOR B and C XOR D feed a third XOR gate whose output is Y.](fig:q-gate2007-22)
-', '**Idea used:** $Y = A \oplus B \oplus C \oplus D$ is 1 when an odd number of inputs are 1 (see *Logic gates → XOR: parity and special properties*).
+', '**Answer: (B) S is always either zero or even.**
 
-```example Working
-:::given $Y = A \oplus B \oplus C \oplus D$
-:::find what kind of number $S = A + B + C + D + Y$ is
-:::step If $A + B + C + D$ is odd, then $Y = 1$.
-odd + 1 = even
-:::step If $A + B + C + D$ is even, then $Y = 0$.
-even + 0 = even (or zero)
-:::answer $\ans{S \text{ is always zero or even}}$
+### The idea
+Y is a **parity bit**: it is 1 just when the inputs have an odd number of ones. So it makes the total even.
+
+### This question
+Odd + 1 = even; even + 0 = even. Option **(B)**.
+
+### Why not the others
+- **(A)** Y alone tells odd; the sum with Y is even. The great trap.
+- **(C)**, **(D)** S is a count, never 1.
+
+```remember
+**That is how a wrong bit on a line is noticed: the sum becomes odd.**
 ```
-
-Y is an even-parity bit.
-
-**Answer: (B).** *(Our solution; GATE 2007 key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A, B, C and D are input bits, and Y is the output bit in the XOR gate circuit of the figure below. Which of the following statements about the sum S of A,...'), stem_md = 'A, B, C and D are input bits, and Y is the output bit in the XOR gate circuit of the figure below. Which of the following statements about the sum S of A, B, C, D and Y is correct?
 
 ![A XOR B and C XOR D feed a third XOR gate whose output is Y.](fig:q-gate2007-22)
-', solution_md = '**Idea used:** $Y = A \oplus B \oplus C \oplus D$ is 1 when an odd number of inputs are 1 (see *Logic gates → XOR: parity and special properties*).
+', solution_md = '**Answer: (B) S is always either zero or even.**
 
-```example Working
-:::given $Y = A \oplus B \oplus C \oplus D$
-:::find what kind of number $S = A + B + C + D + Y$ is
-:::step If $A + B + C + D$ is odd, then $Y = 1$.
-odd + 1 = even
-:::step If $A + B + C + D$ is even, then $Y = 0$.
-even + 0 = even (or zero)
-:::answer $\ans{S \text{ is always zero or even}}$
+### The idea
+Y is a **parity bit**: it is 1 just when the inputs have an odd number of ones. So it makes the total even.
+
+### This question
+Odd + 1 = even; even + 0 = even. Option **(B)**.
+
+### Why not the others
+- **(A)** Y alone tells odd; the sum with Y is even. The great trap.
+- **(C)**, **(D)** S is a count, never 1.
+
+```remember
+**That is how a wrong bit on a line is noticed: the sum becomes odd.**
 ```
-
-Y is an even-parity bit.
-
-**Answer: (B).** *(Our solution; GATE 2007 key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '22', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3108,17 +3128,41 @@ Y is an even-parity bit.
     VALUES (subj, tid, 'THEORY', 'In the circuit shown below, X and Y are digital inputs, and Z is a digital output. The equivalent circuit is a', 'In the circuit shown below, X and Y are digital inputs, and Z is a digital output. The equivalent circuit is a
 
 ![One AND gate gets X-bar (X through a NOT gate) and Y; a second AND gate gets X and Y-bar (Y through a NOT gate); an OR gate combines the two AND outputs to give Z.](fig:q-gate2019-36)
-', '**Idea used:** $\bar XY + X\bar Y = X \oplus Y$ (see *Logic gates → The basic gates*).
+', '**Answer: (C) XOR gate.**
 
-**Answer: (C).** *(Our solution; GATE 2019 key not in the dump.)*
+### The idea
+One is on, the other is off: either this way or that way.
+
+### This question
+$\bar XY+X\bar Y$: different. Option **(C)**.
+
+### Why not the others
+- **(D) XNOR** is $XY+\bar X\bar Y$. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**XOR = "different". Two-way staircase switch.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2019-36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown below, X and Y are digital inputs, and Z is a digital output. The equivalent circuit is a'), stem_md = 'In the circuit shown below, X and Y are digital inputs, and Z is a digital output. The equivalent circuit is a
 
 ![One AND gate gets X-bar (X through a NOT gate) and Y; a second AND gate gets X and Y-bar (Y through a NOT gate); an OR gate combines the two AND outputs to give Z.](fig:q-gate2019-36)
-', solution_md = '**Idea used:** $\bar XY + X\bar Y = X \oplus Y$ (see *Logic gates → The basic gates*).
+', solution_md = '**Answer: (C) XOR gate.**
 
-**Answer: (C).** *(Our solution; GATE 2019 key not in the dump.)*
+### The idea
+One is on, the other is off: either this way or that way.
+
+### This question
+$\bar XY+X\bar Y$: different. Option **(C)**.
+
+### Why not the others
+- **(D) XNOR** is $XY+\bar X\bar Y$. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**XOR = "different". Two-way staircase switch.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '36', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3449,21 +3493,20 @@ All inputs 0: every gate with **N** in its name gives 1. All inputs 1: AND, OR a
 ![A 3-input NOR gate gets x, y and z. A NOT gate makes y-bar. One AND gate gets y-bar and x; a second AND gate gets y-bar and z; an OR gate combines the two AND outputs. A final AND gate combines the NOR output and the OR output to give OUT.](fig:q-gate2026-45)
 
 The simplified logical expression for the output (OUT) is:
-', '**Idea used:** an AND output can be 1 only when every input is 1 (see *Logic gates → The basic gates*).
+', '**Answer: (B) 0.**
 
-```example Working
-:::given NOR output $\bar x\bar y\bar z$; OR output $x\bar y + \bar yz$
-:::find OUT
-:::step The NOR output is 1 only for $x = y = z = 0$.
-$\bar x\bar y\bar z$
-:::step At $x = y = z = 0$ the OR branch is $0 \cdot 1 + 1 \cdot 0$.
-$0$
-:::step So the final AND never has both inputs 1.
-$\text{OUT} = \bar x\bar y\bar z\,(x\bar y + \bar yz) = 0$
-:::answer $\ans{\text{OUT} = 0}$
+### The idea
+An AND needs both inputs at 1. The NOR is 1 only when x, y, z are all 0. But then the other branch has nothing.
+
+### This question
+$\bar x\bar y\bar z\cdot\bar y(x+z) = 0$ always. Option **(B)**.
+
+### Why not the others
+**(C)** drops y. **(A)**, **(D)** no.
+
+```remember
+**Test the one case where the NOR is 1.** That is all it takes.
 ```
-
-**Answer: (B).** *(Our solution from our reading of the figure; GATE 2026 key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2026-45', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The digital circuit shown has 3 inputs (x, y, and z). The simplified logical expression for the output (OUT) is:'), stem_md = 'The digital circuit shown has 3 inputs (x, y, and z).
@@ -3471,21 +3514,20 @@ $\text{OUT} = \bar x\bar y\bar z\,(x\bar y + \bar yz) = 0$
 ![A 3-input NOR gate gets x, y and z. A NOT gate makes y-bar. One AND gate gets y-bar and x; a second AND gate gets y-bar and z; an OR gate combines the two AND outputs. A final AND gate combines the NOR output and the OR output to give OUT.](fig:q-gate2026-45)
 
 The simplified logical expression for the output (OUT) is:
-', solution_md = '**Idea used:** an AND output can be 1 only when every input is 1 (see *Logic gates → The basic gates*).
+', solution_md = '**Answer: (B) 0.**
 
-```example Working
-:::given NOR output $\bar x\bar y\bar z$; OR output $x\bar y + \bar yz$
-:::find OUT
-:::step The NOR output is 1 only for $x = y = z = 0$.
-$\bar x\bar y\bar z$
-:::step At $x = y = z = 0$ the OR branch is $0 \cdot 1 + 1 \cdot 0$.
-$0$
-:::step So the final AND never has both inputs 1.
-$\text{OUT} = \bar x\bar y\bar z\,(x\bar y + \bar yz) = 0$
-:::answer $\ans{\text{OUT} = 0}$
+### The idea
+An AND needs both inputs at 1. The NOR is 1 only when x, y, z are all 0. But then the other branch has nothing.
+
+### This question
+$\bar x\bar y\bar z\cdot\bar y(x+z) = 0$ always. Option **(B)**.
+
+### Why not the others
+**(C)** drops y. **(A)**, **(D)** no.
+
+```remember
+**Test the one case where the NOR is 1.** That is all it takes.
 ```
-
-**Answer: (B).** *(Our solution from our reading of the figure; GATE 2026 key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2026-45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '45', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3646,39 +3688,39 @@ Find the letter that appears both plain and with a bar (here $C$). Its two partn
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The Boolean expression $\overline{(a + \bar b + c + \bar d) + (b + \bar c)}$ simplifies to', 'The Boolean expression $\overline{(a + \bar b + c + \bar d) + (b + \bar c)}$ simplifies to
-', '**Idea used:** $x + \bar x = 1$ and $1 + \text{anything} = 1$ (see *Boolean algebra → Laws of Boolean algebra*).
+', '**Answer: (D) 0.**
 
-```example Working
-:::given $\overline{a + \bar b + c + \bar d + b + \bar c}$
-:::find simplest form
-:::step Inside the bar there are $b$ and $\bar b$.
-$\bar b + b = 1$
-:::step So the whole OR is 1.
-$\bar 1 = 0$
-:::answer $\ans{0}$
+### The idea
+Look for a pair of opposites: b and $\bar b$ are both in the sum. So the sum is 1.
+
+### This question
+$\overline1 = 0$. Option **(D)**.
+
+### Why not the others
+- **(A) 1** forgets the bar on top. The great trap.
+- **(B)**, **(C)** no.
+
+```remember
+**x + x̄ = 1, and 1 + anything = 1.**
 ```
-
-(A) forgets the bar on top.
-
-**Answer: (D).** *(Official GATE 2016 key.)*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2016-s2-q26', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The Boolean expression $\overline{(a + \bar b + c + \bar d) + (b + \bar c)}$ simplifies to'), stem_md = 'The Boolean expression $\overline{(a + \bar b + c + \bar d) + (b + \bar c)}$ simplifies to
-', solution_md = '**Idea used:** $x + \bar x = 1$ and $1 + \text{anything} = 1$ (see *Boolean algebra → Laws of Boolean algebra*).
+', solution_md = '**Answer: (D) 0.**
 
-```example Working
-:::given $\overline{a + \bar b + c + \bar d + b + \bar c}$
-:::find simplest form
-:::step Inside the bar there are $b$ and $\bar b$.
-$\bar b + b = 1$
-:::step So the whole OR is 1.
-$\bar 1 = 0$
-:::answer $\ans{0}$
+### The idea
+Look for a pair of opposites: b and $\bar b$ are both in the sum. So the sum is 1.
+
+### This question
+$\overline1 = 0$. Option **(D)**.
+
+### Why not the others
+- **(A) 1** forgets the bar on top. The great trap.
+- **(B)**, **(C)** no.
+
+```remember
+**x + x̄ = 1, and 1 + anything = 1.**
 ```
-
-(A) forgets the bar on top.
-
-**Answer: (D).** *(Official GATE 2016 key.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q26', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -4105,45 +4147,41 @@ Test with $x = 1, y = 0$: $f = 0$.
     VALUES (subj, tid, 'NUMERICAL', 'A Boolean function is given as $$f = (\bar u + \bar v + \bar w + \bar x)\cdot(\bar u + \bar v + \bar w + x)\cdot(\bar u + v + \bar w + \bar x)\cdot(\bar u +...', 'A Boolean function is given as
 $$f = (\bar u + \bar v + \bar w + \bar x)\cdot(\bar u + \bar v + \bar w + x)\cdot(\bar u + v + \bar w + \bar x)\cdot(\bar u + v + \bar w + x)$$
 The simplified form of this function is represented by
-', '**Idea used:** $(P + x)(P + \bar x) = P$ (see *Boolean algebra → Laws of Boolean algebra*: $A + BC = (A + B)(A + C)$ with $B\bar B = 0$).
+', '**Answer: (A) OR gate with $\bar u$ and $\bar w$.**
 
-```example Working
-:::given four sum terms, all containing $\bar u + \bar w$
-:::find simplest form
-:::step First two factors: same except $x$ and $\bar x$.
-$(\bar u + \bar v + \bar w)$
-:::step Last two factors likewise.
-$(\bar u + v + \bar w)$
-:::step Now they differ only in $v$ and $\bar v$.
-$\bar u + \bar w$
-:::answer $\ans{f = \bar u + \bar w}$
+### The idea
+All four brackets hold $\bar u+\bar w$. v and x appear in every combination: so they do not matter.
+
+### This question
+$f = \bar u+\bar w$: option **(A)**.
+
+### Why not the others
+- **(B)** without the bars. The great trap.
+- **(C)**, **(D)** keep what cancels.
+
+```remember
+$(P+x)(P+\bar x) = P$.
 ```
-
-That is an OR gate fed with $\bar u$ and $\bar w$.
-
-**Answer: (A).** *(Our solution; GATE 2025 key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2025-37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A Boolean function is given as $$f = (\bar u + \bar v + \bar w + \bar x)\cdot(\bar u + \bar v + \bar w + x)\cdot(\bar u + v + \bar w + \bar x)\cdot(\bar u +...'), stem_md = 'A Boolean function is given as
 $$f = (\bar u + \bar v + \bar w + \bar x)\cdot(\bar u + \bar v + \bar w + x)\cdot(\bar u + v + \bar w + \bar x)\cdot(\bar u + v + \bar w + x)$$
 The simplified form of this function is represented by
-', solution_md = '**Idea used:** $(P + x)(P + \bar x) = P$ (see *Boolean algebra → Laws of Boolean algebra*: $A + BC = (A + B)(A + C)$ with $B\bar B = 0$).
+', solution_md = '**Answer: (A) OR gate with $\bar u$ and $\bar w$.**
 
-```example Working
-:::given four sum terms, all containing $\bar u + \bar w$
-:::find simplest form
-:::step First two factors: same except $x$ and $\bar x$.
-$(\bar u + \bar v + \bar w)$
-:::step Last two factors likewise.
-$(\bar u + v + \bar w)$
-:::step Now they differ only in $v$ and $\bar v$.
-$\bar u + \bar w$
-:::answer $\ans{f = \bar u + \bar w}$
+### The idea
+All four brackets hold $\bar u+\bar w$. v and x appear in every combination: so they do not matter.
+
+### This question
+$f = \bar u+\bar w$: option **(A)**.
+
+### Why not the others
+- **(B)** without the bars. The great trap.
+- **(C)**, **(D)** keep what cancels.
+
+```remember
+$(P+x)(P+\bar x) = P$.
 ```
-
-That is an OR gate fed with $\bar u$ and $\bar w$.
-
-**Answer: (A).** *(Our solution; GATE 2025 key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '37', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -4235,21 +4273,41 @@ That is an OR gate fed with $\bar u$ and $\bar w$.
     VALUES (subj, tid, 'NUMERICAL', 'Consider the following Sum of Products expression, F. $$F = ABC + \bar A\bar BC + A\bar BC + \bar ABC + \bar A\bar B\bar C$$ The equivalent Product of Sums...', 'Consider the following Sum of Products expression, F.
 $$F = ABC + \bar A\bar BC + A\bar BC + \bar ABC + \bar A\bar B\bar C$$
 The equivalent Product of Sums expression is
-', '**Idea used:** POS = product of maxterms of the missing minterms (see *Boolean algebra → Canonical forms: minterms and maxterms*, Worked example 3, which is this function).
+', '**Answer: (A) $F = (A + \bar B + C)(\bar A + B + C)(\bar A + \bar B + C)$.**
 
-Minterms present: 7, 1, 5, 3, 0. Missing: 2, 4, 6, giving $M_2 = A + \bar B + C$, $M_4 = \bar A + B + C$, $M_6 = \bar A + \bar B + C$.
+### The idea
+A sum of products lists the ones. A product of sums lists the **zeros**, each turned over.
 
-**Answer: (A).** *(Official GATE 2015 key.)*
+### This question, step by step
+1. Ones: 7, 1, 5, 3, 0. Zeros: 2, 4, 6
+2. 010 → $(A+\bar B+C)$, 100 → $(\bar A+B+C)$, 110 → $(\bar A+\bar B+C)$. Option **(A)**.
+
+### Why not the others
+**(B)**, **(C)**, **(D)** contain zeros at places where F is 1. The great trap: 0 is written straight, 1 with a bar.
+
+```remember
+**Maxterm: 0 → A, 1 → Ā. The other way round from a minterm.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2015-s2-q23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider the following Sum of Products expression, F. $$F = ABC + \bar A\bar BC + A\bar BC + \bar ABC + \bar A\bar B\bar C$$ The equivalent Product of Sums...'), stem_md = 'Consider the following Sum of Products expression, F.
 $$F = ABC + \bar A\bar BC + A\bar BC + \bar ABC + \bar A\bar B\bar C$$
 The equivalent Product of Sums expression is
-', solution_md = '**Idea used:** POS = product of maxterms of the missing minterms (see *Boolean algebra → Canonical forms: minterms and maxterms*, Worked example 3, which is this function).
+', solution_md = '**Answer: (A) $F = (A + \bar B + C)(\bar A + B + C)(\bar A + \bar B + C)$.**
 
-Minterms present: 7, 1, 5, 3, 0. Missing: 2, 4, 6, giving $M_2 = A + \bar B + C$, $M_4 = \bar A + B + C$, $M_6 = \bar A + \bar B + C$.
+### The idea
+A sum of products lists the ones. A product of sums lists the **zeros**, each turned over.
 
-**Answer: (A).** *(Official GATE 2015 key.)*
+### This question, step by step
+1. Ones: 7, 1, 5, 3, 0. Zeros: 2, 4, 6
+2. 010 → $(A+\bar B+C)$, 100 → $(\bar A+B+C)$, 110 → $(\bar A+\bar B+C)$. Option **(A)**.
+
+### Why not the others
+**(B)**, **(C)**, **(D)** contain zeros at places where F is 1. The great trap: 0 is written straight, 1 with a bar.
+
+```remember
+**Maxterm: 0 → A, 1 → Ā. The other way round from a minterm.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s2-q23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q23', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -4277,49 +4335,45 @@ Minterms present: 7, 1, 5, 3, 0. Missing: 2, 4, 6, giving $M_2 = A + \bar B + C$
     VALUES (subj, tid, 'NUMERICAL', 'Simplified form of the Boolean function $$F(P, Q, R, S) = \bar P\bar Q + \bar PQS + P\bar Q\bar R\bar S + P\bar QR\bar S$$ is', 'Simplified form of the Boolean function
 $$F(P, Q, R, S) = \bar P\bar Q + \bar PQS + P\bar Q\bar R\bar S + P\bar QR\bar S$$
 is
-', '**Idea used:** factor, use $A + \bar AB = A + B$, then consensus (see *Boolean algebra → Laws of Boolean algebra*).
+', '**Answer: (A) $\bar PS + \bar Q\bar S$.**
 
-```example Working
-:::given $\bar P\bar Q + \bar PQS + P\bar Q\bar R\bar S + P\bar QR\bar S$
-:::find simplest form
-:::step First two terms: $\bar P(\bar Q + QS)$.
-$\bar P(\bar Q + S) = \bar P\bar Q + \bar PS$
-:::step Last two terms: $P\bar Q\bar S(\bar R + R)$.
-$P\bar Q\bar S$
-:::step So far.
-$F = \bar P\bar Q + \bar PS + P\bar Q\bar S$
-:::step $\bar P\bar Q\bar S + P\bar Q\bar S = \bar Q\bar S$, so $\bar Q\bar S$ is an implicant; and $\bar P\bar Q$ is the consensus of $\bar PS$ and $\bar Q\bar S$.
-$F = \bar PS + \bar Q\bar S$
-:::answer $\ans{\bar PS + \bar Q\bar S}$
+### The idea
+Simplify step by step, or put it in a map.
+
+### This question, step by step
+1. Last two: $P\bar Q\bar S$
+2. First two: $\bar P(\bar Q+S)$
+3. $\bar Q\bar S$ joins from both sides; $\bar P\bar Q$ is then covered. Option **(A)**.
+
+### Why not the others
+- **(B)** loses $\bar PQS$. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Test: P=0, Q=1, S=1 must give 1.** Out goes (B).
 ```
-
-Check $P = 0, Q = 0, S = 0$: original $\bar P\bar Q = 1$; answer $0 + 1 = 1$. ✓
-
-**Answer: (A).** *(Our solution; GATE 2024 key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2024-24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Simplified form of the Boolean function $$F(P, Q, R, S) = \bar P\bar Q + \bar PQS + P\bar Q\bar R\bar S + P\bar QR\bar S$$ is'), stem_md = 'Simplified form of the Boolean function
 $$F(P, Q, R, S) = \bar P\bar Q + \bar PQS + P\bar Q\bar R\bar S + P\bar QR\bar S$$
 is
-', solution_md = '**Idea used:** factor, use $A + \bar AB = A + B$, then consensus (see *Boolean algebra → Laws of Boolean algebra*).
+', solution_md = '**Answer: (A) $\bar PS + \bar Q\bar S$.**
 
-```example Working
-:::given $\bar P\bar Q + \bar PQS + P\bar Q\bar R\bar S + P\bar QR\bar S$
-:::find simplest form
-:::step First two terms: $\bar P(\bar Q + QS)$.
-$\bar P(\bar Q + S) = \bar P\bar Q + \bar PS$
-:::step Last two terms: $P\bar Q\bar S(\bar R + R)$.
-$P\bar Q\bar S$
-:::step So far.
-$F = \bar P\bar Q + \bar PS + P\bar Q\bar S$
-:::step $\bar P\bar Q\bar S + P\bar Q\bar S = \bar Q\bar S$, so $\bar Q\bar S$ is an implicant; and $\bar P\bar Q$ is the consensus of $\bar PS$ and $\bar Q\bar S$.
-$F = \bar PS + \bar Q\bar S$
-:::answer $\ans{\bar PS + \bar Q\bar S}$
+### The idea
+Simplify step by step, or put it in a map.
+
+### This question, step by step
+1. Last two: $P\bar Q\bar S$
+2. First two: $\bar P(\bar Q+S)$
+3. $\bar Q\bar S$ joins from both sides; $\bar P\bar Q$ is then covered. Option **(A)**.
+
+### Why not the others
+- **(B)** loses $\bar PQS$. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Test: P=0, Q=1, S=1 must give 1.** Out goes (B).
 ```
-
-Check $P = 0, Q = 0, S = 0$: original $\bar P\bar Q = 1$; answer $0 + 1 = 1$. ✓
-
-**Answer: (A).** *(Our solution; GATE 2024 key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -4507,19 +4561,21 @@ All the other options give the right function, but they contain single cells suc
 | **1** | 0 | 0 | 1 | 0 |
 
 A minimized form of the function F is
-', '**Idea used:** largest groups (see *Karnaugh maps → The Karnaugh map*).
+', '**Answer: (B) $F = \bar X\bar Y + YZ$.**
 
-```example Working
-:::given 1s at $X = 0$: YZ = 00, 01, 11; at $X = 1$: YZ = 11
-:::find minimal SOP
-:::step Row $X = 0$, columns 00 and 01 ($Y = 0$).
-$\bar X\bar Y$
-:::step Column 11 in both rows ($Y = 1, Z = 1$).
-$YZ$
-:::answer $\ans{F = \bar X\bar Y + YZ}$
+### The idea
+Neighbouring ones in twos; what stays the same in the pair, remains.
+
+### This question
+Top row 00, 01: $\bar X\bar Y$. Column 11: $YZ$. Option **(B)**.
+
+### Why not the others
+- **(A)** Y without the bar. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Column order 00, 01, 11, 10.** Only one bit changes at a time.
 ```
-
-**Answer: (B).** *(Our solution; GATE 2010 key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-52', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The following Karnaugh map represents a function F. | X \ YZ | 00 | 01 | 11 | 10 | |---|---|---|---|---| | 0 | 1 | 1 | 1 | 0 | | 1 | 0 | 0 | 1 | 0 | A...'), stem_md = 'The following Karnaugh map represents a function F.
@@ -4530,19 +4586,21 @@ $YZ$
 | **1** | 0 | 0 | 1 | 0 |
 
 A minimized form of the function F is
-', solution_md = '**Idea used:** largest groups (see *Karnaugh maps → The Karnaugh map*).
+', solution_md = '**Answer: (B) $F = \bar X\bar Y + YZ$.**
 
-```example Working
-:::given 1s at $X = 0$: YZ = 00, 01, 11; at $X = 1$: YZ = 11
-:::find minimal SOP
-:::step Row $X = 0$, columns 00 and 01 ($Y = 0$).
-$\bar X\bar Y$
-:::step Column 11 in both rows ($Y = 1, Z = 1$).
-$YZ$
-:::answer $\ans{F = \bar X\bar Y + YZ}$
+### The idea
+Neighbouring ones in twos; what stays the same in the pair, remains.
+
+### This question
+Top row 00, 01: $\bar X\bar Y$. Column 11: $YZ$. Option **(B)**.
+
+### Why not the others
+- **(A)** Y without the bar. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Column order 00, 01, 11, 10.** Only one bit changes at a time.
 ```
-
-**Answer: (B).** *(Our solution; GATE 2010 key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '52', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -4646,21 +4704,22 @@ The four options differ in few brackets.
 | **01** | 1 | 0 | 0 | 1 |
 | **11** | 1 | 0 | 1 | 1 |
 | **10** | 0 | 0 | 0 | 0 |
-', '**Idea used:** edge columns 00 and 10 are neighbours (see *Karnaugh maps → The Karnaugh map*).
+', '**Answer: (D) $B\bar D + ABC$.**
 
-```example Working
-:::given 1s: rows 01 and 11 in columns 00 and 10; and row 11, column 11
-:::find minimal SOP
-:::step Rows 01, 11 ($B = 1$) × columns 00, 10 ($D = 0$): a group of 4.
-$B\bar D$
-:::step The 1 at $ABCD = 1111$ pairs with $1110$ ($A = 1, B = 1, C = 1$).
-$ABC$
-:::answer $\ans{B\bar D + ABC}$
+### The idea
+The left and right edge of the map are neighbours. So the four ones in the outer columns make one group.
+
+### This question, step by step
+1. Rows 01, 11, columns 00, 10: $B\bar D$
+2. 1111 left: pair with its neighbour 1110: $ABC$. Option **(D)**.
+
+### Why not the others
+- **(A)** $BCD$: 0111 is 0. The great trap.
+- **(B)**, **(C)** no.
+
+```remember
+**Overlap is allowed: take the largest group for the leftover one.**
 ```
-
-(A) would also cover $0111$, which is 0.
-
-**Answer: (D).** *(Our solution; GATE 2017 key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2017_1-36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The output expression for the Karnaugh map shown below is | AB \ CD | 00 | 01 | 11 | 10 | |---|---|---|---|---| | 00 | 0 | 0 | 0 | 0 | | 01 | 1 | 0 | 0 | 1...'), stem_md = 'The output expression for the Karnaugh map shown below is
@@ -4671,21 +4730,22 @@ $ABC$
 | **01** | 1 | 0 | 0 | 1 |
 | **11** | 1 | 0 | 1 | 1 |
 | **10** | 0 | 0 | 0 | 0 |
-', solution_md = '**Idea used:** edge columns 00 and 10 are neighbours (see *Karnaugh maps → The Karnaugh map*).
+', solution_md = '**Answer: (D) $B\bar D + ABC$.**
 
-```example Working
-:::given 1s: rows 01 and 11 in columns 00 and 10; and row 11, column 11
-:::find minimal SOP
-:::step Rows 01, 11 ($B = 1$) × columns 00, 10 ($D = 0$): a group of 4.
-$B\bar D$
-:::step The 1 at $ABCD = 1111$ pairs with $1110$ ($A = 1, B = 1, C = 1$).
-$ABC$
-:::answer $\ans{B\bar D + ABC}$
+### The idea
+The left and right edge of the map are neighbours. So the four ones in the outer columns make one group.
+
+### This question, step by step
+1. Rows 01, 11, columns 00, 10: $B\bar D$
+2. 1111 left: pair with its neighbour 1110: $ABC$. Option **(D)**.
+
+### Why not the others
+- **(A)** $BCD$: 0111 is 0. The great trap.
+- **(B)**, **(C)** no.
+
+```remember
+**Overlap is allowed: take the largest group for the leftover one.**
 ```
-
-(A) would also cover $0111$, which is 0.
-
-**Answer: (D).** *(Our solution; GATE 2017 key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2017_1-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '36', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -4713,21 +4773,43 @@ $ABC$
     VALUES (subj, tid, 'NUMERICAL', 'For a 3-input logic circuit shown below, the output Z can be expressed as', 'For a 3-input logic circuit shown below, the output Z can be expressed as
 
 ![A NAND gate gets P and Q-bar (Q through a NOT gate); a second NAND gate gets Q and R; a 3-input NAND gate gets the two NAND outputs and Q, and gives Z.](fig:q-gate2017-2-10)
-', '**Idea used:** De Morgan on the output NAND (see *Logic gates → XOR: parity and special properties*, Worked example 2, which is this circuit).
+', '**Answer: (C) $\bar Q + R$.**
 
-$Z = P\bar Q + \bar Q + QR = \bar Q + QR = \bar Q + R$.
+### The idea
+A NAND turned over is an OR of the inverted inputs.
 
-**Answer: (C).** *(Our solution; GATE 2017 key not in the dump.)*
+### This question, step by step
+1. $Z = P\bar Q+QR+\bar Q$
+2. $\bar Q$ swallows $P\bar Q$; $\bar Q+QR = \bar Q+R$. Option **(C)**.
+
+### Why not the others
+- **(D)** keeps P. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+$\bar Q+QR = \bar Q+R$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2017_2-10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For a 3-input logic circuit shown below, the output Z can be expressed as'), stem_md = 'For a 3-input logic circuit shown below, the output Z can be expressed as
 
 ![A NAND gate gets P and Q-bar (Q through a NOT gate); a second NAND gate gets Q and R; a 3-input NAND gate gets the two NAND outputs and Q, and gives Z.](fig:q-gate2017-2-10)
-', solution_md = '**Idea used:** De Morgan on the output NAND (see *Logic gates → XOR: parity and special properties*, Worked example 2, which is this circuit).
+', solution_md = '**Answer: (C) $\bar Q + R$.**
 
-$Z = P\bar Q + \bar Q + QR = \bar Q + QR = \bar Q + R$.
+### The idea
+A NAND turned over is an OR of the inverted inputs.
 
-**Answer: (C).** *(Our solution; GATE 2017 key not in the dump.)*
+### This question, step by step
+1. $Z = P\bar Q+QR+\bar Q$
+2. $\bar Q$ swallows $P\bar Q$; $\bar Q+QR = \bar Q+R$. Option **(C)**.
+
+### Why not the others
+- **(D)** keeps P. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+$\bar Q+QR = \bar Q+R$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2017_2-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '10', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -4785,19 +4867,39 @@ $Z = P\bar Q + \bar Q + QR = \bar Q + QR = \bar Q + R$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Digital input signals A, B, C with A as the MSB and C as the LSB are used to realize the Boolean function $F = m0 + m2 + m3 + m5 + m7$, where $mi$ denotes...', 'Digital input signals A, B, C with A as the MSB and C as the LSB are used to realize the Boolean function $F = m_0 + m_2 + m_3 + m_5 + m_7$, where $m_i$ denotes the $i^{th}$ minterm. In addition, F has a don''t care for $m_1$. The simplified expression for F is given by
-', '**Idea used:** use the don''t care to make groups of four (see *Karnaugh maps → The Karnaugh map*, Worked example 2, which is this function).
+', '**Answer: (B) $\bar A + C$.**
 
-$\bar A$ covers 0, 1, 2, 3; $C$ covers 1, 3, 5, 7.
+### The idea
+A don''t care may be 1 when it helps. With $m_1$ there are two groups of four.
 
-**Answer: (B).** *(Official GATE 2018 key.)*
+### This question
+0, 1, 2, 3: $\bar A$. 1, 3, 5, 7: $C$. Option **(B)**.
+
+### Why not the others
+- **(A)** without the don''t care. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Don''t care: take it only if a group grows.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2018-37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Digital input signals A, B, C with A as the MSB and C as the LSB are used to realize the Boolean function $F = m0 + m2 + m3 + m5 + m7$, where $mi$ denotes...'), stem_md = 'Digital input signals A, B, C with A as the MSB and C as the LSB are used to realize the Boolean function $F = m_0 + m_2 + m_3 + m_5 + m_7$, where $m_i$ denotes the $i^{th}$ minterm. In addition, F has a don''t care for $m_1$. The simplified expression for F is given by
-', solution_md = '**Idea used:** use the don''t care to make groups of four (see *Karnaugh maps → The Karnaugh map*, Worked example 2, which is this function).
+', solution_md = '**Answer: (B) $\bar A + C$.**
 
-$\bar A$ covers 0, 1, 2, 3; $C$ covers 1, 3, 5, 7.
+### The idea
+A don''t care may be 1 when it helps. With $m_1$ there are two groups of four.
 
-**Answer: (B).** *(Official GATE 2018 key.)*
+### This question
+0, 1, 2, 3: $\bar A$. 1, 3, 5, 7: $C$. Option **(B)**.
+
+### Why not the others
+- **(A)** without the don''t care. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Don''t care: take it only if a group grows.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2018-37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '37', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -4830,19 +4932,21 @@ $\bar A$ covers 0, 1, 2, 3; $C$ covers 1, 3, 5, 7.
 | **01** | 1 | 1 | 1 | 1 |
 | **11** | 1 | 1 | 1 | 1 |
 | **10** | 0 | 0 | 0 | 0 |
-', '**Idea used:** the two middle rows (RS = 01, 11) are a group of 8 (see *Karnaugh maps → The Karnaugh map*).
+', '**Answer: (A) $Q\bar R + S$.**
 
-```example Working
-:::given rows RS = 01 and 11 all 1; row 00 has 1s at PQ = 01, 11
-:::find minimal SOP
-:::step Rows 01 and 11: $S = 1$.
-$S$
-:::step In row 00, PQ = 01 and 11 ($Q = 1$) pair with row 01 below: group $Q = 1$, $R = 0$.
-$Q\bar R$
-:::answer $\ans{Q\bar R + S}$
+### The idea
+First the biggest block: both middle rows are full: S. Then the two ones left above.
+
+### This question
+P Q = 01, 11 in rows 00 and 01: $Q\bar R$. Option **(A)**.
+
+### Why not the others
+- **(C)** R without the bar. The great trap: the top rows are R = 0.
+- **(B)**, **(D)** $\bar S$.
+
+```remember
+**Check the axes: here RS runs downwards.**
 ```
-
-**Answer: (A).** *(Our solution; GATE 2019 key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2019-35', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The output expression for the Karnaugh map shown below is | RS \ PQ | 00 | 01 | 11 | 10 | |---|---|---|---|---| | 00 | 0 | 1 | 1 | 0 | | 01 | 1 | 1 | 1 | 1...'), stem_md = 'The output expression for the Karnaugh map shown below is
@@ -4853,19 +4957,21 @@ $Q\bar R$
 | **01** | 1 | 1 | 1 | 1 |
 | **11** | 1 | 1 | 1 | 1 |
 | **10** | 0 | 0 | 0 | 0 |
-', solution_md = '**Idea used:** the two middle rows (RS = 01, 11) are a group of 8 (see *Karnaugh maps → The Karnaugh map*).
+', solution_md = '**Answer: (A) $Q\bar R + S$.**
 
-```example Working
-:::given rows RS = 01 and 11 all 1; row 00 has 1s at PQ = 01, 11
-:::find minimal SOP
-:::step Rows 01 and 11: $S = 1$.
-$S$
-:::step In row 00, PQ = 01 and 11 ($Q = 1$) pair with row 01 below: group $Q = 1$, $R = 0$.
-$Q\bar R$
-:::answer $\ans{Q\bar R + S}$
+### The idea
+First the biggest block: both middle rows are full: S. Then the two ones left above.
+
+### This question
+P Q = 01, 11 in rows 00 and 01: $Q\bar R$. Option **(A)**.
+
+### Why not the others
+- **(C)** R without the bar. The great trap: the top rows are R = 0.
+- **(B)**, **(D)** $\bar S$.
+
+```remember
+**Check the axes: here RS runs downwards.**
 ```
-
-**Answer: (A).** *(Our solution; GATE 2019 key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2019-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '35', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -9768,16 +9874,21 @@ Option **(B)**.
 Nothing is fed back from the latch outputs to the first two gates.)
 
 In this circuit, the race around
-', '**Idea:** Race around happens in a **JK** flip-flop with J = K = 1 and a long clock pulse, because the outputs are fed **back** to the input gates and the output toggles again and again.
+', '**Answer: (A) does not occur.**
 
-**Steps:**
-1. Here the input gates see only A, B and CLK; the outputs are **not** fed back to them.
-2. So this is a clocked (gated) **SR latch**. With CLK = 1 and A = B = 1 it reaches the forbidden state (both outputs 1), but it does not toggle repeatedly.
-3. Race around does not occur: option **A**.
+### The idea
+Racing around needs a way back: output to input, as in the JK. Here nothing comes back: a plain clocked SR latch.
 
-**Trap:** Option C confuses the forbidden state of SR (S = R = 1) with race around of JK (J = K = 1).
+### This question
+Option **(A)**.
 
-**Also remember:** cures for race around: edge triggering, master-slave JK, or a clock pulse shorter than the propagation delay.
+### Why not the others
+- **(C)** A = B = 1: a forbidden state, but no race. The great trap.
+- **(B)**, **(D)** the latch rests.
+
+```remember
+**Race around: only JK, J = K = 1, long clock.** Cure: master-slave.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2012-20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the given circuit. (In words: two NAND gates take (A, CLK) and (B, CLK); their outputs drive a latch made of two cross-coupled NAND gates. Nothing...'), stem_md = 'Consider the given circuit.
@@ -9788,16 +9899,21 @@ In this circuit, the race around
 Nothing is fed back from the latch outputs to the first two gates.)
 
 In this circuit, the race around
-', solution_md = '**Idea:** Race around happens in a **JK** flip-flop with J = K = 1 and a long clock pulse, because the outputs are fed **back** to the input gates and the output toggles again and again.
+', solution_md = '**Answer: (A) does not occur.**
 
-**Steps:**
-1. Here the input gates see only A, B and CLK; the outputs are **not** fed back to them.
-2. So this is a clocked (gated) **SR latch**. With CLK = 1 and A = B = 1 it reaches the forbidden state (both outputs 1), but it does not toggle repeatedly.
-3. Race around does not occur: option **A**.
+### The idea
+Racing around needs a way back: output to input, as in the JK. Here nothing comes back: a plain clocked SR latch.
 
-**Trap:** Option C confuses the forbidden state of SR (S = R = 1) with race around of JK (J = K = 1).
+### This question
+Option **(A)**.
 
-**Also remember:** cures for race around: edge triggering, master-slave JK, or a clock pulse shorter than the propagation delay.
+### Why not the others
+- **(C)** A = B = 1: a forbidden state, but no race. The great trap.
+- **(B)**, **(D)** the latch rests.
+
+```remember
+**Race around: only JK, J = K = 1, long clock.** Cure: master-slave.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2012-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
