@@ -18305,38 +18305,58 @@ Quality. The great trap is (A).
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A house has eight 50 W lamps, four 75 W fans and a 2 kW geyser. Its connected load is', 'A house has eight 50 W lamps, four 75 W fans and a 2 kW geyser. Its connected load is
-', '**Answer: (C) 3.0 kW.**
+', '**Answer: (B) 2.7 kW.**
 
 ### The idea
-Connected load: read the plates of all appliances and add, whether they are on or not.
+Every appliance has its power written on its plate. The **connected load** of a house is all these plate powers added together, whether the appliance is on or off at the moment. It tells you the most the house *could* take if everything ran at once.
 
-### This question
-Lamps 400 W, fans 300 W, geyser 2000 W: together **2.7 kW**, which is option (B).
+It is not the **maximum demand**, which is the most the house really took at some time. That one is smaller, because nobody runs every lamp, fan and geyser together.
 
-```watchout
-**The key stored for this question, (C) 3.0 kW, looks wrong.** The sum is $8\cdot50+4\cdot75+2000 = 2700$ W. Learn 2.7 kW.
+```formula
+Connected load = sum of the ratings of all appliances
 ```
 
+### This question, step by step
+1. Lamps: $8 \times 50 = 400$ W.
+2. Fans: $4 \times 75 = 300$ W.
+3. Geyser: $2$ kW $= 2000$ W. Change it to watts first, so that all three can be added.
+4. Total: $400 + 300 + 2000 = 2700$ W $= 2.7$ kW.
+
+### Why not the others
+- **(A) 2.4 kW** forgets the fans: $2000 + 400$.
+- **(D) 2.075 kW** counts one fan and no lamps: $2000 + 75$.
+- **(C) 3.0 kW** fits no correct sum. It was marked as the answer here by mistake until 28 December 2026.
+
 ```remember
-**Connected load = sum of the plates. Maximum demand = the most used at once, always less.**
+**Connected load = add every plate, on or off.** Maximum demand is what was really used at the peak, and it is less.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-008', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A house has eight 50 W lamps, four 75 W fans and a 2 kW geyser. Its connected load is'), stem_md = 'A house has eight 50 W lamps, four 75 W fans and a 2 kW geyser. Its connected load is
-', solution_md = '**Answer: (C) 3.0 kW.**
+', solution_md = '**Answer: (B) 2.7 kW.**
 
 ### The idea
-Connected load: read the plates of all appliances and add, whether they are on or not.
+Every appliance has its power written on its plate. The **connected load** of a house is all these plate powers added together, whether the appliance is on or off at the moment. It tells you the most the house *could* take if everything ran at once.
 
-### This question
-Lamps 400 W, fans 300 W, geyser 2000 W: together **2.7 kW**, which is option (B).
+It is not the **maximum demand**, which is the most the house really took at some time. That one is smaller, because nobody runs every lamp, fan and geyser together.
 
-```watchout
-**The key stored for this question, (C) 3.0 kW, looks wrong.** The sum is $8\cdot50+4\cdot75+2000 = 2700$ W. Learn 2.7 kW.
+```formula
+Connected load = sum of the ratings of all appliances
 ```
 
+### This question, step by step
+1. Lamps: $8 \times 50 = 400$ W.
+2. Fans: $4 \times 75 = 300$ W.
+3. Geyser: $2$ kW $= 2000$ W. Change it to watts first, so that all three can be added.
+4. Total: $400 + 300 + 2000 = 2700$ W $= 2.7$ kW.
+
+### Why not the others
+- **(A) 2.4 kW** forgets the fans: $2000 + 400$.
+- **(D) 2.075 kW** counts one fan and no lamps: $2000 + 75$.
+- **(C) 3.0 kW** fits no correct sum. It was marked as the answer here by mistake until 28 December 2026.
+
 ```remember
-**Connected load = sum of the plates. Maximum demand = the most used at once, always less.**
+**Connected load = add every plate, on or off.** Maximum demand is what was really used at the peak, and it is less.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -18344,8 +18364,8 @@ Lamps 400 W, fans 300 W, geyser 2000 W: together **2.7 kW**, which is option (B)
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '2.4 kW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '2.7 kW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '3.0 kW', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '2.7 kW', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '3.0 kW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '2.075 kW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
