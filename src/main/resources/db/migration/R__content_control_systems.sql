@@ -18129,45 +18129,43 @@ Same direction: add. One after the other: multiply. Loop: forward ÷ (1 − loop
     VALUES (subj, tid, 'NUMERICAL', 'As shown in the figure, a negative feedback system has an amplifier of gain 100 with ±10% tolerance in the forward path, and an attenuator of value 9/100 in...', 'As shown in the figure, a negative feedback system has an amplifier of gain 100 with ±10% tolerance in the forward path, and an attenuator of value 9/100 in the feedback path. The overall system gain is approximately:
 
 ![Negative feedback loop: forward amplifier 100 ± 10%, feedback attenuator 9/100](fig:q-gate2010-10)
-', '**Idea used:** closed-loop gain $\frac{G}{1 + GH}$ and sensitivity $\frac{1}{1 + GH}$ (see *Effects of feedback → Worked example 1*, the same idea with other numbers).
+', '**Answer: (A) 10 ± 1%.**
 
-```example Working
-:::given $G = 100 \pm 10\%$, $H = 9/100$
-:::find $T$ and its tolerance
-:::step Loop gain.
-$GH = 100 \times 0.09 = 9$
-:::step Overall gain.
-$T = \dfrac{100}{1 + 9} = 10$
-:::step Sensitivity.
-$\dfrac{1}{1 + 9} = 0.1$
-:::step Tolerance of $T$.
-$0.1 \times 10\% = 1\%$
-:::answer $\ans{T = 10 \pm 1\%}$
+### The idea
+Feedback gives away gain and buys calm. Loop gain 9: the gain falls to a tenth, and so does its uncertainty.
+
+### This question, step by step
+1. $\dfrac{100}{1+9} = 10$
+2. $\dfrac{10\%}{10} = 1\%$. Option **(A)**.
+
+### Why not the others
+- **(D) ±10%** thinks the error stays. The great trap.
+- **(B)**, **(C)** no.
+
+```remember
+**Both ÷ (1+GH).** Test: $G = 110$: $\dfrac{110}{10.9} = 10.09$ ✓. The attenuator''s own error would pass on in full.
 ```
-
-**Answer: (A).** *(Our solution; the official key is not in the dump yet.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2010-10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'As shown in the figure, a negative feedback system has an amplifier of gain 100 with ±10% tolerance in the forward path, and an attenuator of value 9/100 in...'), stem_md = 'As shown in the figure, a negative feedback system has an amplifier of gain 100 with ±10% tolerance in the forward path, and an attenuator of value 9/100 in the feedback path. The overall system gain is approximately:
 
 ![Negative feedback loop: forward amplifier 100 ± 10%, feedback attenuator 9/100](fig:q-gate2010-10)
-', solution_md = '**Idea used:** closed-loop gain $\frac{G}{1 + GH}$ and sensitivity $\frac{1}{1 + GH}$ (see *Effects of feedback → Worked example 1*, the same idea with other numbers).
+', solution_md = '**Answer: (A) 10 ± 1%.**
 
-```example Working
-:::given $G = 100 \pm 10\%$, $H = 9/100$
-:::find $T$ and its tolerance
-:::step Loop gain.
-$GH = 100 \times 0.09 = 9$
-:::step Overall gain.
-$T = \dfrac{100}{1 + 9} = 10$
-:::step Sensitivity.
-$\dfrac{1}{1 + 9} = 0.1$
-:::step Tolerance of $T$.
-$0.1 \times 10\% = 1\%$
-:::answer $\ans{T = 10 \pm 1\%}$
+### The idea
+Feedback gives away gain and buys calm. Loop gain 9: the gain falls to a tenth, and so does its uncertainty.
+
+### This question, step by step
+1. $\dfrac{100}{1+9} = 10$
+2. $\dfrac{10\%}{10} = 1\%$. Option **(A)**.
+
+### Why not the others
+- **(D) ±10%** thinks the error stays. The great trap.
+- **(B)**, **(C)** no.
+
+```remember
+**Both ÷ (1+GH).** Test: $G = 110$: $\dfrac{110}{10.9} = 10.09$ ✓. The attenuator''s own error would pass on in full.
 ```
-
-**Answer: (A).** *(Our solution; the official key is not in the dump yet.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2010-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '10', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -18415,39 +18413,41 @@ $S = \dfrac{1}{1+GH}$: small. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A negative feedback system has a forward path gain of 18 and a feedback path gain of 0.15. What is the overall gain of the system?', 'A negative feedback system has a forward path gain of 18 and a feedback path gain of 0.15. What is the overall gain of the system?
-', '**Idea used:** $T = \dfrac{G}{1 + GH}$ (see *Block diagram reduction → The three basic rules*).
+', '**Answer: (A) 4.86.**
 
-```example Working
-:::given $G = \given{18}$, $H = \given{0.15}$
-:::find $T$
-:::step Loop gain.
-$GH = 18 \times 0.15 = 2.7$
-:::step Divide.
-$T = \dfrac{18}{1 + 2.7} = \dfrac{18}{3.7}$
-:::step Without a calculator: $3.7 \times 5 = 18.5$, a little more than 18, so $T$ is a little less than 5.
-$T \approx 4.86$
-:::answer $\ans{T \approx 4.86}$
+### The idea
+Feedback divides the gain by *1 + what goes once round the loop*.
+
+### This question, step by step
+1. Round the loop: $18\times0.15 = 2.7$
+2. $\dfrac{18}{3.7} = 4.86$. Option **(A)**.
+
+### Why not the others
+- **(B) 10.66** near $\dfrac{18}{1.7}$: takes off 1 instead of adding. The great trap: that is positive feedback.
+- **(C)**, **(D)** slips.
+
+```remember
+**Fence:** large gain → about $\dfrac1H = 6.7$; the true value lies a bit below. So (B) is out at once.
 ```
-
-**Answer: (A).** *(Our solution; check with the UPSC key when available.)*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2023-73', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A negative feedback system has a forward path gain of 18 and a feedback path gain of 0.15. What is the overall gain of the system?'), stem_md = 'A negative feedback system has a forward path gain of 18 and a feedback path gain of 0.15. What is the overall gain of the system?
-', solution_md = '**Idea used:** $T = \dfrac{G}{1 + GH}$ (see *Block diagram reduction → The three basic rules*).
+', solution_md = '**Answer: (A) 4.86.**
 
-```example Working
-:::given $G = \given{18}$, $H = \given{0.15}$
-:::find $T$
-:::step Loop gain.
-$GH = 18 \times 0.15 = 2.7$
-:::step Divide.
-$T = \dfrac{18}{1 + 2.7} = \dfrac{18}{3.7}$
-:::step Without a calculator: $3.7 \times 5 = 18.5$, a little more than 18, so $T$ is a little less than 5.
-$T \approx 4.86$
-:::answer $\ans{T \approx 4.86}$
+### The idea
+Feedback divides the gain by *1 + what goes once round the loop*.
+
+### This question, step by step
+1. Round the loop: $18\times0.15 = 2.7$
+2. $\dfrac{18}{3.7} = 4.86$. Option **(A)**.
+
+### Why not the others
+- **(B) 10.66** near $\dfrac{18}{1.7}$: takes off 1 instead of adding. The great trap: that is positive feedback.
+- **(C)**, **(D)** slips.
+
+```remember
+**Fence:** large gain → about $\dfrac1H = 6.7$; the true value lies a bit below. So (B) is out at once.
 ```
-
-**Answer: (A).** *(Our solution; check with the UPSC key when available.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2023-73', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2023'), '73', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -18565,11 +18565,21 @@ Option **(B)**.
 *(a) Coupled tank: liquid flows into the first tank (head $h_1$); a pipe at the bottom carries it to the second tank (head $h_2$), which drains through an outlet pipe.*
 
 ![(b) Electrical equivalent: a current source feeding element A from the top line to the bottom line, then element B in the top line, then element C from the top line to the bottom line, then element D in the top line to the end](fig:q-gate2010-12)
-', '**Idea used:** tank = capacitance (stores, drawn to ground); pipe or valve = resistance (restricts flow, drawn in series) (see *Mechanical systems and electrical analogies → Liquid-level and thermal systems*).
+', '**Answer: (D) A, C are capacitances and B, D resistances.**
 
-The inflow is the current source. Tank 1 stores liquid: A (to ground). The connecting pipe restricts flow between the tanks: B (in series). Tank 2: C (to ground). The outlet pipe: D (in series).
+### The idea
+A tank **stores** water like a capacitor stores charge; level = voltage. A pipe **hinders** the flow like a resistor.
 
-**Answer: (D).** *(Our solution; the official key is not in the dump yet.)*
+### This question
+Tank 1 (A, to ground), pipe (B, in the line), tank 2 (C, to ground), outlet (D). Option **(D)**.
+
+### Why not the others
+- **(B)** exchanged. The great trap.
+- **(A)**, **(C)** two tanks beside each other: does not fit the order.
+
+```remember
+**Flow = current, level = voltage, tank = C, pipe = R.** Temperature works the same way: heat capacity and insulation.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2010-12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If the electrical circuit of figure (b) is an equivalent of the coupled tank system of figure (a), then (a) Coupled tank: liquid flows into the first tank...'), stem_md = 'If the electrical circuit of figure (b) is an equivalent of the coupled tank system of figure (a), then
@@ -18577,11 +18587,21 @@ The inflow is the current source. Tank 1 stores liquid: A (to ground). The conne
 *(a) Coupled tank: liquid flows into the first tank (head $h_1$); a pipe at the bottom carries it to the second tank (head $h_2$), which drains through an outlet pipe.*
 
 ![(b) Electrical equivalent: a current source feeding element A from the top line to the bottom line, then element B in the top line, then element C from the top line to the bottom line, then element D in the top line to the end](fig:q-gate2010-12)
-', solution_md = '**Idea used:** tank = capacitance (stores, drawn to ground); pipe or valve = resistance (restricts flow, drawn in series) (see *Mechanical systems and electrical analogies → Liquid-level and thermal systems*).
+', solution_md = '**Answer: (D) A, C are capacitances and B, D resistances.**
 
-The inflow is the current source. Tank 1 stores liquid: A (to ground). The connecting pipe restricts flow between the tanks: B (in series). Tank 2: C (to ground). The outlet pipe: D (in series).
+### The idea
+A tank **stores** water like a capacitor stores charge; level = voltage. A pipe **hinders** the flow like a resistor.
 
-**Answer: (D).** *(Our solution; the official key is not in the dump yet.)*
+### This question
+Tank 1 (A, to ground), pipe (B, in the line), tank 2 (C, to ground), outlet (D). Option **(D)**.
+
+### Why not the others
+- **(B)** exchanged. The great trap.
+- **(A)**, **(C)** two tanks beside each other: does not fit the order.
+
+```remember
+**Flow = current, level = voltage, tank = C, pipe = R.** Temperature works the same way: heat capacity and insulation.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2010-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22061,23 +22081,39 @@ Steady-state error asks: *what is the input at $t\to\infty$?* **Any pulse that e
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The closed-loop transfer function of a unity feedback system is $T(s) = \dfrac{4}{s^2+0.4s+4}$. The steady state error due to a unit step input is', 'The closed-loop transfer function of a unity feedback system is $T(s) = \dfrac{4}{s^2+0.4s+4}$. The steady state error due to a unit step input is
-', '**Idea:** For unity feedback, $e_{ss} = 1 - T(0)$ for a unit step.
+', '**Answer: (A) 0.**
 
-**Steps:** $T(0) = 4/4 = 1$, so $e_{ss} = $ **0**.
+### The idea
+Error = wanted − got. In the end one gets $T(0)$. Here $\dfrac44 = 1$: just what was wanted.
 
-**Trap:** The low damping (0.1) affects overshoot, not steady state.
+### This question
+$1-1 = 0$. Option **(A)**.
 
-**Also remember:** $T(0) = 1$ means the open loop is type 1 or higher.
+### Why not the others
+- **(B) 0.1** is the damping ratio. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Unity feedback: error to a step = 1 − T(0).** Open loop: $\dfrac{4}{s(s+0.4)}$: an integrator, type 1 ✓.
+```
 ', 'READY', 'NAT', 0, 0, 1, 'UNVERIFIED', 'gate-2014-s2-17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The closed-loop transfer function of a unity feedback system is $T(s) = \dfrac{4}{s^2+0.4s+4}$. The steady state error due to a unit step input is'), stem_md = 'The closed-loop transfer function of a unity feedback system is $T(s) = \dfrac{4}{s^2+0.4s+4}$. The steady state error due to a unit step input is
-', solution_md = '**Idea:** For unity feedback, $e_{ss} = 1 - T(0)$ for a unit step.
+', solution_md = '**Answer: (A) 0.**
 
-**Steps:** $T(0) = 4/4 = 1$, so $e_{ss} = $ **0**.
+### The idea
+Error = wanted − got. In the end one gets $T(0)$. Here $\dfrac44 = 1$: just what was wanted.
 
-**Trap:** The low damping (0.1) affects overshoot, not steady state.
+### This question
+$1-1 = 0$. Option **(A)**.
 
-**Also remember:** $T(0) = 1$ means the open loop is type 1 or higher.
+### Why not the others
+- **(B) 0.1** is the damping ratio. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Unity feedback: error to a step = 1 − T(0).** Open loop: $\dfrac{4}{s(s+0.4)}$: an integrator, type 1 ✓.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0, nat_max = 0, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s2-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22425,23 +22461,41 @@ $\zeta = \dfrac{b}{2\sqrt c}$. **Two equal real roots = critical.** Start with t
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Consider the standard second-order system $\dfrac{\omegan^2}{s^2+2\zeta\omegan s+\omegan^2}$ whose poles have negative real parts. $\theta$ is the angle...', 'Consider the standard second-order system $\dfrac{\omega_n^2}{s^2+2\zeta\omega_n s+\omega_n^2}$ whose poles have negative real parts. $\theta$ is the angle that a pole makes with the negative real axis. System 1: $\omega_n = 3$ rad/s and $\theta = 60^\circ$. System 2: $\omega_n = 1$ rad/s and $\theta = 70^\circ$. Which one of the following statements is correct?
-', '**Idea:** $T_s = 4/(\zeta\omega_n)$ and $\zeta\omega_n = \omega_n\cos\theta$ (real part of the pole).
+', '**Answer: (B) Settling time of System 2 is more than that of System 1.**
 
-**Steps:** System 1: $3\cos60^\circ = 1.5$; System 2: $\cos70^\circ = 0.34$. Smaller real part, slower decay: **System 2 settles later**.
+### The idea
+How fast it dies is told by the **real part** alone: distance × cos of the angle.
 
-**Trap:** Comparing angles alone.
+### This question, step by step
+1. System 1: $3\cos60° = 1.5$
+2. System 2: $1\cos70° = 0.34$. Slower. Option **(B)**.
 
-**Also remember:** angle sets overshoot ($\zeta = \cos\theta$); real part sets settling time.
+### Why not the others
+- **(A)** turned round. **(C)** no.
+- **(D)** *not enough data*: the great trap: $\omega_n$ and θ are quite enough.
+
+```remember
+$T_s\approx\dfrac{4}{\text{real part}}$: 2.7 s and 11.7 s. Near the axis = lazy.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2024-21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider the standard second-order system $\dfrac{\omegan^2}{s^2+2\zeta\omegan s+\omegan^2}$ whose poles have negative real parts. $\theta$ is the angle...'), stem_md = 'Consider the standard second-order system $\dfrac{\omega_n^2}{s^2+2\zeta\omega_n s+\omega_n^2}$ whose poles have negative real parts. $\theta$ is the angle that a pole makes with the negative real axis. System 1: $\omega_n = 3$ rad/s and $\theta = 60^\circ$. System 2: $\omega_n = 1$ rad/s and $\theta = 70^\circ$. Which one of the following statements is correct?
-', solution_md = '**Idea:** $T_s = 4/(\zeta\omega_n)$ and $\zeta\omega_n = \omega_n\cos\theta$ (real part of the pole).
+', solution_md = '**Answer: (B) Settling time of System 2 is more than that of System 1.**
 
-**Steps:** System 1: $3\cos60^\circ = 1.5$; System 2: $\cos70^\circ = 0.34$. Smaller real part, slower decay: **System 2 settles later**.
+### The idea
+How fast it dies is told by the **real part** alone: distance × cos of the angle.
 
-**Trap:** Comparing angles alone.
+### This question, step by step
+1. System 1: $3\cos60° = 1.5$
+2. System 2: $1\cos70° = 0.34$. Slower. Option **(B)**.
 
-**Also remember:** angle sets overshoot ($\zeta = \cos\theta$); real part sets settling time.
+### Why not the others
+- **(A)** turned round. **(C)** no.
+- **(D)** *not enough data*: the great trap: $\omega_n$ and θ are quite enough.
+
+```remember
+$T_s\approx\dfrac{4}{\text{real part}}$: 2.7 s and 11.7 s. Near the axis = lazy.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2024-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '21', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22467,23 +22521,41 @@ $\zeta = \dfrac{b}{2\sqrt c}$. **Two equal real roots = critical.** Start with t
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A system is a cascade of $\dfrac{1}{s+1}$ and $\dfrac{s+40}{s+20}$. Neglecting the faster component of the transient response, which one of the following is...', 'A system is a cascade of $\dfrac{1}{s+1}$ and $\dfrac{s+40}{s+20}$. Neglecting the faster component of the transient response, which one of the following is a first-order pole-only approximation such that the steady-state values of the unit step responses of the original and the approximated systems are the same?
-', '**Idea:** Keep the slow (dominant) pole at −1 and keep the same DC gain.
+', '**Answer: (B) $\dfrac{2}{s+1}$.**
 
-**Steps:** DC gain $= 1\times40/20 = 2$. So **$\dfrac{2}{s+1}$**.
+### The idea
+Two poles: −1 (slow) and −20 (fast). The fast part is over before the slow one has really begun: so forget it, but keep its **effect on the end value**.
 
-**Trap:** $\dfrac{1}{s+1}$ drops the gain of the fast part.
+### This question, step by step
+1. DC gain: $1\times\dfrac{40}{20} = 2$
+2. Slow pole stays: $\dfrac{2}{s+1}$. Option **(B)**.
 
-**Also remember:** a pole is dominant when the others are about 5 times or more farther from the axis.
+### Why not the others
+- **(A)** drops the gain 2. The great trap.
+- **(C)**, **(D)** keep the fast pole.
+
+```remember
+**Dominant = nearest to the axis.** Rule of thumb: 5 times farther away may be dropped. Always put the bracket as $\left(1+\frac s{20}\right)$ first.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2024-22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A system is a cascade of $\dfrac{1}{s+1}$ and $\dfrac{s+40}{s+20}$. Neglecting the faster component of the transient response, which one of the following is...'), stem_md = 'A system is a cascade of $\dfrac{1}{s+1}$ and $\dfrac{s+40}{s+20}$. Neglecting the faster component of the transient response, which one of the following is a first-order pole-only approximation such that the steady-state values of the unit step responses of the original and the approximated systems are the same?
-', solution_md = '**Idea:** Keep the slow (dominant) pole at −1 and keep the same DC gain.
+', solution_md = '**Answer: (B) $\dfrac{2}{s+1}$.**
 
-**Steps:** DC gain $= 1\times40/20 = 2$. So **$\dfrac{2}{s+1}$**.
+### The idea
+Two poles: −1 (slow) and −20 (fast). The fast part is over before the slow one has really begun: so forget it, but keep its **effect on the end value**.
 
-**Trap:** $\dfrac{1}{s+1}$ drops the gain of the fast part.
+### This question, step by step
+1. DC gain: $1\times\dfrac{40}{20} = 2$
+2. Slow pole stays: $\dfrac{2}{s+1}$. Option **(B)**.
 
-**Also remember:** a pole is dominant when the others are about 5 times or more farther from the axis.
+### Why not the others
+- **(A)** drops the gain 2. The great trap.
+- **(C)**, **(D)** keep the fast pole.
+
+```remember
+**Dominant = nearest to the axis.** Rule of thumb: 5 times farther away may be dropped. Always put the bracket as $\left(1+\frac s{20}\right)$ first.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2024-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '22', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22760,23 +22832,41 @@ Rise 2.2, settle 4 (times the time constant). Pole at $-a$: time constant $1/a$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The closed loop transfer function of a control system is $\dfrac{C(s)}{R(s)} = \dfrac{2(s-1)}{(s+2)(s+1)}$. For a unit step input the output is', 'The closed loop transfer function of a control system is $\dfrac{C(s)}{R(s)} = \dfrac{2(s-1)}{(s+2)(s+1)}$. For a unit step input the output is
-', '**Idea:** Partial fractions of $\dfrac{2(s-1)}{s(s+1)(s+2)}$.
+', '**Answer: (A) $-3e^{-2t} + 4e^{-t} - 1$.**
 
-**Steps:** At $s=0$: $-1$. At $s=-1$: $\frac{2(-2)}{(-1)(1)} = 4$. At $s=-2$: $\frac{2(-3)}{(-2)(-1)} = -3$. So **$-3e^{-2t} + 4e^{-t} - 1$**.
+### The idea
+Do not calculate all: check the ends. End value: put $s=0$. Start value: must be 0, for the bottom has a higher power than the top.
 
-**Trap:** Quick check: the final value $T(0) = -1$ (a negative step); only option A ends at −1.
+### This question, step by step
+1. $T(0) = \dfrac{-2}{2} = -1$: ends at −1. B is out
+2. Start of (A): $-3+4-1 = 0$ ✓. Option **(A)**.
 
-**Also remember:** the zero at $s = +1$ makes the response start in the wrong direction (non-minimum phase).
+### Why not the others
+- **(B)** ends at +1. The great trap: forgets the sign of the zero.
+- **(C)**, **(D)** poles −1 and −2 are healthy: neither zero nor infinity.
+
+```remember
+**Zero at +1 (right): the answer runs the other way first** (here it climbs, then falls to −1).
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1995-1-2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The closed loop transfer function of a control system is $\dfrac{C(s)}{R(s)} = \dfrac{2(s-1)}{(s+2)(s+1)}$. For a unit step input the output is'), stem_md = 'The closed loop transfer function of a control system is $\dfrac{C(s)}{R(s)} = \dfrac{2(s-1)}{(s+2)(s+1)}$. For a unit step input the output is
-', solution_md = '**Idea:** Partial fractions of $\dfrac{2(s-1)}{s(s+1)(s+2)}$.
+', solution_md = '**Answer: (A) $-3e^{-2t} + 4e^{-t} - 1$.**
 
-**Steps:** At $s=0$: $-1$. At $s=-1$: $\frac{2(-2)}{(-1)(1)} = 4$. At $s=-2$: $\frac{2(-3)}{(-2)(-1)} = -3$. So **$-3e^{-2t} + 4e^{-t} - 1$**.
+### The idea
+Do not calculate all: check the ends. End value: put $s=0$. Start value: must be 0, for the bottom has a higher power than the top.
 
-**Trap:** Quick check: the final value $T(0) = -1$ (a negative step); only option A ends at −1.
+### This question, step by step
+1. $T(0) = \dfrac{-2}{2} = -1$: ends at −1. B is out
+2. Start of (A): $-3+4-1 = 0$ ✓. Option **(A)**.
 
-**Also remember:** the zero at $s = +1$ makes the response start in the wrong direction (non-minimum phase).
+### Why not the others
+- **(B)** ends at +1. The great trap: forgets the sign of the zero.
+- **(C)**, **(D)** poles −1 and −2 are healthy: neither zero nor infinity.
+
+```remember
+**Zero at +1 (right): the answer runs the other way first** (here it climbs, then falls to −1).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1995-1-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '1.2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22872,23 +22962,39 @@ Step (0) and type 1: $1>0$ → zero. Option **(A)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A control system is defined by $\dfrac{d^2x}{dt^2} + 6\dfrac{dx}{dt} + 5x = 12(1 - e^{-2t})$. The response of the system as $t \to \infty$ is', 'A control system is defined by $\dfrac{d^2x}{dt^2} + 6\dfrac{dx}{dt} + 5x = 12(1 - e^{-2t})$. The response of the system as $t \to \infty$ is
-', '**Idea:** In steady state all derivatives are zero.
+', '**Answer: (C) $x = 2.4$.**
 
-**Steps:** $5x = 12 \Rightarrow x = $ **2.4**.
+### The idea
+After a long time all is calm: nothing changes, so both derivatives are 0, and $e^{-2t}$ is gone too.
 
-**Trap:** No need to solve the full equation.
+### This question
+$5x = 12\Rightarrow x = 2.4$. Option **(C)**.
 
-**Also remember:** the system is stable (roots −1, −5), so a steady state exists.
+### Why not the others
+- **(B) 2** divides by 6. The trap.
+- **(A)**, **(D)** no.
+
+```remember
+**First make sure it is stable** ($s^2+6s+5$: −1, −5 ✓). Then: derivatives to zero, done.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2003-21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A control system is defined by $\dfrac{d^2x}{dt^2} + 6\dfrac{dx}{dt} + 5x = 12(1 - e^{-2t})$. The response of the system as $t \to \infty$ is'), stem_md = 'A control system is defined by $\dfrac{d^2x}{dt^2} + 6\dfrac{dx}{dt} + 5x = 12(1 - e^{-2t})$. The response of the system as $t \to \infty$ is
-', solution_md = '**Idea:** In steady state all derivatives are zero.
+', solution_md = '**Answer: (C) $x = 2.4$.**
 
-**Steps:** $5x = 12 \Rightarrow x = $ **2.4**.
+### The idea
+After a long time all is calm: nothing changes, so both derivatives are 0, and $e^{-2t}$ is gone too.
 
-**Trap:** No need to solve the full equation.
+### This question
+$5x = 12\Rightarrow x = 2.4$. Option **(C)**.
 
-**Also remember:** the system is stable (roots −1, −5), so a steady state exists.
+### Why not the others
+- **(B) 2** divides by 6. The trap.
+- **(A)**, **(D)** no.
+
+```remember
+**First make sure it is stable** ($s^2+6s+5$: −1, −5 ✓). Then: derivatives to zero, done.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2003-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '21', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22982,23 +23088,39 @@ Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The output of a linear time invariant control system is $c(t)$ for a certain input $r(t)$. If $r(t)$ is modified by passing it through a block whose...', 'The output of a linear time invariant control system is $c(t)$ for a certain input $r(t)$. If $r(t)$ is modified by passing it through a block whose transfer function is $e^{-s}$ and then applied to the system, the modified output of the system would be
-', '**Idea:** $e^{-s}$ is a 1-second delay, and an LTI system turns a delayed input into an equally delayed output.
+', '**Answer: (C) $c(t-1)\,u(t-1)$.**
 
-**Steps:** Output: **$c(t-1)u(t-1)$**.
+### The idea
+$e^{-s}$ is a waiting room of one second. The system does not care whether the input comes now or later: it gives the same answer, one second later.
 
-**Trap:** Option D just cuts $c(t)$ before 1 s; it does not shift it.
+### This question
+Option **(C)**.
 
-**Also remember:** time invariance = shifting the input shifts the output by the same amount.
+### Why not the others
+- **(D)** only cuts off the first second, but does not shift. The great trap.
+- **(A)**, **(B)** treat $e^{-s}$ as a function of time.
+
+```remember
+**Shifted: $t-1$ in both places.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1998-1-12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The output of a linear time invariant control system is $c(t)$ for a certain input $r(t)$. If $r(t)$ is modified by passing it through a block whose...'), stem_md = 'The output of a linear time invariant control system is $c(t)$ for a certain input $r(t)$. If $r(t)$ is modified by passing it through a block whose transfer function is $e^{-s}$ and then applied to the system, the modified output of the system would be
-', solution_md = '**Idea:** $e^{-s}$ is a 1-second delay, and an LTI system turns a delayed input into an equally delayed output.
+', solution_md = '**Answer: (C) $c(t-1)\,u(t-1)$.**
 
-**Steps:** Output: **$c(t-1)u(t-1)$**.
+### The idea
+$e^{-s}$ is a waiting room of one second. The system does not care whether the input comes now or later: it gives the same answer, one second later.
 
-**Trap:** Option D just cuts $c(t)$ before 1 s; it does not shift it.
+### This question
+Option **(C)**.
 
-**Also remember:** time invariance = shifting the input shifts the output by the same amount.
+### Why not the others
+- **(D)** only cuts off the first second, but does not shift. The great trap.
+- **(A)**, **(B)** treat $e^{-s}$ as a function of time.
+
+```remember
+**Shifted: $t-1$ in both places.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1998-1-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '1.12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24815,35 +24937,45 @@ Second order: all coefficients positive, that is enough. Third order: also inner
     VALUES (subj, tid, 'THEORY', 'The system shown in the figure is', 'The system shown in the figure is
 
 ![Input u_1 enters summer 1 with a + sign. The output of summer 1 passes through the block (s - 1)/(s + 2) and enters summer 2 with a + sign, where a second input u_2 is also added (+). The output of summer 2 passes through the block (1)/(s - 1) and is fed back to summer 1 with a − sign.](fig:q-gate2007-8)
-', '**Idea:** Find the transfer function from **each** input. A pole that cancels on one path may still show up on another path (hidden, internal instability).
+', '**Answer: (D) stable for input $u_1$, but unstable for input $u_2$.**
 
-**Steps:**
-1. Call $x$ = output of summer 2. Then $x = \dfrac{s - 1}{s + 2}\left(u_1 - \dfrac{x}{s - 1}\right) + u_2$.
-2. Loop gain: $\dfrac{s - 1}{s + 2}\cdot\dfrac{1}{s - 1} = \dfrac{1}{s + 2}$, so $1 + \text{loop gain} = \dfrac{s + 3}{s + 2}$.
-3. From $u_1$: the signal fed back is $\dfrac{1}{s - 1}x = \dfrac{1}{s + 3}u_1$: pole at −3, **stable**.
-4. From $u_2$: $x = \dfrac{s + 2}{s + 3}u_2$ and the fed-back signal is $\dfrac{s + 2}{(s - 1)(s + 3)}u_2$: pole at **+1**, unstable.
-5. So the system is stable for $u_1$ but unstable for $u_2$: **(D)**.
+### The idea
+A bad pole ($s = +1$) is hidden: before it stands a zero at the same place, which swallows it. But only for the one who enters **before** the zero. Who enters between them meets the pole.
 
-**Trap:** Cancelling $(s - 1)$ between the two blocks and calling the system stable. A right-half-plane pole–zero cancellation never removes the instability; it only hides it from one input.
+### This question, step by step
+1. Loop gain $\dfrac{1}{s+2}$: closed $s+3$
+2. From $u_1$: the 1 cancels: stable
+3. From $u_2$: $\dfrac{1}{s-1}$ stays at the feedback signal: grows. Option **(D)**.
 
-**Also remember:** never cancel a RHP pole with a RHP zero in a design; the system is not internally stable.
+### Why not the others
+- **(A)** sees only the first path. The great trap.
+- **(B)** only the second. **(C)** needs a gain K to depend on.
+
+```remember
+**Never cancel a pole on the right with a zero:** it lives on inside.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The system shown in the figure is'), stem_md = 'The system shown in the figure is
 
 ![Input u_1 enters summer 1 with a + sign. The output of summer 1 passes through the block (s - 1)/(s + 2) and enters summer 2 with a + sign, where a second input u_2 is also added (+). The output of summer 2 passes through the block (1)/(s - 1) and is fed back to summer 1 with a − sign.](fig:q-gate2007-8)
-', solution_md = '**Idea:** Find the transfer function from **each** input. A pole that cancels on one path may still show up on another path (hidden, internal instability).
+', solution_md = '**Answer: (D) stable for input $u_1$, but unstable for input $u_2$.**
 
-**Steps:**
-1. Call $x$ = output of summer 2. Then $x = \dfrac{s - 1}{s + 2}\left(u_1 - \dfrac{x}{s - 1}\right) + u_2$.
-2. Loop gain: $\dfrac{s - 1}{s + 2}\cdot\dfrac{1}{s - 1} = \dfrac{1}{s + 2}$, so $1 + \text{loop gain} = \dfrac{s + 3}{s + 2}$.
-3. From $u_1$: the signal fed back is $\dfrac{1}{s - 1}x = \dfrac{1}{s + 3}u_1$: pole at −3, **stable**.
-4. From $u_2$: $x = \dfrac{s + 2}{s + 3}u_2$ and the fed-back signal is $\dfrac{s + 2}{(s - 1)(s + 3)}u_2$: pole at **+1**, unstable.
-5. So the system is stable for $u_1$ but unstable for $u_2$: **(D)**.
+### The idea
+A bad pole ($s = +1$) is hidden: before it stands a zero at the same place, which swallows it. But only for the one who enters **before** the zero. Who enters between them meets the pole.
 
-**Trap:** Cancelling $(s - 1)$ between the two blocks and calling the system stable. A right-half-plane pole–zero cancellation never removes the instability; it only hides it from one input.
+### This question, step by step
+1. Loop gain $\dfrac{1}{s+2}$: closed $s+3$
+2. From $u_1$: the 1 cancels: stable
+3. From $u_2$: $\dfrac{1}{s-1}$ stays at the feedback signal: grows. Option **(D)**.
 
-**Also remember:** never cancel a RHP pole with a RHP zero in a design; the system is not internally stable.
+### Why not the others
+- **(A)** sees only the first path. The great trap.
+- **(B)** only the second. **(C)** needs a gain K to depend on.
+
+```remember
+**Never cancel a pole on the right with a zero:** it lives on inside.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '8', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25543,23 +25675,39 @@ Constant term fixed at $c$: complex roots run on a **circle** of radius $\sqrt c
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The root locus of a unity feedback system lies entirely on the real axis: it starts ($K = 0$) at $s = -1$ and $s = -2$; the branch from $-1$ moves to the...', 'The root locus of a unity feedback system lies entirely on the real axis: it starts ($K = 0$) at $s = -1$ and $s = -2$; the branch from $-1$ moves to the right towards $+\infty$ and the branch from $-2$ moves to the left towards $-\infty$. The closed loop transfer function of the system is
-', '**Idea:** For normal negative feedback the segment **between** −1 and −2 would be on the locus and the branches would break away. Here the segments **outside** them are on the locus: that is the complementary (positive-feedback, $K < 0$) locus.
+', '**Answer: (C) $\dfrac{K}{(s + 1)(s + 2) - K}$.**
 
-**Steps:** Characteristic equation $(s + 1)(s + 2) - K = 0$ → $T = $ **$\dfrac{K}{(s+1)(s+2) - K}$**.
+### The idea
+With usual feedback the poles between −1 and −2 would run **towards** each other. Here they run away from each other: that is **plus** feedback. In the bottom stands then $-K$.
 
-**Trap:** Option D is the ordinary negative-feedback system.
+### This question
+$s^2+3s+2-K = 0$: $K = 2$: poles at 0 and −3: apart ✓. Option **(C)**.
 
-**Also remember:** with positive feedback the angle condition becomes $0^\circ$ (even multiples of 180°).
+### Why not the others
+- **(D)** the usual one: they meet at −1.5 and go up and down. The great trap.
+- **(A)** no $K$ below: poles stand still. **(B)** minus only above.
+
+```remember
+**Real axis: usual feedback: odd number to the right. Plus feedback: even number.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s1-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The root locus of a unity feedback system lies entirely on the real axis: it starts ($K = 0$) at $s = -1$ and $s = -2$; the branch from $-1$ moves to the...'), stem_md = 'The root locus of a unity feedback system lies entirely on the real axis: it starts ($K = 0$) at $s = -1$ and $s = -2$; the branch from $-1$ moves to the right towards $+\infty$ and the branch from $-2$ moves to the left towards $-\infty$. The closed loop transfer function of the system is
-', solution_md = '**Idea:** For normal negative feedback the segment **between** −1 and −2 would be on the locus and the branches would break away. Here the segments **outside** them are on the locus: that is the complementary (positive-feedback, $K < 0$) locus.
+', solution_md = '**Answer: (C) $\dfrac{K}{(s + 1)(s + 2) - K}$.**
 
-**Steps:** Characteristic equation $(s + 1)(s + 2) - K = 0$ → $T = $ **$\dfrac{K}{(s+1)(s+2) - K}$**.
+### The idea
+With usual feedback the poles between −1 and −2 would run **towards** each other. Here they run away from each other: that is **plus** feedback. In the bottom stands then $-K$.
 
-**Trap:** Option D is the ordinary negative-feedback system.
+### This question
+$s^2+3s+2-K = 0$: $K = 2$: poles at 0 and −3: apart ✓. Option **(C)**.
 
-**Also remember:** with positive feedback the angle condition becomes $0^\circ$ (even multiples of 180°).
+### Why not the others
+- **(D)** the usual one: they meet at −1.5 and go up and down. The great trap.
+- **(A)** no $K$ below: poles stand still. **(B)** minus only above.
+
+```remember
+**Real axis: usual feedback: odd number to the right. Plus feedback: even number.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s1-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26534,23 +26682,43 @@ The phase is −180° everywhere, so it is negative ✓. This excludes $\dfrac{-
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'In a series RLC circuit with $L = 1$ mH and $C = 250$ µF, the output is taken across the capacitor. The Bode magnitude plot of $Vo(s)/Vi(s)$ has a peak of...', 'In a series RLC circuit with $L = 1$ mH and $C = 250$ µF, the output is taken across the capacitor. The Bode magnitude plot of $V_o(s)/V_i(s)$ has a peak of 26 dB at $\omega = 2000$ rad/s. The value of $R$ in Ω is (round off to 2 decimal places)
-', '**Idea:** At resonance the capacitor voltage is $Q$ times the input.
+', '**Answer: (B) 0.10.**
 
-**Steps:** $\omega_0 = 1/\sqrt{LC} = 1/\sqrt{2.5\times10^{-7}} = 2000$ rad/s ✓. $26$ dB → $Q = 10^{1.3} \approx 20$. $Q = \omega_0L/R = 2/R = 20$ → **$R = 0.10$ Ω**.
+### The idea
+At resonance the capacitor has $Q$ times the input voltage. So the height of the peak is $Q$ in decibels.
 
-**Trap:** Treating 26 as the ratio itself.
+### This question, step by step
+1. 26 dB = 20 (for 20 dB = 10, 6 dB = 2)
+2. $\omega L = 2000\times10^{-3} = 2\ \Omega$
+3. $R = \dfrac{2}{20} = 0.1\ \Omega$. Option **(B)**.
 
-**Also remember:** for high $Q$ the peak is (very nearly) at $\omega_0$.
+### Why not the others
+- **(A)** 40 instead of 20. **(C)** 10. The traps: 26 dB read wrongly.
+- **(D)** no.
+
+```remember
+**dB add, factors multiply: 26 = 20 + 6 → 10 × 2.**
+```
 ', 'READY', 'NAT', 0.09, 0.11, 1, 'UNVERIFIED', 'gate-2021-20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a series RLC circuit with $L = 1$ mH and $C = 250$ µF, the output is taken across the capacitor. The Bode magnitude plot of $Vo(s)/Vi(s)$ has a peak of...'), stem_md = 'In a series RLC circuit with $L = 1$ mH and $C = 250$ µF, the output is taken across the capacitor. The Bode magnitude plot of $V_o(s)/V_i(s)$ has a peak of 26 dB at $\omega = 2000$ rad/s. The value of $R$ in Ω is (round off to 2 decimal places)
-', solution_md = '**Idea:** At resonance the capacitor voltage is $Q$ times the input.
+', solution_md = '**Answer: (B) 0.10.**
 
-**Steps:** $\omega_0 = 1/\sqrt{LC} = 1/\sqrt{2.5\times10^{-7}} = 2000$ rad/s ✓. $26$ dB → $Q = 10^{1.3} \approx 20$. $Q = \omega_0L/R = 2/R = 20$ → **$R = 0.10$ Ω**.
+### The idea
+At resonance the capacitor has $Q$ times the input voltage. So the height of the peak is $Q$ in decibels.
 
-**Trap:** Treating 26 as the ratio itself.
+### This question, step by step
+1. 26 dB = 20 (for 20 dB = 10, 6 dB = 2)
+2. $\omega L = 2000\times10^{-3} = 2\ \Omega$
+3. $R = \dfrac{2}{20} = 0.1\ \Omega$. Option **(B)**.
 
-**Also remember:** for high $Q$ the peak is (very nearly) at $\omega_0$.
+### Why not the others
+- **(A)** 40 instead of 20. **(C)** 10. The traps: 26 dB read wrongly.
+- **(D)** no.
+
+```remember
+**dB add, factors multiply: 26 = 20 + 6 → 10 × 2.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.09, nat_max = 0.11, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2021-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26737,23 +26905,41 @@ At $-180°$ the gain is 0.5, less than 1. So the danger has not been reached: th
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Consider the unity feedback control system with open-loop transfer function $G(s) = \dfrac{Ke^{-s}}{s}$. The value of $K$ that results in a phase margin of...', 'Consider the unity feedback control system with open-loop transfer function $G(s) = \dfrac{Ke^{-s}}{s}$. The value of $K$ that results in a phase margin of the system to be 30° is (give the answer up to two decimal places)
-', '**Idea:** Delay $e^{-s}$ adds phase $-\omega$ rad but no magnitude.
+', '**Answer: (C) 1.05.**
 
-**Steps:** $|G| = K/\omega = 1$ → $\omega_{gc} = K$. Phase $= -\dfrac{\pi}{2} - \omega$. PM $= \pi - \dfrac{\pi}{2} - K = \dfrac{\pi}{6}$ → $K = \dfrac{\pi}{3} = $ **1.05**.
+### The idea
+The delay costs phase, not size. So the crossing is where the integrator alone is 1: at $\omega = K$.
 
-**Trap:** Converting the delay phase in degrees wrongly ($\omega$ is in **radians**).
+### This question, step by step
+1. Phase there: $-90°-K$ (radian)
+2. Margin: $90°-K = 30°$: $K = 60° = 1.05$. Option **(C)**.
 
-**Also remember:** time delay always reduces phase margin.
+### Why not the others
+- **(A) 0.52** = 30° in radian. The great trap.
+- **(D) 1.57** margin 0. **(B)** 45°.
+
+```remember
+**Degrees and radians: $e^{-s}$ works in radian.** Largest stable K: 1.57.
+```
 ', 'READY', 'NAT', 1.04, 1.06, 1, 'UNVERIFIED', 'gate-2017-1-22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider the unity feedback control system with open-loop transfer function $G(s) = \dfrac{Ke^{-s}}{s}$. The value of $K$ that results in a phase margin of...'), stem_md = 'Consider the unity feedback control system with open-loop transfer function $G(s) = \dfrac{Ke^{-s}}{s}$. The value of $K$ that results in a phase margin of the system to be 30° is (give the answer up to two decimal places)
-', solution_md = '**Idea:** Delay $e^{-s}$ adds phase $-\omega$ rad but no magnitude.
+', solution_md = '**Answer: (C) 1.05.**
 
-**Steps:** $|G| = K/\omega = 1$ → $\omega_{gc} = K$. Phase $= -\dfrac{\pi}{2} - \omega$. PM $= \pi - \dfrac{\pi}{2} - K = \dfrac{\pi}{6}$ → $K = \dfrac{\pi}{3} = $ **1.05**.
+### The idea
+The delay costs phase, not size. So the crossing is where the integrator alone is 1: at $\omega = K$.
 
-**Trap:** Converting the delay phase in degrees wrongly ($\omega$ is in **radians**).
+### This question, step by step
+1. Phase there: $-90°-K$ (radian)
+2. Margin: $90°-K = 30°$: $K = 60° = 1.05$. Option **(C)**.
 
-**Also remember:** time delay always reduces phase margin.
+### Why not the others
+- **(A) 0.52** = 30° in radian. The great trap.
+- **(D) 1.57** margin 0. **(B)** 45°.
+
+```remember
+**Degrees and radians: $e^{-s}$ works in radian.** Largest stable K: 1.57.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.04, nat_max = 1.06, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017-1-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '22', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26779,23 +26965,41 @@ At $-180°$ the gain is 0.5, less than 1. So the danger has not been reached: th
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The open loop transfer function of a unity feedback system is given by $G(s) = \dfrac{\pi e^{-0.25s}}{s}$. In the $G(s)$ plane, the Nyquist plot of $G(s)$...', 'The open loop transfer function of a unity feedback system is given by $G(s) = \dfrac{\pi e^{-0.25s}}{s}$. In the $G(s)$ plane, the Nyquist plot of $G(s)$ passes through the negative real axis at the point
-', '**Idea:** Negative real axis = phase −180°.
+', '**Answer: (A) $(-0.5, j0)$.**
 
-**Steps:** $-\dfrac{\pi}{2} - 0.25\omega = -\pi$ → $\omega = 2\pi$. $|G| = \pi/2\pi = 0.5$ → **$(-0.5, j0)$**.
+### The idea
+Negative real axis = phase −180°. The integrator already gives −90°. The delay must bring the other 90°.
 
-**Trap:** Forgetting the integrator''s −90°.
+### This question, step by step
+1. $0.25\omega = \dfrac\pi2\Rightarrow\omega = 2\pi$
+2. Size: $\dfrac{\pi}{2\pi} = 0.5$. Option **(A)**.
 
-**Also remember:** GM $= 1/0.5 = 2$ (6 dB).
+### Why not the others
+- 0.25 (the delay alone making 180°) would be the great trap.
+- **(C)**, **(D)** beyond −1: would be unstable. **(B)** no.
+
+```remember
+**The delay turns, but does not weaken.** Gain margin: $\dfrac1{0.5} = 2$ (6 dB).
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2019-14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The open loop transfer function of a unity feedback system is given by $G(s) = \dfrac{\pi e^{-0.25s}}{s}$. In the $G(s)$ plane, the Nyquist plot of $G(s)$...'), stem_md = 'The open loop transfer function of a unity feedback system is given by $G(s) = \dfrac{\pi e^{-0.25s}}{s}$. In the $G(s)$ plane, the Nyquist plot of $G(s)$ passes through the negative real axis at the point
-', solution_md = '**Idea:** Negative real axis = phase −180°.
+', solution_md = '**Answer: (A) $(-0.5, j0)$.**
 
-**Steps:** $-\dfrac{\pi}{2} - 0.25\omega = -\pi$ → $\omega = 2\pi$. $|G| = \pi/2\pi = 0.5$ → **$(-0.5, j0)$**.
+### The idea
+Negative real axis = phase −180°. The integrator already gives −90°. The delay must bring the other 90°.
 
-**Trap:** Forgetting the integrator''s −90°.
+### This question, step by step
+1. $0.25\omega = \dfrac\pi2\Rightarrow\omega = 2\pi$
+2. Size: $\dfrac{\pi}{2\pi} = 0.5$. Option **(A)**.
 
-**Also remember:** GM $= 1/0.5 = 2$ (6 dB).
+### Why not the others
+- 0.25 (the delay alone making 180°) would be the great trap.
+- **(C)**, **(D)** beyond −1: would be unstable. **(B)** no.
+
+```remember
+**The delay turns, but does not weaken.** Gain margin: $\dfrac1{0.5} = 2$ (6 dB).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26822,23 +27026,39 @@ At $-180°$ the gain is 0.5, less than 1. So the danger has not been reached: th
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Consider a negative unity feedback system with forward path transfer function $G(s) = \dfrac{K}{(s + a)(s - b)(s + c)}$, where $K, a, b, c$ are positive...', 'Consider a negative unity feedback system with forward path transfer function $G(s) = \dfrac{K}{(s + a)(s - b)(s + c)}$, where $K, a, b, c$ are positive real numbers. For a Nyquist path enclosing the entire imaginary axis and right half of the s-plane in the clockwise direction, the Nyquist plot of $(1 + G(s))$ encircles the origin of the $(1 + G(s))$-plane once in the clockwise direction and never passes through this origin for a certain value of $K$. Then, the number of poles of $\dfrac{G(s)}{1 + G(s)}$ lying in the open right half of the s-plane is
-', '**Idea:** Nyquist: $Z = N + P$ (clockwise encirclements counted positive).
+', '**Answer: (C) 2.**
 
-**Steps:** $P$ = open-loop RHP poles = 1 (at $s = b$). $N = 1$. $Z = 1 + 1 = $ **2**.
+### The idea
+Bad closed poles = bad open poles + clockwise turns.
 
-**Trap:** Forgetting the open-loop RHP pole.
+### This question
+Open: one ($s = b$). Turns: one clockwise. $1+1 = 2$. Option **(C)**.
 
-**Also remember:** for stability with $P$ RHP poles you need $P$ **anticlockwise** encirclements.
+### Why not the others
+- **(B) 1** forgets the open-loop pole. The great trap.
+- **(A) 0** counts the turn as anticlockwise (that would save it). **(D)** no.
+
+```remember
+$Z = P+N$ (N clockwise). $1+G$ round 0 = $G$ round −1.
+```
 ', 'READY', 'NAT', 2, 2, 1, 'UNVERIFIED', 'gate-2020-24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider a negative unity feedback system with forward path transfer function $G(s) = \dfrac{K}{(s + a)(s - b)(s + c)}$, where $K, a, b, c$ are positive...'), stem_md = 'Consider a negative unity feedback system with forward path transfer function $G(s) = \dfrac{K}{(s + a)(s - b)(s + c)}$, where $K, a, b, c$ are positive real numbers. For a Nyquist path enclosing the entire imaginary axis and right half of the s-plane in the clockwise direction, the Nyquist plot of $(1 + G(s))$ encircles the origin of the $(1 + G(s))$-plane once in the clockwise direction and never passes through this origin for a certain value of $K$. Then, the number of poles of $\dfrac{G(s)}{1 + G(s)}$ lying in the open right half of the s-plane is
-', solution_md = '**Idea:** Nyquist: $Z = N + P$ (clockwise encirclements counted positive).
+', solution_md = '**Answer: (C) 2.**
 
-**Steps:** $P$ = open-loop RHP poles = 1 (at $s = b$). $N = 1$. $Z = 1 + 1 = $ **2**.
+### The idea
+Bad closed poles = bad open poles + clockwise turns.
 
-**Trap:** Forgetting the open-loop RHP pole.
+### This question
+Open: one ($s = b$). Turns: one clockwise. $1+1 = 2$. Option **(C)**.
 
-**Also remember:** for stability with $P$ RHP poles you need $P$ **anticlockwise** encirclements.
+### Why not the others
+- **(B) 1** forgets the open-loop pole. The great trap.
+- **(A) 0** counts the turn as anticlockwise (that would save it). **(D)** no.
+
+```remember
+$Z = P+N$ (N clockwise). $1+G$ round 0 = $G$ round −1.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 2, nat_max = 2, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2020-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26864,33 +27084,39 @@ At $-180°$ the gain is 0.5, less than 1. So the danger has not been reached: th
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A single-input single-output feedback system has forward transfer function $G(s)$ and feedback transfer function $H(s)$. It is given that $|G(s)H(s)| < 1$....', 'A single-input single-output feedback system has forward transfer function $G(s)$ and feedback transfer function $H(s)$. It is given that $|G(s)H(s)| < 1$. Which of the following is true about the stability of the system?
-', '**Idea:** the closed-loop poles are the roots of $1 + G(s)H(s) = 0$, that is, points where $G(s)H(s) = -1$.
+', '**Answer: (A) The system is always stable.**
 
-**Steps:**
-1. At such a point $|G(s)H(s)|$ must be exactly 1.
-2. The question says $|G(s)H(s)| < 1$. Read for the whole right half of the s-plane, it can never be 1 there.
-3. So there is no closed-loop pole in the right half: the system is **always stable (A)**, the official answer.
+### The idea
+Trouble needs $GH = -1$. If its size is always below 1, it never gets there. A whisper that gets weaker on each round cannot build up.
 
-**Same result from Nyquist:** the plot stays inside the unit circle, so it never reaches $-1$ and never goes round it ($N = 0$).
+### This question
+**Small gain theorem**: option **(A)**.
 
-**Trap:** (C) sounds safer, because $Z = N + P$ also needs $P = 0$. But near a pole $|GH|$ grows without limit, so the condition $|GH| < 1$ already rules out poles of $GH$ in the right half. If the condition were given only on the $j\omega$ axis, (C) would be the careful answer.
+### Why not the others
+- **(D)**, **(C)** want to know more. The trap: but a size below 1 everywhere already excludes poles on the right.
+- **(B)** zeros do not matter.
 
-**Also remember:** this is the "small gain" idea.
+```remember
+**Loop gain below 1 everywhere → stable, whatever the phase.** Safe, but weak control.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2014-s3-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A single-input single-output feedback system has forward transfer function $G(s)$ and feedback transfer function $H(s)$. It is given that $|G(s)H(s)| < 1$....'), stem_md = 'A single-input single-output feedback system has forward transfer function $G(s)$ and feedback transfer function $H(s)$. It is given that $|G(s)H(s)| < 1$. Which of the following is true about the stability of the system?
-', solution_md = '**Idea:** the closed-loop poles are the roots of $1 + G(s)H(s) = 0$, that is, points where $G(s)H(s) = -1$.
+', solution_md = '**Answer: (A) The system is always stable.**
 
-**Steps:**
-1. At such a point $|G(s)H(s)|$ must be exactly 1.
-2. The question says $|G(s)H(s)| < 1$. Read for the whole right half of the s-plane, it can never be 1 there.
-3. So there is no closed-loop pole in the right half: the system is **always stable (A)**, the official answer.
+### The idea
+Trouble needs $GH = -1$. If its size is always below 1, it never gets there. A whisper that gets weaker on each round cannot build up.
 
-**Same result from Nyquist:** the plot stays inside the unit circle, so it never reaches $-1$ and never goes round it ($N = 0$).
+### This question
+**Small gain theorem**: option **(A)**.
 
-**Trap:** (C) sounds safer, because $Z = N + P$ also needs $P = 0$. But near a pole $|GH|$ grows without limit, so the condition $|GH| < 1$ already rules out poles of $GH$ in the right half. If the condition were given only on the $j\omega$ axis, (C) would be the careful answer.
+### Why not the others
+- **(D)**, **(C)** want to know more. The trap: but a size below 1 everywhere already excludes poles on the right.
+- **(B)** zeros do not matter.
 
-**Also remember:** this is the "small gain" idea.
+```remember
+**Loop gain below 1 everywhere → stable, whatever the phase.** Safe, but weak control.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s3-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26916,23 +27142,39 @@ At $-180°$ the gain is 0.5, less than 1. So the danger has not been reached: th
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'In the Nyquist plot of the open-loop transfer function $G(s)H(s) = \dfrac{3s + 5}{s - 1}$ of a negative feedback loop, the infinite semi-circular arc of the...', 'In the Nyquist plot of the open-loop transfer function $G(s)H(s) = \dfrac{3s + 5}{s - 1}$ of a negative feedback loop, the infinite semi-circular arc of the Nyquist contour in the s-plane is mapped into a point at
-', '**Idea:** On the infinite arc, $s \to \infty$.
+', '**Answer: (C) $G(s)H(s) = 3$.**
 
-**Steps:** $\lim_{s\to\infty}\dfrac{3s + 5}{s - 1} = $ **3**.
+### The idea
+On the infinite arc $s$ is huge. The 5 and the −1 do not matter any more.
 
-**Trap:** −5 is the value at $s = 0$.
+### This question
+$\dfrac{3s}{s} = 3$. Option **(C)**.
 
-**Also remember:** strictly proper $GH$ maps the arc to the origin; a proper one (equal degrees) to a constant.
+### Why not the others
+- **(D) −5** the value at $s = 0$. The great trap.
+- **(B) 0** right only if the bottom has the higher power. **(A)** if the top has.
+
+```remember
+**Same degree above and below: ratio of the first numbers.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2023-13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the Nyquist plot of the open-loop transfer function $G(s)H(s) = \dfrac{3s + 5}{s - 1}$ of a negative feedback loop, the infinite semi-circular arc of the...'), stem_md = 'In the Nyquist plot of the open-loop transfer function $G(s)H(s) = \dfrac{3s + 5}{s - 1}$ of a negative feedback loop, the infinite semi-circular arc of the Nyquist contour in the s-plane is mapped into a point at
-', solution_md = '**Idea:** On the infinite arc, $s \to \infty$.
+', solution_md = '**Answer: (C) $G(s)H(s) = 3$.**
 
-**Steps:** $\lim_{s\to\infty}\dfrac{3s + 5}{s - 1} = $ **3**.
+### The idea
+On the infinite arc $s$ is huge. The 5 and the −1 do not matter any more.
 
-**Trap:** −5 is the value at $s = 0$.
+### This question
+$\dfrac{3s}{s} = 3$. Option **(C)**.
 
-**Also remember:** strictly proper $GH$ maps the arc to the origin; a proper one (equal degrees) to a constant.
+### Why not the others
+- **(D) −5** the value at $s = 0$. The great trap.
+- **(B) 0** right only if the bottom has the higher power. **(A)** if the top has.
+
+```remember
+**Same degree above and below: ratio of the first numbers.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2023-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26958,23 +27200,39 @@ At $-180°$ the gain is 0.5, less than 1. So the danger has not been reached: th
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The polar plot of an open loop stable system, drawn for $\omega$ from 0 to $\infty$ moving clockwise, crosses the negative real axis at −1.42 (that is, it...', 'The polar plot of an open loop stable system, drawn for $\omega$ from 0 to $\infty$ moving clockwise, crosses the negative real axis at −1.42 (that is, it passes to the left of the point −1). The closed loop system is
-', '**Idea:** Open-loop stable: $P = 0$. Crossing to the **left** of −1 means the full Nyquist plot encircles −1.
+', '**Answer: (C) unstable.**
 
-**Steps:** $N \ne 0$ → $Z = N + P > 0$ → **unstable**. (Gain margin $= 1/1.42 < 1$, negative in dB.)
+### The idea
+Seen from the origin, the curve crosses the negative axis **beyond** −1. So it goes round the critical point. For an open-loop stable system that is the end.
 
-**Trap:** (D): the encirclement is double (the mirror half adds another), giving **two** RHP poles.
+### This question
+$1.42>1$: unstable. Option **(C)**.
 
-**Also remember:** marginal stability is when the plot passes exactly through −1.
+### Why not the others
+- **(D)** *one pole*: a real system gives them in pairs here: the mirror half also goes round: two. The great trap.
+- **(A)** stable would be inside. **(B)** exactly at −1.
+
+```remember
+**Gain margin $\dfrac{1}{1.42} = 0.7$:** the gain would have to be lowered to 70%.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2009-17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The polar plot of an open loop stable system, drawn for $\omega$ from 0 to $\infty$ moving clockwise, crosses the negative real axis at −1.42 (that is, it...'), stem_md = 'The polar plot of an open loop stable system, drawn for $\omega$ from 0 to $\infty$ moving clockwise, crosses the negative real axis at −1.42 (that is, it passes to the left of the point −1). The closed loop system is
-', solution_md = '**Idea:** Open-loop stable: $P = 0$. Crossing to the **left** of −1 means the full Nyquist plot encircles −1.
+', solution_md = '**Answer: (C) unstable.**
 
-**Steps:** $N \ne 0$ → $Z = N + P > 0$ → **unstable**. (Gain margin $= 1/1.42 < 1$, negative in dB.)
+### The idea
+Seen from the origin, the curve crosses the negative axis **beyond** −1. So it goes round the critical point. For an open-loop stable system that is the end.
 
-**Trap:** (D): the encirclement is double (the mirror half adds another), giving **two** RHP poles.
+### This question
+$1.42>1$: unstable. Option **(C)**.
 
-**Also remember:** marginal stability is when the plot passes exactly through −1.
+### Why not the others
+- **(D)** *one pole*: a real system gives them in pairs here: the mirror half also goes round: two. The great trap.
+- **(A)** stable would be inside. **(B)** exactly at −1.
+
+```remember
+**Gain margin $\dfrac{1}{1.42} = 0.7$:** the gain would have to be lowered to 70%.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2009-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27107,17 +27365,21 @@ transfer functions best describes the plant?
 
 (In words: $20\log|G(j2\pi f)|$ is flat at +20 dB at low frequency, falls between about 1 Hz and 1 kHz, and is flat at
 −20 dB at high frequency.)
-', '**Idea:** Flat at both ends → no pole or zero at the origin. Falling in the middle → the **pole comes first** (lower frequency), then the zero.
+', '**Answer: (D) $\dfrac{s+1000}{10(s+10)}$.**
 
-**Steps:**
-1. B and C have $s$ in the denominator: the plot would keep falling at low frequency. Rule them out.
-2. A: pole at 1000, zero at 10 → the zero acts first → the plot would **rise**. Rule it out.
-3. D at low frequency ($s \to 0$): $\dfrac{1000}{10 \times 10} = 10$ → **+20 dB** ✓.
-4. D at high frequency ($s \to \infty$): $\dfrac{s}{10s} = 0.1$ → **−20 dB** ✓. Option **D**.
+### The idea
+Flat at both ends: no bare $s$. Falls in the middle: first the pole, then the zero. Then check the heights: +20 dB = 10, −20 dB = 0.1.
 
-**Trap:** The axis is in Hz while the corners in $G(s)$ are in rad/s (10 rad/s ≈ 1.6 Hz); check the gains at the two ends instead of reading the corners.
+### This question
+Low: $\dfrac{1000}{100} = 10$ ✓. High: $\dfrac1{10}$ ✓. Option **(D)**.
 
-**Also remember:** a pole before a zero = lag network (magnitude steps down); a zero before a pole = lead network (steps up).
+### Why not the others
+- **(A)** zero first: would rise. The great trap.
+- **(B)**, **(C)** bare $s$: never flat at the left.
+
+```remember
+**Two quick looks: $s = 0$ and $s = \infty$.** The rest one need not know.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2015-s1-34', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A Bode magnitude plot for the transfer function $G(s)$ of a plant is shown in the figure. Which one of the following transfer functions best describes the...'), stem_md = 'A Bode magnitude plot for the transfer function $G(s)$ of a plant is shown in the figure. Which one of the following
@@ -27127,17 +27389,21 @@ transfer functions best describes the plant?
 
 (In words: $20\log|G(j2\pi f)|$ is flat at +20 dB at low frequency, falls between about 1 Hz and 1 kHz, and is flat at
 −20 dB at high frequency.)
-', solution_md = '**Idea:** Flat at both ends → no pole or zero at the origin. Falling in the middle → the **pole comes first** (lower frequency), then the zero.
+', solution_md = '**Answer: (D) $\dfrac{s+1000}{10(s+10)}$.**
 
-**Steps:**
-1. B and C have $s$ in the denominator: the plot would keep falling at low frequency. Rule them out.
-2. A: pole at 1000, zero at 10 → the zero acts first → the plot would **rise**. Rule it out.
-3. D at low frequency ($s \to 0$): $\dfrac{1000}{10 \times 10} = 10$ → **+20 dB** ✓.
-4. D at high frequency ($s \to \infty$): $\dfrac{s}{10s} = 0.1$ → **−20 dB** ✓. Option **D**.
+### The idea
+Flat at both ends: no bare $s$. Falls in the middle: first the pole, then the zero. Then check the heights: +20 dB = 10, −20 dB = 0.1.
 
-**Trap:** The axis is in Hz while the corners in $G(s)$ are in rad/s (10 rad/s ≈ 1.6 Hz); check the gains at the two ends instead of reading the corners.
+### This question
+Low: $\dfrac{1000}{100} = 10$ ✓. High: $\dfrac1{10}$ ✓. Option **(D)**.
 
-**Also remember:** a pole before a zero = lag network (magnitude steps down); a zero before a pole = lead network (steps up).
+### Why not the others
+- **(A)** zero first: would rise. The great trap.
+- **(B)**, **(C)** bare $s$: never flat at the left.
+
+```remember
+**Two quick looks: $s = 0$ and $s = \infty$.** The rest one need not know.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s1-34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q34', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27173,16 +27439,21 @@ $\omega = \infty$. The plot of $G_2$ lies on the positive imaginary axis, from t
 $\omega = \infty$.)
 
 Nyquist plot of the product of $G_1(s)$ and $G_2(s)$ is
-', '**Idea:** Read each plot as a standard function. On the negative imaginary axis with magnitude falling as $\omega$ rises: $G_1 = \dfrac{1}{s}$ (phase $-90°$). On the positive imaginary axis with magnitude rising: $G_2 = s$ (phase $+90°$).
+', '**Answer: (B) A single point at $+1$ on the real axis.**
 
-**Steps:**
-1. $G_1 G_2 = \dfrac1s \times s = 1$.
-2. Magnitude: $\dfrac1\omega \times \omega = 1$ at every $\omega$; phase: $-90° + 90° = 0°$.
-3. The whole plot collapses to the single point $+1$: option **B**.
+### The idea
+Read each curve as an old friend. Coming from $-j\infty$ into 0: $\dfrac1s$. From 0 up to $+j\infty$: $s$. Their product: 1.
 
-**Trap:** Option C (origin) would need the product to be zero; the magnitudes cancel to 1, not 0.
+### This question
+At every frequency 1: a single point. Option **(B)**.
 
-**Also remember:** for a product, magnitudes multiply and phases add; on a Bode plot both simply add.
+### Why not the others
+- **(C) origin**: thinks ∞ times 0 is 0. The great trap.
+- **(A)**, **(D)** a line: would need changing size.
+
+```remember
+**Product: sizes multiply, angles add:** $-90+90 = 0°$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2015-s2-35', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Nyquist plots of two functions $G1(s)$ and $G2(s)$ are shown in figure. (In words: the plot of $G1$ lies on the negative imaginary axis, from $-j\infty$ at...'), stem_md = 'Nyquist plots of two functions $G_1(s)$ and $G_2(s)$ are shown in figure.
@@ -27194,16 +27465,21 @@ $\omega = \infty$. The plot of $G_2$ lies on the positive imaginary axis, from t
 $\omega = \infty$.)
 
 Nyquist plot of the product of $G_1(s)$ and $G_2(s)$ is
-', solution_md = '**Idea:** Read each plot as a standard function. On the negative imaginary axis with magnitude falling as $\omega$ rises: $G_1 = \dfrac{1}{s}$ (phase $-90°$). On the positive imaginary axis with magnitude rising: $G_2 = s$ (phase $+90°$).
+', solution_md = '**Answer: (B) A single point at $+1$ on the real axis.**
 
-**Steps:**
-1. $G_1 G_2 = \dfrac1s \times s = 1$.
-2. Magnitude: $\dfrac1\omega \times \omega = 1$ at every $\omega$; phase: $-90° + 90° = 0°$.
-3. The whole plot collapses to the single point $+1$: option **B**.
+### The idea
+Read each curve as an old friend. Coming from $-j\infty$ into 0: $\dfrac1s$. From 0 up to $+j\infty$: $s$. Their product: 1.
 
-**Trap:** Option C (origin) would need the product to be zero; the magnitudes cancel to 1, not 0.
+### This question
+At every frequency 1: a single point. Option **(B)**.
 
-**Also remember:** for a product, magnitudes multiply and phases add; on a Bode plot both simply add.
+### Why not the others
+- **(C) origin**: thinks ∞ times 0 is 0. The great trap.
+- **(A)**, **(D)** a line: would need changing size.
+
+```remember
+**Product: sizes multiply, angles add:** $-90+90 = 0°$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s2-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q35', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27414,17 +27690,22 @@ shown. Its transfer function is
 
 (In words: at $\omega = 0.1$ rad/s the magnitude is 80 dB and the slope is −40 dB/dec. Corner frequencies are at 2, 5 and
 25 rad/s: the slope becomes −60 dB/dec after 2, goes back to −40 dB/dec after 5, and becomes −60 dB/dec after 25.)
-', '**Idea:** Starting slope tells the poles at the origin; each corner where the slope gets steeper is a pole, gentler is a zero; the low-frequency level fixes the gain.
+', '**Answer: (B) $\dfrac{1000(s+5)}{s^2(s+2)(s+25)}$.**
 
-**Steps:**
-1. −40 dB/dec at the start → $s^2$ in the denominator (rules out A and C).
-2. Corners: 2 (steeper → pole), 5 (gentler → zero), 25 (steeper → pole): $\dfrac{K(s+5)}{s^2(s+2)(s+25)}$.
-3. At low $\omega$: $G \approx \dfrac{K \times 5}{s^2 \times 2 \times 25} = \dfrac{K}{10\,s^2}$.
-4. At $\omega = 0.1$: $|G| = \dfrac{K}{10 \times 0.01} = 10K$. 80 dB means $10^4$, so $10K = 10^4$, $K = 1000$: option **B**.
+### The idea
+Read from left to right. Starting slope: number of integrators. Steeper: pole. Gentler: zero. The height gives the gain.
 
-**Trap:** Option D puts 80 straight into $K$; the dB value has to be turned into a ratio ($80 \text{ dB} = 10^4$) and read at $\omega = 0.1$, not at $\omega = 1$.
+### This question, step by step
+1. −40 at the start: $s^2$ below: A, C out
+2. Low down: $G\approx\dfrac{5K}{50s^2} = \dfrac{K}{10s^2}$
+3. At 0.1: $10K$; 80 dB = 10 000: $K = 1000$. Option **(B)**.
 
-**Also remember:** $20\log_{10} x$: ×10 = 20 dB, ×100 = 40 dB, ×$10^4$ = 80 dB.
+### Why not the others
+**(D) 80** writes the decibels in. The great trap.
+
+```remember
+**First ask how many s, then the height.** Far below the corners each bracket is just its number.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2009-19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The asymptotic approximation of the log-magnitude vs frequency plot of a system containing only real poles and zeros is shown. Its transfer function is (In...'), stem_md = 'The asymptotic approximation of the log-magnitude vs frequency plot of a system containing only real poles and zeros is
@@ -27434,17 +27715,22 @@ shown. Its transfer function is
 
 (In words: at $\omega = 0.1$ rad/s the magnitude is 80 dB and the slope is −40 dB/dec. Corner frequencies are at 2, 5 and
 25 rad/s: the slope becomes −60 dB/dec after 2, goes back to −40 dB/dec after 5, and becomes −60 dB/dec after 25.)
-', solution_md = '**Idea:** Starting slope tells the poles at the origin; each corner where the slope gets steeper is a pole, gentler is a zero; the low-frequency level fixes the gain.
+', solution_md = '**Answer: (B) $\dfrac{1000(s+5)}{s^2(s+2)(s+25)}$.**
 
-**Steps:**
-1. −40 dB/dec at the start → $s^2$ in the denominator (rules out A and C).
-2. Corners: 2 (steeper → pole), 5 (gentler → zero), 25 (steeper → pole): $\dfrac{K(s+5)}{s^2(s+2)(s+25)}$.
-3. At low $\omega$: $G \approx \dfrac{K \times 5}{s^2 \times 2 \times 25} = \dfrac{K}{10\,s^2}$.
-4. At $\omega = 0.1$: $|G| = \dfrac{K}{10 \times 0.01} = 10K$. 80 dB means $10^4$, so $10K = 10^4$, $K = 1000$: option **B**.
+### The idea
+Read from left to right. Starting slope: number of integrators. Steeper: pole. Gentler: zero. The height gives the gain.
 
-**Trap:** Option D puts 80 straight into $K$; the dB value has to be turned into a ratio ($80 \text{ dB} = 10^4$) and read at $\omega = 0.1$, not at $\omega = 1$.
+### This question, step by step
+1. −40 at the start: $s^2$ below: A, C out
+2. Low down: $G\approx\dfrac{5K}{50s^2} = \dfrac{K}{10s^2}$
+3. At 0.1: $10K$; 80 dB = 10 000: $K = 1000$. Option **(B)**.
 
-**Also remember:** $20\log_{10} x$: ×10 = 20 dB, ×100 = 40 dB, ×$10^4$ = 80 dB.
+### Why not the others
+**(D) 80** writes the decibels in. The great trap.
+
+```remember
+**First ask how many s, then the height.** Far below the corners each bracket is just its number.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2009-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28019,23 +28305,39 @@ P: faster, less error. I: error **zero**, but more swing. D: **more damping**, l
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Consider a unity-gain negative feedback system consisting of the plant $G(s) = \dfrac{1}{s - 1}$ and a proportional-integral controller. Let the...', 'Consider a unity-gain negative feedback system consisting of the plant $G(s) = \dfrac{1}{s - 1}$ and a proportional-integral controller. Let the proportional gain and integral gain be 3 and 1, respectively. For a unit step reference input, the final values of the controller output and the plant output, respectively, are
-', '**Idea:** Closed loop: $s^2 + 2s + 1 = 0$ → stable; the integrator forces zero error.
+', '**Answer: (B) −1, 1.**
 
-**Steps:** Plant output → **1** (zero steady-state error). Plant at DC: $y = u/(0 - 1) = -u$ → $u = $ **−1**.
+### The idea
+The I-part kills the error: output = 1. But what must the controller give for that? Ask the plant at rest: $G(0) = \dfrac{1}{0-1} = -1$. So it needs **−1** to give +1.
 
-**Trap:** Assuming the controller output equals the reference.
+### This question
+Stable? $s^2+2s+1$ ✓. Controller −1, plant 1. Option **(B)**.
 
-**Also remember:** an integral term removes step error for any stable loop.
+### Why not the others
+- **(A)** *output 1, so input 1*: the great trap: the plant turns the sign round.
+- **(C)**, **(D)** no.
+
+```remember
+**An unstable plant is like a broom on the hand:** to hold it on one side, the hand pushes against it.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2023-14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider a unity-gain negative feedback system consisting of the plant $G(s) = \dfrac{1}{s - 1}$ and a proportional-integral controller. Let the...'), stem_md = 'Consider a unity-gain negative feedback system consisting of the plant $G(s) = \dfrac{1}{s - 1}$ and a proportional-integral controller. Let the proportional gain and integral gain be 3 and 1, respectively. For a unit step reference input, the final values of the controller output and the plant output, respectively, are
-', solution_md = '**Idea:** Closed loop: $s^2 + 2s + 1 = 0$ → stable; the integrator forces zero error.
+', solution_md = '**Answer: (B) −1, 1.**
 
-**Steps:** Plant output → **1** (zero steady-state error). Plant at DC: $y = u/(0 - 1) = -u$ → $u = $ **−1**.
+### The idea
+The I-part kills the error: output = 1. But what must the controller give for that? Ask the plant at rest: $G(0) = \dfrac{1}{0-1} = -1$. So it needs **−1** to give +1.
 
-**Trap:** Assuming the controller output equals the reference.
+### This question
+Stable? $s^2+2s+1$ ✓. Controller −1, plant 1. Option **(B)**.
 
-**Also remember:** an integral term removes step error for any stable loop.
+### Why not the others
+- **(A)** *output 1, so input 1*: the great trap: the plant turns the sign round.
+- **(C)**, **(D)** no.
+
+```remember
+**An unstable plant is like a broom on the hand:** to hold it on one side, the hand pushes against it.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2023-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;

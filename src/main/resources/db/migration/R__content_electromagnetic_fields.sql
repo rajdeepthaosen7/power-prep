@@ -1760,14 +1760,20 @@ Strictly (B), (C) and (D) all hold. APSC''s key is (B): it is the one that shows
 2. When two vectors are perpendicular to each other, then their dot product is non-zero.
 3. Dot product of two vectors is positive or negative depending whether the angle between the vectors is less than or greater than $\dfrac{\pi}{2}$.
 4. Dot product is equal to the product of one vector and the projection of the vector on the first one.
-', '**Idea used:** $\vec A \cdot \vec B = AB\cos\theta$ (see *Vector algebra and coordinate systems → Dot and cross products*).
+', '**Answer: (B) 1, 3 and 4 only.**
 
-- Statement 1: $|\cos\theta| \le 1$, so $\vec A \cdot \vec B \le AB$. Correct.
-- Statement 2: for $\theta = 90°$, $\cos\theta = 0$, so the dot product is **zero**. Wrong.
-- Statement 3: $\cos\theta > 0$ below $90°$ and $< 0$ above $90°$. Correct.
-- Statement 4: $AB\cos\theta = A \times (B\cos\theta)$, and $B\cos\theta$ is the projection of $\vec B$ on $\vec A$. Correct.
+### The idea
+$\vec A\cdot\vec B = AB\cos\theta$: how much of one vector goes **along** the other. A cart pulled by a rope: only the part along the road helps.
 
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+### This question
+1 ✓ (cos ≤ 1). 2 ✗: at 90° it is **zero**. 3 ✓ (below 90° plus, above minus). 4 ✓. Option **(B)**.
+
+### Why not the others
+All others hold 2. The trap: at 90° it is the **cross** product that is largest.
+
+```remember
+**Dot: cos, a number (work). Cross: sin, a vector (torque).**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2017-28', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following statements are correct regarding dot product of vectors? 1. Dot product is less than or equal to the product of magnitudes of two...'), stem_md = 'Which of the following statements are correct regarding dot product of vectors?
@@ -1776,14 +1782,20 @@ Strictly (B), (C) and (D) all hold. APSC''s key is (B): it is the one that shows
 2. When two vectors are perpendicular to each other, then their dot product is non-zero.
 3. Dot product of two vectors is positive or negative depending whether the angle between the vectors is less than or greater than $\dfrac{\pi}{2}$.
 4. Dot product is equal to the product of one vector and the projection of the vector on the first one.
-', solution_md = '**Idea used:** $\vec A \cdot \vec B = AB\cos\theta$ (see *Vector algebra and coordinate systems → Dot and cross products*).
+', solution_md = '**Answer: (B) 1, 3 and 4 only.**
 
-- Statement 1: $|\cos\theta| \le 1$, so $\vec A \cdot \vec B \le AB$. Correct.
-- Statement 2: for $\theta = 90°$, $\cos\theta = 0$, so the dot product is **zero**. Wrong.
-- Statement 3: $\cos\theta > 0$ below $90°$ and $< 0$ above $90°$. Correct.
-- Statement 4: $AB\cos\theta = A \times (B\cos\theta)$, and $B\cos\theta$ is the projection of $\vec B$ on $\vec A$. Correct.
+### The idea
+$\vec A\cdot\vec B = AB\cos\theta$: how much of one vector goes **along** the other. A cart pulled by a rope: only the part along the road helps.
 
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+### This question
+1 ✓ (cos ≤ 1). 2 ✗: at 90° it is **zero**. 3 ✓ (below 90° plus, above minus). 4 ✓. Option **(B)**.
+
+### Why not the others
+All others hold 2. The trap: at 90° it is the **cross** product that is largest.
+
+```remember
+**Dot: cos, a number (work). Cross: sin, a vector (torque).**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2017-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2017'), '28', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -1937,21 +1949,21 @@ Divergence theorem: closed **surface** ↔ volume. Stokes: closed **line** ↔ s
 $$\iiint_D (\nabla \cdot \vec v)\,dV$$
 
 is
-', '**Idea used:** find the divergence, then integrate it over the cylinder; odd terms cancel by symmetry (see *Gradient, divergence and curl → Divergence and the divergence theorem*).
+', '**Answer: (B) $64\pi$.**
 
-```example Working
-:::given $\given{\vec v = 3x^2\vec i + 6y^2\vec j + z\vec k}$; cylinder $\given{r = 4},\ \given{h = 4}$
-:::find $\iiint \nabla \cdot \vec v\,dV$
-:::step Divergence.
-$\nabla \cdot \vec v = 6x + 12y + 1$
-:::step The cylinder is centred on the z-axis, so $\int 6x\,dV = 0$ and $\int 12y\,dV = 0$.
-only the constant 1 remains
-:::step $\int 1\,dV$ = volume.
-$\pi r^2 h = \pi \times 16 \times 4$
-:::answer $\ans{64\pi}$
+### The idea
+Divergence $= 6x+12y+1$. Over a round cylinder about the axis, for each $x$ there is a $-x$: the first two parts cancel. Only the 1 is left: the volume.
+
+### This question
+$\pi\cdot4^2\cdot4 = 64\pi$. Option **(B)**.
+
+### Why not the others
+**(D)** and **(C)** think something remains of $x$ and $y$. The great trap: integrating the long way.
+**(A)** no.
+
+```remember
+**Symmetric region: odd terms are zero.** Look first, then integrate. (Radius 4, not 16.)
 ```
-
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2025-4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $D$ be the region bounded by the closed cylinder $x^2 + y^2 = 16$, $z = 0$, $z = 4$, and $\vec v = 3x^2\vec i + 6y^2\vec j + z\vec k$, then by...'), stem_md = 'Let $D$ be the region bounded by the closed cylinder $x^2 + y^2 = 16$, $z = 0$, $z = 4$, and $\vec v = 3x^2\vec i + 6y^2\vec j + z\vec k$, then by divergence theorem
@@ -1959,21 +1971,21 @@ $\pi r^2 h = \pi \times 16 \times 4$
 $$\iiint_D (\nabla \cdot \vec v)\,dV$$
 
 is
-', solution_md = '**Idea used:** find the divergence, then integrate it over the cylinder; odd terms cancel by symmetry (see *Gradient, divergence and curl → Divergence and the divergence theorem*).
+', solution_md = '**Answer: (B) $64\pi$.**
 
-```example Working
-:::given $\given{\vec v = 3x^2\vec i + 6y^2\vec j + z\vec k}$; cylinder $\given{r = 4},\ \given{h = 4}$
-:::find $\iiint \nabla \cdot \vec v\,dV$
-:::step Divergence.
-$\nabla \cdot \vec v = 6x + 12y + 1$
-:::step The cylinder is centred on the z-axis, so $\int 6x\,dV = 0$ and $\int 12y\,dV = 0$.
-only the constant 1 remains
-:::step $\int 1\,dV$ = volume.
-$\pi r^2 h = \pi \times 16 \times 4$
-:::answer $\ans{64\pi}$
+### The idea
+Divergence $= 6x+12y+1$. Over a round cylinder about the axis, for each $x$ there is a $-x$: the first two parts cancel. Only the 1 is left: the volume.
+
+### This question
+$\pi\cdot4^2\cdot4 = 64\pi$. Option **(B)**.
+
+### Why not the others
+**(D)** and **(C)** think something remains of $x$ and $y$. The great trap: integrating the long way.
+**(A)** no.
+
+```remember
+**Symmetric region: odd terms are zero.** Look first, then integrate. (Radius 4, not 16.)
 ```
-
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2025-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2025'), '4', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -2357,23 +2369,22 @@ Conservative → curl zero. Option **(B)**.
 $$\mathbf F = \mathbf a_x(5y - k_1z) + \mathbf a_y(3z + k_2x) + \mathbf a_z(k_3y - 4x)$$
 
 represents a conservative field, where $\mathbf a_x, \mathbf a_y, \mathbf a_z$ are unit vectors along x, y and z directions, respectively. The values of constants $k_1, k_2, k_3$ are given by:
-', '**Idea used:** a conservative field has zero curl (see *Gradient, divergence and curl → Conservative and solenoidal fields*).
+', '**Answer: (C) $k_1 = 4, k_2 = 5, k_3 = 3$.**
 
-```example Working
-:::given $\given{F_x = 5y - k_1z},\ \given{F_y = 3z + k_2x},\ \given{F_z = k_3y - 4x}$
-:::find $k_1, k_2, k_3$
-:::step $x$-part of the curl: $\dfrac{\partial F_z}{\partial y} - \dfrac{\partial F_y}{\partial z} = 0$.
-$k_3 - 3 = 0 \Rightarrow k_3 = 3$
-:::step $y$-part: $\dfrac{\partial F_x}{\partial z} - \dfrac{\partial F_z}{\partial x} = 0$.
-$-k_1 - (-4) = 0 \Rightarrow k_1 = 4$
-:::step $z$-part: $\dfrac{\partial F_y}{\partial x} - \dfrac{\partial F_x}{\partial y} = 0$.
-$k_2 - 5 = 0 \Rightarrow k_2 = 5$
-:::answer $\ans{k_1 = 4,\ k_2 = 5,\ k_3 = 3}$
+### The idea
+Conservative = no curl: the *crosswise* derivatives are equal in pairs.
+
+### This question, step by step
+1. $\dfrac{\partial F_y}{\partial x} = \dfrac{\partial F_x}{\partial y}$: $k_2 = 5$
+2. $\dfrac{\partial F_z}{\partial y} = \dfrac{\partial F_y}{\partial z}$: $k_3 = 3$
+3. $\dfrac{\partial F_x}{\partial z} = \dfrac{\partial F_z}{\partial x}$: $-k_1 = -4$. Option **(C)**.
+
+### Why not the others
+**(B)** exchanges. **(D)** all zero leaves $5y$ alone. **(A)** no. One value ($k_2 = 5$) already decides.
+
+```remember
+**y in x-part = x in y-part, and so on.** Then the way does not matter, only the ends.
 ```
-
-**Without a calculator:** only (C) has $k_3 = 3$.
-
-**Answer: (C).** *(Our solution; GATE 2020 key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2020-27', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The vector function expressed by $$\mathbf F = \mathbf ax(5y - k1z) + \mathbf ay(3z + k2x) + \mathbf az(k3y - 4x)$$ represents a conservative field, where...'), stem_md = 'The vector function expressed by
@@ -2381,23 +2392,22 @@ $k_2 - 5 = 0 \Rightarrow k_2 = 5$
 $$\mathbf F = \mathbf a_x(5y - k_1z) + \mathbf a_y(3z + k_2x) + \mathbf a_z(k_3y - 4x)$$
 
 represents a conservative field, where $\mathbf a_x, \mathbf a_y, \mathbf a_z$ are unit vectors along x, y and z directions, respectively. The values of constants $k_1, k_2, k_3$ are given by:
-', solution_md = '**Idea used:** a conservative field has zero curl (see *Gradient, divergence and curl → Conservative and solenoidal fields*).
+', solution_md = '**Answer: (C) $k_1 = 4, k_2 = 5, k_3 = 3$.**
 
-```example Working
-:::given $\given{F_x = 5y - k_1z},\ \given{F_y = 3z + k_2x},\ \given{F_z = k_3y - 4x}$
-:::find $k_1, k_2, k_3$
-:::step $x$-part of the curl: $\dfrac{\partial F_z}{\partial y} - \dfrac{\partial F_y}{\partial z} = 0$.
-$k_3 - 3 = 0 \Rightarrow k_3 = 3$
-:::step $y$-part: $\dfrac{\partial F_x}{\partial z} - \dfrac{\partial F_z}{\partial x} = 0$.
-$-k_1 - (-4) = 0 \Rightarrow k_1 = 4$
-:::step $z$-part: $\dfrac{\partial F_y}{\partial x} - \dfrac{\partial F_x}{\partial y} = 0$.
-$k_2 - 5 = 0 \Rightarrow k_2 = 5$
-:::answer $\ans{k_1 = 4,\ k_2 = 5,\ k_3 = 3}$
+### The idea
+Conservative = no curl: the *crosswise* derivatives are equal in pairs.
+
+### This question, step by step
+1. $\dfrac{\partial F_y}{\partial x} = \dfrac{\partial F_x}{\partial y}$: $k_2 = 5$
+2. $\dfrac{\partial F_z}{\partial y} = \dfrac{\partial F_y}{\partial z}$: $k_3 = 3$
+3. $\dfrac{\partial F_x}{\partial z} = \dfrac{\partial F_z}{\partial x}$: $-k_1 = -4$. Option **(C)**.
+
+### Why not the others
+**(B)** exchanges. **(D)** all zero leaves $5y$ alone. **(A)** no. One value ($k_2 = 5$) already decides.
+
+```remember
+**y in x-part = x in y-part, and so on.** Then the way does not matter, only the ends.
 ```
-
-**Without a calculator:** only (C) has $k_3 = 3$.
-
-**Answer: (C).** *(Our solution; GATE 2020 key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2020-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '27', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -2744,39 +2754,41 @@ $\nabla\cdot\dfrac{\hat r}{r^2} = 4\pi\,\delta(\vec r)$: nothing anywhere, every
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Let $\boldsymbol aR$ be the unit radial vector in the spherical co-ordinate system. For which of the following value(s) of $n$, the divergence of the radial...', 'Let $\boldsymbol a_R$ be the unit radial vector in the spherical co-ordinate system. For which of the following value(s) of $n$, the divergence of the radial vector field $\boldsymbol f(R) = \dfrac{1}{R^n}\boldsymbol a_R$ is independent of $R$?
-', '**Idea used:** radial divergence $\dfrac{1}{R^2}\dfrac{d(R^2f_R)}{dR}$ (see *Gradient, divergence and curl → Divergence and the divergence theorem*).
+', '**Answer: (B, D) −1 and 2.**
 
-```example Working
-:::given $\given{f_R = R^{-n}}$
-:::find $n$ that makes $\nabla \cdot \vec f$ free of $R$
-:::step Divergence.
-$\nabla \cdot \vec f = \dfrac{1}{R^2}\dfrac{d}{dR}R^{2 - n} = (2 - n)R^{-n - 1}$
-:::step Free of $R$ if the power $-n - 1 = 0$, i.e. $n = -1$.
-$\nabla \cdot \vec f = 3$, a constant
-:::step Or if the factor $2 - n = 0$, i.e. $n = 2$.
-$\nabla \cdot \vec f = 0$, also a constant
-:::answer $\ans{n = -1 \text{ and } n = 2}$
+### The idea
+In a sphere: $\nabla\cdot\vec f = \dfrac{1}{R^2}\dfrac{d}{dR}(R^2f)$.
+
+### This question, step by step
+1. $\dfrac{1}{R^2}\dfrac{d}{dR}R^{2-n} = (2-n)R^{-n-1}$
+2. No $R$ left if $-n-1 = 0$: $n = -1$ (value 3)
+3. Or if the front is zero: $n = 2$ (value 0). Options **(B)** and **(D)**.
+
+### Why not the others
+Forgetting one of the two is the great trap. **(A)**, **(C)**: $R$ stays.
+
+```remember
+**n = 2: Coulomb field: no source outside the charge. n = −1: $f = R$: even source everywhere** (evenly charged ball, inside).
 ```
-
-**Answer: (B) and (D).** *(Our solution; GATE 2025 key not in the dump.)*
 ', 'READY', 'MSQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2025-51', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $\boldsymbol aR$ be the unit radial vector in the spherical co-ordinate system. For which of the following value(s) of $n$, the divergence of the radial...'), stem_md = 'Let $\boldsymbol a_R$ be the unit radial vector in the spherical co-ordinate system. For which of the following value(s) of $n$, the divergence of the radial vector field $\boldsymbol f(R) = \dfrac{1}{R^n}\boldsymbol a_R$ is independent of $R$?
-', solution_md = '**Idea used:** radial divergence $\dfrac{1}{R^2}\dfrac{d(R^2f_R)}{dR}$ (see *Gradient, divergence and curl → Divergence and the divergence theorem*).
+', solution_md = '**Answer: (B, D) −1 and 2.**
 
-```example Working
-:::given $\given{f_R = R^{-n}}$
-:::find $n$ that makes $\nabla \cdot \vec f$ free of $R$
-:::step Divergence.
-$\nabla \cdot \vec f = \dfrac{1}{R^2}\dfrac{d}{dR}R^{2 - n} = (2 - n)R^{-n - 1}$
-:::step Free of $R$ if the power $-n - 1 = 0$, i.e. $n = -1$.
-$\nabla \cdot \vec f = 3$, a constant
-:::step Or if the factor $2 - n = 0$, i.e. $n = 2$.
-$\nabla \cdot \vec f = 0$, also a constant
-:::answer $\ans{n = -1 \text{ and } n = 2}$
+### The idea
+In a sphere: $\nabla\cdot\vec f = \dfrac{1}{R^2}\dfrac{d}{dR}(R^2f)$.
+
+### This question, step by step
+1. $\dfrac{1}{R^2}\dfrac{d}{dR}R^{2-n} = (2-n)R^{-n-1}$
+2. No $R$ left if $-n-1 = 0$: $n = -1$ (value 3)
+3. Or if the front is zero: $n = 2$ (value 0). Options **(B)** and **(D)**.
+
+### Why not the others
+Forgetting one of the two is the great trap. **(A)**, **(C)**: $R$ stays.
+
+```remember
+**n = 2: Coulomb field: no source outside the charge. n = −1: $f = R$: even source everywhere** (evenly charged ball, inside).
 ```
-
-**Answer: (B) and (D).** *(Our solution; GATE 2025 key not in the dump.)*
 ', status = 'READY', answer_type = 'MSQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '51', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3029,27 +3041,39 @@ $\vec F_Q+2\vec F+3\vec F = 0\Rightarrow\vec F_Q = -5\vec F$. Option **(D)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Consider an electron, a neutron and a proton initially at rest and placed along a straight line such that the neutron is exactly at the center of the line...', 'Consider an electron, a neutron and a proton initially at rest and placed along a straight line such that the neutron is exactly at the center of the line joining the electron and proton. At $t = 0$, the particles are released but are constrained to move along the same straight line. Which of these will collide first?
-', '**Idea used:** Coulomb force acts only on charged particles; equal force gives a larger acceleration to the lighter particle (see *Coulomb''s law and electric field → Fields of standard charge shapes*).
+', '**Answer: (D) electron and neutron.**
 
-1. The neutron has no charge: it feels no force and stays at the centre.
-2. The electron and proton attract each other with forces of the **same size**.
-3. The electron is about 1836 times lighter, so its acceleration ($a = F/m$) is about 1836 times larger. It covers the half-distance to the centre long before the proton moves much.
+### The idea
+Electron and proton pull each other with the **same** force. But the electron is 1836 times lighter: it rushes off, the proton hardly moves. The neutron feels nothing and waits in the middle.
 
-So the electron hits the neutron first.
+### This question
+The electron reaches the middle first: option **(D)**.
 
-**Answer: (D).** *(Our solution; GATE 2017 key not in the dump.)*
+### Why not the others
+- **(B)** *same force, so they meet in the middle*: the great trap: same force is not same acceleration.
+- **(C)** the lazy one. **(A)** no.
+
+```remember
+**a = F ÷ m.** They would meet very near the proton''s place.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2017_1-5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider an electron, a neutron and a proton initially at rest and placed along a straight line such that the neutron is exactly at the center of the line...'), stem_md = 'Consider an electron, a neutron and a proton initially at rest and placed along a straight line such that the neutron is exactly at the center of the line joining the electron and proton. At $t = 0$, the particles are released but are constrained to move along the same straight line. Which of these will collide first?
-', solution_md = '**Idea used:** Coulomb force acts only on charged particles; equal force gives a larger acceleration to the lighter particle (see *Coulomb''s law and electric field → Fields of standard charge shapes*).
+', solution_md = '**Answer: (D) electron and neutron.**
 
-1. The neutron has no charge: it feels no force and stays at the centre.
-2. The electron and proton attract each other with forces of the **same size**.
-3. The electron is about 1836 times lighter, so its acceleration ($a = F/m$) is about 1836 times larger. It covers the half-distance to the centre long before the proton moves much.
+### The idea
+Electron and proton pull each other with the **same** force. But the electron is 1836 times lighter: it rushes off, the proton hardly moves. The neutron feels nothing and waits in the middle.
 
-So the electron hits the neutron first.
+### This question
+The electron reaches the middle first: option **(D)**.
 
-**Answer: (D).** *(Our solution; GATE 2017 key not in the dump.)*
+### Why not the others
+- **(B)** *same force, so they meet in the middle*: the great trap: same force is not same acceleration.
+- **(C)** the lazy one. **(A)** no.
+
+```remember
+**a = F ÷ m.** They would meet very near the proton''s place.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017_1-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3075,43 +3099,41 @@ So the electron hits the neutron first.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The electric field $\vec E$ (in volts/metre) at the point (1, 1, 0) due to a point charge of +1 μC located at (−1, 1, 1) (coordinates in metres) is', 'The electric field $\vec E$ (in volts/metre) at the point (1, 1, 0) due to a point charge of +1 μC located at (−1, 1, 1) (coordinates in metres) is
-', '**Idea used:** $\vec E = \dfrac{Q\vec R}{4\pi\varepsilon_0|\vec R|^3}$, with $\vec R$ from the charge to the point (see *Coulomb''s law and electric field → Electric field intensity*).
+', '**Answer: (A) $\dfrac{10^{-6}}{20\sqrt5\,\pi\varepsilon_0}(2i - k)$.**
 
-```example Working
-:::given $\given{Q = 10^{-6}\ \text{C at } (-1, 1, 1)},\ \given{P(1, 1, 0)}$
-:::find $\vec E$ at P
-:::step Vector from the charge to P.
-$\vec R = 2i + 0j - k$
-:::step Length and its cube.
-$|\vec R| = \sqrt5,\ |\vec R|^3 = 5\sqrt5$
-:::step Put in.
-$\vec E = \dfrac{10^{-6}(2i - k)}{4\pi\varepsilon_0 \times 5\sqrt5}$
-:::answer $\ans{\vec E = \dfrac{10^{-6}}{20\sqrt5\,\pi\varepsilon_0}(2i - k)}$
+### The idea
+Vector from the charge **to** the point. And since $\vec R$ is written in full, the cube stands below.
+
+### This question, step by step
+1. $\vec R = (1,1,0)-(-1,1,1) = 2i-k$, $R = \sqrt5$
+2. $\dfrac{Q\vec R}{4\pi\varepsilon_0(\sqrt5)^3}$, $4\cdot5\sqrt5 = 20\sqrt5$. Option **(A)**.
+
+### Why not the others
+- **(B)** $R^2$ with the full vector. The great trap.
+- **(C)**, **(D)** turned round: from point to charge.
+
+```remember
+$\dfrac{\hat r}{R^2} = \dfrac{\vec R}{R^3}$. **Point minus charge.**
 ```
-
-The charge is positive, so the field points away from it (plus sign): (C) and (D) are out. (B) forgets the $\sqrt5$.
-
-**Answer: (A).** *(Our solution; GATE 2001 key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2001-2-1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The electric field $\vec E$ (in volts/metre) at the point (1, 1, 0) due to a point charge of +1 μC located at (−1, 1, 1) (coordinates in metres) is'), stem_md = 'The electric field $\vec E$ (in volts/metre) at the point (1, 1, 0) due to a point charge of +1 μC located at (−1, 1, 1) (coordinates in metres) is
-', solution_md = '**Idea used:** $\vec E = \dfrac{Q\vec R}{4\pi\varepsilon_0|\vec R|^3}$, with $\vec R$ from the charge to the point (see *Coulomb''s law and electric field → Electric field intensity*).
+', solution_md = '**Answer: (A) $\dfrac{10^{-6}}{20\sqrt5\,\pi\varepsilon_0}(2i - k)$.**
 
-```example Working
-:::given $\given{Q = 10^{-6}\ \text{C at } (-1, 1, 1)},\ \given{P(1, 1, 0)}$
-:::find $\vec E$ at P
-:::step Vector from the charge to P.
-$\vec R = 2i + 0j - k$
-:::step Length and its cube.
-$|\vec R| = \sqrt5,\ |\vec R|^3 = 5\sqrt5$
-:::step Put in.
-$\vec E = \dfrac{10^{-6}(2i - k)}{4\pi\varepsilon_0 \times 5\sqrt5}$
-:::answer $\ans{\vec E = \dfrac{10^{-6}}{20\sqrt5\,\pi\varepsilon_0}(2i - k)}$
+### The idea
+Vector from the charge **to** the point. And since $\vec R$ is written in full, the cube stands below.
+
+### This question, step by step
+1. $\vec R = (1,1,0)-(-1,1,1) = 2i-k$, $R = \sqrt5$
+2. $\dfrac{Q\vec R}{4\pi\varepsilon_0(\sqrt5)^3}$, $4\cdot5\sqrt5 = 20\sqrt5$. Option **(A)**.
+
+### Why not the others
+- **(B)** $R^2$ with the full vector. The great trap.
+- **(C)**, **(D)** turned round: from point to charge.
+
+```remember
+$\dfrac{\hat r}{R^2} = \dfrac{\vec R}{R^3}$. **Point minus charge.**
 ```
-
-The charge is positive, so the field points away from it (plus sign): (C) and (D) are out. (B) forgets the $\sqrt5$.
-
-**Answer: (A).** *(Our solution; GATE 2001 key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2001-2-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '2.1', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3139,41 +3161,41 @@ The charge is positive, so the field points away from it (plus sign): (C) and (D
     VALUES (subj, tid, 'NUMERICAL', 'A point charge of $10^{-9}$ C is placed at a point A in free space. What is the intensity of electrostatic field on the surface of a sphere of radius 5 cm...', 'A point charge of $10^{-9}$ C is placed at a point A in free space. What is the intensity of electrostatic field on the surface of a sphere of radius 5 cm at centre A?
 
 (Take $\dfrac{1}{4\pi\varepsilon_0} = 9 \times 10^9$ in SI units)
-', '**Idea used:** $E = \dfrac{Q}{4\pi\varepsilon_0 r^2}$ (see *Coulomb''s law and electric field → Electric field intensity*).
+', '**Answer: (B) 3600 V/m.**
 
-```example Working
-:::given $\given{Q = 10^{-9}\ \text{C}},\ \given{r = 0.05\ \text{m}}$
-:::find $E$
-:::step Numerator.
-$9 \times 10^9 \times 10^{-9} = 9$
-:::step $r^2$.
-$0.05^2 = 0.0025$
-:::step Divide.
-$9 \div 0.0025 = 3600$
-:::answer $\ans{E = 3600\ \text{V/m}}$
+### The idea
+Coulomb: the field thins out with the square of the distance, like light from a lamp.
+
+### This question
+$\dfrac{9\times10^9\times10^{-9}}{0.05^2} = \dfrac{9}{0.0025} = 3600$ V/m. Option **(B)**.
+
+### Why not the others
+- 180 (one $r$ only) is the potential: the great trap, not offered.
+- **(A)** half: diameter/other slip. **(C)**, **(D)** no.
+
+```remember
+**1 nC: E = 9 ÷ r², V = 9 ÷ r** (metres). 5 cm: ÷ 0.0025 = × 400.
 ```
-
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2021-1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A point charge of $10^{-9}$ C is placed at a point A in free space. What is the intensity of electrostatic field on the surface of a sphere of radius 5 cm...'), stem_md = 'A point charge of $10^{-9}$ C is placed at a point A in free space. What is the intensity of electrostatic field on the surface of a sphere of radius 5 cm at centre A?
 
 (Take $\dfrac{1}{4\pi\varepsilon_0} = 9 \times 10^9$ in SI units)
-', solution_md = '**Idea used:** $E = \dfrac{Q}{4\pi\varepsilon_0 r^2}$ (see *Coulomb''s law and electric field → Electric field intensity*).
+', solution_md = '**Answer: (B) 3600 V/m.**
 
-```example Working
-:::given $\given{Q = 10^{-9}\ \text{C}},\ \given{r = 0.05\ \text{m}}$
-:::find $E$
-:::step Numerator.
-$9 \times 10^9 \times 10^{-9} = 9$
-:::step $r^2$.
-$0.05^2 = 0.0025$
-:::step Divide.
-$9 \div 0.0025 = 3600$
-:::answer $\ans{E = 3600\ \text{V/m}}$
+### The idea
+Coulomb: the field thins out with the square of the distance, like light from a lamp.
+
+### This question
+$\dfrac{9\times10^9\times10^{-9}}{0.05^2} = \dfrac{9}{0.0025} = 3600$ V/m. Option **(B)**.
+
+### Why not the others
+- 180 (one $r$ only) is the potential: the great trap, not offered.
+- **(A)** half: diameter/other slip. **(C)**, **(D)** no.
+
+```remember
+**1 nC: E = 9 ÷ r², V = 9 ÷ r** (metres). 5 cm: ÷ 0.0025 = × 400.
 ```
-
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2021-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2021'), '1', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3199,43 +3221,43 @@ $9 \div 0.0025 = 3600$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'In the $(x, y, z)$ coordinate system, three point-charges $Q$, $Q$, and $\alpha Q$ are located in free space at $(-1, 0, 0)$, $(1, 0, 0)$, and $(0, -1, 0)$,...', 'In the $(x, y, z)$ coordinate system, three point-charges $Q$, $Q$, and $\alpha Q$ are located in free space at $(-1, 0, 0)$, $(1, 0, 0)$, and $(0, -1, 0)$, respectively. The value of $\alpha$ for the electric field to be zero at $(0, 0.5, 0)$ is ________ (rounded off to 1 decimal place).
-', '**Idea used:** add the field of each charge as a vector (see *Coulomb''s law and electric field → Fields of standard charge shapes*).
+', '**Answer: (B) −1.6.**
 
-```example Working
-:::given $\given{Q \text{ at } (\pm 1, 0, 0)},\ \given{\alpha Q \text{ at } (0, -1, 0)}$; point $\given{(0, 0.5, 0)}$
-:::find $\alpha$
-:::step Distance from each $Q$: $\sqrt{1 + 0.25} = \sqrt{1.25}$. The x-parts cancel. Each y-part is $\dfrac{kQ \times 0.5}{(1.25)^{3/2}}$.
-both together: $\dfrac{kQ}{(1.25)^{3/2}} = \dfrac{kQ}{1.398} = 0.716\,kQ$ along $+y$
-:::step $\alpha Q$ is 1.5 m below the point; its field along $+y$:
-$\dfrac{k\alpha Q}{2.25} = 0.444\,k\alpha Q$
-:::step Total y-field zero.
-$0.716 + 0.444\alpha = 0$
-:::answer $\ans{\alpha = -1.61 \approx -1.6}$
+### The idea
+Two equal charges left and right: sideways they cancel, upwards they add. The third below must pull down just as strongly: so minus.
+
+### This question, step by step
+1. Distance²: $1+0.25 = 1.25$
+2. Upwards: $2\cdot\dfrac{0.5}{1.25^{1.5}} = 0.716$
+3. Third at distance 1.5: $\dfrac{\alpha}{2.25} = -0.716$: $\alpha = -1.61$. Option **(B)**.
+
+### Why not the others
+- **(C) +1.6** sign. The great trap.
+- **(A) −0.7** forgets the 2.25. **(D)** no.
+
+```remember
+**Upward share = height ÷ distance.** So distance to the power 3 below.
 ```
-
-**Without a calculator:** $(1.25)^{3/2} = 1.25 \times 1.118 = 1.40$. The third charge must be negative to cancel two positive charges, so (C) is out at once.
-
-**Answer: −1.6 (B).** *(Our solution; GATE 2024 key not in the dump.)*
 ', 'READY', 'NAT', -1.62, -1.59, 3, 'UNVERIFIED', 'gate-2024-51', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the $(x, y, z)$ coordinate system, three point-charges $Q$, $Q$, and $\alpha Q$ are located in free space at $(-1, 0, 0)$, $(1, 0, 0)$, and $(0, -1, 0)$,...'), stem_md = 'In the $(x, y, z)$ coordinate system, three point-charges $Q$, $Q$, and $\alpha Q$ are located in free space at $(-1, 0, 0)$, $(1, 0, 0)$, and $(0, -1, 0)$, respectively. The value of $\alpha$ for the electric field to be zero at $(0, 0.5, 0)$ is ________ (rounded off to 1 decimal place).
-', solution_md = '**Idea used:** add the field of each charge as a vector (see *Coulomb''s law and electric field → Fields of standard charge shapes*).
+', solution_md = '**Answer: (B) −1.6.**
 
-```example Working
-:::given $\given{Q \text{ at } (\pm 1, 0, 0)},\ \given{\alpha Q \text{ at } (0, -1, 0)}$; point $\given{(0, 0.5, 0)}$
-:::find $\alpha$
-:::step Distance from each $Q$: $\sqrt{1 + 0.25} = \sqrt{1.25}$. The x-parts cancel. Each y-part is $\dfrac{kQ \times 0.5}{(1.25)^{3/2}}$.
-both together: $\dfrac{kQ}{(1.25)^{3/2}} = \dfrac{kQ}{1.398} = 0.716\,kQ$ along $+y$
-:::step $\alpha Q$ is 1.5 m below the point; its field along $+y$:
-$\dfrac{k\alpha Q}{2.25} = 0.444\,k\alpha Q$
-:::step Total y-field zero.
-$0.716 + 0.444\alpha = 0$
-:::answer $\ans{\alpha = -1.61 \approx -1.6}$
+### The idea
+Two equal charges left and right: sideways they cancel, upwards they add. The third below must pull down just as strongly: so minus.
+
+### This question, step by step
+1. Distance²: $1+0.25 = 1.25$
+2. Upwards: $2\cdot\dfrac{0.5}{1.25^{1.5}} = 0.716$
+3. Third at distance 1.5: $\dfrac{\alpha}{2.25} = -0.716$: $\alpha = -1.61$. Option **(B)**.
+
+### Why not the others
+- **(C) +1.6** sign. The great trap.
+- **(A) −0.7** forgets the 2.25. **(D)** no.
+
+```remember
+**Upward share = height ÷ distance.** So distance to the power 3 below.
 ```
-
-**Without a calculator:** $(1.25)^{3/2} = 1.25 \times 1.118 = 1.40$. The third charge must be negative to cancel two positive charges, so (C) is out at once.
-
-**Answer: −1.6 (B).** *(Our solution; GATE 2024 key not in the dump.)*
 ', status = 'READY', answer_type = 'NAT', nat_min = -1.62, nat_max = -1.59, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2024-51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '51', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3403,27 +3425,39 @@ At the centre of a uniform ring: field and force zero (they are arrows), but pot
     VALUES (subj, tid, 'THEORY', 'Statement (I): The pattern of the electric field lines strongly depends on the geometric arrangement of charge carriers and the field lines always enter or...', '**Statement (I):** The pattern of the electric field lines strongly depends on the geometric arrangement of charge carriers and the field lines always enter or exit the charge carrier vertically.
 
 **Statement (II):** From the field pattern, a small distance between adjacent field lines (high field line density) indicates low field strength.
-', '**Idea used:** field lines show the direction of $\vec E$, and their crowding shows its strength (see *Coulomb''s law and electric field → Electric field intensity*).
+', '**Answer: (C) Statement (I) is true, but Statement (II) is false.**
 
-- Statement (I): the pattern does depend on where the charges are, and lines leave a charged body (a point charge, or a conductor''s surface) at right angles to its surface. True.
-- Statement (II): lines close together mean a **strong** field, not a weak one. False.
+### The idea
+Field lines are a drawing trick: their direction is the direction of the force, their **crowding** the strength. Close lines = strong.
 
-(The four options are the standard ESE Statement (I)/(II) codes printed once in the booklet.)
+### This question
+I ✓: at a conductor they stand upright, for along the surface any field would move the charge at once. II ✗: says close = weak. Option **(C)**.
 
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+### Why not the others
+**(A)**, **(B)** overlook the last word *low*. The great trap: read to the end. **(D)** no.
+
+```remember
+**Close = strong.** So at points and edges: there it sparks.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2021-148', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Statement (I): The pattern of the electric field lines strongly depends on the geometric arrangement of charge carriers and the field lines always enter or...'), stem_md = '**Statement (I):** The pattern of the electric field lines strongly depends on the geometric arrangement of charge carriers and the field lines always enter or exit the charge carrier vertically.
 
 **Statement (II):** From the field pattern, a small distance between adjacent field lines (high field line density) indicates low field strength.
-', solution_md = '**Idea used:** field lines show the direction of $\vec E$, and their crowding shows its strength (see *Coulomb''s law and electric field → Electric field intensity*).
+', solution_md = '**Answer: (C) Statement (I) is true, but Statement (II) is false.**
 
-- Statement (I): the pattern does depend on where the charges are, and lines leave a charged body (a point charge, or a conductor''s surface) at right angles to its surface. True.
-- Statement (II): lines close together mean a **strong** field, not a weak one. False.
+### The idea
+Field lines are a drawing trick: their direction is the direction of the force, their **crowding** the strength. Close lines = strong.
 
-(The four options are the standard ESE Statement (I)/(II) codes printed once in the booklet.)
+### This question
+I ✓: at a conductor they stand upright, for along the surface any field would move the charge at once. II ✗: says close = weak. Option **(C)**.
 
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+### Why not the others
+**(A)**, **(B)** overlook the last word *low*. The great trap: read to the end. **(D)** no.
+
+```remember
+**Close = strong.** So at points and edges: there it sparks.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2021-148', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2021'), '148', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3449,19 +3483,39 @@ At the centre of a uniform ring: field and force zero (they are arrows), but pot
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Gauss''s theorem states that total electric flux $\psi$ emanating from a closed surface is equal to', 'Gauss''s theorem states that total electric flux $\psi$ emanating from a closed surface is equal to
-', '**Idea used:** $\oint \vec D \cdot d\vec S = Q_{\text{enclosed}}$ (see *Electric flux and Gauss''s law → Gauss''s law*).
+', '**Answer: (B) Total charge enclosed by that surface.**
 
-(D) is wrong because flux equals the total **charge**, not the charge **density**.
+### The idea
+Put a net round the charge. All field lines that leave must pass through the net, whatever its shape. So the flux tells how much charge is inside.
 
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(D)** charge **density**: per volume. The great trap: it must first be multiplied by the volume.
+- **(A)**, **(C)** currents belong to Ampere.
+
+```remember
+**Flux ψ in coulomb = charge inside.** Charges outside send in as much as out.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2017-16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Gauss''s theorem states that total electric flux $\psi$ emanating from a closed surface is equal to'), stem_md = 'Gauss''s theorem states that total electric flux $\psi$ emanating from a closed surface is equal to
-', solution_md = '**Idea used:** $\oint \vec D \cdot d\vec S = Q_{\text{enclosed}}$ (see *Electric flux and Gauss''s law → Gauss''s law*).
+', solution_md = '**Answer: (B) Total charge enclosed by that surface.**
 
-(D) is wrong because flux equals the total **charge**, not the charge **density**.
+### The idea
+Put a net round the charge. All field lines that leave must pass through the net, whatever its shape. So the flux tells how much charge is inside.
 
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(D)** charge **density**: per volume. The great trap: it must first be multiplied by the volume.
+- **(A)**, **(C)** currents belong to Ampere.
+
+```remember
+**Flux ψ in coulomb = charge inside.** Charges outside send in as much as out.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2017-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2017'), '16', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3487,19 +3541,43 @@ At the centre of a uniform ring: field and force zero (they are arrows), but pot
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', '"Electric flux enclosed by a surface surrounding a charge is equal to the amount of charge enclosed." This is the statement of', '"Electric flux enclosed by a surface surrounding a charge is equal to the amount of charge enclosed." This is the statement of
-', '**Idea used:** see *Electric flux and Gauss''s law → Gauss''s law*.
+', '**Answer: (D) Gauss''s law.**
+
+### The idea
+*Closed surface, flux, charge inside*: these three words mean Gauss.
+
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(A)** Faraday: changing flux makes voltage. **(B)** Lenz: its direction.
+- **(C)** Ampere: current makes a magnetic field round it.
+
+```remember
+**Gauss: charge and D. Ampere: current and H. Faraday: changing B and E.** Gauss is also Maxwell''s first equation.
+```
 
 **Asked before (APSC):** APSC UTO (Electrical) 2025 Q92 (options: Gauss''s law, Maxwell''s first law, Maxwell''s second law, Coulomb''s square law).
-
-**Answer: (D).** *(Our solution; UPSC key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2017-62', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '"Electric flux enclosed by a surface surrounding a charge is equal to the amount of charge enclosed." This is the statement of'), stem_md = '"Electric flux enclosed by a surface surrounding a charge is equal to the amount of charge enclosed." This is the statement of
-', solution_md = '**Idea used:** see *Electric flux and Gauss''s law → Gauss''s law*.
+', solution_md = '**Answer: (D) Gauss''s law.**
+
+### The idea
+*Closed surface, flux, charge inside*: these three words mean Gauss.
+
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(A)** Faraday: changing flux makes voltage. **(B)** Lenz: its direction.
+- **(C)** Ampere: current makes a magnetic field round it.
+
+```remember
+**Gauss: charge and D. Ampere: current and H. Faraday: changing B and E.** Gauss is also Maxwell''s first equation.
+```
 
 **Asked before (APSC):** APSC UTO (Electrical) 2025 Q92 (options: Gauss''s law, Maxwell''s first law, Maxwell''s second law, Coulomb''s square law).
-
-**Answer: (D).** *(Our solution; UPSC key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2017-62', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2017'), '62', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3593,19 +3671,39 @@ Each alone is only a part. The trap is (B): one thinks that the charge on the sh
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'According to Gauss''s theorem, the surface integral of the normal component of electric flux density D over a closed surface, containing free charge is', 'According to Gauss''s theorem, the surface integral of the normal component of electric flux density D over a closed surface, containing free charge is
-', '**Idea used:** $\oint \vec D \cdot d\vec S = Q$ (see *Electric flux and Gauss''s law → Gauss''s law*).
+', '**Answer: (A) Q.**
 
-(B) is the flux of $\vec E$, not of $\vec D$.
+### The idea
+$D$ was invented so that the material drops out: the flux of $D$ is simply the charge.
 
-**Answer: (A).** *(Our solution; UPSC key not in the dump.)*
+### This question
+*Flux density D*: option **(A)**.
+
+### Why not the others
+- **(B) Q/ε₀** is the flux of **E**. The great trap: read the letter.
+- **(C)**, **(D)** no.
+
+```remember
+**D → Q. E → Q/ε.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2020-31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'According to Gauss''s theorem, the surface integral of the normal component of electric flux density D over a closed surface, containing free charge is'), stem_md = 'According to Gauss''s theorem, the surface integral of the normal component of electric flux density D over a closed surface, containing free charge is
-', solution_md = '**Idea used:** $\oint \vec D \cdot d\vec S = Q$ (see *Electric flux and Gauss''s law → Gauss''s law*).
+', solution_md = '**Answer: (A) Q.**
 
-(B) is the flux of $\vec E$, not of $\vec D$.
+### The idea
+$D$ was invented so that the material drops out: the flux of $D$ is simply the charge.
 
-**Answer: (A).** *(Our solution; UPSC key not in the dump.)*
+### This question
+*Flux density D*: option **(A)**.
+
+### Why not the others
+- **(B) Q/ε₀** is the flux of **E**. The great trap: read the letter.
+- **(C)**, **(D)** no.
+
+```remember
+**D → Q. E → Q/ε.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2020-31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2020'), '31', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3637,17 +3735,22 @@ Each alone is only a part. The trap is (B): one thinks that the charge on the sh
 3. $\nabla \cdot \vec J + \rho = 0$
 4. $\nabla \cdot \vec E = \dfrac{\rho}{\varepsilon}$
 5. $\nabla^2\varphi = 0$
-', '**Idea used:** Gauss''s law in integral form and in point form (see *Electric flux and Gauss''s law → Gauss''s law*).
+', '**Answer: (A) 1 and 4 only.**
 
-- 1: integral form. Yes.
-- 2: looks like Ampere''s law but is wrongly written. No.
-- 3: a (wrongly written) continuity equation. No.
-- 4: point form, $\nabla \cdot \vec D = \rho$ with $\vec D = \varepsilon\vec E$ and constant $\varepsilon$. Yes.
-- 5: Laplace''s equation (charge-free region). No.
+### The idea
+Gauss in two dresses: for a whole volume ($\oint\vec D\cdot d\vec s = $ charge) and for a single point ($\nabla\cdot\vec E = \dfrac\rho\varepsilon$).
+
+### This question
+1 ✓, 4 ✓. 2 a wrongly written Ampere. 3 a wrongly written continuity equation. 5 Laplace: only where there is **no** charge. Option **(A)**.
+
+### Why not the others
+**(D)** takes 5 along: the great trap: it follows from Gauss, but only for ρ = 0. **(B)**, **(C)** no.
+
+```remember
+**Big form: surface. Point form: divergence.** Homogeneous: ε may be pulled out.
+```
 
 **Asked before:** GATE EE 1992 Q1.16, the same four equations given as single options.
-
-**Answer: (A).** *(Our solution; UPSC key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2017-71', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following equations represent Gauss''s law adapted to a homogeneous isotropic medium? 1. $\ointS \vec D \cdot d\vec s = \intV \rho\,dv$ 2....'), stem_md = 'Which of the following equations represent Gauss''s law adapted to a homogeneous isotropic medium?
@@ -3657,17 +3760,22 @@ Each alone is only a part. The trap is (B): one thinks that the charge on the sh
 3. $\nabla \cdot \vec J + \rho = 0$
 4. $\nabla \cdot \vec E = \dfrac{\rho}{\varepsilon}$
 5. $\nabla^2\varphi = 0$
-', solution_md = '**Idea used:** Gauss''s law in integral form and in point form (see *Electric flux and Gauss''s law → Gauss''s law*).
+', solution_md = '**Answer: (A) 1 and 4 only.**
 
-- 1: integral form. Yes.
-- 2: looks like Ampere''s law but is wrongly written. No.
-- 3: a (wrongly written) continuity equation. No.
-- 4: point form, $\nabla \cdot \vec D = \rho$ with $\vec D = \varepsilon\vec E$ and constant $\varepsilon$. Yes.
-- 5: Laplace''s equation (charge-free region). No.
+### The idea
+Gauss in two dresses: for a whole volume ($\oint\vec D\cdot d\vec s = $ charge) and for a single point ($\nabla\cdot\vec E = \dfrac\rho\varepsilon$).
+
+### This question
+1 ✓, 4 ✓. 2 a wrongly written Ampere. 3 a wrongly written continuity equation. 5 Laplace: only where there is **no** charge. Option **(A)**.
+
+### Why not the others
+**(D)** takes 5 along: the great trap: it follows from Gauss, but only for ρ = 0. **(B)**, **(C)** no.
+
+```remember
+**Big form: surface. Point form: divergence.** Homogeneous: ε may be pulled out.
+```
 
 **Asked before:** GATE EE 1992 Q1.16, the same four equations given as single options.
-
-**Answer: (A).** *(Our solution; UPSC key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2017-71', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2017'), '71', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3830,19 +3938,39 @@ Option **(D)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The relation between electric flux density (D) and field intensity (E) with absolute and relative permittivity is expressed as', 'The relation between electric flux density (D) and field intensity (E) with absolute and relative permittivity is expressed as
-', '**Idea used:** $D = \varepsilon_0\varepsilon_r E$ (see *Electric flux and Gauss''s law → Electric flux and flux density*).
+', '**Answer: (B) $E = \dfrac{D}{\varepsilon_0\varepsilon_r}$.**
 
-Divide both sides by $\varepsilon_0\varepsilon_r$.
+### The idea
+A material with large ε weakens the field: its little dipoles pull against it. So ε stands **below**.
 
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+### This question
+$D = \varepsilon_0\varepsilon_rE$: option **(B)**.
+
+### Why not the others
+- **(A)** upside down.
+- **(C)**, **(D)** put only one of them below. The trap: both belong together.
+
+```remember
+$\varepsilon = \varepsilon_0\varepsilon_r$, **always as a pair.** Like $B = \mu_0\mu_rH$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2022-43', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The relation between electric flux density (D) and field intensity (E) with absolute and relative permittivity is expressed as'), stem_md = 'The relation between electric flux density (D) and field intensity (E) with absolute and relative permittivity is expressed as
-', solution_md = '**Idea used:** $D = \varepsilon_0\varepsilon_r E$ (see *Electric flux and Gauss''s law → Electric flux and flux density*).
+', solution_md = '**Answer: (B) $E = \dfrac{D}{\varepsilon_0\varepsilon_r}$.**
 
-Divide both sides by $\varepsilon_0\varepsilon_r$.
+### The idea
+A material with large ε weakens the field: its little dipoles pull against it. So ε stands **below**.
 
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+### This question
+$D = \varepsilon_0\varepsilon_rE$: option **(B)**.
+
+### Why not the others
+- **(A)** upside down.
+- **(C)**, **(D)** put only one of them below. The trap: both belong together.
+
+```remember
+$\varepsilon = \varepsilon_0\varepsilon_r$, **always as a pair.** Like $B = \mu_0\mu_rH$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2022-43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2022'), '43', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3868,35 +3996,37 @@ Divide both sides by $\varepsilon_0\varepsilon_r$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Two point charges $Q1 = 10\ \mu$C and $Q2 = 20\ \mu$C are placed at coordinates (1, 1, 0) and (−1, −1, 0) respectively. The total electric flux passing...', 'Two point charges $Q_1 = 10\ \mu$C and $Q_2 = 20\ \mu$C are placed at coordinates (1, 1, 0) and (−1, −1, 0) respectively. The total electric flux passing through a plane z = 20 will be
-', '**Idea used:** a charge lying in a plane sends half its flux to each side of that plane; an infinite parallel plane catches all of one side''s flux (see *Electric flux and Gauss''s law → Gauss''s law*).
+', '**Answer: (C) 15.0 μC.**
 
-```example Working
-:::given $\given{Q_1 = 10\ \mu\text{C}},\ \given{Q_2 = 20\ \mu\text{C}}$, both in the plane $z = 0$
-:::find flux through $z = 20$
-:::step Half of each charge''s flux goes up ($z > 0$); all of it crosses the infinite plane $z = 20$.
-$\psi = \tfrac{1}{2}(Q_1 + Q_2)$
-:::step Add.
-$\psi = \tfrac{1}{2} \times 30\ \mu\text{C}$
-:::answer $\ans{\psi = 15\ \mu\text{C}}$
+### The idea
+A charge sends its lines evenly in all directions. An endless plane above it catches all that go up: just **half**. How far away it is does not matter.
+
+### This question
+$\dfrac{10+20}{2} = 15\ \mu$C. Option **(C)**.
+
+### Why not the others
+**(D)**, **(A)**, **(B)** try to use the 20 or the places. The great trap: the coordinates are there only to confuse. (30 would be all.)
+
+```remember
+**Endless plane: half the flux of each charge.** Closed surface: all. Cube face with the charge in the middle: a sixth.
 ```
-
-**Answer: (C).** *(Our solution; GATE 2008 key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2008-27', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two point charges $Q1 = 10\ \mu$C and $Q2 = 20\ \mu$C are placed at coordinates (1, 1, 0) and (−1, −1, 0) respectively. The total electric flux passing...'), stem_md = 'Two point charges $Q_1 = 10\ \mu$C and $Q_2 = 20\ \mu$C are placed at coordinates (1, 1, 0) and (−1, −1, 0) respectively. The total electric flux passing through a plane z = 20 will be
-', solution_md = '**Idea used:** a charge lying in a plane sends half its flux to each side of that plane; an infinite parallel plane catches all of one side''s flux (see *Electric flux and Gauss''s law → Gauss''s law*).
+', solution_md = '**Answer: (C) 15.0 μC.**
 
-```example Working
-:::given $\given{Q_1 = 10\ \mu\text{C}},\ \given{Q_2 = 20\ \mu\text{C}}$, both in the plane $z = 0$
-:::find flux through $z = 20$
-:::step Half of each charge''s flux goes up ($z > 0$); all of it crosses the infinite plane $z = 20$.
-$\psi = \tfrac{1}{2}(Q_1 + Q_2)$
-:::step Add.
-$\psi = \tfrac{1}{2} \times 30\ \mu\text{C}$
-:::answer $\ans{\psi = 15\ \mu\text{C}}$
+### The idea
+A charge sends its lines evenly in all directions. An endless plane above it catches all that go up: just **half**. How far away it is does not matter.
+
+### This question
+$\dfrac{10+20}{2} = 15\ \mu$C. Option **(C)**.
+
+### Why not the others
+**(D)**, **(A)**, **(B)** try to use the 20 or the places. The great trap: the coordinates are there only to confuse. (30 would be all.)
+
+```remember
+**Endless plane: half the flux of each charge.** Closed surface: all. Cube face with the charge in the middle: a sixth.
 ```
-
-**Answer: (C).** *(Our solution; GATE 2008 key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2008-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '27', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3922,47 +4052,43 @@ $\psi = \tfrac{1}{2} \times 30\ \mu\text{C}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Let $\mathbf ar$, $\mathbf a\phi$ and $\mathbf az$ be unit vectors along r, $\phi$ and z directions, respectively in the cylindrical coordinate system. For...', 'Let $\mathbf a_r$, $\mathbf a_\phi$ and $\mathbf a_z$ be unit vectors along r, $\phi$ and z directions, respectively in the cylindrical coordinate system. For the electric flux density given by $\mathbf D = (\mathbf a_r 15 + \mathbf a_\phi 2r - \mathbf a_z 3rz)$ Coulomb/m², the total electric flux, in Coulomb, emanating from the volume enclosed by a solid cylinder of radius 3 m and height 5 m oriented along the z-axis with its base at the origin is:
-', '**Idea used:** total flux = sum of the flux through the curved side and the two flat ends (Gauss''s law with the divergence theorem gives the same) (see *Electric flux and Gauss''s law → Electric flux and flux density*).
+', '**Answer: (D) $180\pi$.**
 
-```example Working
-:::given $\given{D_r = 15},\ \given{D_\phi = 2r},\ \given{D_z = -3rz}$; cylinder $\given{r = 3},\ \given{0 \le z \le 5}$
-:::find total outward flux
-:::step Curved side ($r = 3$): only $D_r$ crosses it; area $= 2\pi \times 3 \times 5 = 30\pi$.
-$15 \times 30\pi = 450\pi$
-:::step Top ($z = 5$, outward $+\vec a_z$): $D_z = -15r$; $\int_0^3 (-15r)\,2\pi r\,dr = -30\pi \times \dfrac{27}{3}$.
-$-270\pi$
-:::step Bottom ($z = 0$): $D_z = 0$.
-$0$
-:::step $D_\phi$ runs along every surface, so it adds nothing. Total:
-$450\pi - 270\pi$
-:::answer $\ans{\psi = 180\pi\ \text{C}}$
+### The idea
+A tin has three surfaces: side, top, bottom. What passes through each? The φ part only runs round and passes nothing.
+
+### This question, step by step
+1. Side ($r = 3$): $15\times2\pi\cdot3\cdot5 = 450\pi$
+2. Top ($z = 5$): $-15r$: $\int_0^3-15r\cdot2\pi r\,dr = -270\pi$
+3. Bottom ($z = 0$): 0
+4. $180\pi$. Option **(D)**.
+
+### Why not the others
+**(C)**, **(B)**, **(A)** forget a surface or average $r$ wrongly. The great trap: −3rz is not the same all over the lid.
+
+```remember
+**Flux comes in where the sign is minus.** Check with the divergence: $\dfrac{15}r-3r$, integrated: the same.
 ```
-
-**Check with divergence:** $\nabla \cdot \vec D = \dfrac{15}{r} - 3r$; $\int_0^5\!\int_0^{2\pi}\!\int_0^3 \left(\dfrac{15}{r} - 3r\right) r\,dr\,d\phi\,dz = 10\pi(45 - 27) = 180\pi$. ✓
-
-**Answer: (D).** *(Our solution; GATE 2020 key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2020-40', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $\mathbf ar$, $\mathbf a\phi$ and $\mathbf az$ be unit vectors along r, $\phi$ and z directions, respectively in the cylindrical coordinate system. For...'), stem_md = 'Let $\mathbf a_r$, $\mathbf a_\phi$ and $\mathbf a_z$ be unit vectors along r, $\phi$ and z directions, respectively in the cylindrical coordinate system. For the electric flux density given by $\mathbf D = (\mathbf a_r 15 + \mathbf a_\phi 2r - \mathbf a_z 3rz)$ Coulomb/m², the total electric flux, in Coulomb, emanating from the volume enclosed by a solid cylinder of radius 3 m and height 5 m oriented along the z-axis with its base at the origin is:
-', solution_md = '**Idea used:** total flux = sum of the flux through the curved side and the two flat ends (Gauss''s law with the divergence theorem gives the same) (see *Electric flux and Gauss''s law → Electric flux and flux density*).
+', solution_md = '**Answer: (D) $180\pi$.**
 
-```example Working
-:::given $\given{D_r = 15},\ \given{D_\phi = 2r},\ \given{D_z = -3rz}$; cylinder $\given{r = 3},\ \given{0 \le z \le 5}$
-:::find total outward flux
-:::step Curved side ($r = 3$): only $D_r$ crosses it; area $= 2\pi \times 3 \times 5 = 30\pi$.
-$15 \times 30\pi = 450\pi$
-:::step Top ($z = 5$, outward $+\vec a_z$): $D_z = -15r$; $\int_0^3 (-15r)\,2\pi r\,dr = -30\pi \times \dfrac{27}{3}$.
-$-270\pi$
-:::step Bottom ($z = 0$): $D_z = 0$.
-$0$
-:::step $D_\phi$ runs along every surface, so it adds nothing. Total:
-$450\pi - 270\pi$
-:::answer $\ans{\psi = 180\pi\ \text{C}}$
+### The idea
+A tin has three surfaces: side, top, bottom. What passes through each? The φ part only runs round and passes nothing.
+
+### This question, step by step
+1. Side ($r = 3$): $15\times2\pi\cdot3\cdot5 = 450\pi$
+2. Top ($z = 5$): $-15r$: $\int_0^3-15r\cdot2\pi r\,dr = -270\pi$
+3. Bottom ($z = 0$): 0
+4. $180\pi$. Option **(D)**.
+
+### Why not the others
+**(C)**, **(B)**, **(A)** forget a surface or average $r$ wrongly. The great trap: −3rz is not the same all over the lid.
+
+```remember
+**Flux comes in where the sign is minus.** Check with the divergence: $\dfrac{15}r-3r$, integrated: the same.
 ```
-
-**Check with divergence:** $\nabla \cdot \vec D = \dfrac{15}{r} - 3r$; $\int_0^5\!\int_0^{2\pi}\!\int_0^3 \left(\dfrac{15}{r} - 3r\right) r\,dr\,d\phi\,dz = 10\pi(45 - 27) = 180\pi$. ✓
-
-**Answer: (D).** *(Our solution; GATE 2020 key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2020-40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '40', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3992,21 +4118,23 @@ $450\pi - 270\pi$
 $$\mathbf E = \mathbf a_r 2r + \mathbf a_\varphi\left(\frac{3}{r}\right) + \mathbf a_z 6$$
 
 where $\mathbf a_r, \mathbf a_\varphi, \mathbf a_z$ are unit vectors along r, $\varphi$ and z directions, respectively. If the above expression represents a valid electrostatic field inside the medium, then the volume charge density associated with this field in terms of free space permittivity, $\varepsilon_0$, in SI units is given by:
-', '**Idea used:** $\rho_v = \nabla \cdot \vec D = \varepsilon_0\varepsilon_r\,\nabla \cdot \vec E$ (see *Electric flux and Gauss''s law → Gauss''s law*).
+', '**Answer: (D) $9\varepsilon_0$.**
 
-```example Working
-:::given $\given{\varepsilon_r = 2.25},\ \given{E_r = 2r},\ \given{E_\varphi = 3/r},\ \given{E_z = 6}$
-:::find $\rho_v$
-:::step Cylindrical divergence: $\dfrac{1}{r}\dfrac{\partial(rE_r)}{\partial r} + \dfrac{1}{r}\dfrac{\partial E_\varphi}{\partial\varphi} + \dfrac{\partial E_z}{\partial z}$.
-$\dfrac{1}{r}\dfrac{d(2r^2)}{dr} + 0 + 0 = \dfrac{4r}{r} = 4$
-:::step Multiply by $\varepsilon_0\varepsilon_r$.
-$\rho_v = 2.25 \times 4\,\varepsilon_0$
-:::answer $\ans{\rho_v = 9\varepsilon_0}$
+### The idea
+Charge density = divergence of $D$. In cylinder coordinates only the $r$ part does something here: $\dfrac1r\dfrac{d}{dr}(rE_r)$.
+
+### This question, step by step
+1. $\dfrac1r\dfrac{d}{dr}(2r^2) = 4$
+2. The φ part does not depend on φ, the z part not on z: 0
+3. $4\times2.25 = 9$. Option **(D)**.
+
+### Why not the others
+- **(B) 4** forgets $\varepsilon_r$. The great trap.
+- 4.5 (simply differentiating $2r$) not offered. **(A)**, **(C)** no.
+
+```remember
+**In a cylinder: first × r, then differentiate, then ÷ r.**
 ```
-
-(B) $4\varepsilon_0$ forgets $\varepsilon_r$.
-
-**Answer: (D).** *(Our solution; GATE 2020 key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2020-33', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The static electric field inside a dielectric medium with relative permittivity, $\varepsilonr = 2.25$, expressed in cylindrical coordinate system is given...'), stem_md = 'The static electric field inside a dielectric medium with relative permittivity, $\varepsilon_r = 2.25$, expressed in cylindrical coordinate system is given by the following expression
@@ -4014,21 +4142,23 @@ $\rho_v = 2.25 \times 4\,\varepsilon_0$
 $$\mathbf E = \mathbf a_r 2r + \mathbf a_\varphi\left(\frac{3}{r}\right) + \mathbf a_z 6$$
 
 where $\mathbf a_r, \mathbf a_\varphi, \mathbf a_z$ are unit vectors along r, $\varphi$ and z directions, respectively. If the above expression represents a valid electrostatic field inside the medium, then the volume charge density associated with this field in terms of free space permittivity, $\varepsilon_0$, in SI units is given by:
-', solution_md = '**Idea used:** $\rho_v = \nabla \cdot \vec D = \varepsilon_0\varepsilon_r\,\nabla \cdot \vec E$ (see *Electric flux and Gauss''s law → Gauss''s law*).
+', solution_md = '**Answer: (D) $9\varepsilon_0$.**
 
-```example Working
-:::given $\given{\varepsilon_r = 2.25},\ \given{E_r = 2r},\ \given{E_\varphi = 3/r},\ \given{E_z = 6}$
-:::find $\rho_v$
-:::step Cylindrical divergence: $\dfrac{1}{r}\dfrac{\partial(rE_r)}{\partial r} + \dfrac{1}{r}\dfrac{\partial E_\varphi}{\partial\varphi} + \dfrac{\partial E_z}{\partial z}$.
-$\dfrac{1}{r}\dfrac{d(2r^2)}{dr} + 0 + 0 = \dfrac{4r}{r} = 4$
-:::step Multiply by $\varepsilon_0\varepsilon_r$.
-$\rho_v = 2.25 \times 4\,\varepsilon_0$
-:::answer $\ans{\rho_v = 9\varepsilon_0}$
+### The idea
+Charge density = divergence of $D$. In cylinder coordinates only the $r$ part does something here: $\dfrac1r\dfrac{d}{dr}(rE_r)$.
+
+### This question, step by step
+1. $\dfrac1r\dfrac{d}{dr}(2r^2) = 4$
+2. The φ part does not depend on φ, the z part not on z: 0
+3. $4\times2.25 = 9$. Option **(D)**.
+
+### Why not the others
+- **(B) 4** forgets $\varepsilon_r$. The great trap.
+- 4.5 (simply differentiating $2r$) not offered. **(A)**, **(C)** no.
+
+```remember
+**In a cylinder: first × r, then differentiate, then ÷ r.**
 ```
-
-(B) $4\varepsilon_0$ forgets $\varepsilon_r$.
-
-**Answer: (D).** *(Our solution; GATE 2020 key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2020-33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '33', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -4339,19 +4469,39 @@ Inside hollow metal: **$E = 0$, $V$ = constant $= \dfrac{Q}{4\pi\varepsilon_0R}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A hollow metallic sphere of radius $R$ is charged to a surface density of $\sigma$. The strength of the electric field inside the sphere at a radius $r\ (<...', 'A hollow metallic sphere of radius $R$ is charged to a surface density of $\sigma$. The strength of the electric field inside the sphere at a radius $r\ (< R)$ is
-', '**Idea used:** no charge inside a Gaussian sphere of radius $r < R$, so $E = 0$ (see *Electric flux and Gauss''s law → Conductors in electrostatics*).
+', '**Answer: (D) zero.**
 
-(A) $\sigma/\varepsilon_0$ is the field just **outside** the surface.
+### The idea
+All charge sits on the skin. Draw a small ball inside: it holds no charge. So no field. In a car struck by lightning one is safe.
 
-**Answer: (D).** *(Our solution; UPSC key not in the dump.)*
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(A) σ/ε₀** just **outside** the skin. The great trap.
+- **(B)**, **(C)** wrong units.
+
+```remember
+**Inside: E = 0, but the potential is not zero: it is as high as at the skin.** (Faraday cage.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2018-44', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A hollow metallic sphere of radius $R$ is charged to a surface density of $\sigma$. The strength of the electric field inside the sphere at a radius $r\ (<...'), stem_md = 'A hollow metallic sphere of radius $R$ is charged to a surface density of $\sigma$. The strength of the electric field inside the sphere at a radius $r\ (< R)$ is
-', solution_md = '**Idea used:** no charge inside a Gaussian sphere of radius $r < R$, so $E = 0$ (see *Electric flux and Gauss''s law → Conductors in electrostatics*).
+', solution_md = '**Answer: (D) zero.**
 
-(A) $\sigma/\varepsilon_0$ is the field just **outside** the surface.
+### The idea
+All charge sits on the skin. Draw a small ball inside: it holds no charge. So no field. In a car struck by lightning one is safe.
 
-**Answer: (D).** *(Our solution; UPSC key not in the dump.)*
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(A) σ/ε₀** just **outside** the skin. The great trap.
+- **(B)**, **(C)** wrong units.
+
+```remember
+**Inside: E = 0, but the potential is not zero: it is as high as at the skin.** (Faraday cage.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2018-44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2018'), '44', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -4493,21 +4643,39 @@ Inside a hollow conductor: field zero, potential constant. This is **electrostat
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'If a positively charged body is placed inside a spherical hollow conductor, what will be the polarity of charge inside and outside the hollow conductor?', 'If a positively charged body is placed inside a spherical hollow conductor, what will be the polarity of charge inside and outside the hollow conductor?
-', '**Idea used:** $E = 0$ inside the metal, so a Gaussian surface inside the metal must enclose zero net charge (see *Electric flux and Gauss''s law → Conductors in electrostatics*).
+', '**Answer: (B) Inside negative, outside positive.**
 
-1. A Gaussian surface inside the metal wall encloses the body''s $+q$. For zero flux, $-q$ must sit on the **inner** wall.
-2. The conductor was neutral, so $+q$ appears on the **outer** wall.
+### The idea
+In metal charges are free. The plus body draws the minus charges to the **inner** wall. The hollow body was neutral, so the same amount of plus is left over: it goes as far as it can, to the **outside**.
 
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A)** like attracts like? The trap.
+- **(C)**, **(D)** the shell would not be neutral.
+
+```remember
+**Inner wall: opposite, −q. Outer wall: +q.** Earth the outside, and the plus runs away: that is screening.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2017-63', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If a positively charged body is placed inside a spherical hollow conductor, what will be the polarity of charge inside and outside the hollow conductor?'), stem_md = 'If a positively charged body is placed inside a spherical hollow conductor, what will be the polarity of charge inside and outside the hollow conductor?
-', solution_md = '**Idea used:** $E = 0$ inside the metal, so a Gaussian surface inside the metal must enclose zero net charge (see *Electric flux and Gauss''s law → Conductors in electrostatics*).
+', solution_md = '**Answer: (B) Inside negative, outside positive.**
 
-1. A Gaussian surface inside the metal wall encloses the body''s $+q$. For zero flux, $-q$ must sit on the **inner** wall.
-2. The conductor was neutral, so $+q$ appears on the **outer** wall.
+### The idea
+In metal charges are free. The plus body draws the minus charges to the **inner** wall. The hollow body was neutral, so the same amount of plus is left over: it goes as far as it can, to the **outside**.
 
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A)** like attracts like? The trap.
+- **(C)**, **(D)** the shell would not be neutral.
+
+```remember
+**Inner wall: opposite, −q. Outer wall: +q.** Earth the outside, and the plus runs away: that is screening.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2017-63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2017'), '63', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -4633,31 +4801,41 @@ Flux depends only on the charge inside. If $R$ appears in the answer, be suspici
     VALUES (subj, tid, 'THEORY', 'Two electrodes, whose cross-sectional view is shown in the figure below, are at the same potential. The maximum electric field will be at the point', 'Two electrodes, whose cross-sectional view is shown in the figure below, are at the same potential. The maximum electric field will be at the point
 
 ![Two elliptical electrodes side by side. On the left electrode: A at its far-left tip, C at its right tip facing the other electrode, B at the bottom of the flat side, D at the centre inside](fig:q-gate2016-s2-q25)
-', '**Idea used:** on a conductor, charge crowds where the surface is **most sharply curved**, so the field is largest there; inside a conductor the field is zero (see *Electric flux and Gauss''s law → Conductors in electrostatics*).
+', '**Answer: (A) A.**
 
-1. D is inside the electrode: field $= 0$.
-2. B is on the flat (long) side: low curvature, low field.
-3. A and C are both sharp tips. But C faces the other electrode, which is at the **same** potential. Between them there is little potential difference, so the field near C is pushed down.
-4. A is a sharp tip facing open space. So A has the largest field.
+### The idea
+Charge crowds at points: there the field is largest. But C looks at the neighbour, which has the **same** potential: between equals there is nearly no field.
 
-**Without a calculator:** "sharpest point, facing away from the twin." Same idea as corona at sharp points of a conductor.
+### This question
+A: a point, looking into the open. Option **(A)**.
 
-**Answer: (A).** *(Official GATE 2016 key.)*
+### Why not the others
+- **(C)** also a point: the great trap: just the gap seems dangerous. With opposite potentials it would be right.
+- **(B)** flat. **(D)** inside: 0.
+
+```remember
+**Points spark. But between equal potentials it is calm.** So bundled conductors have less corona.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s2-q25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Two electrodes, whose cross-sectional view is shown in the figure below, are at the same potential. The maximum electric field will be at the point'), stem_md = 'Two electrodes, whose cross-sectional view is shown in the figure below, are at the same potential. The maximum electric field will be at the point
 
 ![Two elliptical electrodes side by side. On the left electrode: A at its far-left tip, C at its right tip facing the other electrode, B at the bottom of the flat side, D at the centre inside](fig:q-gate2016-s2-q25)
-', solution_md = '**Idea used:** on a conductor, charge crowds where the surface is **most sharply curved**, so the field is largest there; inside a conductor the field is zero (see *Electric flux and Gauss''s law → Conductors in electrostatics*).
+', solution_md = '**Answer: (A) A.**
 
-1. D is inside the electrode: field $= 0$.
-2. B is on the flat (long) side: low curvature, low field.
-3. A and C are both sharp tips. But C faces the other electrode, which is at the **same** potential. Between them there is little potential difference, so the field near C is pushed down.
-4. A is a sharp tip facing open space. So A has the largest field.
+### The idea
+Charge crowds at points: there the field is largest. But C looks at the neighbour, which has the **same** potential: between equals there is nearly no field.
 
-**Without a calculator:** "sharpest point, facing away from the twin." Same idea as corona at sharp points of a conductor.
+### This question
+A: a point, looking into the open. Option **(A)**.
 
-**Answer: (A).** *(Official GATE 2016 key.)*
+### Why not the others
+- **(C)** also a point: the great trap: just the gap seems dangerous. With opposite potentials it would be right.
+- **(B)** flat. **(D)** inside: 0.
+
+```remember
+**Points spark. But between equal potentials it is calm.** So bundled conductors have less corona.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -4898,39 +5076,37 @@ Always 90°, in **every** electrostatic field, uniform or not. The surface of a 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A point charge of $10^{-9}$ C is placed at a point A in the free space. The potential difference between the two points 20 cm and 10 cm away from the charge...', 'A point charge of $10^{-9}$ C is placed at a point A in the free space. The potential difference between the two points 20 cm and 10 cm away from the charge at A will be
-', '**Idea used:** $V = \dfrac{Q}{4\pi\varepsilon_0 r}$ (see *Electric potential → Potential and potential difference*).
+', '**Answer: (B) 45 V.**
 
-```example Working
-:::given $\given{Q = 10^{-9}\ \text{C}},\ \given{r_1 = 0.1\ \text{m}},\ \given{r_2 = 0.2\ \text{m}}$
-:::find potential difference
-:::step $\dfrac{Q}{4\pi\varepsilon_0} = 9 \times 10^9 \times 10^{-9}$.
-$= 9$
-:::step Potentials.
-$V_1 = 9/0.1 = 90$ V, $V_2 = 9/0.2 = 45$ V
-:::step Difference.
-$90 - 45$
-:::answer $\ans{45\ \text{V}}$
+### The idea
+Potential = $\dfrac{9}{r}$ for 1 nC. The difference between two places is what a voltmeter shows.
+
+### This question
+$\dfrac{9}{0.1}-\dfrac9{0.2} = 90-45 = 45$ V. Option **(B)**.
+
+### Why not the others
+**(A)**, **(C)**, **(D)** slips. The trap: taking $\dfrac{9}{0.2-0.1} = 90$ V: one must not subtract the distances first.
+
+```remember
+**Double distance: half the potential.** So the difference is just one half.
 ```
-
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2020-30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A point charge of $10^{-9}$ C is placed at a point A in the free space. The potential difference between the two points 20 cm and 10 cm away from the charge...'), stem_md = 'A point charge of $10^{-9}$ C is placed at a point A in the free space. The potential difference between the two points 20 cm and 10 cm away from the charge at A will be
-', solution_md = '**Idea used:** $V = \dfrac{Q}{4\pi\varepsilon_0 r}$ (see *Electric potential → Potential and potential difference*).
+', solution_md = '**Answer: (B) 45 V.**
 
-```example Working
-:::given $\given{Q = 10^{-9}\ \text{C}},\ \given{r_1 = 0.1\ \text{m}},\ \given{r_2 = 0.2\ \text{m}}$
-:::find potential difference
-:::step $\dfrac{Q}{4\pi\varepsilon_0} = 9 \times 10^9 \times 10^{-9}$.
-$= 9$
-:::step Potentials.
-$V_1 = 9/0.1 = 90$ V, $V_2 = 9/0.2 = 45$ V
-:::step Difference.
-$90 - 45$
-:::answer $\ans{45\ \text{V}}$
+### The idea
+Potential = $\dfrac{9}{r}$ for 1 nC. The difference between two places is what a voltmeter shows.
+
+### This question
+$\dfrac{9}{0.1}-\dfrac9{0.2} = 90-45 = 45$ V. Option **(B)**.
+
+### Why not the others
+**(A)**, **(C)**, **(D)** slips. The trap: taking $\dfrac{9}{0.2-0.1} = 90$ V: one must not subtract the distances first.
+
+```remember
+**Double distance: half the potential.** So the difference is just one half.
 ```
-
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2020-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2020'), '30', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -4958,45 +5134,41 @@ $90 - 45$
     VALUES (subj, tid, 'NUMERICAL', 'A point charge of +1 nC is placed in a space with a permitivity of $8.85 \times 10^{-12}$ F/m as shown in the figure. The potential difference $V{PQ}$...', 'A point charge of +1 nC is placed in a space with a permitivity of $8.85 \times 10^{-12}$ F/m as shown in the figure. The potential difference $V_{PQ}$ between two points P and Q at distances of 40 mm and 20 mm respectively from the point charge is
 
 ![The 1 nC charge with point Q 20 mm away and point P 40 mm away, in different directions.](fig:q-gate2003-38)
-', '**Idea used:** potential depends only on the distance from the charge, not on the direction (see *Electric potential → Potential and potential difference*).
+', '**Answer: (B) −225 V.**
 
-```example Working
-:::given $\given{Q = 10^{-9}\ \text{C}},\ \given{\varepsilon = 8.85 \times 10^{-12}\ \text{F/m}},\ \given{r_P = 0.04\ \text{m}},\ \given{r_Q = 0.02\ \text{m}}$
-:::find $V_{PQ} = V_P - V_Q$
-:::step $\dfrac{Q}{4\pi\varepsilon} = \dfrac{10^{-9}}{4\pi \times 8.85 \times 10^{-12}}$.
-$\approx 9.0$ V·m
-:::step Potentials.
-$V_P = 9/0.04 = 225$ V, $V_Q = 9/0.02 = 450$ V
-:::step Difference.
-$225 - 450$
-:::answer $\ans{V_{PQ} \approx -225\ \text{V}}$
+### The idea
+Potential asks only for the distance, not the direction. $V_{PQ}$ means: P minus Q. P is farther off, so lower: minus.
+
+### This question
+$\dfrac{9}{0.04}-\dfrac{9}{0.02} = 225-450 = -225$ V. Option **(B)**.
+
+### Why not the others
+- **(A) 0.22 kV** the same without the sign. The great trap: the order of the letters.
+- **(C)** a zero too many. **(D)** no.
+
+```remember
+$V_{PQ} = V_P-V_Q$. **1 nC: 9/r volt.** The angle between P and Q is only drawn to confuse.
 ```
-
-P is farther from the positive charge, so it is at the lower potential: $V_{PQ}$ is negative. (A) has the right size but the wrong sign.
-
-**Answer: (B).** *(Our solution; GATE 2003 key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2003-38', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A point charge of +1 nC is placed in a space with a permitivity of $8.85 \times 10^{-12}$ F/m as shown in the figure. The potential difference $V{PQ}$...'), stem_md = 'A point charge of +1 nC is placed in a space with a permitivity of $8.85 \times 10^{-12}$ F/m as shown in the figure. The potential difference $V_{PQ}$ between two points P and Q at distances of 40 mm and 20 mm respectively from the point charge is
 
 ![The 1 nC charge with point Q 20 mm away and point P 40 mm away, in different directions.](fig:q-gate2003-38)
-', solution_md = '**Idea used:** potential depends only on the distance from the charge, not on the direction (see *Electric potential → Potential and potential difference*).
+', solution_md = '**Answer: (B) −225 V.**
 
-```example Working
-:::given $\given{Q = 10^{-9}\ \text{C}},\ \given{\varepsilon = 8.85 \times 10^{-12}\ \text{F/m}},\ \given{r_P = 0.04\ \text{m}},\ \given{r_Q = 0.02\ \text{m}}$
-:::find $V_{PQ} = V_P - V_Q$
-:::step $\dfrac{Q}{4\pi\varepsilon} = \dfrac{10^{-9}}{4\pi \times 8.85 \times 10^{-12}}$.
-$\approx 9.0$ V·m
-:::step Potentials.
-$V_P = 9/0.04 = 225$ V, $V_Q = 9/0.02 = 450$ V
-:::step Difference.
-$225 - 450$
-:::answer $\ans{V_{PQ} \approx -225\ \text{V}}$
+### The idea
+Potential asks only for the distance, not the direction. $V_{PQ}$ means: P minus Q. P is farther off, so lower: minus.
+
+### This question
+$\dfrac{9}{0.04}-\dfrac{9}{0.02} = 225-450 = -225$ V. Option **(B)**.
+
+### Why not the others
+- **(A) 0.22 kV** the same without the sign. The great trap: the order of the letters.
+- **(C)** a zero too many. **(D)** no.
+
+```remember
+$V_{PQ} = V_P-V_Q$. **1 nC: 9/r volt.** The angle between P and Q is only drawn to confuse.
 ```
-
-P is farther from the positive charge, so it is at the lower potential: $V_{PQ}$ is negative. (A) has the right size but the wrong sign.
-
-**Answer: (B).** *(Our solution; GATE 2003 key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2003-38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '38', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5035,19 +5207,37 @@ P is farther from the positive charge, so it is at the lower potential: $V_{PQ}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which one of the following statements is not correct regarding potential due to a point charge?', 'Which one of the following statements is not correct regarding potential due to a point charge?
-', '**Idea used:** $V = \dfrac{Q}{4\pi\varepsilon_0\varepsilon_r r}$ while $E = \dfrac{Q}{4\pi\varepsilon_0\varepsilon_r r^2}$ (see *Electric potential → Equipotential surfaces*).
+', '**Answer: (D) It is directly proportional to the electric field intensity.**
 
-(A), (B), (C) follow straight from the formula for $V$. $V$ goes as $1/r$ but $E$ as $1/r^2$, so $V$ is not proportional to $E$ ($V = Er$, and $r$ changes). (D) is the wrong statement.
+### The idea
+Potential goes with $\dfrac1r$, field with $\dfrac1{r^2}$. At twice the distance V is a half, E a quarter. So not in proportion.
 
-**Answer: (D).** *(Our solution; UPSC key not in the dump.)*
+### This question
+*Not correct*: option **(D)**.
+
+### Why not the others
+**(A)**, **(B)**, **(C)** all stand in $V = \dfrac{Q}{4\pi\varepsilon_0\varepsilon_rr}$.
+
+```remember
+**E is the slope of V, not its height.** V can be large where E = 0 (inside a charged ball).
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2022-42', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following statements is not correct regarding potential due to a point charge?'), stem_md = 'Which one of the following statements is not correct regarding potential due to a point charge?
-', solution_md = '**Idea used:** $V = \dfrac{Q}{4\pi\varepsilon_0\varepsilon_r r}$ while $E = \dfrac{Q}{4\pi\varepsilon_0\varepsilon_r r^2}$ (see *Electric potential → Equipotential surfaces*).
+', solution_md = '**Answer: (D) It is directly proportional to the electric field intensity.**
 
-(A), (B), (C) follow straight from the formula for $V$. $V$ goes as $1/r$ but $E$ as $1/r^2$, so $V$ is not proportional to $E$ ($V = Er$, and $r$ changes). (D) is the wrong statement.
+### The idea
+Potential goes with $\dfrac1r$, field with $\dfrac1{r^2}$. At twice the distance V is a half, E a quarter. So not in proportion.
 
-**Answer: (D).** *(Our solution; UPSC key not in the dump.)*
+### This question
+*Not correct*: option **(D)**.
+
+### Why not the others
+**(A)**, **(B)**, **(C)** all stand in $V = \dfrac{Q}{4\pi\varepsilon_0\varepsilon_rr}$.
+
+```remember
+**E is the slope of V, not its height.** V can be large where E = 0 (inside a charged ball).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2022-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2022'), '42', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5073,39 +5263,39 @@ P is farther from the positive charge, so it is at the lower potential: $V_{PQ}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A spherical conductor of radius ''$a$'' with charge ''$q$'' is placed concentrically inside an uncharged and unearthed spherical conducting shell of inner and...', 'A spherical conductor of radius ''$a$'' with charge ''$q$'' is placed concentrically inside an uncharged and unearthed spherical conducting shell of inner and outer radii $r_1$ and $r_2$ respectively. Taking potential to be zero at infinity, the potential at any point P within the shell $(r_1 < r < r_2)$ will be:
-', '**Idea used:** a conductor is an equipotential; outside everything, the system looks like a point charge (see *Electric potential → Equipotential surfaces*).
+', '**Answer: (C) $\dfrac{q}{4\pi\varepsilon_0 r_2}$.**
 
-```example Working
-:::given inner sphere $\given{q}$; neutral shell between $\given{r_1}$ and $\given{r_2}$
-:::find $V$ inside the shell''s metal
-:::step Charges on the shell: $-q$ on the inner wall, $+q$ on the outer wall (net zero).
-total charge seen from outside $= q$
-:::step Outside $r_2$ the field is that of $q$ at the centre, so the outer surface is at
-$V(r_2) = \dfrac{q}{4\pi\varepsilon_0 r_2}$
-:::step Inside the metal $E = 0$, so the potential stays the same as at its outer surface.
-$V(r) = V(r_2)$ for $r_1 < r < r_2$
-:::answer $\ans{V = \dfrac{q}{4\pi\varepsilon_0 r_2}}$
+### The idea
+The metal of the shell has the same potential everywhere. So take the easiest place: its outer skin. From outside the whole looks like one charge $q$ in the middle.
+
+### This question
+At $r_2$: option **(C)**.
+
+### Why not the others
+- **(A)** *at r*, so put in r: the great trap: inside metal there is no field, V does not fall.
+- **(D)** $r_1$: likewise. **(B)** the inner ball (and not even right for it).
+
+```remember
+**Metal = one potential. Go outside and come in from infinity.** If the shell were earthed: 0.
 ```
-
-**Answer: (C).** *(Our solution; GATE 1995 key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-1995-1-6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A spherical conductor of radius ''$a$'' with charge ''$q$'' is placed concentrically inside an uncharged and unearthed spherical conducting shell of inner and...'), stem_md = 'A spherical conductor of radius ''$a$'' with charge ''$q$'' is placed concentrically inside an uncharged and unearthed spherical conducting shell of inner and outer radii $r_1$ and $r_2$ respectively. Taking potential to be zero at infinity, the potential at any point P within the shell $(r_1 < r < r_2)$ will be:
-', solution_md = '**Idea used:** a conductor is an equipotential; outside everything, the system looks like a point charge (see *Electric potential → Equipotential surfaces*).
+', solution_md = '**Answer: (C) $\dfrac{q}{4\pi\varepsilon_0 r_2}$.**
 
-```example Working
-:::given inner sphere $\given{q}$; neutral shell between $\given{r_1}$ and $\given{r_2}$
-:::find $V$ inside the shell''s metal
-:::step Charges on the shell: $-q$ on the inner wall, $+q$ on the outer wall (net zero).
-total charge seen from outside $= q$
-:::step Outside $r_2$ the field is that of $q$ at the centre, so the outer surface is at
-$V(r_2) = \dfrac{q}{4\pi\varepsilon_0 r_2}$
-:::step Inside the metal $E = 0$, so the potential stays the same as at its outer surface.
-$V(r) = V(r_2)$ for $r_1 < r < r_2$
-:::answer $\ans{V = \dfrac{q}{4\pi\varepsilon_0 r_2}}$
+### The idea
+The metal of the shell has the same potential everywhere. So take the easiest place: its outer skin. From outside the whole looks like one charge $q$ in the middle.
+
+### This question
+At $r_2$: option **(C)**.
+
+### Why not the others
+- **(A)** *at r*, so put in r: the great trap: inside metal there is no field, V does not fall.
+- **(D)** $r_1$: likewise. **(B)** the inner ball (and not even right for it).
+
+```remember
+**Metal = one potential. Go outside and come in from infinity.** If the shell were earthed: 0.
 ```
-
-**Answer: (C).** *(Our solution; GATE 1995 key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-1995-1-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '1.6', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5131,51 +5321,41 @@ $V(r) = V(r_2)$ for $r_1 < r < r_2$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Two electric charges $q$ and $-2q$ are placed at (0,0) and (6,0) on the $x$-$y$ plane. The equation of the zero equipotential curve in the $x$-$y$ plane is', 'Two electric charges $q$ and $-2q$ are placed at (0,0) and (6,0) on the $x$-$y$ plane. The equation of the zero equipotential curve in the $x$-$y$ plane is
-', '**Idea used:** potential of a point charge is $\dfrac{kq}{r}$; zero total potential needs the two terms to cancel (see *Electric potential → Equipotential surfaces*).
+', '**Answer: (D) $(x + 2)^2 + y^2 = 16$.**
 
-```example Working
-:::given $\given{q \text{ at } (0, 0)},\ \given{-2q \text{ at } (6, 0)}$
-:::find the curve $V = 0$
-:::step $\dfrac{kq}{r_1} - \dfrac{2kq}{r_2} = 0$.
-$r_2 = 2r_1$, so $r_2^2 = 4r_1^2$
-:::step Put in the distances.
-$(x - 6)^2 + y^2 = 4(x^2 + y^2)$
-:::step Expand.
-$x^2 - 12x + 36 + y^2 = 4x^2 + 4y^2 \Rightarrow 3x^2 + 3y^2 + 12x - 36 = 0$
-:::step Divide by 3 and complete the square.
-$x^2 + 4x + y^2 = 12 \Rightarrow (x + 2)^2 + y^2 = 16$
-:::answer $\ans{(x + 2)^2 + y^2 = 16}$
+### The idea
+Zero: both contributions equally large. The second charge is double, so its distance must be double. All points *twice as far from one as from the other* form a **circle**.
+
+### This question, step by step
+1. $(x-6)^2+y^2 = 4(x^2+y^2)$
+2. $x^2+y^2+4x = 12$
+3. $(x+2)^2+y^2 = 16$. Option **(D)**.
+
+### Why not the others
+**(A)**, **(B)** straight lines: only for equal charges. The trap. **(C)** centre at $q$: no.
+
+```remember
+**Test on the axis:** x = 2: distances 2 and 4 ✓. x = −6: 6 and 12 ✓. Both on the circle.
 ```
-
-A circle of radius 4 centred at $(-2, 0)$, around the smaller charge.
-
-**Without a calculator:** on the x-axis between the charges, $r_2 = 2r_1$ at $x = 2$. Only (D) passes through $(2, 0)$.
-
-**Answer: (D).** *(Official GATE 2016 key.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s1-q38', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two electric charges $q$ and $-2q$ are placed at (0,0) and (6,0) on the $x$-$y$ plane. The equation of the zero equipotential curve in the $x$-$y$ plane is'), stem_md = 'Two electric charges $q$ and $-2q$ are placed at (0,0) and (6,0) on the $x$-$y$ plane. The equation of the zero equipotential curve in the $x$-$y$ plane is
-', solution_md = '**Idea used:** potential of a point charge is $\dfrac{kq}{r}$; zero total potential needs the two terms to cancel (see *Electric potential → Equipotential surfaces*).
+', solution_md = '**Answer: (D) $(x + 2)^2 + y^2 = 16$.**
 
-```example Working
-:::given $\given{q \text{ at } (0, 0)},\ \given{-2q \text{ at } (6, 0)}$
-:::find the curve $V = 0$
-:::step $\dfrac{kq}{r_1} - \dfrac{2kq}{r_2} = 0$.
-$r_2 = 2r_1$, so $r_2^2 = 4r_1^2$
-:::step Put in the distances.
-$(x - 6)^2 + y^2 = 4(x^2 + y^2)$
-:::step Expand.
-$x^2 - 12x + 36 + y^2 = 4x^2 + 4y^2 \Rightarrow 3x^2 + 3y^2 + 12x - 36 = 0$
-:::step Divide by 3 and complete the square.
-$x^2 + 4x + y^2 = 12 \Rightarrow (x + 2)^2 + y^2 = 16$
-:::answer $\ans{(x + 2)^2 + y^2 = 16}$
+### The idea
+Zero: both contributions equally large. The second charge is double, so its distance must be double. All points *twice as far from one as from the other* form a **circle**.
+
+### This question, step by step
+1. $(x-6)^2+y^2 = 4(x^2+y^2)$
+2. $x^2+y^2+4x = 12$
+3. $(x+2)^2+y^2 = 16$. Option **(D)**.
+
+### Why not the others
+**(A)**, **(B)** straight lines: only for equal charges. The trap. **(C)** centre at $q$: no.
+
+```remember
+**Test on the axis:** x = 2: distances 2 and 4 ✓. x = −6: 6 and 12 ✓. Both on the circle.
 ```
-
-A circle of radius 4 centred at $(-2, 0)$, around the smaller charge.
-
-**Without a calculator:** on the x-axis between the charges, $r_2 = 2r_1$ at $x = 2$. Only (D) passes through $(2, 0)$.
-
-**Answer: (D).** *(Official GATE 2016 key.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q38', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5203,41 +5383,43 @@ A circle of radius 4 centred at $(-2, 0)$, around the smaller charge.
     VALUES (subj, tid, 'NUMERICAL', 'A 1 μC point charge is held at the origin of a cartesian coordinate system. If a second point charge of 10 μC is moved from (0, 10, 0) to (5, 5, 5) and...', 'A 1 μC point charge is held at the origin of a cartesian coordinate system. If a second point charge of 10 μC is moved from (0, 10, 0) to (5, 5, 5) and subsequently to (5, 0, 0), then the total work done is ________ mJ. (Round off to 2 decimal places).
 
 Take $\dfrac{1}{4\pi\varepsilon_0} = 9 \times 10^9$ in SI units. All coordinates are in meters.
-', '**Idea used:** the electrostatic field is conservative, so work depends only on the start and end points: $W = q(V_B - V_A)$ (see *Electric potential → Potential and potential difference*).
+', '**Answer: (B) 9.00.**
 
-```example Working
-:::given $\given{Q = 1\ \mu\text{C}}$ at origin; $\given{q = 10\ \mu\text{C}}$; start distance $\given{10\ \text{m}}$, end distance $\given{5\ \text{m}}$
-:::find $W$
-:::step The middle point (5, 5, 5) does not matter.
-$W = \dfrac{Qq}{4\pi\varepsilon_0}\left(\dfrac{1}{5} - \dfrac{1}{10}\right)$
-:::step $\dfrac{Qq}{4\pi\varepsilon_0} = 9 \times 10^9 \times 10^{-6} \times 10^{-5}$.
-$= 0.09$
-:::step Bracket.
-$0.2 - 0.1 = 0.1$
-:::answer $\ans{W = 0.009\ \text{J} = 9.00\ \text{mJ}}$
+### The idea
+The electric field is fair: the way does not matter, only start and end. So forget the stop at (5, 5, 5).
+
+### This question, step by step
+1. Start distance 10 m: $V = \dfrac{9000}{10} = 900$ V. End 5 m: 1800 V
+2. $10\ \mu\text{C}\times900 = 9$ mJ. Option **(B)**.
+
+### Why not the others
+**(C)**, **(D)** add the pieces without sign, or use only the end. The great trap: the stop in between.
+**(A)** half.
+
+```remember
+**W = q (V_end − V_start).** Pushed nearer to an equal charge: work is needed, plus.
 ```
-
-**Answer: 9.00 mJ (B).** *(Our solution; GATE 2021 key not in the dump.)*
 ', 'READY', 'NAT', 8.99, 9.01, 2, 'UNVERIFIED', 'gate-2021-17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 1 μC point charge is held at the origin of a cartesian coordinate system. If a second point charge of 10 μC is moved from (0, 10, 0) to (5, 5, 5) and...'), stem_md = 'A 1 μC point charge is held at the origin of a cartesian coordinate system. If a second point charge of 10 μC is moved from (0, 10, 0) to (5, 5, 5) and subsequently to (5, 0, 0), then the total work done is ________ mJ. (Round off to 2 decimal places).
 
 Take $\dfrac{1}{4\pi\varepsilon_0} = 9 \times 10^9$ in SI units. All coordinates are in meters.
-', solution_md = '**Idea used:** the electrostatic field is conservative, so work depends only on the start and end points: $W = q(V_B - V_A)$ (see *Electric potential → Potential and potential difference*).
+', solution_md = '**Answer: (B) 9.00.**
 
-```example Working
-:::given $\given{Q = 1\ \mu\text{C}}$ at origin; $\given{q = 10\ \mu\text{C}}$; start distance $\given{10\ \text{m}}$, end distance $\given{5\ \text{m}}$
-:::find $W$
-:::step The middle point (5, 5, 5) does not matter.
-$W = \dfrac{Qq}{4\pi\varepsilon_0}\left(\dfrac{1}{5} - \dfrac{1}{10}\right)$
-:::step $\dfrac{Qq}{4\pi\varepsilon_0} = 9 \times 10^9 \times 10^{-6} \times 10^{-5}$.
-$= 0.09$
-:::step Bracket.
-$0.2 - 0.1 = 0.1$
-:::answer $\ans{W = 0.009\ \text{J} = 9.00\ \text{mJ}}$
+### The idea
+The electric field is fair: the way does not matter, only start and end. So forget the stop at (5, 5, 5).
+
+### This question, step by step
+1. Start distance 10 m: $V = \dfrac{9000}{10} = 900$ V. End 5 m: 1800 V
+2. $10\ \mu\text{C}\times900 = 9$ mJ. Option **(B)**.
+
+### Why not the others
+**(C)**, **(D)** add the pieces without sign, or use only the end. The great trap: the stop in between.
+**(A)** half.
+
+```remember
+**W = q (V_end − V_start).** Pushed nearer to an equal charge: work is needed, plus.
 ```
-
-**Answer: 9.00 mJ (B).** *(Our solution; GATE 2021 key not in the dump.)*
 ', status = 'READY', answer_type = 'NAT', nat_min = 8.99, nat_max = 9.01, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2021-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5265,49 +5447,41 @@ $0.2 - 0.1 = 0.1$
     VALUES (subj, tid, 'NUMERICAL', 'A uniform spherical volume charge distribution of radius 2 m, centered at the origin, has a strength of $\dfrac{3}{\pi} \times 10^{-6}$ C/m³. A point charge...', 'A uniform spherical volume charge distribution of radius 2 m, centered at the origin, has a strength of $\dfrac{3}{\pi} \times 10^{-6}$ C/m³. A point charge of strength $\pi \times 8.854 \times 10^{-12}$ C is moved from (−3, 0, −4) to (0, 0, 4) in Cartesian coordinate system. The relative permittivity of the medium is 1 and the coordinate values are in meters.
 
 The work done during the process is ________ µJ (Round off to two decimal places)
-', '**Idea used:** outside a uniformly charged sphere, the potential is that of a point charge at the centre; work $= q(V_B - V_A)$ (see *Electric potential → Potential and potential difference*).
+', '**Answer: (B) 0.40.**
 
-```example Working
-:::given $\given{\rho_v = \tfrac{3}{\pi} \times 10^{-6}\ \text{C/m}^3},\ \given{R = 2\ \text{m}},\ \given{q = \pi\varepsilon_0}$ (since $\varepsilon_0 = 8.854 \times 10^{-12}$)
-:::find $W$
-:::step Total charge of the sphere.
-$Q = \rho_v \cdot \tfrac{4}{3}\pi R^3 = \tfrac{3}{\pi} \times 10^{-6} \times \tfrac{4}{3}\pi \times 8 = 32 \times 10^{-6}$ C
-:::step Distances: start $\sqrt{9 + 16} = 5$ m, end $4$ m. Both are outside the sphere.
-$r_A = 5,\ r_B = 4$
-:::step $W = \dfrac{Qq}{4\pi\varepsilon_0}\left(\dfrac{1}{r_B} - \dfrac{1}{r_A}\right)$ with $q = \pi\varepsilon_0$.
-$\dfrac{32 \times 10^{-6} \times \pi\varepsilon_0}{4\pi\varepsilon_0} = 8 \times 10^{-6}$
-:::step Bracket.
-$\dfrac{1}{4} - \dfrac{1}{5} = 0.05$
-:::answer $\ans{W = 8 \times 10^{-6} \times 0.05 = 0.4 \times 10^{-6}\ \text{J} = 0.40\ \mu\text{J}}$
+### The idea
+From outside an evenly charged ball works like a single charge in its middle. And both points lie outside: distances 5 m and 4 m.
+
+### This question, step by step
+1. $Q = \dfrac3\pi10^{-6}\cdot\dfrac43\pi\cdot8 = 32\ \mu$C
+2. $W = \dfrac{qQ}{4\pi\varepsilon_0}\left(\dfrac14-\dfrac15\right) = \dfrac{32}{4}\cdot0.05 = 0.4\ \mu$J (π and ε₀ cancel). Option **(B)**.
+
+### Why not the others
+**(C)**, **(A)** a factor 2. The trap: 3-4-5: the start distance is 5, not 7.
+
+```remember
+**First Q, then only 1/r differences.** The strange small charge is chosen so that ε₀ cancels.
 ```
-
-**Without a calculator:** the odd-looking numbers ($3/\pi$ and $\pi \times 8.854 \times 10^{-12}$) are chosen so that $\pi$ and $\varepsilon_0$ cancel.
-
-**Answer: 0.40 µJ (B).** *(Our solution; GATE 2026 key not in the dump.)*
 ', 'READY', 'NAT', 0.39, 0.41, 3, 'UNVERIFIED', 'gate-2026-63', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A uniform spherical volume charge distribution of radius 2 m, centered at the origin, has a strength of $\dfrac{3}{\pi} \times 10^{-6}$ C/m³. A point charge...'), stem_md = 'A uniform spherical volume charge distribution of radius 2 m, centered at the origin, has a strength of $\dfrac{3}{\pi} \times 10^{-6}$ C/m³. A point charge of strength $\pi \times 8.854 \times 10^{-12}$ C is moved from (−3, 0, −4) to (0, 0, 4) in Cartesian coordinate system. The relative permittivity of the medium is 1 and the coordinate values are in meters.
 
 The work done during the process is ________ µJ (Round off to two decimal places)
-', solution_md = '**Idea used:** outside a uniformly charged sphere, the potential is that of a point charge at the centre; work $= q(V_B - V_A)$ (see *Electric potential → Potential and potential difference*).
+', solution_md = '**Answer: (B) 0.40.**
 
-```example Working
-:::given $\given{\rho_v = \tfrac{3}{\pi} \times 10^{-6}\ \text{C/m}^3},\ \given{R = 2\ \text{m}},\ \given{q = \pi\varepsilon_0}$ (since $\varepsilon_0 = 8.854 \times 10^{-12}$)
-:::find $W$
-:::step Total charge of the sphere.
-$Q = \rho_v \cdot \tfrac{4}{3}\pi R^3 = \tfrac{3}{\pi} \times 10^{-6} \times \tfrac{4}{3}\pi \times 8 = 32 \times 10^{-6}$ C
-:::step Distances: start $\sqrt{9 + 16} = 5$ m, end $4$ m. Both are outside the sphere.
-$r_A = 5,\ r_B = 4$
-:::step $W = \dfrac{Qq}{4\pi\varepsilon_0}\left(\dfrac{1}{r_B} - \dfrac{1}{r_A}\right)$ with $q = \pi\varepsilon_0$.
-$\dfrac{32 \times 10^{-6} \times \pi\varepsilon_0}{4\pi\varepsilon_0} = 8 \times 10^{-6}$
-:::step Bracket.
-$\dfrac{1}{4} - \dfrac{1}{5} = 0.05$
-:::answer $\ans{W = 8 \times 10^{-6} \times 0.05 = 0.4 \times 10^{-6}\ \text{J} = 0.40\ \mu\text{J}}$
+### The idea
+From outside an evenly charged ball works like a single charge in its middle. And both points lie outside: distances 5 m and 4 m.
+
+### This question, step by step
+1. $Q = \dfrac3\pi10^{-6}\cdot\dfrac43\pi\cdot8 = 32\ \mu$C
+2. $W = \dfrac{qQ}{4\pi\varepsilon_0}\left(\dfrac14-\dfrac15\right) = \dfrac{32}{4}\cdot0.05 = 0.4\ \mu$J (π and ε₀ cancel). Option **(B)**.
+
+### Why not the others
+**(C)**, **(A)** a factor 2. The trap: 3-4-5: the start distance is 5, not 7.
+
+```remember
+**First Q, then only 1/r differences.** The strange small charge is chosen so that ε₀ cancels.
 ```
-
-**Without a calculator:** the odd-looking numbers ($3/\pi$ and $\pi \times 8.854 \times 10^{-12}$) are chosen so that $\pi$ and $\varepsilon_0$ cancel.
-
-**Answer: 0.40 µJ (B).** *(Our solution; GATE 2026 key not in the dump.)*
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.39, nat_max = 0.41, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2026-63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '63', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8141,23 +8315,41 @@ Metal plate = **mirror**: same distance behind, opposite sign. The two fields he
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A co-axial cylindrical capacitor has dielectric with relative permittivity $\varepsilon{r1} = 2$. When one-fourth portion of the dielectric (a 90° sector...', 'A co-axial cylindrical capacitor has dielectric with relative permittivity $\varepsilon_{r1} = 2$. When one-fourth portion of the dielectric (a 90° sector running the full length) is replaced with another dielectric of relative permittivity $\varepsilon_{r2}$, the capacitance is doubled. The value of $\varepsilon_{r2}$ is
-', '**Idea:** Sectors side by side see the same voltage → capacitors in **parallel**.
+', '**Answer: (D) 10.**
 
-**Steps:** $C \propto \frac34\varepsilon_{r1} + \frac14\varepsilon_{r2}$. Need $= 2\times\varepsilon_{r1} = 4$: $1.5 + \varepsilon_{r2}/4 = 4$ → **$\varepsilon_{r2} = 10$**.
+### The idea
+A quarter of the cake is exchanged. All pieces go from the inner to the outer conductor: parallel. So the capacitances simply add by share.
 
-**Trap:** Treating the sectors as series layers.
+### This question, step by step
+1. Before: 2. After: $\tfrac34\cdot2+\tfrac14x = 4$
+2. $\tfrac14x = 2.5$: $x = 10$. Option **(D)**.
 
-**Also remember:** layers (radial or along the field) → series; side-by-side → parallel.
+### Why not the others
+- **(C) 8** $= 4\times2$: forgets that a quarter of the old 2 is lost. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**Sector = parallel. Ring in ring = series.**
+```
 ', 'READY', 'NAT', 10, 10, 1, 'UNVERIFIED', 'gate-2019-20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A co-axial cylindrical capacitor has dielectric with relative permittivity $\varepsilon{r1} = 2$. When one-fourth portion of the dielectric (a 90° sector...'), stem_md = 'A co-axial cylindrical capacitor has dielectric with relative permittivity $\varepsilon_{r1} = 2$. When one-fourth portion of the dielectric (a 90° sector running the full length) is replaced with another dielectric of relative permittivity $\varepsilon_{r2}$, the capacitance is doubled. The value of $\varepsilon_{r2}$ is
-', solution_md = '**Idea:** Sectors side by side see the same voltage → capacitors in **parallel**.
+', solution_md = '**Answer: (D) 10.**
 
-**Steps:** $C \propto \frac34\varepsilon_{r1} + \frac14\varepsilon_{r2}$. Need $= 2\times\varepsilon_{r1} = 4$: $1.5 + \varepsilon_{r2}/4 = 4$ → **$\varepsilon_{r2} = 10$**.
+### The idea
+A quarter of the cake is exchanged. All pieces go from the inner to the outer conductor: parallel. So the capacitances simply add by share.
 
-**Trap:** Treating the sectors as series layers.
+### This question, step by step
+1. Before: 2. After: $\tfrac34\cdot2+\tfrac14x = 4$
+2. $\tfrac14x = 2.5$: $x = 10$. Option **(D)**.
 
-**Also remember:** layers (radial or along the field) → series; side-by-side → parallel.
+### Why not the others
+- **(C) 8** $= 4\times2$: forgets that a quarter of the old 2 is lost. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**Sector = parallel. Ring in ring = series.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 10, nat_max = 10, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8183,23 +8375,43 @@ Metal plate = **mirror**: same distance behind, opposite sign. The two fields he
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A parallel plate capacitor with gap $d$ has a middle dielectric slab ($\varepsilon2$) of thickness $d/2$ placed symmetrically, with dielectric...', 'A parallel plate capacitor with gap $d$ has a middle dielectric slab ($\varepsilon_2$) of thickness $d/2$ placed symmetrically, with dielectric $\varepsilon_1$ filling the two outer layers of $d/4$ each. 10 V is applied across the plates. If the potential difference between one of the plates and the nearest surface of the dielectric interface is 2 V, then the ratio $\varepsilon_1 : \varepsilon_2$ is
-', '**Idea:** Normal $D$ is the same in every layer: $\varepsilon_1E_1 = \varepsilon_2E_2$.
+', '**Answer: (C) 3 : 2.**
 
-**Steps:** Outer layers 2 V each → middle 6 V. $E_1 = \dfrac{2}{d/4} = \dfrac8d$, $E_2 = \dfrac{6}{d/2} = \dfrac{12}{d}$. $\dfrac{\varepsilon_1}{\varepsilon_2} = \dfrac{E_2}{E_1} = $ **3 : 2**.
+### The idea
+Three layers in a row: $D$ is the same. So the material with the larger field has the smaller ε.
 
-**Trap:** Inverting the ratio.
+### This question, step by step
+1. Outer layers 2 V each, middle $10-4 = 6$ V
+2. Fields: $\dfrac{2}{d/4} = \dfrac8d$; $\dfrac{6}{d/2} = \dfrac{12}d$
+3. $\varepsilon_1:\varepsilon_2 = 12:8 = 3:2$. Option **(C)**.
 
-**Also remember:** the field is stronger in the lower-ε layer.
+### Why not the others
+- **(B)** turned round. The great trap.
+- **(A)**, **(D)** compare thickness only.
+
+```remember
+**ε₁E₁ = ε₂E₂:** crosswise. First volts, then volts per length.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s2-8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A parallel plate capacitor with gap $d$ has a middle dielectric slab ($\varepsilon2$) of thickness $d/2$ placed symmetrically, with dielectric...'), stem_md = 'A parallel plate capacitor with gap $d$ has a middle dielectric slab ($\varepsilon_2$) of thickness $d/2$ placed symmetrically, with dielectric $\varepsilon_1$ filling the two outer layers of $d/4$ each. 10 V is applied across the plates. If the potential difference between one of the plates and the nearest surface of the dielectric interface is 2 V, then the ratio $\varepsilon_1 : \varepsilon_2$ is
-', solution_md = '**Idea:** Normal $D$ is the same in every layer: $\varepsilon_1E_1 = \varepsilon_2E_2$.
+', solution_md = '**Answer: (C) 3 : 2.**
 
-**Steps:** Outer layers 2 V each → middle 6 V. $E_1 = \dfrac{2}{d/4} = \dfrac8d$, $E_2 = \dfrac{6}{d/2} = \dfrac{12}{d}$. $\dfrac{\varepsilon_1}{\varepsilon_2} = \dfrac{E_2}{E_1} = $ **3 : 2**.
+### The idea
+Three layers in a row: $D$ is the same. So the material with the larger field has the smaller ε.
 
-**Trap:** Inverting the ratio.
+### This question, step by step
+1. Outer layers 2 V each, middle $10-4 = 6$ V
+2. Fields: $\dfrac{2}{d/4} = \dfrac8d$; $\dfrac{6}{d/2} = \dfrac{12}d$
+3. $\varepsilon_1:\varepsilon_2 = 12:8 = 3:2$. Option **(C)**.
 
-**Also remember:** the field is stronger in the lower-ε layer.
+### Why not the others
+- **(B)** turned round. The great trap.
+- **(A)**, **(D)** compare thickness only.
+
+```remember
+**ε₁E₁ = ε₂E₂:** crosswise. First volts, then volts per length.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s2-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q8', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8331,16 +8543,21 @@ capacitance is
 
 (In words: in (b) the dielectric slab fills the full gap between the plates, but over only half of the plate area; the
 other half stays air.)
-', '**Idea:** Slab side by side (each part touching both plates) → two capacitors in **parallel**, each with half the area.
+', '**Answer: (A) $\dfrac{C_0}{2}(1 + \epsilon_r)$.**
 
-**Steps:**
-1. Air half: area $A/2$ → $C_1 = \dfrac{C_0}{2}$.
-2. Dielectric half: area $A/2$, permittivity $\epsilon_r\epsilon_0$ → $C_2 = \dfrac{\epsilon_r C_0}{2}$.
-3. Parallel: $C = C_1 + C_2 = \dfrac{C_0}{2}(1 + \epsilon_r)$: option **A**.
+### The idea
+The slab stands beside the air, both from plate to plate: two capacitors in **parallel**, each with half the area.
 
-**Trap:** Option B adds a pure number to a capacitance (units do not match), so it can never be right.
+### This question
+$\dfrac{C_0}2+\dfrac{\epsilon_rC_0}2$. Option **(A)**.
 
-**Also remember:** layers stacked one above the other (each layer covering the full area) are in **series**: half the gap filled that way gives $C = \dfrac{2\epsilon_r C_0}{1 + \epsilon_r}$.
+### Why not the others
+- **(D)** forgets the half. **(C)** forgets the air.
+- **(B)** adds farad and a bare number: impossible.
+
+```remember
+**Test ε_r = 1: must give C₀.** (A) ✓, (D) 2C₀, (C) half. Works in seconds.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s1-7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), '$C0$ is the capacitance of a parallel plate capacitor with air as dielectric (as in figure (a)). If, half of the entire gap as shown in figure (b) is filled...'), stem_md = '$C_0$ is the capacitance of a parallel plate capacitor with air as dielectric (as in figure (a)). If, half of the entire
@@ -8351,16 +8568,21 @@ capacitance is
 
 (In words: in (b) the dielectric slab fills the full gap between the plates, but over only half of the plate area; the
 other half stays air.)
-', solution_md = '**Idea:** Slab side by side (each part touching both plates) → two capacitors in **parallel**, each with half the area.
+', solution_md = '**Answer: (A) $\dfrac{C_0}{2}(1 + \epsilon_r)$.**
 
-**Steps:**
-1. Air half: area $A/2$ → $C_1 = \dfrac{C_0}{2}$.
-2. Dielectric half: area $A/2$, permittivity $\epsilon_r\epsilon_0$ → $C_2 = \dfrac{\epsilon_r C_0}{2}$.
-3. Parallel: $C = C_1 + C_2 = \dfrac{C_0}{2}(1 + \epsilon_r)$: option **A**.
+### The idea
+The slab stands beside the air, both from plate to plate: two capacitors in **parallel**, each with half the area.
 
-**Trap:** Option B adds a pure number to a capacitance (units do not match), so it can never be right.
+### This question
+$\dfrac{C_0}2+\dfrac{\epsilon_rC_0}2$. Option **(A)**.
 
-**Also remember:** layers stacked one above the other (each layer covering the full area) are in **series**: half the gap filled that way gives $C = \dfrac{2\epsilon_r C_0}{1 + \epsilon_r}$.
+### Why not the others
+- **(D)** forgets the half. **(C)** forgets the air.
+- **(B)** adds farad and a bare number: impossible.
+
+```remember
+**Test ε_r = 1: must give C₀.** (A) ✓, (D) 2C₀, (C) half. Works in seconds.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s1-7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q7', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -9155,23 +9377,37 @@ Iron **attracts** lines (more inside), superconductor **expels** them. The flux 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Which one of the following vector functions represents a magnetic field $\mathbf{B}$? ($\hat x$, $\hat y$, $\hat z$ are unit vectors along the x, y and z axes.)', 'Which one of the following vector functions represents a magnetic field $\mathbf{B}$? ($\hat x$, $\hat y$, $\hat z$ are unit vectors along the x, y and z axes.)
-', '**Idea:** A valid $\mathbf{B}$ must have zero divergence.
+', '**Answer: (A) $10x\hat x + 20y\hat y - 30z\hat z$.**
 
-**Steps:** A: $10 + 20 - 30 = 0$ ✓. B: $0 + 0 - 10$. C: $0 + 20 + 0$. D: $10 + 0 + 0$. Only **A**.
+### The idea
+There are no single magnetic poles: what flows in flows out. So the **divergence** of B is always 0. Add: x-part after x, y-part after y, z-part after z.
 
-**Trap:** Checking the curl instead.
+### This question
+A: $10+20-30 = 0$ ✓. B: −10. C: 20. D: 10. Option **(A)**.
 
-**Also remember:** a valid static $\mathbf{E}$ must have zero curl.
+### Why not the others
+**(D)** looks well balanced (20, −30 in the wrong places). The trap: only the *own* variable counts.
+
+```remember
+**B: div = 0. Electrostatic E: curl = 0.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2021-5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following vector functions represents a magnetic field $\mathbf{B}$? ($\hat x$, $\hat y$, $\hat z$ are unit vectors along the x, y and z axes.)'), stem_md = 'Which one of the following vector functions represents a magnetic field $\mathbf{B}$? ($\hat x$, $\hat y$, $\hat z$ are unit vectors along the x, y and z axes.)
-', solution_md = '**Idea:** A valid $\mathbf{B}$ must have zero divergence.
+', solution_md = '**Answer: (A) $10x\hat x + 20y\hat y - 30z\hat z$.**
 
-**Steps:** A: $10 + 20 - 30 = 0$ ✓. B: $0 + 0 - 10$. C: $0 + 20 + 0$. D: $10 + 0 + 0$. Only **A**.
+### The idea
+There are no single magnetic poles: what flows in flows out. So the **divergence** of B is always 0. Add: x-part after x, y-part after y, z-part after z.
 
-**Trap:** Checking the curl instead.
+### This question
+A: $10+20-30 = 0$ ✓. B: −10. C: 20. D: 10. Option **(A)**.
 
-**Also remember:** a valid static $\mathbf{E}$ must have zero curl.
+### Why not the others
+**(D)** looks well balanced (20, −30 in the wrong places). The trap: only the *own* variable counts.
+
+```remember
+**B: div = 0. Electrostatic E: curl = 0.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2021-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -9197,23 +9433,41 @@ Iron **attracts** lines (more inside), superconductor **expels** them. The flux 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A long conducting cylinder having a radius $b$ is placed along the z axis. The current density is $\mathbf{J} = Ja r^3\hat z$ for the region $r < b$, where...', 'A long conducting cylinder having a radius $b$ is placed along the z axis. The current density is $\mathbf{J} = J_a r^3\hat z$ for the region $r < b$, where $r$ is the distance in the radial direction. The magnetic field intensity $\mathbf{H}$ for the region inside the conductor (i.e. for $r < b$) is
-', '**Idea:** Ampere''s law: $H\cdot2\pi r = I_{enc}$.
+', '**Answer: (C) $\dfrac{J_a}{5}r^4$.**
 
-**Steps:** $I_{enc} = \int_0^r J_a r''^3\cdot2\pi r''\,dr'' = \dfrac{2\pi J_a r^5}{5}$. $H = \dfrac{I_{enc}}{2\pi r} = $ **$\dfrac{J_a}{5}r^4$** (along $\hat\phi$).
+### The idea
+Ampere: go round a circle of radius $r$; only the current **inside** counts. And rings farther out have more area: a factor $2\pi r$.
 
-**Trap:** Forgetting the $r''$ from the area element ($2\pi r''dr''$) gives $J_ar^4/4$.
+### This question, step by step
+1. $I = \int_0^rJ_ar^3\cdot2\pi r\,dr = \dfrac{2\pi J_ar^5}{5}$
+2. ÷ $2\pi r$: $\dfrac{J_ar^4}{5}$. Option **(C)**.
 
-**Also remember:** uniform $J$ gives $H = Jr/2$ inside.
+### Why not the others
+- **(A) ¼ r⁴** forgets the $r$ of the ring. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**J ∝ rⁿ → H ∝ r^{n+1}/(n+2).** Even current ($n=0$): $\dfrac{Jr}2$ ✓.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2022-23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A long conducting cylinder having a radius $b$ is placed along the z axis. The current density is $\mathbf{J} = Ja r^3\hat z$ for the region $r < b$, where...'), stem_md = 'A long conducting cylinder having a radius $b$ is placed along the z axis. The current density is $\mathbf{J} = J_a r^3\hat z$ for the region $r < b$, where $r$ is the distance in the radial direction. The magnetic field intensity $\mathbf{H}$ for the region inside the conductor (i.e. for $r < b$) is
-', solution_md = '**Idea:** Ampere''s law: $H\cdot2\pi r = I_{enc}$.
+', solution_md = '**Answer: (C) $\dfrac{J_a}{5}r^4$.**
 
-**Steps:** $I_{enc} = \int_0^r J_a r''^3\cdot2\pi r''\,dr'' = \dfrac{2\pi J_a r^5}{5}$. $H = \dfrac{I_{enc}}{2\pi r} = $ **$\dfrac{J_a}{5}r^4$** (along $\hat\phi$).
+### The idea
+Ampere: go round a circle of radius $r$; only the current **inside** counts. And rings farther out have more area: a factor $2\pi r$.
 
-**Trap:** Forgetting the $r''$ from the area element ($2\pi r''dr''$) gives $J_ar^4/4$.
+### This question, step by step
+1. $I = \int_0^rJ_ar^3\cdot2\pi r\,dr = \dfrac{2\pi J_ar^5}{5}$
+2. ÷ $2\pi r$: $\dfrac{J_ar^4}{5}$. Option **(C)**.
 
-**Also remember:** uniform $J$ gives $H = Jr/2$ inside.
+### Why not the others
+- **(A) ¼ r⁴** forgets the $r$ of the ring. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**J ∝ rⁿ → H ∝ r^{n+1}/(n+2).** Even current ($n=0$): $\dfrac{Jr}2$ ✓.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2022-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '23', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -9444,23 +9698,39 @@ Same direction: zero in the middle, and the wires **attract**. Opposite directio
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Two infinite strips of width $w$ m in the x direction are carrying forward and return currents of +I and −I in the z direction. The strips are separated by...', 'Two infinite strips of width $w$ m in the x direction are carrying forward and return currents of +I and −I in the z direction. The strips are separated by a distance of $x$ m. The inductance per unit length of the configuration is measured to be $L$ H/m. If the distance of separation between the strips is now reduced to $x/2$ m, the inductance per unit length of the configuration is
-', '**Idea:** Parallel-strip (plate) line: $L = \mu\,\dfrac{\text{separation}}{\text{width}}$ per metre.
+', '**Answer: (C) L/2 H/m.**
 
-**Steps:** Halving the separation halves the flux area: **$L/2$**.
+### The idea
+Inductance = flux per ampere. The flux passes through the gap between the strips. Half the gap, half the flux.
 
-**Trap:** Capacitance goes the other way ($C \propto w/x$ doubles).
+### This question
+$L = \mu\dfrac{\text{gap}}{\text{width}}$: option **(C)**.
 
-**Also remember:** $L\cdot C = \mu\varepsilon$ for any lossless line.
+### Why not the others
+- **(A) 2L** that is the capacitance. The great trap.
+- **(B)**, **(D)** squares: no.
+
+```remember
+**Nearer together: L falls, C rises, L·C stays (= με).** So busbars are placed close.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2003-5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Two infinite strips of width $w$ m in the x direction are carrying forward and return currents of +I and −I in the z direction. The strips are separated by...'), stem_md = 'Two infinite strips of width $w$ m in the x direction are carrying forward and return currents of +I and −I in the z direction. The strips are separated by a distance of $x$ m. The inductance per unit length of the configuration is measured to be $L$ H/m. If the distance of separation between the strips is now reduced to $x/2$ m, the inductance per unit length of the configuration is
-', solution_md = '**Idea:** Parallel-strip (plate) line: $L = \mu\,\dfrac{\text{separation}}{\text{width}}$ per metre.
+', solution_md = '**Answer: (C) L/2 H/m.**
 
-**Steps:** Halving the separation halves the flux area: **$L/2$**.
+### The idea
+Inductance = flux per ampere. The flux passes through the gap between the strips. Half the gap, half the flux.
 
-**Trap:** Capacitance goes the other way ($C \propto w/x$ doubles).
+### This question
+$L = \mu\dfrac{\text{gap}}{\text{width}}$: option **(C)**.
 
-**Also remember:** $L\cdot C = \mu\varepsilon$ for any lossless line.
+### Why not the others
+- **(A) 2L** that is the capacitance. The great trap.
+- **(B)**, **(D)** squares: no.
+
+```remember
+**Nearer together: L falls, C rises, L·C stays (= με).** So busbars are placed close.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2003-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -10105,23 +10375,43 @@ Capacitor gap → Ampère fails → Maxwell adds the **displacement current**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A one-turn rectangular loop of wire, 10 cm × 5 cm, is placed in a uniform magnetic field with its plane perpendicular to the field. The resistance of the...', 'A one-turn rectangular loop of wire, 10 cm × 5 cm, is placed in a uniform magnetic field with its plane perpendicular to the field. The resistance of the loop is 0.4 Ω and its inductance is negligible. The flux density is $B(t) = 0.25\sin\omega t$ T, with $\omega = 2\pi\times50$ rad/s. The power absorbed (in W) by the loop from the magnetic field is
-', '**Idea:** $e = -\dfrac{d\phi}{dt}$, $\phi = BA$; power $= E_{rms}^2/R$.
+', '**Answer: (C) 0.19.**
 
-**Steps:** $A = 0.1\times0.05 = 0.005$ m². Peak emf $= \omega B_mA = 314.16\times0.25\times0.005 = 0.3927$ V. $E_{rms} = 0.2777$ V. $P = 0.0771/0.4 = $ **0.19 W**.
+### The idea
+A changing field makes a voltage in the loop, the voltage a current, the current heat.
 
-**Trap:** Using the peak emf gives 0.39 W.
+### This question, step by step
+1. Area $0.005$ m²; peak voltage $314\cdot0.25\cdot0.005 = 0.393$ V
+2. R.m.s. 0.278 V
+3. $\dfrac{0.0771}{0.4} = 0.19$ W. Option **(C)**.
 
-**Also remember:** this is the "transformer emf" (loop fixed, field changing).
+### Why not the others
+- **(D) 0.39** uses the peak. The great trap: twice as much.
+- **(A)**, **(B)** slips.
+
+```remember
+**Heat: peak² ÷ 2R.** $\dfrac{0.154}{0.8} = 0.19$.
+```
 ', 'READY', 'NAT', 0.17, 0.2, 1, 'UNVERIFIED', 'gate-2015-s1-21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A one-turn rectangular loop of wire, 10 cm × 5 cm, is placed in a uniform magnetic field with its plane perpendicular to the field. The resistance of the...'), stem_md = 'A one-turn rectangular loop of wire, 10 cm × 5 cm, is placed in a uniform magnetic field with its plane perpendicular to the field. The resistance of the loop is 0.4 Ω and its inductance is negligible. The flux density is $B(t) = 0.25\sin\omega t$ T, with $\omega = 2\pi\times50$ rad/s. The power absorbed (in W) by the loop from the magnetic field is
-', solution_md = '**Idea:** $e = -\dfrac{d\phi}{dt}$, $\phi = BA$; power $= E_{rms}^2/R$.
+', solution_md = '**Answer: (C) 0.19.**
 
-**Steps:** $A = 0.1\times0.05 = 0.005$ m². Peak emf $= \omega B_mA = 314.16\times0.25\times0.005 = 0.3927$ V. $E_{rms} = 0.2777$ V. $P = 0.0771/0.4 = $ **0.19 W**.
+### The idea
+A changing field makes a voltage in the loop, the voltage a current, the current heat.
 
-**Trap:** Using the peak emf gives 0.39 W.
+### This question, step by step
+1. Area $0.005$ m²; peak voltage $314\cdot0.25\cdot0.005 = 0.393$ V
+2. R.m.s. 0.278 V
+3. $\dfrac{0.0771}{0.4} = 0.19$ W. Option **(C)**.
 
-**Also remember:** this is the "transformer emf" (loop fixed, field changing).
+### Why not the others
+- **(D) 0.39** uses the peak. The great trap: twice as much.
+- **(A)**, **(B)** slips.
+
+```remember
+**Heat: peak² ÷ 2R.** $\dfrac{0.154}{0.8} = 0.19$.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.17, nat_max = 0.2, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2015-s1-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q21', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
