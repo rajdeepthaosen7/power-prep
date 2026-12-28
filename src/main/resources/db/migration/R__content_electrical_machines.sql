@@ -44602,23 +44602,39 @@ Flux in a motor is $\dfrac Vf$: how long a push the voltage can give in each cyc
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a constant V/f control of induction motor, the ratio V/f is maintained constant from 0 to base frequency, where V is the voltage applied to the motor at...', 'In a constant V/f control of induction motor, the ratio V/f is maintained constant from 0 to base frequency, where V is the voltage applied to the motor at fundamental frequency f. Which of the following statements relating to low frequency operation of the motor is TRUE?
-', '**Idea:** The stator resistance drop $I_1R_1$ does not fall with frequency.
+', '**Answer: (B) At low frequency, the stator flux decreases from its rated value.**
 
-**Steps:** At low $V$, $I_1R_1$ is a big part of $V$, leaving less for the magnetising branch → **flux decreases**. Drives add **voltage boost** at low speed to fix this.
+### The idea
+V/f constant keeps the flux only if all the voltage reaches the flux. A bit is lost on the stator''s resistance. At 50 Hz that bit is nothing; at 3 Hz, with only 24 V, it is a large part.
 
-**Trap:** (D) is true only if $R_1 = 0$.
+### This question
+Less left: less flux: option **(B)**.
 
-**Also remember:** this shows up as poor torque at very low speed.
+### Why not the others
+- **(D)** the ideal. The great trap.
+- **(A)**, **(C)** would come with **too much** boost.
+
+```remember
+**So drives give a voltage boost at low speed.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s2-25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a constant V/f control of induction motor, the ratio V/f is maintained constant from 0 to base frequency, where V is the voltage applied to the motor at...'), stem_md = 'In a constant V/f control of induction motor, the ratio V/f is maintained constant from 0 to base frequency, where V is the voltage applied to the motor at fundamental frequency f. Which of the following statements relating to low frequency operation of the motor is TRUE?
-', solution_md = '**Idea:** The stator resistance drop $I_1R_1$ does not fall with frequency.
+', solution_md = '**Answer: (B) At low frequency, the stator flux decreases from its rated value.**
 
-**Steps:** At low $V$, $I_1R_1$ is a big part of $V$, leaving less for the magnetising branch → **flux decreases**. Drives add **voltage boost** at low speed to fix this.
+### The idea
+V/f constant keeps the flux only if all the voltage reaches the flux. A bit is lost on the stator''s resistance. At 50 Hz that bit is nothing; at 3 Hz, with only 24 V, it is a large part.
 
-**Trap:** (D) is true only if $R_1 = 0$.
+### This question
+Less left: less flux: option **(B)**.
 
-**Also remember:** this shows up as poor torque at very low speed.
+### Why not the others
+- **(D)** the ideal. The great trap.
+- **(A)**, **(C)** would come with **too much** boost.
+
+```remember
+**So drives give a voltage boost at low speed.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s2-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -45561,23 +45577,37 @@ Lowest → option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A field excitation of 20 A in a certain alternator results in an armature current of 400 A in short circuit and a terminal voltage of 2000 V on open...', 'A field excitation of 20 A in a certain alternator results in an armature current of 400 A in short circuit and a terminal voltage of 2000 V on open circuit. The magnitude of the internal voltage drop within the machine at a load current of 200 A is
-', '**Idea:** $Z_s = \dfrac{E_{oc}}{I_{sc}}$ at the same field current.
+', '**Answer: (D) 1000 V.**
 
-**Steps:** $Z_s = 2000/400 = 5$ Ω. Drop $= 200\times5 = $ **1000 V**.
+### The idea
+In short circuit the whole inner voltage is used up inside. With 20 A field: 2000 V drive 400 A. So half the current uses up half.
 
-**Trap:** Using the field current anywhere.
+### This question
+$\dfrac{2000}{400} = 5\ \Omega$; $\cdot200 = 1000$ V. Option **(D)**.
 
-**Also remember:** this is the EMF (synchronous impedance) method — it overestimates regulation.
+### Why not the others
+**(C)**, **(B)**, **(A)** divide by the field current or slip a power of ten. The trap: the 20 A only says that both tests had the same field.
+
+```remember
+**Synchronous impedance = open-circuit voltage ÷ short-circuit current, at the same field.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2009-6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A field excitation of 20 A in a certain alternator results in an armature current of 400 A in short circuit and a terminal voltage of 2000 V on open...'), stem_md = 'A field excitation of 20 A in a certain alternator results in an armature current of 400 A in short circuit and a terminal voltage of 2000 V on open circuit. The magnitude of the internal voltage drop within the machine at a load current of 200 A is
-', solution_md = '**Idea:** $Z_s = \dfrac{E_{oc}}{I_{sc}}$ at the same field current.
+', solution_md = '**Answer: (D) 1000 V.**
 
-**Steps:** $Z_s = 2000/400 = 5$ Ω. Drop $= 200\times5 = $ **1000 V**.
+### The idea
+In short circuit the whole inner voltage is used up inside. With 20 A field: 2000 V drive 400 A. So half the current uses up half.
 
-**Trap:** Using the field current anywhere.
+### This question
+$\dfrac{2000}{400} = 5\ \Omega$; $\cdot200 = 1000$ V. Option **(D)**.
 
-**Also remember:** this is the EMF (synchronous impedance) method — it overestimates regulation.
+### Why not the others
+**(C)**, **(B)**, **(A)** divide by the field current or slip a power of ten. The trap: the 20 A only says that both tests had the same field.
+
+```remember
+**Synchronous impedance = open-circuit voltage ÷ short-circuit current, at the same field.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2009-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '6', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -45603,23 +45633,41 @@ Lowest → option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A star connected 400 V, 50 Hz, 4 pole synchronous machine gave: open circuit test $V{oc} = 400$ V (rms, line-to-line) at field current 2.3 A; short circuit...', 'A star connected 400 V, 50 Hz, 4 pole synchronous machine gave: open circuit test $V_{oc} = 400$ V (rms, line-to-line) at field current 2.3 A; short circuit test $I_{sc} = 10$ A (rms, phase) at field current 1.5 A. The value of per phase synchronous impedance in Ω at rated voltage is
-', '**Idea:** Use the same field current for both: scale the (linear) SC current.
+', '**Answer: (B) 15.06.**
 
-**Steps:** At 2.3 A, $I_{sc} = 10\times\dfrac{2.3}{1.5} = 15.33$ A. $Z_s = \dfrac{400/\sqrt3}{15.33} = \dfrac{230.9}{15.33} = $ **15.06 Ω**.
+### The idea
+Both tests must be at the **same** field current. The short-circuit current grows in a straight line with the field, so scale it up to 2.3 A.
 
-**Trap:** Using line voltage (26.1 Ω) or not scaling $I_{sc}$ (23.1 Ω).
+### This question, step by step
+1. $10\cdot\dfrac{2.3}{1.5} = 15.33$ A
+2. $\dfrac{231}{15.33} = 15.06\ \Omega$. Option **(B)**.
 
-**Also remember:** the SC characteristic is linear, the OC one saturates.
+### Why not the others
+- **(C) 23.1** not scaled. The great trap.
+- **(D) 26.1** with 400 V. **(A)** no.
+
+```remember
+**Scale the short-circuit line, never the open-circuit curve:** that one bends.
+```
 ', 'READY', 'NAT', 14.9, 15.2, 1, 'UNVERIFIED', 'gate-2014-s1-13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A star connected 400 V, 50 Hz, 4 pole synchronous machine gave: open circuit test $V{oc} = 400$ V (rms, line-to-line) at field current 2.3 A; short circuit...'), stem_md = 'A star connected 400 V, 50 Hz, 4 pole synchronous machine gave: open circuit test $V_{oc} = 400$ V (rms, line-to-line) at field current 2.3 A; short circuit test $I_{sc} = 10$ A (rms, phase) at field current 1.5 A. The value of per phase synchronous impedance in Ω at rated voltage is
-', solution_md = '**Idea:** Use the same field current for both: scale the (linear) SC current.
+', solution_md = '**Answer: (B) 15.06.**
 
-**Steps:** At 2.3 A, $I_{sc} = 10\times\dfrac{2.3}{1.5} = 15.33$ A. $Z_s = \dfrac{400/\sqrt3}{15.33} = \dfrac{230.9}{15.33} = $ **15.06 Ω**.
+### The idea
+Both tests must be at the **same** field current. The short-circuit current grows in a straight line with the field, so scale it up to 2.3 A.
 
-**Trap:** Using line voltage (26.1 Ω) or not scaling $I_{sc}$ (23.1 Ω).
+### This question, step by step
+1. $10\cdot\dfrac{2.3}{1.5} = 15.33$ A
+2. $\dfrac{231}{15.33} = 15.06\ \Omega$. Option **(B)**.
 
-**Also remember:** the SC characteristic is linear, the OC one saturates.
+### Why not the others
+- **(C) 23.1** not scaled. The great trap.
+- **(D) 26.1** with 400 V. **(A)** no.
+
+```remember
+**Scale the short-circuit line, never the open-circuit curve:** that one bends.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 14.9, nat_max = 15.2, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s1-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -45645,23 +45693,39 @@ Lowest → option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A three-phase cylindrical rotor synchronous generator has synchronous reactance $Xs$ and negligible armature resistance. Terminal voltage per phase is $Vt$...', 'A three-phase cylindrical rotor synchronous generator has synchronous reactance $X_s$ and negligible armature resistance. Terminal voltage per phase is $V_t$ and induced emf per phase is $E_f$. P: For any three-phase balanced leading load, $V_t$ is always more than $E_f$. Q: For any three-phase balanced lagging load, $E_f$ is always more than $V_t$. Which is correct?
-', '**Idea:** $E_f = V_t + jX_sI$.
+', '**Answer: (B) P is false, Q is true.**
 
-**Steps:** Lagging current: $jX_sI$ adds to $V_t$ in phase-ish → $E_f > V_t$ **always** (Q true). Leading: if the lead is small (near upf), $E_f$ is still larger than $V_t$ → P is **not always** true.
+### The idea
+$E = V+jXI$. **Lagging** current: the drop points partly along $V$: E always larger. **Leading:** partly against it, but also crosswise, which makes it longer. With only a little lead the crosswise part wins.
 
-**Trap:** Thinking every leading load gives negative regulation.
+### This question
+Q always, P not always: option **(B)**.
 
-**Also remember:** regulation is negative only for sufficiently leading pf.
+### Why not the others
+- **(C)** the great trap: *leading: V greater* is only the usual rule of thumb. Read *always*.
+- **(A)**, **(D)** no.
+
+```remember
+**At unity E is still larger than V.** So the border lies a bit on the leading side.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2020-7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A three-phase cylindrical rotor synchronous generator has synchronous reactance $Xs$ and negligible armature resistance. Terminal voltage per phase is $Vt$...'), stem_md = 'A three-phase cylindrical rotor synchronous generator has synchronous reactance $X_s$ and negligible armature resistance. Terminal voltage per phase is $V_t$ and induced emf per phase is $E_f$. P: For any three-phase balanced leading load, $V_t$ is always more than $E_f$. Q: For any three-phase balanced lagging load, $E_f$ is always more than $V_t$. Which is correct?
-', solution_md = '**Idea:** $E_f = V_t + jX_sI$.
+', solution_md = '**Answer: (B) P is false, Q is true.**
 
-**Steps:** Lagging current: $jX_sI$ adds to $V_t$ in phase-ish → $E_f > V_t$ **always** (Q true). Leading: if the lead is small (near upf), $E_f$ is still larger than $V_t$ → P is **not always** true.
+### The idea
+$E = V+jXI$. **Lagging** current: the drop points partly along $V$: E always larger. **Leading:** partly against it, but also crosswise, which makes it longer. With only a little lead the crosswise part wins.
 
-**Trap:** Thinking every leading load gives negative regulation.
+### This question
+Q always, P not always: option **(B)**.
 
-**Also remember:** regulation is negative only for sufficiently leading pf.
+### Why not the others
+- **(C)** the great trap: *leading: V greater* is only the usual rule of thumb. Read *always*.
+- **(A)**, **(D)** no.
+
+```remember
+**At unity E is still larger than V.** So the border lies a bit on the leading side.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2020-7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '7', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -47192,23 +47256,39 @@ Grid: **steam → P, field → Q**. Alone: steam → f, field → V. This pair i
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'If a synchronous motor is running at a leading power factor, its excitation induced voltage $Ef$ is', 'If a synchronous motor is running at a leading power factor, its excitation induced voltage $E_f$ is
-', '**Idea:** For a motor, $E_f = V_t - jX_sI$.
+', '**Answer: (B) higher than the terminal voltage $V_t$.**
 
-**Steps:** Leading current → the $-jX_sI$ term adds → $E_f > V_t$: the motor is **over-excited**.
+### The idea
+An over-excited motor has more field than it needs and gives reactive power to the grid like a capacitor: **leading**.
 
-**Trap:** For a **generator**, leading pf goes with under-excitation.
+### This question
+Leading → over-excited → $E_f > V_t$: option **(B)**.
 
-**Also remember:** an over-excited synchronous motor on no load = synchronous condenser.
+### Why not the others
+- **(C)** lagging motor, or a leading **generator**. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**Motor: over-excited = leading. Generator: over-excited = lagging.** Both give Q.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2017-2-5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If a synchronous motor is running at a leading power factor, its excitation induced voltage $Ef$ is'), stem_md = 'If a synchronous motor is running at a leading power factor, its excitation induced voltage $E_f$ is
-', solution_md = '**Idea:** For a motor, $E_f = V_t - jX_sI$.
+', solution_md = '**Answer: (B) higher than the terminal voltage $V_t$.**
 
-**Steps:** Leading current → the $-jX_sI$ term adds → $E_f > V_t$: the motor is **over-excited**.
+### The idea
+An over-excited motor has more field than it needs and gives reactive power to the grid like a capacitor: **leading**.
 
-**Trap:** For a **generator**, leading pf goes with under-excitation.
+### This question
+Leading → over-excited → $E_f > V_t$: option **(B)**.
 
-**Also remember:** an over-excited synchronous motor on no load = synchronous condenser.
+### Why not the others
+- **(C)** lagging motor, or a leading **generator**. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**Motor: over-excited = leading. Generator: over-excited = lagging.** Both give Q.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017-2-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -47234,23 +47314,39 @@ Grid: **steam → P, field → Q**. Alone: steam → f, field → V. This pair i
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A three-phase synchronous motor draws 200 A from the line at unity power factor at rated load. Considering the same line voltage and load, the line current...', 'A three-phase synchronous motor draws 200 A from the line at unity power factor at rated load. Considering the same line voltage and load, the line current at a power factor of 0.5 leading is
-', '**Idea:** Same load and voltage → same real power → $I\cos\phi$ constant.
+', '**Answer: (D) 400 A.**
 
-**Steps:** $200\times1 = I\times0.5$ → **I = 400 A**.
+### The idea
+Same load, same voltage: only the useful part of the current stays, 200 A. At pf 0.5 this is half of the whole.
 
-**Trap:** Unity pf gives the **minimum** current (bottom of the V-curve).
+### This question
+$\dfrac{200}{0.5} = 400$ A. Option **(D)**.
 
-**Also remember:** V-curve: current against field current at constant load.
+### Why not the others
+- **(A) 100** multiplies. The great trap: unity is the **lowest** current.
+- **(B)**, **(C)** no.
+
+```remember
+**The bottom of the V-curve is unity.** Left and right the current grows.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2019-11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A three-phase synchronous motor draws 200 A from the line at unity power factor at rated load. Considering the same line voltage and load, the line current...'), stem_md = 'A three-phase synchronous motor draws 200 A from the line at unity power factor at rated load. Considering the same line voltage and load, the line current at a power factor of 0.5 leading is
-', solution_md = '**Idea:** Same load and voltage → same real power → $I\cos\phi$ constant.
+', solution_md = '**Answer: (D) 400 A.**
 
-**Steps:** $200\times1 = I\times0.5$ → **I = 400 A**.
+### The idea
+Same load, same voltage: only the useful part of the current stays, 200 A. At pf 0.5 this is half of the whole.
 
-**Trap:** Unity pf gives the **minimum** current (bottom of the V-curve).
+### This question
+$\dfrac{200}{0.5} = 400$ A. Option **(D)**.
 
-**Also remember:** V-curve: current against field current at constant load.
+### Why not the others
+- **(A) 100** multiplies. The great trap: unity is the **lowest** current.
+- **(B)**, **(C)** no.
+
+```remember
+**The bottom of the V-curve is unity.** Left and right the current grows.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -47276,23 +47372,41 @@ Grid: **steam → P, field → Q**. Alone: steam → f, field → V. This pair i
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A three-phase, 50 Hz, star-connected cylindrical-rotor synchronous machine is running as a motor. The machine is operated from a 6.6 kV grid and draws...', 'A three-phase, 50 Hz, star-connected cylindrical-rotor synchronous machine is running as a motor. The machine is operated from a 6.6 kV grid and draws current at unity power factor (UPF). The synchronous reactance of the motor is 30 Ω per phase. The load angle is 30°. The power delivered to the motor in kW is
-', '**Idea:** At upf, $V$, $IX$ and $E$ form a right triangle with $\delta$ opposite $IX$.
+', '**Answer: (C) 838.3.**
 
-**Steps:** $V_{ph} = 3810.5$ V. $IX = V\tan30^\circ = 2200$ V → $I = 73.33$ A. $P = 3VI = 3\times3810.5\times73.33 = $ **838.3 kW**.
+### The idea
+Unity power factor: $V$, $XI$ and $E$ form a right triangle. So the drop is $V\tan\delta$.
 
-**Trap:** Using line voltage with $3VI$.
+### This question, step by step
+1. $3810\cdot\tan30° = 2200$ V; ÷ 30: 73.3 A
+2. $3\cdot3810\cdot73.3 = 838$ kW. Option **(C)**.
 
-**Also remember:** check with $P = \dfrac{3EV}{X}\sin\delta$, $E = V/\cos30^\circ$.
+### Why not the others
+- **(B) 726** takes $E = V$: $\dfrac{V^2}{X}\sin\delta$. The great trap.
+- **(A)** half. **(D)** no.
+
+```remember
+**At unity: P = V² tan δ ÷ X** (line voltage).
+```
 ', 'READY', 'NAT', 837, 839.5, 1, 'UNVERIFIED', 'gate-2017-1-20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A three-phase, 50 Hz, star-connected cylindrical-rotor synchronous machine is running as a motor. The machine is operated from a 6.6 kV grid and draws...'), stem_md = 'A three-phase, 50 Hz, star-connected cylindrical-rotor synchronous machine is running as a motor. The machine is operated from a 6.6 kV grid and draws current at unity power factor (UPF). The synchronous reactance of the motor is 30 Ω per phase. The load angle is 30°. The power delivered to the motor in kW is
-', solution_md = '**Idea:** At upf, $V$, $IX$ and $E$ form a right triangle with $\delta$ opposite $IX$.
+', solution_md = '**Answer: (C) 838.3.**
 
-**Steps:** $V_{ph} = 3810.5$ V. $IX = V\tan30^\circ = 2200$ V → $I = 73.33$ A. $P = 3VI = 3\times3810.5\times73.33 = $ **838.3 kW**.
+### The idea
+Unity power factor: $V$, $XI$ and $E$ form a right triangle. So the drop is $V\tan\delta$.
 
-**Trap:** Using line voltage with $3VI$.
+### This question, step by step
+1. $3810\cdot\tan30° = 2200$ V; ÷ 30: 73.3 A
+2. $3\cdot3810\cdot73.3 = 838$ kW. Option **(C)**.
 
-**Also remember:** check with $P = \dfrac{3EV}{X}\sin\delta$, $E = V/\cos30^\circ$.
+### Why not the others
+- **(B) 726** takes $E = V$: $\dfrac{V^2}{X}\sin\delta$. The great trap.
+- **(A)** half. **(D)** no.
+
+```remember
+**At unity: P = V² tan δ ÷ X** (line voltage).
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 837, nat_max = 839.5, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017-1-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -47318,23 +47432,41 @@ Grid: **steam → P, field → Q**. Alone: steam → f, field → V. This pair i
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The induced emf in a 3.3 kV, 4 pole, 3-phase star connected synchronous motor is equal and in phase with the terminal voltage at no load. On application of...', 'The induced emf in a 3.3 kV, 4 pole, 3-phase star connected synchronous motor is equal and in phase with the terminal voltage at no load. On application of a mechanical load, the induced emf phasor is deflected by an angle of 2° mechanical with respect to the terminal voltage phasor. If the synchronous reactance is 2 Ω and stator resistance is negligible, then the motor armature current magnitude, in ampere, during loaded condition is closest to
-', '**Idea:** Electrical angle = (P/2) × mechanical angle; current $= |V - E|/X_s$.
+', '**Answer: (B) 66.48.**
 
-**Steps:** $\delta = 2\times2^\circ = 4^\circ$. $V = E = 1905.3$ V. $|V - E| = 2V\sin(\delta/2) = 2\times1905.3\times\sin2^\circ = 132.98$ V. $I = 132.98/2 = $ **66.48 A**.
+### The idea
+Four poles: 2° on the shaft are **4°** electrically. Two equal arrows, 4° apart: the gap between their tips drives the current.
 
-**Trap:** Using 2° electrical gives 33.24 A.
+### This question, step by step
+1. $2\cdot1905\cdot\sin2° = 133$ V
+2. $\dfrac{133}{2} = 66.5$ A. Option **(B)**.
 
-**Also remember:** electrical degrees = (poles/2) × mechanical degrees.
+### Why not the others
+- **(A) 33.2** with 2° electrical. The great trap.
+- **(D)** the volts. **(C)** no.
+
+```remember
+**Electrical angle = pole pairs × shaft angle.**
+```
 ', 'READY', 'NAT', 66.3, 66.7, 1, 'UNVERIFIED', 'gate-2025-35', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The induced emf in a 3.3 kV, 4 pole, 3-phase star connected synchronous motor is equal and in phase with the terminal voltage at no load. On application of...'), stem_md = 'The induced emf in a 3.3 kV, 4 pole, 3-phase star connected synchronous motor is equal and in phase with the terminal voltage at no load. On application of a mechanical load, the induced emf phasor is deflected by an angle of 2° mechanical with respect to the terminal voltage phasor. If the synchronous reactance is 2 Ω and stator resistance is negligible, then the motor armature current magnitude, in ampere, during loaded condition is closest to
-', solution_md = '**Idea:** Electrical angle = (P/2) × mechanical angle; current $= |V - E|/X_s$.
+', solution_md = '**Answer: (B) 66.48.**
 
-**Steps:** $\delta = 2\times2^\circ = 4^\circ$. $V = E = 1905.3$ V. $|V - E| = 2V\sin(\delta/2) = 2\times1905.3\times\sin2^\circ = 132.98$ V. $I = 132.98/2 = $ **66.48 A**.
+### The idea
+Four poles: 2° on the shaft are **4°** electrically. Two equal arrows, 4° apart: the gap between their tips drives the current.
 
-**Trap:** Using 2° electrical gives 33.24 A.
+### This question, step by step
+1. $2\cdot1905\cdot\sin2° = 133$ V
+2. $\dfrac{133}{2} = 66.5$ A. Option **(B)**.
 
-**Also remember:** electrical degrees = (poles/2) × mechanical degrees.
+### Why not the others
+- **(A) 33.2** with 2° electrical. The great trap.
+- **(D)** the volts. **(C)** no.
+
+```remember
+**Electrical angle = pole pairs × shaft angle.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 66.3, nat_max = 66.7, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2025-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '35', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -47509,23 +47641,39 @@ Line values: $P_{max} = E_LV_L/X_s$, no 3. Phase values: $P_{max} = 3E_{ph}V_{ph
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a salient pole synchronous motor, the developed reluctance torque attains the maximum value when the load angle in electrical degrees is', 'In a salient pole synchronous motor, the developed reluctance torque attains the maximum value when the load angle in electrical degrees is
-', '**Idea:** Reluctance power $\propto \sin2\delta$.
+', '**Answer: (B) 45.**
 
-**Steps:** $\sin2\delta$ is maximum at $2\delta = 90^\circ$ → **$\delta = 45^\circ$**.
+### The idea
+Reluctance torque pulls the iron into line twice per turn: it goes with $\sin2\delta$.
 
-**Trap:** 90° is the maximum of the excitation (cylindrical) term.
+### This question
+$2\delta = 90°$: 45°. Option **(B)**.
 
-**Also remember:** reluctance term $= \dfrac{V^2}{2}\left(\dfrac1{X_q} - \dfrac1{X_d}\right)\sin2\delta$.
+### Why not the others
+- **(D) 90** the part from the field winding. The great trap.
+- **(C)** both together lie somewhere here. **(A)** zero there.
+
+```remember
+**Field: sin δ. Reluctance: sin 2δ.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2018-2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a salient pole synchronous motor, the developed reluctance torque attains the maximum value when the load angle in electrical degrees is'), stem_md = 'In a salient pole synchronous motor, the developed reluctance torque attains the maximum value when the load angle in electrical degrees is
-', solution_md = '**Idea:** Reluctance power $\propto \sin2\delta$.
+', solution_md = '**Answer: (B) 45.**
 
-**Steps:** $\sin2\delta$ is maximum at $2\delta = 90^\circ$ → **$\delta = 45^\circ$**.
+### The idea
+Reluctance torque pulls the iron into line twice per turn: it goes with $\sin2\delta$.
 
-**Trap:** 90° is the maximum of the excitation (cylindrical) term.
+### This question
+$2\delta = 90°$: 45°. Option **(B)**.
 
-**Also remember:** reluctance term $= \dfrac{V^2}{2}\left(\dfrac1{X_q} - \dfrac1{X_d}\right)\sin2\delta$.
+### Why not the others
+- **(D) 90** the part from the field winding. The great trap.
+- **(C)** both together lie somewhere here. **(A)** zero there.
+
+```remember
+**Field: sin δ. Reluctance: sin 2δ.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2018-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -47710,35 +47858,41 @@ Loss in the damper bars = copper loss in the **rotor**. Option **(D)**.
     VALUES (subj, tid, 'THEORY', 'A three-phase, salient pole synchronous motor is connected to an infinite bus. It is operated at no load at normal excitation. The field excitation of the...', 'A three-phase, salient pole synchronous motor is connected to an infinite bus. It is operated at no load at normal
 excitation. The field excitation of the motor is first reduced to zero and then increased in the reverse direction
 gradually. Then the armature current
-', '**Idea:** At normal excitation ($E \approx V$) and no load, the armature current is almost zero. A **salient-pole** motor keeps running even at zero field because of its reluctance torque, but with a strong reversed field it slips one pole.
+', '**Answer: (B) first increases and then decreases steeply.**
 
-**Steps:**
-1. Field reduced: $E$ falls below $V$ → lagging (magnetising) current $\approx \dfrac{V - E}{X_d}$ → **increases**.
-2. Field zero: $I \approx V/X_d$; the rotor stays locked by reluctance torque.
-3. Field reversed and growing: $E$ now adds to $V$ → current keeps rising, until the reversed field is too strong for the reluctance torque to hold the rotor.
-4. The rotor then **slips by one pole** (180° electrical). Now the reversed field current makes an emf in phase with $V$ again, so the current **falls steeply**.
-5. Option **B**. (Our key; it is not official.)
+### The idea
+Less field: the motor must fetch its magnetising from the grid: current rises. But a salient machine still holds on by its iron, even with zero and a little reversed field. Then the reversed field gets too strong: the rotor slips by **one pole**. Now the field fits again.
 
-**Trap:** A, "increases continuously", ignores the pole slip.
+### This question
+Up, then suddenly down: option **(B)**.
 
-**Also remember:** a salient-pole motor at no load runs as a reluctance motor with zero field; a cylindrical-rotor motor cannot.
+### Why not the others
+- **(A)** forgets the slip. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**After the slip N stands where S was: the reversed field has become the right one.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2011-6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A three-phase, salient pole synchronous motor is connected to an infinite bus. It is operated at no load at normal excitation. The field excitation of the...'), stem_md = 'A three-phase, salient pole synchronous motor is connected to an infinite bus. It is operated at no load at normal
 excitation. The field excitation of the motor is first reduced to zero and then increased in the reverse direction
 gradually. Then the armature current
-', solution_md = '**Idea:** At normal excitation ($E \approx V$) and no load, the armature current is almost zero. A **salient-pole** motor keeps running even at zero field because of its reluctance torque, but with a strong reversed field it slips one pole.
+', solution_md = '**Answer: (B) first increases and then decreases steeply.**
 
-**Steps:**
-1. Field reduced: $E$ falls below $V$ → lagging (magnetising) current $\approx \dfrac{V - E}{X_d}$ → **increases**.
-2. Field zero: $I \approx V/X_d$; the rotor stays locked by reluctance torque.
-3. Field reversed and growing: $E$ now adds to $V$ → current keeps rising, until the reversed field is too strong for the reluctance torque to hold the rotor.
-4. The rotor then **slips by one pole** (180° electrical). Now the reversed field current makes an emf in phase with $V$ again, so the current **falls steeply**.
-5. Option **B**. (Our key; it is not official.)
+### The idea
+Less field: the motor must fetch its magnetising from the grid: current rises. But a salient machine still holds on by its iron, even with zero and a little reversed field. Then the reversed field gets too strong: the rotor slips by **one pole**. Now the field fits again.
 
-**Trap:** A, "increases continuously", ignores the pole slip.
+### This question
+Up, then suddenly down: option **(B)**.
 
-**Also remember:** a salient-pole motor at no load runs as a reluctance motor with zero field; a cylindrical-rotor motor cannot.
+### Why not the others
+- **(A)** forgets the slip. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**After the slip N stands where S was: the reversed field has become the right one.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2011-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '6', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -47768,17 +47922,25 @@ one of the following options correctly describes its effect on the stator curren
 machine?
 
 ![Single-line diagram: the generator feeds the infinite bus; I-bar_s is the stator current phasor](fig:q-gate2026-22)
-', '**Idea:** The turbine power is unchanged, so $P = \dfrac{EV}{X_s}\sin\delta$ stays 50 MW. Raising the field only adds reactive power.
+', '**Answer: (C) Stator current increases, power factor becomes lagging, load angle decreases.**
 
-**Steps:**
-1. More field → larger $E$ → over-excited generator → it **supplies** reactive power → **lagging** power factor (generator convention).
-2. Active current is the same, reactive current is added → stator current **increases** (it was at its minimum at upf).
-3. $E\sin\delta$ = constant and $E$ rises → $\sin\delta$ falls → load angle **decreases**.
-4. Option **C**.
+### The idea
+The turbine sets P, the field sets Q. More field: P stays, Q is added.
 
-**Trap:** Mixing up motor and generator: an over-excited **motor** draws leading current; an over-excited **generator** delivers lagging current.
+### This question, step by step
+1. Current: useful part + reactive part: larger
+2. Generator gives Q: lagging
+3. $E\sin\delta$ constant, $E$ larger: δ smaller
 
-**Also remember:** the V-curve: armature current is least at unity power factor; the V gets higher for higher load.
+Option **(C)**.
+
+### Why not the others
+- **(A)** angle unchanged. The great trap.
+- **(D)** leading: for a motor. **(B)** current was already at its lowest.
+
+```remember
+**More field = stiffer coupling = smaller angle = more stable.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2026-22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A synchronous generator delivers $P = 50$ MW of power at unity power factor to an infinite bus. If the field excitation is increased, which one of the...'), stem_md = 'A synchronous generator delivers $P = 50$ MW of power at unity power factor to an infinite bus. If the field excitation is increased, which
@@ -47786,17 +47948,25 @@ one of the following options correctly describes its effect on the stator curren
 machine?
 
 ![Single-line diagram: the generator feeds the infinite bus; I-bar_s is the stator current phasor](fig:q-gate2026-22)
-', solution_md = '**Idea:** The turbine power is unchanged, so $P = \dfrac{EV}{X_s}\sin\delta$ stays 50 MW. Raising the field only adds reactive power.
+', solution_md = '**Answer: (C) Stator current increases, power factor becomes lagging, load angle decreases.**
 
-**Steps:**
-1. More field → larger $E$ → over-excited generator → it **supplies** reactive power → **lagging** power factor (generator convention).
-2. Active current is the same, reactive current is added → stator current **increases** (it was at its minimum at upf).
-3. $E\sin\delta$ = constant and $E$ rises → $\sin\delta$ falls → load angle **decreases**.
-4. Option **C**.
+### The idea
+The turbine sets P, the field sets Q. More field: P stays, Q is added.
 
-**Trap:** Mixing up motor and generator: an over-excited **motor** draws leading current; an over-excited **generator** delivers lagging current.
+### This question, step by step
+1. Current: useful part + reactive part: larger
+2. Generator gives Q: lagging
+3. $E\sin\delta$ constant, $E$ larger: δ smaller
 
-**Also remember:** the V-curve: armature current is least at unity power factor; the V gets higher for higher load.
+Option **(C)**.
+
+### Why not the others
+- **(A)** angle unchanged. The great trap.
+- **(D)** leading: for a motor. **(B)** current was already at its lowest.
+
+```remember
+**More field = stiffer coupling = smaller angle = more stable.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2026-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '22', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -47837,32 +48007,40 @@ machine?
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Instrument(s) required to synchronize an alternator to the grid is/are (GATE asked this as multiple-select; here it is one answer.)', 'Instrument(s) required to synchronize an alternator to the grid is/are (GATE asked this as multiple-select; here it is one
 answer.)
-', '**Idea:** Before closing the breaker, the alternator and the grid must match in voltage, frequency, phase sequence and phase angle.
+', '**Answer: (A) Voltmeter and synchroscope.**
 
-**Steps:**
-1. Equal voltage → read both with a **voltmeter**.
-2. Equal frequency and zero phase difference → **synchroscope** (its pointer rotates slowly at slight frequency difference and is at "12 o''clock" when in phase). Dark/bright lamps can do the same job.
-3. A wattmeter reads power after connection; a stroboscope measures speed. Neither is needed.
-4. Option **A**.
+### The idea
+Before closing the switch must match: voltage, frequency, phase. The voltmeter shows the first, the synchroscope the other two.
 
-**Trap:** Choosing "synchroscope only": it does not show whether the voltages are equal.
+### This question
+Option **(A)**.
 
-**Also remember:** close the breaker with the machine running slightly fast (pointer moving slowly in the "fast" direction), so it picks up a little load.
+### Why not the others
+- **(B)** does not show the voltage. The great trap.
+- **(C)** no power flows yet. **(D)** strobe: speed only.
+
+```remember
+**Pointer turns slowly in the *fast* direction, close just before 12 o''clock.** The phase sequence is checked once at installation.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2025-28', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Instrument(s) required to synchronize an alternator to the grid is/are (GATE asked this as multiple-select; here it is one answer.)'), stem_md = 'Instrument(s) required to synchronize an alternator to the grid is/are (GATE asked this as multiple-select; here it is one
 answer.)
-', solution_md = '**Idea:** Before closing the breaker, the alternator and the grid must match in voltage, frequency, phase sequence and phase angle.
+', solution_md = '**Answer: (A) Voltmeter and synchroscope.**
 
-**Steps:**
-1. Equal voltage → read both with a **voltmeter**.
-2. Equal frequency and zero phase difference → **synchroscope** (its pointer rotates slowly at slight frequency difference and is at "12 o''clock" when in phase). Dark/bright lamps can do the same job.
-3. A wattmeter reads power after connection; a stroboscope measures speed. Neither is needed.
-4. Option **A**.
+### The idea
+Before closing the switch must match: voltage, frequency, phase. The voltmeter shows the first, the synchroscope the other two.
 
-**Trap:** Choosing "synchroscope only": it does not show whether the voltages are equal.
+### This question
+Option **(A)**.
 
-**Also remember:** close the breaker with the machine running slightly fast (pointer moving slowly in the "fast" direction), so it picks up a little load.
+### Why not the others
+- **(B)** does not show the voltage. The great trap.
+- **(C)** no power flows yet. **(D)** strobe: speed only.
+
+```remember
+**Pointer turns slowly in the *fast* direction, close just before 12 o''clock.** The phase sequence is checked once at installation.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2025-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '28', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
