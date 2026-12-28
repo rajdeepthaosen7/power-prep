@@ -1,0 +1,7 @@
+title: "Full solutions: Analog, Digital, 8085 and first Maths"
+lines:
+  - "Every Analog, Digital and 8085 past question now has a full solution, and the first Engineering Maths ones too (matrices, eigenvalues, limits, maxima and minima)."
+links:
+  - page: /practise
+    label: Practise
+prs: [181]

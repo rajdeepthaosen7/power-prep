@@ -5291,19 +5291,39 @@ Numerical methods is the smallest chapter of GATE EE maths. From 2007 to 2026 it
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Let a $3 \times 3$ matrix $A$ have elements $a{ij} = (i - j)^3$, where $i$ is the row and $j$ is the column. The matrix $A$ is', 'Let a $3 \times 3$ matrix $A$ have elements $a_{ij} = (i - j)^3$, where $i$ is the row and $j$ is the column. The matrix $A$ is
-', '**Idea:** swap $i$ and $j$ and see what happens to the element.
+', '**Answer: (B) skew-symmetric.**
 
-**Steps:** $a_{ji} = (j - i)^3 = -(i - j)^3 = -a_{ij}$, so $A^T = -A$: **skew-symmetric (B)**. The diagonal is $(i - i)^3 = 0$, as a skew-symmetric matrix needs. The matrix is $\begin{bmatrix} 0 & -1 & -8 \\ 1 & 0 & -1 \\ 8 & 1 & 0 \end{bmatrix}$, which is not zero, so (D) is wrong.
+### The idea
+Swap i and j. If the sign flips: skew.
 
-**Trap:** an odd power keeps the minus sign; with $(i - j)^2$ the matrix would be symmetric.
+### This question
+$(j-i)^3 = -(i-j)^3$. Option **(B)**.
+
+### Why not the others
+- **(A)** with an even power. The great trap.
+- **(D)** only the diagonal is 0. **(C)** no.
+
+```remember
+**Odd power: skew. Even power: symmetric.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2022-20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let a $3 \times 3$ matrix $A$ have elements $a{ij} = (i - j)^3$, where $i$ is the row and $j$ is the column. The matrix $A$ is'), stem_md = 'Let a $3 \times 3$ matrix $A$ have elements $a_{ij} = (i - j)^3$, where $i$ is the row and $j$ is the column. The matrix $A$ is
-', solution_md = '**Idea:** swap $i$ and $j$ and see what happens to the element.
+', solution_md = '**Answer: (B) skew-symmetric.**
 
-**Steps:** $a_{ji} = (j - i)^3 = -(i - j)^3 = -a_{ij}$, so $A^T = -A$: **skew-symmetric (B)**. The diagonal is $(i - i)^3 = 0$, as a skew-symmetric matrix needs. The matrix is $\begin{bmatrix} 0 & -1 & -8 \\ 1 & 0 & -1 \\ 8 & 1 & 0 \end{bmatrix}$, which is not zero, so (D) is wrong.
+### The idea
+Swap i and j. If the sign flips: skew.
 
-**Trap:** an odd power keeps the minus sign; with $(i - j)^2$ the matrix would be symmetric.
+### This question
+$(j-i)^3 = -(i-j)^3$. Option **(B)**.
+
+### Why not the others
+- **(A)** with an even power. The great trap.
+- **(D)** only the diagonal is 0. **(C)** no.
+
+```remember
+**Odd power: skew. Even power: symmetric.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5329,19 +5349,37 @@ Numerical methods is the smallest chapter of GATE EE maths. From 2007 to 2026 it
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Let $A$ be an $m \times m$ skew-symmetric matrix with real entries, and $x$ be a real column vector such that $x^Tx = 1$. The value of $x^TAx$ is (in integer).', 'Let $A$ be an $m \times m$ skew-symmetric matrix with real entries, and $x$ be a real column vector such that $x^Tx = 1$. The value of $x^TAx$ is ________ (in integer).
-', '**Idea:** $x^TAx$ is a single number, so it equals its own transpose.
+', '**Answer: (A) 0.**
 
-**Steps:** $x^TAx = (x^TAx)^T = x^TA^Tx = -x^TAx$, because $A^T = -A$. A number equal to its own negative is **0**. The condition $x^Tx = 1$ does not matter.
+### The idea
+$x^TAx$ is one number: turning it over changes nothing. But A turned over is −A. So the number equals its own negative.
 
-**Also remember:** for a real symmetric matrix, $x^TAx$ is the "quadratic form" and can be anything.
+### This question
+0. Option **(A)**.
+
+### Why not the others
+**(B)** with A = I: the great trap: $x^Tx = 1$ is only bait. **(C)**, **(D)** no.
+
+```remember
+**Skew: Ax always stands at a right angle to x.**
+```
 ', 'READY', 'NAT', 0, 0, 1, 'UNVERIFIED', 'gate-2026-35', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let $A$ be an $m \times m$ skew-symmetric matrix with real entries, and $x$ be a real column vector such that $x^Tx = 1$. The value of $x^TAx$ is (in integer).'), stem_md = 'Let $A$ be an $m \times m$ skew-symmetric matrix with real entries, and $x$ be a real column vector such that $x^Tx = 1$. The value of $x^TAx$ is ________ (in integer).
-', solution_md = '**Idea:** $x^TAx$ is a single number, so it equals its own transpose.
+', solution_md = '**Answer: (A) 0.**
 
-**Steps:** $x^TAx = (x^TAx)^T = x^TA^Tx = -x^TAx$, because $A^T = -A$. A number equal to its own negative is **0**. The condition $x^Tx = 1$ does not matter.
+### The idea
+$x^TAx$ is one number: turning it over changes nothing. But A turned over is −A. So the number equals its own negative.
 
-**Also remember:** for a real symmetric matrix, $x^TAx$ is the "quadratic form" and can be anything.
+### This question
+0. Option **(A)**.
+
+### Why not the others
+**(B)** with A = I: the great trap: $x^Tx = 1$ is only bait. **(C)**, **(D)** no.
+
+```remember
+**Skew: Ax always stands at a right angle to x.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0, nat_max = 0, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2026-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '35', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5367,43 +5405,37 @@ Numerical methods is the smallest chapter of GATE EE maths. From 2007 to 2026 it
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Let $P = \begin{bmatrix} 2 & 1 & 0 \\ -1 & 0 & 0 \\ 0 & 0 & 1 \end{bmatrix}$. Then $P^2$ is equal to', 'Let $P = \begin{bmatrix} 2 & 1 & 0 \\ -1 & 0 & 0 \\ 0 & 0 & 1 \end{bmatrix}$. Then $P^2$ is equal to
-', '**Idea:** multiply it out, then compare with each option.
+', '**Answer: (A) $2P - I$.**
 
-```example Working
-:::given $\given{P}$
-:::find $\find{P^2}$
-:::step Row 1 of $P$ times each column.
-$[4 - 1, \; 2 + 0, \; 0] = [3, \; 2, \; 0]$
-:::step Row 2.
-$[-2, \; -1, \; 0]$
-:::step Row 3.
-$[0, \; 0, \; 1]$
-:::step $2P - I$: double every element, then take 1 off the diagonal.
-$\begin{bmatrix} 3 & 2 & 0 \\ -2 & -1 & 0 \\ 0 & 0 & 1 \end{bmatrix}$
-:::answer $\ans{P^2 = 2P - I}$ (A).
+### The idea
+Cayley-Hamilton, or simply multiply. The block $\begin{bmatrix}2&1\\-1&0\end{bmatrix}$ has trace 2, determinant 1: $P^2 = 2P-I$.
+
+### This question
+Third place: $1 = 2-1$ ✓. Option **(A)**.
+
+### Why not the others
+**(B)**, **(C)**, **(D)** test one element: top left is $4-1 = 3$: only $2\cdot2-1$ fits (and $2+1$ in (D), but there the third place fails: the great trap).
+
+```remember
+**Test two elements, and only one option is left.**
 ```
-
-**Faster way:** the top-left $2 \times 2$ block has trace 2 and determinant 1, so by Cayley-Hamilton it satisfies $B^2 = 2B - I$; the corner 1 also satisfies $1 = 2 - 1$.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2025-14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $P = \begin{bmatrix} 2 & 1 & 0 \\ -1 & 0 & 0 \\ 0 & 0 & 1 \end{bmatrix}$. Then $P^2$ is equal to'), stem_md = 'Let $P = \begin{bmatrix} 2 & 1 & 0 \\ -1 & 0 & 0 \\ 0 & 0 & 1 \end{bmatrix}$. Then $P^2$ is equal to
-', solution_md = '**Idea:** multiply it out, then compare with each option.
+', solution_md = '**Answer: (A) $2P - I$.**
 
-```example Working
-:::given $\given{P}$
-:::find $\find{P^2}$
-:::step Row 1 of $P$ times each column.
-$[4 - 1, \; 2 + 0, \; 0] = [3, \; 2, \; 0]$
-:::step Row 2.
-$[-2, \; -1, \; 0]$
-:::step Row 3.
-$[0, \; 0, \; 1]$
-:::step $2P - I$: double every element, then take 1 off the diagonal.
-$\begin{bmatrix} 3 & 2 & 0 \\ -2 & -1 & 0 \\ 0 & 0 & 1 \end{bmatrix}$
-:::answer $\ans{P^2 = 2P - I}$ (A).
+### The idea
+Cayley-Hamilton, or simply multiply. The block $\begin{bmatrix}2&1\\-1&0\end{bmatrix}$ has trace 2, determinant 1: $P^2 = 2P-I$.
+
+### This question
+Third place: $1 = 2-1$ ✓. Option **(A)**.
+
+### Why not the others
+**(B)**, **(C)**, **(D)** test one element: top left is $4-1 = 3$: only $2\cdot2-1$ fits (and $2+1$ in (D), but there the third place fails: the great trap).
+
+```remember
+**Test two elements, and only one option is left.**
 ```
-
-**Faster way:** the top-left $2 \times 2$ block has trace 2 and determinant 1, so by Cayley-Hamilton it satisfies $B^2 = 2B - I$; the corner 1 also satisfies $1 = 2 - 1$.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2025-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5429,19 +5461,37 @@ $\begin{bmatrix} 3 & 2 & 0 \\ -2 & -1 & 0 \\ 0 & 0 & 1 \end{bmatrix}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The determinant of the matrix $\begin{bmatrix} 1 & 0 & 0 & 0 \\ 100 & 1 & 0 & 0 \\ 100 & 200 & 1 & 0 \\ 100 & 200 & 300 & 1 \end{bmatrix}$ is', 'The determinant of the matrix $\begin{bmatrix} 1 & 0 & 0 & 0 \\ 100 & 1 & 0 & 0 \\ 100 & 200 & 1 & 0 \\ 100 & 200 & 300 & 1 \end{bmatrix}$ is
-', '**Idea:** the matrix is lower triangular, so its determinant is the product of the diagonal.
+', '**Answer: (C) 1.**
 
-**Steps:** $1 \times 1 \times 1 \times 1 = $ **1 (C)**.
+### The idea
+Zeros above the diagonal: only the diagonal counts.
 
-**Trap:** the large numbers below the diagonal are there to distract you.
+### This question
+$1\cdot1\cdot1\cdot1 = 1$. Option **(C)**.
+
+### Why not the others
+**(A)**, **(B)**, **(D)** the big numbers below are bait: the great trap.
+
+```remember
+**Triangular: product of the diagonal.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2002-1-21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The determinant of the matrix $\begin{bmatrix} 1 & 0 & 0 & 0 \\ 100 & 1 & 0 & 0 \\ 100 & 200 & 1 & 0 \\ 100 & 200 & 300 & 1 \end{bmatrix}$ is'), stem_md = 'The determinant of the matrix $\begin{bmatrix} 1 & 0 & 0 & 0 \\ 100 & 1 & 0 & 0 \\ 100 & 200 & 1 & 0 \\ 100 & 200 & 300 & 1 \end{bmatrix}$ is
-', solution_md = '**Idea:** the matrix is lower triangular, so its determinant is the product of the diagonal.
+', solution_md = '**Answer: (C) 1.**
 
-**Steps:** $1 \times 1 \times 1 \times 1 = $ **1 (C)**.
+### The idea
+Zeros above the diagonal: only the diagonal counts.
 
-**Trap:** the large numbers below the diagonal are there to distract you.
+### This question
+$1\cdot1\cdot1\cdot1 = 1$. Option **(C)**.
+
+### Why not the others
+**(A)**, **(B)**, **(D)** the big numbers below are bait: the great trap.
+
+```remember
+**Triangular: product of the diagonal.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2002-1-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '1.21', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5467,19 +5517,39 @@ $\begin{bmatrix} 3 & 2 & 0 \\ -2 & -1 & 0 \\ 0 & 0 & 1 \end{bmatrix}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The inverse of the matrix $S = \begin{bmatrix} 1 & -1 & 0 \\ 1 & 1 & 1 \\ 0 & 0 & 1 \end{bmatrix}$ is:', 'The inverse of the matrix $S = \begin{bmatrix} 1 & -1 & 0 \\ 1 & 1 & 1 \\ 0 & 0 & 1 \end{bmatrix}$ is:
-', '**Idea:** $|S| = 2$, so every element of $S^{-1}$ is (cofactor) ÷ 2. This is *Determinants and the inverse → Worked example 5*.
+', '**Answer: (D) $\begin{bmatrix} \frac12 & \frac12 & -\frac12 \\ -\frac12 & \frac12 & -\frac12 \\ 0 & 0 & 1 \end{bmatrix}$.**
 
-**Steps:** $|S|$ along row 3 $= 1 \times (1 \cdot 1 - (-1) \cdot 1) = 2$. The adjoint (transposed cofactors) is $\begin{bmatrix} 1 & 1 & -1 \\ -1 & 1 & -1 \\ 0 & 0 & 2 \end{bmatrix}$; dividing by 2 gives **(D)**.
+### The idea
+The determinant is 2, so halves must appear. Then test one row.
 
-**Quick test in the exam:** (A) has a zero row, so it has no inverse and cannot be one. Multiply row 3 of $S$, $[0, 0, 1]$, by the options: $S S^{-1}$ must have row 3 $= [0, 0, 1]$, so row 3 of $S^{-1}$ must be $[0, 0, 1]$. Only (D) has that.
+### This question
+Row 1 of S with column 1 of (D): $\tfrac12+\tfrac12 = 1$ ✓; with column 2: $\tfrac12-\tfrac12 = 0$ ✓. Option **(D)**.
+
+### Why not the others
+- **(C)** not divided by the determinant. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**Test: S · S⁻¹ = I. One row is enough.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-1995-1-25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The inverse of the matrix $S = \begin{bmatrix} 1 & -1 & 0 \\ 1 & 1 & 1 \\ 0 & 0 & 1 \end{bmatrix}$ is:'), stem_md = 'The inverse of the matrix $S = \begin{bmatrix} 1 & -1 & 0 \\ 1 & 1 & 1 \\ 0 & 0 & 1 \end{bmatrix}$ is:
-', solution_md = '**Idea:** $|S| = 2$, so every element of $S^{-1}$ is (cofactor) ÷ 2. This is *Determinants and the inverse → Worked example 5*.
+', solution_md = '**Answer: (D) $\begin{bmatrix} \frac12 & \frac12 & -\frac12 \\ -\frac12 & \frac12 & -\frac12 \\ 0 & 0 & 1 \end{bmatrix}$.**
 
-**Steps:** $|S|$ along row 3 $= 1 \times (1 \cdot 1 - (-1) \cdot 1) = 2$. The adjoint (transposed cofactors) is $\begin{bmatrix} 1 & 1 & -1 \\ -1 & 1 & -1 \\ 0 & 0 & 2 \end{bmatrix}$; dividing by 2 gives **(D)**.
+### The idea
+The determinant is 2, so halves must appear. Then test one row.
 
-**Quick test in the exam:** (A) has a zero row, so it has no inverse and cannot be one. Multiply row 3 of $S$, $[0, 0, 1]$, by the options: $S S^{-1}$ must have row 3 $= [0, 0, 1]$, so row 3 of $S^{-1}$ must be $[0, 0, 1]$. Only (D) has that.
+### This question
+Row 1 of S with column 1 of (D): $\tfrac12+\tfrac12 = 1$ ✓; with column 2: $\tfrac12-\tfrac12 = 0$ ✓. Option **(D)**.
+
+### Why not the others
+- **(C)** not divided by the determinant. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**Test: S · S⁻¹ = I. One row is enough.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-1995-1-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '1.25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5505,45 +5575,39 @@ $\begin{bmatrix} 3 & 2 & 0 \\ -2 & -1 & 0 \\ 0 & 0 & 1 \end{bmatrix}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'If $R = \begin{bmatrix} 1 & 0 & -1 \\ 2 & 1 & -1 \\ 2 & 3 & 2 \end{bmatrix}$, the top row of $R^{-1}$ is:', 'If $R = \begin{bmatrix} 1 & 0 & -1 \\ 2 & 1 & -1 \\ 2 & 3 & 2 \end{bmatrix}$, the top row of $R^{-1}$ is:
-', '**Idea:** the top row of $R^{-1}$ is the first **column** of cofactors divided by $|R|$ (the adjoint is the transpose).
+', '**Answer: (B) $[5 \;\; -3 \;\; 1]$.**
 
-```example Working
-:::given $\given{R}$
-:::find top row of $\find{R^{-1}}$
-:::step $|R|$ along row 1: $1(1 \cdot 2 - (-1) \cdot 3) - 0 + (-1)(2 \cdot 3 - 1 \cdot 2)$.
-$5 - 4 = 1$
-:::step $C_{11} = +(1 \cdot 2 - (-1)(3))$.
-$5$
-:::step $C_{21} = -(0 \cdot 2 - (-1)(3))$.
-$-3$
-:::step $C_{31} = +(0 \cdot (-1) - (-1)(1))$.
-$1$
-:::answer Top row $= [5, -3, 1] \div 1 = \ans{[5 \;\; -3 \;\; 1]}$ (B).
-Check: top row of $R^{-1}$ times column 1 of $R$: $5 - 6 + 2 = 1$.
+### The idea
+Top row of the inverse times R must give $[1\ 0\ 0]$. So test the options.
+
+### This question
+$5\cdot1-3\cdot2+1\cdot2 = 1$ ✓; $0-3+3 = 0$ ✓. Option **(B)**.
+
+### Why not the others
+- **(A)** signs of the cofactors forgotten. The great trap.
+- **(C)** $2-2 = 0$ ✗. **(D)** no.
+
+```remember
+**Testing is quicker than inverting.**
 ```
-
-**Trap:** taking the cofactors of the first **row** gives $[5, -6, 4]$, close to option (A). The adjoint is transposed.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2005-42', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If $R = \begin{bmatrix} 1 & 0 & -1 \\ 2 & 1 & -1 \\ 2 & 3 & 2 \end{bmatrix}$, the top row of $R^{-1}$ is:'), stem_md = 'If $R = \begin{bmatrix} 1 & 0 & -1 \\ 2 & 1 & -1 \\ 2 & 3 & 2 \end{bmatrix}$, the top row of $R^{-1}$ is:
-', solution_md = '**Idea:** the top row of $R^{-1}$ is the first **column** of cofactors divided by $|R|$ (the adjoint is the transpose).
+', solution_md = '**Answer: (B) $[5 \;\; -3 \;\; 1]$.**
 
-```example Working
-:::given $\given{R}$
-:::find top row of $\find{R^{-1}}$
-:::step $|R|$ along row 1: $1(1 \cdot 2 - (-1) \cdot 3) - 0 + (-1)(2 \cdot 3 - 1 \cdot 2)$.
-$5 - 4 = 1$
-:::step $C_{11} = +(1 \cdot 2 - (-1)(3))$.
-$5$
-:::step $C_{21} = -(0 \cdot 2 - (-1)(3))$.
-$-3$
-:::step $C_{31} = +(0 \cdot (-1) - (-1)(1))$.
-$1$
-:::answer Top row $= [5, -3, 1] \div 1 = \ans{[5 \;\; -3 \;\; 1]}$ (B).
-Check: top row of $R^{-1}$ times column 1 of $R$: $5 - 6 + 2 = 1$.
+### The idea
+Top row of the inverse times R must give $[1\ 0\ 0]$. So test the options.
+
+### This question
+$5\cdot1-3\cdot2+1\cdot2 = 1$ ✓; $0-3+3 = 0$ ✓. Option **(B)**.
+
+### Why not the others
+- **(A)** signs of the cofactors forgotten. The great trap.
+- **(C)** $2-2 = 0$ ✗. **(D)** no.
+
+```remember
+**Testing is quicker than inverting.**
 ```
-
-**Trap:** taking the cofactors of the first **row** gives $[5, -6, 4]$, close to option (A). The adjoint is transposed.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2005-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '42', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5569,15 +5633,37 @@ Check: top row of $R^{-1}$ times column 1 of $R$: $5 - 6 + 2 = 1$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Which one of the following matrices has an inverse?', 'Which one of the following matrices has an inverse?
-', '**Idea:** a matrix has an inverse only if its determinant is not zero. A row that is a multiple of another row makes the determinant zero.
+', '**Answer: (C) $\begin{bmatrix} 1 & 4 & 8 \\ 0 & 4 & 2 \\ 1 & 2 & 4 \end{bmatrix}$.**
 
-**Steps:** (A) row 3 $= 0.5 \times$ row 1. (B) row 2 $= 2 \times$ row 1. (D) row 3 $= 3 \times$ row 1. All three are singular. (C): along column 1, $1(16 - 4) + 1(8 - 32) = 12 - 24 = -12 \ne 0$. So **(C)**.
+### The idea
+A row that is a multiple of another: no inverse. Look for such rows before computing.
+
+### This question
+(A): half of row 1. (B): row 2 = twice row 1. (D): three times. (C): none; $|C| = 1(16-4)+1(8-32) = -12$, not 0. Option **(C)**.
+
+### Why not the others
+**(A)**, **(B)**, **(D)** the great trap is to calculate four determinants.
+
+```remember
+**First look, then calculate.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2024-11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following matrices has an inverse?'), stem_md = 'Which one of the following matrices has an inverse?
-', solution_md = '**Idea:** a matrix has an inverse only if its determinant is not zero. A row that is a multiple of another row makes the determinant zero.
+', solution_md = '**Answer: (C) $\begin{bmatrix} 1 & 4 & 8 \\ 0 & 4 & 2 \\ 1 & 2 & 4 \end{bmatrix}$.**
 
-**Steps:** (A) row 3 $= 0.5 \times$ row 1. (B) row 2 $= 2 \times$ row 1. (D) row 3 $= 3 \times$ row 1. All three are singular. (C): along column 1, $1(16 - 4) + 1(8 - 32) = 12 - 24 = -12 \ne 0$. So **(C)**.
+### The idea
+A row that is a multiple of another: no inverse. Look for such rows before computing.
+
+### This question
+(A): half of row 1. (B): row 2 = twice row 1. (D): three times. (C): none; $|C| = 1(16-4)+1(8-32) = -12$, not 0. Option **(C)**.
+
+### Why not the others
+**(A)**, **(B)**, **(D)** the great trap is to calculate four determinants.
+
+```remember
+**First look, then calculate.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2024-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5609,9 +5695,20 @@ Statement 1: $u_1^Tv_1 = 1$ and $u_2^Tv_2 = 1$
 Statement 2: $u_1^Tv_2 = 0$ and $u_2^Tv_1 = 0$
 
 Which of the following options is correct?
-', '**Idea:** $M^{-1}M = I$, and the element in row $i$, column $j$ of this product is (row $i$ of $M^{-1}$)(column $j$ of $M$) $= u_i^Tv_j$.
+', '**Answer: (C) Both the statements are true.**
 
-**Steps:** $M^{-1}M = \begin{bmatrix} u_1^Tv_1 & u_1^Tv_2 \\ u_2^Tv_1 & u_2^Tv_2 \end{bmatrix} = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$. The diagonal gives statement 1 and the off-diagonal gives statement 2: **both true (C)**.
+### The idea
+$M^{-1}M = I$. Each element is a row of the inverse times a column of M.
+
+### This question
+Diagonal: 1. Beside it: 0. Both true. Option **(C)**.
+
+### Why not the others
+**(A)**, **(B)**, **(D)** see only half of the identity. The great trap: one thinks 0 needs orthogonal vectors.
+
+```remember
+**Rows of the inverse: 1 with their own column, 0 with the others.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2019-26', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider a $2 \times 2$ matrix $M = [v1 \;\; v2]$, where, $v1$ and $v2$ are the column vectors. Suppose $M^{-1} = \begin{bmatrix} u1^T \\ u2^T...'), stem_md = 'Consider a $2 \times 2$ matrix $M = [v_1 \;\; v_2]$, where, $v_1$ and $v_2$ are the column vectors. Suppose $M^{-1} = \begin{bmatrix} u_1^T \\ u_2^T \end{bmatrix}$, where $u_1^T$ and $u_2^T$ are the row vectors. Consider the following statements:
@@ -5621,9 +5718,20 @@ Statement 1: $u_1^Tv_1 = 1$ and $u_2^Tv_2 = 1$
 Statement 2: $u_1^Tv_2 = 0$ and $u_2^Tv_1 = 0$
 
 Which of the following options is correct?
-', solution_md = '**Idea:** $M^{-1}M = I$, and the element in row $i$, column $j$ of this product is (row $i$ of $M^{-1}$)(column $j$ of $M$) $= u_i^Tv_j$.
+', solution_md = '**Answer: (C) Both the statements are true.**
 
-**Steps:** $M^{-1}M = \begin{bmatrix} u_1^Tv_1 & u_1^Tv_2 \\ u_2^Tv_1 & u_2^Tv_2 \end{bmatrix} = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$. The diagonal gives statement 1 and the off-diagonal gives statement 2: **both true (C)**.
+### The idea
+$M^{-1}M = I$. Each element is a row of the inverse times a column of M.
+
+### This question
+Diagonal: 1. Beside it: 0. Both true. Option **(C)**.
+
+### Why not the others
+**(A)**, **(B)**, **(D)** see only half of the identity. The great trap: one thinks 0 needs orthogonal vectors.
+
+```remember
+**Rows of the inverse: 1 with their own column, 0 with the others.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2019-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '26', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5649,27 +5757,39 @@ Which of the following options is correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A square matrix is called singular, if its', 'A square matrix is called singular, if its
-', '**Idea:** "singular" means the matrix has **no inverse**. The inverse is $A^{-1} = \dfrac{\operatorname{adj} A}{|A|}$, so it fails to exist exactly when $|A| = 0$.
+', '**Answer: (B) determinant is zero.**
 
-**Steps:**
-- $|A| = 0$: you cannot divide by zero, so $A^{-1}$ does not exist. The matrix is singular. **(B)**.
-- $|A| = 1$ (A) is a perfectly good non-zero determinant, so such a matrix has an inverse.
-- A determinant of a matrix with finite entries is a finite number, so (C) cannot happen.
-- Rank 1 (D) makes a matrix singular only when it is 2×2 or bigger; a 1×1 matrix $[5]$ has rank 1 and is not singular. So (D) is not the definition.
+### The idea
+The inverse divides by the determinant. With 0 it does not exist: singular.
 
-**Trap:** a singular matrix of size $n$ has rank **less than $n$**, not rank exactly 1.
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(D)** rank 1: too special; any rank below n is singular. The great trap.
+- **(A)**, **(C)** no.
+
+```remember
+**Singular = squashes space flat: no way back.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1997-1-16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A square matrix is called singular, if its'), stem_md = 'A square matrix is called singular, if its
-', solution_md = '**Idea:** "singular" means the matrix has **no inverse**. The inverse is $A^{-1} = \dfrac{\operatorname{adj} A}{|A|}$, so it fails to exist exactly when $|A| = 0$.
+', solution_md = '**Answer: (B) determinant is zero.**
 
-**Steps:**
-- $|A| = 0$: you cannot divide by zero, so $A^{-1}$ does not exist. The matrix is singular. **(B)**.
-- $|A| = 1$ (A) is a perfectly good non-zero determinant, so such a matrix has an inverse.
-- A determinant of a matrix with finite entries is a finite number, so (C) cannot happen.
-- Rank 1 (D) makes a matrix singular only when it is 2×2 or bigger; a 1×1 matrix $[5]$ has rank 1 and is not singular. So (D) is not the definition.
+### The idea
+The inverse divides by the determinant. With 0 it does not exist: singular.
 
-**Trap:** a singular matrix of size $n$ has rank **less than $n$**, not rank exactly 1.
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(D)** rank 1: too special; any rank below n is singular. The great trap.
+- **(A)**, **(C)** no.
+
+```remember
+**Singular = squashes space flat: no way back.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1997-1-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '1.16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5695,19 +5815,39 @@ Which of the following options is correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A set of linear equations is represented by the matrix equation $Ax = b$. The necessary condition for the existence of a solution for this system is:', 'A set of linear equations is represented by the matrix equation $Ax = b$. The necessary condition for the existence of a solution for this system is:
-', '**Idea:** $Ax$ is a combination of the columns of $A$: $Ax = x_1(\text{col}_1) + x_2(\text{col}_2) + \dots$
+', '**Answer: (B) $b$ must be linearly dependent on the columns of $A$.**
 
-**Steps:** $Ax = b$ can be solved only if $b$ can be built from the columns of $A$, that is, $b$ is linearly dependent on them (then $r(A) = r(A|b)$). So **(B)**.
+### The idea
+$Ax$ is a mixture of A''s columns. So b must be such a mixture.
 
-**Trap:** an invertible $A$ is enough for a solution but not needed: many singular systems still have (infinitely many) solutions.
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A)** needed only for exactly one solution. The great trap.
+- **(C)** the opposite. **(D)** no.
+
+```remember
+**x are the amounts in the recipe.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1998-1-15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A set of linear equations is represented by the matrix equation $Ax = b$. The necessary condition for the existence of a solution for this system is:'), stem_md = 'A set of linear equations is represented by the matrix equation $Ax = b$. The necessary condition for the existence of a solution for this system is:
-', solution_md = '**Idea:** $Ax$ is a combination of the columns of $A$: $Ax = x_1(\text{col}_1) + x_2(\text{col}_2) + \dots$
+', solution_md = '**Answer: (B) $b$ must be linearly dependent on the columns of $A$.**
 
-**Steps:** $Ax = b$ can be solved only if $b$ can be built from the columns of $A$, that is, $b$ is linearly dependent on them (then $r(A) = r(A|b)$). So **(B)**.
+### The idea
+$Ax$ is a mixture of A''s columns. So b must be such a mixture.
 
-**Trap:** an invertible $A$ is enough for a solution but not needed: many singular systems still have (infinitely many) solutions.
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A)** needed only for exactly one solution. The great trap.
+- **(C)** the opposite. **(D)** no.
+
+```remember
+**x are the amounts in the recipe.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1998-1-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '1.15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5733,15 +5873,39 @@ Which of the following options is correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In the matrix equation $Px = q$, which of the following is a necessary condition for the existence of at least one solution for the unknown vector $x$?', 'In the matrix equation $Px = q$, which of the following is a necessary condition for the existence of at least one solution for the unknown vector $x$?
-', '**Idea:** the rank test: a system is consistent exactly when $r(P) = r([P \; q])$.
+', '**Answer: (A) Augmented matrix $[P \; q]$ must have the same rank as matrix $P$.**
 
-**Steps:** that is **(A)**. A zero $q$ is fine (the homogeneous system always has $x = 0$), $P$ need not be singular, and $P$ need not be square.
+### The idea
+If q brings nothing new, it can be mixed from the columns: rank stays.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(D)** any shape can have solutions. The great trap.
+- **(B)**, **(C)** no.
+
+```remember
+**Rank rises with b: contradiction, no solution.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2005-9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the matrix equation $Px = q$, which of the following is a necessary condition for the existence of at least one solution for the unknown vector $x$?'), stem_md = 'In the matrix equation $Px = q$, which of the following is a necessary condition for the existence of at least one solution for the unknown vector $x$?
-', solution_md = '**Idea:** the rank test: a system is consistent exactly when $r(P) = r([P \; q])$.
+', solution_md = '**Answer: (A) Augmented matrix $[P \; q]$ must have the same rank as matrix $P$.**
 
-**Steps:** that is **(A)**. A zero $q$ is fine (the homogeneous system always has $x = 0$), $P$ need not be singular, and $P$ need not be square.
+### The idea
+If q brings nothing new, it can be mixed from the columns: rank stays.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(D)** any shape can have solutions. The great trap.
+- **(B)**, **(C)** no.
+
+```remember
+**Rank rises with b: contradiction, no solution.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2005-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5767,19 +5931,39 @@ Which of the following options is correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The equation $\begin{bmatrix} 2 & -2 \\ 1 & -1 \end{bmatrix}\begin{bmatrix} x1 \\ x2 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}$ has', 'The equation $\begin{bmatrix} 2 & -2 \\ 1 & -1 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}$ has
-', '**Idea:** a homogeneous system has non-zero solutions when the determinant is zero.
+', '**Answer: (D) multiple solutions.**
 
-**Steps:** $|A| = 2(-1) - (-2)(1) = 0$. Row 1 is twice row 2, so both equations say $x_1 = x_2$. Every $[k, k]^T$ is a solution: **multiple solutions (D)**.
+### The idea
+Right side zero: x = 0 always works. More only if the determinant is 0.
 
-**Trap:** (A) is impossible for $Ax = 0$: $x = 0$ always works.
+### This question
+$-2+2 = 0$: $x_1 = x_2$: a whole line. Option **(D)**.
+
+### Why not the others
+- **(B)** for a determinant ≠ 0. The great trap.
+- **(A)**, **(C)** never happens with a zero right side.
+
+```remember
+**Homogeneous: one solution (0) or endlessly many.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The equation $\begin{bmatrix} 2 & -2 \\ 1 & -1 \end{bmatrix}\begin{bmatrix} x1 \\ x2 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}$ has'), stem_md = 'The equation $\begin{bmatrix} 2 & -2 \\ 1 & -1 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}$ has
-', solution_md = '**Idea:** a homogeneous system has non-zero solutions when the determinant is zero.
+', solution_md = '**Answer: (D) multiple solutions.**
 
-**Steps:** $|A| = 2(-1) - (-2)(1) = 0$. Row 1 is twice row 2, so both equations say $x_1 = x_2$. Every $[k, k]^T$ is a solution: **multiple solutions (D)**.
+### The idea
+Right side zero: x = 0 always works. More only if the determinant is 0.
 
-**Trap:** (A) is impossible for $Ax = 0$: $x = 0$ always works.
+### This question
+$-2+2 = 0$: $x_1 = x_2$: a whole line. Option **(D)**.
+
+### Why not the others
+- **(B)** for a determinant ≠ 0. The great trap.
+- **(A)**, **(C)** never happens with a zero right side.
+
+```remember
+**Homogeneous: one solution (0) or endlessly many.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5811,11 +5995,23 @@ $x + 2y + 2z = b_1$
 $5x + y + 3z = b_2$
 
 Which of the following is true regarding its solutions
-', '**Idea:** 2 equations, 3 unknowns. This is *Rank, linear independence and systems of equations → Worked example 4*.
+', '**Answer: (B) The system will have infinitely many solutions for any given $b_1$ and $b_2$.**
 
-**Steps:** the rows $[1, 2, 2]$ and $[5, 1, 3]$ are not multiples, so $r(A) = 2$. The augmented matrix has only 2 rows, so $r(A|b) = 2$ whatever $b_1, b_2$ are. Equal ranks, but $2 < 3$ unknowns: **infinitely many solutions for any $b_1, b_2$ (B)**. Official key: B.
+### The idea
+Two planes that are not parallel always meet in a line.
 
-**Trap:** fewer equations than unknowns can never give a unique solution.
+### This question
+$[1,2,2]$ and $[5,1,3]$: not multiples. Rank 2, three unknowns. Option **(B)**.
+
+### Why not the others
+- **(C)** if the planes were parallel. The great trap.
+- **(A)** needs three equations. **(D)** no.
+
+```remember
+**Fewer equations than unknowns: never exactly one.**
+```
+
+*Official key: B.*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2014-s1-q1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Given a system of equations: $x + 2y + 2z = b1$ $5x + y + 3z = b2$ Which of the following is true regarding its solutions'), stem_md = 'Given a system of equations:
@@ -5825,11 +6021,23 @@ $x + 2y + 2z = b_1$
 $5x + y + 3z = b_2$
 
 Which of the following is true regarding its solutions
-', solution_md = '**Idea:** 2 equations, 3 unknowns. This is *Rank, linear independence and systems of equations → Worked example 4*.
+', solution_md = '**Answer: (B) The system will have infinitely many solutions for any given $b_1$ and $b_2$.**
 
-**Steps:** the rows $[1, 2, 2]$ and $[5, 1, 3]$ are not multiples, so $r(A) = 2$. The augmented matrix has only 2 rows, so $r(A|b) = 2$ whatever $b_1, b_2$ are. Equal ranks, but $2 < 3$ unknowns: **infinitely many solutions for any $b_1, b_2$ (B)**. Official key: B.
+### The idea
+Two planes that are not parallel always meet in a line.
 
-**Trap:** fewer equations than unknowns can never give a unique solution.
+### This question
+$[1,2,2]$ and $[5,1,3]$: not multiples. Rank 2, three unknowns. Option **(B)**.
+
+### Why not the others
+- **(C)** if the planes were parallel. The great trap.
+- **(A)** needs three equations. **(D)** no.
+
+```remember
+**Fewer equations than unknowns: never exactly one.**
+```
+
+*Official key: B.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s1-q1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q1', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5859,11 +6067,23 @@ Which of the following is true regarding its solutions
 $A = \begin{bmatrix} p & q \\ r & s \end{bmatrix}$; $\quad B = \begin{bmatrix} p^2 + q^2 & pr + qs \\ pr + qs & r^2 + s^2 \end{bmatrix}$
 
 If the rank of matrix $A$ is $N$, then the rank of matrix $B$ is
-', '**Idea:** spot that $B = AA^T$, and $r(AA^T) = r(A)$ for a real matrix.
+', '**Answer: (C) $N$.**
 
-**Steps:** $AA^T = \begin{bmatrix} p & q \\ r & s \end{bmatrix}\begin{bmatrix} p & r \\ q & s \end{bmatrix} = \begin{bmatrix} p^2 + q^2 & pr + qs \\ pr + qs & r^2 + s^2 \end{bmatrix} = B$. So the rank of $B$ is **$N$ (C)**. Official key: C.
+### The idea
+B is $AA^T$. Multiplying by its own transpose does not change the rank.
 
-**Also remember:** $|B| = |A|^2$, so $B$ is singular exactly when $A$ is.
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(D)** the great trap: "squared, so double". A rank never exceeds the size.
+- **(A)**, **(B)** no.
+
+```remember
+**Sums of squares on the diagonal: think of AAᵀ.**
+```
+
+*Official key: C.*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2014-s3-q1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Two matrices $A$ and $B$ are given below: $A = \begin{bmatrix} p & q \\ r & s \end{bmatrix}$; $\quad B = \begin{bmatrix} p^2 + q^2 & pr + qs \\ pr + qs &...'), stem_md = 'Two matrices $A$ and $B$ are given below:
@@ -5871,11 +6091,23 @@ If the rank of matrix $A$ is $N$, then the rank of matrix $B$ is
 $A = \begin{bmatrix} p & q \\ r & s \end{bmatrix}$; $\quad B = \begin{bmatrix} p^2 + q^2 & pr + qs \\ pr + qs & r^2 + s^2 \end{bmatrix}$
 
 If the rank of matrix $A$ is $N$, then the rank of matrix $B$ is
-', solution_md = '**Idea:** spot that $B = AA^T$, and $r(AA^T) = r(A)$ for a real matrix.
+', solution_md = '**Answer: (C) $N$.**
 
-**Steps:** $AA^T = \begin{bmatrix} p & q \\ r & s \end{bmatrix}\begin{bmatrix} p & r \\ q & s \end{bmatrix} = \begin{bmatrix} p^2 + q^2 & pr + qs \\ pr + qs & r^2 + s^2 \end{bmatrix} = B$. So the rank of $B$ is **$N$ (C)**. Official key: C.
+### The idea
+B is $AA^T$. Multiplying by its own transpose does not change the rank.
 
-**Also remember:** $|B| = |A|^2$, so $B$ is singular exactly when $A$ is.
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(D)** the great trap: "squared, so double". A rank never exceeds the size.
+- **(A)**, **(B)** no.
+
+```remember
+**Sums of squares on the diagonal: think of AAᵀ.**
+```
+
+*Official key: C.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s3-q1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q1', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5911,9 +6143,22 @@ R: All eigenvalues of the coefficient matrix are nonzero.
 S: The determinant of the coefficient matrix is nonzero.
 
 Which one of the following is TRUE?
-', '**Idea:** for a square system, all the "good" properties go together.
+', '**Answer: (A) $P \equiv Q \equiv R \equiv S$.**
 
-**Steps:** unique solution $\iff |A| \ne 0$ $\iff$ rows (equations) independent $\iff$ no eigenvalue is 0 (because $|A|$ is the product of the eigenvalues). All four are equivalent: **(A)**. Official key: A.
+### The idea
+For a square matrix all the good things come together.
+
+### This question
+Determinant ≠ 0 = one solution = rows independent = no eigenvalue 0. Option **(A)**.
+
+### Why not the others
+**(B)**, **(C)**, **(D)** the great trap is to doubt R: the determinant is the **product** of the eigenvalues.
+
+```remember
+**One fails, all fail.**
+```
+
+*Official key: A.*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2015-s2-q12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'We have a set of 3 linear equations in 3 unknowns. ''$X \equiv Y$'' means $X$ and $Y$ are equivalent statements and ''$X \not\equiv Y$'' means $X$ and $Y$ are...'), stem_md = 'We have a set of 3 linear equations in 3 unknowns. ''$X \equiv Y$'' means $X$ and $Y$ are equivalent statements and ''$X \not\equiv Y$'' means $X$ and $Y$ are not equivalent statements.
@@ -5927,9 +6172,22 @@ R: All eigenvalues of the coefficient matrix are nonzero.
 S: The determinant of the coefficient matrix is nonzero.
 
 Which one of the following is TRUE?
-', solution_md = '**Idea:** for a square system, all the "good" properties go together.
+', solution_md = '**Answer: (A) $P \equiv Q \equiv R \equiv S$.**
 
-**Steps:** unique solution $\iff |A| \ne 0$ $\iff$ rows (equations) independent $\iff$ no eigenvalue is 0 (because $|A|$ is the product of the eigenvalues). All four are equivalent: **(A)**. Official key: A.
+### The idea
+For a square matrix all the good things come together.
+
+### This question
+Determinant ≠ 0 = one solution = rows independent = no eigenvalue 0. Option **(A)**.
+
+### Why not the others
+**(B)**, **(C)**, **(D)** the great trap is to doubt R: the determinant is the **product** of the eigenvalues.
+
+```remember
+**One fails, all fail.**
+```
+
+*Official key: A.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s2-q12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5955,19 +6213,43 @@ Which one of the following is TRUE?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Let $A$ be a $4 \times 3$ real matrix with rank 2. Which one of the following statement is TRUE?', 'Let $A$ be a $4 \times 3$ real matrix with rank 2. Which one of the following statement is TRUE?
-', '**Idea:** for a real matrix, $r(A^TA) = r(A)$.
+', '**Answer: (B) Rank of $A^TA$ is equal to 2.**
 
-**Steps:** $A^TA$ is $3 \times 3$, but its rank stays equal to the rank of $A$: **2 (B)**.
+### The idea
+$A^TA$ has the same rank as A: what A sends to 0, it does too, and nothing else.
 
-**Why:** if $A^TAx = 0$ then $x^TA^TAx = \|Ax\|^2 = 0$, so $Ax = 0$. So $A^TA$ and $A$ have the same null space and hence the same rank. Official key: B.
+### This question
+2. Option **(B)**.
+
+### Why not the others
+- **(C)** it is 3 × 3, so "3"? The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+$\|Ax\|^2 = x^TA^TAx$: **zero together.**
+```
+
+*Official key: B.*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s1-q29', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let $A$ be a $4 \times 3$ real matrix with rank 2. Which one of the following statement is TRUE?'), stem_md = 'Let $A$ be a $4 \times 3$ real matrix with rank 2. Which one of the following statement is TRUE?
-', solution_md = '**Idea:** for a real matrix, $r(A^TA) = r(A)$.
+', solution_md = '**Answer: (B) Rank of $A^TA$ is equal to 2.**
 
-**Steps:** $A^TA$ is $3 \times 3$, but its rank stays equal to the rank of $A$: **2 (B)**.
+### The idea
+$A^TA$ has the same rank as A: what A sends to 0, it does too, and nothing else.
 
-**Why:** if $A^TAx = 0$ then $x^TA^TAx = \|Ax\|^2 = 0$, so $Ax = 0$. So $A^TA$ and $A$ have the same null space and hence the same rank. Official key: B.
+### This question
+2. Option **(B)**.
+
+### Why not the others
+- **(C)** it is 3 × 3, so "3"? The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+$\|Ax\|^2 = x^TA^TAx$: **zero together.**
+```
+
+*Official key: B.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q29', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5993,15 +6275,39 @@ Which one of the following is TRUE?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'If the rank of a $(5 \times 6)$ matrix $Q$ is 4, then which one of the following statements is correct?', 'If the rank of a $(5 \times 6)$ matrix $Q$ is 4, then which one of the following statements is correct?
-', '**Idea:** rank = number of independent rows = number of independent columns.
+', '**Answer: (A) $Q$ will have four linearly independent rows and four linearly independent columns.**
 
-**Steps:** rank 4 means exactly four independent rows and four independent columns: **(A)**. $QQ^T$ is $5 \times 5$ with rank 4 and $Q^TQ$ is $6 \times 6$ with rank 4, so neither is invertible.
+### The idea
+Rows and columns always have the same rank.
+
+### This question
+4 and 4. Option **(A)**.
+
+### Why not the others
+- **(C)** $QQ^T$ is 5 × 5 with rank 4: not invertible. The great trap.
+- **(D)** 6 × 6, too. **(B)** no.
+
+```remember
+**Row rank = column rank.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2008-6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If the rank of a $(5 \times 6)$ matrix $Q$ is 4, then which one of the following statements is correct?'), stem_md = 'If the rank of a $(5 \times 6)$ matrix $Q$ is 4, then which one of the following statements is correct?
-', solution_md = '**Idea:** rank = number of independent rows = number of independent columns.
+', solution_md = '**Answer: (A) $Q$ will have four linearly independent rows and four linearly independent columns.**
 
-**Steps:** rank 4 means exactly four independent rows and four independent columns: **(A)**. $QQ^T$ is $5 \times 5$ with rank 4 and $Q^TQ$ is $6 \times 6$ with rank 4, so neither is invertible.
+### The idea
+Rows and columns always have the same rank.
+
+### This question
+4 and 4. Option **(A)**.
+
+### Why not the others
+- **(C)** $QQ^T$ is 5 × 5 with rank 4: not invertible. The great trap.
+- **(D)** 6 × 6, too. **(B)** no.
+
+```remember
+**Row rank = column rank.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2008-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '6', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6027,19 +6333,39 @@ Which one of the following is TRUE?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', '$x = [x1 \; x2 \; \dots \; xn]^T$ is an $n$-tuple nonzero vector. The $n \times n$ matrix $V = xx^T$', '$x = [x_1 \; x_2 \; \dots \; x_n]^T$ is an $n$-tuple nonzero vector. The $n \times n$ matrix $V = xx^T$
-', '**Idea:** row $i$ of $xx^T$ is $x_i$ times the same row $x^T$.
+', '**Answer: (B) has rank 1.**
 
-**Steps:** every row is a multiple of $x^T$ and $x \ne 0$, so exactly one independent row: **rank 1 (B)**. See *Matrices: types and operations → Worked example 3*.
+### The idea
+Column times row: every row is a multiple of the same $x^T$.
 
-**Also remember:** the eigenvalues of $xx^T$ are $x^Tx$ and $n - 1$ zeros.
+### This question
+x is not zero: rank 1. Option **(B)**.
+
+### Why not the others
+- **(D)** the size. The great trap.
+- **(A)** only for x = 0. **(C)** no.
+
+```remember
+**xxᵀ: matrix of rank 1. xᵀx: a number.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2007-12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '$x = [x1 \; x2 \; \dots \; xn]^T$ is an $n$-tuple nonzero vector. The $n \times n$ matrix $V = xx^T$'), stem_md = '$x = [x_1 \; x_2 \; \dots \; x_n]^T$ is an $n$-tuple nonzero vector. The $n \times n$ matrix $V = xx^T$
-', solution_md = '**Idea:** row $i$ of $xx^T$ is $x_i$ times the same row $x^T$.
+', solution_md = '**Answer: (B) has rank 1.**
 
-**Steps:** every row is a multiple of $x^T$ and $x \ne 0$, so exactly one independent row: **rank 1 (B)**. See *Matrices: types and operations → Worked example 3*.
+### The idea
+Column times row: every row is a multiple of the same $x^T$.
 
-**Also remember:** the eigenvalues of $xx^T$ are $x^Tx$ and $n - 1$ zeros.
+### This question
+x is not zero: rank 1. Option **(B)**.
+
+### Why not the others
+- **(D)** the size. The great trap.
+- **(A)** only for x = 0. **(C)** no.
+
+```remember
+**xxᵀ: matrix of rank 1. xᵀx: a number.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2007-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6071,11 +6397,21 @@ $x_1 + 2x_2 + x_3 + 4x_4 = 2$
 $3x_1 + 6x_2 + 3x_3 + 12x_4 = 6$
 
 the following statement is true:
-', '**Idea:** the second equation is 3 times the first, right-hand side included.
+', '**Answer: (D) Multiple non-trivial solutions exist.**
 
-**Steps:** $r(A) = r(A|b) = 1 < 4$ unknowns, so $4 - 1 = 3$ free variables: **multiple non-trivial solutions (D)**. For example $x_1 = 2$, the rest 0.
+### The idea
+The second equation is three times the first: it says nothing new. One equation, four unknowns.
 
-**Trap:** $x = 0$ is not a solution here at all, because the right-hand side is not zero.
+### This question
+Three free ones: endlessly many. Option **(D)**.
+
+### Why not the others
+- **(B)** if the right side were not also three times. The great trap: check 6.
+- **(A)** $0 \neq 2$. **(C)** no.
+
+```remember
+**Compare the right side as well.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For the set of equations $x1 + 2x2 + x3 + 4x4 = 2$ $3x1 + 6x2 + 3x3 + 12x4 = 6$ the following statement is true:'), stem_md = 'For the set of equations
@@ -6085,11 +6421,21 @@ $x_1 + 2x_2 + x_3 + 4x_4 = 2$
 $3x_1 + 6x_2 + 3x_3 + 12x_4 = 6$
 
 the following statement is true:
-', solution_md = '**Idea:** the second equation is 3 times the first, right-hand side included.
+', solution_md = '**Answer: (D) Multiple non-trivial solutions exist.**
 
-**Steps:** $r(A) = r(A|b) = 1 < 4$ unknowns, so $4 - 1 = 3$ free variables: **multiple non-trivial solutions (D)**. For example $x_1 = 2$, the rest 0.
+### The idea
+The second equation is three times the first: it says nothing new. One equation, four unknowns.
 
-**Trap:** $x = 0$ is not a solution here at all, because the right-hand side is not zero.
+### This question
+Three free ones: endlessly many. Option **(D)**.
+
+### Why not the others
+- **(B)** if the right side were not also three times. The great trap: check 6.
+- **(A)** $0 \neq 2$. **(C)** no.
+
+```remember
+**Compare the right side as well.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '30', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6115,15 +6461,39 @@ the following statement is true:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The rank of the matrix, $M = \begin{bmatrix} 0 & 1 & 1 \\ 1 & 0 & 1 \\ 1 & 1 & 0 \end{bmatrix}$, is .', 'The rank of the matrix, $M = \begin{bmatrix} 0 & 1 & 1 \\ 1 & 0 & 1 \\ 1 & 1 & 0 \end{bmatrix}$, is ________.
-', '**Idea:** a $3 \times 3$ matrix with a non-zero determinant has rank 3.
+', '**Answer: (C) 3.**
 
-**Steps:** $|M| = 0 - 1(0 - 1) + 1(1 - 0) = 2 \ne 0$, so the rank is **3**. This is *Rank, linear independence and systems of equations → Worked example 2*.
+### The idea
+Determinant not zero = full rank.
+
+### This question
+$|M| = 2$: rank 3. Option **(C)**.
+
+### Why not the others
+- **(B)** the great trap: "zeros on the diagonal weaken it". No.
+- **(A)**, **(D)** no.
+
+```remember
+**Ones outside, zeros on the diagonal: determinant (−1)ⁿ⁻¹(n − 1).**
+```
 ', 'READY', 'NAT', 3, 3, 1, 'UNVERIFIED', 'gate-2019-24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The rank of the matrix, $M = \begin{bmatrix} 0 & 1 & 1 \\ 1 & 0 & 1 \\ 1 & 1 & 0 \end{bmatrix}$, is .'), stem_md = 'The rank of the matrix, $M = \begin{bmatrix} 0 & 1 & 1 \\ 1 & 0 & 1 \\ 1 & 1 & 0 \end{bmatrix}$, is ________.
-', solution_md = '**Idea:** a $3 \times 3$ matrix with a non-zero determinant has rank 3.
+', solution_md = '**Answer: (C) 3.**
 
-**Steps:** $|M| = 0 - 1(0 - 1) + 1(1 - 0) = 2 \ne 0$, so the rank is **3**. This is *Rank, linear independence and systems of equations → Worked example 2*.
+### The idea
+Determinant not zero = full rank.
+
+### This question
+$|M| = 2$: rank 3. Option **(C)**.
+
+### Why not the others
+- **(B)** the great trap: "zeros on the diagonal weaken it". No.
+- **(A)**, **(D)** no.
+
+```remember
+**Ones outside, zeros on the diagonal: determinant (−1)ⁿ⁻¹(n − 1).**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 3, nat_max = 3, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6149,19 +6519,39 @@ the following statement is true:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Let $A = \begin{bmatrix} 1 & 1 & 1 \\ -1 & -1 & -1 \\ 0 & 1 & -1 \end{bmatrix}$, and $b = \begin{bmatrix} 1/3 \\ -1/3 \\ 0 \end{bmatrix}$. Then, the system...', 'Let $A = \begin{bmatrix} 1 & 1 & 1 \\ -1 & -1 & -1 \\ 0 & 1 & -1 \end{bmatrix}$, and $b = \begin{bmatrix} 1/3 \\ -1/3 \\ 0 \end{bmatrix}$. Then, the system of linear equations $Ax = b$ has
-', '**Idea:** compare $r(A)$ and $r(A|b)$.
+', '**Answer: (B) infinitely many solutions.**
 
-**Steps:** row 2 of $A$ is $-1 \times$ row 1, and its right-hand side $-\tfrac13$ is also $-1 \times \tfrac13$. So row 2 of $[A|b]$ is a copy of row 1 and adds nothing. Rows 1 and 3 are independent, so $r(A) = r(A|b) = 2 < 3$: **infinitely many solutions (B)**.
+### The idea
+Row 2 is minus row 1, on the right side too. So it is a repetition.
 
-**Trap:** a linear system never has "a finite number (more than one)" of solutions: it has 0, 1 or infinitely many.
+### This question
+Two real equations, three unknowns. Option **(B)**.
+
+### Why not the others
+- **(D)** if the right sides did not fit. The great trap: check $-\tfrac13$.
+- **(C)** never happens: 0, 1 or endless. **(A)** no.
+
+```remember
+**Linear systems: none, one, endless.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2025-13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $A = \begin{bmatrix} 1 & 1 & 1 \\ -1 & -1 & -1 \\ 0 & 1 & -1 \end{bmatrix}$, and $b = \begin{bmatrix} 1/3 \\ -1/3 \\ 0 \end{bmatrix}$. Then, the system...'), stem_md = 'Let $A = \begin{bmatrix} 1 & 1 & 1 \\ -1 & -1 & -1 \\ 0 & 1 & -1 \end{bmatrix}$, and $b = \begin{bmatrix} 1/3 \\ -1/3 \\ 0 \end{bmatrix}$. Then, the system of linear equations $Ax = b$ has
-', solution_md = '**Idea:** compare $r(A)$ and $r(A|b)$.
+', solution_md = '**Answer: (B) infinitely many solutions.**
 
-**Steps:** row 2 of $A$ is $-1 \times$ row 1, and its right-hand side $-\tfrac13$ is also $-1 \times \tfrac13$. So row 2 of $[A|b]$ is a copy of row 1 and adds nothing. Rows 1 and 3 are independent, so $r(A) = r(A|b) = 2 < 3$: **infinitely many solutions (B)**.
+### The idea
+Row 2 is minus row 1, on the right side too. So it is a repetition.
 
-**Trap:** a linear system never has "a finite number (more than one)" of solutions: it has 0, 1 or infinitely many.
+### This question
+Two real equations, three unknowns. Option **(B)**.
+
+### Why not the others
+- **(D)** if the right sides did not fit. The great trap: check $-\tfrac13$.
+- **(C)** never happens: 0, 1 or endless. **(A)** no.
+
+```remember
+**Linear systems: none, one, endless.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6187,15 +6577,39 @@ the following statement is true:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which one of the following statements is ALWAYS correct for $p$ column vectors having $n$ real-valued entries?', 'Which one of the following statements is ALWAYS correct for $p$ column vectors having $n$ real-valued entries?
-', '**Idea:** the rank of an $n \times p$ matrix is at most $n$.
+', '**Answer: (A) If $p > n$, then the vectors must be linearly dependent.**
 
-**Steps:** put the $p$ vectors as columns of an $n \times p$ matrix. Its rank is at most $n$, so when $p > n$ not all columns can be independent: **(A)**. (C) and (D) fail for simple examples such as two equal vectors.
+### The idea
+In n directions there is room for n independent vectors. One more is always a mixture.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(D)** fewer vectors may still be parallel. The great trap: "always".
+- **(B)**, **(C)** no.
+
+```remember
+**Three arrows on a sheet of paper: always dependent.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2026-49', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following statements is ALWAYS correct for $p$ column vectors having $n$ real-valued entries?'), stem_md = 'Which one of the following statements is ALWAYS correct for $p$ column vectors having $n$ real-valued entries?
-', solution_md = '**Idea:** the rank of an $n \times p$ matrix is at most $n$.
+', solution_md = '**Answer: (A) If $p > n$, then the vectors must be linearly dependent.**
 
-**Steps:** put the $p$ vectors as columns of an $n \times p$ matrix. Its rank is at most $n$, so when $p > n$ not all columns can be independent: **(A)**. (C) and (D) fail for simple examples such as two equal vectors.
+### The idea
+In n directions there is room for n independent vectors. One more is always a mixture.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(D)** fewer vectors may still be parallel. The great trap: "always".
+- **(B)**, **(C)** no.
+
+```remember
+**Three arrows on a sheet of paper: always dependent.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2026-49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '49', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6221,27 +6635,37 @@ the following statement is true:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Consider the system of linear equations $Ax = b$, where $A$ is an $n \times n$ matrix. If the system has a unique solution, then which of the following...', 'Consider the system of linear equations $Ax = b$, where $A$ is an $n \times n$ matrix. If the system has a unique solution, then which of the following statements is/are correct?
-', '**Idea:** a square system has a unique solution exactly when $|A| \ne 0$.
+', '**Answer: (A, B, C) all but the last.**
 
-**Steps:**
-- (A) true: $|A| \ne 0$, so $A^{-1}$ exists.
-- (B) true: $|A^m| = |A|^m \ne 0$, so $A^m$ is also invertible and $A^mx = b$ has one solution.
-- (C) true: $A$ and $A^m$ are both $n \times n$ and invertible, so both have rank $n$.
-- (D) false: $r(A) < r(A|b)$ means **no** solution.
+### The idea
+One solution = determinant ≠ 0. That stays so for every power.
 
-Answer: **A, B and C**.
+### This question
+Inverse exists ✓. $|A^m| = |A|^m \neq 0$ ✓. Rank stays n ✓. Options **(A)**, **(B)**, **(C)**.
+
+### Why not the others
+- **(D)** then there would be no solution. The great trap.
+
+```remember
+**An invertible matrix stays invertible, however often used.**
+```
 ', 'READY', 'MSQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2026-56', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the system of linear equations $Ax = b$, where $A$ is an $n \times n$ matrix. If the system has a unique solution, then which of the following...'), stem_md = 'Consider the system of linear equations $Ax = b$, where $A$ is an $n \times n$ matrix. If the system has a unique solution, then which of the following statements is/are correct?
-', solution_md = '**Idea:** a square system has a unique solution exactly when $|A| \ne 0$.
+', solution_md = '**Answer: (A, B, C) all but the last.**
 
-**Steps:**
-- (A) true: $|A| \ne 0$, so $A^{-1}$ exists.
-- (B) true: $|A^m| = |A|^m \ne 0$, so $A^m$ is also invertible and $A^mx = b$ has one solution.
-- (C) true: $A$ and $A^m$ are both $n \times n$ and invertible, so both have rank $n$.
-- (D) false: $r(A) < r(A|b)$ means **no** solution.
+### The idea
+One solution = determinant ≠ 0. That stays so for every power.
 
-Answer: **A, B and C**.
+### This question
+Inverse exists ✓. $|A^m| = |A|^m \neq 0$ ✓. Rank stays n ✓. Options **(A)**, **(B)**, **(C)**.
+
+### Why not the others
+- **(D)** then there would be no solution. The great trap.
+
+```remember
+**An invertible matrix stays invertible, however often used.**
+```
 ', status = 'READY', answer_type = 'MSQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2026-56', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '56', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6271,25 +6695,39 @@ Answer: **A, B and C**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A $5 \times 7$ matrix has all its entries equal to $-1$. The rank of the matrix is', 'A $5 \times 7$ matrix has all its entries equal to $-1$. The rank of the matrix is
-', '**Idea:** rank = the number of independent rows.
+', '**Answer: (C) 1.**
 
-**Steps:**
-- Every row is $[-1\ -1\ \cdots\ -1]$, the same row 5 times.
-- Take row 1 away from rows 2 to 5 and they all become zero; only one non-zero row is left.
-- So the rank is **1** **(C)**. It is not zero, because the matrix is not the zero matrix.
+### The idea
+Rank counts rows that say something new. Here all say the same.
 
-**Trap:** 5 (the number of rows) is only the largest the rank *could* be, not what it is here.
+### This question
+One. Option **(C)**.
+
+### Why not the others
+- **(B)** the greatest possible. The great trap.
+- **(D)** only for the zero matrix. **(A)** no.
+
+```remember
+**All rows alike: rank 1.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1994-1-12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A $5 \times 7$ matrix has all its entries equal to $-1$. The rank of the matrix is'), stem_md = 'A $5 \times 7$ matrix has all its entries equal to $-1$. The rank of the matrix is
-', solution_md = '**Idea:** rank = the number of independent rows.
+', solution_md = '**Answer: (C) 1.**
 
-**Steps:**
-- Every row is $[-1\ -1\ \cdots\ -1]$, the same row 5 times.
-- Take row 1 away from rows 2 to 5 and they all become zero; only one non-zero row is left.
-- So the rank is **1** **(C)**. It is not zero, because the matrix is not the zero matrix.
+### The idea
+Rank counts rows that say something new. Here all say the same.
 
-**Trap:** 5 (the number of rows) is only the largest the rank *could* be, not what it is here.
+### This question
+One. Option **(C)**.
+
+### Why not the others
+- **(B)** the greatest possible. The great trap.
+- **(D)** only for the zero matrix. **(A)** no.
+
+```remember
+**All rows alike: rank 1.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1994-1-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '1.12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6317,29 +6755,41 @@ Answer: **A, B and C**.
     VALUES (subj, tid, 'NUMERICAL', 'The number of linearly independent solutions of the system of equations $\begin{bmatrix} 1 & 0 & 2 \\ 1 & -1 & 0 \\ 2 & -2 & 0 \end{bmatrix}\begin{bmatrix}...', 'The number of linearly independent solutions of the system of equations
 $\begin{bmatrix} 1 & 0 & 2 \\ 1 & -1 & 0 \\ 2 & -2 & 0 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix} = 0$
 is equal to __________. (The paper gave no options; these four are ours.)
-', '**Idea:** for $AX = 0$ with $n$ unknowns, the number of independent solutions is $n - \text{rank}(A)$.
+', '**Answer: (B) 1.**
 
-**Steps:**
-- Row 3 $= 2 \times$ row 2, so row 3 adds nothing.
-- Rows 1 and 2 are not multiples of each other, so the rank is 2.
-- Independent solutions $= 3 - 2 = $ **1**.
-- Check: $x_1 = x_2$ and $x_1 = -2x_3$ give all solutions as multiples of $(2, 2, -1)$, one direction only.
+### The idea
+Free directions = unknowns − rank.
 
-**Trap:** 3 rows does not mean rank 3; look for a row that is a multiple of another.
+### This question
+Row 3 is twice row 2: rank 2. $3-2 = 1$. Option **(B)**.
+
+### Why not the others
+- **(C)** the rank itself. The great trap.
+- **(A)** full rank. **(D)** no.
+
+```remember
+**The solutions form a line through 0.**
+```
 ', 'READY', 'NAT', 1, 1, 1, 'UNVERIFIED', 'gate-1994-4-11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The number of linearly independent solutions of the system of equations $\begin{bmatrix} 1 & 0 & 2 \\ 1 & -1 & 0 \\ 2 & -2 & 0 \end{bmatrix}\begin{bmatrix}...'), stem_md = 'The number of linearly independent solutions of the system of equations
 $\begin{bmatrix} 1 & 0 & 2 \\ 1 & -1 & 0 \\ 2 & -2 & 0 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix} = 0$
 is equal to __________. (The paper gave no options; these four are ours.)
-', solution_md = '**Idea:** for $AX = 0$ with $n$ unknowns, the number of independent solutions is $n - \text{rank}(A)$.
+', solution_md = '**Answer: (B) 1.**
 
-**Steps:**
-- Row 3 $= 2 \times$ row 2, so row 3 adds nothing.
-- Rows 1 and 2 are not multiples of each other, so the rank is 2.
-- Independent solutions $= 3 - 2 = $ **1**.
-- Check: $x_1 = x_2$ and $x_1 = -2x_3$ give all solutions as multiples of $(2, 2, -1)$, one direction only.
+### The idea
+Free directions = unknowns − rank.
 
-**Trap:** 3 rows does not mean rank 3; look for a row that is a multiple of another.
+### This question
+Row 3 is twice row 2: rank 2. $3-2 = 1$. Option **(B)**.
+
+### Why not the others
+- **(C)** the rank itself. The great trap.
+- **(A)** full rank. **(D)** no.
+
+```remember
+**The solutions form a line through 0.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1, nat_max = 1, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1994-4-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '4.11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6365,19 +6815,39 @@ is equal to __________. (The paper gave no options; these four are ours.)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The trace and determinant of a $2 \times 2$ matrix are known to be $-2$ and $-35$ respectively. Its eigenvalues are', 'The trace and determinant of a $2 \times 2$ matrix are known to be $-2$ and $-35$ respectively. Its eigenvalues are
-', '**Idea:** sum of eigenvalues = trace, product = determinant.
+', '**Answer: (C) $-7$ and $5$.**
 
-**Steps:** $\lambda^2 + 2\lambda - 35 = 0$, so $(\lambda + 7)(\lambda - 5) = 0$: **$-7$ and $5$ (C)**. Check: $-7 + 5 = -2$, $(-7)(5) = -35$.
+### The idea
+Two numbers with sum −2 and product −35.
 
-**Exam trick:** test the options: only (C) has sum $-2$ **and** product $-35$.
+### This question
+$-7+5 = -2$, $-35$ ✓. Option **(C)**.
+
+### Why not the others
+- **(A)** adds to −35. The great trap.
+- **(D)** product right, sum wrong. **(B)** no.
+
+```remember
+**Negative determinant (2 × 2): one plus, one minus.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2009-20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The trace and determinant of a $2 \times 2$ matrix are known to be $-2$ and $-35$ respectively. Its eigenvalues are'), stem_md = 'The trace and determinant of a $2 \times 2$ matrix are known to be $-2$ and $-35$ respectively. Its eigenvalues are
-', solution_md = '**Idea:** sum of eigenvalues = trace, product = determinant.
+', solution_md = '**Answer: (C) $-7$ and $5$.**
 
-**Steps:** $\lambda^2 + 2\lambda - 35 = 0$, so $(\lambda + 7)(\lambda - 5) = 0$: **$-7$ and $5$ (C)**. Check: $-7 + 5 = -2$, $(-7)(5) = -35$.
+### The idea
+Two numbers with sum −2 and product −35.
 
-**Exam trick:** test the options: only (C) has sum $-2$ **and** product $-35$.
+### This question
+$-7+5 = -2$, $-35$ ✓. Option **(C)**.
+
+### Why not the others
+- **(A)** adds to −35. The great trap.
+- **(D)** product right, sum wrong. **(B)** no.
+
+```remember
+**Negative determinant (2 × 2): one plus, one minus.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2009-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6403,15 +6873,39 @@ is equal to __________. (The paper gave no options; these four are ours.)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', '$A = \begin{bmatrix} 2 & 0 & 0 & -1 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 3 & 0 \\ -1 & 0 & 0 & 4 \end{bmatrix}$. The sum of the eigen values of the matrix $A$ is:', '$A = \begin{bmatrix} 2 & 0 & 0 & -1 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 3 & 0 \\ -1 & 0 & 0 & 4 \end{bmatrix}$. The sum of the eigen values of the matrix $A$ is:
-', '**Idea:** the sum of the eigenvalues is the trace.
+', '**Answer: (A) 10.**
 
-**Steps:** $2 + 1 + 3 + 4 = $ **10 (A)**.
+### The idea
+The sum of the eigenvalues is the sum of the diagonal.
+
+### This question
+$2+1+3+4 = 10$. Option **(A)**.
+
+### Why not the others
+- **(C) 24** the product of the diagonal. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**Sum = trace. Product = determinant.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1998-1-17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), '$A = \begin{bmatrix} 2 & 0 & 0 & -1 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 3 & 0 \\ -1 & 0 & 0 & 4 \end{bmatrix}$. The sum of the eigen values of the matrix $A$ is:'), stem_md = '$A = \begin{bmatrix} 2 & 0 & 0 & -1 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 3 & 0 \\ -1 & 0 & 0 & 4 \end{bmatrix}$. The sum of the eigen values of the matrix $A$ is:
-', solution_md = '**Idea:** the sum of the eigenvalues is the trace.
+', solution_md = '**Answer: (A) 10.**
 
-**Steps:** $2 + 1 + 3 + 4 = $ **10 (A)**.
+### The idea
+The sum of the eigenvalues is the sum of the diagonal.
+
+### This question
+$2+1+3+4 = 10$. Option **(A)**.
+
+### Why not the others
+- **(C) 24** the product of the diagonal. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**Sum = trace. Product = determinant.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1998-1-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '1.17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6437,19 +6931,43 @@ is equal to __________. (The paper gave no options; these four are ours.)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Consider a $3 \times 3$ matrix with every element being equal to 1. Its only non-zero eigenvalue is .', 'Consider a $3 \times 3$ matrix with every element being equal to 1. Its only non-zero eigenvalue is ________.
-', '**Idea:** the all-ones matrix has rank 1, so two eigenvalues are 0.
+', '**Answer: (B) 3.**
 
-**Steps:** the sum of the eigenvalues = trace $= 1 + 1 + 1 = 3$. With the other two 0, the non-zero eigenvalue is **3**. Check: $A[1, 1, 1]^T = [3, 3, 3]^T$.
+### The idea
+All rows alike: rank 1: only one eigenvalue is not 0. It must be the whole trace.
 
-**Also remember:** $n \times n$ all ones: eigenvalues $n, 0, \dots, 0$. Official key: 3.
+### This question
+$1+1+1 = 3$. Option **(B)**.
+
+### Why not the others
+- **(C) 9** the sum of all elements. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**n × n of ones: n, 0, 0, …**
+```
+
+*Official key: 3.*
 ', 'READY', 'NAT', 3, 3, 1, 'OFFICIAL_KEY', 'gate2016-s1-q2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider a $3 \times 3$ matrix with every element being equal to 1. Its only non-zero eigenvalue is .'), stem_md = 'Consider a $3 \times 3$ matrix with every element being equal to 1. Its only non-zero eigenvalue is ________.
-', solution_md = '**Idea:** the all-ones matrix has rank 1, so two eigenvalues are 0.
+', solution_md = '**Answer: (B) 3.**
 
-**Steps:** the sum of the eigenvalues = trace $= 1 + 1 + 1 = 3$. With the other two 0, the non-zero eigenvalue is **3**. Check: $A[1, 1, 1]^T = [3, 3, 3]^T$.
+### The idea
+All rows alike: rank 1: only one eigenvalue is not 0. It must be the whole trace.
 
-**Also remember:** $n \times n$ all ones: eigenvalues $n, 0, \dots, 0$. Official key: 3.
+### This question
+$1+1+1 = 3$. Option **(B)**.
+
+### Why not the others
+- **(C) 9** the sum of all elements. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**n × n of ones: n, 0, 0, …**
+```
+
+*Official key: 3.*
 ', status = 'READY', answer_type = 'NAT', nat_min = 3, nat_max = 3, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6475,19 +6993,39 @@ is equal to __________. (The paper gave no options; these four are ours.)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', '$M$ is a $2 \times 2$ matrix with eigenvalues 4 and 9. The eigenvalues of $M^2$ are', '$M$ is a $2 \times 2$ matrix with eigenvalues 4 and 9. The eigenvalues of $M^2$ are
-', '**Idea:** $M^2$ has eigenvalues $\lambda^2$.
+', '**Answer: (D) 16 and 81.**
 
-**Steps:** $4^2 = 16$ and $9^2 = 81$: **(D)**.
+### The idea
+Stretch by 4, then again by 4: 16.
 
-**Trap:** (B) and (C) are the square roots: that would be a matrix whose square is $M$.
+### This question
+$4^2$, $9^2$. Option **(D)**.
+
+### Why not the others
+- **(B)** the roots. The great trap.
+- **(A)**, **(C)** no.
+
+```remember
+**Aᵏ: λᵏ. A⁻¹: 1/λ.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2019-2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), '$M$ is a $2 \times 2$ matrix with eigenvalues 4 and 9. The eigenvalues of $M^2$ are'), stem_md = '$M$ is a $2 \times 2$ matrix with eigenvalues 4 and 9. The eigenvalues of $M^2$ are
-', solution_md = '**Idea:** $M^2$ has eigenvalues $\lambda^2$.
+', solution_md = '**Answer: (D) 16 and 81.**
 
-**Steps:** $4^2 = 16$ and $9^2 = 81$: **(D)**.
+### The idea
+Stretch by 4, then again by 4: 16.
 
-**Trap:** (B) and (C) are the square roots: that would be a matrix whose square is $M$.
+### This question
+$4^2$, $9^2$. Option **(D)**.
+
+### Why not the others
+- **(B)** the roots. The great trap.
+- **(A)**, **(C)** no.
+
+```remember
+**Aᵏ: λᵏ. A⁻¹: 1/λ.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6513,35 +7051,39 @@ is equal to __________. (The paper gave no options; these four are ours.)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The sum of the eigenvalues of the matrix $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}^2$ is (rounded off to the nearest integer).', 'The sum of the eigenvalues of the matrix $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}^2$ is ________ (rounded off to the nearest integer).
-', '**Idea:** sum of eigenvalues = trace, so find the trace of the square.
+', '**Answer: (C) 29.**
 
-```example Working
-:::given $\given{A = B^2}$ with $B = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$
-:::find trace of $\find{A}$
-:::step Diagonal element 1 of $B^2$: row 1 times column 1.
-$1 + 6 = 7$
-:::step Diagonal element 2: row 2 times column 2.
-$6 + 16 = 22$
-:::answer $\ans{7 + 22 = 29}$
+### The idea
+Only the diagonal of the square is needed.
+
+### This question
+$(1+6)+(6+16) = 29$. Option **(C)**.
+
+### Why not the others
+- **(B) 25** trace squared. The great trap.
+- **(A)** trace of the matrix itself. **(D)** determinant.
+
+```remember
+**Trace² − 2·det: 25 + 4 = 29 ✓.**
 ```
-
-**Trap:** $(\text{trace } B)^2 = 25$ is not the trace of $B^2$. (Using eigenvalues: $\lambda_1^2 + \lambda_2^2 = (\lambda_1 + \lambda_2)^2 - 2\lambda_1\lambda_2 = 25 - 2(-2) = 29$.)
 ', 'READY', 'NAT', 29, 29, 1, 'UNVERIFIED', 'gate-2024-32', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The sum of the eigenvalues of the matrix $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}^2$ is (rounded off to the nearest integer).'), stem_md = 'The sum of the eigenvalues of the matrix $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}^2$ is ________ (rounded off to the nearest integer).
-', solution_md = '**Idea:** sum of eigenvalues = trace, so find the trace of the square.
+', solution_md = '**Answer: (C) 29.**
 
-```example Working
-:::given $\given{A = B^2}$ with $B = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$
-:::find trace of $\find{A}$
-:::step Diagonal element 1 of $B^2$: row 1 times column 1.
-$1 + 6 = 7$
-:::step Diagonal element 2: row 2 times column 2.
-$6 + 16 = 22$
-:::answer $\ans{7 + 22 = 29}$
+### The idea
+Only the diagonal of the square is needed.
+
+### This question
+$(1+6)+(6+16) = 29$. Option **(C)**.
+
+### Why not the others
+- **(B) 25** trace squared. The great trap.
+- **(A)** trace of the matrix itself. **(D)** determinant.
+
+```remember
+**Trace² − 2·det: 25 + 4 = 29 ✓.**
 ```
-
-**Trap:** $(\text{trace } B)^2 = 25$ is not the trace of $B^2$. (Using eigenvalues: $\lambda_1^2 + \lambda_2^2 = (\lambda_1 + \lambda_2)^2 - 2\lambda_1\lambda_2 = 25 - 2(-2) = 29$.)
 ', status = 'READY', answer_type = 'NAT', nat_min = 29, nat_max = 29, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2024-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '32', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6567,15 +7109,39 @@ $6 + 16 = 22$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Consider a non-singular $2 \times 2$ square matrix $A$. If trace$(A) = 4$ and trace$(A^2) = 5$, the determinant of the matrix $A$ is (up to 1 decimal place).', 'Consider a non-singular $2 \times 2$ square matrix $A$. If trace$(A) = 4$ and trace$(A^2) = 5$, the determinant of the matrix $A$ is ________ (up to 1 decimal place).
-', '**Idea:** $\lambda_1 + \lambda_2 = 4$ and $\lambda_1^2 + \lambda_2^2 = 5$ (the eigenvalues of $A^2$ are the squares). This is *Eigenvalues and eigenvectors → Worked example 5*.
+', '**Answer: (A) 5.5.**
 
-**Steps:** $(\lambda_1 + \lambda_2)^2 = \lambda_1^2 + \lambda_2^2 + 2\lambda_1\lambda_2$, so $16 = 5 + 2|A|$ and $|A| = $ **5.5**.
+### The idea
+Eigenvalues of A² are the squares. Known: sum and sum of squares. Wanted: product.
+
+### This question
+$\dfrac{4^2-5}{2} = 5.5$. Option **(A)**.
+
+### Why not the others
+- **(B) 11** without the half. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+$(a+b)^2 = a^2+b^2+2ab$.
+```
 ', 'READY', 'NAT', 5.5, 5.5, 2, 'UNVERIFIED', 'gate-2018-17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider a non-singular $2 \times 2$ square matrix $A$. If trace$(A) = 4$ and trace$(A^2) = 5$, the determinant of the matrix $A$ is (up to 1 decimal place).'), stem_md = 'Consider a non-singular $2 \times 2$ square matrix $A$. If trace$(A) = 4$ and trace$(A^2) = 5$, the determinant of the matrix $A$ is ________ (up to 1 decimal place).
-', solution_md = '**Idea:** $\lambda_1 + \lambda_2 = 4$ and $\lambda_1^2 + \lambda_2^2 = 5$ (the eigenvalues of $A^2$ are the squares). This is *Eigenvalues and eigenvectors → Worked example 5*.
+', solution_md = '**Answer: (A) 5.5.**
 
-**Steps:** $(\lambda_1 + \lambda_2)^2 = \lambda_1^2 + \lambda_2^2 + 2\lambda_1\lambda_2$, so $16 = 5 + 2|A|$ and $|A| = $ **5.5**.
+### The idea
+Eigenvalues of A² are the squares. Known: sum and sum of squares. Wanted: product.
+
+### This question
+$\dfrac{4^2-5}{2} = 5.5$. Option **(A)**.
+
+### Why not the others
+- **(B) 11** without the half. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+$(a+b)^2 = a^2+b^2+2ab$.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 5.5, nat_max = 5.5, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2018-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6601,19 +7167,43 @@ $6 + 16 = 22$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'If the sum of the diagonal elements of a $2 \times 2$ matrix is $-6$, then the maximum possible value of determinant of the matrix is .', 'If the sum of the diagonal elements of a $2 \times 2$ matrix is $-6$, then the maximum possible value of determinant of the matrix is ________.
-', '**Idea:** with real eigenvalues, $\lambda_1 + \lambda_2 = -6$ and the determinant is $\lambda_1\lambda_2$. A product with a fixed sum is largest when the two are equal.
+', '**Answer: (A) 9.**
 
-**Steps:** $\lambda_1 = \lambda_2 = -3$ gives $|A| = $ **9**. (For example $\lambda_1 = -2, \lambda_2 = -4$ gives only 8.) Official key: 9.
+### The idea
+Two numbers with a fixed sum have the largest product when they are equal. As with a square among rectangles.
 
-**Watch out:** this needs real eigenvalues. A matrix such as $\begin{bmatrix} -3 & -b \\ b & -3 \end{bmatrix}$ has trace $-6$ and determinant $9 + b^2$, which has no maximum. The paper''s answer assumes real eigenvalues (for example a symmetric matrix).
+### This question
+−3 and −3: 9. Option **(A)**.
+
+### Why not the others
+- **(B)** the sign. The great trap.
+- **(C)** 6². **(D)** no.
+
+```remember
+**(sum ÷ 2)².** (Holds for real eigenvalues, as the question means it.)
+```
+
+*Official key: 9.*
 ', 'READY', 'NAT', 9, 9, 2, 'OFFICIAL_KEY', 'gate-2015-s1-q13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If the sum of the diagonal elements of a $2 \times 2$ matrix is $-6$, then the maximum possible value of determinant of the matrix is .'), stem_md = 'If the sum of the diagonal elements of a $2 \times 2$ matrix is $-6$, then the maximum possible value of determinant of the matrix is ________.
-', solution_md = '**Idea:** with real eigenvalues, $\lambda_1 + \lambda_2 = -6$ and the determinant is $\lambda_1\lambda_2$. A product with a fixed sum is largest when the two are equal.
+', solution_md = '**Answer: (A) 9.**
 
-**Steps:** $\lambda_1 = \lambda_2 = -3$ gives $|A| = $ **9**. (For example $\lambda_1 = -2, \lambda_2 = -4$ gives only 8.) Official key: 9.
+### The idea
+Two numbers with a fixed sum have the largest product when they are equal. As with a square among rectangles.
 
-**Watch out:** this needs real eigenvalues. A matrix such as $\begin{bmatrix} -3 & -b \\ b & -3 \end{bmatrix}$ has trace $-6$ and determinant $9 + b^2$, which has no maximum. The paper''s answer assumes real eigenvalues (for example a symmetric matrix).
+### This question
+−3 and −3: 9. Option **(A)**.
+
+### Why not the others
+- **(B)** the sign. The great trap.
+- **(C)** 6². **(D)** no.
+
+```remember
+**(sum ÷ 2)².** (Holds for real eigenvalues, as the question means it.)
+```
+
+*Official key: 9.*
 ', status = 'READY', answer_type = 'NAT', nat_min = 9, nat_max = 9, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s1-q13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6639,15 +7229,43 @@ $6 + 16 = 22$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which one of the following statements is true for all real symmetric matrices?', 'Which one of the following statements is true for all real symmetric matrices?
-', '**Idea:** a real symmetric matrix always has real eigenvalues.
+', '**Answer: (A) All the eigenvalues are real.**
 
-**Steps:** **(A)**. Counter-examples for the rest: $\text{diag}(-1, 2)$ has a negative eigenvalue; $I$ has repeated eigenvalues; $I$ has eigenvalue sum 2, not 0. Official key: A.
+### The idea
+A symmetric matrix only stretches along axes at right angles. It never turns. So no complex numbers.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B)** positive only if "positive definite". The great trap: take diag(−1, 2).
+- **(C)** I has 1, 1. **(D)** no.
+
+```remember
+**Symmetric: real. Skew: imaginary. Orthogonal: size 1.**
+```
+
+*Official key: A.*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2014-s2-q1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following statements is true for all real symmetric matrices?'), stem_md = 'Which one of the following statements is true for all real symmetric matrices?
-', solution_md = '**Idea:** a real symmetric matrix always has real eigenvalues.
+', solution_md = '**Answer: (A) All the eigenvalues are real.**
 
-**Steps:** **(A)**. Counter-examples for the rest: $\text{diag}(-1, 2)$ has a negative eigenvalue; $I$ has repeated eigenvalues; $I$ has eigenvalue sum 2, not 0. Official key: A.
+### The idea
+A symmetric matrix only stretches along axes at right angles. It never turns. So no complex numbers.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B)** positive only if "positive definite". The great trap: take diag(−1, 2).
+- **(C)** I has 1, 1. **(D)** no.
+
+```remember
+**Symmetric: real. Skew: imaginary. Orthogonal: size 1.**
+```
+
+*Official key: A.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s2-q1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q1', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6673,19 +7291,39 @@ $6 + 16 = 22$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Let $v1$ and $v2$ be the two eigenvectors corresponding to distinct eigenvalues of a $3 \times 3$ real symmetric matrix. Which one of the following...', 'Let $v_1$ and $v_2$ be the two eigenvectors corresponding to distinct eigenvalues of a $3 \times 3$ real symmetric matrix. Which one of the following statements is true?
-', '**Idea:** for a real symmetric matrix, eigenvectors of different eigenvalues are orthogonal.
+', '**Answer: (B) $v_1^Tv_2 = 0$.**
 
-**Steps:** **(B)**, $v_1^Tv_2 = 0$.
+### The idea
+Symmetric matrix: main axes at right angles.
 
-**Why:** $\lambda_1 v_1^Tv_2 = (Av_1)^Tv_2 = v_1^TA^Tv_2 = v_1^TAv_2 = \lambda_2v_1^Tv_2$. Since $\lambda_1 \ne \lambda_2$, $v_1^Tv_2$ must be 0.
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A)** in general matrices, yes. The great trap: here "symmetric".
+- **(C)**, **(D)** same direction: no.
+
+```remember
+**The three axes of an egg.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2025-12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let $v1$ and $v2$ be the two eigenvectors corresponding to distinct eigenvalues of a $3 \times 3$ real symmetric matrix. Which one of the following...'), stem_md = 'Let $v_1$ and $v_2$ be the two eigenvectors corresponding to distinct eigenvalues of a $3 \times 3$ real symmetric matrix. Which one of the following statements is true?
-', solution_md = '**Idea:** for a real symmetric matrix, eigenvectors of different eigenvalues are orthogonal.
+', solution_md = '**Answer: (B) $v_1^Tv_2 = 0$.**
 
-**Steps:** **(B)**, $v_1^Tv_2 = 0$.
+### The idea
+Symmetric matrix: main axes at right angles.
 
-**Why:** $\lambda_1 v_1^Tv_2 = (Av_1)^Tv_2 = v_1^TA^Tv_2 = v_1^TAv_2 = \lambda_2v_1^Tv_2$. Since $\lambda_1 \ne \lambda_2$, $v_1^Tv_2$ must be 0.
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A)** in general matrices, yes. The great trap: here "symmetric".
+- **(C)**, **(D)** same direction: no.
+
+```remember
+**The three axes of an egg.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2025-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6711,19 +7349,43 @@ $6 + 16 = 22$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Let $p$ and $q$ be real numbers such that $p^2 + q^2 = 1$. The eigenvalues of the matrix $\begin{bmatrix} p & q \\ q & -p \end{bmatrix}$ are', 'Let $p$ and $q$ be real numbers such that $p^2 + q^2 = 1$. The eigenvalues of the matrix $\begin{bmatrix} p & q \\ q & -p \end{bmatrix}$ are
-', '**Idea:** $2 \times 2$: use trace and determinant.
+', '**Answer: (B) 1 and -1.**
 
-**Steps:** trace $= 0$, determinant $= -p^2 - q^2 = -1$. So $\lambda^2 - 1 = 0$: **$1$ and $-1$ (B)**. Official key: B.
+### The idea
+Sum 0, product $-(p^2+q^2) = -1$.
 
-**Also remember:** this matrix is symmetric (so real eigenvalues) and orthogonal (so $|\lambda| = 1$): it is a reflection.
+### This question
+1 and −1. Option **(B)**.
+
+### Why not the others
+- **(C)** product +1. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**A mirror: along it 1, across it −1.**
+```
+
+*Official key: B.*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2021-1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $p$ and $q$ be real numbers such that $p^2 + q^2 = 1$. The eigenvalues of the matrix $\begin{bmatrix} p & q \\ q & -p \end{bmatrix}$ are'), stem_md = 'Let $p$ and $q$ be real numbers such that $p^2 + q^2 = 1$. The eigenvalues of the matrix $\begin{bmatrix} p & q \\ q & -p \end{bmatrix}$ are
-', solution_md = '**Idea:** $2 \times 2$: use trace and determinant.
+', solution_md = '**Answer: (B) 1 and -1.**
 
-**Steps:** trace $= 0$, determinant $= -p^2 - q^2 = -1$. So $\lambda^2 - 1 = 0$: **$1$ and $-1$ (B)**. Official key: B.
+### The idea
+Sum 0, product $-(p^2+q^2) = -1$.
 
-**Also remember:** this matrix is symmetric (so real eigenvalues) and orthogonal (so $|\lambda| = 1$): it is a reflection.
+### This question
+1 and −1. Option **(B)**.
+
+### Why not the others
+- **(C)** product +1. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**A mirror: along it 1, across it −1.**
+```
+
+*Official key: B.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2021-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '1', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6749,15 +7411,43 @@ $6 + 16 = 22$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Let $A$ be a $10 \times 10$ matrix such that $A^5$ is a null matrix, and let $I$ be the $10 \times 10$ identity matrix. The determinant of $A + I$ is .', 'Let $A$ be a $10 \times 10$ matrix such that $A^5$ is a null matrix, and let $I$ be the $10 \times 10$ identity matrix. The determinant of $A + I$ is ________.
-', '**Idea:** if $A^5 = O$, every eigenvalue satisfies $\lambda^5 = 0$, so every eigenvalue is 0.
+', '**Answer: (B) 1.**
 
-**Steps:** $A + I$ has eigenvalues $0 + 1 = 1$ (ten times). Determinant = product $= 1^{10} = $ **1**. Official key: 1.
+### The idea
+A to the fifth is nothing: so every eigenvalue is 0. Adding I lifts each to 1.
+
+### This question
+$1^{10} = 1$. Option **(B)**.
+
+### Why not the others
+- **(C) 10** the sum. The great trap.
+- **(A)** det A. **(D)** no.
+
+```remember
+**A + I: each λ + 1.**
+```
+
+*Official key: 1.*
 ', 'READY', 'NAT', 1, 1, 2, 'OFFICIAL_KEY', 'gate-2021-38', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let $A$ be a $10 \times 10$ matrix such that $A^5$ is a null matrix, and let $I$ be the $10 \times 10$ identity matrix. The determinant of $A + I$ is .'), stem_md = 'Let $A$ be a $10 \times 10$ matrix such that $A^5$ is a null matrix, and let $I$ be the $10 \times 10$ identity matrix. The determinant of $A + I$ is ________.
-', solution_md = '**Idea:** if $A^5 = O$, every eigenvalue satisfies $\lambda^5 = 0$, so every eigenvalue is 0.
+', solution_md = '**Answer: (B) 1.**
 
-**Steps:** $A + I$ has eigenvalues $0 + 1 = 1$ (ten times). Determinant = product $= 1^{10} = $ **1**. Official key: 1.
+### The idea
+A to the fifth is nothing: so every eigenvalue is 0. Adding I lifts each to 1.
+
+### This question
+$1^{10} = 1$. Option **(B)**.
+
+### Why not the others
+- **(C) 10** the sum. The great trap.
+- **(A)** det A. **(D)** no.
+
+```remember
+**A + I: each λ + 1.**
+```
+
+*Official key: 1.*
 ', status = 'READY', answer_type = 'NAT', nat_min = 1, nat_max = 1, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2021-38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '38', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6783,15 +7473,37 @@ $6 + 16 = 22$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'An eigenvector of $P = \begin{bmatrix} 1 & 1 & 0 \\ 0 & 2 & 2 \\ 0 & 0 & 3 \end{bmatrix}$ is', 'An eigenvector of $P = \begin{bmatrix} 1 & 1 & 0 \\ 0 & 2 & 2 \\ 0 & 0 & 3 \end{bmatrix}$ is
-', '**Idea:** test each option: $Px$ must be a multiple of $x$.
+', '**Answer: (B) $[1 \;\; 2 \;\; 1]^T$.**
 
-**Steps:** $P[1, 2, 1]^T = [1 + 2, \; 4 + 2, \; 3]^T = [3, 6, 3]^T = 3[1, 2, 1]^T$. So **(B)**, for eigenvalue 3 (a diagonal element, as expected for a triangular matrix). The others: (A) gives $[0, 4, 3]$, (C) $[0, 2, 6]$, (D) $[3, 0, -3]$; none is a multiple.
+### The idea
+Test: is P times the vector a multiple of it?
+
+### This question
+$[3, 6, 3] = 3[1,2,1]$ ✓. Option **(B)**.
+
+### Why not the others
+**(A)**, **(C)**, **(D)** the last row says: factor 3 (last part ≠ 0). (A): first row gives 0, not −3. The great trap is to compute all eigenvectors.
+
+```remember
+**Last row first: it gives the factor.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-28', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An eigenvector of $P = \begin{bmatrix} 1 & 1 & 0 \\ 0 & 2 & 2 \\ 0 & 0 & 3 \end{bmatrix}$ is'), stem_md = 'An eigenvector of $P = \begin{bmatrix} 1 & 1 & 0 \\ 0 & 2 & 2 \\ 0 & 0 & 3 \end{bmatrix}$ is
-', solution_md = '**Idea:** test each option: $Px$ must be a multiple of $x$.
+', solution_md = '**Answer: (B) $[1 \;\; 2 \;\; 1]^T$.**
 
-**Steps:** $P[1, 2, 1]^T = [1 + 2, \; 4 + 2, \; 3]^T = [3, 6, 3]^T = 3[1, 2, 1]^T$. So **(B)**, for eigenvalue 3 (a diagonal element, as expected for a triangular matrix). The others: (A) gives $[0, 4, 3]$, (C) $[0, 2, 6]$, (D) $[3, 0, -3]$; none is a multiple.
+### The idea
+Test: is P times the vector a multiple of it?
+
+### This question
+$[3, 6, 3] = 3[1,2,1]$ ✓. Option **(B)**.
+
+### Why not the others
+**(A)**, **(C)**, **(D)** the last row says: factor 3 (last part ≠ 0). (A): first row gives 0, not −3. The great trap is to compute all eigenvectors.
+
+```remember
+**Last row first: it gives the factor.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '28', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6817,15 +7529,37 @@ $6 + 16 = 22$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The vector $\begin{bmatrix} 1 \\ 2 \\ -1 \end{bmatrix}$ is an eigen vector of $A = \begin{bmatrix} -2 & 2 & -3 \\ 2 & 1 & -6 \\ -1 & -2 & 0 \end{bmatrix}$....', 'The vector $\begin{bmatrix} 1 \\ 2 \\ -1 \end{bmatrix}$ is an eigen vector of $A = \begin{bmatrix} -2 & 2 & -3 \\ 2 & 1 & -6 \\ -1 & -2 & 0 \end{bmatrix}$. One of the eigen values of $A$ is:
-', '**Idea:** multiply $A$ by the given eigenvector; the scale factor is the eigenvalue.
+', '**Answer: (C) 5.**
 
-**Steps:** row 1: $-2 + 4 + 3 = 5$; row 2: $2 + 2 + 6 = 10$; row 3: $-1 - 4 + 0 = -5$. So $Ax = [5, 10, -5]^T = 5x$: **5 (C)**.
+### The idea
+An eigenvector is only stretched. Multiply one row and compare.
+
+### This question
+Row 1: $-2+4+3 = 5$, times the first part 1. Option **(C)**.
+
+### Why not the others
+**(D)** compares with the third part (−1) without dividing. The great trap. **(A)**, **(B)** no.
+
+```remember
+**One row is enough: (row · x) ÷ its part of x.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1998-1-16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The vector $\begin{bmatrix} 1 \\ 2 \\ -1 \end{bmatrix}$ is an eigen vector of $A = \begin{bmatrix} -2 & 2 & -3 \\ 2 & 1 & -6 \\ -1 & -2 & 0 \end{bmatrix}$....'), stem_md = 'The vector $\begin{bmatrix} 1 \\ 2 \\ -1 \end{bmatrix}$ is an eigen vector of $A = \begin{bmatrix} -2 & 2 & -3 \\ 2 & 1 & -6 \\ -1 & -2 & 0 \end{bmatrix}$. One of the eigen values of $A$ is:
-', solution_md = '**Idea:** multiply $A$ by the given eigenvector; the scale factor is the eigenvalue.
+', solution_md = '**Answer: (C) 5.**
 
-**Steps:** row 1: $-2 + 4 + 3 = 5$; row 2: $2 + 2 + 6 = 10$; row 3: $-1 - 4 + 0 = -5$. So $Ax = [5, 10, -5]^T = 5x$: **5 (C)**.
+### The idea
+An eigenvector is only stretched. Multiply one row and compare.
+
+### This question
+Row 1: $-2+4+3 = 5$, times the first part 1. Option **(C)**.
+
+### Why not the others
+**(D)** compares with the third part (−1) without dividing. The great trap. **(A)**, **(B)** no.
+
+```remember
+**One row is enough: (row · x) ÷ its part of x.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1998-1-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '1.16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6851,19 +7585,37 @@ $6 + 16 = 22$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'For the matrix $P = \begin{bmatrix} 3 & -2 & 2 \\ 0 & -2 & 1 \\ 0 & 0 & 1 \end{bmatrix}$, one of the eigen values is equal to $-2$. Which of the following...', 'For the matrix $P = \begin{bmatrix} 3 & -2 & 2 \\ 0 & -2 & 1 \\ 0 & 0 & 1 \end{bmatrix}$, one of the eigen values is equal to $-2$. Which of the following is an eigen vector?
-', '**Idea:** solve $(P + 2I)x = 0$, or test the options.
+', '**Answer: (D) $[2 \;\; 5 \;\; 0]^T$.**
 
-**Steps:** $P + 2I = \begin{bmatrix} 5 & -2 & 2 \\ 0 & 0 & 1 \\ 0 & 0 & 3 \end{bmatrix}$. Row 2 gives $x_3 = 0$; row 1 gives $5x_1 = 2x_2$, so $x = [2, 5, 0]^T$: **(D)**. Check: $P[2, 5, 0]^T = [6 - 10, \; -10, \; 0]^T = [-4, -10, 0]^T = -2[2, 5, 0]^T$.
+### The idea
+Test: P times the vector must be −2 times the vector.
 
-**Trap:** (A) and (B) are the same direction ($-1$ times each other), so neither can be the single right answer.
+### This question
+$6-10 = -4$ ✓, $-10$ ✓, 0 ✓. Option **(D)**.
+
+### Why not the others
+**(A)**, **(B)**, **(C)** third part not zero: row 3 gives +1 times it, not −2. The great trap is to solve everything.
+
+```remember
+**Begin with the easiest row.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2005-41', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For the matrix $P = \begin{bmatrix} 3 & -2 & 2 \\ 0 & -2 & 1 \\ 0 & 0 & 1 \end{bmatrix}$, one of the eigen values is equal to $-2$. Which of the following...'), stem_md = 'For the matrix $P = \begin{bmatrix} 3 & -2 & 2 \\ 0 & -2 & 1 \\ 0 & 0 & 1 \end{bmatrix}$, one of the eigen values is equal to $-2$. Which of the following is an eigen vector?
-', solution_md = '**Idea:** solve $(P + 2I)x = 0$, or test the options.
+', solution_md = '**Answer: (D) $[2 \;\; 5 \;\; 0]^T$.**
 
-**Steps:** $P + 2I = \begin{bmatrix} 5 & -2 & 2 \\ 0 & 0 & 1 \\ 0 & 0 & 3 \end{bmatrix}$. Row 2 gives $x_3 = 0$; row 1 gives $5x_1 = 2x_2$, so $x = [2, 5, 0]^T$: **(D)**. Check: $P[2, 5, 0]^T = [6 - 10, \; -10, \; 0]^T = [-4, -10, 0]^T = -2[2, 5, 0]^T$.
+### The idea
+Test: P times the vector must be −2 times the vector.
 
-**Trap:** (A) and (B) are the same direction ($-1$ times each other), so neither can be the single right answer.
+### This question
+$6-10 = -4$ ✓, $-10$ ✓, 0 ✓. Option **(D)**.
+
+### Why not the others
+**(A)**, **(B)**, **(C)** third part not zero: row 3 gives +1 times it, not −2. The great trap is to solve everything.
+
+```remember
+**Begin with the easiest row.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2005-41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '41', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6889,15 +7641,37 @@ $6 + 16 = 22$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The matrix $A = \begin{bmatrix} \frac32 & 0 & \frac12 \\ 0 & -1 & 0 \\ \frac12 & 0 & \frac32 \end{bmatrix}$ has three distinct eigenvalues and one of its...', 'The matrix $A = \begin{bmatrix} \frac32 & 0 & \frac12 \\ 0 & -1 & 0 \\ \frac12 & 0 & \frac32 \end{bmatrix}$ has three distinct eigenvalues and one of its eigenvectors is $\begin{bmatrix} 1 \\ 0 \\ 1 \end{bmatrix}$. Which one of the following can be another eigenvector of $A$?
-', '**Idea:** $A$ is real symmetric with distinct eigenvalues, so its eigenvectors are orthogonal to each other.
+', '**Answer: (C) $[1 \;\; 0 \;\; -1]^T$.**
 
-**Steps:** the answer must be orthogonal to $[1, 0, 1]^T$. (A) gives $-1$, (B) gives $-1$, (D) gives $2$; only **(C)** gives $1 - 1 = 0$. Check: $A[1, 0, -1]^T = [\tfrac32 - \tfrac12, \; 0, \; \tfrac12 - \tfrac32]^T = [1, 0, -1]^T$ (eigenvalue 1).
+### The idea
+Symmetric, different eigenvalues: the vectors stand at right angles.
+
+### This question
+$1+0-1 = 0$ ✓. Option **(C)**.
+
+### Why not the others
+**(A)** gives −1, **(B)** −1, **(D)** 2: not at right angles. The great trap is to compute.
+
+```remember
+**Symmetric → dot product 0.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2017_1-1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The matrix $A = \begin{bmatrix} \frac32 & 0 & \frac12 \\ 0 & -1 & 0 \\ \frac12 & 0 & \frac32 \end{bmatrix}$ has three distinct eigenvalues and one of its...'), stem_md = 'The matrix $A = \begin{bmatrix} \frac32 & 0 & \frac12 \\ 0 & -1 & 0 \\ \frac12 & 0 & \frac32 \end{bmatrix}$ has three distinct eigenvalues and one of its eigenvectors is $\begin{bmatrix} 1 \\ 0 \\ 1 \end{bmatrix}$. Which one of the following can be another eigenvector of $A$?
-', solution_md = '**Idea:** $A$ is real symmetric with distinct eigenvalues, so its eigenvectors are orthogonal to each other.
+', solution_md = '**Answer: (C) $[1 \;\; 0 \;\; -1]^T$.**
 
-**Steps:** the answer must be orthogonal to $[1, 0, 1]^T$. (A) gives $-1$, (B) gives $-1$, (D) gives $2$; only **(C)** gives $1 - 1 = 0$. Check: $A[1, 0, -1]^T = [\tfrac32 - \tfrac12, \; 0, \; \tfrac12 - \tfrac32]^T = [1, 0, -1]^T$ (eigenvalue 1).
+### The idea
+Symmetric, different eigenvalues: the vectors stand at right angles.
+
+### This question
+$1+0-1 = 0$ ✓. Option **(C)**.
+
+### Why not the others
+**(A)** gives −1, **(B)** −1, **(D)** 2: not at right angles. The great trap is to compute.
+
+```remember
+**Symmetric → dot product 0.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2017_1-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '1', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6923,15 +7697,43 @@ $6 + 16 = 22$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Let the eigenvalues of a $2 \times 2$ matrix $A$ be 1, $-2$ with eigenvectors $x1$ and $x2$ respectively. Then the eigenvalues and eigenvectors of the...', 'Let the eigenvalues of a $2 \times 2$ matrix $A$ be 1, $-2$ with eigenvectors $x_1$ and $x_2$ respectively. Then the eigenvalues and eigenvectors of the matrix $A^2 - 3A + 4I$ would, respectively, be
-', '**Idea:** $f(A)$ has eigenvalues $f(\lambda)$ and the same eigenvectors. This is *Eigenvalues and eigenvectors → Worked example 4*.
+', '**Answer: (A) 2, 14; $x_1$, $x_2$.**
 
-**Steps:** $f(1) = 1 - 3 + 4 = 2$; $f(-2) = 4 + 6 + 4 = 14$. Eigenvectors stay $x_1, x_2$: **(A)**. Official key: A.
+### The idea
+Put the eigenvalues in the formula; the vectors stay.
+
+### This question
+$1-3+4 = 2$; $4+6+4 = 14$. Option **(A)**.
+
+### Why not the others
+- **(C)** a sign slip at −3 · (−2). The great trap.
+- **(B)**, **(D)** vectors mixed.
+
+```remember
+**The I counts as 1.**
+```
+
+*Official key: A.*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s1-q28', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let the eigenvalues of a $2 \times 2$ matrix $A$ be 1, $-2$ with eigenvectors $x1$ and $x2$ respectively. Then the eigenvalues and eigenvectors of the...'), stem_md = 'Let the eigenvalues of a $2 \times 2$ matrix $A$ be 1, $-2$ with eigenvectors $x_1$ and $x_2$ respectively. Then the eigenvalues and eigenvectors of the matrix $A^2 - 3A + 4I$ would, respectively, be
-', solution_md = '**Idea:** $f(A)$ has eigenvalues $f(\lambda)$ and the same eigenvectors. This is *Eigenvalues and eigenvectors → Worked example 4*.
+', solution_md = '**Answer: (A) 2, 14; $x_1$, $x_2$.**
 
-**Steps:** $f(1) = 1 - 3 + 4 = 2$; $f(-2) = 4 + 6 + 4 = 14$. Eigenvectors stay $x_1, x_2$: **(A)**. Official key: A.
+### The idea
+Put the eigenvalues in the formula; the vectors stay.
+
+### This question
+$1-3+4 = 2$; $4+6+4 = 14$. Option **(A)**.
+
+### Why not the others
+- **(C)** a sign slip at −3 · (−2). The great trap.
+- **(B)**, **(D)** vectors mixed.
+
+```remember
+**The I counts as 1.**
+```
+
+*Official key: A.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q28', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6957,25 +7759,45 @@ $6 + 16 = 22$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A $3 \times 3$ matrix $P$ is such that, $P^3 = P$. Then the eigenvalues of $P$ are', 'A $3 \times 3$ matrix $P$ is such that, $P^3 = P$. Then the eigenvalues of $P$ are
-', '**Idea:** if $Px = \lambda x$ then $P^3x = \lambda^3x$. Since $P^3 = P$, every eigenvalue obeys $\lambda^3 = \lambda$. See *Eigenvalues and eigenvectors → Worked example 4*.
+', '**Answer: (A, D) both fit; the paper meant $0, 1, -1$.**
 
-**Steps:**
-- $\lambda^3 - \lambda = \lambda(\lambda - 1)(\lambda + 1) = 0$, so each eigenvalue is $0$, $1$ or $-1$.
-- (B) and (C) contain complex numbers, which do not satisfy $\lambda^3 = \lambda$. Out.
-- (A) and (D) use only allowed values, and both can happen: $\text{diag}(1, 1, -1)$ and $\text{diag}(0, 1, -1)$ both satisfy $P^3 = P$.
+### The idea
+If P³ = P, then each eigenvalue obeys $\lambda^3 = \lambda$: so only 0, 1, −1 are allowed.
 
-The question cannot decide between them, so the official key accepted **(A) or (D)**. Either is marked right here.
+### This question
+(A) uses 1, 1, −1: allowed. (D) 0, 1, −1: allowed too.
+
+### Why not the others
+- **(B)**, **(C)** complex: $\lambda^3 = \pm1$, not λ. The great trap.
+
+```watchout
+Two options can be true: P may be diag(1, 1, −1) or diag(0, 1, −1). Our answer list marks both. "All three possible values" is (D).
+```
+
+```remember
+**An equation for the matrix is an equation for its eigenvalues.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s2-q7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A $3 \times 3$ matrix $P$ is such that, $P^3 = P$. Then the eigenvalues of $P$ are'), stem_md = 'A $3 \times 3$ matrix $P$ is such that, $P^3 = P$. Then the eigenvalues of $P$ are
-', solution_md = '**Idea:** if $Px = \lambda x$ then $P^3x = \lambda^3x$. Since $P^3 = P$, every eigenvalue obeys $\lambda^3 = \lambda$. See *Eigenvalues and eigenvectors → Worked example 4*.
+', solution_md = '**Answer: (A, D) both fit; the paper meant $0, 1, -1$.**
 
-**Steps:**
-- $\lambda^3 - \lambda = \lambda(\lambda - 1)(\lambda + 1) = 0$, so each eigenvalue is $0$, $1$ or $-1$.
-- (B) and (C) contain complex numbers, which do not satisfy $\lambda^3 = \lambda$. Out.
-- (A) and (D) use only allowed values, and both can happen: $\text{diag}(1, 1, -1)$ and $\text{diag}(0, 1, -1)$ both satisfy $P^3 = P$.
+### The idea
+If P³ = P, then each eigenvalue obeys $\lambda^3 = \lambda$: so only 0, 1, −1 are allowed.
 
-The question cannot decide between them, so the official key accepted **(A) or (D)**. Either is marked right here.
+### This question
+(A) uses 1, 1, −1: allowed. (D) 0, 1, −1: allowed too.
+
+### Why not the others
+- **(B)**, **(C)** complex: $\lambda^3 = \pm1$, not λ. The great trap.
+
+```watchout
+Two options can be true: P may be diag(1, 1, −1) or diag(0, 1, −1). Our answer list marks both. "All three possible values" is (D).
+```
+
+```remember
+**An equation for the matrix is an equation for its eigenvalues.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q7', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7009,11 +7831,20 @@ Statement 1: $e^\lambda$ is an eigenvalue of $e^A$.
 Statement 2: $v$ is an eigen-vector of $e^A$.
 
 Which one of the following options is correct?
-', '**Idea:** apply the series to the eigenvector.
+', '**Answer: (C) Both the statements are correct.**
 
-**Steps:** $e^A$ is defined by the series $I + A + \tfrac{A^2}{2!} + \dots$, and $A^kv = \lambda^kv$ for every $k$, so $e^Av = (I + A + \tfrac{A^2}{2!} + \dots)v = (1 + \lambda + \tfrac{\lambda^2}{2!} + \dots)v = e^\lambda v$. So $v$ is an eigenvector of $e^A$ with eigenvalue $e^\lambda$: **both true (C)**.
+### The idea
+$e^A$ is a sum of powers of A. Each power leaves v in its direction: so does the sum.
 
-**Also remember:** in control, the state transition matrix $e^{At}$ has eigenvalues $e^{\lambda t}$.
+### This question
+Factor: $1+\lambda+\dfrac{\lambda^2}{2}+\dots = e^\lambda$. Option **(C)**.
+
+### Why not the others
+**(A)**, **(B)**, **(D)** the great trap: "a new matrix, so new vectors". No.
+
+```remember
+**Any function of A: same vectors, function of λ.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2022-40', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '$e^A$ denotes the exponential of a square matrix $A$. Suppose $\lambda$ is an eigenvalue and $v$ is the corresponding eigen-vector of matrix $A$. Consider...'), stem_md = '$e^A$ denotes the exponential of a square matrix $A$. Suppose $\lambda$ is an eigenvalue and $v$ is the corresponding eigen-vector of matrix $A$.
@@ -7025,11 +7856,20 @@ Statement 1: $e^\lambda$ is an eigenvalue of $e^A$.
 Statement 2: $v$ is an eigen-vector of $e^A$.
 
 Which one of the following options is correct?
-', solution_md = '**Idea:** apply the series to the eigenvector.
+', solution_md = '**Answer: (C) Both the statements are correct.**
 
-**Steps:** $e^A$ is defined by the series $I + A + \tfrac{A^2}{2!} + \dots$, and $A^kv = \lambda^kv$ for every $k$, so $e^Av = (I + A + \tfrac{A^2}{2!} + \dots)v = (1 + \lambda + \tfrac{\lambda^2}{2!} + \dots)v = e^\lambda v$. So $v$ is an eigenvector of $e^A$ with eigenvalue $e^\lambda$: **both true (C)**.
+### The idea
+$e^A$ is a sum of powers of A. Each power leaves v in its direction: so does the sum.
 
-**Also remember:** in control, the state transition matrix $e^{At}$ has eigenvalues $e^{\lambda t}$.
+### This question
+Factor: $1+\lambda+\dfrac{\lambda^2}{2}+\dots = e^\lambda$. Option **(C)**.
+
+### Why not the others
+**(A)**, **(B)**, **(D)** the great trap: "a new matrix, so new vectors". No.
+
+```remember
+**Any function of A: same vectors, function of λ.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2022-40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '40', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7055,25 +7895,37 @@ Which one of the following options is correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Two $n \times n$ matrices $A$ and $B$ have a common eigenvalue 2 with the same nonzero eigenvector. If $I$ is the $n \times n$ identity matrix, then which...', 'Two $n \times n$ matrices $A$ and $B$ have a common eigenvalue 2 with the same nonzero eigenvector. If $I$ is the $n \times n$ identity matrix, then which of the following is/are correct?
-', '**Idea:** call the shared eigenvector $x$: $Ax = 2x$ and $Bx = 2x$.
+', '**Answer: (A, B, D) all but the third.**
 
-**Steps:**
-- (A), (B): 2 is an eigenvalue of each, so $|A - 2I| = |B - 2I| = 0$. True.
-- $(A + B)x = 2x + 2x = 4x$, so 4 is an eigenvalue of $A + B$ and $|A + B - 4I| = 0$: (D) true.
-- (C) would need 2 to be an eigenvalue of $A + B$, which need not hold (try $A = B = 2I$: $A + B - 2I = 2I$, determinant not 0). False.
+### The idea
+Same vector: A stretches it by 2, B by 2. Together by **4**.
 
-Answer: **A, B and D**.
+### This question
+A − 2I and B − 2I kill it: ✓✓. A + B − 4I too ✓. Options **(A)**, **(B)**, **(D)**.
+
+### Why not the others
+- **(C)** leaves 2x: not zero. The great trap. (By chance it could still be 0 through another vector, but it does not follow.)
+
+```remember
+**Common vector: eigenvalues add.**
+```
 ', 'READY', 'MSQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2026-30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Two $n \times n$ matrices $A$ and $B$ have a common eigenvalue 2 with the same nonzero eigenvector. If $I$ is the $n \times n$ identity matrix, then which...'), stem_md = 'Two $n \times n$ matrices $A$ and $B$ have a common eigenvalue 2 with the same nonzero eigenvector. If $I$ is the $n \times n$ identity matrix, then which of the following is/are correct?
-', solution_md = '**Idea:** call the shared eigenvector $x$: $Ax = 2x$ and $Bx = 2x$.
+', solution_md = '**Answer: (A, B, D) all but the third.**
 
-**Steps:**
-- (A), (B): 2 is an eigenvalue of each, so $|A - 2I| = |B - 2I| = 0$. True.
-- $(A + B)x = 2x + 2x = 4x$, so 4 is an eigenvalue of $A + B$ and $|A + B - 4I| = 0$: (D) true.
-- (C) would need 2 to be an eigenvalue of $A + B$, which need not hold (try $A = B = 2I$: $A + B - 2I = 2I$, determinant not 0). False.
+### The idea
+Same vector: A stretches it by 2, B by 2. Together by **4**.
 
-Answer: **A, B and D**.
+### This question
+A − 2I and B − 2I kill it: ✓✓. A + B − 4I too ✓. Options **(A)**, **(B)**, **(D)**.
+
+### Why not the others
+- **(C)** leaves 2x: not zero. The great trap. (By chance it could still be 0 through another vector, but it does not follow.)
+
+```remember
+**Common vector: eigenvalues add.**
+```
 ', status = 'READY', answer_type = 'MSQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2026-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '30', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7103,15 +7955,39 @@ Answer: **A, B and D**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A matrix has eigenvalues $-1$ and $-2$. The corresponding eigenvectors are $\begin{bmatrix} 1 \\ -1 \end{bmatrix}$ and $\begin{bmatrix} 1 \\ -2...', 'A matrix has eigenvalues $-1$ and $-2$. The corresponding eigenvectors are $\begin{bmatrix} 1 \\ -1 \end{bmatrix}$ and $\begin{bmatrix} 1 \\ -2 \end{bmatrix}$ respectively. The matrix is
-', '**Idea:** the trace must be $-3$ and the determinant 2; then test an eigenvector. The full method ($A = PDP^{-1}$) is *Eigenvalues and eigenvectors → Worked example 6*.
+', '**Answer: (D) $\begin{bmatrix} 0 & 1 \\ -2 & -3 \end{bmatrix}$.**
 
-**Steps:** traces: (A) $-1$, (B) $-3$, (C) $-3$, (D) $-3$. Determinants: (B) 0, (C) 2, (D) 2. Now test $[1, -1]^T$: (C) gives $[-1, 2]^T$, not a multiple; (D) gives $[-1, 1]^T = -1 \cdot [1, -1]^T$. So **(D)**.
+### The idea
+Sum of the diagonal −3, determinant 2. Then test one vector.
+
+### This question
+(D): −3 ✓, 2 ✓; times $[1,-1]$: $[-1, 1]$ ✓. Option **(D)**.
+
+### Why not the others
+- **(C)** the right eigenvalues, wrong vectors. The great trap.
+- **(A)** the vectors side by side. **(B)** no.
+
+```remember
+**Trace and determinant throw out most options.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2013-35', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A matrix has eigenvalues $-1$ and $-2$. The corresponding eigenvectors are $\begin{bmatrix} 1 \\ -1 \end{bmatrix}$ and $\begin{bmatrix} 1 \\ -2...'), stem_md = 'A matrix has eigenvalues $-1$ and $-2$. The corresponding eigenvectors are $\begin{bmatrix} 1 \\ -1 \end{bmatrix}$ and $\begin{bmatrix} 1 \\ -2 \end{bmatrix}$ respectively. The matrix is
-', solution_md = '**Idea:** the trace must be $-3$ and the determinant 2; then test an eigenvector. The full method ($A = PDP^{-1}$) is *Eigenvalues and eigenvectors → Worked example 6*.
+', solution_md = '**Answer: (D) $\begin{bmatrix} 0 & 1 \\ -2 & -3 \end{bmatrix}$.**
 
-**Steps:** traces: (A) $-1$, (B) $-3$, (C) $-3$, (D) $-3$. Determinants: (B) 0, (C) 2, (D) 2. Now test $[1, -1]^T$: (C) gives $[-1, 2]^T$, not a multiple; (D) gives $[-1, 1]^T = -1 \cdot [1, -1]^T$. So **(D)**.
+### The idea
+Sum of the diagonal −3, determinant 2. Then test one vector.
+
+### This question
+(D): −3 ✓, 2 ✓; times $[1,-1]$: $[-1, 1]$ ✓. Option **(D)**.
+
+### Why not the others
+- **(C)** the right eigenvalues, wrong vectors. The great trap.
+- **(A)** the vectors side by side. **(B)** no.
+
+```remember
+**Trace and determinant throw out most options.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2013-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '35', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7137,19 +8013,39 @@ Answer: **A, B and D**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The eigenvalues of the matrix given below are $\begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & -3 & -4 \end{bmatrix}$', 'The eigenvalues of the matrix given below are $\begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & -3 & -4 \end{bmatrix}$
-', '**Idea:** trace, sum of diagonal minors and determinant give the cubic. This matrix is *Eigenvalues and eigenvectors → Worked example 3*.
+', '**Answer: (A) $(0, -1, -3)$.**
 
-**Steps:** $\lambda^3 + 4\lambda^2 + 3\lambda = \lambda(\lambda + 1)(\lambda + 3) = 0$: **$0, -1, -3$ (A)**.
+### The idea
+Sum = −4, product = 0.
 
-**Exam trick:** the sum must equal the trace $-4$. Only (A) adds to $-4$.
+### This question
+$0-1-3 = -4$ ✓. Option **(A)**.
+
+### Why not the others
+- **(D)** plus signs. The great trap.
+- **(B)** −5. **(C)** +5.
+
+```remember
+**Trace alone decides here.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2017_2-28', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The eigenvalues of the matrix given below are $\begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & -3 & -4 \end{bmatrix}$'), stem_md = 'The eigenvalues of the matrix given below are $\begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & -3 & -4 \end{bmatrix}$
-', solution_md = '**Idea:** trace, sum of diagonal minors and determinant give the cubic. This matrix is *Eigenvalues and eigenvectors → Worked example 3*.
+', solution_md = '**Answer: (A) $(0, -1, -3)$.**
 
-**Steps:** $\lambda^3 + 4\lambda^2 + 3\lambda = \lambda(\lambda + 1)(\lambda + 3) = 0$: **$0, -1, -3$ (A)**.
+### The idea
+Sum = −4, product = 0.
 
-**Exam trick:** the sum must equal the trace $-4$. Only (A) adds to $-4$.
+### This question
+$0-1-3 = -4$ ✓. Option **(A)**.
+
+### Why not the others
+- **(D)** plus signs. The great trap.
+- **(B)** −5. **(C)** +5.
+
+```remember
+**Trace alone decides here.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2017_2-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '28', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7179,21 +8075,21 @@ Answer: **A, B and D**.
 $$L(x) = M\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix}$$
 
 Then the eigenvalues of $M$ are
-', '**Idea:** write the cross product as a matrix; it is skew-symmetric, so its eigenvalues are 0 and $\pm j\beta$.
+', '**Answer: (D) $i, -i, 0$.**
 
-```example Working
-:::given $\given{b = [0, 1, 0]^T}$
-:::find eigenvalues of $\find{M}$
-:::step $b \times x = [b_2x_3 - b_3x_2, \; b_3x_1 - b_1x_3, \; b_1x_2 - b_2x_1]$.
-$[x_3, \; 0, \; -x_1]$
-:::step Read off $M$.
-$M = \begin{bmatrix} 0 & 0 & 1 \\ 0 & 0 & 0 \\ -1 & 0 & 0 \end{bmatrix}$
-:::step Expand $|M - \lambda I|$ along row 2 (only $-\lambda$ there).
-$-\lambda(\lambda^2 + 1) = 0$
-:::answer $\ans{\lambda = 0, \; i, \; -i}$ (D).
+### The idea
+A cross product with b turns everything by 90° around b. What lies along b becomes 0.
+
+### This question
+Turning by 90°: ±i. Along b: 0. Option **(D)**.
+
+### Why not the others
+- **(C)** a rotation that keeps b: 1. The great trap.
+- **(A)**, **(B)** real numbers: no turning.
+
+```remember
+**Skew matrix: eigenvalues 0 or pure imaginary.**
 ```
-
-**Also remember:** $Mb = b \times b = 0$, so $b$ itself is the eigenvector for $\lambda = 0$.
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2007-56', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The linear operation $L(x)$ is defined by the cross product $L(x) = b \times x$, where $b = [0 \;\; 1 \;\; 0]^T$ and $x = [x1 \;\; x2 \;\; x3]^T$ are three...'), stem_md = 'The linear operation $L(x)$ is defined by the cross product $L(x) = b \times x$, where $b = [0 \;\; 1 \;\; 0]^T$ and $x = [x_1 \;\; x_2 \;\; x_3]^T$ are three dimensional vectors. The $3 \times 3$ matrix $M$ of this operation satisfies
@@ -7201,21 +8097,21 @@ $-\lambda(\lambda^2 + 1) = 0$
 $$L(x) = M\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix}$$
 
 Then the eigenvalues of $M$ are
-', solution_md = '**Idea:** write the cross product as a matrix; it is skew-symmetric, so its eigenvalues are 0 and $\pm j\beta$.
+', solution_md = '**Answer: (D) $i, -i, 0$.**
 
-```example Working
-:::given $\given{b = [0, 1, 0]^T}$
-:::find eigenvalues of $\find{M}$
-:::step $b \times x = [b_2x_3 - b_3x_2, \; b_3x_1 - b_1x_3, \; b_1x_2 - b_2x_1]$.
-$[x_3, \; 0, \; -x_1]$
-:::step Read off $M$.
-$M = \begin{bmatrix} 0 & 0 & 1 \\ 0 & 0 & 0 \\ -1 & 0 & 0 \end{bmatrix}$
-:::step Expand $|M - \lambda I|$ along row 2 (only $-\lambda$ there).
-$-\lambda(\lambda^2 + 1) = 0$
-:::answer $\ans{\lambda = 0, \; i, \; -i}$ (D).
+### The idea
+A cross product with b turns everything by 90° around b. What lies along b becomes 0.
+
+### This question
+Turning by 90°: ±i. Along b: 0. Option **(D)**.
+
+### Why not the others
+- **(C)** a rotation that keeps b: 1. The great trap.
+- **(A)**, **(B)** real numbers: no turning.
+
+```remember
+**Skew matrix: eigenvalues 0 or pure imaginary.**
 ```
-
-**Also remember:** $Mb = b \times b = 0$, so $b$ itself is the eigenvector for $\lambda = 0$.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2007-56', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '56', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7245,11 +8141,23 @@ $-\lambda(\lambda^2 + 1) = 0$
 $$A = \begin{bmatrix} 0 & 1 & -1 \\ -6 & -11 & 6 \\ -6 & -11 & 5 \end{bmatrix}.$$
 
 The absolute value of the ratio of the maximum eigenvalue to the minimum eigenvalue is ________
-', '**Idea:** find the characteristic cubic from trace, diagonal minors and determinant. Full working: *Eigenvalues and eigenvectors → Worked example 7*.
+', '**Answer: (A) 3.**
 
-**Steps:** $\lambda^3 + 6\lambda^2 + 11\lambda + 6 = (\lambda + 1)(\lambda + 2)(\lambda + 3) = 0$, so $\lambda = -1, -2, -3$. Largest size ÷ smallest size $= 3 \div 1 = $ **3**. Official key: 2.9 to 3.1.
+### The idea
+Three numbers with sum −6 (trace), product −6 (determinant).
 
-**Note:** taken literally, the maximum eigenvalue is $-1$ and the minimum is $-3$, giving $\tfrac13$. The official key (3) compares the eigenvalues by size, as above.
+### This question
+−1, −2, −3: largest size ÷ smallest: 3. Option **(A)**.
+
+### Why not the others
+- **(D) 6** the product. The great trap.
+- **(B)**, **(C)** neighbours.
+
+```remember
+**Guess −1, −2, −3 and test: sum of products in pairs = 11 ✓.**
+```
+
+*Official key: 2.9 to 3.1.*
 ', 'READY', 'NAT', 2.9, 3.1, 3, 'OFFICIAL_KEY', 'gate-2014-s1-q46', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A system matrix is given as follows. $$A = \begin{bmatrix} 0 & 1 & -1 \\ -6 & -11 & 6 \\ -6 & -11 & 5 \end{bmatrix}.$$ The absolute value of the ratio of...'), stem_md = 'A system matrix is given as follows.
@@ -7257,11 +8165,23 @@ The absolute value of the ratio of the maximum eigenvalue to the minimum eigenva
 $$A = \begin{bmatrix} 0 & 1 & -1 \\ -6 & -11 & 6 \\ -6 & -11 & 5 \end{bmatrix}.$$
 
 The absolute value of the ratio of the maximum eigenvalue to the minimum eigenvalue is ________
-', solution_md = '**Idea:** find the characteristic cubic from trace, diagonal minors and determinant. Full working: *Eigenvalues and eigenvectors → Worked example 7*.
+', solution_md = '**Answer: (A) 3.**
 
-**Steps:** $\lambda^3 + 6\lambda^2 + 11\lambda + 6 = (\lambda + 1)(\lambda + 2)(\lambda + 3) = 0$, so $\lambda = -1, -2, -3$. Largest size ÷ smallest size $= 3 \div 1 = $ **3**. Official key: 2.9 to 3.1.
+### The idea
+Three numbers with sum −6 (trace), product −6 (determinant).
 
-**Note:** taken literally, the maximum eigenvalue is $-1$ and the minimum is $-3$, giving $\tfrac13$. The official key (3) compares the eigenvalues by size, as above.
+### This question
+−1, −2, −3: largest size ÷ smallest: 3. Option **(A)**.
+
+### Why not the others
+- **(D) 6** the product. The great trap.
+- **(B)**, **(C)** neighbours.
+
+```remember
+**Guess −1, −2, −3 and test: sum of products in pairs = 11 ✓.**
+```
+
+*Official key: 2.9 to 3.1.*
 ', status = 'READY', answer_type = 'NAT', nat_min = 2.9, nat_max = 3.1, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s1-q46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q46', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7287,43 +8207,43 @@ The absolute value of the ratio of the maximum eigenvalue to the minimum eigenva
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Let $A = \begin{bmatrix} 1 & 0 & -1 \\ -1 & 2 & 0 \\ 0 & 0 & -2 \end{bmatrix}$ and $B = A^3 - A^2 - 4A + 5I$, where $I$ is the $3 \times 3$ identity matrix....', 'Let $A = \begin{bmatrix} 1 & 0 & -1 \\ -1 & 2 & 0 \\ 0 & 0 & -2 \end{bmatrix}$ and $B = A^3 - A^2 - 4A + 5I$, where $I$ is the $3 \times 3$ identity matrix. The determinant of $B$ is ________ (up to 1 decimal place).
-', '**Idea:** $B = f(A)$, so its eigenvalues are $f(\lambda)$ with $f(\lambda) = \lambda^3 - \lambda^2 - 4\lambda + 5$; $|B|$ is their product.
+', '**Answer: (A) 1.0.**
 
-```example Working
-:::given $\given{A}$
-:::find $\find{|B|}$
-:::step Eigenvalues of $A$: expand along row 3, $(-2 - \lambda)\big[(1 - \lambda)(2 - \lambda) - 0\big]$.
-$\lambda = 1, \; 2, \; -2$
-:::step $f(1) = 1 - 1 - 4 + 5$.
-$1$
-:::step $f(2) = 8 - 4 - 8 + 5$.
-$1$
-:::step $f(-2) = -8 - 4 + 8 + 5$.
-$1$
-:::answer $|B| = 1 \times 1 \times 1 = \ans{1.0}$
+### The idea
+Do not multiply matrices. B is a formula of A: put the eigenvalues into it.
+
+### This question, step by step
+1. A: 1, 2, −2 (row 3 and column 2 are easy)
+2. $f(1) = 1$; $f(2) = 8-4-8+5 = 1$; $f(-2) = -8-4+8+5 = 1$
+3. Product 1. Option **(A)**.
+
+### Why not the others
+- **(B)** Cayley-Hamilton gives 0 for $\lambda^3-\lambda^2-4\lambda+4$. Here stands +5: so B is just I. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**|f(A)| = product of f(λ).**
 ```
-
-**Trap:** do not expand $A^3$ by hand: the eigenvalue route takes a minute.
 ', 'READY', 'NAT', 1, 1, 2, 'UNVERIFIED', 'gate-2018-44', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $A = \begin{bmatrix} 1 & 0 & -1 \\ -1 & 2 & 0 \\ 0 & 0 & -2 \end{bmatrix}$ and $B = A^3 - A^2 - 4A + 5I$, where $I$ is the $3 \times 3$ identity matrix....'), stem_md = 'Let $A = \begin{bmatrix} 1 & 0 & -1 \\ -1 & 2 & 0 \\ 0 & 0 & -2 \end{bmatrix}$ and $B = A^3 - A^2 - 4A + 5I$, where $I$ is the $3 \times 3$ identity matrix. The determinant of $B$ is ________ (up to 1 decimal place).
-', solution_md = '**Idea:** $B = f(A)$, so its eigenvalues are $f(\lambda)$ with $f(\lambda) = \lambda^3 - \lambda^2 - 4\lambda + 5$; $|B|$ is their product.
+', solution_md = '**Answer: (A) 1.0.**
 
-```example Working
-:::given $\given{A}$
-:::find $\find{|B|}$
-:::step Eigenvalues of $A$: expand along row 3, $(-2 - \lambda)\big[(1 - \lambda)(2 - \lambda) - 0\big]$.
-$\lambda = 1, \; 2, \; -2$
-:::step $f(1) = 1 - 1 - 4 + 5$.
-$1$
-:::step $f(2) = 8 - 4 - 8 + 5$.
-$1$
-:::step $f(-2) = -8 - 4 + 8 + 5$.
-$1$
-:::answer $|B| = 1 \times 1 \times 1 = \ans{1.0}$
+### The idea
+Do not multiply matrices. B is a formula of A: put the eigenvalues into it.
+
+### This question, step by step
+1. A: 1, 2, −2 (row 3 and column 2 are easy)
+2. $f(1) = 1$; $f(2) = 8-4-8+5 = 1$; $f(-2) = -8-4+8+5 = 1$
+3. Product 1. Option **(A)**.
+
+### Why not the others
+- **(B)** Cayley-Hamilton gives 0 for $\lambda^3-\lambda^2-4\lambda+4$. Here stands +5: so B is just I. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**|f(A)| = product of f(λ).**
 ```
-
-**Trap:** do not expand $A^3$ by hand: the eigenvalue route takes a minute.
 ', status = 'READY', answer_type = 'NAT', nat_min = 1, nat_max = 1, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2018-44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '44', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7349,43 +8269,51 @@ $1$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The maximum value of "$a$" such that the matrix $\begin{pmatrix} -3 & 0 & -2 \\ 1 & -1 & 0 \\ 0 & a & -2 \end{pmatrix}$ has three linearly independent real...', 'The maximum value of "$a$" such that the matrix $\begin{pmatrix} -3 & 0 & -2 \\ 1 & -1 & 0 \\ 0 & a & -2 \end{pmatrix}$ has three linearly independent real eigenvectors is
-', '**Idea:** three independent real eigenvectors are sure when the three eigenvalues are real and distinct. Find when the characteristic cubic stops having three real roots.
+', '**Answer: (B) $\frac{1}{3\sqrt3}$.**
 
-```example Working
-:::given the matrix with unknown $\given{a}$
-:::find the largest $\find{a}$
-:::step Expand $|\lambda I - A|$ along row 1: $(\lambda + 3)(\lambda + 1)(\lambda + 2) + 2a$.
-$\lambda^3 + 6\lambda^2 + 11\lambda + 6 + 2a = 0$
-:::step Put $\lambda = \mu - 2$ to remove the $\lambda^2$ term.
-$\mu^3 - \mu + 2a = 0$
-:::step The curve $g(\mu) = \mu^3 - \mu$ has its local maximum at $\mu = -\tfrac{1}{\sqrt3}$.
-$g = -\tfrac{1}{3\sqrt3} + \tfrac{1}{\sqrt3} = \tfrac{2}{3\sqrt3}$
-:::step Three real roots of $g(\mu) = -2a$ need $-2a \ge -\tfrac{2}{3\sqrt3}$.
-$a \le \tfrac{1}{3\sqrt3}$
-:::answer $\ans{a = \tfrac{1}{3\sqrt3}}$ (B). Official key: B.
+### The idea
+Three independent real vectors: three real, different eigenvalues. So ask how far the cubic may be lifted before two of its zeros meet.
+
+### This question, step by step
+1. $(\lambda+1)(\lambda+2)(\lambda+3)+2a = 0$
+2. Middle: $\lambda = \mu-2$: $\mu^3-\mu+2a = 0$
+3. Highest hump of $\mu^3-\mu$: $\dfrac{2}{3\sqrt3}$; so $2a \le \dfrac{2}{3\sqrt3}$: $a = \dfrac{1}{3\sqrt3}$. Option **(B)**.
+
+### Why not the others
+- **(A)** forgets the 2 before a. The great trap.
+- **(C)**, **(D)** no.
+
+```watchout
+Exactly at this value two zeros meet, and there are only two vectors. So it is the limit, not quite reached. The official key takes it as the maximum.
 ```
 
-**Fine print:** at exactly $a = \frac{1}{3\sqrt3}$ two eigenvalues become equal, and that matrix has only two independent eigenvectors. For every $a$ a little smaller there are three. The paper''s answer is this boundary value.
+```remember
+**Number of real zeros changes where the curve touches the axis.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate-2015-s1-q36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The maximum value of "$a$" such that the matrix $\begin{pmatrix} -3 & 0 & -2 \\ 1 & -1 & 0 \\ 0 & a & -2 \end{pmatrix}$ has three linearly independent real...'), stem_md = 'The maximum value of "$a$" such that the matrix $\begin{pmatrix} -3 & 0 & -2 \\ 1 & -1 & 0 \\ 0 & a & -2 \end{pmatrix}$ has three linearly independent real eigenvectors is
-', solution_md = '**Idea:** three independent real eigenvectors are sure when the three eigenvalues are real and distinct. Find when the characteristic cubic stops having three real roots.
+', solution_md = '**Answer: (B) $\frac{1}{3\sqrt3}$.**
 
-```example Working
-:::given the matrix with unknown $\given{a}$
-:::find the largest $\find{a}$
-:::step Expand $|\lambda I - A|$ along row 1: $(\lambda + 3)(\lambda + 1)(\lambda + 2) + 2a$.
-$\lambda^3 + 6\lambda^2 + 11\lambda + 6 + 2a = 0$
-:::step Put $\lambda = \mu - 2$ to remove the $\lambda^2$ term.
-$\mu^3 - \mu + 2a = 0$
-:::step The curve $g(\mu) = \mu^3 - \mu$ has its local maximum at $\mu = -\tfrac{1}{\sqrt3}$.
-$g = -\tfrac{1}{3\sqrt3} + \tfrac{1}{\sqrt3} = \tfrac{2}{3\sqrt3}$
-:::step Three real roots of $g(\mu) = -2a$ need $-2a \ge -\tfrac{2}{3\sqrt3}$.
-$a \le \tfrac{1}{3\sqrt3}$
-:::answer $\ans{a = \tfrac{1}{3\sqrt3}}$ (B). Official key: B.
+### The idea
+Three independent real vectors: three real, different eigenvalues. So ask how far the cubic may be lifted before two of its zeros meet.
+
+### This question, step by step
+1. $(\lambda+1)(\lambda+2)(\lambda+3)+2a = 0$
+2. Middle: $\lambda = \mu-2$: $\mu^3-\mu+2a = 0$
+3. Highest hump of $\mu^3-\mu$: $\dfrac{2}{3\sqrt3}$; so $2a \le \dfrac{2}{3\sqrt3}$: $a = \dfrac{1}{3\sqrt3}$. Option **(B)**.
+
+### Why not the others
+- **(A)** forgets the 2 before a. The great trap.
+- **(C)**, **(D)** no.
+
+```watchout
+Exactly at this value two zeros meet, and there are only two vectors. So it is the limit, not quite reached. The official key takes it as the maximum.
 ```
 
-**Fine print:** at exactly $a = \frac{1}{3\sqrt3}$ two eigenvalues become equal, and that matrix has only two independent eigenvectors. For every $a$ a little smaller there are three. The paper''s answer is this boundary value.
+```remember
+**Number of real zeros changes where the curve touches the axis.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s1-q36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q36', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7490,9 +8418,21 @@ Test with $a = 1$: $\begin{bmatrix}1&1\\1&1\end{bmatrix}$ has 2 and 0 ✓
 $$\alpha(\lambda) = |\lambda I - P| = \lambda^3 + \lambda^2 + 2\lambda + 1 = 0$$
 
 If $I$ denotes the identity matrix, then the inverse of matrix $P$ will be
-', '**Idea:** by Cayley-Hamilton, $P$ satisfies its own characteristic equation. See *The Cayley-Hamilton theorem → Worked example 4*.
+', '**Answer: (D) $-(P^2 + P + 2I)$.**
 
-**Steps:** $P^3 + P^2 + 2P + I = 0$, so $P(P^2 + P + 2I) = -I$. Multiply both sides by $P^{-1}$: $P^{-1} = -(P^2 + P + 2I)$. **(D)**.
+### The idea
+The matrix obeys its own equation. Multiply it by $P^{-1}$.
+
+### This question
+$P^2+P+2I+P^{-1} = 0$. Option **(D)**.
+
+### Why not the others
+- **(A)** the sign. The great trap.
+- **(B)**, **(C)** lose the 2.
+
+```remember
+**Each power goes down by one; the last number brings P⁻¹.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2008-5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The characteristic equation of a $(3 \times 3)$ matrix $P$ is defined as $$\alpha(\lambda) = |\lambda I - P| = \lambda^3 + \lambda^2 + 2\lambda + 1 = 0$$ If...'), stem_md = 'The characteristic equation of a $(3 \times 3)$ matrix $P$ is defined as
@@ -7500,9 +8440,21 @@ If $I$ denotes the identity matrix, then the inverse of matrix $P$ will be
 $$\alpha(\lambda) = |\lambda I - P| = \lambda^3 + \lambda^2 + 2\lambda + 1 = 0$$
 
 If $I$ denotes the identity matrix, then the inverse of matrix $P$ will be
-', solution_md = '**Idea:** by Cayley-Hamilton, $P$ satisfies its own characteristic equation. See *The Cayley-Hamilton theorem → Worked example 4*.
+', solution_md = '**Answer: (D) $-(P^2 + P + 2I)$.**
 
-**Steps:** $P^3 + P^2 + 2P + I = 0$, so $P(P^2 + P + 2I) = -I$. Multiply both sides by $P^{-1}$: $P^{-1} = -(P^2 + P + 2I)$. **(D)**.
+### The idea
+The matrix obeys its own equation. Multiply it by $P^{-1}$.
+
+### This question
+$P^2+P+2I+P^{-1} = 0$. Option **(D)**.
+
+### Why not the others
+- **(A)** the sign. The great trap.
+- **(B)**, **(C)** lose the 2.
+
+```remember
+**Each power goes down by one; the last number brings P⁻¹.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2008-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7528,23 +8480,41 @@ If $I$ denotes the identity matrix, then the inverse of matrix $P$ will be
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Given that $A = \begin{bmatrix} -5 & -3 \\ 2 & 0 \end{bmatrix}$ and $I = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$, the value of $A^3$ is', 'Given that $A = \begin{bmatrix} -5 & -3 \\ 2 & 0 \end{bmatrix}$ and $I = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$, the value of $A^3$ is
-', '**Idea:** use the characteristic equation to cut the power down. See *The Cayley-Hamilton theorem → Worked example 2*.
+', '**Answer: (B) $19A + 30I$.**
 
-**Steps:**
-- Characteristic equation: $\lambda^2 - (\text{trace})\lambda + |A| = \lambda^2 + 5\lambda + 6 = 0$. So $A^2 = -5A - 6I$.
-- $A^3 = A \cdot A^2 = -5A^2 - 6A = -5(-5A - 6I) - 6A = 25A + 30I - 6A = 19A + 30I$.
+### The idea
+$A^2 = -5A-6I$. Use it twice.
 
-**(B)**. Official key: B.
+### This question
+$A^3 = -5A^2-6A = 25A+30I-6A = 19A+30I$. Option **(B)**.
+
+### Why not the others
+**(A)**, **(C)**, **(D)** test with λ = −2: $-8 = -38+30$ ✓ only for (B). The great trap: signs.
+
+```remember
+**λ² − (trace)λ + det = 0.**
+```
+
+*Official key: B.*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2012-26', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Given that $A = \begin{bmatrix} -5 & -3 \\ 2 & 0 \end{bmatrix}$ and $I = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$, the value of $A^3$ is'), stem_md = 'Given that $A = \begin{bmatrix} -5 & -3 \\ 2 & 0 \end{bmatrix}$ and $I = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$, the value of $A^3$ is
-', solution_md = '**Idea:** use the characteristic equation to cut the power down. See *The Cayley-Hamilton theorem → Worked example 2*.
+', solution_md = '**Answer: (B) $19A + 30I$.**
 
-**Steps:**
-- Characteristic equation: $\lambda^2 - (\text{trace})\lambda + |A| = \lambda^2 + 5\lambda + 6 = 0$. So $A^2 = -5A - 6I$.
-- $A^3 = A \cdot A^2 = -5A^2 - 6A = -5(-5A - 6I) - 6A = 25A + 30I - 6A = 19A + 30I$.
+### The idea
+$A^2 = -5A-6I$. Use it twice.
 
-**(B)**. Official key: B.
+### This question
+$A^3 = -5A^2-6A = 25A+30I-6A = 19A+30I$. Option **(B)**.
+
+### Why not the others
+**(A)**, **(C)**, **(D)** test with λ = −2: $-8 = -38+30$ ✓ only for (B). The great trap: signs.
+
+```remember
+**λ² − (trace)λ + det = 0.**
+```
+
+*Official key: B.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2012-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '26', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7574,15 +8544,21 @@ If $I$ denotes the identity matrix, then the inverse of matrix $P$ will be
 $$A = \begin{bmatrix} -3 & 2 \\ -1 & 0 \end{bmatrix}$$
 
 $A^9$ equals
-', '**Idea:** any power of a $2 \times 2$ matrix can be written as $\alpha A + \beta I$; the eigenvalues give $\alpha$ and $\beta$. See *The Cayley-Hamilton theorem → Worked example 3*.
+', '**Answer: (A) $511A + 510I$.**
 
-**Steps:**
-- Characteristic equation: $\lambda^2 + 3\lambda + 2 = 0$, so $\lambda = -1, -2$.
-- Write $A^9 = \alpha A + \beta I$. The same equation holds for each eigenvalue: $\lambda^9 = \alpha\lambda + \beta$.
-- $\lambda = -1$: $-1 = -\alpha + \beta$. $\lambda = -2$: $-512 = -2\alpha + \beta$.
-- Subtract: $511 = \alpha$, then $\beta = 510$.
+### The idea
+Any power of a 2 × 2 matrix is $aA+b$. Put in the eigenvalues −1 and −2.
 
-$A^9 = 511A + 510I$: **(A)**.
+### This question, step by step
+1. $-a+b = -1$; $-2a+b = -512$
+2. $a = 511$, $b = 510$. Option **(A)**.
+
+### Why not the others
+**(B)**, **(C)** test with −1: $-309+104 \neq -1$. The great trap is to multiply nine times. **(D)** no.
+
+```remember
+**Test an option with one λ: −511 + 510 = −1 ✓.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2007-79', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Cayley-Hamilton Theorem states that a square matrix satisfies its own characteristic equation. Consider a matrix $$A = \begin{bmatrix} -3 & 2 \\ -1 & 0...'), stem_md = 'Cayley-Hamilton Theorem states that a square matrix satisfies its own characteristic equation. Consider a matrix
@@ -7590,15 +8566,21 @@ $A^9 = 511A + 510I$: **(A)**.
 $$A = \begin{bmatrix} -3 & 2 \\ -1 & 0 \end{bmatrix}$$
 
 $A^9$ equals
-', solution_md = '**Idea:** any power of a $2 \times 2$ matrix can be written as $\alpha A + \beta I$; the eigenvalues give $\alpha$ and $\beta$. See *The Cayley-Hamilton theorem → Worked example 3*.
+', solution_md = '**Answer: (A) $511A + 510I$.**
 
-**Steps:**
-- Characteristic equation: $\lambda^2 + 3\lambda + 2 = 0$, so $\lambda = -1, -2$.
-- Write $A^9 = \alpha A + \beta I$. The same equation holds for each eigenvalue: $\lambda^9 = \alpha\lambda + \beta$.
-- $\lambda = -1$: $-1 = -\alpha + \beta$. $\lambda = -2$: $-512 = -2\alpha + \beta$.
-- Subtract: $511 = \alpha$, then $\beta = 510$.
+### The idea
+Any power of a 2 × 2 matrix is $aA+b$. Put in the eigenvalues −1 and −2.
 
-$A^9 = 511A + 510I$: **(A)**.
+### This question, step by step
+1. $-a+b = -1$; $-2a+b = -512$
+2. $a = 511$, $b = 510$. Option **(A)**.
+
+### Why not the others
+**(B)**, **(C)** test with −1: $-309+104 \neq -1$. The great trap is to multiply nine times. **(D)** no.
+
+```remember
+**Test an option with one λ: −511 + 510 = −1 ✓.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2007-79', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '79', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7628,15 +8610,23 @@ $A^9 = 511A + 510I$: **(A)**.
 The matrix $A$ satisfies the equation $6A^{-1} = A^2 + cA + dI$, where $c$ and $d$ are scalars and $I$ is the identity matrix.
 
 Then $(c + d)$ is equal to
-', '**Idea:** find the characteristic equation, then divide it by $A$. See *The Cayley-Hamilton theorem → Worked example 5*.
+', '**Answer: (A) 5.**
 
-**Steps:**
-- The matrix is block form: eigenvalue 1, and the $2 \times 2$ block $\begin{bmatrix} 4 & -2 \\ 1 & 1 \end{bmatrix}$ gives $\lambda^2 - 5\lambda + 6 = 0$, so $\lambda = 2, 3$.
-- Characteristic equation: $(\lambda - 1)(\lambda - 2)(\lambda - 3) = \lambda^3 - 6\lambda^2 + 11\lambda - 6 = 0$.
-- Cayley-Hamilton: $A^3 - 6A^2 + 11A - 6I = 0$. Multiply by $A^{-1}$: $A^2 - 6A + 11I = 6A^{-1}$.
-- So $c = -6$, $d = 11$ and $c + d = 5$.
+### The idea
+Characteristic equation, times $A^{-1}$.
 
-**(A)**.
+### This question, step by step
+1. Eigenvalues: 1, and from the block (trace 5, det 6): 2, 3
+2. $\lambda^3-6\lambda^2+11\lambda-6 = 0$
+3. $6A^{-1} = A^2-6A+11I$: $-6+11 = 5$. Option **(A)**.
+
+### Why not the others
+- **(B) 17** the sign. The great trap.
+- **(C)**, **(D)** only one of them.
+
+```remember
+**−sum, +pairs, −product.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2022-42', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider a matrix $A = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 4 & -2 \\ 0 & 1 & 1 \end{bmatrix}$. The matrix $A$ satisfies the equation $6A^{-1} = A^2 + cA + dI$,...'), stem_md = 'Consider a matrix $A = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 4 & -2 \\ 0 & 1 & 1 \end{bmatrix}$.
@@ -7644,15 +8634,23 @@ Then $(c + d)$ is equal to
 The matrix $A$ satisfies the equation $6A^{-1} = A^2 + cA + dI$, where $c$ and $d$ are scalars and $I$ is the identity matrix.
 
 Then $(c + d)$ is equal to
-', solution_md = '**Idea:** find the characteristic equation, then divide it by $A$. See *The Cayley-Hamilton theorem → Worked example 5*.
+', solution_md = '**Answer: (A) 5.**
 
-**Steps:**
-- The matrix is block form: eigenvalue 1, and the $2 \times 2$ block $\begin{bmatrix} 4 & -2 \\ 1 & 1 \end{bmatrix}$ gives $\lambda^2 - 5\lambda + 6 = 0$, so $\lambda = 2, 3$.
-- Characteristic equation: $(\lambda - 1)(\lambda - 2)(\lambda - 3) = \lambda^3 - 6\lambda^2 + 11\lambda - 6 = 0$.
-- Cayley-Hamilton: $A^3 - 6A^2 + 11A - 6I = 0$. Multiply by $A^{-1}$: $A^2 - 6A + 11I = 6A^{-1}$.
-- So $c = -6$, $d = 11$ and $c + d = 5$.
+### The idea
+Characteristic equation, times $A^{-1}$.
 
-**(A)**.
+### This question, step by step
+1. Eigenvalues: 1, and from the block (trace 5, det 6): 2, 3
+2. $\lambda^3-6\lambda^2+11\lambda-6 = 0$
+3. $6A^{-1} = A^2-6A+11I$: $-6+11 = 5$. Option **(A)**.
+
+### Why not the others
+- **(B) 17** the sign. The great trap.
+- **(C)**, **(D)** only one of them.
+
+```remember
+**−sum, +pairs, −product.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2022-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '42', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7680,27 +8678,41 @@ Then $(c + d)$ is equal to
     VALUES (subj, tid, 'THEORY', 'Let $x$ and $y$ be two vectors in a 3 dimensional space and $\langle x, y \rangle$ denote their dot product. Then the determinant $$\det \begin{bmatrix}...', 'Let $x$ and $y$ be two vectors in a 3 dimensional space and $\langle x, y \rangle$ denote their dot product. Then the determinant
 
 $$\det \begin{bmatrix} \langle x, x \rangle & \langle x, y \rangle \\ \langle y, x \rangle & \langle y, y \rangle \end{bmatrix}$$
-', '**Idea:** write the determinant with lengths and the angle between the vectors.
+', '**Answer: (B) is positive when $x$ and $y$ are linearly independent.**
 
-**Steps:**
-- $\det = |x|^2|y|^2 - (x \cdot y)^2 = |x|^2|y|^2 - |x|^2|y|^2\cos^2\theta = |x|^2|y|^2\sin^2\theta$.
-- This is never negative. It is zero when $x$ or $y$ is zero or when they are parallel ($\sin\theta = 0$), that is, when they are linearly dependent.
-- When they are linearly independent, $\sin\theta \neq 0$ and the determinant is positive.
+### The idea
+It is $|x|^2|y|^2\sin^2\theta$: the squared area between the two arrows.
 
-**(B)**. (C) and (D) fail for two parallel non-zero vectors such as $x = y$.
+### This question
+Not in one line: area, so positive. Option **(B)**.
+
+### Why not the others
+- **(D)** also zero when parallel. The great trap.
+- **(C)** the same. **(A)** the opposite.
+
+```remember
+**Gram determinant = area².**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-55', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let $x$ and $y$ be two vectors in a 3 dimensional space and $\langle x, y \rangle$ denote their dot product. Then the determinant $$\det \begin{bmatrix}...'), stem_md = 'Let $x$ and $y$ be two vectors in a 3 dimensional space and $\langle x, y \rangle$ denote their dot product. Then the determinant
 
 $$\det \begin{bmatrix} \langle x, x \rangle & \langle x, y \rangle \\ \langle y, x \rangle & \langle y, y \rangle \end{bmatrix}$$
-', solution_md = '**Idea:** write the determinant with lengths and the angle between the vectors.
+', solution_md = '**Answer: (B) is positive when $x$ and $y$ are linearly independent.**
 
-**Steps:**
-- $\det = |x|^2|y|^2 - (x \cdot y)^2 = |x|^2|y|^2 - |x|^2|y|^2\cos^2\theta = |x|^2|y|^2\sin^2\theta$.
-- This is never negative. It is zero when $x$ or $y$ is zero or when they are parallel ($\sin\theta = 0$), that is, when they are linearly dependent.
-- When they are linearly independent, $\sin\theta \neq 0$ and the determinant is positive.
+### The idea
+It is $|x|^2|y|^2\sin^2\theta$: the squared area between the two arrows.
 
-**(B)**. (C) and (D) fail for two parallel non-zero vectors such as $x = y$.
+### This question
+Not in one line: area, so positive. Option **(B)**.
+
+### Why not the others
+- **(D)** also zero when parallel. The great trap.
+- **(C)** the same. **(A)** the opposite.
+
+```remember
+**Gram determinant = area².**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '55', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7726,25 +8738,37 @@ $$\det \begin{bmatrix} \langle x, x \rangle & \langle x, y \rangle \\ \langle y,
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Let $A$ be an $m \times n$ matrix of full rank with $m n$, and $I$ be an identity matrix. Let matrix $A^+ = (A^TA)^{-1}A^T$. Then, which one of the...', 'Let $A$ be an $m \times n$ matrix of full rank with $m > n$, and $I$ be an identity matrix. Let matrix $A^+ = (A^TA)^{-1}A^T$. Then, which one of the following statements is FALSE?
-', '**Idea:** first work out $A^+A$; the rest follows from it. See *Orthogonal matrices, transformations, LU and vectors → Pseudo-inverse*.
+', '**Answer: (D) $AA^+A = A^+$ is the false one.**
 
-**Steps:**
-- $A^+A = (A^TA)^{-1}(A^TA) = I$: (C) true.
-- $AA^+A = A(A^+A) = AI = A$: (A) true, so (D), which says the same product equals $A^+$, is false. (Its sizes do not even match: $A$ is $m \times n$, $A^+$ is $n \times m$.)
-- $(AA^+)^2 = A(A^+A)A^+ = AA^+$: (B) true.
+### The idea
+$A^+A = (A^TA)^{-1}A^TA = I$. The rest follows. And sizes must fit.
 
-The FALSE one is **(D)**.
+### This question
+$AA^+A = A$ (m × n). $A^+$ is n × m: cannot be equal. Option **(D)**.
+
+### Why not the others
+**(A)**, **(B)**, **(C)** are true. The great trap is not to see "FALSE".
+
+```remember
+**Check the sizes first.** (A⁺ gives the least-squares solution.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2008-36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let $A$ be an $m \times n$ matrix of full rank with $m n$, and $I$ be an identity matrix. Let matrix $A^+ = (A^TA)^{-1}A^T$. Then, which one of the...'), stem_md = 'Let $A$ be an $m \times n$ matrix of full rank with $m > n$, and $I$ be an identity matrix. Let matrix $A^+ = (A^TA)^{-1}A^T$. Then, which one of the following statements is FALSE?
-', solution_md = '**Idea:** first work out $A^+A$; the rest follows from it. See *Orthogonal matrices, transformations, LU and vectors → Pseudo-inverse*.
+', solution_md = '**Answer: (D) $AA^+A = A^+$ is the false one.**
 
-**Steps:**
-- $A^+A = (A^TA)^{-1}(A^TA) = I$: (C) true.
-- $AA^+A = A(A^+A) = AI = A$: (A) true, so (D), which says the same product equals $A^+$, is false. (Its sizes do not even match: $A$ is $m \times n$, $A^+$ is $n \times m$.)
-- $(AA^+)^2 = A(A^+A)A^+ = AA^+$: (B) true.
+### The idea
+$A^+A = (A^TA)^{-1}A^TA = I$. The rest follows. And sizes must fit.
 
-The FALSE one is **(D)**.
+### This question
+$AA^+A = A$ (m × n). $A^+$ is n × m: cannot be equal. Option **(D)**.
+
+### Why not the others
+**(A)**, **(B)**, **(C)** are true. The great trap is not to see "FALSE".
+
+```remember
+**Check the sizes first.** (A⁺ gives the least-squares solution.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2008-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '36', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7770,15 +8794,37 @@ The FALSE one is **(D)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Let $P$ be a $2 \times 2$ real orthogonal matrix and $\vec{x}$ is a real vector $[x1 \;\; x2]^T$ with length $\|\vec{x}\| = (x1^2 + x2^2)^{1/2}$. Then,...', 'Let $P$ be a $2 \times 2$ real orthogonal matrix and $\vec{x}$ is a real vector $[x_1 \;\; x_2]^T$ with length $\|\vec{x}\| = (x_1^2 + x_2^2)^{1/2}$. Then, which one of the following statements is correct?
-', '**Idea:** for an orthogonal matrix $P^TP = I$.
+', '**Answer: (B) $\|P\vec{x}\| = \|\vec{x}\|$ for all vectors $\vec{x}$.**
 
-**Steps:** $\|P\vec{x}\|^2 = (P\vec{x})^T(P\vec{x}) = \vec{x}^TP^TP\vec{x} = \vec{x}^T\vec{x} = \|\vec{x}\|^2$. An orthogonal matrix never changes length (it only rotates or reflects). **(B)**.
+### The idea
+Orthogonal = turning or mirroring. Lengths stay.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+**(A)**, **(C)** would stretch or shrink. The great trap: "a matrix always changes length". **(D)** no.
+
+```remember
+**PᵀP = I → length kept.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2008-38', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let $P$ be a $2 \times 2$ real orthogonal matrix and $\vec{x}$ is a real vector $[x1 \;\; x2]^T$ with length $\|\vec{x}\| = (x1^2 + x2^2)^{1/2}$. Then,...'), stem_md = 'Let $P$ be a $2 \times 2$ real orthogonal matrix and $\vec{x}$ is a real vector $[x_1 \;\; x_2]^T$ with length $\|\vec{x}\| = (x_1^2 + x_2^2)^{1/2}$. Then, which one of the following statements is correct?
-', solution_md = '**Idea:** for an orthogonal matrix $P^TP = I$.
+', solution_md = '**Answer: (B) $\|P\vec{x}\| = \|\vec{x}\|$ for all vectors $\vec{x}$.**
 
-**Steps:** $\|P\vec{x}\|^2 = (P\vec{x})^T(P\vec{x}) = \vec{x}^TP^TP\vec{x} = \vec{x}^T\vec{x} = \|\vec{x}\|^2$. An orthogonal matrix never changes length (it only rotates or reflects). **(B)**.
+### The idea
+Orthogonal = turning or mirroring. Lengths stay.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+**(A)**, **(C)** would stretch or shrink. The great trap: "a matrix always changes length". **(D)** no.
+
+```remember
+**PᵀP = I → length kept.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2008-38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '38', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7804,27 +8850,37 @@ The FALSE one is **(D)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The matrix $[A] = \begin{bmatrix} 2 & 1 \\ 4 & -1 \end{bmatrix}$ is decomposed into a product of a lower triangular matrix $[L]$ and an upper triangular...', 'The matrix $[A] = \begin{bmatrix} 2 & 1 \\ 4 & -1 \end{bmatrix}$ is decomposed into a product of a lower triangular matrix $[L]$ and an upper triangular matrix $[U]$. The properly decomposed $[L]$ and $[U]$ matrices respectively are
-', '**Idea:** in the exam, do not decompose: just multiply each pair and see which gives $A$. See *Orthogonal matrices, transformations, LU and vectors → Worked example 5*.
+', '**Answer: (D) $\begin{bmatrix} 2 & 0 \\ 4 & -3 \end{bmatrix}$ and $\begin{bmatrix} 1 & 0.5 \\ 0 & 1 \end{bmatrix}$.**
 
-**Steps:**
-- (A): $LU = \begin{bmatrix} 1 & 1 \\ 4 & 6 \end{bmatrix}$. No.
-- (B): $LU = \begin{bmatrix} 2 & 2 \\ 4 & 3 \end{bmatrix}$. No.
-- (C): $LU = \begin{bmatrix} 2 & 1 \\ 8 & 3 \end{bmatrix}$. No.
-- (D): $LU = \begin{bmatrix} 2 & 1 \\ 4 & 2 - 3 \end{bmatrix} = \begin{bmatrix} 2 & 1 \\ 4 & -1 \end{bmatrix} = A$. Yes.
+### The idea
+Just multiply back.
 
-**(D)** (this is Crout''s form: 1s on the diagonal of $U$).
+### This question
+$2$, $1$; $4$, $2-3 = -1$ ✓. Option **(D)**.
+
+### Why not the others
+- **(B)** gives 2, 2. **(C)** 2, 1, 8. **(A)** 1. The great trap is to decompose by hand: there are several ways.
+
+```remember
+**Given options: multiply, do not divide.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2011-37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The matrix $[A] = \begin{bmatrix} 2 & 1 \\ 4 & -1 \end{bmatrix}$ is decomposed into a product of a lower triangular matrix $[L]$ and an upper triangular...'), stem_md = 'The matrix $[A] = \begin{bmatrix} 2 & 1 \\ 4 & -1 \end{bmatrix}$ is decomposed into a product of a lower triangular matrix $[L]$ and an upper triangular matrix $[U]$. The properly decomposed $[L]$ and $[U]$ matrices respectively are
-', solution_md = '**Idea:** in the exam, do not decompose: just multiply each pair and see which gives $A$. See *Orthogonal matrices, transformations, LU and vectors → Worked example 5*.
+', solution_md = '**Answer: (D) $\begin{bmatrix} 2 & 0 \\ 4 & -3 \end{bmatrix}$ and $\begin{bmatrix} 1 & 0.5 \\ 0 & 1 \end{bmatrix}$.**
 
-**Steps:**
-- (A): $LU = \begin{bmatrix} 1 & 1 \\ 4 & 6 \end{bmatrix}$. No.
-- (B): $LU = \begin{bmatrix} 2 & 2 \\ 4 & 3 \end{bmatrix}$. No.
-- (C): $LU = \begin{bmatrix} 2 & 1 \\ 8 & 3 \end{bmatrix}$. No.
-- (D): $LU = \begin{bmatrix} 2 & 1 \\ 4 & 2 - 3 \end{bmatrix} = \begin{bmatrix} 2 & 1 \\ 4 & -1 \end{bmatrix} = A$. Yes.
+### The idea
+Just multiply back.
 
-**(D)** (this is Crout''s form: 1s on the diagonal of $U$).
+### This question
+$2$, $1$; $4$, $2-3 = -1$ ✓. Option **(D)**.
+
+### Why not the others
+- **(B)** gives 2, 2. **(C)** 2, 1, 8. **(A)** 1. The great trap is to decompose by hand: there are several ways.
+
+```remember
+**Given options: multiply, do not divide.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2011-37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '37', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7850,23 +8906,39 @@ The FALSE one is **(D)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The two vectors $[1, 1, 1]$ and $[1, a, a^2]$, where $a = \left(-\tfrac12 + j\tfrac{\sqrt3}{2}\right)$, are', 'The two vectors $[1, 1, 1]$ and $[1, a, a^2]$, where $a = \left(-\tfrac12 + j\tfrac{\sqrt3}{2}\right)$, are
-', '**Idea:** $a$ is a cube root of unity, so $1 + a + a^2 = 0$.
+', '**Answer: (B) orthogonal.**
 
-**Steps:**
-- Inner product (for complex vectors take the conjugate of the second): $1 + \bar a + \bar a^2 = \overline{1 + a + a^2} = 0$. So they are orthogonal.
-- Length of $[1, 1, 1]$ is $\sqrt3$, not 1, so they are not orthonormal.
+### The idea
+1, a and a² are three arrows in a star, 120° apart: their sum is 0.
 
-**(B)**.
+### This question
+Dot product $1+a+a^2 = 0$. Option **(B)**.
+
+### Why not the others
+- **(A)** length √3, not 1. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**The three phases of a balanced system: sum 0.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2011-38', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The two vectors $[1, 1, 1]$ and $[1, a, a^2]$, where $a = \left(-\tfrac12 + j\tfrac{\sqrt3}{2}\right)$, are'), stem_md = 'The two vectors $[1, 1, 1]$ and $[1, a, a^2]$, where $a = \left(-\tfrac12 + j\tfrac{\sqrt3}{2}\right)$, are
-', solution_md = '**Idea:** $a$ is a cube root of unity, so $1 + a + a^2 = 0$.
+', solution_md = '**Answer: (B) orthogonal.**
 
-**Steps:**
-- Inner product (for complex vectors take the conjugate of the second): $1 + \bar a + \bar a^2 = \overline{1 + a + a^2} = 0$. So they are orthogonal.
-- Length of $[1, 1, 1]$ is $\sqrt3$, not 1, so they are not orthonormal.
+### The idea
+1, a and a² are three arrows in a star, 120° apart: their sum is 0.
 
-**(B)**.
+### This question
+Dot product $1+a+a^2 = 0$. Option **(B)**.
+
+### Why not the others
+- **(A)** length √3, not 1. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**The three phases of a balanced system: sum 0.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2011-38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '38', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7892,27 +8964,43 @@ The FALSE one is **(D)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Let $P = \begin{bmatrix} 3 & 1 \\ 1 & 3 \end{bmatrix}$. Consider the set $S$ of all vectors $\begin{pmatrix} x \\ y \end{pmatrix}$ such that $a^2 + b^2 = 1$...', 'Let $P = \begin{bmatrix} 3 & 1 \\ 1 & 3 \end{bmatrix}$. Consider the set $S$ of all vectors $\begin{pmatrix} x \\ y \end{pmatrix}$ such that $a^2 + b^2 = 1$ where $\begin{pmatrix} a \\ b \end{pmatrix} = P\begin{pmatrix} x \\ y \end{pmatrix}$. Then $S$ is
-', '**Idea:** along an eigenvector $P$ only stretches, by its eigenvalue. See *Orthogonal matrices, transformations, LU and vectors → Worked example 4*.
+', '**Answer: (D) an ellipse with minor axis along $\begin{bmatrix} 1 \\ 1 \end{bmatrix}$.**
 
-**Steps:**
-- Eigenvalues of $P$: 4 along $[1, 1]$ and 2 along $[1, -1]$.
-- A point a distance $r$ along $[1, 1]$ maps to distance $4r$. It lands on the unit circle when $4r = 1$: $r = \tfrac14$.
-- Along $[1, -1]$: $2r = 1$, so $r = \tfrac12$.
-- So $S$ is an ellipse with semi-axes $\tfrac14$ along $[1, 1]$ (the short one) and $\tfrac12$ along $[1, -1]$.
+### The idea
+P stretches by 4 along $[1,1]$ and by 2 along $[1,-1]$. The **result** is a circle. So before, it was shorter where P stretches more.
 
-Minor axis along $[1, 1]$: **(D)**. Official key: D.
+### This question
+Along $[1,1]$: ¼; along $[1,-1]$: ½. Option **(D)**.
+
+### Why not the others
+- **(C)** the picture of a circle instead of its origin. The great trap.
+- **(A)**, **(B)** unequal stretch: no circle.
+
+```remember
+**Backwards: 1/λ.**
+```
+
+*Official key: D.*
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2016-s2-q32', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let $P = \begin{bmatrix} 3 & 1 \\ 1 & 3 \end{bmatrix}$. Consider the set $S$ of all vectors $\begin{pmatrix} x \\ y \end{pmatrix}$ such that $a^2 + b^2 = 1$...'), stem_md = 'Let $P = \begin{bmatrix} 3 & 1 \\ 1 & 3 \end{bmatrix}$. Consider the set $S$ of all vectors $\begin{pmatrix} x \\ y \end{pmatrix}$ such that $a^2 + b^2 = 1$ where $\begin{pmatrix} a \\ b \end{pmatrix} = P\begin{pmatrix} x \\ y \end{pmatrix}$. Then $S$ is
-', solution_md = '**Idea:** along an eigenvector $P$ only stretches, by its eigenvalue. See *Orthogonal matrices, transformations, LU and vectors → Worked example 4*.
+', solution_md = '**Answer: (D) an ellipse with minor axis along $\begin{bmatrix} 1 \\ 1 \end{bmatrix}$.**
 
-**Steps:**
-- Eigenvalues of $P$: 4 along $[1, 1]$ and 2 along $[1, -1]$.
-- A point a distance $r$ along $[1, 1]$ maps to distance $4r$. It lands on the unit circle when $4r = 1$: $r = \tfrac14$.
-- Along $[1, -1]$: $2r = 1$, so $r = \tfrac12$.
-- So $S$ is an ellipse with semi-axes $\tfrac14$ along $[1, 1]$ (the short one) and $\tfrac12$ along $[1, -1]$.
+### The idea
+P stretches by 4 along $[1,1]$ and by 2 along $[1,-1]$. The **result** is a circle. So before, it was shorter where P stretches more.
 
-Minor axis along $[1, 1]$: **(D)**. Official key: D.
+### This question
+Along $[1,1]$: ¼; along $[1,-1]$: ½. Option **(D)**.
+
+### Why not the others
+- **(C)** the picture of a circle instead of its origin. The great trap.
+- **(A)**, **(B)** unequal stretch: no circle.
+
+```remember
+**Backwards: 1/λ.**
+```
+
+*Official key: D.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q32', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7938,19 +9026,39 @@ Minor axis along $[1, 1]$: **(D)**. Official key: D.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'For a given vector $w = [1 \;\; 2 \;\; 3]^T$, the vector normal to the plane defined by $w^Tx = 1$ is', 'For a given vector $w = [1 \;\; 2 \;\; 3]^T$, the vector normal to the plane defined by $w^Tx = 1$ is
-', '**Idea:** the plane $w^Tx = c$ is $x_1 + 2x_2 + 3x_3 = 1$; its normal is the coefficient vector $w$ itself. See *Orthogonal matrices, transformations, LU and vectors → Worked example 2*.
+', '**Answer: (D) $[1 \;\; 2 \;\; 3]^T$.**
 
-**Steps:** take two points on the plane, $x$ and $x''$. Then $w^T(x - x'') = 1 - 1 = 0$, so $w$ is at right angles to every direction inside the plane. **(D)**.
+### The idea
+In the equation of a plane the numbers before x, y, z are its normal.
 
-**Trap:** (A) and (B) are at right angles to $w$, so they lie *along* the plane, not normal to it.
+### This question
+w itself. Option **(D)**.
+
+### Why not the others
+- **(B)** lies **in** the plane ($3-3 = 0$). The great trap.
+- **(A)**, **(C)** no.
+
+```remember
+**ax + by + cz = d: normal (a, b, c).**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2023-11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For a given vector $w = [1 \;\; 2 \;\; 3]^T$, the vector normal to the plane defined by $w^Tx = 1$ is'), stem_md = 'For a given vector $w = [1 \;\; 2 \;\; 3]^T$, the vector normal to the plane defined by $w^Tx = 1$ is
-', solution_md = '**Idea:** the plane $w^Tx = c$ is $x_1 + 2x_2 + 3x_3 = 1$; its normal is the coefficient vector $w$ itself. See *Orthogonal matrices, transformations, LU and vectors → Worked example 2*.
+', solution_md = '**Answer: (D) $[1 \;\; 2 \;\; 3]^T$.**
 
-**Steps:** take two points on the plane, $x$ and $x''$. Then $w^T(x - x'') = 1 - 1 = 0$, so $w$ is at right angles to every direction inside the plane. **(D)**.
+### The idea
+In the equation of a plane the numbers before x, y, z are its normal.
 
-**Trap:** (A) and (B) are at right angles to $w$, so they lie *along* the plane, not normal to it.
+### This question
+w itself. Option **(D)**.
+
+### Why not the others
+- **(B)** lies **in** the plane ($3-3 = 0$). The great trap.
+- **(A)**, **(C)** no.
+
+```remember
+**ax + by + cz = d: normal (a, b, c).**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2023-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7978,29 +9086,41 @@ Minor axis along $[1, 1]$: **(D)**. Official key: D.
     VALUES (subj, tid, 'NUMERICAL', 'In the figure, the vectors $u$ and $v$ are related as: $Au = v$ by a transformation matrix $A$. The correct choice of $A$ is', 'In the figure, the vectors $u$ and $v$ are related as: $Au = v$ by a transformation matrix $A$. The correct choice of $A$ is
 
 ![u goes from the origin to the point (4, 3); v goes from the origin to the point (5, 0).](fig:q-gate2023-24)
-', '**Idea:** just multiply each option by $u = [4, 3]^T$ and look for $[5, 0]^T$. See *Orthogonal matrices, transformations, LU and vectors → Worked example 3*.
+', '**Answer: (A) $\begin{bmatrix} \frac45 & \frac35 \\ -\frac35 & \frac45 \end{bmatrix}$.**
 
-**Steps:**
-- (A): $\left[\tfrac{16}{5} + \tfrac95, \; -\tfrac{12}{5} + \tfrac{12}{5}\right] = [5, 0]$. Yes.
-- (B): $\left[\tfrac{16}{5} - \tfrac95, \; \tfrac{12}{5} + \tfrac{12}{5}\right] = [1.4, 4.8]$. No.
-- (C): second entry $\tfrac{12}{5} + \tfrac{12}{5} \ne 0$. No.
-- (D): $\left[1.4, \; \tfrac{12}{5} - \tfrac{12}{5}\right] = [1.4, 0]$. No.
+### The idea
+Multiply and look for $[5, 0]$.
 
-**(A)**: a clockwise rotation by the angle of $u$ ($\cos\theta = \tfrac45$, $\sin\theta = \tfrac35$).
+### This question
+$\dfrac{16+9}{5} = 5$ ✓; $\dfrac{-12+12}{5} = 0$ ✓. Option **(A)**.
+
+### Why not the others
+- **(B)** turns the other way. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Clockwise turn: minus at the bottom left.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2023-24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the figure, the vectors $u$ and $v$ are related as: $Au = v$ by a transformation matrix $A$. The correct choice of $A$ is'), stem_md = 'In the figure, the vectors $u$ and $v$ are related as: $Au = v$ by a transformation matrix $A$. The correct choice of $A$ is
 
 ![u goes from the origin to the point (4, 3); v goes from the origin to the point (5, 0).](fig:q-gate2023-24)
-', solution_md = '**Idea:** just multiply each option by $u = [4, 3]^T$ and look for $[5, 0]^T$. See *Orthogonal matrices, transformations, LU and vectors → Worked example 3*.
+', solution_md = '**Answer: (A) $\begin{bmatrix} \frac45 & \frac35 \\ -\frac35 & \frac45 \end{bmatrix}$.**
 
-**Steps:**
-- (A): $\left[\tfrac{16}{5} + \tfrac95, \; -\tfrac{12}{5} + \tfrac{12}{5}\right] = [5, 0]$. Yes.
-- (B): $\left[\tfrac{16}{5} - \tfrac95, \; \tfrac{12}{5} + \tfrac{12}{5}\right] = [1.4, 4.8]$. No.
-- (C): second entry $\tfrac{12}{5} + \tfrac{12}{5} \ne 0$. No.
-- (D): $\left[1.4, \; \tfrac{12}{5} - \tfrac{12}{5}\right] = [1.4, 0]$. No.
+### The idea
+Multiply and look for $[5, 0]$.
 
-**(A)**: a clockwise rotation by the angle of $u$ ($\cos\theta = \tfrac45$, $\sin\theta = \tfrac35$).
+### This question
+$\dfrac{16+9}{5} = 5$ ✓; $\dfrac{-12+12}{5} = 0$ ✓. Option **(A)**.
+
+### Why not the others
+- **(B)** turns the other way. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Clockwise turn: minus at the bottom left.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2023-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8038,27 +9158,37 @@ Minor axis along $[1, 1]$: **(D)**. Official key: D.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Let $A$ be an $n \times n$ orthogonal matrix with real entries, whose columns have unit norm. Which of the following statements is/are correct?', 'Let $A$ be an $n \times n$ orthogonal matrix with real entries, whose columns have unit norm. Which of the following statements is/are correct?
-', '**Idea:** everything comes from $A^TA = I$. See *Orthogonal matrices, transformations, LU and vectors*.
+', '**Answer: (A, B, D) all but the third.**
 
-**Steps:**
-- (A): $|A^TA| = |A|^2 = |I| = 1$, so $|A| = \pm1$. True.
-- (D): $(Ax)^T(Ay) = x^TA^TAy = x^Ty$. With $y = x$ this also gives $\|Ax\| = \|x\|$. True.
-- (B): if $Ax = \lambda x$ then $\|x\| = \|Ax\| = |\lambda|\,\|x\|$, so $|\lambda| = 1$. True.
-- (C): the dot product is always kept, so "$\ne$" is false.
+### The idea
+Orthogonal: $A^TA = I$. Turning or mirroring: lengths **and** angles stay.
 
-Answer: **A, B and D**.
+### This question
+$|A|^2 = 1$ ✓. |λ| = 1 ✓. Dot products stay ✓. Options **(A)**, **(B)**, **(D)**.
+
+### Why not the others
+- **(C)** says the dot product changes. The great trap: its first half is true.
+
+```remember
+**(Ax)ᵀ(Ay) = xᵀAᵀAy = xᵀy.**
+```
 ', 'READY', 'MSQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2026-55', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let $A$ be an $n \times n$ orthogonal matrix with real entries, whose columns have unit norm. Which of the following statements is/are correct?'), stem_md = 'Let $A$ be an $n \times n$ orthogonal matrix with real entries, whose columns have unit norm. Which of the following statements is/are correct?
-', solution_md = '**Idea:** everything comes from $A^TA = I$. See *Orthogonal matrices, transformations, LU and vectors*.
+', solution_md = '**Answer: (A, B, D) all but the third.**
 
-**Steps:**
-- (A): $|A^TA| = |A|^2 = |I| = 1$, so $|A| = \pm1$. True.
-- (D): $(Ax)^T(Ay) = x^TA^TAy = x^Ty$. With $y = x$ this also gives $\|Ax\| = \|x\|$. True.
-- (B): if $Ax = \lambda x$ then $\|x\| = \|Ax\| = |\lambda|\,\|x\|$, so $|\lambda| = 1$. True.
-- (C): the dot product is always kept, so "$\ne$" is false.
+### The idea
+Orthogonal: $A^TA = I$. Turning or mirroring: lengths **and** angles stay.
 
-Answer: **A, B and D**.
+### This question
+$|A|^2 = 1$ ✓. |λ| = 1 ✓. Dot products stay ✓. Options **(A)**, **(B)**, **(D)**.
+
+### Why not the others
+- **(C)** says the dot product changes. The great trap: its first half is true.
+
+```remember
+**(Ax)ᵀ(Ay) = xᵀAᵀAy = xᵀy.**
+```
 ', status = 'READY', answer_type = 'MSQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2026-55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '55', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8244,25 +9374,43 @@ Zero when $12x = 48$, so $x = 4$. Option **(A)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Consider $f(x) = \begin{cases} e^x, & x < 1 \\ \ln x + ax^2 + bx, & x \ge 1 \end{cases}$, where $x \in \mathbb{R}$. Which one of the following statements is...', 'Consider $f(x) = \begin{cases} e^x, & x < 1 \\ \ln x + ax^2 + bx, & x \ge 1 \end{cases}$, where $x \in \mathbb{R}$. Which one of the following statements is TRUE?
-', '**Idea:** at the joint, match the values and then the slopes. See *Limits, continuity and differentiability → Worked example 5*.
+', '**Answer: (B) $f(x)$ is differentiable at $x = 1$ for the unique values of $a$ and $b$.**
 
-**Steps:**
-- Values at $x = 1$: $e^1 = \ln 1 + a + b$, so $a + b = e$.
-- Slopes at $x = 1$: $(e^x)'' = e$ and $(\ln x + ax^2 + bx)'' = \tfrac1x + 2ax + b = 1 + 2a + b$. So $2a + b = e - 1$.
-- Subtract: $a = -1$, then $b = e + 1$. One pair only: **(B)**.
+### The idea
+A smooth joint needs two things: same height, same slope.
 
-**Trap:** (C) uses only the continuity condition. Official key: B.
+### This question
+$a+b = e$; $1+2a+b = e$. So $a = -1$, $b = e+1$: just one pair. Option **(B)**.
+
+### Why not the others
+- **(C)** only the height. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**Two conditions, two unknowns: one answer.**
+```
+
+*Official key: B.*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2017_1-26', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider $f(x) = \begin{cases} e^x, & x < 1 \\ \ln x + ax^2 + bx, & x \ge 1 \end{cases}$, where $x \in \mathbb{R}$. Which one of the following statements is...'), stem_md = 'Consider $f(x) = \begin{cases} e^x, & x < 1 \\ \ln x + ax^2 + bx, & x \ge 1 \end{cases}$, where $x \in \mathbb{R}$. Which one of the following statements is TRUE?
-', solution_md = '**Idea:** at the joint, match the values and then the slopes. See *Limits, continuity and differentiability → Worked example 5*.
+', solution_md = '**Answer: (B) $f(x)$ is differentiable at $x = 1$ for the unique values of $a$ and $b$.**
 
-**Steps:**
-- Values at $x = 1$: $e^1 = \ln 1 + a + b$, so $a + b = e$.
-- Slopes at $x = 1$: $(e^x)'' = e$ and $(\ln x + ax^2 + bx)'' = \tfrac1x + 2ax + b = 1 + 2a + b$. So $2a + b = e - 1$.
-- Subtract: $a = -1$, then $b = e + 1$. One pair only: **(B)**.
+### The idea
+A smooth joint needs two things: same height, same slope.
 
-**Trap:** (C) uses only the continuity condition. Official key: B.
+### This question
+$a+b = e$; $1+2a+b = e$. So $a = -1$, $b = e+1$: just one pair. Option **(B)**.
+
+### Why not the others
+- **(C)** only the height. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**Two conditions, two unknowns: one answer.**
+```
+
+*Official key: B.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017_1-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '26', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8290,27 +9438,45 @@ Zero when $12x = 48$, so $x = 4$. Option **(A)**.
     VALUES (subj, tid, 'THEORY', 'Let $g(x) = \begin{cases} -x, & x \le 1 \\ x + 1, & x \ge 1 \end{cases}$ and $f(x) = \begin{cases} 1 - x, & x \le 0 \\ x^2, & x 0 \end{cases}$. Consider the...', 'Let $g(x) = \begin{cases} -x, & x \le 1 \\ x + 1, & x \ge 1 \end{cases}$ and $f(x) = \begin{cases} 1 - x, & x \le 0 \\ x^2, & x > 0 \end{cases}$.
 
 Consider the composition of $f$ and $g$, i.e. $(f \circ g)(x) = f(g(x))$. The number of discontinuities in $(f \circ g)(x)$ present in the interval $(-\infty, 0)$ is:
-', '**Idea:** $f(g(x))$ can only break where the inside $g$ breaks, or where $g(x)$ hits a joint of $f$. See *Limits, continuity and differentiability → Worked example 7*.
+', '**Answer: (A) 0.**
 
-**Steps:**
-- For $x < 0$: $g(x) = -x$, which is continuous and **positive**.
-- So $f(g(x))$ always uses the piece $x^2$: $f(g(x)) = (-x)^2 = x^2$, a smooth function.
-- The joint of $f$ (input 0) is never reached, and $g$ has no break for $x < 0$. Number of discontinuities: **0 (A)**.
+### The idea
+Only $x < 0$ is asked. There $g(x) = -x$ is positive: so f is always used as x².
 
-Official key: A.
+### This question
+$f(g(x)) = x^2$: smooth. 0 breaks. Option **(A)**.
+
+### Why not the others
+- **(B)** the joint of f at 0. The great trap: g never gets there for x < 0.
+- **(C)**, **(D)** no.
+
+```remember
+**First the inner function, in the asked interval only.**
+```
+
+*Official key: A.*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2017_2-26', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let $g(x) = \begin{cases} -x, & x \le 1 \\ x + 1, & x \ge 1 \end{cases}$ and $f(x) = \begin{cases} 1 - x, & x \le 0 \\ x^2, & x 0 \end{cases}$. Consider the...'), stem_md = 'Let $g(x) = \begin{cases} -x, & x \le 1 \\ x + 1, & x \ge 1 \end{cases}$ and $f(x) = \begin{cases} 1 - x, & x \le 0 \\ x^2, & x > 0 \end{cases}$.
 
 Consider the composition of $f$ and $g$, i.e. $(f \circ g)(x) = f(g(x))$. The number of discontinuities in $(f \circ g)(x)$ present in the interval $(-\infty, 0)$ is:
-', solution_md = '**Idea:** $f(g(x))$ can only break where the inside $g$ breaks, or where $g(x)$ hits a joint of $f$. See *Limits, continuity and differentiability → Worked example 7*.
+', solution_md = '**Answer: (A) 0.**
 
-**Steps:**
-- For $x < 0$: $g(x) = -x$, which is continuous and **positive**.
-- So $f(g(x))$ always uses the piece $x^2$: $f(g(x)) = (-x)^2 = x^2$, a smooth function.
-- The joint of $f$ (input 0) is never reached, and $g$ has no break for $x < 0$. Number of discontinuities: **0 (A)**.
+### The idea
+Only $x < 0$ is asked. There $g(x) = -x$ is positive: so f is always used as x².
 
-Official key: A.
+### This question
+$f(g(x)) = x^2$: smooth. 0 breaks. Option **(A)**.
+
+### Why not the others
+- **(B)** the joint of f at 0. The great trap: g never gets there for x < 0.
+- **(C)**, **(D)** no.
+
+```remember
+**First the inner function, in the asked interval only.**
+```
+
+*Official key: A.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017_2-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '26', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8336,25 +9502,43 @@ Official key: A.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Let $f$ be a real-valued function of a real variable defined as $f(x) = x^2$ for $x \ge 0$, and $f(x) = -x^2$ for $x < 0$. Which one of the following...', 'Let $f$ be a real-valued function of a real variable defined as $f(x) = x^2$ for $x \ge 0$, and $f(x) = -x^2$ for $x < 0$. Which one of the following statements is true?
-', '**Idea:** this $f$ is $x|x|$. Test $f$, then $f''$, at the joint. See *Limits, continuity and differentiability → Worked example 4*.
+', '**Answer: (D) $f(x)$ is differentiable but its first derivative is not differentiable at $x = 0$.**
 
-**Steps:**
-- Both pieces give 0 at $x = 0$: continuous.
-- Slopes: $(x^2)'' = 2x \to 0$ and $(-x^2)'' = -2x \to 0$. Equal, so $f$ is differentiable and $f''(x) = 2|x|$.
-- $f''(x) = 2|x|$ is continuous but has a corner at 0, so $f''$ is **not differentiable** there: **(D)**.
+### The idea
+f is $x|x|$. Slope: $2|x|$. That has a corner at 0.
 
-Official key: D.
+### This question
+Slope exists and is continuous, but has a corner. Option **(D)**.
+
+### Why not the others
+- **(C)** a corner is continuous. The great trap.
+- **(B)**, **(A)** no.
+
+```remember
+**Corner: continuous, not differentiable.**
+```
+
+*Official key: D.*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2018-11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let $f$ be a real-valued function of a real variable defined as $f(x) = x^2$ for $x \ge 0$, and $f(x) = -x^2$ for $x < 0$. Which one of the following...'), stem_md = 'Let $f$ be a real-valued function of a real variable defined as $f(x) = x^2$ for $x \ge 0$, and $f(x) = -x^2$ for $x < 0$. Which one of the following statements is true?
-', solution_md = '**Idea:** this $f$ is $x|x|$. Test $f$, then $f''$, at the joint. See *Limits, continuity and differentiability → Worked example 4*.
+', solution_md = '**Answer: (D) $f(x)$ is differentiable but its first derivative is not differentiable at $x = 0$.**
 
-**Steps:**
-- Both pieces give 0 at $x = 0$: continuous.
-- Slopes: $(x^2)'' = 2x \to 0$ and $(-x^2)'' = -2x \to 0$. Equal, so $f$ is differentiable and $f''(x) = 2|x|$.
-- $f''(x) = 2|x|$ is continuous but has a corner at 0, so $f''$ is **not differentiable** there: **(D)**.
+### The idea
+f is $x|x|$. Slope: $2|x|$. That has a corner at 0.
 
-Official key: D.
+### This question
+Slope exists and is continuous, but has a corner. Option **(D)**.
+
+### Why not the others
+- **(C)** a corner is continuous. The great trap.
+- **(B)**, **(A)** no.
+
+```remember
+**Corner: continuous, not differentiable.**
+```
+
+*Official key: D.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2018-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8380,25 +9564,39 @@ Official key: D.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Consider the function $f(t) = (\max(0, t))^2$ for $-\infty < t < \infty$, where $\max(a, b)$ denotes the maximum of $a$ and $b$. Which of the following...', 'Consider the function $f(t) = (\max(0, t))^2$ for $-\infty < t < \infty$, where $\max(a, b)$ denotes the maximum of $a$ and $b$. Which of the following statements is/are true?
-', '**Idea:** write it in pieces: $f(t) = 0$ for $t < 0$ and $f(t) = t^2$ for $t \ge 0$. See *Limits, continuity and differentiability → Worked example 5*.
+', '**Answer: (B) $f(t)$ is differentiable and its derivative is continuous.**
 
-**Steps:**
-- Values at 0: both pieces give 0. Slopes at 0: $0$ and $2t = 0$. Equal, so $f$ is differentiable, with $f''(t) = 2\max(0, t)$.
-- $f''(t)$ is $0$ then $2t$: continuous, so (B) is true and (A), (C) are false.
-- $f''$ has slope 0 on the left and 2 on the right at $t = 0$: a corner. So $f''$ is not differentiable and (D) is false.
+### The idea
+Flat until 0, then a parabola: it leaves softly. The slope: 0, then 2t: a bend.
 
-Answer: **B only**.
+### This question
+Slope continuous ✓; bent at 0. Option **(B)**.
+
+### Why not the others
+- **(D)** the slope itself has a corner. The great trap.
+- **(A)**, **(C)** no.
+
+```remember
+**Squaring takes away one corner.**
+```
 ', 'READY', 'MSQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2024-44', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the function $f(t) = (\max(0, t))^2$ for $-\infty < t < \infty$, where $\max(a, b)$ denotes the maximum of $a$ and $b$. Which of the following...'), stem_md = 'Consider the function $f(t) = (\max(0, t))^2$ for $-\infty < t < \infty$, where $\max(a, b)$ denotes the maximum of $a$ and $b$. Which of the following statements is/are true?
-', solution_md = '**Idea:** write it in pieces: $f(t) = 0$ for $t < 0$ and $f(t) = t^2$ for $t \ge 0$. See *Limits, continuity and differentiability → Worked example 5*.
+', solution_md = '**Answer: (B) $f(t)$ is differentiable and its derivative is continuous.**
 
-**Steps:**
-- Values at 0: both pieces give 0. Slopes at 0: $0$ and $2t = 0$. Equal, so $f$ is differentiable, with $f''(t) = 2\max(0, t)$.
-- $f''(t)$ is $0$ then $2t$: continuous, so (B) is true and (A), (C) are false.
-- $f''$ has slope 0 on the left and 2 on the right at $t = 0$: a corner. So $f''$ is not differentiable and (D) is false.
+### The idea
+Flat until 0, then a parabola: it leaves softly. The slope: 0, then 2t: a bend.
 
-Answer: **B only**.
+### This question
+Slope continuous ✓; bent at 0. Option **(B)**.
+
+### Why not the others
+- **(D)** the slope itself has a corner. The great trap.
+- **(A)**, **(C)** no.
+
+```remember
+**Squaring takes away one corner.**
+```
 ', status = 'READY', answer_type = 'MSQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '44', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8428,19 +9626,39 @@ Answer: **B only**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A function $y = 5x^2 + 10x$ is defined over an open interval $x = (1, 2)$. At least at one point in this interval, $\dfrac{dy}{dx}$ is exactly', 'A function $y = 5x^2 + 10x$ is defined over an open interval $x = (1, 2)$. At least at one point in this interval, $\dfrac{dy}{dx}$ is exactly
-', '**Idea:** Lagrange''s mean value theorem. See *Mean value theorems → Worked example 3*.
+', '**Answer: (B) 25.**
 
-**Steps:** $y(1) = 15$, $y(2) = 40$. Chord slope $= \dfrac{40 - 15}{2 - 1} = 25$, so $\dfrac{dy}{dx} = 25$ somewhere in $(1, 2)$. Check: for a quadratic this is at the midpoint, $y''(1.5) = 10(1.5) + 10 = 25$. **(B)**.
+### The idea
+Who drives 25 km in one hour, had exactly 25 km/h on the clock at some moment.
 
-**Trap:** 20 and 30 are only the slopes at the two ends.
+### This question
+$\dfrac{40-15}{1} = 25$. Option **(B)**.
+
+### Why not the others
+- **(A) 20**, **(C) 30** slopes at the ends: the interval is open. The great trap.
+- **(D)** no.
+
+```remember
+**For a parabola it is exactly the middle: x = 1.5 ✓.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-46', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A function $y = 5x^2 + 10x$ is defined over an open interval $x = (1, 2)$. At least at one point in this interval, $\dfrac{dy}{dx}$ is exactly'), stem_md = 'A function $y = 5x^2 + 10x$ is defined over an open interval $x = (1, 2)$. At least at one point in this interval, $\dfrac{dy}{dx}$ is exactly
-', solution_md = '**Idea:** Lagrange''s mean value theorem. See *Mean value theorems → Worked example 3*.
+', solution_md = '**Answer: (B) 25.**
 
-**Steps:** $y(1) = 15$, $y(2) = 40$. Chord slope $= \dfrac{40 - 15}{2 - 1} = 25$, so $\dfrac{dy}{dx} = 25$ somewhere in $(1, 2)$. Check: for a quadratic this is at the midpoint, $y''(1.5) = 10(1.5) + 10 = 25$. **(B)**.
+### The idea
+Who drives 25 km in one hour, had exactly 25 km/h on the clock at some moment.
 
-**Trap:** 20 and 30 are only the slopes at the two ends.
+### This question
+$\dfrac{40-15}{1} = 25$. Option **(B)**.
+
+### Why not the others
+- **(A) 20**, **(C) 30** slopes at the ends: the interval is open. The great trap.
+- **(D)** no.
+
+```remember
+**For a parabola it is exactly the middle: x = 1.5 ✓.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '46', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8466,15 +9684,39 @@ Answer: **B only**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Consider function $f(x) = (x^2 - 4)^2$ where $x$ is a real number. Then the function has', 'Consider function $f(x) = (x^2 - 4)^2$ where $x$ is a real number. Then the function has
-', '**Idea:** find the critical points and test each. See *Maxima and minima → Worked example 7*.
+', '**Answer: (B) only two minima.**
 
-**Steps:** $f''(x) = 4x(x^2 - 4) = 4x(x - 2)(x + 2)$, so $x = -2, 0, 2$. $f(\pm2) = 0$ and $f \ge 0$ always, so $\pm2$ are minima. $f(0) = 16$ is a local maximum. **Two minima (B)**.
+### The idea
+A square is never below 0. It is 0 at x = ±2: two valleys. Between them a hill.
+
+### This question
+Two minima, one maximum. Option **(B)**.
+
+### Why not the others
+- **(C)** three turning points, but the middle is a hill. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**A W. Between two valleys there is always a hill.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2008-34', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider function $f(x) = (x^2 - 4)^2$ where $x$ is a real number. Then the function has'), stem_md = 'Consider function $f(x) = (x^2 - 4)^2$ where $x$ is a real number. Then the function has
-', solution_md = '**Idea:** find the critical points and test each. See *Maxima and minima → Worked example 7*.
+', solution_md = '**Answer: (B) only two minima.**
 
-**Steps:** $f''(x) = 4x(x^2 - 4) = 4x(x - 2)(x + 2)$, so $x = -2, 0, 2$. $f(\pm2) = 0$ and $f \ge 0$ always, so $\pm2$ are minima. $f(0) = 16$ is a local maximum. **Two minima (B)**.
+### The idea
+A square is never below 0. It is 0 at x = ±2: two valleys. Between them a hill.
+
+### This question
+Two minima, one maximum. Option **(B)**.
+
+### Why not the others
+- **(C)** three turning points, but the middle is a hill. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**A W. Between two valleys there is always a hill.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2008-34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '34', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8500,25 +9742,39 @@ Answer: **B only**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A cubic polynomial with real coefficients', 'A cubic polynomial with real coefficients
-', '**Idea:** the derivative of a cubic is a quadratic, and a real cubic always has a real root. See *Maxima and minima* (formula box) and *Algebra toolkit*.
+', '**Answer: (C) cannot have more than two extrema and more than three zero crossings.**
 
-**Steps:**
-- $p''(x)$ is a quadratic, so it has at most 2 roots: **at most two extrema**.
-- A cubic has at most 3 roots: **at most three zero crossings**. So (C) is true.
-- (A) is false: a real cubic always crosses zero at least once. (B) is false: three extrema is impossible. (D) is false: $x^3$ has no extremum but one zero crossing.
+### The idea
+Its slope is a quadratic: at most 2 zeros. Itself: at most 3, at least 1.
 
-**(C)**.
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A)** no extrema: possible ($x^3$), but it always crosses 0 once. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**Degree n: at most n zeros, n − 1 turns.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2009-38', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A cubic polynomial with real coefficients'), stem_md = 'A cubic polynomial with real coefficients
-', solution_md = '**Idea:** the derivative of a cubic is a quadratic, and a real cubic always has a real root. See *Maxima and minima* (formula box) and *Algebra toolkit*.
+', solution_md = '**Answer: (C) cannot have more than two extrema and more than three zero crossings.**
 
-**Steps:**
-- $p''(x)$ is a quadratic, so it has at most 2 roots: **at most two extrema**.
-- A cubic has at most 3 roots: **at most three zero crossings**. So (C) is true.
-- (A) is false: a real cubic always crosses zero at least once. (B) is false: three extrema is impossible. (D) is false: $x^3$ has no extremum but one zero crossing.
+### The idea
+Its slope is a quadratic: at most 2 zeros. Itself: at most 3, at least 1.
 
-**(C)**.
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A)** no extrema: possible ($x^3$), but it always crosses 0 once. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**Degree n: at most n zeros, n − 1 turns.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2009-38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '38', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8544,27 +9800,39 @@ Answer: **B only**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'At $t = 0$, the function $f(t) = \dfrac{\sin t}{t}$ has', 'At $t = 0$, the function $f(t) = \dfrac{\sin t}{t}$ has
-', '**Idea:** take the value at $t = 0$ as the limit, $\lim_{t \to 0}\frac{\sin t}{t} = 1$, and compare with nearby values. See *Limits, continuity and differentiability → Watch out*.
+', '**Answer: (D) a maximum.**
 
-**Steps:**
-- Near 0: $\dfrac{\sin t}{t} \approx 1 - \dfrac{t^2}{6}$ (from $\sin t = t - \frac{t^3}{6} + \dots$).
-- This is less than 1 on both sides, so $t = 0$ is a **maximum** with value 1. Also $f''(0) = 0$ and $f''''(0) = -\tfrac13 < 0$.
+### The idea
+sin t is smaller than t. So the quotient is below 1, and only at 0 it reaches 1.
 
-**(D)**, the answer given in the published keys.
+### This question
+Highest at 0. Option **(D)**.
 
-**Trap:** strictly, the formula alone is not defined at $t = 0$, which is why (B) tempts. The question means the smooth function whose value at 0 is 1.
+### Why not the others
+- **(B)** 0/0: the great trap: the gap is filled by the limit 1.
+- **(A)**, **(C)** no.
+
+```remember
+**The sinc function: hill in the middle, small waves outside.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2010-26', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'At $t = 0$, the function $f(t) = \dfrac{\sin t}{t}$ has'), stem_md = 'At $t = 0$, the function $f(t) = \dfrac{\sin t}{t}$ has
-', solution_md = '**Idea:** take the value at $t = 0$ as the limit, $\lim_{t \to 0}\frac{\sin t}{t} = 1$, and compare with nearby values. See *Limits, continuity and differentiability → Watch out*.
+', solution_md = '**Answer: (D) a maximum.**
 
-**Steps:**
-- Near 0: $\dfrac{\sin t}{t} \approx 1 - \dfrac{t^2}{6}$ (from $\sin t = t - \frac{t^3}{6} + \dots$).
-- This is less than 1 on both sides, so $t = 0$ is a **maximum** with value 1. Also $f''(0) = 0$ and $f''''(0) = -\tfrac13 < 0$.
+### The idea
+sin t is smaller than t. So the quotient is below 1, and only at 0 it reaches 1.
 
-**(D)**, the answer given in the published keys.
+### This question
+Highest at 0. Option **(D)**.
 
-**Trap:** strictly, the formula alone is not defined at $t = 0$, which is why (B) tempts. The question means the smooth function whose value at 0 is 1.
+### Why not the others
+- **(B)** 0/0: the great trap: the gap is filled by the limit 1.
+- **(A)**, **(C)** no.
+
+```remember
+**The sinc function: hill in the middle, small waves outside.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2010-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '26', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8590,15 +9858,39 @@ Answer: **B only**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The function $f(x) = 2x - x^2 + 3$ has', 'The function $f(x) = 2x - x^2 + 3$ has
-', '**Idea:** a downward parabola has a top and no bottom. See *Maxima and minima → Remember*.
+', '**Answer: (C) only a *maxima* at $x = 1$.**
 
-**Steps:** $f''(x) = 2 - 2x = 0$ at $x = 1$, and $f''''(x) = -2 < 0$. One critical point, a maximum ($f(1) = 4$). **(C)**.
+### The idea
+Minus before x²: a hill. One hill, no valley.
+
+### This question
+$2-2x = 0$: x = 1. Option **(C)**.
+
+### Why not the others
+- **(A)**, **(B)** a parabola never has two turns. The great trap.
+- **(D)** upside down.
+
+```remember
+**−x²: frown. +x²: smile.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2011-27', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The function $f(x) = 2x - x^2 + 3$ has'), stem_md = 'The function $f(x) = 2x - x^2 + 3$ has
-', solution_md = '**Idea:** a downward parabola has a top and no bottom. See *Maxima and minima → Remember*.
+', solution_md = '**Answer: (C) only a *maxima* at $x = 1$.**
 
-**Steps:** $f''(x) = 2 - 2x = 0$ at $x = 1$, and $f''''(x) = -2 < 0$. One critical point, a maximum ($f(1) = 4$). **(C)**.
+### The idea
+Minus before x²: a hill. One hill, no valley.
+
+### This question
+$2-2x = 0$: x = 1. Option **(C)**.
+
+### Why not the others
+- **(A)**, **(B)** a parabola never has two turns. The great trap.
+- **(D)** upside down.
+
+```remember
+**−x²: frown. +x²: smile.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2011-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '27', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8624,25 +9916,43 @@ Answer: **B only**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The maximum value of $f(x) = x^3 - 9x^2 + 24x + 5$ in the interval $[1, 6]$ is', 'The maximum value of $f(x) = x^3 - 9x^2 + 24x + 5$ in the interval $[1, 6]$ is
-', '**Idea:** on a closed interval, compare the ends and the turning points. See *Maxima and minima → Worked example 3*.
+', '**Answer: (C) 41.**
 
-**Steps:**
-- $f''(x) = 3x^2 - 18x + 24 = 3(x - 2)(x - 4)$: turning points $x = 2, 4$.
-- $f(1) = 21$, $f(2) = 25$, $f(4) = 21$, $f(6) = 216 - 324 + 144 + 5 = 41$.
-- Largest: **41 (C)**, at the end $x = 6$.
+### The idea
+In a closed interval also look at the **ends**.
 
-**Trap:** 25 is only the local maximum. Official key: C.
+### This question
+Turns at 2 and 4: 25 and 21. Ends: 21 and $216-324+144+5 = 41$. Option **(C)**.
+
+### Why not the others
+- **(B) 25** the hill inside. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**A list: ends and turns. Take the largest.**
+```
+
+*Official key: C.*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2012-27', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The maximum value of $f(x) = x^3 - 9x^2 + 24x + 5$ in the interval $[1, 6]$ is'), stem_md = 'The maximum value of $f(x) = x^3 - 9x^2 + 24x + 5$ in the interval $[1, 6]$ is
-', solution_md = '**Idea:** on a closed interval, compare the ends and the turning points. See *Maxima and minima → Worked example 3*.
+', solution_md = '**Answer: (C) 41.**
 
-**Steps:**
-- $f''(x) = 3x^2 - 18x + 24 = 3(x - 2)(x - 4)$: turning points $x = 2, 4$.
-- $f(1) = 21$, $f(2) = 25$, $f(4) = 21$, $f(6) = 216 - 324 + 144 + 5 = 41$.
-- Largest: **41 (C)**, at the end $x = 6$.
+### The idea
+In a closed interval also look at the **ends**.
 
-**Trap:** 25 is only the local maximum. Official key: C.
+### This question
+Turns at 2 and 4: 25 and 21. Ends: 21 and $216-324+144+5 = 41$. Option **(C)**.
+
+### Why not the others
+- **(B) 25** the hill inside. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**A list: ends and turns. Take the largest.**
+```
+
+*Official key: C.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2012-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '27', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8668,19 +9978,43 @@ Answer: **B only**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Let $f(x) = xe^{-x}$. The maximum value of the function in the interval $(0, \infty)$ is', 'Let $f(x) = xe^{-x}$. The maximum value of the function in the interval $(0, \infty)$ is
-', '**Idea:** set $f'' = 0$ and check the sign change. See *Maxima and minima → Worked example 4*.
+', '**Answer: (A) $e^{-1}$.**
 
-**Steps:** $f''(x) = e^{-x} - xe^{-x} = e^{-x}(1 - x) = 0$ at $x = 1$; $f''$ goes from $+$ to $-$ there. Maximum $f(1) = e^{-1}$. **(A)**.
+### The idea
+x pulls up, $e^{-x}$ pulls down. At the top they are in balance.
 
-Official key: A.
+### This question
+$e^{-x}(1-x) = 0$: x = 1: $e^{-1}$. Option **(A)**.
+
+### Why not the others
+- **(B)** the sign. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**The step answer of a critically damped circuit has this hump.**
+```
+
+*Official key: A.*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2014-s1-q2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $f(x) = xe^{-x}$. The maximum value of the function in the interval $(0, \infty)$ is'), stem_md = 'Let $f(x) = xe^{-x}$. The maximum value of the function in the interval $(0, \infty)$ is
-', solution_md = '**Idea:** set $f'' = 0$ and check the sign change. See *Maxima and minima → Worked example 4*.
+', solution_md = '**Answer: (A) $e^{-1}$.**
 
-**Steps:** $f''(x) = e^{-x} - xe^{-x} = e^{-x}(1 - x) = 0$ at $x = 1$; $f''$ goes from $+$ to $-$ there. Maximum $f(1) = e^{-1}$. **(A)**.
+### The idea
+x pulls up, $e^{-x}$ pulls down. At the top they are in balance.
 
-Official key: A.
+### This question
+$e^{-x}(1-x) = 0$: x = 1: $e^{-1}$. Option **(A)**.
+
+### Why not the others
+- **(B)** the sign. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**The step answer of a critically damped circuit has this hump.**
+```
+
+*Official key: A.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s1-q2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8706,19 +10040,43 @@ Official key: A.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Minimum of the real valued function $f(x) = (x - 1)^{2/3}$ occurs at $x$ equal to', 'Minimum of the real valued function $f(x) = (x - 1)^{2/3}$ occurs at $x$ equal to
-', '**Idea:** a critical point can be where $f''$ does not exist. See *Maxima and minima → Worked example 5*.
+', '**Answer: (C) 1.**
 
-**Steps:** $f(x) = \left((x - 1)^2\right)^{1/3} \ge 0$, and it is 0 only at $x = 1$. There $f''(x) = \tfrac23(x - 1)^{-1/3}$ does not exist (a cusp). Minimum at **$x = 1$ (C)**.
+### The idea
+Something squared, then a cube root: never below 0. It is 0 at x = 1.
 
-Official key: C.
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A)** the great trap: setting the slope to 0 finds nothing; at 1 there is a sharp point without a slope.
+- **(B)**, **(D)** no.
+
+```remember
+**Extrema can also sit where the slope does not exist.**
+```
+
+*Official key: C.*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2014-s2-q3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Minimum of the real valued function $f(x) = (x - 1)^{2/3}$ occurs at $x$ equal to'), stem_md = 'Minimum of the real valued function $f(x) = (x - 1)^{2/3}$ occurs at $x$ equal to
-', solution_md = '**Idea:** a critical point can be where $f''$ does not exist. See *Maxima and minima → Worked example 5*.
+', solution_md = '**Answer: (C) 1.**
 
-**Steps:** $f(x) = \left((x - 1)^2\right)^{1/3} \ge 0$, and it is 0 only at $x = 1$. There $f''(x) = \tfrac23(x - 1)^{-1/3}$ does not exist (a cusp). Minimum at **$x = 1$ (C)**.
+### The idea
+Something squared, then a cube root: never below 0. It is 0 at x = 1.
 
-Official key: C.
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A)** the great trap: setting the slope to 0 finds nothing; at 1 there is a sharp point without a slope.
+- **(B)**, **(D)** no.
+
+```remember
+**Extrema can also sit where the slope does not exist.**
+```
+
+*Official key: C.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s2-q3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q3', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8744,25 +10102,43 @@ Official key: C.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The minimum value of the function $f(x) = x^3 - 3x^2 - 24x + 100$ in the interval $[-3, 3]$ is', 'The minimum value of the function $f(x) = x^3 - 3x^2 - 24x + 100$ in the interval $[-3, 3]$ is
-', '**Idea:** compare the ends and the turning points inside the interval. See *Maxima and minima → Worked example 3*.
+', '**Answer: (B) 28.**
 
-**Steps:**
-- $f''(x) = 3x^2 - 6x - 24 = 3(x - 4)(x + 2)$: turning points $x = 4$ (outside) and $x = -2$ (inside, a maximum).
-- $f(-3) = -27 - 27 + 72 + 100 = 118$, $f(-2) = -8 - 12 + 48 + 100 = 128$, $f(3) = 27 - 27 - 72 + 100 = 28$.
-- Smallest: **28 (B)**, at the end $x = 3$.
+### The idea
+Turns: $3(x-4)(x+2)$: only −2 is inside. Then the ends.
 
-**Trap:** $f(4) = 20$ (option A) is the local minimum, but $x = 4$ is outside $[-3, 3]$. Official key: B.
+### This question
+$f(-2) = 128$; $f(-3) = 118$; $f(3) = 28$. Option **(B)**.
+
+### Why not the others
+- **(A) 20** at x = 4: outside. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**First throw out turns outside the interval.**
+```
+
+*Official key: B.*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2014-s2-q28', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The minimum value of the function $f(x) = x^3 - 3x^2 - 24x + 100$ in the interval $[-3, 3]$ is'), stem_md = 'The minimum value of the function $f(x) = x^3 - 3x^2 - 24x + 100$ in the interval $[-3, 3]$ is
-', solution_md = '**Idea:** compare the ends and the turning points inside the interval. See *Maxima and minima → Worked example 3*.
+', solution_md = '**Answer: (B) 28.**
 
-**Steps:**
-- $f''(x) = 3x^2 - 6x - 24 = 3(x - 4)(x + 2)$: turning points $x = 4$ (outside) and $x = -2$ (inside, a maximum).
-- $f(-3) = -27 - 27 + 72 + 100 = 118$, $f(-2) = -8 - 12 + 48 + 100 = 128$, $f(3) = 27 - 27 - 72 + 100 = 28$.
-- Smallest: **28 (B)**, at the end $x = 3$.
+### The idea
+Turns: $3(x-4)(x+2)$: only −2 is inside. Then the ends.
 
-**Trap:** $f(4) = 20$ (option A) is the local minimum, but $x = 4$ is outside $[-3, 3]$. Official key: B.
+### This question
+$f(-2) = 128$; $f(-3) = 118$; $f(3) = 28$. Option **(B)**.
+
+### Why not the others
+- **(A) 20** at x = 4: outside. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**First throw out turns outside the interval.**
+```
+
+*Official key: B.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s2-q28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q28', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8832,25 +10208,43 @@ Official key: C.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Let $f(x) = 3x^3 - 7x^2 + 5x + 6$. The maximum value of $f(x)$ over the interval $[0, 2]$ is (up to 1 decimal place).', 'Let $f(x) = 3x^3 - 7x^2 + 5x + 6$. The maximum value of $f(x)$ over the interval $[0, 2]$ is _______ (up to 1 decimal place).
-', '**Idea:** compare the ends and the turning points. See *Maxima and minima → Worked example 3*.
+', '**Answer: (C) 12.0.**
 
-**Steps:**
-- $f''(x) = 9x^2 - 14x + 5 = (9x - 5)(x - 1)$: turning points $x = \tfrac59$ and $x = 1$.
-- $f(0) = 6$, $f(\tfrac59) \approx 7.13$ (local max), $f(1) = 7$ (local min), $f(2) = 24 - 28 + 10 + 6 = 12$.
-- Largest: **12.0**, at the end $x = 2$.
+### The idea
+Turns and ends.
 
-**Trap:** 7.13 is only the local maximum. Official key: 11.5 to 12.5.
+### This question
+Turns: 5/9 (7.1) and 1 (7). Ends: 6 and $24-28+10+6 = 12$. Option **(C)**.
+
+### Why not the others
+- **(A) 7.1** the hill. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**The end won again.**
+```
+
+*Official key: 11.5 to 12.5.*
 ', 'READY', 'NAT', 11.5, 12.5, 2, 'OFFICIAL_KEY', 'gate-2018-43', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $f(x) = 3x^3 - 7x^2 + 5x + 6$. The maximum value of $f(x)$ over the interval $[0, 2]$ is (up to 1 decimal place).'), stem_md = 'Let $f(x) = 3x^3 - 7x^2 + 5x + 6$. The maximum value of $f(x)$ over the interval $[0, 2]$ is _______ (up to 1 decimal place).
-', solution_md = '**Idea:** compare the ends and the turning points. See *Maxima and minima → Worked example 3*.
+', solution_md = '**Answer: (C) 12.0.**
 
-**Steps:**
-- $f''(x) = 9x^2 - 14x + 5 = (9x - 5)(x - 1)$: turning points $x = \tfrac59$ and $x = 1$.
-- $f(0) = 6$, $f(\tfrac59) \approx 7.13$ (local max), $f(1) = 7$ (local min), $f(2) = 24 - 28 + 10 + 6 = 12$.
-- Largest: **12.0**, at the end $x = 2$.
+### The idea
+Turns and ends.
 
-**Trap:** 7.13 is only the local maximum. Official key: 11.5 to 12.5.
+### This question
+Turns: 5/9 (7.1) and 1 (7). Ends: 6 and $24-28+10+6 = 12$. Option **(C)**.
+
+### Why not the others
+- **(A) 7.1** the hill. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**The end won again.**
+```
+
+*Official key: 11.5 to 12.5.*
 ', status = 'READY', answer_type = 'NAT', nat_min = 11.5, nat_max = 12.5, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2018-43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '43', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8876,19 +10270,43 @@ Official key: C.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'For real numbers, $x$ and $y$, with $y = 3x^2 + 3x + 1$, the maximum and minimum value of $y$ for $x \in [-2, 0]$ are respectively, .', 'For real numbers, $x$ and $y$, with $y = 3x^2 + 3x + 1$, the maximum and minimum value of $y$ for $x \in [-2, 0]$ are respectively, ______.
-', '**Idea:** an upward parabola: the minimum is at the vertex (if inside), the maximum at an end. See *Maxima and minima → Worked example 3*.
+', '**Answer: (A) 7 and 1/4.**
 
-**Steps:** $y'' = 6x + 3 = 0$ at $x = -\tfrac12$ (inside): $y = \tfrac34 - \tfrac32 + 1 = \tfrac14$. Ends: $y(-2) = 12 - 6 + 1 = 7$, $y(0) = 1$. Max 7, min $\tfrac14$: **(A)**.
+### The idea
+A smile: lowest at its bottom, highest at the end farther away.
 
-Official key: A.
+### This question
+Bottom at −½: $\tfrac34-\tfrac32+1 = \tfrac14$. At −2: 7. Option **(A)**.
+
+### Why not the others
+- **(B)** only the two ends. The great trap.
+- **(C)** the x values. **(D)** no.
+
+```remember
+**Bottom at −b/2a.**
+```
+
+*Official key: A.*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2020-26', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For real numbers, $x$ and $y$, with $y = 3x^2 + 3x + 1$, the maximum and minimum value of $y$ for $x \in [-2, 0]$ are respectively, .'), stem_md = 'For real numbers, $x$ and $y$, with $y = 3x^2 + 3x + 1$, the maximum and minimum value of $y$ for $x \in [-2, 0]$ are respectively, ______.
-', solution_md = '**Idea:** an upward parabola: the minimum is at the vertex (if inside), the maximum at an end. See *Maxima and minima → Worked example 3*.
+', solution_md = '**Answer: (A) 7 and 1/4.**
 
-**Steps:** $y'' = 6x + 3 = 0$ at $x = -\tfrac12$ (inside): $y = \tfrac34 - \tfrac32 + 1 = \tfrac14$. Ends: $y(-2) = 12 - 6 + 1 = 7$, $y(0) = 1$. Max 7, min $\tfrac14$: **(A)**.
+### The idea
+A smile: lowest at its bottom, highest at the end farther away.
 
-Official key: A.
+### This question
+Bottom at −½: $\tfrac34-\tfrac32+1 = \tfrac14$. At −2: 7. Option **(A)**.
+
+### Why not the others
+- **(B)** only the two ends. The great trap.
+- **(C)** the x values. **(D)** no.
+
+```remember
+**Bottom at −b/2a.**
+```
+
+*Official key: A.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2020-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '26', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8914,19 +10332,43 @@ Official key: A.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Let $f(x)$ be a real-valued function such that $f''(x0) = 0$ for some $x0 \in (0, 1)$, and $f''''(x) 0$ for all $x \in (0, 1)$. Then $f(x)$ has', 'Let $f(x)$ be a real-valued function such that $f''(x_0) = 0$ for some $x_0 \in (0, 1)$, and $f''''(x) > 0$ for all $x \in (0, 1)$. Then $f(x)$ has
-', '**Idea:** $f'''' > 0$ means $f''$ only increases, so $f''$ can be zero only once. See *Maxima and minima* (formula box).
+', '**Answer: (C) exactly one local minimum in $(0, 1)$.**
 
-**Steps:** $f''$ is increasing, so it is negative before $x_0$ and positive after: a minimum at $x_0$, and no other critical point. **Exactly one local minimum (C)**.
+### The idea
+f″ > 0: the curve bends upwards all the way, like a bowl. A bowl has one bottom.
 
-Official key: C.
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(D)** between two bottoms it would have to bend down. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**f″ > 0: bowl. f″ < 0: hill.**
+```
+
+*Official key: C.*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2021-3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let $f(x)$ be a real-valued function such that $f''(x0) = 0$ for some $x0 \in (0, 1)$, and $f''''(x) 0$ for all $x \in (0, 1)$. Then $f(x)$ has'), stem_md = 'Let $f(x)$ be a real-valued function such that $f''(x_0) = 0$ for some $x_0 \in (0, 1)$, and $f''''(x) > 0$ for all $x \in (0, 1)$. Then $f(x)$ has
-', solution_md = '**Idea:** $f'''' > 0$ means $f''$ only increases, so $f''$ can be zero only once. See *Maxima and minima* (formula box).
+', solution_md = '**Answer: (C) exactly one local minimum in $(0, 1)$.**
 
-**Steps:** $f''$ is increasing, so it is negative before $x_0$ and positive after: a minimum at $x_0$, and no other critical point. **Exactly one local minimum (C)**.
+### The idea
+f″ > 0: the curve bends upwards all the way, like a bowl. A bowl has one bottom.
 
-Official key: C.
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(D)** between two bottoms it would have to bend down. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**f″ > 0: bowl. f″ < 0: hill.**
+```
+
+*Official key: C.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2021-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '3', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;

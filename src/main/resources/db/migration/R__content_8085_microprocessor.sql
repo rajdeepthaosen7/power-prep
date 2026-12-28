@@ -1321,25 +1321,41 @@ PC = address of the **next** instruction. SP = address of the top of the stack. 
     VALUES (subj, tid, 'THEORY', 'The increasing order of speed of data access for the following devices is (i) Cache Memory (ii) CDROM (iii) Dynamic RAM (iv) Processor Registers (v)...', 'The increasing order of speed of data access for the following devices is
 
 (i) Cache Memory (ii) CDROM (iii) Dynamic RAM (iv) Processor Registers (v) Magnetic Tape
-', '**Idea:** the closer a store is to the processor, the faster it is.
+', '**Answer: (B) (v), (ii), (iii), (i), (iv).**
 
-**Steps:** Slowest to fastest: magnetic tape (v), CD-ROM (ii), dynamic RAM (iii), cache (i), registers (iv). So **(B)**.
+### The idea
+The nearer to the processor, the faster (and smaller and dearer).
 
-**Trap:** (A) puts registers before cache; registers are inside the CPU and are the fastest of all.
+### This question
+Tape, CD, main memory, cache, registers. Option **(B)**.
 
-**Also remember:** cache is made of SRAM, which is faster than DRAM.
+### Why not the others
+- **(A)** cache faster than registers. The great trap.
+- **(D)**, **(C)** no.
+
+```remember
+**Tape has to be wound. The register is inside the hand.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2009-5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The increasing order of speed of data access for the following devices is (i) Cache Memory (ii) CDROM (iii) Dynamic RAM (iv) Processor Registers (v)...'), stem_md = 'The increasing order of speed of data access for the following devices is
 
 (i) Cache Memory (ii) CDROM (iii) Dynamic RAM (iv) Processor Registers (v) Magnetic Tape
-', solution_md = '**Idea:** the closer a store is to the processor, the faster it is.
+', solution_md = '**Answer: (B) (v), (ii), (iii), (i), (iv).**
 
-**Steps:** Slowest to fastest: magnetic tape (v), CD-ROM (ii), dynamic RAM (iii), cache (i), registers (iv). So **(B)**.
+### The idea
+The nearer to the processor, the faster (and smaller and dearer).
 
-**Trap:** (A) puts registers before cache; registers are inside the CPU and are the fastest of all.
+### This question
+Tape, CD, main memory, cache, registers. Option **(B)**.
 
-**Also remember:** cache is made of SRAM, which is faster than DRAM.
+### Why not the others
+- **(A)** cache faster than registers. The great trap.
+- **(D)**, **(C)** no.
+
+```remember
+**Tape has to be wound. The register is inside the hand.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2009-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -1930,13 +1946,21 @@ Example: if 2100H holds 34H and 2101H holds 12H, then HL becomes 1234H.
 ![Rotate right instructions R1 and R2](fig:q-gate2007-82)
 
 Suppose Reg contains the 2''s complement number 11010110. If this number is divided by 2 the answer should be
-', '**Idea:** dividing a signed number by 2 is a shift right that **keeps the sign bit** (arithmetic shift).
+', '**Answer: (D) 11101011.**
 
-**Steps:** 11010110 = −42 (invert and add 1: 00101010 = 42). −42 / 2 = −21. +21 = 00010101, so −21 = 11101011. Same as shifting right with the sign bit 1 copied into D7. **(D)**
+### The idea
+A minus number halved stays minus: so when shifting right, the **sign bit** must come in again from the left.
 
-**Trap:** (A) is a plain logical shift right (a 0 comes in at the top), which turns the number positive.
+### This question
+11010110 = −42; −21 = 11101011. Option **(D)**.
 
-**Also remember:** the next question asks which rotates do this arithmetic shift.
+### Why not the others
+- **(A)** a 0 comes in: positive. The great trap.
+- **(B)**, **(C)** no.
+
+```remember
+**Arithmetic shift: the sign is copied.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-82', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The associated figure shows the two types of rotate right instructions R1, R2 available in a microprocessor where Reg is a 8-bit register and C is the carry...'), stem_md = 'The associated figure shows the two types of rotate right instructions R1, R2 available in a microprocessor where Reg is a 8-bit register and C is the carry bit. The rotate left instructions L1 and L2 are similar except that C now links the most significant bit of Reg instead of the least significant one.
@@ -1944,13 +1968,21 @@ Suppose Reg contains the 2''s complement number 11010110. If this number is divi
 ![Rotate right instructions R1 and R2](fig:q-gate2007-82)
 
 Suppose Reg contains the 2''s complement number 11010110. If this number is divided by 2 the answer should be
-', solution_md = '**Idea:** dividing a signed number by 2 is a shift right that **keeps the sign bit** (arithmetic shift).
+', solution_md = '**Answer: (D) 11101011.**
 
-**Steps:** 11010110 = −42 (invert and add 1: 00101010 = 42). −42 / 2 = −21. +21 = 00010101, so −21 = 11101011. Same as shifting right with the sign bit 1 copied into D7. **(D)**
+### The idea
+A minus number halved stays minus: so when shifting right, the **sign bit** must come in again from the left.
 
-**Trap:** (A) is a plain logical shift right (a 0 comes in at the top), which turns the number positive.
+### This question
+11010110 = −42; −21 = 11101011. Option **(D)**.
 
-**Also remember:** the next question asks which rotates do this arithmetic shift.
+### Why not the others
+- **(A)** a 0 comes in: positive. The great trap.
+- **(B)**, **(C)** no.
+
+```remember
+**Arithmetic shift: the sign is copied.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-82', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '82', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -2002,13 +2034,23 @@ Suppose Reg contains the 2''s complement number 11010110. If this number is divi
 ![Rotate right instructions R1 and R2](fig:q-gate2007-82-s)
 
 Such a division can be correctly performed by the following set of operations
-', '**Idea:** to copy the sign bit into D7 on a shift right, first get the sign bit into C, then rotate right through C (R1).
+', '**Answer: (A) L2, R2, R1.**
 
-**Steps:** Reg = 11010110. L2 (rotate left, D7 copied into C): Reg = 10101101, C = 1. R2 (rotate right, D0 copied into C) puts Reg back: 11010110, C = 1. R1 (rotate right through C): C = 1 enters D7, Reg = **11101011**, the right answer. **(A)**
+### The idea
+The sign has to get into the carry first, and then through the carry into the top place.
 
-**Trap:** (B) ends with R2, which brings D0 (0) into D7 and gives 01101011. (D) starts with R1, so whatever was in C before enters D7.
+### This question, step by step
+1. L2: turn left, sign into C
+2. R2: back again; C stays 1 here (last bit moved = sign)
+3. R1: through C: the sign comes in at the top. Option **(A)**.
 
-**Also remember:** on the 8085, R1 is RAR and R2 is RRC; L1 is RAL and L2 is RLC.
+### Why not the others
+- **(B)** ends with the plain rotate. The great trap.
+- **(C)**, **(D)** the sign never comes into C at the right moment.
+
+```remember
+**R1: 9 bits round. R2: 8 bits round.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2007-83', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The associated figure shows the two types of rotate right instructions R1, R2 available in a microprocessor where Reg is a 8-bit register and C is the carry...'), stem_md = 'The associated figure shows the two types of rotate right instructions R1, R2 available in a microprocessor where Reg is a 8-bit register and C is the carry bit. The rotate left instructions L1 and L2 are similar except that C now links the most significant bit of Reg instead of the least significant one.
@@ -2016,13 +2058,23 @@ Such a division can be correctly performed by the following set of operations
 ![Rotate right instructions R1 and R2](fig:q-gate2007-82-s)
 
 Such a division can be correctly performed by the following set of operations
-', solution_md = '**Idea:** to copy the sign bit into D7 on a shift right, first get the sign bit into C, then rotate right through C (R1).
+', solution_md = '**Answer: (A) L2, R2, R1.**
 
-**Steps:** Reg = 11010110. L2 (rotate left, D7 copied into C): Reg = 10101101, C = 1. R2 (rotate right, D0 copied into C) puts Reg back: 11010110, C = 1. R1 (rotate right through C): C = 1 enters D7, Reg = **11101011**, the right answer. **(A)**
+### The idea
+The sign has to get into the carry first, and then through the carry into the top place.
 
-**Trap:** (B) ends with R2, which brings D0 (0) into D7 and gives 01101011. (D) starts with R1, so whatever was in C before enters D7.
+### This question, step by step
+1. L2: turn left, sign into C
+2. R2: back again; C stays 1 here (last bit moved = sign)
+3. R1: through C: the sign comes in at the top. Option **(A)**.
 
-**Also remember:** on the 8085, R1 is RAR and R2 is RRC; L1 is RAL and L2 is RLC.
+### Why not the others
+- **(B)** ends with the plain rotate. The great trap.
+- **(C)**, **(D)** the sign never comes into C at the right moment.
+
+```remember
+**R1: 9 bits round. R2: 8 bits round.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2007-83', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '83', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -2082,13 +2134,24 @@ MOV R0, +0x60
 MOV R1, +0x46
 ADD R0, R1
 ```
-', '**Idea:** add the two bytes, then read each flag from the result.
+', '**Answer: (B) 2.**
 
-**Steps:** 60H + 46H = A6H = 1010 0110. No carry out of bit 7 (96 + 70 = 166 < 256): C = 0. Low digits 0 + 6 = 6, no carry from bit 3: A = 0. Two positive numbers gave a result with D7 = 1: O = 1. A6H has four 1s (even), and here even means P = 0. [CAOP] = 0010 = **2**.
+### The idea
+Add, then ask each flag its own question.
 
-**Trap:** this P is 0 for even, the opposite of the 8085''s parity flag; reading it the 8085 way gives 0011 = 3.
+### This question, step by step
+1. 60H + 46H = A6H = 1010 0110
+2. C: over 255? No: 0. A: 0 + 6 over 15? No: 0
+3. O: 96 + 70 = 166 over 127: yes: 1. P: four ones: even: 0
+4. 0010 = 2. Option **(B)**.
 
-**Also remember:** overflow can happen only when both numbers have the same sign.
+### Why not the others
+- **(A)** overlooks the overflow. The great trap: plus and plus gave "minus".
+- **(C)**, **(D)** no.
+
+```remember
+**Carry: unsigned too big. Overflow: signed too big.**
+```
 ', 'READY', 'NAT', 2, 2, 2, 'UNVERIFIED', 'gate-2023-57', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a given 8-bit general purpose micro-controller there are following flags. C-Carry, A-Auxiliary Carry, O-Overflow flag, P-Parity (0 for even, 1 for odd)...'), stem_md = 'In a given 8-bit general purpose micro-controller there are following flags.
@@ -2104,13 +2167,24 @@ MOV R0, +0x60
 MOV R1, +0x46
 ADD R0, R1
 ```
-', solution_md = '**Idea:** add the two bytes, then read each flag from the result.
+', solution_md = '**Answer: (B) 2.**
 
-**Steps:** 60H + 46H = A6H = 1010 0110. No carry out of bit 7 (96 + 70 = 166 < 256): C = 0. Low digits 0 + 6 = 6, no carry from bit 3: A = 0. Two positive numbers gave a result with D7 = 1: O = 1. A6H has four 1s (even), and here even means P = 0. [CAOP] = 0010 = **2**.
+### The idea
+Add, then ask each flag its own question.
 
-**Trap:** this P is 0 for even, the opposite of the 8085''s parity flag; reading it the 8085 way gives 0011 = 3.
+### This question, step by step
+1. 60H + 46H = A6H = 1010 0110
+2. C: over 255? No: 0. A: 0 + 6 over 15? No: 0
+3. O: 96 + 70 = 166 over 127: yes: 1. P: four ones: even: 0
+4. 0010 = 2. Option **(B)**.
 
-**Also remember:** overflow can happen only when both numbers have the same sign.
+### Why not the others
+- **(A)** overlooks the overflow. The great trap: plus and plus gave "minus".
+- **(C)**, **(D)** no.
+
+```remember
+**Carry: unsigned too big. Overflow: signed too big.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 2, nat_max = 2, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2023-57', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '57', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -2143,13 +2217,21 @@ XTHL
 PUSH D
 JMP FC70H
 ```
-', '**Idea:** each PUSH takes SP down by 2; XTHL and JMP leave SP alone.
+', '**Answer: (B) 9FFDH.**
 
-**Steps:** A001H → PUSH PSW → 9FFFH → XTHL (no change) → PUSH D → **9FFDH** → JMP (no change). **(B)**
+### The idea
+Each PUSH lays down two bytes: two places down. XTHL only swaps, JMP does not touch the stack.
 
-**Trap:** (D) counts XTHL as a push; (C) makes the stack grow upwards.
+### This question
+A001 → 9FFF → 9FFD. Option **(B)**.
 
-**Also remember:** in the paper this was a fill-in-the-blank; the four options are ours.
+### Why not the others
+- **(A)** only one PUSH. **(D)** counts XTHL. The great traps.
+- **(C)** upwards.
+
+```remember
+**A000 − 1 = 9FFF. The stack grows downwards.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1994-4-16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The stack pointer of a microprocessor is at A001. At the end of execution of following instructions, the value of stack pointer is . PUSH PSW XTHL PUSH D...'), stem_md = 'The stack pointer of a microprocessor is at A001. At the end of execution of following instructions, the value of stack pointer is ______.
@@ -2160,13 +2242,21 @@ XTHL
 PUSH D
 JMP FC70H
 ```
-', solution_md = '**Idea:** each PUSH takes SP down by 2; XTHL and JMP leave SP alone.
+', solution_md = '**Answer: (B) 9FFDH.**
 
-**Steps:** A001H → PUSH PSW → 9FFFH → XTHL (no change) → PUSH D → **9FFDH** → JMP (no change). **(B)**
+### The idea
+Each PUSH lays down two bytes: two places down. XTHL only swaps, JMP does not touch the stack.
 
-**Trap:** (D) counts XTHL as a push; (C) makes the stack grow upwards.
+### This question
+A001 → 9FFF → 9FFD. Option **(B)**.
 
-**Also remember:** in the paper this was a fill-in-the-blank; the four options are ours.
+### Why not the others
+- **(A)** only one PUSH. **(D)** counts XTHL. The great traps.
+- **(C)** upwards.
+
+```remember
+**A000 − 1 = 9FFF. The stack grows downwards.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1994-4-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '4.16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -2204,13 +2294,21 @@ BACK: NOP
 ```
 
 The number of times that the operation NOP will be executed is equal to
-', '**Idea:** trace A and CY on each pass; the loop stops when RLC moves a 1 into CY.
+', '**Answer: (C) 3.**
 
-**Steps:** Pass 1: 10H + 10H = 20H, RLC → 40H, CY = 0. Pass 2: 50H, RLC → A0H, CY = 0. Pass 3: B0H = 1011 0000, RLC → 61H, **CY = 1**, so the loop ends. NOP ran **3** times. **(C)**
+### The idea
+Add 10H, then double. Go on until the doubling runs over.
 
-**Trap:** stopping one pass early because A0H already "looks big"; only bit D7 before RLC matters.
+### This question
+10 → 20 → **40** → 50 → **A0** → B0 → over: carry. Third round ends. Option **(C)**.
 
-**Also remember:** RLC copies D7 into both D0 and CY.
+### Why not the others
+- **(B)** counts only the jumps back. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**RLC: times 2, if the top bit is 0.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2001-2-20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An Intel 8085 processor is executing the program given below. MVI A, 10H MVI B, 10H BACK: NOP ADD B RLC JNC BACK HLT The number of times that the operation...'), stem_md = 'An Intel 8085 processor is executing the program given below.
@@ -2226,13 +2324,21 @@ BACK: NOP
 ```
 
 The number of times that the operation NOP will be executed is equal to
-', solution_md = '**Idea:** trace A and CY on each pass; the loop stops when RLC moves a 1 into CY.
+', solution_md = '**Answer: (C) 3.**
 
-**Steps:** Pass 1: 10H + 10H = 20H, RLC → 40H, CY = 0. Pass 2: 50H, RLC → A0H, CY = 0. Pass 3: B0H = 1011 0000, RLC → 61H, **CY = 1**, so the loop ends. NOP ran **3** times. **(C)**
+### The idea
+Add 10H, then double. Go on until the doubling runs over.
 
-**Trap:** stopping one pass early because A0H already "looks big"; only bit D7 before RLC matters.
+### This question
+10 → 20 → **40** → 50 → **A0** → B0 → over: carry. Third round ends. Option **(C)**.
 
-**Also remember:** RLC copies D7 into both D0 and CY.
+### Why not the others
+- **(B)** counts only the jumps back. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**RLC: times 2, if the top bit is 0.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2001-2-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '2.20', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -2271,13 +2377,21 @@ XOR A
 ```
 
 On completion of the execution of the program, the result of addition is found
-', '**Idea:** INR L is an 8-bit increment of L only; it does not carry into H.
+', '**Answer: (C) at the memory address 1F00.**
 
-**Steps:** HL = 1FFEH. First INR L → 1FFFH. Second INR L: L = FFH + 1 = 00H, H stays 1FH, so HL = **1F00H**, and MOV M, A stores the sum there. The last line (XOR A, i.e. XRA A) clears A, so the sum is no longer in A. **(C)**
+### The idea
+INR L raises only L, 8 bits. FF + 1 = 00, and H does not notice.
 
-**Trap:** (D) 2000H is what INX H would give.
+### This question
+1FFE → 1FFF → 1F**00**. Option **(C)**.
 
-**Also remember:** INX/DCX change the whole pair and no flags; INR/DCR change one register and all flags except CY.
+### Why not the others
+- **(D) 2000** that would be INX H. The great trap.
+- **(A)** XOR A empties A. **(B)** no.
+
+```remember
+**INR: 8 bits. INX: 16 bits.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2003-70', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The following program is written for an 8085 microprocessor to add two bytes located at memory addresses 1FFE and 1FFF LXI H, 1FFE MOV B, M INR L MOV A, M...'), stem_md = 'The following program is written for an 8085 microprocessor to add two bytes located at memory addresses 1FFE and 1FFF
@@ -2294,13 +2408,21 @@ XOR A
 ```
 
 On completion of the execution of the program, the result of addition is found
-', solution_md = '**Idea:** INR L is an 8-bit increment of L only; it does not carry into H.
+', solution_md = '**Answer: (C) at the memory address 1F00.**
 
-**Steps:** HL = 1FFEH. First INR L → 1FFFH. Second INR L: L = FFH + 1 = 00H, H stays 1FH, so HL = **1F00H**, and MOV M, A stores the sum there. The last line (XOR A, i.e. XRA A) clears A, so the sum is no longer in A. **(C)**
+### The idea
+INR L raises only L, 8 bits. FF + 1 = 00, and H does not notice.
 
-**Trap:** (D) 2000H is what INX H would give.
+### This question
+1FFE → 1FFF → 1F**00**. Option **(C)**.
 
-**Also remember:** INX/DCX change the whole pair and no flags; INR/DCR change one register and all flags except CY.
+### Why not the others
+- **(D) 2000** that would be INX H. The great trap.
+- **(A)** XOR A empties A. **(B)** no.
+
+```remember
+**INR: 8 bits. INX: 16 bits.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2003-70', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '70', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -2337,13 +2459,21 @@ LOOP:  DCR L
 ```
 
 How many times DCR L instruction will be executed?
-', '**Idea:** L is loaded only once; after it reaches 0, each new inner run counts 256 (0 → FFH → … → 0).
+', '**Answer: (D) 65279.**
 
-**Steps:** First inner run: 255. H then goes 255 → 254, and 254 more inner runs follow, each 256 long: 254 × 256 = 65024. Total = 255 + 65024 = **65279**. **(D)**
+### The idea
+L is loaded only once. After its first run it stands at 0, and then counts a full round: 256.
 
-**Trap:** (C) 255 × 255 assumes L is reloaded with 255 every time.
+### This question
+$255+254\cdot256 = 65279$. Option **(D)**.
 
-**Also remember:** a count of 00H in a DCR/JNZ loop gives 256 passes.
+### Why not the others
+- **(C) 65025** = 255 · 255: as if L were loaded anew. The great trap.
+- **(B)**, **(A)** no.
+
+```remember
+**0 − 1 = FF: starting from 0 means 256 rounds.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2006-63', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A software delay subroutine is written as given below: DELAY: MVI H, 255D MVI L, 255D LOOP: DCR L JNZ LOOP DCR H JNZ LOOP How many times DCR L instruction...'), stem_md = 'A software delay subroutine is written as given below:
@@ -2358,13 +2488,21 @@ LOOP:  DCR L
 ```
 
 How many times DCR L instruction will be executed?
-', solution_md = '**Idea:** L is loaded only once; after it reaches 0, each new inner run counts 256 (0 → FFH → … → 0).
+', solution_md = '**Answer: (D) 65279.**
 
-**Steps:** First inner run: 255. H then goes 255 → 254, and 254 more inner runs follow, each 256 long: 254 × 256 = 65024. Total = 255 + 65024 = **65279**. **(D)**
+### The idea
+L is loaded only once. After its first run it stands at 0, and then counts a full round: 256.
 
-**Trap:** (C) 255 × 255 assumes L is reloaded with 255 every time.
+### This question
+$255+254\cdot256 = 65279$. Option **(D)**.
 
-**Also remember:** a count of 00H in a DCR/JNZ loop gives 256 passes.
+### Why not the others
+- **(C) 65025** = 255 · 255: as if L were loaded anew. The great trap.
+- **(B)**, **(A)** no.
+
+```remember
+**0 − 1 = FF: starting from 0 means 256 rounds.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2006-63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '63', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -2390,23 +2528,39 @@ How many times DCR L instruction will be executed?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In an 8085 A microprocessor based system, it is desired to increment the contents of memory location whose address is available in (D,E) register pair and...', 'In an 8085 A microprocessor based system, it is desired to increment the contents of memory location whose address is available in (D,E) register pair and store the result in same location. The sequence of instructions is
-', '**Idea:** M always means the memory at HL, so the address must first be moved from DE into HL.
+', '**Answer: (A) XCHG, INR M.**
 
-**Steps:** XCHG swaps DE and HL, so HL now holds the address. INR M adds 1 to that memory byte and leaves it there. **(A)**
+### The idea
+M always means "the memory at HL". So bring the address from DE to HL first.
 
-**Trap:** INX H increments the address, not the data; (D) does INR M before HL holds the address.
+### This question
+XCHG swaps, INR M adds 1 in place. Option **(A)**.
 
-**Also remember:** XCHG is a 1-byte, 4-T-state swap of DE and HL.
+### Why not the others
+- **(B) INX H** raises the address, not the content. The great trap.
+- **(D)** wrong order. **(C)** no.
+
+```remember
+**INR M: the content. INX H: the address.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2006-64', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In an 8085 A microprocessor based system, it is desired to increment the contents of memory location whose address is available in (D,E) register pair and...'), stem_md = 'In an 8085 A microprocessor based system, it is desired to increment the contents of memory location whose address is available in (D,E) register pair and store the result in same location. The sequence of instructions is
-', solution_md = '**Idea:** M always means the memory at HL, so the address must first be moved from DE into HL.
+', solution_md = '**Answer: (A) XCHG, INR M.**
 
-**Steps:** XCHG swaps DE and HL, so HL now holds the address. INR M adds 1 to that memory byte and leaves it there. **(A)**
+### The idea
+M always means "the memory at HL". So bring the address from DE to HL first.
 
-**Trap:** INX H increments the address, not the data; (D) does INR M before HL holds the address.
+### This question
+XCHG swaps, INR M adds 1 in place. Option **(A)**.
 
-**Also remember:** XCHG is a 1-byte, 4-T-state swap of DE and HL.
+### Why not the others
+- **(B) INX H** raises the address, not the content. The great trap.
+- **(D)** wrong order. **(C)** no.
+
+```remember
+**INR M: the content. INX H: the address.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2006-64', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '64', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -2449,13 +2603,21 @@ The contents of stack pointer (SP), program counter (PC) and (H,L) are 2700H, 21
 ```
 
 the contents of (SP) and (PC) at the end of execution will be
-', '**Idea:** DAD SP adds SP to HL; PCHL copies HL into PC. Neither touches memory or SP.
+', '**Answer: (B) (PC) = 2700H, (SP) = 2700H.**
 
-**Steps:** HL = 0000H + 2700H = 2700H. PCHL: PC = 2700H. SP is unchanged at 2700H. **(B)**
+### The idea
+DAD SP adds the stack pointer''s **value** to HL. It does not read the memory.
 
-**Trap:** the memory table is a distraction; (C) treats DAD SP or PCHL as if they popped the stack.
+### This question
+HL = 2700H; PCHL jumps there. SP stays. Option **(B)**.
 
-**Also remember:** SPHL is the one that changes SP (SP ← HL).
+### Why not the others
+- **(D) 2A02** adds memory contents, like a POP. The great trap: the table is bait.
+- **(A)** forgets the jump. **(C)** no.
+
+```remember
+**PCHL = jump to HL.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2008-45', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The contents (in Hexadecimal) of some of the memory locations in an 8085A based system are given below: | Address | Contents | |---|---| | 26FE | 00 | |...'), stem_md = 'The contents (in Hexadecimal) of some of the memory locations in an 8085A based system are given below:
@@ -2476,13 +2638,21 @@ The contents of stack pointer (SP), program counter (PC) and (H,L) are 2700H, 21
 ```
 
 the contents of (SP) and (PC) at the end of execution will be
-', solution_md = '**Idea:** DAD SP adds SP to HL; PCHL copies HL into PC. Neither touches memory or SP.
+', solution_md = '**Answer: (B) (PC) = 2700H, (SP) = 2700H.**
 
-**Steps:** HL = 0000H + 2700H = 2700H. PCHL: PC = 2700H. SP is unchanged at 2700H. **(B)**
+### The idea
+DAD SP adds the stack pointer''s **value** to HL. It does not read the memory.
 
-**Trap:** the memory table is a distraction; (C) treats DAD SP or PCHL as if they popped the stack.
+### This question
+HL = 2700H; PCHL jumps there. SP stays. Option **(B)**.
 
-**Also remember:** SPHL is the one that changes SP (SP ← HL).
+### Why not the others
+- **(D) 2A02** adds memory contents, like a POP. The great trap: the table is bait.
+- **(A)** forgets the jump. **(C)** no.
+
+```remember
+**PCHL = jump to HL.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2008-45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '45', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -2510,25 +2680,47 @@ the contents of (SP) and (PC) at the end of execution will be
     VALUES (subj, tid, 'THEORY', 'When a "CALL Addr" instruction is executed, the CPU carries out the following sequential operations internally: Note: (R) means content of register R; ((R))...', 'When a "CALL Addr" instruction is executed, the CPU carries out the following sequential operations internally:
 
 Note: (R) means content of register R; ((R)) means content of memory location pointed to by R; PC means Program Counter; SP means Stack Pointer
-', '**Idea:** the return address must be saved on the stack **before** PC is loaded with the new address.
+', '**Answer: (D) ((SP)) ← (PC); (SP) incremented; (PC) ← Addr.**
 
-**Steps:** In (A), (B) and (C), PC is overwritten with Addr first, so the return address is lost. Only (D) saves PC first, moves SP, and then jumps. **(D)**
+### The idea
+First save the way back, then go. Whoever overwrites PC first, has lost the return address.
 
-**Trap:** looking for "decremented": on a real 8085 SP goes **down** (and before each store), but none of the options says so. Judge by the order of the steps.
+### This question
+Only **(D)** saves before it jumps.
 
-**Also remember:** CALL takes SP down by 2 and saves the address of the instruction after the CALL.
+### Why not the others
+**(A)**, **(B)**, **(C)** load PC first. The great trap is to look only at SP.
+
+```watchout
+In the 8085 the stack pointer is **decremented** at a CALL, and before the storing. The paper writes "incremented" in all four options, so choose by the order.
+```
+
+```remember
+**CALL = push PC, then jump. RET = pop PC.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2010-47', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'When a "CALL Addr" instruction is executed, the CPU carries out the following sequential operations internally: Note: (R) means content of register R; ((R))...'), stem_md = 'When a "CALL Addr" instruction is executed, the CPU carries out the following sequential operations internally:
 
 Note: (R) means content of register R; ((R)) means content of memory location pointed to by R; PC means Program Counter; SP means Stack Pointer
-', solution_md = '**Idea:** the return address must be saved on the stack **before** PC is loaded with the new address.
+', solution_md = '**Answer: (D) ((SP)) ← (PC); (SP) incremented; (PC) ← Addr.**
 
-**Steps:** In (A), (B) and (C), PC is overwritten with Addr first, so the return address is lost. Only (D) saves PC first, moves SP, and then jumps. **(D)**
+### The idea
+First save the way back, then go. Whoever overwrites PC first, has lost the return address.
 
-**Trap:** looking for "decremented": on a real 8085 SP goes **down** (and before each store), but none of the options says so. Judge by the order of the steps.
+### This question
+Only **(D)** saves before it jumps.
 
-**Also remember:** CALL takes SP down by 2 and saves the address of the instruction after the CALL.
+### Why not the others
+**(A)**, **(B)**, **(C)** load PC first. The great trap is to look only at SP.
+
+```watchout
+In the 8085 the stack pointer is **decremented** at a CALL, and before the storing. The paper writes "incremented" in all four options, so choose by the order.
+```
+
+```remember
+**CALL = push PC, then jump. RET = pop PC.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2010-47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '47', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -2561,13 +2753,21 @@ LP: CALL SUB
 ```
 
 It is desired that control be returned to LP + DISP + 3 when the RET instruction is executed in the subroutine. The set of instructions that precede the RET instruction in the subroutine are
-', '**Idea:** CALL already saved LP + 3 (CALL is 3 bytes); only DISP has to be added to it.
+', '**Answer: (C) POP H, DAD D, PUSH H.**
 
-**Steps:** POP H: HL = LP + 3. DAD D: HL = LP + 3 + DISP. PUSH H puts it back, and RET goes there. **(C)**
+### The idea
+On the stack lies LP + 3 already (a CALL is 3 bytes long). Take it off, add DISP, put it back.
 
-**Trap:** (B) adds 3 a second time (LP + DISP + 6). (D) changes DE, not the saved address.
+### This question
+Option **(C)**; RET then goes to LP + DISP + 3.
 
-**Also remember:** a subroutine can change its own return address by POP, change, PUSH.
+### Why not the others
+- **(B)** adds another 3. The great trap.
+- **(D)** adds 3, not DISP. **(A)** adds HL to itself.
+
+```remember
+**DAD D: HL + DE → HL.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2011-34', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A portion of the main program to call a subroutine SUB in an 8085 environment is given below. LXI D, DISP LP: CALL SUB It is desired that control be...'), stem_md = 'A portion of the main program to call a subroutine SUB in an 8085 environment is given below.
@@ -2578,13 +2778,21 @@ LP: CALL SUB
 ```
 
 It is desired that control be returned to LP + DISP + 3 when the RET instruction is executed in the subroutine. The set of instructions that precede the RET instruction in the subroutine are
-', solution_md = '**Idea:** CALL already saved LP + 3 (CALL is 3 bytes); only DISP has to be added to it.
+', solution_md = '**Answer: (C) POP H, DAD D, PUSH H.**
 
-**Steps:** POP H: HL = LP + 3. DAD D: HL = LP + 3 + DISP. PUSH H puts it back, and RET goes there. **(C)**
+### The idea
+On the stack lies LP + 3 already (a CALL is 3 bytes long). Take it off, add DISP, put it back.
 
-**Trap:** (B) adds 3 a second time (LP + DISP + 6). (D) changes DE, not the saved address.
+### This question
+Option **(C)**; RET then goes to LP + DISP + 3.
 
-**Also remember:** a subroutine can change its own return address by POP, change, PUSH.
+### Why not the others
+- **(B)** adds another 3. The great trap.
+- **(D)** adds 3, not DISP. **(A)** adds HL to itself.
+
+```remember
+**DAD D: HL + DE → HL.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2011-34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '34', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -2622,13 +2830,21 @@ It is desired that control be returned to LP + DISP + 3 when the RET instruction
 | 200AH | HLT |
 
 At the end of program, register A contains
-', '**Idea:** XRA A clears CY; then RAR runs 4 times (B = 4), rotating through the carry.
+', '**Answer: (A) 60H.**
 
-**Steps:** A = 0000 0011, CY = 0. RAR 1: 0000 0001, CY = 1. RAR 2: 1000 0000, CY = 1. RAR 3: 1100 0000, CY = 0. RAR 4: **0110 0000 = 60H**. **(A)**
+### The idea
+RAR turns through the carry: 9 places in the circle.
 
-**Trap:** (B) 30H treats RAR as a plain rotate (RRC), which does not pass through the carry.
+### This question
+03 (C = 0) → 01 (1) → 80 (1) → C0 (0) → 60. Four rounds: option **(A)**.
 
-**Also remember:** RAR and RAL change only CY among the flags.
+### Why not the others
+- **(B) 30** RRC, without the carry. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**XRA A clears the carry; MVI and DCR leave it alone.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2014-s2-q52', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In an 8085 microprocessor, the following program is executed | Address location | Instruction | |---|---| | 2000H | XRA A | | 2001H | MVI B, 04H | | 2003H |...'), stem_md = 'In an 8085 microprocessor, the following program is executed
@@ -2644,13 +2860,21 @@ At the end of program, register A contains
 | 200AH | HLT |
 
 At the end of program, register A contains
-', solution_md = '**Idea:** XRA A clears CY; then RAR runs 4 times (B = 4), rotating through the carry.
+', solution_md = '**Answer: (A) 60H.**
 
-**Steps:** A = 0000 0011, CY = 0. RAR 1: 0000 0001, CY = 1. RAR 2: 1000 0000, CY = 1. RAR 3: 1100 0000, CY = 0. RAR 4: **0110 0000 = 60H**. **(A)**
+### The idea
+RAR turns through the carry: 9 places in the circle.
 
-**Trap:** (B) 30H treats RAR as a plain rotate (RRC), which does not pass through the carry.
+### This question
+03 (C = 0) → 01 (1) → 80 (1) → C0 (0) → 60. Four rounds: option **(A)**.
 
-**Also remember:** RAR and RAL change only CY among the flags.
+### Why not the others
+- **(B) 30** RRC, without the carry. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**XRA A clears the carry; MVI and DCR leave it alone.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s2-q52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q52', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -2688,13 +2912,21 @@ HLT
 ```
 
 At the end of this program, the memory location 2003H contains the number in decimal (base 10) form ______.
-', '**Idea:** follow HL: the first INX H skips the byte at 2001H.
+', '**Answer: (B) 210.**
 
-**Steps:** HL = 2001H, A = 21H. INX H → 2002H. ADD M: 21H + B1H = D2H. INX H → 2003H. MOV M, A stores D2H there. D2H = 13 × 16 + 2 = **210**.
+### The idea
+Watch HL: the first INX H skips 2001H. So only the second byte is added.
 
-**Trap:** (A) 185 adds 98H (the byte at 2001H), which the program never reads.
+### This question
+21H + B1H = D2H = $13\cdot16+2 = 210$. Option **(B)**.
 
-**Also remember:** hex to decimal: first digit × 16 + second digit.
+### Why not the others
+- **(A) 185** adds the first byte (98H). The great trap.
+- **(C)** both. **(D)** B1H alone.
+
+```remember
+**Trace the pointer first, then the sums.**
+```
 ', 'READY', 'NAT', 210, 210, 2, 'UNVERIFIED', 'gate-2020-54', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An 8085 microprocessor accesses two memory locations (2001H) and (2002H), that contain 8-bit numbers 98H and B1H, respectively. The following program is...'), stem_md = 'An 8085 microprocessor accesses two memory locations (2001H) and (2002H), that contain 8-bit numbers 98H and B1H, respectively. The following program is executed:
@@ -2710,13 +2942,21 @@ HLT
 ```
 
 At the end of this program, the memory location 2003H contains the number in decimal (base 10) form ______.
-', solution_md = '**Idea:** follow HL: the first INX H skips the byte at 2001H.
+', solution_md = '**Answer: (B) 210.**
 
-**Steps:** HL = 2001H, A = 21H. INX H → 2002H. ADD M: 21H + B1H = D2H. INX H → 2003H. MOV M, A stores D2H there. D2H = 13 × 16 + 2 = **210**.
+### The idea
+Watch HL: the first INX H skips 2001H. So only the second byte is added.
 
-**Trap:** (A) 185 adds 98H (the byte at 2001H), which the program never reads.
+### This question
+21H + B1H = D2H = $13\cdot16+2 = 210$. Option **(B)**.
 
-**Also remember:** hex to decimal: first digit × 16 + second digit.
+### Why not the others
+- **(A) 185** adds the first byte (98H). The great trap.
+- **(C)** both. **(D)** B1H alone.
+
+```remember
+**Trace the pointer first, then the sums.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 210, nat_max = 210, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2020-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '54', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3078,23 +3318,39 @@ Plain line: must be **1**. Line with a bubble: must be **0** (the bubble turns i
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which one of the following statements regarding the INT (interrupt) and the BRQ (bus request) pins in a CPU is true?', 'Which one of the following statements regarding the INT (interrupt) and the BRQ (bus request) pins in a CPU is true?
-', '**Idea:** an instruction is never broken by an interrupt, but the bus can be handed over between any two machine cycles.
+', '**Answer: (C) The INT pin is sampled after every instruction cycle, but the BRQ is sampled after every machine cycle.**
 
-**Steps:** INT is checked at the end of each instruction. A bus request (HOLD on the 8085) is checked in every machine cycle, so DMA can start sooner. **(C)**
+### The idea
+An instruction may not be cut in two: the interrupt waits. But the bus can be lent between two machine cycles; the instruction just pauses.
 
-**Trap:** (A) swaps the two.
+### This question
+Option **(C)**.
 
-**Also remember:** the 8085 answers HOLD with HLDA and tri-states its buses.
+### Why not the others
+- **(A)** swapped. The great trap.
+- **(B)**, **(D)** both alike.
+
+```remember
+**DMA waits less than an interrupt.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2007-69', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following statements regarding the INT (interrupt) and the BRQ (bus request) pins in a CPU is true?'), stem_md = 'Which one of the following statements regarding the INT (interrupt) and the BRQ (bus request) pins in a CPU is true?
-', solution_md = '**Idea:** an instruction is never broken by an interrupt, but the bus can be handed over between any two machine cycles.
+', solution_md = '**Answer: (C) The INT pin is sampled after every instruction cycle, but the BRQ is sampled after every machine cycle.**
 
-**Steps:** INT is checked at the end of each instruction. A bus request (HOLD on the 8085) is checked in every machine cycle, so DMA can start sooner. **(C)**
+### The idea
+An instruction may not be cut in two: the interrupt waits. But the bus can be lent between two machine cycles; the instruction just pauses.
 
-**Trap:** (A) swaps the two.
+### This question
+Option **(C)**.
 
-**Also remember:** the 8085 answers HOLD with HLDA and tri-states its buses.
+### Why not the others
+- **(A)** swapped. The great trap.
+- **(B)**, **(D)** both alike.
+
+```remember
+**DMA waits less than an interrupt.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2007-69', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '69', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3190,13 +3446,23 @@ Plain line: must be **1**. Line with a bubble: must be **0** (the bubble turns i
 ![Interfacing circuit](fig:q-gate2014-s1-52)
 
 The interfacing circuit makes use of 3 Line to 8 Line decoder having 3 enable lines $E_1$, $\overline{E_2}$, $\overline{E_3}$. The address of the device is
-', '**Idea:** the device is selected by decoder output 2 with all three enables true.
+', '**Answer: (B) 5000 H.**
 
-**Steps:** Output 2 → I2 I1 I0 = A15 A14 A13 = 010. E1 needs A12 = 1 and A11 = 0. $\overline{E_2}$ = IO/M-bar must be 0, so the device is memory-mapped (16-bit address). Address = 0101 0000 0000 0000 = **5000H**. **(B)**
+### The idea
+Write down what every wire must be: then read off the address.
 
-**Trap:** (A) 50H treats it as an I/O port; (D) reads the select bits in the wrong order (101).
+### This question, step by step
+1. Output 2: A15 A14 A13 = 010
+2. Enable: A12 = 1, A11 = 0
+3. IO/M = 0: memory, so 16 bits: 0101 0000 …: 5000H. Option **(B)**.
 
-**Also remember:** IO/M-bar = 0 for memory operations, 1 for IN/OUT.
+### Why not the others
+- **(A) 50H** an I/O port. The great trap: IO/M must be 0.
+- **(D)**, **(C)** bits in the wrong order.
+
+```remember
+**IO/M low = memory-mapped = 4 hex digits.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2014-s1-q52', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An output device is interfaced with 8-bit microprocessor 8085A. The interfacing circuit is shown in figure The interfacing circuit makes use of 3 Line to 8...'), stem_md = 'An output device is interfaced with 8-bit microprocessor 8085A. The interfacing circuit is shown in figure
@@ -3204,13 +3470,23 @@ The interfacing circuit makes use of 3 Line to 8 Line decoder having 3 enable li
 ![Interfacing circuit](fig:q-gate2014-s1-52)
 
 The interfacing circuit makes use of 3 Line to 8 Line decoder having 3 enable lines $E_1$, $\overline{E_2}$, $\overline{E_3}$. The address of the device is
-', solution_md = '**Idea:** the device is selected by decoder output 2 with all three enables true.
+', solution_md = '**Answer: (B) 5000 H.**
 
-**Steps:** Output 2 → I2 I1 I0 = A15 A14 A13 = 010. E1 needs A12 = 1 and A11 = 0. $\overline{E_2}$ = IO/M-bar must be 0, so the device is memory-mapped (16-bit address). Address = 0101 0000 0000 0000 = **5000H**. **(B)**
+### The idea
+Write down what every wire must be: then read off the address.
 
-**Trap:** (A) 50H treats it as an I/O port; (D) reads the select bits in the wrong order (101).
+### This question, step by step
+1. Output 2: A15 A14 A13 = 010
+2. Enable: A12 = 1, A11 = 0
+3. IO/M = 0: memory, so 16 bits: 0101 0000 …: 5000H. Option **(B)**.
 
-**Also remember:** IO/M-bar = 0 for memory operations, 1 for IN/OUT.
+### Why not the others
+- **(A) 50H** an I/O port. The great trap: IO/M must be 0.
+- **(D)**, **(C)** bits in the wrong order.
+
+```remember
+**IO/M low = memory-mapped = 4 hex digits.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s1-q52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q52', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
