@@ -238,7 +238,8 @@ class JdbcMockTestRepository implements MockTestRepository {
         Map<Integer, MistakeLevel> out = new LinkedHashMap<>();
         jdbc.sql("SELECT ms.question_id, ms.sure_days, " + RetestRule.DUE_SQL + """
                  AS due FROM mistake_state ms WHERE ms.user_id = :uid
-                  AND ms.question_id IN (SELECT question_id FROM test_question WHERE test_id = :tid)""")
+                  AND ms.question_id IN (SELECT question_id FROM test_question WHERE test_id = :tid)
+                  AND ms.question_id NOT IN (SELECT question_id FROM sealed_question)""")
             .param("uid", userId).param("tid", testId).query(Rows.of(Row.class)).list()
             .forEach(r -> out.put(r.questionId(), MistakeLevel.of(r.sureDays(), r.due())));
         return out;

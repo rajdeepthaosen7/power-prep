@@ -17,7 +17,7 @@ class JdbcStudiedMockRepository implements StudiedMockRepository {
 
     /**
      * A question a mock may ask: written, in a chapter, and either a past question of GATE or a state exam
-     * (ESE-only and bank-only ones left out, as on the Office tab, and old current affairs that are over) or one of our own mock questions.
+     * (ESE-only and bank-only ones left out, as on the Office tab, old current affairs that are over and sealed papers) or one of our own mock questions.
      */
     private static final String POOL = """
             WITH src AS (
@@ -32,6 +32,7 @@ class JdbcStudiedMockRepository implements StudiedMockRepository {
                              AND a.self_mark IN ('GUESSED', 'DONT_KNOW')) AS unsure
               FROM question q JOIN topic t ON t.id = q.topic_id LEFT JOIN src ON src.question_id = q.id
               WHERE q.status = 'READY' AND q.stem_md IS NOT NULL AND t.chapter_id IS NOT NULL AND NOT q.news_over
+                AND q.id NOT IN (SELECT question_id FROM sealed_question)
                 AND ((q.origin = 'PYQ' AND coalesce(src.exam, FALSE)) OR q.origin = 'PRACTICE'))
             """;
 
@@ -105,7 +106,8 @@ class JdbcStudiedMockRepository implements StudiedMockRepository {
     /** What can be solved today of the retest list (view mistake_state, RetestRule): Level 1, and Level 2 from the day after. */
     private static final String DUE = """
             FROM mistake_state ms JOIN question q ON q.id = ms.question_id JOIN subject sb ON sb.id = q.subject_id
-            WHERE ms.user_id = :uid AND q.status = 'READY' AND q.stem_md IS NOT NULL AND\s""" + RetestRule.DUE_SQL;
+            WHERE ms.user_id = :uid AND q.status = 'READY' AND q.stem_md IS NOT NULL
+              AND q.id NOT IN (SELECT question_id FROM sealed_question) AND\s""" + RetestRule.DUE_SQL;
     private static final String PAPER_ONE_ONLY = " AND sb.slug NOT IN ('engineering-maths', 'general-studies')";
     /** The last two electrical mocks and APSC papers first, then the latest. */
     private static final String ORDER = " ORDER BY ms.sure_days, ms.priority, ms.last_bad_at DESC, random() LIMIT :length";
@@ -155,7 +157,8 @@ class JdbcStudiedMockRepository implements StudiedMockRepository {
                 WITH pool AS (
                   SELECT q.id, q.topic_id, q.subject_id, q.difficulty, q.answer_type, q.stem_md, (%s) AS explained FROM question q JOIN subject sb ON sb.id = q.subject_id
                   WHERE q.status = 'READY' AND q.stem_md IS NOT NULL AND q.origin = 'PYQ' AND q.topic_id IS NOT NULL
-                    AND q.answer_type IN ('MCQ', 'NAT') AND sb.slug NOT IN ('engineering-maths', 'general-studies')),
+                    AND q.answer_type IN ('MCQ', 'NAT') AND sb.slug NOT IN ('engineering-maths', 'general-studies')
+                    AND q.id NOT IN (SELECT question_id FROM sealed_question)),
                 asked AS (
                   SELECT DISTINCT p.id, p.topic_id, s.id AS source_id, s.kind, s.code, s.year, qs.marks
                   FROM pool p JOIN question_source qs ON qs.question_id = p.id JOIN source s ON s.id = qs.source_id
@@ -223,7 +226,7 @@ class JdbcStudiedMockRepository implements StudiedMockRepository {
                 LEFT JOIN last l ON l.question_id = q.id LEFT JOIN asked ask ON ask.topic_id = q.topic_id
                 LEFT JOIN opts o ON o.question_id = q.id
                 WHERE sb.slug = 'general-studies' AND q.status = 'READY' AND q.stem_md IS NOT NULL AND q.answer_type = 'MCQ'
-                  AND q.origin = 'PYQ' AND NOT q.news_over
+                  AND q.origin = 'PYQ' AND NOT q.news_over AND q.id NOT IN (SELECT question_id FROM sealed_question)
                   AND (src.apsc OR (ask.n > 0 AND o.n = 4 AND length(q.stem_md) <= :longest))""".replace("(%s)", EXPLAINED))
             .param("uid", userId).param("longest", MockCandidate.LONGEST_STEM).query(Rows.of(GsCandidate.class)).list();
     }
