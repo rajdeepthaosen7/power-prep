@@ -23818,33 +23818,45 @@ Pulse number × 50: half wave 50, single-phase bridge 100, 3-phase half wave 150
     VALUES (subj, tid, 'NUMERICAL', 'A single-phase bridge converter is used to charge a battery of 200 V having an internal resistance of 2 Ω as shown in figure. The SCRs are triggered by a...', 'A single-phase bridge converter is used to charge a battery of 200 V having an internal resistance of 2 Ω as shown in figure. The SCRs are triggered by a constant dc signal. If SCR 2 gets open circuited, then what will be the average charging current?
 
 ![A 230 V, 50 Hz source feeds a bridge of four SCRs: SCR1 and SCR2 on top, SCR3 and SCR4 below. The bridge output feeds a 200 V battery (+ at the top) with its internal resistance in series.](fig:q-gate2006-69)
-', '**Idea used:** see *Single-phase full and semi converters → When one thyristor fails open*, Worked example 5, which is this question.
+', '**Answer: (C) 11.9 A.**
 
-1. A constant gate signal makes each SCR fire as soon as it is forward biased: the SCRs act like diodes.
-2. With SCR 2 open, only one half cycle can charge the battery. Current flows while $v_s > 200$ V: from $\theta_1 = \sin^{-1}(200/325.3) = 37.9°$ to $142.1°$.
-3. $I_{avg} = \dfrac{1}{2\pi R}\big[2V_m\cos\theta_1 - E(\pi - 2\theta_1)\big] = \dfrac{513.0 - 363.4}{2\pi\times2} = 11.9$ A.
+### The idea
+Gate always on: the thyristors work like diodes. One of the two paths is broken: only every second half wave charges. And only while the supply is above 200 V.
 
-**Note:** our copy prints the internal resistance as 0.2 Ω, which gives 119 A and fits no option. The options fit 2 Ω, so we have written 2 Ω.
+### This question, step by step
+1. $\sin^{-1}\dfrac{200}{325} = 37.9°$, up to 142.1°
+2. Area: $2\cdot325\cos37.9°-200\cdot1.817 = 150$
+3. ÷ $2\pi\cdot2$: 11.9 A. Option **(C)**.
 
-**Trap:** 23.8 A is the healthy bridge (both halves).
+### Why not the others
+- **(A) 23.8** both paths. The great trap.
+- **(D)** simple mean 207 − 200. **(B)** no.
 
-**Answer: (C) 11.9 A.** *(Our solution.)*
+```remember
+**Half the paths, half the charge.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2006-69', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase bridge converter is used to charge a battery of 200 V having an internal resistance of 2 Ω as shown in figure. The SCRs are triggered by a...'), stem_md = 'A single-phase bridge converter is used to charge a battery of 200 V having an internal resistance of 2 Ω as shown in figure. The SCRs are triggered by a constant dc signal. If SCR 2 gets open circuited, then what will be the average charging current?
 
 ![A 230 V, 50 Hz source feeds a bridge of four SCRs: SCR1 and SCR2 on top, SCR3 and SCR4 below. The bridge output feeds a 200 V battery (+ at the top) with its internal resistance in series.](fig:q-gate2006-69)
-', solution_md = '**Idea used:** see *Single-phase full and semi converters → When one thyristor fails open*, Worked example 5, which is this question.
+', solution_md = '**Answer: (C) 11.9 A.**
 
-1. A constant gate signal makes each SCR fire as soon as it is forward biased: the SCRs act like diodes.
-2. With SCR 2 open, only one half cycle can charge the battery. Current flows while $v_s > 200$ V: from $\theta_1 = \sin^{-1}(200/325.3) = 37.9°$ to $142.1°$.
-3. $I_{avg} = \dfrac{1}{2\pi R}\big[2V_m\cos\theta_1 - E(\pi - 2\theta_1)\big] = \dfrac{513.0 - 363.4}{2\pi\times2} = 11.9$ A.
+### The idea
+Gate always on: the thyristors work like diodes. One of the two paths is broken: only every second half wave charges. And only while the supply is above 200 V.
 
-**Note:** our copy prints the internal resistance as 0.2 Ω, which gives 119 A and fits no option. The options fit 2 Ω, so we have written 2 Ω.
+### This question, step by step
+1. $\sin^{-1}\dfrac{200}{325} = 37.9°$, up to 142.1°
+2. Area: $2\cdot325\cos37.9°-200\cdot1.817 = 150$
+3. ÷ $2\pi\cdot2$: 11.9 A. Option **(C)**.
 
-**Trap:** 23.8 A is the healthy bridge (both halves).
+### Why not the others
+- **(A) 23.8** both paths. The great trap.
+- **(D)** simple mean 207 − 200. **(B)** no.
 
-**Answer: (C) 11.9 A.** *(Our solution.)*
+```remember
+**Half the paths, half the charge.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2006-69', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '69', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24284,29 +24296,41 @@ In a semi-converter the extra diode is not for free-wheeling as such, but to **t
     VALUES (subj, tid, 'THEORY', 'A single-phase half controlled converter shown in the figure is feeding power to highly inductive load. The converter is operating at a firing angle of 60°....', 'A single-phase half controlled converter shown in the figure is feeding power to highly inductive load. The converter is operating at a firing angle of 60°. If the firing pulses are suddenly removed, the steady state voltage ($v_o$) waveform of the converter will become
 
 ![A single-phase bridge fed from vs: two thyristors on top with their cathodes joined to the + output, two diodes at the bottom; the output vo feeds a series R-L load.](fig:q-gate2008-56)
-', '**Idea used:** see *Single-phase full and semi converters → Why an extra free-wheeling diode is still added*, Worked example 9, which is this question.
+', '**Answer: (A) full positive half sines, then zero.**
 
-1. The thyristor that was conducting free-wheels with the diode under it in the negative half, so its current never reaches zero and it never turns off.
-2. In the next positive half it carries on with the other diode: $v_o = v_s$.
-3. In the negative half the load free-wheels: $v_o = 0$.
+### The idea
+A big coil never lets the current die. The thyristor that was just on stays on for ever, without any pulse.
 
-**Trap:** (B) is the normal output at $60°$ with the pulses present.
+### This question
+In its plus half it feeds the load as a diode would: whole half wave from 0. In the minus half the current circles through it and the diode under it: zero. Option **(A)**.
 
-**Answer: (A).** *(Our solution.)* The converter has become an uncontrolled half-wave rectifier.
+### Why not the others
+- **(B)** the normal picture with pulses. The great trap.
+- **(D)** both thyristors. **(C)** negative: never here.
+
+```remember
+**This is *half-waving*:** the reason for an extra freewheeling diode.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2008-56', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A single-phase half controlled converter shown in the figure is feeding power to highly inductive load. The converter is operating at a firing angle of 60°....'), stem_md = 'A single-phase half controlled converter shown in the figure is feeding power to highly inductive load. The converter is operating at a firing angle of 60°. If the firing pulses are suddenly removed, the steady state voltage ($v_o$) waveform of the converter will become
 
 ![A single-phase bridge fed from vs: two thyristors on top with their cathodes joined to the + output, two diodes at the bottom; the output vo feeds a series R-L load.](fig:q-gate2008-56)
-', solution_md = '**Idea used:** see *Single-phase full and semi converters → Why an extra free-wheeling diode is still added*, Worked example 9, which is this question.
+', solution_md = '**Answer: (A) full positive half sines, then zero.**
 
-1. The thyristor that was conducting free-wheels with the diode under it in the negative half, so its current never reaches zero and it never turns off.
-2. In the next positive half it carries on with the other diode: $v_o = v_s$.
-3. In the negative half the load free-wheels: $v_o = 0$.
+### The idea
+A big coil never lets the current die. The thyristor that was just on stays on for ever, without any pulse.
 
-**Trap:** (B) is the normal output at $60°$ with the pulses present.
+### This question
+In its plus half it feeds the load as a diode would: whole half wave from 0. In the minus half the current circles through it and the diode under it: zero. Option **(A)**.
 
-**Answer: (A).** *(Our solution.)* The converter has become an uncontrolled half-wave rectifier.
+### Why not the others
+- **(B)** the normal picture with pulses. The great trap.
+- **(D)** both thyristors. **(C)** negative: never here.
+
+```remember
+**This is *half-waving*:** the reason for an extra freewheeling diode.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2008-56', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '56', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24379,27 +24403,45 @@ In a semi-converter the extra diode is not for free-wheeling as such, but to **t
     VALUES (subj, tid, 'NUMERICAL', 'In the given rectifier, the delay angle of the thyristor T1 measured from the positive going zero crossing of Vs is 30°. If the input voltage Vs is 100...', 'In the given rectifier, the delay angle of the thyristor T1 measured from the positive going zero crossing of Vs is 30°. If the input voltage Vs is 100 sin(100πt) V, the average voltage across R (in Volt) under steady-state is _______.
 
 ![A bridge: thyristor T1 top left and diode D3 top right, pointing up to the top rail; diodes D4 bottom left and D2 bottom right, pointing up from the bottom rail. Vs (+ at the left) is connected between the two leg midpoints. R is across the top and bottom rails, Vo with + at the top.](fig:q-gate2015-s2-43)
-', '**Idea used:** see *Single-phase full and semi converters → Bridges with thyristors and diodes mixed*, Worked example 10, which is this question.
+', '**Answer: (A) 61.5.**
 
-1. $30°$ to $180°$: T1 and D2 conduct, $v_o = v_s$; area $V_m(1 + \cos30°)$.
-2. $0$ to $30°$: no path is on (R load), $v_o = 0$.
-3. $180°$ to $360°$: D3 and D4 conduct by themselves, $v_o = -v_s$; area $2V_m$.
-4. $V_o = \dfrac{V_m}{2\pi}(3 + \cos30°) = \dfrac{100\times3.866}{2\pi} = 61.53$ V.
+### The idea
+Only **one** device is a thyristor. The plus half starts late, the minus half comes whole.
 
-**Answer: 61.5.** *(Official GATE 2015 key: 61 to 62.)*
+### This question, step by step
+1. Plus: $100(1+\cos30°) = 186.6$
+2. Minus: 200
+3. Sum ÷ 2π: 61.5 V. Option **(A)**.
+
+### Why not the others
+- **(B) 59.4** both halves delayed. The great trap.
+- **(D) 63.7** none delayed. **(C)** one half only.
+
+```remember
+**One thyristor, three diodes: (3 + cos α) · V_m/2π.**
+```
 ', 'READY', 'NAT', 61, 62, 2, 'OFFICIAL_KEY', 'gate-2015-s2-43', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the given rectifier, the delay angle of the thyristor T1 measured from the positive going zero crossing of Vs is 30°. If the input voltage Vs is 100...'), stem_md = 'In the given rectifier, the delay angle of the thyristor T1 measured from the positive going zero crossing of Vs is 30°. If the input voltage Vs is 100 sin(100πt) V, the average voltage across R (in Volt) under steady-state is _______.
 
 ![A bridge: thyristor T1 top left and diode D3 top right, pointing up to the top rail; diodes D4 bottom left and D2 bottom right, pointing up from the bottom rail. Vs (+ at the left) is connected between the two leg midpoints. R is across the top and bottom rails, Vo with + at the top.](fig:q-gate2015-s2-43)
-', solution_md = '**Idea used:** see *Single-phase full and semi converters → Bridges with thyristors and diodes mixed*, Worked example 10, which is this question.
+', solution_md = '**Answer: (A) 61.5.**
 
-1. $30°$ to $180°$: T1 and D2 conduct, $v_o = v_s$; area $V_m(1 + \cos30°)$.
-2. $0$ to $30°$: no path is on (R load), $v_o = 0$.
-3. $180°$ to $360°$: D3 and D4 conduct by themselves, $v_o = -v_s$; area $2V_m$.
-4. $V_o = \dfrac{V_m}{2\pi}(3 + \cos30°) = \dfrac{100\times3.866}{2\pi} = 61.53$ V.
+### The idea
+Only **one** device is a thyristor. The plus half starts late, the minus half comes whole.
 
-**Answer: 61.5.** *(Official GATE 2015 key: 61 to 62.)*
+### This question, step by step
+1. Plus: $100(1+\cos30°) = 186.6$
+2. Minus: 200
+3. Sum ÷ 2π: 61.5 V. Option **(A)**.
+
+### Why not the others
+- **(B) 59.4** both halves delayed. The great trap.
+- **(D) 63.7** none delayed. **(C)** one half only.
+
+```remember
+**One thyristor, three diodes: (3 + cos α) · V_m/2π.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 61, nat_max = 62, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s2-43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q43', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24466,25 +24508,43 @@ In a semi-converter the extra diode is not for free-wheeling as such, but to **t
     VALUES (subj, tid, 'NUMERICAL', 'A phase controlled single phase rectifier, supplied by an AC source, feeds power to an R-L-E load as shown in the figure. The rectifier output voltage has...', 'A phase controlled single phase rectifier, supplied by an AC source, feeds power to an R-L-E load as shown in the figure. The rectifier output voltage has an average value given by $V_o = \dfrac{V_m}{2\pi}(3 + \cos\alpha)$, where $V_m = 80\pi$ volts and $\alpha$ is the firing angle. If the power delivered to the lossless battery is 1600 W, $\alpha$ in degree is________ (up to 2 decimal places).
 
 ![An ac source Vm sin(ωt) feeds a rectifier box (thyristor symbol). Its output Vo (+ at the top) feeds 2 Ω, 10 mH and an 80 V battery (+ at the top) in series.](fig:q-gate2018-49)
-', '**Idea used:** see *Single-phase full and semi converters → Bridges with thyristors and diodes mixed*, Worked example 11, which is this question.
+', '**Answer: (A) 90.00.**
 
-1. $I = 1600/80 = 20$ A.
-2. The inductor has no average voltage: $V_o = 80 + 20\times2 = 120$ V.
-3. $40(3 + \cos\alpha) = 120$, so $\cos\alpha = 0$ and $\alpha = 90°$.
+### The idea
+Battery power gives the current, the current gives the voltage, the voltage gives the angle.
 
-**Answer: 90.00.** *(Official GATE 2018 key.)*
+### This question, step by step
+1. $\dfrac{1600}{80} = 20$ A
+2. $80+20\cdot2 = 120$ V
+3. $40(3+\cos\alpha) = 120$: $\cos\alpha = 0$: 90°. Option **(A)**.
+
+### Why not the others
+**(B)**, **(C)**, **(D)** give 140, 100, 148 V. The trap: forgetting the 40 V on the resistor.
+
+```remember
+**In steady state a coil has no mean voltage.**
+```
 ', 'READY', 'NAT', 90, 90, 2, 'OFFICIAL_KEY', 'gate-2018-49', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A phase controlled single phase rectifier, supplied by an AC source, feeds power to an R-L-E load as shown in the figure. The rectifier output voltage has...'), stem_md = 'A phase controlled single phase rectifier, supplied by an AC source, feeds power to an R-L-E load as shown in the figure. The rectifier output voltage has an average value given by $V_o = \dfrac{V_m}{2\pi}(3 + \cos\alpha)$, where $V_m = 80\pi$ volts and $\alpha$ is the firing angle. If the power delivered to the lossless battery is 1600 W, $\alpha$ in degree is________ (up to 2 decimal places).
 
 ![An ac source Vm sin(ωt) feeds a rectifier box (thyristor symbol). Its output Vo (+ at the top) feeds 2 Ω, 10 mH and an 80 V battery (+ at the top) in series.](fig:q-gate2018-49)
-', solution_md = '**Idea used:** see *Single-phase full and semi converters → Bridges with thyristors and diodes mixed*, Worked example 11, which is this question.
+', solution_md = '**Answer: (A) 90.00.**
 
-1. $I = 1600/80 = 20$ A.
-2. The inductor has no average voltage: $V_o = 80 + 20\times2 = 120$ V.
-3. $40(3 + \cos\alpha) = 120$, so $\cos\alpha = 0$ and $\alpha = 90°$.
+### The idea
+Battery power gives the current, the current gives the voltage, the voltage gives the angle.
 
-**Answer: 90.00.** *(Official GATE 2018 key.)*
+### This question, step by step
+1. $\dfrac{1600}{80} = 20$ A
+2. $80+20\cdot2 = 120$ V
+3. $40(3+\cos\alpha) = 120$: $\cos\alpha = 0$: 90°. Option **(A)**.
+
+### Why not the others
+**(B)**, **(C)**, **(D)** give 140, 100, 148 V. The trap: forgetting the 40 V on the resistor.
+
+```remember
+**In steady state a coil has no mean voltage.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 90, nat_max = 90, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2018-49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '49', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24543,33 +24603,49 @@ In a semi-converter the extra diode is not for free-wheeling as such, but to **t
     VALUES (subj, tid, 'NUMERICAL', 'The single phase rectifier consisting of three thyristors T1, T2, T3 and a diode D1 feed power to a 10 A constant current load. T1 and T3 are fired at α =...', 'The single phase rectifier consisting of three thyristors T1, T2, T3 and a diode D1 feed power to a 10 A constant current load. T1 and T3 are fired at α = 60° and T2 is fired at α = 240°. The reference for α is the positive zero crossing of Vin. The average voltage VO across the load in volts is _____ (Round off to 2 decimal places).
 
 ![Vin = 100 sin(100πt) V, + at the left leg''s midpoint, the other end at the right leg''s midpoint. Left leg: T1 on top, T2 below. Right leg: D1 on top, T3 below. All devices point up towards the top rail. A 10 A current source (arrow down) is connected from the top rail to the bottom rail; VO with + at the top.](fig:q-gate2023-58)
-', '**Idea used:** see *Single-phase full and semi converters → Bridges with thyristors and diodes mixed*, Worked example 12, which is this question.
+', '**Answer: (A) 39.79.**
 
-1. $60°$-$180°$: T1, T3 conduct, $v_o = v_{in}$; area $1.5V_m$.
-2. $180°$-$240°$: D1 takes over from T1; D1 and T3 free-wheel, $v_o = 0$.
-3. $240°$-$360°$: T2 and D1 conduct, $v_o = -v_{in}$; area $1.5V_m$.
-4. $0$-$60°$: nothing new fires and there is no free-wheeling path, so T2 and D1 stay on: $v_o = -v_{in}$, negative; area $-0.5V_m$.
-5. $V_O = \dfrac{100\times2.5}{2\pi} = 39.79$ V.
+### The idea
+Follow who conducts, piece by piece. A constant current must always have a way.
 
-**Trap:** leaving out the negative piece from $0$ to $60°$ gives 47.75 V.
+### This question, step by step
+1. 60° to 180°: T1, T3: +1.5
+2. 180° to 240°: D1, T3 in a circle: 0
+3. 240° to 360°: T2, D1: +1.5
+4. 0° to 60°: T2, D1 go on, supply now plus: −0.5
+5. $\dfrac{100\cdot2.5}{2\pi} = 39.8$. Option **(A)**.
 
-**Answer: 39.79.** *(Our solution.)*
+### Why not the others
+- **(B) 47.75** forgets step 4: takes a plain half-controlled bridge. The great trap.
+- **(C)**, **(D)** (full bridge) no.
+
+```remember
+**Freewheeling needs a diode in the right leg. On one side there is, on the other not.**
+```
 ', 'READY', 'NAT', 39.7, 39.9, 3, 'UNVERIFIED', 'gate-2023-58', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The single phase rectifier consisting of three thyristors T1, T2, T3 and a diode D1 feed power to a 10 A constant current load. T1 and T3 are fired at α =...'), stem_md = 'The single phase rectifier consisting of three thyristors T1, T2, T3 and a diode D1 feed power to a 10 A constant current load. T1 and T3 are fired at α = 60° and T2 is fired at α = 240°. The reference for α is the positive zero crossing of Vin. The average voltage VO across the load in volts is _____ (Round off to 2 decimal places).
 
 ![Vin = 100 sin(100πt) V, + at the left leg''s midpoint, the other end at the right leg''s midpoint. Left leg: T1 on top, T2 below. Right leg: D1 on top, T3 below. All devices point up towards the top rail. A 10 A current source (arrow down) is connected from the top rail to the bottom rail; VO with + at the top.](fig:q-gate2023-58)
-', solution_md = '**Idea used:** see *Single-phase full and semi converters → Bridges with thyristors and diodes mixed*, Worked example 12, which is this question.
+', solution_md = '**Answer: (A) 39.79.**
 
-1. $60°$-$180°$: T1, T3 conduct, $v_o = v_{in}$; area $1.5V_m$.
-2. $180°$-$240°$: D1 takes over from T1; D1 and T3 free-wheel, $v_o = 0$.
-3. $240°$-$360°$: T2 and D1 conduct, $v_o = -v_{in}$; area $1.5V_m$.
-4. $0$-$60°$: nothing new fires and there is no free-wheeling path, so T2 and D1 stay on: $v_o = -v_{in}$, negative; area $-0.5V_m$.
-5. $V_O = \dfrac{100\times2.5}{2\pi} = 39.79$ V.
+### The idea
+Follow who conducts, piece by piece. A constant current must always have a way.
 
-**Trap:** leaving out the negative piece from $0$ to $60°$ gives 47.75 V.
+### This question, step by step
+1. 60° to 180°: T1, T3: +1.5
+2. 180° to 240°: D1, T3 in a circle: 0
+3. 240° to 360°: T2, D1: +1.5
+4. 0° to 60°: T2, D1 go on, supply now plus: −0.5
+5. $\dfrac{100\cdot2.5}{2\pi} = 39.8$. Option **(A)**.
 
-**Answer: 39.79.** *(Our solution.)*
+### Why not the others
+- **(B) 47.75** forgets step 4: takes a plain half-controlled bridge. The great trap.
+- **(C)**, **(D)** (full bridge) no.
+
+```remember
+**Freewheeling needs a diode in the right leg. On one side there is, on the other not.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 39.7, nat_max = 39.9, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2023-58', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '58', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24761,27 +24837,39 @@ Option **(A)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A fully controlled natural commutated 3-phase bridge rectifier is operating with a firing angle $\alpha = 30^\circ$. The peak to peak voltage ripple...', 'A fully controlled natural commutated 3-phase bridge rectifier is operating with a firing angle $\alpha = 30^\circ$. The peak to peak voltage ripple expressed as a ratio of the peak output dc voltage at the output of the converter bridge is
-', '**Idea used:** see *Three-phase converters → Ripple in the output*, Worked example 1, which is this question.
+', '**Answer: (A) 0.5.**
 
-1. Each output slice runs from $60° + \alpha$ to $120° + \alpha$ of a line voltage: here $90°$ to $150°$.
-2. Highest: $V_{ml}\sin90° = V_{ml}$; lowest: $V_{ml}\sin150° = 0.5V_{ml}$.
-3. Ripple / peak $= 0.5V_{ml}/V_{ml} = 0.5$.
+### The idea
+The output consists of 60° pieces of a sine. Without delay from 60° to 120°. With 30° delay from 90° to 150°.
 
-**Trap:** $1 - \sqrt3/2$ is the value at $\alpha = 0$.
+### This question
+Highest $\sin90° = 1$, lowest $\sin150° = 0.5$: ripple 0.5. Option **(A)**.
 
-**Answer: (A) 0.5.** *(Our solution.)*
+### Why not the others
+- **(C) 0.134** without delay. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**Delay makes the ripple larger.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2003-30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A fully controlled natural commutated 3-phase bridge rectifier is operating with a firing angle $\alpha = 30^\circ$. The peak to peak voltage ripple...'), stem_md = 'A fully controlled natural commutated 3-phase bridge rectifier is operating with a firing angle $\alpha = 30^\circ$. The peak to peak voltage ripple expressed as a ratio of the peak output dc voltage at the output of the converter bridge is
-', solution_md = '**Idea used:** see *Three-phase converters → Ripple in the output*, Worked example 1, which is this question.
+', solution_md = '**Answer: (A) 0.5.**
 
-1. Each output slice runs from $60° + \alpha$ to $120° + \alpha$ of a line voltage: here $90°$ to $150°$.
-2. Highest: $V_{ml}\sin90° = V_{ml}$; lowest: $V_{ml}\sin150° = 0.5V_{ml}$.
-3. Ripple / peak $= 0.5V_{ml}/V_{ml} = 0.5$.
+### The idea
+The output consists of 60° pieces of a sine. Without delay from 60° to 120°. With 30° delay from 90° to 150°.
 
-**Trap:** $1 - \sqrt3/2$ is the value at $\alpha = 0$.
+### This question
+Highest $\sin90° = 1$, lowest $\sin150° = 0.5$: ripple 0.5. Option **(A)**.
 
-**Answer: (A) 0.5.** *(Our solution.)*
+### Why not the others
+- **(C) 0.134** without delay. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**Delay makes the ripple larger.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2003-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '30', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24922,21 +25010,39 @@ On for a fraction $D$ of the time: average = $D \times$ peak, rms = $\sqrt{D} \t
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A thyristorised, three phase, fully controlled converter feeds a dc load that draws a constant current. Then the input ac line current to the converter has', 'A thyristorised, three phase, fully controlled converter feeds a dc load that draws a constant current. Then the input ac line current to the converter has
-', '**Idea used:** see *Three-phase converters → Thyristor and line currents*, Worked example 3, which is this question.
+', '**Answer: (C) a peak value equal to the dc load current.**
 
-1. The line current is $+I_d$ for $120°$, zero for $60°$, $-I_d$ for $120°$, zero for $60°$.
-2. So its peak is $I_d$; its average is 0, its rms $0.816I_d$ and its fundamental rms $0.78I_d$.
+### The idea
+The line current is made of blocks: $+I_d$ for 120°, nothing, $-I_d$ for 120°, nothing. Never more than $I_d$.
 
-**Answer: (C).** *(Our solution.)*
+### This question
+Peak: option **(C)**.
+
+### Why not the others
+- **(A)** rms is 0.816. **(D)** fundamental 0.78. The great traps.
+- **(B)** mean: zero.
+
+```remember
+**Peak 1, rms 0.816, fundamental 0.78.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2000-1-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A thyristorised, three phase, fully controlled converter feeds a dc load that draws a constant current. Then the input ac line current to the converter has'), stem_md = 'A thyristorised, three phase, fully controlled converter feeds a dc load that draws a constant current. Then the input ac line current to the converter has
-', solution_md = '**Idea used:** see *Three-phase converters → Thyristor and line currents*, Worked example 3, which is this question.
+', solution_md = '**Answer: (C) a peak value equal to the dc load current.**
 
-1. The line current is $+I_d$ for $120°$, zero for $60°$, $-I_d$ for $120°$, zero for $60°$.
-2. So its peak is $I_d$; its average is 0, its rms $0.816I_d$ and its fundamental rms $0.78I_d$.
+### The idea
+The line current is made of blocks: $+I_d$ for 120°, nothing, $-I_d$ for 120°, nothing. Never more than $I_d$.
 
-**Answer: (C).** *(Our solution.)*
+### This question
+Peak: option **(C)**.
+
+### Why not the others
+- **(A)** rms is 0.816. **(D)** fundamental 0.78. The great traps.
+- **(B)** mean: zero.
+
+```remember
+**Peak 1, rms 0.816, fundamental 0.78.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2000-1-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '1.18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24962,25 +25068,39 @@ On for a fraction $D$ of the time: average = $D \times$ peak, rms = $\sqrt{D} \t
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A fully-controlled three-phase bridge converter is working from a 415 V, 50 Hz AC supply. It is supplying constant current of 100 A at 400 V to a DC load....', 'A fully-controlled three-phase bridge converter is working from a 415 V, 50 Hz AC supply. It is supplying constant current of 100 A at 400 V to a DC load. Assume large inductive smoothing and neglect overlap. The rms value of the AC line current in amperes (round off to two decimal places) is ________.
-', '**Idea used:** see *Three-phase converters → Thyristor and line currents*, Worked example 4, which is this question.
+', '**Answer: (A) 81.65.**
 
-1. The line current is $\pm100$ A blocks of $120°$.
-2. rms $= \sqrt{2/3}\times100 = 81.65$ A.
+### The idea
+Blocks of 100 A, two thirds of the time.
 
-**Trap:** 57.74 A is a thyristor''s rms; 77.97 A is the fundamental. The voltages only fix $\alpha$.
+### This question
+$\sqrt{\tfrac23}\cdot100 = 81.65$ A. Option **(A)**.
 
-**Answer: 81.65.** *(Official GATE 2019 key: 81.00 to 82.00.)*
+### Why not the others
+- **(B) 57.74** one thyristor. **(C) 77.97** the fundamental. The great traps.
+- **(D)** the peak.
+
+```remember
+**The 415 V and 400 V are not needed.**
+```
 ', 'READY', 'NAT', 81, 82, 1, 'OFFICIAL_KEY', 'gate-2019-54', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A fully-controlled three-phase bridge converter is working from a 415 V, 50 Hz AC supply. It is supplying constant current of 100 A at 400 V to a DC load....'), stem_md = 'A fully-controlled three-phase bridge converter is working from a 415 V, 50 Hz AC supply. It is supplying constant current of 100 A at 400 V to a DC load. Assume large inductive smoothing and neglect overlap. The rms value of the AC line current in amperes (round off to two decimal places) is ________.
-', solution_md = '**Idea used:** see *Three-phase converters → Thyristor and line currents*, Worked example 4, which is this question.
+', solution_md = '**Answer: (A) 81.65.**
 
-1. The line current is $\pm100$ A blocks of $120°$.
-2. rms $= \sqrt{2/3}\times100 = 81.65$ A.
+### The idea
+Blocks of 100 A, two thirds of the time.
 
-**Trap:** 57.74 A is a thyristor''s rms; 77.97 A is the fundamental. The voltages only fix $\alpha$.
+### This question
+$\sqrt{\tfrac23}\cdot100 = 81.65$ A. Option **(A)**.
 
-**Answer: 81.65.** *(Official GATE 2019 key: 81.00 to 82.00.)*
+### Why not the others
+- **(B) 57.74** one thyristor. **(C) 77.97** the fundamental. The great traps.
+- **(D)** the peak.
+
+```remember
+**The 415 V and 400 V are not needed.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 81, nat_max = 82, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2019-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '54', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25006,27 +25126,43 @@ On for a fraction $D$ of the time: average = $D \times$ peak, rms = $\sqrt{D} \t
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A solar cell of 350 V is feeding power to an ac supply of 440 V, 50 Hz through a 3-phase fully controlled bridge converter. A large inductance is connected...', 'A solar cell of 350 V is feeding power to an ac supply of 440 V, 50 Hz through a 3-phase fully controlled bridge converter. A large inductance is connected in the dc circuit to maintain the dc current at 20 A. If the solar cell resistance is 0.5 Ω, then each thyristor will be reverse biased for a period of
-', '**Idea used:** see *Three-phase converters → Inverter mode in a three-phase bridge*, Worked example 5, which is this question.
+', '**Answer: (D) 55°.**
 
-1. The bridge takes $350 - 20\times0.5 = 340$ V from the dc side: $V_{dc} = -340$ V.
-2. $\cos\alpha = -340/(1.35\times440) = -0.572$, so $\alpha = 124.9°$.
-3. Each thyristor is reverse biased for $180° - \alpha = 55.1°$.
+### The idea
+The bridge works backwards: α beyond 90°. After its duty a thyristor has reverse voltage until the voltage across it turns plus again: 180° − α.
 
-**Trap:** 125° is $\alpha$ itself.
+### This question, step by step
+1. $350-20\cdot0.5 = 340$ V
+2. $594\cos\alpha = -340$: $\alpha = 125°$
+3. $180-125 = 55°$. Option **(D)**.
 
-**Answer: (D) 55°.** *(Our solution.)*
+### Why not the others
+- **(A) 125** is α. The great trap.
+- **(B)**, **(C)** usual numbers of the bridge.
+
+```remember
+**This angle must be long enough for turn-off:** so α never near 180°.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2006-68', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A solar cell of 350 V is feeding power to an ac supply of 440 V, 50 Hz through a 3-phase fully controlled bridge converter. A large inductance is connected...'), stem_md = 'A solar cell of 350 V is feeding power to an ac supply of 440 V, 50 Hz through a 3-phase fully controlled bridge converter. A large inductance is connected in the dc circuit to maintain the dc current at 20 A. If the solar cell resistance is 0.5 Ω, then each thyristor will be reverse biased for a period of
-', solution_md = '**Idea used:** see *Three-phase converters → Inverter mode in a three-phase bridge*, Worked example 5, which is this question.
+', solution_md = '**Answer: (D) 55°.**
 
-1. The bridge takes $350 - 20\times0.5 = 340$ V from the dc side: $V_{dc} = -340$ V.
-2. $\cos\alpha = -340/(1.35\times440) = -0.572$, so $\alpha = 124.9°$.
-3. Each thyristor is reverse biased for $180° - \alpha = 55.1°$.
+### The idea
+The bridge works backwards: α beyond 90°. After its duty a thyristor has reverse voltage until the voltage across it turns plus again: 180° − α.
 
-**Trap:** 125° is $\alpha$ itself.
+### This question, step by step
+1. $350-20\cdot0.5 = 340$ V
+2. $594\cos\alpha = -340$: $\alpha = 125°$
+3. $180-125 = 55°$. Option **(D)**.
 
-**Answer: (D) 55°.** *(Our solution.)*
+### Why not the others
+- **(A) 125** is α. The great trap.
+- **(B)**, **(C)** usual numbers of the bridge.
+
+```remember
+**This angle must be long enough for turn-off:** so α never near 180°.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2006-68', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '68', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25058,15 +25194,21 @@ On for a fraction $D$ of the time: average = $D \times$ peak, rms = $\sqrt{D} \t
 The energy is collected in a bank of 400 V battery and is connected to converter through a large filter choke of resistance 10 Ω.
 
 The maximum current through the battery will be
-', '**Idea used:** see *Three-phase converters → Inverter mode in a three-phase bridge*, Worked example 6, which is this question.
+', '**Answer: (B) 40 A.**
 
-1. The bridge voltage is $1.35\times400\cos\alpha = 540\cos\alpha$.
-2. To feed energy into the power system the bridge must invert ($\alpha \ge 90°$): $I = \dfrac{400 + 540\cos\alpha}{10}$.
-3. This is largest at $\alpha = 90°$: $I = 400/10 = 40$ A.
+### The idea
+Solar energy should go **into** the grid. So the bridge works as an inverter: α from 90° on. At 90° it gives no counter-voltage: the largest current.
 
-**Trap:** 94 A comes from $\alpha = 0$, but then the bridge rectifies and takes energy from the power system.
+### This question
+$\dfrac{400-0}{10} = 40$ A. Option **(B)**.
 
-**Answer: (B) 40 A.** *(Our solution.)*
+### Why not the others
+- **(D) 94** α = 0: then the bridge **takes** from the grid. The great trap.
+- **(A)** both against each other. **(C)** no.
+
+```remember
+**Read the purpose: feed in → α ≥ 90°.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2011-54', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A solar energy installation utilizes a three-phase bridge converter to feed energy into power system through a transformer of 400 V/400 V, as shown below....'), stem_md = 'A solar energy installation utilizes a three-phase bridge converter to feed energy into power system through a transformer of 400 V/400 V, as shown below.
@@ -25076,15 +25218,21 @@ The maximum current through the battery will be
 The energy is collected in a bank of 400 V battery and is connected to converter through a large filter choke of resistance 10 Ω.
 
 The maximum current through the battery will be
-', solution_md = '**Idea used:** see *Three-phase converters → Inverter mode in a three-phase bridge*, Worked example 6, which is this question.
+', solution_md = '**Answer: (B) 40 A.**
 
-1. The bridge voltage is $1.35\times400\cos\alpha = 540\cos\alpha$.
-2. To feed energy into the power system the bridge must invert ($\alpha \ge 90°$): $I = \dfrac{400 + 540\cos\alpha}{10}$.
-3. This is largest at $\alpha = 90°$: $I = 400/10 = 40$ A.
+### The idea
+Solar energy should go **into** the grid. So the bridge works as an inverter: α from 90° on. At 90° it gives no counter-voltage: the largest current.
 
-**Trap:** 94 A comes from $\alpha = 0$, but then the bridge rectifies and takes energy from the power system.
+### This question
+$\dfrac{400-0}{10} = 40$ A. Option **(B)**.
 
-**Answer: (B) 40 A.** *(Our solution.)*
+### Why not the others
+- **(D) 94** α = 0: then the bridge **takes** from the grid. The great trap.
+- **(A)** both against each other. **(C)** no.
+
+```remember
+**Read the purpose: feed in → α ≥ 90°.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2011-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '54', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25149,15 +25297,21 @@ The maximum current through the battery will be
 The energy is collected in a bank of 400 V battery and is connected to converter through a large filter choke of resistance 10 Ω.
 
 The kVA rating of the input transformer is
-', '**Idea used:** see *Three-phase converters → Inverter mode in a three-phase bridge*, Worked example 6, which is this question.
+', '**Answer: (C) 22.6 kVA.**
 
-1. The largest dc current is 40 A (the question before this one).
-2. Line rms current $= \sqrt{2/3}\times40 = 32.66$ A.
-3. kVA $= \sqrt3\times400\times32.66 = 22.6$ kVA.
+### The idea
+kVA from the line''s **rms** current, and that is 0.816 of the DC current.
 
-**Trap:** 53.2 kVA uses the 94 A of a bridge rectifying at $\alpha = 0$.
+### This question
+$0.816\cdot40 = 32.7$ A; $\sqrt3\cdot400\cdot32.7 = 22.6$ kVA. Option **(C)**.
 
-**Answer: (C) 22.6 kVA.** *(Our solution.)*
+### Why not the others
+- **(A) 53.2** with 94 A. The great trap.
+- **(D)**, **(B)** no.
+
+```remember
+**S = 1.05 × largest DC voltage × DC current:** 1.05 · 540 · 40.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2011-55', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A solar energy installation utilizes a three-phase bridge converter to feed energy into power system through a transformer of 400 V/400 V, as shown below....'), stem_md = 'A solar energy installation utilizes a three-phase bridge converter to feed energy into power system through a transformer of 400 V/400 V, as shown below.
@@ -25167,15 +25321,21 @@ The kVA rating of the input transformer is
 The energy is collected in a bank of 400 V battery and is connected to converter through a large filter choke of resistance 10 Ω.
 
 The kVA rating of the input transformer is
-', solution_md = '**Idea used:** see *Three-phase converters → Inverter mode in a three-phase bridge*, Worked example 6, which is this question.
+', solution_md = '**Answer: (C) 22.6 kVA.**
 
-1. The largest dc current is 40 A (the question before this one).
-2. Line rms current $= \sqrt{2/3}\times40 = 32.66$ A.
-3. kVA $= \sqrt3\times400\times32.66 = 22.6$ kVA.
+### The idea
+kVA from the line''s **rms** current, and that is 0.816 of the DC current.
 
-**Trap:** 53.2 kVA uses the 94 A of a bridge rectifying at $\alpha = 0$.
+### This question
+$0.816\cdot40 = 32.7$ A; $\sqrt3\cdot400\cdot32.7 = 22.6$ kVA. Option **(C)**.
 
-**Answer: (C) 22.6 kVA.** *(Our solution.)*
+### Why not the others
+- **(A) 53.2** with 94 A. The great trap.
+- **(D)**, **(B)** no.
+
+```remember
+**S = 1.05 × largest DC voltage × DC current:** 1.05 · 540 · 40.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2011-55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '55', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25234,25 +25394,39 @@ The kVA rating of the input transformer is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A 3-phase half-wave rectifier is fed from a symmetrical 3-phase four-wire system with line-to-line voltage 100 V and supply frequency 400 Hz. The ripple...', 'A 3-phase half-wave rectifier is fed from a symmetrical 3-phase four-wire system with line-to-line voltage 100 V and supply frequency 400 Hz. The ripple frequency at the output is
-', '**Idea used:** see *Three-phase converters → Pulse number and ripple frequency*, Worked example 7, which is this question.
+', '**Answer: (C) 1200 Hz.**
 
-1. A 3-phase half-wave rectifier is 3-pulse.
-2. Ripple $= 3\times400 = 1200$ Hz.
+### The idea
+Three phases, each gives one hump per cycle: three pulses.
 
-**Trap:** the 100 V is extra data; 2400 Hz would be a 6-pulse bridge.
+### This question
+$3\cdot400 = 1200$. Option **(C)**.
 
-**Answer: (C) 1200 Hz.** *(Our solution.)*
+### Why not the others
+- **(D) 2400** a bridge (six pulses). The great trap.
+- **(A)**, **(B)** one and two pulses.
+
+```remember
+**Ripple = number of pulses × supply frequency.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2004-30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A 3-phase half-wave rectifier is fed from a symmetrical 3-phase four-wire system with line-to-line voltage 100 V and supply frequency 400 Hz. The ripple...'), stem_md = 'A 3-phase half-wave rectifier is fed from a symmetrical 3-phase four-wire system with line-to-line voltage 100 V and supply frequency 400 Hz. The ripple frequency at the output is
-', solution_md = '**Idea used:** see *Three-phase converters → Pulse number and ripple frequency*, Worked example 7, which is this question.
+', solution_md = '**Answer: (C) 1200 Hz.**
 
-1. A 3-phase half-wave rectifier is 3-pulse.
-2. Ripple $= 3\times400 = 1200$ Hz.
+### The idea
+Three phases, each gives one hump per cycle: three pulses.
 
-**Trap:** the 100 V is extra data; 2400 Hz would be a 6-pulse bridge.
+### This question
+$3\cdot400 = 1200$. Option **(C)**.
 
-**Answer: (C) 1200 Hz.** *(Our solution.)*
+### Why not the others
+- **(D) 2400** a bridge (six pulses). The great trap.
+- **(A)**, **(B)** one and two pulses.
+
+```remember
+**Ripple = number of pulses × supply frequency.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2004-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '30', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25280,25 +25454,45 @@ The kVA rating of the input transformer is
     VALUES (subj, tid, 'NUMERICAL', 'In the following circuit, the average voltage $Vo = 400\left(1 + \dfrac{\cos\alpha}{3}\right)$ V, where $\alpha$ is the firing angle. If the power...', 'In the following circuit, the average voltage $V_o = 400\left(1 + \dfrac{\cos\alpha}{3}\right)$ V, where $\alpha$ is the firing angle. If the power dissipated in the resistor is 64 W, then the closest value of $\alpha$ in degrees is
 
 ![A star-connected three-phase source feeds a converter box (thyristor symbol). Its output Vo (+ at the top) feeds 1 Ω, 100 mH and a 500 V battery (+ at the top) in series.](fig:q-gate2025-48)
-', '**Idea used:** see *Three-phase converters → Converter feeding a battery or a dc motor*, Worked example 8, which is this question.
+', '**Answer: (A) 35.9.**
 
-1. $I^2\times1 = 64$, so $I = 8$ A.
-2. $V_o = 500 + 8\times1 = 508$ V (the inductor has no average voltage).
-3. $400(1 + \cos\alpha/3) = 508$: $\cos\alpha = 0.81$, $\alpha = 35.9°$.
+### The idea
+Heat gives the current, current gives the voltage, voltage gives the angle.
 
-**Answer: (A) 35.9.** *(Our solution.)*
+### This question, step by step
+1. $I^2 = 64$: 8 A
+2. $500+8 = 508$ V
+3. $\cos\alpha = 3\left(\dfrac{508}{400}-1\right) = 0.81$: 35.9°. Option **(A)**.
+
+### Why not the others
+- **(C) 41.4** forgets the 8 V. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**The coil 100 mH only smooths.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2025-48', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the following circuit, the average voltage $Vo = 400\left(1 + \dfrac{\cos\alpha}{3}\right)$ V, where $\alpha$ is the firing angle. If the power...'), stem_md = 'In the following circuit, the average voltage $V_o = 400\left(1 + \dfrac{\cos\alpha}{3}\right)$ V, where $\alpha$ is the firing angle. If the power dissipated in the resistor is 64 W, then the closest value of $\alpha$ in degrees is
 
 ![A star-connected three-phase source feeds a converter box (thyristor symbol). Its output Vo (+ at the top) feeds 1 Ω, 100 mH and a 500 V battery (+ at the top) in series.](fig:q-gate2025-48)
-', solution_md = '**Idea used:** see *Three-phase converters → Converter feeding a battery or a dc motor*, Worked example 8, which is this question.
+', solution_md = '**Answer: (A) 35.9.**
 
-1. $I^2\times1 = 64$, so $I = 8$ A.
-2. $V_o = 500 + 8\times1 = 508$ V (the inductor has no average voltage).
-3. $400(1 + \cos\alpha/3) = 508$: $\cos\alpha = 0.81$, $\alpha = 35.9°$.
+### The idea
+Heat gives the current, current gives the voltage, voltage gives the angle.
 
-**Answer: (A) 35.9.** *(Our solution.)*
+### This question, step by step
+1. $I^2 = 64$: 8 A
+2. $500+8 = 508$ V
+3. $\cos\alpha = 3\left(\dfrac{508}{400}-1\right) = 0.81$: 35.9°. Option **(A)**.
+
+### Why not the others
+- **(C) 41.4** forgets the 8 V. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**The coil 100 mH only smooths.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '48', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25582,25 +25776,43 @@ Half-wave 3, full 6, semi **3 or 6** (limit: α = 60°). More pulses = smoother 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A single-phase, full-bridge, fully controlled thyristor rectifier feeds a load comprising a 10 Ω resistance in series with a very large inductance. The...', 'A single-phase, full-bridge, fully controlled thyristor rectifier feeds a load comprising a 10 Ω resistance in series with a very large inductance. The rectifier is fed from an ideal 230 V, 50 Hz sinusoidal source through cables which have negligible internal resistance and a total inductance of 2.28 mH. If the thyristors are triggered at an angle α = 45°, the commutation overlap angle in degree (rounded off to 2 decimal places) is ________.
-', '**Idea used:** see *Source inductance (overlap) and dual converter → Solving for the overlap angle*, Worked example 1, which is this question.
+', '**Answer: (A) 4.80.**
 
-1. dc loop: $\dfrac{2V_m}{\pi}\cos45° - \dfrac{2\omega L_s}{\pi}I_d = 10I_d$, with $\dfrac{2V_m}{\pi}\cos45° = 146.4$ V and $\dfrac{2\omega L_s}{\pi} = 0.456$ Ω.
-2. $I_d = 146.4/10.456 = 14.0$ A.
-3. $\cos(45° + \mu) = \cos45° - \dfrac{2\omega L_sI_d}{V_m} = 0.7071 - \dfrac{2\times0.7163\times14.0}{325.3} = 0.6454$.
-4. $45° + \mu = 49.80°$, so $\mu = 4.80°$.
+### The idea
+The supply''s coil makes the change of current last a while, and that costs a bit of voltage.
 
-**Answer: 4.80.** *(Official GATE 2020 key: 4.51 to 5.10.)*
+### This question, step by step
+1. $\omega L = 0.716\ \Omega$
+2. $146.4 = 10I+0.456I$: 14 A
+3. $\cos(45°+\mu) = 0.707-\dfrac{2\cdot0.716\cdot14}{325} = 0.645$: 49.8°: $\mu = 4.8°$. Option **(A)**.
+
+### Why not the others
+- **(B) 2.4** without the factor 2. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**From +I to −I: twice the current must be turned.**
+```
 ', 'READY', 'NAT', 4.51, 5.1, 3, 'OFFICIAL_KEY', 'gate-2020-51', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase, full-bridge, fully controlled thyristor rectifier feeds a load comprising a 10 Ω resistance in series with a very large inductance. The...'), stem_md = 'A single-phase, full-bridge, fully controlled thyristor rectifier feeds a load comprising a 10 Ω resistance in series with a very large inductance. The rectifier is fed from an ideal 230 V, 50 Hz sinusoidal source through cables which have negligible internal resistance and a total inductance of 2.28 mH. If the thyristors are triggered at an angle α = 45°, the commutation overlap angle in degree (rounded off to 2 decimal places) is ________.
-', solution_md = '**Idea used:** see *Source inductance (overlap) and dual converter → Solving for the overlap angle*, Worked example 1, which is this question.
+', solution_md = '**Answer: (A) 4.80.**
 
-1. dc loop: $\dfrac{2V_m}{\pi}\cos45° - \dfrac{2\omega L_s}{\pi}I_d = 10I_d$, with $\dfrac{2V_m}{\pi}\cos45° = 146.4$ V and $\dfrac{2\omega L_s}{\pi} = 0.456$ Ω.
-2. $I_d = 146.4/10.456 = 14.0$ A.
-3. $\cos(45° + \mu) = \cos45° - \dfrac{2\omega L_sI_d}{V_m} = 0.7071 - \dfrac{2\times0.7163\times14.0}{325.3} = 0.6454$.
-4. $45° + \mu = 49.80°$, so $\mu = 4.80°$.
+### The idea
+The supply''s coil makes the change of current last a while, and that costs a bit of voltage.
 
-**Answer: 4.80.** *(Official GATE 2020 key: 4.51 to 5.10.)*
+### This question, step by step
+1. $\omega L = 0.716\ \Omega$
+2. $146.4 = 10I+0.456I$: 14 A
+3. $\cos(45°+\mu) = 0.707-\dfrac{2\cdot0.716\cdot14}{325} = 0.645$: 49.8°: $\mu = 4.8°$. Option **(A)**.
+
+### Why not the others
+- **(B) 2.4** without the factor 2. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**From +I to −I: twice the current must be turned.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 4.51, nat_max = 5.1, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2020-51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '51', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25844,27 +26056,37 @@ Overlap: single-phase bridge → **zero**, three-phase → **half way**. In both
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'When a line commutated converter operates in the inverter mode', 'When a line commutated converter operates in the inverter mode
-', '**Idea used:** see *Source inductance (overlap) and dual converter → Real and reactive power of a converter*, Worked example 4, which is this question.
+', '**Answer: (C, D) it delivers real power and draws reactive power.**
 
-1. In inverter mode $\alpha > 90°$, so $V_{dc}I_d < 0$: real power goes **to** the ac supply. (C) is true.
-2. The fundamental of the supply current still lags the voltage by $\alpha$, so the converter **draws** reactive power. (D) is true.
-3. (A) and (B) each get one of the two flows wrong.
+### The idea
+As an inverter it sends real power into the grid. But its current always lags, whatever the angle: so it **always** takes reactive power.
 
-**Note:** the answer list in our copy gives (c) alone, but (d) is also true; the paper is a multiple-choice question where more than one option can be argued.
+### This question
+**(C)** and **(D)**.
 
-**Answer: (C) and (D).** *(Our solution.)*
+### Why not the others
+**(B)** gives both: the great trap. **(A)** takes both: the rectifier.
+
+```remember
+**Line commutated: P can turn, Q never.** Like an induction generator.
+```
 ', 'READY', 'MSQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-1993-6-24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'When a line commutated converter operates in the inverter mode'), stem_md = 'When a line commutated converter operates in the inverter mode
-', solution_md = '**Idea used:** see *Source inductance (overlap) and dual converter → Real and reactive power of a converter*, Worked example 4, which is this question.
+', solution_md = '**Answer: (C, D) it delivers real power and draws reactive power.**
 
-1. In inverter mode $\alpha > 90°$, so $V_{dc}I_d < 0$: real power goes **to** the ac supply. (C) is true.
-2. The fundamental of the supply current still lags the voltage by $\alpha$, so the converter **draws** reactive power. (D) is true.
-3. (A) and (B) each get one of the two flows wrong.
+### The idea
+As an inverter it sends real power into the grid. But its current always lags, whatever the angle: so it **always** takes reactive power.
 
-**Note:** the answer list in our copy gives (c) alone, but (d) is also true; the paper is a multiple-choice question where more than one option can be argued.
+### This question
+**(C)** and **(D)**.
 
-**Answer: (C) and (D).** *(Our solution.)*
+### Why not the others
+**(B)** gives both: the great trap. **(A)** takes both: the rectifier.
+
+```remember
+**Line commutated: P can turn, Q never.** Like an induction generator.
+```
 ', status = 'READY', answer_type = 'MSQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-1993-6-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1993'), '6.24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26021,29 +26243,41 @@ Circulating = both on = **smooth and fast**, but more loss. The angles always ad
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 220 V, 1400 rpm, 40 A separately excited dc motor has an armature resistance of 0.4 Ω. The motor is fed from a single phase circulating current dual...', 'A 220 V, 1400 rpm, 40 A separately excited dc motor has an armature resistance of 0.4 Ω. The motor is fed from a single phase circulating current dual converter with an input ac line voltage of 220 V (rms). The approximate firing angles of the dual converter for motoring operation at 50% of rated torque and 1000 rpm will be
-', '**Idea used:** see *Source inductance (overlap) and dual converter → Circulating and non-circulating modes*, Worked example 6, which is this question.
+', '**Answer: (C) 39°, 141°.**
 
-1. Rated back emf: $220 - 40\times0.4 = 204$ V; at 1000 rpm: $204\times1000/1400 = 145.7$ V.
-2. Half torque, same field: $I_a = 20$ A; $V = 145.7 + 8 = 153.7$ V.
-3. $198\cos\alpha_1 = 153.7$: $\alpha_1 = 39.1°$.
-4. $\alpha_2 = 180° - 39.1° = 140.9°$.
+### The idea
+Find the voltage the motor needs. One converter gives it as rectifier, the other as inverter: their angles add up to 180°.
 
-**Trap:** (B) and (D) add the two angles to $90°$; they must add to $180°$.
+### This question, step by step
+1. $E = 204\cdot\dfrac{1000}{1400} = 145.7$; + 20 · 0.4 = 153.7 V
+2. $198\cos\alpha = 153.7$: 39°; other 141°. Option **(C)**.
 
-**Answer: (C) 39°, 141°.** *(Our solution.)*
+### Why not the others
+- **(A) 43°** forgets the 8 V drop. The great trap.
+- **(D)**, **(B)** add up to 90°.
+
+```remember
+**Dual converter: α₁ + α₂ = 180°.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2008-58', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 220 V, 1400 rpm, 40 A separately excited dc motor has an armature resistance of 0.4 Ω. The motor is fed from a single phase circulating current dual...'), stem_md = 'A 220 V, 1400 rpm, 40 A separately excited dc motor has an armature resistance of 0.4 Ω. The motor is fed from a single phase circulating current dual converter with an input ac line voltage of 220 V (rms). The approximate firing angles of the dual converter for motoring operation at 50% of rated torque and 1000 rpm will be
-', solution_md = '**Idea used:** see *Source inductance (overlap) and dual converter → Circulating and non-circulating modes*, Worked example 6, which is this question.
+', solution_md = '**Answer: (C) 39°, 141°.**
 
-1. Rated back emf: $220 - 40\times0.4 = 204$ V; at 1000 rpm: $204\times1000/1400 = 145.7$ V.
-2. Half torque, same field: $I_a = 20$ A; $V = 145.7 + 8 = 153.7$ V.
-3. $198\cos\alpha_1 = 153.7$: $\alpha_1 = 39.1°$.
-4. $\alpha_2 = 180° - 39.1° = 140.9°$.
+### The idea
+Find the voltage the motor needs. One converter gives it as rectifier, the other as inverter: their angles add up to 180°.
 
-**Trap:** (B) and (D) add the two angles to $90°$; they must add to $180°$.
+### This question, step by step
+1. $E = 204\cdot\dfrac{1000}{1400} = 145.7$; + 20 · 0.4 = 153.7 V
+2. $198\cos\alpha = 153.7$: 39°; other 141°. Option **(C)**.
 
-**Answer: (C) 39°, 141°.** *(Our solution.)*
+### Why not the others
+- **(A) 43°** forgets the 8 V drop. The great trap.
+- **(D)**, **(B)** add up to 90°.
+
+```remember
+**Dual converter: α₁ + α₂ = 180°.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2008-58', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '58', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26073,15 +26307,21 @@ Circulating = both on = **smooth and fast**, but more loss. The angles always ad
 $$i(t) = 10\sin\left(\omega t - \frac{\pi}{3}\right) + 4\sin\left(3\omega t - \frac{\pi}{6}\right) + 3\sin\left(5\omega t - \frac{\pi}{3}\right).$$
 
 The input power factor, (rounded off to two decimal places), is, _________ lag.
-', '**Idea used:** see *Input current, harmonics and power factor → Power factor when the current is not a sine*, Worked example 1, which is this question.
+', '**Answer: (A) 0.45 lag.**
 
-1. Distortion factor $= 10/\sqrt{100 + 16 + 9} = 10/11.18 = 0.894$.
-2. Displacement factor $= \cos60° = 0.5$.
-3. pf $= 0.894\times0.5 = 0.45$ lag.
+### The idea
+Only the fundamental brings power. The harmonics just heat the wires.
 
-**Trap:** 0.5 is only the displacement factor; 0.89 only the distortion factor.
+### This question
+Shape: $\dfrac{10}{\sqrt{100+16+9}} = 0.894$; shift: cos 60° = 0.5; product 0.447. Option **(A)**.
 
-**Answer: 0.45.** *(Our solution.)*
+### Why not the others
+- **(B) 0.50** only shift. **(C) 0.89** only shape. The great traps.
+- **(D)** no.
+
+```remember
+**The angles of the harmonics do not matter.**
+```
 ', 'READY', 'NAT', 0.44, 0.46, 2, 'UNVERIFIED', 'gate-2022-33', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The voltage at the input of an AC-DC rectifier is given by $v(t) = 230\sqrt2\sin\omega t$ where $\omega = 2\pi\times50$ rad/s. The input current drawn by...'), stem_md = 'The voltage at the input of an AC-DC rectifier is given by $v(t) = 230\sqrt2\sin\omega t$ where $\omega = 2\pi\times50$ rad/s. The input current drawn by the rectifier is given by
@@ -26089,15 +26329,21 @@ The input power factor, (rounded off to two decimal places), is, _________ lag.
 $$i(t) = 10\sin\left(\omega t - \frac{\pi}{3}\right) + 4\sin\left(3\omega t - \frac{\pi}{6}\right) + 3\sin\left(5\omega t - \frac{\pi}{3}\right).$$
 
 The input power factor, (rounded off to two decimal places), is, _________ lag.
-', solution_md = '**Idea used:** see *Input current, harmonics and power factor → Power factor when the current is not a sine*, Worked example 1, which is this question.
+', solution_md = '**Answer: (A) 0.45 lag.**
 
-1. Distortion factor $= 10/\sqrt{100 + 16 + 9} = 10/11.18 = 0.894$.
-2. Displacement factor $= \cos60° = 0.5$.
-3. pf $= 0.894\times0.5 = 0.45$ lag.
+### The idea
+Only the fundamental brings power. The harmonics just heat the wires.
 
-**Trap:** 0.5 is only the displacement factor; 0.89 only the distortion factor.
+### This question
+Shape: $\dfrac{10}{\sqrt{100+16+9}} = 0.894$; shift: cos 60° = 0.5; product 0.447. Option **(A)**.
 
-**Answer: 0.45.** *(Our solution.)*
+### Why not the others
+- **(B) 0.50** only shift. **(C) 0.89** only shape. The great traps.
+- **(D)** no.
+
+```remember
+**The angles of the harmonics do not matter.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.44, nat_max = 0.46, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2022-33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '33', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26129,15 +26375,21 @@ $v(t) = 300\sin(\omega t)$ V
 $i(t) = 10\sin\left(\omega t - \dfrac{\pi}{6}\right) + 2\sin\left(3\omega t + \dfrac{\pi}{6}\right) + \sin\left(5\omega t + \dfrac{\pi}{2}\right)$ A
 
 where, $\omega = 2\pi\times50$ rad/s. The input power factor of the converter is closest to
-', '**Idea used:** see *Input current, harmonics and power factor → Power factor when the current is not a sine*, Worked example 2, which is this question.
+', '**Answer: (A) 0.845.**
 
-1. Distortion factor $= 10/\sqrt{100 + 4 + 1} = 0.976$.
-2. Displacement factor $= \cos30° = 0.866$.
-3. pf $= 0.976\times0.866 = 0.845$.
+### The idea
+Shape × shift.
 
-**Trap:** 0.867 ignores the harmonics.
+### This question
+$\dfrac{10}{\sqrt{105}} = 0.976$; · cos 30° = 0.845. Option **(A)**.
 
-**Answer: (A) 0.845.** *(Our solution.)*
+### Why not the others
+- **(B) 0.867** only the shift. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Small harmonics cost little: 2 and 1 against 10.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2025-27', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The input voltage $v(t)$ and current $i(t)$ of a converter are given by, $v(t) = 300\sin(\omega t)$ V $i(t) = 10\sin\left(\omega t - \dfrac{\pi}{6}\right) +...'), stem_md = 'The input voltage $v(t)$ and current $i(t)$ of a converter are given by,
@@ -26147,15 +26399,21 @@ $v(t) = 300\sin(\omega t)$ V
 $i(t) = 10\sin\left(\omega t - \dfrac{\pi}{6}\right) + 2\sin\left(3\omega t + \dfrac{\pi}{6}\right) + \sin\left(5\omega t + \dfrac{\pi}{2}\right)$ A
 
 where, $\omega = 2\pi\times50$ rad/s. The input power factor of the converter is closest to
-', solution_md = '**Idea used:** see *Input current, harmonics and power factor → Power factor when the current is not a sine*, Worked example 2, which is this question.
+', solution_md = '**Answer: (A) 0.845.**
 
-1. Distortion factor $= 10/\sqrt{100 + 4 + 1} = 0.976$.
-2. Displacement factor $= \cos30° = 0.866$.
-3. pf $= 0.976\times0.866 = 0.845$.
+### The idea
+Shape × shift.
 
-**Trap:** 0.867 ignores the harmonics.
+### This question
+$\dfrac{10}{\sqrt{105}} = 0.976$; · cos 30° = 0.845. Option **(A)**.
 
-**Answer: (A) 0.845.** *(Our solution.)*
+### Why not the others
+- **(B) 0.867** only the shift. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Small harmonics cost little: 2 and 1 against 10.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2025-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '27', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26621,25 +26879,41 @@ Single-phase **full** converter: $pf = 0.9\cos\alpha$. Three-phase full converte
     VALUES (subj, tid, 'NUMERICAL', 'A fully controlled converter bridge feeds a highly inductive load with ripple free load current. The input supply ($vs$) to the bridge is a sinusoidal...', 'A fully controlled converter bridge feeds a highly inductive load with ripple free load current. The input supply ($v_s$) to the bridge is a sinusoidal source. Triggering angle of the bridge converter is $\alpha = 30°$. The input power factor of the bridge is __________.
 
 ![A sinusoidal source vs (current is) feeds a single-phase bridge of four thyristors; the bridge output feeds a large inductor in series with the load.](fig:q-gate2014-s2-53)
-', '**Idea used:** see *Input current, harmonics and power factor → Single-phase full converter: square-wave current*, Worked example 5, which is this question.
+', '**Answer: (A) 0.78.**
 
-1. Square-wave supply current: distortion factor 0.9.
-2. Displacement factor $\cos30° = 0.866$.
-3. pf $= 0.78$.
+### The idea
+Two losses: the current comes late (cos α), and it is a block, not a sine (0.9).
 
-**Answer: 0.78.** *(Official GATE 2014 key: 0.74 to 0.82.)*
+### This question
+$0.9\cdot0.866 = 0.78$. Option **(A)**.
+
+### Why not the others
+- **(B)** only late. **(C)** only the shape. The great traps.
+- **(D)** half.
+
+```remember
+**pf = shape × shift.** Single phase: 0.9 cos α.
+```
 ', 'READY', 'NAT', 0.74, 0.82, 1, 'OFFICIAL_KEY', 'gate-2014-s2-53', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A fully controlled converter bridge feeds a highly inductive load with ripple free load current. The input supply ($vs$) to the bridge is a sinusoidal...'), stem_md = 'A fully controlled converter bridge feeds a highly inductive load with ripple free load current. The input supply ($v_s$) to the bridge is a sinusoidal source. Triggering angle of the bridge converter is $\alpha = 30°$. The input power factor of the bridge is __________.
 
 ![A sinusoidal source vs (current is) feeds a single-phase bridge of four thyristors; the bridge output feeds a large inductor in series with the load.](fig:q-gate2014-s2-53)
-', solution_md = '**Idea used:** see *Input current, harmonics and power factor → Single-phase full converter: square-wave current*, Worked example 5, which is this question.
+', solution_md = '**Answer: (A) 0.78.**
 
-1. Square-wave supply current: distortion factor 0.9.
-2. Displacement factor $\cos30° = 0.866$.
-3. pf $= 0.78$.
+### The idea
+Two losses: the current comes late (cos α), and it is a block, not a sine (0.9).
 
-**Answer: 0.78.** *(Official GATE 2014 key: 0.74 to 0.82.)*
+### This question
+$0.9\cdot0.866 = 0.78$. Option **(A)**.
+
+### Why not the others
+- **(B)** only late. **(C)** only the shape. The great traps.
+- **(D)** half.
+
+```remember
+**pf = shape × shift.** Single phase: 0.9 cos α.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.74, nat_max = 0.82, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s2-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q53', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26708,27 +26982,39 @@ Single-phase **full** converter: $pf = 0.9\cos\alpha$. Three-phase full converte
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A single-phase fully-controlled thyristor converter is used to obtain an average voltage of 180 V with 10 A constant current to feed a DC load. It is fed...', 'A single-phase fully-controlled thyristor converter is used to obtain an average voltage of 180 V with 10 A constant current to feed a DC load. It is fed from single-phase AC supply of 230 V, 50 Hz. Neglect the source impedance. The power factor (round off to two decimal places) of AC mains is ________.
-', '**Idea used:** see *Input current, harmonics and power factor → Single-phase full converter: square-wave current*, Worked example 6, which is this question.
+', '**Answer: (A) 0.78.**
 
-1. dc power $= 180\times10 = 1800$ W (no losses, so this is the ac power).
-2. The supply current is a square wave of 10 A: rms 10 A, so $S = 230\times10 = 2300$ VA.
-3. pf $= 1800/2300 = 0.78$.
+### The idea
+Power factor = real power ÷ (volts × amperes). No formula needed.
 
-**Trap:** $\cos\alpha = 0.87$ is only the displacement factor.
+### This question
+$\dfrac{180\cdot10}{230\cdot10} = 0.78$. Option **(A)**.
 
-**Answer: 0.78.** *(Official GATE 2019 key: 0.75 to 0.80.)*
+### Why not the others
+- **(B) 0.87** only the shift (cos 29.6°). The great trap.
+- **(C)** the shape alone. **(D)** no.
+
+```remember
+**Block of ±10 A: rms 10 A.**
+```
 ', 'READY', 'NAT', 0.75, 0.8, 2, 'OFFICIAL_KEY', 'gate-2019-55', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase fully-controlled thyristor converter is used to obtain an average voltage of 180 V with 10 A constant current to feed a DC load. It is fed...'), stem_md = 'A single-phase fully-controlled thyristor converter is used to obtain an average voltage of 180 V with 10 A constant current to feed a DC load. It is fed from single-phase AC supply of 230 V, 50 Hz. Neglect the source impedance. The power factor (round off to two decimal places) of AC mains is ________.
-', solution_md = '**Idea used:** see *Input current, harmonics and power factor → Single-phase full converter: square-wave current*, Worked example 6, which is this question.
+', solution_md = '**Answer: (A) 0.78.**
 
-1. dc power $= 180\times10 = 1800$ W (no losses, so this is the ac power).
-2. The supply current is a square wave of 10 A: rms 10 A, so $S = 230\times10 = 2300$ VA.
-3. pf $= 1800/2300 = 0.78$.
+### The idea
+Power factor = real power ÷ (volts × amperes). No formula needed.
 
-**Trap:** $\cos\alpha = 0.87$ is only the displacement factor.
+### This question
+$\dfrac{180\cdot10}{230\cdot10} = 0.78$. Option **(A)**.
 
-**Answer: 0.78.** *(Official GATE 2019 key: 0.75 to 0.80.)*
+### Why not the others
+- **(B) 0.87** only the shift (cos 29.6°). The great trap.
+- **(C)** the shape alone. **(D)** no.
+
+```remember
+**Block of ±10 A: rms 10 A.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.75, nat_max = 0.8, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2019-55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '55', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26756,27 +27042,41 @@ Single-phase **full** converter: $pf = 0.9\cos\alpha$. Three-phase full converte
     VALUES (subj, tid, 'NUMERICAL', 'The waveform of the current drawn by a semi-converter from a sinusoidal AC voltage source is shown in the figure. If $I0 = 20$ A, the rms value of...', 'The waveform of the current drawn by a semi-converter from a sinusoidal AC voltage source is shown in the figure. If $I_0 = 20$ A, the rms value of fundamental component of the current is ___________A (up to 2 decimal places).
 
 ![The supply voltage and the current: the current is +I0 from 30° to 180°, zero from 180° to 210°, −I0 from 210° to 360°, and zero from 0 to 30°.](fig:q-gate2018-23)
-', '**Idea used:** see *Input current, harmonics and power factor → Single-phase semi-converter: quasi-square current*, Worked example 7, which is this question.
+', '**Answer: (B) 17.39.**
 
-1. Block from $30°$ to $180°$: $\alpha = 30°$.
-2. $I_1 = \dfrac{2\sqrt2}{\pi}I_0\cos\dfrac{\alpha}{2} = 0.9003\times20\times0.9659 = 17.39$ A.
+### The idea
+The block lasts only 150°. Its middle lies 15° late: so $\cos\dfrac\alpha2$ comes in.
 
-**Trap:** $\cos\alpha$ instead of $\cos(\alpha/2)$ gives 15.59 A.
+### This question
+$0.9\cdot20\cdot\cos15° = 17.39$ A. Option **(B)**.
 
-**Answer: 17.39.** *(Official GATE 2018 key: 16.90 to 17.70.)*
+### Why not the others
+- **(A) 15.59** with cos 30°. The great trap.
+- **(C) 18.0** without gap. **(D)** the whole rms nearly.
+
+```remember
+**Half controlled: cos(α/2). Fully controlled: always 0.9 I.**
+```
 ', 'READY', 'NAT', 16.9, 17.7, 2, 'OFFICIAL_KEY', 'gate-2018-23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The waveform of the current drawn by a semi-converter from a sinusoidal AC voltage source is shown in the figure. If $I0 = 20$ A, the rms value of...'), stem_md = 'The waveform of the current drawn by a semi-converter from a sinusoidal AC voltage source is shown in the figure. If $I_0 = 20$ A, the rms value of fundamental component of the current is ___________A (up to 2 decimal places).
 
 ![The supply voltage and the current: the current is +I0 from 30° to 180°, zero from 180° to 210°, −I0 from 210° to 360°, and zero from 0 to 30°.](fig:q-gate2018-23)
-', solution_md = '**Idea used:** see *Input current, harmonics and power factor → Single-phase semi-converter: quasi-square current*, Worked example 7, which is this question.
+', solution_md = '**Answer: (B) 17.39.**
 
-1. Block from $30°$ to $180°$: $\alpha = 30°$.
-2. $I_1 = \dfrac{2\sqrt2}{\pi}I_0\cos\dfrac{\alpha}{2} = 0.9003\times20\times0.9659 = 17.39$ A.
+### The idea
+The block lasts only 150°. Its middle lies 15° late: so $\cos\dfrac\alpha2$ comes in.
 
-**Trap:** $\cos\alpha$ instead of $\cos(\alpha/2)$ gives 15.59 A.
+### This question
+$0.9\cdot20\cdot\cos15° = 17.39$ A. Option **(B)**.
 
-**Answer: 17.39.** *(Official GATE 2018 key: 16.90 to 17.70.)*
+### Why not the others
+- **(A) 15.59** with cos 30°. The great trap.
+- **(C) 18.0** without gap. **(D)** the whole rms nearly.
+
+```remember
+**Half controlled: cos(α/2). Fully controlled: always 0.9 I.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 16.9, nat_max = 17.7, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2018-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '23', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26828,27 +27128,41 @@ Single-phase **full** converter: $pf = 0.9\cos\alpha$. Three-phase full converte
     VALUES (subj, tid, 'NUMERICAL', 'For the ideal AC-DC rectifier circuit shown in the figure below, the load current magnitude is $I{dc} = 15$ A and is ripple free. The thyristors are fired...', 'For the ideal AC-DC rectifier circuit shown in the figure below, the load current magnitude is $I_{dc} = 15$ A and is ripple free. The thyristors are fired with a delay angle of 45°. The amplitude of the fundamental component of the source current, in amperes, is __________. (round off to two decimal places)
 
 ![A single-phase bridge fed from an ac source: two thyristors on top with their cathodes joined to the + output, two diodes at the bottom; the output feeds R and L in series, carrying Idc.](fig:q-gate2022-59)
-', '**Idea used:** see *Input current, harmonics and power factor → Single-phase semi-converter: quasi-square current*, Worked example 8, which is this question.
+', '**Answer: (A) 17.64.**
 
-1. A semi-converter''s source current is $+I_{dc}$ from $\alpha$ to $\pi$ and $-I_{dc}$ from $\pi + \alpha$ to $2\pi$.
-2. Peak of its fundamental $= \dfrac{4I_{dc}}{\pi}\cos\dfrac{\alpha}{2} = 19.10\times\cos22.5° = 17.64$ A.
+### The idea
+Half controlled: block of $180°-\alpha$. Its fundamental: $\dfrac{4I}{\pi}\cos\dfrac\alpha2$ as peak.
 
-**Trap:** 12.48 A is the rms value; 19.10 A forgets the $\cos(\alpha/2)$.
+### This question
+$19.1\cdot\cos22.5° = 17.64$ A. Option **(A)**.
 
-**Answer: 17.64.** *(Our solution.)*
+### Why not the others
+- **(B) 12.48** the rms. The great trap: *amplitude*.
+- **(D)** without gap. **(C)** cos 45°.
+
+```remember
+**Amplitude = peak.** ÷ √2 only for rms.
+```
 ', 'READY', 'NAT', 17.6, 17.7, 2, 'UNVERIFIED', 'gate-2022-59', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For the ideal AC-DC rectifier circuit shown in the figure below, the load current magnitude is $I{dc} = 15$ A and is ripple free. The thyristors are fired...'), stem_md = 'For the ideal AC-DC rectifier circuit shown in the figure below, the load current magnitude is $I_{dc} = 15$ A and is ripple free. The thyristors are fired with a delay angle of 45°. The amplitude of the fundamental component of the source current, in amperes, is __________. (round off to two decimal places)
 
 ![A single-phase bridge fed from an ac source: two thyristors on top with their cathodes joined to the + output, two diodes at the bottom; the output feeds R and L in series, carrying Idc.](fig:q-gate2022-59)
-', solution_md = '**Idea used:** see *Input current, harmonics and power factor → Single-phase semi-converter: quasi-square current*, Worked example 8, which is this question.
+', solution_md = '**Answer: (A) 17.64.**
 
-1. A semi-converter''s source current is $+I_{dc}$ from $\alpha$ to $\pi$ and $-I_{dc}$ from $\pi + \alpha$ to $2\pi$.
-2. Peak of its fundamental $= \dfrac{4I_{dc}}{\pi}\cos\dfrac{\alpha}{2} = 19.10\times\cos22.5° = 17.64$ A.
+### The idea
+Half controlled: block of $180°-\alpha$. Its fundamental: $\dfrac{4I}{\pi}\cos\dfrac\alpha2$ as peak.
 
-**Trap:** 12.48 A is the rms value; 19.10 A forgets the $\cos(\alpha/2)$.
+### This question
+$19.1\cdot\cos22.5° = 17.64$ A. Option **(A)**.
 
-**Answer: 17.64.** *(Our solution.)*
+### Why not the others
+- **(B) 12.48** the rms. The great trap: *amplitude*.
+- **(D)** without gap. **(C)** cos 45°.
+
+```remember
+**Amplitude = peak.** ÷ √2 only for rms.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 17.6, nat_max = 17.7, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2022-59', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '59', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26917,27 +27231,39 @@ Single-phase **full** converter: $pf = 0.9\cos\alpha$. Three-phase full converte
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A single-phase half-controlled bridge converter supplies an inductive load with ripple free load current. The triggering angle of the converter is 60°. The...', 'A single-phase half-controlled bridge converter supplies an inductive load with ripple free load current. The triggering angle of the converter is 60°. The ratio of the rms value of the fundamental component of the input current to the rms value of the total input current of the bridge is _________ (rounded off to 3 decimal places).
-', '**Idea used:** see *Input current, harmonics and power factor → Single-phase semi-converter: quasi-square current*, Worked example 9, which is this question.
+', '**Answer: (A) 0.955.**
 
-1. $I_1 = 0.9003I_d\cos30° = 0.7797I_d$.
-2. $I = I_d\sqrt{(180° - 60°)/180°} = 0.8165I_d$.
-3. Ratio $= 0.7797/0.8165 = 0.955$.
+### The idea
+How much of the current is a clean sine? Block of 120° here.
 
-**Trap:** 0.900 is the full converter''s square wave.
+### This question
+Fundamental $0.9\cos30° = 0.78$; whole $\sqrt{\dfrac{120}{180}} = 0.816$; ratio 0.955. Option **(A)**.
 
-**Answer: 0.955.** *(Our solution.)*
+### Why not the others
+- **(B) 0.900** full block. The great trap.
+- **(D) 0.78** the first part. **(C)** no.
+
+```remember
+**A 120° block is the purest one: no third harmonic.** Same number as in the three-phase bridge.
+```
 ', 'READY', 'NAT', 0.954, 0.956, 2, 'UNVERIFIED', 'gate-2024-62', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase half-controlled bridge converter supplies an inductive load with ripple free load current. The triggering angle of the converter is 60°. The...'), stem_md = 'A single-phase half-controlled bridge converter supplies an inductive load with ripple free load current. The triggering angle of the converter is 60°. The ratio of the rms value of the fundamental component of the input current to the rms value of the total input current of the bridge is _________ (rounded off to 3 decimal places).
-', solution_md = '**Idea used:** see *Input current, harmonics and power factor → Single-phase semi-converter: quasi-square current*, Worked example 9, which is this question.
+', solution_md = '**Answer: (A) 0.955.**
 
-1. $I_1 = 0.9003I_d\cos30° = 0.7797I_d$.
-2. $I = I_d\sqrt{(180° - 60°)/180°} = 0.8165I_d$.
-3. Ratio $= 0.7797/0.8165 = 0.955$.
+### The idea
+How much of the current is a clean sine? Block of 120° here.
 
-**Trap:** 0.900 is the full converter''s square wave.
+### This question
+Fundamental $0.9\cos30° = 0.78$; whole $\sqrt{\dfrac{120}{180}} = 0.816$; ratio 0.955. Option **(A)**.
 
-**Answer: 0.955.** *(Our solution.)*
+### Why not the others
+- **(B) 0.900** full block. The great trap.
+- **(D) 0.78** the first part. **(C)** no.
+
+```remember
+**A 120° block is the purest one: no third harmonic.** Same number as in the three-phase bridge.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.954, nat_max = 0.956, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-62', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '62', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27064,25 +27390,39 @@ The firing angle of 30° does **not** matter: it moves the block, but does not c
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A six-pulse thyristor bridge rectifier is connected to a balanced three-phase, 50 Hz AC source. Assuming that the DC output current of the rectifier is...', 'A six-pulse thyristor bridge rectifier is connected to a balanced three-phase, 50 Hz AC source. Assuming that the DC output current of the rectifier is constant, the lowest harmonic component in the AC input current is
-', '**Idea used:** see *Input current, harmonics and power factor → Three-phase full converter: six-step current*, Worked example 11, which is this question.
+', '**Answer: (C) 250 Hz.**
 
-1. A 6-pulse bridge draws harmonics of order $6k \pm 1$: 5, 7, 11, 13, ...
-2. Lowest: $5\times50 = 250$ Hz.
+### The idea
+Six pulses: the line current contains the orders 6k ± 1: 5, 7, 11, 13 …
 
-**Trap:** 300 Hz is the lowest **output voltage** ripple.
+### This question
+$5\cdot50 = 250$ Hz. Option **(C)**.
 
-**Answer: (C) 250 Hz.** *(Our solution.)* GATE 2002 Q1.23 asks the same idea.
+### Why not the others
+- **(D) 300** the ripple on the **DC side**. The great trap.
+- **(B)** the third: cancels. **(A)** no even ones.
+
+```remember
+**AC side: 6k ± 1. DC side: 6k.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2019-9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A six-pulse thyristor bridge rectifier is connected to a balanced three-phase, 50 Hz AC source. Assuming that the DC output current of the rectifier is...'), stem_md = 'A six-pulse thyristor bridge rectifier is connected to a balanced three-phase, 50 Hz AC source. Assuming that the DC output current of the rectifier is constant, the lowest harmonic component in the AC input current is
-', solution_md = '**Idea used:** see *Input current, harmonics and power factor → Three-phase full converter: six-step current*, Worked example 11, which is this question.
+', solution_md = '**Answer: (C) 250 Hz.**
 
-1. A 6-pulse bridge draws harmonics of order $6k \pm 1$: 5, 7, 11, 13, ...
-2. Lowest: $5\times50 = 250$ Hz.
+### The idea
+Six pulses: the line current contains the orders 6k ± 1: 5, 7, 11, 13 …
 
-**Trap:** 300 Hz is the lowest **output voltage** ripple.
+### This question
+$5\cdot50 = 250$ Hz. Option **(C)**.
 
-**Answer: (C) 250 Hz.** *(Our solution.)* GATE 2002 Q1.23 asks the same idea.
+### Why not the others
+- **(D) 300** the ripple on the **DC side**. The great trap.
+- **(B)** the third: cancels. **(A)** no even ones.
+
+```remember
+**AC side: 6k ± 1. DC side: 6k.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27113,15 +27453,21 @@ The firing angle of 30° does **not** matter: it moves the block, but does not c
 ![Three-phase supply lines R, Y, B (current IR in line R) feed the star primary of a transformer of ratio 1:K; its delta secondary feeds a three-phase thyristor bridge, which supplies a constant current Io to an R-L load.](fig:q-gate2014-s3-53)
 
 The converter is operated at a firing angle of 30°. Assuming the load current ($I_0$) to be virtually constant at 1 p.u. and transformer to be an ideal one, the input phase current waveform is
-', '**Idea used:** see *Input current, harmonics and power factor → Converter fed through a star-delta transformer*, Worked example 12, which is this question.
+', '**Answer: (B) steps of K/3 and 2K/3.**
 
-1. The bridge draws $\pm1$ p.u. blocks of $120°$ from the delta''s lines.
-2. The delta winding current is $(i_a - i_b)/3$: steps of $\tfrac13$ and $\tfrac23$ p.u.
-3. The star primary carries $K$ times the winding current (ratio $1:K$): steps of $K/3$ and $2K/3$.
+### The idea
+The bridge takes blocks from the lines. In the delta they split: stairs with thirds. The primary carries K times as much, for the secondary has K times the voltage.
 
-**Trap:** dividing by $K$ instead of multiplying gives (A).
+### This question
+Stairs $\dfrac K3$, $\dfrac{2K}3$: option **(B)**.
 
-**Answer: (B).** *(Official GATE 2014 key.)*
+### Why not the others
+- **(A)** divided by K. The great trap: higher voltage out, more current in.
+- **(C)**, **(D)** blocks: star-star.
+
+```remember
+**Star-delta turns blocks into stairs: nearer to a sine.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate-2014-s3-53', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A three-phase fully controlled bridge converter is fed through star-delta transformer as shown in the figure. The converter is operated at a firing angle of...'), stem_md = 'A three-phase fully controlled bridge converter is fed through star-delta transformer as shown in the figure.
@@ -27129,15 +27475,21 @@ The converter is operated at a firing angle of 30°. Assuming the load current (
 ![Three-phase supply lines R, Y, B (current IR in line R) feed the star primary of a transformer of ratio 1:K; its delta secondary feeds a three-phase thyristor bridge, which supplies a constant current Io to an R-L load.](fig:q-gate2014-s3-53)
 
 The converter is operated at a firing angle of 30°. Assuming the load current ($I_0$) to be virtually constant at 1 p.u. and transformer to be an ideal one, the input phase current waveform is
-', solution_md = '**Idea used:** see *Input current, harmonics and power factor → Converter fed through a star-delta transformer*, Worked example 12, which is this question.
+', solution_md = '**Answer: (B) steps of K/3 and 2K/3.**
 
-1. The bridge draws $\pm1$ p.u. blocks of $120°$ from the delta''s lines.
-2. The delta winding current is $(i_a - i_b)/3$: steps of $\tfrac13$ and $\tfrac23$ p.u.
-3. The star primary carries $K$ times the winding current (ratio $1:K$): steps of $K/3$ and $2K/3$.
+### The idea
+The bridge takes blocks from the lines. In the delta they split: stairs with thirds. The primary carries K times as much, for the secondary has K times the voltage.
 
-**Trap:** dividing by $K$ instead of multiplying gives (A).
+### This question
+Stairs $\dfrac K3$, $\dfrac{2K}3$: option **(B)**.
 
-**Answer: (B).** *(Official GATE 2014 key.)*
+### Why not the others
+- **(A)** divided by K. The great trap: higher voltage out, more current in.
+- **(C)**, **(D)** blocks: star-star.
+
+```remember
+**Star-delta turns blocks into stairs: nearer to a sine.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s3-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q53', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27578,29 +27930,41 @@ First take off the drop, **then** multiply by D. The frequency does not change t
     VALUES (subj, tid, 'THEORY', 'The power electronic converter shown in the figure has a single-pole double-throw switch. The pole P of the switch is connected alternately to throws A and...', 'The power electronic converter shown in the figure has a single-pole double-throw switch. The pole P of the switch is connected alternately to throws A and B. The converter shown is a
 
 ![A dc source V_IN; throw A goes to its + side and throw B to its − side. The pole P feeds an inductor L in series with a resistor, across which V_OUT is taken.](fig:q-gate2010-23)
-', '**Idea used:** see *Chopper basics and the step-down (buck) chopper → The step-down chopper with a resistive load*, Worked example 3, which is this question.
+', '**Answer: (A) step-down chopper.**
 
-1. The pole voltage is $V_{IN}$ while P is on A and 0 while it is on B: a pulse train.
-2. The inductor has no average voltage, so the resistor gets the average, $DV_{IN} \le V_{IN}$.
-3. Throw A plays the transistor and throw B the freewheeling diode of a real buck.
+### The idea
+The switch gives either the full voltage or nothing. The coil at the **output** lets only the mean through: less than the input.
 
-**Trap:** a boost has its inductor on the **input** side, before the switch.
+### This question
+Buck: option **(A)**.
 
-**Answer: (A).** *(Our solution.)*
+### Why not the others
+- **(C) boost**: coil at the **input**. The great trap.
+- **(B)**, **(D)** rectifiers: there is no AC.
+
+```remember
+**Coil after the switch: down. Before it: up.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The power electronic converter shown in the figure has a single-pole double-throw switch. The pole P of the switch is connected alternately to throws A and...'), stem_md = 'The power electronic converter shown in the figure has a single-pole double-throw switch. The pole P of the switch is connected alternately to throws A and B. The converter shown is a
 
 ![A dc source V_IN; throw A goes to its + side and throw B to its − side. The pole P feeds an inductor L in series with a resistor, across which V_OUT is taken.](fig:q-gate2010-23)
-', solution_md = '**Idea used:** see *Chopper basics and the step-down (buck) chopper → The step-down chopper with a resistive load*, Worked example 3, which is this question.
+', solution_md = '**Answer: (A) step-down chopper.**
 
-1. The pole voltage is $V_{IN}$ while P is on A and 0 while it is on B: a pulse train.
-2. The inductor has no average voltage, so the resistor gets the average, $DV_{IN} \le V_{IN}$.
-3. Throw A plays the transistor and throw B the freewheeling diode of a real buck.
+### The idea
+The switch gives either the full voltage or nothing. The coil at the **output** lets only the mean through: less than the input.
 
-**Trap:** a boost has its inductor on the **input** side, before the switch.
+### This question
+Buck: option **(A)**.
 
-**Answer: (A).** *(Our solution.)*
+### Why not the others
+- **(C) boost**: coil at the **input**. The great trap.
+- **(B)**, **(D)** rectifiers: there is no AC.
+
+```remember
+**Coil after the switch: down. Before it: up.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '23', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27796,27 +28160,41 @@ With a filter: average the **voltage** first, then square ($D^2V_s^2/R$). Withou
     VALUES (subj, tid, 'NUMERICAL', 'In the following chopper, the duty ratio of switch S is 0.4. If the inductor and capacitor are sufficiently large to ensure continuous inductor current and...', 'In the following chopper, the duty ratio of switch S is 0.4. If the inductor and capacitor are sufficiently large to ensure continuous inductor current and ripple free capacitor voltage, the charging current (in Ampere) of the 5 V battery, under steady-state, is______.
 
 ![A 20 V source feeds switch S on the top wire, then a freewheeling diode, a series inductor L and a capacitor C. Across C, a 3 Ω resistor in series with a 5 V battery (+ at the top).](fig:q-gate2015-s1-18)
-', '**Idea used:** see *Chopper basics and the step-down (buck) chopper → Feeding a battery or a motor*, Worked example 6, which is this question.
+', '**Answer: (B) 1.**
 
-1. Capacitor voltage $= DV_s = 0.4 \times 20 = 8$ V.
-2. Charging current $= (8 - 5)/3 = 1$ A.
+### The idea
+The capacitor sits at D × input. The battery pushes back 5 V.
 
-**Trap:** $8/3 = 2.67$ A forgets the battery''s emf.
+### This question
+$0.4\cdot20 = 8$ V; $\dfrac{8-5}{3} = 1$ A. Option **(B)**.
 
-**Answer: 1.** *(Official GATE 2015 key.)*
+### Why not the others
+- **(D) 2.67** forgets the battery. The great trap.
+- **(C)**, **(A)** no.
+
+```remember
+**First the mean voltage, then a plain DC circuit.**
+```
 ', 'READY', 'NAT', 1, 1, 1, 'OFFICIAL_KEY', 'gate-2015-s1-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the following chopper, the duty ratio of switch S is 0.4. If the inductor and capacitor are sufficiently large to ensure continuous inductor current and...'), stem_md = 'In the following chopper, the duty ratio of switch S is 0.4. If the inductor and capacitor are sufficiently large to ensure continuous inductor current and ripple free capacitor voltage, the charging current (in Ampere) of the 5 V battery, under steady-state, is______.
 
 ![A 20 V source feeds switch S on the top wire, then a freewheeling diode, a series inductor L and a capacitor C. Across C, a 3 Ω resistor in series with a 5 V battery (+ at the top).](fig:q-gate2015-s1-18)
-', solution_md = '**Idea used:** see *Chopper basics and the step-down (buck) chopper → Feeding a battery or a motor*, Worked example 6, which is this question.
+', solution_md = '**Answer: (B) 1.**
 
-1. Capacitor voltage $= DV_s = 0.4 \times 20 = 8$ V.
-2. Charging current $= (8 - 5)/3 = 1$ A.
+### The idea
+The capacitor sits at D × input. The battery pushes back 5 V.
 
-**Trap:** $8/3 = 2.67$ A forgets the battery''s emf.
+### This question
+$0.4\cdot20 = 8$ V; $\dfrac{8-5}{3} = 1$ A. Option **(B)**.
 
-**Answer: 1.** *(Official GATE 2015 key.)*
+### Why not the others
+- **(D) 2.67** forgets the battery. The great trap.
+- **(C)**, **(A)** no.
+
+```remember
+**First the mean voltage, then a plain DC circuit.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1, nat_max = 1, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s1-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27889,29 +28267,41 @@ With a filter: average the **voltage** first, then square ($D^2V_s^2/R$). Withou
     VALUES (subj, tid, 'NUMERICAL', 'The circuit shown is meant to supply a resistive load $RL$ from two separate DC voltage sources. The switches S1 and S2 are controlled so that only one of...', 'The circuit shown is meant to supply a resistive load $R_L$ from two separate DC voltage sources. The switches S1 and S2 are controlled so that only one of them is ON at any instant. S1 is turned on for 0.2 ms and S2 is turned on for 0.3 ms in a 0.5 ms switching cycle time period. Assuming continuous conduction of the inductor current and negligible ripple on the capacitor voltage, the output voltage $V_o$ (in Volt) across $R_L$ is ______.
 
 ![A 10 V source and a 5 V source share a common bottom wire. S1 with a series diode connects the 10 V source to a node; S2 with a series diode connects the 5 V source to the same node. From the node, an inductor L leads to a capacitor C and the load R_L, across which V_o is taken.](fig:q-gate2015-s1-41)
-', '**Idea used:** see *Chopper basics and the step-down (buck) chopper → Feeding a battery or a motor*, Worked example 7, which is this question.
+', '**Answer: (B) 7.**
 
-1. The node before the inductor is at 10 V for 0.2 ms and at 5 V for 0.3 ms.
-2. Its average is $(10 \times 0.2 + 5 \times 0.3)/0.5 = 7$ V.
-3. The inductor has no average voltage, so $V_o = 7$ V.
+### The idea
+The coil passes on the mean of what stands before it. Here it is never zero: either 10 or 5 V.
 
-**Trap:** the node never drops to 0, so do not write $0.4 \times 10 = 4$ V.
+### This question
+$\dfrac{10\cdot0.2+5\cdot0.3}{0.5} = 7$ V. Option **(B)**.
 
-**Answer: 7.** *(Official GATE 2015 key.)*
+### Why not the others
+- **(C) 7.5** plain mean. The great trap: the times differ.
+- **(A)**, **(D)** one source alone.
+
+```remember
+**Weigh each voltage with its time.**
+```
 ', 'READY', 'NAT', 7, 7, 2, 'OFFICIAL_KEY', 'gate-2015-s1-41', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The circuit shown is meant to supply a resistive load $RL$ from two separate DC voltage sources. The switches S1 and S2 are controlled so that only one of...'), stem_md = 'The circuit shown is meant to supply a resistive load $R_L$ from two separate DC voltage sources. The switches S1 and S2 are controlled so that only one of them is ON at any instant. S1 is turned on for 0.2 ms and S2 is turned on for 0.3 ms in a 0.5 ms switching cycle time period. Assuming continuous conduction of the inductor current and negligible ripple on the capacitor voltage, the output voltage $V_o$ (in Volt) across $R_L$ is ______.
 
 ![A 10 V source and a 5 V source share a common bottom wire. S1 with a series diode connects the 10 V source to a node; S2 with a series diode connects the 5 V source to the same node. From the node, an inductor L leads to a capacitor C and the load R_L, across which V_o is taken.](fig:q-gate2015-s1-41)
-', solution_md = '**Idea used:** see *Chopper basics and the step-down (buck) chopper → Feeding a battery or a motor*, Worked example 7, which is this question.
+', solution_md = '**Answer: (B) 7.**
 
-1. The node before the inductor is at 10 V for 0.2 ms and at 5 V for 0.3 ms.
-2. Its average is $(10 \times 0.2 + 5 \times 0.3)/0.5 = 7$ V.
-3. The inductor has no average voltage, so $V_o = 7$ V.
+### The idea
+The coil passes on the mean of what stands before it. Here it is never zero: either 10 or 5 V.
 
-**Trap:** the node never drops to 0, so do not write $0.4 \times 10 = 4$ V.
+### This question
+$\dfrac{10\cdot0.2+5\cdot0.3}{0.5} = 7$ V. Option **(B)**.
 
-**Answer: 7.** *(Official GATE 2015 key.)*
+### Why not the others
+- **(C) 7.5** plain mean. The great trap: the times differ.
+- **(A)**, **(D)** one source alone.
+
+```remember
+**Weigh each voltage with its time.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 7, nat_max = 7, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s1-41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q41', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27998,29 +28388,43 @@ With a filter: average the **voltage** first, then square ($D^2V_s^2/R$). Withou
     VALUES (subj, tid, 'NUMERICAL', 'The figure shows two buck converters connected in parallel. The common input dc voltage for the converters has a value of 100 V. The converters have...', 'The figure shows two buck converters connected in parallel. The common input dc voltage for the converters has a value of 100 V. The converters have inductors of identical value. The load resistance is 1 Ω. The capacitor voltage has negligible ripple. Both converters operate in the continuous conduction mode. The switching frequency is 1 kHz, and the switch control signals are as shown. The circuit operates in the steady state. Assuming that the converters share the load equally, the average value of $i_{S1}$, the current of switch S1 (in Ampere), is _____ (up to 2 decimal places).
 
 ![Two buck converters fed from 100 V: S1 (current i_S1) with its diode and inductor L, and S2 with its own diode and inductor L, both feeding one capacitor C and a 1 Ω load. Switch control signals: S1 is on from 0 to 0.5 ms and S2 from 0.5 ms to 1 ms, repeating.](fig:q-gate2018-50)
-', '**Idea used:** see *Chopper basics and the step-down (buck) chopper → Feeding a battery or a motor*, Worked example 8, which is this question.
+', '**Answer: (B) 12.50.**
 
-1. Each converter has $D = 0.5$, so $V_o = 50$ V and the load takes $50/1 = 50$ A.
-2. Equal sharing: each inductor carries 25 A on average.
-3. S1 carries its inductor current only while on: $0.5 \times 25 = 12.5$ A.
+### The idea
+From the load backwards: output, load current, share, and then only the on-time.
 
-**Trap:** 25 A is the inductor current, not the switch current.
+### This question, step by step
+1. 50 V, 50 A; each coil 25 A
+2. The switch carries it half of the time: 12.5 A. Option **(B)**.
 
-**Answer: 12.50.** *(Official GATE 2018 key: 11.50 to 13.50.)*
+### Why not the others
+- **(C) 25** the coil. The great trap.
+- **(D)** the load. **(A)** no.
+
+```remember
+**Check: 100 V · 25 A (both) = 2500 W = 50 · 50 ✓.**
+```
 ', 'READY', 'NAT', 11.5, 13.5, 2, 'OFFICIAL_KEY', 'gate-2018-50', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The figure shows two buck converters connected in parallel. The common input dc voltage for the converters has a value of 100 V. The converters have...'), stem_md = 'The figure shows two buck converters connected in parallel. The common input dc voltage for the converters has a value of 100 V. The converters have inductors of identical value. The load resistance is 1 Ω. The capacitor voltage has negligible ripple. Both converters operate in the continuous conduction mode. The switching frequency is 1 kHz, and the switch control signals are as shown. The circuit operates in the steady state. Assuming that the converters share the load equally, the average value of $i_{S1}$, the current of switch S1 (in Ampere), is _____ (up to 2 decimal places).
 
 ![Two buck converters fed from 100 V: S1 (current i_S1) with its diode and inductor L, and S2 with its own diode and inductor L, both feeding one capacitor C and a 1 Ω load. Switch control signals: S1 is on from 0 to 0.5 ms and S2 from 0.5 ms to 1 ms, repeating.](fig:q-gate2018-50)
-', solution_md = '**Idea used:** see *Chopper basics and the step-down (buck) chopper → Feeding a battery or a motor*, Worked example 8, which is this question.
+', solution_md = '**Answer: (B) 12.50.**
 
-1. Each converter has $D = 0.5$, so $V_o = 50$ V and the load takes $50/1 = 50$ A.
-2. Equal sharing: each inductor carries 25 A on average.
-3. S1 carries its inductor current only while on: $0.5 \times 25 = 12.5$ A.
+### The idea
+From the load backwards: output, load current, share, and then only the on-time.
 
-**Trap:** 25 A is the inductor current, not the switch current.
+### This question, step by step
+1. 50 V, 50 A; each coil 25 A
+2. The switch carries it half of the time: 12.5 A. Option **(B)**.
 
-**Answer: 12.50.** *(Official GATE 2018 key: 11.50 to 13.50.)*
+### Why not the others
+- **(C) 25** the coil. The great trap.
+- **(D)** the load. **(A)** no.
+
+```remember
+**Check: 100 V · 25 A (both) = 2500 W = 50 · 50 ✓.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 11.5, nat_max = 13.5, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2018-50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '50', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28120,29 +28524,41 @@ With a filter: average the **voltage** first, then square ($D^2V_s^2/R$). Withou
     VALUES (subj, tid, 'NUMERICAL', 'In the circuit shown, an ideal switch S is operated at 100 kHz with a duty ratio of 50 %. Given that $\Delta ic$ is 1.6 A peak-to-peak and $I0$ is 5 A dc,...', 'In the circuit shown, an ideal switch S is operated at 100 kHz with a duty ratio of 50 %. Given that $\Delta i_c$ is 1.6 A peak-to-peak and $I_0$ is 5 A dc, the peak current in S is
 
 ![A 24 V source, switch S, freewheeling diode D, a series inductor L, a capacitor C (ripple current Δi_c) and the load R (current I_0, voltage v_0).](fig:q-gate2012-35)
-', '**Idea used:** see *Chopper basics and the step-down (buck) chopper → Currents in the switch and the diode*, Worked example 10, which is this question.
+', '**Answer: (C) 5.8 A.**
 
-1. The whole ripple of the inductor current goes into the capacitor, so $\Delta i_L = \Delta i_c = 1.6$ A.
-2. The average inductor current is the load current, 5 A.
-3. Peak switch current = peak inductor current $= 5 + 1.6/2 = 5.8$ A.
+### The idea
+The load takes the steady 5 A, the capacitor the wobble. The coil, and in the on-time the switch, carries both.
 
-**Trap:** $5 + 1.6 = 6.6$ A adds the whole ripple instead of half.
+### This question
+$5+\dfrac{1.6}{2} = 5.8$ A. Option **(C)**.
 
-**Answer: (C) 5.8 A.** *(Official GATE 2012 key.)*
+### Why not the others
+- **(A) 6.6** the whole ripple. The great trap.
+- **(D)** the lowest value. **(B)** the mean.
+
+```remember
+**Peak = mean + half the ripple.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2012-35', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown, an ideal switch S is operated at 100 kHz with a duty ratio of 50 %. Given that $\Delta ic$ is 1.6 A peak-to-peak and $I0$ is 5 A dc,...'), stem_md = 'In the circuit shown, an ideal switch S is operated at 100 kHz with a duty ratio of 50 %. Given that $\Delta i_c$ is 1.6 A peak-to-peak and $I_0$ is 5 A dc, the peak current in S is
 
 ![A 24 V source, switch S, freewheeling diode D, a series inductor L, a capacitor C (ripple current Δi_c) and the load R (current I_0, voltage v_0).](fig:q-gate2012-35)
-', solution_md = '**Idea used:** see *Chopper basics and the step-down (buck) chopper → Currents in the switch and the diode*, Worked example 10, which is this question.
+', solution_md = '**Answer: (C) 5.8 A.**
 
-1. The whole ripple of the inductor current goes into the capacitor, so $\Delta i_L = \Delta i_c = 1.6$ A.
-2. The average inductor current is the load current, 5 A.
-3. Peak switch current = peak inductor current $= 5 + 1.6/2 = 5.8$ A.
+### The idea
+The load takes the steady 5 A, the capacitor the wobble. The coil, and in the on-time the switch, carries both.
 
-**Trap:** $5 + 1.6 = 6.6$ A adds the whole ripple instead of half.
+### This question
+$5+\dfrac{1.6}{2} = 5.8$ A. Option **(C)**.
 
-**Answer: (C) 5.8 A.** *(Official GATE 2012 key.)*
+### Why not the others
+- **(A) 6.6** the whole ripple. The great trap.
+- **(D)** the lowest value. **(B)** the mean.
+
+```remember
+**Peak = mean + half the ripple.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2012-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '35', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28215,29 +28631,41 @@ With a filter: average the **voltage** first, then square ($D^2V_s^2/R$). Withou
     VALUES (subj, tid, 'NUMERICAL', 'Figure (i) shows the circuit diagram of a chopper. The switch S in the circuit in figure (i) is switched such that the voltage $vD$ across the diode has the...', 'Figure (i) shows the circuit diagram of a chopper. The switch S in the circuit in figure (i) is switched such that the voltage $v_D$ across the diode has the wave shape as shown in figure (ii). The capacitance C is large so that the voltage across it is constant. If switch S and the diode are ideal, the peak to peak ripple (in A) in the inductor current is ______
 
 ![Figure (i): a 100 V source, switch S, a diode (voltage v_D), a 1 mH inductor, a capacitor C and a load. Figure (ii): v_D is 100 V from 0 to 0.05 ms and 0 from 0.05 ms to 0.1 ms, repeating every 0.1 ms.](fig:q-gate2014-s1-54)
-', '**Idea used:** see *Chopper basics and the step-down (buck) chopper → Ripple in the inductor current*, Worked example 11, which is this question.
+', '**Answer: (B) 2.5.**
 
-1. $v_D$ is 100 V for 0.05 ms of a 0.1 ms period: $D = 0.5$, so $V_o = 50$ V.
-2. While S is on, $v_L = 100 - 50 = 50$ V for 0.05 ms.
-3. $\Delta i = 50 \times 0.05\times10^{-3}/(1\times10^{-3}) = 2.5$ A.
+### The idea
+While on, the coil has input minus output. That slope × time is the ripple.
 
-**Trap:** using the full 100 V across the inductor gives 5 A.
+### This question
+$D = 0.5$: 50 V out; $\dfrac{50\cdot0.05\ \text{ms}}{1\ \text{mH}} = 2.5$ A. Option **(B)**.
 
-**Answer: 2.5.** *(Official GATE 2014 key: 2.49 to 2.51.)*
+### Why not the others
+- **(C) 5** with 100 V. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**ms ÷ mH: the thousands cancel.**
+```
 ', 'READY', 'NAT', 2.49, 2.51, 2, 'OFFICIAL_KEY', 'gate-2014-s1-54', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Figure (i) shows the circuit diagram of a chopper. The switch S in the circuit in figure (i) is switched such that the voltage $vD$ across the diode has the...'), stem_md = 'Figure (i) shows the circuit diagram of a chopper. The switch S in the circuit in figure (i) is switched such that the voltage $v_D$ across the diode has the wave shape as shown in figure (ii). The capacitance C is large so that the voltage across it is constant. If switch S and the diode are ideal, the peak to peak ripple (in A) in the inductor current is ______
 
 ![Figure (i): a 100 V source, switch S, a diode (voltage v_D), a 1 mH inductor, a capacitor C and a load. Figure (ii): v_D is 100 V from 0 to 0.05 ms and 0 from 0.05 ms to 0.1 ms, repeating every 0.1 ms.](fig:q-gate2014-s1-54)
-', solution_md = '**Idea used:** see *Chopper basics and the step-down (buck) chopper → Ripple in the inductor current*, Worked example 11, which is this question.
+', solution_md = '**Answer: (B) 2.5.**
 
-1. $v_D$ is 100 V for 0.05 ms of a 0.1 ms period: $D = 0.5$, so $V_o = 50$ V.
-2. While S is on, $v_L = 100 - 50 = 50$ V for 0.05 ms.
-3. $\Delta i = 50 \times 0.05\times10^{-3}/(1\times10^{-3}) = 2.5$ A.
+### The idea
+While on, the coil has input minus output. That slope × time is the ripple.
 
-**Trap:** using the full 100 V across the inductor gives 5 A.
+### This question
+$D = 0.5$: 50 V out; $\dfrac{50\cdot0.05\ \text{ms}}{1\ \text{mH}} = 2.5$ A. Option **(B)**.
 
-**Answer: 2.5.** *(Official GATE 2014 key: 2.49 to 2.51.)*
+### Why not the others
+- **(C) 5** with 100 V. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**ms ÷ mH: the thousands cancel.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 2.49, nat_max = 2.51, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s1-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q54', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28321,29 +28749,45 @@ With a filter: average the **voltage** first, then square ($D^2V_s^2/R$). Withou
     VALUES (subj, tid, 'NUMERICAL', 'The steady state capacitor current of a conventional DC-DC buck converter, working in CCM, is shown in one switching cycle. If the input voltage is 30 V,...', 'The steady state capacitor current of a conventional DC-DC buck converter, working in CCM, is shown in one switching cycle. If the input voltage is 30 V, the value of the inductor used, in mH, is _____________ (round off to one decimal place).
 
 ![Capacitor current (A) against time (μs): −0.1 A at 0, rising in a straight line through 0 at 15 μs to +0.1 A at 30 μs, then falling through 0 at 40 μs to −0.1 A at 50 μs.](fig:q-gate2025-60)
-', '**Idea used:** see *Chopper basics and the step-down (buck) chopper → Ripple in the output voltage*, Worked example 13, which is this question.
+', '**Answer: (B) 1.8.**
 
-1. The capacitor current is the inductor current minus the steady load current, so it has the same ripple: $\Delta i_L = 0.2$ A.
-2. It rises for 30 μs of 50 μs: $D = 0.6$, so $V_o = 0.6 \times 30 = 18$ V.
-3. While rising, $v_L = 30 - 18 = 12$ V: $L = 12 \times 30\times10^{-6}/0.2 = 1.8$ mH.
+### The idea
+The capacitor takes just the wobble of the coil''s current. So its ripple is the coil''s ripple.
 
-**Trap:** reading the ripple as 0.1 A (the peak) doubles $L$ to 3.6 mH.
+### This question, step by step
+1. Up for 30 of 50 µs: $D = 0.6$: 18 V out
+2. Coil: 12 V for 30 µs, change 0.2 A
+3. $\dfrac{12\cdot30\ \mu}{0.2} = 1.8$ mH. Option **(B)**.
 
-**Answer: 1.8.** *(Our solution.)*
+### Why not the others
+- **(D) 3.6** with 0.1 A. The great trap: from −0.1 to +0.1 is 0.2.
+- **(A)**, **(C)** no.
+
+```remember
+**L = V · Δt ÷ Δi.**
+```
 ', 'READY', 'NAT', 1.8, 1.8, 2, 'UNVERIFIED', 'gate-2025-60', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The steady state capacitor current of a conventional DC-DC buck converter, working in CCM, is shown in one switching cycle. If the input voltage is 30 V,...'), stem_md = 'The steady state capacitor current of a conventional DC-DC buck converter, working in CCM, is shown in one switching cycle. If the input voltage is 30 V, the value of the inductor used, in mH, is _____________ (round off to one decimal place).
 
 ![Capacitor current (A) against time (μs): −0.1 A at 0, rising in a straight line through 0 at 15 μs to +0.1 A at 30 μs, then falling through 0 at 40 μs to −0.1 A at 50 μs.](fig:q-gate2025-60)
-', solution_md = '**Idea used:** see *Chopper basics and the step-down (buck) chopper → Ripple in the output voltage*, Worked example 13, which is this question.
+', solution_md = '**Answer: (B) 1.8.**
 
-1. The capacitor current is the inductor current minus the steady load current, so it has the same ripple: $\Delta i_L = 0.2$ A.
-2. It rises for 30 μs of 50 μs: $D = 0.6$, so $V_o = 0.6 \times 30 = 18$ V.
-3. While rising, $v_L = 30 - 18 = 12$ V: $L = 12 \times 30\times10^{-6}/0.2 = 1.8$ mH.
+### The idea
+The capacitor takes just the wobble of the coil''s current. So its ripple is the coil''s ripple.
 
-**Trap:** reading the ripple as 0.1 A (the peak) doubles $L$ to 3.6 mH.
+### This question, step by step
+1. Up for 30 of 50 µs: $D = 0.6$: 18 V out
+2. Coil: 12 V for 30 µs, change 0.2 A
+3. $\dfrac{12\cdot30\ \mu}{0.2} = 1.8$ mH. Option **(B)**.
 
-**Answer: 1.8.** *(Our solution.)*
+### Why not the others
+- **(D) 3.6** with 0.1 A. The great trap: from −0.1 to +0.1 is 0.2.
+- **(A)**, **(C)** no.
+
+```remember
+**L = V · Δt ÷ Δi.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.8, nat_max = 1.8, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-60', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '60', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28387,29 +28831,43 @@ With a filter: average the **voltage** first, then square ($D^2V_s^2/R$). Withou
     VALUES (subj, tid, 'NUMERICAL', 'A buck converter feeding a variable resistive load is shown in the figure. The switching frequency of the switch S is 100 kHz and the duty ratio is 0.6. The...', 'A buck converter feeding a variable resistive load is shown in the figure. The switching frequency of the switch S is 100 kHz and the duty ratio is 0.6. The output voltage $V_o$ is 36 V. Assume that all the components are ideal, and that the output voltage is ripple-free. The value of R (in Ohm) that will make the inductor current ($i_L$) just continuous is ______.
 
 ![A 60 V source, switch S, inductor current i_L, freewheeling diode, a 5 mH inductor, a capacitor at 36 V and a variable resistor R (output V_o).](fig:q-gate2015-s2-41)
-', '**Idea used:** see *Chopper basics and the step-down (buck) chopper → The edge of continuous conduction*, Worked example 14, which is this question.
+', '**Answer: (B) 2500.**
 
-1. Ripple: $\Delta i = V_o(1 - D)T/L = 36 \times 0.4 \times 10^{-5}/(5\times10^{-3}) = 2.88$ mA.
-2. Just continuous: $I_o = \Delta i/2 = 1.44$ mA.
-3. $R = 36/1.44\times10^{-3} = 2500$ Ω.
+### The idea
+Just continuous: the current touches zero. Then the mean is half the ripple.
 
-**Trap:** setting $I_o = \Delta i$ (not half) gives 1250 Ω.
+### This question, step by step
+1. Ripple: $\dfrac{36\cdot4\ \mu\text{s}}{5\ \text{mH}} = 28.8$ mA; mean 14.4 mA
+2. $\dfrac{36}{0.0144} = 2500\ \Omega$. Option **(B)**.
 
-**Answer: 2500.** *(Official GATE 2015 key: 2480 to 2520.)*
+### Why not the others
+- **(A) 1250** the whole ripple. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Smaller load current than this: discontinuous.** Border: $R = \dfrac{2L}{(1-D)T}$.
+```
 ', 'READY', 'NAT', 2480, 2520, 2, 'OFFICIAL_KEY', 'gate-2015-s2-41', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A buck converter feeding a variable resistive load is shown in the figure. The switching frequency of the switch S is 100 kHz and the duty ratio is 0.6. The...'), stem_md = 'A buck converter feeding a variable resistive load is shown in the figure. The switching frequency of the switch S is 100 kHz and the duty ratio is 0.6. The output voltage $V_o$ is 36 V. Assume that all the components are ideal, and that the output voltage is ripple-free. The value of R (in Ohm) that will make the inductor current ($i_L$) just continuous is ______.
 
 ![A 60 V source, switch S, inductor current i_L, freewheeling diode, a 5 mH inductor, a capacitor at 36 V and a variable resistor R (output V_o).](fig:q-gate2015-s2-41)
-', solution_md = '**Idea used:** see *Chopper basics and the step-down (buck) chopper → The edge of continuous conduction*, Worked example 14, which is this question.
+', solution_md = '**Answer: (B) 2500.**
 
-1. Ripple: $\Delta i = V_o(1 - D)T/L = 36 \times 0.4 \times 10^{-5}/(5\times10^{-3}) = 2.88$ mA.
-2. Just continuous: $I_o = \Delta i/2 = 1.44$ mA.
-3. $R = 36/1.44\times10^{-3} = 2500$ Ω.
+### The idea
+Just continuous: the current touches zero. Then the mean is half the ripple.
 
-**Trap:** setting $I_o = \Delta i$ (not half) gives 1250 Ω.
+### This question, step by step
+1. Ripple: $\dfrac{36\cdot4\ \mu\text{s}}{5\ \text{mH}} = 28.8$ mA; mean 14.4 mA
+2. $\dfrac{36}{0.0144} = 2500\ \Omega$. Option **(B)**.
 
-**Answer: 2500.** *(Official GATE 2015 key: 2480 to 2520.)*
+### Why not the others
+- **(A) 1250** the whole ripple. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Smaller load current than this: discontinuous.** Border: $R = \dfrac{2L}{(1-D)T}$.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 2480, nat_max = 2520, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s2-41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q41', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28482,27 +28940,41 @@ With a filter: average the **voltage** first, then square ($D^2V_s^2/R$). Withou
     VALUES (subj, tid, 'THEORY', 'In the chopper circuit shown in Fig.2.22 the input dc voltage has a constant value $Vs$. the output voltage $Vo$ is assumed ripple-free. The switch S is...', 'In the chopper circuit shown in Fig.2.22 the input dc voltage has a constant value $V_s$. the output voltage $V_o$ is assumed ripple-free. The switch S is operated with a switching time period T and a duty ratio D. what is the value of D at the boundary of continuous and discontinuous conduction of the inductor current $i_L$?
 
 ![A buck converter: a source V_s, transistor S on the top wire, a freewheeling diode, inductor L (current i_L), capacitor C and resistor R, with output V_o.](fig:q-gate2002-2-22)
-', '**Idea used:** see *Chopper basics and the step-down (buck) chopper → The edge of continuous conduction*, Worked example 15, which is this question.
+', '**Answer: (C) $D = 1 - \dfrac{2L}{RT}$.**
 
-1. At the boundary, the average current is half the ripple: $\dfrac{V_o}{R} = \dfrac12 \cdot \dfrac{V_o(1 - D)T}{L}$.
-2. Cancel $V_o$: $1 - D = \dfrac{2L}{RT}$, so $D = 1 - \dfrac{2L}{RT}$.
+### The idea
+At the border the coil''s current just touches zero: a triangle. Its mean is half its height.
 
-**Trap:** (B) is $1 - D$, not $D$.
+### This question
+$\dfrac{V_o}{R} = \dfrac{V_o(1-D)T}{2L}$: $1-D = \dfrac{2L}{RT}$. Option **(C)**.
 
-**Answer: (C).** *(Our solution; GATE 2002 has no official key.)*
+### Why not the others
+- **(B)** this is 1 − D. The great trap.
+- **(A)** negative. **(D)** no.
+
+```remember
+**Border: mean = half the ripple.** Holds for every converter.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2002-2-22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the chopper circuit shown in Fig.2.22 the input dc voltage has a constant value $Vs$. the output voltage $Vo$ is assumed ripple-free. The switch S is...'), stem_md = 'In the chopper circuit shown in Fig.2.22 the input dc voltage has a constant value $V_s$. the output voltage $V_o$ is assumed ripple-free. The switch S is operated with a switching time period T and a duty ratio D. what is the value of D at the boundary of continuous and discontinuous conduction of the inductor current $i_L$?
 
 ![A buck converter: a source V_s, transistor S on the top wire, a freewheeling diode, inductor L (current i_L), capacitor C and resistor R, with output V_o.](fig:q-gate2002-2-22)
-', solution_md = '**Idea used:** see *Chopper basics and the step-down (buck) chopper → The edge of continuous conduction*, Worked example 15, which is this question.
+', solution_md = '**Answer: (C) $D = 1 - \dfrac{2L}{RT}$.**
 
-1. At the boundary, the average current is half the ripple: $\dfrac{V_o}{R} = \dfrac12 \cdot \dfrac{V_o(1 - D)T}{L}$.
-2. Cancel $V_o$: $1 - D = \dfrac{2L}{RT}$, so $D = 1 - \dfrac{2L}{RT}$.
+### The idea
+At the border the coil''s current just touches zero: a triangle. Its mean is half its height.
 
-**Trap:** (B) is $1 - D$, not $D$.
+### This question
+$\dfrac{V_o}{R} = \dfrac{V_o(1-D)T}{2L}$: $1-D = \dfrac{2L}{RT}$. Option **(C)**.
 
-**Answer: (C).** *(Our solution; GATE 2002 has no official key.)*
+### Why not the others
+- **(B)** this is 1 − D. The great trap.
+- **(A)** negative. **(D)** no.
+
+```remember
+**Border: mean = half the ripple.** Holds for every converter.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2002-2-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '2.22', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28952,25 +29424,39 @@ Buck $D$. Boost $\dfrac{1}{1-D}$. Buck-boost $\dfrac{D}{1-D}$ = buck × boost.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A step-up chopper is used to feed a load at 400 V dc from a 250 V dc source. The inductor current is continuous. If the ''off'' time of the switch is 20 µs,...', 'A step-up chopper is used to feed a load at 400 V dc from a 250 V dc source. The inductor current is continuous. If the ''off'' time of the switch is 20 µs, the switching frequency of the chopper in kHz is ____________.
-', '**Idea used:** see *Step-up (boost) chopper → How the boost chopper works*, Worked example 2, which is this question.
+', '**Answer: (B) 31.25.**
 
-1. $V_o/V_s = 1/(1 - D) = T/T_{off}$.
-2. $T = 20 \times 400/250 = 32$ µs, so $f = 1/32\ \mu\text{s} = 31.25$ kHz.
+### The idea
+In a step-up chopper: output ÷ input = whole period ÷ off-time.
 
-**Trap:** using $T/T_{on}$ (the buck idea) gives a wrong period.
+### This question
+$T = 20\cdot\dfrac{400}{250} = 32\ \mu$s: 31.25 kHz. Option **(B)**.
 
-**Answer: 31.25.** *(Official GATE 2014 key: 31.0 to 31.5.)*
+### Why not the others
+- **(C) 50** takes 20 µs as the period. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**The off-time is what counts in the boost.**
+```
 ', 'READY', 'NAT', 31.0, 31.5, 1, 'OFFICIAL_KEY', 'gate-2014-s2-24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A step-up chopper is used to feed a load at 400 V dc from a 250 V dc source. The inductor current is continuous. If the ''off'' time of the switch is 20 µs,...'), stem_md = 'A step-up chopper is used to feed a load at 400 V dc from a 250 V dc source. The inductor current is continuous. If the ''off'' time of the switch is 20 µs, the switching frequency of the chopper in kHz is ____________.
-', solution_md = '**Idea used:** see *Step-up (boost) chopper → How the boost chopper works*, Worked example 2, which is this question.
+', solution_md = '**Answer: (B) 31.25.**
 
-1. $V_o/V_s = 1/(1 - D) = T/T_{off}$.
-2. $T = 20 \times 400/250 = 32$ µs, so $f = 1/32\ \mu\text{s} = 31.25$ kHz.
+### The idea
+In a step-up chopper: output ÷ input = whole period ÷ off-time.
 
-**Trap:** using $T/T_{on}$ (the buck idea) gives a wrong period.
+### This question
+$T = 20\cdot\dfrac{400}{250} = 32\ \mu$s: 31.25 kHz. Option **(B)**.
 
-**Answer: 31.25.** *(Official GATE 2014 key: 31.0 to 31.5.)*
+### Why not the others
+- **(C) 50** takes 20 µs as the period. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**The off-time is what counts in the boost.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 31.0, nat_max = 31.5, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s2-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -29244,29 +29730,41 @@ Boost: $V_o = V_s \times \dfrac{T}{T_{off}}$. Find $T$ first. It stays the same 
     VALUES (subj, tid, 'NUMERICAL', 'For the switching converter shown in the following figure, assume steady-state operation. Also assume that the components are ideal, the inductor current is...', 'For the switching converter shown in the following figure, assume steady-state operation. Also assume that the components are ideal, the inductor current is always positive and continuous and switching period is $T_s$. If the voltage $V_L$ is as shown, the duty cycle of the switch S is ______.
 
 ![Left: a boost converter (source V_in, inductor L with voltage V_L, diode, MOSFET S to the bottom rail, capacitor C, load R, output V_o). Right: V_L is +15 V for the first part of each period T_s and −45 V for the rest.](fig:q-gate2015-s2-42)
-', '**Idea used:** see *Step-up (boost) chopper → How the boost chopper works*, Worked example 5, which is this question.
+', '**Answer: (C) 0.75.**
 
-1. Volt-second balance on L: $15D = 45(1 - D)$.
-2. $60D = 45$, so $D = 0.75$.
-3. Check: $V_{in} = 15$ V and $V_o = 15 + 45 = 60$ V $= 15/(1 - 0.75)$.
+### The idea
+Volt-seconds up = volt-seconds down.
 
-**Trap:** $15/60 = 0.25$ is $1 - D$, not $D$.
+### This question
+$15D = 45(1-D)$: $D = 0.75$. Option **(C)**.
 
-**Answer: 0.75.** *(Official GATE 2015 key.)*
+### Why not the others
+- **(A) 0.25** is 1 − D. The great trap.
+- **(B)** $\dfrac{15}{45}$. **(D)** no.
+
+```remember
+**Small voltage up → long time up.**
+```
 ', 'READY', 'NAT', 0.75, 0.75, 2, 'OFFICIAL_KEY', 'gate-2015-s2-42', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For the switching converter shown in the following figure, assume steady-state operation. Also assume that the components are ideal, the inductor current is...'), stem_md = 'For the switching converter shown in the following figure, assume steady-state operation. Also assume that the components are ideal, the inductor current is always positive and continuous and switching period is $T_s$. If the voltage $V_L$ is as shown, the duty cycle of the switch S is ______.
 
 ![Left: a boost converter (source V_in, inductor L with voltage V_L, diode, MOSFET S to the bottom rail, capacitor C, load R, output V_o). Right: V_L is +15 V for the first part of each period T_s and −45 V for the rest.](fig:q-gate2015-s2-42)
-', solution_md = '**Idea used:** see *Step-up (boost) chopper → How the boost chopper works*, Worked example 5, which is this question.
+', solution_md = '**Answer: (C) 0.75.**
 
-1. Volt-second balance on L: $15D = 45(1 - D)$.
-2. $60D = 45$, so $D = 0.75$.
-3. Check: $V_{in} = 15$ V and $V_o = 15 + 45 = 60$ V $= 15/(1 - 0.75)$.
+### The idea
+Volt-seconds up = volt-seconds down.
 
-**Trap:** $15/60 = 0.25$ is $1 - D$, not $D$.
+### This question
+$15D = 45(1-D)$: $D = 0.75$. Option **(C)**.
 
-**Answer: 0.75.** *(Official GATE 2015 key.)*
+### Why not the others
+- **(A) 0.25** is 1 − D. The great trap.
+- **(B)** $\dfrac{15}{45}$. **(D)** no.
+
+```remember
+**Small voltage up → long time up.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.75, nat_max = 0.75, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s2-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q42', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -29347,27 +29845,41 @@ Boost: $V_o = V_s \times \dfrac{T}{T_{off}}$. Find $T$ first. It stays the same 
     VALUES (subj, tid, 'THEORY', 'A self commutating switch SW, operated at duty cycle $\delta$ is used to control the load voltage as shown in the figure. Under steady state operating...', 'A self commutating switch SW, operated at duty cycle $\delta$ is used to control the load voltage as shown in the figure. Under steady state operating conditions, the average voltage across the inductor and the capacitor respectively, are
 
 ![A boost converter: battery V_dc, inductor L (voltage V_L), switch SW at duty δ to the bottom rail, diode D, capacitor C (voltage V_C) and load R_L.](fig:q-gate2015-s1-42)
-', '**Idea used:** see *Step-up (boost) chopper → How the boost chopper works*, Worked example 6, which is this question.
+', '**Answer: (A) $V_L = 0$ and $V_C = \dfrac{1}{1 - \delta}V_{dc}$.**
 
-1. In steady state the average voltage across any inductor is 0.
-2. The capacitor sits across the output of a boost: $V_C = V_{dc}/(1 - \delta)$.
+### The idea
+A coil in steady state has no mean voltage, whatever the circuit. The capacitor holds the output of the boost.
 
-**Trap:** $\delta/(1 - \delta)$ is the buck-boost ratio.
+### This question
+Option **(A)**.
 
-**Answer: (A).** *(Official GATE 2015 key.)*
+### Why not the others
+- **(C)** $\dfrac{\delta}{1-\delta}$: the buck-boost. The great trap.
+- **(B)**, **(D)** a mean on the coil: its current would grow for ever.
+
+```remember
+**Coil: mean voltage 0. Capacitor: mean current 0.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2015-s1-42', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A self commutating switch SW, operated at duty cycle $\delta$ is used to control the load voltage as shown in the figure. Under steady state operating...'), stem_md = 'A self commutating switch SW, operated at duty cycle $\delta$ is used to control the load voltage as shown in the figure. Under steady state operating conditions, the average voltage across the inductor and the capacitor respectively, are
 
 ![A boost converter: battery V_dc, inductor L (voltage V_L), switch SW at duty δ to the bottom rail, diode D, capacitor C (voltage V_C) and load R_L.](fig:q-gate2015-s1-42)
-', solution_md = '**Idea used:** see *Step-up (boost) chopper → How the boost chopper works*, Worked example 6, which is this question.
+', solution_md = '**Answer: (A) $V_L = 0$ and $V_C = \dfrac{1}{1 - \delta}V_{dc}$.**
 
-1. In steady state the average voltage across any inductor is 0.
-2. The capacitor sits across the output of a boost: $V_C = V_{dc}/(1 - \delta)$.
+### The idea
+A coil in steady state has no mean voltage, whatever the circuit. The capacitor holds the output of the boost.
 
-**Trap:** $\delta/(1 - \delta)$ is the buck-boost ratio.
+### This question
+Option **(A)**.
 
-**Answer: (A).** *(Official GATE 2015 key.)*
+### Why not the others
+- **(C)** $\dfrac{\delta}{1-\delta}$: the buck-boost. The great trap.
+- **(B)**, **(D)** a mean on the coil: its current would grow for ever.
+
+```remember
+**Coil: mean voltage 0. Capacitor: mean current 0.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s1-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q42', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -29443,14 +29955,21 @@ Boost: $V_o = V_s \times \dfrac{T}{T_{off}}$. Find $T$ first. It stays the same 
 ![A boost converter: a 20 V battery, inductor L carrying I_L = 4 A on the top wire, switch S from the node to the bottom rail, diode D (current I_D) to the output, a large capacitor (voltage V_o) and the load.](fig:q-gate2008-63)
 
 The average voltage across the load and the average current through the diode will respectively be
-', '**Idea used:** see *Step-up (boost) chopper → Currents in a boost chopper*, Worked example 7, which is this question.
+', '**Answer: (C) 40 V, 2 A.**
 
-1. Boost: $V_o = 20/(1 - 0.5) = 40$ V.
-2. The diode carries the 4 A inductor current only while the switch is off: $0.5 \times 4 = 2$ A.
+### The idea
+Coil at the input: step-up. The diode carries the coil''s current only while the switch is **off**.
 
-**Trap:** 10 V treats the circuit as a buck.
+### This question
+$\dfrac{20}{0.5} = 40$ V; $0.5\cdot4 = 2$ A. Option **(C)**.
 
-**Answer: (C).** *(Our solution.)*
+### Why not the others
+- **(A) 10 V** a buck. The great trap.
+- **(D) 8 A** divided. **(B)** no.
+
+```remember
+**80 W in = 80 W out ✓.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2008-63', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown in the figure, the switch is operated at a duty cycle of 0.5. A large capacitor is connected across the load. The inductor current is...'), stem_md = 'In the circuit shown in the figure, the switch is operated at a duty cycle of 0.5. A large capacitor is connected across the load. The inductor current is assumed to be continuous.
@@ -29458,14 +29977,21 @@ The average voltage across the load and the average current through the diode wi
 ![A boost converter: a 20 V battery, inductor L carrying I_L = 4 A on the top wire, switch S from the node to the bottom rail, diode D (current I_D) to the output, a large capacitor (voltage V_o) and the load.](fig:q-gate2008-63)
 
 The average voltage across the load and the average current through the diode will respectively be
-', solution_md = '**Idea used:** see *Step-up (boost) chopper → Currents in a boost chopper*, Worked example 7, which is this question.
+', solution_md = '**Answer: (C) 40 V, 2 A.**
 
-1. Boost: $V_o = 20/(1 - 0.5) = 40$ V.
-2. The diode carries the 4 A inductor current only while the switch is off: $0.5 \times 4 = 2$ A.
+### The idea
+Coil at the input: step-up. The diode carries the coil''s current only while the switch is **off**.
 
-**Trap:** 10 V treats the circuit as a buck.
+### This question
+$\dfrac{20}{0.5} = 40$ V; $0.5\cdot4 = 2$ A. Option **(C)**.
 
-**Answer: (C).** *(Our solution.)*
+### Why not the others
+- **(A) 10 V** a buck. The great trap.
+- **(D) 8 A** divided. **(B)** no.
+
+```remember
+**80 W in = 80 W out ✓.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2008-63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '63', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -29541,15 +30067,21 @@ The average voltage across the load and the average current through the diode wi
 ![A boost converter: a 12 V battery, a 100 μH inductor on the top wire, MOSFET Q to the bottom rail, a diode, a 470 μF capacitor and a 20 Ω load.](fig:q-gate2013-48)
 
 The average source current in Amps in steady-state is
-', '**Idea used:** see *Step-up (boost) chopper → Currents in a boost chopper*, Worked example 8, which is this question.
+', '**Answer: (B) 5/3.**
 
-1. $V_o = 12/(1 - 0.4) = 20$ V, so the load takes $20/20 = 1$ A.
-2. Source current = inductor current $= I_o/(1 - D) = 1/0.6 = 5/3$ A.
-3. Check by power: $12 \times 5/3 = 20$ W $= 20 \times 1$.
+### The idea
+Higher voltage out, so more current in. Power is the quickest way.
 
-**Trap:** $I_o(1 - D)$ divides the wrong way.
+### This question
+$\dfrac{12}{0.6} = 20$ V; $\dfrac{20^2}{20} = 20$ W; $\dfrac{20}{12} = \dfrac53$ A. Option **(B)**.
 
-**Answer: (B) 5/3.** *(Our solution.)*
+### Why not the others
+- **(C) 5/2** divides by D. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**Ideal: power in = power out.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2013-48', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the figure shown below, the chopper feeds a resistive load from a battery source. MOSFET Q is switched at 250 kHz, with a duty ratio of 0.4. All elements...'), stem_md = 'In the figure shown below, the chopper feeds a resistive load from a battery source. MOSFET Q is switched at 250 kHz, with a duty ratio of 0.4. All elements of the circuit are assumed to be ideal.
@@ -29557,15 +30089,21 @@ The average source current in Amps in steady-state is
 ![A boost converter: a 12 V battery, a 100 μH inductor on the top wire, MOSFET Q to the bottom rail, a diode, a 470 μF capacitor and a 20 Ω load.](fig:q-gate2013-48)
 
 The average source current in Amps in steady-state is
-', solution_md = '**Idea used:** see *Step-up (boost) chopper → Currents in a boost chopper*, Worked example 8, which is this question.
+', solution_md = '**Answer: (B) 5/3.**
 
-1. $V_o = 12/(1 - 0.4) = 20$ V, so the load takes $20/20 = 1$ A.
-2. Source current = inductor current $= I_o/(1 - D) = 1/0.6 = 5/3$ A.
-3. Check by power: $12 \times 5/3 = 20$ W $= 20 \times 1$.
+### The idea
+Higher voltage out, so more current in. Power is the quickest way.
 
-**Trap:** $I_o(1 - D)$ divides the wrong way.
+### This question
+$\dfrac{12}{0.6} = 20$ V; $\dfrac{20^2}{20} = 20$ W; $\dfrac{20}{12} = \dfrac53$ A. Option **(B)**.
 
-**Answer: (B) 5/3.** *(Our solution.)*
+### Why not the others
+- **(C) 5/2** divides by D. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**Ideal: power in = power out.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2013-48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '48', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -29633,27 +30171,41 @@ The average source current in Amps in steady-state is
     VALUES (subj, tid, 'NUMERICAL', 'Consider the boost converter shown. Switch Q is operating at 25 kHz with a duty cycle of 0.6. Assume the diode and switch to be ideal. Under steady-state...', 'Consider the boost converter shown. Switch Q is operating at 25 kHz with a duty cycle of 0.6. Assume the diode and switch to be ideal. Under steady-state condition, the average resistance $R_{in}$ as seen by the source is ______ Ω. (Round off to 2 decimal places.)
 
 ![A boost converter: a 15 V source, a 1 mH inductor, transistor Q to the bottom rail, a diode, a 100 μF capacitor and a 10 Ω load. An arrow marks R_in, the resistance seen by the source.](fig:q-gate2021-53)
-', '**Idea used:** see *Step-up (boost) chopper → Currents in a boost chopper*, Worked example 9, which is this question.
+', '**Answer: (A) 1.60.**
 
-1. $V_o = V_s/(1 - D)$ and $I_s = I_o/(1 - D)$.
-2. $R_{in} = V_s/I_s = (1 - D)^2 R = 0.4^2 \times 10 = 1.6$ Ω.
+### The idea
+A converter works like a DC transformer: it changes resistance by the **square** of its ratio.
 
-**Trap:** $(1 - D)R = 4$ Ω uses the factor once instead of twice.
+### This question
+$(1-D)^2R = 0.16\cdot10 = 1.6\ \Omega$. Option **(A)**.
 
-**Answer: 1.60.** *(Official GATE 2021 key: 1.55 to 1.65.)*
+### Why not the others
+- **(B) 4** only once. The great trap.
+- **(D) 62.5** divided. **(C)** no.
+
+```remember
+**This is how a solar charger finds the best load for its panel.**
+```
 ', 'READY', 'NAT', 1.55, 1.65, 2, 'OFFICIAL_KEY', 'gate-2021-53', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider the boost converter shown. Switch Q is operating at 25 kHz with a duty cycle of 0.6. Assume the diode and switch to be ideal. Under steady-state...'), stem_md = 'Consider the boost converter shown. Switch Q is operating at 25 kHz with a duty cycle of 0.6. Assume the diode and switch to be ideal. Under steady-state condition, the average resistance $R_{in}$ as seen by the source is ______ Ω. (Round off to 2 decimal places.)
 
 ![A boost converter: a 15 V source, a 1 mH inductor, transistor Q to the bottom rail, a diode, a 100 μF capacitor and a 10 Ω load. An arrow marks R_in, the resistance seen by the source.](fig:q-gate2021-53)
-', solution_md = '**Idea used:** see *Step-up (boost) chopper → Currents in a boost chopper*, Worked example 9, which is this question.
+', solution_md = '**Answer: (A) 1.60.**
 
-1. $V_o = V_s/(1 - D)$ and $I_s = I_o/(1 - D)$.
-2. $R_{in} = V_s/I_s = (1 - D)^2 R = 0.4^2 \times 10 = 1.6$ Ω.
+### The idea
+A converter works like a DC transformer: it changes resistance by the **square** of its ratio.
 
-**Trap:** $(1 - D)R = 4$ Ω uses the factor once instead of twice.
+### This question
+$(1-D)^2R = 0.16\cdot10 = 1.6\ \Omega$. Option **(A)**.
 
-**Answer: 1.60.** *(Official GATE 2021 key: 1.55 to 1.65.)*
+### Why not the others
+- **(B) 4** only once. The great trap.
+- **(D) 62.5** divided. **(C)** no.
+
+```remember
+**This is how a solar charger finds the best load for its panel.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.55, nat_max = 1.65, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2021-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '53', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -29723,29 +30275,41 @@ The average source current in Amps in steady-state is
     VALUES (subj, tid, 'NUMERICAL', 'In the circuit with ideal devices, the power MOSFET is operated with a duty cycle of 0.4 in a switching cycle with I = 10 A and V = 15 V. The power...', 'In the circuit with ideal devices, the power MOSFET is operated with a duty cycle of 0.4 in a switching cycle with I = 10 A and V = 15 V. The power delivered by the current source, in W, is ____________ (round off to the nearest integer).
 
 ![A current source I on the left; a power MOSFET with its body diode across it; a diode on the top wire, pointing right, to a battery V (+ at the top) on the right.](fig:q-gate2025-34)
-', '**Idea used:** see *Step-up (boost) chopper → Currents in a boost chopper*, Worked example 11, which is this question.
+', '**Answer: (B) 90.**
 
-1. MOSFET on (0.4 of the time): it shorts the current source, which then sees 0 V.
-2. MOSFET off (0.6 of the time): the 10 A flows through the diode into the battery, so the source sees 15 V.
-3. Average voltage $= 0.6 \times 15 = 9$ V; power $= 9 \times 10 = 90$ W, all of it into the battery.
+### The idea
+Switch on: the source is shorted: 0 V, no power. Switch off: its current goes into the battery: 15 V.
 
-**Trap:** using $D$ instead of $1 - D$ gives 60 W.
+### This question
+$0.6\cdot15\cdot10 = 90$ W. Option **(B)**.
 
-**Answer: 90.** *(Our solution.)*
+### Why not the others
+- **(A) 60** with D. The great trap: here the **off**-time counts.
+- **(C)** always. **(D)** no.
+
+```remember
+**A boost seen from the inside: the coil as a current source.**
+```
 ', 'READY', 'NAT', 90, 90, 2, 'UNVERIFIED', 'gate-2025-34', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the circuit with ideal devices, the power MOSFET is operated with a duty cycle of 0.4 in a switching cycle with I = 10 A and V = 15 V. The power...'), stem_md = 'In the circuit with ideal devices, the power MOSFET is operated with a duty cycle of 0.4 in a switching cycle with I = 10 A and V = 15 V. The power delivered by the current source, in W, is ____________ (round off to the nearest integer).
 
 ![A current source I on the left; a power MOSFET with its body diode across it; a diode on the top wire, pointing right, to a battery V (+ at the top) on the right.](fig:q-gate2025-34)
-', solution_md = '**Idea used:** see *Step-up (boost) chopper → Currents in a boost chopper*, Worked example 11, which is this question.
+', solution_md = '**Answer: (B) 90.**
 
-1. MOSFET on (0.4 of the time): it shorts the current source, which then sees 0 V.
-2. MOSFET off (0.6 of the time): the 10 A flows through the diode into the battery, so the source sees 15 V.
-3. Average voltage $= 0.6 \times 15 = 9$ V; power $= 9 \times 10 = 90$ W, all of it into the battery.
+### The idea
+Switch on: the source is shorted: 0 V, no power. Switch off: its current goes into the battery: 15 V.
 
-**Trap:** using $D$ instead of $1 - D$ gives 60 W.
+### This question
+$0.6\cdot15\cdot10 = 90$ W. Option **(B)**.
 
-**Answer: 90.** *(Our solution.)*
+### Why not the others
+- **(A) 60** with D. The great trap: here the **off**-time counts.
+- **(C)** always. **(D)** no.
+
+```remember
+**A boost seen from the inside: the coil as a current source.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 90, nat_max = 90, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '34', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -29812,14 +30376,21 @@ The average source current in Amps in steady-state is
 ![A boost converter: a 12 V battery, a 100 μH inductor on the top wire, MOSFET Q to the bottom rail, a diode, a 470 μF capacitor and a 20 Ω load.](fig:q-gate2013-48-s)
 
 The PEAK-TO-PEAK source current ripple in Amps is
-', '**Idea used:** see *Step-up (boost) chopper → Ripple and peak current*, Worked example 12, which is this question.
+', '**Answer: (C) 0.192.**
 
-1. The source current is the inductor current. While Q is on, $v_L = 12$ V for $DT = 0.4 \times 4 = 1.6$ µs.
-2. $\Delta i = 12 \times 1.6\times10^{-6}/(100\times10^{-6}) = 0.192$ A.
+### The idea
+While on, the coil has the full 12 V.
 
-**Trap:** using the off time with the wrong voltage; check that $(20 - 12) \times 2.4$ µs gives the same 19.2 V·µs.
+### This question
+$T = 4\ \mu$s, on 1.6 µs: $\dfrac{12\cdot1.6}{100} = 0.192$ A. Option **(C)**.
 
-**Answer: (C) 0.192.** *(Our solution.)*
+### Why not the others
+- **(D) 0.288** with the off-time and 12 V. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**µs ÷ µH: the millionths cancel.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2013-49', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the figure shown below, the chopper feeds a resistive load from a battery source. MOSFET Q is switched at 250 kHz, with a duty ratio of 0.4. All elements...'), stem_md = 'In the figure shown below, the chopper feeds a resistive load from a battery source. MOSFET Q is switched at 250 kHz, with a duty ratio of 0.4. All elements of the circuit are assumed to be ideal.
@@ -29827,14 +30398,21 @@ The PEAK-TO-PEAK source current ripple in Amps is
 ![A boost converter: a 12 V battery, a 100 μH inductor on the top wire, MOSFET Q to the bottom rail, a diode, a 470 μF capacitor and a 20 Ω load.](fig:q-gate2013-48-s)
 
 The PEAK-TO-PEAK source current ripple in Amps is
-', solution_md = '**Idea used:** see *Step-up (boost) chopper → Ripple and peak current*, Worked example 12, which is this question.
+', solution_md = '**Answer: (C) 0.192.**
 
-1. The source current is the inductor current. While Q is on, $v_L = 12$ V for $DT = 0.4 \times 4 = 1.6$ µs.
-2. $\Delta i = 12 \times 1.6\times10^{-6}/(100\times10^{-6}) = 0.192$ A.
+### The idea
+While on, the coil has the full 12 V.
 
-**Trap:** using the off time with the wrong voltage; check that $(20 - 12) \times 2.4$ µs gives the same 19.2 V·µs.
+### This question
+$T = 4\ \mu$s, on 1.6 µs: $\dfrac{12\cdot1.6}{100} = 0.192$ A. Option **(C)**.
 
-**Answer: (C) 0.192.** *(Our solution.)*
+### Why not the others
+- **(D) 0.288** with the off-time and 12 V. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**µs ÷ µH: the millionths cancel.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2013-49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '49', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -29902,31 +30480,45 @@ The PEAK-TO-PEAK source current ripple in Amps is
     VALUES (subj, tid, 'NUMERICAL', 'In the DC-DC converter shown in the figure, the current through the inductor is continuous. The switching frequency is 500 Hz. The voltage ($Vo$) across the...', 'In the DC-DC converter shown in the figure, the current through the inductor is continuous. The switching frequency is 500 Hz. The voltage ($V_o$) across the load is assumed to be constant and ripple free. The peak inductor current in amperes is _________ (rounded off to the nearest integer).
 
 ![A boost converter: V_i = 20 V, L = 2 mH (input current I_i), switch S to the bottom rail, a diode, a capacitor at V_o = 40 V and a 10 Ω load (current I_o).](fig:q-gate2024-64)
-', '**Idea used:** see *Step-up (boost) chopper → Ripple and peak current*, Worked example 13, which is this question.
+', '**Answer: (C) 13.**
 
-1. $40 = 20/(1 - D)$, so $D = 0.5$; $T = 2$ ms, on for 1 ms.
-2. $I_o = 40/10 = 4$ A, so $I_L = 4/0.5 = 8$ A.
-3. $\Delta i = 20 \times 1\times10^{-3}/(2\times10^{-3}) = 10$ A.
-4. Peak $= 8 + 10/2 = 13$ A.
+### The idea
+Peak = mean + half the ripple, both of the coil.
 
-**Trap:** 18 A adds the whole ripple.
+### This question, step by step
+1. $D = 0.5$, 1 ms on; load 4 A, coil $\dfrac{4}{0.5} = 8$ A
+2. Ripple $\dfrac{20\cdot1}{2} = 10$ A
+3. $8+5 = 13$. Option **(C)**.
 
-**Answer: 13.** *(Our solution.)*
+### Why not the others
+- **(D) 18** the whole ripple. **(A) 8** the mean. The great traps.
+- **(B)** the ripple.
+
+```remember
+**Lowest value 3 A > 0: continuous ✓.**
+```
 ', 'READY', 'NAT', 13, 13, 2, 'UNVERIFIED', 'gate-2024-64', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the DC-DC converter shown in the figure, the current through the inductor is continuous. The switching frequency is 500 Hz. The voltage ($Vo$) across the...'), stem_md = 'In the DC-DC converter shown in the figure, the current through the inductor is continuous. The switching frequency is 500 Hz. The voltage ($V_o$) across the load is assumed to be constant and ripple free. The peak inductor current in amperes is _________ (rounded off to the nearest integer).
 
 ![A boost converter: V_i = 20 V, L = 2 mH (input current I_i), switch S to the bottom rail, a diode, a capacitor at V_o = 40 V and a 10 Ω load (current I_o).](fig:q-gate2024-64)
-', solution_md = '**Idea used:** see *Step-up (boost) chopper → Ripple and peak current*, Worked example 13, which is this question.
+', solution_md = '**Answer: (C) 13.**
 
-1. $40 = 20/(1 - D)$, so $D = 0.5$; $T = 2$ ms, on for 1 ms.
-2. $I_o = 40/10 = 4$ A, so $I_L = 4/0.5 = 8$ A.
-3. $\Delta i = 20 \times 1\times10^{-3}/(2\times10^{-3}) = 10$ A.
-4. Peak $= 8 + 10/2 = 13$ A.
+### The idea
+Peak = mean + half the ripple, both of the coil.
 
-**Trap:** 18 A adds the whole ripple.
+### This question, step by step
+1. $D = 0.5$, 1 ms on; load 4 A, coil $\dfrac{4}{0.5} = 8$ A
+2. Ripple $\dfrac{20\cdot1}{2} = 10$ A
+3. $8+5 = 13$. Option **(C)**.
 
-**Answer: 13.** *(Our solution.)*
+### Why not the others
+- **(D) 18** the whole ripple. **(A) 8** the mean. The great traps.
+- **(B)** the ripple.
+
+```remember
+**Lowest value 3 A > 0: continuous ✓.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 13, nat_max = 13, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-64', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '64', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -29997,27 +30589,43 @@ The PEAK-TO-PEAK source current ripple in Amps is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'In a DC-DC boost converter, the duty ratio is controlled to regulate the output voltage at 48 V. The input DC voltage is 24 V. The output power is 120 W....', 'In a DC-DC boost converter, the duty ratio is controlled to regulate the output voltage at 48 V. The input DC voltage is 24 V. The output power is 120 W. The switching frequency is 50 kHz. Assume ideal components and a very large output filter capacitor. The converter operates at the boundary between continuous and discontinuous conduction modes. The value of the boost inductor (in µH) is _______.
-', '**Idea used:** see *Step-up (boost) chopper → The edge of continuous conduction (boost)*, Worked example 14, which is this question.
+', '**Answer: (B) 24.**
 
-1. $48 = 24/(1 - D)$, so $D = 0.5$; $T = 20$ µs.
-2. Input current $= 120/24 = 5$ A. At the boundary the ripple is twice the average: $\Delta i = 10$ A.
-3. $L = V_sDT/\Delta i = 24 \times 10\times10^{-6}/10 = 24$ µH.
+### The idea
+At the border the ripple is twice the mean current.
 
-**Trap:** setting $\Delta i = 5$ A gives 48 µH.
+### This question, step by step
+1. $D = 0.5$, 10 µs on
+2. Input 5 A: ripple 10 A
+3. $L = \dfrac{24\cdot10\ \mu}{10} = 24\ \mu$H. Option **(B)**.
 
-**Answer: 24.** *(Official GATE 2019 key.)*
+### Why not the others
+- **(C) 48** ripple 5 A. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**In the boost the coil''s mean is the INPUT current.**
+```
 ', 'READY', 'NAT', 24, 24, 2, 'OFFICIAL_KEY', 'gate-2019-53', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a DC-DC boost converter, the duty ratio is controlled to regulate the output voltage at 48 V. The input DC voltage is 24 V. The output power is 120 W....'), stem_md = 'In a DC-DC boost converter, the duty ratio is controlled to regulate the output voltage at 48 V. The input DC voltage is 24 V. The output power is 120 W. The switching frequency is 50 kHz. Assume ideal components and a very large output filter capacitor. The converter operates at the boundary between continuous and discontinuous conduction modes. The value of the boost inductor (in µH) is _______.
-', solution_md = '**Idea used:** see *Step-up (boost) chopper → The edge of continuous conduction (boost)*, Worked example 14, which is this question.
+', solution_md = '**Answer: (B) 24.**
 
-1. $48 = 24/(1 - D)$, so $D = 0.5$; $T = 20$ µs.
-2. Input current $= 120/24 = 5$ A. At the boundary the ripple is twice the average: $\Delta i = 10$ A.
-3. $L = V_sDT/\Delta i = 24 \times 10\times10^{-6}/10 = 24$ µH.
+### The idea
+At the border the ripple is twice the mean current.
 
-**Trap:** setting $\Delta i = 5$ A gives 48 µH.
+### This question, step by step
+1. $D = 0.5$, 10 µs on
+2. Input 5 A: ripple 10 A
+3. $L = \dfrac{24\cdot10\ \mu}{10} = 24\ \mu$H. Option **(B)**.
 
-**Answer: 24.** *(Official GATE 2019 key.)*
+### Why not the others
+- **(C) 48** ripple 5 A. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**In the boost the coil''s mean is the INPUT current.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 24, nat_max = 24, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2019-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '53', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -30045,29 +30653,43 @@ The PEAK-TO-PEAK source current ripple in Amps is
     VALUES (subj, tid, 'NUMERICAL', 'Consider the boost converter circuit shown. Assume that the semiconductor devices are ideal. In steady state, the inductor current rises linearly from 0 A...', 'Consider the boost converter circuit shown. Assume that the semiconductor devices are ideal. In steady state, the inductor current rises linearly from 0 A to 6 A in the first 10 µs and then falls linearly from 6 A to 0 A in the next 10 µs of every switching cycle as shown. The load resistance R is 10 Ω and the capacitance C is 500 µF. Neglect the ripple in the output voltage. What is the input voltage $V_{dc}$?
 
 ![Left: a boost converter with source V_dc, inductor current i_L through L, diode D, MOSFET S (with its body diode) to the bottom rail, capacitor C and load R. Right: i_L rises from 0 to 6 A in 10 μs, falls to 0 at 20 μs, and repeats.](fig:q-gate2026-48)
-', '**Idea used:** see *Step-up (boost) chopper → The edge of continuous conduction (boost)*, Worked example 15, which is this question.
+', '**Answer: (C) 7.5 V.**
 
-1. The current just touches zero: boundary, with $D = 10/20 = 0.5$, so $V_o = 2V_{dc}$.
-2. The diode carries the falling triangle: average $= \tfrac12 \times 6 \times 10/20 = 1.5$ A $= I_o$.
-3. $V_o = 1.5 \times 10 = 15$ V, so $V_{dc} = 7.5$ V.
+### The idea
+Down-part of the triangle flows through the diode to the load. Its mean is the load current.
 
-**Trap:** 15 V is the output, not the input.
+### This question, step by step
+1. $\tfrac12\cdot6\cdot\tfrac12 = 1.5$ A; · 10 = 15 V out
+2. $D = 0.5$: input half: 7.5 V. Option **(C)**.
 
-**Answer: (C) 7.5 V.** *(Our solution.)*
+### Why not the others
+- **(B) 15** the output. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**From the coil''s current one can read everything.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2026-48', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider the boost converter circuit shown. Assume that the semiconductor devices are ideal. In steady state, the inductor current rises linearly from 0 A...'), stem_md = 'Consider the boost converter circuit shown. Assume that the semiconductor devices are ideal. In steady state, the inductor current rises linearly from 0 A to 6 A in the first 10 µs and then falls linearly from 6 A to 0 A in the next 10 µs of every switching cycle as shown. The load resistance R is 10 Ω and the capacitance C is 500 µF. Neglect the ripple in the output voltage. What is the input voltage $V_{dc}$?
 
 ![Left: a boost converter with source V_dc, inductor current i_L through L, diode D, MOSFET S (with its body diode) to the bottom rail, capacitor C and load R. Right: i_L rises from 0 to 6 A in 10 μs, falls to 0 at 20 μs, and repeats.](fig:q-gate2026-48)
-', solution_md = '**Idea used:** see *Step-up (boost) chopper → The edge of continuous conduction (boost)*, Worked example 15, which is this question.
+', solution_md = '**Answer: (C) 7.5 V.**
 
-1. The current just touches zero: boundary, with $D = 10/20 = 0.5$, so $V_o = 2V_{dc}$.
-2. The diode carries the falling triangle: average $= \tfrac12 \times 6 \times 10/20 = 1.5$ A $= I_o$.
-3. $V_o = 1.5 \times 10 = 15$ V, so $V_{dc} = 7.5$ V.
+### The idea
+Down-part of the triangle flows through the diode to the load. Its mean is the load current.
 
-**Trap:** 15 V is the output, not the input.
+### This question, step by step
+1. $\tfrac12\cdot6\cdot\tfrac12 = 1.5$ A; · 10 = 15 V out
+2. $D = 0.5$: input half: 7.5 V. Option **(C)**.
 
-**Answer: (C) 7.5 V.** *(Our solution.)*
+### Why not the others
+- **(B) 15** the output. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**From the coil''s current one can read everything.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2026-48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '48', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -30151,31 +30773,45 @@ The PEAK-TO-PEAK source current ripple in Amps is
     VALUES (subj, tid, 'NUMERICAL', 'A dc to dc converter shown in the figure is charging a battery bank, B2 whose voltage is constant at 150 V. B1 is another battery bank whose voltage is...', 'A dc to dc converter shown in the figure is charging a battery bank, B2 whose voltage is constant at 150 V. B1 is another battery bank whose voltage is constant at 50 V. The value of the inductor, L is 5 mH and the ideal switch, S is operated with a switching frequency of 5 kHz with a duty ratio of 0.4. Once the circuit has attained steady state and assuming the diode D to be ideal, the power transferred from B1 to B2 (in Watt) is ___________ (up to 2 decimal places).
 
 ![A boost cell: battery B1 = 50 V, inductor L = 5 mH (current i_L) on the top wire, switch S from the node to the bottom rail, diode D to battery B2 = 150 V.](fig:q-gate2018-53)
-', '**Idea used:** see *Step-up (boost) chopper → Discontinuous conduction into a battery*, Worked example 16, which is this question.
+', '**Answer: (B) 12.00.**
 
-1. $T = 200$ µs, on for 80 µs: the current rises to $50 \times 80\times10^{-6}/(5\times10^{-3}) = 0.8$ A.
-2. Off: $v_L = 50 - 150 = -100$ V, so it falls to zero in $0.8 \times 5\times10^{-3}/100 = 40$ µs, well before the period ends (discontinuous).
-3. B1 supplies a triangle of 0.8 A over 120 µs: average $= \tfrac12 \times 0.8 \times 120/200 = 0.24$ A.
-4. Power $= 50 \times 0.24 = 12$ W.
+### The idea
+In continuous running 50 V at $D = 0.4$ would give 83 V. But B2 holds 150: the coil empties quickly: **discontinuous**. So draw the triangle.
 
-**Trap:** $50/(1 - 0.4) = 83.3$ V ≠ 150 V, so the continuous-mode formula cannot hold here.
+### This question, step by step
+1. Up: 50 V for 80 µs: 0.8 A
+2. Down: 100 V: 40 µs
+3. Mean: $\dfrac{0.8\cdot120}{2\cdot200} = 0.24$ A; · 50 = 12 W. Option **(B)**.
 
-**Answer: 12.00.** *(Official GATE 2018 key.)*
+### Why not the others
+- **(A) 8** only the up part. The great trap: B1 also gives while the current falls.
+- **(C)**, **(D)** no.
+
+```remember
+**First test: does 1/(1 − D) fit? If not: triangle.**
+```
 ', 'READY', 'NAT', 12.0, 12.0, 3, 'OFFICIAL_KEY', 'gate-2018-53', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A dc to dc converter shown in the figure is charging a battery bank, B2 whose voltage is constant at 150 V. B1 is another battery bank whose voltage is...'), stem_md = 'A dc to dc converter shown in the figure is charging a battery bank, B2 whose voltage is constant at 150 V. B1 is another battery bank whose voltage is constant at 50 V. The value of the inductor, L is 5 mH and the ideal switch, S is operated with a switching frequency of 5 kHz with a duty ratio of 0.4. Once the circuit has attained steady state and assuming the diode D to be ideal, the power transferred from B1 to B2 (in Watt) is ___________ (up to 2 decimal places).
 
 ![A boost cell: battery B1 = 50 V, inductor L = 5 mH (current i_L) on the top wire, switch S from the node to the bottom rail, diode D to battery B2 = 150 V.](fig:q-gate2018-53)
-', solution_md = '**Idea used:** see *Step-up (boost) chopper → Discontinuous conduction into a battery*, Worked example 16, which is this question.
+', solution_md = '**Answer: (B) 12.00.**
 
-1. $T = 200$ µs, on for 80 µs: the current rises to $50 \times 80\times10^{-6}/(5\times10^{-3}) = 0.8$ A.
-2. Off: $v_L = 50 - 150 = -100$ V, so it falls to zero in $0.8 \times 5\times10^{-3}/100 = 40$ µs, well before the period ends (discontinuous).
-3. B1 supplies a triangle of 0.8 A over 120 µs: average $= \tfrac12 \times 0.8 \times 120/200 = 0.24$ A.
-4. Power $= 50 \times 0.24 = 12$ W.
+### The idea
+In continuous running 50 V at $D = 0.4$ would give 83 V. But B2 holds 150: the coil empties quickly: **discontinuous**. So draw the triangle.
 
-**Trap:** $50/(1 - 0.4) = 83.3$ V ≠ 150 V, so the continuous-mode formula cannot hold here.
+### This question, step by step
+1. Up: 50 V for 80 µs: 0.8 A
+2. Down: 100 V: 40 µs
+3. Mean: $\dfrac{0.8\cdot120}{2\cdot200} = 0.24$ A; · 50 = 12 W. Option **(B)**.
 
-**Answer: 12.00.** *(Official GATE 2018 key.)*
+### Why not the others
+- **(A) 8** only the up part. The great trap: B1 also gives while the current falls.
+- **(C)**, **(D)** no.
+
+```remember
+**First test: does 1/(1 − D) fit? If not: triangle.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 12.0, nat_max = 12.0, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2018-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '53', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -30246,27 +30882,39 @@ The PEAK-TO-PEAK source current ripple in Amps is
     VALUES (subj, tid, 'NUMERICAL', 'The input voltage $V{DC}$ of the buck-boost converter shown below varies from 32 V to 72 V. Assume that all components are ideal, inductor current is...', 'The input voltage $V_{DC}$ of the buck-boost converter shown below varies from 32 V to 72 V. Assume that all components are ideal, inductor current is continuous, and output voltage is ripple free. The range of duty ratio D of the converter for which the magnitude of the steady-state output voltage remains constant at 48 V is
 
 ![A buck-boost converter: source V_DC, switch S_1 on the top wire, inductor L from the switch node to the bottom rail, a diode pointing back towards the switch node, capacitor C and load R; the output V_O is + at the bottom.](fig:q-gate2017-1-38)
-', '**Idea used:** see *Buck-boost converter → How the buck-boost converter works*, Worked example 1, which is this question.
+', '**Answer: (A) $\dfrac25 \le D \le \dfrac35$.**
 
-1. $|V_o| = \dfrac{D}{1 - D}V_{DC}$, so $D = \dfrac{|V_o|}{|V_o| + V_{DC}}$.
-2. $V_{DC} = 32$ V: $D = 48/80 = 3/5$. $V_{DC} = 72$ V: $D = 48/120 = 2/5$.
+### The idea
+Out ÷ in = $\dfrac{D}{1-D}$. The lower the input, the longer it must be on.
 
-**Trap:** the lowest input needs the **largest** duty ratio.
+### This question
+32 V: $\dfrac{48}{80} = \dfrac35$. 72 V: $\dfrac{48}{120} = \dfrac25$. Option **(A)**.
 
-**Answer: (A).** *(Official GATE 2017 key.)*
+### Why not the others
+**(B)** the traps of a boost formula. **(D)**, **(C)** no.
+
+```remember
+$D = \dfrac{V_o}{V_o+V_{in}}$. **Buck-boost in one line.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2017-1-38', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The input voltage $V{DC}$ of the buck-boost converter shown below varies from 32 V to 72 V. Assume that all components are ideal, inductor current is...'), stem_md = 'The input voltage $V_{DC}$ of the buck-boost converter shown below varies from 32 V to 72 V. Assume that all components are ideal, inductor current is continuous, and output voltage is ripple free. The range of duty ratio D of the converter for which the magnitude of the steady-state output voltage remains constant at 48 V is
 
 ![A buck-boost converter: source V_DC, switch S_1 on the top wire, inductor L from the switch node to the bottom rail, a diode pointing back towards the switch node, capacitor C and load R; the output V_O is + at the bottom.](fig:q-gate2017-1-38)
-', solution_md = '**Idea used:** see *Buck-boost converter → How the buck-boost converter works*, Worked example 1, which is this question.
+', solution_md = '**Answer: (A) $\dfrac25 \le D \le \dfrac35$.**
 
-1. $|V_o| = \dfrac{D}{1 - D}V_{DC}$, so $D = \dfrac{|V_o|}{|V_o| + V_{DC}}$.
-2. $V_{DC} = 32$ V: $D = 48/80 = 3/5$. $V_{DC} = 72$ V: $D = 48/120 = 2/5$.
+### The idea
+Out ÷ in = $\dfrac{D}{1-D}$. The lower the input, the longer it must be on.
 
-**Trap:** the lowest input needs the **largest** duty ratio.
+### This question
+32 V: $\dfrac{48}{80} = \dfrac35$. 72 V: $\dfrac{48}{120} = \dfrac25$. Option **(A)**.
 
-**Answer: (A).** *(Official GATE 2017 key.)*
+### Why not the others
+**(B)** the traps of a boost formula. **(D)**, **(C)** no.
+
+```remember
+$D = \dfrac{V_o}{V_o+V_{in}}$. **Buck-boost in one line.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017-1-38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '38', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -30332,29 +30980,41 @@ The PEAK-TO-PEAK source current ripple in Amps is
     VALUES (subj, tid, 'NUMERICAL', 'Consider the buck-boost converter shown. Switch Q is operating at 25 kHz and 0.75 duty-cycle. Assume diode and switch to be ideal. Under steady-state...', 'Consider the buck-boost converter shown. Switch Q is operating at 25 kHz and 0.75 duty-cycle. Assume diode and switch to be ideal. Under steady-state condition, the average current flowing through the inductor is ______ A.
 
 ![A buck-boost converter: a 20 V source (input current I_in), transistor Q on the top wire, a 1 mH inductor from the switch node to the bottom rail, a diode, a 100 μF capacitor and a 10 Ω load (current I_o).](fig:q-gate2021-54)
-', '**Idea used:** see *Buck-boost converter → Currents and voltage stress*, Worked example 2, which is this question.
+', '**Answer: (C) 24.**
 
-1. $|V_o| = \dfrac{0.75}{0.25} \times 20 = 60$ V, so $I_o = 60/10 = 6$ A.
-2. The load gets its current only through the diode, while Q is off: $I_L(1 - D) = I_o$.
-3. $I_L = 6/0.25 = 24$ A. (Check: $I_{in} = DI_L = 18$ A, and $20 \times 18 = 360$ W $= 60 \times 6$.)
+### The idea
+The load is fed only in the off-time, a quarter. So the coil must carry four times the load current.
 
-**Trap:** 18 A is the source current, not the inductor current.
+### This question
+$60$ V, 6 A; $\dfrac{6}{0.25} = 24$ A. Option **(C)**.
 
-**Answer: 24.** *(Official GATE 2021 key.)*
+### Why not the others
+- **(B) 18** the source. **(A) 6** the load. The great traps.
+- **(D)** no.
+
+```remember
+**Coil = source + load: 18 + 6 ✓.**
+```
 ', 'READY', 'NAT', 24, 24, 2, 'OFFICIAL_KEY', 'gate-2021-54', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider the buck-boost converter shown. Switch Q is operating at 25 kHz and 0.75 duty-cycle. Assume diode and switch to be ideal. Under steady-state...'), stem_md = 'Consider the buck-boost converter shown. Switch Q is operating at 25 kHz and 0.75 duty-cycle. Assume diode and switch to be ideal. Under steady-state condition, the average current flowing through the inductor is ______ A.
 
 ![A buck-boost converter: a 20 V source (input current I_in), transistor Q on the top wire, a 1 mH inductor from the switch node to the bottom rail, a diode, a 100 μF capacitor and a 10 Ω load (current I_o).](fig:q-gate2021-54)
-', solution_md = '**Idea used:** see *Buck-boost converter → Currents and voltage stress*, Worked example 2, which is this question.
+', solution_md = '**Answer: (C) 24.**
 
-1. $|V_o| = \dfrac{0.75}{0.25} \times 20 = 60$ V, so $I_o = 60/10 = 6$ A.
-2. The load gets its current only through the diode, while Q is off: $I_L(1 - D) = I_o$.
-3. $I_L = 6/0.25 = 24$ A. (Check: $I_{in} = DI_L = 18$ A, and $20 \times 18 = 360$ W $= 60 \times 6$.)
+### The idea
+The load is fed only in the off-time, a quarter. So the coil must carry four times the load current.
 
-**Trap:** 18 A is the source current, not the inductor current.
+### This question
+$60$ V, 6 A; $\dfrac{6}{0.25} = 24$ A. Option **(C)**.
 
-**Answer: 24.** *(Official GATE 2021 key.)*
+### Why not the others
+- **(B) 18** the source. **(A) 6** the load. The great traps.
+- **(D)** no.
+
+```remember
+**Coil = source + load: 18 + 6 ✓.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 24, nat_max = 24, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2021-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '54', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -30423,31 +31083,45 @@ The PEAK-TO-PEAK source current ripple in Amps is
     VALUES (subj, tid, 'NUMERICAL', 'In the circuit shown all elements are ideal and the switch S is operated at 10 kHz and 60% duty ratio. The capacitor is large enough so that the ripple...', 'In the circuit shown all elements are ideal and the switch S is operated at 10 kHz and 60% duty ratio. The capacitor is large enough so that the ripple across it is negligible and at steady state acquires a voltage as shown. The peak current in amperes drawn from the 50 V DC source is ______. (Give the answer up to one decimal place.)
 
 ![A buck-boost converter: a 50 V battery, switch S on the top wire, a 0.6 mH inductor from the switch node to the bottom rail, a diode, a capacitor charged to 75 V (− at the top, + at the bottom) and a 5 Ω load.](fig:q-gate2017-2-50)
-', '**Idea used:** see *Buck-boost converter → Currents and voltage stress*, Worked example 4, which is this question.
+', '**Answer: (C) 40.0.**
 
-1. Check: $\dfrac{0.6}{0.4} \times 50 = 75$ V, as shown. $I_o = 75/5 = 15$ A.
-2. $I_L = I_o/(1 - D) = 15/0.4 = 37.5$ A.
-3. Ripple: $\Delta i = 50 \times 60\times10^{-6}/(0.6\times10^{-3}) = 5$ A.
-4. The source current is the inductor current while S is on; its peak is $37.5 + 2.5 = 40$ A.
+### The idea
+The source gives the coil''s current while the switch is on: peak = mean of the coil + half ripple.
 
-**Trap:** 37.5 A is the average, and the average source current is only $0.6 \times 37.5 = 22.5$ A.
+### This question, step by step
+1. Load 15 A; coil $\dfrac{15}{0.4} = 37.5$ A
+2. Ripple $\dfrac{50\cdot60\ \mu}{0.6\ \text{m}} = 5$ A
+3. 40 A. Option **(C)**.
 
-**Answer: 40.0.** *(Official GATE 2017 key: 39 to 41.)*
+### Why not the others
+- **(B) 37.5** the mean. **(D) 42.5** the whole ripple. The great traps.
+- **(A)** the lowest.
+
+```remember
+**Buck-boost: coil = load ÷ (1 − D).**
+```
 ', 'READY', 'NAT', 39, 41, 2, 'OFFICIAL_KEY', 'gate-2017-2-50', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown all elements are ideal and the switch S is operated at 10 kHz and 60% duty ratio. The capacitor is large enough so that the ripple...'), stem_md = 'In the circuit shown all elements are ideal and the switch S is operated at 10 kHz and 60% duty ratio. The capacitor is large enough so that the ripple across it is negligible and at steady state acquires a voltage as shown. The peak current in amperes drawn from the 50 V DC source is ______. (Give the answer up to one decimal place.)
 
 ![A buck-boost converter: a 50 V battery, switch S on the top wire, a 0.6 mH inductor from the switch node to the bottom rail, a diode, a capacitor charged to 75 V (− at the top, + at the bottom) and a 5 Ω load.](fig:q-gate2017-2-50)
-', solution_md = '**Idea used:** see *Buck-boost converter → Currents and voltage stress*, Worked example 4, which is this question.
+', solution_md = '**Answer: (C) 40.0.**
 
-1. Check: $\dfrac{0.6}{0.4} \times 50 = 75$ V, as shown. $I_o = 75/5 = 15$ A.
-2. $I_L = I_o/(1 - D) = 15/0.4 = 37.5$ A.
-3. Ripple: $\Delta i = 50 \times 60\times10^{-6}/(0.6\times10^{-3}) = 5$ A.
-4. The source current is the inductor current while S is on; its peak is $37.5 + 2.5 = 40$ A.
+### The idea
+The source gives the coil''s current while the switch is on: peak = mean of the coil + half ripple.
 
-**Trap:** 37.5 A is the average, and the average source current is only $0.6 \times 37.5 = 22.5$ A.
+### This question, step by step
+1. Load 15 A; coil $\dfrac{15}{0.4} = 37.5$ A
+2. Ripple $\dfrac{50\cdot60\ \mu}{0.6\ \text{m}} = 5$ A
+3. 40 A. Option **(C)**.
 
-**Answer: 40.0.** *(Official GATE 2017 key: 39 to 41.)*
+### Why not the others
+- **(B) 37.5** the mean. **(D) 42.5** the whole ripple. The great traps.
+- **(A)** the lowest.
+
+```remember
+**Buck-boost: coil = load ÷ (1 − D).**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 39, nat_max = 41, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017-2-50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '50', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -30517,31 +31191,43 @@ The PEAK-TO-PEAK source current ripple in Amps is
     VALUES (subj, tid, 'NUMERICAL', 'The steady state current flowing through the inductor of a DC-DC buck boost converter is given in the figure below. If the peak-to-peak ripple in the output...', 'The steady state current flowing through the inductor of a DC-DC buck boost converter is given in the figure below. If the peak-to-peak ripple in the output voltage of the converter is 1 V, then the value of the output capacitor, in µF, is _______________. (round off to nearest integer)
 
 ![Inductor current (A) against time (μs): it rises from 12 A to 16 A in 20 μs, falls back to 12 A in the next 30 μs, and repeats.](fig:q-gate2022-61)
-', '**Idea used:** see *Buck-boost converter → Output voltage ripple*, Worked example 5, which is this question.
+', '**Answer: (C) 168.**
 
-1. Rising part = switch on: $D = 20/50 = 0.4$. Average inductor current $= 14$ A.
-2. Load current = average diode current $= (1 - D)I_L = 0.6 \times 14 = 8.4$ A.
-3. While the switch is on, the capacitor alone feeds the load: $\Delta V = I_oDT/C$.
-4. $C = 8.4 \times 20\times10^{-6}/1 = 168$ µF.
+### The idea
+While the switch is on, the coil is cut off from the load: the capacitor alone feeds it, and sinks.
 
-**Trap:** using the whole inductor current, 14 A, in place of the load current.
+### This question, step by step
+1. Coil mean 14 A, $D = 0.4$: load $0.6\cdot14 = 8.4$ A
+2. $C = \dfrac{8.4\cdot20\ \mu}{1} = 168\ \mu$F. Option **(C)**.
 
-**Answer: 168.** *(Our solution.)*
+### Why not the others
+- **(D) 280** with 14 A. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**C = load current × on-time ÷ ripple.**
+```
 ', 'READY', 'NAT', 168, 168, 2, 'UNVERIFIED', 'gate-2022-61', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The steady state current flowing through the inductor of a DC-DC buck boost converter is given in the figure below. If the peak-to-peak ripple in the output...'), stem_md = 'The steady state current flowing through the inductor of a DC-DC buck boost converter is given in the figure below. If the peak-to-peak ripple in the output voltage of the converter is 1 V, then the value of the output capacitor, in µF, is _______________. (round off to nearest integer)
 
 ![Inductor current (A) against time (μs): it rises from 12 A to 16 A in 20 μs, falls back to 12 A in the next 30 μs, and repeats.](fig:q-gate2022-61)
-', solution_md = '**Idea used:** see *Buck-boost converter → Output voltage ripple*, Worked example 5, which is this question.
+', solution_md = '**Answer: (C) 168.**
 
-1. Rising part = switch on: $D = 20/50 = 0.4$. Average inductor current $= 14$ A.
-2. Load current = average diode current $= (1 - D)I_L = 0.6 \times 14 = 8.4$ A.
-3. While the switch is on, the capacitor alone feeds the load: $\Delta V = I_oDT/C$.
-4. $C = 8.4 \times 20\times10^{-6}/1 = 168$ µF.
+### The idea
+While the switch is on, the coil is cut off from the load: the capacitor alone feeds it, and sinks.
 
-**Trap:** using the whole inductor current, 14 A, in place of the load current.
+### This question, step by step
+1. Coil mean 14 A, $D = 0.4$: load $0.6\cdot14 = 8.4$ A
+2. $C = \dfrac{8.4\cdot20\ \mu}{1} = 168\ \mu$F. Option **(C)**.
 
-**Answer: 168.** *(Our solution.)*
+### Why not the others
+- **(D) 280** with 14 A. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**C = load current × on-time ÷ ripple.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 168, nat_max = 168, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2022-61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '61', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -30590,33 +31276,45 @@ The PEAK-TO-PEAK source current ripple in Amps is
     VALUES (subj, tid, 'NUMERICAL', 'In the dc-dc converter circuit shown, switch Q is switched at a frequency of 10 kHz with a duty ratio of 0.6. All components of the circuit are ideal, and...', 'In the dc-dc converter circuit shown, switch Q is switched at a frequency of 10 kHz with a duty ratio of 0.6. All components of the circuit are ideal, and the initial current in the inductor is zero. Energy stored in the inductor in mJ (rounded off to 2 decimal places) at the end of 10 complete switching cycles is ________.
 
 ![A 50 V source (+ at the top) feeds a node T on the top wire. A 10 mH inductor runs from T down to node B, and MOSFET Q from B to the bottom wire. Diode D on the top wire has its cathode at T and its anode at the − (top) side of a second 50 V battery, whose + side (bottom) goes to B.](fig:q-gate2020-50)
-', '**Idea used:** see *Buck-boost converter → When there is no steady state*, Worked example 6, which is this question.
+', '**Answer: (B) 5.00.**
 
-1. $T = 100$ µs: Q is on for 60 µs and off for 40 µs.
-2. Q on: the inductor is across the source, $v_L = +50$ V; the current rises by $50 \times 60\times10^{-6}/(10\times10^{-3}) = 0.3$ A.
-3. Q off: the current flows through D into the battery''s − terminal, so $v_L = -50$ V; it falls by $50 \times 40\times10^{-6}/(10\times10^{-3}) = 0.2$ A.
-4. Net gain 0.1 A per cycle and the current never reaches zero, so after 10 cycles $i = 1$ A.
-5. Energy $= \tfrac12 \times 10\times10^{-3} \times 1^2 = 5$ mJ.
+### The idea
+Each cycle the current rises a bit more than it falls: it climbs step by step.
 
-**Trap:** reading the second battery as + at the top puts +50 V across the inductor all the time and gives 125 mJ. Look at which plate is longer.
+### This question, step by step
+1. Up: 50 V, 60 µs: +0.3 A. Down: −50 V, 40 µs: −0.2 A
+2. After 10 cycles: 1 A
+3. $\tfrac12\cdot0.01\cdot1 = 5$ mJ. Option **(B)**.
 
-**Answer: 5.00.** *(Official GATE 2020 key: 4.95 to 5.05.)*
+### Why not the others
+- **(C) 45** only the rises: 3 A. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**Not steady state: volt-seconds unequal, so it grows.**
+```
 ', 'READY', 'NAT', 4.95, 5.05, 3, 'OFFICIAL_KEY', 'gate-2020-50', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the dc-dc converter circuit shown, switch Q is switched at a frequency of 10 kHz with a duty ratio of 0.6. All components of the circuit are ideal, and...'), stem_md = 'In the dc-dc converter circuit shown, switch Q is switched at a frequency of 10 kHz with a duty ratio of 0.6. All components of the circuit are ideal, and the initial current in the inductor is zero. Energy stored in the inductor in mJ (rounded off to 2 decimal places) at the end of 10 complete switching cycles is ________.
 
 ![A 50 V source (+ at the top) feeds a node T on the top wire. A 10 mH inductor runs from T down to node B, and MOSFET Q from B to the bottom wire. Diode D on the top wire has its cathode at T and its anode at the − (top) side of a second 50 V battery, whose + side (bottom) goes to B.](fig:q-gate2020-50)
-', solution_md = '**Idea used:** see *Buck-boost converter → When there is no steady state*, Worked example 6, which is this question.
+', solution_md = '**Answer: (B) 5.00.**
 
-1. $T = 100$ µs: Q is on for 60 µs and off for 40 µs.
-2. Q on: the inductor is across the source, $v_L = +50$ V; the current rises by $50 \times 60\times10^{-6}/(10\times10^{-3}) = 0.3$ A.
-3. Q off: the current flows through D into the battery''s − terminal, so $v_L = -50$ V; it falls by $50 \times 40\times10^{-6}/(10\times10^{-3}) = 0.2$ A.
-4. Net gain 0.1 A per cycle and the current never reaches zero, so after 10 cycles $i = 1$ A.
-5. Energy $= \tfrac12 \times 10\times10^{-3} \times 1^2 = 5$ mJ.
+### The idea
+Each cycle the current rises a bit more than it falls: it climbs step by step.
 
-**Trap:** reading the second battery as + at the top puts +50 V across the inductor all the time and gives 125 mJ. Look at which plate is longer.
+### This question, step by step
+1. Up: 50 V, 60 µs: +0.3 A. Down: −50 V, 40 µs: −0.2 A
+2. After 10 cycles: 1 A
+3. $\tfrac12\cdot0.01\cdot1 = 5$ mJ. Option **(B)**.
 
-**Answer: 5.00.** *(Official GATE 2020 key: 4.95 to 5.05.)*
+### Why not the others
+- **(C) 45** only the rises: 3 A. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**Not steady state: volt-seconds unequal, so it grows.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 4.95, nat_max = 5.05, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2020-50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '50', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -30769,31 +31467,41 @@ Only type E reaches the third. Option **(B)**.
     VALUES (subj, tid, 'NUMERICAL', 'The chopper circuit shown in figure (i) feeds power to a 5 A DC constant current source. The switching frequency of the chopper is 100 kHz. All the...', 'The chopper circuit shown in figure (i) feeds power to a 5 A DC constant current source. The switching frequency of the chopper is 100 kHz. All the components can be assumed to be ideal. The gate signals of switches $S_1$ and $S_2$ are shown in figure (ii). Average voltage across the 5 A current source is
 
 ![Figure (i): a 20 V source feeds a leg of two switches: S1 (with anti-parallel diode D1) from the + rail to the middle point, and S2 (with anti-parallel diode D2) from the middle point to the − rail. The 5 A source is connected from the middle point to the − rail, its current flowing out of the middle point. Figure (ii): in each 10 μs period, S1 is gated on from 0 to 3 μs and S2 from 5 to 8 μs.](fig:q-gate2023-23)
-', '**Idea used:** see *Chopper classes (quadrants) → Reading a two-switch leg*, Worked example 2, which is this question.
+', '**Answer: (B) 6 V.**
 
-1. The 5 A must leave the middle point, so only $S_1$ (from the + rail) or $D_2$ (from the − rail, upward) can carry it. $S_2$ would carry current the other way, so it never conducts.
-2. 0 to 3 µs: $S_1$ on, the source sees 20 V.
-3. 3 to 10 µs: the current freewheels through $D_2$, the source sees 0 V.
-4. Average $= 20 \times 3/10 = 6$ V.
+### The idea
+The 5 A must flow **out** of the middle point. Only S₁ or the lower diode D₂ can bring them. S₂ would lead the wrong way: its pulse does nothing.
 
-**Trap:** counting the $S_2$ pulse; a gated switch that the current cannot use carries nothing.
+### This question
+20 V for 3 of 10 µs: 6 V. Option **(B)**.
 
-**Answer: (B) 6 V.** *(Our solution.)*
+### Why not the others
+- **(A) 10** counts the gaps too. The great trap: in the pauses D₂ conducts: 0 V.
+- **(C)**, **(D)** no.
+
+```remember
+**The direction of the current decides who conducts, not the gate alone.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2023-23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The chopper circuit shown in figure (i) feeds power to a 5 A DC constant current source. The switching frequency of the chopper is 100 kHz. All the...'), stem_md = 'The chopper circuit shown in figure (i) feeds power to a 5 A DC constant current source. The switching frequency of the chopper is 100 kHz. All the components can be assumed to be ideal. The gate signals of switches $S_1$ and $S_2$ are shown in figure (ii). Average voltage across the 5 A current source is
 
 ![Figure (i): a 20 V source feeds a leg of two switches: S1 (with anti-parallel diode D1) from the + rail to the middle point, and S2 (with anti-parallel diode D2) from the middle point to the − rail. The 5 A source is connected from the middle point to the − rail, its current flowing out of the middle point. Figure (ii): in each 10 μs period, S1 is gated on from 0 to 3 μs and S2 from 5 to 8 μs.](fig:q-gate2023-23)
-', solution_md = '**Idea used:** see *Chopper classes (quadrants) → Reading a two-switch leg*, Worked example 2, which is this question.
+', solution_md = '**Answer: (B) 6 V.**
 
-1. The 5 A must leave the middle point, so only $S_1$ (from the + rail) or $D_2$ (from the − rail, upward) can carry it. $S_2$ would carry current the other way, so it never conducts.
-2. 0 to 3 µs: $S_1$ on, the source sees 20 V.
-3. 3 to 10 µs: the current freewheels through $D_2$, the source sees 0 V.
-4. Average $= 20 \times 3/10 = 6$ V.
+### The idea
+The 5 A must flow **out** of the middle point. Only S₁ or the lower diode D₂ can bring them. S₂ would lead the wrong way: its pulse does nothing.
 
-**Trap:** counting the $S_2$ pulse; a gated switch that the current cannot use carries nothing.
+### This question
+20 V for 3 of 10 µs: 6 V. Option **(B)**.
 
-**Answer: (B) 6 V.** *(Our solution.)*
+### Why not the others
+- **(A) 10** counts the gaps too. The great trap: in the pauses D₂ conducts: 0 V.
+- **(C)**, **(D)** no.
+
+```remember
+**The direction of the current decides who conducts, not the gate alone.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2023-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '23', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -30820,27 +31528,39 @@ Only type E reaches the third. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a thyristor dc chopper, which type of commutation results in best performance?', 'In a thyristor dc chopper, which type of commutation results in best performance?
-', '**Idea used:** see *Thyristor choppers and their commutation → Why a thyristor chopper needs commutation*, Worked example 1, which is this question.
+', '**Answer: (B) current commutation.**
 
-1. Supply commutation needs an ac supply; a dc chopper has none.
-2. Voltage commutation works, but it slams a large reverse voltage on the thyristor, puts up to $2V_s$ on the load, and its turn-off time falls as the load current rises.
-3. Current commutation brings the thyristor''s current to zero with a resonant pulse; the thyristor sees only a diode drop in reverse and the load sees no spike.
+### The idea
+On DC the thyristor never turns off by itself. We must force its current to zero. Current commutation does it softly: an L-C pulse pushes back until nothing flows.
 
-**Note:** option (C) is printed "load communication" in the paper; it means load commutation.
+### This question
+Option **(B)**. It also works at high load current and does not hit the load with double voltage.
 
-**Answer: (B).** *(Our solution; GATE 1996 has no official key.)*
+### Why not the others
+- **(A)** voltage commutation: works, but the capacitor adds a voltage peak at the load. The great trap.
+- **(D)** needs AC. **(C)** needs a leading load.
+
+```remember
+**Voltage: hard and fast. Current: softer and surer.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1996-1-31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a thyristor dc chopper, which type of commutation results in best performance?'), stem_md = 'In a thyristor dc chopper, which type of commutation results in best performance?
-', solution_md = '**Idea used:** see *Thyristor choppers and their commutation → Why a thyristor chopper needs commutation*, Worked example 1, which is this question.
+', solution_md = '**Answer: (B) current commutation.**
 
-1. Supply commutation needs an ac supply; a dc chopper has none.
-2. Voltage commutation works, but it slams a large reverse voltage on the thyristor, puts up to $2V_s$ on the load, and its turn-off time falls as the load current rises.
-3. Current commutation brings the thyristor''s current to zero with a resonant pulse; the thyristor sees only a diode drop in reverse and the load sees no spike.
+### The idea
+On DC the thyristor never turns off by itself. We must force its current to zero. Current commutation does it softly: an L-C pulse pushes back until nothing flows.
 
-**Note:** option (C) is printed "load communication" in the paper; it means load commutation.
+### This question
+Option **(B)**. It also works at high load current and does not hit the load with double voltage.
 
-**Answer: (B).** *(Our solution; GATE 1996 has no official key.)*
+### Why not the others
+- **(A)** voltage commutation: works, but the capacitor adds a voltage peak at the load. The great trap.
+- **(D)** needs AC. **(C)** needs a leading load.
+
+```remember
+**Voltage: hard and fast. Current: softer and surer.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1996-1-31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '1.31', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -30868,29 +31588,41 @@ Only type E reaches the third. Option **(B)**.
     VALUES (subj, tid, 'NUMERICAL', 'A forced commutated thyristorized step-down chopper is shown in the figure. Neglect the ON-state drop across the power devices. Assume that the capacitor is...', 'A forced commutated thyristorized step-down chopper is shown in the figure. Neglect the ON-state drop across the power devices. Assume that the capacitor is initially charged to 50 V with the polarity shown in the figure. The load current ($I_L$) can be assumed to be constant at 10 A. Initially, $Th_M$ is ON and $Th_A$ is OFF. The turn-off time available to $Th_M$ in microseconds, when $Th_A$ is triggered, is_________ (rounded off to the nearest integer).
 
 ![A 50 V source. Th_M on the top wire to the load node. A 10 μF capacitor (+ at the top) from the load node down to node N. From N, a diode and an inductor L back to the + side of the supply, and Th_A from the + side to N. A freewheeling diode and a constant current load I_L = 10 A.](fig:q-gate2024-35)
-', '**Idea used:** see *Thyristor choppers and their commutation → Turn-off time of voltage commutation*, Worked example 3, which is this question.
+', '**Answer: (C) 50.**
 
-1. When $Th_A$ fires, the charged capacitor sits across $Th_M$ in reverse and $Th_M$''s current drops to zero at once.
-2. The constant 10 A load current now flows through the capacitor and discharges it in a straight line.
-3. $Th_M$ stays reverse biased until the capacitor voltage reaches zero: $t_c = CV/I = 10\times10^{-6} \times 50/10 = 50$ µs.
+### The idea
+The capacitor turns the thyristor''s voltage round. It lasts until the load current has emptied it.
 
-**Trap:** $CV/2I = 25$ µs.
+### This question
+$t = \dfrac{CV}{I} = \dfrac{10\cdot50}{10} = 50\ \mu$s. Option **(C)**.
 
-**Answer: 50.** *(Our solution.)*
+### Why not the others
+- **(D) 100** until fully charged the other way. The great trap: then it is already forward.
+- **(A)**, **(B)** no.
+
+```remember
+**Most load, least time.** Size C for the largest current.
+```
 ', 'READY', 'NAT', 50, 50, 2, 'UNVERIFIED', 'gate-2024-35', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A forced commutated thyristorized step-down chopper is shown in the figure. Neglect the ON-state drop across the power devices. Assume that the capacitor is...'), stem_md = 'A forced commutated thyristorized step-down chopper is shown in the figure. Neglect the ON-state drop across the power devices. Assume that the capacitor is initially charged to 50 V with the polarity shown in the figure. The load current ($I_L$) can be assumed to be constant at 10 A. Initially, $Th_M$ is ON and $Th_A$ is OFF. The turn-off time available to $Th_M$ in microseconds, when $Th_A$ is triggered, is_________ (rounded off to the nearest integer).
 
 ![A 50 V source. Th_M on the top wire to the load node. A 10 μF capacitor (+ at the top) from the load node down to node N. From N, a diode and an inductor L back to the + side of the supply, and Th_A from the + side to N. A freewheeling diode and a constant current load I_L = 10 A.](fig:q-gate2024-35)
-', solution_md = '**Idea used:** see *Thyristor choppers and their commutation → Turn-off time of voltage commutation*, Worked example 3, which is this question.
+', solution_md = '**Answer: (C) 50.**
 
-1. When $Th_A$ fires, the charged capacitor sits across $Th_M$ in reverse and $Th_M$''s current drops to zero at once.
-2. The constant 10 A load current now flows through the capacitor and discharges it in a straight line.
-3. $Th_M$ stays reverse biased until the capacitor voltage reaches zero: $t_c = CV/I = 10\times10^{-6} \times 50/10 = 50$ µs.
+### The idea
+The capacitor turns the thyristor''s voltage round. It lasts until the load current has emptied it.
 
-**Trap:** $CV/2I = 25$ µs.
+### This question
+$t = \dfrac{CV}{I} = \dfrac{10\cdot50}{10} = 50\ \mu$s. Option **(C)**.
 
-**Answer: 50.** *(Our solution.)*
+### Why not the others
+- **(D) 100** until fully charged the other way. The great trap: then it is already forward.
+- **(A)**, **(B)** no.
+
+```remember
+**Most load, least time.** Size C for the largest current.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 50, nat_max = 50, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '35', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -30978,29 +31710,41 @@ Only type E reaches the third. Option **(B)**.
     VALUES (subj, tid, 'NUMERICAL', 'In the chopper circuit shown, the main thyristor ($TM$) is operated at a duty ratio of 0.8 which is much larger the commutation interval. If the maximum...', 'In the chopper circuit shown, the main thyristor ($T_M$) is operated at a duty ratio of 0.8 which is much larger the commutation interval. If the maximum allowable reapplied dv/dt on $T_M$ is 50 V/µs, what should be the theoretical minimum value of $C_1$ ? Assume current ripple through $L_0$ to be negligible.
 
 ![A +100 V rail; T_M from the rail down to node X; L1 from the rail to X; capacitor C1 between the rail and node N; T_A from N to X; diode D1 from X back to N; then L0 from X to the load, a freewheeling diode D0, capacitor C0 and an 8 Ω load.](fig:q-gate2009-45)
-', '**Idea used:** see *Thyristor choppers and their commutation → The reapplied dv/dt*, Worked example 4, which is this question.
+', '**Answer: (A) 0.2 µF.**
 
-1. $V_o = 0.8 \times 100 = 80$ V, so the steady load current is $80/8 = 10$ A.
-2. After commutation, the forward voltage across $T_M$ rises at $I_o/C_1$.
-3. $C_1 = 10/(50\times10^6) = 0.2$ µF.
+### The idea
+After turn-off the constant load current charges the capacitor in a straight line. That slope is what the thyristor feels.
 
-**Trap:** mixing V/µs and V/s gives the 0.02 µF or 2 µF options.
+### This question, step by step
+1. Load: $\dfrac{80}{8} = 10$ A
+2. $C = \dfrac{10\ \text{A}}{50\ \text{V}/\mu\text{s}} = 0.2\ \mu$F. Option **(A)**.
 
-**Answer: (A) 0.2 µF.** *(Our solution.)*
+### Why not the others
+**(B)**, **(C)**, **(D)** powers of ten: the great trap.
+
+```remember
+**A ÷ (V/µs) = µF. No powers of ten needed.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2009-45', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the chopper circuit shown, the main thyristor ($TM$) is operated at a duty ratio of 0.8 which is much larger the commutation interval. If the maximum...'), stem_md = 'In the chopper circuit shown, the main thyristor ($T_M$) is operated at a duty ratio of 0.8 which is much larger the commutation interval. If the maximum allowable reapplied dv/dt on $T_M$ is 50 V/µs, what should be the theoretical minimum value of $C_1$ ? Assume current ripple through $L_0$ to be negligible.
 
 ![A +100 V rail; T_M from the rail down to node X; L1 from the rail to X; capacitor C1 between the rail and node N; T_A from N to X; diode D1 from X back to N; then L0 from X to the load, a freewheeling diode D0, capacitor C0 and an 8 Ω load.](fig:q-gate2009-45)
-', solution_md = '**Idea used:** see *Thyristor choppers and their commutation → The reapplied dv/dt*, Worked example 4, which is this question.
+', solution_md = '**Answer: (A) 0.2 µF.**
 
-1. $V_o = 0.8 \times 100 = 80$ V, so the steady load current is $80/8 = 10$ A.
-2. After commutation, the forward voltage across $T_M$ rises at $I_o/C_1$.
-3. $C_1 = 10/(50\times10^6) = 0.2$ µF.
+### The idea
+After turn-off the constant load current charges the capacitor in a straight line. That slope is what the thyristor feels.
 
-**Trap:** mixing V/µs and V/s gives the 0.02 µF or 2 µF options.
+### This question, step by step
+1. Load: $\dfrac{80}{8} = 10$ A
+2. $C = \dfrac{10\ \text{A}}{50\ \text{V}/\mu\text{s}} = 0.2\ \mu$F. Option **(A)**.
 
-**Answer: (A) 0.2 µF.** *(Our solution.)*
+### Why not the others
+**(B)**, **(C)**, **(D)** powers of ten: the great trap.
+
+```remember
+**A ÷ (V/µs) = µF. No powers of ten needed.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2009-45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '45', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -31095,15 +31839,22 @@ Only type E reaches the third. Option **(B)**.
 ![A voltage-commutated chopper from 200 V: main thyristor M (current i_M) on the top wire, a 0.1 μF capacitor, auxiliary thyristor A (current i_A), a 1 mH inductor with its diode, a freewheeling diode and the load (current i_L = 10 A).](fig:q-gate2011-36)
 
 If the maximum value of load current is 10 A, then the maximum current through the main (M) and auxiliary (A) thyristors will be
-', '**Idea used:** see *Thyristor choppers and their commutation → Minimum on time and peak thyristor currents*, Worked example 6, which is this question.
+', '**Answer: (A) $i_{M\max} = 12$ A and $i_{A\max} = 10$ A.**
 
-1. Ringing peak: $I_p = V_s\sqrt{C/L} = 200\sqrt{0.1\times10^{-6}/10^{-3}} = 2$ A.
-2. M carries the load current plus the ringing current: $10 + 2 = 12$ A.
-3. A carries only the load current while the capacitor recharges: 10 A.
+### The idea
+When M turns on, it carries the load **and** the ring that turns the capacitor over. The auxiliary carries only the load, for a moment.
 
-**Trap:** giving A the ringing current (2 A); the ring flows through M, the inductor and its diode, not through A.
+### This question, step by step
+1. Ring: $200\sqrt{\dfrac{0.1\ \mu}{1\ \text{m}}} = 2$ A
+2. M: 12 A. A: 10 A. Option **(A)**.
 
-**Answer: (A).** *(Our solution.)*
+### Why not the others
+- **(B)** the ring in A. The great trap.
+- **(C)**, **(D)** M without the ring.
+
+```remember
+**Ring peak: V√(C/L).**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2011-36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A voltage commutated chopper circuit, operated at 500Hz, is shown below. If the maximum value of load current is 10 A, then the maximum current through the...'), stem_md = 'A voltage commutated chopper circuit, operated at 500Hz, is shown below.
@@ -31111,15 +31862,22 @@ If the maximum value of load current is 10 A, then the maximum current through t
 ![A voltage-commutated chopper from 200 V: main thyristor M (current i_M) on the top wire, a 0.1 μF capacitor, auxiliary thyristor A (current i_A), a 1 mH inductor with its diode, a freewheeling diode and the load (current i_L = 10 A).](fig:q-gate2011-36)
 
 If the maximum value of load current is 10 A, then the maximum current through the main (M) and auxiliary (A) thyristors will be
-', solution_md = '**Idea used:** see *Thyristor choppers and their commutation → Minimum on time and peak thyristor currents*, Worked example 6, which is this question.
+', solution_md = '**Answer: (A) $i_{M\max} = 12$ A and $i_{A\max} = 10$ A.**
 
-1. Ringing peak: $I_p = V_s\sqrt{C/L} = 200\sqrt{0.1\times10^{-6}/10^{-3}} = 2$ A.
-2. M carries the load current plus the ringing current: $10 + 2 = 12$ A.
-3. A carries only the load current while the capacitor recharges: 10 A.
+### The idea
+When M turns on, it carries the load **and** the ring that turns the capacitor over. The auxiliary carries only the load, for a moment.
 
-**Trap:** giving A the ringing current (2 A); the ring flows through M, the inductor and its diode, not through A.
+### This question, step by step
+1. Ring: $200\sqrt{\dfrac{0.1\ \mu}{1\ \text{m}}} = 2$ A
+2. M: 12 A. A: 10 A. Option **(A)**.
 
-**Answer: (A).** *(Our solution.)*
+### Why not the others
+- **(B)** the ring in A. The great trap.
+- **(C)**, **(D)** M without the ring.
+
+```remember
+**Ring peak: V√(C/L).**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2011-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '36', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -31206,15 +31964,23 @@ If the maximum value of load current is 10 A, then the maximum current through t
 ![A voltage-commutated chopper from V = 250 V: main thyristor M on the top wire, a 1 μF capacitor, auxiliary thyristor A, a 2 mH inductor with its diode, a freewheeling diode, then a smoothing inductor and the dc motor (current i_L).](fig:q-gate2006-85)
 
 The average output voltage of the chopper will be
-', '**Idea used:** see *Thyristor choppers and their commutation → Output voltage with the commutation interval*, Worked example 8, which is this question. (Its first part, Q84, asks the minimum on time: $\pi\sqrt{LC} = 140$ µs.)
+', '**Answer: (B) 47.5 V.**
 
-1. With M on for its minimum 140 µs: area $= 250 \times 140\times10^{-6} = 35$ mV·s.
-2. Commutation: the load voltage jumps to $2 \times 250 = 500$ V and falls to 0 in $2CV_s/I_o = 50$ µs: area $= \tfrac12 \times 500 \times 50\times10^{-6} = 12.5$ mV·s.
-3. Average over 1 ms $= (35 + 12.5)\times10^{-3}/10^{-3} = 47.5$ V.
+### The idea
+The capacitor must first turn over: M is on for at least 140 µs. And while M is being turned off, the capacitor gives the load an extra triangle, from 500 V down to 0.
 
-**Trap:** 35 V forgets the commutation interval.
+### This question, step by step
+1. On: $250\cdot140\ \mu\text{s} = 35$ mVs
+2. Triangle: $\dfrac{1\ \mu\text{F}\cdot500}{10} = 50\ \mu$s: 12.5 mVs
+3. In 1 ms: 47.5 V. Option **(B)**.
 
-**Answer: (B) 47.5 V.** *(Our solution.)*
+### Why not the others
+- **(C) 35** forgets the triangle. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**Lowest output of this chopper is never zero.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2006-85', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A voltage commutated chopper operating at 1 kHz is used to control the speed of dc motor as shown in figure. The load current is assumed to be constant at...'), stem_md = 'A voltage commutated chopper operating at 1 kHz is used to control the speed of dc motor as shown in figure. The load current is assumed to be constant at 10 A.
@@ -31222,15 +31988,23 @@ The average output voltage of the chopper will be
 ![A voltage-commutated chopper from V = 250 V: main thyristor M on the top wire, a 1 μF capacitor, auxiliary thyristor A, a 2 mH inductor with its diode, a freewheeling diode, then a smoothing inductor and the dc motor (current i_L).](fig:q-gate2006-85)
 
 The average output voltage of the chopper will be
-', solution_md = '**Idea used:** see *Thyristor choppers and their commutation → Output voltage with the commutation interval*, Worked example 8, which is this question. (Its first part, Q84, asks the minimum on time: $\pi\sqrt{LC} = 140$ µs.)
+', solution_md = '**Answer: (B) 47.5 V.**
 
-1. With M on for its minimum 140 µs: area $= 250 \times 140\times10^{-6} = 35$ mV·s.
-2. Commutation: the load voltage jumps to $2 \times 250 = 500$ V and falls to 0 in $2CV_s/I_o = 50$ µs: area $= \tfrac12 \times 500 \times 50\times10^{-6} = 12.5$ mV·s.
-3. Average over 1 ms $= (35 + 12.5)\times10^{-3}/10^{-3} = 47.5$ V.
+### The idea
+The capacitor must first turn over: M is on for at least 140 µs. And while M is being turned off, the capacitor gives the load an extra triangle, from 500 V down to 0.
 
-**Trap:** 35 V forgets the commutation interval.
+### This question, step by step
+1. On: $250\cdot140\ \mu\text{s} = 35$ mVs
+2. Triangle: $\dfrac{1\ \mu\text{F}\cdot500}{10} = 50\ \mu$s: 12.5 mVs
+3. In 1 ms: 47.5 V. Option **(B)**.
 
-**Answer: (B) 47.5 V.** *(Our solution.)*
+### Why not the others
+- **(C) 35** forgets the triangle. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**Lowest output of this chopper is never zero.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2006-85', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '85', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -31318,31 +32092,43 @@ The average output voltage of the chopper will be
     VALUES (subj, tid, 'NUMERICAL', 'The circuit in the figure is a current commutated dc – dc chopper where, $ThM$ is the main SCR and $Th{AUX}$ is the auxiliary SCR. The load current is...', 'The circuit in the figure is a current commutated dc – dc chopper where, $Th_M$ is the main SCR and $Th_{AUX}$ is the auxiliary SCR. The load current is constant at 10 A. $Th_M$ is ON. $Th_{AUX}$ is triggered at t = 0. $Th_M$ is turned OFF between
 
 ![A current-commutated chopper from 230 V: Th_M on the top wire; a diode from the Th_M anode down to a middle node; Th_Aux from the middle node to the Th_M cathode side; a 10 μF capacitor and a 25.28 μH inductor in series from below the middle node to the same side; a freewheeling diode and the LOAD.](fig:q-gate2007-60)
-', '**Idea used:** see *Thyristor choppers and their commutation → Current commutation*, Worked example 9, which is this question.
+', '**Answer: (C) 50 µs < t ≤ 75 µs.**
 
-1. Half cycle of the L-C ring: $\pi\sqrt{25.28\times10^{-6} \times 10\times10^{-6}} = \pi \times 15.9 = 50$ µs.
-2. 0 to 50 µs: the ring flows through $Th_{AUX}$ and reverses the capacitor; $Th_M$ still carries 10 A.
-3. After 50 µs the ring current (peak $230\sqrt{10/25.28} = 145$ A) flows back through $Th_M$; it cancels the 10 A after only about 1.1 µs.
-4. So $Th_M$ turns off at about 51 µs.
+### The idea
+The L-C ring first swings **through the auxiliary** (half a cycle). Only then does it turn round and flow against the main thyristor.
 
-**Trap:** (A) assumes the first half cycle already flows through $Th_M$.
+### This question, step by step
+1. Half a cycle: $\pi\sqrt{LC} = 50\ \mu$s
+2. Then the ring (peak 145 A) needs only about 1 µs to reach 10 A: M is off. Option **(C)**.
 
-**Answer: (C).** *(Our solution.)*
+### Why not the others
+- **(A)**, **(B)** the ring is still in the auxiliary. The great traps.
+- **(D)** too late.
+
+```remember
+**Current commutation: first half cycle prepares, second one switches off.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2007-60', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The circuit in the figure is a current commutated dc – dc chopper where, $ThM$ is the main SCR and $Th{AUX}$ is the auxiliary SCR. The load current is...'), stem_md = 'The circuit in the figure is a current commutated dc – dc chopper where, $Th_M$ is the main SCR and $Th_{AUX}$ is the auxiliary SCR. The load current is constant at 10 A. $Th_M$ is ON. $Th_{AUX}$ is triggered at t = 0. $Th_M$ is turned OFF between
 
 ![A current-commutated chopper from 230 V: Th_M on the top wire; a diode from the Th_M anode down to a middle node; Th_Aux from the middle node to the Th_M cathode side; a 10 μF capacitor and a 25.28 μH inductor in series from below the middle node to the same side; a freewheeling diode and the LOAD.](fig:q-gate2007-60)
-', solution_md = '**Idea used:** see *Thyristor choppers and their commutation → Current commutation*, Worked example 9, which is this question.
+', solution_md = '**Answer: (C) 50 µs < t ≤ 75 µs.**
 
-1. Half cycle of the L-C ring: $\pi\sqrt{25.28\times10^{-6} \times 10\times10^{-6}} = \pi \times 15.9 = 50$ µs.
-2. 0 to 50 µs: the ring flows through $Th_{AUX}$ and reverses the capacitor; $Th_M$ still carries 10 A.
-3. After 50 µs the ring current (peak $230\sqrt{10/25.28} = 145$ A) flows back through $Th_M$; it cancels the 10 A after only about 1.1 µs.
-4. So $Th_M$ turns off at about 51 µs.
+### The idea
+The L-C ring first swings **through the auxiliary** (half a cycle). Only then does it turn round and flow against the main thyristor.
 
-**Trap:** (A) assumes the first half cycle already flows through $Th_M$.
+### This question, step by step
+1. Half a cycle: $\pi\sqrt{LC} = 50\ \mu$s
+2. Then the ring (peak 145 A) needs only about 1 µs to reach 10 A: M is off. Option **(C)**.
 
-**Answer: (C).** *(Our solution.)*
+### Why not the others
+- **(A)**, **(B)** the ring is still in the auxiliary. The great traps.
+- **(D)** too late.
+
+```remember
+**Current commutation: first half cycle prepares, second one switches off.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2007-60', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '60', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -31536,14 +32322,21 @@ Square wave: fundamental r.m.s. $= 0.9 \times$ height. The same 0.9 appears in r
 ![A full bridge fed by 220 V dc: switches S1 (upper left) and S4 (lower left) form one leg, S3 (upper right) and S2 (lower right) the other; a LOAD sits between the two leg midpoints, with v_o(t) positive on the left.](fig:q-gate2017-1-24)
 
 The RMS value of the fundamental component of $v_o(t)$ in volts is ________.
-', '**Idea used:** see *Single-phase square-wave inverters → The square wave and its harmonics*, Worked example 4, which is this question.
+', '**Answer: (C) 198.**
 
-1. The full bridge switches the load between $+220$ V and $-220$ V: a square wave.
-2. Fundamental rms $= 0.9 \times 220 = 198$ V. The 400 Hz does not change the size.
+### The idea
+Full bridge: ±220 V square. Its fundamental has rms 0.9 of the DC.
 
-**Trap:** 220 V is the rms of the whole square wave, not of its fundamental.
+### This question
+$0.9\cdot220 = 198$ V. Option **(C)**. 400 Hz does not matter.
 
-**Answer: 198.** *(Official GATE 2017 key: 196 to 200.)*
+### Why not the others
+- **(D) 220** the rms of the whole square. The great trap.
+- **(A) 99** half bridge. **(B)** no.
+
+```remember
+**Full 0.9, half 0.45.**
+```
 ', 'READY', 'NAT', 196, 200, 1, 'OFFICIAL_KEY', 'gate-2017-1-24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the converter circuit shown below, the switches are controlled such that the load voltage $vo(t)$ is a 400 Hz square wave. The RMS value of the...'), stem_md = 'In the converter circuit shown below, the switches are controlled such that the load voltage $v_o(t)$ is a 400 Hz square wave.
@@ -31551,14 +32344,21 @@ The RMS value of the fundamental component of $v_o(t)$ in volts is ________.
 ![A full bridge fed by 220 V dc: switches S1 (upper left) and S4 (lower left) form one leg, S3 (upper right) and S2 (lower right) the other; a LOAD sits between the two leg midpoints, with v_o(t) positive on the left.](fig:q-gate2017-1-24)
 
 The RMS value of the fundamental component of $v_o(t)$ in volts is ________.
-', solution_md = '**Idea used:** see *Single-phase square-wave inverters → The square wave and its harmonics*, Worked example 4, which is this question.
+', solution_md = '**Answer: (C) 198.**
 
-1. The full bridge switches the load between $+220$ V and $-220$ V: a square wave.
-2. Fundamental rms $= 0.9 \times 220 = 198$ V. The 400 Hz does not change the size.
+### The idea
+Full bridge: ±220 V square. Its fundamental has rms 0.9 of the DC.
 
-**Trap:** 220 V is the rms of the whole square wave, not of its fundamental.
+### This question
+$0.9\cdot220 = 198$ V. Option **(C)**. 400 Hz does not matter.
 
-**Answer: 198.** *(Official GATE 2017 key: 196 to 200.)*
+### Why not the others
+- **(D) 220** the rms of the whole square. The great trap.
+- **(A) 99** half bridge. **(B)** no.
+
+```remember
+**Full 0.9, half 0.45.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 196, nat_max = 200, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017-1-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -31629,15 +32429,21 @@ The Voltage Source Inverter (VSI) shown in the figure below is switched to provi
 ![A full-bridge VSI fed by Vdc: IGBT Q1 with diode D1 (upper left) and Q4 with D4 (lower left) form the left leg; Q3 with D3 (upper right) and Q2 with D2 (lower right) the right leg. The left midpoint feeds L and R in series to the right midpoint; v_o is positive at the left midpoint and i_o flows from the left midpoint through L.](fig:q-gate2013-54)
 
 In the interval when $v_o < 0$ and $i_o > 0$ the pair of devices which conducts the load current is
-', '**Idea used:** see *Single-phase square-wave inverters → Why every switch needs a feedback diode*, Worked example 1, which is this question.
+', '**Answer: (D) D3, D4.**
 
-1. $v_o < 0$: Q3 and Q4 are the switches turned on.
-2. $i_o > 0$ still flows from the left pole into the load: the inductor has not let it reverse. Q3 and Q4 cannot carry current in that direction.
-3. The current comes up through D4 into the left pole and goes up through D3 into the + rail, returning energy to the source.
+### The idea
+The voltage is already negative, but the coil still pushes its current forwards. Against the switches it cannot go: the **diodes** beside them take it.
 
-**Trap:** "the switches that are on conduct": not when voltage and current have opposite signs.
+### This question
+Negative voltage: pair 3, 4. Current in the wrong direction for Q: so D₃, D₄. Option **(D)**.
 
-**Answer: (D) D3, D4.** *(Our solution.)*
+### Why not the others
+- **(B) Q3, Q4** gated, but they cannot carry it. The great trap.
+- **(A)**, **(C)** belong to the positive voltage.
+
+```remember
+**v and i same sign: transistors. Different: diodes (energy goes back).**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2013-54', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Statement for Linked Answer Questions 54 and 55: The Voltage Source Inverter (VSI) shown in the figure below is switched to provide a 50 Hz, square-wave ac...'), stem_md = 'Statement for Linked Answer Questions 54 and 55:
@@ -31646,15 +32452,21 @@ The Voltage Source Inverter (VSI) shown in the figure below is switched to provi
 ![A full-bridge VSI fed by Vdc: IGBT Q1 with diode D1 (upper left) and Q4 with D4 (lower left) form the left leg; Q3 with D3 (upper right) and Q2 with D2 (lower right) the right leg. The left midpoint feeds L and R in series to the right midpoint; v_o is positive at the left midpoint and i_o flows from the left midpoint through L.](fig:q-gate2013-54)
 
 In the interval when $v_o < 0$ and $i_o > 0$ the pair of devices which conducts the load current is
-', solution_md = '**Idea used:** see *Single-phase square-wave inverters → Why every switch needs a feedback diode*, Worked example 1, which is this question.
+', solution_md = '**Answer: (D) D3, D4.**
 
-1. $v_o < 0$: Q3 and Q4 are the switches turned on.
-2. $i_o > 0$ still flows from the left pole into the load: the inductor has not let it reverse. Q3 and Q4 cannot carry current in that direction.
-3. The current comes up through D4 into the left pole and goes up through D3 into the + rail, returning energy to the source.
+### The idea
+The voltage is already negative, but the coil still pushes its current forwards. Against the switches it cannot go: the **diodes** beside them take it.
 
-**Trap:** "the switches that are on conduct": not when voltage and current have opposite signs.
+### This question
+Negative voltage: pair 3, 4. Current in the wrong direction for Q: so D₃, D₄. Option **(D)**.
 
-**Answer: (D) D3, D4.** *(Our solution.)*
+### Why not the others
+- **(B) Q3, Q4** gated, but they cannot carry it. The great trap.
+- **(A)**, **(C)** belong to the positive voltage.
+
+```remember
+**v and i same sign: transistors. Different: diodes (energy goes back).**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2013-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '54', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -31947,14 +32759,21 @@ Lagging load: the diode conducts **before** its switch, so the switch turns **on
 ![A full bridge of four switches, each with an anti-parallel diode, fed by a 200 V dc source; a 0.1 H inductor between the two leg midpoints, with current i_o from left to right.](fig:q-gate2008-59)
 
 The inverter is operated at 50 Hz in 180° square wave mode. Assume that the load current does not have any dc component. The peak value of the inductor current $i_o$ will be
-', '**Idea used:** see *Single-phase square-wave inverters → A square wave across a pure inductor*, Worked example 7, which is this question.
+', '**Answer: (B) 10 A.**
 
-1. With $+200$ V across 0.1 H for half a period (10 ms) the current rises in a straight line by $\dfrac{200 \times 0.01}{0.1} = 20$ A.
-2. No dc part: the triangle runs from $-10$ A to $+10$ A.
+### The idea
+Square voltage on a pure coil: the current is a triangle. No DC: equally far up and down.
 
-**Trap:** 20 A is the peak-to-peak value.
+### This question
+$\dfrac{200\cdot10\ \text{ms}}{0.1} = 20$ A from bottom to top: peak 10 A. Option **(B)**.
 
-**Answer: (B) 10 A.** *(Our solution.)*
+### Why not the others
+- **(C) 20** peak to peak. The great trap.
+- **(A) 6.37** a sine formula. **(D)** no.
+
+```remember
+**Peak = V·T ÷ (4L).**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2008-59', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single phase voltage source inverter is feeding a purely inductive load as shown in the figure. The inverter is operated at 50 Hz in 180° square wave...'), stem_md = 'A single phase voltage source inverter is feeding a purely inductive load as shown in the figure.
@@ -31962,14 +32781,21 @@ The inverter is operated at 50 Hz in 180° square wave mode. Assume that the loa
 ![A full bridge of four switches, each with an anti-parallel diode, fed by a 200 V dc source; a 0.1 H inductor between the two leg midpoints, with current i_o from left to right.](fig:q-gate2008-59)
 
 The inverter is operated at 50 Hz in 180° square wave mode. Assume that the load current does not have any dc component. The peak value of the inductor current $i_o$ will be
-', solution_md = '**Idea used:** see *Single-phase square-wave inverters → A square wave across a pure inductor*, Worked example 7, which is this question.
+', solution_md = '**Answer: (B) 10 A.**
 
-1. With $+200$ V across 0.1 H for half a period (10 ms) the current rises in a straight line by $\dfrac{200 \times 0.01}{0.1} = 20$ A.
-2. No dc part: the triangle runs from $-10$ A to $+10$ A.
+### The idea
+Square voltage on a pure coil: the current is a triangle. No DC: equally far up and down.
 
-**Trap:** 20 A is the peak-to-peak value.
+### This question
+$\dfrac{200\cdot10\ \text{ms}}{0.1} = 20$ A from bottom to top: peak 10 A. Option **(B)**.
 
-**Answer: (B) 10 A.** *(Our solution.)*
+### Why not the others
+- **(C) 20** peak to peak. The great trap.
+- **(A) 6.37** a sine formula. **(D)** no.
+
+```remember
+**Peak = V·T ÷ (4L).**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2008-59', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '59', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -32065,25 +32891,39 @@ The inverter is operated at 50 Hz in 180° square wave mode. Assume that the loa
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A single-phase full bridge voltage source inverter (VSI) feeds a purely inductive load. The inverter output voltage is a square wave in 180° conduction...', 'A single-phase full bridge voltage source inverter (VSI) feeds a purely inductive load. The inverter output voltage is a square wave in 180° conduction mode. The fundamental frequency of the output voltage is 50 Hz. If the DC input voltage of the inverter is 100 V and the value of the load inductance is 20 mH, the peak-to-peak load current in amperes is _________ (rounded off to the nearest integer).
-', '**Idea used:** see *Single-phase square-wave inverters → A square wave across a pure inductor*, Worked example 8, which is this question.
+', '**Answer: (B) 50.**
 
-1. In one half period (10 ms) the inductor has $+100$ V across it, so $\Delta i = \dfrac{100}{0.02} \times 0.01 = 50$ A.
-2. That rise, from the negative peak to the positive peak, is the peak-to-peak value.
+### The idea
+Straight ramp in the coil over half a period.
 
-**Trap:** 25 A is the peak.
+### This question
+$\dfrac{100\cdot10}{20} = 50$ A. Option **(B)**.
 
-**Answer: 50.** *(Our solution.)*
+### Why not the others
+- **(A) 25** the peak. The great trap: asked is peak to peak.
+- **(C)** a whole period. **(D)** no.
+
+```remember
+**V · ms ÷ mH = A.**
+```
 ', 'READY', 'NAT', 50, 50, 1, 'UNVERIFIED', 'gate-2024-63', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase full bridge voltage source inverter (VSI) feeds a purely inductive load. The inverter output voltage is a square wave in 180° conduction...'), stem_md = 'A single-phase full bridge voltage source inverter (VSI) feeds a purely inductive load. The inverter output voltage is a square wave in 180° conduction mode. The fundamental frequency of the output voltage is 50 Hz. If the DC input voltage of the inverter is 100 V and the value of the load inductance is 20 mH, the peak-to-peak load current in amperes is _________ (rounded off to the nearest integer).
-', solution_md = '**Idea used:** see *Single-phase square-wave inverters → A square wave across a pure inductor*, Worked example 8, which is this question.
+', solution_md = '**Answer: (B) 50.**
 
-1. In one half period (10 ms) the inductor has $+100$ V across it, so $\Delta i = \dfrac{100}{0.02} \times 0.01 = 50$ A.
-2. That rise, from the negative peak to the positive peak, is the peak-to-peak value.
+### The idea
+Straight ramp in the coil over half a period.
 
-**Trap:** 25 A is the peak.
+### This question
+$\dfrac{100\cdot10}{20} = 50$ A. Option **(B)**.
 
-**Answer: 50.** *(Our solution.)*
+### Why not the others
+- **(A) 25** the peak. The great trap: asked is peak to peak.
+- **(C)** a whole period. **(D)** no.
+
+```remember
+**V · ms ÷ mH = A.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 50, nat_max = 50, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2024-63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '63', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -32113,15 +32953,21 @@ The inverter is operated at 50 Hz in 180° square wave mode. Assume that the loa
 ![Left: a full bridge of four MOSFETs with anti-parallel diodes, S1 (upper left), S4 (lower left), S3 (upper right), S2 (lower right), fed by Vdc, with an inductor L between the leg midpoints and i_L leaving the left midpoint. Right: i_L is a triangle between -5 A and +5 A: -5 A at t = 0, +5 A at 10 us, -5 A at 20 us, +5 A at 30 us, -5 A at 40 us.](fig:q-gate2026-47)
 
 The rms value of the current through the switch $S_1$ is:
-', '**Idea used:** see *Single-phase square-wave inverters → A square wave across a pure inductor*, Worked example 10, which is this question.
+', '**Answer: (B) 2.04 A.**
 
-1. S1 carries the inductor current for its 10 µs on time, while the current ramps from $-5$ A to $+5$ A; for the other 10 µs it carries nothing.
-2. The mean square of a ramp from $-5$ to $+5$ is $25/3$ A²; over the full 20 µs it is $\dfrac{25}{3} \times \dfrac12 = \dfrac{25}{6}$.
-3. rms $= \sqrt{25/6} = 2.04$ A.
+### The idea
+A ramp from −5 to +5 has the mean square $\dfrac{25}{3}$. S₁ has it only half of the time.
 
-**Trap:** 2.88 A ($5/\sqrt3$) is the rms of the inductor current itself.
+### This question
+$\sqrt{\dfrac{25}{6}} = 2.04$ A. Option **(B)**.
 
-**Answer: (B) 2.04 A.** *(Our solution.)*
+### Why not the others
+- **(A) 2.88** the coil itself. The great trap.
+- **(C)** a sine. **(D)** no.
+
+```remember
+**Triangle: peak ÷ √3. Half the time: again ÷ √2.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2026-47', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider the single-phase voltage source inverter circuit feeding an inductive load (L). Assume that the power MOSFET switches are ideal. $S1$ and $S2$ are...'), stem_md = 'Consider the single-phase voltage source inverter circuit feeding an inductive load (L). Assume that the power MOSFET switches are ideal. $S_1$ and $S_2$ are switched on during the first 10 µs, and $S_3$ and $S_4$ are switched on during the next 10 µs in a switching cycle. The switches in the same leg are thus switched in a complementary fashion. Neglect the dead time. The waveform of the inductor current ($i_L$) in the steady state is triangular with a peak value of 5 A as shown.
@@ -32129,15 +32975,21 @@ The rms value of the current through the switch $S_1$ is:
 ![Left: a full bridge of four MOSFETs with anti-parallel diodes, S1 (upper left), S4 (lower left), S3 (upper right), S2 (lower right), fed by Vdc, with an inductor L between the leg midpoints and i_L leaving the left midpoint. Right: i_L is a triangle between -5 A and +5 A: -5 A at t = 0, +5 A at 10 us, -5 A at 20 us, +5 A at 30 us, -5 A at 40 us.](fig:q-gate2026-47)
 
 The rms value of the current through the switch $S_1$ is:
-', solution_md = '**Idea used:** see *Single-phase square-wave inverters → A square wave across a pure inductor*, Worked example 10, which is this question.
+', solution_md = '**Answer: (B) 2.04 A.**
 
-1. S1 carries the inductor current for its 10 µs on time, while the current ramps from $-5$ A to $+5$ A; for the other 10 µs it carries nothing.
-2. The mean square of a ramp from $-5$ to $+5$ is $25/3$ A²; over the full 20 µs it is $\dfrac{25}{3} \times \dfrac12 = \dfrac{25}{6}$.
-3. rms $= \sqrt{25/6} = 2.04$ A.
+### The idea
+A ramp from −5 to +5 has the mean square $\dfrac{25}{3}$. S₁ has it only half of the time.
 
-**Trap:** 2.88 A ($5/\sqrt3$) is the rms of the inductor current itself.
+### This question
+$\sqrt{\dfrac{25}{6}} = 2.04$ A. Option **(B)**.
 
-**Answer: (B) 2.04 A.** *(Our solution.)*
+### Why not the others
+- **(A) 2.88** the coil itself. The great trap.
+- **(C)** a sine. **(D)** no.
+
+```remember
+**Triangle: peak ÷ √3. Half the time: again ÷ √2.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2026-47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '47', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -32284,29 +33136,41 @@ The rms value of the current through the switch $S_1$ is:
     VALUES (subj, tid, 'NUMERICAL', 'Consider an ideal full-bridge single-phase DC-AC inverter with a DC bus voltage magnitude of 1000 V. The inverter output voltage $v(t)$ shown below, is...', 'Consider an ideal full-bridge single-phase DC-AC inverter with a DC bus voltage magnitude of 1000 V. The inverter output voltage $v(t)$ shown below, is obtained when diagonal switches of the inverter are switched with 50 % duty cycle. The inverter feeds a load with a sinusoidal current given by, $i(t) = 10\sin\left(\omega t - \dfrac{\pi}{3}\right)$ A, where $\omega = \dfrac{2\pi}{T}$. The active power, in watts, delivered to the load is _________. (round off to nearest integer)
 
 ![v(t): a square wave, positive from 0 to 0.5T, negative from 0.5T to T, positive again after T.](fig:q-gate2022-58)
-', '**Idea used:** see *Single-phase square-wave inverters → Power delivered by an inverter*, Worked example 12, which is this question.
+', '**Answer: (B) 3183.**
 
-1. The square wave of $\pm1000$ V has a fundamental of peak $\dfrac{4000}{\pi} = 1273.2$ V, in phase with $\sin\omega t$.
-2. The current is a pure sine, so only the fundamental voltage delivers power.
-3. $P = \dfrac12 \times 1273.2 \times 10 \times \cos60° = 3183$ W.
+### The idea
+Only voltage and current of the **same frequency** give mean power. The current is a pure sine: so only the fundamental of the square counts.
 
-**Trap:** using the square wave''s rms (1000 V) gives $1000 \times 7.07 \times 0.5 = 3536$ W; forgetting the $\cos60°$ gives 6366 W.
+### This question
+$V_1 = \dfrac{4000}{\pi} = 1273$ V peak; $\dfrac{1273\cdot10}{2}\cos60° = 3183$ W. Option **(B)**.
 
-**Answer: 3183.** *(Our solution.)*
+### Why not the others
+- **(D) 6366** without the half. The great trap: both are peaks.
+- **(C)** sin for cos. **(A)** no.
+
+```remember
+**Peaks: ½VI cos φ.**
+```
 ', 'READY', 'NAT', 3180, 3186, 2, 'UNVERIFIED', 'gate-2022-58', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider an ideal full-bridge single-phase DC-AC inverter with a DC bus voltage magnitude of 1000 V. The inverter output voltage $v(t)$ shown below, is...'), stem_md = 'Consider an ideal full-bridge single-phase DC-AC inverter with a DC bus voltage magnitude of 1000 V. The inverter output voltage $v(t)$ shown below, is obtained when diagonal switches of the inverter are switched with 50 % duty cycle. The inverter feeds a load with a sinusoidal current given by, $i(t) = 10\sin\left(\omega t - \dfrac{\pi}{3}\right)$ A, where $\omega = \dfrac{2\pi}{T}$. The active power, in watts, delivered to the load is _________. (round off to nearest integer)
 
 ![v(t): a square wave, positive from 0 to 0.5T, negative from 0.5T to T, positive again after T.](fig:q-gate2022-58)
-', solution_md = '**Idea used:** see *Single-phase square-wave inverters → Power delivered by an inverter*, Worked example 12, which is this question.
+', solution_md = '**Answer: (B) 3183.**
 
-1. The square wave of $\pm1000$ V has a fundamental of peak $\dfrac{4000}{\pi} = 1273.2$ V, in phase with $\sin\omega t$.
-2. The current is a pure sine, so only the fundamental voltage delivers power.
-3. $P = \dfrac12 \times 1273.2 \times 10 \times \cos60° = 3183$ W.
+### The idea
+Only voltage and current of the **same frequency** give mean power. The current is a pure sine: so only the fundamental of the square counts.
 
-**Trap:** using the square wave''s rms (1000 V) gives $1000 \times 7.07 \times 0.5 = 3536$ W; forgetting the $\cos60°$ gives 6366 W.
+### This question
+$V_1 = \dfrac{4000}{\pi} = 1273$ V peak; $\dfrac{1273\cdot10}{2}\cos60° = 3183$ W. Option **(B)**.
 
-**Answer: 3183.** *(Our solution.)*
+### Why not the others
+- **(D) 6366** without the half. The great trap: both are peaks.
+- **(C)** sin for cos. **(A)** no.
+
+```remember
+**Peaks: ½VI cos φ.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 3180, nat_max = 3186, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2022-58', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '58', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -32491,25 +33355,39 @@ $V_1 = 0.9V_{dc}\sin(\text{half the width})$. Whole wave: $V_{dc}\sqrt{\text{wid
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The output voltage of a single-phase full bridge voltage source inverter is controlled by unipolar PWM with one pulse per half cycle. For the fundamental...', 'The output voltage of a single-phase full bridge voltage source inverter is controlled by unipolar PWM with one pulse per half cycle. For the fundamental rms component of output voltage to be 75% of DC voltage, the required pulse width in degrees (round off up to one decimal place) is __________.
-', '**Idea used:** see *Controlling the output voltage: pulse width and PWM → The harmonics of a single pulse*, Worked example 2, which is this question.
+', '**Answer: (B) 112.8.**
 
-1. $V_{1,rms} = 0.9V_{dc}\sin d = 0.75V_{dc}$, so $\sin d = 0.833$ and $d = 56.4°$.
-2. Pulse width $= 2d = 112.8°$.
+### The idea
+Pulse in the middle of each half: fundamental = $0.9V\sin(\text{half width})$.
 
-**Trap:** 56.4° is only half the pulse.
+### This question
+$\sin d = \dfrac{0.75}{0.9} = 0.833$: 56.4°; width 112.8°. Option **(B)**.
 
-**Answer: 112.8.** *(Official GATE 2019 key: 111.0 to 115.0.)*
+### Why not the others
+- **(A) 56.4** half the width. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**180° → 0.9. 120° → 0.78. 112.8° → 0.75 ✓.**
+```
 ', 'READY', 'NAT', 111.0, 115.0, 1, 'OFFICIAL_KEY', 'gate-2019-25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The output voltage of a single-phase full bridge voltage source inverter is controlled by unipolar PWM with one pulse per half cycle. For the fundamental...'), stem_md = 'The output voltage of a single-phase full bridge voltage source inverter is controlled by unipolar PWM with one pulse per half cycle. For the fundamental rms component of output voltage to be 75% of DC voltage, the required pulse width in degrees (round off up to one decimal place) is __________.
-', solution_md = '**Idea used:** see *Controlling the output voltage: pulse width and PWM → The harmonics of a single pulse*, Worked example 2, which is this question.
+', solution_md = '**Answer: (B) 112.8.**
 
-1. $V_{1,rms} = 0.9V_{dc}\sin d = 0.75V_{dc}$, so $\sin d = 0.833$ and $d = 56.4°$.
-2. Pulse width $= 2d = 112.8°$.
+### The idea
+Pulse in the middle of each half: fundamental = $0.9V\sin(\text{half width})$.
 
-**Trap:** 56.4° is only half the pulse.
+### This question
+$\sin d = \dfrac{0.75}{0.9} = 0.833$: 56.4°; width 112.8°. Option **(B)**.
 
-**Answer: 112.8.** *(Official GATE 2019 key: 111.0 to 115.0.)*
+### Why not the others
+- **(A) 56.4** half the width. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**180° → 0.9. 120° → 0.78. 112.8° → 0.75 ✓.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 111.0, nat_max = 115.0, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2019-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -32539,14 +33417,21 @@ $V_1 = 0.9V_{dc}\sin(\text{half the width})$. Whole wave: $V_{dc}\sqrt{\text{wid
 (Modulation index is defined as the ratio of the peak of the fundamental component of $v_{ab}$ to the applied DC value.)
 
 ![Left: a 325 V battery feeds a full bridge of four switches; a resistor load is connected between the leg midpoints a and b. Right: v_ab is 0 from 0 to theta, +325 V from theta to pi minus theta (centred on pi/2), 0 up to pi plus theta, -325 V from pi plus theta to 2 pi minus theta, then 0 up to 2 pi.](fig:q-gate2021-55)
-', '**Idea used:** see *Controlling the output voltage: pulse width and PWM → The harmonics of a single pulse*, Worked example 4, which is this question.
+', '**Answer: (B) 51.07.**
 
-1. With a zero gap $\theta$ at each end of the half cycle, the fundamental peak is $\dfrac{4V}{\pi}\cos\theta$.
-2. $\dfrac{4}{\pi}\cos\theta = 0.8$: $\cos\theta = 0.2\pi = 0.628$, $\theta = 51.07°$.
+### The idea
+θ is the **gap** before the pulse, so a cosine: larger gap, less voltage.
 
-**Trap:** 38.93° is the half-width $d = 90° - \theta$, not the gap.
+### This question
+$\dfrac4\pi\cos\theta = 0.8$: $\cos\theta = 0.628$, 51.07°. Option **(B)**.
 
-**Answer: 51.07.** *(Official GATE 2021 key: 50.00 to 52.00.)*
+### Why not the others
+- **(C) 38.93** half the pulse. The great trap.
+- **(A)** $\cos\theta = 0.8$. **(D)** no.
+
+```remember
+**Gap: cos. Half pulse: sin. They add to 90°.**
+```
 ', 'READY', 'NAT', 50.0, 52.0, 2, 'OFFICIAL_KEY', 'gate-2021-55', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase full-bridge inverter fed by a 325 V DC produces a symmetric quasi-square waveform across ''ab'' as shown. To achieve a modulation index of 0.8,...'), stem_md = 'A single-phase full-bridge inverter fed by a 325 V DC produces a symmetric quasi-square waveform across ''ab'' as shown. To achieve a modulation index of 0.8, the angle θ expressed in degrees should be ________. (Round off to 2 decimal places.)
@@ -32554,14 +33439,21 @@ $V_1 = 0.9V_{dc}\sin(\text{half the width})$. Whole wave: $V_{dc}\sqrt{\text{wid
 (Modulation index is defined as the ratio of the peak of the fundamental component of $v_{ab}$ to the applied DC value.)
 
 ![Left: a 325 V battery feeds a full bridge of four switches; a resistor load is connected between the leg midpoints a and b. Right: v_ab is 0 from 0 to theta, +325 V from theta to pi minus theta (centred on pi/2), 0 up to pi plus theta, -325 V from pi plus theta to 2 pi minus theta, then 0 up to 2 pi.](fig:q-gate2021-55)
-', solution_md = '**Idea used:** see *Controlling the output voltage: pulse width and PWM → The harmonics of a single pulse*, Worked example 4, which is this question.
+', solution_md = '**Answer: (B) 51.07.**
 
-1. With a zero gap $\theta$ at each end of the half cycle, the fundamental peak is $\dfrac{4V}{\pi}\cos\theta$.
-2. $\dfrac{4}{\pi}\cos\theta = 0.8$: $\cos\theta = 0.2\pi = 0.628$, $\theta = 51.07°$.
+### The idea
+θ is the **gap** before the pulse, so a cosine: larger gap, less voltage.
 
-**Trap:** 38.93° is the half-width $d = 90° - \theta$, not the gap.
+### This question
+$\dfrac4\pi\cos\theta = 0.8$: $\cos\theta = 0.628$, 51.07°. Option **(B)**.
 
-**Answer: 51.07.** *(Official GATE 2021 key: 50.00 to 52.00.)*
+### Why not the others
+- **(C) 38.93** half the pulse. The great trap.
+- **(A)** $\cos\theta = 0.8$. **(D)** no.
+
+```remember
+**Gap: cos. Half pulse: sin. They add to 90°.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 50.0, nat_max = 52.0, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2021-55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '55', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -32651,27 +33543,43 @@ $V_1 = 0.9V_{dc}\sin(\text{half the width})$. Whole wave: $V_{dc}\sqrt{\text{wid
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A single-phase voltage source inverter is controlled in a single pulse-width modulated mode with a pulse width of 150° in each half cycle. Total harmonic...', 'A single-phase voltage source inverter is controlled in a single pulse-width modulated mode with a pulse width of 150° in each half cycle. Total harmonic distortion is defined as $\text{THD} = \dfrac{\sqrt{V_{rms}^2 - V_1^2}}{V_1} \times 100$, where $V_1$ is the rms value of the fundamental component of the output voltage. The THD of output ac voltage waveform is
-', '**Idea used:** see *Controlling the output voltage: pulse width and PWM → The harmonics of a single pulse*, Worked example 5, which is this question.
+', '**Answer: (C) 31.83%.**
 
-1. $V_{rms}^2 = V^2 \times \dfrac{150}{180} = 0.833V^2$.
-2. $V_1 = 0.9V\sin75° = 0.870V$, $V_1^2 = 0.756V^2$.
-3. THD $= \dfrac{\sqrt{0.833 - 0.756}}{0.870} = \dfrac{0.278}{0.870} \approx 0.32$: closest option 31.83 %.
+### The idea
+Total rms from the width; fundamental from the sine of half the width. The rest is distortion.
 
-**Trap:** 48.42 % is the THD of the full square wave (180° pulse).
+### This question, step by step
+1. $V_{rms}^2 = \dfrac{150}{180} = 0.833$
+2. $V_1^2 = (0.9\sin75°)^2 = 0.756$
+3. $\sqrt{\dfrac{0.833}{0.756}-1} \approx 0.32$: nearest **(C)**.
 
-**Answer: (C) 31.83%.** *(Our solution; our working gives 31.9 %, nearest option C.)*
+### Why not the others
+- **(B) 48.42** the full square wave. The great trap.
+- **(D)**, **(A)** no.
+
+```remember
+**Full square 48%, 120° pulse 31%.** Here 150° is in between, near the lowest.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-41', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase voltage source inverter is controlled in a single pulse-width modulated mode with a pulse width of 150° in each half cycle. Total harmonic...'), stem_md = 'A single-phase voltage source inverter is controlled in a single pulse-width modulated mode with a pulse width of 150° in each half cycle. Total harmonic distortion is defined as $\text{THD} = \dfrac{\sqrt{V_{rms}^2 - V_1^2}}{V_1} \times 100$, where $V_1$ is the rms value of the fundamental component of the output voltage. The THD of output ac voltage waveform is
-', solution_md = '**Idea used:** see *Controlling the output voltage: pulse width and PWM → The harmonics of a single pulse*, Worked example 5, which is this question.
+', solution_md = '**Answer: (C) 31.83%.**
 
-1. $V_{rms}^2 = V^2 \times \dfrac{150}{180} = 0.833V^2$.
-2. $V_1 = 0.9V\sin75° = 0.870V$, $V_1^2 = 0.756V^2$.
-3. THD $= \dfrac{\sqrt{0.833 - 0.756}}{0.870} = \dfrac{0.278}{0.870} \approx 0.32$: closest option 31.83 %.
+### The idea
+Total rms from the width; fundamental from the sine of half the width. The rest is distortion.
 
-**Trap:** 48.42 % is the THD of the full square wave (180° pulse).
+### This question, step by step
+1. $V_{rms}^2 = \dfrac{150}{180} = 0.833$
+2. $V_1^2 = (0.9\sin75°)^2 = 0.756$
+3. $\sqrt{\dfrac{0.833}{0.756}-1} \approx 0.32$: nearest **(C)**.
 
-**Answer: (C) 31.83%.** *(Our solution; our working gives 31.9 %, nearest option C.)*
+### Why not the others
+- **(B) 48.42** the full square wave. The great trap.
+- **(D)**, **(A)** no.
+
+```remember
+**Full square 48%, 120° pulse 31%.** Here 150° is in between, near the lowest.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '41', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -32699,29 +33607,41 @@ $V_1 = 0.9V_{dc}\sin(\text{half the width})$. Whole wave: $V_{dc}\sqrt{\text{wid
     VALUES (subj, tid, 'NUMERICAL', 'A single-phase inverter is fed from a 100 V dc source and is controlled using a quasi-square wave modulation scheme to produce an output waveform, $v(t)$,...', 'A single-phase inverter is fed from a 100 V dc source and is controlled using a quasi-square wave modulation scheme to produce an output waveform, $v(t)$, as shown. The angle σ is adjusted to entirely eliminate the 3rd harmonic component from the output voltage. Under this condition, for $v(t)$, the magnitude of the 5th harmonic component as a percentage of the magnitude of the fundamental component is _________ (rounded off to 2 decimal places).
 
 ![v(t) over two cycles: +100 V centred on pi/2 and 5 pi/2, -100 V centred on 3 pi/2 and 7 pi/2; the output is zero for an angle sigma on each side of every zero crossing (0, pi, 2 pi, 3 pi, 4 pi).](fig:q-gate2020-22)
-', '**Idea used:** see *Controlling the output voltage: pulse width and PWM → Removing a chosen harmonic*, Worked example 8, which is this question.
+', '**Answer: (C) 20.00.**
 
-1. With a zero gap σ at each end of the half cycle, harmonic $n$ is proportional to $\dfrac{|\cos n\sigma|}{n}$.
-2. No 3rd: $\cos3\sigma = 0$, so $\sigma = 30°$.
-3. $\dfrac{|\cos150°|/5}{\cos30°} = \dfrac15 = 20\%$.
+### The idea
+To kill the third harmonic, cut 30° at each end (120° pulse). The fifth stays, as large against the fundamental as before.
 
-**Trap:** forgetting the $\frac1n$ gives 100 %.
+### This question
+$\dfrac{\cos150°/5}{\cos30°}$: size $\dfrac15 = 20\%$. Option **(C)**.
 
-**Answer: 20.00.** *(Official GATE 2020 key: 19.90 to 20.20.)*
+### Why not the others
+- **(B) 11.55** shifts the numbers. The great trap.
+- **(A)** needs 72° or 144°. **(D)** the third of a square.
+
+```remember
+**120° pulse: no 3, 9, 15. The others stay at 1/n.**
+```
 ', 'READY', 'NAT', 19.9, 20.2, 2, 'OFFICIAL_KEY', 'gate-2020-22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase inverter is fed from a 100 V dc source and is controlled using a quasi-square wave modulation scheme to produce an output waveform, $v(t)$,...'), stem_md = 'A single-phase inverter is fed from a 100 V dc source and is controlled using a quasi-square wave modulation scheme to produce an output waveform, $v(t)$, as shown. The angle σ is adjusted to entirely eliminate the 3rd harmonic component from the output voltage. Under this condition, for $v(t)$, the magnitude of the 5th harmonic component as a percentage of the magnitude of the fundamental component is _________ (rounded off to 2 decimal places).
 
 ![v(t) over two cycles: +100 V centred on pi/2 and 5 pi/2, -100 V centred on 3 pi/2 and 7 pi/2; the output is zero for an angle sigma on each side of every zero crossing (0, pi, 2 pi, 3 pi, 4 pi).](fig:q-gate2020-22)
-', solution_md = '**Idea used:** see *Controlling the output voltage: pulse width and PWM → Removing a chosen harmonic*, Worked example 8, which is this question.
+', solution_md = '**Answer: (C) 20.00.**
 
-1. With a zero gap σ at each end of the half cycle, harmonic $n$ is proportional to $\dfrac{|\cos n\sigma|}{n}$.
-2. No 3rd: $\cos3\sigma = 0$, so $\sigma = 30°$.
-3. $\dfrac{|\cos150°|/5}{\cos30°} = \dfrac15 = 20\%$.
+### The idea
+To kill the third harmonic, cut 30° at each end (120° pulse). The fifth stays, as large against the fundamental as before.
 
-**Trap:** forgetting the $\frac1n$ gives 100 %.
+### This question
+$\dfrac{\cos150°/5}{\cos30°}$: size $\dfrac15 = 20\%$. Option **(C)**.
 
-**Answer: 20.00.** *(Official GATE 2020 key: 19.90 to 20.20.)*
+### Why not the others
+- **(B) 11.55** shifts the numbers. The great trap.
+- **(A)** needs 72° or 144°. **(D)** the third of a square.
+
+```remember
+**120° pulse: no 3, 9, 15. The others stay at 1/n.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 19.9, nat_max = 20.2, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2020-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '22', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -32785,27 +33705,41 @@ $V_1 = 0.9V_{dc}\sin(\text{half the width})$. Whole wave: $V_{dc}\sqrt{\text{wid
     VALUES (subj, tid, 'NUMERICAL', 'Fig. 2.23 (a) shows an inverter circuit with a dc source voltage $Vs$. The semiconductor switches of the inverter are operated in such a manner that the...', 'Fig. 2.23 (a) shows an inverter circuit with a dc source voltage $V_s$. The semiconductor switches of the inverter are operated in such a manner that the pole voltages $v_{10}$ and $v_{20}$ are as shown in Fig. 2.23 (b). What is the rms value of the pole-to-pole voltage $v_{12}$?
 
 ![Fig. 2.23 (a): a dc source Vs (+ at the top) feeds two legs of transistors with anti-parallel diodes; the leg midpoints are terminals 1 and 2, and 0 is the negative rail. Fig. 2.23 (b): v10 is Vs from 0 to pi, 0 from pi to 2 pi, and so on; v20 is the same wave delayed by phi.](fig:q-gate2002-2-23)
-', '**Idea used:** see *Controlling the output voltage: pulse width and PWM → Phase-shift control of the two legs*, Worked example 9, which is this question.
+', '**Answer: (B) $V_s\sqrt{\dfrac{\varphi}{\pi}}$.**
 
-1. $v_{12} = v_{10} - v_{20}$: $+V_s$ for an angle $\varphi$, 0, then $-V_s$ for $\varphi$, 0.
-2. Mean square $= V_s^2 \times \dfrac{2\varphi}{2\pi}$, so rms $= V_s\sqrt{\varphi/\pi}$.
+### The idea
+Two square waves, one a little later. Their difference is not zero only where they disagree: two pulses of width φ.
 
-**Trap:** (C) counts only one of the two pulses in a cycle.
+### This question
+$V_s^2\cdot\dfrac{2\varphi}{2\pi}$, root: option **(B)**.
 
-**Answer: (B).** *(Our solution; GATE 2002 has no official key.)*
+### Why not the others
+- **(C)** only one pulse. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**Phase shift control: φ = π gives full, φ = 0 nothing.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2002-2-23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Fig. 2.23 (a) shows an inverter circuit with a dc source voltage $Vs$. The semiconductor switches of the inverter are operated in such a manner that the...'), stem_md = 'Fig. 2.23 (a) shows an inverter circuit with a dc source voltage $V_s$. The semiconductor switches of the inverter are operated in such a manner that the pole voltages $v_{10}$ and $v_{20}$ are as shown in Fig. 2.23 (b). What is the rms value of the pole-to-pole voltage $v_{12}$?
 
 ![Fig. 2.23 (a): a dc source Vs (+ at the top) feeds two legs of transistors with anti-parallel diodes; the leg midpoints are terminals 1 and 2, and 0 is the negative rail. Fig. 2.23 (b): v10 is Vs from 0 to pi, 0 from pi to 2 pi, and so on; v20 is the same wave delayed by phi.](fig:q-gate2002-2-23)
-', solution_md = '**Idea used:** see *Controlling the output voltage: pulse width and PWM → Phase-shift control of the two legs*, Worked example 9, which is this question.
+', solution_md = '**Answer: (B) $V_s\sqrt{\dfrac{\varphi}{\pi}}$.**
 
-1. $v_{12} = v_{10} - v_{20}$: $+V_s$ for an angle $\varphi$, 0, then $-V_s$ for $\varphi$, 0.
-2. Mean square $= V_s^2 \times \dfrac{2\varphi}{2\pi}$, so rms $= V_s\sqrt{\varphi/\pi}$.
+### The idea
+Two square waves, one a little later. Their difference is not zero only where they disagree: two pulses of width φ.
 
-**Trap:** (C) counts only one of the two pulses in a cycle.
+### This question
+$V_s^2\cdot\dfrac{2\varphi}{2\pi}$, root: option **(B)**.
 
-**Answer: (B).** *(Our solution; GATE 2002 has no official key.)*
+### Why not the others
+- **(C)** only one pulse. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**Phase shift control: φ = π gives full, φ = 0 nothing.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2002-2-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '2.23', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -32948,13 +33882,21 @@ $V_1 = 0.9V_{dc}\sin(\text{half the width})$. Whole wave: $V_{dc}\sqrt{\text{wid
 ![Left: VDC with two equal capacitors C in series (midpoint O); leg S1 (top) and S3 (bottom) with midpoint A; leg S2 (top) and S4 (bottom) with midpoint B; each switch has an anti-parallel diode; the load is between A and B, with i_L flowing from A to B. Right: gate pulses of S1 and S4 from theta to pi minus theta; gate pulses of S2 and S3 from pi plus theta to 2 pi minus theta.](fig:q-gate2014-s3-55)
 
 If the load current is sinusoidal and is zero at 0, π, 2π…, the node voltage $V_{AO}$ has the waveform
-', '**Idea used:** see *Controlling the output voltage: pulse width and PWM → Phase-shift control of the two legs*, Worked example 10, which is this question.
+', '**Answer: (D) the wave that is always $+V_{DC}/2$ or $-V_{DC}/2$, never zero.**
 
-1. A pole is always tied to one rail, through a switch or through a diode, so $V_{AO}$ is never zero: (A), (B), (C) are out.
-2. 0 to θ: no gate signal on leg A and $i_L > 0$ leaves A, so it comes up through the diode of S3: $-V_{DC}/2$. θ to π − θ: S1 on, $+V_{DC}/2$. π − θ to π: diode of S3 again, $-V_{DC}/2$.
-3. π to 2π mirrors this ($i_L < 0$ goes up through the diode of S1 when S3 is not gated).
+### The idea
+A is always tied to one rail: by a transistor or, when none is gated, by a diode. As long as current flows, there is no "zero".
 
-**Answer: (D).** *(Official GATE 2014 key.)*
+### This question
+0 to θ, no gate: current leaves A, so it comes from below through D₃: minus. θ to π − θ: S₁: plus. Then D₃ again: minus. The second half mirrored. Option **(D)**.
+
+### Why not the others
+- **(A)** zero in the gaps. The great trap.
+- **(B)**, **(C)** no.
+
+```remember
+**Current out of the pole: lower diode (−). Into the pole: upper diode (+).**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate-2014-s3-55', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A single-phase voltage source inverter shown in figure is feeding power to a load. The triggering pulses of the devices are also shown in the figure. If the...'), stem_md = 'A single-phase voltage source inverter shown in figure is feeding power to a load. The triggering pulses of the devices are also shown in the figure.
@@ -32962,13 +33904,21 @@ If the load current is sinusoidal and is zero at 0, π, 2π…, the node voltage
 ![Left: VDC with two equal capacitors C in series (midpoint O); leg S1 (top) and S3 (bottom) with midpoint A; leg S2 (top) and S4 (bottom) with midpoint B; each switch has an anti-parallel diode; the load is between A and B, with i_L flowing from A to B. Right: gate pulses of S1 and S4 from theta to pi minus theta; gate pulses of S2 and S3 from pi plus theta to 2 pi minus theta.](fig:q-gate2014-s3-55)
 
 If the load current is sinusoidal and is zero at 0, π, 2π…, the node voltage $V_{AO}$ has the waveform
-', solution_md = '**Idea used:** see *Controlling the output voltage: pulse width and PWM → Phase-shift control of the two legs*, Worked example 10, which is this question.
+', solution_md = '**Answer: (D) the wave that is always $+V_{DC}/2$ or $-V_{DC}/2$, never zero.**
 
-1. A pole is always tied to one rail, through a switch or through a diode, so $V_{AO}$ is never zero: (A), (B), (C) are out.
-2. 0 to θ: no gate signal on leg A and $i_L > 0$ leaves A, so it comes up through the diode of S3: $-V_{DC}/2$. θ to π − θ: S1 on, $+V_{DC}/2$. π − θ to π: diode of S3 again, $-V_{DC}/2$.
-3. π to 2π mirrors this ($i_L < 0$ goes up through the diode of S1 when S3 is not gated).
+### The idea
+A is always tied to one rail: by a transistor or, when none is gated, by a diode. As long as current flows, there is no "zero".
 
-**Answer: (D).** *(Official GATE 2014 key.)*
+### This question
+0 to θ, no gate: current leaves A, so it comes from below through D₃: minus. θ to π − θ: S₁: plus. Then D₃ again: minus. The second half mirrored. Option **(D)**.
+
+### Why not the others
+- **(A)** zero in the gaps. The great trap.
+- **(B)**, **(C)** no.
+
+```remember
+**Current out of the pole: lower diode (−). Into the pole: upper diode (+).**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s3-55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q55', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33103,25 +34053,43 @@ If the load current is sinusoidal and is zero at 0, π, 2π…, the node voltage
     VALUES (subj, tid, 'NUMERICAL', 'The figure shows one period of the output voltage of an inverter. α should be chosen such that 60° < α < 90°. If rms value of the fundamental component is...', 'The figure shows one period of the output voltage of an inverter. α should be chosen such that 60° < α < 90°. If rms value of the fundamental component is 50 V, then α in degree is ______________
 
 ![One period: +100 V from 0 to alpha, -100 V from alpha to 180 minus alpha, +100 V from 180 minus alpha to 180, -100 V from 180 to 180 plus alpha, +100 V from 180 plus alpha to 360 minus alpha, -100 V from 360 minus alpha to 360 (angles in degrees).](fig:q-gate2014-s1-55)
-', '**Idea used:** see *Controlling the output voltage: pulse width and PWM → Notches inside the half cycle*, Worked example 11, which is this question.
+', '**Answer: (C) 77.2.**
 
-1. Over a quarter cycle: $+100$ V from 0 to α, $-100$ V from α to 90°.
-2. Fundamental peak $= \dfrac{400}{\pi}[(1 - \cos\alpha) - \cos\alpha] = \dfrac{400}{\pi}(1 - 2\cos\alpha)$.
-3. Set it to $50\sqrt2 = 70.7$: $1 - 2\cos\alpha = 0.555$, $\cos\alpha = 0.222$, α = 77.2°.
+### The idea
+A notch works against the fundamental. Take a quarter: plus up to α, then minus.
 
-**Answer: 77.2.** *(Official GATE 2014 key: 76.5 to 78.0.)*
+### This question, step by step
+1. Peak: $\dfrac{400}{\pi}(1-2\cos\alpha)$
+2. $= 70.7$: $\cos\alpha = 0.222$
+3. $\alpha = 77.2°$. Option **(C)**.
+
+### Why not the others
+50 taken as the peak gives 72.3°: the great trap, not listed. **(A)**, **(B)**, **(D)** no.
+
+```remember
+**rms given → first · √2.** At α = 60° it would be zero, so α > 60° ✓.
+```
 ', 'READY', 'NAT', 76.5, 78.0, 3, 'OFFICIAL_KEY', 'gate-2014-s1-55', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The figure shows one period of the output voltage of an inverter. α should be chosen such that 60° < α < 90°. If rms value of the fundamental component is...'), stem_md = 'The figure shows one period of the output voltage of an inverter. α should be chosen such that 60° < α < 90°. If rms value of the fundamental component is 50 V, then α in degree is ______________
 
 ![One period: +100 V from 0 to alpha, -100 V from alpha to 180 minus alpha, +100 V from 180 minus alpha to 180, -100 V from 180 to 180 plus alpha, +100 V from 180 plus alpha to 360 minus alpha, -100 V from 360 minus alpha to 360 (angles in degrees).](fig:q-gate2014-s1-55)
-', solution_md = '**Idea used:** see *Controlling the output voltage: pulse width and PWM → Notches inside the half cycle*, Worked example 11, which is this question.
+', solution_md = '**Answer: (C) 77.2.**
 
-1. Over a quarter cycle: $+100$ V from 0 to α, $-100$ V from α to 90°.
-2. Fundamental peak $= \dfrac{400}{\pi}[(1 - \cos\alpha) - \cos\alpha] = \dfrac{400}{\pi}(1 - 2\cos\alpha)$.
-3. Set it to $50\sqrt2 = 70.7$: $1 - 2\cos\alpha = 0.555$, $\cos\alpha = 0.222$, α = 77.2°.
+### The idea
+A notch works against the fundamental. Take a quarter: plus up to α, then minus.
 
-**Answer: 77.2.** *(Official GATE 2014 key: 76.5 to 78.0.)*
+### This question, step by step
+1. Peak: $\dfrac{400}{\pi}(1-2\cos\alpha)$
+2. $= 70.7$: $\cos\alpha = 0.222$
+3. $\alpha = 77.2°$. Option **(C)**.
+
+### Why not the others
+50 taken as the peak gives 72.3°: the great trap, not listed. **(A)**, **(B)**, **(D)** no.
+
+```remember
+**rms given → first · √2.** At α = 60° it would be zero, so α > 60° ✓.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 76.5, nat_max = 78.0, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s1-55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q55', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33170,29 +34138,43 @@ If the load current is sinusoidal and is zero at 0, π, 2π…, the node voltage
     VALUES (subj, tid, 'NUMERICAL', 'The figure below shows a half-bridge voltage source inverter supplying an RL-load with $R = 40\ \Omega$ and $L = \left(\dfrac{0.3}{\pi}\right)$ H. The...', 'The figure below shows a half-bridge voltage source inverter supplying an RL-load with $R = 40\ \Omega$ and $L = \left(\dfrac{0.3}{\pi}\right)$ H. The desired fundamental frequency of the load voltage is 50 Hz. The switch control signals of the converter are generated using sinusoidal pulse width modulation with modulation index, $M = 0.6$. At 50 Hz, the RL-load draws an active power of 1.44 kW. The value of DC source voltage $V_{DC}$ in volts is
 
 ![Two sources VDC in series, each with + at the top; their midpoint connects through R and L in series to the midpoint between switch S1 (top) and switch S2 (bottom), which sit across the outer ends of the two sources.](fig:q-gate2017-2-39)
-', '**Idea used:** see *Controlling the output voltage: pulse width and PWM → Modulation index and the fundamental*, Worked example 13, which is this question.
+', '**Answer: (C) $500\sqrt2$.**
 
-1. $X = 30\ \Omega$, $|Z| = 50\ \Omega$; $I^2 \times 40 = 1440$ gives $I = 6$ A rms.
-2. Fundamental voltage $= 6 \times 50 = 300$ V rms $= 300\sqrt2$ V peak.
-3. The pole swings between $\pm V_{DC}$ (each source is $V_{DC}$), so $300\sqrt2 = 0.6V_{DC}$: $V_{DC} = 500\sqrt2$ V.
+### The idea
+Backwards: power → current → voltage → DC. And look at the drawing: **each** source is $V_{DC}$.
 
-**Trap:** taking the swing as $\pm V_{DC}/2$ gives $1000\sqrt2$ (D).
+### This question, step by step
+1. $\sqrt{\dfrac{1440}{40}} = 6$ A; · 50 Ω = 300 V rms, $300\sqrt2$ peak
+2. $\dfrac{300\sqrt2}{0.6} = 500\sqrt2$. Option **(C)**.
 
-**Answer: (C) $500\sqrt2$.** *(Official GATE 2017 key.)*
+### Why not the others
+- **(D)** with $V_{DC}/2$. **(B)** rms for peak. The great traps.
+- **(A)** no.
+
+```remember
+**SPWM peak = M × the swing from the middle.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2017-2-39', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The figure below shows a half-bridge voltage source inverter supplying an RL-load with $R = 40\ \Omega$ and $L = \left(\dfrac{0.3}{\pi}\right)$ H. The...'), stem_md = 'The figure below shows a half-bridge voltage source inverter supplying an RL-load with $R = 40\ \Omega$ and $L = \left(\dfrac{0.3}{\pi}\right)$ H. The desired fundamental frequency of the load voltage is 50 Hz. The switch control signals of the converter are generated using sinusoidal pulse width modulation with modulation index, $M = 0.6$. At 50 Hz, the RL-load draws an active power of 1.44 kW. The value of DC source voltage $V_{DC}$ in volts is
 
 ![Two sources VDC in series, each with + at the top; their midpoint connects through R and L in series to the midpoint between switch S1 (top) and switch S2 (bottom), which sit across the outer ends of the two sources.](fig:q-gate2017-2-39)
-', solution_md = '**Idea used:** see *Controlling the output voltage: pulse width and PWM → Modulation index and the fundamental*, Worked example 13, which is this question.
+', solution_md = '**Answer: (C) $500\sqrt2$.**
 
-1. $X = 30\ \Omega$, $|Z| = 50\ \Omega$; $I^2 \times 40 = 1440$ gives $I = 6$ A rms.
-2. Fundamental voltage $= 6 \times 50 = 300$ V rms $= 300\sqrt2$ V peak.
-3. The pole swings between $\pm V_{DC}$ (each source is $V_{DC}$), so $300\sqrt2 = 0.6V_{DC}$: $V_{DC} = 500\sqrt2$ V.
+### The idea
+Backwards: power → current → voltage → DC. And look at the drawing: **each** source is $V_{DC}$.
 
-**Trap:** taking the swing as $\pm V_{DC}/2$ gives $1000\sqrt2$ (D).
+### This question, step by step
+1. $\sqrt{\dfrac{1440}{40}} = 6$ A; · 50 Ω = 300 V rms, $300\sqrt2$ peak
+2. $\dfrac{300\sqrt2}{0.6} = 500\sqrt2$. Option **(C)**.
 
-**Answer: (C) $500\sqrt2$.** *(Official GATE 2017 key.)*
+### Why not the others
+- **(D)** with $V_{DC}/2$. **(B)** rms for peak. The great traps.
+- **(A)** no.
+
+```remember
+**SPWM peak = M × the swing from the middle.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017-2-39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '39', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33252,29 +34234,43 @@ If the load current is sinusoidal and is zero at 0, π, 2π…, the node voltage
     VALUES (subj, tid, 'NUMERICAL', 'The single-phase full-bridge voltage source inverter (VSI), shown in figure, has an output frequency of 50 Hz. It uses unipolar pulse width modulation with...', 'The single-phase full-bridge voltage source inverter (VSI), shown in figure, has an output frequency of 50 Hz. It uses unipolar pulse width modulation with switching frequency of 50 kHz and modulation index of 0.7. For $V_{in} = 100$ V DC, $L = 9.55$ mH, $C = 63.66$ µF, and $R = 5\ \Omega$, the amplitude of the fundamental component in the output voltage $V_o$ (in Volt) under steady-state is ________.
 
 ![A dc source V_in feeds a box marked Full-bridge VSI; its output V_R goes through a series inductor L to a capacitor C in parallel with a resistor R; V_o is across R.](fig:q-gate2015-s1-43)
-', '**Idea used:** see *Controlling the output voltage: pulse width and PWM → Bipolar and unipolar switching*, Worked example 14, which is this question.
+', '**Answer: (B) 62.8.**
 
-1. Bridge output fundamental: $0.7 \times 100 = 70$ V peak.
-2. At 50 Hz: $X_L = 3\ \Omega$, $X_C = 50\ \Omega$; $R \parallel C = 4.95 - j0.495\ \Omega$ (size 4.975).
-3. Total $= 4.95 + j2.505$ (size 5.548); $V_o = 70 \times 4.975/5.548 = 62.8$ V.
+### The idea
+The bridge gives 70 V of 50 Hz. Then comes a voltage divider: L in front, C beside R.
 
-**Trap:** 70 V ignores the filter.
+### This question, step by step
+1. $X_L = 3$, $X_C = 50\ \Omega$; R ∥ C ≈ $4.95-j0.5$
+2. $70\cdot\dfrac{4.975}{|4.95+j2.5|} = 62.8$ V. Option **(B)**.
 
-**Answer: 62.8.** *(Official GATE 2015 key: 60 to 64.)*
+### Why not the others
+- **(C) 70** without the filter. The great trap.
+- **(A)** rms of 70. **(D)** no.
+
+```remember
+**The filter blocks 50 kHz, but it costs a little at 50 Hz too.**
+```
 ', 'READY', 'NAT', 60, 64, 3, 'OFFICIAL_KEY', 'gate-2015-s1-43', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The single-phase full-bridge voltage source inverter (VSI), shown in figure, has an output frequency of 50 Hz. It uses unipolar pulse width modulation with...'), stem_md = 'The single-phase full-bridge voltage source inverter (VSI), shown in figure, has an output frequency of 50 Hz. It uses unipolar pulse width modulation with switching frequency of 50 kHz and modulation index of 0.7. For $V_{in} = 100$ V DC, $L = 9.55$ mH, $C = 63.66$ µF, and $R = 5\ \Omega$, the amplitude of the fundamental component in the output voltage $V_o$ (in Volt) under steady-state is ________.
 
 ![A dc source V_in feeds a box marked Full-bridge VSI; its output V_R goes through a series inductor L to a capacitor C in parallel with a resistor R; V_o is across R.](fig:q-gate2015-s1-43)
-', solution_md = '**Idea used:** see *Controlling the output voltage: pulse width and PWM → Bipolar and unipolar switching*, Worked example 14, which is this question.
+', solution_md = '**Answer: (B) 62.8.**
 
-1. Bridge output fundamental: $0.7 \times 100 = 70$ V peak.
-2. At 50 Hz: $X_L = 3\ \Omega$, $X_C = 50\ \Omega$; $R \parallel C = 4.95 - j0.495\ \Omega$ (size 4.975).
-3. Total $= 4.95 + j2.505$ (size 5.548); $V_o = 70 \times 4.975/5.548 = 62.8$ V.
+### The idea
+The bridge gives 70 V of 50 Hz. Then comes a voltage divider: L in front, C beside R.
 
-**Trap:** 70 V ignores the filter.
+### This question, step by step
+1. $X_L = 3$, $X_C = 50\ \Omega$; R ∥ C ≈ $4.95-j0.5$
+2. $70\cdot\dfrac{4.975}{|4.95+j2.5|} = 62.8$ V. Option **(B)**.
 
-**Answer: 62.8.** *(Official GATE 2015 key: 60 to 64.)*
+### Why not the others
+- **(C) 70** without the filter. The great trap.
+- **(A)** rms of 70. **(D)** no.
+
+```remember
+**The filter blocks 50 kHz, but it costs a little at 50 Hz too.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 60, nat_max = 64, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s1-43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q43', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33698,14 +34694,25 @@ In the 3-phase inverter circuit shown, the load is balanced and the gating schem
 ![A three-phase bridge of six switches, S1, S3, S5 on top and S4, S6, S2 below, fed by a dc source Vd (+ at the top). The three leg midpoints feed a balanced star load of R = 20 ohm per phase; vph is marked across one resistor.](fig:q-gate2012-48)
 
 The rms value of load phase voltage is
-', '**Idea used:** see *Three-phase inverters → Rms values and power with a resistive load*, Worked example 4, which is this question.
+', '**Answer: (B) 141.4 V.**
 
-1. The paper gives $V_d = 300$ V only in Q.49; the official key uses it here too.
-2. Six-step phase voltage: rms $= \dfrac{\sqrt2}{3}V_d = 0.471 \times 300 = 141.4$ V.
+### The idea
+In 180° mode three switches always conduct: two phases side by side, in series with the third. So each phase gets ⅓, ⅔, ⅓ of the DC, then the same with minus.
 
-**Trap:** 212.2 V is $V_d/\sqrt2$; the six-step wave''s rms is $0.471V_d$, not $0.707V_d$.
+### This question
+Mean square: $\dfrac{\frac19+\frac49+\frac19}{3} = \dfrac29$; $0.471\cdot300 = 141.4$ V. Option **(B)**.
 
-**Answer: (B) 141.4 V.** *(Official GATE 2012 key.)*
+### Why not the others
+- **(C) 212** divides by √2. **(D)** doubled. The great traps.
+- **(A)** no.
+
+```watchout
+The 300 V is printed only in the next question (Q49) of the paper.
+```
+
+```remember
+**180° mode: phase 0.471, line 0.816 of the DC.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2012-48', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Common Data for Questions 48 and 49: In the 3-phase inverter circuit shown, the load is balanced and the gating scheme is 180°-conduction mode. All the...'), stem_md = 'Common Data for Questions 48 and 49:
@@ -33714,14 +34721,25 @@ In the 3-phase inverter circuit shown, the load is balanced and the gating schem
 ![A three-phase bridge of six switches, S1, S3, S5 on top and S4, S6, S2 below, fed by a dc source Vd (+ at the top). The three leg midpoints feed a balanced star load of R = 20 ohm per phase; vph is marked across one resistor.](fig:q-gate2012-48)
 
 The rms value of load phase voltage is
-', solution_md = '**Idea used:** see *Three-phase inverters → Rms values and power with a resistive load*, Worked example 4, which is this question.
+', solution_md = '**Answer: (B) 141.4 V.**
 
-1. The paper gives $V_d = 300$ V only in Q.49; the official key uses it here too.
-2. Six-step phase voltage: rms $= \dfrac{\sqrt2}{3}V_d = 0.471 \times 300 = 141.4$ V.
+### The idea
+In 180° mode three switches always conduct: two phases side by side, in series with the third. So each phase gets ⅓, ⅔, ⅓ of the DC, then the same with minus.
 
-**Trap:** 212.2 V is $V_d/\sqrt2$; the six-step wave''s rms is $0.471V_d$, not $0.707V_d$.
+### This question
+Mean square: $\dfrac{\frac19+\frac49+\frac19}{3} = \dfrac29$; $0.471\cdot300 = 141.4$ V. Option **(B)**.
 
-**Answer: (B) 141.4 V.** *(Official GATE 2012 key.)*
+### Why not the others
+- **(C) 212** divides by √2. **(D)** doubled. The great traps.
+- **(A)** no.
+
+```watchout
+The 300 V is printed only in the next question (Q49) of the paper.
+```
+
+```remember
+**180° mode: phase 0.471, line 0.816 of the DC.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2012-48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '48', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33935,27 +34953,41 @@ $$R_\text{total} = R + \frac{R}{2} = 1.5R, \qquad P = \frac{V_d^2}{1.5R}$$
     VALUES (subj, tid, 'NUMERICAL', 'A 3-phase voltage source inverter is supplied from a 600V DC source as shown in the figure below. For a star connected resistive load of 20 Ω per phase, the...', 'A 3-phase voltage source inverter is supplied from a 600V DC source as shown in the figure below. For a star connected resistive load of 20 Ω per phase, the load power for 120° device conduction, in kW, is __________.
 
 ![A three-phase bridge of six IGBTs, each with an anti-parallel diode, fed by a 600 V dc source; the three leg midpoints feed a star of three 20 ohm resistors.](fig:q-gate2017-1-25)
-', '**Idea used:** see *Three-phase inverters → 120° conduction*, Worked example 8, which is this question.
+', '**Answer: (A) 9.**
 
-1. In 120° mode only two switches conduct: two phases in series across 600 V, the third open.
-2. $I = 600/40 = 15$ A, $P = 600 \times 15 = 9$ kW, constant.
+### The idea
+In 120° mode only two switches conduct: two phases in series, the third hangs free.
 
-**Trap:** 12 kW is the 180° answer ($V_{dc}^2/1.5R$).
+### This question
+$\dfrac{600^2}{40} = 9000$ W, all the time. Option **(A)**.
 
-**Answer: 9.** *(Official GATE 2017 key: 8.5 to 9.5.)*
+### Why not the others
+- **(B) 12** the 180° mode. The great trap.
+- **(C)** one phase alone. **(D)** no.
+
+```remember
+**120°: V²/2R. 180°: V²/1.5R.**
+```
 ', 'READY', 'NAT', 8.5, 9.5, 1, 'OFFICIAL_KEY', 'gate-2017-1-25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 3-phase voltage source inverter is supplied from a 600V DC source as shown in the figure below. For a star connected resistive load of 20 Ω per phase, the...'), stem_md = 'A 3-phase voltage source inverter is supplied from a 600V DC source as shown in the figure below. For a star connected resistive load of 20 Ω per phase, the load power for 120° device conduction, in kW, is __________.
 
 ![A three-phase bridge of six IGBTs, each with an anti-parallel diode, fed by a 600 V dc source; the three leg midpoints feed a star of three 20 ohm resistors.](fig:q-gate2017-1-25)
-', solution_md = '**Idea used:** see *Three-phase inverters → 120° conduction*, Worked example 8, which is this question.
+', solution_md = '**Answer: (A) 9.**
 
-1. In 120° mode only two switches conduct: two phases in series across 600 V, the third open.
-2. $I = 600/40 = 15$ A, $P = 600 \times 15 = 9$ kW, constant.
+### The idea
+In 120° mode only two switches conduct: two phases in series, the third hangs free.
 
-**Trap:** 12 kW is the 180° answer ($V_{dc}^2/1.5R$).
+### This question
+$\dfrac{600^2}{40} = 9000$ W, all the time. Option **(A)**.
 
-**Answer: 9.** *(Official GATE 2017 key: 8.5 to 9.5.)*
+### Why not the others
+- **(B) 12** the 180° mode. The great trap.
+- **(C)** one phase alone. **(D)** no.
+
+```remember
+**120°: V²/2R. 180°: V²/1.5R.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 8.5, nat_max = 9.5, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017-1-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -34138,14 +35170,21 @@ $v_b(t) = 0.8\sin\left(\omega t - \dfrac{2\pi}{3}\right)$ V
 $v_c(t) = 0.8\sin\left(\omega t + \dfrac{2\pi}{3}\right)$ V
 
 where $\omega = 2\pi \times 40$ rad/s is the fundamental frequency. The modulating waveforms are compared with a 10 kHz triangular carrier whose magnitude varies between +1 and −1. The VSI has a DC link voltage of 600 V and feeds a star connected motor. The per phase fundamental RMS motor voltage, in volts, is closest to
-', '**Idea used:** see *Three-phase inverters → Three-phase sinusoidal PWM*, Worked example 9, which is this question.
+', '**Answer: (A) 169.71.**
 
-1. $m_a = 0.8$. Phase fundamental peak $= m_a\dfrac{V_{dc}}{2} = 0.8 \times 300 = 240$ V.
-2. rms $= 240/\sqrt2 = 169.71$ V.
+### The idea
+SPWM: phase peak = M × half the DC.
 
-**Trap:** 424.26 V is $600/\sqrt2$ (the whole dc link taken as the peak); 212.13 V is $300/\sqrt2$ (the 0.8 forgotten).
+### This question
+$0.8\cdot300 = 240$; $\div\sqrt2 = 169.7$ V. Option **(A)**.
 
-**Answer: (A) 169.71.** *(Our solution.)*
+### Why not the others
+- **(D) 212** without M. **(B)** half the DC. The great traps.
+- **(C)** no.
+
+```remember
+**Peak, then ÷√2. Line: · √3 = 294 V.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2025-46', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The 3-phase modulating waveforms ($va(t)$, $vb(t)$ and $vc(t)$), used in sinusoidal PWM in a Voltage Source Inverter (VSI) are $va(t) = 0.8\sin(\omega t)$ V...'), stem_md = 'The 3-phase modulating waveforms ($v_a(t)$, $v_b(t)$ and $v_c(t)$), used in sinusoidal PWM in a Voltage Source Inverter (VSI) are
@@ -34157,14 +35196,21 @@ $v_b(t) = 0.8\sin\left(\omega t - \dfrac{2\pi}{3}\right)$ V
 $v_c(t) = 0.8\sin\left(\omega t + \dfrac{2\pi}{3}\right)$ V
 
 where $\omega = 2\pi \times 40$ rad/s is the fundamental frequency. The modulating waveforms are compared with a 10 kHz triangular carrier whose magnitude varies between +1 and −1. The VSI has a DC link voltage of 600 V and feeds a star connected motor. The per phase fundamental RMS motor voltage, in volts, is closest to
-', solution_md = '**Idea used:** see *Three-phase inverters → Three-phase sinusoidal PWM*, Worked example 9, which is this question.
+', solution_md = '**Answer: (A) 169.71.**
 
-1. $m_a = 0.8$. Phase fundamental peak $= m_a\dfrac{V_{dc}}{2} = 0.8 \times 300 = 240$ V.
-2. rms $= 240/\sqrt2 = 169.71$ V.
+### The idea
+SPWM: phase peak = M × half the DC.
 
-**Trap:** 424.26 V is $600/\sqrt2$ (the whole dc link taken as the peak); 212.13 V is $300/\sqrt2$ (the 0.8 forgotten).
+### This question
+$0.8\cdot300 = 240$; $\div\sqrt2 = 169.7$ V. Option **(A)**.
 
-**Answer: (A) 169.71.** *(Our solution.)*
+### Why not the others
+- **(D) 212** without M. **(B)** half the DC. The great traps.
+- **(C)** no.
+
+```remember
+**Peak, then ÷√2. Line: · √3 = 294 V.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2025-46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '46', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -34190,25 +35236,41 @@ where $\omega = 2\pi \times 40$ rad/s is the fundamental frequency. The modulati
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 3-phase grid-connected voltage source converter with DC link voltage of 1000 V is switched using sinusoidal Pulse Width Modulation (PWM) technique. If the...', 'A 3-phase grid-connected voltage source converter with DC link voltage of 1000 V is switched using sinusoidal Pulse Width Modulation (PWM) technique. If the grid phase current is 10 A and the 3-phase complex power supplied by the converter is given by $(-4000 - j3000)$ VA, then the modulation index used in sinusoidal PWM is ___________. (round off to two decimal places)
-', '**Idea used:** see *Three-phase inverters → Three-phase sinusoidal PWM*, Worked example 10, which is this question.
+', '**Answer: (B) 0.47.**
 
-1. $|S| = 5000$ VA, so $V_{ph} = \dfrac{5000}{3 \times 10} = 166.7$ V rms, peak 235.7 V.
-2. $m_a = \dfrac{235.7}{1000/2} = 0.47$.
+### The idea
+Find the converter''s voltage from its power and current. Then compare its peak with half the DC. The signs only show the direction.
 
-**Trap:** using the line voltage gives 0.82.
+### This question, step by step
+1. $\dfrac{5000}{3\cdot10} = 166.7$ V; peak 235.7
+2. $\div500 = 0.47$. Option **(B)**.
 
-**Answer: 0.47.** *(Our solution.)*
+### Why not the others
+- **(A) 0.33** rms. **(D) 0.82** the line peak. The great traps.
+- **(C)** no.
+
+```remember
+**3-4-5 gives 5000 VA at once.**
+```
 ', 'READY', 'NAT', 0.46, 0.48, 2, 'UNVERIFIED', 'gate-2022-60', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 3-phase grid-connected voltage source converter with DC link voltage of 1000 V is switched using sinusoidal Pulse Width Modulation (PWM) technique. If the...'), stem_md = 'A 3-phase grid-connected voltage source converter with DC link voltage of 1000 V is switched using sinusoidal Pulse Width Modulation (PWM) technique. If the grid phase current is 10 A and the 3-phase complex power supplied by the converter is given by $(-4000 - j3000)$ VA, then the modulation index used in sinusoidal PWM is ___________. (round off to two decimal places)
-', solution_md = '**Idea used:** see *Three-phase inverters → Three-phase sinusoidal PWM*, Worked example 10, which is this question.
+', solution_md = '**Answer: (B) 0.47.**
 
-1. $|S| = 5000$ VA, so $V_{ph} = \dfrac{5000}{3 \times 10} = 166.7$ V rms, peak 235.7 V.
-2. $m_a = \dfrac{235.7}{1000/2} = 0.47$.
+### The idea
+Find the converter''s voltage from its power and current. Then compare its peak with half the DC. The signs only show the direction.
 
-**Trap:** using the line voltage gives 0.82.
+### This question, step by step
+1. $\dfrac{5000}{3\cdot10} = 166.7$ V; peak 235.7
+2. $\div500 = 0.47$. Option **(B)**.
 
-**Answer: 0.47.** *(Our solution.)*
+### Why not the others
+- **(A) 0.33** rms. **(D) 0.82** the line peak. The great traps.
+- **(C)** no.
+
+```remember
+**3-4-5 gives 5000 VA at once.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.46, nat_max = 0.48, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2022-60', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '60', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -34423,27 +35485,49 @@ Option **(A)**.
     VALUES (subj, tid, 'NUMERICAL', 'The Current Source Inverter shown in figure is operated by alternately turning on thyristor pairs ($T1$, $T2$) and ($T3$, $T4$). If the load is purely...', 'The Current Source Inverter shown in figure is operated by alternately turning on thyristor pairs ($T_1$, $T_2$) and ($T_3$, $T_4$). If the load is purely resistive, the theoretical maximum output frequency obtainable will be
 
 ![A current source inverter: a 10 A current source feeds the top rail. Left side from top to bottom: thyristor T1, diode D1, the left load terminal, diode D4, thyristor T4. Right side: T3, D3, the right load terminal, D2, T2. A 0.1 uF capacitor joins the T1 and T3 cathode nodes, another 0.1 uF capacitor joins the D4 and D2 anode nodes; a 10 ohm load is between the two load terminals.](fig:q-gate2009-44)
-', '**Idea used:** see *Current source inverters, resonant converters and UPS → The capacitor-commutated current source inverter*, Worked example 3, which is this question.
+', '**Answer: (C) 500 kHz.**
 
-1. Each commutation is the 0.1 µF capacitor charging and discharging through the 10 Ω load: time constant $RC = 1$ µs.
-2. Taking each half cycle as at least one time constant: $f_{max} = \dfrac{1}{2RC} = \dfrac{1}{2\ \mu\text{s}} = 500$ kHz.
+### The idea
+At every change the capacitor must be charged over through the load: that takes about one time constant. Each period has two changes.
 
-**Note:** this is the simple textbook model the question expects; GATE 2009 has no answer key in our copy, and a fuller analysis of the commutation gives a lower limit.
+### This question
+$RC = 10\cdot0.1\ \mu = 1\ \mu$s; $f = \dfrac{1}{2RC} = 500$ kHz. Option **(C)**.
 
-**Answer: (C) 500 kHz.** *(Our solution.)*
+### Why not the others
+- **(B)**, **(A)** allow two or four time constants. The great trap: "theoretical maximum" means the shortest.
+- **(D)** no.
+
+```watchout
+There is no official key for this paper. This is the simple model that the options point to.
+```
+
+```remember
+**Real thyristors would never reach this.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2009-44', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The Current Source Inverter shown in figure is operated by alternately turning on thyristor pairs ($T1$, $T2$) and ($T3$, $T4$). If the load is purely...'), stem_md = 'The Current Source Inverter shown in figure is operated by alternately turning on thyristor pairs ($T_1$, $T_2$) and ($T_3$, $T_4$). If the load is purely resistive, the theoretical maximum output frequency obtainable will be
 
 ![A current source inverter: a 10 A current source feeds the top rail. Left side from top to bottom: thyristor T1, diode D1, the left load terminal, diode D4, thyristor T4. Right side: T3, D3, the right load terminal, D2, T2. A 0.1 uF capacitor joins the T1 and T3 cathode nodes, another 0.1 uF capacitor joins the D4 and D2 anode nodes; a 10 ohm load is between the two load terminals.](fig:q-gate2009-44)
-', solution_md = '**Idea used:** see *Current source inverters, resonant converters and UPS → The capacitor-commutated current source inverter*, Worked example 3, which is this question.
+', solution_md = '**Answer: (C) 500 kHz.**
 
-1. Each commutation is the 0.1 µF capacitor charging and discharging through the 10 Ω load: time constant $RC = 1$ µs.
-2. Taking each half cycle as at least one time constant: $f_{max} = \dfrac{1}{2RC} = \dfrac{1}{2\ \mu\text{s}} = 500$ kHz.
+### The idea
+At every change the capacitor must be charged over through the load: that takes about one time constant. Each period has two changes.
 
-**Note:** this is the simple textbook model the question expects; GATE 2009 has no answer key in our copy, and a fuller analysis of the commutation gives a lower limit.
+### This question
+$RC = 10\cdot0.1\ \mu = 1\ \mu$s; $f = \dfrac{1}{2RC} = 500$ kHz. Option **(C)**.
 
-**Answer: (C) 500 kHz.** *(Our solution.)*
+### Why not the others
+- **(B)**, **(A)** allow two or four time constants. The great trap: "theoretical maximum" means the shortest.
+- **(D)** no.
+
+```watchout
+There is no official key for this paper. This is the simple model that the options point to.
+```
+
+```remember
+**Real thyristors would never reach this.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2009-44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '44', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -34875,29 +35959,39 @@ SCR: one way. **TRIAC: both ways, one gate.** DIAC: both ways, no gate, used to 
     VALUES (subj, tid, 'NUMERICAL', 'In the single phase voltage controller circuit shown in the figure, for what range of triggering angle ($\alpha$), the output voltage ($vo$) is not...', 'In the single phase voltage controller circuit shown in the figure, for what range of triggering angle ($\alpha$), the output voltage ($v_o$) is not controllable?
 
 ![An ac source v_s feeds, through two thyristors in anti-parallel in the top wire, a load of 50 ohm in series with j50 ohm; the output voltage v_o is taken across the load.](fig:q-gate2008-17)
-', '**Idea used:** see *Single-phase ac voltage controllers: phase control → Why control is lost when the firing angle is less than the load angle*, Worked example 8, which is this question.
+', '**Answer: (A) $0° < \alpha < 45°$.**
 
-1. Load angle $\phi = \tan^{-1}\dfrac{50}{50} = 45°$.
-2. Fired before $\phi$, each thyristor''s current runs on until the other one takes over: the load gets the full sine (or, with short pulses, a one-way current). Changing $\alpha$ below $\phi$ changes nothing useful.
-3. So the output is not controllable for $0° < \alpha < 45°$; control works from 45° to 180°.
+### The idea
+With a coil the current runs on past the zero of the voltage, by the load angle. Fire earlier than that, and the other thyristor is still conducting: nothing changes.
 
-**Trap:** with a resistive load control starts at $\alpha = 0$; with an R-L load it starts at $\phi$.
+### This question
+$\tan^{-1}\dfrac{50}{50} = 45°$. Option **(A)**.
 
-**Answer: (A).** *(Our solution.)*
+### Why not the others
+**(B)** from 45° on control begins. **(C)**, **(D)** are within it.
+
+```remember
+**Control range: from the load angle to 180°.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2008-17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the single phase voltage controller circuit shown in the figure, for what range of triggering angle ($\alpha$), the output voltage ($vo$) is not...'), stem_md = 'In the single phase voltage controller circuit shown in the figure, for what range of triggering angle ($\alpha$), the output voltage ($v_o$) is not controllable?
 
 ![An ac source v_s feeds, through two thyristors in anti-parallel in the top wire, a load of 50 ohm in series with j50 ohm; the output voltage v_o is taken across the load.](fig:q-gate2008-17)
-', solution_md = '**Idea used:** see *Single-phase ac voltage controllers: phase control → Why control is lost when the firing angle is less than the load angle*, Worked example 8, which is this question.
+', solution_md = '**Answer: (A) $0° < \alpha < 45°$.**
 
-1. Load angle $\phi = \tan^{-1}\dfrac{50}{50} = 45°$.
-2. Fired before $\phi$, each thyristor''s current runs on until the other one takes over: the load gets the full sine (or, with short pulses, a one-way current). Changing $\alpha$ below $\phi$ changes nothing useful.
-3. So the output is not controllable for $0° < \alpha < 45°$; control works from 45° to 180°.
+### The idea
+With a coil the current runs on past the zero of the voltage, by the load angle. Fire earlier than that, and the other thyristor is still conducting: nothing changes.
 
-**Trap:** with a resistive load control starts at $\alpha = 0$; with an R-L load it starts at $\phi$.
+### This question
+$\tan^{-1}\dfrac{50}{50} = 45°$. Option **(A)**.
 
-**Answer: (A).** *(Our solution.)*
+### Why not the others
+**(B)** from 45° on control begins. **(C)**, **(D)** are within it.
+
+```remember
+**Control range: from the load angle to 180°.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2008-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -35073,29 +36167,41 @@ AC controller with R-L load: the control range is $\phi \le \alpha \le 180°$. B
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A single-phase SCR based ac regulator is feeding power to a load consisting of 5 Ω resistance and 16 mH inductance. The input supply is 230 V, 50 Hz ac. The...', 'A single-phase SCR based ac regulator is feeding power to a load consisting of 5 Ω resistance and 16 mH inductance. The input supply is 230 V, 50 Hz ac. The maximum firing angle at which the voltage across the device becomes zero all throughout and the rms value of current through SCR, under this operating condition, are
-', '**Idea used:** see *Single-phase ac voltage controllers: phase control → Why control is lost when the firing angle is less than the load angle*, Worked example 9, which is this question.
+', '**Answer: (C) 45° and 23 A.**
 
-1. The voltage across the thyristor pair is zero all the time only if one SCR is always conducting: the continuous-sine case, $\alpha \le \phi$. The largest such angle is $\alpha = \phi$.
-2. $X_L = 314.16 \times 0.016 = 5.03$ Ω, so $\tan\phi = 1.005$ and $\phi \approx 45°$.
-3. Then the load current is the full sine: $|Z| = \sqrt{5^2 + 5.03^2} = 7.09$ Ω, $I = 230/7.09 = 32.4$ A.
-4. Each SCR carries one half cycle: $I_{T,rms} = 32.4/\sqrt2 = 22.9 \approx 23$ A.
+### The idea
+No voltage over the pair at any time = always one of them conducts: full sine. That holds up to α = load angle. Each thyristor then has half a sine.
 
-**Trap:** 32 A (option D) is the load current, not the SCR current.
+### This question, step by step
+1. $X = 5\ \Omega$: 45°
+2. $\dfrac{230}{7.07} = 32.5$ A; each $\div\sqrt2 = 23$ A. Option **(C)**.
 
-**Answer: (C) 45° and 23 A.** *(Official GATE 2014 key.)*
+### Why not the others
+- **(D) 32** the load''s current. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**One thyristor of the pair: rms ÷ √2.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2014-s2-54', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase SCR based ac regulator is feeding power to a load consisting of 5 Ω resistance and 16 mH inductance. The input supply is 230 V, 50 Hz ac. The...'), stem_md = 'A single-phase SCR based ac regulator is feeding power to a load consisting of 5 Ω resistance and 16 mH inductance. The input supply is 230 V, 50 Hz ac. The maximum firing angle at which the voltage across the device becomes zero all throughout and the rms value of current through SCR, under this operating condition, are
-', solution_md = '**Idea used:** see *Single-phase ac voltage controllers: phase control → Why control is lost when the firing angle is less than the load angle*, Worked example 9, which is this question.
+', solution_md = '**Answer: (C) 45° and 23 A.**
 
-1. The voltage across the thyristor pair is zero all the time only if one SCR is always conducting: the continuous-sine case, $\alpha \le \phi$. The largest such angle is $\alpha = \phi$.
-2. $X_L = 314.16 \times 0.016 = 5.03$ Ω, so $\tan\phi = 1.005$ and $\phi \approx 45°$.
-3. Then the load current is the full sine: $|Z| = \sqrt{5^2 + 5.03^2} = 7.09$ Ω, $I = 230/7.09 = 32.4$ A.
-4. Each SCR carries one half cycle: $I_{T,rms} = 32.4/\sqrt2 = 22.9 \approx 23$ A.
+### The idea
+No voltage over the pair at any time = always one of them conducts: full sine. That holds up to α = load angle. Each thyristor then has half a sine.
 
-**Trap:** 32 A (option D) is the load current, not the SCR current.
+### This question, step by step
+1. $X = 5\ \Omega$: 45°
+2. $\dfrac{230}{7.07} = 32.5$ A; each $\div\sqrt2 = 23$ A. Option **(C)**.
 
-**Answer: (C) 45° and 23 A.** *(Official GATE 2014 key.)*
+### Why not the others
+- **(D) 32** the load''s current. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**One thyristor of the pair: rms ÷ √2.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s2-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q54', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -35123,29 +36229,49 @@ AC controller with R-L load: the control range is $\phi \le \alpha \le 180°$. B
     VALUES (subj, tid, 'NUMERICAL', 'Thyristor $T1$ is triggered at an angle $\alpha$ (in degree), and $T2$ at angle $180° + \alpha$, in each cycle of the sinusoidal input voltage. Assume both...', 'Thyristor $T_1$ is triggered at an angle $\alpha$ (in degree), and $T_2$ at angle $180° + \alpha$, in each cycle of the sinusoidal input voltage. Assume both thyristors to be ideal. To control the load power over the range 0 to 2 kW, the minimum range of variation in $\alpha$ is:
 
 ![A 200 V, 50 Hz ac source (plus at the top) feeds, through thyristors T1 and T2 connected in anti-parallel in the top wire, a load of 10 at an angle of minus 60 degrees ohm.](fig:q-gate2020-12)
-', '**Idea used:** see *Single-phase ac voltage controllers: phase control → What changes with a capacitive load*, Worked example 12, which is this question.
+', '**Answer: (D) 60° to 180°.**
 
-1. Always on, the load takes $I = 200/10 = 20$ A and $P = 200 \times 20 \times \cos60° = 2000$ W: the 2 kW is full conduction.
-2. By the R-L rule (no control below the load angle), control would run from $|\phi| = 60°$ (2 kW) to 180° (zero): option D, the answer the setters expected.
-3. But this load is **capacitive** (the current leads), and a capacitor keeps its charge while the thyristors are off, so the current jumps at every firing; worked out cycle by cycle, the power at small $\alpha$ is more than 2 kW and comes down to 2 kW only near $\alpha \approx 108°$. So none of the four ranges is exactly right.
+### The idea
+2 kW is the full sine: $\dfrac{200^2}{10}\cos60°$. The usual rule: control runs from the load angle (full) to 180° (nothing).
 
-**Note:** the official GATE 2020 key gave **marks to all** for this question.
+### This question
+Option **(D)**.
 
-**Answer: (D).** *(Our solution; the official GATE 2020 key gave marks to all for this question.)*
+### Why not the others
+- **(B)** ends at 120°: power not zero. The great trap.
+- **(A)**, **(C)** no.
+
+```watchout
+The angle in the picture is **minus** 60°: a load with a capacitor. The rule above is made for coils. So none of the four ranges is exactly right: the official key gave **marks to all**. (D) is what the examiner meant.
+```
+
+```remember
+**R-L regulator: φ to 180°.** Pure R: 0 to 180°.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2020-12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Thyristor $T1$ is triggered at an angle $\alpha$ (in degree), and $T2$ at angle $180° + \alpha$, in each cycle of the sinusoidal input voltage. Assume both...'), stem_md = 'Thyristor $T_1$ is triggered at an angle $\alpha$ (in degree), and $T_2$ at angle $180° + \alpha$, in each cycle of the sinusoidal input voltage. Assume both thyristors to be ideal. To control the load power over the range 0 to 2 kW, the minimum range of variation in $\alpha$ is:
 
 ![A 200 V, 50 Hz ac source (plus at the top) feeds, through thyristors T1 and T2 connected in anti-parallel in the top wire, a load of 10 at an angle of minus 60 degrees ohm.](fig:q-gate2020-12)
-', solution_md = '**Idea used:** see *Single-phase ac voltage controllers: phase control → What changes with a capacitive load*, Worked example 12, which is this question.
+', solution_md = '**Answer: (D) 60° to 180°.**
 
-1. Always on, the load takes $I = 200/10 = 20$ A and $P = 200 \times 20 \times \cos60° = 2000$ W: the 2 kW is full conduction.
-2. By the R-L rule (no control below the load angle), control would run from $|\phi| = 60°$ (2 kW) to 180° (zero): option D, the answer the setters expected.
-3. But this load is **capacitive** (the current leads), and a capacitor keeps its charge while the thyristors are off, so the current jumps at every firing; worked out cycle by cycle, the power at small $\alpha$ is more than 2 kW and comes down to 2 kW only near $\alpha \approx 108°$. So none of the four ranges is exactly right.
+### The idea
+2 kW is the full sine: $\dfrac{200^2}{10}\cos60°$. The usual rule: control runs from the load angle (full) to 180° (nothing).
 
-**Note:** the official GATE 2020 key gave **marks to all** for this question.
+### This question
+Option **(D)**.
 
-**Answer: (D).** *(Our solution; the official GATE 2020 key gave marks to all for this question.)*
+### Why not the others
+- **(B)** ends at 120°: power not zero. The great trap.
+- **(A)**, **(C)** no.
+
+```watchout
+The angle in the picture is **minus** 60°: a load with a capacitor. The rule above is made for coils. So none of the four ranges is exactly right: the official key gave **marks to all**. (D) is what the examiner meant.
+```
+
+```remember
+**R-L regulator: φ to 180°.** Pure R: 0 to 180°.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2020-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -35815,15 +36941,21 @@ time?
 (In words: torque up, speed right. The allowed region is the rectangle O (origin), Q (maximum torque at zero speed),
 R (maximum torque at the final speed), E (zero torque at the final speed). P is a lower torque level on the torque axis.
 The load curve starts at F (a small torque at zero speed) and rises to S, which is at the final speed, just below R.)
-', '**Idea used:** see *Drive basics: torque balance, load torques and quadrants → Time to change speed*, Worked example 5, which is this question.
+', '**Answer: (A) O-Q-R-S.**
 
-1. Acceleration $= \dfrac{T_{em} - T_L}{J}$, and the time is $J\displaystyle\int\dfrac{d\omega}{T_{em} - T_L}$.
-2. O – Q: raise the torque at once to its maximum. Q – R: accelerate at maximum torque, which gives the largest $T_{em} - T_L$ at every speed. R – S: at the final speed drop the torque to the load value.
-3. O – P – S uses less torque; O – E – S has zero torque while the speed must rise (impossible); O – F – S follows the load curve, where the accelerating torque is zero.
+### The idea
+Fastest start = pedal to the floor all the way, and only at the final speed let go.
 
-**Trap:** O – F – S looks "efficient", but $T_{em} = T_L$ means no acceleration at all.
+### This question
+Up to full torque (Q), at full torque to the final speed (R), then down to the load (S). Option **(A)**.
 
-**Answer: (A).** *(Our solution.)*
+### Why not the others
+- **(B)** less torque. The great trap: the straight line is shorter to draw, not in time.
+- **(D)** just the load torque: no speeding up. **(C)** no torque.
+
+```remember
+**Time = J ∫ dω ÷ (motor − load).**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2025-26', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The operating region of the developed torque ($T{em}$) and speed ($\omega$) of an induction motor drive is given by the shaded region OQRE in the figure....'), stem_md = 'The operating region of the developed torque ($T_{em}$) and speed ($\omega$) of an induction motor drive is given by the
@@ -35836,15 +36968,21 @@ time?
 (In words: torque up, speed right. The allowed region is the rectangle O (origin), Q (maximum torque at zero speed),
 R (maximum torque at the final speed), E (zero torque at the final speed). P is a lower torque level on the torque axis.
 The load curve starts at F (a small torque at zero speed) and rises to S, which is at the final speed, just below R.)
-', solution_md = '**Idea used:** see *Drive basics: torque balance, load torques and quadrants → Time to change speed*, Worked example 5, which is this question.
+', solution_md = '**Answer: (A) O-Q-R-S.**
 
-1. Acceleration $= \dfrac{T_{em} - T_L}{J}$, and the time is $J\displaystyle\int\dfrac{d\omega}{T_{em} - T_L}$.
-2. O – Q: raise the torque at once to its maximum. Q – R: accelerate at maximum torque, which gives the largest $T_{em} - T_L$ at every speed. R – S: at the final speed drop the torque to the load value.
-3. O – P – S uses less torque; O – E – S has zero torque while the speed must rise (impossible); O – F – S follows the load curve, where the accelerating torque is zero.
+### The idea
+Fastest start = pedal to the floor all the way, and only at the final speed let go.
 
-**Trap:** O – F – S looks "efficient", but $T_{em} = T_L$ means no acceleration at all.
+### This question
+Up to full torque (Q), at full torque to the final speed (R), then down to the load (S). Option **(A)**.
 
-**Answer: (A).** *(Our solution.)*
+### Why not the others
+- **(B)** less torque. The great trap: the straight line is shorter to draw, not in time.
+- **(D)** just the load torque: no speeding up. **(C)** no torque.
+
+```remember
+**Time = J ∫ dω ÷ (motor − load).**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '26', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -35874,33 +37012,43 @@ The load curve starts at F (a small torque at zero speed) and rises to S, which 
     VALUES (subj, tid, 'NUMERICAL', 'A 4-pole induction motor with inertia of 0.1 kg-m² drives a constant load torque of 2 Nm. The speed of the motor is increased linearly from 1000 rpm to 1500...', 'A 4-pole induction motor with inertia of 0.1 kg-m² drives a constant load torque of 2 Nm. The speed of the motor is increased linearly from 1000 rpm to 1500 rpm in 4 seconds as shown in the figure below. Neglect losses in the motor. The energy, in joules, consumed by the motor during the speed change is ____________. (round off to nearest integer)
 
 ![Speed in rpm against time in seconds: the speed is 1000 rpm up to t = 4 s, rises in a straight line to 1500 rpm at t = 8 s, and stays at 1500 rpm after that](fig:q-gate2022-63)
-', '**Idea used:** see *Drive basics: torque balance, load torques and quadrants → Energy during a speed change*, Worked example 6, which is this question.
+', '**Answer: (C) 1733.**
 
-1. $\omega_1 = 1000 \times 2\pi/60 = 104.72$ rad/s; $\omega_2 = 157.08$ rad/s.
-2. Kinetic energy gained $= \tfrac12 \times 0.1 \times (157.08^2 - 104.72^2) = 0.05 \times 13708 = 685.4$ J.
-3. The ramp is linear, so the average speed is $130.9$ rad/s and the shaft turns $130.9 \times 4 = 523.6$ rad.
-4. Work on the load $= 2 \times 523.6 = 1047.2$ J.
-5. Energy from the motor $= 685.4 + 1047.2 = 1732.6 \approx 1733$ J.
+### The idea
+The motor does two jobs: it speeds up the mass, and it turns the load all the while.
 
-**Trap:** the kinetic energy alone (685 J) or the load work alone (1047 J). The 4 poles are not needed.
+### This question, step by step
+1. Mass: $\tfrac12\cdot0.1(157.1^2-104.7^2) = 685$ J
+2. Load: $2\cdot130.9\cdot4 = 1047$ J
+3. 1733 J. Option **(C)**.
 
-**Answer: 1733 J** (accepted range 1730 to 1735). *(Our solution.)*
+### Why not the others
+**(A)** only the mass. **(B)** only the load. The great traps. **(D)** no.
+
+```remember
+**Straight ramp: use the mean speed.**
+```
 ', 'READY', 'NAT', 1730, 1735, 2, 'UNVERIFIED', 'gate-2022-63', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 4-pole induction motor with inertia of 0.1 kg-m² drives a constant load torque of 2 Nm. The speed of the motor is increased linearly from 1000 rpm to 1500...'), stem_md = 'A 4-pole induction motor with inertia of 0.1 kg-m² drives a constant load torque of 2 Nm. The speed of the motor is increased linearly from 1000 rpm to 1500 rpm in 4 seconds as shown in the figure below. Neglect losses in the motor. The energy, in joules, consumed by the motor during the speed change is ____________. (round off to nearest integer)
 
 ![Speed in rpm against time in seconds: the speed is 1000 rpm up to t = 4 s, rises in a straight line to 1500 rpm at t = 8 s, and stays at 1500 rpm after that](fig:q-gate2022-63)
-', solution_md = '**Idea used:** see *Drive basics: torque balance, load torques and quadrants → Energy during a speed change*, Worked example 6, which is this question.
+', solution_md = '**Answer: (C) 1733.**
 
-1. $\omega_1 = 1000 \times 2\pi/60 = 104.72$ rad/s; $\omega_2 = 157.08$ rad/s.
-2. Kinetic energy gained $= \tfrac12 \times 0.1 \times (157.08^2 - 104.72^2) = 0.05 \times 13708 = 685.4$ J.
-3. The ramp is linear, so the average speed is $130.9$ rad/s and the shaft turns $130.9 \times 4 = 523.6$ rad.
-4. Work on the load $= 2 \times 523.6 = 1047.2$ J.
-5. Energy from the motor $= 685.4 + 1047.2 = 1732.6 \approx 1733$ J.
+### The idea
+The motor does two jobs: it speeds up the mass, and it turns the load all the while.
 
-**Trap:** the kinetic energy alone (685 J) or the load work alone (1047 J). The 4 poles are not needed.
+### This question, step by step
+1. Mass: $\tfrac12\cdot0.1(157.1^2-104.7^2) = 685$ J
+2. Load: $2\cdot130.9\cdot4 = 1047$ J
+3. 1733 J. Option **(C)**.
 
-**Answer: 1733 J** (accepted range 1730 to 1735). *(Our solution.)*
+### Why not the others
+**(A)** only the mass. **(B)** only the load. The great traps. **(D)** no.
+
+```remember
+**Straight ramp: use the mean speed.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1730, nat_max = 1735, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2022-63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '63', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -35950,17 +37098,21 @@ A: $T_e$ falls with speed, $T_L$ rises with speed.
 B: both rise; at B the $T_e$ curve is steeper than the $T_L$ curve.
 C: both rise; at C the $T_L$ line is steeper than the $T_e$ curve, which is bending over.
 D: both fall; at D the $T_e$ curve falls more steeply than the $T_L$ line.)
-', '**Idea used:** see *Steady-state stability of a motor and its load → Reading the four classic pictures*, Worked example 2, which is this question.
+', '**Answer: (A) A, C, D.**
 
-1. A point is stable if $\dfrac{dT_L}{d\omega} > \dfrac{dT_e}{d\omega}$ there: after a small speed rise the load wins and pulls the speed back.
-2. A: $T_L$ rises, $T_e$ falls → stable.
-3. B: $T_e$ rises faster than $T_L$ → a speed rise gives extra accelerating torque → unstable.
-4. C: $T_L$ rises faster → stable.
-5. D: $T_e$ falls faster, so $T_L$''s slope is the larger (less negative) one → stable.
+### The idea
+Push the speed up a little. If the load is then stronger than the motor, it falls back: stable.
 
-**Trap:** thinking "both rising" or "both falling" is always unstable: only the difference of slopes at the crossing matters.
+### This question
+A, C, D: the load line rises more (or falls less) than the motor. B: the motor wins: runs away. Option **(A)**.
 
-**Answer: (A) A, C, D.** *(Our solution.)*
+### Why not the others
+- **(C)** leaves out C. The great trap: a rising motor curve can be stable too.
+- **(B)**, **(D)** with B.
+
+```remember
+**Stable: slope of load > slope of motor (torque over speed).**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The electromagnetic torque $Te$ of a drive, and its connected load torque $TL$ are as shown below. Out of the operating points A, B, C and D, the stable...'), stem_md = 'The electromagnetic torque $T_e$ of a drive, and its connected load torque $T_L$ are as shown below. Out of the operating
@@ -35973,17 +37125,21 @@ A: $T_e$ falls with speed, $T_L$ rises with speed.
 B: both rise; at B the $T_e$ curve is steeper than the $T_L$ curve.
 C: both rise; at C the $T_L$ line is steeper than the $T_e$ curve, which is bending over.
 D: both fall; at D the $T_e$ curve falls more steeply than the $T_L$ line.)
-', solution_md = '**Idea used:** see *Steady-state stability of a motor and its load → Reading the four classic pictures*, Worked example 2, which is this question.
+', solution_md = '**Answer: (A) A, C, D.**
 
-1. A point is stable if $\dfrac{dT_L}{d\omega} > \dfrac{dT_e}{d\omega}$ there: after a small speed rise the load wins and pulls the speed back.
-2. A: $T_L$ rises, $T_e$ falls → stable.
-3. B: $T_e$ rises faster than $T_L$ → a speed rise gives extra accelerating torque → unstable.
-4. C: $T_L$ rises faster → stable.
-5. D: $T_e$ falls faster, so $T_L$''s slope is the larger (less negative) one → stable.
+### The idea
+Push the speed up a little. If the load is then stronger than the motor, it falls back: stable.
 
-**Trap:** thinking "both rising" or "both falling" is always unstable: only the difference of slopes at the crossing matters.
+### This question
+A, C, D: the load line rises more (or falls less) than the motor. B: the motor wins: runs away. Option **(A)**.
 
-**Answer: (A) A, C, D.** *(Our solution.)*
+### Why not the others
+- **(C)** leaves out C. The great trap: a rising motor curve can be stable too.
+- **(B)**, **(D)** with B.
+
+```remember
+**Stable: slope of load > slope of motor (torque over speed).**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -36019,14 +37175,21 @@ B, which of the following options correctly describes the stability of A and B?
 (In words: the solid motor curve rises from standstill to its peak and falls to zero at $N/N_{sync} = 1$. The dotted load
 curve crosses it at A, on the rising part of the motor curve, going upwards more steeply; it peaks above the motor curve
 and comes down steeply to cross the motor curve again at B, on the falling part, reaching zero before synchronous speed.)
-', '**Idea used:** see *Steady-state stability of a motor and its load → Induction motor with a constant-torque load*, Worked example 3, which is this question.
+', '**Answer: (A) A is stable, B is unstable.**
 
-1. Just below A the load curve is under the motor curve (the motor wins and the speed rises to A); just above A the load is above the motor (the drive slows back to A): **A is stable**.
-2. Just below B the load is above the motor (the drive slows, away from B); just above B the load is below the motor (it speeds up, away from B): **B is unstable**.
+### The idea
+Look just right of each point: who is on top? Load on top = falls back = stable.
 
-**Trap:** the usual rule "the rising part of an induction motor curve is unstable" assumes a load that changes little with speed. Here the load rises faster than the motor torque at A.
+### This question
+Right of A: the load. Right of B: the motor. Option **(A)**.
 
-**Answer: (A).** *(Our solution.)*
+### Why not the others
+- **(B)** what one knows of a constant load (falling part stable). The great trap: this load is a strange one.
+- **(C)**, **(D)** neighbours alternate.
+
+```remember
+**Do not learn the side; compare the curves.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2009-15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A 3-phase squirrel cage induction motor supplied from a balanced 3-phase source drives a mechanical load. The torque-speed characteristics of the motor...'), stem_md = 'A 3-phase squirrel cage induction motor supplied from a balanced 3-phase source drives a mechanical load. The torque-speed
@@ -36038,14 +37201,21 @@ B, which of the following options correctly describes the stability of A and B?
 (In words: the solid motor curve rises from standstill to its peak and falls to zero at $N/N_{sync} = 1$. The dotted load
 curve crosses it at A, on the rising part of the motor curve, going upwards more steeply; it peaks above the motor curve
 and comes down steeply to cross the motor curve again at B, on the falling part, reaching zero before synchronous speed.)
-', solution_md = '**Idea used:** see *Steady-state stability of a motor and its load → Induction motor with a constant-torque load*, Worked example 3, which is this question.
+', solution_md = '**Answer: (A) A is stable, B is unstable.**
 
-1. Just below A the load curve is under the motor curve (the motor wins and the speed rises to A); just above A the load is above the motor (the drive slows back to A): **A is stable**.
-2. Just below B the load is above the motor (the drive slows, away from B); just above B the load is below the motor (it speeds up, away from B): **B is unstable**.
+### The idea
+Look just right of each point: who is on top? Load on top = falls back = stable.
 
-**Trap:** the usual rule "the rising part of an induction motor curve is unstable" assumes a load that changes little with speed. Here the load rises faster than the motor torque at A.
+### This question
+Right of A: the load. Right of B: the motor. Option **(A)**.
 
-**Answer: (A).** *(Our solution.)*
+### Why not the others
+- **(B)** what one knows of a constant load (falling part stable). The great trap: this load is a strange one.
+- **(C)**, **(D)** neighbours alternate.
+
+```remember
+**Do not learn the side; compare the curves.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2009-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -36085,16 +37255,20 @@ crossing on the lower part.
 between R and S the $T_L$ curve lies at smaller torque than the $T_M$ line, and outside R and S it lies at larger torque.)
 
 The stable operating points are
-', '**Idea used:** see *Steady-state stability of a motor and its load → Induction motor with a constant-torque load*, Worked example 4, which is this question.
+', '**Answer: (B) P and S.**
 
-1. P: a speed rise moves towards synchronous speed, where $T_M$ falls below the constant $T_L$ → it slows back. Stable.
-2. Q: a speed rise moves towards the peak, where $T_M$ grows above $T_L$ → it runs away. Unstable.
-3. R: just above R, $T_M > T_L$ → it speeds away. Unstable.
-4. S: just above S, $T_L > T_M$ (slows back); just below S, $T_M > T_L$ (speeds back up). Stable.
+### The idea
+Here speed is on the **upward** axis. Go a little up from each point and ask: whose torque lies further right?
 
-**Trap:** the speed axis is vertical here. "A little faster" means "a little higher"; compare the torques left-right.
+### This question
+Up from P: load further right: stable. Q: motor: unstable. R: motor. S: load: stable. Option **(B)**.
 
-**Answer: (B) P and S.** *(Our solution.)*
+### Why not the others
+- **(A)**, **(D)** mix the axes: the great trap. **(C)** both wrong.
+
+```remember
+**First read what is on which axis.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2014-s3-25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The torque-speed characteristics of motor ($TM$) and load ($TL$) for two cases are shown in the figures (a) and (b). The load torque is equal to motor...'), stem_md = 'The torque-speed characteristics of motor ($T_M$) and load ($T_L$) for two cases are shown in the figures (a) and (b).
@@ -36110,16 +37284,20 @@ crossing on the lower part.
 between R and S the $T_L$ curve lies at smaller torque than the $T_M$ line, and outside R and S it lies at larger torque.)
 
 The stable operating points are
-', solution_md = '**Idea used:** see *Steady-state stability of a motor and its load → Induction motor with a constant-torque load*, Worked example 4, which is this question.
+', solution_md = '**Answer: (B) P and S.**
 
-1. P: a speed rise moves towards synchronous speed, where $T_M$ falls below the constant $T_L$ → it slows back. Stable.
-2. Q: a speed rise moves towards the peak, where $T_M$ grows above $T_L$ → it runs away. Unstable.
-3. R: just above R, $T_M > T_L$ → it speeds away. Unstable.
-4. S: just above S, $T_L > T_M$ (slows back); just below S, $T_M > T_L$ (speeds back up). Stable.
+### The idea
+Here speed is on the **upward** axis. Go a little up from each point and ask: whose torque lies further right?
 
-**Trap:** the speed axis is vertical here. "A little faster" means "a little higher"; compare the torques left-right.
+### This question
+Up from P: load further right: stable. Q: motor: unstable. R: motor. S: load: stable. Option **(B)**.
 
-**Answer: (B) P and S.** *(Our solution.)*
+### Why not the others
+- **(A)**, **(D)** mix the axes: the great trap. **(C)** both wrong.
+
+```remember
+**First read what is on which axis.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s3-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -36337,15 +37515,22 @@ Phase-controlled converter: pf = (current factor) × $\cos\alpha$. Current facto
 ![A 230 V, 50 Hz source feeds a single-phase bridge of four thyristors; its output current Io flows out of the top through an inductor, a 2 ohm resistor and a 150 V battery back into the bridge; the battery''s positive plate is at the bottom, so it pushes current round in the same direction as Io](fig:q-gate2008-61)
 
 Assume that the load inductance is sufficient to ensure continuous and ripple free load current. The firing angle of the bridge for a load current of $I_0 = 10$ A will be
-', '**Idea used:** see *Converter-fed dc drives and braking → Regenerative braking with a full converter*, Worked example 7, which is this question.
+', '**Answer: (C) 129°.**
 
-1. The 150 V emf drives the current through the bridge in its forward direction, so the bridge must take power: it inverts, with a negative average voltage.
-2. Round the loop: $V_o = I_0R - E = 10 \times 2 - 150 = -130$ V.
-3. $0.9 \times 230\cos\alpha = -130$, so $\cos\alpha = -130/207 = -0.628$ and $\alpha = 128.9° \approx 129°$.
+### The idea
+In braking the motor pushes the current and the bridge must swallow energy: its voltage is **negative**: past 90°.
 
-**Trap:** 44° and 51° are motoring angles (positive bridge voltage). 136° comes from forgetting the 2 Ω drop ($-150/207$).
+### This question, step by step
+1. $V = 10\cdot2-150 = -130$ V
+2. $\cos\alpha = \dfrac{-130}{207}$: 129°. Option **(C)**.
 
-**Answer: (C) 129°.** *(Our solution.)*
+### Why not the others
+- **(D) 136°** forgets the 20 V. The great trap.
+- **(B)** the plus sign. **(A)** no.
+
+```remember
+**Braking: resistance helps, so the bridge takes less than E.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2008-61', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single phase fully controlled converter bridge is used for electrical braking of a separately excited dc motor. The dc motor load is represented by an...'), stem_md = 'A single phase fully controlled converter bridge is used for electrical braking of a separately excited dc motor. The dc motor load is represented by an equivalent circuit as shown in the figure.
@@ -36353,15 +37538,22 @@ Assume that the load inductance is sufficient to ensure continuous and ripple fr
 ![A 230 V, 50 Hz source feeds a single-phase bridge of four thyristors; its output current Io flows out of the top through an inductor, a 2 ohm resistor and a 150 V battery back into the bridge; the battery''s positive plate is at the bottom, so it pushes current round in the same direction as Io](fig:q-gate2008-61)
 
 Assume that the load inductance is sufficient to ensure continuous and ripple free load current. The firing angle of the bridge for a load current of $I_0 = 10$ A will be
-', solution_md = '**Idea used:** see *Converter-fed dc drives and braking → Regenerative braking with a full converter*, Worked example 7, which is this question.
+', solution_md = '**Answer: (C) 129°.**
 
-1. The 150 V emf drives the current through the bridge in its forward direction, so the bridge must take power: it inverts, with a negative average voltage.
-2. Round the loop: $V_o = I_0R - E = 10 \times 2 - 150 = -130$ V.
-3. $0.9 \times 230\cos\alpha = -130$, so $\cos\alpha = -130/207 = -0.628$ and $\alpha = 128.9° \approx 129°$.
+### The idea
+In braking the motor pushes the current and the bridge must swallow energy: its voltage is **negative**: past 90°.
 
-**Trap:** 44° and 51° are motoring angles (positive bridge voltage). 136° comes from forgetting the 2 Ω drop ($-150/207$).
+### This question, step by step
+1. $V = 10\cdot2-150 = -130$ V
+2. $\cos\alpha = \dfrac{-130}{207}$: 129°. Option **(C)**.
 
-**Answer: (C) 129°.** *(Our solution.)*
+### Why not the others
+- **(D) 136°** forgets the 20 V. The great trap.
+- **(B)** the plus sign. **(A)** no.
+
+```remember
+**Braking: resistance helps, so the bridge takes less than E.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2008-61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '61', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -36448,16 +37640,23 @@ Assume that the load inductance is sufficient to ensure continuous and ripple fr
 The armature of the DC motor is fed from the full-controlled bridge and the field current is kept constant.
 
 Assume that the motor is running at 600 rpm and the armature terminals of the motor are suitably reversed for regenerative braking. If the armature current of the motor is to be maintained at the rated value, the triggering angle of the converter bridge in degrees should be ____________ (rounded off to 2 decimal places).
-', '**Idea used:** see *Converter-fed dc drives and braking → Regenerative braking with a full converter*, Worked example 8, which is this question.
+', '**Answer: (C) 114.62.**
 
-1. Back emf at rated speed: $E = 210 - 10 \times 1 = 200$ V; at 600 rpm (half speed, same field) $E = 100$ V.
-2. The bridge must take the emf less the armature drop: $V_a = -(100 - 10 \times 1) = -90$ V.
-3. $0.9 \times 240\cos\alpha = 216\cos\alpha = -90$, so $\cos\alpha = -0.41667$.
-4. $\alpha = 180° - 65.38° = 114.62°$.
+### The idea
+Half speed, half back EMF. Reversed terminals: the bridge must take it.
 
-**Trap:** adding the drop instead ($-110$ V) gives 120.6°; ignoring it ($-100$ V) gives 117.6°; 65.38° is the motoring angle for +90 V.
+### This question, step by step
+1. Rated $E = 200$ V; now 100 V
+2. $-100+10 = -90$ V
+3. $\cos\alpha = \dfrac{-90}{216.1}$: 114.6°. Option **(C)**.
 
-**Answer: 114.62°** (accepted range about 114.5 to 114.75). *(Our solution.)*
+### Why not the others
+- **(D) 119.95** −110 V. The great trap: the drop has the other sign in braking.
+- **(A)** plus. **(B)** no.
+
+```remember
+**First back EMF at rated, then scale it by speed.**
+```
 ', 'READY', 'NAT', 114.5, 114.75, 2, 'UNVERIFIED', 'gate-2024-65', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase full-controlled thyristor converter bridge is used for regenerative braking of a separately excited DC motor with the following...'), stem_md = 'A single-phase full-controlled thyristor converter bridge is used for regenerative braking of a separately excited DC motor with the following specifications:
@@ -36473,16 +37672,23 @@ Assume that the motor is running at 600 rpm and the armature terminals of the mo
 The armature of the DC motor is fed from the full-controlled bridge and the field current is kept constant.
 
 Assume that the motor is running at 600 rpm and the armature terminals of the motor are suitably reversed for regenerative braking. If the armature current of the motor is to be maintained at the rated value, the triggering angle of the converter bridge in degrees should be ____________ (rounded off to 2 decimal places).
-', solution_md = '**Idea used:** see *Converter-fed dc drives and braking → Regenerative braking with a full converter*, Worked example 8, which is this question.
+', solution_md = '**Answer: (C) 114.62.**
 
-1. Back emf at rated speed: $E = 210 - 10 \times 1 = 200$ V; at 600 rpm (half speed, same field) $E = 100$ V.
-2. The bridge must take the emf less the armature drop: $V_a = -(100 - 10 \times 1) = -90$ V.
-3. $0.9 \times 240\cos\alpha = 216\cos\alpha = -90$, so $\cos\alpha = -0.41667$.
-4. $\alpha = 180° - 65.38° = 114.62°$.
+### The idea
+Half speed, half back EMF. Reversed terminals: the bridge must take it.
 
-**Trap:** adding the drop instead ($-110$ V) gives 120.6°; ignoring it ($-100$ V) gives 117.6°; 65.38° is the motoring angle for +90 V.
+### This question, step by step
+1. Rated $E = 200$ V; now 100 V
+2. $-100+10 = -90$ V
+3. $\cos\alpha = \dfrac{-90}{216.1}$: 114.6°. Option **(C)**.
 
-**Answer: 114.62°** (accepted range about 114.5 to 114.75). *(Our solution.)*
+### Why not the others
+- **(D) 119.95** −110 V. The great trap: the drop has the other sign in braking.
+- **(A)** plus. **(B)** no.
+
+```remember
+**First back EMF at rated, then scale it by speed.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 114.5, nat_max = 114.75, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '65', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -36508,29 +37714,41 @@ Assume that the motor is running at 600 rpm and the armature terminals of the mo
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 220 V, 20 A, 1000 rpm, separately excited dc motor has an armature resistance of 2.5 Ω. The motor is controlled by a step down chopper with a frequency of...', 'A 220 V, 20 A, 1000 rpm, separately excited dc motor has an armature resistance of 2.5 Ω. The motor is controlled by a step down chopper with a frequency of 1 kHz. The input dc voltage to the chopper is 250 V. The duty cycle of the chopper for the motor to operate at a speed of 600 rpm delivering the rated torque will be
-', '**Idea used:** see *Chopper-fed dc drives → The step-down chopper driving a motor*, Worked example 1, which is this question.
+', '**Answer: (B) 0.608.**
 
-1. Rated back emf: $E = 220 - 20 \times 2.5 = 170$ V.
-2. At 600 rpm (same field): $E = 170 \times 600/1000 = 102$ V.
-3. Rated torque means rated current, 20 A: $V_a = 102 + 20 \times 2.5 = 152$ V.
-4. $D = V_a/V_s = 152/250 = 0.608$.
+### The idea
+Back EMF goes with speed; the drop goes with torque and stays.
 
-**Trap:** the 1 kHz only sets the ripple. Forgetting the $I_aR_a$ drop gives $102/250 = 0.408$.
+### This question, step by step
+1. $E = 170$ V; at 600 rpm 102 V
+2. $+50 = 152$; $\div250 = 0.608$. Option **(B)**.
 
-**Answer: (B) 0.608.** *(Our solution.)*
+### Why not the others
+- **(A) 0.518** scales 220 V too. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Scale E only, never the terminal voltage.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2008-57', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 220 V, 20 A, 1000 rpm, separately excited dc motor has an armature resistance of 2.5 Ω. The motor is controlled by a step down chopper with a frequency of...'), stem_md = 'A 220 V, 20 A, 1000 rpm, separately excited dc motor has an armature resistance of 2.5 Ω. The motor is controlled by a step down chopper with a frequency of 1 kHz. The input dc voltage to the chopper is 250 V. The duty cycle of the chopper for the motor to operate at a speed of 600 rpm delivering the rated torque will be
-', solution_md = '**Idea used:** see *Chopper-fed dc drives → The step-down chopper driving a motor*, Worked example 1, which is this question.
+', solution_md = '**Answer: (B) 0.608.**
 
-1. Rated back emf: $E = 220 - 20 \times 2.5 = 170$ V.
-2. At 600 rpm (same field): $E = 170 \times 600/1000 = 102$ V.
-3. Rated torque means rated current, 20 A: $V_a = 102 + 20 \times 2.5 = 152$ V.
-4. $D = V_a/V_s = 152/250 = 0.608$.
+### The idea
+Back EMF goes with speed; the drop goes with torque and stays.
 
-**Trap:** the 1 kHz only sets the ripple. Forgetting the $I_aR_a$ drop gives $102/250 = 0.408$.
+### This question, step by step
+1. $E = 170$ V; at 600 rpm 102 V
+2. $+50 = 152$; $\div250 = 0.608$. Option **(B)**.
 
-**Answer: (B) 0.608.** *(Our solution.)*
+### Why not the others
+- **(A) 0.518** scales 220 V too. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Scale E only, never the terminal voltage.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2008-57', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '57', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -36558,29 +37776,41 @@ Assume that the motor is running at 600 rpm and the armature terminals of the mo
     VALUES (subj, tid, 'NUMERICAL', 'The separately excited dc motor in the figure below has a rated armature current of 20 A and a rated armature voltage of 150 V. An ideal chopper switching...', 'The separately excited dc motor in the figure below has a rated armature current of 20 A and a rated armature voltage of 150 V. An ideal chopper switching at 5 kHz is used to control the armature voltage. If $L_a$ = 0.1 mH, $R_a$ = 1 Ω, neglecting armature reaction, the duty ratio of the chopper to obtain 50% of the rated torque at the rated speed and the rated field current is
 
 ![A 200 V dc source (+ at the top) feeds the motor (a circle marked La, Ra) through a transistor switch, the chopper, in the top line; a diode across the motor, cathode at the top, carries the free-wheeling current](fig:q-gate2013-32)
-', '**Idea used:** see *Chopper-fed dc drives → The step-down chopper driving a motor*, Worked example 2, which is this question.
+', '**Answer: (D) 0.7.**
 
-1. At rated speed and field the back emf is $E = 150 - 20 \times 1 = 130$ V, and it stays 130 V (same speed, same field).
-2. Half torque needs half current: $I_a = 10$ A.
-3. $V_a = 130 + 10 \times 1 = 140$ V, so $D = 140/200 = 0.7$.
+### The idea
+Half torque = half **current**. The speed stays, so the back EMF stays.
 
-**Trap:** halving the voltage (or the duty ratio) for half torque. Torque follows the current; at the same speed only the small $I_aR_a$ drop changes. $L_a$ and the 5 kHz do not enter the average.
+### This question
+$E = 130$; $+10 = 140$; $\div200 = 0.7$. Option **(D)**.
 
-**Answer: (D) 0.7.** *(Our solution.)*
+### Why not the others
+- **(A) 0.4** halves everything. The great trap.
+- **(B)**, **(C)** no.
+
+```remember
+**Speed ↔ EMF. Torque ↔ current.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2013-32', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The separately excited dc motor in the figure below has a rated armature current of 20 A and a rated armature voltage of 150 V. An ideal chopper switching...'), stem_md = 'The separately excited dc motor in the figure below has a rated armature current of 20 A and a rated armature voltage of 150 V. An ideal chopper switching at 5 kHz is used to control the armature voltage. If $L_a$ = 0.1 mH, $R_a$ = 1 Ω, neglecting armature reaction, the duty ratio of the chopper to obtain 50% of the rated torque at the rated speed and the rated field current is
 
 ![A 200 V dc source (+ at the top) feeds the motor (a circle marked La, Ra) through a transistor switch, the chopper, in the top line; a diode across the motor, cathode at the top, carries the free-wheeling current](fig:q-gate2013-32)
-', solution_md = '**Idea used:** see *Chopper-fed dc drives → The step-down chopper driving a motor*, Worked example 2, which is this question.
+', solution_md = '**Answer: (D) 0.7.**
 
-1. At rated speed and field the back emf is $E = 150 - 20 \times 1 = 130$ V, and it stays 130 V (same speed, same field).
-2. Half torque needs half current: $I_a = 10$ A.
-3. $V_a = 130 + 10 \times 1 = 140$ V, so $D = 140/200 = 0.7$.
+### The idea
+Half torque = half **current**. The speed stays, so the back EMF stays.
 
-**Trap:** halving the voltage (or the duty ratio) for half torque. Torque follows the current; at the same speed only the small $I_aR_a$ drop changes. $L_a$ and the 5 kHz do not enter the average.
+### This question
+$E = 130$; $+10 = 140$; $\div200 = 0.7$. Option **(D)**.
 
-**Answer: (D) 0.7.** *(Our solution.)*
+### Why not the others
+- **(A) 0.4** halves everything. The great trap.
+- **(B)**, **(C)** no.
+
+```remember
+**Speed ↔ EMF. Torque ↔ current.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2013-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '32', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -36633,27 +37863,39 @@ Assume that the motor is running at 600 rpm and the armature terminals of the mo
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A voltage source inverter is used to control the speed of a three-phase, 50 Hz, squirrel cage induction motor. Its slip for rated torque is 4%. The flux is...', 'A voltage source inverter is used to control the speed of a three-phase, 50 Hz, squirrel cage induction motor. Its slip for rated torque is 4%. The flux is maintained at rated value. If the stator resistance and rotational losses are neglected, then the frequency of the impressed voltage to obtain twice the rated torque at starting should be
-', '**Idea used:** see *Induction and synchronous motor drives → Torque depends only on the slip frequency*, Worked example 5, which is this question. At constant flux the torque depends only on the slip frequency $f_r = sf$, and near normal running it is proportional to it.
+', '**Answer: (C) 4 Hz.**
 
-1. Slip frequency at rated torque: $f_r = 0.04 \times 50 = 2$ Hz.
-2. Twice the rated torque needs twice the slip frequency: $f_r = 4$ Hz.
-3. At starting the rotor is still ($s = 1$), so the slip frequency is the supply frequency: $f = 4$ Hz.
+### The idea
+With constant flux the torque depends only on the **rotor''s** frequency. At standstill the rotor has the whole supply frequency.
 
-**Trap:** 2 Hz gives only the rated torque at starting.
+### This question
+Rated: 4% of 50 = 2 Hz. Twice the torque: 4 Hz. Option **(C)**.
 
-**Answer: (C) 4 Hz.** *(Our solution.)*
+### Why not the others
+- **(D) 2 Hz** rated torque only. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**That is why an inverter starts softly with full force.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2007-42', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A voltage source inverter is used to control the speed of a three-phase, 50 Hz, squirrel cage induction motor. Its slip for rated torque is 4%. The flux is...'), stem_md = 'A voltage source inverter is used to control the speed of a three-phase, 50 Hz, squirrel cage induction motor. Its slip for rated torque is 4%. The flux is maintained at rated value. If the stator resistance and rotational losses are neglected, then the frequency of the impressed voltage to obtain twice the rated torque at starting should be
-', solution_md = '**Idea used:** see *Induction and synchronous motor drives → Torque depends only on the slip frequency*, Worked example 5, which is this question. At constant flux the torque depends only on the slip frequency $f_r = sf$, and near normal running it is proportional to it.
+', solution_md = '**Answer: (C) 4 Hz.**
 
-1. Slip frequency at rated torque: $f_r = 0.04 \times 50 = 2$ Hz.
-2. Twice the rated torque needs twice the slip frequency: $f_r = 4$ Hz.
-3. At starting the rotor is still ($s = 1$), so the slip frequency is the supply frequency: $f = 4$ Hz.
+### The idea
+With constant flux the torque depends only on the **rotor''s** frequency. At standstill the rotor has the whole supply frequency.
 
-**Trap:** 2 Hz gives only the rated torque at starting.
+### This question
+Rated: 4% of 50 = 2 Hz. Twice the torque: 4 Hz. Option **(C)**.
 
-**Answer: (C) 4 Hz.** *(Our solution.)*
+### Why not the others
+- **(D) 2 Hz** rated torque only. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**That is why an inverter starts softly with full force.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2007-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '42', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -36683,15 +37925,21 @@ Assume that the motor is running at 600 rpm and the armature terminals of the mo
 $R_r'' = 1.0\ \Omega$, $X_s = X_r'' = 1.5\ \Omega$
 
 Neglect stator resistance and core and rotational losses of the motor. The motor is controlled from a 3-phase voltage source inverter with constant V/f control. The stator line-to-line voltage (rms) and frequency to obtain the maximum torque at starting will be:
-', '**Idea used:** see *Induction and synchronous motor drives → Maximum torque at starting*, Worked example 7, which is this question. With stator resistance neglected, the peak torque comes at $s_m = R_r''/X$, where $X$ is the total leakage reactance at the running frequency; for the peak at standstill, $X = R_r''$.
+', '**Answer: (B) 133.3 V, 16.7 Hz.**
 
-1. Total reactance at 50 Hz: $X_s + X_r'' = 3\ \Omega$. At frequency $f$ it is $3k$ with $k = f/50$.
-2. Peak at standstill ($s_m = 1$): $3k = 1$, so $k = 1/3$.
-3. $f = 50/3 = 16.7$ Hz and, with constant V/f, $V = 400/3 = 133.3$ V (line).
+### The idea
+Peak torque at standstill: total leakage reactance = rotor resistance. At 50 Hz it is 3 Ω; needed is 1: so a third of the frequency.
 
-**Trap:** the 1400 rpm is not needed. Using only one reactance ($1.5k = 1$) gives 266.6 V, 33.3 Hz.
+### This question
+16.7 Hz, 133.3 V. Option **(B)**.
 
-**Answer: (B) 133.3 V, 16.7 Hz.** *(Our solution.)*
+### Why not the others
+- **(C)** one reactance only (1 ÷ 1.5). The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+$f = 50\cdot\dfrac{R_r''}{X_s+X_r''}$, **V in step.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2008-60', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 400 V, 50 Hz, 4 pole, 1400 rpm, star connected squirrel cage induction motor has the following parameters referred to the stator: $Rr'' = 1.0\ \Omega$, $Xs...'), stem_md = 'A 400 V, 50 Hz, 4 pole, 1400 rpm, star connected squirrel cage induction motor has the following parameters referred to the stator:
@@ -36699,15 +37947,21 @@ Neglect stator resistance and core and rotational losses of the motor. The motor
 $R_r'' = 1.0\ \Omega$, $X_s = X_r'' = 1.5\ \Omega$
 
 Neglect stator resistance and core and rotational losses of the motor. The motor is controlled from a 3-phase voltage source inverter with constant V/f control. The stator line-to-line voltage (rms) and frequency to obtain the maximum torque at starting will be:
-', solution_md = '**Idea used:** see *Induction and synchronous motor drives → Maximum torque at starting*, Worked example 7, which is this question. With stator resistance neglected, the peak torque comes at $s_m = R_r''/X$, where $X$ is the total leakage reactance at the running frequency; for the peak at standstill, $X = R_r''$.
+', solution_md = '**Answer: (B) 133.3 V, 16.7 Hz.**
 
-1. Total reactance at 50 Hz: $X_s + X_r'' = 3\ \Omega$. At frequency $f$ it is $3k$ with $k = f/50$.
-2. Peak at standstill ($s_m = 1$): $3k = 1$, so $k = 1/3$.
-3. $f = 50/3 = 16.7$ Hz and, with constant V/f, $V = 400/3 = 133.3$ V (line).
+### The idea
+Peak torque at standstill: total leakage reactance = rotor resistance. At 50 Hz it is 3 Ω; needed is 1: so a third of the frequency.
 
-**Trap:** the 1400 rpm is not needed. Using only one reactance ($1.5k = 1$) gives 266.6 V, 33.3 Hz.
+### This question
+16.7 Hz, 133.3 V. Option **(B)**.
 
-**Answer: (B) 133.3 V, 16.7 Hz.** *(Our solution.)*
+### Why not the others
+- **(C)** one reactance only (1 ÷ 1.5). The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+$f = 50\cdot\dfrac{R_r''}{X_s+X_r''}$, **V in step.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2008-60', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '60', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -36733,29 +37987,39 @@ Neglect stator resistance and core and rotational losses of the motor. The motor
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The locked rotor current in a 3-phase, star connected 15 kW, 4-pole, 230 V, 50 Hz induction motor at rated conditions is 50 A. Neglecting losses and...', 'The locked rotor current in a 3-phase, star connected 15 kW, 4-pole, 230 V, 50 Hz induction motor at rated conditions is 50 A. Neglecting losses and magnetizing current, the approximate locked rotor line current drawn when the motor is connected to a 236 V, 57 Hz supply is
-', '**Idea used:** see *Induction and synchronous motor drives → Starting current at a new voltage and frequency*, Worked example 3, which is this question. With no losses there is no resistance, so the locked-rotor impedance is only the leakage reactance, which grows with frequency: $I \propto V/f$.
+', '**Answer: (B) 45.0 A.**
 
-1. $I = 50 \times \dfrac{236}{230} \times \dfrac{50}{57}$.
-2. $I = 50 \times 1.026 \times 0.877 = 45.0$ A.
+### The idea
+No losses: the locked motor is a pure coil. More volts: more. More hertz: less.
 
-**Trap:** scaling by the voltage alone gives 51.3 A (not an option); forgetting that the reactance rises with frequency is the usual slip.
+### This question
+$50\cdot\dfrac{236}{230}\cdot\dfrac{50}{57} = 45$ A. Option **(B)**.
 
-**Note:** the official GATE 2012 key (booklet A) gives **marks to all** for this question (it gives no reason). Taken as printed (losses neglected), the answer is 45.0 A.
+### Why not the others
+- **(A) 58.5** upside down. The great trap.
+- **(C)**, **(D)** one factor each wrong.
 
-**Answer: (B) 45.0 A.** *(Our solution; official key: marks to all.)*
+```remember
+**Coil current ∝ V/f.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2012-46', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The locked rotor current in a 3-phase, star connected 15 kW, 4-pole, 230 V, 50 Hz induction motor at rated conditions is 50 A. Neglecting losses and...'), stem_md = 'The locked rotor current in a 3-phase, star connected 15 kW, 4-pole, 230 V, 50 Hz induction motor at rated conditions is 50 A. Neglecting losses and magnetizing current, the approximate locked rotor line current drawn when the motor is connected to a 236 V, 57 Hz supply is
-', solution_md = '**Idea used:** see *Induction and synchronous motor drives → Starting current at a new voltage and frequency*, Worked example 3, which is this question. With no losses there is no resistance, so the locked-rotor impedance is only the leakage reactance, which grows with frequency: $I \propto V/f$.
+', solution_md = '**Answer: (B) 45.0 A.**
 
-1. $I = 50 \times \dfrac{236}{230} \times \dfrac{50}{57}$.
-2. $I = 50 \times 1.026 \times 0.877 = 45.0$ A.
+### The idea
+No losses: the locked motor is a pure coil. More volts: more. More hertz: less.
 
-**Trap:** scaling by the voltage alone gives 51.3 A (not an option); forgetting that the reactance rises with frequency is the usual slip.
+### This question
+$50\cdot\dfrac{236}{230}\cdot\dfrac{50}{57} = 45$ A. Option **(B)**.
 
-**Note:** the official GATE 2012 key (booklet A) gives **marks to all** for this question (it gives no reason). Taken as printed (losses neglected), the answer is 45.0 A.
+### Why not the others
+- **(A) 58.5** upside down. The great trap.
+- **(C)**, **(D)** one factor each wrong.
 
-**Answer: (B) 45.0 A.** *(Our solution; official key: marks to all.)*
+```remember
+**Coil current ∝ V/f.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2012-46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '46', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -36781,29 +38045,41 @@ Neglect stator resistance and core and rotational losses of the motor. The motor
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A delta-connected, 3.7 kW, 400 V(line), three-phase, 4-pole, 50-Hz squirrel-cage induction motor has the following equivalent circuit parameters per phase...', 'A delta-connected, 3.7 kW, 400 V(line), three-phase, 4-pole, 50-Hz squirrel-cage induction motor has the following equivalent circuit parameters per phase referred to the stator: $R_1 = 5.39\ \Omega$, $R_2 = 5.72\ \Omega$, $X_1 = X_2 = 8.22\ \Omega$. Neglect shunt branch in the equivalent circuit. The starting line current in amperes (round off to two decimal places) when it is connected to a 100 V (line), 10 Hz, three-phase AC source is ______ .
-', '**Idea used:** see *Induction and synchronous motor drives → Starting current at a new voltage and frequency*, Worked example 4, which is this question. At standstill the motor is a series impedance; the reactances scale with frequency, the resistances do not.
+', '**Answer: (D) 14.95.**
 
-1. Delta connection: phase voltage = line voltage = 100 V.
-2. Reactance at 10 Hz: $(8.22 + 8.22) \times 10/50 = 3.288\ \Omega$. Resistance: $5.39 + 5.72 = 11.11\ \Omega$.
-3. $Z = \sqrt{11.11^2 + 3.288^2} = 11.586\ \Omega$, so $I_{ph} = 100/11.586 = 8.631$ A.
-4. Line current $= \sqrt3 \times 8.631 = 14.95$ A.
+### The idea
+At 10 Hz the reactances are a fifth; the resistances stay. Delta: phase has the full 100 V, line has √3 times the phase current.
 
-**Trap:** the 50 Hz reactance gives 8.73 A; stopping at the phase current gives 8.63 A; taking it as star connected gives 4.98 A.
+### This question, step by step
+1. $Z = |11.11+j3.29| = 11.59\ \Omega$
+2. $8.63\cdot\sqrt3 = 14.95$ A. Option **(D)**.
 
-**Answer: 14.95** (accept about 14.8 to 15.1). *(Our solution.)*
+### Why not the others
+- **(B) 8.63** the phase. **(A)** star. The great traps.
+- **(C)** no.
+
+```remember
+**Delta: at the end · √3.**
+```
 ', 'READY', 'NAT', 14.8, 15.1, 2, 'UNVERIFIED', 'gate-2019-47', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A delta-connected, 3.7 kW, 400 V(line), three-phase, 4-pole, 50-Hz squirrel-cage induction motor has the following equivalent circuit parameters per phase...'), stem_md = 'A delta-connected, 3.7 kW, 400 V(line), three-phase, 4-pole, 50-Hz squirrel-cage induction motor has the following equivalent circuit parameters per phase referred to the stator: $R_1 = 5.39\ \Omega$, $R_2 = 5.72\ \Omega$, $X_1 = X_2 = 8.22\ \Omega$. Neglect shunt branch in the equivalent circuit. The starting line current in amperes (round off to two decimal places) when it is connected to a 100 V (line), 10 Hz, three-phase AC source is ______ .
-', solution_md = '**Idea used:** see *Induction and synchronous motor drives → Starting current at a new voltage and frequency*, Worked example 4, which is this question. At standstill the motor is a series impedance; the reactances scale with frequency, the resistances do not.
+', solution_md = '**Answer: (D) 14.95.**
 
-1. Delta connection: phase voltage = line voltage = 100 V.
-2. Reactance at 10 Hz: $(8.22 + 8.22) \times 10/50 = 3.288\ \Omega$. Resistance: $5.39 + 5.72 = 11.11\ \Omega$.
-3. $Z = \sqrt{11.11^2 + 3.288^2} = 11.586\ \Omega$, so $I_{ph} = 100/11.586 = 8.631$ A.
-4. Line current $= \sqrt3 \times 8.631 = 14.95$ A.
+### The idea
+At 10 Hz the reactances are a fifth; the resistances stay. Delta: phase has the full 100 V, line has √3 times the phase current.
 
-**Trap:** the 50 Hz reactance gives 8.73 A; stopping at the phase current gives 8.63 A; taking it as star connected gives 4.98 A.
+### This question, step by step
+1. $Z = |11.11+j3.29| = 11.59\ \Omega$
+2. $8.63\cdot\sqrt3 = 14.95$ A. Option **(D)**.
 
-**Answer: 14.95** (accept about 14.8 to 15.1). *(Our solution.)*
+### Why not the others
+- **(B) 8.63** the phase. **(A)** star. The great traps.
+- **(C)** no.
+
+```remember
+**Delta: at the end · √3.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 14.8, nat_max = 15.1, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2019-47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '47', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -36829,27 +38105,39 @@ Neglect stator resistance and core and rotational losses of the motor. The motor
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A three phase 415 V, 50 Hz, 6-pole, 960 RPM, 4 HP squirrel cage induction motor drives a constant torque load at rated speed operating from rated supply and...', 'A three phase 415 V, 50 Hz, 6-pole, 960 RPM, 4 HP squirrel cage induction motor drives a constant torque load at rated speed operating from rated supply and delivering rated output. If the supply voltage and frequency are reduced by 20%, the resultant speed of the motor in RPM (neglecting the stator leakage impedance and rotational losses) is __________ (Round off to the nearest integer).
-', '**Idea used:** see *Induction and synchronous motor drives → Torque depends only on the slip frequency*, Worked example 6, which is this question. V and f both fall by 20 %, so V/f and (with no stator impedance) the flux stay the same; the same torque then needs the same slip speed in rpm.
+', '**Answer: (B) 760.**
 
-1. At 50 Hz: $N_s = 1000$ rpm, slip speed $= 1000 - 960 = 40$ rpm.
-2. At 40 Hz: $N_s = 120 \times 40/6 = 800$ rpm.
-3. Constant torque: $N = 800 - 40 = 760$ rpm.
+### The idea
+V/f the same: flux the same. Same torque: the same slip **in rpm**, not in percent.
 
-**Trap:** keeping the slip at 4 % gives 768 rpm.
+### This question
+$1000-960 = 40$; $800-40 = 760$. Option **(B)**.
 
-**Answer: 760.** *(Our solution.)*
+### Why not the others
+- **(C) 768** 4% again. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**V/f control: the curve slides, parallel.**
+```
 ', 'READY', 'NAT', 760, 760, 2, 'UNVERIFIED', 'gate-2023-48', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A three phase 415 V, 50 Hz, 6-pole, 960 RPM, 4 HP squirrel cage induction motor drives a constant torque load at rated speed operating from rated supply and...'), stem_md = 'A three phase 415 V, 50 Hz, 6-pole, 960 RPM, 4 HP squirrel cage induction motor drives a constant torque load at rated speed operating from rated supply and delivering rated output. If the supply voltage and frequency are reduced by 20%, the resultant speed of the motor in RPM (neglecting the stator leakage impedance and rotational losses) is __________ (Round off to the nearest integer).
-', solution_md = '**Idea used:** see *Induction and synchronous motor drives → Torque depends only on the slip frequency*, Worked example 6, which is this question. V and f both fall by 20 %, so V/f and (with no stator impedance) the flux stay the same; the same torque then needs the same slip speed in rpm.
+', solution_md = '**Answer: (B) 760.**
 
-1. At 50 Hz: $N_s = 1000$ rpm, slip speed $= 1000 - 960 = 40$ rpm.
-2. At 40 Hz: $N_s = 120 \times 40/6 = 800$ rpm.
-3. Constant torque: $N = 800 - 40 = 760$ rpm.
+### The idea
+V/f the same: flux the same. Same torque: the same slip **in rpm**, not in percent.
 
-**Trap:** keeping the slip at 4 % gives 768 rpm.
+### This question
+$1000-960 = 40$; $800-40 = 760$. Option **(B)**.
 
-**Answer: 760.** *(Our solution.)*
+### Why not the others
+- **(C) 768** 4% again. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**V/f control: the curve slides, parallel.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 760, nat_max = 760, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2023-48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '48', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -36879,15 +38167,21 @@ Neglect stator resistance and core and rotational losses of the motor. The motor
 $R_r'' = 1\ \Omega$, $X_s = X_r'' = 2\ \Omega$
 
 Stator resistance, magnetizing reactance and core loss of the motor are neglected. The motor is run with constant V/f control from a drive. For maximum starting torque, the voltage and frequency output, respectively, from the drive, is closest to,
-', '**Idea used:** see *Induction and synchronous motor drives → Maximum torque at starting*, Worked example 8, which is this question. For the torque peak at standstill the total leakage reactance at the running frequency must equal $R_r''$.
+', '**Answer: (C) 100 V and 12.5 Hz.**
 
-1. Total reactance at 50 Hz: $2 + 2 = 4\ \Omega$; at frequency $f$ it is $4k$, $k = f/50$.
-2. $4k = 1$, so $k = 0.25$.
-3. $f = 12.5$ Hz and $V = 0.25 \times 400 = 100$ V.
+### The idea
+Peak torque at standstill: total reactance = rotor resistance: from 4 Ω down to 1.
 
-**Trap:** 200 V and 25 Hz counts only one of the two reactances.
+### This question
+A quarter: 12.5 Hz, 100 V. Option **(C)**.
 
-**Answer: (C) 100 V and 12.5 Hz.** *(Our solution.)*
+### Why not the others
+- **(B)** one reactance only. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**Same question as GATE 2008 Q60, new numbers.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2025-45', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 3-phase, 400 V, 4 pole, 50 Hz star connected induction motor has the following parameters referred to the stator: $Rr'' = 1\ \Omega$, $Xs = Xr'' = 2\...'), stem_md = 'A 3-phase, 400 V, 4 pole, 50 Hz star connected induction motor has the following parameters referred to the stator:
@@ -36895,15 +38189,21 @@ Stator resistance, magnetizing reactance and core loss of the motor are neglecte
 $R_r'' = 1\ \Omega$, $X_s = X_r'' = 2\ \Omega$
 
 Stator resistance, magnetizing reactance and core loss of the motor are neglected. The motor is run with constant V/f control from a drive. For maximum starting torque, the voltage and frequency output, respectively, from the drive, is closest to,
-', solution_md = '**Idea used:** see *Induction and synchronous motor drives → Maximum torque at starting*, Worked example 8, which is this question. For the torque peak at standstill the total leakage reactance at the running frequency must equal $R_r''$.
+', solution_md = '**Answer: (C) 100 V and 12.5 Hz.**
 
-1. Total reactance at 50 Hz: $2 + 2 = 4\ \Omega$; at frequency $f$ it is $4k$, $k = f/50$.
-2. $4k = 1$, so $k = 0.25$.
-3. $f = 12.5$ Hz and $V = 0.25 \times 400 = 100$ V.
+### The idea
+Peak torque at standstill: total reactance = rotor resistance: from 4 Ω down to 1.
 
-**Trap:** 200 V and 25 Hz counts only one of the two reactances.
+### This question
+A quarter: 12.5 Hz, 100 V. Option **(C)**.
 
-**Answer: (C) 100 V and 12.5 Hz.** *(Our solution.)*
+### Why not the others
+- **(B)** one reactance only. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**Same question as GATE 2008 Q60, new numbers.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '45', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
