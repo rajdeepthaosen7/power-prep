@@ -7411,25 +7411,55 @@ $a \le \tfrac{1}{3\sqrt3}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The eigen-values of the matrix $\begin{bmatrix} a & 1 \\ a & 1 \end{bmatrix}$ are', 'The eigen-values of the matrix $\begin{bmatrix} a & 1 \\ a & 1 \end{bmatrix}$ are
-', '**Idea:** for a 2×2 matrix, sum of eigenvalues = trace and product = determinant.
+', '**Answer: (A) $(a+1),\ 0$.**
 
-**Steps:**
-- Trace $= a + 1$. Determinant $= a \cdot 1 - 1 \cdot a = 0$.
-- Product 0 means one eigenvalue is 0; then the other is the whole trace, $a + 1$.
-- So the eigenvalues are $(a+1)$ and $0$ **(A)**.
+### The idea
+For a 2×2 matrix you need no long equation. Two facts are enough: the eigenvalues **add** to the trace (sum of the diagonal) and **multiply** to the determinant.
 
-**Trap:** the two rows are equal, so the matrix is singular, which is why one eigenvalue must be 0; (D) forgets the trace.
+### This question, step by step
+1. Both rows are equal → determinant 0 → one eigenvalue is **0**.
+2. Trace $= a+1$ → the other is $a+1-0 = a+1$.
+
+Option **(A)**.
+
+### Why not the others
+All have a 0, so the trace decides:
+- **(B)** adds to $a$: it forgets the 1 on the diagonal.
+- **(C)** adds to $a-1$. **(D)** adds to 0.
+
+Test with $a = 1$: $\begin{bmatrix}1&1\\1&1\end{bmatrix}$ has 2 and 0 ✓
+
+```remember
+**Sum = trace, product = determinant.** Two equal rows (or in proportion) → an eigenvalue 0 → singular.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q63.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1994-1-13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The eigen-values of the matrix $\begin{bmatrix} a & 1 \\ a & 1 \end{bmatrix}$ are'), stem_md = 'The eigen-values of the matrix $\begin{bmatrix} a & 1 \\ a & 1 \end{bmatrix}$ are
-', solution_md = '**Idea:** for a 2×2 matrix, sum of eigenvalues = trace and product = determinant.
+', solution_md = '**Answer: (A) $(a+1),\ 0$.**
 
-**Steps:**
-- Trace $= a + 1$. Determinant $= a \cdot 1 - 1 \cdot a = 0$.
-- Product 0 means one eigenvalue is 0; then the other is the whole trace, $a + 1$.
-- So the eigenvalues are $(a+1)$ and $0$ **(A)**.
+### The idea
+For a 2×2 matrix you need no long equation. Two facts are enough: the eigenvalues **add** to the trace (sum of the diagonal) and **multiply** to the determinant.
 
-**Trap:** the two rows are equal, so the matrix is singular, which is why one eigenvalue must be 0; (D) forgets the trace.
+### This question, step by step
+1. Both rows are equal → determinant 0 → one eigenvalue is **0**.
+2. Trace $= a+1$ → the other is $a+1-0 = a+1$.
+
+Option **(A)**.
+
+### Why not the others
+All have a 0, so the trace decides:
+- **(B)** adds to $a$: it forgets the 1 on the diagonal.
+- **(C)** adds to $a-1$. **(D)** adds to 0.
+
+Test with $a = 1$: $\begin{bmatrix}1&1\\1&1\end{bmatrix}$ has 2 and 0 ✓
+
+```remember
+**Sum = trace, product = determinant.** Two equal rows (or in proportion) → an eigenvalue 0 → singular.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q63.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1994-1-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '1.13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8058,31 +8088,55 @@ Answer: **A, B and D**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'If $A = \begin{bmatrix} 1 & 3 \\ 4 & 2 \end{bmatrix}$, then', 'If $A = \begin{bmatrix} 1 & 3 \\ 4 & 2 \end{bmatrix}$, then
-', '**Idea:** Cayley-Hamilton: every square matrix satisfies its own characteristic equation. Use it to bring any power of $A$ down to $aA + bI$.
+', '**Answer: (B) $A^3 = 19A + 30I$.**
 
-**Steps:**
-1. Characteristic equation: $\lambda^2 - (\text{trace})\lambda + \det = 0$. Trace $= 3$, $\det = 2 - 12 = -10$. So $\lambda^2 - 3\lambda - 10 = 0$.
-2. Cayley-Hamilton: $A^2 = 3A + 10I$. So (A), with $4A$, is wrong.
-3. $A^3 = A \cdot A^2 = 3A^2 + 10A = 3(3A + 10I) + 10A = 19A + 30I$. That is (B).
-4. $A^4 = A \cdot A^3 = 19A^2 + 30A = 19(3A + 10I) + 30A = 87A + 190I$. So (C), with $86A + 180I$, is wrong, and so is (D).
+### The idea
+**Cayley-Hamilton**: a matrix obeys its own characteristic equation. So $A^2$ can always be written with $A$ and $I$. And then $A^3$, $A^4$ too, by going up one step at a time.
 
-**Answer: (B).**
+```formula
+$$\lambda^2-(\text{trace})\lambda+\det = 0$$
+```
 
-**Trap:** the trace is the sum of the main diagonal only ($1 + 2 = 3$), and the determinant is $1 \times 2 - 3 \times 4 = -10$. A slip in either gives the wrong (A).
+### This question, step by step
+1. Trace $1+2 = 3$, determinant $2-12 = -10$. So $A^2 = 3A+10I$.
+2. $A^3 = A\cdot A^2 = 3A^2+10A = 3(3A+10I)+10A = 19A+30I$ ✓ Option **(B)**.
+3. $A^4 = 19A^2+30A = 19(3A+10I)+30A = 87A+190I$.
+
+### Why not the others
+- **(A)** has $4A$ in place of $3A$. **(C)** has 86 and 180 in place of 87 and 190. The traps: very near on purpose.
+- **(D)** falls with them.
+
+```remember
+**Replace $A^2$ each time it comes.** Quick check with one entry: top left of $A^2$ is $1+12 = 13$, and $3\times1+10 = 13$ ✓
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q27.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-27', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If $A = \begin{bmatrix} 1 & 3 \\ 4 & 2 \end{bmatrix}$, then'), stem_md = 'If $A = \begin{bmatrix} 1 & 3 \\ 4 & 2 \end{bmatrix}$, then
-', solution_md = '**Idea:** Cayley-Hamilton: every square matrix satisfies its own characteristic equation. Use it to bring any power of $A$ down to $aA + bI$.
+', solution_md = '**Answer: (B) $A^3 = 19A + 30I$.**
 
-**Steps:**
-1. Characteristic equation: $\lambda^2 - (\text{trace})\lambda + \det = 0$. Trace $= 3$, $\det = 2 - 12 = -10$. So $\lambda^2 - 3\lambda - 10 = 0$.
-2. Cayley-Hamilton: $A^2 = 3A + 10I$. So (A), with $4A$, is wrong.
-3. $A^3 = A \cdot A^2 = 3A^2 + 10A = 3(3A + 10I) + 10A = 19A + 30I$. That is (B).
-4. $A^4 = A \cdot A^3 = 19A^2 + 30A = 19(3A + 10I) + 30A = 87A + 190I$. So (C), with $86A + 180I$, is wrong, and so is (D).
+### The idea
+**Cayley-Hamilton**: a matrix obeys its own characteristic equation. So $A^2$ can always be written with $A$ and $I$. And then $A^3$, $A^4$ too, by going up one step at a time.
 
-**Answer: (B).**
+```formula
+$$\lambda^2-(\text{trace})\lambda+\det = 0$$
+```
 
-**Trap:** the trace is the sum of the main diagonal only ($1 + 2 = 3$), and the determinant is $1 \times 2 - 3 \times 4 = -10$. A slip in either gives the wrong (A).
+### This question, step by step
+1. Trace $1+2 = 3$, determinant $2-12 = -10$. So $A^2 = 3A+10I$.
+2. $A^3 = A\cdot A^2 = 3A^2+10A = 3(3A+10I)+10A = 19A+30I$ ✓ Option **(B)**.
+3. $A^4 = 19A^2+30A = 19(3A+10I)+30A = 87A+190I$.
+
+### Why not the others
+- **(A)** has $4A$ in place of $3A$. **(C)** has 86 and 180 in place of 87 and 190. The traps: very near on purpose.
+- **(D)** falls with them.
+
+```remember
+**Replace $A^2$ each time it comes.** Quick check with one entry: top left of $A^2$ is $1+12 = 13$, and $3\times1+10 = 13$ ✓
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q27.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '27', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8112,17 +8166,29 @@ Answer: **A, B and D**.
 $$\begin{bmatrix} 8 & x & 0 \\ 4 & 0 & 2 \\ 12 & 6 & 0 \end{bmatrix}$$
 
 will become singular?
-', '**Idea:** a matrix is singular when its determinant is zero.
+', '**Answer: (A) 4.**
 
-**Steps:** expand along the first row.
-1. $8\,(0 \cdot 0 - 2 \cdot 6) = 8(-12) = -96$.
-2. $-x\,(4 \cdot 0 - 2 \cdot 12) = -x(-24) = 24x$.
-3. The third term has 0 in front, so it is 0.
-4. $\det = -96 + 24x = 0$ gives $x = 4$ **(A)**.
+### The idea
+A matrix is **singular** if its determinant is zero. Then one row can be made out of the others, and the matrix cannot be inverted.
 
-**Quick check:** put $x = 4$ back: $-96 + 24 \times 4 = 0$.
+### This question, step by step
+Take the line with the most zeros: the third **column**, $(0, 2, 0)$. Only the 2 counts. It stands in row 2, column 3: sign minus.
 
-**Trap:** sign of the middle term: the cofactor pattern is $+,-,+$ along a row.
+$$\det = -2\begin{vmatrix}8&x\\12&6\end{vmatrix} = -2(48-12x)$$
+
+Zero when $12x = 48$, so $x = 4$. Option **(A)**.
+
+**Check:** rows 1 and 3 are then $(8, 4, 0)$ and $(12, 6, 0)$: the third is 1.5 times the first ✓
+
+### Why not the others
+- **(B) 6** and **(C) 8** copy numbers from the matrix.
+- **(D)** is not needed.
+
+```remember
+**Go along the row or column with the most zeros.** Even quicker: with a zero at the end of rows 1 and 3, they must be in proportion: $\frac{8}{12} = \frac x6$.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q28.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-28', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For which value of $x$, the matrix $$\begin{bmatrix} 8 & x & 0 \\ 4 & 0 & 2 \\ 12 & 6 & 0 \end{bmatrix}$$ will become singular?'), stem_md = 'For which value of $x$, the matrix
@@ -8130,17 +8196,29 @@ will become singular?
 $$\begin{bmatrix} 8 & x & 0 \\ 4 & 0 & 2 \\ 12 & 6 & 0 \end{bmatrix}$$
 
 will become singular?
-', solution_md = '**Idea:** a matrix is singular when its determinant is zero.
+', solution_md = '**Answer: (A) 4.**
 
-**Steps:** expand along the first row.
-1. $8\,(0 \cdot 0 - 2 \cdot 6) = 8(-12) = -96$.
-2. $-x\,(4 \cdot 0 - 2 \cdot 12) = -x(-24) = 24x$.
-3. The third term has 0 in front, so it is 0.
-4. $\det = -96 + 24x = 0$ gives $x = 4$ **(A)**.
+### The idea
+A matrix is **singular** if its determinant is zero. Then one row can be made out of the others, and the matrix cannot be inverted.
 
-**Quick check:** put $x = 4$ back: $-96 + 24 \times 4 = 0$.
+### This question, step by step
+Take the line with the most zeros: the third **column**, $(0, 2, 0)$. Only the 2 counts. It stands in row 2, column 3: sign minus.
 
-**Trap:** sign of the middle term: the cofactor pattern is $+,-,+$ along a row.
+$$\det = -2\begin{vmatrix}8&x\\12&6\end{vmatrix} = -2(48-12x)$$
+
+Zero when $12x = 48$, so $x = 4$. Option **(A)**.
+
+**Check:** rows 1 and 3 are then $(8, 4, 0)$ and $(12, 6, 0)$: the third is 1.5 times the first ✓
+
+### Why not the others
+- **(B) 6** and **(C) 8** copy numbers from the matrix.
+- **(D)** is not needed.
+
+```remember
+**Go along the row or column with the most zeros.** Even quicker: with a zero at the end of rows 1 and 3, they must be in proportion: $\frac{8}{12} = \frac x6$.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q28.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '28', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -10069,17 +10147,28 @@ Official key: 1.
 $$\int_{-\pi/4}^{\pi/4} x^3 \sin^4(x)\,dx$$
 
 is
-', '**Idea:** over limits $-a$ to $a$, an **odd** function integrates to zero.
+', '**Answer: (D) None of the above.**
 
-**Steps:**
-1. $x^3$ is odd: $(-x)^3 = -x^3$.
-2. $\sin^4 x$ is even: $\sin^4(-x) = (-\sin x)^4 = \sin^4 x$.
-3. Odd × even = odd. So the integral from $-\pi/4$ to $\pi/4$ is **0**.
-4. 0 is not among (A), (B), (C), so the answer is **(D) None of the above**.
+### The idea
+Look at the limits first: from $-\frac\pi4$ to $+\frac\pi4$, the same to both sides. Then ask: is the function **odd**? For an odd function the left side is the right side turned upside down. The two areas cancel: zero.
 
-**Official key:** the provisional key gives (B) 4. That cannot be right: the curve is the same size above and below the axis on the two sides, so the areas cancel to 0.
+### This question, step by step
+1. $x^3$: odd. $\sin^4x$: even (the fourth power kills the sign).
+2. odd × even = **odd**.
+3. The integral is **0**. It is not in the list, so option **(D)**.
 
-**Also remember:** odd × odd = even, even × even = even, odd × even = odd. Check this before doing any integration.
+```watchout
+APSC''s provisional key gives (B) 4. That cannot be: in this range $x^3\sin^4x$ is never larger than 0.12, so even the area of one side is tiny. The portal keeps (D).
+```
+
+### Why not the others
+(A) and (C) are also far too large for such a small function.
+
+```remember
+Limits $-a$ to $a$: **odd → 0, even → twice the right half.** odd × odd = even, odd × even = odd (like minus and plus).
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q29.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'apdcl-2023-29', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The value of $$\int{-\pi/4}^{\pi/4} x^3 \sin^4(x)\,dx$$ is'), stem_md = 'The value of
@@ -10087,17 +10176,28 @@ is
 $$\int_{-\pi/4}^{\pi/4} x^3 \sin^4(x)\,dx$$
 
 is
-', solution_md = '**Idea:** over limits $-a$ to $a$, an **odd** function integrates to zero.
+', solution_md = '**Answer: (D) None of the above.**
 
-**Steps:**
-1. $x^3$ is odd: $(-x)^3 = -x^3$.
-2. $\sin^4 x$ is even: $\sin^4(-x) = (-\sin x)^4 = \sin^4 x$.
-3. Odd × even = odd. So the integral from $-\pi/4$ to $\pi/4$ is **0**.
-4. 0 is not among (A), (B), (C), so the answer is **(D) None of the above**.
+### The idea
+Look at the limits first: from $-\frac\pi4$ to $+\frac\pi4$, the same to both sides. Then ask: is the function **odd**? For an odd function the left side is the right side turned upside down. The two areas cancel: zero.
 
-**Official key:** the provisional key gives (B) 4. That cannot be right: the curve is the same size above and below the axis on the two sides, so the areas cancel to 0.
+### This question, step by step
+1. $x^3$: odd. $\sin^4x$: even (the fourth power kills the sign).
+2. odd × even = **odd**.
+3. The integral is **0**. It is not in the list, so option **(D)**.
 
-**Also remember:** odd × odd = even, even × even = even, odd × even = odd. Check this before doing any integration.
+```watchout
+APSC''s provisional key gives (B) 4. That cannot be: in this range $x^3\sin^4x$ is never larger than 0.12, so even the area of one side is tiny. The portal keeps (D).
+```
+
+### Why not the others
+(A) and (C) are also far too large for such a small function.
+
+```remember
+Limits $-a$ to $a$: **odd → 0, even → twice the right half.** odd × odd = even, odd × even = odd (like minus and plus).
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q29.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'apdcl-2023-29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '29', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -10123,27 +10223,53 @@ is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'If $u = x^2 + y^2$, where $x = at^2$ and $y = 2at$, then $\dfrac{du}{dt}$ is equal to', 'If $u = x^2 + y^2$, where $x = at^2$ and $y = 2at$, then $\dfrac{du}{dt}$ is equal to
-', '**Idea:** chain rule, $\dfrac{du}{dt} = \dfrac{\partial u}{\partial x}\dfrac{dx}{dt} + \dfrac{\partial u}{\partial y}\dfrac{dy}{dt}$. Or simply put $x$ and $y$ in first.
+', '**Answer: (D) $4a^2t(t^2 + 2)$.**
 
-**Steps:**
-1. $u = (at^2)^2 + (2at)^2 = a^2t^4 + 4a^2t^2$.
-2. $\dfrac{du}{dt} = 4a^2t^3 + 8a^2t = 4a^2t(t^2 + 2)$ **(D)**.
+### The idea
+$x$ and $y$ are both made of $t$. So put them in at once. Then only one letter is left, and it is a simple derivative.
 
-**Check by the chain rule:** $2x \cdot 2at + 2y \cdot 2a = 2at^2 \cdot 2at + 4at \cdot 2a = 4a^2t^3 + 8a^2t$. Same.
+### This question, step by step
+1. $u = (at^2)^2+(2at)^2 = a^2t^4+4a^2t^2$
+2. $\dfrac{du}{dt} = 4a^2t^3+8a^2t$
+3. $= 4a^2t(t^2+2)$. Option **(D)**.
 
-**Trap:** (C) is only $\dfrac{\partial u}{\partial x} + \dfrac{\partial u}{\partial y}$, without the $\dfrac{dx}{dt}$ and $\dfrac{dy}{dt}$ factors.
+**By the chain rule:** $2x\cdot2at+2y\cdot2a = 4a^2t^3+8a^2t$ ✓
+
+### Why not the others
+- **(C) $2x+2y$** adds the partial derivatives and forgets $\frac{dx}{dt}$ and $\frac{dy}{dt}$. The great trap.
+- **(A)** has the wrong size: $u$ holds $a^2$, so the result must too.
+- **(B) 0** would mean that $u$ does not change.
+
+```remember
+**Put in first, then derive**, if it is short. Check by powers: $a$ must be squared, the highest power of $t$ must be 3.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q32.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-32', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If $u = x^2 + y^2$, where $x = at^2$ and $y = 2at$, then $\dfrac{du}{dt}$ is equal to'), stem_md = 'If $u = x^2 + y^2$, where $x = at^2$ and $y = 2at$, then $\dfrac{du}{dt}$ is equal to
-', solution_md = '**Idea:** chain rule, $\dfrac{du}{dt} = \dfrac{\partial u}{\partial x}\dfrac{dx}{dt} + \dfrac{\partial u}{\partial y}\dfrac{dy}{dt}$. Or simply put $x$ and $y$ in first.
+', solution_md = '**Answer: (D) $4a^2t(t^2 + 2)$.**
 
-**Steps:**
-1. $u = (at^2)^2 + (2at)^2 = a^2t^4 + 4a^2t^2$.
-2. $\dfrac{du}{dt} = 4a^2t^3 + 8a^2t = 4a^2t(t^2 + 2)$ **(D)**.
+### The idea
+$x$ and $y$ are both made of $t$. So put them in at once. Then only one letter is left, and it is a simple derivative.
 
-**Check by the chain rule:** $2x \cdot 2at + 2y \cdot 2a = 2at^2 \cdot 2at + 4at \cdot 2a = 4a^2t^3 + 8a^2t$. Same.
+### This question, step by step
+1. $u = (at^2)^2+(2at)^2 = a^2t^4+4a^2t^2$
+2. $\dfrac{du}{dt} = 4a^2t^3+8a^2t$
+3. $= 4a^2t(t^2+2)$. Option **(D)**.
 
-**Trap:** (C) is only $\dfrac{\partial u}{\partial x} + \dfrac{\partial u}{\partial y}$, without the $\dfrac{dx}{dt}$ and $\dfrac{dy}{dt}$ factors.
+**By the chain rule:** $2x\cdot2at+2y\cdot2a = 4a^2t^3+8a^2t$ ✓
+
+### Why not the others
+- **(C) $2x+2y$** adds the partial derivatives and forgets $\frac{dx}{dt}$ and $\frac{dy}{dt}$. The great trap.
+- **(A)** has the wrong size: $u$ holds $a^2$, so the result must too.
+- **(B) 0** would mean that $u$ does not change.
+
+```remember
+**Put in first, then derive**, if it is short. Check by powers: $a$ must be squared, the highest power of $t$ must be 3.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q32.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '32', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -11585,29 +11711,53 @@ Which of the following statements is true?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A box contains 5 black and 5 red balls. Two balls are picked from the box at random one after another without replacement. The probability that both the...', 'A box contains 5 black and 5 red balls. Two balls are picked from the box at random one after another without replacement. The probability that both the balls are red is
-', '**Idea:** without replacement, the second draw has one ball fewer, so multiply the two chances.
+', '**Answer: (A) $\dfrac{2}{9}$.**
 
-**Steps:**
-1. First ball red: $\dfrac{5}{10}$.
-2. Second ball red, given the first was red: 4 red left out of 9, so $\dfrac{4}{9}$.
-3. Both red: $\dfrac{5}{10} \times \dfrac{4}{9} = \dfrac{20}{90} = \dfrac{2}{9}$ **(A)**.
+### The idea
+*Without replacement*: the first ball is gone. For the second draw there is one ball less, and one red less. So the second chance is a bit smaller than the first.
 
-**Check by counting:** $\dfrac{^5C_2}{^{10}C_2} = \dfrac{10}{45} = \dfrac{2}{9}$.
+### This question, step by step
+1. First red: $\dfrac{5}{10}$
+2. Second red: $\dfrac49$
+3. Both: $\dfrac5{10}\times\dfrac49 = \dfrac29$. Option **(A)**.
 
-**Trap:** (B) $= \frac12 \times \frac12$ is the answer **with** replacement.
+**Check:** $^5C_2 / ^{10}C_2 = \dfrac{10}{45} = \dfrac29$ ✓
+
+### Why not the others
+- **(B) $\dfrac14$** is with replacement: $\frac12\times\frac12$. The great trap.
+- **(C) $\dfrac12$** is the first draw alone.
+- **(D)** no. The right value must be a little **below** $\frac14$: 0.222 ✓
+
+```remember
+**And → multiply. No replacement → count down** above and below. One of each colour: $1-2\times\frac29 = \frac59$.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q35.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-35', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A box contains 5 black and 5 red balls. Two balls are picked from the box at random one after another without replacement. The probability that both the...'), stem_md = 'A box contains 5 black and 5 red balls. Two balls are picked from the box at random one after another without replacement. The probability that both the balls are red is
-', solution_md = '**Idea:** without replacement, the second draw has one ball fewer, so multiply the two chances.
+', solution_md = '**Answer: (A) $\dfrac{2}{9}$.**
 
-**Steps:**
-1. First ball red: $\dfrac{5}{10}$.
-2. Second ball red, given the first was red: 4 red left out of 9, so $\dfrac{4}{9}$.
-3. Both red: $\dfrac{5}{10} \times \dfrac{4}{9} = \dfrac{20}{90} = \dfrac{2}{9}$ **(A)**.
+### The idea
+*Without replacement*: the first ball is gone. For the second draw there is one ball less, and one red less. So the second chance is a bit smaller than the first.
 
-**Check by counting:** $\dfrac{^5C_2}{^{10}C_2} = \dfrac{10}{45} = \dfrac{2}{9}$.
+### This question, step by step
+1. First red: $\dfrac{5}{10}$
+2. Second red: $\dfrac49$
+3. Both: $\dfrac5{10}\times\dfrac49 = \dfrac29$. Option **(A)**.
 
-**Trap:** (B) $= \frac12 \times \frac12$ is the answer **with** replacement.
+**Check:** $^5C_2 / ^{10}C_2 = \dfrac{10}{45} = \dfrac29$ ✓
+
+### Why not the others
+- **(B) $\dfrac14$** is with replacement: $\frac12\times\frac12$. The great trap.
+- **(C) $\dfrac12$** is the first draw alone.
+- **(D)** no. The right value must be a little **below** $\frac14$: 0.222 ✓
+
+```remember
+**And → multiply. No replacement → count down** above and below. One of each colour: $1-2\times\frac29 = \frac59$.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q35.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '35', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -11633,29 +11783,61 @@ Which of the following statements is true?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The random inspection of LED bulbs at the output of an LED manufacturing unit of an industry shows 10% defective bulbs. Ten bulbs are picked at random from...', 'The random inspection of LED bulbs at the output of an LED manufacturing unit of an industry shows 10% defective bulbs. Ten bulbs are picked at random from the warehouse of the industry. Assuming binomial distribution, what is the probability that exactly 2 of the picked LED bulbs are defective?
-', '**Idea:** binomial: $P(X = r) = {^nC_r}\,p^r(1-p)^{n-r}$ with $n = 10$, $p = 0.1$, $r = 2$.
+', '**Answer: (C) 0.1937.**
 
-**Steps:**
-1. $^{10}C_2 = 45$.
-2. $p^2 = 0.01$, $(0.9)^8 = 0.4305$.
-3. $P = 45 \times 0.01 \times 0.4305 = 0.1937$ **(C)**.
+### The idea
+Ten bulbs, each is bad with chance 0.1. *Exactly 2 bad* means: 2 bad **and** 8 good. And there are many ways to choose which two are the bad ones.
 
-**Without a calculator:** $0.9^2 = 0.81$, $0.81^2 = 0.656$, $0.656^2 = 0.430$; then $0.45 \times 0.43 \approx 0.194$.
+```formula
+$$P(r) = {}^nC_r\,p^r(1-p)^{n-r}$$
+```
+Ways to choose × chance of the bad ones × chance of the good ones.
 
-**Trap:** (D) has the decimal point one place off; (A) swaps $p$ and $1 - p$.
+### This question, step by step
+1. Ways: $^{10}C_2 = \dfrac{10\times9}{2} = 45$
+2. Two bad: $0.1^2 = 0.01$
+3. Eight good: $0.9^8 = 0.43$ (square three times: 0.81, 0.656, 0.43)
+4. $45\times0.01\times0.43 = 0.194$. Option **(C)**.
+
+### Why not the others
+- **(D) 0.01937** is a slip of one decimal place. The trap: count the zeros.
+- **(A)** is about $^{10}C_2\times0.1^8\times0.9^2$: 8 bad and 2 good, exchanged.
+- **(B)** too large.
+
+```remember
+Sense check: the average is $np = 1$ bad bulb. So 0, 1 and 2 are common: 0.35, 0.39, **0.19**.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q36.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The random inspection of LED bulbs at the output of an LED manufacturing unit of an industry shows 10% defective bulbs. Ten bulbs are picked at random from...'), stem_md = 'The random inspection of LED bulbs at the output of an LED manufacturing unit of an industry shows 10% defective bulbs. Ten bulbs are picked at random from the warehouse of the industry. Assuming binomial distribution, what is the probability that exactly 2 of the picked LED bulbs are defective?
-', solution_md = '**Idea:** binomial: $P(X = r) = {^nC_r}\,p^r(1-p)^{n-r}$ with $n = 10$, $p = 0.1$, $r = 2$.
+', solution_md = '**Answer: (C) 0.1937.**
 
-**Steps:**
-1. $^{10}C_2 = 45$.
-2. $p^2 = 0.01$, $(0.9)^8 = 0.4305$.
-3. $P = 45 \times 0.01 \times 0.4305 = 0.1937$ **(C)**.
+### The idea
+Ten bulbs, each is bad with chance 0.1. *Exactly 2 bad* means: 2 bad **and** 8 good. And there are many ways to choose which two are the bad ones.
 
-**Without a calculator:** $0.9^2 = 0.81$, $0.81^2 = 0.656$, $0.656^2 = 0.430$; then $0.45 \times 0.43 \approx 0.194$.
+```formula
+$$P(r) = {}^nC_r\,p^r(1-p)^{n-r}$$
+```
+Ways to choose × chance of the bad ones × chance of the good ones.
 
-**Trap:** (D) has the decimal point one place off; (A) swaps $p$ and $1 - p$.
+### This question, step by step
+1. Ways: $^{10}C_2 = \dfrac{10\times9}{2} = 45$
+2. Two bad: $0.1^2 = 0.01$
+3. Eight good: $0.9^8 = 0.43$ (square three times: 0.81, 0.656, 0.43)
+4. $45\times0.01\times0.43 = 0.194$. Option **(C)**.
+
+### Why not the others
+- **(D) 0.01937** is a slip of one decimal place. The trap: count the zeros.
+- **(A)** is about $^{10}C_2\times0.1^8\times0.9^2$: 8 bad and 2 good, exchanged.
+- **(B)** too large.
+
+```remember
+Sense check: the average is $np = 1$ bad bulb. So 0, 1 and 2 are common: 0.35, 0.39, **0.19**.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q36.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '36', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -12751,18 +12933,28 @@ is __________ (up to 2 decimal places).
 $$I = \int_C (2z\,dx + 2y\,dy + 2x\,dz)$$
 
 where $x$, $y$, $z$ are real and let $C$ be the straight-line segment from point $A: (0, 2, 1)$ to point $B: (4, 1, -1)$. The value of line integral $I$ is
-', '**Idea:** write the straight line with one parameter $t$ (0 at A, 1 at B), turn everything into $t$, and integrate.
+', '**Answer: (C) −11.**
 
-**Steps:**
-1. Line: $x = 4t$, $y = 2 - t$, $z = 1 - 2t$. So $dx = 4\,dt$, $dy = -dt$, $dz = -2\,dt$.
-2. $2z\,dx = 2(1 - 2t)(4)\,dt = (8 - 16t)\,dt$.
-3. $2y\,dy = 2(2 - t)(-1)\,dt = (-4 + 2t)\,dt$.
-4. $2x\,dz = 2(4t)(-2)\,dt = -16t\,dt$.
-5. Sum: $(4 - 30t)\,dt$. $\int_0^1 (4 - 30t)\,dt = 4 - 15 = -11$ **(C)**.
+### The idea
+Look for a shortcut before you compute: is the bracket the total change of something? $2z\,dx+2x\,dz$ is the change of $2xz$ (product rule). And $2y\,dy$ is the change of $y^2$. So everything is the change of $\phi = 2xz+y^2$. Then the way does not matter, only the two ends.
 
-**Quicker way:** this field is a gradient. $2z\,dx + 2x\,dz = d(2xz)$ and $2y\,dy = d(y^2)$, so $I = [2xz + y^2]_A^B = (2 \cdot 4 \cdot (-1) + 1) - (0 + 4) = -7 - 4 = -11$. The path does not even matter.
+### This question, step by step
+1. At $B(4, 1, -1)$: $2\times4\times(-1)+1 = -7$
+2. At $A(0, 2, 1)$: $0+4 = 4$
+3. $-7-4 = -11$. Option **(C)**.
 
-**Trap:** forgetting the minus signs in $dy = -dt$ and $dz = -2\,dt$ gives a positive answer, which is not an option.
+**The long way** agrees: $x = 4t$, $y = 2-t$, $z = 1-2t$ give $\int_0^1(4-30t)\,dt = 4-15 = -11$ ✓
+
+### Why not the others
+- **(D) −8** takes only $2xz$ and forgets the $y$.
+- **(A) 0** is for a **closed** way. The trap.
+- **(B) −13** a slip of sign.
+
+```remember
+**End minus start.** Sign of a shortcut: the factor at $dx$ holds $z$ and the factor at $dz$ holds $x$, with the same number. Then the curl is zero.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q30.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $$I = \intC (2z\,dx + 2y\,dy + 2x\,dz)$$ where $x$, $y$, $z$ are real and let $C$ be the straight-line segment from point $A: (0, 2, 1)$ to point $B:...'), stem_md = 'Let
@@ -12770,18 +12962,28 @@ where $x$, $y$, $z$ are real and let $C$ be the straight-line segment from point
 $$I = \int_C (2z\,dx + 2y\,dy + 2x\,dz)$$
 
 where $x$, $y$, $z$ are real and let $C$ be the straight-line segment from point $A: (0, 2, 1)$ to point $B: (4, 1, -1)$. The value of line integral $I$ is
-', solution_md = '**Idea:** write the straight line with one parameter $t$ (0 at A, 1 at B), turn everything into $t$, and integrate.
+', solution_md = '**Answer: (C) −11.**
 
-**Steps:**
-1. Line: $x = 4t$, $y = 2 - t$, $z = 1 - 2t$. So $dx = 4\,dt$, $dy = -dt$, $dz = -2\,dt$.
-2. $2z\,dx = 2(1 - 2t)(4)\,dt = (8 - 16t)\,dt$.
-3. $2y\,dy = 2(2 - t)(-1)\,dt = (-4 + 2t)\,dt$.
-4. $2x\,dz = 2(4t)(-2)\,dt = -16t\,dt$.
-5. Sum: $(4 - 30t)\,dt$. $\int_0^1 (4 - 30t)\,dt = 4 - 15 = -11$ **(C)**.
+### The idea
+Look for a shortcut before you compute: is the bracket the total change of something? $2z\,dx+2x\,dz$ is the change of $2xz$ (product rule). And $2y\,dy$ is the change of $y^2$. So everything is the change of $\phi = 2xz+y^2$. Then the way does not matter, only the two ends.
 
-**Quicker way:** this field is a gradient. $2z\,dx + 2x\,dz = d(2xz)$ and $2y\,dy = d(y^2)$, so $I = [2xz + y^2]_A^B = (2 \cdot 4 \cdot (-1) + 1) - (0 + 4) = -7 - 4 = -11$. The path does not even matter.
+### This question, step by step
+1. At $B(4, 1, -1)$: $2\times4\times(-1)+1 = -7$
+2. At $A(0, 2, 1)$: $0+4 = 4$
+3. $-7-4 = -11$. Option **(C)**.
 
-**Trap:** forgetting the minus signs in $dy = -dt$ and $dz = -2\,dt$ gives a positive answer, which is not an option.
+**The long way** agrees: $x = 4t$, $y = 2-t$, $z = 1-2t$ give $\int_0^1(4-30t)\,dt = 4-15 = -11$ ✓
+
+### Why not the others
+- **(D) −8** takes only $2xz$ and forgets the $y$.
+- **(A) 0** is for a **closed** way. The trap.
+- **(B) −13** a slip of sign.
+
+```remember
+**End minus start.** Sign of a shortcut: the factor at $dx$ holds $z$ and the factor at $dz$ holds $x$, with the same number. Then the curl is zero.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q30.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '30', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -13970,27 +14172,51 @@ Note: $z$ is a complex variable and $i = \sqrt{-1}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'If $f$ and $g$ are analytic functions, then', 'If $f$ and $g$ are analytic functions, then
-', '**Idea:** sums, products and quotients of analytic functions are analytic, just like in ordinary calculus, except where you would divide by zero.
+', '**Answer: (B) $\dfrac{f}{g}$ is analytic, whenever $g(x) \neq 0$.**
 
-**Steps:**
-1. $f/g$ has a derivative by the quotient rule, $\dfrac{f''g - fg''}{g^2}$, at every point where $g \neq 0$.
-2. Where $g = 0$, $f/g$ is not even defined, so it cannot be analytic there. So the answer is **(B)**.
+### The idea
+*Analytic* = it has a derivative, smoothly, at the point and all around it. Adding, multiplying and dividing such functions gives such functions again. Only one thing is forbidden, as in school: dividing by **zero**.
 
-**Trap:** (C) puts the condition on the top. $f = 0$ does no harm: $0/g = 0$ is fine.
+```formula
+$$\left(\frac fg\right)'' = \frac{f''g-fg''}{g^2}\qquad\text{exists where } g\neq0$$
+```
 
-**Also remember:** the points where $g = 0$ are exactly the poles of $f/g$, which is where residues come in.
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) always**: counter-example $f = 1$, $g = z$: $\dfrac1z$ breaks at $z = 0$. *Always* is a warning word.
+- **(C) $f\neq0$** puts the condition on the top. The trap for the quick eye. A zero on top does no harm.
+
+```remember
+Where $g = 0$, there is a **pole** (or, if $f$ is zero as well, perhaps only a removable gap, as in $\frac{\sin z}{z}$).
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q33.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-33', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If $f$ and $g$ are analytic functions, then'), stem_md = 'If $f$ and $g$ are analytic functions, then
-', solution_md = '**Idea:** sums, products and quotients of analytic functions are analytic, just like in ordinary calculus, except where you would divide by zero.
+', solution_md = '**Answer: (B) $\dfrac{f}{g}$ is analytic, whenever $g(x) \neq 0$.**
 
-**Steps:**
-1. $f/g$ has a derivative by the quotient rule, $\dfrac{f''g - fg''}{g^2}$, at every point where $g \neq 0$.
-2. Where $g = 0$, $f/g$ is not even defined, so it cannot be analytic there. So the answer is **(B)**.
+### The idea
+*Analytic* = it has a derivative, smoothly, at the point and all around it. Adding, multiplying and dividing such functions gives such functions again. Only one thing is forbidden, as in school: dividing by **zero**.
 
-**Trap:** (C) puts the condition on the top. $f = 0$ does no harm: $0/g = 0$ is fine.
+```formula
+$$\left(\frac fg\right)'' = \frac{f''g-fg''}{g^2}\qquad\text{exists where } g\neq0$$
+```
 
-**Also remember:** the points where $g = 0$ are exactly the poles of $f/g$, which is where residues come in.
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) always**: counter-example $f = 1$, $g = z$: $\dfrac1z$ breaks at $z = 0$. *Always* is a warning word.
+- **(C) $f\neq0$** puts the condition on the top. The trap for the quick eye. A zero on top does no harm.
+
+```remember
+Where $g = 0$, there is a **pole** (or, if $f$ is zero as well, perhaps only a removable gap, as in $\frac{\sin z}{z}$).
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q33.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '33', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14020,14 +14246,25 @@ Note: $z$ is a complex variable and $i = \sqrt{-1}$
 $$f(z) = \frac{z^3}{(z-1)^4(z-2)(z-3)}$$
 
 at $z = 3$ is
-', '**Idea:** $z = 3$ is a simple pole, so the residue is $\lim_{z\to3}(z - 3)f(z)$: cover up the $(z - 3)$ and put $z = 3$ in the rest.
+', '**Answer: (C) $\dfrac{27}{16}$.**
 
-**Steps:**
-1. Residue $= \dfrac{z^3}{(z-1)^4(z-2)}\Big|_{z=3} = \dfrac{27}{2^4 \times 1} = \dfrac{27}{16}$ **(C)**.
+### The idea
+For a **simple** pole there is the cover-up rule: put your thumb on the bracket that becomes zero, and put the number into all the rest.
 
-**Trap:** (D) uses $(z - 1)^5$ or doubles the 16; only the factor $(z - 3)$ is removed, and $(3 - 1)^4 = 16$.
+### This question, step by step
+1. Cover $(z-3)$.
+2. Put $z = 3$: $\dfrac{3^3}{(3-1)^4(3-2)} = \dfrac{27}{16\times1}$. Option **(C)**.
 
-**Also remember:** the pole at $z = 1$ is of order 4, and its residue needs the third derivative. That is why the paper asks about the easy pole.
+### Why not the others
+- **(D) $\dfrac{27}{32}$** takes $2^5$. The trap: count the power, it is 4.
+- **(B) −8** is the residue at $z = 2$: $\dfrac{8}{1\times(-1)} = -8$. Asked was $z = 3$.
+- **(A)** no.
+
+```remember
+The residue at $z = 1$ (4th order) would need three derivatives. Trick: **all** residues with the one at infinity add to zero. The examiner chose $z = 3$ out of kindness.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q34.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-34', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The residue of $$f(z) = \frac{z^3}{(z-1)^4(z-2)(z-3)}$$ at $z = 3$ is'), stem_md = 'The residue of
@@ -14035,14 +14272,25 @@ at $z = 3$ is
 $$f(z) = \frac{z^3}{(z-1)^4(z-2)(z-3)}$$
 
 at $z = 3$ is
-', solution_md = '**Idea:** $z = 3$ is a simple pole, so the residue is $\lim_{z\to3}(z - 3)f(z)$: cover up the $(z - 3)$ and put $z = 3$ in the rest.
+', solution_md = '**Answer: (C) $\dfrac{27}{16}$.**
 
-**Steps:**
-1. Residue $= \dfrac{z^3}{(z-1)^4(z-2)}\Big|_{z=3} = \dfrac{27}{2^4 \times 1} = \dfrac{27}{16}$ **(C)**.
+### The idea
+For a **simple** pole there is the cover-up rule: put your thumb on the bracket that becomes zero, and put the number into all the rest.
 
-**Trap:** (D) uses $(z - 1)^5$ or doubles the 16; only the factor $(z - 3)$ is removed, and $(3 - 1)^4 = 16$.
+### This question, step by step
+1. Cover $(z-3)$.
+2. Put $z = 3$: $\dfrac{3^3}{(3-1)^4(3-2)} = \dfrac{27}{16\times1}$. Option **(C)**.
 
-**Also remember:** the pole at $z = 1$ is of order 4, and its residue needs the third derivative. That is why the paper asks about the easy pole.
+### Why not the others
+- **(D) $\dfrac{27}{32}$** takes $2^5$. The trap: count the power, it is 4.
+- **(B) −8** is the residue at $z = 2$: $\dfrac{8}{1\times(-1)} = -8$. Asked was $z = 3$.
+- **(A)** no.
+
+```remember
+The residue at $z = 1$ (4th order) would need three derivatives. Trick: **all** residues with the one at infinity add to zero. The examiner chose $z = 3$ out of kindness.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q34.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '34', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15026,13 +15274,25 @@ is known as
 $$\frac{d^2y}{dx^2} + 2\frac{dy}{dx} - 5y = 0$$
 
 in terms of arbitrary constants $K_1$ and $K_2$ is
-', '**Idea:** try $y = e^{mx}$. It gives the auxiliary equation $m^2 + 2m - 5 = 0$; two real roots give $y = K_1e^{m_1x} + K_2e^{m_2x}$.
+', '**Answer: (A) $K_1e^{(-1+\sqrt6)x} + K_2e^{(-1-\sqrt6)x}$.**
 
-**Steps:**
-1. $m = \dfrac{-2 \pm \sqrt{4 + 20}}{2} = \dfrac{-2 \pm \sqrt{24}}{2} = -1 \pm \sqrt6$.
-2. So $y = K_1e^{(-1+\sqrt6)x} + K_2e^{(-1-\sqrt6)x}$ **(A)**.
+### The idea
+Which function stays like itself when you derive it? $e^{mx}$: each derivative only brings an $m$ to the front. Put it in, and the differential equation becomes an ordinary quadratic.
 
-**Trap:** forgetting to divide by 2: $-2 \pm \sqrt{24}$ would lead towards (C) or (D). And $\sqrt{24}/2 = \sqrt6$, not $\sqrt8$.
+### This question, step by step
+1. $m^2+2m-5 = 0$
+2. $m = \dfrac{-2\pm\sqrt{4+20}}{2} = \dfrac{-2\pm2\sqrt6}{2} = -1\pm\sqrt6$
+3. Option **(A)**.
+
+### Why not the others
+- **(C) $-2\pm\sqrt6$** forgets to halve the 2. The great trap.
+- **(B)**, **(D)** with √8: a wrong discriminant.
+
+```remember
+**Sum of the roots = −(middle number) = −2.** (A) and (B): $-1-1 = -2$ ✓. (C), (D): −4 ✗. Product must be −5: $1-6 = -5$ ✓. The options decide themselves.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q31.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The general solution of the differential equation $$\frac{d^2y}{dx^2} + 2\frac{dy}{dx} - 5y = 0$$ in terms of arbitrary constants $K1$ and $K2$ is'), stem_md = 'The general solution of the differential equation
@@ -15040,13 +15300,25 @@ in terms of arbitrary constants $K_1$ and $K_2$ is
 $$\frac{d^2y}{dx^2} + 2\frac{dy}{dx} - 5y = 0$$
 
 in terms of arbitrary constants $K_1$ and $K_2$ is
-', solution_md = '**Idea:** try $y = e^{mx}$. It gives the auxiliary equation $m^2 + 2m - 5 = 0$; two real roots give $y = K_1e^{m_1x} + K_2e^{m_2x}$.
+', solution_md = '**Answer: (A) $K_1e^{(-1+\sqrt6)x} + K_2e^{(-1-\sqrt6)x}$.**
 
-**Steps:**
-1. $m = \dfrac{-2 \pm \sqrt{4 + 20}}{2} = \dfrac{-2 \pm \sqrt{24}}{2} = -1 \pm \sqrt6$.
-2. So $y = K_1e^{(-1+\sqrt6)x} + K_2e^{(-1-\sqrt6)x}$ **(A)**.
+### The idea
+Which function stays like itself when you derive it? $e^{mx}$: each derivative only brings an $m$ to the front. Put it in, and the differential equation becomes an ordinary quadratic.
 
-**Trap:** forgetting to divide by 2: $-2 \pm \sqrt{24}$ would lead towards (C) or (D). And $\sqrt{24}/2 = \sqrt6$, not $\sqrt8$.
+### This question, step by step
+1. $m^2+2m-5 = 0$
+2. $m = \dfrac{-2\pm\sqrt{4+20}}{2} = \dfrac{-2\pm2\sqrt6}{2} = -1\pm\sqrt6$
+3. Option **(A)**.
+
+### Why not the others
+- **(C) $-2\pm\sqrt6$** forgets to halve the 2. The great trap.
+- **(B)**, **(D)** with √8: a wrong discriminant.
+
+```remember
+**Sum of the roots = −(middle number) = −2.** (A) and (B): $-1-1 = -2$ ✓. (C), (D): −4 ✗. Product must be −5: $1-6 = -5$ ✓. The options decide themselves.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q31.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '31', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;

@@ -15726,15 +15726,51 @@ In wind-turbine design, the **tip speed** (the tip speed ratio $\lambda = \omega
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A steam power station needs space', 'A steam power station needs space
-', '**Idea:** a hydro station needs a dam, a reservoir and a catchment area: far more land than any thermal station. So a steam station needs less space than a hydro station of the same output **(C)**.
+', '**Answer: (C) less than that required by a hydropower station of same output.**
 
-**Why not the others:** diesel and gas turbine stations are compact, and a nuclear station needs little space for its output, so a steam station (coal yard, ash ponds, cooling towers) needs **more** than these.
+### The idea
+Think how much land each one needs.
+- **Hydro:** a dam, and behind it a lake of many square kilometres. The largest by far.
+- **Steam:** coal yard, ash pond, cooling towers. Large.
+- **Nuclear:** no coal yard, no ash. Small for its power.
+- **Diesel, gas turbine:** a hall. The smallest.
+
+### This question
+Steam less than hydro → option **(C)**.
+
+### Why not the others
+- **(A) diesel** and **(D) gas turbine** need less than steam.
+- **(B) atomic** also needs less. The trap: one thinks of the safety zone around it. But the plant itself is compact, since a few kg of uranium do the work of trainloads of coal.
+
+```remember
+Space: **hydro > steam > nuclear > diesel, gas**. Water for cooling: nuclear > steam. Time to build: hydro the longest, diesel the shortest.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q38.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-38', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A steam power station needs space'), stem_md = 'A steam power station needs space
-', solution_md = '**Idea:** a hydro station needs a dam, a reservoir and a catchment area: far more land than any thermal station. So a steam station needs less space than a hydro station of the same output **(C)**.
+', solution_md = '**Answer: (C) less than that required by a hydropower station of same output.**
 
-**Why not the others:** diesel and gas turbine stations are compact, and a nuclear station needs little space for its output, so a steam station (coal yard, ash ponds, cooling towers) needs **more** than these.
+### The idea
+Think how much land each one needs.
+- **Hydro:** a dam, and behind it a lake of many square kilometres. The largest by far.
+- **Steam:** coal yard, ash pond, cooling towers. Large.
+- **Nuclear:** no coal yard, no ash. Small for its power.
+- **Diesel, gas turbine:** a hall. The smallest.
+
+### This question
+Steam less than hydro → option **(C)**.
+
+### Why not the others
+- **(A) diesel** and **(D) gas turbine** need less than steam.
+- **(B) atomic** also needs less. The trap: one thinks of the safety zone around it. But the plant itself is compact, since a few kg of uranium do the work of trainloads of coal.
+
+```remember
+Space: **hydro > steam > nuclear > diesel, gas**. Water for cooling: nuclear > steam. Time to build: hydro the longest, diesel the shortest.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q38.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '38', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15935,11 +15971,45 @@ Furnace → superheater → reheater → **economizer** (water) → **air prehea
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Fibre-optic cables are used in power system applications mainly for', 'Fibre-optic cables are used in power system applications mainly for
-', '**Idea:** fibre-optic links (often inside the earth wire of a line, called OPGW) are immune to electrical noise, so they carry all the grid''s data: SCADA signals, protection signals and messages between stations, substations and load dispatch centres **(D)**.
+', '**Answer: (D) All of the above.**
+
+### The idea
+Near a 400 kV line there are strong fields. A telephone wire of copper would pick up noise there. A **glass fibre** carries **light**. No field can disturb light, and glass does not conduct, so no high voltage can come along it. And it carries a huge amount of data.
+
+So the grid uses it for everything that must be said: SCADA (reading and switching from afar), station to substation, station to load control centre, and signals of the protection relays.
+
+### This question
+Option **(D)**.
+
+### Why not the others
+(A), (B) and (C) are each right, but each is only one use.
+
+```remember
+**OPGW** = optical ground wire: the earth wire on top of the towers with fibres inside. Two jobs in one. The older way: PLCC, signals on the line itself.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q53.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-53', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fibre-optic cables are used in power system applications mainly for'), stem_md = 'Fibre-optic cables are used in power system applications mainly for
-', solution_md = '**Idea:** fibre-optic links (often inside the earth wire of a line, called OPGW) are immune to electrical noise, so they carry all the grid''s data: SCADA signals, protection signals and messages between stations, substations and load dispatch centres **(D)**.
+', solution_md = '**Answer: (D) All of the above.**
+
+### The idea
+Near a 400 kV line there are strong fields. A telephone wire of copper would pick up noise there. A **glass fibre** carries **light**. No field can disturb light, and glass does not conduct, so no high voltage can come along it. And it carries a huge amount of data.
+
+So the grid uses it for everything that must be said: SCADA (reading and switching from afar), station to substation, station to load control centre, and signals of the protection relays.
+
+### This question
+Option **(D)**.
+
+### Why not the others
+(A), (B) and (C) are each right, but each is only one use.
+
+```remember
+**OPGW** = optical ground wire: the earth wire on top of the towers with fibres inside. Two jobs in one. The older way: PLCC, signals on the line itself.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q53.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '53', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15965,11 +16035,51 @@ Furnace → superheater → reheater → **economizer** (water) → **air prehea
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'As the load factor of generating plant increases, the generation cost per kWh', 'As the load factor of generating plant increases, the generation cost per kWh
-', '**Idea:** the fixed costs (interest, depreciation, staff) are the same however many units are made. A higher load factor means more kWh from the same plant, so the fixed cost per kWh, and the total cost per kWh, **decreases** **(A)**.
+', '**Answer: (A) decreases.**
+
+### The idea
+You buy a car for 6 lakh. If you drive 1000 km a year, each km is dear. If you drive 50,000 km, each km is cheap. The car costs the same. A power plant is such a car: loan and wages must be paid whether it runs or not. High load factor = it runs much.
+
+```formula
+$$\text{cost per kWh} = \frac{\text{fixed cost}}{\text{kWh}}+\text{fuel cost per kWh}$$
+```
+
+### This question
+More kWh → first part smaller. Option **(A)**.
+
+### Why not the others
+- **(B)** more units need more fuel, so the **total** cost rises. But *per unit* it falls. The trap.
+- **(C)** only the fuel part stays the same.
+
+```remember
+**Load factor up → cost per unit down.** Nuclear and hydro have the largest fixed cost, so they gain most by running always.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q97.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-97', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'As the load factor of generating plant increases, the generation cost per kWh'), stem_md = 'As the load factor of generating plant increases, the generation cost per kWh
-', solution_md = '**Idea:** the fixed costs (interest, depreciation, staff) are the same however many units are made. A higher load factor means more kWh from the same plant, so the fixed cost per kWh, and the total cost per kWh, **decreases** **(A)**.
+', solution_md = '**Answer: (A) decreases.**
+
+### The idea
+You buy a car for 6 lakh. If you drive 1000 km a year, each km is dear. If you drive 50,000 km, each km is cheap. The car costs the same. A power plant is such a car: loan and wages must be paid whether it runs or not. High load factor = it runs much.
+
+```formula
+$$\text{cost per kWh} = \frac{\text{fixed cost}}{\text{kWh}}+\text{fuel cost per kWh}$$
+```
+
+### This question
+More kWh → first part smaller. Option **(A)**.
+
+### Why not the others
+- **(B)** more units need more fuel, so the **total** cost rises. But *per unit* it falls. The trap.
+- **(C)** only the fuel part stays the same.
+
+```remember
+**Load factor up → cost per unit down.** Nuclear and hydro have the largest fixed cost, so they gain most by running always.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q97.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-97', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '97', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15995,11 +16105,51 @@ Furnace → superheater → reheater → **economizer** (water) → **air prehea
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The knowledge of diversity factor helps in computing', 'The knowledge of diversity factor helps in computing
-', '**Idea:** diversity factor $= \dfrac{\text{sum of the consumers'' maximum demands}}{\text{maximum demand on the station}}$. Because the consumers do not all peak together, the station needs less capacity than the sum of their demands. So the diversity factor tells you the plant capacity to install **(A)**.
+', '**Answer: (A) plant capacity.**
+
+### The idea
+Add up the biggest demand of every customer: homes 100, shops 80, mills 120, together 300 MW. Must we build 300 MW? No. Homes peak in the evening, mills by day. The common peak is perhaps 200. The **diversity factor** tells how much they differ: $\dfrac{300}{200} = 1.5$. With it we know how big a **plant** we need.
+
+```formula
+$$\text{plant must carry} = \frac{\text{sum of single peaks}}{\text{diversity factor}}$$
+```
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(C) peak load** is the trap, and very near: the formula gives the station''s peak. But the purpose of finding it is the **capacity** to be built, and the key idea in the books is said so.
+- **(B) average load** and **(D) units** need the **load factor**.
+
+```remember
+**Diversity → how much to build. Load factor → how many units.** High diversity: a smaller, cheaper plant.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q56.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-56', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The knowledge of diversity factor helps in computing'), stem_md = 'The knowledge of diversity factor helps in computing
-', solution_md = '**Idea:** diversity factor $= \dfrac{\text{sum of the consumers'' maximum demands}}{\text{maximum demand on the station}}$. Because the consumers do not all peak together, the station needs less capacity than the sum of their demands. So the diversity factor tells you the plant capacity to install **(A)**.
+', solution_md = '**Answer: (A) plant capacity.**
+
+### The idea
+Add up the biggest demand of every customer: homes 100, shops 80, mills 120, together 300 MW. Must we build 300 MW? No. Homes peak in the evening, mills by day. The common peak is perhaps 200. The **diversity factor** tells how much they differ: $\dfrac{300}{200} = 1.5$. With it we know how big a **plant** we need.
+
+```formula
+$$\text{plant must carry} = \frac{\text{sum of single peaks}}{\text{diversity factor}}$$
+```
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(C) peak load** is the trap, and very near: the formula gives the station''s peak. But the purpose of finding it is the **capacity** to be built, and the key idea in the books is said so.
+- **(B) average load** and **(D) units** need the **load factor**.
+
+```remember
+**Diversity → how much to build. Load factor → how many units.** High diversity: a smaller, cheaper plant.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q56.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-56', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '56', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16025,23 +16175,49 @@ Furnace → superheater → reheater → **economizer** (water) → **air prehea
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A power supply has domestic load having a maximum demand of 1500 kW. If the diversity factor and demand factor are 1.2 and 0.8 respectively, then the...', 'A power supply has domestic load having a maximum demand of 1500 kW. If the diversity factor and demand factor are 1.2 and 0.8 respectively, then the connected domestic load is
-', '**Idea:** go from the station''s maximum demand back to the consumers.
+', '**Answer: (C) 2250 kW.**
 
-**Steps:**
-1. Sum of the consumers'' maximum demands $= 1.2 \times 1500 = 1800$ kW (diversity factor).
-2. Demand factor $= \dfrac{\text{maximum demand}}{\text{connected load}}$, so connected load $= \dfrac{1800}{0.8} = 2250$ kW **(C)**.
+### The idea
+Walk back from the station to the houses, in two steps.
+1. The station sees 1500 kW at most. The single peaks of the homes add up to more, for they do not come together: × 1.2.
+2. Even at its own peak a home does not use all that it has: only 0.8 of it. So what it **has** is more: ÷ 0.8.
 
-**Trap:** stopping after step 1 gives 1800 kW (A).
+### This question, step by step
+1. $1500\times1.2 = 1800$ kW
+2. $\dfrac{1800}{0.8} = 2250$ kW. Option **(C)**.
+
+### Why not the others
+- **(A) 1800** stops after the first step. The trap.
+- **(B) 2500** and **(D) 1750** do not come out ($1500/0.8 = 1875$ is the other half-way stop).
+
+```remember
+Going back to the customers the number must **grow** at each step. If it shrinks, you turned a factor round.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q57.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'jmaegcl-2023-57', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A power supply has domestic load having a maximum demand of 1500 kW. If the diversity factor and demand factor are 1.2 and 0.8 respectively, then the...'), stem_md = 'A power supply has domestic load having a maximum demand of 1500 kW. If the diversity factor and demand factor are 1.2 and 0.8 respectively, then the connected domestic load is
-', solution_md = '**Idea:** go from the station''s maximum demand back to the consumers.
+', solution_md = '**Answer: (C) 2250 kW.**
 
-**Steps:**
-1. Sum of the consumers'' maximum demands $= 1.2 \times 1500 = 1800$ kW (diversity factor).
-2. Demand factor $= \dfrac{\text{maximum demand}}{\text{connected load}}$, so connected load $= \dfrac{1800}{0.8} = 2250$ kW **(C)**.
+### The idea
+Walk back from the station to the houses, in two steps.
+1. The station sees 1500 kW at most. The single peaks of the homes add up to more, for they do not come together: × 1.2.
+2. Even at its own peak a home does not use all that it has: only 0.8 of it. So what it **has** is more: ÷ 0.8.
 
-**Trap:** stopping after step 1 gives 1800 kW (A).
+### This question, step by step
+1. $1500\times1.2 = 1800$ kW
+2. $\dfrac{1800}{0.8} = 2250$ kW. Option **(C)**.
+
+### Why not the others
+- **(A) 1800** stops after the first step. The trap.
+- **(B) 2500** and **(D) 1750** do not come out ($1500/0.8 = 1875$ is the other half-way stop).
+
+```remember
+Going back to the customers the number must **grow** at each step. If it shrinks, you turned a factor round.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q57.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-57', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '57', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16067,11 +16243,49 @@ Furnace → superheater → reheater → **economizer** (water) → **air prehea
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The principle of solar power is based on', 'The principle of solar power is based on
-', '**Idea:** a solar (PV) cell is a p-n junction; light knocks electrons free and the junction field drives them round the circuit. This is the photovoltaic form of the photoelectric effect **(B)**.
+', '**Answer: (B) photoelectric effect.**
+
+### The idea
+Light comes in small packets. If a packet has enough energy, it knocks an electron loose. In a solar cell this happens at a p-n junction, and the field there drives the loose electron to one side. So a voltage appears, with no moving part.
+
+Exactly named this is the **photovoltaic** effect, a form of the photoelectric one.
+
+### This question
+Light → electricity: option **(B)**.
+
+### Why not the others
+- **(A) thermoelectric** needs **heat** at a joint of two metals. The trap: the sun is also hot. But a solar cell works better when it is **cool**.
+- **(C) induction**: generators.
+- **(D) nuclear fission**: atomic plants. (In the sun itself it is nuclear **fusion**.)
+
+```remember
+Photoelectric: electron leaves the surface. Photovoltaic: electron stays inside, a **voltage** arises. If both are offered, take **photovoltaic**.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q58.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-58', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The principle of solar power is based on'), stem_md = 'The principle of solar power is based on
-', solution_md = '**Idea:** a solar (PV) cell is a p-n junction; light knocks electrons free and the junction field drives them round the circuit. This is the photovoltaic form of the photoelectric effect **(B)**.
+', solution_md = '**Answer: (B) photoelectric effect.**
+
+### The idea
+Light comes in small packets. If a packet has enough energy, it knocks an electron loose. In a solar cell this happens at a p-n junction, and the field there drives the loose electron to one side. So a voltage appears, with no moving part.
+
+Exactly named this is the **photovoltaic** effect, a form of the photoelectric one.
+
+### This question
+Light → electricity: option **(B)**.
+
+### Why not the others
+- **(A) thermoelectric** needs **heat** at a joint of two metals. The trap: the sun is also hot. But a solar cell works better when it is **cool**.
+- **(C) induction**: generators.
+- **(D) nuclear fission**: atomic plants. (In the sun itself it is nuclear **fusion**.)
+
+```remember
+Photoelectric: electron leaves the surface. Photovoltaic: electron stays inside, a **voltage** arises. If both are offered, take **photovoltaic**.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q58.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-58', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '58', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16097,19 +16311,47 @@ Furnace → superheater → reheater → **economizer** (water) → **air prehea
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In order to reduce the cost of generation of electrical energy, the values of diversity factor (DF) and load factor (LF) should be', 'In order to reduce the cost of generation of electrical energy, the values of diversity factor (DF) and load factor (LF) should be
-', '**Idea:**
-- High diversity factor: the consumers peak at different times, so less plant capacity is needed.
-- High load factor: the plant runs close to its capacity most of the time, so the fixed cost is spread over more units.
+', '**Answer: (A) both DF and LF high.**
 
-Both high **(A)**.
+### The idea
+A power station is dear to build. To make a unit cheap: build **small**, and keep it **busy**.
+- **High diversity factor:** people peak at different hours → the common peak is low → a small plant is enough.
+- **High load factor:** the plant runs near full all day → the fixed cost is spread over many units.
+
+### This question
+Both high. Option **(A)**.
+
+### Why not the others
+- **(C) DF low** is the trap. *Diversity* sounds like disorder. But if everyone peaked together, we should need a huge plant for one hour.
+- **(B)**, **(D)** a low load factor is a plant that sleeps.
+
+```remember
+**High, high, cheap.** With tariffs the board makes people move their load to the night: this raises both.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q74. GATE 1995 asks the same.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-74', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In order to reduce the cost of generation of electrical energy, the values of diversity factor (DF) and load factor (LF) should be'), stem_md = 'In order to reduce the cost of generation of electrical energy, the values of diversity factor (DF) and load factor (LF) should be
-', solution_md = '**Idea:**
-- High diversity factor: the consumers peak at different times, so less plant capacity is needed.
-- High load factor: the plant runs close to its capacity most of the time, so the fixed cost is spread over more units.
+', solution_md = '**Answer: (A) both DF and LF high.**
 
-Both high **(A)**.
+### The idea
+A power station is dear to build. To make a unit cheap: build **small**, and keep it **busy**.
+- **High diversity factor:** people peak at different hours → the common peak is low → a small plant is enough.
+- **High load factor:** the plant runs near full all day → the fixed cost is spread over many units.
+
+### This question
+Both high. Option **(A)**.
+
+### Why not the others
+- **(C) DF low** is the trap. *Diversity* sounds like disorder. But if everyone peaked together, we should need a huge plant for one hour.
+- **(B)**, **(D)** a low load factor is a plant that sleeps.
+
+```remember
+**High, high, cheap.** With tariffs the board makes people move their load to the night: this raises both.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q74. GATE 1995 asks the same.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-74', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '74', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16135,15 +16377,53 @@ Both high **(A)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The transmission of electric power is carried out at high voltage because it reduces', 'The transmission of electric power is carried out at high voltage because it reduces
-', '**Idea:** for the same power, higher voltage means lower current ($I = P/V$). Lower current means less $I^2R$ loss, so a thinner conductor will do (volume falls as $1/V^2$), and the drop $IR$ is a smaller part of a bigger voltage. So both **(C)**.
+', '**Answer: (C) both (A) and (B).**
 
-**Trap:** (D), less line current, is the *cause* of both benefits rather than the full answer; the paper wants (C).
+### The idea
+The same power can go with a high voltage and a **small current**. All good things come from this small current.
+- It heats the wire less, so a thinner wire is enough → less **conductor material** (A).
+- It drops less voltage, and this small drop is compared with a big voltage → small **percentage** drop (B).
+
+```formula
+$$I = \frac{P}{\sqrt3V\cos\phi},\qquad\text{volume}\propto\frac{1}{V^2\cos^2\phi}$$
+```
+
+### This question
+(A) and (B) both true. Option **(C)**.
+
+### Why not the others
+- **(D) line current** is also reduced, no doubt. The trap. But it is the **cause**. The question gives a choice that holds both benefits, so take that.
+
+```remember
+**V × 2 → current ½, copper ¼ (same loss), % drop ¼ (same wire).** The limit: insulation and towers get dear.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q77.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-77', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The transmission of electric power is carried out at high voltage because it reduces'), stem_md = 'The transmission of electric power is carried out at high voltage because it reduces
-', solution_md = '**Idea:** for the same power, higher voltage means lower current ($I = P/V$). Lower current means less $I^2R$ loss, so a thinner conductor will do (volume falls as $1/V^2$), and the drop $IR$ is a smaller part of a bigger voltage. So both **(C)**.
+', solution_md = '**Answer: (C) both (A) and (B).**
 
-**Trap:** (D), less line current, is the *cause* of both benefits rather than the full answer; the paper wants (C).
+### The idea
+The same power can go with a high voltage and a **small current**. All good things come from this small current.
+- It heats the wire less, so a thinner wire is enough → less **conductor material** (A).
+- It drops less voltage, and this small drop is compared with a big voltage → small **percentage** drop (B).
+
+```formula
+$$I = \frac{P}{\sqrt3V\cos\phi},\qquad\text{volume}\propto\frac{1}{V^2\cos^2\phi}$$
+```
+
+### This question
+(A) and (B) both true. Option **(C)**.
+
+### Why not the others
+- **(D) line current** is also reduced, no doubt. The trap. But it is the **cause**. The question gives a choice that holds both benefits, so take that.
+
+```remember
+**V × 2 → current ½, copper ¼ (same loss), % drop ¼ (same wire).** The limit: insulation and towers get dear.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q77.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-77', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '77', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16169,11 +16449,45 @@ Both high **(A)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Load factor is defined as', 'Load factor is defined as
-', '**Idea:** load factor $= \dfrac{\text{average load}}{\text{peak load}}$ over a period **(C)**; it is always 1 or less.
+', '**Answer: (C) $\dfrac{\text{average load}}{\text{peak load}}$.**
+
+### The idea
+How *full* is the day? A bus with 50 seats drives all day. If it is full only once and nearly empty else, it earns little. Load factor compares the average with the fullest hour.
+
+### This question
+Option **(C)**. Always 1 or less, for an average cannot be above the highest.
+
+### Why not the others
+- **(A)** is upside down: always above 1. The trap.
+- **(D) peak ÷ rated** is the **utilization** factor.
+- **(B)** has no name in use.
+
+```remember
+Load = average ÷ peak. Demand = peak ÷ connected. Capacity = average ÷ plant rating. Diversity = sum of peaks ÷ common peak (1 or more).
+```
+
+**Asked before (APSC):** JE PHE 2025 Q39.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-39', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Load factor is defined as'), stem_md = 'Load factor is defined as
-', solution_md = '**Idea:** load factor $= \dfrac{\text{average load}}{\text{peak load}}$ over a period **(C)**; it is always 1 or less.
+', solution_md = '**Answer: (C) $\dfrac{\text{average load}}{\text{peak load}}$.**
+
+### The idea
+How *full* is the day? A bus with 50 seats drives all day. If it is full only once and nearly empty else, it earns little. Load factor compares the average with the fullest hour.
+
+### This question
+Option **(C)**. Always 1 or less, for an average cannot be above the highest.
+
+### Why not the others
+- **(A)** is upside down: always above 1. The trap.
+- **(D) peak ÷ rated** is the **utilization** factor.
+- **(B)** has no name in use.
+
+```remember
+Load = average ÷ peak. Demand = peak ÷ connected. Capacity = average ÷ plant rating. Diversity = sum of peaks ÷ common peak (1 or more).
+```
+
+**Asked before (APSC):** JE PHE 2025 Q39.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '39', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16199,15 +16513,51 @@ Both high **(A)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'What will be the wind power generation if the wind speed is double of its initial wind speed?', 'What will be the wind power generation if the wind speed is double of its initial wind speed?
-', '**Idea:** wind power $P = \dfrac12\rho Av^3$.
+', '**Answer: (C) $P = 8P_0$.**
 
-**Steps:** doubling $v$ multiplies $P$ by $2^3 = 8$ **(C)**.
+### The idea
+Why the **cube**? The energy of each kilogram of air goes with $v^2$. And when the wind is twice as fast, twice as many kilograms arrive each second. So $v^2\times v = v^3$.
+
+```formula
+$$P = \tfrac12\rho Av^3$$
+```
+
+### This question
+$2^3 = 8$. Option **(C)**.
+
+### Why not the others
+- **(A) $4P_0$** takes the square, as in kinetic energy. The great trap: it forgets that more air comes too.
+- **(B) 6** is $2\times3$: a wrong way to do a cube. **(D)** no.
+
+```remember
+**Wind: $v^3$.** 10% more wind gives 33% more power. So the place and the height of the mill matter more than anything. Blade length twice → area and power **four** times. Betz: at most **59.3%** can be taken.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q81.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-81', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'What will be the wind power generation if the wind speed is double of its initial wind speed?'), stem_md = 'What will be the wind power generation if the wind speed is double of its initial wind speed?
-', solution_md = '**Idea:** wind power $P = \dfrac12\rho Av^3$.
+', solution_md = '**Answer: (C) $P = 8P_0$.**
 
-**Steps:** doubling $v$ multiplies $P$ by $2^3 = 8$ **(C)**.
+### The idea
+Why the **cube**? The energy of each kilogram of air goes with $v^2$. And when the wind is twice as fast, twice as many kilograms arrive each second. So $v^2\times v = v^3$.
+
+```formula
+$$P = \tfrac12\rho Av^3$$
+```
+
+### This question
+$2^3 = 8$. Option **(C)**.
+
+### Why not the others
+- **(A) $4P_0$** takes the square, as in kinetic energy. The great trap: it forgets that more air comes too.
+- **(B) 6** is $2\times3$: a wrong way to do a cube. **(D)** no.
+
+```remember
+**Wind: $v^3$.** 10% more wind gives 33% more power. So the place and the height of the mill matter more than anything. Blade length twice → area and power **four** times. Betz: at most **59.3%** can be taken.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q81.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-81', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '81', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16233,11 +16583,45 @@ Both high **(A)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following instruments is used to measure the wind speed?', 'Which of the following instruments is used to measure the wind speed?
-', '**Idea:** an anemometer measures wind speed **(A)**. A wind vane shows its direction; a hydrometer measures liquid density; a manometer measures pressure.
+', '**Answer: (A) Anemometer.**
+
+### The idea
+Look into the word: Greek *anemos* = **wind**. An anemometer has three or four small cups on a cross. The wind turns them, and the faster it blows, the faster they turn.
+
+### This question
+Wind speed → option **(A)**.
+
+### Why not the others
+- **(B) Wind vane** also stands in the wind, but it only shows the **direction** (the iron cock on the roof). The trap.
+- **(C) Hydrometer** (with **d**) floats in a liquid and tells its **density**: battery acid. A *hygrometer* (with **g**) tells the moisture of the air.
+- **(D) Manometer**: pressure.
+
+```remember
+**Cups: speed. Vane: direction.** A windmill has both: it starts at about 3 to 4 m/s, stops above 25 m/s for safety.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q82.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-82', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following instruments is used to measure the wind speed?'), stem_md = 'Which of the following instruments is used to measure the wind speed?
-', solution_md = '**Idea:** an anemometer measures wind speed **(A)**. A wind vane shows its direction; a hydrometer measures liquid density; a manometer measures pressure.
+', solution_md = '**Answer: (A) Anemometer.**
+
+### The idea
+Look into the word: Greek *anemos* = **wind**. An anemometer has three or four small cups on a cross. The wind turns them, and the faster it blows, the faster they turn.
+
+### This question
+Wind speed → option **(A)**.
+
+### Why not the others
+- **(B) Wind vane** also stands in the wind, but it only shows the **direction** (the iron cock on the roof). The trap.
+- **(C) Hydrometer** (with **d**) floats in a liquid and tells its **density**: battery acid. A *hygrometer* (with **g**) tells the moisture of the air.
+- **(D) Manometer**: pressure.
+
+```remember
+**Cups: speed. Vane: direction.** A windmill has both: it starts at about 3 to 4 m/s, stops above 25 m/s for safety.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q82.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-82', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '82', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16263,11 +16647,41 @@ Both high **(A)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following is not non-conventional energy source?', 'Which of the following is not non-conventional energy source?
-', '**Idea:** "not non-conventional" means conventional. Coal is a conventional (fossil) source **(A)**; the others are non-conventional (renewable).
+', '**Answer: (A) Coal.**
+
+### The idea
+Read the double *not*. *Not non-conventional* = **conventional**. Which one is the old, usual source that gets used up? Coal.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+Sun, tides and the heat of the Earth are all **non-conventional**: they come again by themselves. The trap is only the language: one reads *non-conventional*, sees Solar, and marks it.
+
+```remember
+**Conventional:** coal, oil, gas, nuclear, and large hydro. **Non-conventional:** sun, wind, tide, geothermal, biomass, small hydro. In a question with two *not*, cross both out with your pencil.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q83.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-83', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following is not non-conventional energy source?'), stem_md = 'Which of the following is not non-conventional energy source?
-', solution_md = '**Idea:** "not non-conventional" means conventional. Coal is a conventional (fossil) source **(A)**; the others are non-conventional (renewable).
+', solution_md = '**Answer: (A) Coal.**
+
+### The idea
+Read the double *not*. *Not non-conventional* = **conventional**. Which one is the old, usual source that gets used up? Coal.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+Sun, tides and the heat of the Earth are all **non-conventional**: they come again by themselves. The trap is only the language: one reads *non-conventional*, sees Solar, and marks it.
+
+```remember
+**Conventional:** coal, oil, gas, nuclear, and large hydro. **Non-conventional:** sun, wind, tide, geothermal, biomass, small hydro. In a question with two *not*, cross both out with your pencil.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q83.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-83', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '83', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16293,11 +16707,49 @@ Both high **(A)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following is non-dispatchable energy source?', 'Which of the following is non-dispatchable energy source?
-', '**Idea:** a dispatchable source can be turned up or down when the grid asks. Solar output follows the sun, not the operator, so it is non-dispatchable **(B)**. Geothermal, stored hydro and biomass can be scheduled.
+', '**Answer: (B) Solar.**
+
+### The idea
+**Dispatchable** = it comes when it is called, like a taxi. The control room says *more*, and the plant gives more. The sun does not listen to the control room. It shines when it likes.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) Geothermal**: the heat is always there. One opens the valve.
+- **(C) Hydro** with a reservoir: the best of all at obeying, within a minute.
+- **(D) Biomass**: burn more or less, as with coal.
+
+The trap: *renewable* and *non-dispatchable* are not the same thing. Three of the four are renewable **and** dispatchable.
+
+```remember
+**Not dispatchable: sun, wind (and run-of-river, tides).** With a battery beside it, even solar becomes dispatchable.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q84.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-84', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following is non-dispatchable energy source?'), stem_md = 'Which of the following is non-dispatchable energy source?
-', solution_md = '**Idea:** a dispatchable source can be turned up or down when the grid asks. Solar output follows the sun, not the operator, so it is non-dispatchable **(B)**. Geothermal, stored hydro and biomass can be scheduled.
+', solution_md = '**Answer: (B) Solar.**
+
+### The idea
+**Dispatchable** = it comes when it is called, like a taxi. The control room says *more*, and the plant gives more. The sun does not listen to the control room. It shines when it likes.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) Geothermal**: the heat is always there. One opens the valve.
+- **(C) Hydro** with a reservoir: the best of all at obeying, within a minute.
+- **(D) Biomass**: burn more or less, as with coal.
+
+The trap: *renewable* and *non-dispatchable* are not the same thing. Three of the four are renewable **and** dispatchable.
+
+```remember
+**Not dispatchable: sun, wind (and run-of-river, tides).** With a battery beside it, even solar becomes dispatchable.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q84.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-84', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '84', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16323,11 +16775,43 @@ Both high **(A)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which renewable energy source uses the Earth''s internal heat?', 'Which renewable energy source uses the Earth''s internal heat?
-', '**Idea:** geothermal energy taps heat from inside the Earth (hot rock, steam, hot water) **(D)**.
+', '**Answer: (D) Geothermal.**
+
+### The idea
+*Geo* = Earth, *thermal* = heat. The word says it. Deep down the rock is hot, about 30°C more with each kilometre. In some places hot water and steam come up by themselves. This steam can turn a turbine.
+
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(B) Tidal** comes from the pull of the **moon**.
+- **(A) Solar** from the sun. **(C) Biomass** is sunlight stored in plants.
+
+```remember
+India: **Puga valley (Ladakh)**, Manikaran (Himachal). World leaders: USA, Indonesia, Philippines, and Iceland. Runs day and night, so good for **base load**.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q85.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-85', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which renewable energy source uses the Earth''s internal heat?'), stem_md = 'Which renewable energy source uses the Earth''s internal heat?
-', solution_md = '**Idea:** geothermal energy taps heat from inside the Earth (hot rock, steam, hot water) **(D)**.
+', solution_md = '**Answer: (D) Geothermal.**
+
+### The idea
+*Geo* = Earth, *thermal* = heat. The word says it. Deep down the rock is hot, about 30°C more with each kilometre. In some places hot water and steam come up by themselves. This steam can turn a turbine.
+
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(B) Tidal** comes from the pull of the **moon**.
+- **(A) Solar** from the sun. **(C) Biomass** is sunlight stored in plants.
+
+```remember
+India: **Puga valley (Ladakh)**, Manikaran (Himachal). World leaders: USA, Indonesia, Philippines, and Iceland. Runs day and night, so good for **base load**.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q85.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-85', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '85', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16353,15 +16837,45 @@ Both high **(A)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A substation which changes its electrical resistance when illuminated by light is called', 'A substation which changes its electrical resistance when illuminated by light is called
-', '**Idea:** light frees charge carriers in some materials (such as cadmium sulphide), so their conductivity rises.
+', '**Answer: (A) photoconductive.**
 
-**Steps:** a material whose resistance changes with light is photoconductive **(A)** (used in LDRs). The paper''s "substation" means substance.
+### The idea
+In some materials light sets electrons free. More free electrons → it conducts better → its **resistance falls**. In the dark a small sensor has a million ohm, in daylight a few hundred. *Photo* = light, *conductive* = conducts.
+
+### This question
+Resistance changes with light: option **(A)**. (*Substation* in the paper is a misprint for *substance*.)
+
+### Why not the others
+- **(B) photovoltaic**: light makes a **voltage** (solar cell). The trap.
+- **(C) photoelectric**: electrons fly **out** of the surface.
+- **(D) photochromatic**: the **colour** changes, as in sunglasses that get dark.
+
+```remember
+**LDR** (light dependent resistor), of cadmium sulphide: it switches the street lamps on in the evening. More light, less resistance.
+```
+
+**Asked before (APSC):** UTO 2025 Q49.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-49', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A substation which changes its electrical resistance when illuminated by light is called'), stem_md = 'A substation which changes its electrical resistance when illuminated by light is called
-', solution_md = '**Idea:** light frees charge carriers in some materials (such as cadmium sulphide), so their conductivity rises.
+', solution_md = '**Answer: (A) photoconductive.**
 
-**Steps:** a material whose resistance changes with light is photoconductive **(A)** (used in LDRs). The paper''s "substation" means substance.
+### The idea
+In some materials light sets electrons free. More free electrons → it conducts better → its **resistance falls**. In the dark a small sensor has a million ohm, in daylight a few hundred. *Photo* = light, *conductive* = conducts.
+
+### This question
+Resistance changes with light: option **(A)**. (*Substation* in the paper is a misprint for *substance*.)
+
+### Why not the others
+- **(B) photovoltaic**: light makes a **voltage** (solar cell). The trap.
+- **(C) photoelectric**: electrons fly **out** of the surface.
+- **(D) photochromatic**: the **colour** changes, as in sunglasses that get dark.
+
+```remember
+**LDR** (light dependent resistor), of cadmium sulphide: it switches the street lamps on in the evening. More light, less resistance.
+```
+
+**Asked before (APSC):** UTO 2025 Q49.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '49', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16387,15 +16901,43 @@ Both high **(A)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A solar cell is a device which utilizes', 'A solar cell is a device which utilizes
-', '**Idea:** a solar cell is a p-n junction. Light makes electron-hole pairs and the junction field separates them, so a voltage appears.
+', '**Answer: (B) photovoltaic effect.**
 
-**Steps:** generating a voltage from light is the photovoltaic effect **(B)**.
+### The idea
+What do we want from a solar cell? A **voltage**. *Photo* + *voltaic* = light → volt. The light makes pairs of electron and hole. The field at the p-n junction pulls them apart, electrons to n, holes to p. Now one side is minus and the other plus: a small battery.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) photoconductive** and **(D) photoresistive** are two names for the same thing: resistance falls with light. This **gives** no energy, it only steers. (Two options with one meaning can both be crossed out.)
+- **(C) photoemissive**: electrons leave the surface, as in a photo tube.
+
+```remember
+One silicon cell: about **0.5 to 0.6 V**. 36 or 72 in series make a panel. More light → more **current**. More heat → less **voltage**.
+```
+
+**Asked before (APSC):** UTO 2025 Q50.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-50', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A solar cell is a device which utilizes'), stem_md = 'A solar cell is a device which utilizes
-', solution_md = '**Idea:** a solar cell is a p-n junction. Light makes electron-hole pairs and the junction field separates them, so a voltage appears.
+', solution_md = '**Answer: (B) photovoltaic effect.**
 
-**Steps:** generating a voltage from light is the photovoltaic effect **(B)**.
+### The idea
+What do we want from a solar cell? A **voltage**. *Photo* + *voltaic* = light → volt. The light makes pairs of electron and hole. The field at the p-n junction pulls them apart, electrons to n, holes to p. Now one side is minus and the other plus: a small battery.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) photoconductive** and **(D) photoresistive** are two names for the same thing: resistance falls with light. This **gives** no energy, it only steers. (Two options with one meaning can both be crossed out.)
+- **(C) photoemissive**: electrons leave the surface, as in a photo tube.
+
+```remember
+One silicon cell: about **0.5 to 0.6 V**. 36 or 72 in series make a panel. More light → more **current**. More heat → less **voltage**.
+```
+
+**Asked before (APSC):** UTO 2025 Q50.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '50', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16421,15 +16963,45 @@ Both high **(A)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Addition of boron impurity to a semiconductor in solar cell', 'Addition of boron impurity to a semiconductor in solar cell
-', '**Idea:** boron is a trivalent (acceptor) impurity. It creates acceptor levels just above the valence band.
+', '**Answer: (A) decreases the activation energy.**
 
-**Steps:** an electron needs very little energy to jump from the valence band into these levels and leave a hole, so the energy needed to make carriers (the activation energy) decreases **(A)**. This makes the p-type layer of the cell.
+### The idea
+In pure silicon an electron must jump a high wall (1.1 eV) to become free. Boron has only **three** outer electrons, silicon four. So each boron atom leaves an empty seat, just a little above the valence band. An electron needs only a tiny hop (about 0.045 eV) to sit there, and it leaves a **hole** behind. The wall has become a small step.
+
+### This question
+Less energy is needed: option **(A)**.
+
+### Why not the others
+- **(C) increases** would make silicon a worse conductor. Why then add it?
+- **(B) constant**: then doping would have no use.
+- **(D)** the temperature for ionization goes down: at room temperature all boron atoms are already active.
+
+```remember
+**Boron, 3 electrons → p-type** (acceptor). **Phosphorus, 5 → n-type** (donor). A solar cell: thick p base with boron, thin n layer with phosphorus on top.
+```
+
+**Asked before (APSC):** UTO 2025 Q51.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'uto-2025-51', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Addition of boron impurity to a semiconductor in solar cell'), stem_md = 'Addition of boron impurity to a semiconductor in solar cell
-', solution_md = '**Idea:** boron is a trivalent (acceptor) impurity. It creates acceptor levels just above the valence band.
+', solution_md = '**Answer: (A) decreases the activation energy.**
 
-**Steps:** an electron needs very little energy to jump from the valence band into these levels and leave a hole, so the energy needed to make carriers (the activation energy) decreases **(A)**. This makes the p-type layer of the cell.
+### The idea
+In pure silicon an electron must jump a high wall (1.1 eV) to become free. Boron has only **three** outer electrons, silicon four. So each boron atom leaves an empty seat, just a little above the valence band. An electron needs only a tiny hop (about 0.045 eV) to sit there, and it leaves a **hole** behind. The wall has become a small step.
+
+### This question
+Less energy is needed: option **(A)**.
+
+### Why not the others
+- **(C) increases** would make silicon a worse conductor. Why then add it?
+- **(B) constant**: then doping would have no use.
+- **(D)** the temperature for ionization goes down: at room temperature all boron atoms are already active.
+
+```remember
+**Boron, 3 electrons → p-type** (acceptor). **Phosphorus, 5 → n-type** (donor). A solar cell: thick p base with boron, thin n layer with phosphorus on top.
+```
+
+**Asked before (APSC):** UTO 2025 Q51.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '51', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16455,15 +17027,43 @@ Both high **(A)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The majority of the total solar radiation reaching the earth is from the two bands', 'The majority of the total solar radiation reaching the earth is from the two bands
-', '**Idea:** sunlight at the ground is roughly 45-50% infrared, 40-45% visible and only a few per cent UV.
+', '**Answer: (C) visible and infrared.**
 
-**Steps:** visible and infrared **(C)**. Ultrasonic is sound, not radiation.
+### The idea
+The sun is a hot ball of about 5800 K. Most of what it sends is **visible** light and **infrared** (heat). A little is ultraviolet, and the ozone layer keeps most of that away. At the ground: about 45% visible, 50% infrared, 5% UV.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A) UV and visible** and **(D) infrared and UV** hold the small UV part. The trap: we hear so much of the danger of UV that we think it must be much.
+- **(B) ultrasonic** is **sound**. It cannot even cross empty space.
+
+```remember
+**UV 5, visible 45, infrared 50.** Outside the air: solar constant **1367 W/m²**. On the ground at noon about 1000 W/m².
+```
+
+**Asked before (APSC):** UTO 2025 Q87.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-87', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The majority of the total solar radiation reaching the earth is from the two bands'), stem_md = 'The majority of the total solar radiation reaching the earth is from the two bands
-', solution_md = '**Idea:** sunlight at the ground is roughly 45-50% infrared, 40-45% visible and only a few per cent UV.
+', solution_md = '**Answer: (C) visible and infrared.**
 
-**Steps:** visible and infrared **(C)**. Ultrasonic is sound, not radiation.
+### The idea
+The sun is a hot ball of about 5800 K. Most of what it sends is **visible** light and **infrared** (heat). A little is ultraviolet, and the ozone layer keeps most of that away. At the ground: about 45% visible, 50% infrared, 5% UV.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A) UV and visible** and **(D) infrared and UV** hold the small UV part. The trap: we hear so much of the danger of UV that we think it must be much.
+- **(B) ultrasonic** is **sound**. It cannot even cross empty space.
+
+```remember
+**UV 5, visible 45, infrared 50.** Outside the air: solar constant **1367 W/m²**. On the ground at noon about 1000 W/m².
+```
+
+**Asked before (APSC):** UTO 2025 Q87.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-87', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '87', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16489,15 +17089,45 @@ Both high **(A)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The photovoltaic effect converts', 'The photovoltaic effect converts
-', '**Idea:** photo (light) + voltaic (voltage): light falling on a p-n junction produces a voltage.
+', '**Answer: (B) sunlight into electricity.**
 
-**Steps:** sunlight into electricity **(B)**. Heat into electricity is the thermoelectric (Seebeck) effect.
+### The idea
+Take the word apart: *photo* = light, *voltaic* = making volts (from Volta, who made the first battery). Light in, voltage out, directly, with no steam and no turning part.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) sunlight into heat**: the solar water heater on the roof.
+- **(C) heat into electricity**: the **thermoelectric** effect (Seebeck), as in a thermocouple.
+- **(D) electricity into light**: the LED, just the reverse of a solar cell.
+
+```remember
+**Solar PV:** light → electricity. **Solar thermal:** light → heat (→ steam → electricity). Usual cell efficiency 18 to 23%.
+```
+
+**Asked before (APSC):** UTO 2025 Q88.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-88', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The photovoltaic effect converts'), stem_md = 'The photovoltaic effect converts
-', solution_md = '**Idea:** photo (light) + voltaic (voltage): light falling on a p-n junction produces a voltage.
+', solution_md = '**Answer: (B) sunlight into electricity.**
 
-**Steps:** sunlight into electricity **(B)**. Heat into electricity is the thermoelectric (Seebeck) effect.
+### The idea
+Take the word apart: *photo* = light, *voltaic* = making volts (from Volta, who made the first battery). Light in, voltage out, directly, with no steam and no turning part.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) sunlight into heat**: the solar water heater on the roof.
+- **(C) heat into electricity**: the **thermoelectric** effect (Seebeck), as in a thermocouple.
+- **(D) electricity into light**: the LED, just the reverse of a solar cell.
+
+```remember
+**Solar PV:** light → electricity. **Solar thermal:** light → heat (→ steam → electricity). Usual cell efficiency 18 to 23%.
+```
+
+**Asked before (APSC):** UTO 2025 Q88.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-88', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '88', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16523,21 +17153,61 @@ Both high **(A)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A generating station has a maximum demand of 30 MW, a load factor of 60% and a plant capacity factor of 50%. The reserve capacity of the plant is', 'A generating station has a maximum demand of 30 MW, a load factor of 60% and a plant capacity factor of 50%. The reserve capacity of the plant is
-', '**Idea:** average load $=$ load factor $\times$ maximum demand $=$ capacity factor $\times$ plant capacity.
+', '**Answer: (B) 6 MW.**
 
-**Steps:**
-1. Average load $= 0.6 \times 30 = 18$ MW.
-2. Plant capacity $= 18/0.5 = 36$ MW.
-3. Reserve $= 36 - 30 = 6$ MW **(B)**.
+### The idea
+Two factors look at the **same** average load, but compare it with different things.
+- **Load factor**: average ÷ highest load that came.
+- **Capacity factor**: average ÷ what the plant **could** give.
+
+The reserve is what the plant could give and nobody took: capacity − maximum demand.
+
+```formula
+$$\text{average} = LF\times MD = CF\times\text{capacity}$$
+```
+
+### This question, step by step
+1. Average: $0.6\times30 = 18$ MW
+2. Capacity: $\dfrac{18}{0.5} = 36$ MW
+3. Reserve: $36-30 = 6$ MW. Option **(B)**.
+
+### Why not the others
+- **(A) 5**, **(C) 4**, **(D) 10** come from no step. 18 or 36 would be answers given too early, they are not in the list.
+
+```remember
+Short: $\text{reserve} = MD\left(\dfrac{LF}{CF}-1\right) = 30\times0.2$. If both factors are equal: no reserve.
+```
+
+**Asked before (APSC):** Forest 2025 Q51.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-51', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A generating station has a maximum demand of 30 MW, a load factor of 60% and a plant capacity factor of 50%. The reserve capacity of the plant is'), stem_md = 'A generating station has a maximum demand of 30 MW, a load factor of 60% and a plant capacity factor of 50%. The reserve capacity of the plant is
-', solution_md = '**Idea:** average load $=$ load factor $\times$ maximum demand $=$ capacity factor $\times$ plant capacity.
+', solution_md = '**Answer: (B) 6 MW.**
 
-**Steps:**
-1. Average load $= 0.6 \times 30 = 18$ MW.
-2. Plant capacity $= 18/0.5 = 36$ MW.
-3. Reserve $= 36 - 30 = 6$ MW **(B)**.
+### The idea
+Two factors look at the **same** average load, but compare it with different things.
+- **Load factor**: average ÷ highest load that came.
+- **Capacity factor**: average ÷ what the plant **could** give.
+
+The reserve is what the plant could give and nobody took: capacity − maximum demand.
+
+```formula
+$$\text{average} = LF\times MD = CF\times\text{capacity}$$
+```
+
+### This question, step by step
+1. Average: $0.6\times30 = 18$ MW
+2. Capacity: $\dfrac{18}{0.5} = 36$ MW
+3. Reserve: $36-30 = 6$ MW. Option **(B)**.
+
+### Why not the others
+- **(A) 5**, **(C) 4**, **(D) 10** come from no step. 18 or 36 would be answers given too early, they are not in the list.
+
+```remember
+Short: $\text{reserve} = MD\left(\dfrac{LF}{CF}-1\right) = 30\times0.2$. If both factors are equal: no reserve.
+```
+
+**Asked before (APSC):** Forest 2025 Q51.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '51', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16563,15 +17233,43 @@ Both high **(A)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'is one of the most important materials that is also known as solar grade silicon.', '____ is one of the most important materials that is also known as solar grade silicon.
-', '**Idea:** solar cells are made from very pure silicon grown as crystals (single-crystal or multi-crystal wafers). This high-purity crystalline material is what the industry calls solar-grade silicon.
+', '**Answer: (B) Crystalline silicon.**
 
-**Steps:** crystalline silicon **(B)**. It makes up most of the solar panels sold today.
+### The idea
+Silicon comes from common sand. But for a solar cell it must be extremely pure (99.9999%) and its atoms must stand in order, in a **crystal**. In a good crystal the electrons set free by light can walk far without being caught. This pure, ordered material is the *solar grade silicon*.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(D) Silicon** alone is too wide: silicon in sand or in steel does not make a cell. The trap.
+- **(A) crushed** and **(C) powdered**: disorder. An electron would be lost at each grain.
+
+```remember
+**Mono**crystalline: black, best (about 20 to 23%). **Poly**crystalline: blue, cheaper (15 to 18%). **Amorphous** thin film: least (below 10%). One cell gives about 0.5 to 0.6 V.
+```
+
+**Asked before (APSC):** EI / PED 2024 Q32.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-32', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'is one of the most important materials that is also known as solar grade silicon.'), stem_md = '____ is one of the most important materials that is also known as solar grade silicon.
-', solution_md = '**Idea:** solar cells are made from very pure silicon grown as crystals (single-crystal or multi-crystal wafers). This high-purity crystalline material is what the industry calls solar-grade silicon.
+', solution_md = '**Answer: (B) Crystalline silicon.**
 
-**Steps:** crystalline silicon **(B)**. It makes up most of the solar panels sold today.
+### The idea
+Silicon comes from common sand. But for a solar cell it must be extremely pure (99.9999%) and its atoms must stand in order, in a **crystal**. In a good crystal the electrons set free by light can walk far without being caught. This pure, ordered material is the *solar grade silicon*.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(D) Silicon** alone is too wide: silicon in sand or in steel does not make a cell. The trap.
+- **(A) crushed** and **(C) powdered**: disorder. An electron would be lost at each grain.
+
+```remember
+**Mono**crystalline: black, best (about 20 to 23%). **Poly**crystalline: blue, cheaper (15 to 18%). **Amorphous** thin film: least (below 10%). One cell gives about 0.5 to 0.6 V.
+```
+
+**Asked before (APSC):** EI / PED 2024 Q32.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '32', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21406,15 +22104,55 @@ Corona depends on the voltage and the radius, not on the load current. Two ways 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The empirical formula commonly employed for determination of spacing of conductors for an aluminium conductor line is', 'The empirical formula commonly employed for determination of spacing of conductors for an aluminium conductor line is
-', '**Idea:** spacing must grow with the sag $S$ (in metres; conductors swinging in the wind) and with the voltage $V$ (in kV). The usual formula is spacing $= \sqrt S + \dfrac{V}{150}$ m **(A)**.
+', '**Answer: (A) spacing $= \sqrt S + \dfrac{V}{150}$ metre.**
 
-**Trap:** any formula where spacing falls as voltage rises (B, C, D) cannot be right.
+### The idea
+Two wires must not touch or spark. What brings them near to each other?
+1. **Wind:** a wire that hangs deep (big sag $S$) swings far. So a term with $S$.
+2. **Voltage:** the higher, the farther a spark jumps. So a term that **grows** with $V$.
+
+Both need more room: two plus signs, $V$ on top.
+
+### This question
+Only **(A)** has plus and $V$ on top.
+
+### Why not the others
+- **(B)** and **(C)** have $\dfrac{150}{V}$: a higher voltage would allow less room. No.
+- **(C)** and **(D)** have a minus sign.
+
+You can find the answer without knowing the formula.
+
+```remember
+$S$ in metre, $V$ in kV. Example: $S = 4$ m, 132 kV: $2+0.88 = 2.9$ m. Usual: 11 kV 1 m, 33 kV 1.3 m, 132 kV 4 m, 220 kV 5 to 6 m, 400 kV 11 m.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q66.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-66', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The empirical formula commonly employed for determination of spacing of conductors for an aluminium conductor line is'), stem_md = 'The empirical formula commonly employed for determination of spacing of conductors for an aluminium conductor line is
-', solution_md = '**Idea:** spacing must grow with the sag $S$ (in metres; conductors swinging in the wind) and with the voltage $V$ (in kV). The usual formula is spacing $= \sqrt S + \dfrac{V}{150}$ m **(A)**.
+', solution_md = '**Answer: (A) spacing $= \sqrt S + \dfrac{V}{150}$ metre.**
 
-**Trap:** any formula where spacing falls as voltage rises (B, C, D) cannot be right.
+### The idea
+Two wires must not touch or spark. What brings them near to each other?
+1. **Wind:** a wire that hangs deep (big sag $S$) swings far. So a term with $S$.
+2. **Voltage:** the higher, the farther a spark jumps. So a term that **grows** with $V$.
+
+Both need more room: two plus signs, $V$ on top.
+
+### This question
+Only **(A)** has plus and $V$ on top.
+
+### Why not the others
+- **(B)** and **(C)** have $\dfrac{150}{V}$: a higher voltage would allow less room. No.
+- **(C)** and **(D)** have a minus sign.
+
+You can find the answer without knowing the formula.
+
+```remember
+$S$ in metre, $V$ in kV. Example: $S = 4$ m, 132 kV: $2+0.88 = 2.9$ m. Usual: 11 kV 1 m, 33 kV 1.3 m, 132 kV 4 m, 220 kV 5 to 6 m, 400 kV 11 m.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q66.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-66', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '66', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21440,11 +22178,51 @@ Corona depends on the voltage and the radius, not on the load current. Two ways 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The knowledge of maximum sag is essential in determining the', 'The knowledge of maximum sag is essential in determining the
-', '**Idea:** the lowest point of the conductor (on the hottest day, when sag is largest) must stay at least the legal height above the ground. So the maximum sag fixes the tower height for the required ground clearance **(A)**.
+', '**Answer: (A) ground clearance of the conductor.**
+
+### The idea
+A wire hangs in a bow. Its lowest point must never come too near to people, cars or trees. When does it hang lowest? On the hottest day, for the metal grows longer (or in cold areas under heavy ice). So the engineer takes the **maximum sag**, adds the height the law wants, and gets the height of the **tower**.
+
+```formula
+Tower height to the wire = maximum sag + required ground clearance
+```
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(C) maximum stress** comes at the **minimum** sag, in the cold, when the wire is tight. The trap.
+- **(B) span** is chosen first, and the sag follows from it.
+
+```remember
+**Hot: sag large, tension small. Cold: sag small, tension large.** $S = \dfrac{wl^2}{8T}$. Clearance: about 6.1 m at 132 kV, 8.8 m at 400 kV.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q96.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-96', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The knowledge of maximum sag is essential in determining the'), stem_md = 'The knowledge of maximum sag is essential in determining the
-', solution_md = '**Idea:** the lowest point of the conductor (on the hottest day, when sag is largest) must stay at least the legal height above the ground. So the maximum sag fixes the tower height for the required ground clearance **(A)**.
+', solution_md = '**Answer: (A) ground clearance of the conductor.**
+
+### The idea
+A wire hangs in a bow. Its lowest point must never come too near to people, cars or trees. When does it hang lowest? On the hottest day, for the metal grows longer (or in cold areas under heavy ice). So the engineer takes the **maximum sag**, adds the height the law wants, and gets the height of the **tower**.
+
+```formula
+Tower height to the wire = maximum sag + required ground clearance
+```
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(C) maximum stress** comes at the **minimum** sag, in the cold, when the wire is tight. The trap.
+- **(B) span** is chosen first, and the sag follows from it.
+
+```remember
+**Hot: sag large, tension small. Cold: sag small, tension large.** $S = \dfrac{wl^2}{8T}$. Clearance: about 6.1 m at 132 kV, 8.8 m at 400 kV.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q96.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-96', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '96', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21598,15 +22376,51 @@ Bundle = fat conductor: $L$ ↓, $C$ ↑, corona ↓, power ↑, surge impedance
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The corona loss on a particular system at 50 Hz is 1 kW/phase/km. The corona loss on the same system with supply frequency 25 Hz will be', 'The corona loss on a particular system at 50 Hz is 1 kW/phase/km. The corona loss on the same system with supply frequency 25 Hz will be
-', '**Idea:** Peek''s formula: corona loss $\propto (f + 25)$, other things equal.
+', '**Answer: (C) 0.667 kW/phase/km.**
 
-**Steps:** $1 \times \dfrac{25 + 25}{50 + 25} = \dfrac{50}{75} = 0.667$ kW/phase/km **(C)**.
+### The idea
+Corona burns in each half-wave, so more cycles, more loss. But a part is there even at 0 Hz. Peek writes it as $(f+25)$.
+
+```formula
+$$\frac{P_2}{P_1} = \frac{f_2+25}{f_1+25}$$
+```
+
+### This question, step by step
+$\dfrac{25+25}{50+25} = \dfrac{50}{75} = 0.667$. Option **(C)**.
+
+### Why not the others
+- **(B) 0.5** takes the loss as proportional to $f$. The great trap: it forgets the 25.
+- **(A) 1** says that frequency has no effect.
+
+```remember
+**$f+25$.** 50 Hz ↔ 75, 60 Hz ↔ 85, 25 Hz ↔ 50, DC ↔ 25. Learn the numbers 75 and 85: this question comes with 60 Hz as well.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q42. Forest 2025 Q44 asks it for 60 Hz.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-42', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The corona loss on a particular system at 50 Hz is 1 kW/phase/km. The corona loss on the same system with supply frequency 25 Hz will be'), stem_md = 'The corona loss on a particular system at 50 Hz is 1 kW/phase/km. The corona loss on the same system with supply frequency 25 Hz will be
-', solution_md = '**Idea:** Peek''s formula: corona loss $\propto (f + 25)$, other things equal.
+', solution_md = '**Answer: (C) 0.667 kW/phase/km.**
 
-**Steps:** $1 \times \dfrac{25 + 25}{50 + 25} = \dfrac{50}{75} = 0.667$ kW/phase/km **(C)**.
+### The idea
+Corona burns in each half-wave, so more cycles, more loss. But a part is there even at 0 Hz. Peek writes it as $(f+25)$.
+
+```formula
+$$\frac{P_2}{P_1} = \frac{f_2+25}{f_1+25}$$
+```
+
+### This question, step by step
+$\dfrac{25+25}{50+25} = \dfrac{50}{75} = 0.667$. Option **(C)**.
+
+### Why not the others
+- **(B) 0.5** takes the loss as proportional to $f$. The great trap: it forgets the 25.
+- **(A) 1** says that frequency has no effect.
+
+```remember
+**$f+25$.** 50 Hz ↔ 75, 60 Hz ↔ 85, 25 Hz ↔ 50, DC ↔ 25. Learn the numbers 75 and 85: this question comes with 60 Hz as well.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q42. Forest 2025 Q44 asks it for 60 Hz.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '42', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26665,15 +27479,43 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Feeder is designed mainly from the point of view of', 'Feeder is designed mainly from the point of view of
-', '**Idea:** a feeder has no load tapped along it; it carries the same current from end to end. Voltage at its far end can be held by the substation, so its size is set by the current it must carry **(A)**.
+', '**Answer: (A) its current carrying capacity.**
 
-**Also remember:** a **distributor** has loads tapped along it, and the voltage at consumers must stay within limits, so it is designed on **voltage drop**.
+### The idea
+Think of a big water main from the tank to a colony: no taps on it. You only ask whether it is thick enough for all the water. A **feeder** is such a main. The lanes with the taps are the **distributors**: there you must take care that the last house still gets pressure.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B) voltage drop** is the great trap: that is the rule for the **distributor**.
+- **(C)**, **(D)** voltage and frequency are given beforehand.
+
+```remember
+**F**eeder: **f**low (current). **D**istributor: **d**rop. The first letters help.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q19. JM AEGCL 2023 Q63 is the same.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Feeder is designed mainly from the point of view of'), stem_md = 'Feeder is designed mainly from the point of view of
-', solution_md = '**Idea:** a feeder has no load tapped along it; it carries the same current from end to end. Voltage at its far end can be held by the substation, so its size is set by the current it must carry **(A)**.
+', solution_md = '**Answer: (A) its current carrying capacity.**
 
-**Also remember:** a **distributor** has loads tapped along it, and the voltage at consumers must stay within limits, so it is designed on **voltage drop**.
+### The idea
+Think of a big water main from the tank to a colony: no taps on it. You only ask whether it is thick enough for all the water. A **feeder** is such a main. The lanes with the taps are the **distributors**: there you must take care that the last house still gets pressure.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B) voltage drop** is the great trap: that is the rule for the **distributor**.
+- **(C)**, **(D)** voltage and frequency are given beforehand.
+
+```remember
+**F**eeder: **f**low (current). **D**istributor: **d**rop. The first letters help.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q19. JM AEGCL 2023 Q63 is the same.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26699,11 +27541,51 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following distribution systems is not normally used?', 'Which of the following distribution systems is **not** normally used?
-', '**Idea:** in India the normal systems are 3-phase, 3-wire (primary, 11 kV), 3-phase, 4-wire (secondary, 400/230 V) and 1-phase, 2-wire (service to houses). The 1-phase, 3-wire (split-phase) system is not normally used here **(C)**.
+', '**Answer: (C) 1-phase, 3-wire.**
+
+### The idea
+Follow the current from the substation to your house:
+- 11 kV lines: **3-phase, 3-wire**.
+- After the pole transformer: **3-phase, 4-wire**, 400/230 V.
+- Into your house: **1-phase, 2-wire**, phase and neutral.
+
+What is missing? 1-phase, 3-wire.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+Each of them you can see in your own street. (The trap: in the USA homes do have 1-phase, 3-wire, 120-0-120 V. In India not.)
+
+```remember
+Do not count the **earth** wire in your house. It is for safety and belongs to no *system*. So the house has 2-wire supply although three wires go to the socket.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q62.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-62', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following distribution systems is not normally used?'), stem_md = 'Which of the following distribution systems is **not** normally used?
-', solution_md = '**Idea:** in India the normal systems are 3-phase, 3-wire (primary, 11 kV), 3-phase, 4-wire (secondary, 400/230 V) and 1-phase, 2-wire (service to houses). The 1-phase, 3-wire (split-phase) system is not normally used here **(C)**.
+', solution_md = '**Answer: (C) 1-phase, 3-wire.**
+
+### The idea
+Follow the current from the substation to your house:
+- 11 kV lines: **3-phase, 3-wire**.
+- After the pole transformer: **3-phase, 4-wire**, 400/230 V.
+- Into your house: **1-phase, 2-wire**, phase and neutral.
+
+What is missing? 1-phase, 3-wire.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+Each of them you can see in your own street. (The trap: in the USA homes do have 1-phase, 3-wire, 120-0-120 V. In India not.)
+
+```remember
+Do not count the **earth** wire in your house. It is for safety and belongs to no *system*. So the house has 2-wire supply although three wires go to the socket.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q62.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-62', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '62', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26729,15 +27611,51 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'If the voltage is increased by n times, the size of the conductor would be', 'If the voltage is increased by n times, the size of the conductor would be
-', '**Idea:** for the same power and the same percentage loss, the current falls as $1/n$, and the allowed loss resistance rises, so the conductor area (volume) needed goes as $1/V^2$.
+', '**Answer: (D) reduced by $\dfrac{1}{n^2}$ times.**
 
-**Steps:** raising the voltage $n$ times cuts the conductor size to $\dfrac{1}{n^2}$ **(D)**. This is the main reason power is sent at high voltage.
+### The idea
+Voltage $n$ times → current $\dfrac1n$ (same power). Loss is $I^2R$. The current squared is now $\dfrac{1}{n^2}$. So for the **same loss** the resistance may be $n^2$ times larger: the wire may be $n^2$ times thinner.
+
+```formula
+$$\text{conductor size}\propto\frac{1}{V^2}$$
+```
+
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(B) $\frac1n$** thinks only of the smaller current, not of the square in the loss. The great trap. (It would be right if one only kept the same current per mm².)
+- **(A)**, **(C)** go the wrong way.
+
+```remember
+From 11 kV to 33 kV: a **ninth** of the copper. But insulators, towers and switches get dearer. So for each distance there is a best voltage.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q95.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-95', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If the voltage is increased by n times, the size of the conductor would be'), stem_md = 'If the voltage is increased by n times, the size of the conductor would be
-', solution_md = '**Idea:** for the same power and the same percentage loss, the current falls as $1/n$, and the allowed loss resistance rises, so the conductor area (volume) needed goes as $1/V^2$.
+', solution_md = '**Answer: (D) reduced by $\dfrac{1}{n^2}$ times.**
 
-**Steps:** raising the voltage $n$ times cuts the conductor size to $\dfrac{1}{n^2}$ **(D)**. This is the main reason power is sent at high voltage.
+### The idea
+Voltage $n$ times → current $\dfrac1n$ (same power). Loss is $I^2R$. The current squared is now $\dfrac{1}{n^2}$. So for the **same loss** the resistance may be $n^2$ times larger: the wire may be $n^2$ times thinner.
+
+```formula
+$$\text{conductor size}\propto\frac{1}{V^2}$$
+```
+
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(B) $\frac1n$** thinks only of the smaller current, not of the square in the loss. The great trap. (It would be right if one only kept the same current per mm².)
+- **(A)**, **(C)** go the wrong way.
+
+```remember
+From 11 kV to 33 kV: a **ninth** of the copper. But insulators, towers and switches get dearer. So for each distance there is a best voltage.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q95.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-95', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '95', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26763,11 +27681,43 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The booster is inserted in the circuit to', 'The booster is inserted in the circuit to
-', '**Idea:** a booster (a series generator or booster transformer) adds a voltage in the line that rises with the load current, so it makes up for the voltage drop of the line **(D)**. It does not stop the drop from happening, which is why (C) is not quite right.
+', '**Answer: (D) compensate for voltage drop.**
+
+### The idea
+A long line loses some volts on the way, more when the load is heavy. A **booster** sits in series with the line and adds just these volts again. In the old DC systems it was a series generator: more current, more added volts. In AC it is a small transformer.
+
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(C) reduce voltage drop** is the great trap. The drop $IR$ is still there in full. The booster does not make it smaller. It **makes up** for it, as one pays a debt that remains a debt.
+- **(A)**, **(B)** the load decides the current.
+
+```remember
+**Compensate, not reduce.** To *reduce* the drop: a thicker wire, a higher voltage, or capacitors for a better power factor. Tramways use the *negative booster* in the return rail.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q99.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-99', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The booster is inserted in the circuit to'), stem_md = 'The booster is inserted in the circuit to
-', solution_md = '**Idea:** a booster (a series generator or booster transformer) adds a voltage in the line that rises with the load current, so it makes up for the voltage drop of the line **(D)**. It does not stop the drop from happening, which is why (C) is not quite right.
+', solution_md = '**Answer: (D) compensate for voltage drop.**
+
+### The idea
+A long line loses some volts on the way, more when the load is heavy. A **booster** sits in series with the line and adds just these volts again. In the old DC systems it was a series generator: more current, more added volts. In AC it is a small transformer.
+
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(C) reduce voltage drop** is the great trap. The drop $IR$ is still there in full. The booster does not make it smaller. It **makes up** for it, as one pays a debt that remains a debt.
+- **(A)**, **(B)** the load decides the current.
+
+```remember
+**Compensate, not reduce.** To *reduce* the drop: a thicker wire, a higher voltage, or capacitors for a better power factor. Tramways use the *negative booster* in the return rail.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q99.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-99', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '99', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26793,15 +27743,45 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The main consideration in designing of feeder is', 'The main consideration in designing of feeder is
-', '**Idea:** a feeder carries the same current from end to end and has no load tapped off it, so voltage drop along it can be fixed at the far end. It is designed for current-carrying capacity **(D)**.
+', '**Answer: (D) current-carrying capacity only.**
 
-**Also remember:** a distributor (loads tapped along it) is designed for voltage drop.
+### The idea
+A **feeder** runs from the substation to a far point. Nobody is connected on the way. So all along it flows the same current. If the voltage falls on the way, the substation simply sends a little more. What remains is one question: does the wire stay cool? So the **current** decides.
+
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(B)**, **(C) weather**: important for sag and mechanical strength, but not the *main consideration*.
+- **(A) reactive power**: no.
+- The real rival, the voltage drop, is not even offered. It belongs to the **distributor**.
+
+```remember
+**Feeder → current. Distributor → voltage drop** (homes hang on it, each must get 230 V ± 6%).
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q63. JM APGCL 2023 Q19 is the same.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-63', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The main consideration in designing of feeder is'), stem_md = 'The main consideration in designing of feeder is
-', solution_md = '**Idea:** a feeder carries the same current from end to end and has no load tapped off it, so voltage drop along it can be fixed at the far end. It is designed for current-carrying capacity **(D)**.
+', solution_md = '**Answer: (D) current-carrying capacity only.**
 
-**Also remember:** a distributor (loads tapped along it) is designed for voltage drop.
+### The idea
+A **feeder** runs from the substation to a far point. Nobody is connected on the way. So all along it flows the same current. If the voltage falls on the way, the substation simply sends a little more. What remains is one question: does the wire stay cool? So the **current** decides.
+
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(B)**, **(C) weather**: important for sag and mechanical strength, but not the *main consideration*.
+- **(A) reactive power**: no.
+- The real rival, the voltage drop, is not even offered. It belongs to the **distributor**.
+
+```remember
+**Feeder → current. Distributor → voltage drop** (homes hang on it, each must get 230 V ± 6%).
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q63. JM APGCL 2023 Q19 is the same.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '63', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26827,19 +27807,43 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The line voltage of a 2-wire DC system is raised from 200 V to 400 V for the same power transmitted over the same distance having the same power loss. What...', 'The line voltage of a 2-wire DC system is raised from 200 V to 400 V for the same power transmitted over the same distance having the same power loss. What is the current supplied by 400 V system shown in Fig. 5? (Fig. 5 shows the 200 V system supplying $I_1$ and the 400 V system supplying $I_2$.)
-', '**Idea:** same power, $P = VI$.
+', '**Answer: (B) $I_2 = 0.5I_1$.**
 
-**Steps:** $200I_1 = 400I_2$, so $I_2 = 0.5I_1$ **(B)**.
+### The idea
+Power is voltage × current. The same power at twice the voltage needs only half the current. Like carrying the same water with a bucket twice as large: half as many walks.
 
-**Also remember:** with the same loss ($I^2R$), the 400 V line can have 4 times the resistance, so it needs only a quarter of the copper.
+### This question, step by step
+$200I_1 = 400I_2\Rightarrow I_2 = \dfrac{I_1}{2}$. Option **(B)**.
+
+### Why not the others
+- **(C) $2I_1$** goes the wrong way: it uses Ohm''s law, *more volts, more ampere*. The trap. That is true for a fixed resistance, not for a fixed **power**.
+- **(A)**, **(D)** no.
+
+```remember
+Then with the **same loss**: $I^2R$ same → $R$ may be **4 times** larger → only **a quarter** of the copper. *Copper ∝ $1/V^2$.* This is the next question the examiner asks.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q78.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-78', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The line voltage of a 2-wire DC system is raised from 200 V to 400 V for the same power transmitted over the same distance having the same power loss. What...'), stem_md = 'The line voltage of a 2-wire DC system is raised from 200 V to 400 V for the same power transmitted over the same distance having the same power loss. What is the current supplied by 400 V system shown in Fig. 5? (Fig. 5 shows the 200 V system supplying $I_1$ and the 400 V system supplying $I_2$.)
-', solution_md = '**Idea:** same power, $P = VI$.
+', solution_md = '**Answer: (B) $I_2 = 0.5I_1$.**
 
-**Steps:** $200I_1 = 400I_2$, so $I_2 = 0.5I_1$ **(B)**.
+### The idea
+Power is voltage × current. The same power at twice the voltage needs only half the current. Like carrying the same water with a bucket twice as large: half as many walks.
 
-**Also remember:** with the same loss ($I^2R$), the 400 V line can have 4 times the resistance, so it needs only a quarter of the copper.
+### This question, step by step
+$200I_1 = 400I_2\Rightarrow I_2 = \dfrac{I_1}{2}$. Option **(B)**.
+
+### Why not the others
+- **(C) $2I_1$** goes the wrong way: it uses Ohm''s law, *more volts, more ampere*. The trap. That is true for a fixed resistance, not for a fixed **power**.
+- **(A)**, **(D)** no.
+
+```remember
+Then with the **same loss**: $I^2R$ same → $R$ may be **4 times** larger → only **a quarter** of the copper. *Copper ∝ $1/V^2$.* This is the next question the examiner asks.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q78.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-78', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '78', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26865,15 +27869,55 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'As per the electricity regulations in India, the maximum permissible voltage change at the consumer end should be', 'As per the electricity regulations in India, the maximum permissible voltage change at the consumer end should be
-', '**Idea:** the Indian Electricity Rules (Rule 54) limit how far the supply voltage may move from the declared voltage.
+', '**Answer: (B) $\pm 6\%$ of declared voltage.**
 
-**Steps:** for low voltage the limit is $\pm 6\%$ **(B)**. (High voltage: $+6\%$ to $-9\%$; extra high voltage: $\pm 12.5\%$.)
+### The idea
+Your fan and fridge are made for 230 V. If the voltage goes too low, motors heat up. If too high, lamps burn out. So the Indian Electricity Rules (Rule 54) set a border.
+
+| Supply | Allowed |
+|---|---|
+| **Low and medium** (homes) | **± 6%** |
+| High (11, 33 kV) | + 6%, − 9% |
+| Extra high (above 33 kV) | ± 12.5% (older books), now ± 10% |
+
+### This question
+Consumer end: homes. Option **(B)**.
+
+### Why not the others
+- **(A) ± 5%** sounds rounder: the great trap.
+- **(D) ± 10%** belongs to the very high voltages.
+
+```remember
+**± 6% of 230 = about 216 to 244 V.** Frequency (Rule 55): ± 3%.
+```
+
+**Asked before (APSC):** UTO 2025 Q53.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-53', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'As per the electricity regulations in India, the maximum permissible voltage change at the consumer end should be'), stem_md = 'As per the electricity regulations in India, the maximum permissible voltage change at the consumer end should be
-', solution_md = '**Idea:** the Indian Electricity Rules (Rule 54) limit how far the supply voltage may move from the declared voltage.
+', solution_md = '**Answer: (B) $\pm 6\%$ of declared voltage.**
 
-**Steps:** for low voltage the limit is $\pm 6\%$ **(B)**. (High voltage: $+6\%$ to $-9\%$; extra high voltage: $\pm 12.5\%$.)
+### The idea
+Your fan and fridge are made for 230 V. If the voltage goes too low, motors heat up. If too high, lamps burn out. So the Indian Electricity Rules (Rule 54) set a border.
+
+| Supply | Allowed |
+|---|---|
+| **Low and medium** (homes) | **± 6%** |
+| High (11, 33 kV) | + 6%, − 9% |
+| Extra high (above 33 kV) | ± 12.5% (older books), now ± 10% |
+
+### This question
+Consumer end: homes. Option **(B)**.
+
+### Why not the others
+- **(A) ± 5%** sounds rounder: the great trap.
+- **(D) ± 10%** belongs to the very high voltages.
+
+```remember
+**± 6% of 230 = about 216 to 244 V.** Frequency (Rule 55): ± 3%.
+```
+
+**Asked before (APSC):** UTO 2025 Q53.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '53', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26899,27 +27943,45 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following distribution systems is more reliable?', 'Which of the following distribution systems is more reliable?
-', '**Idea:** In a ring main, every load point is fed from **two** directions.
+', '**Answer: (C) Ring main system.**
 
-**Steps:** A fault on one section is isolated and supply continues from the other side → **ring main** is most reliable.
+### The idea
+If your village has only one road, a fallen tree cuts you off. If the road is a **ring**, you simply go round the other way. The ring main feeds every point from **two** sides. The faulty piece is switched off, all others keep their light.
 
-**Trap:** Radial (tree) systems are cheapest but a fault cuts off everything beyond it.
+### This question
+Option **(C)**.
 
-**Also remember:** interconnected (mesh) systems are even more reliable but costlier.
+### Why not the others
+- **(A) radial**: one way only. Simple and cheap, the end has the lowest voltage, and a fault near the start darkens all.
+- **(B) tree**: a radial line with branches. The same weakness.
+- **(D)** no.
 
-**Asked before:** WBPSC JE (Electrical) 2018, 18 Feb, the same question.
+```remember
+Reliability: **radial < ring < interconnected** (ring with several power stations). If the interconnected system stands in the options, take that.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q62. Also WBPSC JE (Electrical) 2018, 18 Feb.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-65', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following distribution systems is more reliable?'), stem_md = 'Which of the following distribution systems is more reliable?
-', solution_md = '**Idea:** In a ring main, every load point is fed from **two** directions.
+', solution_md = '**Answer: (C) Ring main system.**
 
-**Steps:** A fault on one section is isolated and supply continues from the other side → **ring main** is most reliable.
+### The idea
+If your village has only one road, a fallen tree cuts you off. If the road is a **ring**, you simply go round the other way. The ring main feeds every point from **two** sides. The faulty piece is switched off, all others keep their light.
 
-**Trap:** Radial (tree) systems are cheapest but a fault cuts off everything beyond it.
+### This question
+Option **(C)**.
 
-**Also remember:** interconnected (mesh) systems are even more reliable but costlier.
+### Why not the others
+- **(A) radial**: one way only. Simple and cheap, the end has the lowest voltage, and a fault near the start darkens all.
+- **(B) tree**: a radial line with branches. The same weakness.
+- **(D)** no.
 
-**Asked before:** WBPSC JE (Electrical) 2018, 18 Feb, the same question.
+```remember
+Reliability: **radial < ring < interconnected** (ring with several power stations). If the interconnected system stands in the options, take that.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q62. Also WBPSC JE (Electrical) 2018, 18 Feb.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '62', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26945,27 +28007,51 @@ $\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A 3-phase, 4-wire system is commonly used for', 'A 3-phase, 4-wire system is commonly used for
-', '**Idea:** Consumers need both 3-phase (motors) and single-phase (lights, fans) supply.
+', '**Answer: (B) secondary distribution.**
 
-**Steps:** The 4th wire (neutral) gives 230 V single-phase along with 400 V three-phase → **secondary (LV) distribution**.
+### The idea
+Why a fourth wire? For those who need 230 V. Between two phases there are 400 V, for pumps and mills. Between a phase and the **neutral** there are 230 V, for lamps and fans. One line serves both. This is needed near the homes: **secondary** distribution.
 
-**Trap:** Primary distribution (11 kV) is 3-phase, 3-wire.
+```formula
+$$\frac{400}{\sqrt3} = 230\ \text{V}$$
+```
 
-**Also remember:** 400 V line = $\sqrt3\times230$ V phase.
+### This question
+Option **(B)**.
 
-**Asked before:** CSPHCL JE (Electrical) 2022, 6 Jan, the same question.
+### Why not the others
+- **(A) primary distribution**, 11 kV: three wires. Nobody joins a lamp there. The near trap.
+- **(C)**, **(D)** transmission: three wires, the load is balanced, and a fourth would only cost money.
+
+```remember
+**Fourth wire = single-phase customers.** The neutral carries only the unbalance. If it breaks, some homes get far too much voltage.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q7. Also CSPHCL JE (Electrical) 2022, 6 Jan.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A 3-phase, 4-wire system is commonly used for'), stem_md = 'A 3-phase, 4-wire system is commonly used for
-', solution_md = '**Idea:** Consumers need both 3-phase (motors) and single-phase (lights, fans) supply.
+', solution_md = '**Answer: (B) secondary distribution.**
 
-**Steps:** The 4th wire (neutral) gives 230 V single-phase along with 400 V three-phase → **secondary (LV) distribution**.
+### The idea
+Why a fourth wire? For those who need 230 V. Between two phases there are 400 V, for pumps and mills. Between a phase and the **neutral** there are 230 V, for lamps and fans. One line serves both. This is needed near the homes: **secondary** distribution.
 
-**Trap:** Primary distribution (11 kV) is 3-phase, 3-wire.
+```formula
+$$\frac{400}{\sqrt3} = 230\ \text{V}$$
+```
 
-**Also remember:** 400 V line = $\sqrt3\times230$ V phase.
+### This question
+Option **(B)**.
 
-**Asked before:** CSPHCL JE (Electrical) 2022, 6 Jan, the same question.
+### Why not the others
+- **(A) primary distribution**, 11 kV: three wires. Nobody joins a lamp there. The near trap.
+- **(C)**, **(D)** transmission: three wires, the load is balanced, and a fourth would only cost money.
+
+```remember
+**Fourth wire = single-phase customers.** The neutral carries only the unbalance. If it breaks, some homes get far too much voltage.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q7. Also CSPHCL JE (Electrical) 2022, 6 Jan.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '7', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28207,11 +29293,43 @@ No load minus full load, at the **receiving** end. It can be **negative**: with 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The receiving-end voltage for a long transmission line under no-load condition is', 'The receiving-end voltage for a long transmission line under no-load condition is
-', '**Idea:** at no load the line''s charging current flows through its series inductance and makes a voltage **rise** along the line. This is the Ferranti effect: the receiving end is above the sending end **(B)**.
+', '**Answer: (B) more than the sending-end voltage.**
+
+### The idea
+A long line is a long capacitor. With no load it still takes a **leading** charging current. This current runs through the coil of the line. A leading current through an inductance **lifts** the voltage. So the far end stands higher: the **Ferranti effect**.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) less** is right for the normal, loaded line. The great trap: one always thinks of a drop.
+- **(C) equal** is right for a **short** line at no load.
+
+```remember
+**Long + light load → voltage rise.** About $\dfrac{\omega^2l^2}{2v^2}$: it grows with the **square** of the length. 300 km: 5%. Cure: shunt reactors. Worse in **cables**.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q100.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-100', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The receiving-end voltage for a long transmission line under no-load condition is'), stem_md = 'The receiving-end voltage for a long transmission line under no-load condition is
-', solution_md = '**Idea:** at no load the line''s charging current flows through its series inductance and makes a voltage **rise** along the line. This is the Ferranti effect: the receiving end is above the sending end **(B)**.
+', solution_md = '**Answer: (B) more than the sending-end voltage.**
+
+### The idea
+A long line is a long capacitor. With no load it still takes a **leading** charging current. This current runs through the coil of the line. A leading current through an inductance **lifts** the voltage. So the far end stands higher: the **Ferranti effect**.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) less** is right for the normal, loaded line. The great trap: one always thinks of a drop.
+- **(C) equal** is right for a **short** line at no load.
+
+```remember
+**Long + light load → voltage rise.** About $\dfrac{\omega^2l^2}{2v^2}$: it grows with the **square** of the length. 300 km: 5%. Cure: shunt reactors. Worse in **cables**.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q100.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-100', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '100', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28237,21 +29355,59 @@ No load minus full load, at the **receiving** end. It can be **negative**: with 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A single-phase load of 200 kVA, with 0.87 p.f. lagging, is delivered at 2500 V over a transmission line with $R = 1.4\ \Omega$ and $X = 0.8\ \Omega$. The...', 'A single-phase load of 200 kVA, with 0.87 p.f. lagging, is delivered at 2500 V over a transmission line with $R = 1.4\ \Omega$ and $X = 0.8\ \Omega$. The sending-end voltage will be
-', '**Idea:** for a short line, $V_S \approx V_R + I(R\cos\phi + X\sin\phi)$.
+', '**Answer: (A) 2.627 kV.**
 
-**Steps:**
-1. $I = \dfrac{200\,000}{2500} = 80$ A; $\cos\phi = 0.87$, $\sin\phi = 0.493$.
-2. Drop $= 80(1.4 \times 0.87 + 0.8 \times 0.493) = 80 \times 1.612 = 129$ V.
-3. $V_S \approx 2500 + 129 = 2629$ V, which is the 2.627 kV of **(A)**.
+### The idea
+What must be sent = what must arrive + what is lost on the way. The loss is not simply $IZ$, for the voltages do not lie in the same direction. A good short formula:
+
+```formula
+$$V_S\approx V_R+I(R\cos\phi+X\sin\phi)$$
+```
+
+### This question, step by step
+1. $I = \dfrac{200000}{2500} = 80$ A
+2. $\cos\phi = 0.87$, $\sin\phi = 0.49$
+3. Drop: $80(1.4\times0.87+0.8\times0.49) = 80\times1.61 = 129$ V
+4. $V_S\approx2629$ V $= 2.63$ kV. Option **(A)**.
+
+### Why not the others
+- **(B) 2.069** is **below** 2.5 kV: with a lagging load not possible.
+- **(C) 2.84**: a drop of 340 V, far more than $80\times1.61$.
+- **(D)** much too high.
+
+```remember
+**Estimate:** drop at most $I|Z| = 80\times1.61 = 129$ V. So $V_S$ cannot be above 2.63 kV. This alone picks (A). Lagging plus, leading minus: $R\cos\phi\pm X\sin\phi$.
+```
+
+**Asked before (APSC):** UTO 2025 Q76.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'uto-2025-76', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase load of 200 kVA, with 0.87 p.f. lagging, is delivered at 2500 V over a transmission line with $R = 1.4\ \Omega$ and $X = 0.8\ \Omega$. The...'), stem_md = 'A single-phase load of 200 kVA, with 0.87 p.f. lagging, is delivered at 2500 V over a transmission line with $R = 1.4\ \Omega$ and $X = 0.8\ \Omega$. The sending-end voltage will be
-', solution_md = '**Idea:** for a short line, $V_S \approx V_R + I(R\cos\phi + X\sin\phi)$.
+', solution_md = '**Answer: (A) 2.627 kV.**
 
-**Steps:**
-1. $I = \dfrac{200\,000}{2500} = 80$ A; $\cos\phi = 0.87$, $\sin\phi = 0.493$.
-2. Drop $= 80(1.4 \times 0.87 + 0.8 \times 0.493) = 80 \times 1.612 = 129$ V.
-3. $V_S \approx 2500 + 129 = 2629$ V, which is the 2.627 kV of **(A)**.
+### The idea
+What must be sent = what must arrive + what is lost on the way. The loss is not simply $IZ$, for the voltages do not lie in the same direction. A good short formula:
+
+```formula
+$$V_S\approx V_R+I(R\cos\phi+X\sin\phi)$$
+```
+
+### This question, step by step
+1. $I = \dfrac{200000}{2500} = 80$ A
+2. $\cos\phi = 0.87$, $\sin\phi = 0.49$
+3. Drop: $80(1.4\times0.87+0.8\times0.49) = 80\times1.61 = 129$ V
+4. $V_S\approx2629$ V $= 2.63$ kV. Option **(A)**.
+
+### Why not the others
+- **(B) 2.069** is **below** 2.5 kV: with a lagging load not possible.
+- **(C) 2.84**: a drop of 340 V, far more than $80\times1.61$.
+- **(D)** much too high.
+
+```remember
+**Estimate:** drop at most $I|Z| = 80\times1.61 = 129$ V. So $V_S$ cannot be above 2.63 kV. This alone picks (A). Lagging plus, leading minus: $R\cos\phi\pm X\sin\phi$.
+```
+
+**Asked before (APSC):** UTO 2025 Q76.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-76', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '76', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28351,15 +29507,53 @@ Capacity ∝ **$V^2$** and ∝ $1/X$. For the same power, the line loss ∝ $1/V
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The ABCD constants of a 3-phase transmission line are $A = D = 0.8\angle 1°$, $B = 170\angle 85°\ \Omega$, $C = 0.002\angle 90°$ ℧. The sending-end voltage...', 'The ABCD constants of a 3-phase transmission line are $A = D = 0.8\angle 1°$, $B = 170\angle 85°\ \Omega$, $C = 0.002\angle 90°$ ℧. The sending-end voltage is 400 kV. The receiving-end voltage under no-load condition is
-', '**Idea:** $V_S = AV_R + BI_R$. At no load $I_R = 0$, so $V_R = V_S/|A|$.
+', '**Answer: (B) 500 kV.**
 
-**Steps:** $V_R = 400/0.8 = 500$ kV **(B)**. The rise is the Ferranti effect.
+### The idea
+At night a long line with no load has a strange habit: the voltage at the **far** end is higher than at the start. The line''s own capacitance does it. This is the **Ferranti effect**.
+
+```formula
+$$V_S = AV_R+BI_R,\quad I_R = 0\ \Rightarrow\ V_R = \frac{V_S}{A}$$
+```
+
+### This question
+$\dfrac{400}{0.8} = 500$ kV. Option **(B)**.
+
+### Why not the others
+- **(C) 320** $= 400\times0.8$: multiplied in place of divided. The great trap. It would be a **fall**.
+- **(A) 400**: only a very short line, $A = 1$.
+- **(D)** a guess.
+
+```remember
+**$A$ is below 1, so the no-load voltage is above.** Line or phase value does not matter here, the √3 goes out. Cure: a **shunt reactor** at the far end. $B$ and $C$ are not needed.
+```
+
+**Asked before (APSC):** Forest 2025 Q47.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-47', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The ABCD constants of a 3-phase transmission line are $A = D = 0.8\angle 1°$, $B = 170\angle 85°\ \Omega$, $C = 0.002\angle 90°$ ℧. The sending-end voltage...'), stem_md = 'The ABCD constants of a 3-phase transmission line are $A = D = 0.8\angle 1°$, $B = 170\angle 85°\ \Omega$, $C = 0.002\angle 90°$ ℧. The sending-end voltage is 400 kV. The receiving-end voltage under no-load condition is
-', solution_md = '**Idea:** $V_S = AV_R + BI_R$. At no load $I_R = 0$, so $V_R = V_S/|A|$.
+', solution_md = '**Answer: (B) 500 kV.**
 
-**Steps:** $V_R = 400/0.8 = 500$ kV **(B)**. The rise is the Ferranti effect.
+### The idea
+At night a long line with no load has a strange habit: the voltage at the **far** end is higher than at the start. The line''s own capacitance does it. This is the **Ferranti effect**.
+
+```formula
+$$V_S = AV_R+BI_R,\quad I_R = 0\ \Rightarrow\ V_R = \frac{V_S}{A}$$
+```
+
+### This question
+$\dfrac{400}{0.8} = 500$ kV. Option **(B)**.
+
+### Why not the others
+- **(C) 320** $= 400\times0.8$: multiplied in place of divided. The great trap. It would be a **fall**.
+- **(A) 400**: only a very short line, $A = 1$.
+- **(D)** a guess.
+
+```remember
+**$A$ is below 1, so the no-load voltage is above.** Line or phase value does not matter here, the √3 goes out. Cure: a **shunt reactor** at the far end. $B$ and $C$ are not needed.
+```
+
+**Asked before (APSC):** Forest 2025 Q47.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '47', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28494,23 +29688,55 @@ Into low impedance: small voltage. This is why a short cable protects a transfor
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The line constants of a 200 km, 3-ϕ, 50 Hz transmission line are given as following: $A = D = 0.938\angle 1.2°$, $B = 131.2\angle 72.3°\ \Omega$/phase, $C =...', 'The line constants of a 200 km, 3-ϕ, 50 Hz transmission line are given as following: $A = D = 0.938\angle 1.2°$, $B = 131.2\angle 72.3°\ \Omega$/phase, $C = 0.001\angle 90°$ S/phase. The sending-end voltage is 230 kV. The value of the line charging current, when the load is disconnected, will be
-', '**Idea:** at no load $I_R = 0$, so $V_R = V_S/A$ and $I_S = CV_R$.
+', '**Answer: (D) 141.5 A.**
 
-**Steps:**
-1. Phase voltage $V_S = 230/\sqrt3 = 132.8$ kV; $|V_R| = 132.8/0.938 = 141.6$ kV.
-2. $I_S = 0.001 \times 141\,600 = 141.6$ A, the 141.5 A of **(D)**.
+### The idea
+A long line with nothing at its end still takes current: it is itself a long capacitor. This is the **charging current**. With no load, $I_R = 0$, and the line equations get short:
 
-**Trap:** (B) treats 132.8 kV as amperes.
+```formula
+$$V_R = \frac{V_S}{A},\qquad I_S = CV_R$$
+```
+
+### This question, step by step
+1. Per phase: $\dfrac{230}{\sqrt3} = 132.8$ kV
+2. $V_R = \dfrac{132.8}{0.938} = 141.6$ kV (higher than at the start: Ferranti)
+3. $I_S = 0.001\times141{,}600 = 141.6$ A. Option **(D)**.
+
+### Why not the others
+- **(B) 132.8 kA** and **(C) 100.5 kA**: *kilo*-ampere, not possible for a line. 132.8 is the phase voltage in kV, dressed up. The trap.
+- **(A) 0** thinks: no load, no current.
+
+```remember
+**First ÷ √3** for the phase voltage. Without the division by $A$ you get 132.8 A, not offered. The charging current leads by 90°.
+```
+
+**Asked before (APSC):** EI / PED 2024 Q97.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'eiped-2024-97', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The line constants of a 200 km, 3-ϕ, 50 Hz transmission line are given as following: $A = D = 0.938\angle 1.2°$, $B = 131.2\angle 72.3°\ \Omega$/phase, $C =...'), stem_md = 'The line constants of a 200 km, 3-ϕ, 50 Hz transmission line are given as following: $A = D = 0.938\angle 1.2°$, $B = 131.2\angle 72.3°\ \Omega$/phase, $C = 0.001\angle 90°$ S/phase. The sending-end voltage is 230 kV. The value of the line charging current, when the load is disconnected, will be
-', solution_md = '**Idea:** at no load $I_R = 0$, so $V_R = V_S/A$ and $I_S = CV_R$.
+', solution_md = '**Answer: (D) 141.5 A.**
 
-**Steps:**
-1. Phase voltage $V_S = 230/\sqrt3 = 132.8$ kV; $|V_R| = 132.8/0.938 = 141.6$ kV.
-2. $I_S = 0.001 \times 141\,600 = 141.6$ A, the 141.5 A of **(D)**.
+### The idea
+A long line with nothing at its end still takes current: it is itself a long capacitor. This is the **charging current**. With no load, $I_R = 0$, and the line equations get short:
 
-**Trap:** (B) treats 132.8 kV as amperes.
+```formula
+$$V_R = \frac{V_S}{A},\qquad I_S = CV_R$$
+```
+
+### This question, step by step
+1. Per phase: $\dfrac{230}{\sqrt3} = 132.8$ kV
+2. $V_R = \dfrac{132.8}{0.938} = 141.6$ kV (higher than at the start: Ferranti)
+3. $I_S = 0.001\times141{,}600 = 141.6$ A. Option **(D)**.
+
+### Why not the others
+- **(B) 132.8 kA** and **(C) 100.5 kA**: *kilo*-ampere, not possible for a line. 132.8 is the phase voltage in kV, dressed up. The trap.
+- **(A) 0** thinks: no load, no current.
+
+```remember
+**First ÷ √3** for the phase voltage. Without the division by $A$ you get 132.8 A, not offered. The charging current leads by 90°.
+```
+
+**Asked before (APSC):** EI / PED 2024 Q97.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-97', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '97', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -29840,15 +31066,55 @@ Test by numbers: $L\approx1$ mH/km, $C\approx10$ nF/km: $\sqrt{\frac{10^{-3}}{10
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'If $X$ is the system reactance and $R$ its resistance, the power transferred is maximum when', 'If $X$ is the system reactance and $R$ its resistance, the power transferred is maximum when
-', '**Idea:** the largest power a line can deliver is $P_{max} = \dfrac{V_sV_r}{Z} - \dfrac{V_r^2R}{Z^2}$. For a given $X$ and fixed voltages, finding the $R$ that makes it largest gives $Z = 2R$.
+', '**Answer: (C) $X = \sqrt3R$.**
 
-**Steps:** $Z^2 = R^2 + X^2 = 4R^2$, so $X = \sqrt3R$ **(C)**.
+### The idea
+How much power can a line bring over at most? The formula has a plus part (what is sent) and a minus part (what the resistance eats):
+
+```formula
+$$P_{max} = \frac{V_SV_R}{Z}-\frac{V_R^2R}{Z^2}$$
+```
+The best balance for equal voltages is $Z = 2R$.
+
+### This question
+$R^2+X^2 = 4R^2\Rightarrow X = \sqrt3R$. Option **(C)**.
+
+### Why not the others
+- **(D) $X = 2R$** takes $Z$ for $X$. The great trap.
+- **(A) $X = R$**: a 45° line, less power.
+- **(B) $\sqrt2R$** a guess.
+
+```remember
+Try numbers, $V = 1$, $R = 1$: $X = 1$: 0.207. **$X = 1.73$: 0.25.** $X = 2$: 0.247. The peak is flat, but it lies at √3.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q66. The same in EI / PED 2024 Q61 and Forest 2025 Q50.
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'jephe-2025-66', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If $X$ is the system reactance and $R$ its resistance, the power transferred is maximum when'), stem_md = 'If $X$ is the system reactance and $R$ its resistance, the power transferred is maximum when
-', solution_md = '**Idea:** the largest power a line can deliver is $P_{max} = \dfrac{V_sV_r}{Z} - \dfrac{V_r^2R}{Z^2}$. For a given $X$ and fixed voltages, finding the $R$ that makes it largest gives $Z = 2R$.
+', solution_md = '**Answer: (C) $X = \sqrt3R$.**
 
-**Steps:** $Z^2 = R^2 + X^2 = 4R^2$, so $X = \sqrt3R$ **(C)**.
+### The idea
+How much power can a line bring over at most? The formula has a plus part (what is sent) and a minus part (what the resistance eats):
+
+```formula
+$$P_{max} = \frac{V_SV_R}{Z}-\frac{V_R^2R}{Z^2}$$
+```
+The best balance for equal voltages is $Z = 2R$.
+
+### This question
+$R^2+X^2 = 4R^2\Rightarrow X = \sqrt3R$. Option **(C)**.
+
+### Why not the others
+- **(D) $X = 2R$** takes $Z$ for $X$. The great trap.
+- **(A) $X = R$**: a 45° line, less power.
+- **(B) $\sqrt2R$** a guess.
+
+```remember
+Try numbers, $V = 1$, $R = 1$: $X = 1$: 0.207. **$X = 1.73$: 0.25.** $X = 2$: 0.247. The peak is flat, but it lies at √3.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q66. The same in EI / PED 2024 Q61 and Forest 2025 Q50.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-66', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '66', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -29874,19 +31140,49 @@ Test by numbers: $L\approx1$ mH/km, $C\approx10$ nF/km: $\sqrt{\frac{10^{-3}}{10
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The power transferred is maximum when', 'The power transferred is maximum when
-', '**Idea:** with equal end voltages $V$, the most power a line of impedance $Z = R + jX$ can deliver is $P_{max} = \dfrac{V^2}{Z} - \dfrac{V^2R}{Z^2}$.
+', '**Answer: (C) $X = \sqrt3R$.**
 
-**Steps:**
-1. For a fixed $R$, set $\dfrac{dP_{max}}{dZ} = -\dfrac{1}{Z^2} + \dfrac{2R}{Z^3} = 0$, so $Z = 2R$.
-2. Then $X = \sqrt{Z^2 - R^2} = \sqrt3R$ **(C)**.
+### The idea
+A pure formula question, but with a nice picture. Draw the impedance triangle: $R$ lies flat, $X$ stands up, $Z$ slants. The best power comes when the angle is **60°**. In such a triangle $Z = 2R$ and $X = \sqrt3R$.
+
+### This question, step by step
+1. $P_{max} = \dfrac{V^2}{Z}-\dfrac{V^2R}{Z^2}$
+2. Derive after $Z$, set zero: $Z = 2R$
+3. $X = \sqrt{4R^2-R^2} = \sqrt3R$. Option **(C)**.
+
+### Why not the others
+- **(D) $2R$** is $Z$, not $X$. The great trap.
+- **(A) $X = R$** is remembered from the maximum power theorem.
+- **(B) $\sqrt R$**: ohm cannot be equal to the root of ohm.
+
+```remember
+**√3.** If nothing else comes to mind: for the power through a line, √3 is the answer.
+```
+
+**Asked before (APSC):** Forest 2025 Q50. The same in EI / PED 2024 Q61 and JE PHE 2025 Q66.
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'forest-2025-50', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The power transferred is maximum when'), stem_md = 'The power transferred is maximum when
-', solution_md = '**Idea:** with equal end voltages $V$, the most power a line of impedance $Z = R + jX$ can deliver is $P_{max} = \dfrac{V^2}{Z} - \dfrac{V^2R}{Z^2}$.
+', solution_md = '**Answer: (C) $X = \sqrt3R$.**
 
-**Steps:**
-1. For a fixed $R$, set $\dfrac{dP_{max}}{dZ} = -\dfrac{1}{Z^2} + \dfrac{2R}{Z^3} = 0$, so $Z = 2R$.
-2. Then $X = \sqrt{Z^2 - R^2} = \sqrt3R$ **(C)**.
+### The idea
+A pure formula question, but with a nice picture. Draw the impedance triangle: $R$ lies flat, $X$ stands up, $Z$ slants. The best power comes when the angle is **60°**. In such a triangle $Z = 2R$ and $X = \sqrt3R$.
+
+### This question, step by step
+1. $P_{max} = \dfrac{V^2}{Z}-\dfrac{V^2R}{Z^2}$
+2. Derive after $Z$, set zero: $Z = 2R$
+3. $X = \sqrt{4R^2-R^2} = \sqrt3R$. Option **(C)**.
+
+### Why not the others
+- **(D) $2R$** is $Z$, not $X$. The great trap.
+- **(A) $X = R$** is remembered from the maximum power theorem.
+- **(B) $\sqrt R$**: ohm cannot be equal to the root of ohm.
+
+```remember
+**√3.** If nothing else comes to mind: for the power through a line, √3 is the answer.
+```
+
+**Asked before (APSC):** Forest 2025 Q50. The same in EI / PED 2024 Q61 and JE PHE 2025 Q66.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'forest-2025-50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '50', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -29912,15 +31208,49 @@ Test by numbers: $L\approx1$ mH/km, $C\approx10$ nF/km: $\sqrt{\frac{10^{-3}}{10
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The power is transmitted through a transmission line of impedance $(r + jx)$ at equal voltage at both ends. The maximum power can be transferred under the...', 'The power is transmitted through a transmission line of impedance $(r + jx)$ at equal voltage at both ends. The maximum power can be transferred under the steady-state condition if
-', '**Idea:** with equal end voltages, $P_{max} = \dfrac{V^2}{Z} - \dfrac{V^2r}{Z^2}$.
+', '**Answer: (C) $x = \sqrt3r$.**
 
-**Steps:** $\dfrac{dP_{max}}{dZ} = 0$ gives $Z = 2r$, so $x = \sqrt{4r^2 - r^2} = \sqrt3r$ **(C)**.
+### The idea
+The reactance limits the power, but a too small one does not help either, when resistance is there: then the loss eats too much. So there is a best value. The rule: the impedance should be **twice** the resistance.
+
+### This question, step by step
+1. Greatest power with equal voltages: $P = \dfrac{V^2}{Z}-\dfrac{V^2r}{Z^2}$
+2. Best $Z$: $-\dfrac{1}{Z^2}+\dfrac{2r}{Z^3} = 0\Rightarrow Z = 2r$
+3. $x = \sqrt{Z^2-r^2} = \sqrt{4r^2-r^2} = \sqrt3r$. Option **(C)**.
+
+### Why not the others
+- **(D) $x = 2r$** stops at $Z = 2r$ and takes $Z$ for $x$. The great trap.
+- **(A) $x = r$** sounds like the maximum power theorem.
+- **(B)** a guess.
+
+```remember
+**$Z = 2r$, so $x = \sqrt3r$: a 60° line.** In truth EHV lines have $x$ about 10 times $r$. A favourite: asked in three APSC papers.
+```
+
+**Asked before (APSC):** EI / PED 2024 Q61, Forest 2025 Q50, JE PHE 2025 Q66.
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'eiped-2024-61', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The power is transmitted through a transmission line of impedance $(r + jx)$ at equal voltage at both ends. The maximum power can be transferred under the...'), stem_md = 'The power is transmitted through a transmission line of impedance $(r + jx)$ at equal voltage at both ends. The maximum power can be transferred under the steady-state condition if
-', solution_md = '**Idea:** with equal end voltages, $P_{max} = \dfrac{V^2}{Z} - \dfrac{V^2r}{Z^2}$.
+', solution_md = '**Answer: (C) $x = \sqrt3r$.**
 
-**Steps:** $\dfrac{dP_{max}}{dZ} = 0$ gives $Z = 2r$, so $x = \sqrt{4r^2 - r^2} = \sqrt3r$ **(C)**.
+### The idea
+The reactance limits the power, but a too small one does not help either, when resistance is there: then the loss eats too much. So there is a best value. The rule: the impedance should be **twice** the resistance.
+
+### This question, step by step
+1. Greatest power with equal voltages: $P = \dfrac{V^2}{Z}-\dfrac{V^2r}{Z^2}$
+2. Best $Z$: $-\dfrac{1}{Z^2}+\dfrac{2r}{Z^3} = 0\Rightarrow Z = 2r$
+3. $x = \sqrt{Z^2-r^2} = \sqrt{4r^2-r^2} = \sqrt3r$. Option **(C)**.
+
+### Why not the others
+- **(D) $x = 2r$** stops at $Z = 2r$ and takes $Z$ for $x$. The great trap.
+- **(A) $x = r$** sounds like the maximum power theorem.
+- **(B)** a guess.
+
+```remember
+**$Z = 2r$, so $x = \sqrt3r$: a 60° line.** In truth EHV lines have $x$ about 10 times $r$. A favourite: asked in three APSC papers.
+```
+
+**Asked before (APSC):** EI / PED 2024 Q61, Forest 2025 Q50, JE PHE 2025 Q66.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '61', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -30063,15 +31393,57 @@ Any fixed coil, capacitor or resistor: power goes with $V^2$. 10% less voltage g
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Series capacitive compensation in EHV transmission lines is used to', 'Series capacitive compensation in EHV transmission lines is used to
-', '**Idea:** a series capacitor cancels part of the line''s reactance, and $P_{max} = \dfrac{V_SV_R}{X}$.
+', '**Answer: (B) improve the stability of the system.**
 
-**Steps:** a smaller $X$ raises $P_{max}$ and the stability margin **(B)**. It also raises the voltage, not lowers it, and it makes protection harder.
+### The idea
+A long line is one long coil. This reactance limits the power. A capacitor **in series** has the opposite reactance and cancels a part of it: electrically the line becomes shorter.
+
+```formula
+$$P_{max} = \frac{V_SV_R}{X_L-X_C}$$
+```
+
+Higher $P_{max}$ → farther from the edge → more stable.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) reduce the line loading**: the opposite, it can carry **more**. The near trap.
+- **(C)** the voltage gets better, not lower.
+- **(D) protection**: it becomes harder. The relay sees a shorter line.
+
+```remember
+**Series C → stability, more power. Shunt C → voltage and power factor. Shunt L (reactor) → against Ferranti.** Danger of series C: subsynchronous resonance.
+```
+
+**Asked before (APSC):** EI / PED 2024 Q95.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-95', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Series capacitive compensation in EHV transmission lines is used to'), stem_md = 'Series capacitive compensation in EHV transmission lines is used to
-', solution_md = '**Idea:** a series capacitor cancels part of the line''s reactance, and $P_{max} = \dfrac{V_SV_R}{X}$.
+', solution_md = '**Answer: (B) improve the stability of the system.**
 
-**Steps:** a smaller $X$ raises $P_{max}$ and the stability margin **(B)**. It also raises the voltage, not lowers it, and it makes protection harder.
+### The idea
+A long line is one long coil. This reactance limits the power. A capacitor **in series** has the opposite reactance and cancels a part of it: electrically the line becomes shorter.
+
+```formula
+$$P_{max} = \frac{V_SV_R}{X_L-X_C}$$
+```
+
+Higher $P_{max}$ → farther from the edge → more stable.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) reduce the line loading**: the opposite, it can carry **more**. The near trap.
+- **(C)** the voltage gets better, not lower.
+- **(D) protection**: it becomes harder. The relay sees a shorter line.
+
+```remember
+**Series C → stability, more power. Shunt C → voltage and power factor. Shunt L (reactor) → against Ferranti.** Danger of series C: subsynchronous resonance.
+```
+
+**Asked before (APSC):** EI / PED 2024 Q95.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-95', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '95', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -31310,33 +32682,55 @@ MVA: straight. kV: upside down and **squared**. Both halved → pu **doubles**.
     VALUES (subj, tid, 'NUMERICAL', 'In the network as shown in Fig. 6, the marked parameters are p.u. impedances. The bus admittance matrix of the network is', 'In the network as shown in Fig. 6, the marked parameters are p.u. impedances. The bus admittance matrix of the network is
 
 ![Bus 1 to ground through 0.2 p.u., bus 1 to bus 2 through 0.2 p.u.](fig:q-aegcl2023-34)
-', '**Idea:** $Y_{ii}$ = sum of all admittances joined to bus $i$; $Y_{ij}$ = minus the admittance between buses $i$ and $j$.
+', '**Answer: (A) $\begin{bmatrix} 10 & -5 \\ -5 & 5 \end{bmatrix}$.**
 
-**Steps:**
-1. Each element is 0.2 p.u., so each admittance is $1/0.2 = 5$ p.u.
-2. Bus 1 has two elements on it (to ground and to bus 2): $Y_{11} = 5 + 5 = 10$.
-3. Bus 2 has only the line to bus 1: $Y_{22} = 5$.
-4. $Y_{12} = Y_{21} = -5$. So $Y_{bus} = \begin{bmatrix} 10 & -5 \\ -5 & 5 \end{bmatrix}$ **(A)**.
+### The idea
+Building the bus admittance matrix is like counting at a bus stop:
+- **On the diagonal:** all admittances that touch this bus.
+- **Beside it:** the admittance between the two buses, with a **minus**.
 
-**Trap:** (B) swaps the two buses; the element to ground is at bus 1, so bus 1 gets the bigger diagonal. (C) and (D) have the signs the wrong way round: diagonal terms are positive, off-diagonal terms negative.
+### This question, step by step
+1. Turn impedance into admittance: $\dfrac{1}{0.2} = 5$ for each
+2. Bus 1: one to ground, one to bus 2: $5+5 = 10$
+3. Bus 2: only one: 5
+4. Between: $-5$. Option **(A)**.
 
-**Also remember:** if the 0.2 values are reactances (j0.2), every entry simply carries $-j$: $Y_{11} = -j10$, $Y_{12} = +j5$. The paper drops the $j$.
+### Why not the others
+- **(B)** has the two buses exchanged. The great trap: look at which bus has the piece to the ground.
+- **(C)**, **(D)** have the signs exchanged. (With $j0.2$ there would be a $-j$, that is where one gets it from.)
+
+```remember
+**Diagonal plus, beside minus.** Row sum = what goes to the ground: row 1: 5 ✓, row 2: 0 ✓.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q34.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-34', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the network as shown in Fig. 6, the marked parameters are p.u. impedances. The bus admittance matrix of the network is'), stem_md = 'In the network as shown in Fig. 6, the marked parameters are p.u. impedances. The bus admittance matrix of the network is
 
 ![Bus 1 to ground through 0.2 p.u., bus 1 to bus 2 through 0.2 p.u.](fig:q-aegcl2023-34)
-', solution_md = '**Idea:** $Y_{ii}$ = sum of all admittances joined to bus $i$; $Y_{ij}$ = minus the admittance between buses $i$ and $j$.
+', solution_md = '**Answer: (A) $\begin{bmatrix} 10 & -5 \\ -5 & 5 \end{bmatrix}$.**
 
-**Steps:**
-1. Each element is 0.2 p.u., so each admittance is $1/0.2 = 5$ p.u.
-2. Bus 1 has two elements on it (to ground and to bus 2): $Y_{11} = 5 + 5 = 10$.
-3. Bus 2 has only the line to bus 1: $Y_{22} = 5$.
-4. $Y_{12} = Y_{21} = -5$. So $Y_{bus} = \begin{bmatrix} 10 & -5 \\ -5 & 5 \end{bmatrix}$ **(A)**.
+### The idea
+Building the bus admittance matrix is like counting at a bus stop:
+- **On the diagonal:** all admittances that touch this bus.
+- **Beside it:** the admittance between the two buses, with a **minus**.
 
-**Trap:** (B) swaps the two buses; the element to ground is at bus 1, so bus 1 gets the bigger diagonal. (C) and (D) have the signs the wrong way round: diagonal terms are positive, off-diagonal terms negative.
+### This question, step by step
+1. Turn impedance into admittance: $\dfrac{1}{0.2} = 5$ for each
+2. Bus 1: one to ground, one to bus 2: $5+5 = 10$
+3. Bus 2: only one: 5
+4. Between: $-5$. Option **(A)**.
 
-**Also remember:** if the 0.2 values are reactances (j0.2), every entry simply carries $-j$: $Y_{11} = -j10$, $Y_{12} = +j5$. The paper drops the $j$.
+### Why not the others
+- **(B)** has the two buses exchanged. The great trap: look at which bus has the piece to the ground.
+- **(C)**, **(D)** have the signs exchanged. (With $j0.2$ there would be a $-j$, that is where one gets it from.)
+
+```remember
+**Diagonal plus, beside minus.** Row sum = what goes to the ground: row 1: 5 ✓, row 2: 0 ✓.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q34.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '34', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -31378,15 +32772,43 @@ MVA: straight. kV: upside down and **squared**. Both halved → pu **doubles**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'For load flow solutions, the quantities specified at load bus are', 'For load flow solutions, the quantities specified at load bus are
-', '**Idea:** at a load (PQ) bus we know what the load takes, $P$ and $Q$; $|V|$ and $\delta$ are found by the load flow **(B)**.
+', '**Answer: (B) $P$ and $Q$.**
 
-**Also remember:** generator (PV) bus: $P$ and $|V|$; slack bus: $|V|$ and $\delta$.
+### The idea
+At a load bus are the consumers. We know what they take: so many MW and so many MVAR. Which voltage they then get, we do not know. Just this the load flow shall tell us.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) $P$ and $|V|$**: the **generator** bus. The great trap.
+- **(C)**, **(D)**: not in use.
+
+```remember
+**Load: PQ. Generator: PV. Slack: Vδ.** Load buses are the most, about 80 to 85%. Slack: only one. It takes up the losses, for nobody knows them beforehand.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q88.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-88', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For load flow solutions, the quantities specified at load bus are'), stem_md = 'For load flow solutions, the quantities specified at load bus are
-', solution_md = '**Idea:** at a load (PQ) bus we know what the load takes, $P$ and $Q$; $|V|$ and $\delta$ are found by the load flow **(B)**.
+', solution_md = '**Answer: (B) $P$ and $Q$.**
 
-**Also remember:** generator (PV) bus: $P$ and $|V|$; slack bus: $|V|$ and $\delta$.
+### The idea
+At a load bus are the consumers. We know what they take: so many MW and so many MVAR. Which voltage they then get, we do not know. Just this the load flow shall tell us.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) $P$ and $|V|$**: the **generator** bus. The great trap.
+- **(C)**, **(D)**: not in use.
+
+```remember
+**Load: PQ. Generator: PV. Slack: Vδ.** Load buses are the most, about 80 to 85%. Slack: only one. It takes up the losses, for nobody knows them beforehand.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q88.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-88', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '88', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -31636,15 +33058,45 @@ Add the row. Zero = no shunt. Not zero = that is the shunt''s value.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'For a load-flow solution, the quantities normally specified at the voltage-controlled bus are', 'For a load-flow solution, the quantities normally specified at the voltage-controlled bus are
-', '**Idea:** a generator''s governor sets its real power and its AVR holds its voltage.
+', '**Answer: (C) $P$ and $|V|$.**
 
-**Steps:** a PV (voltage-controlled) bus has $P$ and $|V|$ specified **(C)**; $Q$ and $\delta$ are found by the load flow.
+### The idea
+At a generator one has two handles: the **steam valve** for the active power $P$, and the **field current** for the voltage $|V|$. What one holds in the hand, is given. The rest, $Q$ and δ, follows.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A) $P$ and $Q$**: the **load** bus. The great trap, for most buses are of this kind.
+- **(B)**, **(D)**: no such bus exists.
+- $|V|$ and δ: the slack bus, not offered.
+
+```remember
+**Also called PV bus: the name is the answer.** If $Q$ runs into its limit, the generator can no longer hold the voltage, and the bus becomes a PQ bus.
+```
+
+**Asked before (APSC):** Forest 2025 Q48.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-48', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For a load-flow solution, the quantities normally specified at the voltage-controlled bus are'), stem_md = 'For a load-flow solution, the quantities normally specified at the voltage-controlled bus are
-', solution_md = '**Idea:** a generator''s governor sets its real power and its AVR holds its voltage.
+', solution_md = '**Answer: (C) $P$ and $|V|$.**
 
-**Steps:** a PV (voltage-controlled) bus has $P$ and $|V|$ specified **(C)**; $Q$ and $\delta$ are found by the load flow.
+### The idea
+At a generator one has two handles: the **steam valve** for the active power $P$, and the **field current** for the voltage $|V|$. What one holds in the hand, is given. The rest, $Q$ and δ, follows.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A) $P$ and $Q$**: the **load** bus. The great trap, for most buses are of this kind.
+- **(B)**, **(D)**: no such bus exists.
+- $|V|$ and δ: the slack bus, not offered.
+
+```remember
+**Also called PV bus: the name is the answer.** If $Q$ runs into its limit, the generator can no longer hold the voltage, and the bus becomes a PQ bus.
+```
+
+**Asked before (APSC):** Forest 2025 Q48.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '48', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -31670,15 +33122,51 @@ Add the row. Zero = no shunt. Not zero = that is the shunt''s value.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'In a power system, there are 100 buses as follows: Slack bus = 1, generator buses = 28, load buses = 71. By the Newton-Raphson method, the size of the...', 'In a power system, there are 100 buses as follows: Slack bus = 1, generator buses = 28, load buses = 71. By the Newton-Raphson method, the size of the Jacobian matrix is
-', '**Idea:** unknown $\delta$ at every bus but the slack; unknown $|V|$ only at load (PQ) buses.
+', '**Answer: (A) $170 \times 170$.**
 
-**Steps:** $99 + 71 = 170$ unknowns, so the Jacobian is $170 \times 170$ **(A)**. (Same as $2(n - 1) - n_{PV} = 198 - 28$.)
+### The idea
+The Jacobian has one row for each equation and one column for each unknown. So count the unknowns: an angle at every bus but the slack, a voltage only at the load buses.
+
+### This question, step by step
+1. Angles: $100-1 = 99$
+2. Voltages: 71
+3. $99+71 = 170$. Option **(A)**.
+
+### Why not the others
+- **(C) 200** $= 2\times100$: all taken as unknown.
+- **(B) 172**: the slack counted in as well. The near trap.
+- **(D) 190** a guess.
+- 198 would forget that the 28 generator voltages are held.
+
+```remember
+**All buses give one, load buses give two, the slack gives none:** $28+2\times71 = 170$ ✓. The quickest way of all.
+```
+
+**Asked before (APSC):** Forest 2025 Q49. APDCL 2023 Q83 is of the same kind.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'forest-2025-49', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a power system, there are 100 buses as follows: Slack bus = 1, generator buses = 28, load buses = 71. By the Newton-Raphson method, the size of the...'), stem_md = 'In a power system, there are 100 buses as follows: Slack bus = 1, generator buses = 28, load buses = 71. By the Newton-Raphson method, the size of the Jacobian matrix is
-', solution_md = '**Idea:** unknown $\delta$ at every bus but the slack; unknown $|V|$ only at load (PQ) buses.
+', solution_md = '**Answer: (A) $170 \times 170$.**
 
-**Steps:** $99 + 71 = 170$ unknowns, so the Jacobian is $170 \times 170$ **(A)**. (Same as $2(n - 1) - n_{PV} = 198 - 28$.)
+### The idea
+The Jacobian has one row for each equation and one column for each unknown. So count the unknowns: an angle at every bus but the slack, a voltage only at the load buses.
+
+### This question, step by step
+1. Angles: $100-1 = 99$
+2. Voltages: 71
+3. $99+71 = 170$. Option **(A)**.
+
+### Why not the others
+- **(C) 200** $= 2\times100$: all taken as unknown.
+- **(B) 172**: the slack counted in as well. The near trap.
+- **(D) 190** a guess.
+- 198 would forget that the 28 generator voltages are held.
+
+```remember
+**All buses give one, load buses give two, the slack gives none:** $28+2\times71 = 170$ ✓. The quickest way of all.
+```
+
+**Asked before (APSC):** Forest 2025 Q49. APDCL 2023 Q83 is of the same kind.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'forest-2025-49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '49', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -31818,27 +33306,53 @@ Size $= 2N - 2 - N_{PV}$ → $200 - 2 - 9 = 189$ ✓. In every "including genera
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 200 bus power system has 160 PQ buses. For achieving a load flow solution by Newton-Raphson polar coordinates, the minimum number of simultaneous...', 'A 200 bus power system has 160 PQ buses. For achieving a load flow solution by Newton-Raphson polar coordinates, the minimum number of simultaneous equations to be solved is
-', '**Idea:** One P equation per non-slack bus; one Q equation per PQ bus.
+', '**Answer: (C) 359.**
 
-**Steps:** PV buses $= 200 - 160 - 1 = 39$. Equations $= 2\times160 + 39 = $ **359**.
+### The idea
+As many equations as unknowns. What is unknown?
+- The angle δ: at every bus but the slack.
+- The voltage $|V|$: only at the **PQ** buses.
 
-**Trap:** Counting the slack (398 = 2 × 199).
+### This question, step by step
+1. Angles: $200-1 = 199$
+2. Voltages: 160
+3. $199+160 = 359$. Option **(C)**.
 
-**Also remember:** PV bus: P equation only (|V| is known).
+### Why not the others
+- **(D) 398** $= 2\times199$: takes the voltage at the generator buses as unknown too. The great trap.
+- **(B) 357**, **(A) 334**: slips in counting, for example two slack buses.
+
+```remember
+**$(n-1)+n_{PQ}$.** Or $2(n-1)-n_{PV} = 398-39 = 359$ ✓. This is also the size of the Jacobian: 359 × 359.
+```
 
 **Asked before:** GATE EE 2014, Set 3, Q16 (1 mark), the same question with different numbers.
+**Asked before (APSC):** APDCL 2023 electrical Q83.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-83', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 200 bus power system has 160 PQ buses. For achieving a load flow solution by Newton-Raphson polar coordinates, the minimum number of simultaneous...'), stem_md = 'A 200 bus power system has 160 PQ buses. For achieving a load flow solution by Newton-Raphson polar coordinates, the minimum number of simultaneous equations to be solved is
-', solution_md = '**Idea:** One P equation per non-slack bus; one Q equation per PQ bus.
+', solution_md = '**Answer: (C) 359.**
 
-**Steps:** PV buses $= 200 - 160 - 1 = 39$. Equations $= 2\times160 + 39 = $ **359**.
+### The idea
+As many equations as unknowns. What is unknown?
+- The angle δ: at every bus but the slack.
+- The voltage $|V|$: only at the **PQ** buses.
 
-**Trap:** Counting the slack (398 = 2 × 199).
+### This question, step by step
+1. Angles: $200-1 = 199$
+2. Voltages: 160
+3. $199+160 = 359$. Option **(C)**.
 
-**Also remember:** PV bus: P equation only (|V| is known).
+### Why not the others
+- **(D) 398** $= 2\times199$: takes the voltage at the generator buses as unknown too. The great trap.
+- **(B) 357**, **(A) 334**: slips in counting, for example two slack buses.
+
+```remember
+**$(n-1)+n_{PQ}$.** Or $2(n-1)-n_{PV} = 398-39 = 359$ ✓. This is also the size of the Jacobian: 359 × 359.
+```
 
 **Asked before:** GATE EE 2014, Set 3, Q16 (1 mark), the same question with different numbers.
+**Asked before (APSC):** APDCL 2023 electrical Q83.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-83', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '83', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -32062,23 +33576,43 @@ Unknowns: PQ gives 2, PV gives 1, slack gives 0. Never forget to add the slack b
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In power flow analysis for a voltage controlled bus, which one of the following is unknown?', 'In power flow analysis for a voltage controlled bus, which one of the following is unknown?
-', '**Idea:** PV bus: P and |V| are specified.
+', '**Answer: (B) Reactive power.**
 
-**Steps:** Unknowns: **Q** and δ.
+### The idea
+Every bus has four numbers: $P$, $Q$, $|V|$, δ. Two are given, two are wanted. At a **voltage-controlled** bus stands a generator. The governor sets $P$, the voltage regulator sets $|V|$. How much $Q$ is needed for it, only the calculation shows.
 
-**Trap:** |V| is exactly what a voltage-controlled bus fixes.
+### This question
+Unknown: $Q$ (and δ). Option **(B)**.
 
-**Also remember:** PQ (load) bus: P, Q known; slack: |V|, δ known.
+### Why not the others
+- **(C) $|V|$**: that is just what is held. It is in the name.
+- **(A) $P$**: given by the governor. The trap: one mixes it up with the slack bus, where $P$ is unknown.
+
+```remember
+**Load (PQ):** P, Q known. **Generator (PV):** P, V known, Q and δ wanted. **Slack:** V, δ known.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q86.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-86', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In power flow analysis for a voltage controlled bus, which one of the following is unknown?'), stem_md = 'In power flow analysis for a voltage controlled bus, which one of the following is unknown?
-', solution_md = '**Idea:** PV bus: P and |V| are specified.
+', solution_md = '**Answer: (B) Reactive power.**
 
-**Steps:** Unknowns: **Q** and δ.
+### The idea
+Every bus has four numbers: $P$, $Q$, $|V|$, δ. Two are given, two are wanted. At a **voltage-controlled** bus stands a generator. The governor sets $P$, the voltage regulator sets $|V|$. How much $Q$ is needed for it, only the calculation shows.
 
-**Trap:** |V| is exactly what a voltage-controlled bus fixes.
+### This question
+Unknown: $Q$ (and δ). Option **(B)**.
 
-**Also remember:** PQ (load) bus: P, Q known; slack: |V|, δ known.
+### Why not the others
+- **(C) $|V|$**: that is just what is held. It is in the name.
+- **(A) $P$**: given by the governor. The trap: one mixes it up with the slack bus, where $P$ is unknown.
+
+```remember
+**Load (PQ):** P, Q known. **Generator (PV):** P, V known, Q and δ wanted. **Slack:** V, δ known.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q86.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-86', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '86', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -34318,15 +35852,43 @@ Wrong frequency, **high or low** → turbine **blades** (resonance). **Low** fre
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Load frequency control is achieved by properly matching the individual machine''s', 'Load frequency control is achieved by properly matching the individual machine''s
-', '**Idea:** frequency falls when the load takes more real power than the turbines put in, and rises when it takes less.
+', '**Answer: (C) turbine inputs.**
 
-**Steps:** LFC holds frequency by adjusting each turbine''s input (steam or water) through its governor **(C)**. Reactive power and voltage belong to the AVR loop.
+### The idea
+Ride a bicycle. The hill comes, and you get slower, unless you push harder. The frequency is the speed of all generators. More load → slower. To hold 50 Hz one must push harder: more **steam or water** into the turbines.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A) reactive power**, **(B) voltage**: the other loop (AVR, excitation). The great trap.
+- **(D) ratings** stand on the nameplate and cannot be adjusted.
+
+```remember
+**P ↔ f: governor, steam. Q ↔ V: exciter, field current.** Two loops, nearly independent. First the governor works (seconds), then the LFC brings the frequency back to exactly 50 (minutes).
+```
+
+**Asked before (APSC):** EI / PED 2024 Q93.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-93', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Load frequency control is achieved by properly matching the individual machine''s'), stem_md = 'Load frequency control is achieved by properly matching the individual machine''s
-', solution_md = '**Idea:** frequency falls when the load takes more real power than the turbines put in, and rises when it takes less.
+', solution_md = '**Answer: (C) turbine inputs.**
 
-**Steps:** LFC holds frequency by adjusting each turbine''s input (steam or water) through its governor **(C)**. Reactive power and voltage belong to the AVR loop.
+### The idea
+Ride a bicycle. The hill comes, and you get slower, unless you push harder. The frequency is the speed of all generators. More load → slower. To hold 50 Hz one must push harder: more **steam or water** into the turbines.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A) reactive power**, **(B) voltage**: the other loop (AVR, excitation). The great trap.
+- **(D) ratings** stand on the nameplate and cannot be adjusted.
+
+```remember
+**P ↔ f: governor, steam. Q ↔ V: exciter, field current.** Two loops, nearly independent. First the governor works (seconds), then the LFC brings the frequency back to exactly 50 (minutes).
+```
+
+**Asked before (APSC):** EI / PED 2024 Q93.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-93', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '93', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -34588,25 +36150,45 @@ Like resistors in parallel: add the $\dfrac1R$. More load → frequency **down**
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Equal area criterion gives the information regarding', 'Equal area criterion gives the information regarding
-', '**Idea:** the equal area criterion compares the accelerating area with the decelerating area on the power-angle curve. It answers one yes-or-no question: will the machine stay in step after this disturbance?
+', '**Answer: (B) absolute stability.**
 
-**Steps:**
-1. If the decelerating area available is at least as large as the accelerating area, the system is stable; if not, it loses synchronism.
-2. A plain stable / unstable answer is **absolute stability (B)**.
-3. It does not give δ against time (that is the swing curve, D), and it does not say how much margin is left in the way gain and phase margin do (relative stability, C).
+### The idea
+*Absolute* = a plain yes or no: stable or not. *Relative* = how far from the edge. The equal area criterion compares two areas: how much the rotor was speeded up, and how much the network can slow it down. Enough → stable. Not enough → out of step. A verdict, yes or no.
 
-**Also remember:** it applies to one machine against an infinite bus (or two machines), with the resistance and damping ignored.
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(D) swing curves** (δ against time) is the great trap: both belong to the same chapter. But this method gives **no time**. For that one must solve the swing equation step by step.
+- **(C) relative**: gain and phase margin, in control.
+- **(A)** no.
+
+```remember
+It gives the critical clearing **angle**, not the critical clearing **time**.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q80.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-80', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Equal area criterion gives the information regarding'), stem_md = 'Equal area criterion gives the information regarding
-', solution_md = '**Idea:** the equal area criterion compares the accelerating area with the decelerating area on the power-angle curve. It answers one yes-or-no question: will the machine stay in step after this disturbance?
+', solution_md = '**Answer: (B) absolute stability.**
 
-**Steps:**
-1. If the decelerating area available is at least as large as the accelerating area, the system is stable; if not, it loses synchronism.
-2. A plain stable / unstable answer is **absolute stability (B)**.
-3. It does not give δ against time (that is the swing curve, D), and it does not say how much margin is left in the way gain and phase margin do (relative stability, C).
+### The idea
+*Absolute* = a plain yes or no: stable or not. *Relative* = how far from the edge. The equal area criterion compares two areas: how much the rotor was speeded up, and how much the network can slow it down. Enough → stable. Not enough → out of step. A verdict, yes or no.
 
-**Also remember:** it applies to one machine against an infinite bus (or two machines), with the resistance and damping ignored.
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(D) swing curves** (δ against time) is the great trap: both belong to the same chapter. But this method gives **no time**. For that one must solve the swing equation step by step.
+- **(C) relative**: gain and phase margin, in control.
+- **(A)** no.
+
+```remember
+It gives the critical clearing **angle**, not the critical clearing **time**.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q80.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-80', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '80', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -34784,15 +36366,43 @@ $\delta$ constant = machine in step. $\delta$ grows without end = out of step. I
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The equal area criterion of stability is applicable to', 'The equal area criterion of stability is applicable to
-', '**Idea:** the equal area criterion works on one power-angle curve, which needs one machine swinging against a fixed reference.
+', '**Answer: (B) one-machine system and infinite bus bar.**
 
-**Steps:** one machine connected to an infinite bus **(B)** (two machines can be reduced to an equivalent one, but the criterion is stated for one machine and an infinite bus).
+### The idea
+The method uses **one** curve and **one** angle. So one machine may swing, against something that does not move at all: the infinite bus, a net so great that its voltage and frequency stay as they are.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) two machines and infinite bus**: two angles, not possible. The near trap. (Two machines **alone** can be turned into one, that is allowed.)
+- **(C) multi-machine**: there one computes step by step.
+
+```remember
+**One machine, or two alone.** Never three, never two and a bus. *Infinite bus*: V and f constant, inner reactance zero, endless inertia.
+```
+
+**Asked before (APSC):** Forest 2025 Q53.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-53', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The equal area criterion of stability is applicable to'), stem_md = 'The equal area criterion of stability is applicable to
-', solution_md = '**Idea:** the equal area criterion works on one power-angle curve, which needs one machine swinging against a fixed reference.
+', solution_md = '**Answer: (B) one-machine system and infinite bus bar.**
 
-**Steps:** one machine connected to an infinite bus **(B)** (two machines can be reduced to an equivalent one, but the criterion is stated for one machine and an infinite bus).
+### The idea
+The method uses **one** curve and **one** angle. So one machine may swing, against something that does not move at all: the infinite bus, a net so great that its voltage and frequency stay as they are.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) two machines and infinite bus**: two angles, not possible. The near trap. (Two machines **alone** can be turned into one, that is allowed.)
+- **(C) multi-machine**: there one computes step by step.
+
+```remember
+**One machine, or two alone.** Never three, never two and a bus. *Infinite bus*: V and f constant, inner reactance zero, endless inertia.
+```
+
+**Asked before (APSC):** Forest 2025 Q53.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '53', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -34818,27 +36428,45 @@ $\delta$ constant = machine in step. $\delta$ grows without end = out of step. I
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 50 Hz, four-pole turbogenerator rated 20 MVA, 13.2 kV has an inertia constant H = 9.0 kW-sec/kVA. Kinetic energy stored in the rotor at synchronous speed is', 'A 50 Hz, four-pole turbogenerator rated 20 MVA, 13.2 kV has an inertia constant H = 9.0 kW-sec/kVA. Kinetic energy stored in the rotor at synchronous speed is
-', '**Idea:** $H = \dfrac{\text{KE at synchronous speed}}{\text{rating}}$.
+', '**Answer: (C) 180 MJ.**
 
-**Steps:** KE $= HS = 9\times20 = $ **180 MJ**.
+### The idea
+$H = 9$ means: for every kVA of the rating there are 9 kW-s stored in the turning rotor. It could give the full power for 9 seconds, all alone. So energy = $H$ × rating.
 
-**Trap:** kW-s/kVA = MJ/MVA: no unit change needed.
+### This question
+$9\times20 = 180$ MJ. Option **(C)**.
 
-**Also remember:** $M = \dfrac{HS}{180f}$ MJ-s/elec. degree.
+### Why not the others
+- **(B) 18**, **(A) 90**: slips. (90 comes with half: from $\frac12mv^2$, but the ½ is already inside $H$.)
+- **(D) 2.2** divides $\frac{20}{9}$. The trap.
+
+```remember
+**kW-s/kVA = MJ/MVA**: no change of units. 1 MW-s = 1 MJ. The 4 poles, 50 Hz and 13.2 kV are bait. Then $M = \dfrac{HS}{180f} = 0.02$ MJ-s per degree.
+```
 
 **Asked before:** ESE EE 2022, Paper 2, Q95, the same question with a different rating.
+**Asked before (APSC):** APDCL 2023 electrical Q85.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-85', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 50 Hz, four-pole turbogenerator rated 20 MVA, 13.2 kV has an inertia constant H = 9.0 kW-sec/kVA. Kinetic energy stored in the rotor at synchronous speed is'), stem_md = 'A 50 Hz, four-pole turbogenerator rated 20 MVA, 13.2 kV has an inertia constant H = 9.0 kW-sec/kVA. Kinetic energy stored in the rotor at synchronous speed is
-', solution_md = '**Idea:** $H = \dfrac{\text{KE at synchronous speed}}{\text{rating}}$.
+', solution_md = '**Answer: (C) 180 MJ.**
 
-**Steps:** KE $= HS = 9\times20 = $ **180 MJ**.
+### The idea
+$H = 9$ means: for every kVA of the rating there are 9 kW-s stored in the turning rotor. It could give the full power for 9 seconds, all alone. So energy = $H$ × rating.
 
-**Trap:** kW-s/kVA = MJ/MVA: no unit change needed.
+### This question
+$9\times20 = 180$ MJ. Option **(C)**.
 
-**Also remember:** $M = \dfrac{HS}{180f}$ MJ-s/elec. degree.
+### Why not the others
+- **(B) 18**, **(A) 90**: slips. (90 comes with half: from $\frac12mv^2$, but the ½ is already inside $H$.)
+- **(D) 2.2** divides $\frac{20}{9}$. The trap.
+
+```remember
+**kW-s/kVA = MJ/MVA**: no change of units. 1 MW-s = 1 MJ. The 4 poles, 50 Hz and 13.2 kV are bait. Then $M = \dfrac{HS}{180f} = 0.02$ MJ-s per degree.
+```
 
 **Asked before:** ESE EE 2022, Paper 2, Q95, the same question with a different rating.
+**Asked before (APSC):** APDCL 2023 electrical Q85.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-85', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '85', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -34864,27 +36492,51 @@ $\delta$ constant = machine in step. $\delta$ grows without end = out of step. I
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Two 50 Hz generating units operate in parallel within the same power plant: Unit-1: 500 MVA, H = 5 MJ/MVA; Unit-2: 200 MVA, H = 5 MJ/MVA. The equivalent H...', 'Two 50 Hz generating units operate in parallel within the same power plant: Unit-1: 500 MVA, H = 5 MJ/MVA; Unit-2: 200 MVA, H = 5 MJ/MVA. The equivalent H constant of the two units on a 100 MVA base is
-', '**Idea:** Units swinging together: add stored energies, then divide by the common base.
+', '**Answer: (D) 35 MJ/MVA.**
 
-**Steps:** $H_{eq} = \dfrac{5\times500 + 5\times200}{100} = \dfrac{3500}{100} = $ **35 MJ/MVA**.
+### The idea
+$H$ is the stored energy **per MVA**. You may not add things *per something*, as you may not add two prices per kilo. First find the energies themselves, add them, then divide by the new base.
 
-**Trap:** Keeping 5 (that would be on the 700 MVA base).
+### This question, step by step
+1. $5\times500 = 2500$ MJ
+2. $5\times200 = 1000$ MJ
+3. $\dfrac{3500}{100} = 35$. Option **(D)**.
 
-**Also remember:** $H_{new} = H_{old}\dfrac{S_{old}}{S_{new}}$.
+### Why not the others
+- **(B) 10** adds 5 + 5. The great trap.
+- **(A) 5** is right on the base of 700 MVA.
+- **(C) 25** forgets the second unit.
+
+```remember
+**Small base → large H.** $H_{new} = H_{old}\dfrac{S_{old}}{S_{new}}$. Reactance goes just the other way: small base → small X.
+```
 
 **Asked before:** GATE EE 1998 (2 marks), the same question with different ratings.
+**Asked before (APSC):** AEGCL 2023 Q29.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-29', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two 50 Hz generating units operate in parallel within the same power plant: Unit-1: 500 MVA, H = 5 MJ/MVA; Unit-2: 200 MVA, H = 5 MJ/MVA. The equivalent H...'), stem_md = 'Two 50 Hz generating units operate in parallel within the same power plant: Unit-1: 500 MVA, H = 5 MJ/MVA; Unit-2: 200 MVA, H = 5 MJ/MVA. The equivalent H constant of the two units on a 100 MVA base is
-', solution_md = '**Idea:** Units swinging together: add stored energies, then divide by the common base.
+', solution_md = '**Answer: (D) 35 MJ/MVA.**
 
-**Steps:** $H_{eq} = \dfrac{5\times500 + 5\times200}{100} = \dfrac{3500}{100} = $ **35 MJ/MVA**.
+### The idea
+$H$ is the stored energy **per MVA**. You may not add things *per something*, as you may not add two prices per kilo. First find the energies themselves, add them, then divide by the new base.
 
-**Trap:** Keeping 5 (that would be on the 700 MVA base).
+### This question, step by step
+1. $5\times500 = 2500$ MJ
+2. $5\times200 = 1000$ MJ
+3. $\dfrac{3500}{100} = 35$. Option **(D)**.
 
-**Also remember:** $H_{new} = H_{old}\dfrac{S_{old}}{S_{new}}$.
+### Why not the others
+- **(B) 10** adds 5 + 5. The great trap.
+- **(A) 5** is right on the base of 700 MVA.
+- **(C) 25** forgets the second unit.
+
+```remember
+**Small base → large H.** $H_{new} = H_{old}\dfrac{S_{old}}{S_{new}}$. Reactance goes just the other way: small base → small X.
+```
 
 **Asked before:** GATE EE 1998 (2 marks), the same question with different ratings.
+**Asked before (APSC):** AEGCL 2023 Q29.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '29', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -34980,27 +36632,43 @@ Option **(C)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'For which one of the following types of motors is the equal area criterion for stability applicable?', 'For which one of the following types of motors is the equal area criterion for stability applicable?
-', '**Idea:** Equal area works with the power–angle curve $P = P_{max}\sin\delta$ of a **synchronous** machine.
+', '**Answer: (A) Three-phase synchronous motor.**
 
-**Steps:** **Three-phase synchronous motor** (or generator) against an infinite bus.
+### The idea
+A synchronous machine is tied to the mains as by a rubber band. The stretch of the band is the load angle δ. The equal area criterion asks: after a jerk, does the band pull it back, or does it tear (*fall out of step*)? A machine without such a band has no such question.
 
-**Trap:** Induction and DC motors have no load angle that can make them lose synchronism.
+### This question
+Option **(A)**.
 
-**Also remember:** it is used for **one machine + infinite bus** (or two machines).
+### Why not the others
+- **(B) induction motor** also has three phases and a turning field, the near trap. But it runs with slip anyway: it has no *step* to lose.
+- **(C)**, **(D)** DC motors: no load angle.
 
-**Asked before (APSC):** Forest Ranger 2025 Q53 (equal area applies to one machine and infinite bus)
+```remember
+**Load angle → synchronous machine (motor or generator).** The curve: $P = P_{max}\sin\delta$.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q38. Forest Ranger 2025 Q53 asks to which system it applies: one machine and an infinite bus.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-38', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For which one of the following types of motors is the equal area criterion for stability applicable?'), stem_md = 'For which one of the following types of motors is the equal area criterion for stability applicable?
-', solution_md = '**Idea:** Equal area works with the power–angle curve $P = P_{max}\sin\delta$ of a **synchronous** machine.
+', solution_md = '**Answer: (A) Three-phase synchronous motor.**
 
-**Steps:** **Three-phase synchronous motor** (or generator) against an infinite bus.
+### The idea
+A synchronous machine is tied to the mains as by a rubber band. The stretch of the band is the load angle δ. The equal area criterion asks: after a jerk, does the band pull it back, or does it tear (*fall out of step*)? A machine without such a band has no such question.
 
-**Trap:** Induction and DC motors have no load angle that can make them lose synchronism.
+### This question
+Option **(A)**.
 
-**Also remember:** it is used for **one machine + infinite bus** (or two machines).
+### Why not the others
+- **(B) induction motor** also has three phases and a turning field, the near trap. But it runs with slip anyway: it has no *step* to lose.
+- **(C)**, **(D)** DC motors: no load angle.
 
-**Asked before (APSC):** Forest Ranger 2025 Q53 (equal area applies to one machine and infinite bus)
+```remember
+**Load angle → synchronous machine (motor or generator).** The curve: $P = P_{max}\sin\delta$.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q38. Forest Ranger 2025 Q53 asks to which system it applies: one machine and an infinite bus.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '38', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -35026,27 +36694,47 @@ Option **(C)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The transient stability of the power system can be effectively improved by', 'The transient stability of the power system can be effectively improved by
-', '**Idea:** Most faults are single line-to-ground. Opening only the faulted pole keeps the other two phases carrying power.
+', '**Answer: (C) single-pole switching circuit breakers.**
 
-**Steps:** **Single-pole switching** keeps a large part of the power transfer during the fault → smaller accelerating area → better transient stability.
+### The idea
+During a fault the line carries less power, but the turbine keeps pushing. So the rotor runs away. What helps? To let as much power through as possible, also **during** the fault. Most faults touch only one wire. So open only this **one** pole and let the two others go on working. About half of the power still flows.
 
-**Trap:** Opening the turbine valve **adds** accelerating power.
+### This question
+Option **(C)**.
 
-**Also remember:** other methods: faster breakers, high-speed reclosing, series capacitors, braking resistors, fast excitation.
+### Why not the others
+- **(D) opening the turbine valve**: more push, still worse. It must be **closed** quickly (*fast valving*). The trap.
+- **(A) better excitation** does help, but it is slow against a fault of a tenth of a second.
+- **(B) phase shifter**: for the steady flow of power.
+
+```remember
+**Helps:** quick breakers, auto-reclosing, single-pole switching, series capacitors, braking resistors, higher $H$.
+```
 
 **Asked before:** GATE EE 1993 (1 mark), the same question.
+**Asked before (APSC):** APGCL 2023 electrical Q40.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-40', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The transient stability of the power system can be effectively improved by'), stem_md = 'The transient stability of the power system can be effectively improved by
-', solution_md = '**Idea:** Most faults are single line-to-ground. Opening only the faulted pole keeps the other two phases carrying power.
+', solution_md = '**Answer: (C) single-pole switching circuit breakers.**
 
-**Steps:** **Single-pole switching** keeps a large part of the power transfer during the fault → smaller accelerating area → better transient stability.
+### The idea
+During a fault the line carries less power, but the turbine keeps pushing. So the rotor runs away. What helps? To let as much power through as possible, also **during** the fault. Most faults touch only one wire. So open only this **one** pole and let the two others go on working. About half of the power still flows.
 
-**Trap:** Opening the turbine valve **adds** accelerating power.
+### This question
+Option **(C)**.
 
-**Also remember:** other methods: faster breakers, high-speed reclosing, series capacitors, braking resistors, fast excitation.
+### Why not the others
+- **(D) opening the turbine valve**: more push, still worse. It must be **closed** quickly (*fast valving*). The trap.
+- **(A) better excitation** does help, but it is slow against a fault of a tenth of a second.
+- **(B) phase shifter**: for the steady flow of power.
+
+```remember
+**Helps:** quick breakers, auto-reclosing, single-pole switching, series capacitors, braking resistors, higher $H$.
+```
 
 **Asked before:** GATE EE 1993 (1 mark), the same question.
+**Asked before (APSC):** APGCL 2023 electrical Q40.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '40', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -35594,11 +37282,57 @@ Earth is to voltage what sea level is to height: the agreed zero.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The value of earthing resistance in large power station is', 'The value of earthing resistance in large power station is
-', '**Idea:** big stations have large fault currents, so the earth resistance must be very low to keep touch and step voltages safe. The usual limit is about **0.5 Ω** **(B)** (about 1 Ω for major substations, 2 Ω for small ones).
+', '**Answer: (B) 0.5 Ω.**
+
+### The idea
+The larger the station, the larger the possible fault current. Voltage of the ground = current × earth resistance. To keep it harmless, the resistance must be the smaller, the larger the station.
+
+| Place | Earth resistance |
+|---|---|
+| **Large power station** | **0.5 Ω** |
+| Major substation | 1 Ω |
+| Small substation | 2 Ω |
+| Tower | 10 to 20 Ω |
+| House | up to 5 to 8 Ω |
+
+### This question
+Option **(B)**.
+
+### Why not the others
+**(A) 1 Ω**, **(C) 2 Ω**, **(D) 5 Ω** all belong to smaller places in the same list. The trap is to know the list but not the row.
+
+```remember
+**Large → smallest: 0.5, 1, 2, then 5.** To lower it: more rods, a larger mat, salt and charcoal, and water in summer.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q94.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-94', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The value of earthing resistance in large power station is'), stem_md = 'The value of earthing resistance in large power station is
-', solution_md = '**Idea:** big stations have large fault currents, so the earth resistance must be very low to keep touch and step voltages safe. The usual limit is about **0.5 Ω** **(B)** (about 1 Ω for major substations, 2 Ω for small ones).
+', solution_md = '**Answer: (B) 0.5 Ω.**
+
+### The idea
+The larger the station, the larger the possible fault current. Voltage of the ground = current × earth resistance. To keep it harmless, the resistance must be the smaller, the larger the station.
+
+| Place | Earth resistance |
+|---|---|
+| **Large power station** | **0.5 Ω** |
+| Major substation | 1 Ω |
+| Small substation | 2 Ω |
+| Tower | 10 to 20 Ω |
+| House | up to 5 to 8 Ω |
+
+### This question
+Option **(B)**.
+
+### Why not the others
+**(A) 1 Ω**, **(C) 2 Ω**, **(D) 5 Ω** all belong to smaller places in the same list. The trap is to know the list but not the row.
+
+```remember
+**Large → smallest: 0.5, 1, 2, then 5.** To lower it: more rods, a larger mat, salt and charcoal, and water in summer.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q94.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-94', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '94', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -35624,11 +37358,49 @@ Earth is to voltage what sea level is to height: the agreed zero.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Step potential and touch potential are associated with', 'Step potential and touch potential are associated with
-', '**Idea:** when fault current flows into a substation''s earth grid, the ground surface voltage varies from place to place. Step potential (between the two feet) and touch potential (between hand and feet) are what the earth mat is designed to keep safe **(A)**.
+', '**Answer: (A) earthing of substation.**
+
+### The idea
+In a fault, thousands of ampere run into the earth. The ground itself gets a voltage, highest near the grid, falling outwards.
+- **Step potential:** between your two **feet**, one metre apart.
+- **Touch potential:** between your **hand** on a metal frame and your feet.
+
+The earth mat below the substation is built so that both stay small.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+**(B) high voltage transmission** is the near trap: such voltages also occur at a tower. But the two words belong to the design of the earthing.
+
+```remember
+**Therefore the gravel (crushed stone) in a substation:** it gives your shoes a high resistance. If a wire lies on the ground: go away in **tiny** steps.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q64.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-64', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Step potential and touch potential are associated with'), stem_md = 'Step potential and touch potential are associated with
-', solution_md = '**Idea:** when fault current flows into a substation''s earth grid, the ground surface voltage varies from place to place. Step potential (between the two feet) and touch potential (between hand and feet) are what the earth mat is designed to keep safe **(A)**.
+', solution_md = '**Answer: (A) earthing of substation.**
+
+### The idea
+In a fault, thousands of ampere run into the earth. The ground itself gets a voltage, highest near the grid, falling outwards.
+- **Step potential:** between your two **feet**, one metre apart.
+- **Touch potential:** between your **hand** on a metal frame and your feet.
+
+The earth mat below the substation is built so that both stay small.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+**(B) high voltage transmission** is the near trap: such voltages also occur at a tower. But the two words belong to the design of the earthing.
+
+```remember
+**Therefore the gravel (crushed stone) in a substation:** it gives your shoes a high resistance. If a wire lies on the ground: go away in **tiny** steps.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q64.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-64', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '64', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -35654,11 +37426,47 @@ Earth is to voltage what sea level is to height: the agreed zero.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The function of earth wire is', 'The function of earth wire is
-', '**Idea:** the earth wire ties metal frames to ground. If a live wire touches the frame, the fault (or leakage) current flows to earth through it, which blows the fuse or trips the breaker and keeps the frame near earth potential, so a person touching it is safe. All three **(D)**.
+', '**Answer: (D) All of the above.**
+
+### The idea
+Follow the story: the live wire inside a washing machine gets loose and touches the metal case. The earth wire is joined to the case.
+1. The fault current goes through the earth wire **(A)**.
+2. Small leakage goes the same way to the ground **(C)**.
+3. The case stays near 0 V, and the fuse or breaker opens. You touch it and nothing happens **(B)**.
+
+### This question
+Option **(D)**.
+
+### Why not the others
+Each is true, but only a part. **(B)** is the trap: it is the *purpose*, and one stops there.
+
+```remember
+Colours: phase red, yellow, blue; neutral black; **earth green** (or green-yellow). In a plug the earth pin is longer and thicker: it joins first and parts last.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q67.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-67', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The function of earth wire is'), stem_md = 'The function of earth wire is
-', solution_md = '**Idea:** the earth wire ties metal frames to ground. If a live wire touches the frame, the fault (or leakage) current flows to earth through it, which blows the fuse or trips the breaker and keeps the frame near earth potential, so a person touching it is safe. All three **(D)**.
+', solution_md = '**Answer: (D) All of the above.**
+
+### The idea
+Follow the story: the live wire inside a washing machine gets loose and touches the metal case. The earth wire is joined to the case.
+1. The fault current goes through the earth wire **(A)**.
+2. Small leakage goes the same way to the ground **(C)**.
+3. The case stays near 0 V, and the fuse or breaker opens. You touch it and nothing happens **(B)**.
+
+### This question
+Option **(D)**.
+
+### Why not the others
+Each is true, but only a part. **(B)** is the trap: it is the *purpose*, and one stops there.
+
+```remember
+Colours: phase red, yellow, blue; neutral black; **earth green** (or green-yellow). In a plug the earth pin is longer and thicker: it joins first and parts last.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q67.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-67', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '67', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -35684,11 +37492,43 @@ Earth is to voltage what sea level is to height: the agreed zero.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The most common fault on an overhead transmission line is', 'The most common fault on an overhead transmission line is
-', '**Idea:** about 70-80% of line faults are single line to ground (a flashover across one insulator string, a branch touching one conductor) **(A)**. The three-phase fault is the rarest but the most severe.
+', '**Answer: (A) single line to ground fault.**
+
+### The idea
+What happens to a line outdoors? A branch touches **one** wire. Lightning jumps over **one** insulator. A bird sits badly. In all these cases one line comes to earth. That two or three are hit together, is rare.
+
+### This question
+Option **(A)**: about 70 to 80%.
+
+### Why not the others
+- **(B) three-phase** is the **rarest** (about 5%), but the **worst**. The great trap: *most severe* is not *most common*.
+- **(D)** LL about 15%, **(C)** LLG about 10%.
+
+```remember
+**Most common: LG. Most severe: LLL.** Exception: right at the terminals of a generator with solid earthing, LG can be the worse one, since $X_0$ is small there.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q76.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-76', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The most common fault on an overhead transmission line is'), stem_md = 'The most common fault on an overhead transmission line is
-', solution_md = '**Idea:** about 70-80% of line faults are single line to ground (a flashover across one insulator string, a branch touching one conductor) **(A)**. The three-phase fault is the rarest but the most severe.
+', solution_md = '**Answer: (A) single line to ground fault.**
+
+### The idea
+What happens to a line outdoors? A branch touches **one** wire. Lightning jumps over **one** insulator. A bird sits badly. In all these cases one line comes to earth. That two or three are hit together, is rare.
+
+### This question
+Option **(A)**: about 70 to 80%.
+
+### Why not the others
+- **(B) three-phase** is the **rarest** (about 5%), but the **worst**. The great trap: *most severe* is not *most common*.
+- **(D)** LL about 15%, **(C)** LLG about 10%.
+
+```remember
+**Most common: LG. Most severe: LLL.** Exception: right at the terminals of a generator with solid earthing, LG can be the worse one, since $X_0$ is small there.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q76.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-76', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '76', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -35714,11 +37554,45 @@ Earth is to voltage what sea level is to height: the agreed zero.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The resistance of a human body is about', 'The resistance of a human body is about
-', '**Idea:** for shock calculations (earthing, step and touch potential) the body is taken as about 1000 Ω hand to feet **(D)**. Dry skin gives much more; that figure is the safe, low value used in design.
+', '**Answer: (D) 1000 Ω.**
+
+### The idea
+How dangerous is a shock? That depends on the current, and the current on the resistance of the body. For safety one reckons with the bad case: wet skin, hand to foot. The standard takes **1000 Ω**.
+
+### This question
+Option **(D)**.
+
+### Why not the others
+- With **(A) 10** or **(B) 50 Ω**, a torch battery could kill.
+- **(C) 200 Ω**: too low also.
+- The trap: dry skin has far more, 10,000 to 100,000 Ω. Not offered.
+
+```remember
+$\dfrac{230}{1000} = 0.23$ A = 230 mA. Deadly already from about **30 to 100 mA**. That is why the RCCB at home trips at **30 mA**. 1 mA: you feel it. 10 mA: you cannot let go.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q11.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The resistance of a human body is about'), stem_md = 'The resistance of a human body is about
-', solution_md = '**Idea:** for shock calculations (earthing, step and touch potential) the body is taken as about 1000 Ω hand to feet **(D)**. Dry skin gives much more; that figure is the safe, low value used in design.
+', solution_md = '**Answer: (D) 1000 Ω.**
+
+### The idea
+How dangerous is a shock? That depends on the current, and the current on the resistance of the body. For safety one reckons with the bad case: wet skin, hand to foot. The standard takes **1000 Ω**.
+
+### This question
+Option **(D)**.
+
+### Why not the others
+- With **(A) 10** or **(B) 50 Ω**, a torch battery could kill.
+- **(C) 200 Ω**: too low also.
+- The trap: dry skin has far more, 10,000 to 100,000 Ω. Not offered.
+
+```remember
+$\dfrac{230}{1000} = 0.23$ A = 230 mA. Deadly already from about **30 to 100 mA**. That is why the RCCB at home trips at **30 mA**. 1 mA: you feel it. 10 mA: you cannot let go.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q11.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -35744,15 +37618,59 @@ Earth is to voltage what sea level is to height: the agreed zero.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The sequence components of fault currents are $I{positive} = j1.5$ p.u., $I{negative} = -j0.5$ p.u., $I{zero} = -j1.0$ p.u. The type of fault in the system is', 'The sequence components of fault currents are $I_{positive} = j1.5$ p.u., $I_{negative} = -j0.5$ p.u., $I_{zero} = -j1.0$ p.u. The type of fault in the system is
-', '**Idea:** each fault type leaves a fingerprint: LG has $I_1 = I_2 = I_0$; LL has $I_1 = -I_2$, $I_0 = 0$; LLG has $I_1 + I_2 + I_0 = 0$ (the faulted-phase current $I_a$ is zero).
+', '**Answer: (B) $L$-$L$-$G$.**
 
-**Steps:** $j1.5 - j0.5 - j1.0 = 0$ and $I_0 \ne 0$, so it is an LLG fault **(B)**.
+### The idea
+Each fault leaves its fingerprint in the three sequence currents:
+
+| Fault | Fingerprint |
+|---|---|
+| LG | all three **equal** |
+| LL | $I_1 = -I_2$, no zero sequence |
+| **LLG** | **sum is zero**, zero sequence present |
+| LLL(G) | only $I_1$ |
+
+### This question, step by step
+1. $I_0 = -j1$: present, so earth is in it. Not LL.
+2. Not equal: not LG.
+3. $1.5-0.5-1.0 = 0$ ✓ Option **(B)**.
+
+### Why not the others
+**(D) LLLG** is the near trap: *G and many L*. But if all three are hit alike, the thing is balanced: only positive sequence.
+
+```remember
+**Zero sequence → earth.** Sum zero means $I_a = 0$: the healthy phase carries no fault current.
+```
+
+**Asked before (APSC):** Forest 2025 Q59.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-59', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The sequence components of fault currents are $I{positive} = j1.5$ p.u., $I{negative} = -j0.5$ p.u., $I{zero} = -j1.0$ p.u. The type of fault in the system is'), stem_md = 'The sequence components of fault currents are $I_{positive} = j1.5$ p.u., $I_{negative} = -j0.5$ p.u., $I_{zero} = -j1.0$ p.u. The type of fault in the system is
-', solution_md = '**Idea:** each fault type leaves a fingerprint: LG has $I_1 = I_2 = I_0$; LL has $I_1 = -I_2$, $I_0 = 0$; LLG has $I_1 + I_2 + I_0 = 0$ (the faulted-phase current $I_a$ is zero).
+', solution_md = '**Answer: (B) $L$-$L$-$G$.**
 
-**Steps:** $j1.5 - j0.5 - j1.0 = 0$ and $I_0 \ne 0$, so it is an LLG fault **(B)**.
+### The idea
+Each fault leaves its fingerprint in the three sequence currents:
+
+| Fault | Fingerprint |
+|---|---|
+| LG | all three **equal** |
+| LL | $I_1 = -I_2$, no zero sequence |
+| **LLG** | **sum is zero**, zero sequence present |
+| LLL(G) | only $I_1$ |
+
+### This question, step by step
+1. $I_0 = -j1$: present, so earth is in it. Not LL.
+2. Not equal: not LG.
+3. $1.5-0.5-1.0 = 0$ ✓ Option **(B)**.
+
+### Why not the others
+**(D) LLLG** is the near trap: *G and many L*. But if all three are hit alike, the thing is balanced: only positive sequence.
+
+```remember
+**Zero sequence → earth.** Sum zero means $I_a = 0$: the healthy phase carries no fault current.
+```
+
+**Asked before (APSC):** Forest 2025 Q59.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-59', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '59', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -36519,23 +38437,49 @@ At the generator: LG is the worst. That is why the neutral is grounded through a
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Resistance grounding is used for voltage between', 'Resistance grounding is used for voltage between
-', '**Idea:** Each grounding method suits a voltage range.
+', '**Answer: (C) 3.3 kV to 11 kV.**
 
-**Steps:** Solid grounding: below 660 V and above 33 kV. Resistance grounding: medium voltages, about **3.3 kV to 11 kV** (some books 3.3–22 kV). Resonant (Peterson coil) grounding: about 33 kV overhead lines.
+### The idea
+Why put a resistor between the neutral and the earth? To make the fault current smaller. Where is this needed?
+- **Low voltage** (below 660 V): solid. The relay needs enough current.
+- **3.3 to 11 kV**: here the fault current would be very large, it would burn the machine''s iron. So a **resistor**.
+- **Above 33 kV**: solid again, because insulation is dear, and with solid earthing the healthy phases do not rise.
 
-**Trap:** 11–33 kV overlaps where reactance and resonant grounding are used.
+### This question
+Option **(C)**.
 
-**Also remember:** resistance grounding limits earth-fault current and arcing grounds.
+### Why not the others
+- **(B) 11 to 33 kV** is the near trap: some books let it go to 22 kV, but the usual line is 3.3 to 11.
+- **(A)** higher: reactance or solid.
+
+```remember
+**Solid, resistor, solid: low, middle, high.** Peterson coil (resonant): for overhead lines about 33 kV.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q82.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-82', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Resistance grounding is used for voltage between'), stem_md = 'Resistance grounding is used for voltage between
-', solution_md = '**Idea:** Each grounding method suits a voltage range.
+', solution_md = '**Answer: (C) 3.3 kV to 11 kV.**
 
-**Steps:** Solid grounding: below 660 V and above 33 kV. Resistance grounding: medium voltages, about **3.3 kV to 11 kV** (some books 3.3–22 kV). Resonant (Peterson coil) grounding: about 33 kV overhead lines.
+### The idea
+Why put a resistor between the neutral and the earth? To make the fault current smaller. Where is this needed?
+- **Low voltage** (below 660 V): solid. The relay needs enough current.
+- **3.3 to 11 kV**: here the fault current would be very large, it would burn the machine''s iron. So a **resistor**.
+- **Above 33 kV**: solid again, because insulation is dear, and with solid earthing the healthy phases do not rise.
 
-**Trap:** 11–33 kV overlaps where reactance and resonant grounding are used.
+### This question
+Option **(C)**.
 
-**Also remember:** resistance grounding limits earth-fault current and arcing grounds.
+### Why not the others
+- **(B) 11 to 33 kV** is the near trap: some books let it go to 22 kV, but the usual line is 3.3 to 11.
+- **(A)** higher: reactance or solid.
+
+```remember
+**Solid, resistor, solid: low, middle, high.** Peterson coil (resonant): for overhead lines about 33 kV.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q82.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-82', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '82', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -37357,15 +39301,43 @@ CTs are connected **opposite** to the transformer: Y-Δ needs Δ-Y.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The earth fault relays are', 'The earth fault relays are
-', '**Idea:** a plain earth fault relay is an overcurrent relay fed with the residual (earth) current. On a radial feeder it only needs to sense that this current is too large, not its direction, so it is non-directional **(B)**.
+', '**Answer: (B) non-directional relays.**
 
-**Note:** on ring mains and parallel feeders, directional earth fault relays are used; that is a special case.
+### The idea
+A simple earth fault relay looks at the sum of the three phase currents. In healthy times it is zero. If something flows, current escapes to the earth. *How much* it flows is enough for it. *Which way*, it does not ask.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) directional** is the near trap: such earth fault relays exist, on ring mains and parallel lines. There one must know from which side the fault is fed. But the plain one has no direction.
+- **(C)**, **(D)** speak of the time, which can be set as one likes.
+
+```remember
+**Radial line → non-directional. Ring or parallel lines → directional.** The earth fault setting is low, 10 to 40%, for in healthy times there is nothing in it.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q57.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-57', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The earth fault relays are'), stem_md = 'The earth fault relays are
-', solution_md = '**Idea:** a plain earth fault relay is an overcurrent relay fed with the residual (earth) current. On a radial feeder it only needs to sense that this current is too large, not its direction, so it is non-directional **(B)**.
+', solution_md = '**Answer: (B) non-directional relays.**
 
-**Note:** on ring mains and parallel feeders, directional earth fault relays are used; that is a special case.
+### The idea
+A simple earth fault relay looks at the sum of the three phase currents. In healthy times it is zero. If something flows, current escapes to the earth. *How much* it flows is enough for it. *Which way*, it does not ask.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) directional** is the near trap: such earth fault relays exist, on ring mains and parallel lines. There one must know from which side the fault is fed. But the plain one has no direction.
+- **(C)**, **(D)** speak of the time, which can be set as one likes.
+
+```remember
+**Radial line → non-directional. Ring or parallel lines → directional.** The earth fault setting is low, 10 to 40%, for in healthy times there is nothing in it.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q57.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-57', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '57', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -37391,11 +39363,45 @@ CTs are connected **opposite** to the transformer: Y-Δ needs Δ-Y.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Differential relays are used to protect the equipment against', 'Differential relays are used to protect the equipment against
-', '**Idea:** a differential relay compares the current going **into** the protected equipment with the current coming **out**. They differ only when current leaks out inside it, that is, for an **internal fault** **(A)**. For a through (external) fault the two are equal and the relay stays still.
+', '**Answer: (A) internal fault.**
+
+### The idea
+Compare what goes in with what comes out. In a sound machine both are the same. If the insulation breaks inside, a part of the current goes to earth on the way: a **difference**. The relay trips.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(D) overcurrent** goes in and out alike. No difference, no trip. The great trap.
+- **(B) reverse current**: directional relay.
+- **(C) overvoltage**: arrester or voltage relay.
+
+```remember
+Difficulty: at a heavy **external** fault the two CTs are not quite alike and pretend a difference. Cure: **percentage differential** relay (*biased*): the more current passes, the more difference it needs.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q60 and JE PHE 2025 Q80.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-60', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Differential relays are used to protect the equipment against'), stem_md = 'Differential relays are used to protect the equipment against
-', solution_md = '**Idea:** a differential relay compares the current going **into** the protected equipment with the current coming **out**. They differ only when current leaks out inside it, that is, for an **internal fault** **(A)**. For a through (external) fault the two are equal and the relay stays still.
+', solution_md = '**Answer: (A) internal fault.**
+
+### The idea
+Compare what goes in with what comes out. In a sound machine both are the same. If the insulation breaks inside, a part of the current goes to earth on the way: a **difference**. The relay trips.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(D) overcurrent** goes in and out alike. No difference, no trip. The great trap.
+- **(B) reverse current**: directional relay.
+- **(C) overvoltage**: arrester or voltage relay.
+
+```remember
+Difficulty: at a heavy **external** fault the two CTs are not quite alike and pretend a difference. Cure: **percentage differential** relay (*biased*): the more current passes, the more difference it needs.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q60 and JE PHE 2025 Q80.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-60', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '60', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -37421,11 +39427,51 @@ CTs are connected **opposite** to the transformer: Y-Δ needs Δ-Y.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The torque produced in shaded-pole structure induction-type relay is', 'The torque produced in shaded-pole structure induction-type relay is
-', '**Idea:** in an induction relay two fluxes, both made by the same current, act on the disc. Each flux is proportional to $I$, and the torque is proportional to the product of the two fluxes, so $T \propto I^2$ **(A)**.
+', '**Answer: (A) proportional to the square of the current.**
+
+### The idea
+In an induction relay **two** fluxes push the disc. In the shaded-pole type both are made by the **same** current: a copper ring round half of the pole delays one part of the flux. Torque = flux × flux = $I\times I$.
+
+```formula
+$$T\propto\phi_1\phi_2\sin\alpha\propto I^2$$
+```
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B) proportional to $I$** is the usual first thought. It would need one of the fluxes to be constant, as with a permanent magnet. The trap.
+- **(C)**, **(D)** more current, less torque? Then it would never trip.
+
+```remember
+**One current makes both fluxes → square.** Twice the current: four times the torque, so it trips quicker (inverse time). A wattmetric relay with $V$ and $I$: $VI\cos\phi$.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q61.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-61', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The torque produced in shaded-pole structure induction-type relay is'), stem_md = 'The torque produced in shaded-pole structure induction-type relay is
-', solution_md = '**Idea:** in an induction relay two fluxes, both made by the same current, act on the disc. Each flux is proportional to $I$, and the torque is proportional to the product of the two fluxes, so $T \propto I^2$ **(A)**.
+', solution_md = '**Answer: (A) proportional to the square of the current.**
+
+### The idea
+In an induction relay **two** fluxes push the disc. In the shaded-pole type both are made by the **same** current: a copper ring round half of the pole delays one part of the flux. Torque = flux × flux = $I\times I$.
+
+```formula
+$$T\propto\phi_1\phi_2\sin\alpha\propto I^2$$
+```
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B) proportional to $I$** is the usual first thought. It would need one of the fluxes to be constant, as with a permanent magnet. The trap.
+- **(C)**, **(D)** more current, less torque? Then it would never trip.
+
+```remember
+**One current makes both fluxes → square.** Twice the current: four times the torque, so it trips quicker (inverse time). A wattmetric relay with $V$ and $I$: $VI\cos\phi$.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q61.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '61', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -37751,15 +39797,43 @@ PSM = fault current ÷ (setting % × CT **primary**). Here $2000 \div 200$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'To avoid maloperation of differential protection of transformers connected in Δ-Y mode, the CT must be connected in', 'To avoid maloperation of differential protection of transformers connected in Δ-Y mode, the CT must be connected in
-', '**Idea:** a Δ-Y transformer shifts the phase by 30°. The CTs are connected the other way round to undo it: star on the delta side and delta on the star side, i.e. Y-Δ **(A)**.
+', '**Answer: (A) Y-Δ mode.**
 
-**Also remember:** the delta-connected CTs on the star side also keep zero-sequence currents (external earth faults) out of the relay.
+### The idea
+A Δ-Y transformer turns the current by 30°. If you compared both sides so, there would always be a difference, and the relay would trip without a fault. So turn it back: connect the CTs **crosswise**. Where the transformer is Δ, the CTs are Y. Where it is Y, the CTs are Δ.
+
+### This question
+Transformer Δ-Y → CTs **Y-Δ**. Option **(A)**.
+
+### Why not the others
+- **(C) Δ-Y** makes the same as the transformer: then the 30° are doubled. The great trap.
+- **(B)**, **(D)** alike on both sides: the 30° stay.
+
+```remember
+**Always the opposite.** A second gain: the Δ of the CTs swallows zero-sequence current, so an earth fault **outside** makes no trip. Rated CT currents: 5 A in Y, $\frac{5}{\sqrt3}$ in Δ.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q85.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-85', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'To avoid maloperation of differential protection of transformers connected in Δ-Y mode, the CT must be connected in'), stem_md = 'To avoid maloperation of differential protection of transformers connected in Δ-Y mode, the CT must be connected in
-', solution_md = '**Idea:** a Δ-Y transformer shifts the phase by 30°. The CTs are connected the other way round to undo it: star on the delta side and delta on the star side, i.e. Y-Δ **(A)**.
+', solution_md = '**Answer: (A) Y-Δ mode.**
 
-**Also remember:** the delta-connected CTs on the star side also keep zero-sequence currents (external earth faults) out of the relay.
+### The idea
+A Δ-Y transformer turns the current by 30°. If you compared both sides so, there would always be a difference, and the relay would trip without a fault. So turn it back: connect the CTs **crosswise**. Where the transformer is Δ, the CTs are Y. Where it is Y, the CTs are Δ.
+
+### This question
+Transformer Δ-Y → CTs **Y-Δ**. Option **(A)**.
+
+### Why not the others
+- **(C) Δ-Y** makes the same as the transformer: then the 30° are doubled. The great trap.
+- **(B)**, **(D)** alike on both sides: the 30° stay.
+
+```remember
+**Always the opposite.** A second gain: the Δ of the CTs swallows zero-sequence current, so an earth fault **outside** makes no trip. Rated CT currents: 5 A in Y, $\frac{5}{\sqrt3}$ in Δ.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q85.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-85', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '85', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -37785,11 +39859,45 @@ PSM = fault current ÷ (setting % × CT **primary**). Here $2000 \div 200$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A large size synchronous generator is protected against overloads by', 'A large size synchronous generator is protected against overloads by
-', '**Idea:** an overload does no harm at once; the danger is the stator winding overheating. Large generators have temperature detectors (RTDs) in the stator slots that work a temperature-sensitive relay **(C)**. Over-current relays are kept for faults, so they do not trip on short, harmless overloads.
+', '**Answer: (C) temperature-sensitive relay.**
+
+### The idea
+What is the harm in an overload? Not the current itself, but the **heat** that slowly gathers. For ten minutes it does nothing, for two hours it ruins the insulation. So in a large, dear machine one measures the thing itself: temperature. Small feelers (RTDs) sit in the slots of the stator.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A) over-current relay** is the great trap. It would trip too early on a short overload, or too late if the cooling fails with normal current.
+- **(B) mho relay**: long lines.
+- **(D) Buchholz**: oil transformers.
+
+```remember
+**Overload = heat → temperature. Fault = current → current relays.** Small motors: thermal relay with bimetal, a cheap copy of the same thought.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q98.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-98', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A large size synchronous generator is protected against overloads by'), stem_md = 'A large size synchronous generator is protected against overloads by
-', solution_md = '**Idea:** an overload does no harm at once; the danger is the stator winding overheating. Large generators have temperature detectors (RTDs) in the stator slots that work a temperature-sensitive relay **(C)**. Over-current relays are kept for faults, so they do not trip on short, harmless overloads.
+', solution_md = '**Answer: (C) temperature-sensitive relay.**
+
+### The idea
+What is the harm in an overload? Not the current itself, but the **heat** that slowly gathers. For ten minutes it does nothing, for two hours it ruins the insulation. So in a large, dear machine one measures the thing itself: temperature. Small feelers (RTDs) sit in the slots of the stator.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A) over-current relay** is the great trap. It would trip too early on a short overload, or too late if the cooling fails with normal current.
+- **(B) mho relay**: long lines.
+- **(D) Buchholz**: oil transformers.
+
+```remember
+**Overload = heat → temperature. Fault = current → current relays.** Small motors: thermal relay with bimetal, a cheap copy of the same thought.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q98.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-98', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '98', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -37924,11 +40032,43 @@ Buchholz: gas → **alarm**. Oil rush → **trip**. It is the only relay that he
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Differential relays are used to protect the equipment against', 'Differential relays are used to protect the equipment against
-', '**Idea:** a differential relay compares the current entering and leaving the protected item. Overloads and outside faults pass straight through and balance out; only a fault inside the zone upsets the balance **(C)**.
+', '**Answer: (C) internal faults.**
+
+### The idea
+A gatekeeper counts who goes in and who comes out. As long as both numbers agree, all is well, however many people there are. If more go in than come out, something happened **inside**. This is the differential relay: *difference*.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A) overcurrent**: many people, but in = out. It does not move. The great trap.
+- **(B) reverse current**: a directional relay does that.
+
+```remember
+**In minus out.** External fault: large current, but the same on both sides → no trip. Its zone lies between the two CTs, very exact, and it trips at once.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q80. The same in JM APGCL 2023 Q60.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-80', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Differential relays are used to protect the equipment against'), stem_md = 'Differential relays are used to protect the equipment against
-', solution_md = '**Idea:** a differential relay compares the current entering and leaving the protected item. Overloads and outside faults pass straight through and balance out; only a fault inside the zone upsets the balance **(C)**.
+', solution_md = '**Answer: (C) internal faults.**
+
+### The idea
+A gatekeeper counts who goes in and who comes out. As long as both numbers agree, all is well, however many people there are. If more go in than come out, something happened **inside**. This is the differential relay: *difference*.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A) overcurrent**: many people, but in = out. It does not move. The great trap.
+- **(B) reverse current**: a directional relay does that.
+
+```remember
+**In minus out.** External fault: large current, but the same on both sides → no trip. Its zone lies between the two CTs, very exact, and it trips at once.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q80. The same in JM APGCL 2023 Q60.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-80', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '80', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -38172,15 +40312,41 @@ Differential = **in minus out**. It sees only what is lost inside, between its t
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A negative sequence relay is commonly used to protect', 'A negative sequence relay is commonly used to protect
-', '**Idea:** unbalanced load makes negative-sequence current, whose field turns backwards at twice synchronous speed relative to the rotor and induces double-frequency currents in it.
+', '**Answer: (A) an alternator.**
 
-**Steps:** these overheat the alternator''s rotor, so a negative-sequence relay protects an alternator **(A)**.
+### The idea
+If the three phases are loaded unequally, a second field arises in the machine that turns **backwards**. The rotor runs forward. So for the rotor this field rushes past with double speed and induces currents of 100 Hz in its iron. The rotor gets hot, quickly and dangerously. The negative sequence relay watches for just this.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B)**, **(C)**, **(D)** have no turning rotor. Unbalance does not hurt them much. The trap is to think of the *fault* on the line: the relay sits at the machine that suffers.
+
+```remember
+**$I_2^2t = K$**: how long the rotor bears it. Large turbo-generators bear little. Also used for large **motors** (one phase lost).
+```
+
+**Asked before (APSC):** Forest 2025 Q58.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-58', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A negative sequence relay is commonly used to protect'), stem_md = 'A negative sequence relay is commonly used to protect
-', solution_md = '**Idea:** unbalanced load makes negative-sequence current, whose field turns backwards at twice synchronous speed relative to the rotor and induces double-frequency currents in it.
+', solution_md = '**Answer: (A) an alternator.**
 
-**Steps:** these overheat the alternator''s rotor, so a negative-sequence relay protects an alternator **(A)**.
+### The idea
+If the three phases are loaded unequally, a second field arises in the machine that turns **backwards**. The rotor runs forward. So for the rotor this field rushes past with double speed and induces currents of 100 Hz in its iron. The rotor gets hot, quickly and dangerously. The negative sequence relay watches for just this.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B)**, **(C)**, **(D)** have no turning rotor. Unbalance does not hurt them much. The trap is to think of the *fault* on the line: the relay sits at the machine that suffers.
+
+```remember
+**$I_2^2t = K$**: how long the rotor bears it. Large turbo-generators bear little. Also used for large **motors** (one phase lost).
+```
+
+**Asked before (APSC):** Forest 2025 Q58.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-58', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '58', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -39162,23 +41328,41 @@ Loss of excitation → draws VARs → $X$ goes negative → **offset mho**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Differential relay is used for', 'Differential relay is used for
-', '**Idea:** A differential relay compares currents entering and leaving a protected unit.
+', '**Answer: (D) All of the above.**
 
-**Steps:** Any unit with CTs on both sides can use it: generators, transformers, large motors, bus bars → **all of the above**.
+### The idea
+What does a differential relay need? One thing: a CT at the entrance and a CT at the exit. Then it can compare. A generator, a transformer, a large motor, a bus bar: all have both sides near together. So it goes for all.
 
-**Trap:** It is not only for transformers.
+### This question
+Option **(D)**.
 
-**Also remember:** for transformers, CTs must correct for ratio and phase shift (Y–Δ).
+### Why not the others
+**(B) transformers** alone is the great trap: that is the most famous use, so one ticks it and does not read on.
+
+```remember
+Extra care with the transformer: the CTs must correct the ratio and the 30° shift, and the **inrush** current (2nd harmonic) must not make it trip. For generators it is called *Merz-Price*. For long lines a pilot wire is needed.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q36.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Differential relay is used for'), stem_md = 'Differential relay is used for
-', solution_md = '**Idea:** A differential relay compares currents entering and leaving a protected unit.
+', solution_md = '**Answer: (D) All of the above.**
 
-**Steps:** Any unit with CTs on both sides can use it: generators, transformers, large motors, bus bars → **all of the above**.
+### The idea
+What does a differential relay need? One thing: a CT at the entrance and a CT at the exit. Then it can compare. A generator, a transformer, a large motor, a bus bar: all have both sides near together. So it goes for all.
 
-**Trap:** It is not only for transformers.
+### This question
+Option **(D)**.
 
-**Also remember:** for transformers, CTs must correct for ratio and phase shift (Y–Δ).
+### Why not the others
+**(B) transformers** alone is the great trap: that is the most famous use, so one ticks it and does not read on.
+
+```remember
+Extra care with the transformer: the CTs must correct the ratio and the 30° shift, and the **inrush** current (2nd harmonic) must not make it trip. For generators it is called *Merz-Price*. For long lines a pilot wire is needed.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q36.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '36', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -39204,27 +41388,43 @@ Loss of excitation → draws VARs → $X$ goes negative → **offset mho**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The relay that has capability of anticipating the possible major fault in a transformer is', 'The relay that has capability of anticipating the possible major fault in a transformer is
-', '**Idea:** Small internal faults slowly decompose the oil and produce **gas**.
+', '**Answer: (C) Buchholz relay.**
 
-**Steps:** The **Buchholz relay** (in the pipe to the conservator) collects this gas and gives an alarm **before** the fault grows; a big fault surges the oil and trips.
+### The idea
+A great fault often begins small: a hot spot, a weak place in the insulation. The oil there decomposes and **bubbles** rise. The Buchholz relay sits in the pipe to the conservator, on the way of the bubbles. It collects them and rings a bell, long before the current shows anything. So it can *foresee*.
 
-**Trap:** Differential relays act only on an actual fault current.
+### This question
+Option **(C)**.
 
-**Also remember:** used only on oil-immersed transformers with a conservator (above about 500 kVA).
+### Why not the others
+- **(B) differential** is the near trap: it is quick, but it needs a real fault current. It does not foresee, it sees.
+- **(A) overcurrent**: later still.
 
-**Asked before (APSC):** JE PHE 2025 Q79 (Buchholz protects against winding insulation failure, core heating, fall of oil level: all)
+```remember
+**Gas slowly → alarm (upper float). Oil rushing → trip (lower float).** Only for oil transformers with a conservator, above about 500 kVA. It does not see faults outside the tank.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q80. JE PHE 2025 Q79 asks what it protects against: insulation failure, core heating, fall of the oil level, all.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-77', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The relay that has capability of anticipating the possible major fault in a transformer is'), stem_md = 'The relay that has capability of anticipating the possible major fault in a transformer is
-', solution_md = '**Idea:** Small internal faults slowly decompose the oil and produce **gas**.
+', solution_md = '**Answer: (C) Buchholz relay.**
 
-**Steps:** The **Buchholz relay** (in the pipe to the conservator) collects this gas and gives an alarm **before** the fault grows; a big fault surges the oil and trips.
+### The idea
+A great fault often begins small: a hot spot, a weak place in the insulation. The oil there decomposes and **bubbles** rise. The Buchholz relay sits in the pipe to the conservator, on the way of the bubbles. It collects them and rings a bell, long before the current shows anything. So it can *foresee*.
 
-**Trap:** Differential relays act only on an actual fault current.
+### This question
+Option **(C)**.
 
-**Also remember:** used only on oil-immersed transformers with a conservator (above about 500 kVA).
+### Why not the others
+- **(B) differential** is the near trap: it is quick, but it needs a real fault current. It does not foresee, it sees.
+- **(A) overcurrent**: later still.
 
-**Asked before (APSC):** JE PHE 2025 Q79 (Buchholz protects against winding insulation failure, core heating, fall of oil level: all)
+```remember
+**Gas slowly → alarm (upper float). Oil rushing → trip (lower float).** Only for oil transformers with a conservator, above about 500 kVA. It does not see faults outside the tank.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q80. JE PHE 2025 Q79 asks what it protects against: insulation failure, core heating, fall of the oil level, all.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-77', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '80', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -39373,11 +41573,45 @@ bus 2, B$_7$ at bus 3) to bus 3, which has an R-L load (B$_8$).)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The rating of fuse wire is always expressed in', 'The rating of fuse wire is always expressed in
-', '**Idea:** a fuse wire melts when the current through it is too large, so it is rated by the current it can carry: in amperes **(B)**.
+', '**Answer: (B) ampere.**
+
+### The idea
+What kills a fuse wire? Heat, and heat comes from the **current**. So one writes on it how much current it can carry for ever without melting: 5 A, 15 A.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) volt** also stands on a good fuse, but it means only: up to this voltage it can put out its arc. The trap.
+- **(C) ampere-volt** is for transformers.
+- **(D) ampere-hour** is for batteries.
+
+```remember
+**Rated current** < **melting current**. The quotient is the *fusing factor*, always above 1 (rewirable about 2, HRC about 1.1 to 1.5). A fuse always goes in the **phase** wire.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q8 and UTO 2025 Q46.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The rating of fuse wire is always expressed in'), stem_md = 'The rating of fuse wire is always expressed in
-', solution_md = '**Idea:** a fuse wire melts when the current through it is too large, so it is rated by the current it can carry: in amperes **(B)**.
+', solution_md = '**Answer: (B) ampere.**
+
+### The idea
+What kills a fuse wire? Heat, and heat comes from the **current**. So one writes on it how much current it can carry for ever without melting: 5 A, 15 A.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) volt** also stands on a good fuse, but it means only: up to this voltage it can put out its arc. The trap.
+- **(C) ampere-volt** is for transformers.
+- **(D) ampere-hour** is for batteries.
+
+```remember
+**Rated current** < **melting current**. The quotient is the *fusing factor*, always above 1 (rewirable about 2, HRC about 1.1 to 1.5). A fuse always goes in the **phase** wire.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q8 and UTO 2025 Q46.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '8', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -39403,15 +41637,41 @@ bus 2, B$_7$ at bus 3) to bus 3, which has an R-L load (B$_8$).)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'An isolator is meant for', 'An isolator is meant for
-', '**Idea:** an isolator (disconnector) has no arc-quenching means. It is opened only after the circuit breaker has already broken the current, to give a visible break for safety. So it operates under no-load **(C)**.
+', '**Answer: (C) breaking the current under no-load condition.**
 
-**Trap:** breaking or making fault current is the circuit breaker''s job (A, B).
+### The idea
+An isolator is a simple knife in the open air. It has nothing to put out an arc. So it may open only when no current flows. Its job is another: it shows the worker with his own eyes, *here is a gap, you may touch*.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A)**, **(B)** abnormal current, fault: the **circuit breaker**. Whoever opens an isolator under load, gets an arc many metres long.
+
+```remember
+**Open: breaker, isolator, then earth switch. Close: earth switch off, isolator, then breaker.** The isolator never makes or breaks the current. (Strictly: only the tiny charging current.)
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q18. JE PHE 2025 Q74 asks the same.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'An isolator is meant for'), stem_md = 'An isolator is meant for
-', solution_md = '**Idea:** an isolator (disconnector) has no arc-quenching means. It is opened only after the circuit breaker has already broken the current, to give a visible break for safety. So it operates under no-load **(C)**.
+', solution_md = '**Answer: (C) breaking the current under no-load condition.**
 
-**Trap:** breaking or making fault current is the circuit breaker''s job (A, B).
+### The idea
+An isolator is a simple knife in the open air. It has nothing to put out an arc. So it may open only when no current flows. Its job is another: it shows the worker with his own eyes, *here is a gap, you may touch*.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A)**, **(B)** abnormal current, fault: the **circuit breaker**. Whoever opens an isolator under load, gets an arc many metres long.
+
+```remember
+**Open: breaker, isolator, then earth switch. Close: earth switch off, isolator, then breaker.** The isolator never makes or breaks the current. (Strictly: only the tiny charging current.)
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q18. JE PHE 2025 Q74 asks the same.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -39551,11 +41811,45 @@ Stop it, cut it, earth it: **CB, I, E**. The breaker always handles the current.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'MCB is a device that provides definite protection to the wiring installation and sophisticated equipments against', 'MCB is a device that provides definite protection to the wiring installation and sophisticated equipments against
-', '**Idea:** an MCB has a thermal (bimetal) trip for moderate overloads and a magnetic trip for short circuits. So it protects against both **(D)**.
+', '**Answer: (D) Both (A) and (B).**
+
+### The idea
+In the MCB sit two watchmen:
+- **A strip of two metals** (bimetal). A bit too much current for a long time makes it bend: trips after minutes. For **overload**.
+- **A small coil.** A giant current pulls at once: trips in milliseconds. For **short circuit**.
+
+### This question
+Option **(D)**.
+
+### Why not the others
+**(A)** or **(B)** alone is half. The trap is that a short circuit *is* also an overcurrent, so one is content with (A).
+
+```remember
+**Thermal = slow, overload. Magnetic = quick, short circuit.** What the MCB does **not** see: a small leakage through a person. For that the **RCCB** (30 mA). Types: B for homes, C for motors, D for transformers.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q33.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-33', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'MCB is a device that provides definite protection to the wiring installation and sophisticated equipments against'), stem_md = 'MCB is a device that provides definite protection to the wiring installation and sophisticated equipments against
-', solution_md = '**Idea:** an MCB has a thermal (bimetal) trip for moderate overloads and a magnetic trip for short circuits. So it protects against both **(D)**.
+', solution_md = '**Answer: (D) Both (A) and (B).**
+
+### The idea
+In the MCB sit two watchmen:
+- **A strip of two metals** (bimetal). A bit too much current for a long time makes it bend: trips after minutes. For **overload**.
+- **A small coil.** A giant current pulls at once: trips in milliseconds. For **short circuit**.
+
+### This question
+Option **(D)**.
+
+### Why not the others
+**(A)** or **(B)** alone is half. The trap is that a short circuit *is* also an overcurrent, so one is content with (A).
+
+```remember
+**Thermal = slow, overload. Magnetic = quick, short circuit.** What the MCB does **not** see: a small leakage through a person. For that the **RCCB** (30 mA). Types: B for homes, C for motors, D for transformers.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q33.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '33', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -39979,11 +42273,43 @@ HRC: **ceramic + metal caps + silver + quartz sand**. The sand turns to glass an
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A circuit breaker is a', 'A circuit breaker is a
-', '**Idea:** a circuit breaker opens a circuit and breaks the current, normal or fault, by drawing out and quenching the arc: a current-interrupting device **(B)**. It does not control or limit the current while it is closed.
+', '**Answer: (B) current-interrupting device.**
+
+### The idea
+The breaker has two states: closed, and then it lets everything through as a piece of wire. Open, and then nothing. Its great art is the way between: to **break** a giant fault current and to put out the arc.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(C) current-limiting** is the great trap. That is the work of a **reactor**, or of an HRC fuse, which melts before the current has reached its peak. A breaker waits until the current passes zero.
+- **(A) controlling**: a rheostat, a thyristor.
+
+```remember
+**Breaker: breaks everything. Isolator: only without load. Switch: load current. Fuse: breaks once.** The breaker does not *see* the fault: the **relay** tells it.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q75.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-75', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A circuit breaker is a'), stem_md = 'A circuit breaker is a
-', solution_md = '**Idea:** a circuit breaker opens a circuit and breaks the current, normal or fault, by drawing out and quenching the arc: a current-interrupting device **(B)**. It does not control or limit the current while it is closed.
+', solution_md = '**Answer: (B) current-interrupting device.**
+
+### The idea
+The breaker has two states: closed, and then it lets everything through as a piece of wire. Open, and then nothing. Its great art is the way between: to **break** a giant fault current and to put out the arc.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(C) current-limiting** is the great trap. That is the work of a **reactor**, or of an HRC fuse, which melts before the current has reached its peak. A breaker waits until the current passes zero.
+- **(A) controlling**: a rheostat, a thyristor.
+
+```remember
+**Breaker: breaks everything. Isolator: only without load. Switch: load current. Fuse: breaks once.** The breaker does not *see* the fault: the **relay** tells it.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q75.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-75', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '75', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -40227,11 +42553,43 @@ Isolator: **off-load** device, visible gap. Load break switch: load current. Cir
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The material best suited for manufacturing of fuse wire is', 'The material best suited for manufacturing of fuse wire is
-', '**Idea:** silver does not oxidise, so its melting current stays the same over the years, and it has low resistivity so a thin element works. It is used in HRC fuses **(A)**. (Tin-lead alloy is the cheap choice for rewirable fuses.)
+', '**Answer: (A) silver.**
+
+### The idea
+A fuse should melt at the same current after ten years as on the first day. Copper and aluminium get a skin of oxide: the wire inside becomes thinner, and one day it melts without reason. **Silver** does not rust in this way. It also conducts best, so a very thin wire is enough, and little metal vapour arises in the arc.
+
+### This question
+*Best suited*: option **(A)**.
+
+### Why not the others
+- **(B) copper** is the near trap: tinned copper is used in many cheap fuses. But not the best.
+- **(C)**, **(D)** oxidise.
+
+```remember
+**Best: silver (HRC fuses). Cheapest: tin-lead (37-63).** Fusing factor = melting current ÷ rated current, always **above 1**.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q86.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-86', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The material best suited for manufacturing of fuse wire is'), stem_md = 'The material best suited for manufacturing of fuse wire is
-', solution_md = '**Idea:** silver does not oxidise, so its melting current stays the same over the years, and it has low resistivity so a thin element works. It is used in HRC fuses **(A)**. (Tin-lead alloy is the cheap choice for rewirable fuses.)
+', solution_md = '**Answer: (A) silver.**
+
+### The idea
+A fuse should melt at the same current after ten years as on the first day. Copper and aluminium get a skin of oxide: the wire inside becomes thinner, and one day it melts without reason. **Silver** does not rust in this way. It also conducts best, so a very thin wire is enough, and little metal vapour arises in the arc.
+
+### This question
+*Best suited*: option **(A)**.
+
+### Why not the others
+- **(B) copper** is the near trap: tinned copper is used in many cheap fuses. But not the best.
+- **(C)**, **(D)** oxidise.
+
+```remember
+**Best: silver (HRC fuses). Cheapest: tin-lead (37-63).** Fusing factor = melting current ÷ rated current, always **above 1**.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q86.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-86', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '86', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -40257,15 +42615,45 @@ Isolator: **off-load** device, visible gap. Load break switch: load current. Cir
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The rating of fuse is always expressed in', 'The rating of fuse is always expressed in
-', '**Idea:** a fuse melts when the current through it is too large, so its rating is the current it can carry continuously without melting.
+', '**Answer: (B) amperes.**
 
-**Steps:** amperes **(B)**.
+### The idea
+A fuse is a weak place built in on purpose. It lets the normal current through and melts at too much. The number on it says how much current it carries without harm. So: ampere.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) volts**: only an extra remark, for the arc. The trap.
+- **(C)** ampere-volts: size of a transformer.
+- **(D)** ampere-hours: size of a battery.
+
+```remember
+**Fuse: A. Battery: Ah. Transformer: kVA. Motor: kW or HP. Capacitor bank: kVAR.** A small family of ratings, each question of this kind takes one of them.
+```
+
+**Asked before (APSC):** UTO 2025 Q46 and JM APGCL 2023 Q8.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-46', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The rating of fuse is always expressed in'), stem_md = 'The rating of fuse is always expressed in
-', solution_md = '**Idea:** a fuse melts when the current through it is too large, so its rating is the current it can carry continuously without melting.
+', solution_md = '**Answer: (B) amperes.**
 
-**Steps:** amperes **(B)**.
+### The idea
+A fuse is a weak place built in on purpose. It lets the normal current through and melts at too much. The number on it says how much current it carries without harm. So: ampere.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) volts**: only an extra remark, for the arc. The trap.
+- **(C)** ampere-volts: size of a transformer.
+- **(D)** ampere-hours: size of a battery.
+
+```remember
+**Fuse: A. Battery: Ah. Transformer: kVA. Motor: kW or HP. Capacitor bank: kVAR.** A small family of ratings, each question of this kind takes one of them.
+```
+
+**Asked before (APSC):** UTO 2025 Q46 and JM APGCL 2023 Q8.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '46', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -40409,15 +42797,43 @@ MCB = bimetal (**slow**, overload) + coil (**fast**, short circuit).
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The insulation resistance of a high-voltage circuit breaker should be of the order of', 'The insulation resistance of a high-voltage circuit breaker should be of the order of
-', '**Idea:** insulation resistance of HV equipment is measured with a megger and should be very high.
+', '**Answer: (D) 100 M$\Omega$ and above.**
 
-**Steps:** for a high-voltage breaker it should be 100 MΩ or more **(D)**.
+### The idea
+The insulation of a high-voltage breaker holds the voltage off from the earth and from the other side. The current that leaks through should be next to nothing. So its resistance must be as **high** as possible. The rule of thumb: about 1 MΩ for each kV, and for such breakers at least 100 MΩ.
+
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(A) ohms**, **(B) kilo-ohms**: that would be no insulation at all.
+- **(C) 50 to 100 MΩ** is the great trap: also mega, but it is rather the value of poor or damp insulation.
+
+```remember
+**Insulation: the more, the better** → take the option with *and above*. Measured with the **Megger** (2.5 or 5 kV). The **contact** resistance of the same breaker must be tiny: some 10 to 100 **µΩ**.
+```
+
+**Asked before (APSC):** UTO 2025 Q84.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-84', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The insulation resistance of a high-voltage circuit breaker should be of the order of'), stem_md = 'The insulation resistance of a high-voltage circuit breaker should be of the order of
-', solution_md = '**Idea:** insulation resistance of HV equipment is measured with a megger and should be very high.
+', solution_md = '**Answer: (D) 100 M$\Omega$ and above.**
 
-**Steps:** for a high-voltage breaker it should be 100 MΩ or more **(D)**.
+### The idea
+The insulation of a high-voltage breaker holds the voltage off from the earth and from the other side. The current that leaks through should be next to nothing. So its resistance must be as **high** as possible. The rule of thumb: about 1 MΩ for each kV, and for such breakers at least 100 MΩ.
+
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(A) ohms**, **(B) kilo-ohms**: that would be no insulation at all.
+- **(C) 50 to 100 MΩ** is the great trap: also mega, but it is rather the value of poor or damp insulation.
+
+```remember
+**Insulation: the more, the better** → take the option with *and above*. Measured with the **Megger** (2.5 or 5 kV). The **contact** resistance of the same breaker must be tiny: some 10 to 100 **µΩ**.
+```
+
+**Asked before (APSC):** UTO 2025 Q84.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-84', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '84', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -40443,15 +42859,55 @@ MCB = bimetal (**slow**, overload) + coil (**fast**, short circuit).
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following circuit breakers has/have the highest current capacity?', 'Which of the following circuit breakers has/have the highest current capacity?
-', '**Idea:** an MCB is made for final circuits up to about 100 A; an MCCB is its bigger cousin, rated up to about 2500 A with adjustable trips; an RCCB trips on earth leakage and does not protect against overcurrent at all.
+', '**Answer: (B) Moulded Case Circuit Breaker (MCCB).**
 
-**Steps:** the MCCB has the highest current capacity **(B)**.
+### The idea
+Three relatives with different work:
+
+| | For | Up to about |
+|---|---|---|
+| MCB | rooms, homes | 100 A |
+| **MCCB** | factories, main boards | **2500 A** |
+| RCCB | leakage, protects people | 100 A |
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(C) RCCB** does not trip on overload at all: it compares phase and neutral. The trap: it sounds the most modern.
+- **(A)**, **(D)** small.
+
+```remember
+**The longer the name, the bigger the breaker.** Then come ACB (air, up to 6300 A, low voltage), VCB (vacuum, 11 to 33 kV), SF₆ (66 kV and above).
+```
+
+**Asked before (APSC):** UTO 2025 Q67.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-67', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following circuit breakers has/have the highest current capacity?'), stem_md = 'Which of the following circuit breakers has/have the highest current capacity?
-', solution_md = '**Idea:** an MCB is made for final circuits up to about 100 A; an MCCB is its bigger cousin, rated up to about 2500 A with adjustable trips; an RCCB trips on earth leakage and does not protect against overcurrent at all.
+', solution_md = '**Answer: (B) Moulded Case Circuit Breaker (MCCB).**
 
-**Steps:** the MCCB has the highest current capacity **(B)**.
+### The idea
+Three relatives with different work:
+
+| | For | Up to about |
+|---|---|---|
+| MCB | rooms, homes | 100 A |
+| **MCCB** | factories, main boards | **2500 A** |
+| RCCB | leakage, protects people | 100 A |
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(C) RCCB** does not trip on overload at all: it compares phase and neutral. The trap: it sounds the most modern.
+- **(A)**, **(D)** small.
+
+```remember
+**The longer the name, the bigger the breaker.** Then come ACB (air, up to 6300 A, low voltage), VCB (vacuum, 11 to 33 kV), SF₆ (66 kV and above).
+```
+
+**Asked before (APSC):** UTO 2025 Q67.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-67', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '67', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -41012,27 +43468,45 @@ APSC''s provisional key gives (A) RMS value. The standards (and every book on sw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'SF$6$ gas has excellent heat transfer properties because of', 'SF$_6$ gas has excellent heat transfer properties because of
-', '**Idea:** Heat transfer by convection is good for a heavy gas that flows easily.
+', '**Answer: (D) the combination of (A) and (B).**
 
-**Steps:** High molecular weight (146) + low viscosity → **(A) and (B) together**.
+### The idea
+To carry off the heat of an arc, a gas should be **heavy** (each breath of it takes much heat along) and should **flow easily** (thin, low viscosity). SF₆ is five times as heavy as air and yet flows well. Both together make it a fine cooler.
 
-**Trap:** Dielectric strength is about insulation, not heat transfer.
+### This question
+Option **(D)**.
 
-**Also remember:** SF$_6$ is **electronegative**: it captures free electrons, so the arc gap recovers strength fast.
+### Why not the others
+- **(C) dielectric strength** is true of SF₆ (2.5 times that of air), but it has to do with **insulating**, not with heat. The great trap.
+- **(A)** or **(B)** alone: half.
+
+```remember
+**Why SF₆ puts out arcs so well:** cools well + catches free electrons (*electronegative*) + insulates well. Not poisonous, does not burn. The bad side: the strongest greenhouse gas known.
+```
 
 **Asked before:** PSPCL JE (Electrical) 2012, the same question.
+**Asked before (APSC):** AEGCL 2023 Q40.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-40', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'SF$6$ gas has excellent heat transfer properties because of'), stem_md = 'SF$_6$ gas has excellent heat transfer properties because of
-', solution_md = '**Idea:** Heat transfer by convection is good for a heavy gas that flows easily.
+', solution_md = '**Answer: (D) the combination of (A) and (B).**
 
-**Steps:** High molecular weight (146) + low viscosity → **(A) and (B) together**.
+### The idea
+To carry off the heat of an arc, a gas should be **heavy** (each breath of it takes much heat along) and should **flow easily** (thin, low viscosity). SF₆ is five times as heavy as air and yet flows well. Both together make it a fine cooler.
 
-**Trap:** Dielectric strength is about insulation, not heat transfer.
+### This question
+Option **(D)**.
 
-**Also remember:** SF$_6$ is **electronegative**: it captures free electrons, so the arc gap recovers strength fast.
+### Why not the others
+- **(C) dielectric strength** is true of SF₆ (2.5 times that of air), but it has to do with **insulating**, not with heat. The great trap.
+- **(A)** or **(B)** alone: half.
+
+```remember
+**Why SF₆ puts out arcs so well:** cools well + catches free electrons (*electronegative*) + insulates well. Not poisonous, does not burn. The bad side: the strongest greenhouse gas known.
+```
 
 **Asked before:** PSPCL JE (Electrical) 2012, the same question.
+**Asked before (APSC):** AEGCL 2023 Q40.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '40', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -41058,27 +43532,51 @@ APSC''s provisional key gives (A) RMS value. The standards (and every book on sw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following sequences is correct for operation of circuit breaker, isolator and earthing switch while opening a circuit?', 'Which of the following sequences is correct for operation of circuit breaker, isolator and earthing switch while opening a circuit?
-', '**Idea:** An isolator must never break current.
+', '**Answer: (A) Open circuit breaker → Open isolator → Close earthing switch.**
 
-**Steps:** First the **breaker** interrupts the current, then the **isolator** opens (now no current), then the **earthing switch** closes to discharge and earth the line. **(A)**.
+### The idea
+Think of what each can do:
+1. The **breaker** can break the current. So it goes first.
+2. Now there is no current. The **isolator** may make the visible gap.
+3. In the dead line some charge is left, or somebody may switch on by mistake. So lead it to **earth**, last.
 
-**Trap:** Opening the isolator first would draw an arc across it.
+### This question
+Option **(A)**.
 
-**Also remember:** closing is the reverse: open earthing switch, close isolator, close breaker.
+### Why not the others
+- **(B)** isolator first: under load, a terrible arc. The dangerous one.
+- **(D)** earthing before the isolator is open: the line could still be joined to the live side: a dead short. The near trap.
+- **(C)** no.
 
-**Asked before (APSC):** JE PHE 2025 Q74 and JM APGCL 2023 Q18 (an isolator opens the circuit under no-load)
+```remember
+**B-I-E to open, E-I-B to close.** Letters in order, then backwards. In the real yard, locks (*interlocks*) forbid any other order.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q34. JE PHE 2025 Q74 and JM APGCL 2023 Q18 ask for the isolator alone.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-34', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following sequences is correct for operation of circuit breaker, isolator and earthing switch while opening a circuit?'), stem_md = 'Which of the following sequences is correct for operation of circuit breaker, isolator and earthing switch while opening a circuit?
-', solution_md = '**Idea:** An isolator must never break current.
+', solution_md = '**Answer: (A) Open circuit breaker → Open isolator → Close earthing switch.**
 
-**Steps:** First the **breaker** interrupts the current, then the **isolator** opens (now no current), then the **earthing switch** closes to discharge and earth the line. **(A)**.
+### The idea
+Think of what each can do:
+1. The **breaker** can break the current. So it goes first.
+2. Now there is no current. The **isolator** may make the visible gap.
+3. In the dead line some charge is left, or somebody may switch on by mistake. So lead it to **earth**, last.
 
-**Trap:** Opening the isolator first would draw an arc across it.
+### This question
+Option **(A)**.
 
-**Also remember:** closing is the reverse: open earthing switch, close isolator, close breaker.
+### Why not the others
+- **(B)** isolator first: under load, a terrible arc. The dangerous one.
+- **(D)** earthing before the isolator is open: the line could still be joined to the live side: a dead short. The near trap.
+- **(C)** no.
 
-**Asked before (APSC):** JE PHE 2025 Q74 and JM APGCL 2023 Q18 (an isolator opens the circuit under no-load)
+```remember
+**B-I-E to open, E-I-B to close.** Letters in order, then backwards. In the real yard, locks (*interlocks*) forbid any other order.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q34. JE PHE 2025 Q74 and JM APGCL 2023 Q18 ask for the isolator alone.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '34', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -41337,27 +43835,43 @@ Capacitor bank → fear of **restrike** → **vacuum**. Small inductive current 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The lightning arrester acts as', 'The lightning arrester acts as
-', '**Idea:** An arrester (non-linear resistor) is an open circuit at normal voltage and conducts at high voltage.
+', '**Answer: (B) surge diverter.**
 
-**Steps:** It sends the surge to **earth**: a **surge diverter**. It protects the **terminal equipment** against travelling surges.
+### The idea
+An arrester is like the overflow of a tank. At normal height nothing goes through it. If the voltage suddenly shoots up, it opens and leads the surge **aside, into the earth**. Then it closes again. To lead aside = to *divert*.
 
-**Trap:** A surge absorber (e.g. a ferranti surge absorber) dissipates the surge energy rather than diverting it.
+### This question
+Option **(B)**.
 
-**Also remember:** ground (earth) wires protect the line from direct strokes.
+### Why not the others
+- **(A) surge absorber** is the great trap. This is another thing: it **swallows** the energy and turns it into heat (a coil with a metal case, or a capacitor), and makes the front of the wave flatter.
+- **(C)** no.
 
-**Asked before (APSC):** EI/PED 2024 Q85 (arrester protects terminal equipment against travelling surges)
+```remember
+**Diverter: sends to earth. Absorber: turns into heat.** Today: zinc oxide discs without a gap. Place: as **near** as possible to the transformer.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q96. EI/PED 2024 Q85 asks what it protects: the terminal equipment, against travelling surges.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-96', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The lightning arrester acts as'), stem_md = 'The lightning arrester acts as
-', solution_md = '**Idea:** An arrester (non-linear resistor) is an open circuit at normal voltage and conducts at high voltage.
+', solution_md = '**Answer: (B) surge diverter.**
 
-**Steps:** It sends the surge to **earth**: a **surge diverter**. It protects the **terminal equipment** against travelling surges.
+### The idea
+An arrester is like the overflow of a tank. At normal height nothing goes through it. If the voltage suddenly shoots up, it opens and leads the surge **aside, into the earth**. Then it closes again. To lead aside = to *divert*.
 
-**Trap:** A surge absorber (e.g. a ferranti surge absorber) dissipates the surge energy rather than diverting it.
+### This question
+Option **(B)**.
 
-**Also remember:** ground (earth) wires protect the line from direct strokes.
+### Why not the others
+- **(A) surge absorber** is the great trap. This is another thing: it **swallows** the energy and turns it into heat (a coil with a metal case, or a capacitor), and makes the front of the wave flatter.
+- **(C)** no.
 
-**Asked before (APSC):** EI/PED 2024 Q85 (arrester protects terminal equipment against travelling surges)
+```remember
+**Diverter: sends to earth. Absorber: turns into heat.** Today: zinc oxide discs without a gap. Place: as **near** as possible to the transformer.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q96. EI/PED 2024 Q85 asks what it protects: the terminal equipment, against travelling surges.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-96', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '96', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -41926,23 +44440,51 @@ HVDC: the **line** is good (low loss, cheap), the **terminals** are bad (dear, h
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In an HVDC system', 'In an HVDC system
-', '**Idea:** Only the **transmission** link is DC.
+', '**Answer: (D) both generation and distribution are AC.**
 
-**Steps:** AC generation → rectifier → DC line → inverter → AC distribution: **both AC**.
+### The idea
+Only the long middle part of the journey is DC:
 
-**Trap:** Thinking HVDC means a DC system end to end.
+AC power station → step-up transformer → **rectifier** → DC line → **inverter** → step-down transformer → AC to the homes.
 
-**Also remember:** HVDC also connects two AC grids of different frequency (back-to-back link).
+Machines and transformers like AC, the long line likes DC.
+
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(A) both DC** takes the name for the whole system. The great trap: *HV**DC** transmission* speaks only of the line.
+- **(B)**, **(C)** half and half.
+
+```remember
+**DC pays on long ways:** above about 600 to 800 km overhead, 50 km by cable under the sea. No reactance, no Ferranti, no stability limit. In our region: **Biswanath Chariali to Agra**, ± 800 kV.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q44.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-44', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In an HVDC system'), stem_md = 'In an HVDC system
-', solution_md = '**Idea:** Only the **transmission** link is DC.
+', solution_md = '**Answer: (D) both generation and distribution are AC.**
 
-**Steps:** AC generation → rectifier → DC line → inverter → AC distribution: **both AC**.
+### The idea
+Only the long middle part of the journey is DC:
 
-**Trap:** Thinking HVDC means a DC system end to end.
+AC power station → step-up transformer → **rectifier** → DC line → **inverter** → step-down transformer → AC to the homes.
 
-**Also remember:** HVDC also connects two AC grids of different frequency (back-to-back link).
+Machines and transformers like AC, the long line likes DC.
+
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(A) both DC** takes the name for the whole system. The great trap: *HV**DC** transmission* speaks only of the line.
+- **(B)**, **(C)** half and half.
+
+```remember
+**DC pays on long ways:** above about 600 to 800 km overhead, 50 km by cable under the sea. No reactance, no Ferranti, no stability limit. In our region: **Biswanath Chariali to Agra**, ± 800 kV.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q44.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '44', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;

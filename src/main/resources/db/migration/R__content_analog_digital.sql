@@ -4029,47 +4029,55 @@ Multiply out → drop $X\bar X$ → swallow the longer terms. Or test the option
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The logic function $f = \overline{(x \cdot \bar y) + (\bar x \cdot y)}$ is the same as', 'The logic function $f = \overline{(x \cdot \bar y) + (\bar x \cdot y)}$ is the same as
-', '**Idea used:** $x\bar y + \bar xy$ is XOR, and $(\bar x + \bar y)(x + y)$ multiplies out to the same XOR (see *Boolean algebra → Laws of Boolean algebra*).
+', '**Answer: (B) $f = \overline{(\bar x + \bar y)(x + y)}$.**
 
-```example Working
-:::given $f = \overline{x\bar y + \bar xy}$ (XNOR)
-:::find which option equals it
-:::step Multiply out the bracket in (B).
-$(\bar x + \bar y)(x + y) = \bar xx + \bar xy + x\bar y + \bar yy$
-:::step $\bar xx = 0$ and $\bar yy = 0$.
-$\bar xy + x\bar y$
-:::step So (B) is the complement of the same XOR.
-$\overline{x\bar y + \bar xy}$
-:::answer $\ans{(B)}$
+### The idea
+First read what $f$ is. Under the bar stands $x\bar y+\bar xy$: *different*, the XOR. With the bar: **alike**, the XNOR. Now find the option that also says *alike*.
+
+### This question, step by step
+Multiply the brackets in (B):
+$$(\bar x+\bar y)(x+y) = \underbrace{\bar xx}_{0}+\bar xy+x\bar y+\underbrace{\bar yy}_{0} = x\bar y+\bar xy$$
+The same XOR, under the same bar. Option **(B)** ✓
+
+**Test with numbers:** $x = y = 1$: $f = \overline{0+0} = 1$. (B): $\overline{(0)(1)} = 1$ ✓
+
+### Why not the others
+Test with $x = 1, y = 0$: $f = 0$.
+- **(A)** $(1)+(\dots) = 1$ ✗
+- **(C)** test $x = y = 1$: $\overline1\cdot0 = 0$, but $f = 1$ ✗
+- **(D)** not needed.
+
+```remember
+**Two numbers beat a page of algebra:** try (1,1) and (1,0). $(x+y)(\bar x+\bar y)$ is XOR in product form: *at least one, but not both*.
 ```
 
-Check (A) at $x = 1, y = 0$: it gives 1, but $f = 0$ there. Wrong.
-
-**Asked before:** GATE EE 1999 Q2.6, the same function (traced in our APSC 2023 analysis).
-
-**Answer: (B).** *(Our solution; APSC key not in the dump.)*
+**Asked before (APSC):** APGCL 2023 electrical Q78, the same function as GATE 1999 Q2.6.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apgcl-2023-78', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The logic function $f = \overline{(x \cdot \bar y) + (\bar x \cdot y)}$ is the same as'), stem_md = 'The logic function $f = \overline{(x \cdot \bar y) + (\bar x \cdot y)}$ is the same as
-', solution_md = '**Idea used:** $x\bar y + \bar xy$ is XOR, and $(\bar x + \bar y)(x + y)$ multiplies out to the same XOR (see *Boolean algebra → Laws of Boolean algebra*).
+', solution_md = '**Answer: (B) $f = \overline{(\bar x + \bar y)(x + y)}$.**
 
-```example Working
-:::given $f = \overline{x\bar y + \bar xy}$ (XNOR)
-:::find which option equals it
-:::step Multiply out the bracket in (B).
-$(\bar x + \bar y)(x + y) = \bar xx + \bar xy + x\bar y + \bar yy$
-:::step $\bar xx = 0$ and $\bar yy = 0$.
-$\bar xy + x\bar y$
-:::step So (B) is the complement of the same XOR.
-$\overline{x\bar y + \bar xy}$
-:::answer $\ans{(B)}$
+### The idea
+First read what $f$ is. Under the bar stands $x\bar y+\bar xy$: *different*, the XOR. With the bar: **alike**, the XNOR. Now find the option that also says *alike*.
+
+### This question, step by step
+Multiply the brackets in (B):
+$$(\bar x+\bar y)(x+y) = \underbrace{\bar xx}_{0}+\bar xy+x\bar y+\underbrace{\bar yy}_{0} = x\bar y+\bar xy$$
+The same XOR, under the same bar. Option **(B)** ✓
+
+**Test with numbers:** $x = y = 1$: $f = \overline{0+0} = 1$. (B): $\overline{(0)(1)} = 1$ ✓
+
+### Why not the others
+Test with $x = 1, y = 0$: $f = 0$.
+- **(A)** $(1)+(\dots) = 1$ ✗
+- **(C)** test $x = y = 1$: $\overline1\cdot0 = 0$, but $f = 1$ ✗
+- **(D)** not needed.
+
+```remember
+**Two numbers beat a page of algebra:** try (1,1) and (1,0). $(x+y)(\bar x+\bar y)$ is XOR in product form: *at least one, but not both*.
 ```
 
-Check (A) at $x = 1, y = 0$: it gives 1, but $f = 0$ there. Wrong.
-
-**Asked before:** GATE EE 1999 Q2.6, the same function (traced in our APSC 2023 analysis).
-
-**Answer: (B).** *(Our solution; APSC key not in the dump.)*
+**Asked before (APSC):** APGCL 2023 electrical Q78, the same function as GATE 1999 Q2.6.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-78', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '78', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -4560,27 +4568,51 @@ $YZ$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The SOP (sum of products) form of a Boolean function is $\sum(0, 1, 3, 7, 11)$, where inputs are A, B, C, D (A is MSB, and D is LSB). The equivalent...', 'The SOP (sum of products) form of a Boolean function is $\sum(0, 1, 3, 7, 11)$, where inputs are A, B, C, D (A is MSB, and D is LSB). The equivalent minimized expression of the function is
-', '**Idea used:** group the zeros for a POS (see *Karnaugh maps → The Karnaugh map*, Worked example 3, which is this function).
+', '**Answer: (A) $(\bar B + C)(\bar A + C)(\bar A + \bar B)(\bar C + D)$.**
 
-Zero groups: 4, 5, 12, 13 → $(\bar B + C)$; 8, 9, 12, 13 → $(\bar A + C)$; 12–15 → $(\bar A + \bar B)$; 2, 6, 10, 14 → $(\bar C + D)$.
+### The idea
+The options are **products of sums**. Each bracket must be 1 where the function is 1. So no need for a full map: test the brackets with the ones 0, 1, 3, 7, 11. A bracket that gives 0 at any of them is wrong.
 
-Quick check of (B): at $m_{11} = 1011$, $(\bar A + \bar C) = 0 + 0 = 0$, but F must be 1. So (B) is out; (C) also contains $(\bar A + \bar C)$.
+### This question, step by step
+The four options differ in few brackets.
+1. Take **m11 = 1011** ($A = 1, B = 0, C = 1, D = 1$). $\bar A+\bar C = 0+0 = 0$ ✗. So **(B)** and **(C)** are out.
+2. Take **m7 = 0111**: $A+\bar B = 0+0 = 0$ ✗. So **(D)** is out.
+3. Left: option **(A)**.
 
-**Answer: (A).** *(Official GATE 2014 key. APDCL 2023 Q12 copied this question; its options are printed in a different order and form, so read the options there afresh.)*
+**The full way:** group the zeros. $\{4,5,12,13\}\to\bar B+C$, $\{8,9,12,13\}\to\bar A+C$, $\{12\dots15\}\to\bar A+\bar B$, $\{2,6,10,14\}\to\bar C+D$ ✓
 
-**APSC key:** APDCL 2023 Q12 printed the options in a different order; APSC''s provisional key (B) is this same expression.
+### Why not the others
+(C) has also $\bar C+\bar D$, which kills m3 = 0011.
+
+```remember
+**POS: group the zeros, and 0 → plain letter, 1 → bar.** In an exam, testing one minterm is quicker than drawing the map.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q12. The options stand there in another order: APSC''s provisional key (B) is this same expression.
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate-2014-s2-q50', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The SOP (sum of products) form of a Boolean function is $\sum(0, 1, 3, 7, 11)$, where inputs are A, B, C, D (A is MSB, and D is LSB). The equivalent...'), stem_md = 'The SOP (sum of products) form of a Boolean function is $\sum(0, 1, 3, 7, 11)$, where inputs are A, B, C, D (A is MSB, and D is LSB). The equivalent minimized expression of the function is
-', solution_md = '**Idea used:** group the zeros for a POS (see *Karnaugh maps → The Karnaugh map*, Worked example 3, which is this function).
+', solution_md = '**Answer: (A) $(\bar B + C)(\bar A + C)(\bar A + \bar B)(\bar C + D)$.**
 
-Zero groups: 4, 5, 12, 13 → $(\bar B + C)$; 8, 9, 12, 13 → $(\bar A + C)$; 12–15 → $(\bar A + \bar B)$; 2, 6, 10, 14 → $(\bar C + D)$.
+### The idea
+The options are **products of sums**. Each bracket must be 1 where the function is 1. So no need for a full map: test the brackets with the ones 0, 1, 3, 7, 11. A bracket that gives 0 at any of them is wrong.
 
-Quick check of (B): at $m_{11} = 1011$, $(\bar A + \bar C) = 0 + 0 = 0$, but F must be 1. So (B) is out; (C) also contains $(\bar A + \bar C)$.
+### This question, step by step
+The four options differ in few brackets.
+1. Take **m11 = 1011** ($A = 1, B = 0, C = 1, D = 1$). $\bar A+\bar C = 0+0 = 0$ ✗. So **(B)** and **(C)** are out.
+2. Take **m7 = 0111**: $A+\bar B = 0+0 = 0$ ✗. So **(D)** is out.
+3. Left: option **(A)**.
 
-**Answer: (A).** *(Official GATE 2014 key. APDCL 2023 Q12 copied this question; its options are printed in a different order and form, so read the options there afresh.)*
+**The full way:** group the zeros. $\{4,5,12,13\}\to\bar B+C$, $\{8,9,12,13\}\to\bar A+C$, $\{12\dots15\}\to\bar A+\bar B$, $\{2,6,10,14\}\to\bar C+D$ ✓
 
-**APSC key:** APDCL 2023 Q12 printed the options in a different order; APSC''s provisional key (B) is this same expression.
+### Why not the others
+(C) has also $\bar C+\bar D$, which kills m3 = 0011.
+
+```remember
+**POS: group the zeros, and 0 → plain letter, 1 → bar.** In an exam, testing one minterm is quicker than drawing the map.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q12. The options stand there in another order: APSC''s provisional key (B) is this same expression.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s2-q50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q50', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -4981,11 +5013,59 @@ The order of the columns is 00, 01, **11, 10**, not 00, 01, 10, 11. And the edge
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The output of a NOR gate is', 'The output of a NOR gate is
-', '**Idea:** NOR = NOT of OR. OR gives 0 only when every input is 0, so NOR gives 1 only when every input is 0 **(C)**. Any 1 at the input makes the output 0.
+', '**Answer: (C) high if all of its inputs are low.**
+
+### The idea
+OR says 1 if **anyone** says 1. NOR is the opposite: it says 1 only if **nobody** says 1. *Neither this nor that.*
+
+| A | B | NOR |
+|---|---|---|
+| 0 | 0 | **1** |
+| 0 | 1 | 0 |
+| 1 | 0 | 0 |
+| 1 | 1 | 0 |
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(B)** is just the opposite of the truth in the first row.
+- **(D) only one low** (so one high): gives 0. That sentence sounds like NAND. The trap.
+- **(A) all high** is AND.
+
+```remember
+**NOR: any 1 kills it.** NAND: any 0 wakes it. Both are *universal*: with either alone one can build every other gate.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q77.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-77', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The output of a NOR gate is'), stem_md = 'The output of a NOR gate is
-', solution_md = '**Idea:** NOR = NOT of OR. OR gives 0 only when every input is 0, so NOR gives 1 only when every input is 0 **(C)**. Any 1 at the input makes the output 0.
+', solution_md = '**Answer: (C) high if all of its inputs are low.**
+
+### The idea
+OR says 1 if **anyone** says 1. NOR is the opposite: it says 1 only if **nobody** says 1. *Neither this nor that.*
+
+| A | B | NOR |
+|---|---|---|
+| 0 | 0 | **1** |
+| 0 | 1 | 0 |
+| 1 | 0 | 0 |
+| 1 | 1 | 0 |
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(B)** is just the opposite of the truth in the first row.
+- **(D) only one low** (so one high): gives 0. That sentence sounds like NAND. The trap.
+- **(A) all high** is AND.
+
+```remember
+**NOR: any 1 kills it.** NAND: any 0 wakes it. Both are *universal*: with either alone one can build every other gate.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q77.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-77', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '77', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5011,11 +5091,43 @@ The order of the columns is 00, 01, **11, 10**, not 00, 01, 10, 11. And the edge
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In exclusive OR gate, when output is zero, the inputs are', 'In exclusive OR gate, when output is zero, the inputs are
-', '**Idea:** XOR gives 1 when the inputs are **different** and 0 when they are the **same**. Of the choices only 1, 1 are the same **(C)** (0, 0 would also give 0).
+', '**Answer: (C) 1, 1.**
+
+### The idea
+EX-OR = *are they different?* Output 1: yes, different. Output **0**: no, alike. So look for the pair that is alike.
+
+### This question
+0,1 different. 1,0 different. **1,1 alike** ✓ Option **(C)**. (0,0 is alike too, but it is not offered.)
+
+### Why not the others
+- **(D) 1, X**: X may be anything. If X = 0 the output is 1. So it is not sure. The trap.
+- **(A)**, **(B)** give 1.
+
+```remember
+**XOR: different → 1.** Like the switch on the stairs, one above and one below: the lamp is on when the two stand differently. An odd number of 1s gives 1.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q80.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-80', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In exclusive OR gate, when output is zero, the inputs are'), stem_md = 'In exclusive OR gate, when output is zero, the inputs are
-', solution_md = '**Idea:** XOR gives 1 when the inputs are **different** and 0 when they are the **same**. Of the choices only 1, 1 are the same **(C)** (0, 0 would also give 0).
+', solution_md = '**Answer: (C) 1, 1.**
+
+### The idea
+EX-OR = *are they different?* Output 1: yes, different. Output **0**: no, alike. So look for the pair that is alike.
+
+### This question
+0,1 different. 1,0 different. **1,1 alike** ✓ Option **(C)**. (0,0 is alike too, but it is not offered.)
+
+### Why not the others
+- **(D) 1, X**: X may be anything. If X = 0 the output is 1. So it is not sure. The trap.
+- **(A)**, **(B)** give 1.
+
+```remember
+**XOR: different → 1.** Like the switch on the stairs, one above and one below: the lamp is on when the two stand differently. An odd number of 1s gives 1.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q80.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-80', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '80', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5041,11 +5153,47 @@ The order of the columns is 00, 01, **11, 10**, not 00, 01, 10, 11. And the edge
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In Boolean algebra, $(A \cdot \bar A) + A = ?$', 'In Boolean algebra, $(A \cdot \bar A) + A = ?$
-', '**Steps:** $A \cdot \bar A = 0$ (a variable AND its complement), and $0 + A = A$ **(C)**.
+', '**Answer: (C) $A$.**
+
+### The idea
+Two small laws, one after the other. *A and not A* can never both be true: 0. And *0 or A* is simply A: adding nothing changes nothing.
+
+### This question, step by step
+1. $A\cdot\bar A = 0$
+2. $0+A = A$. Option **(C)**.
+
+### Why not the others
+- **(B) 1** would come from $A+\bar A$. The trap: a look at the wrong sign.
+- **(D) 0** stops after the first step.
+- **(A) $\bar A$** has no reason. Test $A = 1$: $(1\cdot0)+1 = 1$, so it is $A$ and not $\bar A$.
+
+```remember
+$A\bar A = 0$, $A+\bar A = 1$. $A+0 = A$, $A\cdot1 = A$. With one letter there are only two tests: put 0, put 1.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q81.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-81', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In Boolean algebra, $(A \cdot \bar A) + A = ?$'), stem_md = 'In Boolean algebra, $(A \cdot \bar A) + A = ?$
-', solution_md = '**Steps:** $A \cdot \bar A = 0$ (a variable AND its complement), and $0 + A = A$ **(C)**.
+', solution_md = '**Answer: (C) $A$.**
+
+### The idea
+Two small laws, one after the other. *A and not A* can never both be true: 0. And *0 or A* is simply A: adding nothing changes nothing.
+
+### This question, step by step
+1. $A\cdot\bar A = 0$
+2. $0+A = A$. Option **(C)**.
+
+### Why not the others
+- **(B) 1** would come from $A+\bar A$. The trap: a look at the wrong sign.
+- **(D) 0** stops after the first step.
+- **(A) $\bar A$** has no reason. Test $A = 1$: $(1\cdot0)+1 = 1$, so it is $A$ and not $\bar A$.
+
+```remember
+$A\bar A = 0$, $A+\bar A = 1$. $A+0 = A$, $A\cdot1 = A$. With one letter there are only two tests: put 0, put 1.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q81.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-81', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '81', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5071,23 +5219,51 @@ The order of the columns is 00, 01, **11, 10**, not 00, 01, 10, 11. And the edge
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The 2''s complement of 1010101 is', 'The 2''s complement of 1010101 is
-', '**Idea:** 2''s complement = 1''s complement (flip every bit) + 1.
+', '**Answer: (D) 0101011.**
 
-**Steps:** flip 1010101 → 0101010; add 1 → **0101011** **(D)**.
+### The idea
+2''s complement = turn all bits round, then add 1.
 
-**Quick way:** keep the bits from the right up to and including the first 1, then flip the rest: the last bit 1 stays, the rest 101010 flips to 010101, giving 0101011.
+### This question, step by step
+1. 1010101 → 0101010
+2. + 1 → **0101011**. Option **(D)**.
 
-**Trap:** (A) is only the 1''s complement.
+**In one look:** start at the right. Copy up to and with the first 1. Here the very first bit from the right is a 1: keep it. Turn round all the rest: 101010 → 010101. Together 0101011 ✓
+
+### Why not the others
+- **(A)** stops after the first step (1''s complement). The trap.
+- **(C)** ends in 0. But the number ends in 1, and its 2''s complement must end in 1 too.
+- **(B)** follows no rule.
+
+```remember
+**Number + its 2''s complement = 0** (the carry drops off). So subtraction becomes addition: that is why computers love it.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q82 and Forest 2025 Q72.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-82', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The 2''s complement of 1010101 is'), stem_md = 'The 2''s complement of 1010101 is
-', solution_md = '**Idea:** 2''s complement = 1''s complement (flip every bit) + 1.
+', solution_md = '**Answer: (D) 0101011.**
 
-**Steps:** flip 1010101 → 0101010; add 1 → **0101011** **(D)**.
+### The idea
+2''s complement = turn all bits round, then add 1.
 
-**Quick way:** keep the bits from the right up to and including the first 1, then flip the rest: the last bit 1 stays, the rest 101010 flips to 010101, giving 0101011.
+### This question, step by step
+1. 1010101 → 0101010
+2. + 1 → **0101011**. Option **(D)**.
 
-**Trap:** (A) is only the 1''s complement.
+**In one look:** start at the right. Copy up to and with the first 1. Here the very first bit from the right is a 1: keep it. Turn round all the rest: 101010 → 010101. Together 0101011 ✓
+
+### Why not the others
+- **(A)** stops after the first step (1''s complement). The trap.
+- **(C)** ends in 0. But the number ends in 1, and its 2''s complement must end in 1 too.
+- **(B)** follows no rule.
+
+```remember
+**Number + its 2''s complement = 0** (the carry drops off). So subtraction becomes addition: that is why computers love it.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q82 and Forest 2025 Q72.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-82', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '82', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5122,9 +5298,24 @@ The order of the columns is 00, 01, **11, 10**, not 00, 01, 10, 11. And the edge
 | 1 | 1 | 0 |
 
 The logic gate represented by the truth table is
-', '**Idea:** the output is 1 only when the two inputs are different. That is exclusive-OR **(D)**.
+', '**Answer: (D) XOR.**
 
-**Trap:** OR would also give 1 for the last row (1, 1).
+### The idea
+Do not read the whole table. Look at the two rows where the inputs are **alike**: 0,0 → 0 and 1,1 → 0. And where they **differ**: → 1. So the gate asks *are they different?* That is XOR.
+
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(A) OR** agrees in three rows. Only the last tells them apart: OR gives 1 for 1,1. The great trap.
+- **(B) AND** gives 1 only for 1,1.
+- **(C) NAND** gives 1 for 0,0.
+
+```remember
+**Go first to the row 1,1.** AND, OR, XNOR → 1. NAND, NOR, XOR → 0. Then the row 0,0 decides.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q83.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-83', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the truth table shown below: | Input | Input | Output | |---|---|---| | 0 | 0 | 0 | | 1 | 0 | 1 | | 0 | 1 | 1 | | 1 | 1 | 0 | The logic gate...'), stem_md = 'Consider the truth table shown below:
@@ -5137,9 +5328,24 @@ The logic gate represented by the truth table is
 | 1 | 1 | 0 |
 
 The logic gate represented by the truth table is
-', solution_md = '**Idea:** the output is 1 only when the two inputs are different. That is exclusive-OR **(D)**.
+', solution_md = '**Answer: (D) XOR.**
 
-**Trap:** OR would also give 1 for the last row (1, 1).
+### The idea
+Do not read the whole table. Look at the two rows where the inputs are **alike**: 0,0 → 0 and 1,1 → 0. And where they **differ**: → 1. So the gate asks *are they different?* That is XOR.
+
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(A) OR** agrees in three rows. Only the last tells them apart: OR gives 1 for 1,1. The great trap.
+- **(B) AND** gives 1 only for 1,1.
+- **(C) NAND** gives 1 for 0,0.
+
+```remember
+**Go first to the row 1,1.** AND, OR, XNOR → 1. NAND, NOR, XOR → 0. Then the row 0,0 decides.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q83.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-83', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '83', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5169,9 +5375,28 @@ The logic gate represented by the truth table is
 (i) $(A + B)'' = A''\cdot B''$ &nbsp; (ii) $(A\cdot B)'' = A'' + B''$ &nbsp; (iii) $(A + B)'' = A'' + B''$ &nbsp; (iv) $(A\cdot B)'' = A''\cdot B''$
 
 Two of the above relations are as per De Morgan''s law. They are
-', '**Idea:** De Morgan: complement each variable and swap AND with OR. $(A + B)'' = A''B''$ and $(AB)'' = A'' + B''$, which are (i) and (ii) **(A)**.
+', '**Answer: (A) (i) and (ii).**
 
-**Trap:** (iii) and (iv) complement the variables but forget to swap the operator.
+### The idea
+De Morgan does **two** things at once: it breaks the bar over the letters, and it **changes the sign** between them. *Not (tea or coffee)* = *no tea **and** no coffee.*
+
+### This question, step by step
+- (i) sum → product of the bars ✓ sign changed
+- (ii) product → sum of the bars ✓ sign changed
+- (iii), (iv) the sign stayed the same ✗
+
+Option **(A)**.
+
+**Test (iii)** with $A = 1, B = 0$: left $(1)'' = 0$, right $0+1 = 1$ ✗
+
+### Why not the others
+Each of (B), (C), (D) holds (iii) or (iv). The trap is to break the bar and forget the sign.
+
+```remember
+**Break the bar, change the sign.** (i) NOR = AND with inverted inputs. (ii) NAND = OR with inverted inputs.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q80.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-80', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Observe the following logical relations: (i) $(A + B)'' = A''\cdot B''$ &nbsp; (ii) $(A\cdot B)'' = A'' + B''$ &nbsp; (iii) $(A + B)'' = A'' + B''$ &nbsp; (iv)...'), stem_md = 'Observe the following logical relations:
@@ -5179,9 +5404,28 @@ Two of the above relations are as per De Morgan''s law. They are
 (i) $(A + B)'' = A''\cdot B''$ &nbsp; (ii) $(A\cdot B)'' = A'' + B''$ &nbsp; (iii) $(A + B)'' = A'' + B''$ &nbsp; (iv) $(A\cdot B)'' = A''\cdot B''$
 
 Two of the above relations are as per De Morgan''s law. They are
-', solution_md = '**Idea:** De Morgan: complement each variable and swap AND with OR. $(A + B)'' = A''B''$ and $(AB)'' = A'' + B''$, which are (i) and (ii) **(A)**.
+', solution_md = '**Answer: (A) (i) and (ii).**
 
-**Trap:** (iii) and (iv) complement the variables but forget to swap the operator.
+### The idea
+De Morgan does **two** things at once: it breaks the bar over the letters, and it **changes the sign** between them. *Not (tea or coffee)* = *no tea **and** no coffee.*
+
+### This question, step by step
+- (i) sum → product of the bars ✓ sign changed
+- (ii) product → sum of the bars ✓ sign changed
+- (iii), (iv) the sign stayed the same ✗
+
+Option **(A)**.
+
+**Test (iii)** with $A = 1, B = 0$: left $(1)'' = 0$, right $0+1 = 1$ ✗
+
+### Why not the others
+Each of (B), (C), (D) holds (iii) or (iv). The trap is to break the bar and forget the sign.
+
+```remember
+**Break the bar, change the sign.** (i) NOR = AND with inverted inputs. (ii) NAND = OR with inverted inputs.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q80.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-80', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '80', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5207,15 +5451,53 @@ Two of the above relations are as per De Morgan''s law. They are
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The dual of $x\cdot\bar x = 0$ is', 'The dual of $x\cdot\bar x = 0$ is
-', '**Idea:** to take the dual, swap AND with OR and 0 with 1; leave the variables and their bars alone.
+', '**Answer: (B) $x + \bar x = 1$.**
 
-**Steps:** $x\cdot\bar x = 0$ becomes $x + \bar x = 1$ **(B)**.
+### The idea
+For the dual: AND ↔ OR and 0 ↔ 1. Letters and bars stay.
+
+### This question, step by step
+$x\cdot\bar x = 0$: the dot becomes a plus, the 0 becomes a 1: $x+\bar x = 1$. Option **(B)**.
+
+In words: *a lamp cannot be on and off together* (0). Its twin: *a lamp is always on or off* (1).
+
+### Why not the others
+- **(D) $x+\bar x = 0$** changes the sign but forgets the 0. The trap.
+- **(C)** changes the 0 but not the sign.
+- **(A)** is (D) written in another order.
+
+And (A), (C), (D) are plainly false statements. The dual of a true law must be true, so only (B) can be right.
+
+```remember
+Pairs of twins: $x+0 = x$ and $x\cdot1 = x$. $x+1 = 1$ and $x\cdot0 = 0$. $x+x = x$ and $x\cdot x = x$.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q81.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-81', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The dual of $x\cdot\bar x = 0$ is'), stem_md = 'The dual of $x\cdot\bar x = 0$ is
-', solution_md = '**Idea:** to take the dual, swap AND with OR and 0 with 1; leave the variables and their bars alone.
+', solution_md = '**Answer: (B) $x + \bar x = 1$.**
 
-**Steps:** $x\cdot\bar x = 0$ becomes $x + \bar x = 1$ **(B)**.
+### The idea
+For the dual: AND ↔ OR and 0 ↔ 1. Letters and bars stay.
+
+### This question, step by step
+$x\cdot\bar x = 0$: the dot becomes a plus, the 0 becomes a 1: $x+\bar x = 1$. Option **(B)**.
+
+In words: *a lamp cannot be on and off together* (0). Its twin: *a lamp is always on or off* (1).
+
+### Why not the others
+- **(D) $x+\bar x = 0$** changes the sign but forgets the 0. The trap.
+- **(C)** changes the 0 but not the sign.
+- **(A)** is (D) written in another order.
+
+And (A), (C), (D) are plainly false statements. The dual of a true law must be true, so only (B) can be right.
+
+```remember
+Pairs of twins: $x+0 = x$ and $x\cdot1 = x$. $x+1 = 1$ and $x\cdot0 = 0$. $x+x = x$ and $x\cdot x = x$.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q81.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-81', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '81', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5241,11 +5523,43 @@ Two of the above relations are as per De Morgan''s law. They are
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Three Boolean operators are', 'Three Boolean operators are
-', '**Idea:** Boolean algebra is built on three basic operations: NOT (complement), OR (+) and AND ($\cdot$) **(B)**. NAND and NOR are combinations of these.
+', '**Answer: (B) NOT, OR, AND.**
+
+### The idea
+From three primary colours one can mix all others. In Boolean algebra the three primary ones are **NOT** (turn round), **OR** (plus) and **AND** (times). All others are mixtures: NAND = AND + NOT, NOR = OR + NOT, XOR = $\bar AB+A\bar B$.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+Each of the others holds a mixture: NAND or NOR.
+The trap: we also learn that NAND and NOR are **universal** gates. That means: out of NAND alone one can build everything. It does not make it a basic *operator*.
+
+```remember
+**Basic: NOT, AND, OR. Universal: NAND, NOR.** Order of work: NOT, then AND, then OR (as with sign, times, plus).
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q83.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-83', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Three Boolean operators are'), stem_md = 'Three Boolean operators are
-', solution_md = '**Idea:** Boolean algebra is built on three basic operations: NOT (complement), OR (+) and AND ($\cdot$) **(B)**. NAND and NOR are combinations of these.
+', solution_md = '**Answer: (B) NOT, OR, AND.**
+
+### The idea
+From three primary colours one can mix all others. In Boolean algebra the three primary ones are **NOT** (turn round), **OR** (plus) and **AND** (times). All others are mixtures: NAND = AND + NOT, NOR = OR + NOT, XOR = $\bar AB+A\bar B$.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+Each of the others holds a mixture: NAND or NOR.
+The trap: we also learn that NAND and NOR are **universal** gates. That means: out of NAND alone one can build everything. It does not make it a basic *operator*.
+
+```remember
+**Basic: NOT, AND, OR. Universal: NAND, NOR.** Order of work: NOT, then AND, then OR (as with sign, times, plus).
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q83.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-83', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '83', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5271,15 +5585,57 @@ Two of the above relations are as per De Morgan''s law. They are
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The output of a two-input AND gate is high', 'The output of a two-input AND gate is high
-', '**Idea:** AND gives 1 only when every input is 1 **(A)**.
+', '**Answer: (A) only if both the inputs are high.**
 
-**Trap:** (D) describes when a NAND gate''s output is high.
+### The idea
+AND = *both must agree*. A locker with two keys: it opens only when both are turned. In a circuit: two switches **in series**.
+
+| A | B | AND |
+|---|---|---|
+| 0 | 0 | 0 |
+| 0 | 1 | 0 |
+| 1 | 0 | 0 |
+| 1 | 1 | **1** |
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(D) at least one is low** is the **NAND**, just the opposite of AND. The trap.
+- **(B) both low** is NOR. **(C) one high, one low** is part of XOR.
+
+```remember
+**AND: series switches. OR: parallel switches.** In the table of AND a single 1, in that of OR a single 0.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q84.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-84', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The output of a two-input AND gate is high'), stem_md = 'The output of a two-input AND gate is high
-', solution_md = '**Idea:** AND gives 1 only when every input is 1 **(A)**.
+', solution_md = '**Answer: (A) only if both the inputs are high.**
 
-**Trap:** (D) describes when a NAND gate''s output is high.
+### The idea
+AND = *both must agree*. A locker with two keys: it opens only when both are turned. In a circuit: two switches **in series**.
+
+| A | B | AND |
+|---|---|---|
+| 0 | 0 | 0 |
+| 0 | 1 | 0 |
+| 1 | 0 | 0 |
+| 1 | 1 | **1** |
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(D) at least one is low** is the **NAND**, just the opposite of AND. The trap.
+- **(B) both low** is NOR. **(C) one high, one low** is part of XOR.
+
+```remember
+**AND: series switches. OR: parallel switches.** In the table of AND a single 1, in that of OR a single 0.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q84.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-84', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '84', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5453,19 +5809,63 @@ Way 2 is the safest: only the **first** weight is negative. In 8 bits the range 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'For the minterm designation $Y = \sum m(1, 3, 5, 7)$, the complete expression is', 'For the minterm designation $Y = \sum m(1, 3, 5, 7)$, the complete expression is
-', '**Idea:** write each minterm number in binary as $ABC$; a 0 means the variable is barred.
+', '**Answer: (B) $Y = \bar A\bar BC + \bar ABC + A\bar BC + ABC$.**
 
-**Steps:** 1 = 001 → $\bar A\bar BC$; 3 = 011 → $\bar ABC$; 5 = 101 → $A\bar BC$; 7 = 111 → $ABC$. Together: **(B)**.
+### The idea
+A minterm is a row of the truth table where $Y = 1$. Its number, written in binary, tells the inputs $A B C$. Where a 0 stands, put a bar.
 
-**Also remember:** all four have $C = 1$, so the whole thing simplifies to $Y = C$.
+### This question, step by step
+| m | ABC | term |
+|---|---|---|
+| 1 | 001 | $\bar A\bar BC$ |
+| 3 | 011 | $\bar ABC$ |
+| 5 | 101 | $A\bar BC$ |
+| 7 | 111 | $ABC$ |
+
+Four terms: option **(B)**.
+
+### Why not the others
+- **(A)** has only two terms: m1 and m3. **Four** numbers need four terms.
+- **(C)** and **(D)** hold $\bar A\bar B\bar C$, which is m0. Not in the list. The trap: a quick look for *four terms* is not enough.
+
+### See the pattern
+1, 3, 5, 7 are the odd numbers. Their last bit is always 1. So in short: $Y = C$.
+
+```remember
+**0 → bar, 1 → no bar** (minterm). For maxterms it is the other way round, and one uses sums.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q27.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-27', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For the minterm designation $Y = \sum m(1, 3, 5, 7)$, the complete expression is'), stem_md = 'For the minterm designation $Y = \sum m(1, 3, 5, 7)$, the complete expression is
-', solution_md = '**Idea:** write each minterm number in binary as $ABC$; a 0 means the variable is barred.
+', solution_md = '**Answer: (B) $Y = \bar A\bar BC + \bar ABC + A\bar BC + ABC$.**
 
-**Steps:** 1 = 001 → $\bar A\bar BC$; 3 = 011 → $\bar ABC$; 5 = 101 → $A\bar BC$; 7 = 111 → $ABC$. Together: **(B)**.
+### The idea
+A minterm is a row of the truth table where $Y = 1$. Its number, written in binary, tells the inputs $A B C$. Where a 0 stands, put a bar.
 
-**Also remember:** all four have $C = 1$, so the whole thing simplifies to $Y = C$.
+### This question, step by step
+| m | ABC | term |
+|---|---|---|
+| 1 | 001 | $\bar A\bar BC$ |
+| 3 | 011 | $\bar ABC$ |
+| 5 | 101 | $A\bar BC$ |
+| 7 | 111 | $ABC$ |
+
+Four terms: option **(B)**.
+
+### Why not the others
+- **(A)** has only two terms: m1 and m3. **Four** numbers need four terms.
+- **(C)** and **(D)** hold $\bar A\bar B\bar C$, which is m0. Not in the list. The trap: a quick look for *four terms* is not enough.
+
+### See the pattern
+1, 3, 5, 7 are the odd numbers. Their last bit is always 1. So in short: $Y = C$.
+
+```remember
+**0 → bar, 1 → no bar** (minterm). For maxterms it is the other way round, and one uses sums.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q27.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '27', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5491,15 +5891,53 @@ Way 2 is the safest: only the **first** weight is negative. In 8 bits the range 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'De Morgan''s second theorem is', 'De Morgan''s second theorem is
-', '**Idea:** De Morgan''s two theorems: first, $\overline{A + B} = \bar A\bar B$ (NOR = bubbled AND); second, $\overline{AB} = \bar A + \bar B$ (NAND = bubbled OR) **(D)**.
+', '**Answer: (D) $\overline{AB} = \bar A + \bar B$.**
 
-**Note:** books number them this way (first for a sum, second for a product); (C) is the first theorem.
+### The idea
+*It is not true that both came.* Then: the first did not come **or** the second did not come. The word *and* turns into *or*. This is De Morgan.
+
+```formula
+First: $\;\overline{A+B} = \bar A\cdot\bar B$. Second: $\;\overline{A\cdot B} = \bar A+\bar B$
+```
+Rule: *cut the bar, change the sign.*
+
+### This question
+The **second** is about the product. Option **(D)**.
+
+### Why not the others
+- **(C)** is the **first** theorem. True, but not the one asked. The trap lies in the word *second*.
+- **(A)** and **(B)** are simple laws (complement, double bar).
+
+```remember
+**First: sum. Second: product.** In gates: NOR = AND with bubbles at the input. NAND = OR with bubbles at the input.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q28.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-28', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'De Morgan''s second theorem is'), stem_md = 'De Morgan''s second theorem is
-', solution_md = '**Idea:** De Morgan''s two theorems: first, $\overline{A + B} = \bar A\bar B$ (NOR = bubbled AND); second, $\overline{AB} = \bar A + \bar B$ (NAND = bubbled OR) **(D)**.
+', solution_md = '**Answer: (D) $\overline{AB} = \bar A + \bar B$.**
 
-**Note:** books number them this way (first for a sum, second for a product); (C) is the first theorem.
+### The idea
+*It is not true that both came.* Then: the first did not come **or** the second did not come. The word *and* turns into *or*. This is De Morgan.
+
+```formula
+First: $\;\overline{A+B} = \bar A\cdot\bar B$. Second: $\;\overline{A\cdot B} = \bar A+\bar B$
+```
+Rule: *cut the bar, change the sign.*
+
+### This question
+The **second** is about the product. Option **(D)**.
+
+### Why not the others
+- **(C)** is the **first** theorem. True, but not the one asked. The trap lies in the word *second*.
+- **(A)** and **(B)** are simple laws (complement, double bar).
+
+```remember
+**First: sum. Second: product.** In gates: NOR = AND with bubbles at the input. NAND = OR with bubbles at the input.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q28.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '28', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5525,15 +5963,53 @@ Way 2 is the safest: only the **first** weight is negative. In 8 bits the range 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The BCD code for the decimal number $(874){10}$ is', 'The BCD code for the decimal number $(874)_{10}$ is
-', '**Idea:** BCD writes each decimal digit as its own 4-bit group.
+', '**Answer: (A) $(100001110100)_{BCD}$.**
 
-**Steps:** 8 = 1000, 7 = 0111, 4 = 0100, so 1000 0111 0100 **(A)**.
+### The idea
+**BCD** = binary coded decimal. Do not change the whole number. Take each decimal digit by itself and give it its own box of 4 bits. As one spells a telephone number digit by digit.
+
+### This question, step by step
+| 8 | 7 | 4 |
+|---|---|---|
+| 1000 | 0111 | 0100 |
+
+Together: 1000 0111 0100. Option **(A)**.
+
+### Why not the others
+Cut them into fours:
+- **(C)** 1000 0100 0111 = 8 4 7. The trap: two digits exchanged.
+- **(B)** 0100 0111 1000 = 4 7 8. **(D)** 0111 1000 0100 = 7 8 4.
+
+```remember
+**One digit, four bits.** The boxes 1010 to 1111 are never used in BCD. True binary of 874 is shorter: 1101101010.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q88.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-88', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The BCD code for the decimal number $(874){10}$ is'), stem_md = 'The BCD code for the decimal number $(874)_{10}$ is
-', solution_md = '**Idea:** BCD writes each decimal digit as its own 4-bit group.
+', solution_md = '**Answer: (A) $(100001110100)_{BCD}$.**
 
-**Steps:** 8 = 1000, 7 = 0111, 4 = 0100, so 1000 0111 0100 **(A)**.
+### The idea
+**BCD** = binary coded decimal. Do not change the whole number. Take each decimal digit by itself and give it its own box of 4 bits. As one spells a telephone number digit by digit.
+
+### This question, step by step
+| 8 | 7 | 4 |
+|---|---|---|
+| 1000 | 0111 | 0100 |
+
+Together: 1000 0111 0100. Option **(A)**.
+
+### Why not the others
+Cut them into fours:
+- **(C)** 1000 0100 0111 = 8 4 7. The trap: two digits exchanged.
+- **(B)** 0100 0111 1000 = 4 7 8. **(D)** 0111 1000 0100 = 7 8 4.
+
+```remember
+**One digit, four bits.** The boxes 1010 to 1111 are never used in BCD. True binary of 874 is shorter: 1101101010.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q88.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-88', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '88', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5559,11 +6035,51 @@ Way 2 is the safest: only the **first** weight is negative. In 8 bits the range 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The decimal equivalent of the hexadecimal number 2A0F is', 'The decimal equivalent of the hexadecimal number 2A0F is
-', '**Steps:** $2 \times 4096 + 10 \times 256 + 0 \times 16 + 15 = 8192 + 2560 + 15 = 10767$ **(D)**.
+', '**Answer: (D) 10767.**
+
+### The idea
+In our numbers the places are worth 1, 10, 100, 1000. In hexadecimal they are worth 1, 16, 256, 4096. And after 9 come letters: A = 10, B = 11 … F = 15.
+
+### This question, step by step
+| 2 | A | 0 | F |
+|---|---|---|---|
+| 2 × 4096 | 10 × 256 | 0 × 16 | 15 × 1 |
+| 8192 | 2560 | 0 | 15 |
+
+Sum: 10767. Option **(D)**.
+
+### Why not the others
+All three begin with 17. But the first digit is 2, so the number lies between 8192 and 12287. You see at once that only **(D)** fits, with no full sum.
+
+```remember
+**1, 16, 256, 4096.** The first digit alone gives the size. An address like 2A0FH in 8085 is just such a number.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q89.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-89', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The decimal equivalent of the hexadecimal number 2A0F is'), stem_md = 'The decimal equivalent of the hexadecimal number 2A0F is
-', solution_md = '**Steps:** $2 \times 4096 + 10 \times 256 + 0 \times 16 + 15 = 8192 + 2560 + 15 = 10767$ **(D)**.
+', solution_md = '**Answer: (D) 10767.**
+
+### The idea
+In our numbers the places are worth 1, 10, 100, 1000. In hexadecimal they are worth 1, 16, 256, 4096. And after 9 come letters: A = 10, B = 11 … F = 15.
+
+### This question, step by step
+| 2 | A | 0 | F |
+|---|---|---|---|
+| 2 × 4096 | 10 × 256 | 0 × 16 | 15 × 1 |
+| 8192 | 2560 | 0 | 15 |
+
+Sum: 10767. Option **(D)**.
+
+### Why not the others
+All three begin with 17. But the first digit is 2, so the number lies between 8192 and 12287. You see at once that only **(D)** fits, with no full sum.
+
+```remember
+**1, 16, 256, 4096.** The first digit alone gives the size. An address like 2A0FH in 8085 is just such a number.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q89.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-89', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '89', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5589,21 +6105,55 @@ Way 2 is the safest: only the **first** weight is negative. In 8 bits the range 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Boolean expression of the output of the logic circuit shown in Fig. 3 ($A$ and $B$ feed an EX-OR gate; its output and $C$ feed a NAND gate whose output...', 'The Boolean expression of the output of the logic circuit shown in Fig. 3 ($A$ and $B$ feed an EX-OR gate; its output and $C$ feed a NAND gate whose output is $Y$) is
-', '**Steps:**
-1. EX-OR output: $A \oplus B$.
-2. NAND: $Y = \overline{(A \oplus B)\,C} = \overline{A \oplus B} + \bar C$ (De Morgan).
-3. $\overline{A \oplus B}$ is EX-NOR, $\bar A\bar B + AB$. So $Y = \bar A\bar B + AB + \bar C$ **(A)**.
+', '**Answer: (A) $Y = \bar A\bar B + AB + \bar C$.**
 
-**Trap:** (D) forgets to complement the EX-OR term.
+### The idea
+Walk from the input to the output, gate by gate. At the end break the long bar with De Morgan: *cut the bar, change the sign*.
+
+### This question, step by step
+1. EX-OR: $A\oplus B$
+2. NAND with $C$: $Y = \overline{(A\oplus B)\cdot C}$
+3. Break the bar: $\overline{A\oplus B}+\bar C$
+4. *Not different* = *alike*: $\overline{A\oplus B} = \bar A\bar B+AB$
+5. $Y = \bar A\bar B+AB+\bar C$. Option **(A)**.
+
+**Test:** $C = 0$: a NAND with a 0 gives 1. In (A): $\bar C = 1$ ✓
+
+### Why not the others
+- **(D)** leaves the EX-OR without its bar. The great trap.
+- **(B)** and **(C)** have $C$ without bar: with $C = 0$ and $A\ne B$, (B) gives 0, but a NAND must give 1.
+
+```remember
+**$\overline{XY} = \bar X+\bar Y$.** XOR: $\bar AB+A\bar B$. XNOR: $AB+\bar A\bar B$.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q91.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'jephe-2025-91', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Boolean expression of the output of the logic circuit shown in Fig. 3 ($A$ and $B$ feed an EX-OR gate; its output and $C$ feed a NAND gate whose output...'), stem_md = 'The Boolean expression of the output of the logic circuit shown in Fig. 3 ($A$ and $B$ feed an EX-OR gate; its output and $C$ feed a NAND gate whose output is $Y$) is
-', solution_md = '**Steps:**
-1. EX-OR output: $A \oplus B$.
-2. NAND: $Y = \overline{(A \oplus B)\,C} = \overline{A \oplus B} + \bar C$ (De Morgan).
-3. $\overline{A \oplus B}$ is EX-NOR, $\bar A\bar B + AB$. So $Y = \bar A\bar B + AB + \bar C$ **(A)**.
+', solution_md = '**Answer: (A) $Y = \bar A\bar B + AB + \bar C$.**
 
-**Trap:** (D) forgets to complement the EX-OR term.
+### The idea
+Walk from the input to the output, gate by gate. At the end break the long bar with De Morgan: *cut the bar, change the sign*.
+
+### This question, step by step
+1. EX-OR: $A\oplus B$
+2. NAND with $C$: $Y = \overline{(A\oplus B)\cdot C}$
+3. Break the bar: $\overline{A\oplus B}+\bar C$
+4. *Not different* = *alike*: $\overline{A\oplus B} = \bar A\bar B+AB$
+5. $Y = \bar A\bar B+AB+\bar C$. Option **(A)**.
+
+**Test:** $C = 0$: a NAND with a 0 gives 1. In (A): $\bar C = 1$ ✓
+
+### Why not the others
+- **(D)** leaves the EX-OR without its bar. The great trap.
+- **(B)** and **(C)** have $C$ without bar: with $C = 0$ and $A\ne B$, (B) gives 0, but a NAND must give 1.
+
+```remember
+**$\overline{XY} = \bar X+\bar Y$.** XOR: $\bar AB+A\bar B$. XNOR: $AB+\bar A\bar B$.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q91.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-91', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '91', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5629,15 +6179,49 @@ Way 2 is the safest: only the **first** weight is negative. In 8 bits the range 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which one of the following is the dual form of the Boolean identity $AB + \bar AC = (A + C)(\bar A + B)$?', 'Which one of the following is the dual form of the Boolean identity $AB + \bar AC = (A + C)(\bar A + B)$?
-', '**Idea:** for the dual, swap AND with OR (and 0 with 1); keep every variable and bar as it is.
+', '**Answer: (C) $(A + B)(\bar A + C) = AC + \bar AB$.**
 
-**Steps:** left side $AB + \bar AC$ becomes $(A + B)(\bar A + C)$; right side $(A + C)(\bar A + B)$ becomes $AC + \bar AB$. **(C)**.
+### The idea
+**Dual** = the mirror twin of a law. The recipe has two exchanges and nothing more: AND ↔ OR, and 0 ↔ 1. The letters and their **bars stay** as they are. If a law is true, its dual is true too.
+
+### This question, step by step
+1. Left: $AB+\bar AC\ \to\ (A+B)(\bar A+C)$
+2. Right: $(A+C)(\bar A+B)\ \to\ AC+\bar AB$
+3. Together: option **(C)**.
+
+### Why not the others
+- **(D)** is a true law (consensus), but it still has the same left side: no dual was taken. The trap.
+- **(A)** left side unchanged too, and it is not even true.
+- **(B)** exchanges only a part of the signs.
+
+```remember
+**Dual: change signs, keep bars. De Morgan: change signs and turn the bars round.** Keep the brackets: AND was done first before, so put brackets round it.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q92.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-92', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following is the dual form of the Boolean identity $AB + \bar AC = (A + C)(\bar A + B)$?'), stem_md = 'Which one of the following is the dual form of the Boolean identity $AB + \bar AC = (A + C)(\bar A + B)$?
-', solution_md = '**Idea:** for the dual, swap AND with OR (and 0 with 1); keep every variable and bar as it is.
+', solution_md = '**Answer: (C) $(A + B)(\bar A + C) = AC + \bar AB$.**
 
-**Steps:** left side $AB + \bar AC$ becomes $(A + B)(\bar A + C)$; right side $(A + C)(\bar A + B)$ becomes $AC + \bar AB$. **(C)**.
+### The idea
+**Dual** = the mirror twin of a law. The recipe has two exchanges and nothing more: AND ↔ OR, and 0 ↔ 1. The letters and their **bars stay** as they are. If a law is true, its dual is true too.
+
+### This question, step by step
+1. Left: $AB+\bar AC\ \to\ (A+B)(\bar A+C)$
+2. Right: $(A+C)(\bar A+B)\ \to\ AC+\bar AB$
+3. Together: option **(C)**.
+
+### Why not the others
+- **(D)** is a true law (consensus), but it still has the same left side: no dual was taken. The trap.
+- **(A)** left side unchanged too, and it is not even true.
+- **(B)** exchanges only a part of the signs.
+
+```remember
+**Dual: change signs, keep bars. De Morgan: change signs and turn the bars round.** Keep the brackets: AND was done first before, so put brackets round it.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q92.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-92', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '92', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5663,19 +6247,51 @@ Way 2 is the safest: only the **first** weight is negative. In 8 bits the range 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The two''s complement of $(1101100.1011)2$ is', 'The two''s complement of $(1101100.1011)_2$ is
-', '**Idea:** invert every bit, then add 1 in the last place.
+', '**Answer: (D) 0010011.0101.**
 
-**Steps:** invert: 0010011.0100; add 0.0001: **0010011.0101 (D)**.
+### The idea
+The same rule as for whole numbers: turn every bit round, then add 1. But where? In the **last place**, the farthest to the right, also when it stands behind the point.
 
-**Shortcut:** copy bits from the right up to and including the first 1 (here the last bit, 1), then invert the rest.
+### This question, step by step
+1. Turn round: 1101100.1011 → 0010011.0100
+2. Add 1 in the last place: 0010011.010**1**. Option **(D)**.
+
+**Quick way:** from the right, copy up to and with the first 1. Here the very last bit is a 1. Keep it and turn all others round.
+
+### Why not the others
+- 0010011.0100 would be the 1''s complement. Not offered.
+- **(B)** turns only the part before the point. **(A)** only the part after it. Both are traps: the number is **one**, the point is only a mark.
+- **(C)** adds nothing right.
+
+```remember
+**The +1 goes to the last bit, point or no point.** Check: number + complement must give all zeros.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q93.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-93', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The two''s complement of $(1101100.1011)2$ is'), stem_md = 'The two''s complement of $(1101100.1011)_2$ is
-', solution_md = '**Idea:** invert every bit, then add 1 in the last place.
+', solution_md = '**Answer: (D) 0010011.0101.**
 
-**Steps:** invert: 0010011.0100; add 0.0001: **0010011.0101 (D)**.
+### The idea
+The same rule as for whole numbers: turn every bit round, then add 1. But where? In the **last place**, the farthest to the right, also when it stands behind the point.
 
-**Shortcut:** copy bits from the right up to and including the first 1 (here the last bit, 1), then invert the rest.
+### This question, step by step
+1. Turn round: 1101100.1011 → 0010011.0100
+2. Add 1 in the last place: 0010011.010**1**. Option **(D)**.
+
+**Quick way:** from the right, copy up to and with the first 1. Here the very last bit is a 1. Keep it and turn all others round.
+
+### Why not the others
+- 0010011.0100 would be the 1''s complement. Not offered.
+- **(B)** turns only the part before the point. **(A)** only the part after it. Both are traps: the number is **one**, the point is only a mark.
+- **(C)** adds nothing right.
+
+```remember
+**The +1 goes to the last bit, point or no point.** Check: number + complement must give all zeros.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q93.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-93', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '93', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5701,15 +6317,53 @@ Way 2 is the safest: only the **first** weight is negative. In 8 bits the range 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The binary number $(1101.101)2$ is equivalent to the decimal number', 'The binary number $(1101.101)_2$ is equivalent to the decimal number
-', '**Steps:** $1101 = 8 + 4 + 1 = 13$; $.101 = \dfrac12 + \dfrac18 = 0.625$. So 13.625 **(C)**.
+', '**Answer: (C) $(13.625)_{10}$.**
 
-**Official key:** the provisional key gives (A) 13.622, a value no binary fraction of three places can give. We keep (C).
+### The idea
+Before the point the places are 8, 4, 2, 1. Behind it they go on by halves: $\frac12, \frac14, \frac18$.
+
+### This question, step by step
+1. $1101 = 8+4+0+1 = 13$
+2. $.101 = \dfrac12+0+\dfrac18 = 0.5+0.125 = 0.625$
+3. **13.625**. Option **(C)**.
+
+```watchout
+APSC''s provisional key gives (A) 13.622. That cannot be. Three binary places can only give steps of $\frac18 = 0.125$. The portal keeps (C).
+```
+
+### Why not the others
+**(A)**, **(B)**, **(D)** are all no multiples of 0.125. So only (C) is possible, before you calculate.
+
+```remember
+**.5, .25, .125, .0625.** A binary fraction with 3 places ends always in 0, 125, 25, 375, 5, 625, 75 or 875.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q94.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'jephe-2025-94', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The binary number $(1101.101)2$ is equivalent to the decimal number'), stem_md = 'The binary number $(1101.101)_2$ is equivalent to the decimal number
-', solution_md = '**Steps:** $1101 = 8 + 4 + 1 = 13$; $.101 = \dfrac12 + \dfrac18 = 0.625$. So 13.625 **(C)**.
+', solution_md = '**Answer: (C) $(13.625)_{10}$.**
 
-**Official key:** the provisional key gives (A) 13.622, a value no binary fraction of three places can give. We keep (C).
+### The idea
+Before the point the places are 8, 4, 2, 1. Behind it they go on by halves: $\frac12, \frac14, \frac18$.
+
+### This question, step by step
+1. $1101 = 8+4+0+1 = 13$
+2. $.101 = \dfrac12+0+\dfrac18 = 0.5+0.125 = 0.625$
+3. **13.625**. Option **(C)**.
+
+```watchout
+APSC''s provisional key gives (A) 13.622. That cannot be. Three binary places can only give steps of $\frac18 = 0.125$. The portal keeps (C).
+```
+
+### Why not the others
+**(A)**, **(B)**, **(D)** are all no multiples of 0.125. So only (C) is possible, before you calculate.
+
+```remember
+**.5, .25, .125, .0625.** A binary fraction with 3 places ends always in 0, 125, 25, 375, 5, 625, 75 or 875.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q94.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'jephe-2025-94', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '94', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5735,19 +6389,53 @@ Way 2 is the safest: only the **first** weight is negative. In 8 bits the range 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The 2''s complement of 1010101 is', 'The 2''s complement of 1010101 is
-', '**Idea:** 2''s complement $=$ 1''s complement $+ 1$.
+', '**Answer: (D) 0101011.**
 
-**Steps:** invert $1010101 \to 0101010$, add 1: $0101011$ **(D)**.
+### The idea
+A computer cannot write a minus sign. So it writes −85 as *what must be added to 85 to get zero* (with the carry thrown away). This is the 2''s complement. The way: turn every bit round, then add 1.
 
-**Trap:** (A) is only the 1''s complement.
+### This question, step by step
+1. Turn round: 1010101 → 0101010
+2. Add 1: **0101011**. Option **(D)**.
+
+**Check:** 1010101 + 0101011 = 1 0000000. Seven zeros and a carry that drops off ✓
+
+**Quick way:** from the right, copy up to and with the first 1. Turn the rest round.
+
+### Why not the others
+- **(A) 0101010** is the **1''s** complement: the +1 is forgotten. The trap.
+- **(B)**, **(C)** follow no rule.
+
+```remember
+**1''s: turn round. 2''s: turn round + 1.** An odd number has an odd 2''s complement: the last bit stays 1. So (A) and (C) are out at once.
+```
+
+**Asked before (APSC):** Forest 2025 Q72 and JM APGCL 2023 Q82, the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-72', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The 2''s complement of 1010101 is'), stem_md = 'The 2''s complement of 1010101 is
-', solution_md = '**Idea:** 2''s complement $=$ 1''s complement $+ 1$.
+', solution_md = '**Answer: (D) 0101011.**
 
-**Steps:** invert $1010101 \to 0101010$, add 1: $0101011$ **(D)**.
+### The idea
+A computer cannot write a minus sign. So it writes −85 as *what must be added to 85 to get zero* (with the carry thrown away). This is the 2''s complement. The way: turn every bit round, then add 1.
 
-**Trap:** (A) is only the 1''s complement.
+### This question, step by step
+1. Turn round: 1010101 → 0101010
+2. Add 1: **0101011**. Option **(D)**.
+
+**Check:** 1010101 + 0101011 = 1 0000000. Seven zeros and a carry that drops off ✓
+
+**Quick way:** from the right, copy up to and with the first 1. Turn the rest round.
+
+### Why not the others
+- **(A) 0101010** is the **1''s** complement: the +1 is forgotten. The trap.
+- **(B)**, **(C)** follow no rule.
+
+```remember
+**1''s: turn round. 2''s: turn round + 1.** An odd number has an odd 2''s complement: the last bit stays 1. So (A) and (C) are out at once.
+```
+
+**Asked before (APSC):** Forest 2025 Q72 and JM APGCL 2023 Q82, the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-72', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '72', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5919,15 +6607,63 @@ From NOR gates: NOT needs 1, OR needs 2, AND needs 3, **NAND needs 4**. NOR alon
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The output of a logic gate is 1 when all its inputs are at logic 0. The gate is either', 'The output of a logic gate is 1 when all its inputs are at logic 0. The gate is either
-', '**Idea:** check each gate with all inputs 0.
+', '**Answer: (D) a NOR or an EX-NOR gate.**
 
-**Steps:** NOR(0, 0) = 1 and EX-NOR(0, 0) = 1; EX-OR(0, 0) = 0 and AND(0, 0) = 0. So NOR or EX-NOR **(D)**. (NAND also gives 1, but it is paired with EX-OR in (A), which gives 0.)
+### The idea
+Just feed zeros to each gate and look.
+
+| Gate | says 1 when | with 0, 0 |
+|---|---|---|
+| AND | all are 1 | 0 |
+| OR | any is 1 | 0 |
+| NAND | not all are 1 | **1** |
+| NOR | none is 1 | **1** |
+| EX-OR | they differ | 0 |
+| EX-NOR | they are alike | **1** |
+
+### This question
+Both names of the pair must give 1: NOR and EX-NOR. Option **(D)**.
+
+### Why not the others
+- **(A)** NAND is right, but EX-OR gives 0. The trap: one checks only the first name.
+- **(B)** NOR is right, EX-OR again is not.
+- **(C)** both wrong.
+
+```remember
+All zeros in: the **three with N** give 1 (NAND, NOR, XNOR), the three without give 0.
+```
+
+**Asked before (APSC):** EI / PED 2024 Q81.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-81', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The output of a logic gate is 1 when all its inputs are at logic 0. The gate is either'), stem_md = 'The output of a logic gate is 1 when all its inputs are at logic 0. The gate is either
-', solution_md = '**Idea:** check each gate with all inputs 0.
+', solution_md = '**Answer: (D) a NOR or an EX-NOR gate.**
 
-**Steps:** NOR(0, 0) = 1 and EX-NOR(0, 0) = 1; EX-OR(0, 0) = 0 and AND(0, 0) = 0. So NOR or EX-NOR **(D)**. (NAND also gives 1, but it is paired with EX-OR in (A), which gives 0.)
+### The idea
+Just feed zeros to each gate and look.
+
+| Gate | says 1 when | with 0, 0 |
+|---|---|---|
+| AND | all are 1 | 0 |
+| OR | any is 1 | 0 |
+| NAND | not all are 1 | **1** |
+| NOR | none is 1 | **1** |
+| EX-OR | they differ | 0 |
+| EX-NOR | they are alike | **1** |
+
+### This question
+Both names of the pair must give 1: NOR and EX-NOR. Option **(D)**.
+
+### Why not the others
+- **(A)** NAND is right, but EX-OR gives 0. The trap: one checks only the first name.
+- **(B)** NOR is right, EX-OR again is not.
+- **(C)** both wrong.
+
+```remember
+All zeros in: the **three with N** give 1 (NAND, NOR, XNOR), the three without give 0.
+```
+
+**Asked before (APSC):** EI / PED 2024 Q81.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-81', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '81', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5955,17 +6691,51 @@ From NOR gates: NOT needs 1, OR needs 2, AND needs 3, **NAND needs 4**. NOR alon
     VALUES (subj, tid, 'THEORY', 'The output $Y$ of the logic gate circuit shown in Fig. 10 is (Figure in words: $X$ goes to one input of an EX-OR gate directly and to the other input...', 'The output $Y$ of the logic gate circuit shown in Fig. 10 is
 
 *(Figure in words: $X$ goes to one input of an EX-OR gate directly and to the other input through a NOT gate.)*
-', '**Idea:** EX-OR gives 1 when its inputs differ.
+', '**Answer: (A) 1.**
 
-**Steps:** $X$ and $\bar X$ always differ, so $Y = X \oplus \bar X = 1$ **(A)**.
+### The idea
+EX-OR asks: *are the two different?* One leg gets $X$, the other gets $\bar X$. Can $X$ and *not* $X$ ever be alike? Never. So the answer is always yes: 1.
+
+### This question, step by step
+- $X = 0$: inputs 0 and 1 → 1
+- $X = 1$: inputs 1 and 0 → 1
+
+Always 1. Option **(A)**.
+
+### Why not the others
+- **(B) 0** is $X\oplus X$, both legs alike.
+- **(C) $X$** is $X\oplus0$. **(D) $\bar X$** is $X\oplus1$. The traps: an output that follows the input.
+
+```remember
+$X\oplus0 = X$, $X\oplus1 = \bar X$, $X\oplus X = 0$, $X\oplus\bar X = 1$. With 1 on one leg the EX-OR is an **inverter** you can switch on and off.
+```
+
+**Asked before (APSC):** EI / PED 2024 Q82.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-82', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The output $Y$ of the logic gate circuit shown in Fig. 10 is (Figure in words: $X$ goes to one input of an EX-OR gate directly and to the other input...'), stem_md = 'The output $Y$ of the logic gate circuit shown in Fig. 10 is
 
 *(Figure in words: $X$ goes to one input of an EX-OR gate directly and to the other input through a NOT gate.)*
-', solution_md = '**Idea:** EX-OR gives 1 when its inputs differ.
+', solution_md = '**Answer: (A) 1.**
 
-**Steps:** $X$ and $\bar X$ always differ, so $Y = X \oplus \bar X = 1$ **(A)**.
+### The idea
+EX-OR asks: *are the two different?* One leg gets $X$, the other gets $\bar X$. Can $X$ and *not* $X$ ever be alike? Never. So the answer is always yes: 1.
+
+### This question, step by step
+- $X = 0$: inputs 0 and 1 → 1
+- $X = 1$: inputs 1 and 0 → 1
+
+Always 1. Option **(A)**.
+
+### Why not the others
+- **(B) 0** is $X\oplus X$, both legs alike.
+- **(C) $X$** is $X\oplus0$. **(D) $\bar X$** is $X\oplus1$. The traps: an output that follows the input.
+
+```remember
+$X\oplus0 = X$, $X\oplus1 = \bar X$, $X\oplus X = 0$, $X\oplus\bar X = 1$. With 1 on one leg the EX-OR is an **inverter** you can switch on and off.
+```
+
+**Asked before (APSC):** EI / PED 2024 Q82.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-82', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '82', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7495,23 +8265,51 @@ Knock-out: number of 2×1 MUXes = inputs **minus 1**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'For a design of (16:1) multiplexer, how many select lines will be required?', 'For a design of (16:1) multiplexer, how many select lines will be required?
-', '**Idea:** $n$ select lines choose among $2^n$ inputs.
+', '**Answer: (C) 4.**
 
-**Steps:** $2^4 = 16$ → **4** select lines.
+### The idea
+The doorman of 16 people must be told whom to let in. He gets the number in binary. How many binary digits are needed to name 16 people (0 to 15)? 0000 to 1111: **four**.
 
-**Trap:** 16/4 is not the rule.
+```formula
+$$2^n = \text{number of inputs}\ \Rightarrow\ n = \log_2 16 = 4$$
+```
 
-**Also remember:** a 1:16 demultiplexer also needs 4 select lines.
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(B) 3** is for 8:1. **(D) 2** for 4:1. **(A) 1** for 2:1.
+- Do not think $\dfrac{16}{4} = 4$: that is right only by chance here. For 8 inputs it would give 2.
+
+```remember
+2, 4, 8, 16, 32 inputs → **1, 2, 3, 4, 5** select lines. The same for a demultiplexer 1:16. A MUX with $n$ select lines can make any function of $n$ (even $n+1$) variables.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q14.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For a design of (16:1) multiplexer, how many select lines will be required?'), stem_md = 'For a design of (16:1) multiplexer, how many select lines will be required?
-', solution_md = '**Idea:** $n$ select lines choose among $2^n$ inputs.
+', solution_md = '**Answer: (C) 4.**
 
-**Steps:** $2^4 = 16$ → **4** select lines.
+### The idea
+The doorman of 16 people must be told whom to let in. He gets the number in binary. How many binary digits are needed to name 16 people (0 to 15)? 0000 to 1111: **four**.
 
-**Trap:** 16/4 is not the rule.
+```formula
+$$2^n = \text{number of inputs}\ \Rightarrow\ n = \log_2 16 = 4$$
+```
 
-**Also remember:** a 1:16 demultiplexer also needs 4 select lines.
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(B) 3** is for 8:1. **(D) 2** for 4:1. **(A) 1** for 2:1.
+- Do not think $\dfrac{16}{4} = 4$: that is right only by chance here. For 8 inputs it would give 2.
+
+```remember
+2, 4, 8, 16, 32 inputs → **1, 2, 3, 4, 5** select lines. The same for a demultiplexer 1:16. A MUX with $n$ select lines can make any function of $n$ (even $n+1$) variables.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q14.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '14', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7537,23 +8335,49 @@ Knock-out: number of 2×1 MUXes = inputs **minus 1**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Two 16:1 multiplexers and one 2:1 multiplexer can be connected to form a/an', 'Two 16:1 multiplexers and one 2:1 multiplexer can be connected to form a/an
-', '**Idea:** The 2:1 MUX picks one of the two 16:1 outputs with a fifth select line.
+', '**Answer: (B) 32:1 multiplexer.**
 
-**Steps:** $2\times16 = 32$ inputs, 5 select lines: **32:1**.
+### The idea
+A multiplexer is a doorman: of many who wait he lets just one through. Two doormen with 16 people each: 32 people. At the end stands a third doorman, with two in front of him, who picks one. So together: one out of **32**.
 
-**Trap:** 64:1 would need four 16:1 MUXes and a 4:1.
+### This question
+$2\times16 = 32$. Option **(B)**.
 
-**Also remember:** the extra select line is the MSB.
+### Why not the others
+- **(C) 64:1** would need **four** 16:1 and one 4:1. The trap.
+- **(A) 16:1**: then one of the two would be useless.
+- **(D)** no.
+
+Check by the select lines: 4 (common to both) + 1 (for the last) = 5, and $2^5 = 32$ ✓
+
+```remember
+**Inputs = $2^{\text{select lines}}$.** The new line for the last MUX is the highest bit (MSB). A 16:1 out of 4:1 blocks: 4 + 1 = 5 blocks.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q29.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-29', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two 16:1 multiplexers and one 2:1 multiplexer can be connected to form a/an'), stem_md = 'Two 16:1 multiplexers and one 2:1 multiplexer can be connected to form a/an
-', solution_md = '**Idea:** The 2:1 MUX picks one of the two 16:1 outputs with a fifth select line.
+', solution_md = '**Answer: (B) 32:1 multiplexer.**
 
-**Steps:** $2\times16 = 32$ inputs, 5 select lines: **32:1**.
+### The idea
+A multiplexer is a doorman: of many who wait he lets just one through. Two doormen with 16 people each: 32 people. At the end stands a third doorman, with two in front of him, who picks one. So together: one out of **32**.
 
-**Trap:** 64:1 would need four 16:1 MUXes and a 4:1.
+### This question
+$2\times16 = 32$. Option **(B)**.
 
-**Also remember:** the extra select line is the MSB.
+### Why not the others
+- **(C) 64:1** would need **four** 16:1 and one 4:1. The trap.
+- **(A) 16:1**: then one of the two would be useless.
+- **(D)** no.
+
+Check by the select lines: 4 (common to both) + 1 (for the last) = 5, and $2^5 = 32$ ✓
+
+```remember
+**Inputs = $2^{\text{select lines}}$.** The new line for the last MUX is the highest bit (MSB). A 16:1 out of 4:1 blocks: 4 + 1 = 5 blocks.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q29.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '29', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7937,16 +8761,27 @@ another one (giving $\overline Y$). The upper middle NAND gate gets $\overline X
 and $\overline Y$ (the two input lines cross). The last NAND gate combines the two middle outputs to give Z.)
 
 The logic function realized by the above logic circuit is
-', '**Idea:** a NAND-NAND pair is the same as AND-OR.
+', '**Answer: (C) XOR.**
 
-**Steps:**
-1. Upper middle gate: $\overline{\overline X Y}$; lower middle gate: $\overline{X\overline Y}$.
-2. $Z = \overline{\overline{\overline X Y}\cdot\overline{X\overline Y}} = \overline X Y + X\overline Y$ (De Morgan).
-3. $\overline X Y + X\overline Y = X \oplus Y$: **XOR**.
+### The idea
+All gates are NAND. A great help: **NAND followed by NAND = AND followed by OR**. So the last gate just *adds* what the middle gates *multiply*.
 
-**Quick check:** X = Y = 1 → middle gates both output 1 → Z = 0 ✓ (XOR of equal inputs is 0).
+### This question, step by step
+1. Two NANDs with tied inputs are inverters: $\bar X$ and $\bar Y$.
+2. The middle ones multiply: $\bar XY$ and $X\bar Y$.
+3. The last adds them: $Z = \bar XY+X\bar Y$. That is *different*: **XOR**. Option **(C)**.
 
-**Trap:** a half-adder needs **two** outputs (sum and carry); this circuit has only one.
+**Test:** $X = Y = 1$: middle outputs 1 and 1, last NAND gives 0 ✓
+
+### Why not the others
+- **(D) XNOR** needs $XY+\bar X\bar Y$: the lines would not cross. The trap.
+- **(B) half-adder** and **(A) full-adder** need **two** outputs, sum and carry. Here is only Z.
+
+```remember
+**NAND-NAND = AND-OR. NOR-NOR = OR-AND.** With both $X$ and $\bar X$ to be made: 5 NANDs. The clever XOR takes only **4**.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q13.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A logic gate circuit is shown in the figure below: (Figure in words: all five gates are NAND gates. X feeds a NAND gate used as an inverter (giving...'), stem_md = 'A logic gate circuit is shown in the figure below:
@@ -7958,16 +8793,27 @@ another one (giving $\overline Y$). The upper middle NAND gate gets $\overline X
 and $\overline Y$ (the two input lines cross). The last NAND gate combines the two middle outputs to give Z.)
 
 The logic function realized by the above logic circuit is
-', solution_md = '**Idea:** a NAND-NAND pair is the same as AND-OR.
+', solution_md = '**Answer: (C) XOR.**
 
-**Steps:**
-1. Upper middle gate: $\overline{\overline X Y}$; lower middle gate: $\overline{X\overline Y}$.
-2. $Z = \overline{\overline{\overline X Y}\cdot\overline{X\overline Y}} = \overline X Y + X\overline Y$ (De Morgan).
-3. $\overline X Y + X\overline Y = X \oplus Y$: **XOR**.
+### The idea
+All gates are NAND. A great help: **NAND followed by NAND = AND followed by OR**. So the last gate just *adds* what the middle gates *multiply*.
 
-**Quick check:** X = Y = 1 → middle gates both output 1 → Z = 0 ✓ (XOR of equal inputs is 0).
+### This question, step by step
+1. Two NANDs with tied inputs are inverters: $\bar X$ and $\bar Y$.
+2. The middle ones multiply: $\bar XY$ and $X\bar Y$.
+3. The last adds them: $Z = \bar XY+X\bar Y$. That is *different*: **XOR**. Option **(C)**.
 
-**Trap:** a half-adder needs **two** outputs (sum and carry); this circuit has only one.
+**Test:** $X = Y = 1$: middle outputs 1 and 1, last NAND gives 0 ✓
+
+### Why not the others
+- **(D) XNOR** needs $XY+\bar X\bar Y$: the lines would not cross. The trap.
+- **(B) half-adder** and **(A) full-adder** need **two** outputs, sum and carry. Here is only Z.
+
+```remember
+**NAND-NAND = AND-OR. NOR-NOR = OR-AND.** With both $X$ and $\bar X$ to be made: 5 NANDs. The clever XOR takes only **4**.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q13.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7999,15 +8845,32 @@ The logic function realized by the above logic circuit is
 ![XOR gate giving S and AND gate giving C](fig:q-aegcl2023-67)
 
 (Figure in words: A and B both go to an XOR gate whose output is S, and to an AND gate whose output is C.)
-', '**Idea:** this is a **half-adder**: $S = A \oplus B$, $C = A \cdot B$.
+', '**Answer: (B) S = 1 and C = 0.**
 
-**Steps:**
-1. $S = 0 \oplus 1 = 1$.
-2. $C = 0 \cdot 1 = 0$.
+### The idea
+This is the smallest adding machine, the **half-adder**. S = sum, C = carry. Add one bit to one bit:
 
-**Trap:** swapping the gates gives (A).
+| A + B | C | S |
+|---|---|---|
+| 0 + 0 | 0 | 0 |
+| 0 + 1 | 0 | **1** |
+| 1 + 0 | 0 | 1 |
+| 1 + 1 | 1 | 0 |
 
-**Also remember:** 0 + 1 = 1 with no carry; only 1 + 1 gives a carry (S = 0, C = 1).
+The S column is XOR, the C column is AND.
+
+### This question
+0 + 1 = 1, nothing to carry. Option **(B)**.
+
+### Why not the others
+- **(A)** exchanges the two gates. The trap.
+- **(D)** would mean $0+1 = 3$. **(C)** $0+1 = 0$.
+
+```remember
+**S = XOR, C = AND.** Two half-adders and an OR make a full adder. No drawing needed: just add.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q67.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-67', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The outputs S and C of the digital circuit shown in the figure, for A = 0 and B = 1, are (Figure in words: A and B both go to an XOR gate whose output is S,...'), stem_md = 'The outputs S and C of the digital circuit shown in the figure, for A = 0 and B = 1, are
@@ -8015,15 +8878,32 @@ The logic function realized by the above logic circuit is
 ![XOR gate giving S and AND gate giving C](fig:q-aegcl2023-67)
 
 (Figure in words: A and B both go to an XOR gate whose output is S, and to an AND gate whose output is C.)
-', solution_md = '**Idea:** this is a **half-adder**: $S = A \oplus B$, $C = A \cdot B$.
+', solution_md = '**Answer: (B) S = 1 and C = 0.**
 
-**Steps:**
-1. $S = 0 \oplus 1 = 1$.
-2. $C = 0 \cdot 1 = 0$.
+### The idea
+This is the smallest adding machine, the **half-adder**. S = sum, C = carry. Add one bit to one bit:
 
-**Trap:** swapping the gates gives (A).
+| A + B | C | S |
+|---|---|---|
+| 0 + 0 | 0 | 0 |
+| 0 + 1 | 0 | **1** |
+| 1 + 0 | 0 | 1 |
+| 1 + 1 | 1 | 0 |
 
-**Also remember:** 0 + 1 = 1 with no carry; only 1 + 1 gives a carry (S = 0, C = 1).
+The S column is XOR, the C column is AND.
+
+### This question
+0 + 1 = 1, nothing to carry. Option **(B)**.
+
+### Why not the others
+- **(A)** exchanges the two gates. The trap.
+- **(D)** would mean $0+1 = 3$. **(C)** $0+1 = 0$.
+
+```remember
+**S = XOR, C = AND.** Two half-adders and an OR make a full adder. No drawing needed: just add.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q67.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-67', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '67', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8952,16 +9832,29 @@ In this circuit, the race around
 clock input.)
 
 The output sequence at Q is
-', '**Idea:** use the JK table: J = 1, K = 1 toggles; J = 1, K = 0 sets Q = 1.
+', '**Answer: (C) 1111…**
 
-**Steps:**
-1. Start: Q = 0, so $K = \overline Q = 1$. With J = K = 1 the first clock **toggles**: Q = 1.
-2. Now $K = \overline Q = 0$. With J = 1, K = 0 every next clock **sets**: Q stays 1.
-3. Sequence: 1, 1, 1, 1, …
+### The idea
+A JK flip-flop: J = 1 wants to **set**, K = 1 wants to **reset**, both 1: **turn round**. Here J is always 1, and K listens to $\bar Q$. So K changes with the output. Go one clock at a time.
 
-**Trap:** assuming it keeps toggling gives 1010… (B).
+### This question, step by step
+| Clock | Q before | J | K = $\bar Q$ | Does | Q after |
+|---|---|---|---|---|---|
+| 1 | 0 | 1 | 1 | turn round | **1** |
+| 2 | 1 | 1 | 0 | set | **1** |
+| 3 | 1 | 1 | 0 | set | **1** |
 
-**Also remember:** J = 1 with $K = \overline Q$ makes the next Q always 1, whatever the present state.
+It stays at 1. Option **(C)**.
+
+### Why not the others
+- **(B) 1010…** is the great trap: one sees J = K = 1 in the first step and lets it toggle for ever. But K has changed.
+- **(D) 1000** would need J = 0 afterwards. **(A)** no.
+
+```remember
+**Write a small table, look at J and K anew before every clock.** 00 hold, 01 reset, 10 set, 11 toggle.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q15.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the figure shown below, the initial state of Q is 0. The output is observed after the application of each clock pulse: (Figure in words: a JK flip-flop...'), stem_md = 'In the figure shown below, the initial state of Q is 0. The output is observed after the application of each clock pulse:
@@ -8972,16 +9865,29 @@ The output sequence at Q is
 clock input.)
 
 The output sequence at Q is
-', solution_md = '**Idea:** use the JK table: J = 1, K = 1 toggles; J = 1, K = 0 sets Q = 1.
+', solution_md = '**Answer: (C) 1111…**
 
-**Steps:**
-1. Start: Q = 0, so $K = \overline Q = 1$. With J = K = 1 the first clock **toggles**: Q = 1.
-2. Now $K = \overline Q = 0$. With J = 1, K = 0 every next clock **sets**: Q stays 1.
-3. Sequence: 1, 1, 1, 1, …
+### The idea
+A JK flip-flop: J = 1 wants to **set**, K = 1 wants to **reset**, both 1: **turn round**. Here J is always 1, and K listens to $\bar Q$. So K changes with the output. Go one clock at a time.
 
-**Trap:** assuming it keeps toggling gives 1010… (B).
+### This question, step by step
+| Clock | Q before | J | K = $\bar Q$ | Does | Q after |
+|---|---|---|---|---|---|
+| 1 | 0 | 1 | 1 | turn round | **1** |
+| 2 | 1 | 1 | 0 | set | **1** |
+| 3 | 1 | 1 | 0 | set | **1** |
 
-**Also remember:** J = 1 with $K = \overline Q$ makes the next Q always 1, whatever the present state.
+It stays at 1. Option **(C)**.
+
+### Why not the others
+- **(B) 1010…** is the great trap: one sees J = K = 1 in the first step and lets it toggle for ever. But K has changed.
+- **(D) 1000** would need J = 0 afterwards. **(A)** no.
+
+```remember
+**Write a small table, look at J and K anew before every clock.** 00 hold, 01 reset, 10 set, 11 toggle.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q15.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -9009,27 +9915,59 @@ The output sequence at Q is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'An 8-bit, unipolar successive approximation register type A/D converter is used to convert 3.5 V to digital equivalent output. The reference voltage is +5...', 'An 8-bit, unipolar successive approximation register type A/D converter is used to convert 3.5 V to digital equivalent output. The reference voltage is +5 V. The output of the A/D converter, at the end of 3rd clock pulse after the start of conversion is
-', '**Idea:** a SAR converter decides one bit per clock pulse, from the MSB down. It sets the bit, compares the DAC output with the input, and keeps the bit only if the DAC output is not above the input.
+', '**Answer: (A) 10100000.**
 
-**Steps:** bit weights are 2.5 V, 1.25 V, 0.625 V, ...
-1. Clock 1: try 1000 0000 = 2.5 V. 2.5 ≤ 3.5, keep it: **1**.
-2. Clock 2: try 1100 0000 = 3.75 V. 3.75 > 3.5, drop it: **0**.
-3. Clock 3: try 1010 0000 = 2.5 + 0.625 = 3.125 V. 3.125 ≤ 3.5, keep it: **1**.
-4. After 3 clocks the register holds **1010 0000 (A)**; the lower bits are still 0.
+### The idea
+You weigh with a set of weights, each half of the one before. Put on the largest. Too heavy? Take it off. Not too heavy? Leave it. Then the next one. One weight per clock. This is **successive approximation**.
 
-**Trap:** (B) keeps the second bit; 2.5 + 1.25 = 3.75 V is more than 3.5 V.
+### This question, step by step
+Weights: 2.5 V, 1.25 V, 0.625 V, … To weigh: 3.5 V.
+
+| Clock | Try | Fits? | Bit |
+|---|---|---|---|
+| 1 | 2.5 | yes | **1** |
+| 2 | 2.5 + 1.25 = 3.75 | no, too heavy | **0** |
+| 3 | 2.5 + 0.625 = 3.125 | yes | **1** |
+
+The other bits are still 0: 1010 0000. Option **(A)**.
+
+### Why not the others
+- **(B) 11…** keeps the 1.25, though 3.75 > 3.5. The trap.
+- **(C)** keeps all. **(D)** sets low bits, which have not yet had their turn.
+
+```remember
+**$n$ bits → $n$ clocks**, whatever the input. Final value here: $\frac{3.5}{5}\times256 = 179 = 10110011$.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q16.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An 8-bit, unipolar successive approximation register type A/D converter is used to convert 3.5 V to digital equivalent output. The reference voltage is +5...'), stem_md = 'An 8-bit, unipolar successive approximation register type A/D converter is used to convert 3.5 V to digital equivalent output. The reference voltage is +5 V. The output of the A/D converter, at the end of 3rd clock pulse after the start of conversion is
-', solution_md = '**Idea:** a SAR converter decides one bit per clock pulse, from the MSB down. It sets the bit, compares the DAC output with the input, and keeps the bit only if the DAC output is not above the input.
+', solution_md = '**Answer: (A) 10100000.**
 
-**Steps:** bit weights are 2.5 V, 1.25 V, 0.625 V, ...
-1. Clock 1: try 1000 0000 = 2.5 V. 2.5 ≤ 3.5, keep it: **1**.
-2. Clock 2: try 1100 0000 = 3.75 V. 3.75 > 3.5, drop it: **0**.
-3. Clock 3: try 1010 0000 = 2.5 + 0.625 = 3.125 V. 3.125 ≤ 3.5, keep it: **1**.
-4. After 3 clocks the register holds **1010 0000 (A)**; the lower bits are still 0.
+### The idea
+You weigh with a set of weights, each half of the one before. Put on the largest. Too heavy? Take it off. Not too heavy? Leave it. Then the next one. One weight per clock. This is **successive approximation**.
 
-**Trap:** (B) keeps the second bit; 2.5 + 1.25 = 3.75 V is more than 3.5 V.
+### This question, step by step
+Weights: 2.5 V, 1.25 V, 0.625 V, … To weigh: 3.5 V.
+
+| Clock | Try | Fits? | Bit |
+|---|---|---|---|
+| 1 | 2.5 | yes | **1** |
+| 2 | 2.5 + 1.25 = 3.75 | no, too heavy | **0** |
+| 3 | 2.5 + 0.625 = 3.125 | yes | **1** |
+
+The other bits are still 0: 1010 0000. Option **(A)**.
+
+### Why not the others
+- **(B) 11…** keeps the 1.25, though 3.75 > 3.5. The trap.
+- **(C)** keeps all. **(D)** sets low bits, which have not yet had their turn.
+
+```remember
+**$n$ bits → $n$ clocks**, whatever the input. Final value here: $\frac{3.5}{5}\times256 = 179 = 10110011$.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q16.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -9055,15 +9993,45 @@ The output sequence at Q is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A unique feature of complementary metal oxide semiconductor (CMOS) is', 'A unique feature of complementary metal oxide semiconductor (CMOS) is
-', '**Idea:** in a CMOS gate one transistor of each p-n pair is always off, so no steady current flows from supply to ground. Power is drawn only while switching: very low power **(C)**.
+', '**Answer: (C) very low power consumption.**
 
-**Trap:** CMOS has high packing density and good noise immunity, so (B) and (D) are the opposite.
+### The idea
+In a CMOS gate two transistors stand one above the other between supply and ground, a p-type and an n-type. One is always **shut**. So there is never an open road from supply to ground, and in rest no current flows. Only while it changes over does it take a small sip.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A) slow**: old CMOS was slow, but that is no *unique feature*. Today it is very fast. The trap.
+- **(B) low packing density**: no, very high. Millions on a chip.
+- **(D) bad noise immunity**: no, very good.
+
+```remember
+**CMOS: least power. ECL: fastest, most power. TTL: in between.** Power of CMOS $= CV^2f$: it grows with the clock. That is why a phone runs warm in a game.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q86.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-86', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A unique feature of complementary metal oxide semiconductor (CMOS) is'), stem_md = 'A unique feature of complementary metal oxide semiconductor (CMOS) is
-', solution_md = '**Idea:** in a CMOS gate one transistor of each p-n pair is always off, so no steady current flows from supply to ground. Power is drawn only while switching: very low power **(C)**.
+', solution_md = '**Answer: (C) very low power consumption.**
 
-**Trap:** CMOS has high packing density and good noise immunity, so (B) and (D) are the opposite.
+### The idea
+In a CMOS gate two transistors stand one above the other between supply and ground, a p-type and an n-type. One is always **shut**. So there is never an open road from supply to ground, and in rest no current flows. Only while it changes over does it take a small sip.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A) slow**: old CMOS was slow, but that is no *unique feature*. Today it is very fast. The trap.
+- **(B) low packing density**: no, very high. Millions on a chip.
+- **(D) bad noise immunity**: no, very good.
+
+```remember
+**CMOS: least power. ECL: fastest, most power. TTL: in between.** Power of CMOS $= CV^2f$: it grows with the clock. That is why a phone runs warm in a game.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q86.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-86', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '86', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -9089,15 +10057,53 @@ The output sequence at Q is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The number of comparisons carried out in a 4-bit flash-type A/D converter is', 'The number of comparisons carried out in a 4-bit flash-type A/D converter is
-', '**Idea:** an $n$-bit flash converter compares the input with every one of the $2^n - 1$ reference levels at once.
+', '**Answer: (B) 15.**
 
-**Steps:** $2^4 - 1 = 15$ comparators **(B)**.
+### The idea
+The flash converter is like a ladder painted on a wall beside a child: you see at **one** glance how high it reaches. For 16 steps you need 15 lines between them. At each line sits one comparator, and all look at the same time.
+
+```formula
+$$\text{comparators} = 2^n-1$$
+```
+
+### This question
+$2^4-1 = 15$. Option **(B)**.
+
+### Why not the others
+- **(A) 16** is the number of steps, not of lines between them. The great trap.
+- **(C) 4** is the count for the **successive approximation** type.
+- **(D) 3** is a 2-bit flash.
+
+```remember
+**Flash: fastest, but the parts double with every bit** (8 bits: 255). Resistors in the ladder: $2^n$ = 16. SAR: $n$ steps. Dual slope: slowest, most exact.
+```
+
+**Asked before (APSC):** Forest 2025 Q73.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-q73', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The number of comparisons carried out in a 4-bit flash-type A/D converter is'), stem_md = 'The number of comparisons carried out in a 4-bit flash-type A/D converter is
-', solution_md = '**Idea:** an $n$-bit flash converter compares the input with every one of the $2^n - 1$ reference levels at once.
+', solution_md = '**Answer: (B) 15.**
 
-**Steps:** $2^4 - 1 = 15$ comparators **(B)**.
+### The idea
+The flash converter is like a ladder painted on a wall beside a child: you see at **one** glance how high it reaches. For 16 steps you need 15 lines between them. At each line sits one comparator, and all look at the same time.
+
+```formula
+$$\text{comparators} = 2^n-1$$
+```
+
+### This question
+$2^4-1 = 15$. Option **(B)**.
+
+### Why not the others
+- **(A) 16** is the number of steps, not of lines between them. The great trap.
+- **(C) 4** is the count for the **successive approximation** type.
+- **(D) 3** is a 2-bit flash.
+
+```remember
+**Flash: fastest, but the parts double with every bit** (8 bits: 255). Resistors in the ladder: $2^n$ = 16. SAR: $n$ steps. Dual slope: slowest, most exact.
+```
+
+**Asked before (APSC):** Forest 2025 Q73.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-q73', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '73', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -9247,23 +10253,45 @@ Totem pole: **fast**, not joinable. Open collector: joinable, slower. Tri-state:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The open collector outputs of two 2-input NAND gates are connected to a common pull-up resistor. If the inputs to the gates are P, Q and R, S respectively,...', 'The open collector outputs of two 2-input NAND gates are connected to a common pull-up resistor. If the inputs to the gates are P, Q and R, S respectively, the output is equal to
-', '**Idea:** Open-collector outputs tied together give **wired-AND**: the line is high only if every output is high.
+', '**Answer: (A) $\overline{PQ}\cdot\overline{RS}$.**
 
-**Steps:** $Y = \overline{PQ}\cdot\overline{RS} = $ **$\overline{PQ + RS}$** (De Morgan): an AND-OR-INVERT.
+### The idea
+An open-collector output can only pull **down**. It has no strength to push up; that is the work of the common resistor. Join two such outputs: if **either** pulls down, the line is low. The line is high only when **both** let go. Both → **AND**.
 
-**Trap:** Thinking wired outputs give OR.
+### This question
+First NAND: $\overline{PQ}$. Second: $\overline{RS}$. Joined: $\overline{PQ}\cdot\overline{RS}$. Option **(A)**.
 
-**Also remember:** the pull-up resistor is essential for open-collector outputs.
+### Why not the others
+- **(B)** with + thinks that joining wires means OR. The great trap.
+- **(C) $PQ+RS$** is just the **inverse** of the right answer: $\overline{PQ}\cdot\overline{RS} = \overline{PQ+RS}$ (De Morgan).
+- **(D)** forgets the NAND.
+
+```remember
+**Open collector joined = wired AND.** Think of a rope held up by a spring: any one hand can pull it down. ECL outputs joined: wired **OR**. Ordinary (totem-pole) outputs must never be joined.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q82, the same as GATE 1998 Q1.20.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-82', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The open collector outputs of two 2-input NAND gates are connected to a common pull-up resistor. If the inputs to the gates are P, Q and R, S respectively,...'), stem_md = 'The open collector outputs of two 2-input NAND gates are connected to a common pull-up resistor. If the inputs to the gates are P, Q and R, S respectively, the output is equal to
-', solution_md = '**Idea:** Open-collector outputs tied together give **wired-AND**: the line is high only if every output is high.
+', solution_md = '**Answer: (A) $\overline{PQ}\cdot\overline{RS}$.**
 
-**Steps:** $Y = \overline{PQ}\cdot\overline{RS} = $ **$\overline{PQ + RS}$** (De Morgan): an AND-OR-INVERT.
+### The idea
+An open-collector output can only pull **down**. It has no strength to push up; that is the work of the common resistor. Join two such outputs: if **either** pulls down, the line is low. The line is high only when **both** let go. Both → **AND**.
 
-**Trap:** Thinking wired outputs give OR.
+### This question
+First NAND: $\overline{PQ}$. Second: $\overline{RS}$. Joined: $\overline{PQ}\cdot\overline{RS}$. Option **(A)**.
 
-**Also remember:** the pull-up resistor is essential for open-collector outputs.
+### Why not the others
+- **(B)** with + thinks that joining wires means OR. The great trap.
+- **(C) $PQ+RS$** is just the **inverse** of the right answer: $\overline{PQ}\cdot\overline{RS} = \overline{PQ+RS}$ (De Morgan).
+- **(D)** forgets the NAND.
+
+```remember
+**Open collector joined = wired AND.** Think of a rope held up by a spring: any one hand can pull it down. ECL outputs joined: wired **OR**. Ordinary (totem-pole) outputs must never be joined.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q82, the same as GATE 1998 Q1.20.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-82', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '82', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -9598,16 +10626,25 @@ Speed: **flash** > successive approximation > dual slope. Accuracy against noise
 ![2 V cell; a diode in parallel with 2 kohm; then 6 kohm](fig:q-apdcl2023-7)
 
 The magnitude of current in the 6 kΩ resistor is equal to
-', '**Idea:** guess the diode''s state, solve, then check the guess. The diode is across the 2 kΩ, so it turns on only if the 2 kΩ gets more than 0.7 V.
+', '**Answer: (A) 0.25 mA.**
 
-**Steps:**
-1. Guess: diode OFF. Then 2 kΩ and 6 kΩ are in series across 2 V: $I = \dfrac{2}{8\ \text{k}\Omega} = 0.25$ mA.
-2. Voltage across the 2 kΩ (and so across the diode) $= 0.25 \times 2 = 0.5$ V.
-3. 0.5 V is less than 0.7 V, so the diode really is off. The guess holds: $I = 0.25$ mA **(A)**.
+### The idea
+With a diode: **guess, compute, check**. The diode lies beside the 2 kΩ. It opens only when the 2 kΩ gets 0.7 V or more. Guess first that it is off.
 
-**Trap:** assuming the diode is ON gives $(2 - 0.7)/6 = 0.22$ mA (C). But then the 2 kΩ would need 0.7 V across it while the circuit can only give it 0.5 V, so that guess fails.
+### This question, step by step
+1. Diode off: $I = \dfrac{2}{2+6} = 0.25$ mA
+2. Voltage at the 2 kΩ: $0.25\times2 = 0.5$ V
+3. Check: 0.5 V < 0.7 V. The diode stays off. The guess was right. Option **(A)**.
 
-**Also remember:** always check the guess: an ON diode must carry forward current, an OFF diode must have less than $V_{on}$ across it.
+### Why not the others
+- **(C) 0.22 mA** $= \dfrac{2-0.7}{6}$: it takes the diode as on. The great trap: one sees 0.7 V in the question and uses it at once.
+- **(B)** $\frac{0.7}{2}$ and **(D)** are parts of the same slip.
+
+```remember
+**Guess off first, then look whether 0.7 V is reached.** 0.7 V is not a gift to every diode. Here the source would have to be at least 2.8 V.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q7.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Assume that the diode in the following figure has $V{on} = 0.7$ V and $Rf = 0\ \Omega$: The magnitude of current in the 6 kΩ resistor is equal to'), stem_md = 'Assume that the diode in the following figure has $V_{on} = 0.7$ V and $R_f = 0\ \Omega$:
@@ -9615,16 +10652,25 @@ The magnitude of current in the 6 kΩ resistor is equal to
 ![2 V cell; a diode in parallel with 2 kohm; then 6 kohm](fig:q-apdcl2023-7)
 
 The magnitude of current in the 6 kΩ resistor is equal to
-', solution_md = '**Idea:** guess the diode''s state, solve, then check the guess. The diode is across the 2 kΩ, so it turns on only if the 2 kΩ gets more than 0.7 V.
+', solution_md = '**Answer: (A) 0.25 mA.**
 
-**Steps:**
-1. Guess: diode OFF. Then 2 kΩ and 6 kΩ are in series across 2 V: $I = \dfrac{2}{8\ \text{k}\Omega} = 0.25$ mA.
-2. Voltage across the 2 kΩ (and so across the diode) $= 0.25 \times 2 = 0.5$ V.
-3. 0.5 V is less than 0.7 V, so the diode really is off. The guess holds: $I = 0.25$ mA **(A)**.
+### The idea
+With a diode: **guess, compute, check**. The diode lies beside the 2 kΩ. It opens only when the 2 kΩ gets 0.7 V or more. Guess first that it is off.
 
-**Trap:** assuming the diode is ON gives $(2 - 0.7)/6 = 0.22$ mA (C). But then the 2 kΩ would need 0.7 V across it while the circuit can only give it 0.5 V, so that guess fails.
+### This question, step by step
+1. Diode off: $I = \dfrac{2}{2+6} = 0.25$ mA
+2. Voltage at the 2 kΩ: $0.25\times2 = 0.5$ V
+3. Check: 0.5 V < 0.7 V. The diode stays off. The guess was right. Option **(A)**.
 
-**Also remember:** always check the guess: an ON diode must carry forward current, an OFF diode must have less than $V_{on}$ across it.
+### Why not the others
+- **(C) 0.22 mA** $= \dfrac{2-0.7}{6}$: it takes the diode as on. The great trap: one sees 0.7 V in the question and uses it at once.
+- **(B)** $\frac{0.7}{2}$ and **(D)** are parts of the same slip.
+
+```remember
+**Guess off first, then look whether 0.7 V is reached.** 0.7 V is not a gift to every diode. Here the source would have to be at least 2.8 V.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q7.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '7', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -9681,15 +10727,45 @@ The magnitude of current in the 6 kΩ resistor is equal to
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'For n-type semiconductor, the doping material is', 'For n-type semiconductor, the doping material is
-', '**Idea:** silicon has 4 valence electrons. A **pentavalent** atom (5 valence electrons, such as phosphorus or arsenic) bonds with 4 neighbours and gives away the fifth electron, so the material has free electrons: n-type **(B)**.
+', '**Answer: (B) pentavalent.**
 
-**Trap:** trivalent atoms (boron) make p-type.
+### The idea
+Silicon has four hands and holds four neighbours. Put in an atom with **five** hands (phosphorus, arsenic, antimony). Four hold the neighbours, the fifth electron has nothing to do and walks about freely. Free **n**egative carriers: **n**-type.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(C) trivalent** (boron, aluminium, gallium, indium): one hand too few, a **hole**: p-type. The great trap.
+- **(A) tetravalent** is silicon itself: no change.
+- **(D) bivalent**: not used.
+
+```remember
+**Penta → n (donor, it gives). Tri → p (acceptor, it takes).** The piece as a whole stays electrically **neutral**: the fifth electron belongs to a nucleus with one more plus.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q72.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-72', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For n-type semiconductor, the doping material is'), stem_md = 'For n-type semiconductor, the doping material is
-', solution_md = '**Idea:** silicon has 4 valence electrons. A **pentavalent** atom (5 valence electrons, such as phosphorus or arsenic) bonds with 4 neighbours and gives away the fifth electron, so the material has free electrons: n-type **(B)**.
+', solution_md = '**Answer: (B) pentavalent.**
 
-**Trap:** trivalent atoms (boron) make p-type.
+### The idea
+Silicon has four hands and holds four neighbours. Put in an atom with **five** hands (phosphorus, arsenic, antimony). Four hold the neighbours, the fifth electron has nothing to do and walks about freely. Free **n**egative carriers: **n**-type.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(C) trivalent** (boron, aluminium, gallium, indium): one hand too few, a **hole**: p-type. The great trap.
+- **(A) tetravalent** is silicon itself: no change.
+- **(D) bivalent**: not used.
+
+```remember
+**Penta → n (donor, it gives). Tri → p (acceptor, it takes).** The piece as a whole stays electrically **neutral**: the fifth electron belongs to a nucleus with one more plus.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q72.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-72', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '72', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -9715,11 +10791,43 @@ The magnitude of current in the 6 kΩ resistor is equal to
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A device having characteristics very close to that of an ideal voltage source is', 'A device having characteristics very close to that of an ideal voltage source is
-', '**Idea:** in breakdown, a Zener diode''s voltage stays almost constant over a wide range of current. That is the behaviour of an ideal voltage source, which is why it is used as a voltage reference and regulator **(B)**.
+', '**Answer: (B) Zener diode.**
+
+### The idea
+An ideal voltage source keeps its voltage, however much current you take. In breakdown, the Zener does nearly this: its curve is almost a wall. The current goes from 5 to 50 mA, the voltage hardly moves.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(C) transistor** and **(D) FET** are near to a **current** source: their output curves are flat, the current hardly changes with the voltage. The great trap.
+- **(A) vacuum diode**: a bent curve, neither.
+
+```remember
+**Standing wall = voltage source (Zener). Lying flat = current source (BJT, FET in the active region).** Use: reference voltage and simple regulator, always reverse biased and with a series resistor.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q74.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-74', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A device having characteristics very close to that of an ideal voltage source is'), stem_md = 'A device having characteristics very close to that of an ideal voltage source is
-', solution_md = '**Idea:** in breakdown, a Zener diode''s voltage stays almost constant over a wide range of current. That is the behaviour of an ideal voltage source, which is why it is used as a voltage reference and regulator **(B)**.
+', solution_md = '**Answer: (B) Zener diode.**
+
+### The idea
+An ideal voltage source keeps its voltage, however much current you take. In breakdown, the Zener does nearly this: its curve is almost a wall. The current goes from 5 to 50 mA, the voltage hardly moves.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(C) transistor** and **(D) FET** are near to a **current** source: their output curves are flat, the current hardly changes with the voltage. The great trap.
+- **(A) vacuum diode**: a bent curve, neither.
+
+```remember
+**Standing wall = voltage source (Zener). Lying flat = current source (BJT, FET in the active region).** Use: reference voltage and simple regulator, always reverse biased and with a series resistor.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q74.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-74', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '74', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -9745,11 +10853,43 @@ The magnitude of current in the 6 kΩ resistor is equal to
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Tunnel diodes are usually made of', 'Tunnel diodes are usually made of
-', '**Idea:** a tunnel diode needs very heavy doping and a material where electrons tunnel easily and move fast. Germanium and gallium arsenide are the usual choices **(C)**. Silicon is not used: its peak-to-valley current ratio is poor.
+', '**Answer: (C) Ge and GaAs.**
+
+### The idea
+In a tunnel diode the electrons slip **through** a wall instead of climbing over it. For that the wall must be very thin (so: extremely heavy doping) and the electrons must be *light* in the material. Germanium and gallium arsenide are good for this. Silicon is bad: the special falling part of its curve is hardly to be seen.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A)**, **(B)** hold **Si**. The great trap, for silicon is in nearly everything else.
+- **(D) InSb** has a gap so small that at room temperature it hardly works.
+
+```remember
+**Tunnel diode: Ge, GaAs. Negative resistance** between peak and valley → oscillators for microwaves. LED: GaAs, GaAsP, never Si or Ge.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q87.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-87', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Tunnel diodes are usually made of'), stem_md = 'Tunnel diodes are usually made of
-', solution_md = '**Idea:** a tunnel diode needs very heavy doping and a material where electrons tunnel easily and move fast. Germanium and gallium arsenide are the usual choices **(C)**. Silicon is not used: its peak-to-valley current ratio is poor.
+', solution_md = '**Answer: (C) Ge and GaAs.**
+
+### The idea
+In a tunnel diode the electrons slip **through** a wall instead of climbing over it. For that the wall must be very thin (so: extremely heavy doping) and the electrons must be *light* in the material. Germanium and gallium arsenide are good for this. Silicon is bad: the special falling part of its curve is hardly to be seen.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A)**, **(B)** hold **Si**. The great trap, for silicon is in nearly everything else.
+- **(D) InSb** has a gap so small that at room temperature it hardly works.
+
+```remember
+**Tunnel diode: Ge, GaAs. Negative resistance** between peak and valley → oscillators for microwaves. LED: GaAs, GaAsP, never Si or Ge.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q87.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-87', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '87', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -9775,11 +10915,43 @@ The magnitude of current in the 6 kΩ resistor is equal to
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'When a pure semiconductor is heated, its resistance', 'When a pure semiconductor is heated, its resistance
-', '**Idea:** heat breaks covalent bonds and makes more electron-hole pairs, so a pure (intrinsic) semiconductor conducts better: its resistance **decreases (B)**. It has a negative temperature coefficient, unlike a metal.
+', '**Answer: (B) decreases.**
+
+### The idea
+In cold pure silicon all electrons sit firmly in their bonds. Nobody is free, so it hardly conducts. Heat shakes the crystal, some bonds break, and electrons become free (each leaves a hole). More carriers → less resistance.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) increases** is right for a **metal**. There the carriers are free anyway, and the heat only makes the atoms shake and stand in the way. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Metal: hot → R up. Semiconductor, carbon, electrolyte: hot → R down** (negative temperature coefficient). Used in the **thermistor**. For the same reason hot transistors run away.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q99.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-99', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'When a pure semiconductor is heated, its resistance'), stem_md = 'When a pure semiconductor is heated, its resistance
-', solution_md = '**Idea:** heat breaks covalent bonds and makes more electron-hole pairs, so a pure (intrinsic) semiconductor conducts better: its resistance **decreases (B)**. It has a negative temperature coefficient, unlike a metal.
+', solution_md = '**Answer: (B) decreases.**
+
+### The idea
+In cold pure silicon all electrons sit firmly in their bonds. Nobody is free, so it hardly conducts. Heat shakes the crystal, some bonds break, and electrons become free (each leaves a hole). More carriers → less resistance.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) increases** is right for a **metal**. There the carriers are free anyway, and the heat only makes the atoms shake and stand in the way. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Metal: hot → R up. Semiconductor, carbon, electrolyte: hot → R down** (negative temperature coefficient). Used in the **thermistor**. For the same reason hot transistors run away.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q99.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-99', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '99', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -9805,15 +10977,45 @@ The magnitude of current in the 6 kΩ resistor is equal to
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A clamping circuit', 'A clamping circuit
-', '**Idea:** a clamper (diode + capacitor) shifts the whole waveform up or down without changing its shape: it adds a DC level. A positive clamper shifts it up, a negative clamper shifts it down, so either side **(A)**.
+', '**Answer: (A) adds a DC component to an AC signal either side.**
 
-**Trap:** (C) describes only the positive clamper.
+### The idea
+A clamper lifts or lowers the **whole** wave without changing its shape, like moving a picture higher on the wall. A capacitor charges through a diode and then stands in series like a small battery. This battery is the added DC.
+Turn the diode round, and the wave moves down.
+
+### This question
+Up **or** down: *either side*. Option **(A)**.
+
+### Why not the others
+- **(C) positive direction** is only the positive clamper. The great trap: true, but half.
+- **(B)** has AC and DC exchanged.
+
+```remember
+**Clamper = shifts (needs a capacitor). Clipper = cuts (needs none).** Input ±10 V, positive clamper: 0 to 20 V. The peak-to-peak value stays the same.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q53.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-53', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A clamping circuit'), stem_md = 'A clamping circuit
-', solution_md = '**Idea:** a clamper (diode + capacitor) shifts the whole waveform up or down without changing its shape: it adds a DC level. A positive clamper shifts it up, a negative clamper shifts it down, so either side **(A)**.
+', solution_md = '**Answer: (A) adds a DC component to an AC signal either side.**
 
-**Trap:** (C) describes only the positive clamper.
+### The idea
+A clamper lifts or lowers the **whole** wave without changing its shape, like moving a picture higher on the wall. A capacitor charges through a diode and then stands in series like a small battery. This battery is the added DC.
+Turn the diode round, and the wave moves down.
+
+### This question
+Up **or** down: *either side*. Option **(A)**.
+
+### Why not the others
+- **(C) positive direction** is only the positive clamper. The great trap: true, but half.
+- **(B)** has AC and DC exchanged.
+
+```remember
+**Clamper = shifts (needs a capacitor). Clipper = cuts (needs none).** Input ±10 V, positive clamper: 0 to 20 V. The peak-to-peak value stays the same.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q53.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '53', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -9839,15 +11041,45 @@ The magnitude of current in the 6 kΩ resistor is equal to
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following devices can be considered as a clipping circuit?', 'Which of the following devices can be considered as a clipping circuit?
-', '**Idea:** a clipper cuts off the part of a waveform beyond a level. A half-wave rectifier passes one half-cycle and removes the other: it clips at zero **(B)**.
+', '**Answer: (B) Half-wave rectifier.**
 
-**Trap:** a full-wave circuit flips the negative half rather than removing it, and a smoothing capacitor turns the output into near-DC.
+### The idea
+A **clipper** cuts off a part of the wave, like a hedge trimmed at a certain height. The half-wave rectifier lets the upper half through and cuts away the lower. So it is a clipper that cuts at **zero**.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) full-wave** does not cut the lower half, it **turns it up**. Nothing is lost. The great trap.
+- **(C)** with a smoothing capacitor: nearly DC, another job.
+- **(D) common base**: an amplifier. It clips only if it is driven too hard.
+
+```remember
+**Cut away → clipper. Turned up → full-wave. Shifted → clamper.** With a battery in series the clipper cuts at another height than zero.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q54.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-54', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following devices can be considered as a clipping circuit?'), stem_md = 'Which of the following devices can be considered as a clipping circuit?
-', solution_md = '**Idea:** a clipper cuts off the part of a waveform beyond a level. A half-wave rectifier passes one half-cycle and removes the other: it clips at zero **(B)**.
+', solution_md = '**Answer: (B) Half-wave rectifier.**
 
-**Trap:** a full-wave circuit flips the negative half rather than removing it, and a smoothing capacitor turns the output into near-DC.
+### The idea
+A **clipper** cuts off a part of the wave, like a hedge trimmed at a certain height. The half-wave rectifier lets the upper half through and cuts away the lower. So it is a clipper that cuts at **zero**.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) full-wave** does not cut the lower half, it **turns it up**. Nothing is lost. The great trap.
+- **(C)** with a smoothing capacitor: nearly DC, another job.
+- **(D) common base**: an amplifier. It clips only if it is driven too hard.
+
+```remember
+**Cut away → clipper. Turned up → full-wave. Shifted → clamper.** With a battery in series the clipper cuts at another height than zero.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q54.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '54', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -11170,33 +12402,53 @@ fed from 10 V through 5 kΩ and held at 5.4 V by the Zener.)
     VALUES (subj, tid, 'NUMERICAL', 'For the BJT circuit shown in the following figure, assume that $\beta$ is very large and $V{BE} = 0.7$ V. The mode of operation of the BJT is', 'For the BJT circuit shown in the following figure, assume that $\beta$ is very large and $V_{BE} = 0.7$ V. The mode of operation of the BJT is
 
 ![npn with its base at 2 V, 1 kohm in the emitter and 10 kohm to 10 V in the collector](fig:q-apdcl2023-8)
-', '**Idea:** assume active, find the collector voltage, and check that the collector is still above the base.
+', '**Answer: (C) saturation.**
 
-**Steps:**
-1. Base at 2 V, so emitter at $2 - 0.7 = 1.3$ V. $I_E = 1.3 / 1\ \text{k}\Omega = 1.3$ mA.
-2. β very large, so $I_C \approx I_E = 1.3$ mA.
-3. If active, $V_C = 10 - 1.3 \times 10 = -3$ V.
-4. A collector at −3 V is below the base (2 V) and even below the emitter. That cannot happen in the active region, so the transistor is in **saturation (C)**.
+### The idea
+Guess that the transistor works in the **active** region, compute the collector voltage, and see whether it makes sense. The collector must stay above the base (or at least 0.2 V above the emitter).
 
-**Quick check:** the most collector current the 10 kΩ allows is about $(10 - 1.3)/10 = 0.87$ mA, less than the 1.3 mA the base circuit is pushing. So the collector cannot keep up: saturation.
+### This question, step by step
+1. Emitter: $2-0.7 = 1.3$ V. Current: $\dfrac{1.3}{1\text{ k}} = 1.3$ mA
+2. Collector current the same, 1.3 mA (β very large)
+3. Drop on the 10 kΩ: 13 V. But there are only 10 V! Collector at $-3$ V: impossible.
+4. So the guess was wrong: the transistor is fully on, **saturated**. Option **(C)**.
 
-**Trap:** "β very large" tempts you to say active. It only means base current is tiny; it does not keep the collector out of saturation.
+### Why not the others
+- **(B) active** is where one stops after step 1. The great trap.
+- **(A) cut-off**: no, the base has 2 V.
+- **(D) reverse active**: collector and emitter exchanged.
+
+```remember
+**$V_{CE}$ comes out below 0.2 V → saturation.** Largest possible current here: about $\frac{10-0.2}{11} = 0.9$ mA, less than the 1.3 that the base asks for.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q8.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For the BJT circuit shown in the following figure, assume that $\beta$ is very large and $V{BE} = 0.7$ V. The mode of operation of the BJT is'), stem_md = 'For the BJT circuit shown in the following figure, assume that $\beta$ is very large and $V_{BE} = 0.7$ V. The mode of operation of the BJT is
 
 ![npn with its base at 2 V, 1 kohm in the emitter and 10 kohm to 10 V in the collector](fig:q-apdcl2023-8)
-', solution_md = '**Idea:** assume active, find the collector voltage, and check that the collector is still above the base.
+', solution_md = '**Answer: (C) saturation.**
 
-**Steps:**
-1. Base at 2 V, so emitter at $2 - 0.7 = 1.3$ V. $I_E = 1.3 / 1\ \text{k}\Omega = 1.3$ mA.
-2. β very large, so $I_C \approx I_E = 1.3$ mA.
-3. If active, $V_C = 10 - 1.3 \times 10 = -3$ V.
-4. A collector at −3 V is below the base (2 V) and even below the emitter. That cannot happen in the active region, so the transistor is in **saturation (C)**.
+### The idea
+Guess that the transistor works in the **active** region, compute the collector voltage, and see whether it makes sense. The collector must stay above the base (or at least 0.2 V above the emitter).
 
-**Quick check:** the most collector current the 10 kΩ allows is about $(10 - 1.3)/10 = 0.87$ mA, less than the 1.3 mA the base circuit is pushing. So the collector cannot keep up: saturation.
+### This question, step by step
+1. Emitter: $2-0.7 = 1.3$ V. Current: $\dfrac{1.3}{1\text{ k}} = 1.3$ mA
+2. Collector current the same, 1.3 mA (β very large)
+3. Drop on the 10 kΩ: 13 V. But there are only 10 V! Collector at $-3$ V: impossible.
+4. So the guess was wrong: the transistor is fully on, **saturated**. Option **(C)**.
 
-**Trap:** "β very large" tempts you to say active. It only means base current is tiny; it does not keep the collector out of saturation.
+### Why not the others
+- **(B) active** is where one stops after step 1. The great trap.
+- **(A) cut-off**: no, the base has 2 V.
+- **(D) reverse active**: collector and emitter exchanged.
+
+```remember
+**$V_{CE}$ comes out below 0.2 V → saturation.** Largest possible current here: about $\frac{10-0.2}{11} = 0.9$ mA, less than the 1.3 that the base asks for.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q8.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '8', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -11269,16 +12521,30 @@ fed from 10 V through 5 kΩ and held at 5.4 V by the Zener.)
 ![Common-emitter amplifier: 100 kohm and 20 kohm divider, 100 nF input and output capacitors, 3 kohm collector, 900 kohm emitter resistor bypassed by 10 uF, 12 V supply](fig:q-apdcl2023-11)
 
 The transistor has $\beta = 150$ and $h_{ie} = 3$ kΩ. Which expression best approximates $v_o(t)$?
-', '**Idea:** the capacitors decide which part of the input gets through. A 100 nF capacitor is almost a short at $10^6$ rad/s but a large impedance at 20 rad/s.
+', '**Answer: (D) $v_o(t) = -150B\sin 10^6t$.**
 
-**Steps:**
-1. Input capacitor at 20 rad/s: $X_C = \dfrac{1}{20 \times 100\times10^{-9}} = 500$ kΩ. The amplifier''s input resistance is only about $100\,\text{k} \parallel 20\,\text{k} \parallel 3\,\text{k} \approx 2.5$ kΩ, so the $A\cos20t$ part is almost all lost across the capacitor. At 20 rad/s the 10 µF emitter capacitor (5 kΩ) does not bypass the emitter either, which cuts the gain further.
-2. At $10^6$ rad/s every capacitor is a short. The gain is $-\dfrac{\beta R_C}{h_{ie}} = -\dfrac{150 \times 3\,\text{k}}{3\,\text{k}} = -150$.
-3. So $v_o(t) \approx -150B\sin 10^6t$ **(D)**.
+### The idea
+The input is a mixture of a very slow and a very fast wave. The capacitor at the entrance is a doorkeeper: slow ones he keeps out, fast ones he lets pass. So first ask **who gets in**, then how much it is amplified.
 
-**Official key:** the provisional key gives (B), which lets the 20 rad/s part through with full gain. That ignores the coupling capacitor, which blocks it.
+### This question, step by step
+1. Slow, 20 rad/s: $X_C = \dfrac{1}{20\times100\times10^{-9}} = 500$ kΩ. The amplifier''s input is only about 2.5 kΩ. Practically nothing gets in.
+2. Fast, $10^6$: $X_C = 10\ \Omega$. Free way.
+3. Gain with the emitter bypassed: $-\dfrac{\beta R_C}{h_{ie}} = -\dfrac{150\times3}{3} = -150$.
 
-**Trap:** (C) uses $\beta \times 10$; the gain here is $\beta R_C / h_{ie}$, and $R_C = h_{ie}$, so it is just β.
+Only $-150B\sin10^6t$. Option **(D)**.
+
+```watchout
+The provisional key gives (B), with the slow part amplified in full. That overlooks the coupling capacitor, which blocks it. The portal keeps (D).
+```
+
+### Why not the others
+**(A)**, **(C)** have 1500, ten times too much.
+
+```remember
+**Coupling capacitor: DC and slow things stay outside.** Minus sign: the common emitter turns the wave over.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q11.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'apdcl-2023-11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A small signal source $vi(t) = A\cos 20t + B\sin 10^6t$ is applied to a transistor amplifier as shown below: The transistor has $\beta = 150$ and $h{ie} =...'), stem_md = 'A small signal source $v_i(t) = A\cos 20t + B\sin 10^6t$ is applied to a transistor amplifier as shown below:
@@ -11286,16 +12552,30 @@ The transistor has $\beta = 150$ and $h_{ie} = 3$ kΩ. Which expression best app
 ![Common-emitter amplifier: 100 kohm and 20 kohm divider, 100 nF input and output capacitors, 3 kohm collector, 900 kohm emitter resistor bypassed by 10 uF, 12 V supply](fig:q-apdcl2023-11)
 
 The transistor has $\beta = 150$ and $h_{ie} = 3$ kΩ. Which expression best approximates $v_o(t)$?
-', solution_md = '**Idea:** the capacitors decide which part of the input gets through. A 100 nF capacitor is almost a short at $10^6$ rad/s but a large impedance at 20 rad/s.
+', solution_md = '**Answer: (D) $v_o(t) = -150B\sin 10^6t$.**
 
-**Steps:**
-1. Input capacitor at 20 rad/s: $X_C = \dfrac{1}{20 \times 100\times10^{-9}} = 500$ kΩ. The amplifier''s input resistance is only about $100\,\text{k} \parallel 20\,\text{k} \parallel 3\,\text{k} \approx 2.5$ kΩ, so the $A\cos20t$ part is almost all lost across the capacitor. At 20 rad/s the 10 µF emitter capacitor (5 kΩ) does not bypass the emitter either, which cuts the gain further.
-2. At $10^6$ rad/s every capacitor is a short. The gain is $-\dfrac{\beta R_C}{h_{ie}} = -\dfrac{150 \times 3\,\text{k}}{3\,\text{k}} = -150$.
-3. So $v_o(t) \approx -150B\sin 10^6t$ **(D)**.
+### The idea
+The input is a mixture of a very slow and a very fast wave. The capacitor at the entrance is a doorkeeper: slow ones he keeps out, fast ones he lets pass. So first ask **who gets in**, then how much it is amplified.
 
-**Official key:** the provisional key gives (B), which lets the 20 rad/s part through with full gain. That ignores the coupling capacitor, which blocks it.
+### This question, step by step
+1. Slow, 20 rad/s: $X_C = \dfrac{1}{20\times100\times10^{-9}} = 500$ kΩ. The amplifier''s input is only about 2.5 kΩ. Practically nothing gets in.
+2. Fast, $10^6$: $X_C = 10\ \Omega$. Free way.
+3. Gain with the emitter bypassed: $-\dfrac{\beta R_C}{h_{ie}} = -\dfrac{150\times3}{3} = -150$.
 
-**Trap:** (C) uses $\beta \times 10$; the gain here is $\beta R_C / h_{ie}$, and $R_C = h_{ie}$, so it is just β.
+Only $-150B\sin10^6t$. Option **(D)**.
+
+```watchout
+The provisional key gives (B), with the slow part amplified in full. That overlooks the coupling capacitor, which blocks it. The portal keeps (D).
+```
+
+### Why not the others
+**(A)**, **(C)** have 1500, ten times too much.
+
+```remember
+**Coupling capacitor: DC and slow things stay outside.** Minus sign: the common emitter turns the wave over.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q11.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'apdcl-2023-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -11438,19 +12718,59 @@ Think of 100 electrons: $\alpha = 0.99$ → 99 against 1. $\alpha = 0.98$ → 98
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a transistor, α and β denote the common-emitter current amplification factor and the common-base current amplification factor. The relation between α and...', 'In a transistor, α and β denote the common-emitter current amplification factor and the common-base current amplification factor. The relation between α and β is
-', '**Note:** the paper has the names swapped: α is the **common-base** gain ($I_C/I_E$) and β the **common-emitter** gain ($I_C/I_B$).
+', '**Answer: (A) $\beta = \dfrac{\alpha}{1 - \alpha}$.**
 
-**Steps:** $I_E = I_C + I_B$. Divide by $I_C$: $\dfrac{1}{\alpha} = 1 + \dfrac{1}{\beta}$, which gives $\beta = \dfrac{\alpha}{1 - \alpha}$ **(A)** (and $\alpha = \dfrac{\beta}{1 + \beta}$).
+### The idea
+The emitter current is the whole, 1. The collector gets the part α. The base gets the small rest, $1-\alpha$. β asks: collector compared with base.
 
-**Check:** $\alpha = 0.99$ gives $\beta = 99$. ✓
+```formula
+$$\beta = \frac{I_C}{I_B} = \frac{\alpha}{1-\alpha}$$
+```
+
+### This question
+Option **(A)**.
+
+(The paper has the two names exchanged. In truth α belongs to common **base**, β to common **emitter**. The formula is right as it is always used.)
+
+### Why not the others
+Test with α = 0.99, β = 99:
+- **(B)** $\dfrac{99}{1-99}$: negative.
+- **(C)** $\dfrac{0.99}{1.99} = 0.5$. The trap: it needs a **minus**.
+- **(D)** negative.
+
+```remember
+**$\beta = \dfrac{\alpha}{1-\alpha}$, $\alpha = \dfrac{\beta}{1+\beta}$.** Not sure of the sign? Put in 0.99 and 99.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q89.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-89', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a transistor, α and β denote the common-emitter current amplification factor and the common-base current amplification factor. The relation between α and...'), stem_md = 'In a transistor, α and β denote the common-emitter current amplification factor and the common-base current amplification factor. The relation between α and β is
-', solution_md = '**Note:** the paper has the names swapped: α is the **common-base** gain ($I_C/I_E$) and β the **common-emitter** gain ($I_C/I_B$).
+', solution_md = '**Answer: (A) $\beta = \dfrac{\alpha}{1 - \alpha}$.**
 
-**Steps:** $I_E = I_C + I_B$. Divide by $I_C$: $\dfrac{1}{\alpha} = 1 + \dfrac{1}{\beta}$, which gives $\beta = \dfrac{\alpha}{1 - \alpha}$ **(A)** (and $\alpha = \dfrac{\beta}{1 + \beta}$).
+### The idea
+The emitter current is the whole, 1. The collector gets the part α. The base gets the small rest, $1-\alpha$. β asks: collector compared with base.
 
-**Check:** $\alpha = 0.99$ gives $\beta = 99$. ✓
+```formula
+$$\beta = \frac{I_C}{I_B} = \frac{\alpha}{1-\alpha}$$
+```
+
+### This question
+Option **(A)**.
+
+(The paper has the two names exchanged. In truth α belongs to common **base**, β to common **emitter**. The formula is right as it is always used.)
+
+### Why not the others
+Test with α = 0.99, β = 99:
+- **(B)** $\dfrac{99}{1-99}$: negative.
+- **(C)** $\dfrac{0.99}{1.99} = 0.5$. The trap: it needs a **minus**.
+- **(D)** negative.
+
+```remember
+**$\beta = \dfrac{\alpha}{1-\alpha}$, $\alpha = \dfrac{\beta}{1+\beta}$.** Not sure of the sign? Put in 0.99 and 99.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q89.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-89', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '89', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -11476,15 +12796,53 @@ Think of 100 electrons: $\alpha = 0.99$ → 99 against 1. $\alpha = 0.98$ → 98
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A transistor has a current gain of 0.99 in common base mode. Its current gain in common emitter mode is', 'A transistor has a current gain of 0.99 in common base mode. Its current gain in common emitter mode is
-', '**Idea:** $\beta = \dfrac{\alpha}{1 - \alpha}$.
+', '**Answer: (B) 99.**
 
-**Steps:** $\dfrac{0.99}{0.01} = 99$ **(B)**.
+### The idea
+Of 100 electrons that leave the emitter, 99 reach the collector: $\alpha = 0.99$. One gets lost in the base. So **one** in the base goes with **99** in the collector: $\beta = 99$.
+
+```formula
+$$\beta = \frac{\alpha}{1-\alpha} = \frac{0.99}{0.01} = 99$$
+```
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(D) 100** $= \dfrac{1}{1-\alpha} = \beta+1$: this is the gain of the common **collector**. The great trap.
+- **(A) 0.99** is α itself.
+- **(C)** no.
+
+```remember
+Do the sum with 100 electrons, no formula needed. **α = 0.98 → 49. α = 0.95 → 19. α = 0.995 → 199.** A tiny change in α makes a great one in β.
+```
+
+**Asked before (APSC):** Forest 2025 Q82.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-82', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A transistor has a current gain of 0.99 in common base mode. Its current gain in common emitter mode is'), stem_md = 'A transistor has a current gain of 0.99 in common base mode. Its current gain in common emitter mode is
-', solution_md = '**Idea:** $\beta = \dfrac{\alpha}{1 - \alpha}$.
+', solution_md = '**Answer: (B) 99.**
 
-**Steps:** $\dfrac{0.99}{0.01} = 99$ **(B)**.
+### The idea
+Of 100 electrons that leave the emitter, 99 reach the collector: $\alpha = 0.99$. One gets lost in the base. So **one** in the base goes with **99** in the collector: $\beta = 99$.
+
+```formula
+$$\beta = \frac{\alpha}{1-\alpha} = \frac{0.99}{0.01} = 99$$
+```
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(D) 100** $= \dfrac{1}{1-\alpha} = \beta+1$: this is the gain of the common **collector**. The great trap.
+- **(A) 0.99** is α itself.
+- **(C)** no.
+
+```remember
+Do the sum with 100 electrons, no formula needed. **α = 0.98 → 49. α = 0.95 → 19. α = 0.995 → 199.** A tiny change in α makes a great one in β.
+```
+
+**Asked before (APSC):** Forest 2025 Q82.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-82', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '82', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -11510,15 +12868,45 @@ Think of 100 electrons: $\alpha = 0.99$ → 99 against 1. $\alpha = 0.98$ → 98
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The threshold voltage of an $n$-channel MOSFET can be increased by', 'The threshold voltage of an $n$-channel MOSFET can be increased by
-', '**Idea:** to form the channel, the gate must first push away the holes of the p-type substrate. More doping means more charge to deplete before inversion.
+', '**Answer: (A) increasing the channel doping concentration.**
 
-**Steps:** heavier substrate (channel) doping raises the threshold voltage **(A)**. A thinner oxide raises the oxide capacitance and lowers $V_T$.
+### The idea
+In an n-channel MOSFET the silicon under the gate is **p-type**: full of holes. The gate must first drive these holes away and then pull in electrons. Only then is there a channel. The gate voltage needed for this is the threshold. More doping → more holes to drive away → **more** voltage.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B) less doping**: easier, so the threshold falls.
+- **(C) thinner oxide**: the gate is closer and has more power over the silicon, so the threshold falls too. The great trap.
+- **(D) shorter channel**: also a little lower.
+
+```remember
+$V_T$ up: **more doping, thicker oxide**, body made negative against the source. The voltage in chips becomes ever smaller, therefore the oxide ever thinner.
+```
+
+**Asked before (APSC):** Forest 2025 Q83.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'forest-2025-83', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The threshold voltage of an $n$-channel MOSFET can be increased by'), stem_md = 'The threshold voltage of an $n$-channel MOSFET can be increased by
-', solution_md = '**Idea:** to form the channel, the gate must first push away the holes of the p-type substrate. More doping means more charge to deplete before inversion.
+', solution_md = '**Answer: (A) increasing the channel doping concentration.**
 
-**Steps:** heavier substrate (channel) doping raises the threshold voltage **(A)**. A thinner oxide raises the oxide capacitance and lowers $V_T$.
+### The idea
+In an n-channel MOSFET the silicon under the gate is **p-type**: full of holes. The gate must first drive these holes away and then pull in electrons. Only then is there a channel. The gate voltage needed for this is the threshold. More doping → more holes to drive away → **more** voltage.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B) less doping**: easier, so the threshold falls.
+- **(C) thinner oxide**: the gate is closer and has more power over the silicon, so the threshold falls too. The great trap.
+- **(D) shorter channel**: also a little lower.
+
+```remember
+$V_T$ up: **more doping, thicker oxide**, body made negative against the source. The voltage in chips becomes ever smaller, therefore the oxide ever thinner.
+```
+
+**Asked before (APSC):** Forest 2025 Q83.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'forest-2025-83', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '83', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -11544,19 +12932,53 @@ Think of 100 electrons: $\alpha = 0.99$ → 99 against 1. $\alpha = 0.98$ → 98
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'An amplifier has an open-loop gain of 1000. This gain varies by ±100 and feedback is introduced to ensure that the voltage gain varies by not more than...', 'An amplifier has an open-loop gain of 1000. This gain varies by ±100 and feedback is introduced to ensure that the voltage gain varies by not more than ±0.1%. The gain with feedback $A_F$ will be
-', '**Idea:** negative feedback divides the fractional change of gain by $(1 + A\beta)$, and also divides the gain itself by $(1 + A\beta)$.
+', '**Answer: (B) 10.**
 
-**Steps:**
-1. Open-loop change $= 100/1000 = 10\%$; it must fall to 0.1%, so $1 + A\beta = 100$.
-2. $A_F = \dfrac{1000}{100} = 10$ **(B)**.
+### The idea
+Negative feedback is a trade: you give away gain and get **steadiness**. Both by the same factor. Want a hundred times steadier? Pay with a hundredth of the gain.
+
+```formula
+$$\frac{\Delta A_F}{A_F} = \frac{1}{1+A\beta}\cdot\frac{\Delta A}{A},\qquad A_F = \frac{A}{1+A\beta}$$
+```
+
+### This question, step by step
+1. Wobble before: $\dfrac{100}{1000} = 10\%$. Wanted: 0.1%.
+2. Factor: $\dfrac{10}{0.1} = 100$
+3. Gain: $\dfrac{1000}{100} = 10$. Option **(B)**.
+
+### Why not the others
+The others would need the factors 200, 67 and 50. The trap is to take ±100 as 100%: it is 100 **out of 1000**.
+
+```remember
+**Everything is changed by $1+A\beta$:** gain ÷, wobble ÷, distortion ÷, bandwidth ×.
+```
+
+**Asked before (APSC):** Forest 2025 Q86.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'forest-2025-86', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An amplifier has an open-loop gain of 1000. This gain varies by ±100 and feedback is introduced to ensure that the voltage gain varies by not more than...'), stem_md = 'An amplifier has an open-loop gain of 1000. This gain varies by ±100 and feedback is introduced to ensure that the voltage gain varies by not more than ±0.1%. The gain with feedback $A_F$ will be
-', solution_md = '**Idea:** negative feedback divides the fractional change of gain by $(1 + A\beta)$, and also divides the gain itself by $(1 + A\beta)$.
+', solution_md = '**Answer: (B) 10.**
 
-**Steps:**
-1. Open-loop change $= 100/1000 = 10\%$; it must fall to 0.1%, so $1 + A\beta = 100$.
-2. $A_F = \dfrac{1000}{100} = 10$ **(B)**.
+### The idea
+Negative feedback is a trade: you give away gain and get **steadiness**. Both by the same factor. Want a hundred times steadier? Pay with a hundredth of the gain.
+
+```formula
+$$\frac{\Delta A_F}{A_F} = \frac{1}{1+A\beta}\cdot\frac{\Delta A}{A},\qquad A_F = \frac{A}{1+A\beta}$$
+```
+
+### This question, step by step
+1. Wobble before: $\dfrac{100}{1000} = 10\%$. Wanted: 0.1%.
+2. Factor: $\dfrac{10}{0.1} = 100$
+3. Gain: $\dfrac{1000}{100} = 10$. Option **(B)**.
+
+### Why not the others
+The others would need the factors 200, 67 and 50. The trap is to take ±100 as 100%: it is 100 **out of 1000**.
+
+```remember
+**Everything is changed by $1+A\beta$:** gain ÷, wobble ÷, distortion ÷, bandwidth ×.
+```
+
+**Asked before (APSC):** Forest 2025 Q86.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'forest-2025-86', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '86', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -11582,15 +13004,47 @@ Think of 100 electrons: $\alpha = 0.99$ → 99 against 1. $\alpha = 0.98$ → 98
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The FET transistor is much more ideal amplifier than BJT', 'The FET transistor is much more ideal amplifier than BJT
-', '**Idea:** an ideal voltage amplifier draws no input current. A FET''s gate draws almost none, so its input resistance is almost infinite.
+', '**Answer: (B) at low frequencies.**
 
-**Steps:** that holds at low frequencies; at high frequencies the gate capacitances lower the input impedance. So the FET is the more ideal amplifier at low frequencies **(B)**.
+### The idea
+An ideal amplifier only **looks** at the input voltage and takes no current. The FET''s gate is like a door that is shut: it takes practically nothing. A BJT always needs some base current. So the FET is nearer to the ideal.
+
+But the gate is also a small **capacitor**. At high frequency a capacitor lets current pass, and the fine advantage is gone.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) high frequencies**: just there the gate capacitance hurts.
+- **(C) both** is the great trap: one thinks only of the *high input resistance*, and that is true only at low frequency.
+
+```remember
+**FET: high input resistance, low noise, voltage-controlled. BJT: more gain, current-controlled.** Input resistance: FET over 100 MΩ, BJT about 1 to 3 kΩ.
+```
+
+**Asked before (APSC):** Forest 2025 Q90.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'forest-2025-90', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The FET transistor is much more ideal amplifier than BJT'), stem_md = 'The FET transistor is much more ideal amplifier than BJT
-', solution_md = '**Idea:** an ideal voltage amplifier draws no input current. A FET''s gate draws almost none, so its input resistance is almost infinite.
+', solution_md = '**Answer: (B) at low frequencies.**
 
-**Steps:** that holds at low frequencies; at high frequencies the gate capacitances lower the input impedance. So the FET is the more ideal amplifier at low frequencies **(B)**.
+### The idea
+An ideal amplifier only **looks** at the input voltage and takes no current. The FET''s gate is like a door that is shut: it takes practically nothing. A BJT always needs some base current. So the FET is nearer to the ideal.
+
+But the gate is also a small **capacitor**. At high frequency a capacitor lets current pass, and the fine advantage is gone.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) high frequencies**: just there the gate capacitance hurts.
+- **(C) both** is the great trap: one thinks only of the *high input resistance*, and that is true only at low frequency.
+
+```remember
+**FET: high input resistance, low noise, voltage-controlled. BJT: more gain, current-controlled.** Input resistance: FET over 100 MΩ, BJT about 1 to 3 kΩ.
+```
+
+**Asked before (APSC):** Forest 2025 Q90.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'forest-2025-90', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '90', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -11616,15 +13070,43 @@ Think of 100 electrons: $\alpha = 0.99$ → 99 against 1. $\alpha = 0.98$ → 98
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following specifications is not correct for a common-collector amplifier?', 'Which of the following specifications is **not** correct for a common-collector amplifier?
-', '**Idea:** the common-collector stage is the emitter follower: the emitter follows the base.
+', '**Answer: (C) High voltage gain.**
 
-**Steps:** its voltage gain is just under 1, so "high voltage gain" is wrong **(C)**. It does have high input impedance, low output impedance and high current gain ($\beta + 1$).
+### The idea
+The common-collector stage has another name: **emitter follower**. The emitter follows the base like a shadow, always 0.7 V below. So the output moves just as much as the input: voltage gain nearly **1**. What it does give is strength: much current, from a source that can give little.
+
+### This question
+*Not* correct: option **(C)**.
+
+### Why not the others
+All three are true of it: **(A)** high input impedance, **(B)** low output impedance, **(D)** current gain $\beta+1$. The trap is only the word **not**.
+
+```remember
+**Common emitter:** voltage and current gain high. **Common base:** current gain below 1. **Common collector:** voltage gain below 1.
+Use: **buffer** between a weak source and a heavy load.
+```
+
+**Asked before (APSC):** EI / PED 2024 Q66.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-66', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following specifications is not correct for a common-collector amplifier?'), stem_md = 'Which of the following specifications is **not** correct for a common-collector amplifier?
-', solution_md = '**Idea:** the common-collector stage is the emitter follower: the emitter follows the base.
+', solution_md = '**Answer: (C) High voltage gain.**
 
-**Steps:** its voltage gain is just under 1, so "high voltage gain" is wrong **(C)**. It does have high input impedance, low output impedance and high current gain ($\beta + 1$).
+### The idea
+The common-collector stage has another name: **emitter follower**. The emitter follows the base like a shadow, always 0.7 V below. So the output moves just as much as the input: voltage gain nearly **1**. What it does give is strength: much current, from a source that can give little.
+
+### This question
+*Not* correct: option **(C)**.
+
+### Why not the others
+All three are true of it: **(A)** high input impedance, **(B)** low output impedance, **(D)** current gain $\beta+1$. The trap is only the word **not**.
+
+```remember
+**Common emitter:** voltage and current gain high. **Common base:** current gain below 1. **Common collector:** voltage gain below 1.
+Use: **buffer** between a weak source and a heavy load.
+```
+
+**Asked before (APSC):** EI / PED 2024 Q66.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-66', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '66', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -11694,15 +13176,43 @@ Think of 100 electrons: $\alpha = 0.99$ → 99 against 1. $\alpha = 0.98$ → 98
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The total gain of a multistage amplifier is less than the product of the gains of individual stages due to', 'The total gain of a multistage amplifier is less than the product of the gains of individual stages due to
-', '**Idea:** each stage''s gain is quoted on its own (unloaded). In the chain, the next stage''s input resistance appears in parallel with the previous stage''s load.
+', '**Answer: (B) loading effect of the next stage.**
 
-**Steps:** that loading lowers each stage''s gain, so the total is less than the product of the separate gains **(B)**.
+### The idea
+Measure each stage alone: gain 100 each. Two in a row: 10,000? No, less. The next stage draws current from the first, for its input resistance is not endless. It lies beside the collector resistor and makes it smaller. Smaller load → smaller gain.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) power loss in the coupling** is the near trap. There is a little loss at low frequency, but it is not the reason in the normal range.
+- **(C)**, **(D)** many parts alone lower nothing.
+
+```remember
+Cure: put an **emitter follower** (high input resistance) between the stages. In dB the gains **add**, but only the *loaded* ones. The last stage needs no such correction from a next one.
+```
+
+**Asked before (APSC):** EI / PED 2024 Q73.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-73', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The total gain of a multistage amplifier is less than the product of the gains of individual stages due to'), stem_md = 'The total gain of a multistage amplifier is less than the product of the gains of individual stages due to
-', solution_md = '**Idea:** each stage''s gain is quoted on its own (unloaded). In the chain, the next stage''s input resistance appears in parallel with the previous stage''s load.
+', solution_md = '**Answer: (B) loading effect of the next stage.**
 
-**Steps:** that loading lowers each stage''s gain, so the total is less than the product of the separate gains **(B)**.
+### The idea
+Measure each stage alone: gain 100 each. Two in a row: 10,000? No, less. The next stage draws current from the first, for its input resistance is not endless. It lies beside the collector resistor and makes it smaller. Smaller load → smaller gain.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) power loss in the coupling** is the near trap. There is a little loss at low frequency, but it is not the reason in the normal range.
+- **(C)**, **(D)** many parts alone lower nothing.
+
+```remember
+Cure: put an **emitter follower** (high input resistance) between the stages. In dB the gains **add**, but only the *loaded* ones. The last stage needs no such correction from a next one.
+```
+
+**Asked before (APSC):** EI / PED 2024 Q73.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-73', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '73', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -12927,27 +14437,51 @@ a multiple of $Q$ (absolute value in Coulombs, rounded off to the nearest intege
     VALUES (subj, tid, 'THEORY', 'The circuit shown below is an example of', 'The circuit shown below is an example of
 
 ![Inverting op-amp: R1 at the input, R2 and C in parallel in the feedback path](fig:q-apdcl2023-9)
-', '**Idea:** an inverting amplifier''s gain is $-Z_f / R_1$. Here $Z_f$ is $R_2$ in parallel with $C$.
+', '**Answer: (A) low-pass filter.**
 
-**Steps:**
-1. At low frequency the capacitor is an open circuit: $Z_f = R_2$, gain $= -R_2/R_1$.
-2. At high frequency the capacitor is a short: $Z_f \to 0$, gain $\to 0$.
-3. Low frequencies pass and high ones are cut: a **low-pass filter (A)**, with corner $f_c = \dfrac{1}{2\pi R_2C}$.
+### The idea
+Ask at the two ends: what does the circuit do with very slow and with very fast signals? The capacitor lies in the **feedback**, beside $R_2$.
+- Slow: the capacitor is a gap. Gain $-\dfrac{R_2}{R_1}$. It passes.
+- Fast: the capacitor is a wire. Feedback resistance zero, gain **zero**. Blocked.
 
-**Trap:** a capacitor in the **input** path (in series with $R_1$) would make it high-pass. Look at where the capacitor sits.
+### This question
+Slow passes, fast does not. Option **(A)**.
+
+### Why not the others
+- **(C) high-pass** has the capacitor in the **input** path, in series with $R_1$. The great trap.
+- **(B) band-pass** has one in each place.
+- **(D) notch**: a more complicated net.
+
+```remember
+**C in the feedback → low-pass. C at the input → high-pass.** Corner: $\omega = \dfrac{1}{R_2C}$. Without $R_2$ it would be the integrator.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q9.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The circuit shown below is an example of'), stem_md = 'The circuit shown below is an example of
 
 ![Inverting op-amp: R1 at the input, R2 and C in parallel in the feedback path](fig:q-apdcl2023-9)
-', solution_md = '**Idea:** an inverting amplifier''s gain is $-Z_f / R_1$. Here $Z_f$ is $R_2$ in parallel with $C$.
+', solution_md = '**Answer: (A) low-pass filter.**
 
-**Steps:**
-1. At low frequency the capacitor is an open circuit: $Z_f = R_2$, gain $= -R_2/R_1$.
-2. At high frequency the capacitor is a short: $Z_f \to 0$, gain $\to 0$.
-3. Low frequencies pass and high ones are cut: a **low-pass filter (A)**, with corner $f_c = \dfrac{1}{2\pi R_2C}$.
+### The idea
+Ask at the two ends: what does the circuit do with very slow and with very fast signals? The capacitor lies in the **feedback**, beside $R_2$.
+- Slow: the capacitor is a gap. Gain $-\dfrac{R_2}{R_1}$. It passes.
+- Fast: the capacitor is a wire. Feedback resistance zero, gain **zero**. Blocked.
 
-**Trap:** a capacitor in the **input** path (in series with $R_1$) would make it high-pass. Look at where the capacitor sits.
+### This question
+Slow passes, fast does not. Option **(A)**.
+
+### Why not the others
+- **(C) high-pass** has the capacitor in the **input** path, in series with $R_1$. The great trap.
+- **(B) band-pass** has one in each place.
+- **(D) notch**: a more complicated net.
+
+```remember
+**C in the feedback → low-pass. C at the input → high-pass.** Corner: $\omega = \dfrac{1}{R_2C}$. Without $R_2$ it would be the integrator.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q9.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -13016,15 +14550,53 @@ a multiple of $Q$ (absolute value in Coulombs, rounded off to the nearest intege
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'If the feedback network is purely resistive, then negative feedback is introduced as feedback voltage $Vf$ and output voltage $Vo$ are in phase, and such...', 'If the feedback network is purely resistive, then negative feedback is introduced as feedback voltage $V_f$ and output voltage $V_o$ are in phase, and such amplifier is called
-', '**Idea:** in a non-inverting amplifier the output is in phase with the input, and a resistive divider feeds back a part of $V_o$, in phase with it, to the inverting input.
+', '**Answer: (C) non-inverting amplifier.**
 
-**Steps:** that is the non-inverting amplifier **(C)**.
+### The idea
+The clumsy sentence says: the output is brought back by resistors, and the part brought back is **in phase** with the output. In the non-inverting amplifier the signal goes to the + input, and a divider of two resistors brings a part of the output to the − input. Input, output and feedback all rise and fall together.
+
+```formula
+$$A = 1+\frac{R_f}{R_1}$$
+```
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(B) inverting**: the output is turned over against the input. The near trap: it also has only resistors.
+- **(A) summing**: an inverting one with several inputs.
+- **(D) integrator**: has a **capacitor**, so not *purely resistive*.
+
+```remember
+**Non-inverting: gain $1+\frac{R_f}{R_1}$, always at least 1, input resistance very high. Inverting: $-\frac{R_f}{R_1}$, input resistance only $R_1$.**
+```
+
+**Asked before (APSC):** Forest 2025 Q87.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-87', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If the feedback network is purely resistive, then negative feedback is introduced as feedback voltage $Vf$ and output voltage $Vo$ are in phase, and such...'), stem_md = 'If the feedback network is purely resistive, then negative feedback is introduced as feedback voltage $V_f$ and output voltage $V_o$ are in phase, and such amplifier is called
-', solution_md = '**Idea:** in a non-inverting amplifier the output is in phase with the input, and a resistive divider feeds back a part of $V_o$, in phase with it, to the inverting input.
+', solution_md = '**Answer: (C) non-inverting amplifier.**
 
-**Steps:** that is the non-inverting amplifier **(C)**.
+### The idea
+The clumsy sentence says: the output is brought back by resistors, and the part brought back is **in phase** with the output. In the non-inverting amplifier the signal goes to the + input, and a divider of two resistors brings a part of the output to the − input. Input, output and feedback all rise and fall together.
+
+```formula
+$$A = 1+\frac{R_f}{R_1}$$
+```
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(B) inverting**: the output is turned over against the input. The near trap: it also has only resistors.
+- **(A) summing**: an inverting one with several inputs.
+- **(D) integrator**: has a **capacitor**, so not *purely resistive*.
+
+```remember
+**Non-inverting: gain $1+\frac{R_f}{R_1}$, always at least 1, input resistance very high. Inverting: $-\frac{R_f}{R_1}$, input resistance only $R_1$.**
+```
+
+**Asked before (APSC):** Forest 2025 Q87.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-87', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '87', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -13052,23 +14624,51 @@ a multiple of $Q$ (absolute value in Coulombs, rounded off to the nearest intege
     VALUES (subj, tid, 'NUMERICAL', 'An ideal OP-AMP is shown in the figure below. The current $I$ through the 1 kΩ resistor is (Figure in words: a 2 mA current source (arrow up, from ground)...', 'An ideal OP-AMP is shown in the figure below. The current $I$ through the 1 kΩ resistor is
 
 *(Figure in words: a 2 mA current source (arrow up, from ground) feeds the inverting input through 1 kΩ; the non-inverting input is grounded. The output goes through 1 kΩ (carrying $I$ away from the op-amp) to node X; 2 kΩ goes from X to ground, and a 1 kΩ feedback resistor goes from X back to the inverting input.)*
-', '**Idea:** the inverting input is a virtual ground and draws no current, so all of the 2 mA goes on through the feedback resistor to node X.
+', '**Answer: (C) −3 mA.**
 
-**Steps:**
-1. $V_X = 0 - 2\ \text{mA} \times 1\ \text{k}\Omega = -2$ V.
-2. Current down the 2 kΩ: $-2/2 = -1$ mA.
-3. KCL at X: $I + 2 = -1$, so $I = -3$ mA **(C)**.
+### The idea
+Two golden rules of the op-amp: no current goes **into** its inputs, and the − input stands at the same height as the + input, here **0 V**. So the 2 mA that arrive cannot get in. They go on through the feedback resistor.
+
+### This question, step by step
+1. 2 mA through 1 kΩ from 0 V to X: $V_X = -2$ V
+2. In the 2 kΩ (X to ground): $\dfrac{-2}{2} = -1$ mA downward, so 1 mA comes **up**
+3. Into X come 2 mA (feedback) + 1 mA (from ground) = 3 mA. All must go off through the last 1 kΩ **into** the op-amp.
+4. $I$ is counted as going **out**: $-3$ mA. Option **(C)**.
+
+### Why not the others
+- **(B) −2** forgets the 2 kΩ. The great trap.
+- **(D) −1** forgets the 2 mA. **(A)** a slip.
+
+```remember
+**Virtual ground, no input current, then KCL.** The 1 kΩ in front of the input does nothing: a current source is the boss.
+```
+
+**Asked before (APSC):** Forest 2025 Q91.
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'forest-2025-91', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An ideal OP-AMP is shown in the figure below. The current $I$ through the 1 kΩ resistor is (Figure in words: a 2 mA current source (arrow up, from ground)...'), stem_md = 'An ideal OP-AMP is shown in the figure below. The current $I$ through the 1 kΩ resistor is
 
 *(Figure in words: a 2 mA current source (arrow up, from ground) feeds the inverting input through 1 kΩ; the non-inverting input is grounded. The output goes through 1 kΩ (carrying $I$ away from the op-amp) to node X; 2 kΩ goes from X to ground, and a 1 kΩ feedback resistor goes from X back to the inverting input.)*
-', solution_md = '**Idea:** the inverting input is a virtual ground and draws no current, so all of the 2 mA goes on through the feedback resistor to node X.
+', solution_md = '**Answer: (C) −3 mA.**
 
-**Steps:**
-1. $V_X = 0 - 2\ \text{mA} \times 1\ \text{k}\Omega = -2$ V.
-2. Current down the 2 kΩ: $-2/2 = -1$ mA.
-3. KCL at X: $I + 2 = -1$, so $I = -3$ mA **(C)**.
+### The idea
+Two golden rules of the op-amp: no current goes **into** its inputs, and the − input stands at the same height as the + input, here **0 V**. So the 2 mA that arrive cannot get in. They go on through the feedback resistor.
+
+### This question, step by step
+1. 2 mA through 1 kΩ from 0 V to X: $V_X = -2$ V
+2. In the 2 kΩ (X to ground): $\dfrac{-2}{2} = -1$ mA downward, so 1 mA comes **up**
+3. Into X come 2 mA (feedback) + 1 mA (from ground) = 3 mA. All must go off through the last 1 kΩ **into** the op-amp.
+4. $I$ is counted as going **out**: $-3$ mA. Option **(C)**.
+
+### Why not the others
+- **(B) −2** forgets the 2 kΩ. The great trap.
+- **(D) −1** forgets the 2 mA. **(A)** a slip.
+
+```remember
+**Virtual ground, no input current, then KCL.** The 1 kΩ in front of the input does nothing: a current source is the boss.
+```
+
+**Asked before (APSC):** Forest 2025 Q91.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'forest-2025-91', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '91', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -13096,17 +14696,47 @@ a multiple of $Q$ (absolute value in Coulombs, rounded off to the nearest intege
     VALUES (subj, tid, 'THEORY', 'The circuit shown in Fig. 8 below is a (Figure in words: $V{in}$ goes through two resistors in series to the + input of an op-amp wired as a voltage...', 'The circuit shown in Fig. 8 below is a
 
 *(Figure in words: $V_{in}$ goes through two resistors in series to the + input of an op-amp wired as a voltage follower. A capacitor goes from the + input to ground, and another capacitor goes from the junction of the two resistors back to the output.)*
-', '**Idea:** this is the Sallen-Key active filter. Look at where the R''s and C''s sit.
+', '**Answer: (A) low-pass filter.**
 
-**Steps:** the resistors are in the signal path and the capacitors go to ground and to the output. At high frequencies the capacitors short the signal away, at low frequencies they are open and the signal passes: a (second-order) low-pass filter **(A)**. Swapping the R''s and C''s would give a high-pass filter.
+### The idea
+Look at what stands **in** the way and what leads **off** the way. In the way: two resistors. Off the way: a capacitor to ground. Fast signals take the capacitor and are lost in the ground. Slow ones do not see it and arrive.
+
+### This question
+Option **(A)**. It is the *Sallen-Key* circuit, of second order.
+
+### Why not the others
+- **(B) high-pass**: exchange all $R$ and $C$: capacitors in the way, resistors to ground.
+- **(C)**, **(D)** need both kinds.
+- The trap is the second capacitor, which goes to the output. It only makes the corner sharper, the kind of filter stays.
+
+```remember
+**R in the way, C to ground: low-pass. C in the way, R to ground: high-pass.** Two capacitors: 2nd order, −40 dB per decade.
+```
+
+**Asked before (APSC):** EI / PED 2024 Q68.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-68', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The circuit shown in Fig. 8 below is a (Figure in words: $V{in}$ goes through two resistors in series to the + input of an op-amp wired as a voltage...'), stem_md = 'The circuit shown in Fig. 8 below is a
 
 *(Figure in words: $V_{in}$ goes through two resistors in series to the + input of an op-amp wired as a voltage follower. A capacitor goes from the + input to ground, and another capacitor goes from the junction of the two resistors back to the output.)*
-', solution_md = '**Idea:** this is the Sallen-Key active filter. Look at where the R''s and C''s sit.
+', solution_md = '**Answer: (A) low-pass filter.**
 
-**Steps:** the resistors are in the signal path and the capacitors go to ground and to the output. At high frequencies the capacitors short the signal away, at low frequencies they are open and the signal passes: a (second-order) low-pass filter **(A)**. Swapping the R''s and C''s would give a high-pass filter.
+### The idea
+Look at what stands **in** the way and what leads **off** the way. In the way: two resistors. Off the way: a capacitor to ground. Fast signals take the capacitor and are lost in the ground. Slow ones do not see it and arrive.
+
+### This question
+Option **(A)**. It is the *Sallen-Key* circuit, of second order.
+
+### Why not the others
+- **(B) high-pass**: exchange all $R$ and $C$: capacitors in the way, resistors to ground.
+- **(C)**, **(D)** need both kinds.
+- The trap is the second capacitor, which goes to the output. It only makes the corner sharper, the kind of filter stays.
+
+```remember
+**R in the way, C to ground: low-pass. C in the way, R to ground: high-pass.** Two capacitors: 2nd order, −40 dB per decade.
+```
+
+**Asked before (APSC):** EI / PED 2024 Q68.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-68', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '68', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
