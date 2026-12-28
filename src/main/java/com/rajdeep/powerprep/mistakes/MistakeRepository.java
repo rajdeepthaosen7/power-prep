@@ -3,7 +3,7 @@ package com.rajdeep.powerprep.mistakes;
 import java.util.List;
 
 public interface MistakeRepository {
-    /** Every question the user answered wrong at least once: open ones first, then the latest wrong first. */
+    /** Every question that was ever wrong, unsure or left blank in a mock: Level 1, Level 2, cleared; in each the last two electrical mocks and APSC papers first. */
     List<MistakeRow> log(long userId);
     /** Every question the user answered, latest answer first (at most {@code limit}). */
     List<MistakeRow> attempted(long userId, int limit);

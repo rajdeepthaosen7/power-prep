@@ -1,0 +1,12 @@
+title: "Going over a mock: revisited ticks, Reattempt, tags, and two levels of mistakes"
+lines:
+  - "On a mock result, each question has a Revisited tick with a count, and a Reattempt switch hides the old answers so you can solve again. The mock score stays the same."
+  - "Easy questions you left out are tagged by themselves, and you can tag any question Not studied. One filter shows them."
+  - "Mistakes has Level 1 and Level 2. Wrong, guessed and left-out questions start in Level 1, move to Level 2 when right, and are cleared when right again on a later day."
+links:
+  - page: /mistakes
+    label: Mistakes
+  - page: /tests
+    label: Mocks
+prs: [168]
+web_prs: [97]

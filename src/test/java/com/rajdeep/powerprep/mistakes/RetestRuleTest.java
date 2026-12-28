@@ -16,4 +16,12 @@ class RetestRuleTest {
     void neverOpenWithoutABadAnswer() {
         assertThat(RetestRule.isOpen(false, 0)).isFalse();
     }
+
+    @Test
+    void twoLevelsThenCleared() {
+        assertThat(RetestRule.level(null)).isNull();        // never wrong, unsure or left blank
+        assertThat(RetestRule.level(0L)).isEqualTo(1);
+        assertThat(RetestRule.level(1L)).isEqualTo(2);
+        assertThat(RetestRule.level(2L)).isNull();
+    }
 }

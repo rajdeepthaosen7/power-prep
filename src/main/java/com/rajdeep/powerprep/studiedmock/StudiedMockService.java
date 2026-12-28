@@ -101,6 +101,21 @@ public class StudiedMockService {
     }
 
     /**
+     * One level of the mistakes as a set (owner, 27 Dec 2026): Level 1, or what is open today of Level 2 (a question opens there the
+     * day after it was right). {@code subject} and {@code attemptId}: only those of one subject or of one finished test.
+     */
+    @Transactional
+    public StartedTest startLevel(long userId, int level, String subject, Long attemptId, Integer length, String mode, String style) {
+        if (level != 1 && level != 2) throw new BadRequestException("level must be 1 or 2");
+        int n = length == null ? SPRINT_MAX : length;
+        if (n < 1 || n > SPRINT_MAX) throw new BadRequestException("length must be 1 to " + SPRINT_MAX);
+        List<Integer> ids = repo.pickLevel(userId, level, subject == null || subject.isBlank() ? null : subject, attemptId, n);
+        if (ids.isEmpty()) throw new BadRequestException("Nothing to solve in Level " + level + " today.");
+        return startOwn(userId, "level", List.of(new Section(null, ids)), "Level " + level + " mistakes (" + ids.size() + " Q)",
+            level == 1 ? "Wrong, guessed or left blank. Right and sure moves a question to Level 2." : "Right once already. Right and sure again clears a question.", mode, style);
+    }
+
+    /**
      * The mistakes of one submitted test again (owner, 25 Dec 2026: "then also solve the mistakes I have done"): what was
      * wrong or left blank, in the test's order. One set per attempt, so pressing it again carries on or repeats the same set.
      */

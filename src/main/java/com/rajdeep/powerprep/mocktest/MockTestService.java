@@ -192,17 +192,20 @@ public class MockTestService {
     }
 
     public TestResult result(long userId, long attemptId) {
-        TestAttemptRow a = ownAttempt(attemptId, userId);
-        if (!a.isSubmitted()) throw new ConflictException("this test is not submitted yet");
+        TestAttemptRow a = submittedAttempt(attemptId, userId);
         List<TestResult.QuestionRow> rows = tests.resultQuestions(attemptId, a.testId());
         List<Integer> ids = rows.stream().map(TestResult.QuestionRow::id).toList();
         Map<Integer, AskedQuestion> asked = asked(a.testId(), a.testStyle(), tests.questionsOf(a.testId()));
         Map<Integer, List<SourceView>> sources = bank.sources(ids);
         Map<Integer, TopicLink> links = bank.topicLinks(ids);
+        Map<Integer, Revisit> revisits = tests.revisits(attemptId);
+        Map<Integer, MistakeLevel> levels = tests.levels(userId, a.testId());
+        Set<Integer> notStudied = tests.notStudied(userId, a.testId());
         List<TestResult.Question> questions = rows.stream().map(q -> {
             AskedQuestion aq = asked.get(q.id());
             return new TestResult.Question(q, aq.askedAs().name(), aq.options().stream().map(OptionView::of).toList(),
-                aq.key().correctLabels().stream().sorted().toList(), sources.getOrDefault(q.id(), List.of()), links.get(q.id()));
+                aq.key().correctLabels().stream().sorted().toList(), sources.getOrDefault(q.id(), List.of()), links.get(q.id()),
+                revisits.getOrDefault(q.id(), Revisit.NONE), levels.get(q.id()), notStudied.contains(q.id()));
         }).toList();
         int nCorrect = a.nCorrect() == null ? 0 : a.nCorrect(), nWrong = a.nWrong() == null ? 0 : a.nWrong();
         TestMeta test = publishedTest(a.testId(), userId);
@@ -213,7 +216,62 @@ public class MockTestService {
             tests.history(userId, a.testId()));
     }
 
+    /**
+     * A question of a finished test solved again on its result page. Saved as a revision try of its own, outside the test, so the
+     * test's score and answers stay as they were, while the retest list and the next mocks see it like any other try. Asked and
+     * graded the way the test asked it (an APSC-style test asks a numerical question with options).
+     */
+    @Transactional
+    public Reattempt reattempt(long userId, long attemptId, Answer a) {
+        TestAttemptRow attempt = submittedAttempt(attemptId, userId);
+        AskedQuestion asked = askedIn(attempt, a.questionId());
+        GivenAnswer given = a.given();
+        if (isBlank(asked, given)) throw new BadRequestException("choose an option or type a number first");
+        boolean right = grade(asked, given);
+        SelfMark mark = SelfMark.parseOrNull(a.selfMark());
+        recorder.record(new NewAttempt(userId, a.questionId(), labelsOf(asked, given), natOf(asked, given), right, a.timeMs(),
+            AttemptMode.REVISION, null, mark));
+        return new Reattempt(prepared(asked, new MockTestRepository.AnsweredRow(a.questionId(), labelsOf(asked, given),
+            natOf(asked, given), right, mark == null ? null : mark.name())), revisit(attemptId, a.questionId()),
+            tests.levels(userId, attempt.testId()).get(a.questionId()));
+    }
+
+    /** on: the solution was read, one more revisit; off: takes the tick off. Returns the new count. */
+    @Transactional
+    public Revisit markRevisit(long userId, long attemptId, int questionId, boolean on) {
+        checkIn(submittedAttempt(attemptId, userId), questionId);
+        if (on) tests.addRead(attemptId, questionId); else tests.clearRevisits(attemptId, questionId);
+        return revisit(attemptId, questionId);
+    }
+
+    /** The user's tag "Not studied" on a question of a finished test. */
+    @Transactional
+    public void tagNotStudied(long userId, long attemptId, int questionId, boolean on) {
+        checkIn(submittedAttempt(attemptId, userId), questionId);
+        tests.setNotStudied(userId, questionId, on);
+    }
+
     // ------------------------------------------------------------------ helpers
+
+    private void checkIn(TestAttemptRow attempt, int questionId) {
+        if (!tests.questionIds(attempt.testId()).contains(questionId)) throw new NotFoundException("question not in this test");
+    }
+
+    private Revisit revisit(long attemptId, int questionId) {
+        return tests.revisits(attemptId).getOrDefault(questionId, Revisit.NONE);
+    }
+
+    private TestAttemptRow submittedAttempt(long attemptId, long userId) {
+        TestAttemptRow attempt = ownAttempt(attemptId, userId);
+        if (!attempt.isSubmitted()) throw new ConflictException("this test is not submitted yet");
+        return attempt;
+    }
+
+    private AskedQuestion askedIn(TestAttemptRow attempt, int questionId) {
+        AskedQuestion q = asked(attempt.testId(), attempt.testStyle(), tests.questionsOf(attempt.testId())).get(questionId);
+        if (q == null) throw new NotFoundException("question not in this test");
+        return q;
+    }
 
     private void saveComments(long attemptId, List<Answer> answers, Set<Integer> questionsOfTest) {
         Map<Integer, String> comments = new LinkedHashMap<>();

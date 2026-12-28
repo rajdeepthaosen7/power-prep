@@ -55,7 +55,7 @@ class JdbcTodayRepository implements TodayRepository {
                 SELECT cp.*, c.slug AS chapter_slug, c.name AS chapter_name, c.sort_order AS chapter_sort,
                        s.slug AS subject_slug, s.name AS subject_name,
                        (SELECT t.slug FROM topic t WHERE t.chapter_id = c.id AND t.slug LIKE '%-chapter-summary' LIMIT 1) AS summary_topic,
-                       (SELECT count(*) FROM retest_state rs JOIN question q ON q.id = rs.question_id JOIN topic t ON t.id = q.topic_id
+                       (SELECT count(*) FROM mistake_state rs JOIN question q ON q.id = rs.question_id JOIN topic t ON t.id = q.topic_id
                          WHERE t.chapter_id = c.id AND rs.user_id = cp.user_id AND q.stem_md IS NOT NULL
                            AND rs.sure_days < :clear) AS open_mistakes
                 FROM chapter_progress cp JOIN chapter c ON c.id = cp.chapter_id JOIN subject s ON s.id = c.subject_id
@@ -69,7 +69,7 @@ class JdbcTodayRepository implements TodayRepository {
                 SELECT count(*) AS open,
                        count(*) FILTER (WHERE mn.reason IS NULL AND EXISTS (SELECT 1 FROM attempt w WHERE w.user_id = :uid
                                          AND w.question_id = rs.question_id AND w.is_correct = FALSE)) AS untagged
-                FROM retest_state rs JOIN question q ON q.id = rs.question_id AND q.stem_md IS NOT NULL
+                FROM mistake_state rs JOIN question q ON q.id = rs.question_id AND q.stem_md IS NOT NULL
                 LEFT JOIN mistake_note mn ON mn.user_id = :uid AND mn.question_id = rs.question_id
                 WHERE rs.user_id = :uid AND rs.sure_days < :clear   -- on the retest list (RetestRule)""")
             .param("uid", userId).param("clear", RetestRule.SURE_DAYS_TO_CLEAR)

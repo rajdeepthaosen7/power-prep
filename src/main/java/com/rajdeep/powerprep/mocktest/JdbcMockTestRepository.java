@@ -1,12 +1,14 @@
 package com.rajdeep.powerprep.mocktest;
 
 import com.rajdeep.powerprep.common.jdbc.Rows;
+import com.rajdeep.powerprep.mistakes.RetestRule;
 import com.rajdeep.powerprep.question.OptionRow;
 import java.math.BigDecimal;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.stream.Collectors;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
@@ -201,5 +203,64 @@ class JdbcMockTestRepository implements MockTestRepository {
                 SELECT id, submitted_at, score, max_score FROM test_attempt
                 WHERE user_id = :uid AND test_id = :tid AND status = 'SUBMITTED' ORDER BY submitted_at""")
             .param("uid", userId).param("tid", testId).query(Rows.of(TestResult.HistoryEntry.class)).list();
+    }
+
+    @Override
+    public Map<Integer, Revisit> revisits(long attemptId) {
+        record Row(int questionId, int solved, int read) {}
+        Map<Integer, Revisit> out = new LinkedHashMap<>();
+        jdbc.sql("""
+                SELECT tq.question_id, count(a.id)::int AS solved, coalesce(max(r.times_read), 0)::int AS read
+                FROM test_attempt ta JOIN test_question tq ON tq.test_id = ta.test_id
+                LEFT JOIN test_revisit r ON r.test_attempt_id = ta.id AND r.question_id = tq.question_id
+                LEFT JOIN attempt a ON a.user_id = ta.user_id AND a.question_id = tq.question_id
+                  AND a.test_attempt_id IS DISTINCT FROM ta.id AND a.attempted_at > greatest(ta.submitted_at, r.off_at)
+                WHERE ta.id = :aid GROUP BY tq.question_id HAVING count(a.id) > 0 OR max(r.times_read) > 0""")
+            .param("aid", attemptId).query(Rows.of(Row.class)).list()
+            .forEach(r -> out.put(r.questionId(), new Revisit(r.solved(), r.read())));
+        return out;
+    }
+
+    @Override
+    public Map<Integer, MistakeLevel> levels(long userId, int testId) {
+        record Row(int questionId, long sureDays, boolean due) {}
+        Map<Integer, MistakeLevel> out = new LinkedHashMap<>();
+        jdbc.sql("SELECT ms.question_id, ms.sure_days, " + RetestRule.DUE_SQL + """
+                 AS due FROM mistake_state ms WHERE ms.user_id = :uid
+                  AND ms.question_id IN (SELECT question_id FROM test_question WHERE test_id = :tid)""")
+            .param("uid", userId).param("tid", testId).query(Rows.of(Row.class)).list()
+            .forEach(r -> out.put(r.questionId(), MistakeLevel.of(r.sureDays(), r.due())));
+        return out;
+    }
+
+    @Override
+    public Set<Integer> notStudied(long userId, int testId) {
+        return Set.copyOf(jdbc.sql("""
+                SELECT n.question_id FROM question_not_studied n JOIN test_question tq ON tq.question_id = n.question_id
+                WHERE n.user_id = :uid AND tq.test_id = :tid""")
+            .param("uid", userId).param("tid", testId).query(Integer.class).list());
+    }
+
+    @Override
+    public void setNotStudied(long userId, int questionId, boolean on) {
+        jdbc.sql(on ? "INSERT INTO question_not_studied(user_id, question_id) VALUES (:uid, :qid) ON CONFLICT DO NOTHING"
+                : "DELETE FROM question_not_studied WHERE user_id = :uid AND question_id = :qid")
+            .param("uid", userId).param("qid", questionId).update();
+    }
+
+    @Override
+    public void addRead(long attemptId, int questionId) {
+        jdbc.sql("""
+                INSERT INTO test_revisit(test_attempt_id, question_id, times_read) VALUES (:aid, :qid, 1)
+                ON CONFLICT (test_attempt_id, question_id) DO UPDATE SET times_read = test_revisit.times_read + 1""")
+            .param("aid", attemptId).param("qid", questionId).update();
+    }
+
+    @Override
+    public void clearRevisits(long attemptId, int questionId) {
+        jdbc.sql("""
+                INSERT INTO test_revisit(test_attempt_id, question_id, off_at) VALUES (:aid, :qid, now())
+                ON CONFLICT (test_attempt_id, question_id) DO UPDATE SET times_read = 0, off_at = now()""")
+            .param("aid", attemptId).param("qid", questionId).update();
     }
 }
