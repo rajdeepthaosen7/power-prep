@@ -1,0 +1,9 @@
+title: "A set submitted half done stays in the week plan"
+lines:
+  - "A set counts as solved only when every question in it is tried. Until then the week plan shows how many are left, and one tap opens only those."
+  - "Each set you have begun has a link to your answers, also on the days that are over."
+links:
+  - page: /plan
+    label: APGCL week plan
+prs: [169]
+web_prs: [98]

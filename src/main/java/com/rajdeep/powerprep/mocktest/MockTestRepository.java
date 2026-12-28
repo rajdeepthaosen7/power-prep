@@ -14,6 +14,9 @@ public interface MockTestRepository {
     List<TestList.Test> crashTests();
     List<TestList.Attempt> crashAttempts(long userId);
 
+    /** Of every test the user opened, by test id: how many of its questions have no answer by the user since then. */
+    Map<Integer, Integer> leftByTest(long userId);
+
     /** A published test the user may take: a shared mock, or the user's own PYQ selection. */
     Optional<TestMeta> publishedTest(int testId, long userId);
     Optional<Long> openAttempt(long userId, int testId, TestMode mode, TestStyle style);
