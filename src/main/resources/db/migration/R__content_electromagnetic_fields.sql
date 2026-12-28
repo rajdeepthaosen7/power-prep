@@ -5725,19 +5725,31 @@ The first two cancel fully. Left: $2z\cos z^2$. Option **(A)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The unit vector directed from point $(1, 2, 3)$ towards point $(3, 0, 4)$ is', 'The unit vector directed from point $(1, 2, 3)$ towards point $(3, 0, 4)$ is
-', '**Idea used:** distance vector = end − start, then divide by its length (see *Vector algebra and coordinate systems → Scalars, vectors and unit vectors*).
+', '**Answer: (A) $\tfrac{1}{3}(2\vec a_x - 2\vec a_y + \vec a_z)$.**
 
-$\vec R = 2\vec a_x - 2\vec a_y + \vec a_z$, $|\vec R| = \sqrt{4 + 4 + 1} = 3$. (B) points the wrong way; (C) is not a unit vector; (D) divides by $|\vec R|^2$.
+### The idea
+End minus start gives the way. Divided by its length: length 1.
 
-**Answer: (A).**
+### This question
+(2, −2, 1), length $\sqrt9 = 3$. The great trap is (B): start minus end.
+
+```remember
+**Goal minus start.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-001', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The unit vector directed from point $(1, 2, 3)$ towards point $(3, 0, 4)$ is'), stem_md = 'The unit vector directed from point $(1, 2, 3)$ towards point $(3, 0, 4)$ is
-', solution_md = '**Idea used:** distance vector = end − start, then divide by its length (see *Vector algebra and coordinate systems → Scalars, vectors and unit vectors*).
+', solution_md = '**Answer: (A) $\tfrac{1}{3}(2\vec a_x - 2\vec a_y + \vec a_z)$.**
 
-$\vec R = 2\vec a_x - 2\vec a_y + \vec a_z$, $|\vec R| = \sqrt{4 + 4 + 1} = 3$. (B) points the wrong way; (C) is not a unit vector; (D) divides by $|\vec R|^2$.
+### The idea
+End minus start gives the way. Divided by its length: length 1.
 
-**Answer: (A).**
+### This question
+(2, −2, 1), length $\sqrt9 = 3$. The great trap is (B): start minus end.
+
+```remember
+**Goal minus start.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -5763,19 +5775,31 @@ $\vec R = 2\vec a_x - 2\vec a_y + \vec a_z$, $|\vec R| = \sqrt{4 + 4 + 1} = 3$. 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The vectors $\vec A = 2\vec ax + 3\vec ay - \vec az$ and $\vec B = \vec ax + k\vec ay + 4\vec az$ are perpendicular. The value of $k$ is', 'The vectors $\vec A = 2\vec a_x + 3\vec a_y - \vec a_z$ and $\vec B = \vec a_x + k\vec a_y + 4\vec a_z$ are perpendicular. The value of $k$ is
-', '**Idea used:** perpendicular vectors have zero dot product (see *Vector algebra and coordinate systems → Dot and cross products*).
+', '**Answer: (B) 2/3.**
 
-$2 \times 1 + 3k + (-1) \times 4 = 0 \Rightarrow 3k = 2 \Rightarrow k = 2/3$.
+### The idea
+At right angles: the dot product is 0.
 
-**Answer: (B).**
+### This question
+$2+3k-4 = 0$. The great trap is (C): a sign.
+
+```remember
+**Dot 0: crosswise. Cross 0: parallel.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-002', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The vectors $\vec A = 2\vec ax + 3\vec ay - \vec az$ and $\vec B = \vec ax + k\vec ay + 4\vec az$ are perpendicular. The value of $k$ is'), stem_md = 'The vectors $\vec A = 2\vec a_x + 3\vec a_y - \vec a_z$ and $\vec B = \vec a_x + k\vec a_y + 4\vec a_z$ are perpendicular. The value of $k$ is
-', solution_md = '**Idea used:** perpendicular vectors have zero dot product (see *Vector algebra and coordinate systems → Dot and cross products*).
+', solution_md = '**Answer: (B) 2/3.**
 
-$2 \times 1 + 3k + (-1) \times 4 = 0 \Rightarrow 3k = 2 \Rightarrow k = 2/3$.
+### The idea
+At right angles: the dot product is 0.
 
-**Answer: (B).**
+### This question
+$2+3k-4 = 0$. The great trap is (C): a sign.
+
+```remember
+**Dot 0: crosswise. Cross 0: parallel.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -5801,19 +5825,31 @@ $2 \times 1 + 3k + (-1) \times 4 = 0 \Rightarrow 3k = 2 \Rightarrow k = 2/3$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', '$\vec az \times \vec ax$ is equal to', '$\vec a_z \times \vec a_x$ is equal to
-', '**Idea used:** cyclic order $x \to y \to z \to x$ (see *Vector algebra and coordinate systems → Dot and cross products*).
+', '**Answer: (A) $\vec a_y$.**
 
-$z$ then $x$ follows the cycle ($z \to x$), so the result is the third one, $+\vec a_y$.
+### The idea
+Go round x → y → z → x: forward gives plus.
 
-**Answer: (A).**
+### This question
+z → x is forward: + y. The great trap is (B).
+
+```remember
+**Forward +, backward −.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-003', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '$\vec az \times \vec ax$ is equal to'), stem_md = '$\vec a_z \times \vec a_x$ is equal to
-', solution_md = '**Idea used:** cyclic order $x \to y \to z \to x$ (see *Vector algebra and coordinate systems → Dot and cross products*).
+', solution_md = '**Answer: (A) $\vec a_y$.**
 
-$z$ then $x$ follows the cycle ($z \to x$), so the result is the third one, $+\vec a_y$.
+### The idea
+Go round x → y → z → x: forward gives plus.
 
-**Answer: (A).**
+### This question
+z → x is forward: + y. The great trap is (B).
+
+```remember
+**Forward +, backward −.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -5839,19 +5875,31 @@ $z$ then $x$ follows the cycle ($z \to x$), so the result is the third one, $+\v
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The cross product of two vectors is zero when the vectors are', 'The cross product of two vectors is zero when the vectors are
-', '**Idea used:** $|\vec A \times \vec B| = AB\sin\theta$; $\sin 0° = 0$ (see *Vector algebra and coordinate systems → Dot and cross products*).
+', '**Answer: (B) parallel.**
 
-Perpendicular vectors give the **dot** product zero.
+### The idea
+The cross product is the area between the two: parallel ones enclose none.
 
-**Answer: (B).**
+### This question
+Parallel. The great trap is (A): there the dot product is 0.
+
+```remember
+**sin 0 = 0.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-004', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The cross product of two vectors is zero when the vectors are'), stem_md = 'The cross product of two vectors is zero when the vectors are
-', solution_md = '**Idea used:** $|\vec A \times \vec B| = AB\sin\theta$; $\sin 0° = 0$ (see *Vector algebra and coordinate systems → Dot and cross products*).
+', solution_md = '**Answer: (B) parallel.**
 
-Perpendicular vectors give the **dot** product zero.
+### The idea
+The cross product is the area between the two: parallel ones enclose none.
 
-**Answer: (B).**
+### This question
+Parallel. The great trap is (A): there the dot product is 0.
+
+```remember
+**sin 0 = 0.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -5877,19 +5925,31 @@ Perpendicular vectors give the **dot** product zero.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The small volume element $dv$ in spherical coordinates $(R, \theta, \phi)$ is', 'The small volume element $dv$ in spherical coordinates $(R, \theta, \phi)$ is
-', '**Idea used:** see *Vector algebra and coordinate systems → Coordinate systems*.
+', '**Answer: (C) $R^2\sin\theta\,dR\,d\theta\,d\phi$.**
 
-The three edges are $dR$, $R\,d\theta$ and $R\sin\theta\,d\phi$; multiply them.
+### The idea
+A small box with three edges, all in metres. Angles need a radius: R for θ, R sin θ for φ.
 
-**Answer: (C).**
+### This question
+$R\cdot R\sin\theta$. The great trap is (D): one R missing.
+
+```remember
+**Test: must be m³.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-005', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The small volume element $dv$ in spherical coordinates $(R, \theta, \phi)$ is'), stem_md = 'The small volume element $dv$ in spherical coordinates $(R, \theta, \phi)$ is
-', solution_md = '**Idea used:** see *Vector algebra and coordinate systems → Coordinate systems*.
+', solution_md = '**Answer: (C) $R^2\sin\theta\,dR\,d\theta\,d\phi$.**
 
-The three edges are $dR$, $R\,d\theta$ and $R\sin\theta\,d\phi$; multiply them.
+### The idea
+A small box with three edges, all in metres. Angles need a radius: R for θ, R sin θ for φ.
 
-**Answer: (C).**
+### This question
+$R\cdot R\sin\theta$. The great trap is (D): one R missing.
+
+```remember
+**Test: must be m³.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -5915,15 +5975,31 @@ The three edges are $dR$, $R\,d\theta$ and $R\sin\theta\,d\phi$; multiply them.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which one of the following gives a scalar?', 'Which one of the following gives a scalar?
-', '**Idea used:** a gradient gives a vector, a divergence gives a scalar and a curl gives a vector (see *Gradient, divergence and curl → Curl and Stokes'' theorem*).
+', '**Answer: (B) Divergence of a vector.**
 
-**Answer: (B).**
+### The idea
+Divergence: how much comes out here? A number.
+
+### This question
+Option (B). The great trap is (A): a gradient has a direction, the steepest one.
+
+```remember
+**grad: S → V. div: V → S. curl: V → V.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-006', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following gives a scalar?'), stem_md = 'Which one of the following gives a scalar?
-', solution_md = '**Idea used:** a gradient gives a vector, a divergence gives a scalar and a curl gives a vector (see *Gradient, divergence and curl → Curl and Stokes'' theorem*).
+', solution_md = '**Answer: (B) Divergence of a vector.**
 
-**Answer: (B).**
+### The idea
+Divergence: how much comes out here? A number.
+
+### This question
+Option (B). The great trap is (A): a gradient has a direction, the steepest one.
+
+```remember
+**grad: S → V. div: V → S. curl: V → V.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -5949,19 +6025,31 @@ The three edges are $dR$, $R\,d\theta$ and $R\sin\theta\,d\phi$; multiply them.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The gradient of $V = x^2y + 3z$ at the point $(1, 2, 0)$ is', 'The gradient of $V = x^2y + 3z$ at the point $(1, 2, 0)$ is
-', '**Idea used:** $\nabla V = (\partial V/\partial x, \partial V/\partial y, \partial V/\partial z)$ (see *Gradient, divergence and curl → Gradient*).
+', '**Answer: (A) $4\vec a_x + \vec a_y + 3\vec a_z$.**
 
-$\partial V/\partial x = 2xy = 4$, $\partial V/\partial y = x^2 = 1$, $\partial V/\partial z = 3$. A gradient is a vector, so (D) is out.
+### The idea
+How fast V rises in each direction.
 
-**Answer: (A).**
+### This question
+$2xy = 4$, $x^2 = 1$, 3. The great trap is (D): added to a number.
+
+```remember
+**Gradient: arrow uphill.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-007', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The gradient of $V = x^2y + 3z$ at the point $(1, 2, 0)$ is'), stem_md = 'The gradient of $V = x^2y + 3z$ at the point $(1, 2, 0)$ is
-', solution_md = '**Idea used:** $\nabla V = (\partial V/\partial x, \partial V/\partial y, \partial V/\partial z)$ (see *Gradient, divergence and curl → Gradient*).
+', solution_md = '**Answer: (A) $4\vec a_x + \vec a_y + 3\vec a_z$.**
 
-$\partial V/\partial x = 2xy = 4$, $\partial V/\partial y = x^2 = 1$, $\partial V/\partial z = 3$. A gradient is a vector, so (D) is out.
+### The idea
+How fast V rises in each direction.
 
-**Answer: (A).**
+### This question
+$2xy = 4$, $x^2 = 1$, 3. The great trap is (D): added to a number.
+
+```remember
+**Gradient: arrow uphill.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -5991,25 +6079,19 @@ $\partial V/\partial x = 2xy = 4$, $\partial V/\partial y = x^2 = 1$, $\partial 
 $$V(x, y, z) = -(x\cos xy + y)\,i + (y\cos xy)\,j + (\sin z^2 + x^2 + y^2)\,k$$
 
 is
-', '**Idea used:** add the "own-variable" derivatives (see *Gradient, divergence and curl → Divergence and the divergence theorem*).
+', '**Answer: (A) $2z\cos z^2$.**
 
-```example Working
-:::given $\given{V_x = -(x\cos xy + y)},\ \given{V_y = y\cos xy},\ \given{V_z = \sin z^2 + x^2 + y^2}$
-:::find $\nabla \cdot V$
-:::step $\partial V_x/\partial x$ (product rule on $x\cos xy$).
-$-(\cos xy - xy\sin xy)$
-:::step $\partial V_y/\partial y$.
-$\cos xy - xy\sin xy$
-:::step $\partial V_z/\partial z$.
-$2z\cos z^2$
-:::step The first two cancel.
-$\nabla \cdot V = 2z\cos z^2$
-:::answer $\ans{2z\cos z^2}$
+### The idea
+Each part by its own letter.
+
+### This question
+x: $-\cos xy+xy\sin xy$. y: $\cos xy-xy\sin xy$. They cancel. z: $2z\cos z^2$. The great trap is (B): a rest left over.
+
+```remember
+**The long first two parts are made to cancel.**
 ```
 
 **Asked before (APSC):** APSC EI/PED 2024 Q63, the same question (option (A) printed there as "22 cos z²", a misprint of $2z\cos z^2$).
-
-**Answer: (A).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ef1-p-008', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The divergence of the vector field $$V(x, y, z) = -(x\cos xy + y)\,i + (y\cos xy)\,j + (\sin z^2 + x^2 + y^2)\,k$$ is'), stem_md = 'The divergence of the vector field
@@ -6017,25 +6099,19 @@ $\nabla \cdot V = 2z\cos z^2$
 $$V(x, y, z) = -(x\cos xy + y)\,i + (y\cos xy)\,j + (\sin z^2 + x^2 + y^2)\,k$$
 
 is
-', solution_md = '**Idea used:** add the "own-variable" derivatives (see *Gradient, divergence and curl → Divergence and the divergence theorem*).
+', solution_md = '**Answer: (A) $2z\cos z^2$.**
 
-```example Working
-:::given $\given{V_x = -(x\cos xy + y)},\ \given{V_y = y\cos xy},\ \given{V_z = \sin z^2 + x^2 + y^2}$
-:::find $\nabla \cdot V$
-:::step $\partial V_x/\partial x$ (product rule on $x\cos xy$).
-$-(\cos xy - xy\sin xy)$
-:::step $\partial V_y/\partial y$.
-$\cos xy - xy\sin xy$
-:::step $\partial V_z/\partial z$.
-$2z\cos z^2$
-:::step The first two cancel.
-$\nabla \cdot V = 2z\cos z^2$
-:::answer $\ans{2z\cos z^2}$
+### The idea
+Each part by its own letter.
+
+### This question
+x: $-\cos xy+xy\sin xy$. y: $\cos xy-xy\sin xy$. They cancel. z: $2z\cos z^2$. The great trap is (B): a rest left over.
+
+```remember
+**The long first two parts are made to cancel.**
 ```
 
 **Asked before (APSC):** APSC EI/PED 2024 Q63, the same question (option (A) printed there as "22 cos z²", a misprint of $2z\cos z^2$).
-
-**Answer: (A).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ef1-p-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -6061,19 +6137,31 @@ $\nabla \cdot V = 2z\cos z^2$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Stokes'' theorem relates', 'Stokes'' theorem relates
-', '**Idea used:** $\oint \vec A \cdot d\vec l = \int (\nabla \times \vec A) \cdot d\vec S$ (see *Gradient, divergence and curl → Curl and Stokes'' theorem*).
+', '**Answer: (A) a closed line integral to a surface integral of the curl.**
 
-(B) is the divergence theorem.
+### The idea
+All small whirls on a patch together give the way round its edge.
 
-**Answer: (A).**
+### This question
+Option (A). The great trap is (B): Gauss''s divergence theorem.
+
+```remember
+**Stokes: edge ↔ patch. Gauss: skin ↔ volume.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-009', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Stokes'' theorem relates'), stem_md = 'Stokes'' theorem relates
-', solution_md = '**Idea used:** $\oint \vec A \cdot d\vec l = \int (\nabla \times \vec A) \cdot d\vec S$ (see *Gradient, divergence and curl → Curl and Stokes'' theorem*).
+', solution_md = '**Answer: (A) a closed line integral to a surface integral of the curl.**
 
-(B) is the divergence theorem.
+### The idea
+All small whirls on a patch together give the way round its edge.
 
-**Answer: (A).**
+### This question
+Option (A). The great trap is (B): Gauss''s divergence theorem.
+
+```remember
+**Stokes: edge ↔ patch. Gauss: skin ↔ volume.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -6099,19 +6187,31 @@ $\nabla \cdot V = 2z\cos z^2$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A vector field whose divergence is zero everywhere is called', 'A vector field whose divergence is zero everywhere is called
-', '**Idea used:** see *Gradient, divergence and curl → Conservative and solenoidal fields*.
+', '**Answer: (C) solenoidal.**
 
-Conservative and irrotational both mean **curl** = 0.
+### The idea
+No source, no sink: what goes in comes out, as in a long coil (solenoid).
 
-**Answer: (C).**
+### This question
+Option (C). The great trap is (B): no **whirl**.
+
+```remember
+**B is always solenoidal.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A vector field whose divergence is zero everywhere is called'), stem_md = 'A vector field whose divergence is zero everywhere is called
-', solution_md = '**Idea used:** see *Gradient, divergence and curl → Conservative and solenoidal fields*.
+', solution_md = '**Answer: (C) solenoidal.**
 
-Conservative and irrotational both mean **curl** = 0.
+### The idea
+No source, no sink: what goes in comes out, as in a long coil (solenoid).
 
-**Answer: (C).**
+### This question
+Option (C). The great trap is (B): no **whirl**.
+
+```remember
+**B is always solenoidal.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -6137,19 +6237,31 @@ Conservative and irrotational both mean **curl** = 0.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The field $\vec F = (2y + az)\vec ax + (bx + 3z)\vec ay + (4x + 3y)\vec az$ is conservative. The values of $a$ and $b$ are', 'The field $\vec F = (2y + az)\vec a_x + (bx + 3z)\vec a_y + (4x + 3y)\vec a_z$ is conservative. The values of $a$ and $b$ are
-', '**Idea used:** zero curl (see *Gradient, divergence and curl → Conservative and solenoidal fields*).
+', '**Answer: (B) $a = 4,\ b = 2$.**
 
-$y$-part: $\partial F_x/\partial z - \partial F_z/\partial x = a - 4 = 0$. $z$-part: $\partial F_y/\partial x - \partial F_x/\partial y = b - 2 = 0$.
+### The idea
+No whirl: the cross derivatives agree in pairs.
 
-**Answer: (B).**
+### This question
+z in Fx ↔ x in Fz: a = 4. x in Fy ↔ y in Fx: b = 2. The great trap is (A): exchanged.
+
+```remember
+**Mirror pairs equal.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ef1-p-011', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The field $\vec F = (2y + az)\vec ax + (bx + 3z)\vec ay + (4x + 3y)\vec az$ is conservative. The values of $a$ and $b$ are'), stem_md = 'The field $\vec F = (2y + az)\vec a_x + (bx + 3z)\vec a_y + (4x + 3y)\vec a_z$ is conservative. The values of $a$ and $b$ are
-', solution_md = '**Idea used:** zero curl (see *Gradient, divergence and curl → Conservative and solenoidal fields*).
+', solution_md = '**Answer: (B) $a = 4,\ b = 2$.**
 
-$y$-part: $\partial F_x/\partial z - \partial F_z/\partial x = a - 4 = 0$. $z$-part: $\partial F_y/\partial x - \partial F_x/\partial y = b - 2 = 0$.
+### The idea
+No whirl: the cross derivatives agree in pairs.
 
-**Answer: (B).**
+### This question
+z in Fx ↔ x in Fz: a = 4. x in Fy ↔ y in Fx: b = 2. The great trap is (A): exchanged.
+
+```remember
+**Mirror pairs equal.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ef1-p-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -6175,39 +6287,31 @@ $y$-part: $\partial F_x/\partial z - \partial F_z/\partial x = a - 4 = 0$. $z$-p
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Two point charges of $+2\ \mu$C and $+3\ \mu$C are 30 cm apart in air. The force between them is (take $\dfrac{1}{4\pi\varepsilon0} = 9 \times 10^9$)', 'Two point charges of $+2\ \mu$C and $+3\ \mu$C are 30 cm apart in air. The force between them is (take $\dfrac{1}{4\pi\varepsilon_0} = 9 \times 10^9$)
-', '**Idea used:** $F = \dfrac{Q_1Q_2}{4\pi\varepsilon_0 r^2}$ (see *Coulomb''s law and electric field → Coulomb''s law*).
+', '**Answer: (B) 0.6 N, repulsive.**
 
-```example Working
-:::given $\given{Q_1 = 2 \times 10^{-6}\ \text{C}},\ \given{Q_2 = 3 \times 10^{-6}\ \text{C}},\ \given{r = 0.3\ \text{m}}$
-:::find $F$
-:::step Numerator.
-$9 \times 10^9 \times 6 \times 10^{-12} = 0.054$
-:::step Divide by $r^2 = 0.09$.
-$0.054 / 0.09 = 0.6$
-:::answer $\ans{F = 0.6\ \text{N}}$, repulsive (like charges)
+### The idea
+Both plus: they push. The force falls with the square of the distance.
+
+### This question
+$\dfrac{9\cdot10^9\cdot6\cdot10^{-12}}{0.09} = 0.6$. The great trap is (C): not squared.
+
+```remember
+**F = kQ₁Q₂/r².**
 ```
-
-(C) forgets to square $r$.
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-012', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two point charges of $+2\ \mu$C and $+3\ \mu$C are 30 cm apart in air. The force between them is (take $\dfrac{1}{4\pi\varepsilon0} = 9 \times 10^9$)'), stem_md = 'Two point charges of $+2\ \mu$C and $+3\ \mu$C are 30 cm apart in air. The force between them is (take $\dfrac{1}{4\pi\varepsilon_0} = 9 \times 10^9$)
-', solution_md = '**Idea used:** $F = \dfrac{Q_1Q_2}{4\pi\varepsilon_0 r^2}$ (see *Coulomb''s law and electric field → Coulomb''s law*).
+', solution_md = '**Answer: (B) 0.6 N, repulsive.**
 
-```example Working
-:::given $\given{Q_1 = 2 \times 10^{-6}\ \text{C}},\ \given{Q_2 = 3 \times 10^{-6}\ \text{C}},\ \given{r = 0.3\ \text{m}}$
-:::find $F$
-:::step Numerator.
-$9 \times 10^9 \times 6 \times 10^{-12} = 0.054$
-:::step Divide by $r^2 = 0.09$.
-$0.054 / 0.09 = 0.6$
-:::answer $\ans{F = 0.6\ \text{N}}$, repulsive (like charges)
+### The idea
+Both plus: they push. The force falls with the square of the distance.
+
+### This question
+$\dfrac{9\cdot10^9\cdot6\cdot10^{-12}}{0.09} = 0.6$. The great trap is (C): not squared.
+
+```remember
+**F = kQ₁Q₂/r².**
 ```
-
-(C) forgets to square $r$.
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -6233,19 +6337,31 @@ $0.054 / 0.09 = 0.6$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Two charges in air repel each other with a force $F$. If they are placed in oil of relative permittivity 4 and their distance is halved, the force becomes', 'Two charges in air repel each other with a force $F$. If they are placed in oil of relative permittivity 4 and their distance is halved, the force becomes
-', '**Idea used:** $F \propto \dfrac{1}{\varepsilon_r r^2}$ (see *Coulomb''s law and electric field → Coulomb''s law*).
+', '**Answer: (A) $F$.**
 
-Halving $r$ multiplies $F$ by 4; $\varepsilon_r = 4$ divides it by 4. Net: no change.
+### The idea
+Oil weakens four times, half the distance strengthens four times.
 
-**Answer: (A).**
+### This question
+Unchanged. The great trap is (B): only the oil.
+
+```remember
+**F ∝ 1/(εᵣ r²).**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-013', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two charges in air repel each other with a force $F$. If they are placed in oil of relative permittivity 4 and their distance is halved, the force becomes'), stem_md = 'Two charges in air repel each other with a force $F$. If they are placed in oil of relative permittivity 4 and their distance is halved, the force becomes
-', solution_md = '**Idea used:** $F \propto \dfrac{1}{\varepsilon_r r^2}$ (see *Coulomb''s law and electric field → Coulomb''s law*).
+', solution_md = '**Answer: (A) $F$.**
 
-Halving $r$ multiplies $F$ by 4; $\varepsilon_r = 4$ divides it by 4. Net: no change.
+### The idea
+Oil weakens four times, half the distance strengthens four times.
 
-**Answer: (A).**
+### This question
+Unchanged. The great trap is (B): only the oil.
+
+```remember
+**F ∝ 1/(εᵣ r²).**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -6271,23 +6387,35 @@ Halving $r$ multiplies $F$ by 4; $\varepsilon_r = 4$ divides it by 4. Net: no ch
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Which of the following numbers of electrons is equivalent to −3.941 C of charge?', 'Which of the following numbers of electrons is equivalent to −3.941 C of charge?
-', '**Idea used:** one electron carries $1.602 \times 10^{-19}$ C (see *Coulomb''s law and electric field → Coulomb''s law*).
+', '**Answer: (D) $2.46 \times 10^{19}$.**
 
-$n = \dfrac{3.941}{1.602 \times 10^{-19}} \approx 2.46 \times 10^{19}$ (quick check: $3.941 / 1.602 \approx 2.46$).
+### The idea
+Total charge over the charge of one.
+
+### This question
+$\dfrac{3.941}{1.602} = 2.46$; power 19. The great trap: the power.
+
+```remember
+**1 C: 6.24 · 10¹⁸. About four of them: 25 · 10¹⁸ ✓.**
+```
 
 **Asked before (APSC):** APSC UTO (Electrical) 2025 Q1, word for word.
-
-**Answer: (D).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-014', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Which of the following numbers of electrons is equivalent to −3.941 C of charge?'), stem_md = 'Which of the following numbers of electrons is equivalent to −3.941 C of charge?
-', solution_md = '**Idea used:** one electron carries $1.602 \times 10^{-19}$ C (see *Coulomb''s law and electric field → Coulomb''s law*).
+', solution_md = '**Answer: (D) $2.46 \times 10^{19}$.**
 
-$n = \dfrac{3.941}{1.602 \times 10^{-19}} \approx 2.46 \times 10^{19}$ (quick check: $3.941 / 1.602 \approx 2.46$).
+### The idea
+Total charge over the charge of one.
+
+### This question
+$\dfrac{3.941}{1.602} = 2.46$; power 19. The great trap: the power.
+
+```remember
+**1 C: 6.24 · 10¹⁸. About four of them: 25 · 10¹⁸ ✓.**
+```
 
 **Asked before (APSC):** APSC UTO (Electrical) 2025 Q1, word for word.
-
-**Answer: (D).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-014', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -6313,23 +6441,35 @@ $n = \dfrac{3.941}{1.602 \times 10^{-19}} \approx 2.46 \times 10^{19}$ (quick ch
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The electric field strength between two charges −5Q and +2Q separated by 50 cm is zero', 'The electric field strength between two charges −5Q and +2Q separated by 50 cm is zero
-', '**Idea used:** for unlike charges the zero-field point is outside, on the side of the smaller charge (see *Coulomb''s law and electric field → Electric field intensity*).
+', '**Answer: (C) beyond the positive charge.**
 
-Between the charges both fields point the same way, so they add. Outside, the point must be nearer the smaller charge (+2Q) so that its field can match the field of the larger, farther charge.
+### The idea
+Between unlike charges both fields push the same way. Outside they oppose. For balance one must be nearer to the **weaker** one.
+
+### This question
++2Q is weaker: beyond it. The great trap is (A).
+
+```remember
+**Unlike: outside, by the weaker. Like: between.**
+```
 
 **Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q14, word for word.
-
-**Answer: (C).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ef1-p-015', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The electric field strength between two charges −5Q and +2Q separated by 50 cm is zero'), stem_md = 'The electric field strength between two charges −5Q and +2Q separated by 50 cm is zero
-', solution_md = '**Idea used:** for unlike charges the zero-field point is outside, on the side of the smaller charge (see *Coulomb''s law and electric field → Electric field intensity*).
+', solution_md = '**Answer: (C) beyond the positive charge.**
 
-Between the charges both fields point the same way, so they add. Outside, the point must be nearer the smaller charge (+2Q) so that its field can match the field of the larger, farther charge.
+### The idea
+Between unlike charges both fields push the same way. Outside they oppose. For balance one must be nearer to the **weaker** one.
+
+### This question
++2Q is weaker: beyond it. The great trap is (A).
+
+```remember
+**Unlike: outside, by the weaker. Like: between.**
+```
 
 **Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q14, word for word.
-
-**Answer: (C).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ef1-p-015', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -6355,19 +6495,31 @@ Between the charges both fields point the same way, so they add. Outside, the po
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The electric field of an infinite line charge at a distance $r$ from it varies as', 'The electric field of an infinite line charge at a distance $r$ from it varies as
-', '**Idea used:** $E = \dfrac{\rho_L}{2\pi\varepsilon_0 r}$ (see *Coulomb''s law and electric field → Fields of standard charge shapes*).
+', '**Answer: (B) $1/r$.**
 
-(A) is a point charge; (D) is an infinite sheet.
+### The idea
+The lines spread over a cylinder, whose skin grows with r.
 
-**Answer: (B).**
+### This question
+1/r. The great trap is (A): point.
+
+```remember
+**Point 1/r², line 1/r, sheet constant.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-016', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The electric field of an infinite line charge at a distance $r$ from it varies as'), stem_md = 'The electric field of an infinite line charge at a distance $r$ from it varies as
-', solution_md = '**Idea used:** $E = \dfrac{\rho_L}{2\pi\varepsilon_0 r}$ (see *Coulomb''s law and electric field → Fields of standard charge shapes*).
+', solution_md = '**Answer: (B) $1/r$.**
 
-(A) is a point charge; (D) is an infinite sheet.
+### The idea
+The lines spread over a cylinder, whose skin grows with r.
 
-**Answer: (B).**
+### This question
+1/r. The great trap is (A): point.
+
+```remember
+**Point 1/r², line 1/r, sheet constant.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -6393,19 +6545,31 @@ Between the charges both fields point the same way, so they add. Outside, the po
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The unit of electric field intensity is', 'The unit of electric field intensity is
-', '**Idea used:** $E = F/q$ in N/C, which is the same as V/m (see *Coulomb''s law and electric field → Electric field intensity*).
+', '**Answer: (C) V/m.**
 
-C/m² is the unit of $D$; F/m is the unit of $\varepsilon$.
+### The idea
+How many volts per metre of way.
 
-**Answer: (C).**
+### This question
+V/m = N/C. The great trap is (A): D.
+
+```remember
+**E: V/m. D: C/m².**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-017', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The unit of electric field intensity is'), stem_md = 'The unit of electric field intensity is
-', solution_md = '**Idea used:** $E = F/q$ in N/C, which is the same as V/m (see *Coulomb''s law and electric field → Electric field intensity*).
+', solution_md = '**Answer: (C) V/m.**
 
-C/m² is the unit of $D$; F/m is the unit of $\varepsilon$.
+### The idea
+How many volts per metre of way.
 
-**Answer: (C).**
+### This question
+V/m = N/C. The great trap is (A): D.
+
+```remember
+**E: V/m. D: C/m².**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-017', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -6431,19 +6595,31 @@ C/m² is the unit of $D$; F/m is the unit of $\varepsilon$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A point charge of 6 μC is at the centre of a cube. The electric flux through one face of the cube is', 'A point charge of 6 μC is at the centre of a cube. The electric flux through one face of the cube is
-', '**Idea used:** total flux out of the closed cube = charge enclosed; by symmetry each of the 6 faces gets an equal share (see *Electric flux and Gauss''s law → Gauss''s law*).
+', '**Answer: (C) 1 μC.**
 
-$6\ \mu\text{C} \div 6 = 1\ \mu$C.
+### The idea
+Six equal faces share it.
 
-**Answer: (C).**
+### This question
+$\dfrac66$. The great trap is (A): the whole cube.
+
+```remember
+**Centre: 1/6 per face.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-018', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A point charge of 6 μC is at the centre of a cube. The electric flux through one face of the cube is'), stem_md = 'A point charge of 6 μC is at the centre of a cube. The electric flux through one face of the cube is
-', solution_md = '**Idea used:** total flux out of the closed cube = charge enclosed; by symmetry each of the 6 faces gets an equal share (see *Electric flux and Gauss''s law → Gauss''s law*).
+', solution_md = '**Answer: (C) 1 μC.**
 
-$6\ \mu\text{C} \div 6 = 1\ \mu$C.
+### The idea
+Six equal faces share it.
 
-**Answer: (C).**
+### This question
+$\dfrac66$. The great trap is (A): the whole cube.
+
+```remember
+**Centre: 1/6 per face.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -6469,19 +6645,31 @@ $6\ \mu\text{C} \div 6 = 1\ \mu$C.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'In a dielectric of relative permittivity 5, the electric field is $10^4$ V/m. The electric flux density is about ($\varepsilon0 = 8.85 \times 10^{-12}$ F/m)', 'In a dielectric of relative permittivity 5, the electric field is $10^4$ V/m. The electric flux density is about ($\varepsilon_0 = 8.85 \times 10^{-12}$ F/m)
-', '**Idea used:** $D = \varepsilon_0\varepsilon_r E$ (see *Electric flux and Gauss''s law → Electric flux and flux density*).
+', '**Answer: (A) $4.4 \times 10^{-7}$ C/m².**
 
-$8.85 \times 10^{-12} \times 5 \times 10^4 = 44.25 \times 10^{-8} \approx 4.4 \times 10^{-7}$ C/m². (B) forgets $\varepsilon_r$.
+### The idea
+D = ε · E.
 
-**Answer: (A).**
+### This question
+$8.85\cdot5\cdot10^{-8} = 44\cdot10^{-8}$. The great trap is (B): the 5 forgotten.
+
+```remember
+**ε = ε₀ · εᵣ.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-019', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a dielectric of relative permittivity 5, the electric field is $10^4$ V/m. The electric flux density is about ($\varepsilon0 = 8.85 \times 10^{-12}$ F/m)'), stem_md = 'In a dielectric of relative permittivity 5, the electric field is $10^4$ V/m. The electric flux density is about ($\varepsilon_0 = 8.85 \times 10^{-12}$ F/m)
-', solution_md = '**Idea used:** $D = \varepsilon_0\varepsilon_r E$ (see *Electric flux and Gauss''s law → Electric flux and flux density*).
+', solution_md = '**Answer: (A) $4.4 \times 10^{-7}$ C/m².**
 
-$8.85 \times 10^{-12} \times 5 \times 10^4 = 44.25 \times 10^{-8} \approx 4.4 \times 10^{-7}$ C/m². (B) forgets $\varepsilon_r$.
+### The idea
+D = ε · E.
 
-**Answer: (A).**
+### This question
+$8.85\cdot5\cdot10^{-8} = 44\cdot10^{-8}$. The great trap is (B): the 5 forgotten.
+
+```remember
+**ε = ε₀ · εᵣ.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-019', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -6507,19 +6695,31 @@ $8.85 \times 10^{-12} \times 5 \times 10^4 = 44.25 \times 10^{-8} \approx 4.4 \t
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'In free space $\vec D = 2x\,\vec ax + 3y\,\vec ay + z\,\vec az$ C/m². The volume charge density at any point is', 'In free space $\vec D = 2x\,\vec a_x + 3y\,\vec a_y + z\,\vec a_z$ C/m². The volume charge density at any point is
-', '**Idea used:** $\rho_v = \nabla \cdot \vec D$ (see *Electric flux and Gauss''s law → Gauss''s law*).
+', '**Answer: (A) 6 C/m³.**
 
-$2 + 3 + 1 = 6$ C/m³. No $\varepsilon_0$ is needed, because the field given is $\vec D$, not $\vec E$.
+### The idea
+What flows out of a point is made by the charge there.
 
-**Answer: (A).**
+### This question
+$2+3+1$. The great trap is (C): ε₀ is only needed for E.
+
+```remember
+**div D = ρ.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ef1-p-020', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In free space $\vec D = 2x\,\vec ax + 3y\,\vec ay + z\,\vec az$ C/m². The volume charge density at any point is'), stem_md = 'In free space $\vec D = 2x\,\vec a_x + 3y\,\vec a_y + z\,\vec a_z$ C/m². The volume charge density at any point is
-', solution_md = '**Idea used:** $\rho_v = \nabla \cdot \vec D$ (see *Electric flux and Gauss''s law → Gauss''s law*).
+', solution_md = '**Answer: (A) 6 C/m³.**
 
-$2 + 3 + 1 = 6$ C/m³. No $\varepsilon_0$ is needed, because the field given is $\vec D$, not $\vec E$.
+### The idea
+What flows out of a point is made by the charge there.
 
-**Answer: (A).**
+### This question
+$2+3+1$. The great trap is (C): ε₀ is only needed for E.
+
+```remember
+**div D = ρ.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ef1-p-020', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -6545,19 +6745,31 @@ $2 + 3 + 1 = 6$ C/m³. No $\varepsilon_0$ is needed, because the field given is 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'For a uniformly charged solid insulating sphere of radius $R$, the electric field at distance $r$ from the centre', 'For a uniformly charged solid insulating sphere of radius $R$, the electric field at distance $r$ from the centre
-', '**Idea used:** see *Electric flux and Gauss''s law → Using Gauss''s law: sphere, line and sheet*.
+', '**Answer: (B) rises in proportion to $r$ inside and falls as $1/r^2$ outside.**
 
-Inside, the enclosed charge grows as $r^3$, so $E \propto r^3/r^2 = r$. (A) is true for a **conducting** sphere.
+### The idea
+Inside only the inner ball counts: r³ charge over r² skin.
 
-**Answer: (B).**
+### This question
+Option (B). The great trap is (A): metal ball.
+
+```remember
+**Largest at the surface.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-021', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For a uniformly charged solid insulating sphere of radius $R$, the electric field at distance $r$ from the centre'), stem_md = 'For a uniformly charged solid insulating sphere of radius $R$, the electric field at distance $r$ from the centre
-', solution_md = '**Idea used:** see *Electric flux and Gauss''s law → Using Gauss''s law: sphere, line and sheet*.
+', solution_md = '**Answer: (B) rises in proportion to $r$ inside and falls as $1/r^2$ outside.**
 
-Inside, the enclosed charge grows as $r^3$, so $E \propto r^3/r^2 = r$. (A) is true for a **conducting** sphere.
+### The idea
+Inside only the inner ball counts: r³ charge over r² skin.
 
-**Answer: (B).**
+### This question
+Option (B). The great trap is (A): metal ball.
+
+```remember
+**Largest at the surface.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-021', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -6583,19 +6795,31 @@ Inside, the enclosed charge grows as $r^3$, so $E \propto r^3/r^2 = r$. (A) is t
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Just outside the surface of a charged conductor, the electric field is', 'Just outside the surface of a charged conductor, the electric field is
-', '**Idea used:** the surface of a conductor is an equipotential, and field lines are perpendicular to equipotentials (see *Electric flux and Gauss''s law → Conductors in electrostatics*).
+', '**Answer: (B) normal to the surface.**
 
-Its size is $\rho_s/\varepsilon_0$.
+### The idea
+A sideways field would push the charges along until it is gone.
 
-**Answer: (B).**
+### This question
+At right angles. The great trap is (A).
+
+```remember
+**E = ρ/ε₀, twice that of a thin sheet.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-022', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Just outside the surface of a charged conductor, the electric field is'), stem_md = 'Just outside the surface of a charged conductor, the electric field is
-', solution_md = '**Idea used:** the surface of a conductor is an equipotential, and field lines are perpendicular to equipotentials (see *Electric flux and Gauss''s law → Conductors in electrostatics*).
+', solution_md = '**Answer: (B) normal to the surface.**
 
-Its size is $\rho_s/\varepsilon_0$.
+### The idea
+A sideways field would push the charges along until it is gone.
 
-**Answer: (B).**
+### This question
+At right angles. The great trap is (A).
+
+```remember
+**E = ρ/ε₀, twice that of a thin sheet.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-022', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -6621,19 +6845,31 @@ Its size is $\rho_s/\varepsilon_0$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A closed surface encloses charges of $+5\ \mu$C, $-2\ \mu$C and $+1\ \mu$C. A charge of $+10\ \mu$C lies outside it. The total electric flux leaving the...', 'A closed surface encloses charges of $+5\ \mu$C, $-2\ \mu$C and $+1\ \mu$C. A charge of $+10\ \mu$C lies outside it. The total electric flux leaving the surface is
-', '**Idea used:** only the charge **inside** counts (see *Electric flux and Gauss''s law → Gauss''s law*).
+', '**Answer: (C) 4 μC.**
 
-$5 - 2 + 1 = 4\ \mu$C. The outside charge sends as much flux in as out.
+### The idea
+What stands outside sends its lines in and out again.
 
-**Answer: (C).**
+### This question
+$5-2+1$. The great trap is (A): the 10 counted.
+
+```remember
+**Only inside, with sign.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-023', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A closed surface encloses charges of $+5\ \mu$C, $-2\ \mu$C and $+1\ \mu$C. A charge of $+10\ \mu$C lies outside it. The total electric flux leaving the...'), stem_md = 'A closed surface encloses charges of $+5\ \mu$C, $-2\ \mu$C and $+1\ \mu$C. A charge of $+10\ \mu$C lies outside it. The total electric flux leaving the surface is
-', solution_md = '**Idea used:** only the charge **inside** counts (see *Electric flux and Gauss''s law → Gauss''s law*).
+', solution_md = '**Answer: (C) 4 μC.**
 
-$5 - 2 + 1 = 4\ \mu$C. The outside charge sends as much flux in as out.
+### The idea
+What stands outside sends its lines in and out again.
 
-**Answer: (C).**
+### This question
+$5-2+1$. The great trap is (A): the 10 counted.
+
+```remember
+**Only inside, with sign.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-023', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -6659,19 +6895,31 @@ $5 - 2 + 1 = 4\ \mu$C. The outside charge sends as much flux in as out.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The potential at a distance of 9 cm from a point charge of 1 nC in air is', 'The potential at a distance of 9 cm from a point charge of 1 nC in air is
-', '**Idea used:** $V = \dfrac{Q}{4\pi\varepsilon_0 r}$ (see *Electric potential → Potential and potential difference*).
+', '**Answer: (B) 100 V.**
 
-$9 \times 10^9 \times 10^{-9} / 0.09 = 9 / 0.09 = 100$ V. (D) uses $r^2$.
+### The idea
+Potential: distance **not** squared.
 
-**Answer: (B).**
+### This question
+$\dfrac{9}{0.09} = 100$. The great trap is (D): squared.
+
+```remember
+**V = kQ/r.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-024', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The potential at a distance of 9 cm from a point charge of 1 nC in air is'), stem_md = 'The potential at a distance of 9 cm from a point charge of 1 nC in air is
-', solution_md = '**Idea used:** $V = \dfrac{Q}{4\pi\varepsilon_0 r}$ (see *Electric potential → Potential and potential difference*).
+', solution_md = '**Answer: (B) 100 V.**
 
-$9 \times 10^9 \times 10^{-9} / 0.09 = 9 / 0.09 = 100$ V. (D) uses $r^2$.
+### The idea
+Potential: distance **not** squared.
 
-**Answer: (B).**
+### This question
+$\dfrac{9}{0.09} = 100$. The great trap is (D): squared.
+
+```remember
+**V = kQ/r.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-024', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -6697,19 +6945,31 @@ $9 \times 10^9 \times 10^{-9} / 0.09 = 9 / 0.09 = 100$ V. (D) uses $r^2$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The potential in a region is $V = 3x^2y - 2yz$ volts. The electric field at $(1, 1, 1)$ is', 'The potential in a region is $V = 3x^2y - 2yz$ volts. The electric field at $(1, 1, 1)$ is
-', '**Idea used:** $\vec E = -\nabla V$ (see *Electric potential → E as the negative gradient of V*).
+', '**Answer: (B) $-6\vec a_x - \vec a_y + 2\vec a_z$ V/m.**
 
-$\partial V/\partial x = 6xy = 6$; $\partial V/\partial y = 3x^2 - 2z = 1$; $\partial V/\partial z = -2y = -2$. Change all signs. (A) forgets the minus sign.
+### The idea
+The field points downhill: gradient with a minus.
 
-**Answer: (B).**
+### This question
+Gradient (6, 3−2 = 1, −2); turn all signs. The great trap is (A): the minus forgotten.
+
+```remember
+**E = −grad V.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ef1-p-025', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The potential in a region is $V = 3x^2y - 2yz$ volts. The electric field at $(1, 1, 1)$ is'), stem_md = 'The potential in a region is $V = 3x^2y - 2yz$ volts. The electric field at $(1, 1, 1)$ is
-', solution_md = '**Idea used:** $\vec E = -\nabla V$ (see *Electric potential → E as the negative gradient of V*).
+', solution_md = '**Answer: (B) $-6\vec a_x - \vec a_y + 2\vec a_z$ V/m.**
 
-$\partial V/\partial x = 6xy = 6$; $\partial V/\partial y = 3x^2 - 2z = 1$; $\partial V/\partial z = -2y = -2$. Change all signs. (A) forgets the minus sign.
+### The idea
+The field points downhill: gradient with a minus.
 
-**Answer: (B).**
+### This question
+Gradient (6, 3−2 = 1, −2); turn all signs. The great trap is (A): the minus forgotten.
+
+```remember
+**E = −grad V.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ef1-p-025', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -6735,19 +6995,31 @@ $\partial V/\partial x = 6xy = 6$; $\partial V/\partial y = 3x^2 - 2z = 1$; $\pa
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The work done in moving a charge of 2 C from a point at 10 V to a point at 25 V is', 'The work done in moving a charge of 2 C from a point at 10 V to a point at 25 V is
-', '**Idea used:** $W = q(V_B - V_A)$ (see *Electric potential → Potential and potential difference*).
+', '**Answer: (B) 30 J.**
 
-$2 \times (25 - 10) = 30$ J.
+### The idea
+Charge × difference.
 
-**Answer: (B).**
+### This question
+$2\cdot15$. The great trap is (C): 2 · 25.
+
+```remember
+**W = q · ΔV.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-026', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The work done in moving a charge of 2 C from a point at 10 V to a point at 25 V is'), stem_md = 'The work done in moving a charge of 2 C from a point at 10 V to a point at 25 V is
-', solution_md = '**Idea used:** $W = q(V_B - V_A)$ (see *Electric potential → Potential and potential difference*).
+', solution_md = '**Answer: (B) 30 J.**
 
-$2 \times (25 - 10) = 30$ J.
+### The idea
+Charge × difference.
 
-**Answer: (B).**
+### This question
+$2\cdot15$. The great trap is (C): 2 · 25.
+
+```remember
+**W = q · ΔV.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-026', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -6773,15 +7045,31 @@ $2 \times (25 - 10) = 30$ J.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The work done in moving a charge along an equipotential surface is', 'The work done in moving a charge along an equipotential surface is
-', '**Idea used:** $W = q\,\Delta V$ and $\Delta V = 0$ on an equipotential (see *Electric potential → Equipotential surfaces*).
+', '**Answer: (B) zero.**
 
-**Answer: (B).**
+### The idea
+Walking on the level: no climb, no work.
+
+### This question
+0. The great trap is (C).
+
+```remember
+**Field lines cross equipotentials at 90°.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-027', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The work done in moving a charge along an equipotential surface is'), stem_md = 'The work done in moving a charge along an equipotential surface is
-', solution_md = '**Idea used:** $W = q\,\Delta V$ and $\Delta V = 0$ on an equipotential (see *Electric potential → Equipotential surfaces*).
+', solution_md = '**Answer: (B) zero.**
 
-**Answer: (B).**
+### The idea
+Walking on the level: no climb, no work.
+
+### This question
+0. The great trap is (C).
+
+```remember
+**Field lines cross equipotentials at 90°.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-027', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -6807,19 +7095,31 @@ $2 \times (25 - 10) = 30$ J.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A potential difference of 200 V is applied across two parallel plates 4 mm apart. The electric field between them is', 'A potential difference of 200 V is applied across two parallel plates 4 mm apart. The electric field between them is
-', '**Idea used:** $E = V/d$ (see *Electric potential → Potential and potential difference*).
+', '**Answer: (C) 50 kV/m.**
 
-$200 / 0.004 = 50\,000$ V/m = 50 kV/m. (B) forgets to change mm to m.
+### The idea
+Volts per metre.
 
-**Answer: (C).**
+### This question
+$\dfrac{200}{0.004} = 50\,000$. The great trap is (B): mm not turned.
+
+```remember
+**V/mm = kV/m.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-028', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A potential difference of 200 V is applied across two parallel plates 4 mm apart. The electric field between them is'), stem_md = 'A potential difference of 200 V is applied across two parallel plates 4 mm apart. The electric field between them is
-', solution_md = '**Idea used:** $E = V/d$ (see *Electric potential → Potential and potential difference*).
+', solution_md = '**Answer: (C) 50 kV/m.**
 
-$200 / 0.004 = 50\,000$ V/m = 50 kV/m. (B) forgets to change mm to m.
+### The idea
+Volts per metre.
 
-**Answer: (C).**
+### This question
+$\dfrac{200}{0.004} = 50\,000$. The great trap is (B): mm not turned.
+
+```remember
+**V/mm = kV/m.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-028', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -6845,19 +7145,31 @@ $200 / 0.004 = 50\,000$ V/m = 50 kV/m. (B) forgets to change mm to m.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The magnitude of the vector $\vec A = 2\vec ax - 6\vec ay + 3\vec az$ is', 'The magnitude of the vector $\vec A = 2\vec a_x - 6\vec a_y + 3\vec a_z$ is
-', '**Idea used:** $|\vec A| = \sqrt{A_x^2 + A_y^2 + A_z^2}$ (see *Vector algebra and coordinate systems → Scalars, vectors and unit vectors*).
+', '**Answer: (B) 7.**
 
-$\sqrt{4 + 36 + 9} = \sqrt{49} = 7$. (A) just adds the sizes; (D) adds the components.
+### The idea
+Pythagoras in three directions.
 
-**Answer: (B).**
+### This question
+$4+36+9 = 49$. The great trap is (C): the root forgotten.
+
+```remember
+**2, 3, 6 → 7.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-029', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The magnitude of the vector $\vec A = 2\vec ax - 6\vec ay + 3\vec az$ is'), stem_md = 'The magnitude of the vector $\vec A = 2\vec a_x - 6\vec a_y + 3\vec a_z$ is
-', solution_md = '**Idea used:** $|\vec A| = \sqrt{A_x^2 + A_y^2 + A_z^2}$ (see *Vector algebra and coordinate systems → Scalars, vectors and unit vectors*).
+', solution_md = '**Answer: (B) 7.**
 
-$\sqrt{4 + 36 + 9} = \sqrt{49} = 7$. (A) just adds the sizes; (D) adds the components.
+### The idea
+Pythagoras in three directions.
 
-**Answer: (B).**
+### This question
+$4+36+9 = 49$. The great trap is (C): the root forgotten.
+
+```remember
+**2, 3, 6 → 7.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-029', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -6883,19 +7195,31 @@ $\sqrt{4 + 36 + 9} = \sqrt{49} = 7$. (A) just adds the sizes; (D) adds the compo
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', '$\vec A = \vec ax + 2\vec ay$ and $\vec B = 3\vec ax + \vec ay$. The value of $\vec A \times \vec B$ is', '$\vec A = \vec a_x + 2\vec a_y$ and $\vec B = 3\vec a_x + \vec a_y$. The value of $\vec A \times \vec B$ is
-', '**Idea used:** in the x–y plane, $\vec A \times \vec B = (A_xB_y - A_yB_x)\vec a_z$ (see *Vector algebra and coordinate systems → Dot and cross products*).
+', '**Answer: (B) $-5\vec a_z$.**
 
-$(1 \times 1 - 2 \times 3)\vec a_z = -5\vec a_z$. (D) is the dot product, $3 + 2 = 5$.
+### The idea
+First x times second y, minus the other pair.
 
-**Answer: (B).**
+### This question
+$1-6 = -5$. The great trap is (A): the order.
+
+```remember
+**A × B = −B × A.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ef1-p-030', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), '$\vec A = \vec ax + 2\vec ay$ and $\vec B = 3\vec ax + \vec ay$. The value of $\vec A \times \vec B$ is'), stem_md = '$\vec A = \vec a_x + 2\vec a_y$ and $\vec B = 3\vec a_x + \vec a_y$. The value of $\vec A \times \vec B$ is
-', solution_md = '**Idea used:** in the x–y plane, $\vec A \times \vec B = (A_xB_y - A_yB_x)\vec a_z$ (see *Vector algebra and coordinate systems → Dot and cross products*).
+', solution_md = '**Answer: (B) $-5\vec a_z$.**
 
-$(1 \times 1 - 2 \times 3)\vec a_z = -5\vec a_z$. (D) is the dot product, $3 + 2 = 5$.
+### The idea
+First x times second y, minus the other pair.
 
-**Answer: (B).**
+### This question
+$1-6 = -5$. The great trap is (A): the order.
+
+```remember
+**A × B = −B × A.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ef1-p-030', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -6921,15 +7245,31 @@ $(1 \times 1 - 2 \times 3)\vec a_z = -5\vec a_z$. (D) is the dot product, $3 + 2
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'For any scalar field $V$, $\nabla \times (\nabla V)$ is', 'For any scalar field $V$, $\nabla \times (\nabla V)$ is
-', '**Idea used:** the curl of a gradient is always zero (see *Gradient, divergence and curl → Curl and Stokes'' theorem*).
+', '**Answer: (B) zero.**
 
-**Answer: (B).**
+### The idea
+Walk round a hill back to the start: you are as high as before. A slope has no whirl.
+
+### This question
+Zero. The great trap is (A): that is the divergence of the gradient.
+
+```remember
+**curl grad = 0, div curl = 0.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-031', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For any scalar field $V$, $\nabla \times (\nabla V)$ is'), stem_md = 'For any scalar field $V$, $\nabla \times (\nabla V)$ is
-', solution_md = '**Idea used:** the curl of a gradient is always zero (see *Gradient, divergence and curl → Curl and Stokes'' theorem*).
+', solution_md = '**Answer: (B) zero.**
 
-**Answer: (B).**
+### The idea
+Walk round a hill back to the start: you are as high as before. A slope has no whirl.
+
+### This question
+Zero. The great trap is (A): that is the divergence of the gradient.
+
+```remember
+**curl grad = 0, div curl = 0.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-031', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -6955,19 +7295,31 @@ $(1 \times 1 - 2 \times 3)\vec a_z = -5\vec a_z$. (D) is the dot product, $3 + 2
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The total outward flux of $\vec v = x^2\vec ax + y^2\vec ay + z\,\vec az$ through the closed cylinder $x^2 + y^2 = 1$, $0 \le z \le 2$ is', 'The total outward flux of $\vec v = x^2\vec a_x + y^2\vec a_y + z\,\vec a_z$ through the closed cylinder $x^2 + y^2 = 1$, $0 \le z \le 2$ is
-', '**Idea used:** divergence theorem (see *Gradient, divergence and curl → Divergence and the divergence theorem*).
+', '**Answer: (B) $2\pi$.**
 
-$\nabla \cdot \vec v = 2x + 2y + 1$. Over a cylinder centred on the z-axis the $x$ and $y$ terms integrate to zero, leaving the volume $\pi \times 1^2 \times 2 = 2\pi$.
+### The idea
+Flux out = divergence over the volume.
 
-**Answer: (B).**
+### This question
+$2x+2y+1$: the first two cancel left and right. Remains the volume $\pi\cdot1\cdot2$. The great trap is (D): all cancelled.
+
+```remember
+**Odd terms vanish over a body round the axis.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ef1-p-032', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The total outward flux of $\vec v = x^2\vec ax + y^2\vec ay + z\,\vec az$ through the closed cylinder $x^2 + y^2 = 1$, $0 \le z \le 2$ is'), stem_md = 'The total outward flux of $\vec v = x^2\vec a_x + y^2\vec a_y + z\,\vec a_z$ through the closed cylinder $x^2 + y^2 = 1$, $0 \le z \le 2$ is
-', solution_md = '**Idea used:** divergence theorem (see *Gradient, divergence and curl → Divergence and the divergence theorem*).
+', solution_md = '**Answer: (B) $2\pi$.**
 
-$\nabla \cdot \vec v = 2x + 2y + 1$. Over a cylinder centred on the z-axis the $x$ and $y$ terms integrate to zero, leaving the volume $\pi \times 1^2 \times 2 = 2\pi$.
+### The idea
+Flux out = divergence over the volume.
 
-**Answer: (B).**
+### This question
+$2x+2y+1$: the first two cancel left and right. Remains the volume $\pi\cdot1\cdot2$. The great trap is (D): all cancelled.
+
+```remember
+**Odd terms vanish over a body round the axis.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ef1-p-032', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -6993,19 +7345,31 @@ $\nabla \cdot \vec v = 2x + 2y + 1$. Over a cylinder centred on the z-axis the $
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The value of $c$ that makes $\vec F = (3x + y)\vec ax + (2y - z)\vec ay + (x + cz)\vec az$ solenoidal is', 'The value of $c$ that makes $\vec F = (3x + y)\vec a_x + (2y - z)\vec a_y + (x + cz)\vec a_z$ solenoidal is
-', '**Idea used:** solenoidal means $\nabla \cdot \vec F = 0$ (see *Gradient, divergence and curl → Conservative and solenoidal fields*).
+', '**Answer: (B) −5.**
 
-$3 + 2 + c = 0 \Rightarrow c = -5$.
+### The idea
+Divergence 0: own derivatives add up to nothing.
 
-**Answer: (B).**
+### This question
+$3+2+c = 0$. The great trap is (A): sign.
+
+```remember
+**Only the own letters count.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-033', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The value of $c$ that makes $\vec F = (3x + y)\vec ax + (2y - z)\vec ay + (x + cz)\vec az$ solenoidal is'), stem_md = 'The value of $c$ that makes $\vec F = (3x + y)\vec a_x + (2y - z)\vec a_y + (x + cz)\vec a_z$ solenoidal is
-', solution_md = '**Idea used:** solenoidal means $\nabla \cdot \vec F = 0$ (see *Gradient, divergence and curl → Conservative and solenoidal fields*).
+', solution_md = '**Answer: (B) −5.**
 
-$3 + 2 + c = 0 \Rightarrow c = -5$.
+### The idea
+Divergence 0: own derivatives add up to nothing.
 
-**Answer: (B).**
+### This question
+$3+2+c = 0$. The great trap is (A): sign.
+
+```remember
+**Only the own letters count.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-033', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -7031,19 +7395,31 @@ $3 + 2 + c = 0 \Rightarrow c = -5$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The electric field at a distance of 3 m from a point charge of 2 μC in air is', 'The electric field at a distance of 3 m from a point charge of 2 μC in air is
-', '**Idea used:** $E = \dfrac{Q}{4\pi\varepsilon_0 r^2}$ (see *Coulomb''s law and electric field → Electric field intensity*).
+', '**Answer: (B) 2000 V/m.**
 
-$9 \times 10^9 \times 2 \times 10^{-6} / 9 = 18\,000 / 9 = 2000$ V/m. (A) divides by 3 instead of 9.
+### The idea
+Square of the distance.
 
-**Answer: (B).**
+### This question
+$\dfrac{18000}{9}$. The great trap is (A): divided by 3: that is the potential.
+
+```remember
+**E: r². V: r.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-034', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The electric field at a distance of 3 m from a point charge of 2 μC in air is'), stem_md = 'The electric field at a distance of 3 m from a point charge of 2 μC in air is
-', solution_md = '**Idea used:** $E = \dfrac{Q}{4\pi\varepsilon_0 r^2}$ (see *Coulomb''s law and electric field → Electric field intensity*).
+', solution_md = '**Answer: (B) 2000 V/m.**
 
-$9 \times 10^9 \times 2 \times 10^{-6} / 9 = 18\,000 / 9 = 2000$ V/m. (A) divides by 3 instead of 9.
+### The idea
+Square of the distance.
 
-**Answer: (B).**
+### This question
+$\dfrac{18000}{9}$. The great trap is (A): divided by 3: that is the potential.
+
+```remember
+**E: r². V: r.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-034', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -7069,15 +7445,31 @@ $9 \times 10^9 \times 2 \times 10^{-6} / 9 = 18\,000 / 9 = 2000$ V/m. (A) divide
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The electric field near an infinite, uniformly charged plane sheet', 'The electric field near an infinite, uniformly charged plane sheet
-', '**Idea used:** $E = \rho_s/2\varepsilon_0$ (see *Coulomb''s law and electric field → Fields of standard charge shapes*).
+', '**Answer: (C) does not depend on the distance from the sheet.**
 
-**Answer: (C).**
+### The idea
+The lines go straight away and cannot spread.
+
+### This question
+Constant. The great trap is (A).
+
+```remember
+**ρ/2ε₀.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-035', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The electric field near an infinite, uniformly charged plane sheet'), stem_md = 'The electric field near an infinite, uniformly charged plane sheet
-', solution_md = '**Idea used:** $E = \rho_s/2\varepsilon_0$ (see *Coulomb''s law and electric field → Fields of standard charge shapes*).
+', solution_md = '**Answer: (C) does not depend on the distance from the sheet.**
 
-**Answer: (C).**
+### The idea
+The lines go straight away and cannot spread.
+
+### This question
+Constant. The great trap is (A).
+
+```remember
+**ρ/2ε₀.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-035', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -7103,19 +7495,31 @@ $9 \times 10^9 \times 2 \times 10^{-6} / 9 = 18\,000 / 9 = 2000$ V/m. (A) divide
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'At the centre of a uniformly charged ring of radius $a$ and charge $Q$,', 'At the centre of a uniformly charged ring of radius $a$ and charge $Q$,
-', '**Idea used:** field contributions (vectors) cancel; potential contributions (scalars) add (see *Coulomb''s law and electric field → Fields of standard charge shapes*).
+', '**Answer: (B) the field is zero and the potential is $\dfrac{Q}{4\pi\varepsilon_0 a}$.**
 
-Every bit of charge is at the same distance $a$, so $V = Q/(4\pi\varepsilon_0 a)$.
+### The idea
+Field: arrows from all sides cancel. Potential: numbers, all plus, add.
 
-**Answer: (B).**
+### This question
+Option (B). The great trap is (A).
+
+```remember
+**Arrows cancel, numbers do not.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-036', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'At the centre of a uniformly charged ring of radius $a$ and charge $Q$,'), stem_md = 'At the centre of a uniformly charged ring of radius $a$ and charge $Q$,
-', solution_md = '**Idea used:** field contributions (vectors) cancel; potential contributions (scalars) add (see *Coulomb''s law and electric field → Fields of standard charge shapes*).
+', solution_md = '**Answer: (B) the field is zero and the potential is $\dfrac{Q}{4\pi\varepsilon_0 a}$.**
 
-Every bit of charge is at the same distance $a$, so $V = Q/(4\pi\varepsilon_0 a)$.
+### The idea
+Field: arrows from all sides cancel. Potential: numbers, all plus, add.
 
-**Answer: (B).**
+### This question
+Option (B). The great trap is (A).
+
+```remember
+**Arrows cancel, numbers do not.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-036', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -7141,19 +7545,31 @@ Every bit of charge is at the same distance $a$, so $V = Q/(4\pi\varepsilon_0 a)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A charge $Q$ is placed at a corner of a cube. The electric flux through the whole cube is', 'A charge $Q$ is placed at a corner of a cube. The electric flux through the whole cube is
-', '**Idea used:** Gauss''s law with symmetry (see *Electric flux and Gauss''s law → Gauss''s law*).
+', '**Answer: (C) $Q/8$.**
 
-Eight such cubes placed around the corner would enclose the charge completely and share the flux $Q$ equally, so one cube gets $Q/8$. (D) is the flux through one face of a cube with $Q$ at its **centre**.
+### The idea
+Eight cubes meet at one corner.
 
-**Answer: (C).**
+### This question
+An eighth. The great trap is (D): that is one face with Q at the centre.
+
+```remember
+**Corner 1/8, edge 1/4, face ½, inside 1.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ef1-p-037', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A charge $Q$ is placed at a corner of a cube. The electric flux through the whole cube is'), stem_md = 'A charge $Q$ is placed at a corner of a cube. The electric flux through the whole cube is
-', solution_md = '**Idea used:** Gauss''s law with symmetry (see *Electric flux and Gauss''s law → Gauss''s law*).
+', solution_md = '**Answer: (C) $Q/8$.**
 
-Eight such cubes placed around the corner would enclose the charge completely and share the flux $Q$ equally, so one cube gets $Q/8$. (D) is the flux through one face of a cube with $Q$ at its **centre**.
+### The idea
+Eight cubes meet at one corner.
 
-**Answer: (C).**
+### This question
+An eighth. The great trap is (D): that is one face with Q at the centre.
+
+```remember
+**Corner 1/8, edge 1/4, face ½, inside 1.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ef1-p-037', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -7179,19 +7595,31 @@ Eight such cubes placed around the corner would enclose the charge completely an
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Gauss''s law in point (differential) form is', 'Gauss''s law in point (differential) form is
-', '**Idea used:** see *Electric flux and Gauss''s law → Gauss''s law*.
+', '**Answer: (B) $\nabla \cdot \vec D = \rho_v$.**
 
-(D) would need $\varepsilon$: $\nabla \cdot \vec E = \rho_v/\varepsilon$.
+### The idea
+Charge is the source of D.
 
-**Answer: (B).**
+### This question
+Option (B). The great trap is (D): ε missing.
+
+```remember
+**∇·D = ρ, ∇·B = 0.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-038', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Gauss''s law in point (differential) form is'), stem_md = 'Gauss''s law in point (differential) form is
-', solution_md = '**Idea used:** see *Electric flux and Gauss''s law → Gauss''s law*.
+', solution_md = '**Answer: (B) $\nabla \cdot \vec D = \rho_v$.**
 
-(D) would need $\varepsilon$: $\nabla \cdot \vec E = \rho_v/\varepsilon$.
+### The idea
+Charge is the source of D.
 
-**Answer: (B).**
+### This question
+Option (B). The great trap is (D): ε missing.
+
+```remember
+**∇·D = ρ, ∇·B = 0.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-038', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -7217,15 +7645,31 @@ Eight such cubes placed around the corner would enclose the charge completely an
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Extra charge given to an isolated solid metal sphere resides', 'Extra charge given to an isolated solid metal sphere resides
-', '**Idea used:** $E = 0$ inside a conductor, so by Gauss''s law there is no charge inside (see *Electric flux and Gauss''s law → Conductors in electrostatics*).
+', '**Answer: (C) on its outer surface.**
 
-**Answer: (C).**
+### The idea
+Like charges push each other as far apart as they can.
+
+### This question
+Outside. The great trap is (B): that is for an insulator.
+
+```remember
+**Inside metal: no charge, no field.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-039', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Extra charge given to an isolated solid metal sphere resides'), stem_md = 'Extra charge given to an isolated solid metal sphere resides
-', solution_md = '**Idea used:** $E = 0$ inside a conductor, so by Gauss''s law there is no charge inside (see *Electric flux and Gauss''s law → Conductors in electrostatics*).
+', solution_md = '**Answer: (C) on its outer surface.**
 
-**Answer: (C).**
+### The idea
+Like charges push each other as far apart as they can.
+
+### This question
+Outside. The great trap is (B): that is for an insulator.
+
+```remember
+**Inside metal: no charge, no field.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-039', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -7251,19 +7695,31 @@ Eight such cubes placed around the corner would enclose the charge completely an
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 2 μC charge is at the origin. The work done in moving a 5 μC charge from a point 6 m away to a point 3 m away, along any path, is', 'A 2 μC charge is at the origin. The work done in moving a 5 μC charge from a point 6 m away to a point 3 m away, along any path, is
-', '**Idea used:** $W = \dfrac{Qq}{4\pi\varepsilon_0}\left(\dfrac{1}{r_B} - \dfrac{1}{r_A}\right)$, independent of the path (see *Electric potential → Potential and potential difference*).
+', '**Answer: (A) 15 mJ.**
 
-$9 \times 10^9 \times 2 \times 10^{-6} \times 5 \times 10^{-6} = 0.09$; $\tfrac{1}{3} - \tfrac{1}{6} = \tfrac{1}{6}$; $W = 0.015$ J = 15 mJ.
+### The idea
+Only start and end count.
 
-**Answer: (A).**
+### This question
+Potential: 3000 V at 6 m, 6000 V at 3 m. $5\,\mu\cdot3000 = 15$ mJ. The great trap is (B): the end alone.
+
+```remember
+**Path does not matter.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ef1-p-040', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 2 μC charge is at the origin. The work done in moving a 5 μC charge from a point 6 m away to a point 3 m away, along any path, is'), stem_md = 'A 2 μC charge is at the origin. The work done in moving a 5 μC charge from a point 6 m away to a point 3 m away, along any path, is
-', solution_md = '**Idea used:** $W = \dfrac{Qq}{4\pi\varepsilon_0}\left(\dfrac{1}{r_B} - \dfrac{1}{r_A}\right)$, independent of the path (see *Electric potential → Potential and potential difference*).
+', solution_md = '**Answer: (A) 15 mJ.**
 
-$9 \times 10^9 \times 2 \times 10^{-6} \times 5 \times 10^{-6} = 0.09$; $\tfrac{1}{3} - \tfrac{1}{6} = \tfrac{1}{6}$; $W = 0.015$ J = 15 mJ.
+### The idea
+Only start and end count.
 
-**Answer: (A).**
+### This question
+Potential: 3000 V at 6 m, 6000 V at 3 m. $5\,\mu\cdot3000 = 15$ mJ. The great trap is (B): the end alone.
+
+```remember
+**Path does not matter.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ef1-p-040', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -7289,15 +7745,31 @@ $9 \times 10^9 \times 2 \times 10^{-6} \times 5 \times 10^{-6} = 0.09$; $\tfrac{
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The relation between electric field and potential is', 'The relation between electric field and potential is
-', '**Idea used:** the field points from high to low potential (see *Electric potential → E as the negative gradient of V*).
+', '**Answer: (B) $\vec E = -\nabla V$.**
 
-**Answer: (B).**
+### The idea
+The gradient points uphill, the field downhill.
+
+### This question
+With a minus. The great trap is (A).
+
+```remember
+**Plus charge rolls down.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-041', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The relation between electric field and potential is'), stem_md = 'The relation between electric field and potential is
-', solution_md = '**Idea used:** the field points from high to low potential (see *Electric potential → E as the negative gradient of V*).
+', solution_md = '**Answer: (B) $\vec E = -\nabla V$.**
 
-**Answer: (B).**
+### The idea
+The gradient points uphill, the field downhill.
+
+### This question
+With a minus. The great trap is (A).
+
+```remember
+**Plus charge rolls down.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-041', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -7323,19 +7795,31 @@ $9 \times 10^9 \times 2 \times 10^{-6} \times 5 \times 10^{-6} = 0.09$; $\tfrac{
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'At the midpoint between two equal and opposite point charges $+q$ and $-q$,', 'At the midpoint between two equal and opposite point charges $+q$ and $-q$,
-', '**Idea used:** potentials (scalars) add; fields (vectors) add with direction (see *Electric potential → Equipotential surfaces*).
+', '**Answer: (C) the potential is zero but the field is not.**
 
-$V = \dfrac{kq}{d} - \dfrac{kq}{d} = 0$. Both fields point from $+q$ towards $-q$, so they add.
+### The idea
+Numbers +V and −V cancel. The arrows both point from + to −.
 
-**Answer: (C).**
+### This question
+Option (C). The great trap is (B): that is for two **equal** charges.
+
+```remember
+**Like: E = 0. Unlike: V = 0.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ef1-p-042', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'At the midpoint between two equal and opposite point charges $+q$ and $-q$,'), stem_md = 'At the midpoint between two equal and opposite point charges $+q$ and $-q$,
-', solution_md = '**Idea used:** potentials (scalars) add; fields (vectors) add with direction (see *Electric potential → Equipotential surfaces*).
+', solution_md = '**Answer: (C) the potential is zero but the field is not.**
 
-$V = \dfrac{kq}{d} - \dfrac{kq}{d} = 0$. Both fields point from $+q$ towards $-q$, so they add.
+### The idea
+Numbers +V and −V cancel. The arrows both point from + to −.
 
-**Answer: (C).**
+### This question
+Option (C). The great trap is (B): that is for two **equal** charges.
+
+```remember
+**Like: E = 0. Unlike: V = 0.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ef1-p-042', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;

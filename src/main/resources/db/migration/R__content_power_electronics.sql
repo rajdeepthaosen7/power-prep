@@ -18970,15 +18970,31 @@ The 20 A rating is only there to describe the device. Both $I_L$ and $I_H$ are i
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Power electronic converters have a high efficiency mainly because their devices', 'Power electronic converters have a high efficiency mainly because their devices
-', '**Idea used:** in both states $v \times i$ is nearly zero (see *Power electronics and power switches → What power electronics does*). Real devices do have a small on-state drop, so (C) is false.
+', '**Answer: (B) are operated as switches, either fully ON or fully OFF.**
 
-**Answer: (B).**
+### The idea
+On: current, but hardly any voltage. Off: voltage, but no current. The product is small both times.
+
+### This question
+Option (B). The great trap is (C): a small drop is always there.
+
+```remember
+**Loss = v · i.** So switch quickly through the middle.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-001', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Power electronic converters have a high efficiency mainly because their devices'), stem_md = 'Power electronic converters have a high efficiency mainly because their devices
-', solution_md = '**Idea used:** in both states $v \times i$ is nearly zero (see *Power electronics and power switches → What power electronics does*). Real devices do have a small on-state drop, so (C) is false.
+', solution_md = '**Answer: (B) are operated as switches, either fully ON or fully OFF.**
 
-**Answer: (B).**
+### The idea
+On: current, but hardly any voltage. Off: voltage, but no current. The product is small both times.
+
+### This question
+Option (B). The great trap is (C): a small drop is always there.
+
+```remember
+**Loss = v · i.** So switch quickly through the middle.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19004,19 +19020,35 @@ The 20 A rating is only there to describe the device. Both $I_L$ and $I_H$ are i
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Thyristor is nothing but a/an', 'Thyristor is nothing but a/an
-', '**Idea used:** see *Power electronics and power switches → Three kinds of switch by control*. It is a switch turned on by its gate, not an amplifier.
+', '**Answer: (A) controlled switch.**
+
+### The idea
+The gate says "on". There is no half-on.
+
+### This question
+Option (A). The great trap is (C): an amplifier would follow its input.
+
+```remember
+**Gate: only on. Off: when the current dies.**
+```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q79, word for word.
-
-**Answer: (A).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-002', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Thyristor is nothing but a/an'), stem_md = 'Thyristor is nothing but a/an
-', solution_md = '**Idea used:** see *Power electronics and power switches → Three kinds of switch by control*. It is a switch turned on by its gate, not an amplifier.
+', solution_md = '**Answer: (A) controlled switch.**
+
+### The idea
+The gate says "on". There is no half-on.
+
+### This question
+Option (A). The great trap is (C): an amplifier would follow its input.
+
+```remember
+**Gate: only on. Off: when the current dies.**
+```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q79, word for word.
-
-**Answer: (A).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19042,19 +19074,35 @@ The 20 A rating is only there to describe the device. Both $I_L$ and $I_H$ are i
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A p-n junction acts as a', 'A p-n junction acts as a
-', '**Idea used:** a diode conducts one way only and has no control terminal (see *Power diode and reverse recovery → The power diode*).
+', '**Answer: (C) unidirectional switch.**
+
+### The idea
+A valve in a pipe: one way only, and nobody operates it.
+
+### This question
+Option (C). The great trap is (A): no control terminal.
+
+```remember
+**Diode: uncontrolled, one way.**
+```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q71, word for word.
-
-**Answer: (C).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-003', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A p-n junction acts as a'), stem_md = 'A p-n junction acts as a
-', solution_md = '**Idea used:** a diode conducts one way only and has no control terminal (see *Power diode and reverse recovery → The power diode*).
+', solution_md = '**Answer: (C) unidirectional switch.**
+
+### The idea
+A valve in a pipe: one way only, and nobody operates it.
+
+### This question
+Option (C). The great trap is (A): no control terminal.
+
+```remember
+**Diode: uncontrolled, one way.**
+```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q71, word for word.
-
-**Answer: (C).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19080,15 +19128,31 @@ The 20 A rating is only there to describe the device. Both $I_L$ and $I_H$ are i
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which one of the following is a fully controlled device?', 'Which one of the following is a fully controlled device?
-', '**Idea used:** see *Power electronics and power switches → Three kinds of switch by control*. The IGBT is turned on and off by its gate; SCR and TRIAC only on; the diode not at all.
+', '**Answer: (D) IGBT.**
 
-**Answer: (D).**
+### The idea
+Fully: the gate can switch it on **and** off.
+
+### This question
+IGBT. The great trap is (C): like the SCR only on.
+
+```remember
+**Fully: BJT, MOSFET, IGBT, GTO.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-004', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following is a fully controlled device?'), stem_md = 'Which one of the following is a fully controlled device?
-', solution_md = '**Idea used:** see *Power electronics and power switches → Three kinds of switch by control*. The IGBT is turned on and off by its gate; SCR and TRIAC only on; the diode not at all.
+', solution_md = '**Answer: (D) IGBT.**
 
-**Answer: (D).**
+### The idea
+Fully: the gate can switch it on **and** off.
+
+### This question
+IGBT. The great trap is (C): like the SCR only on.
+
+```remember
+**Fully: BJT, MOSFET, IGBT, GTO.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19114,19 +19178,35 @@ The 20 A rating is only there to describe the device. Both $I_L$ and $I_H$ are i
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A switched-mode power supply operating at 20 kHz to 100 kHz range uses which of the following as the main switching element?', 'A switched-mode power supply operating at 20 kHz to 100 kHz range uses which of the following as the main switching element?
-', '**Idea used:** high frequency, low to medium voltage: MOSFET (see *Power electronics and power switches → Choosing a device*).
+', '**Answer: (D) MOSFET.**
+
+### The idea
+100 000 times a second: it must be the fastest one.
+
+### This question
+MOSFET. The great trap is (A): stops at about 1 kHz.
+
+```remember
+**Fast and small: MOSFET. Slow and mighty: thyristor.**
+```
 
 **Asked before (APSC):** APSC Range Forest Officer paper RF/ELCENG-26 Q85, word for word.
-
-**Answer: (D).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-005', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A switched-mode power supply operating at 20 kHz to 100 kHz range uses which of the following as the main switching element?'), stem_md = 'A switched-mode power supply operating at 20 kHz to 100 kHz range uses which of the following as the main switching element?
-', solution_md = '**Idea used:** high frequency, low to medium voltage: MOSFET (see *Power electronics and power switches → Choosing a device*).
+', solution_md = '**Answer: (D) MOSFET.**
+
+### The idea
+100 000 times a second: it must be the fastest one.
+
+### This question
+MOSFET. The great trap is (A): stops at about 1 kHz.
+
+```remember
+**Fast and small: MOSFET. Slow and mighty: thyristor.**
+```
 
 **Asked before (APSC):** APSC Range Forest Officer paper RF/ELCENG-26 Q85, word for word.
-
-**Answer: (D).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19152,15 +19232,31 @@ The 20 A rating is only there to describe the device. Both $I_L$ and $I_H$ are i
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The switches of a voltage source inverter must carry load current in both directions but block only one polarity of voltage. Each switch is therefore made of', 'The switches of a voltage source inverter must carry load current in both directions but block only one polarity of voltage. Each switch is therefore made of
-', '**Idea used:** current-bidirectional switch (see *Power electronics and power switches → Switch quadrants*). A series diode (A) gives the opposite: one-way current, both-polarity blocking (current source inverter).
+', '**Answer: (B) a transistor with a diode in anti-parallel.**
 
-**Answer: (B).**
+### The idea
+Forward the transistor carries, backward the diode beside it.
+
+### This question
+Option (B). The great trap is (A): that blocks both polarities and lets current one way only (CSI).
+
+```remember
+**VSI: diode beside. CSI: diode in series.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'pe1-p-006', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The switches of a voltage source inverter must carry load current in both directions but block only one polarity of voltage. Each switch is therefore made of'), stem_md = 'The switches of a voltage source inverter must carry load current in both directions but block only one polarity of voltage. Each switch is therefore made of
-', solution_md = '**Idea used:** current-bidirectional switch (see *Power electronics and power switches → Switch quadrants*). A series diode (A) gives the opposite: one-way current, both-polarity blocking (current source inverter).
+', solution_md = '**Answer: (B) a transistor with a diode in anti-parallel.**
 
-**Answer: (B).**
+### The idea
+Forward the transistor carries, backward the diode beside it.
+
+### This question
+Option (B). The great trap is (A): that blocks both polarities and lets current one way only (CSI).
+
+```remember
+**VSI: diode beside. CSI: diode in series.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'pe1-p-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19186,15 +19282,31 @@ The 20 A rating is only there to describe the device. Both $I_L$ and $I_H$ are i
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which device has the highest voltage and current ratings and is used in HVDC converter valves?', 'Which device has the highest voltage and current ratings and is used in HVDC converter valves?
-', '**Idea used:** see *Power electronics and power switches → Choosing a device*. Thyristors reach several kV and several kA per device (light-triggered SCRs in HVDC).
+', '**Answer: (C) Thyristor.**
 
-**Answer: (C).**
+### The idea
+The oldest and the sturdiest: kilovolts and kiloamperes in one disc.
+
+### This question
+Option (C). The great trap is (B): in the newer VSC-HVDC, but not the highest rating.
+
+```remember
+**LCC-HVDC: thyristor. VSC-HVDC: IGBT.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-007', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which device has the highest voltage and current ratings and is used in HVDC converter valves?'), stem_md = 'Which device has the highest voltage and current ratings and is used in HVDC converter valves?
-', solution_md = '**Idea used:** see *Power electronics and power switches → Choosing a device*. Thyristors reach several kV and several kA per device (light-triggered SCRs in HVDC).
+', solution_md = '**Answer: (C) Thyristor.**
 
-**Answer: (C).**
+### The idea
+The oldest and the sturdiest: kilovolts and kiloamperes in one disc.
+
+### This question
+Option (C). The great trap is (B): in the newer VSC-HVDC, but not the highest rating.
+
+```remember
+**LCC-HVDC: thyristor. VSC-HVDC: IGBT.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19220,43 +19332,31 @@ The 20 A rating is only there to describe the device. Both $I_L$ and $I_H$ are i
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A power diode has a threshold of 0.8 V and a slope resistance of 0.01 Ω. Its conduction loss for a steady 20 A is', 'A power diode has a threshold of 0.8 V and a slope resistance of 0.01 Ω. Its conduction loss for a steady 20 A is
-', '**Idea used:** $P = V_0I + I^2r$ (see *Power diode and reverse recovery → Conduction loss: the straight-line model*).
+', '**Answer: (C) 20 W.**
 
-```example Working
-:::given $\given{V_0 = 0.8}$ V, $\given{r = 0.01\ \Omega}$, $\given{I = 20}$ A
-:::find loss
-:::step $V_0I$.
-$0.8 \times 20 = 16$ W
-:::step $I^2r$.
-$400 \times 0.01 = 4$ W
-:::step Total.
-$16 + 4 = 20$ W
-:::answer $\ans{20\ \text{W}}$
+### The idea
+A steady step of 0.8 V and a small resistor.
+
+### This question
+$16+4$. The great trap is (A): only the step.
+
+```remember
+**V₀I + I²r.**
 ```
-
-(A) forgets the resistance; (D) forgets the threshold.
-
-**Answer: (C).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'pe1-p-008', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A power diode has a threshold of 0.8 V and a slope resistance of 0.01 Ω. Its conduction loss for a steady 20 A is'), stem_md = 'A power diode has a threshold of 0.8 V and a slope resistance of 0.01 Ω. Its conduction loss for a steady 20 A is
-', solution_md = '**Idea used:** $P = V_0I + I^2r$ (see *Power diode and reverse recovery → Conduction loss: the straight-line model*).
+', solution_md = '**Answer: (C) 20 W.**
 
-```example Working
-:::given $\given{V_0 = 0.8}$ V, $\given{r = 0.01\ \Omega}$, $\given{I = 20}$ A
-:::find loss
-:::step $V_0I$.
-$0.8 \times 20 = 16$ W
-:::step $I^2r$.
-$400 \times 0.01 = 4$ W
-:::step Total.
-$16 + 4 = 20$ W
-:::answer $\ans{20\ \text{W}}$
+### The idea
+A steady step of 0.8 V and a small resistor.
+
+### This question
+$16+4$. The great trap is (A): only the step.
+
+```remember
+**V₀I + I²r.**
 ```
-
-(A) forgets the resistance; (D) forgets the threshold.
-
-**Answer: (C).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'pe1-p-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19282,39 +19382,31 @@ $16 + 4 = 20$ W
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A diode has a reverse recovery time of 2 μs, and its current falls at 20 A/μs during turn-off. Taking the reverse current as a triangle, the peak reverse...', 'A diode has a reverse recovery time of 2 μs, and its current falls at 20 A/μs during turn-off. Taking the reverse current as a triangle, the peak reverse current and the stored charge are
-', '**Idea used:** $I_{RR} = t_{rr}\,di/dt$, $Q_{RR} = \tfrac12 I_{RR}t_{rr}$ (see *Power diode and reverse recovery → Reverse recovery*).
+', '**Answer: (A) 40 A and 40 μC.**
 
-```example Working
-:::given $\given{t_{rr} = 2\ \mu\text{s}}$, $\given{di/dt = 20\ \text{A}/\mu\text{s}}$
-:::find $I_{RR}$, $Q_{RR}$
-:::step Peak.
-$2 \times 20 = 40$ A
-:::step Charge.
-$\tfrac12 \times 40 \times 2 = 40\ \mu\text{C}$
-:::answer $\ans{40\ \text{A},\ 40\ \mu\text{C}}$
+### The idea
+The current runs on below zero until the stored charge is gone. That is a triangle.
+
+### This question
+$20\cdot2 = 40$ A; $\tfrac12\cdot40\cdot2 = 40$. The great trap is (B): no half.
+
+```remember
+**Q = ½ · I · t.**
 ```
-
-(B) forgets the ½ of the triangle.
-
-**Answer: (A).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'pe1-p-009', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A diode has a reverse recovery time of 2 μs, and its current falls at 20 A/μs during turn-off. Taking the reverse current as a triangle, the peak reverse...'), stem_md = 'A diode has a reverse recovery time of 2 μs, and its current falls at 20 A/μs during turn-off. Taking the reverse current as a triangle, the peak reverse current and the stored charge are
-', solution_md = '**Idea used:** $I_{RR} = t_{rr}\,di/dt$, $Q_{RR} = \tfrac12 I_{RR}t_{rr}$ (see *Power diode and reverse recovery → Reverse recovery*).
+', solution_md = '**Answer: (A) 40 A and 40 μC.**
 
-```example Working
-:::given $\given{t_{rr} = 2\ \mu\text{s}}$, $\given{di/dt = 20\ \text{A}/\mu\text{s}}$
-:::find $I_{RR}$, $Q_{RR}$
-:::step Peak.
-$2 \times 20 = 40$ A
-:::step Charge.
-$\tfrac12 \times 40 \times 2 = 40\ \mu\text{C}$
-:::answer $\ans{40\ \text{A},\ 40\ \mu\text{C}}$
+### The idea
+The current runs on below zero until the stored charge is gone. That is a triangle.
+
+### This question
+$20\cdot2 = 40$ A; $\tfrac12\cdot40\cdot2 = 40$. The great trap is (B): no half.
+
+```remember
+**Q = ½ · I · t.**
 ```
-
-(B) forgets the ½ of the triangle.
-
-**Answer: (A).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'pe1-p-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19340,15 +19432,31 @@ $\tfrac12 \times 40 \times 2 = 40\ \mu\text{C}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The diode with practically no reverse recovery time, used in low-voltage high-frequency supplies, is the', 'The diode with practically no reverse recovery time, used in low-voltage high-frequency supplies, is the
-', '**Idea used:** a metal–semiconductor junction has only majority carriers, so no stored charge (see *Power diode and reverse recovery → The power diode*).
+', '**Answer: (C) Schottky diode.**
 
-**Answer: (C).**
+### The idea
+Metal on a semiconductor: only electrons work, nothing is stored.
+
+### This question
+Schottky. The great trap is (D).
+
+```remember
+**Also small drop (0.3 V), but only up to about 200 V.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The diode with practically no reverse recovery time, used in low-voltage high-frequency supplies, is the'), stem_md = 'The diode with practically no reverse recovery time, used in low-voltage high-frequency supplies, is the
-', solution_md = '**Idea used:** a metal–semiconductor junction has only majority carriers, so no stored charge (see *Power diode and reverse recovery → The power diode*).
+', solution_md = '**Answer: (C) Schottky diode.**
 
-**Answer: (C).**
+### The idea
+Metal on a semiconductor: only electrons work, nothing is stored.
+
+### This question
+Schottky. The great trap is (D).
+
+```remember
+**Also small drop (0.3 V), but only up to about 200 V.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19374,15 +19482,31 @@ $\tfrac12 \times 40 \times 2 = 40\ \mu\text{C}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A power diode can block a high reverse voltage because it has', 'A power diode can block a high reverse voltage because it has
-', '**Idea used:** the depletion layer spreads into a thick lightly doped region (see *Power diode and reverse recovery → The power diode*). Conductivity modulation then keeps its drop small when it conducts.
+', '**Answer: (A) a thick, lightly doped drift region.**
 
-**Answer: (A).**
+### The idea
+High voltage needs a long way to spread over.
+
+### This question
+Option (A). The great trap is (B): just the reverse.
+
+```remember
+**Thin, heavily doped: Zener, low voltage.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'pe1-p-011', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A power diode can block a high reverse voltage because it has'), stem_md = 'A power diode can block a high reverse voltage because it has
-', solution_md = '**Idea used:** the depletion layer spreads into a thick lightly doped region (see *Power diode and reverse recovery → The power diode*). Conductivity modulation then keeps its drop small when it conducts.
+', solution_md = '**Answer: (A) a thick, lightly doped drift region.**
 
-**Answer: (A).**
+### The idea
+High voltage needs a long way to spread over.
+
+### This question
+Option (A). The great trap is (B): just the reverse.
+
+```remember
+**Thin, heavily doped: Zener, low voltage.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'pe1-p-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19408,19 +19532,35 @@ $\tfrac12 \times 40 \times 2 = 40\ \mu\text{C}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The minimum value of the anode current in an SCR that is required to sustain conduction in a thyristor with zero gate current is called', 'The minimum value of the anode current in an SCR that is required to sustain conduction in a thyristor with zero gate current is called
-', '**Idea used:** see *The thyristor (SCR): characteristics and triggering → V-I characteristic*. Holding current: keep conducting. Latching current: the current needed while the gate pulse is still on, to stay on once it ends.
+', '**Answer: (C) holding current.**
+
+### The idea
+Below it the thyristor falls asleep.
+
+### This question
+To **keep** on: holding. The great trap is (D): to get properly **on**.
+
+```remember
+**Latching: at the start. Holding: at the end.**
+```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), AEGCL 2023 Q100, word for word.
-
-**Answer: (C).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-012', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The minimum value of the anode current in an SCR that is required to sustain conduction in a thyristor with zero gate current is called'), stem_md = 'The minimum value of the anode current in an SCR that is required to sustain conduction in a thyristor with zero gate current is called
-', solution_md = '**Idea used:** see *The thyristor (SCR): characteristics and triggering → V-I characteristic*. Holding current: keep conducting. Latching current: the current needed while the gate pulse is still on, to stay on once it ends.
+', solution_md = '**Answer: (C) holding current.**
+
+### The idea
+Below it the thyristor falls asleep.
+
+### This question
+To **keep** on: holding. The great trap is (D): to get properly **on**.
+
+```remember
+**Latching: at the start. Holding: at the end.**
+```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), AEGCL 2023 Q100, word for word.
-
-**Answer: (C).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19446,15 +19586,31 @@ $\tfrac12 \times 40 \times 2 = 40\ \mu\text{C}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'When an SCR is in the forward blocking state,', 'When an SCR is in the forward blocking state,
-', '**Idea used:** see *The thyristor (SCR): characteristics and triggering → Structure of the thyristor (SCR)*. The reverse-biased middle junction $J_2$ blocks the forward voltage.
+', '**Answer: (B) the two outer junctions are forward biased and the middle junction is reverse biased.**
 
-**Answer: (B).**
+### The idea
+p-n-p-n with + on the anode: J1 and J3 open, J2 shut.
+
+### This question
+Option (B). The great trap is (D): the reverse blocking state.
+
+```remember
+**J2 holds the forward voltage.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-013', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'When an SCR is in the forward blocking state,'), stem_md = 'When an SCR is in the forward blocking state,
-', solution_md = '**Idea used:** see *The thyristor (SCR): characteristics and triggering → Structure of the thyristor (SCR)*. The reverse-biased middle junction $J_2$ blocks the forward voltage.
+', solution_md = '**Answer: (B) the two outer junctions are forward biased and the middle junction is reverse biased.**
 
-**Answer: (B).**
+### The idea
+p-n-p-n with + on the anode: J1 and J3 open, J2 shut.
+
+### This question
+Option (B). The great trap is (D): the reverse blocking state.
+
+```remember
+**J2 holds the forward voltage.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19480,15 +19636,31 @@ $\tfrac12 \times 40 \times 2 = 40\ \mu\text{C}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Increasing the gate current of an SCR', 'Increasing the gate current of an SCR
-', '**Idea used:** see *The thyristor (SCR): characteristics and triggering → V-I characteristic*. With enough gate current the SCR turns on at a small forward voltage.
+', '**Answer: (B) lowers its forward breakover voltage.**
 
-**Answer: (B).**
+### The idea
+A push from the gate: less voltage is needed to break through.
+
+### This question
+Option (B). The great trap is (A).
+
+```remember
+**Much gate current: like a diode.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-014', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Increasing the gate current of an SCR'), stem_md = 'Increasing the gate current of an SCR
-', solution_md = '**Idea used:** see *The thyristor (SCR): characteristics and triggering → V-I characteristic*. With enough gate current the SCR turns on at a small forward voltage.
+', solution_md = '**Answer: (B) lowers its forward breakover voltage.**
 
-**Answer: (B).**
+### The idea
+A push from the gate: less voltage is needed to break through.
+
+### This question
+Option (B). The great trap is (A).
+
+```remember
+**Much gate current: like a diode.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-014', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19514,15 +19686,31 @@ $\tfrac12 \times 40 \times 2 = 40\ \mu\text{C}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'False turning-on of an SCR by a fast rise of anode voltage is prevented by', 'False turning-on of an SCR by a fast rise of anode voltage is prevented by
-', '**Idea used:** dv/dt protection (see *The thyristor (SCR): characteristics and triggering → Turn-on time and protection*). A series inductor (A) limits **di/dt**.
+', '**Answer: (B) an RC snubber across the SCR.**
 
-**Answer: (B).**
+### The idea
+A capacitor does not let the voltage jump.
+
+### This question
+Option (B). The great trap is (A): against di/dt.
+
+```remember
+**dv/dt: C beside. di/dt: L in series.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-015', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'False turning-on of an SCR by a fast rise of anode voltage is prevented by'), stem_md = 'False turning-on of an SCR by a fast rise of anode voltage is prevented by
-', solution_md = '**Idea used:** dv/dt protection (see *The thyristor (SCR): characteristics and triggering → Turn-on time and protection*). A series inductor (A) limits **di/dt**.
+', solution_md = '**Answer: (B) an RC snubber across the SCR.**
 
-**Answer: (B).**
+### The idea
+A capacitor does not let the voltage jump.
+
+### This question
+Option (B). The great trap is (A): against di/dt.
+
+```remember
+**dv/dt: C beside. di/dt: L in series.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-015', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19548,31 +19736,31 @@ $\tfrac12 \times 40 \times 2 = 40\ \mu\text{C}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'An SCR on a 200 V dc supply has a 20 μH inductor in series to protect it. The maximum rate of rise of anode current is', 'An SCR on a 200 V dc supply has a 20 μH inductor in series to protect it. The maximum rate of rise of anode current is
-', '**Idea used:** $(di/dt)_{max} = V/L$ (see *The thyristor (SCR): characteristics and triggering → Turn-on time and protection*).
+', '**Answer: (B) 10 A/μs.**
 
-```example Working
-:::given $\given{V = 200}$ V, $\given{L = 20\ \mu\text{H}}$
-:::find $di/dt$
-:::step Divide (V/μH = A/μs).
-$200/20 = 10\ \text{A}/\mu\text{s}$
-:::answer $\ans{10\ \text{A}/\mu\text{s}}$
+### The idea
+At first the whole voltage is on the coil.
+
+### This question
+$\dfrac{200}{20}$. The great trap: µH and µs cancel, so no powers of ten.
+
+```remember
+**V/µH = A/µs.**
 ```
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-016', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An SCR on a 200 V dc supply has a 20 μH inductor in series to protect it. The maximum rate of rise of anode current is'), stem_md = 'An SCR on a 200 V dc supply has a 20 μH inductor in series to protect it. The maximum rate of rise of anode current is
-', solution_md = '**Idea used:** $(di/dt)_{max} = V/L$ (see *The thyristor (SCR): characteristics and triggering → Turn-on time and protection*).
+', solution_md = '**Answer: (B) 10 A/μs.**
 
-```example Working
-:::given $\given{V = 200}$ V, $\given{L = 20\ \mu\text{H}}$
-:::find $di/dt$
-:::step Divide (V/μH = A/μs).
-$200/20 = 10\ \text{A}/\mu\text{s}$
-:::answer $\ans{10\ \text{A}/\mu\text{s}}$
+### The idea
+At first the whole voltage is on the coil.
+
+### This question
+$\dfrac{200}{20}$. The great trap: µH and µs cancel, so no powers of ten.
+
+```remember
+**V/µH = A/µs.**
 ```
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19598,35 +19786,31 @@ $200/20 = 10\ \text{A}/\mu\text{s}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'An SCR with a latching current of 50 mA connects a 100 V dc supply to a pure inductance of 0.5 H. The minimum gate pulse width is', 'An SCR with a latching current of 50 mA connects a 100 V dc supply to a pure inductance of 0.5 H. The minimum gate pulse width is
-', '**Idea used:** $t = LI_L/V$ (see *The thyristor (SCR): characteristics and triggering → Latching current and the width of the gate pulse*).
+', '**Answer: (B) 250 μs.**
 
-```example Working
-:::given $\given{L = 0.5}$ H, $\given{I_L = 0.05}$ A, $\given{V = 100}$ V
-:::find $t$
-:::step Top.
-$0.5 \times 0.05 = 0.025$
-:::step Divide.
-$0.025/100 = 0.00025$ s $= 250\ \mu\text{s}$
-:::answer $\ans{250\ \mu\text{s}}$
+### The idea
+The pulse must last until the current has climbed to the latching current.
+
+### This question
+$\dfrac{0.5\cdot0.05}{100} = 2.5\cdot10^{-4}$. The great trap: the power of ten.
+
+```remember
+**t = L·I/V.**
 ```
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'pe1-p-017', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An SCR with a latching current of 50 mA connects a 100 V dc supply to a pure inductance of 0.5 H. The minimum gate pulse width is'), stem_md = 'An SCR with a latching current of 50 mA connects a 100 V dc supply to a pure inductance of 0.5 H. The minimum gate pulse width is
-', solution_md = '**Idea used:** $t = LI_L/V$ (see *The thyristor (SCR): characteristics and triggering → Latching current and the width of the gate pulse*).
+', solution_md = '**Answer: (B) 250 μs.**
 
-```example Working
-:::given $\given{L = 0.5}$ H, $\given{I_L = 0.05}$ A, $\given{V = 100}$ V
-:::find $t$
-:::step Top.
-$0.5 \times 0.05 = 0.025$
-:::step Divide.
-$0.025/100 = 0.00025$ s $= 250\ \mu\text{s}$
-:::answer $\ans{250\ \mu\text{s}}$
+### The idea
+The pulse must last until the current has climbed to the latching current.
+
+### This question
+$\dfrac{0.5\cdot0.05}{100} = 2.5\cdot10^{-4}$. The great trap: the power of ten.
+
+```remember
+**t = L·I/V.**
 ```
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'pe1-p-017', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19652,35 +19836,31 @@ $0.025/100 = 0.00025$ s $= 250\ \mu\text{s}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The capacitance of the middle junction of an SCR is 20 pF and it turns on falsely when the charging current reaches 4 mA. The critical dv/dt is', 'The capacitance of the middle junction of an SCR is 20 pF and it turns on falsely when the charging current reaches 4 mA. The critical dv/dt is
-', '**Idea used:** $dv/dt = i/C_j$ (see *The thyristor (SCR): characteristics and triggering → Ways of turning an SCR on*).
+', '**Answer: (C) 200 V/μs.**
 
-```example Working
-:::given $\given{C_j = 20 \times 10^{-12}}$ F, $\given{i = 4 \times 10^{-3}}$ A
-:::find $dv/dt$
-:::step Divide.
-$\dfrac{4 \times 10^{-3}}{20 \times 10^{-12}} = 0.2 \times 10^9$ V/s
-:::step In V/μs.
-$200$ V/μs
-:::answer $\ans{200\ \text{V}/\mu\text{s}}$
+### The idea
+A fast rising voltage pushes current through the junction''s capacitance.
+
+### This question
+$\dfrac{4\cdot10^{-3}}{20\cdot10^{-12}} = 2\cdot10^8$ V/s. The great trap is (D): power of ten.
+
+```remember
+**i = C · dv/dt.**
 ```
-
-**Answer: (C).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'pe1-p-018', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The capacitance of the middle junction of an SCR is 20 pF and it turns on falsely when the charging current reaches 4 mA. The critical dv/dt is'), stem_md = 'The capacitance of the middle junction of an SCR is 20 pF and it turns on falsely when the charging current reaches 4 mA. The critical dv/dt is
-', solution_md = '**Idea used:** $dv/dt = i/C_j$ (see *The thyristor (SCR): characteristics and triggering → Ways of turning an SCR on*).
+', solution_md = '**Answer: (C) 200 V/μs.**
 
-```example Working
-:::given $\given{C_j = 20 \times 10^{-12}}$ F, $\given{i = 4 \times 10^{-3}}$ A
-:::find $dv/dt$
-:::step Divide.
-$\dfrac{4 \times 10^{-3}}{20 \times 10^{-12}} = 0.2 \times 10^9$ V/s
-:::step In V/μs.
-$200$ V/μs
-:::answer $\ans{200\ \text{V}/\mu\text{s}}$
+### The idea
+A fast rising voltage pushes current through the junction''s capacitance.
+
+### This question
+$\dfrac{4\cdot10^{-3}}{20\cdot10^{-12}} = 2\cdot10^8$ V/s. The great trap is (D): power of ten.
+
+```remember
+**i = C · dv/dt.**
 ```
-
-**Answer: (C).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'pe1-p-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19706,15 +19886,31 @@ $200$ V/μs
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The thyristors used in HVDC converter valves are often fired by', 'The thyristors used in HVDC converter valves are often fired by
-', '**Idea used:** see *The thyristor (SCR): characteristics and triggering → Ways of turning an SCR on*. Light through optical fibres gives complete isolation from the high-voltage valve.
+', '**Answer: (B) light (light-triggered thyristors).**
 
-**Answer: (B).**
+### The idea
+Glass fibre carries no current: 500 kV stay where they are.
+
+### This question
+Light. The great trap is (C): harmful.
+
+```remember
+**LASCR.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-019', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The thyristors used in HVDC converter valves are often fired by'), stem_md = 'The thyristors used in HVDC converter valves are often fired by
-', solution_md = '**Idea used:** see *The thyristor (SCR): characteristics and triggering → Ways of turning an SCR on*. Light through optical fibres gives complete isolation from the high-voltage valve.
+', solution_md = '**Answer: (B) light (light-triggered thyristors).**
 
-**Answer: (B).**
+### The idea
+Glass fibre carries no current: 500 kV stay where they are.
+
+### This question
+Light. The great trap is (C): harmful.
+
+```remember
+**LASCR.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-019', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19740,39 +19936,31 @@ $200$ V/μs
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Ten thyristors, each rated 1 kV, are connected in series in a string that works at 8 kV. The derating factor of the string is', 'Ten thyristors, each rated 1 kV, are connected in series in a string that works at 8 kV. The derating factor of the string is
-', '**Idea used:** string efficiency = actual ÷ (n × one rating); derating = 1 − efficiency (see *The thyristor (SCR): characteristics and triggering → SCRs in series and parallel*).
+', '**Answer: (B) 0.2.**
 
-```example Working
-:::given $\given{n = 10}$, $\given{1}$ kV each, string $\given{8}$ kV
-:::find DRF
-:::step String efficiency.
-$8/(10 \times 1) = 0.8$
-:::step Derating factor.
-$1 - 0.8 = 0.2$
-:::answer $\ans{0.2}$
+### The idea
+How much is left in reserve?
+
+### This question
+8 of 10 used: 0.8; reserve 0.2. The great trap is (A): the efficiency.
+
+```remember
+**DRF = 1 − efficiency.**
 ```
-
-(A) is the string efficiency.
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'pe1-p-020', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Ten thyristors, each rated 1 kV, are connected in series in a string that works at 8 kV. The derating factor of the string is'), stem_md = 'Ten thyristors, each rated 1 kV, are connected in series in a string that works at 8 kV. The derating factor of the string is
-', solution_md = '**Idea used:** string efficiency = actual ÷ (n × one rating); derating = 1 − efficiency (see *The thyristor (SCR): characteristics and triggering → SCRs in series and parallel*).
+', solution_md = '**Answer: (B) 0.2.**
 
-```example Working
-:::given $\given{n = 10}$, $\given{1}$ kV each, string $\given{8}$ kV
-:::find DRF
-:::step String efficiency.
-$8/(10 \times 1) = 0.8$
-:::step Derating factor.
-$1 - 0.8 = 0.2$
-:::answer $\ans{0.2}$
+### The idea
+How much is left in reserve?
+
+### This question
+8 of 10 used: 0.8; reserve 0.2. The great trap is (A): the efficiency.
+
+```remember
+**DRF = 1 − efficiency.**
 ```
-
-(A) is the string efficiency.
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'pe1-p-020', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19798,19 +19986,35 @@ $1 - 0.8 = 0.2$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which semiconductor device behaves like two SCRs?', 'Which semiconductor device behaves like two SCRs?
-', '**Idea used:** two thyristors in anti-parallel on one chip (see *The thyristor family: GTO, TRIAC, DIAC and others → How the TRIAC is built*).
+', '**Answer: (A) TRIAC.**
+
+### The idea
+Two SCRs back to back in one case: conducts both ways.
+
+### This question
+TRIAC. The great trap: "two" is not in the other names.
+
+```remember
+**Fan regulator, dimmer.**
+```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q73, word for word.
-
-**Answer: (A).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-021', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which semiconductor device behaves like two SCRs?'), stem_md = 'Which semiconductor device behaves like two SCRs?
-', solution_md = '**Idea used:** two thyristors in anti-parallel on one chip (see *The thyristor family: GTO, TRIAC, DIAC and others → How the TRIAC is built*).
+', solution_md = '**Answer: (A) TRIAC.**
+
+### The idea
+Two SCRs back to back in one case: conducts both ways.
+
+### This question
+TRIAC. The great trap: "two" is not in the other names.
+
+```remember
+**Fan regulator, dimmer.**
+```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q73, word for word.
-
-**Answer: (A).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-021', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19836,15 +20040,31 @@ $1 - 0.8 = 0.2$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Forced commutation is needed for a thyristor when it works on', 'Forced commutation is needed for a thyristor when it works on
-', '**Idea used:** on dc the current never falls to zero by itself (see *Turning a thyristor off: commutation → Natural and forced commutation*). The other three use natural (line) commutation.
+', '**Answer: (B) a dc supply.**
 
-**Answer: (B).**
+### The idea
+AC goes through 0 by itself. DC never: someone must force the current to stop.
+
+### This question
+DC. The great trap is (C): on AC.
+
+```remember
+**AC: natural. DC: forced.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-022', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Forced commutation is needed for a thyristor when it works on'), stem_md = 'Forced commutation is needed for a thyristor when it works on
-', solution_md = '**Idea used:** on dc the current never falls to zero by itself (see *Turning a thyristor off: commutation → Natural and forced commutation*). The other three use natural (line) commutation.
+', solution_md = '**Answer: (B) a dc supply.**
 
-**Answer: (B).**
+### The idea
+AC goes through 0 by itself. DC never: someone must force the current to stop.
+
+### This question
+DC. The great trap is (C): on AC.
+
+```remember
+**AC: natural. DC: forced.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-022', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19870,19 +20090,35 @@ $1 - 0.8 = 0.2$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Force-commutated current source inverters need', 'Force-commutated current source inverters need
-', '**Idea used:** see *Turning a thyristor off: commutation → Natural and forced commutation*. A charged capacitor applies the reverse voltage that turns the outgoing thyristor off.
+', '**Answer: (A) capacitors for their commutation.**
+
+### The idea
+A charged capacitor is a voltage ready at hand; switched across backwards it stops the thyristor.
+
+### This question
+Option (A). The great trap is (C): diodes are there too, but only to keep the charge.
+
+```remember
+**ASCI: capacitors and diodes.**
+```
 
 **Asked before (APSC):** APDCL 2023 Q25, word for word (that question belongs to the inverters chapter of our map; it is repeated here for the commutation idea).
-
-**Answer: (A).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-023', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Force-commutated current source inverters need'), stem_md = 'Force-commutated current source inverters need
-', solution_md = '**Idea used:** see *Turning a thyristor off: commutation → Natural and forced commutation*. A charged capacitor applies the reverse voltage that turns the outgoing thyristor off.
+', solution_md = '**Answer: (A) capacitors for their commutation.**
+
+### The idea
+A charged capacitor is a voltage ready at hand; switched across backwards it stops the thyristor.
+
+### This question
+Option (A). The great trap is (C): diodes are there too, but only to keep the charge.
+
+```remember
+**ASCI: capacitors and diodes.**
+```
 
 **Asked before (APSC):** APDCL 2023 Q25, word for word (that question belongs to the inverters chapter of our map; it is repeated here for the commutation idea).
-
-**Answer: (A).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-023', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19908,43 +20144,31 @@ $1 - 0.8 = 0.2$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A thyristor in series with $L = 4\ \mu\text{H}$ and $C = 1\ \mu\text{F}$ is fired on a dc supply, the capacitor being uncharged. It conducts for about', 'A thyristor in series with $L = 4\ \mu\text{H}$ and $C = 1\ \mu\text{F}$ is fired on a dc supply, the capacitor being uncharged. It conducts for about
-', '**Idea used:** half a period of the LC ring, $\pi\sqrt{LC}$ (see *Turning a thyristor off: commutation → Series LC turn-off (class A): how long does the SCR conduct?*).
+', '**Answer: (B) 6.28 μs.**
 
-```example Working
-:::given $\given{L = 4\ \mu\text{H}}$, $\given{C = 1\ \mu\text{F}}$
-:::find conduction time
-:::step $LC$.
-$4 \times 10^{-6} \times 1 \times 10^{-6} = 4 \times 10^{-12}$
-:::step Root.
-$2 \times 10^{-6}$ s
-:::step $\times \pi$.
-$6.28\ \mu\text{s}$
-:::answer $\ans{\approx 6.28\ \mu\text{s}}$
+### The idea
+L and C swing. After half a swing the current wants to turn, and the thyristor shuts.
+
+### This question
+$\pi\sqrt{4} = 6.28$. The great trap is (C): the whole swing.
+
+```remember
+**π√(LC).**
 ```
-
-(A) is $\sqrt{LC}$ only; (C) is a full cycle.
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'pe1-p-024', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A thyristor in series with $L = 4\ \mu\text{H}$ and $C = 1\ \mu\text{F}$ is fired on a dc supply, the capacitor being uncharged. It conducts for about'), stem_md = 'A thyristor in series with $L = 4\ \mu\text{H}$ and $C = 1\ \mu\text{F}$ is fired on a dc supply, the capacitor being uncharged. It conducts for about
-', solution_md = '**Idea used:** half a period of the LC ring, $\pi\sqrt{LC}$ (see *Turning a thyristor off: commutation → Series LC turn-off (class A): how long does the SCR conduct?*).
+', solution_md = '**Answer: (B) 6.28 μs.**
 
-```example Working
-:::given $\given{L = 4\ \mu\text{H}}$, $\given{C = 1\ \mu\text{F}}$
-:::find conduction time
-:::step $LC$.
-$4 \times 10^{-6} \times 1 \times 10^{-6} = 4 \times 10^{-12}$
-:::step Root.
-$2 \times 10^{-6}$ s
-:::step $\times \pi$.
-$6.28\ \mu\text{s}$
-:::answer $\ans{\approx 6.28\ \mu\text{s}}$
+### The idea
+L and C swing. After half a swing the current wants to turn, and the thyristor shuts.
+
+### This question
+$\pi\sqrt{4} = 6.28$. The great trap is (C): the whole swing.
+
+```remember
+**π√(LC).**
 ```
-
-(A) is $\sqrt{LC}$ only; (C) is a full cycle.
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'pe1-p-024', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19970,15 +20194,31 @@ $6.28\ \mu\text{s}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In complementary commutation (class C),', 'In complementary commutation (class C),
-', '**Idea used:** see *Turning a thyristor off: commutation → Natural and forced commutation* (the class table).
+', '**Answer: (B) firing one thyristor turns off another through a capacitor.**
 
-**Answer: (B).**
+### The idea
+Two on a seesaw: one up, the other down.
+
+### This question
+Option (B). The great trap is (C): class E.
+
+```remember
+**A, B: ringing. C: complementary. D: auxiliary. E: pulse. F: line.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-025', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In complementary commutation (class C),'), stem_md = 'In complementary commutation (class C),
-', solution_md = '**Idea used:** see *Turning a thyristor off: commutation → Natural and forced commutation* (the class table).
+', solution_md = '**Answer: (B) firing one thyristor turns off another through a capacitor.**
 
-**Answer: (B).**
+### The idea
+Two on a seesaw: one up, the other down.
+
+### This question
+Option (B). The great trap is (C): class E.
+
+```remember
+**A, B: ringing. C: complementary. D: auxiliary. E: pulse. F: line.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-025', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20004,15 +20244,31 @@ $6.28\ \mu\text{s}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The power MOSFET is a', 'The power MOSFET is a
-', '**Idea used:** see *Power transistors: BJT, MOSFET and IGBT → Power MOSFET*. (D) describes the IGBT.
+', '**Answer: (B) voltage-controlled, majority-carrier device.**
 
-**Answer: (B).**
+### The idea
+A voltage on the gate opens a channel; only one kind of carrier runs.
+
+### This question
+Option (B). The great trap is (D): IGBT.
+
+```remember
+**So it is fast.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-026', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The power MOSFET is a'), stem_md = 'The power MOSFET is a
-', solution_md = '**Idea used:** see *Power transistors: BJT, MOSFET and IGBT → Power MOSFET*. (D) describes the IGBT.
+', solution_md = '**Answer: (B) voltage-controlled, majority-carrier device.**
 
-**Answer: (B).**
+### The idea
+A voltage on the gate opens a channel; only one kind of carrier runs.
+
+### This question
+Option (B). The great trap is (D): IGBT.
+
+```remember
+**So it is fast.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-026', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20038,39 +20294,31 @@ $6.28\ \mu\text{s}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A BJT carries a collector current of 40 A with $\beta = 20$ and is driven with a base current of 4 A. Its overdrive factor is', 'A BJT carries a collector current of 40 A with $\beta = 20$ and is driven with a base current of 4 A. Its overdrive factor is
-', '**Idea used:** ODF $= I_B/I_{BS}$ with $I_{BS} = I_C/\beta$ (see *Power transistors: BJT, MOSFET and IGBT → Power BJT*).
+', '**Answer: (B) 2.**
 
-```example Working
-:::given $\given{I_C = 40}$ A, $\given{\beta = 20}$, $\given{I_B = 4}$ A
-:::find ODF
-:::step Base current needed for saturation.
-$40/20 = 2$ A
-:::step Ratio.
-$4/2 = 2$
-:::answer $\ans{\text{ODF} = 2}$
+### The idea
+Needed: 2 A. Given: 4.
+
+### This question
+Twice as much. The great trap is (C): 40/4.
+
+```remember
+**ODF = given ÷ needed.**
 ```
-
-(C) is the forced gain $I_C/I_B$.
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'pe1-p-027', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A BJT carries a collector current of 40 A with $\beta = 20$ and is driven with a base current of 4 A. Its overdrive factor is'), stem_md = 'A BJT carries a collector current of 40 A with $\beta = 20$ and is driven with a base current of 4 A. Its overdrive factor is
-', solution_md = '**Idea used:** ODF $= I_B/I_{BS}$ with $I_{BS} = I_C/\beta$ (see *Power transistors: BJT, MOSFET and IGBT → Power BJT*).
+', solution_md = '**Answer: (B) 2.**
 
-```example Working
-:::given $\given{I_C = 40}$ A, $\given{\beta = 20}$, $\given{I_B = 4}$ A
-:::find ODF
-:::step Base current needed for saturation.
-$40/20 = 2$ A
-:::step Ratio.
-$4/2 = 2$
-:::answer $\ans{\text{ODF} = 2}$
+### The idea
+Needed: 2 A. Given: 4.
+
+### This question
+Twice as much. The great trap is (C): 40/4.
+
+```remember
+**ODF = given ÷ needed.**
 ```
-
-(C) is the forced gain $I_C/I_B$.
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'pe1-p-027', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20096,15 +20344,31 @@ $4/2 = 2$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A MOSFET with $R{DS(on)} = 0.1\ \Omega$ carries a steady 10 A. Its conduction loss is', 'A MOSFET with $R_{DS(on)} = 0.1\ \Omega$ carries a steady 10 A. Its conduction loss is
-', '**Idea used:** $P = I^2R_{DS(on)}$ (see *Power transistors: BJT, MOSFET and IGBT → Power MOSFET*): $100 \times 0.1 = 10$ W.
+', '**Answer: (B) 10 W.**
 
-**Answer: (B).**
+### The idea
+When on it is a small resistor.
+
+### This question
+$100\cdot0.1$. The great trap is (A): not squared.
+
+```remember
+**I²R.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'pe1-p-028', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A MOSFET with $R{DS(on)} = 0.1\ \Omega$ carries a steady 10 A. Its conduction loss is'), stem_md = 'A MOSFET with $R_{DS(on)} = 0.1\ \Omega$ carries a steady 10 A. Its conduction loss is
-', solution_md = '**Idea used:** $P = I^2R_{DS(on)}$ (see *Power transistors: BJT, MOSFET and IGBT → Power MOSFET*): $100 \times 0.1 = 10$ W.
+', solution_md = '**Answer: (B) 10 W.**
 
-**Answer: (B).**
+### The idea
+When on it is a small resistor.
+
+### This question
+$100\cdot0.1$. The great trap is (A): not squared.
+
+```remember
+**I²R.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'pe1-p-028', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20130,15 +20394,31 @@ $4/2 = 2$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The IGBT has', 'The IGBT has
-', '**Idea used:** see *Power transistors: BJT, MOSFET and IGBT → IGBT*. The MOSFET is faster.
+', '**Answer: (B) a MOS (high-impedance) input and a bipolar output.**
 
-**Answer: (B).**
+### The idea
+The best of both: easy to drive like a MOSFET, small drop like a BJT.
+
+### This question
+Option (B). The great trap is (A): turned round.
+
+```remember
+**Insulated Gate → Bipolar.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-029', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The IGBT has'), stem_md = 'The IGBT has
-', solution_md = '**Idea used:** see *Power transistors: BJT, MOSFET and IGBT → IGBT*. The MOSFET is faster.
+', solution_md = '**Answer: (B) a MOS (high-impedance) input and a bipolar output.**
 
-**Answer: (B).**
+### The idea
+The best of both: easy to drive like a MOSFET, small drop like a BJT.
+
+### This question
+Option (B). The great trap is (A): turned round.
+
+```remember
+**Insulated Gate → Bipolar.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-029', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20164,15 +20444,31 @@ $4/2 = 2$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A GTO carries 300 A and has a turn-off gain of 5. The negative gate current needed to turn it off is', 'A GTO carries 300 A and has a turn-off gain of 5. The negative gate current needed to turn it off is
-', '**Idea used:** turn-off gain $= I_A/I_{G,off}$ (see *The thyristor family: GTO, TRIAC, DIAC and others → Why the turn-off gain is small*): $300/5 = 60$ A, a large gate current.
+', '**Answer: (B) 60 A.**
 
-**Answer: (B).**
+### The idea
+To turn off, a fifth of the current must be pulled out through the gate.
+
+### This question
+$\dfrac{300}{5}$. The great trap is (A).
+
+```remember
+**GTO: off is hard work.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'pe1-p-030', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A GTO carries 300 A and has a turn-off gain of 5. The negative gate current needed to turn it off is'), stem_md = 'A GTO carries 300 A and has a turn-off gain of 5. The negative gate current needed to turn it off is
-', solution_md = '**Idea used:** turn-off gain $= I_A/I_{G,off}$ (see *The thyristor family: GTO, TRIAC, DIAC and others → Why the turn-off gain is small*): $300/5 = 60$ A, a large gate current.
+', solution_md = '**Answer: (B) 60 A.**
 
-**Answer: (B).**
+### The idea
+To turn off, a fifth of the current must be pulled out through the gate.
+
+### This question
+$\dfrac{300}{5}$. The great trap is (A).
+
+```remember
+**GTO: off is hard work.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'pe1-p-030', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20198,39 +20494,31 @@ $4/2 = 2$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A switch loses 2 mJ at each turn-on and 3 mJ at each turn-off. Its switching loss at 10 kHz is', 'A switch loses 2 mJ at each turn-on and 3 mJ at each turn-off. Its switching loss at 10 kHz is
-', '**Idea used:** switching loss $= (E_{on} + E_{off}) \times f$ (see *Power transistors: BJT, MOSFET and IGBT → Switching loss*).
+', '**Answer: (C) 50 W.**
 
-```example Working
-:::given $\given{2}$ mJ + $\given{3}$ mJ per cycle, $\given{10\,000}$ cycles per second
-:::find power
-:::step Energy per cycle.
-$5$ mJ $= 0.005$ J
-:::step × frequency.
-$0.005 \times 10\,000 = 50$ W
-:::answer $\ans{50\ \text{W}}$
+### The idea
+Joules per turn times turns per second.
+
+### This question
+$5\cdot10^{-3}\cdot10^4$. The great trap is (B)/(D): one of them, or the power of ten.
+
+```remember
+**mJ · kHz = W.**
 ```
-
-Doubling the frequency doubles this loss: why high-power devices switch slowly.
-
-**Answer: (C).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'pe1-p-031', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A switch loses 2 mJ at each turn-on and 3 mJ at each turn-off. Its switching loss at 10 kHz is'), stem_md = 'A switch loses 2 mJ at each turn-on and 3 mJ at each turn-off. Its switching loss at 10 kHz is
-', solution_md = '**Idea used:** switching loss $= (E_{on} + E_{off}) \times f$ (see *Power transistors: BJT, MOSFET and IGBT → Switching loss*).
+', solution_md = '**Answer: (C) 50 W.**
 
-```example Working
-:::given $\given{2}$ mJ + $\given{3}$ mJ per cycle, $\given{10\,000}$ cycles per second
-:::find power
-:::step Energy per cycle.
-$5$ mJ $= 0.005$ J
-:::step × frequency.
-$0.005 \times 10\,000 = 50$ W
-:::answer $\ans{50\ \text{W}}$
+### The idea
+Joules per turn times turns per second.
+
+### This question
+$5\cdot10^{-3}\cdot10^4$. The great trap is (B)/(D): one of them, or the power of ten.
+
+```remember
+**mJ · kHz = W.**
 ```
-
-Doubling the frequency doubles this loss: why high-power devices switch slowly.
-
-**Answer: (C).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'pe1-p-031', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20256,15 +20544,31 @@ Doubling the frequency doubles this loss: why high-power devices switch slowly.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A DIAC is commonly used to', 'A DIAC is commonly used to
-', '**Idea used:** see *The thyristor family: GTO, TRIAC, DIAC and others → DIAC firing a TRIAC: the light dimmer*. The DIAC breaks over in either direction and gives a sharp pulse to the TRIAC''s gate (fan regulators, dimmers).
+', '**Answer: (A) trigger a TRIAC.**
 
-**Answer: (A).**
+### The idea
+It holds until about 30 V, then lets go suddenly: a clean kick, in both directions.
+
+### This question
+Option (A). The great trap is (D): Zener.
+
+```remember
+**DIAC → TRIAC.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-032', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A DIAC is commonly used to'), stem_md = 'A DIAC is commonly used to
-', solution_md = '**Idea used:** see *The thyristor family: GTO, TRIAC, DIAC and others → DIAC firing a TRIAC: the light dimmer*. The DIAC breaks over in either direction and gives a sharp pulse to the TRIAC''s gate (fan regulators, dimmers).
+', solution_md = '**Answer: (A) trigger a TRIAC.**
 
-**Answer: (A).**
+### The idea
+It holds until about 30 V, then lets go suddenly: a clean kick, in both directions.
+
+### This question
+Option (A). The great trap is (D): Zener.
+
+```remember
+**DIAC → TRIAC.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-032', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20290,15 +20594,31 @@ Doubling the frequency doubles this loss: why high-power devices switch slowly.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which one of the following devices is turned on by a gate pulse but cannot be turned off by its gate?', 'Which one of the following devices is turned on by a gate pulse but cannot be turned off by its gate?
-', '**Idea used:** semi-controlled device (see *Power electronics and power switches → Three kinds of switch by control*).
+', '**Answer: (D) SCR.**
 
-**Answer: (D).**
+### The idea
+A door that shuts by itself only when nobody passes any more.
+
+### This question
+SCR. The great trap is (C): GTO means "gate turn-off".
+
+```remember
+**SCR: half controlled.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-033', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following devices is turned on by a gate pulse but cannot be turned off by its gate?'), stem_md = 'Which one of the following devices is turned on by a gate pulse but cannot be turned off by its gate?
-', solution_md = '**Idea used:** semi-controlled device (see *Power electronics and power switches → Three kinds of switch by control*).
+', solution_md = '**Answer: (D) SCR.**
 
-**Answer: (D).**
+### The idea
+A door that shuts by itself only when nobody passes any more.
+
+### This question
+SCR. The great trap is (C): GTO means "gate turn-off".
+
+```remember
+**SCR: half controlled.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-033', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20324,15 +20644,31 @@ Doubling the frequency doubles this loss: why high-power devices switch slowly.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Arranged from the fastest to the slowest, power devices of similar rating are', 'Arranged from the fastest to the slowest, power devices of similar rating are
-', '**Idea used:** see *Power electronics and power switches → Choosing a device*.
+', '**Answer: (B) MOSFET, IGBT, GTO, SCR.**
 
-**Answer: (B).**
+### The idea
+The fewer stored charges, the faster. The MOSFET stores none.
+
+### This question
+Option (B). The great trap is (C).
+
+```remember
+**100 kHz, 20 kHz, 1 kHz, below.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-034', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Arranged from the fastest to the slowest, power devices of similar rating are'), stem_md = 'Arranged from the fastest to the slowest, power devices of similar rating are
-', solution_md = '**Idea used:** see *Power electronics and power switches → Choosing a device*.
+', solution_md = '**Answer: (B) MOSFET, IGBT, GTO, SCR.**
 
-**Answer: (B).**
+### The idea
+The fewer stored charges, the faster. The MOSFET stores none.
+
+### This question
+Option (B). The great trap is (C).
+
+```remember
+**100 kHz, 20 kHz, 1 kHz, below.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-034', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20358,15 +20694,31 @@ Doubling the frequency doubles this loss: why high-power devices switch slowly.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Because of the reverse recovery of a freewheeling diode, the switch that turns on against it must carry', 'Because of the reverse recovery of a freewheeling diode, the switch that turns on against it must carry
-', '**Idea used:** see *Power diode and reverse recovery → Reverse recovery*. This is the 50 A overshoot in GATE 2016''s turn-on waveform.
+', '**Answer: (B) the load current plus the diode''s peak reverse recovery current.**
 
-**Answer: (B).**
+### The idea
+For a moment the diode conducts backward, and that current comes through the switch.
+
+### This question
+Option (B). The great trap is (A).
+
+```remember
+**So fast diodes beside fast switches.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'pe1-p-035', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Because of the reverse recovery of a freewheeling diode, the switch that turns on against it must carry'), stem_md = 'Because of the reverse recovery of a freewheeling diode, the switch that turns on against it must carry
-', solution_md = '**Idea used:** see *Power diode and reverse recovery → Reverse recovery*. This is the 50 A overshoot in GATE 2016''s turn-on waveform.
+', solution_md = '**Answer: (B) the load current plus the diode''s peak reverse recovery current.**
 
-**Answer: (B).**
+### The idea
+For a moment the diode conducts backward, and that current comes through the switch.
+
+### This question
+Option (B). The great trap is (A).
+
+```remember
+**So fast diodes beside fast switches.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'pe1-p-035', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20392,51 +20744,31 @@ Doubling the frequency doubles this loss: why high-power devices switch slowly.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A diode carries a current of 20 A for half of each period and zero for the other half. Its threshold is 1 V and slope resistance 0.02 Ω. Its average...', 'A diode carries a current of 20 A for half of each period and zero for the other half. Its threshold is 1 V and slope resistance 0.02 Ω. Its average conduction loss is
-', '**Idea used:** $P = V_0I_{avg} + I_{rms}^2r$ (see *Power diode and reverse recovery → Conduction loss: the straight-line model*).
+', '**Answer: (A) 14 W.**
 
-```example Working
-:::given 20 A for half the period; $\given{V_0 = 1}$ V, $\given{r = 0.02\ \Omega}$
-:::find average loss
-:::step Average current.
-$20/2 = 10$ A
-:::step Mean square.
-$400/2 = 200$
-:::step Threshold part.
-$1 \times 10 = 10$ W
-:::step Resistance part.
-$200 \times 0.02 = 4$ W
-:::step Total.
-$14$ W
-:::answer $\ans{14\ \text{W}}$
+### The idea
+The step goes with the **mean**, the resistor with the **rms**.
+
+### This question
+$1\cdot10+200\cdot0.02 = 14$. The great trap is (B): mean squared for the resistor.
+
+```remember
+**While on: 28 W, half of the time: 14 ✓.**
 ```
-
-(B) uses $I_{avg}^2r$ (2 W) in place of $I_{rms}^2r$; (C) assumes 20 A all the time.
-
-**Answer: (A).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'pe1-p-036', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A diode carries a current of 20 A for half of each period and zero for the other half. Its threshold is 1 V and slope resistance 0.02 Ω. Its average...'), stem_md = 'A diode carries a current of 20 A for half of each period and zero for the other half. Its threshold is 1 V and slope resistance 0.02 Ω. Its average conduction loss is
-', solution_md = '**Idea used:** $P = V_0I_{avg} + I_{rms}^2r$ (see *Power diode and reverse recovery → Conduction loss: the straight-line model*).
+', solution_md = '**Answer: (A) 14 W.**
 
-```example Working
-:::given 20 A for half the period; $\given{V_0 = 1}$ V, $\given{r = 0.02\ \Omega}$
-:::find average loss
-:::step Average current.
-$20/2 = 10$ A
-:::step Mean square.
-$400/2 = 200$
-:::step Threshold part.
-$1 \times 10 = 10$ W
-:::step Resistance part.
-$200 \times 0.02 = 4$ W
-:::step Total.
-$14$ W
-:::answer $\ans{14\ \text{W}}$
+### The idea
+The step goes with the **mean**, the resistor with the **rms**.
+
+### This question
+$1\cdot10+200\cdot0.02 = 14$. The great trap is (B): mean squared for the resistor.
+
+```remember
+**While on: 28 W, half of the time: 14 ✓.**
 ```
-
-(B) uses $I_{avg}^2r$ (2 W) in place of $I_{rms}^2r$; (C) assumes 20 A all the time.
-
-**Answer: (A).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'pe1-p-036', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20462,15 +20794,31 @@ $14$ W
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The latching current of a thyristor is', 'The latching current of a thyristor is
-', '**Idea used:** see *The thyristor (SCR): characteristics and triggering → V-I characteristic*. Starting conduction needs more current than keeping it.
+', '**Answer: (B) larger than its holding current.**
 
-**Answer: (B).**
+### The idea
+Starting a fire needs more than keeping it.
+
+### This question
+About two to three times. The great trap is (A).
+
+```remember
+**L before H, and larger.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-037', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The latching current of a thyristor is'), stem_md = 'The latching current of a thyristor is
-', solution_md = '**Idea used:** see *The thyristor (SCR): characteristics and triggering → V-I characteristic*. Starting conduction needs more current than keeping it.
+', solution_md = '**Answer: (B) larger than its holding current.**
 
-**Answer: (B).**
+### The idea
+Starting a fire needs more than keeping it.
+
+### This question
+About two to three times. The great trap is (A).
+
+```remember
+**L before H, and larger.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-037', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20496,35 +20844,31 @@ $14$ W
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The gate characteristic of an SCR is a straight line $Vg = 1000\,Ig$ (volts, amperes). If the gate power must be 0.1 W, the gate voltage is', 'The gate characteristic of an SCR is a straight line $V_g = 1000\,I_g$ (volts, amperes). If the gate power must be 0.1 W, the gate voltage is
-', '**Idea used:** $P_g = V_g^2/k$ (see *The thyristor (SCR): characteristics and triggering → Gate circuit*).
+', '**Answer: (B) 10 V.**
 
-```example Working
-:::given $\given{k = 1000}$, $\given{P_g = 0.1}$ W
-:::find $V_g$
-:::step $V_g^2 = P_gk$.
-$0.1 \times 1000 = 100$
-:::step Root.
-$10$ V
-:::answer $\ans{V_g = 10\ \text{V}\ (I_g = 10\ \text{mA})}$
+### The idea
+A line through 0: just a resistor of 1000 Ω.
+
+### This question
+$V^2 = 0.1\cdot1000 = 100$. The great trap is (C): root forgotten.
+
+```remember
+**P = V²/R.** Check: 10 V · 10 mA ✓.
 ```
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'pe1-p-038', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The gate characteristic of an SCR is a straight line $Vg = 1000\,Ig$ (volts, amperes). If the gate power must be 0.1 W, the gate voltage is'), stem_md = 'The gate characteristic of an SCR is a straight line $V_g = 1000\,I_g$ (volts, amperes). If the gate power must be 0.1 W, the gate voltage is
-', solution_md = '**Idea used:** $P_g = V_g^2/k$ (see *The thyristor (SCR): characteristics and triggering → Gate circuit*).
+', solution_md = '**Answer: (B) 10 V.**
 
-```example Working
-:::given $\given{k = 1000}$, $\given{P_g = 0.1}$ W
-:::find $V_g$
-:::step $V_g^2 = P_gk$.
-$0.1 \times 1000 = 100$
-:::step Root.
-$10$ V
-:::answer $\ans{V_g = 10\ \text{V}\ (I_g = 10\ \text{mA})}$
+### The idea
+A line through 0: just a resistor of 1000 Ω.
+
+### This question
+$V^2 = 0.1\cdot1000 = 100$. The great trap is (C): root forgotten.
+
+```remember
+**P = V²/R.** Check: 10 V · 10 mA ✓.
 ```
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'pe1-p-038', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20550,15 +20894,31 @@ $10$ V
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The regenerative action that latches a thyristor on can be explained with', 'The regenerative action that latches a thyristor on can be explained with
-', '**Idea used:** see *The thyristor (SCR): characteristics and triggering → Ways of turning an SCR on*. Each transistor feeds the other''s base: positive feedback.
+', '**Answer: (A) the two-transistor (p-n-p and n-p-n) model.**
 
-**Answer: (A).**
+### The idea
+Each one feeds the other''s base: they lift each other up.
+
+### This question
+Option (A). The great trap: none is near.
+
+```remember
+**On when α₁ + α₂ = 1.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-039', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The regenerative action that latches a thyristor on can be explained with'), stem_md = 'The regenerative action that latches a thyristor on can be explained with
-', solution_md = '**Idea used:** see *The thyristor (SCR): characteristics and triggering → Ways of turning an SCR on*. Each transistor feeds the other''s base: positive feedback.
+', solution_md = '**Answer: (A) the two-transistor (p-n-p and n-p-n) model.**
 
-**Answer: (A).**
+### The idea
+Each one feeds the other''s base: they lift each other up.
+
+### This question
+Option (A). The great trap: none is near.
+
+```remember
+**On when α₁ + α₂ = 1.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-039', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20584,15 +20944,31 @@ $10$ V
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Thyristors connected in parallel need', 'Thyristors connected in parallel need
-', '**Idea used:** see *The thyristor (SCR): characteristics and triggering → SCRs in series and parallel*. (A) and (C) are for series strings.
+', '**Answer: (B) current-sharing reactors or small series resistors.**
 
-**Answer: (B).**
+### The idea
+In parallel the easier one takes more, gets hotter, takes still more.
+
+### This question
+Option (B). The great traps (A), (C): for a string in series.
+
+```remember
+**Series: share voltage. Parallel: share current.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-040', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Thyristors connected in parallel need'), stem_md = 'Thyristors connected in parallel need
-', solution_md = '**Idea used:** see *The thyristor (SCR): characteristics and triggering → SCRs in series and parallel*. (A) and (C) are for series strings.
+', solution_md = '**Answer: (B) current-sharing reactors or small series resistors.**
 
-**Answer: (B).**
+### The idea
+In parallel the easier one takes more, gets hotter, takes still more.
+
+### This question
+Option (B). The great traps (A), (C): for a string in series.
+
+```remember
+**Series: share voltage. Parallel: share current.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-040', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20618,15 +20994,31 @@ $10$ V
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'For successful commutation of a thyristor, the circuit turn-off time $tc$ and the device turn-off time $tq$ must satisfy', 'For successful commutation of a thyristor, the circuit turn-off time $t_c$ and the device turn-off time $t_q$ must satisfy
-', '**Idea used:** see *Turning a thyristor off: commutation → Why commutation is needed*.
+', '**Answer: (B) $t_c > t_q$.**
 
-**Answer: (B).**
+### The idea
+The circuit must give more time than the device needs to forget.
+
+### This question
+Option (B). The great trap is (A): it would fire again.
+
+```remember
+**Circuit gives, device needs.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-041', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For successful commutation of a thyristor, the circuit turn-off time $tc$ and the device turn-off time $tq$ must satisfy'), stem_md = 'For successful commutation of a thyristor, the circuit turn-off time $t_c$ and the device turn-off time $t_q$ must satisfy
-', solution_md = '**Idea used:** see *Turning a thyristor off: commutation → Why commutation is needed*.
+', solution_md = '**Answer: (B) $t_c > t_q$.**
 
-**Answer: (B).**
+### The idea
+The circuit must give more time than the device needs to forget.
+
+### This question
+Option (B). The great trap is (A): it would fire again.
+
+```remember
+**Circuit gives, device needs.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-041', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20652,15 +21044,31 @@ $10$ V
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Line commutation of thyristors is used in', 'Line commutation of thyristors is used in
-', '**Idea used:** see *Turning a thyristor off: commutation → Natural and forced commutation*.
+', '**Answer: (B) phase-controlled rectifiers.**
 
-**Answer: (B).**
+### The idea
+The mains itself turns the voltage round.
+
+### This question
+Option (B). The great trap is (D): from a battery.
+
+```remember
+**Mains there: natural.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-042', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Line commutation of thyristors is used in'), stem_md = 'Line commutation of thyristors is used in
-', solution_md = '**Idea used:** see *Turning a thyristor off: commutation → Natural and forced commutation*.
+', solution_md = '**Answer: (B) phase-controlled rectifiers.**
 
-**Answer: (B).**
+### The idea
+The mains itself turns the voltage round.
+
+### This question
+Option (B). The great trap is (D): from a battery.
+
+```remember
+**Mains there: natural.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-042', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20686,15 +21094,31 @@ $10$ V
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The device that suffers from second breakdown is the', 'The device that suffers from second breakdown is the
-', '**Idea used:** see *Power transistors: BJT, MOSFET and IGBT → Second breakdown*. MOSFET and IGBT are free from it.
+', '**Answer: (C) power BJT.**
 
-**Answer: (C).**
+### The idea
+A hot spot draws more current and gets still hotter.
+
+### This question
+BJT. The great trap is (A): there a hot spot resists more, so it is safe.
+
+```remember
+**MOSFET: heat raises R. BJT: heat raises I.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-043', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The device that suffers from second breakdown is the'), stem_md = 'The device that suffers from second breakdown is the
-', solution_md = '**Idea used:** see *Power transistors: BJT, MOSFET and IGBT → Second breakdown*. MOSFET and IGBT are free from it.
+', solution_md = '**Answer: (C) power BJT.**
 
-**Answer: (C).**
+### The idea
+A hot spot draws more current and gets still hotter.
+
+### This question
+BJT. The great trap is (A): there a hot spot resists more, so it is safe.
+
+```remember
+**MOSFET: heat raises R. BJT: heat raises I.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-043', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20720,39 +21144,31 @@ $10$ V
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'During turn-off, the voltage across a switch rises linearly from 0 to 400 V in 1 μs while the current stays at 50 A; then the current falls linearly from 50...', 'During turn-off, the voltage across a switch rises linearly from 0 to 400 V in 1 μs while the current stays at 50 A; then the current falls linearly from 50 A to 0 in 1 μs while the voltage stays at 400 V. The energy lost is
-', '**Idea used:** energy interval by interval (see *Power transistors: BJT, MOSFET and IGBT → Switching loss*).
+', '**Answer: (B) 20 mJ.**
 
-```example Working
-:::given interval 1: $v: 0 \to 400$, $\given{50}$ A; interval 2: $\given{400}$ V, $i: 50 \to 0$; each $\given{1\ \mu\text{s}}$
-:::find energy
-:::step Interval 1 (average 200 V).
-$200 \times 50 \times 10^{-6} = 10$ mJ
-:::step Interval 2 (average 25 A).
-$400 \times 25 \times 10^{-6} = 10$ mJ
-:::step Total.
-$20$ mJ
-:::answer $\ans{20\ \text{mJ}}$
+### The idea
+In each part one is full and the other half on average.
+
+### This question
+$\tfrac12\cdot400\cdot50\cdot1\,\mu = 10$ mJ, twice. The great trap is (A): one part.
+
+```remember
+**Triangle: ½·V·I·t.**
 ```
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'pe1-p-044', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'During turn-off, the voltage across a switch rises linearly from 0 to 400 V in 1 μs while the current stays at 50 A; then the current falls linearly from 50...'), stem_md = 'During turn-off, the voltage across a switch rises linearly from 0 to 400 V in 1 μs while the current stays at 50 A; then the current falls linearly from 50 A to 0 in 1 μs while the voltage stays at 400 V. The energy lost is
-', solution_md = '**Idea used:** energy interval by interval (see *Power transistors: BJT, MOSFET and IGBT → Switching loss*).
+', solution_md = '**Answer: (B) 20 mJ.**
 
-```example Working
-:::given interval 1: $v: 0 \to 400$, $\given{50}$ A; interval 2: $\given{400}$ V, $i: 50 \to 0$; each $\given{1\ \mu\text{s}}$
-:::find energy
-:::step Interval 1 (average 200 V).
-$200 \times 50 \times 10^{-6} = 10$ mJ
-:::step Interval 2 (average 25 A).
-$400 \times 25 \times 10^{-6} = 10$ mJ
-:::step Total.
-$20$ mJ
-:::answer $\ans{20\ \text{mJ}}$
+### The idea
+In each part one is full and the other half on average.
+
+### This question
+$\tfrac12\cdot400\cdot50\cdot1\,\mu = 10$ mJ, twice. The great trap is (A): one part.
+
+```remember
+**Triangle: ½·V·I·t.**
 ```
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'pe1-p-044', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20778,15 +21194,31 @@ $20$ mJ
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A MOSFET cannot block a reverse voltage because', 'A MOSFET cannot block a reverse voltage because
-', '**Idea used:** see *Power transistors: BJT, MOSFET and IGBT → Power MOSFET*.
+', '**Answer: (B) of its integral body diode, which conducts from source to drain.**
 
-**Answer: (B).**
+### The idea
+A diode is built in, whether wanted or not.
+
+### This question
+Option (B). The great trap is (C): true, but not the reason.
+
+```remember
+**In a VSI this diode is even useful.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-045', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A MOSFET cannot block a reverse voltage because'), stem_md = 'A MOSFET cannot block a reverse voltage because
-', solution_md = '**Idea used:** see *Power transistors: BJT, MOSFET and IGBT → Power MOSFET*.
+', solution_md = '**Answer: (B) of its integral body diode, which conducts from source to drain.**
 
-**Answer: (B).**
+### The idea
+A diode is built in, whether wanted or not.
+
+### This question
+Option (B). The great trap is (C): true, but not the reason.
+
+```remember
+**In a VSI this diode is even useful.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-045', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -22805,15 +23237,43 @@ Number of thyristors that take turns = pulse number (for the usual circuits: 1, 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Arc-back is a phenomenon that occurs in', 'Arc-back is a phenomenon that occurs in
-', '**Idea used:** see *Single-phase diode rectifiers → Mercury arc rectifiers and arc-back*. Arc-back is the fault in which the arc of a mercury arc rectifier conducts in the reverse direction, from the cathode to an anode.
+', '**Answer: (C) mercury arc rectifiers.**
 
-**Answer: (C).** *(Our solution.)*
+### The idea
+Before thyristors, high-power DC was made in a bulb with a pool of mercury. An arc jumps from the anode to the mercury, and only in this direction. It is an electric valve.
+
+If the anode gets too hot or mercury settles on it, it starts to give off electrons too. Then the arc burns **backward**: arc-back, a short circuit.
+
+### This question
+"Arc" and "back": the valve that conducts the wrong way.
+
+### Why not the others
+- **Great trap (B):** arcs do occur in transformer oil, but there is no "right direction" for them.
+- (A), (D): no arc at all.
+
+```remember
+**Arc-back = a mercury valve conducting backward.** One reason why thyristors took over.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'uto-2025-73', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Arc-back is a phenomenon that occurs in'), stem_md = 'Arc-back is a phenomenon that occurs in
-', solution_md = '**Idea used:** see *Single-phase diode rectifiers → Mercury arc rectifiers and arc-back*. Arc-back is the fault in which the arc of a mercury arc rectifier conducts in the reverse direction, from the cathode to an anode.
+', solution_md = '**Answer: (C) mercury arc rectifiers.**
 
-**Answer: (C).** *(Our solution.)*
+### The idea
+Before thyristors, high-power DC was made in a bulb with a pool of mercury. An arc jumps from the anode to the mercury, and only in this direction. It is an electric valve.
+
+If the anode gets too hot or mercury settles on it, it starts to give off electrons too. Then the arc burns **backward**: arc-back, a short circuit.
+
+### This question
+"Arc" and "back": the valve that conducts the wrong way.
+
+### Why not the others
+- **Great trap (B):** arcs do occur in transformer oil, but there is no "right direction" for them.
+- (A), (D): no arc at all.
+
+```remember
+**Arc-back = a mercury valve conducting backward.** One reason why thyristors took over.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'uto-2025-73', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
