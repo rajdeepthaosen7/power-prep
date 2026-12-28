@@ -15799,19 +15799,63 @@ SMPS → **MOSFET**. Fan regulator, lamp dimmer → TRIAC. Big rectifier → SCR
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'If both the junctions of a BJT are forward biased, then the BJT is in region.', 'If both the junctions of a BJT are forward biased, then the BJT is in ________ region.
-', '**Idea used:** saturation means both junctions are forward biased; this is the ON state of a BJT switch (see *Power transistors: BJT, MOSFET and IGBT → The three regions, and which one a switch uses*).
+', '**Answer: (D) saturation.**
 
-Linear (active): base-emitter forward, base-collector reverse. Cut-off: both reverse.
+### The idea
+A transistor has two doors: base-emitter and base-collector. Which are open?
 
-**Answer: (D).** *(Our solution; question number as printed in the scanned paper.)*
+| B-E | B-C | Region | Use |
+|---|---|---|---|
+| closed | closed | cut-off | switch off |
+| open | closed | active (linear) | amplifier |
+| **open** | **open** | **saturation** | switch on |
+| closed | open | reverse active | hardly used |
+
+(*Open door* = forward biased.)
+
+### This question
+Both forward: option **(D)**.
+
+### Why not the others
+- **(A) linear** needs the collector junction **reverse** biased. The trap: only one of the two is forward.
+- **(C) cutoff**: both reverse.
+- **(B) breakdown**: too much reverse voltage, no matter of forward bias.
+
+```remember
+Saturation: $V_{CE}\approx0.2$ V, and more base current brings no more collector current. **Both on = fully on.** Careful: for a MOSFET the word means the amplifier region.
+```
+
+**Asked before (APSC):** Forest 2025 Q89.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-89', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If both the junctions of a BJT are forward biased, then the BJT is in region.'), stem_md = 'If both the junctions of a BJT are forward biased, then the BJT is in ________ region.
-', solution_md = '**Idea used:** saturation means both junctions are forward biased; this is the ON state of a BJT switch (see *Power transistors: BJT, MOSFET and IGBT → The three regions, and which one a switch uses*).
+', solution_md = '**Answer: (D) saturation.**
 
-Linear (active): base-emitter forward, base-collector reverse. Cut-off: both reverse.
+### The idea
+A transistor has two doors: base-emitter and base-collector. Which are open?
 
-**Answer: (D).** *(Our solution; question number as printed in the scanned paper.)*
+| B-E | B-C | Region | Use |
+|---|---|---|---|
+| closed | closed | cut-off | switch off |
+| open | closed | active (linear) | amplifier |
+| **open** | **open** | **saturation** | switch on |
+| closed | open | reverse active | hardly used |
+
+(*Open door* = forward biased.)
+
+### This question
+Both forward: option **(D)**.
+
+### Why not the others
+- **(A) linear** needs the collector junction **reverse** biased. The trap: only one of the two is forward.
+- **(C) cutoff**: both reverse.
+- **(B) breakdown**: too much reverse voltage, no matter of forward bias.
+
+```remember
+Saturation: $V_{CE}\approx0.2$ V, and more base current brings no more collector current. **Both on = fully on.** Careful: for a MOSFET the word means the amplifier region.
+```
+
+**Asked before (APSC):** Forest 2025 Q89.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-89', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '89', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16495,47 +16539,59 @@ $C = \dfrac{i}{dv/dt}$, and mA ÷ (V/µs) = **nF**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Latching current for an SCR, inserted in between a d.c. voltage source of 200 V and a pure inductance of 0.2 H. The minimum width of gate-pulse current...', 'Latching current for an SCR, inserted in between a d.c. voltage source of 200 V and a pure inductance of 0.2 H. The minimum width of gate-pulse current required to turn on the SCR is
-', '**Idea used:** $t = LI_L/V$ (see *The thyristor (SCR): characteristics and triggering → Latching current and the width of the gate pulse*).
+', '**Answer: (D) 0.1 msec.**
 
-The paper does not print the value of the latching current. The time per milliampere of latching current is $L/V = 0.2/200 = 1$ ms per ampere, i.e. **1 μs per mA**. The options can only fit a latching current of 100 mA:
+### The idea
+The gate pulse must hold until the current has reached the **latching** value. With a pure inductance the current climbs like a man on stairs, evenly, not at once. So the pulse must be long enough for this climb.
 
-```example Working
-:::given $\given{V = 200}$ V, $\given{L = 0.2}$ H, $I_L$ not printed
-:::find $t$
-:::step $L/V$.
-$0.2/200 = 0.001$ s per ampere
-:::step For $I_L = 100$ mA (the value the options are built on).
-$0.001 \times 0.1 = 0.0001$ s $= 100\ \mu\text{s}$
-:::answer $\ans{100\ \mu\text{s}}$
+```formula
+$$i = \frac VL\,t\ \Rightarrow\ t = \frac{L\,I_L}{V}$$
 ```
 
-Note: (D) 0.1 ms is the same time as (A) 100 μs; the printed question has a misprint. APSC''s provisional answer key gives **(D)**, so mark (D).
+### This question, step by step
+1. The paper forgot to print the latching current. The options fit **100 mA**.
+2. $t = \dfrac{0.2\times0.1}{200} = 10^{-4}$ s $= 0.1$ ms $= 100$ μs.
 
-**Asked before:** P.S. Bimbhra, Power Electronics, Example 4.6, the same question.
+```watchout
+(A) 100 μs and (D) 0.1 ms are the **same** time: a misprint in the paper. APSC''s provisional key gives **(D)**, so mark (D).
+```
 
-**Answer: (D) 0.1 ms (same as A).**
+### Why not the others
+- **(B)** and **(C)** are about a thousand times too long.
+
+```remember
+**Inductive load → wide gate pulse** (or a train of pulses). $\dfrac LV$ gives seconds per ampere: here 1 μs per mA. A resistive load needs only a short pulse.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q22.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Latching current for an SCR, inserted in between a d.c. voltage source of 200 V and a pure inductance of 0.2 H. The minimum width of gate-pulse current...'), stem_md = 'Latching current for an SCR, inserted in between a d.c. voltage source of 200 V and a pure inductance of 0.2 H. The minimum width of gate-pulse current required to turn on the SCR is
-', solution_md = '**Idea used:** $t = LI_L/V$ (see *The thyristor (SCR): characteristics and triggering → Latching current and the width of the gate pulse*).
+', solution_md = '**Answer: (D) 0.1 msec.**
 
-The paper does not print the value of the latching current. The time per milliampere of latching current is $L/V = 0.2/200 = 1$ ms per ampere, i.e. **1 μs per mA**. The options can only fit a latching current of 100 mA:
+### The idea
+The gate pulse must hold until the current has reached the **latching** value. With a pure inductance the current climbs like a man on stairs, evenly, not at once. So the pulse must be long enough for this climb.
 
-```example Working
-:::given $\given{V = 200}$ V, $\given{L = 0.2}$ H, $I_L$ not printed
-:::find $t$
-:::step $L/V$.
-$0.2/200 = 0.001$ s per ampere
-:::step For $I_L = 100$ mA (the value the options are built on).
-$0.001 \times 0.1 = 0.0001$ s $= 100\ \mu\text{s}$
-:::answer $\ans{100\ \mu\text{s}}$
+```formula
+$$i = \frac VL\,t\ \Rightarrow\ t = \frac{L\,I_L}{V}$$
 ```
 
-Note: (D) 0.1 ms is the same time as (A) 100 μs; the printed question has a misprint. APSC''s provisional answer key gives **(D)**, so mark (D).
+### This question, step by step
+1. The paper forgot to print the latching current. The options fit **100 mA**.
+2. $t = \dfrac{0.2\times0.1}{200} = 10^{-4}$ s $= 0.1$ ms $= 100$ μs.
 
-**Asked before:** P.S. Bimbhra, Power Electronics, Example 4.6, the same question.
+```watchout
+(A) 100 μs and (D) 0.1 ms are the **same** time: a misprint in the paper. APSC''s provisional key gives **(D)**, so mark (D).
+```
 
-**Answer: (D) 0.1 ms (same as A).**
+### Why not the others
+- **(B)** and **(C)** are about a thousand times too long.
+
+```remember
+**Inductive load → wide gate pulse** (or a train of pulses). $\dfrac LV$ gives seconds per ampere: here 1 μs per mA. A resistive load needs only a short pulse.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q22.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '22', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17737,19 +17793,51 @@ The larger resistor takes the smaller current. (C) 144 A comes from multiplying 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The typical ratio of holding current to latching current in a 20 A thyristor is', 'The typical ratio of holding current to latching current in a 20 A thyristor is
-', '**Idea used:** latching current is about 2 to 3 times the holding current, so holding ÷ latching is about 0.5 (see *The thyristor (SCR): characteristics and triggering → Latching current and holding current*).
+', '**Answer: (D) 0.5.**
 
-**Trap:** GATE 2012 Q24 asks the inverse, latching ÷ holding, with answer 2. Read which current is on top.
+### The idea
+Two small currents rule the life of an SCR.
+- **Latching** current: how much must flow **at the start**, so that it stays on when the gate pulse ends. To light a fire you need a good flame.
+- **Holding** current: how little may flow **later** before it goes off. A burning fire lives with little wood.
 
-**Answer: (D).** *(Our solution.)*
+So latching is larger, about 2 times the holding.
+
+### This question
+Holding ÷ latching $= \dfrac12 = 0.5$. Option **(D)**.
+
+### Why not the others
+- **(B) 2** is the ratio the other way: latching ÷ holding. GATE 2012 asks just that. The great trap: read who stands on top.
+- **(C) 1** would make them equal. **(A) 5** is too much.
+
+```remember
+**Latching > holding** (2 to 3 times). Latching: turning **on**. Holding: turning **off**. For a 20 A device both are some tens of mA.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q32.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The typical ratio of holding current to latching current in a 20 A thyristor is'), stem_md = 'The typical ratio of holding current to latching current in a 20 A thyristor is
-', solution_md = '**Idea used:** latching current is about 2 to 3 times the holding current, so holding ÷ latching is about 0.5 (see *The thyristor (SCR): characteristics and triggering → Latching current and holding current*).
+', solution_md = '**Answer: (D) 0.5.**
 
-**Trap:** GATE 2012 Q24 asks the inverse, latching ÷ holding, with answer 2. Read which current is on top.
+### The idea
+Two small currents rule the life of an SCR.
+- **Latching** current: how much must flow **at the start**, so that it stays on when the gate pulse ends. To light a fire you need a good flame.
+- **Holding** current: how little may flow **later** before it goes off. A burning fire lives with little wood.
 
-**Answer: (D).** *(Our solution.)*
+So latching is larger, about 2 times the holding.
+
+### This question
+Holding ÷ latching $= \dfrac12 = 0.5$. Option **(D)**.
+
+### Why not the others
+- **(B) 2** is the ratio the other way: latching ÷ holding. GATE 2012 asks just that. The great trap: read who stands on top.
+- **(C) 1** would make them equal. **(A) 5** is too much.
+
+```remember
+**Latching > holding** (2 to 3 times). Latching: turning **on**. Holding: turning **off**. For a 20 A device both are some tens of mA.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q32.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '32', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -18297,11 +18385,43 @@ The trap is taking the first zero of $25 - 50\sin$, which gives $\pi/6$ and 1.05
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which semiconductor device behaves like two SCRs?', 'Which semiconductor device behaves like two SCRs?
-', '**Idea:** a TRIAC is like two SCRs connected in anti-parallel with one gate, so it can conduct in both directions **(A)**. That is why it is used for AC control such as fan regulators and light dimmers.
+', '**Answer: (A) TRIAC.**
+
+### The idea
+An SCR is a door that opens only outward. For AC we want both ways. So put two of them side by side, one looking left and one looking right. Build both in one piece of silicon with **one gate**: that is a **TRIAC**.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(D) UJT** is a trigger device with one junction. It is used to **fire** an SCR. The trap.
+- **(B) MOSFET** and **(C) JFET** are transistors and do not latch.
+
+```remember
+**TRIAC = 2 SCRs in anti-parallel, 1 gate.** Fan regulator, lamp dimmer, up to some 40 A. For big power one takes two real SCRs, for the TRIAC is slow to turn off ($\frac{dv}{dt}$ weak). DIAC: the same without gate, it fires the TRIAC.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q73.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-73', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which semiconductor device behaves like two SCRs?'), stem_md = 'Which semiconductor device behaves like two SCRs?
-', solution_md = '**Idea:** a TRIAC is like two SCRs connected in anti-parallel with one gate, so it can conduct in both directions **(A)**. That is why it is used for AC control such as fan regulators and light dimmers.
+', solution_md = '**Answer: (A) TRIAC.**
+
+### The idea
+An SCR is a door that opens only outward. For AC we want both ways. So put two of them side by side, one looking left and one looking right. Build both in one piece of silicon with **one gate**: that is a **TRIAC**.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(D) UJT** is a trigger device with one junction. It is used to **fire** an SCR. The trap.
+- **(B) MOSFET** and **(C) JFET** are transistors and do not latch.
+
+```remember
+**TRIAC = 2 SCRs in anti-parallel, 1 gate.** Fan regulator, lamp dimmer, up to some 40 A. For big power one takes two real SCRs, for the TRIAC is slow to turn off ($\frac{dv}{dt}$ weak). DIAC: the same without gate, it fires the TRIAC.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q73.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-73', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '73', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20358,27 +20478,49 @@ Pulses: half-wave 1, full-wave 2, three-phase half-wave 3, three-phase bridge **
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A half-wave rectifier with silicon diode produces (peak) maximum load current of 40 mA through a 1200 Ω resistor. If the voltage drop across the diode is...', 'A half-wave rectifier with silicon diode produces (peak) maximum load current of 40 mA through a 1200 Ω resistor. If the voltage drop across the diode is 0.7 V, the PIV of the diode will be
-', '**Idea used:** see *Single-phase diode rectifiers → Peak inverse voltage (PIV)*, Worked example 1, which is this question.
+', '**Answer: (A) 48.7 V.**
 
-1. Peak load voltage $= 0.04\times1200 = 48$ V.
-2. Supply peak $= 48 + 0.7 = 48.7$ V.
-3. In the negative half the diode blocks the whole supply: PIV $= V_m = 48.7$ V.
+### The idea
+**PIV** = how hard the diode is pushed **backwards** in the worst moment. In the negative half no current flows, so nothing drops on the load. The whole supply peak lies on the diode. So we need the peak of the **supply**. It must feed the load **and** the diode''s own 0.7 V.
 
-**Note:** our copy of the paper reads 50 mA, which fits no option (it would give 60.7 V). The options fit 40 mA, so we have written 40 mA.
+### This question, step by step
+1. Load peak: $0.04\times1200 = 48$ V
+2. Supply peak: $48+0.7 = 48.7$ V
+3. PIV = 48.7 V. Option **(A)**.
 
-**Answer: (A) 48.7 V.** *(Our solution.)*
+### Why not the others
+- **(B) 48 V** forgets the 0.7 V. The trap.
+- **(C) 24 V** halves it, as if in a bridge something shared.
+- **(D) 50 V** is only rounded.
+
+```remember
+PIV: half-wave **$V_m$**, bridge **$V_m$**, centre-tap **$2V_m$** (less 0.7). Half-wave with a filter capacitor: $2V_m$.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q55.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-55', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A half-wave rectifier with silicon diode produces (peak) maximum load current of 40 mA through a 1200 Ω resistor. If the voltage drop across the diode is...'), stem_md = 'A half-wave rectifier with silicon diode produces (peak) maximum load current of 40 mA through a 1200 Ω resistor. If the voltage drop across the diode is 0.7 V, the PIV of the diode will be
-', solution_md = '**Idea used:** see *Single-phase diode rectifiers → Peak inverse voltage (PIV)*, Worked example 1, which is this question.
+', solution_md = '**Answer: (A) 48.7 V.**
 
-1. Peak load voltage $= 0.04\times1200 = 48$ V.
-2. Supply peak $= 48 + 0.7 = 48.7$ V.
-3. In the negative half the diode blocks the whole supply: PIV $= V_m = 48.7$ V.
+### The idea
+**PIV** = how hard the diode is pushed **backwards** in the worst moment. In the negative half no current flows, so nothing drops on the load. The whole supply peak lies on the diode. So we need the peak of the **supply**. It must feed the load **and** the diode''s own 0.7 V.
 
-**Note:** our copy of the paper reads 50 mA, which fits no option (it would give 60.7 V). The options fit 40 mA, so we have written 40 mA.
+### This question, step by step
+1. Load peak: $0.04\times1200 = 48$ V
+2. Supply peak: $48+0.7 = 48.7$ V
+3. PIV = 48.7 V. Option **(A)**.
 
-**Answer: (A) 48.7 V.** *(Our solution.)*
+### Why not the others
+- **(B) 48 V** forgets the 0.7 V. The trap.
+- **(C) 24 V** halves it, as if in a bridge something shared.
+- **(D) 50 V** is only rounded.
+
+```remember
+PIV: half-wave **$V_m$**, bridge **$V_m$**, centre-tap **$2V_m$** (less 0.7). Half-wave with a filter capacitor: $2V_m$.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q55.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '55', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20846,15 +20988,45 @@ $P = 200^2/50 = 800$ W.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A single-phase diode bridge rectifier supplies a highly inductive load. The load current can be assumed to be ripple free. The a.c. supply side current...', 'A single-phase diode bridge rectifier supplies a highly inductive load. The load current can be assumed to be ripple free. The a.c. supply side current waveform will be
-', '**Idea used:** see *Single-phase diode rectifiers → Highly inductive load (constant current)*. The bridge steers a constant current $I_d$ out of the source one way in the positive half and the other way in the negative half: $\pm I_d$, a square wave.
+', '**Answer: (C) square.**
 
-**Answer: (C) square.** *(Our solution.)*
+### The idea
+On the DC side the big inductance holds the current steady: always $I_d$. The bridge is a clever crossing. In the positive half it sends this current out of the source one way, in the negative half the other way. So the source sees $+I_d$, then $-I_d$, then $+I_d$. Flat top, flat bottom, quick change: a **square** wave.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A) sinusoidal** would be so with a pure **resistor**. The trap: the supply voltage is a sine, so one thinks its current is too.
+- **(B) constant d.c.** is the current on the **load** side.
+- **(D)** no.
+
+```remember
+Square wave: rms $= I_d$, first harmonic $= \dfrac{2\sqrt2}{\pi}I_d = 0.9I_d$. So distortion factor 0.9, and pf = 0.9 for the diode bridge. Harmonics: 3, 5, 7 …
+```
+
+**Asked before (APSC):** AE PHE 2024 Q16.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A single-phase diode bridge rectifier supplies a highly inductive load. The load current can be assumed to be ripple free. The a.c. supply side current...'), stem_md = 'A single-phase diode bridge rectifier supplies a highly inductive load. The load current can be assumed to be ripple free. The a.c. supply side current waveform will be
-', solution_md = '**Idea used:** see *Single-phase diode rectifiers → Highly inductive load (constant current)*. The bridge steers a constant current $I_d$ out of the source one way in the positive half and the other way in the negative half: $\pm I_d$, a square wave.
+', solution_md = '**Answer: (C) square.**
 
-**Answer: (C) square.** *(Our solution.)*
+### The idea
+On the DC side the big inductance holds the current steady: always $I_d$. The bridge is a clever crossing. In the positive half it sends this current out of the source one way, in the negative half the other way. So the source sees $+I_d$, then $-I_d$, then $+I_d$. Flat top, flat bottom, quick change: a **square** wave.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A) sinusoidal** would be so with a pure **resistor**. The trap: the supply voltage is a sine, so one thinks its current is too.
+- **(B) constant d.c.** is the current on the **load** side.
+- **(D)** no.
+
+```remember
+Square wave: rms $= I_d$, first harmonic $= \dfrac{2\sqrt2}{\pi}I_d = 0.9I_d$. So distortion factor 0.9, and pf = 0.9 for the diode bridge. Harmonics: 3, 5, 7 …
+```
+
+**Asked before (APSC):** AE PHE 2024 Q16.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '16', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22241,27 +22413,57 @@ Half wave: $0.45V \times \dfrac{1 + \cos\alpha}{2}$. Bridge with resistive load:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 1-ϕ half-wave rectifier is used to supply to a load of impedance 8 Ω from 220 V, 50 Hz AC supply at a firing angle of 60°. The effective value of voltage is', 'A 1-ϕ half-wave rectifier is used to supply to a load of impedance 8 Ω from 220 V, 50 Hz AC supply at a firing angle of 60°. The effective value of voltage is
-', '**Idea used:** see *Phase control, half-wave converter, free-wheeling diode → rms output voltage*, Worked example 2, which is this question.
+', '**Answer: (C) 140 V.**
 
-1. $V_m = 311.1$ V, so $\dfrac{V_m}{2\sqrt\pi} = 87.8$ V.
-2. Bracket: $(\pi - \tfrac{\pi}{3}) + \tfrac12\sin120° = 2.094 + 0.433 = 2.527$.
-3. $V_{rms} = 87.8\times\sqrt{2.527} = 87.8\times1.590 = 139.6$ V.
+### The idea
+*Effective* = rms. The thyristor lets the wave through only from 60° to 180°, one piece in each cycle. The rms of a half-wave without delay is $\dfrac{V_m}{2} = 155.6$ V. With a delay a bit is cut off, so the result must be somewhat less.
 
-**Trap:** the 8 Ω is not needed for the voltage.
+```formula
+$$V_{rms} = \frac{V_m}{2\sqrt\pi}\sqrt{(\pi-\alpha)+\tfrac12\sin2\alpha}$$
+```
 
-**Answer: (C) 140 V.** *(Our solution.)*
+### This question, step by step
+1. $V_m = 220\sqrt2 = 311$ V, $\dfrac{V_m}{2\sqrt\pi} = 87.8$
+2. $\pi-\dfrac\pi3 = 2.094$, $\tfrac12\sin120° = 0.433$, sum 2.527, root 1.59
+3. $87.8\times1.59 = 139.6$ V. Option **(C)**.
+
+### Why not the others
+- **(A) 160** and **(B) 172** are above 155.6: not possible.
+- **(D) 120** is too low: the cut-off piece before 60° is small.
+- The **average** would be $\dfrac{V_m}{2\pi}(1+\cos60°) = 74$ V: the trap, not offered.
+
+```remember
+**α = 0: $V_m/2$.** That upper limit kills two options without any sum. The 8 Ω and 50 Hz are not needed.
+```
+
+**Asked before (APSC):** EI / PED 2024 Q65.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'eiped-2024-65', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 1-ϕ half-wave rectifier is used to supply to a load of impedance 8 Ω from 220 V, 50 Hz AC supply at a firing angle of 60°. The effective value of voltage is'), stem_md = 'A 1-ϕ half-wave rectifier is used to supply to a load of impedance 8 Ω from 220 V, 50 Hz AC supply at a firing angle of 60°. The effective value of voltage is
-', solution_md = '**Idea used:** see *Phase control, half-wave converter, free-wheeling diode → rms output voltage*, Worked example 2, which is this question.
+', solution_md = '**Answer: (C) 140 V.**
 
-1. $V_m = 311.1$ V, so $\dfrac{V_m}{2\sqrt\pi} = 87.8$ V.
-2. Bracket: $(\pi - \tfrac{\pi}{3}) + \tfrac12\sin120° = 2.094 + 0.433 = 2.527$.
-3. $V_{rms} = 87.8\times\sqrt{2.527} = 87.8\times1.590 = 139.6$ V.
+### The idea
+*Effective* = rms. The thyristor lets the wave through only from 60° to 180°, one piece in each cycle. The rms of a half-wave without delay is $\dfrac{V_m}{2} = 155.6$ V. With a delay a bit is cut off, so the result must be somewhat less.
 
-**Trap:** the 8 Ω is not needed for the voltage.
+```formula
+$$V_{rms} = \frac{V_m}{2\sqrt\pi}\sqrt{(\pi-\alpha)+\tfrac12\sin2\alpha}$$
+```
 
-**Answer: (C) 140 V.** *(Our solution.)*
+### This question, step by step
+1. $V_m = 220\sqrt2 = 311$ V, $\dfrac{V_m}{2\sqrt\pi} = 87.8$
+2. $\pi-\dfrac\pi3 = 2.094$, $\tfrac12\sin120° = 0.433$, sum 2.527, root 1.59
+3. $87.8\times1.59 = 139.6$ V. Option **(C)**.
+
+### Why not the others
+- **(A) 160** and **(B) 172** are above 155.6: not possible.
+- **(D) 120** is too low: the cut-off piece before 60° is small.
+- The **average** would be $\dfrac{V_m}{2\pi}(1+\cos60°) = 74$ V: the trap, not offered.
+
+```remember
+**α = 0: $V_m/2$.** That upper limit kills two options without any sum. The 8 Ω and 50 Hz are not needed.
+```
+
+**Asked before (APSC):** EI / PED 2024 Q65.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '65', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27746,25 +27948,51 @@ With a filter: average the **voltage** first, then square ($D^2V_s^2/R$). Withou
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'In a d.c.-to-d.c. converter chopper, for eliminating 3rd harmonic from the output voltage wave, the duty cycle should be equal to', 'In a d.c.-to-d.c. converter chopper, for eliminating 3rd harmonic from the output voltage wave, the duty cycle should be equal to
-', '**Idea used:** see *Chopper basics and the step-down (buck) chopper → Harmonics in the output*, Worked example 16, which is this question.
+', '**Answer: (C) $\dfrac13$.**
 
-1. The output is a pulse train of height $V_s$ and duty $D$. Its nth harmonic has amplitude $\dfrac{2V_s}{n\pi}\sin(n\pi D)$.
-2. For n = 3 it is zero when $\sin(3\pi D) = 0$: $D = 1/3$ (or 2/3). Only 1/3 is offered.
+### The idea
+The output of a chopper is a row of blocks. Such a wave holds harmonics. If a block is just as wide as **one full swing** of the third harmonic, the plus and the minus part of this swing cancel within the block. The third harmonic is gone. One full swing of it lasts a third of the period.
 
-**Trap:** D = 1/2 removes the **even** harmonics, not the 3rd.
+```formula
+$$V_n = \frac{2V_s}{n\pi}\,|\sin(n\pi D)| = 0\ \Rightarrow\ D = \frac1n$$
+```
 
-**Answer: (C) 1/3.** *(APDCL 2023 key.)*
+### This question
+$n = 3$: $\sin3\pi D = 0\Rightarrow D = \dfrac13$. Option **(C)**.
+
+### Why not the others
+- **(D) $\frac12$** kills all **even** harmonics (2, 4, …), not the third. The great trap: it sounds so tidy.
+- **(B) $\frac14$** kills the 4th, **(A) $\frac15$** the 5th.
+
+```remember
+**To kill the $n$th: $D = \frac1n$** (or $\frac2n$ and so on). The same thought in inverters: pulse width 120° has no third harmonic.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q20.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a d.c.-to-d.c. converter chopper, for eliminating 3rd harmonic from the output voltage wave, the duty cycle should be equal to'), stem_md = 'In a d.c.-to-d.c. converter chopper, for eliminating 3rd harmonic from the output voltage wave, the duty cycle should be equal to
-', solution_md = '**Idea used:** see *Chopper basics and the step-down (buck) chopper → Harmonics in the output*, Worked example 16, which is this question.
+', solution_md = '**Answer: (C) $\dfrac13$.**
 
-1. The output is a pulse train of height $V_s$ and duty $D$. Its nth harmonic has amplitude $\dfrac{2V_s}{n\pi}\sin(n\pi D)$.
-2. For n = 3 it is zero when $\sin(3\pi D) = 0$: $D = 1/3$ (or 2/3). Only 1/3 is offered.
+### The idea
+The output of a chopper is a row of blocks. Such a wave holds harmonics. If a block is just as wide as **one full swing** of the third harmonic, the plus and the minus part of this swing cancel within the block. The third harmonic is gone. One full swing of it lasts a third of the period.
 
-**Trap:** D = 1/2 removes the **even** harmonics, not the 3rd.
+```formula
+$$V_n = \frac{2V_s}{n\pi}\,|\sin(n\pi D)| = 0\ \Rightarrow\ D = \frac1n$$
+```
 
-**Answer: (C) 1/3.** *(APDCL 2023 key.)*
+### This question
+$n = 3$: $\sin3\pi D = 0\Rightarrow D = \dfrac13$. Option **(C)**.
+
+### Why not the others
+- **(D) $\frac12$** kills all **even** harmonics (2, 4, …), not the third. The great trap: it sounds so tidy.
+- **(B) $\frac14$** kills the 4th, **(A) $\frac15$** the 5th.
+
+```remember
+**To kill the $n$th: $D = \frac1n$** (or $\frac2n$ and so on). The same thought in inverters: pulse width 120° has no third harmonic.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q20.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -29833,25 +30061,59 @@ The PEAK-TO-PEAK source current ripple in Amps is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In which of the following choppers, do the voltage and current remain negative?', 'In which of the following choppers, do the voltage and current remain negative?
-', '**Idea used:** see *Chopper classes (quadrants) → The five chopper classes*, Worked example 1, which is this question.
+', '**Answer: (B) Type E.**
 
-1. Both negative is the third quadrant.
-2. Type A works in quadrant 1, type B in 2, type C in 1 and 2, type D in 1 and 4. Only type E (four quadrants) reaches quadrant 3.
+### The idea
+Draw a cross: voltage upward, current to the right. *Both negative* is the corner down left: the **third** quadrant, a motor running **backwards**. Which chopper gets there?
 
-**Trap:** type D gives negative voltage, but its current stays positive.
+| Type | Quadrants | Volt, current |
+|---|---|---|
+| A | 1 | +, + |
+| B | 2 | +, − |
+| C | 1, 2 | +, ± |
+| D | 1, 4 | ±, + |
+| **E** | **all four** | ±, ± |
 
-**Answer: (B) Type E.** *(Our solution.)*
+### This question
+Only type E reaches the third. Option **(B)**.
+
+### Why not the others
+- **(D) type D** has negative voltage, but its current stays positive. The great trap.
+- **(C) type C** has negative current, but the voltage stays positive.
+
+```remember
+**C: current changes. D: voltage changes. E: everything.** (**C** for **c**urrent helps.) E is the full bridge with four switches.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q84.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-84', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In which of the following choppers, do the voltage and current remain negative?'), stem_md = 'In which of the following choppers, do the voltage and current remain negative?
-', solution_md = '**Idea used:** see *Chopper classes (quadrants) → The five chopper classes*, Worked example 1, which is this question.
+', solution_md = '**Answer: (B) Type E.**
 
-1. Both negative is the third quadrant.
-2. Type A works in quadrant 1, type B in 2, type C in 1 and 2, type D in 1 and 4. Only type E (four quadrants) reaches quadrant 3.
+### The idea
+Draw a cross: voltage upward, current to the right. *Both negative* is the corner down left: the **third** quadrant, a motor running **backwards**. Which chopper gets there?
 
-**Trap:** type D gives negative voltage, but its current stays positive.
+| Type | Quadrants | Volt, current |
+|---|---|---|
+| A | 1 | +, + |
+| B | 2 | +, − |
+| C | 1, 2 | +, ± |
+| D | 1, 4 | ±, + |
+| **E** | **all four** | ±, ± |
 
-**Answer: (B) Type E.** *(Our solution.)*
+### This question
+Only type E reaches the third. Option **(B)**.
+
+### Why not the others
+- **(D) type D** has negative voltage, but its current stays positive. The great trap.
+- **(C) type C** has negative current, but the voltage stays positive.
+
+```remember
+**C: current changes. D: voltage changes. E: everything.** (**C** for **c**urrent helps.) E is the full bridge with four switches.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q84.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-84', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '84', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33655,21 +33917,43 @@ Option **(A)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The converter(s) used in a static UPS work as', 'The converter(s) used in a static UPS work as
-', '**Idea used:** see *Current source inverters, resonant converters and UPS → Uninterruptible power supply (UPS)*, Worked example 5, which is this question.
+', '**Answer: (C) both inverter and rectifier.**
 
-1. The mains-side converter is a rectifier (it also charges the battery).
-2. The load-side converter is an inverter that makes ac from the dc link.
+### The idea
+Follow the power through a UPS: mains (AC) → **rectifier** → DC, which also charges the battery → **inverter** → AC for your computer. The battery can only live in the DC part. So one must go in, and one must go out.
 
-**Answer: (C).** *(UTO 2025 key.)*
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(B) inverter** alone is the trap: at home we call the whole box *inverter*. But who charges its battery? A rectifier in the same box.
+- **(A)** alone would give only DC.
+
+```remember
+**AC → rectifier → battery → inverter → AC.** On-line UPS: this road is always used, no gap at all. Off-line: the mains goes straight through, and the change takes 4 to 10 ms.
+```
+
+**Asked before (APSC):** UTO 2025 Q82.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-82', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The converter(s) used in a static UPS work as'), stem_md = 'The converter(s) used in a static UPS work as
-', solution_md = '**Idea used:** see *Current source inverters, resonant converters and UPS → Uninterruptible power supply (UPS)*, Worked example 5, which is this question.
+', solution_md = '**Answer: (C) both inverter and rectifier.**
 
-1. The mains-side converter is a rectifier (it also charges the battery).
-2. The load-side converter is an inverter that makes ac from the dc link.
+### The idea
+Follow the power through a UPS: mains (AC) → **rectifier** → DC, which also charges the battery → **inverter** → AC for your computer. The battery can only live in the DC part. So one must go in, and one must go out.
 
-**Answer: (C).** *(UTO 2025 key.)*
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(B) inverter** alone is the trap: at home we call the whole box *inverter*. But who charges its battery? A rectifier in the same box.
+- **(A)** alone would give only DC.
+
+```remember
+**AC → rectifier → battery → inverter → AC.** On-line UPS: this road is always used, no gap at all. Off-line: the mains goes straight through, and the change takes 4 to 10 ms.
+```
+
+**Asked before (APSC):** UTO 2025 Q82.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-82', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '82', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33695,23 +33979,45 @@ Option **(A)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The suitable battery for UPS is', 'The suitable battery for UPS is
-', '**Idea used:** see *Current source inverters, resonant converters and UPS → Uninterruptible power supply (UPS)*, Worked example 6, which is this question.
+', '**Answer: (C) lead-acid.**
 
-1. The standard UPS battery is the sealed lead-acid type: cheap, gives large currents for minutes, and lives for years on float charge.
+### The idea
+What must a UPS battery do? Stand fully charged for months and then give a **large** current for some minutes. And be cheap. The sealed lead-acid battery is made for just this.
 
-**Trap:** Li-ion and Ni-Cd are also used today, but the key treats lead-acid as the answer, not "all of the above".
+### This question
+Option **(C)**.
 
-**Answer: (C) lead-acid.** *(UTO 2025 key.)*
+### Why not the others
+- **(B) Li-ion**: light and long-lived, and used more and more in data centres. But dearer. The near trap.
+- **(A) Ni-Cd**: bears heat and cold, but dear, poisonous, and it remembers half charges.
+- **(D) all** is possible in truth, but *the suitable* one of the books is lead-acid.
+
+```remember
+One lead cell: **2 V** (Ni-Cd 1.2 V, Li-ion 3.6 V). A 12 V battery: 6 cells. SMF / VRLA = sealed, no water to add.
+```
+
+**Asked before (APSC):** UTO 2025 Q83.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-83', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The suitable battery for UPS is'), stem_md = 'The suitable battery for UPS is
-', solution_md = '**Idea used:** see *Current source inverters, resonant converters and UPS → Uninterruptible power supply (UPS)*, Worked example 6, which is this question.
+', solution_md = '**Answer: (C) lead-acid.**
 
-1. The standard UPS battery is the sealed lead-acid type: cheap, gives large currents for minutes, and lives for years on float charge.
+### The idea
+What must a UPS battery do? Stand fully charged for months and then give a **large** current for some minutes. And be cheap. The sealed lead-acid battery is made for just this.
 
-**Trap:** Li-ion and Ni-Cd are also used today, but the key treats lead-acid as the answer, not "all of the above".
+### This question
+Option **(C)**.
 
-**Answer: (C) lead-acid.** *(UTO 2025 key.)*
+### Why not the others
+- **(B) Li-ion**: light and long-lived, and used more and more in data centres. But dearer. The near trap.
+- **(A) Ni-Cd**: bears heat and cold, but dear, poisonous, and it remembers half charges.
+- **(D) all** is possible in truth, but *the suitable* one of the books is lead-acid.
+
+```remember
+One lead cell: **2 V** (Ni-Cd 1.2 V, Li-ion 3.6 V). A 12 V battery: 6 cells. SMF / VRLA = sealed, no water to add.
+```
+
+**Asked before (APSC):** UTO 2025 Q83.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-83', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '83', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -35213,23 +35519,45 @@ The stable operating points are
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A four-quadrant operation (of a DC drive fed from AC) requires', 'A four-quadrant operation (of a DC drive fed from AC) requires
-', '**Idea used:** see *Converter-fed dc drives and braking → Four quadrants: the dual converter*, Worked example 9, which is this question.
+', '**Answer: (B) two fully controlled converters connected back-to-back.**
 
-1. One full converter gives both voltage polarities but only one current direction: quadrants I and IV.
-2. A second full converter connected the other way round (back to back) carries the reverse current: quadrants II and III too. This is the **dual converter**.
-3. In series or in parallel the current direction stays the same; half-controlled converters cannot even give a negative voltage.
+### The idea
+Four quadrants: forward and backward, each with driving and braking. So the voltage **and** the current must be able to change their sign. One full converter can turn its voltage round, but thyristors let the current through only **one** way. So a second one is needed, looking the other way: **back-to-back** (*dual converter*).
 
-**Answer: (B).** *(APDCL 2023 key.)*
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(D) half-controlled**: they cannot give a negative voltage, so no power goes back to the mains. The near trap.
+- **(A) series**: more voltage, the same current direction.
+- **(C) parallel**: more current, the same direction.
+
+```remember
+**Half: 1 quadrant. Full: 2. Dual (two full, back-to-back): 4.** With circulating current: $\alpha_1+\alpha_2 = 180°$. Use: lifts, rolling mills.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q21.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A four-quadrant operation (of a DC drive fed from AC) requires'), stem_md = 'A four-quadrant operation (of a DC drive fed from AC) requires
-', solution_md = '**Idea used:** see *Converter-fed dc drives and braking → Four quadrants: the dual converter*, Worked example 9, which is this question.
+', solution_md = '**Answer: (B) two fully controlled converters connected back-to-back.**
 
-1. One full converter gives both voltage polarities but only one current direction: quadrants I and IV.
-2. A second full converter connected the other way round (back to back) carries the reverse current: quadrants II and III too. This is the **dual converter**.
-3. In series or in parallel the current direction stays the same; half-controlled converters cannot even give a negative voltage.
+### The idea
+Four quadrants: forward and backward, each with driving and braking. So the voltage **and** the current must be able to change their sign. One full converter can turn its voltage round, but thyristors let the current through only **one** way. So a second one is needed, looking the other way: **back-to-back** (*dual converter*).
 
-**Answer: (B).** *(APDCL 2023 key.)*
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(D) half-controlled**: they cannot give a negative voltage, so no power goes back to the mains. The near trap.
+- **(A) series**: more voltage, the same current direction.
+- **(C) parallel**: more current, the same direction.
+
+```remember
+**Half: 1 quadrant. Full: 2. Dual (two full, back-to-back): 4.** With circulating current: $\alpha_1+\alpha_2 = 180°$. Use: lifts, rolling mills.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q21.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '21', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;

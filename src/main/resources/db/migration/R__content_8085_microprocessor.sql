@@ -3302,11 +3302,43 @@ The interfacing circuit makes use of 3 Line to 8 Line decoder having 3 enable li
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'How many bit program counters are available in 8085 microprocessor?', 'How many bit program counters are available in 8085 microprocessor?
-', '**Idea:** the program counter holds a memory address, and the 8085 has a 16-bit address bus (64 KB), so the PC is 16-bit **(C)**. The stack pointer is 16-bit too.
+', '**Answer: (C) 16-bit.**
+
+### The idea
+The **program counter** is the bookmark of the processor. It holds the address of the next instruction. How big must it be? As big as an address. The 8085 has 16 address lines, $2^{16} = 65536$ places. So each address has 16 bits, and the bookmark too.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(B) 8-bit** is the great trap: *8085 is an 8-bit processor*. That speaks of the **data** it handles at a time. Addresses are 16 bits.
+- **(A)**, **(D)** belong to other processors.
+
+```remember
+16 bits: **PC, SP, address bus**, pairs BC, DE, HL. 8 bits: A, B, C, D, E, H, L, data bus, flags (5 used). Reset puts PC = 0000H.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q95.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-95', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'How many bit program counters are available in 8085 microprocessor?'), stem_md = 'How many bit program counters are available in 8085 microprocessor?
-', solution_md = '**Idea:** the program counter holds a memory address, and the 8085 has a 16-bit address bus (64 KB), so the PC is 16-bit **(C)**. The stack pointer is 16-bit too.
+', solution_md = '**Answer: (C) 16-bit.**
+
+### The idea
+The **program counter** is the bookmark of the processor. It holds the address of the next instruction. How big must it be? As big as an address. The 8085 has 16 address lines, $2^{16} = 65536$ places. So each address has 16 bits, and the bookmark too.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(B) 8-bit** is the great trap: *8085 is an 8-bit processor*. That speaks of the **data** it handles at a time. Addresses are 16 bits.
+- **(A)**, **(D)** belong to other processors.
+
+```remember
+16 bits: **PC, SP, address bus**, pairs BC, DE, HL. 8 bits: A, B, C, D, E, H, L, data bus, flags (5 used). Reset puts PC = 0000H.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q95.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-95', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '95', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3543,15 +3575,49 @@ And *move* is not a good word. It is a **copy**. C still has its number afterwar
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following will be done in an 8085 microprocessor when instruction LXI 2070 H is executed?', 'Which of the following will be done in an 8085 microprocessor when instruction LXI 2070 H is executed?
-', '**Idea:** LXI H, 2070H loads the 16-bit number into the HL pair: the high byte into H and the low byte into L. So H = 20H and L = 70H **(D)**.
+', '**Answer: (D) 20 H is loaded in H register and 70 H is loaded in L register.**
 
-**Note:** the paper drops the register name; LXI with H (the HL pair) is the only reading that fits the options.
+### The idea
+`LXI` = load a register pair with the number that stands in the instruction itself. A pair is two rooms of 8 bits. The number 2070 is cut in the middle: 20 is the **h**igh part, 70 the **l**ow part. And the names help: **H** = high, **L** = low.
+
+### This question
+H = 20, L = 70. Option **(D)**.
+
+(The paper forgot the name of the pair. It must be `LXI H, 2070H`, the only reading that fits.)
+
+### Why not the others
+- **(B)** exchanges the two. The trap, for in **memory** the low byte does stand first: 21, 70, 20.
+- **(A)** 16 bits do not fit into one room of 8.
+- **(C) content of memory** would be LHLD.
+
+```remember
+**H = high, L = low.** `LXI`: the number itself. `LHLD`: what lies at that address. In memory the low byte comes first.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q98.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-98', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following will be done in an 8085 microprocessor when instruction LXI 2070 H is executed?'), stem_md = 'Which of the following will be done in an 8085 microprocessor when instruction LXI 2070 H is executed?
-', solution_md = '**Idea:** LXI H, 2070H loads the 16-bit number into the HL pair: the high byte into H and the low byte into L. So H = 20H and L = 70H **(D)**.
+', solution_md = '**Answer: (D) 20 H is loaded in H register and 70 H is loaded in L register.**
 
-**Note:** the paper drops the register name; LXI with H (the HL pair) is the only reading that fits the options.
+### The idea
+`LXI` = load a register pair with the number that stands in the instruction itself. A pair is two rooms of 8 bits. The number 2070 is cut in the middle: 20 is the **h**igh part, 70 the **l**ow part. And the names help: **H** = high, **L** = low.
+
+### This question
+H = 20, L = 70. Option **(D)**.
+
+(The paper forgot the name of the pair. It must be `LXI H, 2070H`, the only reading that fits.)
+
+### Why not the others
+- **(B)** exchanges the two. The trap, for in **memory** the low byte does stand first: 21, 70, 20.
+- **(A)** 16 bits do not fit into one room of 8.
+- **(C) content of memory** would be LHLD.
+
+```remember
+**H = high, L = low.** `LXI`: the number itself. `LHLD`: what lies at that address. In memory the low byte comes first.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q98.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-98', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '98', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -4238,15 +4304,49 @@ AC: carry between the two hex digits. CY: carry out of the whole byte. P = 1 for
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'If the register B contains 26H, then the value of B after the execution of INR B is', 'If the register B contains 26H, then the value of B after the execution of INR B is
-', '**Idea:** INR adds 1 to the register.
+', '**Answer: (D) 27H.**
 
-**Steps:** $26\text{H} + 1 = 27\text{H}$ **(D)**.
+### The idea
+INR = **in**crement **r**egister: add 1. DCR = decrement: take 1 away.
+
+### This question
+26H + 1 = 27H. Option **(D)**.
+
+### Why not the others
+- **(A) 25H** is DCR B. The trap for a hurried eye.
+- **(C) 00H** would come from FFH + 1. **(B) FFH** from 00H − 1.
+
+### Take care with hexadecimal
+29H + 1 = **2A**H, not 30H. 2FH + 1 = 30H.
+
+```remember
+INR changes S, Z, AC, P, but **not the carry**. (That is asked often.) `INX B` adds 1 to the **pair** BC and touches no flag.
+```
+
+**Asked before (APSC):** Forest 2025 Q98.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-98', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If the register B contains 26H, then the value of B after the execution of INR B is'), stem_md = 'If the register B contains 26H, then the value of B after the execution of INR B is
-', solution_md = '**Idea:** INR adds 1 to the register.
+', solution_md = '**Answer: (D) 27H.**
 
-**Steps:** $26\text{H} + 1 = 27\text{H}$ **(D)**.
+### The idea
+INR = **in**crement **r**egister: add 1. DCR = decrement: take 1 away.
+
+### This question
+26H + 1 = 27H. Option **(D)**.
+
+### Why not the others
+- **(A) 25H** is DCR B. The trap for a hurried eye.
+- **(C) 00H** would come from FFH + 1. **(B) FFH** from 00H − 1.
+
+### Take care with hexadecimal
+29H + 1 = **2A**H, not 30H. 2FH + 1 = 30H.
+
+```remember
+INR changes S, Z, AC, P, but **not the carry**. (That is asked often.) `INX B` adds 1 to the **pair** BC and touches no flag.
+```
+
+**Asked before (APSC):** Forest 2025 Q98.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-98', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '98', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -4414,15 +4514,53 @@ When INTR rings, the processor answers with the signal $\overline{INTA}$. Then t
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The contents of the accumulator in an 8085 microprocessor are altered after the execution of the instruction', 'The contents of the accumulator in an 8085 microprocessor are altered after the execution of the instruction
-', '**Idea:** compare instructions subtract only to set the flags; ORing A with itself gives A back.
+', '**Answer: (C) ANI 5C.**
 
-**Steps:** only ANI 5C (A AND 5CH) puts a new value in A **(C)**.
+### The idea
+Which instruction writes something **new** into A?
+- `CMP C`, `CPI 3A`: *compare*. The 8085 subtracts in secret, sets the flags, and throws the result away. A stays.
+- `ORA A`: A OR A. Every bit with itself: 0 stays 0, 1 stays 1. A stays.
+- `ANI 5C`: A AND 5CH. Where 5C has a zero, A gets a zero. A **changes**.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A)** and **(B)** are the trap for one who knows that comparing is a subtraction. In `SUB` the result goes to A, in `CMP` not.
+- **(D)** is used only to set the flags.
+
+(If A is by chance 5C or less in just these bits, ANI too leaves it as it is. But it is the only one that **can** change A.)
+
+```remember
+**CMP, CPI: flags only.** AND keeps chosen bits (mask), OR sets bits, XOR turns bits round. `ANA A` and `ORA A` leave A alone, `XRA A` makes it zero.
+```
+
+**Asked before (APSC):** Forest 2025 Q100.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-100', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The contents of the accumulator in an 8085 microprocessor are altered after the execution of the instruction'), stem_md = 'The contents of the accumulator in an 8085 microprocessor are altered after the execution of the instruction
-', solution_md = '**Idea:** compare instructions subtract only to set the flags; ORing A with itself gives A back.
+', solution_md = '**Answer: (C) ANI 5C.**
 
-**Steps:** only ANI 5C (A AND 5CH) puts a new value in A **(C)**.
+### The idea
+Which instruction writes something **new** into A?
+- `CMP C`, `CPI 3A`: *compare*. The 8085 subtracts in secret, sets the flags, and throws the result away. A stays.
+- `ORA A`: A OR A. Every bit with itself: 0 stays 0, 1 stays 1. A stays.
+- `ANI 5C`: A AND 5CH. Where 5C has a zero, A gets a zero. A **changes**.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A)** and **(B)** are the trap for one who knows that comparing is a subtraction. In `SUB` the result goes to A, in `CMP` not.
+- **(D)** is used only to set the flags.
+
+(If A is by chance 5C or less in just these bits, ANI too leaves it as it is. But it is the only one that **can** change A.)
+
+```remember
+**CMP, CPI: flags only.** AND keeps chosen bits (mask), OR sets bits, XOR turns bits round. `ANA A` and `ORA A` leave A alone, `XRA A` makes it zero.
+```
+
+**Asked before (APSC):** Forest 2025 Q100.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-100', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '100', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;

@@ -20518,43 +20518,57 @@ The system will be
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A linear time invariant system with an impulse response $h(t)$ produces output $y(t)$, when input $x(t)$ is applied. When the input $x(t - \tau)$ is applied...', 'A linear time invariant system with an impulse response $h(t)$ produces output $y(t)$, when input $x(t)$ is applied. When the input $x(t - \tau)$ is applied to a system with impulse response $h(t - \tau)$, the output will be
-', '**Idea used:** time invariance, and a system with impulse response $h(t - \tau)$ is the system $h(t)$ followed by a delay $\tau$ (see *Properties of systems → LTI systems and delays*).
+', '**Answer: (D) $y(t - 2\tau)$.**
 
-```example Working
-:::given $x(t) \to h(t) \to y(t)$
-:::find the output of $h(t - \tau)$ for input $x(t - \tau)$
-:::step Delay the input by $\tau$; time invariance delays the output of $h(t)$ by $\tau$.
-$x(t - \tau) \to h(t) \to y(t - \tau)$
-:::step The system $h(t - \tau)$ adds a further delay of $\tau$.
-$y(t - \tau) \to \text{delay } \tau \to y(t - 2\tau)$
-:::answer $\ans{y(t - 2\tau)}$
+### The idea
+A letter is posted an hour late, and the postman also comes an hour late. How late does it arrive? **Two** hours. Delays along the way add up.
+
+Here the input is late by $\tau$, and the system itself answers late by $\tau$.
+
+```formula
+$$x(t-\tau)*h(t-\tau) = y(t-2\tau),\qquad e^{-s\tau}X\cdot e^{-s\tau}H = e^{-2s\tau}Y$$
 ```
 
-(In Chapter 2 language: $x(t - \tau) * h(t - \tau) = y(t - 2\tau)$; the delays add.)
+### This question
+Option **(D)**.
 
-**Asked before:** GATE EE 2009 Q11 (word for word).
+### Why not the others
+- **(C) $y(t-\tau)$** counts only one delay. The great trap: both are written with the same $\tau$, so one thinks it is the same delay.
+- **(B) $y(2(t-\tau))$** would run twice as fast. Read it well: 2 outside the bracket.
+- **(A) $y(\tau)$** is a mere number.
 
-**Answer: (D).** *(Our solution; APSC key not yet in the dump.)*
+```remember
+**Delays add.** $x(t-a)*h(t-b) = y(t-a-b)$. In general: $e^{-sa}\cdot e^{-sb}$.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q11, word for word GATE 2009 Q11.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apgcl-2023-11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A linear time invariant system with an impulse response $h(t)$ produces output $y(t)$, when input $x(t)$ is applied. When the input $x(t - \tau)$ is applied...'), stem_md = 'A linear time invariant system with an impulse response $h(t)$ produces output $y(t)$, when input $x(t)$ is applied. When the input $x(t - \tau)$ is applied to a system with impulse response $h(t - \tau)$, the output will be
-', solution_md = '**Idea used:** time invariance, and a system with impulse response $h(t - \tau)$ is the system $h(t)$ followed by a delay $\tau$ (see *Properties of systems → LTI systems and delays*).
+', solution_md = '**Answer: (D) $y(t - 2\tau)$.**
 
-```example Working
-:::given $x(t) \to h(t) \to y(t)$
-:::find the output of $h(t - \tau)$ for input $x(t - \tau)$
-:::step Delay the input by $\tau$; time invariance delays the output of $h(t)$ by $\tau$.
-$x(t - \tau) \to h(t) \to y(t - \tau)$
-:::step The system $h(t - \tau)$ adds a further delay of $\tau$.
-$y(t - \tau) \to \text{delay } \tau \to y(t - 2\tau)$
-:::answer $\ans{y(t - 2\tau)}$
+### The idea
+A letter is posted an hour late, and the postman also comes an hour late. How late does it arrive? **Two** hours. Delays along the way add up.
+
+Here the input is late by $\tau$, and the system itself answers late by $\tau$.
+
+```formula
+$$x(t-\tau)*h(t-\tau) = y(t-2\tau),\qquad e^{-s\tau}X\cdot e^{-s\tau}H = e^{-2s\tau}Y$$
 ```
 
-(In Chapter 2 language: $x(t - \tau) * h(t - \tau) = y(t - 2\tau)$; the delays add.)
+### This question
+Option **(D)**.
 
-**Asked before:** GATE EE 2009 Q11 (word for word).
+### Why not the others
+- **(C) $y(t-\tau)$** counts only one delay. The great trap: both are written with the same $\tau$, so one thinks it is the same delay.
+- **(B) $y(2(t-\tau))$** would run twice as fast. Read it well: 2 outside the bracket.
+- **(A) $y(\tau)$** is a mere number.
 
-**Answer: (D).** *(Our solution; APSC key not yet in the dump.)*
+```remember
+**Delays add.** $x(t-a)*h(t-b) = y(t-a-b)$. In general: $e^{-sa}\cdot e^{-sb}$.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q11, word for word GATE 2009 Q11.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '11', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25227,23 +25241,53 @@ $x(t) * x(-t)$: even, highest at $t = 0$, and that height is the energy.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The impulse response of a continuous time system is given by $h(t) = \delta(t - 1) + \delta(t - 3)$. The value of the step response at $t = 2$ is', 'The impulse response of a continuous time system is given by $h(t) = \delta(t - 1) + \delta(t - 3)$. The value of the step response at $t = 2$ is
-', '**Idea:** Step response $s(t) = \displaystyle\int_{-\infty}^{t}h(\tau)\,d\tau$.
+', '**Answer: (B) 1.**
 
-**Steps:** $s(t) = u(t - 1) + u(t - 3)$. At $t = 2$: $1 + 0 = $ **1**.
+### The idea
+The impulse response is like the diary of the system''s answers to one blow: one echo after 1 s, one after 3 s. If I now press and hold (a **step**), the echoes pile up and stay: 1 from second 1 on, 2 from second 3 on.
 
-**Trap:** Counting both impulses (2) — the second one comes only at $t = 3$.
+```formula
+$$s(t) = \int_{-\infty}^th(\tau)d\tau = u(t-1)+u(t-3)$$
+```
 
-**Also remember:** $h(t) = \dfrac{d}{dt}s(t)$.
+### This question
+At $t = 2$ only the first has come: $1+0 = 1$. Option **(B)**.
+
+### Why not the others
+- **(C) 2** counts both echoes. But the second comes only at $t = 3$. The trap.
+- **(A) 0** is right before $t = 1$.
+- **(D) 3** is a time, not a value.
+
+```remember
+**Step response = area of $h$ up to now.** Count only the impulses that have already passed.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q4, the same as GATE 2013 Q41.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The impulse response of a continuous time system is given by $h(t) = \delta(t - 1) + \delta(t - 3)$. The value of the step response at $t = 2$ is'), stem_md = 'The impulse response of a continuous time system is given by $h(t) = \delta(t - 1) + \delta(t - 3)$. The value of the step response at $t = 2$ is
-', solution_md = '**Idea:** Step response $s(t) = \displaystyle\int_{-\infty}^{t}h(\tau)\,d\tau$.
+', solution_md = '**Answer: (B) 1.**
 
-**Steps:** $s(t) = u(t - 1) + u(t - 3)$. At $t = 2$: $1 + 0 = $ **1**.
+### The idea
+The impulse response is like the diary of the system''s answers to one blow: one echo after 1 s, one after 3 s. If I now press and hold (a **step**), the echoes pile up and stay: 1 from second 1 on, 2 from second 3 on.
 
-**Trap:** Counting both impulses (2) — the second one comes only at $t = 3$.
+```formula
+$$s(t) = \int_{-\infty}^th(\tau)d\tau = u(t-1)+u(t-3)$$
+```
 
-**Also remember:** $h(t) = \dfrac{d}{dt}s(t)$.
+### This question
+At $t = 2$ only the first has come: $1+0 = 1$. Option **(B)**.
+
+### Why not the others
+- **(C) 2** counts both echoes. But the second comes only at $t = 3$. The trap.
+- **(A) 0** is right before $t = 1$.
+- **(D) 3** is a time, not a value.
+
+```remember
+**Step response = area of $h$ up to now.** Count only the impulses that have already passed.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q4, the same as GATE 2013 Q41.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '4', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27750,18 +27794,24 @@ The value of the derivative of $X(\omega)$ at $\omega = 0$ is ______ (rounded of
 $$G(s) = \frac{1}{s^2 + 3s + 2}$$
 
 The steady state value of the output of the system for a unit impulse input applied at time instant $t = 1$ will be
-', '**Idea:** the output for a unit impulse is the impulse response $h(t)$. A stable system''s impulse response dies out to zero, whenever the impulse comes.
+', '**Answer: (A) 0.**
 
-**Steps:**
-1. $s^2 + 3s + 2 = (s+1)(s+2)$, so the poles are at $-1$ and $-2$: both in the left half, the system is stable.
-2. $h(t) = e^{-t} - e^{-2t}$ for $t \ge 0$. An impulse at $t = 1$ gives $h(t-1)$, the same curve shifted by 1 s.
-3. As $t \to \infty$, $e^{-(t-1)} \to 0$ and $e^{-2(t-1)} \to 0$, so the steady-state output is **0 (A)**.
+### The idea
+An impulse is a short knock on a bell. The bell sounds, and then it is silent again, if it is stable. *Steady state* = after a long time: silence, zero. When the knock came, at 0 or at 1 second, does not matter.
 
-**Quick check (final value theorem):** $Y(s) = G(s)e^{-s}$, and $\lim_{s\to0} sY(s) = 0 \times \tfrac12 = 0$.
+### This question, step by step
+1. $s^2+3s+2 = (s+1)(s+2)$: poles −1, −2: stable
+2. Final value: $\lim_{s\to0}s\cdot G(s)\cdot e^{-s} = 0$. Option **(A)**.
 
-**Trap:** 0.5 is $G(0)$, the steady state for a unit **step**, not for an impulse.
+### Why not the others
+- **(B) 0.5** $= G(0) = \dfrac12$: the steady state for a **step**. The great trap: read *impulse*.
+- **(C)**, **(D)** no.
 
-**Also remember:** a delay only shifts the response in time; it never changes its final value.
+```remember
+**Impulse → 0. Step → $G(0)$.** (Stable system.) $t = 1$ is only a delay $e^{-s}$, and that becomes 1 at $s = 0$.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q15, the same as GATE 2008 Q64.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For transfer function of a linear time invariant system is given as $$G(s) = \frac{1}{s^2 + 3s + 2}$$ The steady state value of the output of the system for...'), stem_md = 'For transfer function of a linear time invariant system is given as
@@ -27769,18 +27819,24 @@ The steady state value of the output of the system for a unit impulse input appl
 $$G(s) = \frac{1}{s^2 + 3s + 2}$$
 
 The steady state value of the output of the system for a unit impulse input applied at time instant $t = 1$ will be
-', solution_md = '**Idea:** the output for a unit impulse is the impulse response $h(t)$. A stable system''s impulse response dies out to zero, whenever the impulse comes.
+', solution_md = '**Answer: (A) 0.**
 
-**Steps:**
-1. $s^2 + 3s + 2 = (s+1)(s+2)$, so the poles are at $-1$ and $-2$: both in the left half, the system is stable.
-2. $h(t) = e^{-t} - e^{-2t}$ for $t \ge 0$. An impulse at $t = 1$ gives $h(t-1)$, the same curve shifted by 1 s.
-3. As $t \to \infty$, $e^{-(t-1)} \to 0$ and $e^{-2(t-1)} \to 0$, so the steady-state output is **0 (A)**.
+### The idea
+An impulse is a short knock on a bell. The bell sounds, and then it is silent again, if it is stable. *Steady state* = after a long time: silence, zero. When the knock came, at 0 or at 1 second, does not matter.
 
-**Quick check (final value theorem):** $Y(s) = G(s)e^{-s}$, and $\lim_{s\to0} sY(s) = 0 \times \tfrac12 = 0$.
+### This question, step by step
+1. $s^2+3s+2 = (s+1)(s+2)$: poles −1, −2: stable
+2. Final value: $\lim_{s\to0}s\cdot G(s)\cdot e^{-s} = 0$. Option **(A)**.
 
-**Trap:** 0.5 is $G(0)$, the steady state for a unit **step**, not for an impulse.
+### Why not the others
+- **(B) 0.5** $= G(0) = \dfrac12$: the steady state for a **step**. The great trap: read *impulse*.
+- **(C)**, **(D)** no.
 
-**Also remember:** a delay only shifts the response in time; it never changes its final value.
+```remember
+**Impulse → 0. Step → $G(0)$.** (Stable system.) $t = 1$ is only a delay $e^{-s}$, and that becomes 1 at $s = 0$.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q15, the same as GATE 2008 Q64.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '64', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;

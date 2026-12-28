@@ -1675,39 +1675,61 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following equations is correct?', 'Which of the following equations is correct?
-', '**Idea used:** cross products of unit vectors follow the cyclic order and change sign when the order is reversed; a vector crossed with itself is zero (see *Vector algebra and coordinate systems → Dot and cross products*).
+', '**Answer: (B) $(\vec a_x \times \vec a_y) + (\vec a_y \times \vec a_x) = 0$.**
 
-```example Working
-:::given four unit-vector identities
-:::find the correct one
-:::step (A): a vector crossed with itself is zero, but $|\vec a_x|^2 = 1$.
-$0 \ne 1$, wrong
-:::step (B): $\vec a_x \times \vec a_y = \vec a_z$ and $\vec a_y \times \vec a_x = -\vec a_z$.
-$\vec a_z - \vec a_z = 0$, correct
-:::answer $\ans{(B)}$
+### The idea
+Turn a screw from $x$ towards $y$: it goes up, along $z$. Turn it from $y$ towards $x$: it goes down. So in a cross product the **order** matters. Change it, and the sign changes. And a vector with itself makes no turn at all: zero.
+
+```formula
+$$\vec a_x\times\vec a_y = \vec a_z,\qquad\vec a_y\times\vec a_x = -\vec a_z,\qquad\vec a_x\times\vec a_x = 0$$
 ```
 
-**Note on this question.** Checked strictly, (C) and (D) are also true: in (C) both sides are zero ($\vec a_y \times \vec a_z = \vec a_x$ and $\vec a_x \times \vec a_x = 0$; $\vec a_z \times \vec a_y = -\vec a_x$ and $\vec a_x \times (-\vec a_x) = 0$), and in (D) $\vec a_r$ and $\vec a_\theta$ are at right angles, so each dot product is 0. The option the setter built the question around is (B), the reverse-order rule for cross products. In the exam mark (B).
+### This question, step by step
+$\vec a_z+(-\vec a_z) = 0$ ✓ Option **(B)**.
 
-**Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
+### Why not the others
+- **(A)** left is 0, right is 1. It mixes up cross and **dot** product. The trap.
+- **(C)** left: $\vec a_x\times\vec a_x = 0$. Right: $\vec a_x\times(-\vec a_x) = 0$. So both sides are zero and it is also true! But it is a chance of these three vectors, not a rule. The key takes (B), the basic law.
+- **(D)** $\vec a_r\cdot\vec a_\theta = 0$, so $0+0 = 0$: true again in the strict sense, for the two stand at a right angle.
+
+```watchout
+Strictly (B), (C) and (D) all hold. APSC''s key is (B): it is the one that shows the law, *change the order, change the sign*. In the exam mark (B).
+```
+
+```remember
+**Dot: order does not matter. Cross: order changes the sign.** Cycle $x\to y\to z\to x$ gives plus.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q92.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'aegcl-2023-92', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following equations is correct?'), stem_md = 'Which of the following equations is correct?
-', solution_md = '**Idea used:** cross products of unit vectors follow the cyclic order and change sign when the order is reversed; a vector crossed with itself is zero (see *Vector algebra and coordinate systems → Dot and cross products*).
+', solution_md = '**Answer: (B) $(\vec a_x \times \vec a_y) + (\vec a_y \times \vec a_x) = 0$.**
 
-```example Working
-:::given four unit-vector identities
-:::find the correct one
-:::step (A): a vector crossed with itself is zero, but $|\vec a_x|^2 = 1$.
-$0 \ne 1$, wrong
-:::step (B): $\vec a_x \times \vec a_y = \vec a_z$ and $\vec a_y \times \vec a_x = -\vec a_z$.
-$\vec a_z - \vec a_z = 0$, correct
-:::answer $\ans{(B)}$
+### The idea
+Turn a screw from $x$ towards $y$: it goes up, along $z$. Turn it from $y$ towards $x$: it goes down. So in a cross product the **order** matters. Change it, and the sign changes. And a vector with itself makes no turn at all: zero.
+
+```formula
+$$\vec a_x\times\vec a_y = \vec a_z,\qquad\vec a_y\times\vec a_x = -\vec a_z,\qquad\vec a_x\times\vec a_x = 0$$
 ```
 
-**Note on this question.** Checked strictly, (C) and (D) are also true: in (C) both sides are zero ($\vec a_y \times \vec a_z = \vec a_x$ and $\vec a_x \times \vec a_x = 0$; $\vec a_z \times \vec a_y = -\vec a_x$ and $\vec a_x \times (-\vec a_x) = 0$), and in (D) $\vec a_r$ and $\vec a_\theta$ are at right angles, so each dot product is 0. The option the setter built the question around is (B), the reverse-order rule for cross products. In the exam mark (B).
+### This question, step by step
+$\vec a_z+(-\vec a_z) = 0$ ✓ Option **(B)**.
 
-**Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
+### Why not the others
+- **(A)** left is 0, right is 1. It mixes up cross and **dot** product. The trap.
+- **(C)** left: $\vec a_x\times\vec a_x = 0$. Right: $\vec a_x\times(-\vec a_x) = 0$. So both sides are zero and it is also true! But it is a chance of these three vectors, not a rule. The key takes (B), the basic law.
+- **(D)** $\vec a_r\cdot\vec a_\theta = 0$, so $0+0 = 0$: true again in the strict sense, for the two stand at a right angle.
+
+```watchout
+Strictly (B), (C) and (D) all hold. APSC''s key is (B): it is the one that shows the law, *change the order, change the sign*. In the exam mark (B).
+```
+
+```remember
+**Dot: order does not matter. Cross: order changes the sign.** Cycle $x\to y\to z\to x$ gives plus.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q92.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-92', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '92', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -2405,21 +2427,29 @@ $k_2 - 5 = 0 \Rightarrow k_2 = 5$
 $$F = (2x + 3ay)i + (2y + 3bx)j + (2x + cz)k$$
 
 is solenoidal if the value of $c$ is
-', '**Idea used:** a solenoidal field has zero divergence (see *Gradient, divergence and curl → Conservative and solenoidal fields*).
+', '**Answer: (B) −4.**
 
-```example Working
-:::given $\given{F_x = 2x + 3ay},\ \given{F_y = 2y + 3bx},\ \given{F_z = 2x + cz}$
-:::find $c$
-:::step Divergence (only the "own-variable" terms survive).
-$\dfrac{\partial F_x}{\partial x} + \dfrac{\partial F_y}{\partial y} + \dfrac{\partial F_z}{\partial z} = 2 + 2 + c$
-:::step Set it to zero.
-$4 + c = 0$
-:::answer $\ans{c = -4}$
+### The idea
+**Solenoidal** = the field has no beginning and no end anywhere, like the water in a closed ring of pipes. What flows into a small box flows out again. So the **divergence** is zero. For the divergence each part is asked only about **its own** letter: $F_x$ about $x$, $F_y$ about $y$, $F_z$ about $z$.
+
+```formula
+$$\nabla\cdot\vec F = \frac{\partial F_x}{\partial x}+\frac{\partial F_y}{\partial y}+\frac{\partial F_z}{\partial z} = 0$$
 ```
 
-The constants $a$ and $b$ do not matter for divergence (they would matter for curl).
+### This question, step by step
+1. $2x+3ay\to2$. $2y+3bx\to2$. $2x+cz\to c$
+2. $2+2+c = 0\Rightarrow c = -4$. Option **(B)**.
 
-**Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
+### Why not the others
+- **(A) −2** forgets one of the two 2s.
+- **(C) −6** also counts the $2x$ in $F_z$. But that has the wrong letter. The trap.
+- $a$ and $b$ do not matter here.
+
+```remember
+**Solenoidal → divergence 0 → own letters. Irrotational → curl 0 → foreign letters** (there $a$ and $b$ would matter).
+```
+
+**Asked before (APSC):** AEGCL 2023 Q94.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-94', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The vector $$F = (2x + 3ay)i + (2y + 3bx)j + (2x + cz)k$$ is solenoidal if the value of $c$ is'), stem_md = 'The vector
@@ -2427,21 +2457,29 @@ The constants $a$ and $b$ do not matter for divergence (they would matter for cu
 $$F = (2x + 3ay)i + (2y + 3bx)j + (2x + cz)k$$
 
 is solenoidal if the value of $c$ is
-', solution_md = '**Idea used:** a solenoidal field has zero divergence (see *Gradient, divergence and curl → Conservative and solenoidal fields*).
+', solution_md = '**Answer: (B) −4.**
 
-```example Working
-:::given $\given{F_x = 2x + 3ay},\ \given{F_y = 2y + 3bx},\ \given{F_z = 2x + cz}$
-:::find $c$
-:::step Divergence (only the "own-variable" terms survive).
-$\dfrac{\partial F_x}{\partial x} + \dfrac{\partial F_y}{\partial y} + \dfrac{\partial F_z}{\partial z} = 2 + 2 + c$
-:::step Set it to zero.
-$4 + c = 0$
-:::answer $\ans{c = -4}$
+### The idea
+**Solenoidal** = the field has no beginning and no end anywhere, like the water in a closed ring of pipes. What flows into a small box flows out again. So the **divergence** is zero. For the divergence each part is asked only about **its own** letter: $F_x$ about $x$, $F_y$ about $y$, $F_z$ about $z$.
+
+```formula
+$$\nabla\cdot\vec F = \frac{\partial F_x}{\partial x}+\frac{\partial F_y}{\partial y}+\frac{\partial F_z}{\partial z} = 0$$
 ```
 
-The constants $a$ and $b$ do not matter for divergence (they would matter for curl).
+### This question, step by step
+1. $2x+3ay\to2$. $2y+3bx\to2$. $2x+cz\to c$
+2. $2+2+c = 0\Rightarrow c = -4$. Option **(B)**.
 
-**Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
+### Why not the others
+- **(A) −2** forgets one of the two 2s.
+- **(C) −6** also counts the $2x$ in $F_z$. But that has the wrong letter. The trap.
+- $a$ and $b$ do not matter here.
+
+```remember
+**Solenoidal → divergence 0 → own letters. Irrotational → curl 0 → foreign letters** (there $a$ and $b$ would matter).
+```
+
+**Asked before (APSC):** AEGCL 2023 Q94.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-94', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '94', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -2847,19 +2885,53 @@ Weber → $\mu_0$ **below**. Ampere-metre → $\mu_0$ **above**. $1\ \text{Wb} =
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Permittivity is expressed in', 'Permittivity is expressed in
-', '**Idea used:** $\varepsilon_0 = 8.854 \times 10^{-12}$ F/m (see *Coulomb''s law and electric field → Coulomb''s law*).
+', '**Answer: (B) F/m.**
 
-Check from $C = \varepsilon A/d$: $\varepsilon = Cd/A$ has units F × m / m² = F/m. (D) V/m is the unit of electric field.
+### The idea
+You need not learn units by heart if you know one formula where the thing stands. For $\varepsilon$ take the capacitor.
 
-**Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
+```formula
+$$C = \frac{\varepsilon A}{d}\ \Rightarrow\ \varepsilon = \frac{C\,d}{A} = \frac{\text{F}\cdot\text{m}}{\text{m}^2} = \frac{\text{F}}{\text{m}}$$
+```
+
+### This question
+Option **(B)**. $\varepsilon_0 = 8.854\times10^{-12}$ F/m.
+
+### Why not the others
+- **(A) F/m²** forgets the $d$. The trap.
+- **(D) V/m** is the electric field $E$.
+- **(C) Wb/m** is the magnetic vector potential.
+
+```remember
+$\varepsilon$: **F/m**. $\mu$: **H/m**. $\sigma$: S/m. $D$: C/m². $B$: Wb/m². The relative $\varepsilon_r$ has **no** unit.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q54.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-54', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Permittivity is expressed in'), stem_md = 'Permittivity is expressed in
-', solution_md = '**Idea used:** $\varepsilon_0 = 8.854 \times 10^{-12}$ F/m (see *Coulomb''s law and electric field → Coulomb''s law*).
+', solution_md = '**Answer: (B) F/m.**
 
-Check from $C = \varepsilon A/d$: $\varepsilon = Cd/A$ has units F × m / m² = F/m. (D) V/m is the unit of electric field.
+### The idea
+You need not learn units by heart if you know one formula where the thing stands. For $\varepsilon$ take the capacitor.
 
-**Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
+```formula
+$$C = \frac{\varepsilon A}{d}\ \Rightarrow\ \varepsilon = \frac{C\,d}{A} = \frac{\text{F}\cdot\text{m}}{\text{m}^2} = \frac{\text{F}}{\text{m}}$$
+```
+
+### This question
+Option **(B)**. $\varepsilon_0 = 8.854\times10^{-12}$ F/m.
+
+### Why not the others
+- **(A) F/m²** forgets the $d$. The trap.
+- **(D) V/m** is the electric field $E$.
+- **(C) Wb/m** is the magnetic vector potential.
+
+```remember
+$\varepsilon$: **F/m**. $\mu$: **H/m**. $\sigma$: S/m. $D$: C/m². $B$: Wb/m². The relative $\varepsilon_r$ has **no** unit.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q54.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '54', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -2885,31 +2957,53 @@ Check from $C = \varepsilon A/d$: $\varepsilon = Cd/A$ has units F × m / m² = 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'If the electric field established by three point charges $Q$, $2Q$ and $3Q$ exerts a force $3\vec F$ on $3Q$ and $2\vec F$ on $2Q$, then what is the force...', 'If the electric field established by three point charges $Q$, $2Q$ and $3Q$ exerts a force $3\vec F$ on $3Q$ and $2\vec F$ on $2Q$, then what is the force exerted on the point charge $Q$?
-', '**Idea used:** the forces are only between the three charges, so by Newton''s third law they add to zero (see *Coulomb''s law and electric field → Coulomb''s law*).
+', '**Answer: (D) $-5\vec F$.**
 
-```example Working
-:::given $\given{\vec F_{3Q} = 3\vec F},\ \given{\vec F_{2Q} = 2\vec F}$
-:::find $\vec F_Q$
-:::step Internal forces add to zero.
-$\vec F_Q + 2\vec F + 3\vec F = 0$
-:::answer $\ans{\vec F_Q = -5\vec F}$
+### The idea
+Three boys stand on ice and push each other. Nobody else pushes. For every push there is an equal push back. So if you add up **all** forces, the sum is zero. Newton''s third law, no Coulomb needed.
+
+```formula
+$$\vec F_Q+\vec F_{2Q}+\vec F_{3Q} = 0$$
 ```
 
-**Answer: (D).** *(Our solution; APSC key not yet in the dump.)*
+### This question, step by step
+$\vec F_Q+2\vec F+3\vec F = 0\Rightarrow\vec F_Q = -5\vec F$. Option **(D)**.
+
+### Why not the others
+- **(A) $\vec F$** is the great trap: 3F on 3Q, 2F on 2Q, so F on Q. It looks like a nice pattern. It would be so in one **outer** field, the same for all. Here they make the field themselves.
+- **(C) $5\vec F$** has the right size, but the minus is missing.
+- **(B)** no.
+
+```remember
+**Only inner forces → sum zero.** Do not hunt for distances. It holds for masses and for wires with current, too.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q93.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'aegcl-2023-93', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If the electric field established by three point charges $Q$, $2Q$ and $3Q$ exerts a force $3\vec F$ on $3Q$ and $2\vec F$ on $2Q$, then what is the force...'), stem_md = 'If the electric field established by three point charges $Q$, $2Q$ and $3Q$ exerts a force $3\vec F$ on $3Q$ and $2\vec F$ on $2Q$, then what is the force exerted on the point charge $Q$?
-', solution_md = '**Idea used:** the forces are only between the three charges, so by Newton''s third law they add to zero (see *Coulomb''s law and electric field → Coulomb''s law*).
+', solution_md = '**Answer: (D) $-5\vec F$.**
 
-```example Working
-:::given $\given{\vec F_{3Q} = 3\vec F},\ \given{\vec F_{2Q} = 2\vec F}$
-:::find $\vec F_Q$
-:::step Internal forces add to zero.
-$\vec F_Q + 2\vec F + 3\vec F = 0$
-:::answer $\ans{\vec F_Q = -5\vec F}$
+### The idea
+Three boys stand on ice and push each other. Nobody else pushes. For every push there is an equal push back. So if you add up **all** forces, the sum is zero. Newton''s third law, no Coulomb needed.
+
+```formula
+$$\vec F_Q+\vec F_{2Q}+\vec F_{3Q} = 0$$
 ```
 
-**Answer: (D).** *(Our solution; APSC key not yet in the dump.)*
+### This question, step by step
+$\vec F_Q+2\vec F+3\vec F = 0\Rightarrow\vec F_Q = -5\vec F$. Option **(D)**.
+
+### Why not the others
+- **(A) $\vec F$** is the great trap: 3F on 3Q, 2F on 2Q, so F on Q. It looks like a nice pattern. It would be so in one **outer** field, the same for all. Here they make the field themselves.
+- **(C) $5\vec F$** has the right size, but the minus is missing.
+- **(B)** no.
+
+```remember
+**Only inner forces → sum zero.** Do not hunt for distances. It holds for masses and for wires with current, too.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q93.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-93', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '93', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3431,23 +3525,49 @@ At the centre of a uniform ring: field and force zero (they are arrows), but pot
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'According to Gauss'' law of electrostatics', 'According to Gauss'' law of electrostatics
-', '**Idea used:** the flux out of a closed surface depends only on the charge inside it (see *Electric flux and Gauss''s law → Using Gauss''s law: sphere, line and sheet*).
+', '**Answer: (D) All of the above.**
 
-- (A) is the statement of the law. True.
-- (B) A Gaussian sphere drawn in the hollow of a charged hollow sphere encloses no charge, so $D = 0$ there. True.
-- (C) A Gaussian sphere drawn between the two spheres encloses only the inner sphere''s charge; the outer sphere''s charge is outside it. True.
+### The idea
+Gauss: the flux out of a closed bag depends only on the charge **inside** the bag. What is outside does not count.
 
-**Answer: (D).** *(Our solution; APSC key not yet in the dump.)*
+### This question, step by step
+- **(A)** is the law itself ✓
+- **(B)** Put a bag in the empty hollow of a charged sphere. No charge in it → no flux ✓
+- **(C)** Between two hollow spheres: the bag holds only the **inner** sphere. The outer one is outside the bag and gives nothing ✓
+
+All three: option **(D)**.
+
+### Why not the others
+Each alone is only a part. The trap is (B): one thinks that the charge on the shell must be felt inside. But the pulls from all sides cancel exactly.
+
+```remember
+**Outside charge: zero flux in total.** That is why a metal room (Faraday cage) or a car in a storm protects us. (C) is the field in a coaxial cable or a spherical capacitor.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q52.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-52', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'According to Gauss'' law of electrostatics'), stem_md = 'According to Gauss'' law of electrostatics
-', solution_md = '**Idea used:** the flux out of a closed surface depends only on the charge inside it (see *Electric flux and Gauss''s law → Using Gauss''s law: sphere, line and sheet*).
+', solution_md = '**Answer: (D) All of the above.**
 
-- (A) is the statement of the law. True.
-- (B) A Gaussian sphere drawn in the hollow of a charged hollow sphere encloses no charge, so $D = 0$ there. True.
-- (C) A Gaussian sphere drawn between the two spheres encloses only the inner sphere''s charge; the outer sphere''s charge is outside it. True.
+### The idea
+Gauss: the flux out of a closed bag depends only on the charge **inside** the bag. What is outside does not count.
 
-**Answer: (D).** *(Our solution; APSC key not yet in the dump.)*
+### This question, step by step
+- **(A)** is the law itself ✓
+- **(B)** Put a bag in the empty hollow of a charged sphere. No charge in it → no flux ✓
+- **(C)** Between two hollow spheres: the bag holds only the **inner** sphere. The outer one is outside the bag and gives nothing ✓
+
+All three: option **(D)**.
+
+### Why not the others
+Each alone is only a part. The trap is (B): one thinks that the charge on the shell must be felt inside. But the pulls from all sides cancel exactly.
+
+```remember
+**Outside charge: zero flux in total.** That is why a metal room (Faraday cage) or a car in a storm protects us. (C) is the field in a coaxial cable or a spherical capacitor.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q52.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '52', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3573,19 +3693,45 @@ At the centre of a uniform ring: field and force zero (they are arrows), but pot
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Maxwell''s divergence equation for electric field is', 'Maxwell''s divergence equation for electric field is
-', '**Idea used:** Gauss''s law in point form, $\nabla \cdot \vec D = \rho$, so in free space $\nabla \cdot \vec E = \rho/\varepsilon_0$ (see *Electric flux and Gauss''s law → Gauss''s law*).
+', '**Answer: (A) $\vec\nabla \cdot \vec E = \dfrac{\rho}{\varepsilon_0}$.**
 
-"Divergence" means the dot operator $\nabla \cdot$, so (B) (a curl) and (D) (no dot) are out; (C) has a wrong $2\pi$.
+### The idea
+Where do electric lines begin? At charge. **Divergence**, written $\nabla\cdot$ with a **dot**, asks at each point: *how much begins here?* Answer: as much as there is charge density.
 
-**Answer: (A).** *(Our solution; APSC key not yet in the dump.)*
+### This question
+*Divergence equation* → there must be a dot. *Electric field* → $\rho$ over $\varepsilon_0$. Option **(A)**.
+
+### Why not the others
+- **(B)** has a cross: that is a **curl**. The left side would be a vector, the right side a number. Impossible.
+- **(D)** has no sign at all between $\nabla$ and $\vec E$: without meaning here.
+- **(C)** the $2\pi$ comes from the field of a **line** charge, $\dfrac{\lambda}{2\pi\varepsilon_0r}$. The trap.
+
+```remember
+$\nabla\cdot\vec D = \rho$, $\nabla\cdot\vec B = 0$, $\nabla\times\vec E = -\dfrac{\partial\vec B}{\partial t}$, $\nabla\times\vec H = \vec J+\dfrac{\partial\vec D}{\partial t}$. **Dot → a number, cross → a vector.**
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q47.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-47', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Maxwell''s divergence equation for electric field is'), stem_md = 'Maxwell''s divergence equation for electric field is
-', solution_md = '**Idea used:** Gauss''s law in point form, $\nabla \cdot \vec D = \rho$, so in free space $\nabla \cdot \vec E = \rho/\varepsilon_0$ (see *Electric flux and Gauss''s law → Gauss''s law*).
+', solution_md = '**Answer: (A) $\vec\nabla \cdot \vec E = \dfrac{\rho}{\varepsilon_0}$.**
 
-"Divergence" means the dot operator $\nabla \cdot$, so (B) (a curl) and (D) (no dot) are out; (C) has a wrong $2\pi$.
+### The idea
+Where do electric lines begin? At charge. **Divergence**, written $\nabla\cdot$ with a **dot**, asks at each point: *how much begins here?* Answer: as much as there is charge density.
 
-**Answer: (A).** *(Our solution; APSC key not yet in the dump.)*
+### This question
+*Divergence equation* → there must be a dot. *Electric field* → $\rho$ over $\varepsilon_0$. Option **(A)**.
+
+### Why not the others
+- **(B)** has a cross: that is a **curl**. The left side would be a vector, the right side a number. Impossible.
+- **(D)** has no sign at all between $\nabla$ and $\vec E$: without meaning here.
+- **(C)** the $2\pi$ comes from the field of a **line** charge, $\dfrac{\lambda}{2\pi\varepsilon_0r}$. The trap.
+
+```remember
+$\nabla\cdot\vec D = \rho$, $\nabla\cdot\vec B = 0$, $\nabla\times\vec E = -\dfrac{\partial\vec B}{\partial t}$, $\nabla\times\vec H = \vec J+\dfrac{\partial\vec D}{\partial t}$. **Dot → a number, cross → a vector.**
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q47.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '47', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -4131,15 +4277,43 @@ On a metal body with a **point** the charge is not even: it crowds at the sharp 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Electric field inside a hollow metallic charged sphere is', 'Electric field inside a hollow metallic charged sphere is
-', '**Idea used:** a Gaussian sphere inside the hollow encloses no charge (all the charge is on the metal), so $E = 0$ (see *Electric flux and Gauss''s law → Conductors in electrostatics*).
+', '**Answer: (D) zero.**
 
-**Answer: (D).** *(Our solution; APSC key not yet in the dump.)*
+### The idea
+The charges on a metal sphere push each other away. So all of them sit on the **outer** skin. Draw a bag inside the hollow: no charge in it, no flux, and by symmetry no field.
+
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(C) uniform everywhere** is the trap: the **potential** inside is uniform, equal to that of the surface, not the field. (Zero is of course uniform too, but the exact answer is *zero*.)
+- **(A)** and **(B)** think of a point charge in the centre, or of a **solid insulating** ball, where the field grows from the centre outwards.
+
+```remember
+Inside hollow metal: **$E = 0$, $V$ = constant $= \dfrac{Q}{4\pi\varepsilon_0R}$**. Zero field does not mean zero potential. Outside: as if all the charge were in the centre.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q56.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-56', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Electric field inside a hollow metallic charged sphere is'), stem_md = 'Electric field inside a hollow metallic charged sphere is
-', solution_md = '**Idea used:** a Gaussian sphere inside the hollow encloses no charge (all the charge is on the metal), so $E = 0$ (see *Electric flux and Gauss''s law → Conductors in electrostatics*).
+', solution_md = '**Answer: (D) zero.**
 
-**Answer: (D).** *(Our solution; APSC key not yet in the dump.)*
+### The idea
+The charges on a metal sphere push each other away. So all of them sit on the **outer** skin. Draw a bag inside the hollow: no charge in it, no flux, and by symmetry no field.
+
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(C) uniform everywhere** is the trap: the **potential** inside is uniform, equal to that of the surface, not the field. (Zero is of course uniform too, but the exact answer is *zero*.)
+- **(A)** and **(B)** think of a point charge in the centre, or of a **solid insulating** ball, where the field grows from the centre outwards.
+
+```remember
+Inside hollow metal: **$E = 0$, $V$ = constant $= \dfrac{Q}{4\pi\varepsilon_0R}$**. Zero field does not mean zero potential. Outside: as if all the charge were in the centre.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q56.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-56', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '56', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5159,15 +5333,53 @@ $\dfrac{1}{4} - \dfrac{1}{5} = 0.05$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The electric field strength between two charges $-5Q$ and $+2Q$ separated by 50 cm is zero', 'The electric field strength between two charges $-5Q$ and $+2Q$ separated by 50 cm is zero
-', '**Idea:** for unlike charges the fields add between them, so the zero point is outside, on the line. It must be nearer the **smaller** charge, so that the smaller charge''s field can match the bigger, farther one.
+', '**Answer: (C) beyond the positive charge.**
 
-**Steps:** the smaller charge is $+2Q$, so the null point lies beyond the positive charge **(C)**. (It is about 86 cm beyond it: $\dfrac{2}{x^2} = \dfrac{5}{(x + 0.5)^2}$ gives $x = 0.86$ m.)
+### The idea
+Where can two pulls cancel? They must be opposite **and** equally strong.
+- **Between** a minus and a plus charge both fields point the same way. They add. No zero.
+- **Outside**, on the line, they are opposite. But equally strong? The bigger charge, 5Q, is stronger everywhere near it. To balance it, we must be **near the small** one and far from the big one. So: on the side of $+2Q$.
+
+### This question
+Option **(C)**.
+
+**Where exactly?** $\dfrac{5}{(50+x)^2} = \dfrac{2}{x^2}\Rightarrow\dfrac{50+x}{x} = 1.58\Rightarrow x = 86$ cm.
+
+### Why not the others
+- **(D) beyond the negative charge**: there we are near the big one. It always wins. The trap.
+- **(A) midway** would be right for two **equal charges of the same sign**.
+- **(B)** the bisector: the arrows are not in one line.
+
+```remember
+**Same signs: zero between. Different signs: zero outside, behind the smaller one.**
+```
+
+**Asked before (APSC):** AE PHE 2024 Q14.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'aephe-2024-14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The electric field strength between two charges $-5Q$ and $+2Q$ separated by 50 cm is zero'), stem_md = 'The electric field strength between two charges $-5Q$ and $+2Q$ separated by 50 cm is zero
-', solution_md = '**Idea:** for unlike charges the fields add between them, so the zero point is outside, on the line. It must be nearer the **smaller** charge, so that the smaller charge''s field can match the bigger, farther one.
+', solution_md = '**Answer: (C) beyond the positive charge.**
 
-**Steps:** the smaller charge is $+2Q$, so the null point lies beyond the positive charge **(C)**. (It is about 86 cm beyond it: $\dfrac{2}{x^2} = \dfrac{5}{(x + 0.5)^2}$ gives $x = 0.86$ m.)
+### The idea
+Where can two pulls cancel? They must be opposite **and** equally strong.
+- **Between** a minus and a plus charge both fields point the same way. They add. No zero.
+- **Outside**, on the line, they are opposite. But equally strong? The bigger charge, 5Q, is stronger everywhere near it. To balance it, we must be **near the small** one and far from the big one. So: on the side of $+2Q$.
+
+### This question
+Option **(C)**.
+
+**Where exactly?** $\dfrac{5}{(50+x)^2} = \dfrac{2}{x^2}\Rightarrow\dfrac{50+x}{x} = 1.58\Rightarrow x = 86$ cm.
+
+### Why not the others
+- **(D) beyond the negative charge**: there we are near the big one. It always wins. The trap.
+- **(A) midway** would be right for two **equal charges of the same sign**.
+- **(B)** the bisector: the arrows are not in one line.
+
+```remember
+**Same signs: zero between. Different signs: zero outside, behind the smaller one.**
+```
+
+**Asked before (APSC):** AE PHE 2024 Q14.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5193,11 +5405,53 @@ $\dfrac{1}{4} - \dfrac{1}{5} = 0.05$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The total electric flux through any closed surface surrounding charges is equal to the amount of charge enclosed. The law is known as', 'The total electric flux through any closed surface surrounding charges is equal to the amount of charge enclosed. The law is known as
-', '**Idea:** this is the statement of Gauss''s law, $\oint \mathbf D \cdot d\mathbf S = Q_{enc}$ **(A)**.
+', '**Answer: (A) Gauss''s law.**
+
+### The idea
+Put a bag round some charges. Count all the lines that come out. Gauss: the count is just the charge in the bag. It does not matter how big the bag is, or what shape it has.
+
+```formula
+$$\oint\vec D\cdot d\vec S = Q_{enclosed}$$
+```
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B) Maxwell''s first law** is the near one. Maxwell took Gauss''s law into his four equations, in many books as number one. But the *law* carries the name of Gauss.
+- **(C) second**: $\oint\vec B\cdot d\vec S = 0$.
+- **(D) Coulomb**: the force between two charges, $\dfrac{1}{r^2}$.
+
+```remember
+**Gauss: closed surface, flux, charge inside. Coulomb: two charges, force. Ampere: closed line, current through.** Gauss is the quick way if the shape is symmetric.
+```
+
+**Asked before (APSC):** UTO 2025 Q92.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-92', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The total electric flux through any closed surface surrounding charges is equal to the amount of charge enclosed. The law is known as'), stem_md = 'The total electric flux through any closed surface surrounding charges is equal to the amount of charge enclosed. The law is known as
-', solution_md = '**Idea:** this is the statement of Gauss''s law, $\oint \mathbf D \cdot d\mathbf S = Q_{enc}$ **(A)**.
+', solution_md = '**Answer: (A) Gauss''s law.**
+
+### The idea
+Put a bag round some charges. Count all the lines that come out. Gauss: the count is just the charge in the bag. It does not matter how big the bag is, or what shape it has.
+
+```formula
+$$\oint\vec D\cdot d\vec S = Q_{enclosed}$$
+```
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B) Maxwell''s first law** is the near one. Maxwell took Gauss''s law into his four equations, in many books as number one. But the *law* carries the name of Gauss.
+- **(C) second**: $\oint\vec B\cdot d\vec S = 0$.
+- **(D) Coulomb**: the force between two charges, $\dfrac{1}{r^2}$.
+
+```remember
+**Gauss: closed surface, flux, charge inside. Coulomb: two charges, force. Ampere: closed line, current through.** Gauss is the quick way if the shape is symmetric.
+```
+
+**Asked before (APSC):** UTO 2025 Q92.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-92', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '92', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5223,27 +5477,55 @@ $\dfrac{1}{4} - \dfrac{1}{5} = 0.05$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The divergence of the vector field $\mathbf V(x, y, z) = -(x\cos xy + y)\mathbf i + (y\cos xy)\mathbf j + (\sin z^2 + x^2 + y^2)\mathbf k$ is', 'The divergence of the vector field $\mathbf V(x, y, z) = -(x\cos xy + y)\mathbf i + (y\cos xy)\mathbf j + (\sin z^2 + x^2 + y^2)\mathbf k$ is
-', '**Idea:** $\nabla \cdot \mathbf V = \dfrac{\partial V_x}{\partial x} + \dfrac{\partial V_y}{\partial y} + \dfrac{\partial V_z}{\partial z}$.
+', '**Answer: (A) $2z\cos z^2$.**
 
-**Steps:**
-1. $\dfrac{\partial}{\partial x}[-(x\cos xy + y)] = -\cos xy + xy\sin xy$.
-2. $\dfrac{\partial}{\partial y}(y\cos xy) = \cos xy - xy\sin xy$.
-3. $\dfrac{\partial}{\partial z}(\sin z^2) = 2z\cos z^2$.
-4. Sum: $2z\cos z^2$. That is **(A)**.
+### The idea
+For the divergence, ask each part only about its own letter, and add. The question looks wild, but it is made so that the wild parts cancel.
 
-The printed paper has "$22\cos z^2$" in option (A). It is a misprint of $2z\cos z^2$, so it is corrected here.
+### This question, step by step
+1. $\dfrac{\partial}{\partial x}\left[-x\cos xy-y\right] = -\cos xy+xy\sin xy$ (product rule)
+2. $\dfrac{\partial}{\partial y}\left[y\cos xy\right] = \cos xy-xy\sin xy$
+3. $\dfrac{\partial}{\partial z}\left[\sin z^2+x^2+y^2\right] = 2z\cos z^2$
+
+The first two cancel fully. Left: $2z\cos z^2$. Option **(A)**.
+
+(The printed paper has *22cos z²*, a misprint for $2z\cos z^2$.)
+
+### Why not the others
+- **(B)** and **(D)** keep a $\sin xy$: the product rule was used on one of the two only.
+- **(C)** differentiates by the wrong letter.
+
+```remember
+**Chain rule:** $\sin z^2\to2z\cos z^2$. $x^2$ and $y^2$ in the $z$-part are constants for $z$: they vanish.
+```
+
+**Asked before (APSC):** EI / PED 2024 Q63.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'eiped-2024-63', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The divergence of the vector field $\mathbf V(x, y, z) = -(x\cos xy + y)\mathbf i + (y\cos xy)\mathbf j + (\sin z^2 + x^2 + y^2)\mathbf k$ is'), stem_md = 'The divergence of the vector field $\mathbf V(x, y, z) = -(x\cos xy + y)\mathbf i + (y\cos xy)\mathbf j + (\sin z^2 + x^2 + y^2)\mathbf k$ is
-', solution_md = '**Idea:** $\nabla \cdot \mathbf V = \dfrac{\partial V_x}{\partial x} + \dfrac{\partial V_y}{\partial y} + \dfrac{\partial V_z}{\partial z}$.
+', solution_md = '**Answer: (A) $2z\cos z^2$.**
 
-**Steps:**
-1. $\dfrac{\partial}{\partial x}[-(x\cos xy + y)] = -\cos xy + xy\sin xy$.
-2. $\dfrac{\partial}{\partial y}(y\cos xy) = \cos xy - xy\sin xy$.
-3. $\dfrac{\partial}{\partial z}(\sin z^2) = 2z\cos z^2$.
-4. Sum: $2z\cos z^2$. That is **(A)**.
+### The idea
+For the divergence, ask each part only about its own letter, and add. The question looks wild, but it is made so that the wild parts cancel.
 
-The printed paper has "$22\cos z^2$" in option (A). It is a misprint of $2z\cos z^2$, so it is corrected here.
+### This question, step by step
+1. $\dfrac{\partial}{\partial x}\left[-x\cos xy-y\right] = -\cos xy+xy\sin xy$ (product rule)
+2. $\dfrac{\partial}{\partial y}\left[y\cos xy\right] = \cos xy-xy\sin xy$
+3. $\dfrac{\partial}{\partial z}\left[\sin z^2+x^2+y^2\right] = 2z\cos z^2$
+
+The first two cancel fully. Left: $2z\cos z^2$. Option **(A)**.
+
+(The printed paper has *22cos z²*, a misprint for $2z\cos z^2$.)
+
+### Why not the others
+- **(B)** and **(D)** keep a $\sin xy$: the product rule was used on one of the two only.
+- **(C)** differentiates by the wrong letter.
+
+```remember
+**Chain rule:** $\sin z^2\to2z\cos z^2$. $x^2$ and $y^2$ in the $z$-part are constants for $z$: they vanish.
+```
+
+**Asked before (APSC):** EI / PED 2024 Q63.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '63', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6905,25 +7187,53 @@ $V = \dfrac{kq}{d} - \dfrac{kq}{d} = 0$. Both fields point from $+q$ towards $-q
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following is the Poisson''s equation for a linear and isotropic but inhomogeneous medium?', 'Which of the following is the Poisson''s equation for a linear and isotropic but inhomogeneous medium?
-', '**Idea:** start from Gauss''s law, $\nabla \cdot \vec D = \rho_v$, with $\vec D = \varepsilon\vec E$ and $\vec E = -\nabla V$.
+', '**Answer: (C) $\nabla \cdot (\varepsilon\nabla V) = -\rho_v$.**
 
-**Steps:**
-1. $\nabla \cdot (\varepsilon\vec E) = \rho_v$.
-2. $\nabla \cdot (\varepsilon(-\nabla V)) = \rho_v$, so $\nabla \cdot (\varepsilon\nabla V) = -\rho_v$ **(C)**.
-3. "Inhomogeneous" means ε changes from place to place, so it must stay **inside** the divergence.
+### The idea
+Begin with Gauss and put things in, one at a time. *Inhomogeneous* means: $\varepsilon$ is not the same everywhere. So $\varepsilon$ must stay **inside** the divergence. We may not pull it out.
 
-**Trap:** (D) is the usual form, but it is right only when ε is the same everywhere (homogeneous), so that ε can come out of the divergence. (B) puts ε inside the gradient, which is wrong.
+```formula
+$$\nabla\cdot\vec D = \rho_v,\ \vec D = \varepsilon\vec E,\ \vec E = -\nabla V\ \Rightarrow\ \nabla\cdot(\varepsilon\nabla V) = -\rho_v$$
+```
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(D) $\nabla^2V = -\dfrac\rho\varepsilon$** is the well-known form. But here $\varepsilon$ was pulled out: only for a **homogeneous** medium. The great trap. Read the question to the last word.
+- **(B)** has $\varepsilon$ inside the gradient with $V$: wrong place.
+- **(A)** has $\vec E$ in place of $V$.
+
+```remember
+**ε varies → keep it inside. ε constant → $\nabla^2V = -\rho/\varepsilon$ (Poisson). No charge → $\nabla^2V = 0$ (Laplace).**
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q53.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-53', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following is the Poisson''s equation for a linear and isotropic but inhomogeneous medium?'), stem_md = 'Which of the following is the Poisson''s equation for a linear and isotropic but inhomogeneous medium?
-', solution_md = '**Idea:** start from Gauss''s law, $\nabla \cdot \vec D = \rho_v$, with $\vec D = \varepsilon\vec E$ and $\vec E = -\nabla V$.
+', solution_md = '**Answer: (C) $\nabla \cdot (\varepsilon\nabla V) = -\rho_v$.**
 
-**Steps:**
-1. $\nabla \cdot (\varepsilon\vec E) = \rho_v$.
-2. $\nabla \cdot (\varepsilon(-\nabla V)) = \rho_v$, so $\nabla \cdot (\varepsilon\nabla V) = -\rho_v$ **(C)**.
-3. "Inhomogeneous" means ε changes from place to place, so it must stay **inside** the divergence.
+### The idea
+Begin with Gauss and put things in, one at a time. *Inhomogeneous* means: $\varepsilon$ is not the same everywhere. So $\varepsilon$ must stay **inside** the divergence. We may not pull it out.
 
-**Trap:** (D) is the usual form, but it is right only when ε is the same everywhere (homogeneous), so that ε can come out of the divergence. (B) puts ε inside the gradient, which is wrong.
+```formula
+$$\nabla\cdot\vec D = \rho_v,\ \vec D = \varepsilon\vec E,\ \vec E = -\nabla V\ \Rightarrow\ \nabla\cdot(\varepsilon\nabla V) = -\rho_v$$
+```
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(D) $\nabla^2V = -\dfrac\rho\varepsilon$** is the well-known form. But here $\varepsilon$ was pulled out: only for a **homogeneous** medium. The great trap. Read the question to the last word.
+- **(B)** has $\varepsilon$ inside the gradient with $V$: wrong place.
+- **(A)** has $\vec E$ in place of $V$.
+
+```remember
+**ε varies → keep it inside. ε constant → $\nabla^2V = -\rho/\varepsilon$ (Poisson). No charge → $\nabla^2V = 0$ (Laplace).**
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q53.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '53', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6949,11 +7259,47 @@ $V = \dfrac{kq}{d} - \dfrac{kq}{d} = 0$. Both fields point from $+q$ towards $-q
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Dielectric strength of a material depends on', 'Dielectric strength of a material depends on
-', '**Idea:** dielectric strength is the voltage per unit thickness an insulator can take before it breaks down. It falls when the material gets hot or damp, and it also changes with thickness (thick samples have a lower strength per mm). So all three matter **(D)**.
+', '**Answer: (D) All of the above.**
+
+### The idea
+**Dielectric strength** = how many kV one millimetre can hold before it breaks through. It is not a fixed number of the material. Think of a dam: it holds less when it is old and wet.
+- **Heat** loosens electrons → weaker.
+- **Moisture** makes small conducting ways → much weaker.
+- **Thickness:** a thick piece holds more in all, but less **per mm**. Heat gets out badly, and there is a greater chance of a hole somewhere.
+
+### This question
+Option **(D)**.
+
+### Why not the others
+Each is true, but only one of three. The doubtful one is **(B) thickness**: one thinks that *per mm* already takes care of it. It does not.
+
+```remember
+Paper in many thin layers is stronger than one thick sheet. Air 3 kV/mm, oil 10 to 20, paper 20, mica 100. Also frequency and the time of the test play a part.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q36.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Dielectric strength of a material depends on'), stem_md = 'Dielectric strength of a material depends on
-', solution_md = '**Idea:** dielectric strength is the voltage per unit thickness an insulator can take before it breaks down. It falls when the material gets hot or damp, and it also changes with thickness (thick samples have a lower strength per mm). So all three matter **(D)**.
+', solution_md = '**Answer: (D) All of the above.**
+
+### The idea
+**Dielectric strength** = how many kV one millimetre can hold before it breaks through. It is not a fixed number of the material. Think of a dam: it holds less when it is old and wet.
+- **Heat** loosens electrons → weaker.
+- **Moisture** makes small conducting ways → much weaker.
+- **Thickness:** a thick piece holds more in all, but less **per mm**. Heat gets out badly, and there is a greater chance of a hole somewhere.
+
+### This question
+Option **(D)**.
+
+### Why not the others
+Each is true, but only one of three. The doubtful one is **(B) thickness**: one thinks that *per mm* already takes care of it. It does not.
+
+```remember
+Paper in many thin layers is stronger than one thick sheet. Air 3 kV/mm, oil 10 to 20, paper 20, mica 100. Also frequency and the time of the test play a part.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q36.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '36', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6979,15 +7325,43 @@ $V = \dfrac{kq}{d} - \dfrac{kq}{d} = 0$. Both fields point from $+q$ towards $-q
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'What happens when moisture gets into the insulating materials?', 'What happens when moisture gets into the insulating materials?
-', '**Idea:** water conducts and is polar, so damp insulation leaks more current and heats more: its dielectric loss ($\tan\delta$) goes up **(D)**, while its insulation resistance and dielectric strength go **down**.
+', '**Answer: (D) It increases the dielectric loss.**
 
-**Note:** water''s own dielectric constant is high (about 80), so the material''s dielectric constant also rises a little; but the effect the question is after, and the harmful one, is the higher loss.
+### The idea
+Water is the enemy of insulation. It conducts, and its molecules are small dipoles that turn with the AC field and rub. So a current leaks, and heat is made. This heat is the **dielectric loss**. More heat → more leakage → still more heat, till it breaks.
+
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(B) resistance** and **(C) strength** go **down**, not up. The trap is the word *increases*.
+- **(A) dielectric constant** does rise a little too, for water has 80. But the great and dangerous effect, and the one asked for, is the loss.
+
+```remember
+**Damp: resistance ↓, strength ↓, loss ↑.** So: silica gel in the breather, varnish on the windings, and drying before a machine that stood long is switched on. Test: Megger and $\tan\delta$.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q91.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-91', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'What happens when moisture gets into the insulating materials?'), stem_md = 'What happens when moisture gets into the insulating materials?
-', solution_md = '**Idea:** water conducts and is polar, so damp insulation leaks more current and heats more: its dielectric loss ($\tan\delta$) goes up **(D)**, while its insulation resistance and dielectric strength go **down**.
+', solution_md = '**Answer: (D) It increases the dielectric loss.**
 
-**Note:** water''s own dielectric constant is high (about 80), so the material''s dielectric constant also rises a little; but the effect the question is after, and the harmful one, is the higher loss.
+### The idea
+Water is the enemy of insulation. It conducts, and its molecules are small dipoles that turn with the AC field and rub. So a current leaks, and heat is made. This heat is the **dielectric loss**. More heat → more leakage → still more heat, till it breaks.
+
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(B) resistance** and **(C) strength** go **down**, not up. The trap is the word *increases*.
+- **(A) dielectric constant** does rise a little too, for water has 80. But the great and dangerous effect, and the one asked for, is the loss.
+
+```remember
+**Damp: resistance ↓, strength ↓, loss ↑.** So: silica gel in the breather, varnish on the windings, and drying before a machine that stood long is switched on. Test: Megger and $\tan\delta$.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q91.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-91', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '91', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7013,11 +7387,51 @@ $V = \dfrac{kq}{d} - \dfrac{kq}{d} = 0$. Both fields point from $+q$ towards $-q
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following substances is a good dielectric?', 'Which of the following substances is a good dielectric?
-', '**Idea:** a dielectric is an insulator that holds an electric field. Silver and carbon conduct, silicon is a semiconductor. Mica is a classic dielectric, used in capacitors and in machine insulation **(B)**.
+', '**Answer: (B) Mica.**
+
+### The idea
+A **dielectric** is an insulator that can bear a strong electric field. No free electrons, only small charges that turn a little and hold the energy.
+
+- Silver: the best conductor of all.
+- Carbon: conducts (brushes, electrodes).
+- Silicon: half and half, a semiconductor.
+- **Mica**: a stone that splits into thin, clear sheets. It holds 100 kV and more per millimetre and bears heat.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+The trap is **silicon**, if you mix it up with **silicone** (with *e*), the rubber, which is indeed a good insulator.
+
+```remember
+**Mica: between commutator segments, in heater plates, in good capacitors.** $\varepsilon_r$ about 5 to 7. Air 1, paper 2 to 3, glass 5 to 10, water 80. India has long been the great land of mica (Jharkhand).
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q22.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-q22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following substances is a good dielectric?'), stem_md = 'Which of the following substances is a good dielectric?
-', solution_md = '**Idea:** a dielectric is an insulator that holds an electric field. Silver and carbon conduct, silicon is a semiconductor. Mica is a classic dielectric, used in capacitors and in machine insulation **(B)**.
+', solution_md = '**Answer: (B) Mica.**
+
+### The idea
+A **dielectric** is an insulator that can bear a strong electric field. No free electrons, only small charges that turn a little and hold the energy.
+
+- Silver: the best conductor of all.
+- Carbon: conducts (brushes, electrodes).
+- Silicon: half and half, a semiconductor.
+- **Mica**: a stone that splits into thin, clear sheets. It holds 100 kV and more per millimetre and bears heat.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+The trap is **silicon**, if you mix it up with **silicone** (with *e*), the rubber, which is indeed a good insulator.
+
+```remember
+**Mica: between commutator segments, in heater plates, in good capacitors.** $\varepsilon_r$ about 5 to 7. Air 1, paper 2 to 3, glass 5 to 10, water 80. India has long been the great land of mica (Jharkhand).
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q22.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-q22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '22', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7043,19 +7457,53 @@ $V = \dfrac{kq}{d} - \dfrac{kq}{d} = 0$. Both fields point from $+q$ towards $-q
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Three parallel plates each of area $A$ with separation $d1$ between first and second and $d2$ between second and third are arranged to form a capacitor. If...', 'Three parallel plates each of area $A$ with separation $d_1$ between first and second and $d_2$ between second and third are arranged to form a capacitor. If dielectric constants are $K_1$ and $K_2$, the capacitance of the capacitor is
-', '**Idea:** the outer plates form the capacitor and the middle plate splits it into two capacitors in series, $C_1 = \dfrac{\varepsilon_0K_1A}{d_1}$ and $C_2 = \dfrac{\varepsilon_0K_2A}{d_2}$.
+', '**Answer: (D) $\dfrac{\varepsilon_0A}{\dfrac{d_1}{K_1} + \dfrac{d_2}{K_2}}$.**
 
-**Steps:** $\dfrac1C = \dfrac{d_1}{\varepsilon_0K_1A} + \dfrac{d_2}{\varepsilon_0K_2A}$, so $C = \dfrac{\varepsilon_0A}{d_1/K_1 + d_2/K_2}$ **(D)**.
+### The idea
+Three plates, two gaps. The middle plate is shared, so we have two capacitors **one behind the other**: series. In series the reciprocals add.
 
-**Check:** with $K_1 = K_2 = 1$ it becomes $\varepsilon_0A/(d_1 + d_2)$. ✓
+```formula
+$$\frac1C = \frac{d_1}{\varepsilon_0K_1A}+\frac{d_2}{\varepsilon_0K_2A}$$
+```
+
+### This question
+Turn it round: $C = \dfrac{\varepsilon_0A}{d_1/K_1+d_2/K_2}$. Option **(D)**.
+
+### Why not the others
+Check the unit: it must be $\varepsilon_0\times\dfrac{\text{area}}{\text{length}}$.
+- **(A)** and **(B)** have $A$ **below**: a bigger plate would hold less. Wrong at once.
+- **(C)** has the right unit, but test it with $K_1 = K_2 = K$: it gives $K^2$, while the truth is $\dfrac{\varepsilon_0AK}{d_1+d_2}$. The trap.
+
+```remember
+**Layer on layer: add $\frac dK$.** Side by side (each covers a part of the plate): add $KA$. The $E$ is larger in the layer with the smaller $K$: air bubbles break down first.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q8.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'jephe-2025-8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Three parallel plates each of area $A$ with separation $d1$ between first and second and $d2$ between second and third are arranged to form a capacitor. If...'), stem_md = 'Three parallel plates each of area $A$ with separation $d_1$ between first and second and $d_2$ between second and third are arranged to form a capacitor. If dielectric constants are $K_1$ and $K_2$, the capacitance of the capacitor is
-', solution_md = '**Idea:** the outer plates form the capacitor and the middle plate splits it into two capacitors in series, $C_1 = \dfrac{\varepsilon_0K_1A}{d_1}$ and $C_2 = \dfrac{\varepsilon_0K_2A}{d_2}$.
+', solution_md = '**Answer: (D) $\dfrac{\varepsilon_0A}{\dfrac{d_1}{K_1} + \dfrac{d_2}{K_2}}$.**
 
-**Steps:** $\dfrac1C = \dfrac{d_1}{\varepsilon_0K_1A} + \dfrac{d_2}{\varepsilon_0K_2A}$, so $C = \dfrac{\varepsilon_0A}{d_1/K_1 + d_2/K_2}$ **(D)**.
+### The idea
+Three plates, two gaps. The middle plate is shared, so we have two capacitors **one behind the other**: series. In series the reciprocals add.
 
-**Check:** with $K_1 = K_2 = 1$ it becomes $\varepsilon_0A/(d_1 + d_2)$. ✓
+```formula
+$$\frac1C = \frac{d_1}{\varepsilon_0K_1A}+\frac{d_2}{\varepsilon_0K_2A}$$
+```
+
+### This question
+Turn it round: $C = \dfrac{\varepsilon_0A}{d_1/K_1+d_2/K_2}$. Option **(D)**.
+
+### Why not the others
+Check the unit: it must be $\varepsilon_0\times\dfrac{\text{area}}{\text{length}}$.
+- **(A)** and **(B)** have $A$ **below**: a bigger plate would hold less. Wrong at once.
+- **(C)** has the right unit, but test it with $K_1 = K_2 = K$: it gives $K^2$, while the truth is $\dfrac{\varepsilon_0AK}{d_1+d_2}$. The trap.
+
+```remember
+**Layer on layer: add $\frac dK$.** Side by side (each covers a part of the plate): add $KA$. The $E$ is larger in the layer with the smaller $K$: air bubbles break down first.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q8.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '8', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7087,13 +7535,25 @@ $V = \dfrac{kq}{d} - \dfrac{kq}{d} = 0$. Both fields point from $+q$ towards $-q
 3. The dielectric material is in a state of compression.
 
 Of these statements
-', '**Idea:** $C = \dfrac{\varepsilon A}{d}$, and the two plates carry opposite charges.
+', '**Answer: (A) 1, 2 and 3 are correct.**
 
-**Steps:**
-1. Statements 1 and 2 follow from $C = \varepsilon A/d$.
-2. The oppositely charged plates attract each other, so they squeeze the dielectric between them: statement 3 is also true.
+### The idea
+Statements 1 and 2 stand in the formula: $C = \dfrac{\varepsilon A}{d}$. Larger area, more. Larger distance, less.
 
-All three **(A)**.
+And 3? One plate is plus, the other minus. They **pull** each other. What lies between them is pressed, like bread in a sandwich held firmly. So the dielectric is in **compression**.
+
+### This question
+All three. Option **(A)**.
+
+### Why not the others
+- **(B) 1 and 2** is the great trap. One knows the formula, and is not sure of the third, so one leaves it out. Think of the charges: unlike → attract.
+- **(C)**, **(D)** throw out a line of the formula.
+
+```remember
+Force between the plates: $F = \dfrac{Q^2}{2\varepsilon A} = \tfrac12QE$. The **½** because each plate feels only the field of the **other**. Pull per m² $= \tfrac12\varepsilon E^2$.
+```
+
+**Asked before (APSC):** UTO 2025 Q86.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'uto-2025-86', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following statements associated with the basic electrostatic properties of ideal capacitors: 1. Capacitance is proportional to the area of the...'), stem_md = 'Consider the following statements associated with the basic electrostatic properties of ideal capacitors:
@@ -7103,13 +7563,25 @@ All three **(A)**.
 3. The dielectric material is in a state of compression.
 
 Of these statements
-', solution_md = '**Idea:** $C = \dfrac{\varepsilon A}{d}$, and the two plates carry opposite charges.
+', solution_md = '**Answer: (A) 1, 2 and 3 are correct.**
 
-**Steps:**
-1. Statements 1 and 2 follow from $C = \varepsilon A/d$.
-2. The oppositely charged plates attract each other, so they squeeze the dielectric between them: statement 3 is also true.
+### The idea
+Statements 1 and 2 stand in the formula: $C = \dfrac{\varepsilon A}{d}$. Larger area, more. Larger distance, less.
 
-All three **(A)**.
+And 3? One plate is plus, the other minus. They **pull** each other. What lies between them is pressed, like bread in a sandwich held firmly. So the dielectric is in **compression**.
+
+### This question
+All three. Option **(A)**.
+
+### Why not the others
+- **(B) 1 and 2** is the great trap. One knows the formula, and is not sure of the third, so one leaves it out. Think of the charges: unlike → attract.
+- **(C)**, **(D)** throw out a line of the formula.
+
+```remember
+Force between the plates: $F = \dfrac{Q^2}{2\varepsilon A} = \tfrac12QE$. The **½** because each plate feels only the field of the **other**. Pull per m² $= \tfrac12\varepsilon E^2$.
+```
+
+**Asked before (APSC):** UTO 2025 Q86.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-86', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '86', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7135,19 +7607,53 @@ All three **(A)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Determine the capacitance of a parallel-plate capacitor composed of thin foil sheets, 20 cm$^2$ for plates separated through a glass dielectric 0.4 cm thick...', 'Determine the capacitance of a parallel-plate capacitor composed of thin foil sheets, 20 cm$^2$ for plates separated through a glass dielectric 0.4 cm thick with relative permittivity 6.
-', '**Idea:** $C = \dfrac{\varepsilon_0\varepsilon_rA}{d}$, with everything in SI units.
+', '**Answer: (B) $26.562 \times 10^{-12}$ F.**
 
-**Steps:**
-1. $A = 20\ \text{cm}^2 = 20 \times 10^{-4}$ m²; $d = 0.4 \times 10^{-2}$ m.
-2. $C = \dfrac{8.854 \times 10^{-12} \times 6 \times 20 \times 10^{-4}}{0.4 \times 10^{-2}} = 8.854 \times 10^{-12} \times 3 = 26.562 \times 10^{-12}$ F **(B)**.
+### The idea
+A capacitor is good if the plates are **large**, stand **near**, and have a good **dielectric** between them.
+
+```formula
+$$C = \frac{\varepsilon_0\varepsilon_rA}{d}$$
+```
+
+### This question, step by step
+1. $A = 20\ \text{cm}^2 = 20\times10^{-4}\ \text{m}^2$, $d = 0.4\ \text{cm} = 4\times10^{-3}$ m
+2. $\dfrac{\varepsilon_rA}{d} = \dfrac{6\times20\times10^{-4}}{4\times10^{-3}} = 3$
+3. $C = 8.854\times10^{-12}\times3 = 26.56\times10^{-12}$ F $= 26.6$ pF. Option **(B)**.
+
+### Why not the others
+All have the same power of ten. So the units are not the test here, only the number 3. (C) and (D) are simply 10 and 20 more, (A) is a guess.
+
+```remember
+Do the easy part first (here exactly 3), then multiply by **8.854**. cm² → $10^{-4}$, cm → $10^{-2}$.
+```
+
+**Asked before (APSC):** Forest 2025 Q2.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Determine the capacitance of a parallel-plate capacitor composed of thin foil sheets, 20 cm$^2$ for plates separated through a glass dielectric 0.4 cm thick...'), stem_md = 'Determine the capacitance of a parallel-plate capacitor composed of thin foil sheets, 20 cm$^2$ for plates separated through a glass dielectric 0.4 cm thick with relative permittivity 6.
-', solution_md = '**Idea:** $C = \dfrac{\varepsilon_0\varepsilon_rA}{d}$, with everything in SI units.
+', solution_md = '**Answer: (B) $26.562 \times 10^{-12}$ F.**
 
-**Steps:**
-1. $A = 20\ \text{cm}^2 = 20 \times 10^{-4}$ m²; $d = 0.4 \times 10^{-2}$ m.
-2. $C = \dfrac{8.854 \times 10^{-12} \times 6 \times 20 \times 10^{-4}}{0.4 \times 10^{-2}} = 8.854 \times 10^{-12} \times 3 = 26.562 \times 10^{-12}$ F **(B)**.
+### The idea
+A capacitor is good if the plates are **large**, stand **near**, and have a good **dielectric** between them.
+
+```formula
+$$C = \frac{\varepsilon_0\varepsilon_rA}{d}$$
+```
+
+### This question, step by step
+1. $A = 20\ \text{cm}^2 = 20\times10^{-4}\ \text{m}^2$, $d = 0.4\ \text{cm} = 4\times10^{-3}$ m
+2. $\dfrac{\varepsilon_rA}{d} = \dfrac{6\times20\times10^{-4}}{4\times10^{-3}} = 3$
+3. $C = 8.854\times10^{-12}\times3 = 26.56\times10^{-12}$ F $= 26.6$ pF. Option **(B)**.
+
+### Why not the others
+All have the same power of ten. So the units are not the test here, only the number 3. (C) and (D) are simply 10 and 20 more, (A) is a guess.
+
+```remember
+Do the easy part first (here exactly 3), then multiply by **8.854**. cm² → $10^{-4}$, cm → $10^{-2}$.
+```
+
+**Asked before (APSC):** Forest 2025 Q2.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7173,15 +7679,53 @@ All three **(A)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A charge of 1 coulomb is placed near a grounded conducting plate at a distance of 1 m. What is the force between them?', 'A charge of 1 coulomb is placed near a grounded conducting plate at a distance of 1 m. What is the force between them?
-', '**Idea:** method of images: the grounded plate acts like an equal and opposite charge at the mirror point, 1 m behind the plate.
+', '**Answer: (C) $\dfrac{1}{16\pi\varepsilon_0}$ N.**
 
-**Steps:** the two charges are 2 m apart, so $F = \dfrac{1 \times 1}{4\pi\varepsilon_0 \times 2^2} = \dfrac{1}{16\pi\varepsilon_0}$ N (attractive) **(C)**.
+### The idea
+Stand before a mirror at 1 m. Your image seems to stand 1 m **behind** it: 2 m from you. An earthed metal plate is an electric mirror. The charge 1 C sees an image of −1 C at the same distance behind the plate. So we have two charges, **2 m** apart.
+
+```formula
+$$F = \frac{Q^2}{4\pi\varepsilon_0(2d)^2} = \frac{Q^2}{16\pi\varepsilon_0d^2}$$
+```
+
+### This question
+$Q = 1$, $d = 1$: option **(C)**. It is a pull, for the image has the other sign.
+
+### Why not the others
+- **(A) $\dfrac{1}{4\pi\varepsilon_0}$** takes the distance to the plate, 1 m. The great trap.
+- **(B) $\dfrac{1}{8\pi\varepsilon_0}$** doubles the distance but forgets the square.
+- **(D)** upside down.
+
+```remember
+**Image: same distance behind, opposite sign, so $2d$.** This is how the earth under a line is taken into account.
+```
+
+**Asked before (APSC):** EI / PED 2024 Q36.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'eiped-2024-36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A charge of 1 coulomb is placed near a grounded conducting plate at a distance of 1 m. What is the force between them?'), stem_md = 'A charge of 1 coulomb is placed near a grounded conducting plate at a distance of 1 m. What is the force between them?
-', solution_md = '**Idea:** method of images: the grounded plate acts like an equal and opposite charge at the mirror point, 1 m behind the plate.
+', solution_md = '**Answer: (C) $\dfrac{1}{16\pi\varepsilon_0}$ N.**
 
-**Steps:** the two charges are 2 m apart, so $F = \dfrac{1 \times 1}{4\pi\varepsilon_0 \times 2^2} = \dfrac{1}{16\pi\varepsilon_0}$ N (attractive) **(C)**.
+### The idea
+Stand before a mirror at 1 m. Your image seems to stand 1 m **behind** it: 2 m from you. An earthed metal plate is an electric mirror. The charge 1 C sees an image of −1 C at the same distance behind the plate. So we have two charges, **2 m** apart.
+
+```formula
+$$F = \frac{Q^2}{4\pi\varepsilon_0(2d)^2} = \frac{Q^2}{16\pi\varepsilon_0d^2}$$
+```
+
+### This question
+$Q = 1$, $d = 1$: option **(C)**. It is a pull, for the image has the other sign.
+
+### Why not the others
+- **(A) $\dfrac{1}{4\pi\varepsilon_0}$** takes the distance to the plate, 1 m. The great trap.
+- **(B) $\dfrac{1}{8\pi\varepsilon_0}$** doubles the distance but forgets the square.
+- **(D)** upside down.
+
+```remember
+**Image: same distance behind, opposite sign, so $2d$.** This is how the earth under a line is taken into account.
+```
+
+**Asked before (APSC):** EI / PED 2024 Q36.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '36', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7425,23 +7969,55 @@ Air: $\varepsilon_r = 1$. XLPE: 2.3. Paper with oil: about 3.5. This is one reas
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A practical capacitor is represented by a capacitance C in parallel with a resistance R. The value of the dissipation factor $\tan\delta$ is', 'A practical capacitor is represented by a capacitance C in parallel with a resistance R. The value of the dissipation factor $\tan\delta$ is
-', '**Idea:** $\tan\delta = \dfrac{I_R}{I_C}$ for the parallel model.
+', '**Answer: (D) $\dfrac{1}{\omega CR}$.**
 
-**Steps:** $I_R = V/R$, $I_C = V\omega C$ → **$\tan\delta = \dfrac{1}{\omega CR}$**.
+### The idea
+A real capacitor leaks a little. In the parallel picture, $C$ takes the good current and $R$ the lost one. The **dissipation factor** compares them: lost ÷ good.
 
-**Trap:** For the **series** model it is $\omega CR$.
+```formula
+$$\tan\delta = \frac{I_R}{I_C} = \frac{V/R}{V\omega C} = \frac{1}{\omega CR}$$
+```
 
-**Also remember:** Schering bridge measures $\tan\delta$ of insulation.
+### This question
+Option **(D)**.
+
+**Sense:** a better insulation = larger $R$ → smaller loss ✓ The $R$ must stand **below**.
+
+### Why not the others
+- **(A) $\omega CR$** is the **series** picture, where a small $r$ stands before $C$. The great trap. Read *in parallel*.
+- **(B)** and **(C)** have $\omega^2$: then $\tan\delta$ would not be a pure number.
+
+```remember
+**Parallel: $\dfrac{1}{\omega CR}$. Series: $\omega Cr$.** $\delta$ is the small angle that is missing to 90°. pf $= \sin\delta\approx\tan\delta$.
+```
+
+**Asked before (APSC):** Forest 2025 Q24.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A practical capacitor is represented by a capacitance C in parallel with a resistance R. The value of the dissipation factor $\tan\delta$ is'), stem_md = 'A practical capacitor is represented by a capacitance C in parallel with a resistance R. The value of the dissipation factor $\tan\delta$ is
-', solution_md = '**Idea:** $\tan\delta = \dfrac{I_R}{I_C}$ for the parallel model.
+', solution_md = '**Answer: (D) $\dfrac{1}{\omega CR}$.**
 
-**Steps:** $I_R = V/R$, $I_C = V\omega C$ → **$\tan\delta = \dfrac{1}{\omega CR}$**.
+### The idea
+A real capacitor leaks a little. In the parallel picture, $C$ takes the good current and $R$ the lost one. The **dissipation factor** compares them: lost ÷ good.
 
-**Trap:** For the **series** model it is $\omega CR$.
+```formula
+$$\tan\delta = \frac{I_R}{I_C} = \frac{V/R}{V\omega C} = \frac{1}{\omega CR}$$
+```
 
-**Also remember:** Schering bridge measures $\tan\delta$ of insulation.
+### This question
+Option **(D)**.
+
+**Sense:** a better insulation = larger $R$ → smaller loss ✓ The $R$ must stand **below**.
+
+### Why not the others
+- **(A) $\omega CR$** is the **series** picture, where a small $r$ stands before $C$. The great trap. Read *in parallel*.
+- **(B)** and **(C)** have $\omega^2$: then $\tan\delta$ would not be a pure number.
+
+```remember
+**Parallel: $\dfrac{1}{\omega CR}$. Series: $\omega Cr$.** $\delta$ is the small angle that is missing to 90°. pf $= \sin\delta\approx\tan\delta$.
+```
+
+**Asked before (APSC):** Forest 2025 Q24.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7923,25 +8499,53 @@ Maximum charge: **Q = εEA**, no distance needed. 1 kV/cm = $10^5$ V/m.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'How much current must flow in a loop of radius 1 m to produce a magnetic field of 1 mA/m?', 'How much current must flow in a loop of radius 1 m to produce a magnetic field of 1 mA/m?
-', '**Idea:** at the centre of a circular loop, Biot-Savart gives $H = \dfrac{I}{2r}$.
+', '**Answer: (C) 2.0 mA.**
 
-**Steps:**
-1. $I = 2rH = 2 \times 1 \times 1\ \text{mA} = 2$ mA **(C)**.
+### The idea
+Each small piece of the ring sends its field to the centre, all in the same direction and all from the same distance $r$. Add them up along the ring ($2\pi r$), and one gets a simple rule.
 
-**Trap:** using the long straight wire formula $H = \dfrac{I}{2\pi r}$ gives 6.28 mA, which is not an option. A loop has $2r$, not $2\pi r$.
+```formula
+$$H = \frac{I}{4\pi r^2}\times2\pi r = \frac{I}{2r}$$
+```
 
-**Also remember:** on the axis at distance $z$, $H = \dfrac{I r^2}{2(r^2 + z^2)^{3/2}}$; put $z = 0$ to get $I/2r$.
+### This question, step by step
+$I = 2rH = 2\times1\times1$ mA/m $= 2$ mA. Option **(C)**.
+
+### Why not the others
+- **(A) 1 mA** forgets the 2.
+- 6.28 mA comes with the formula of the long **straight** wire, $\dfrac{I}{2\pi r}$. It is not offered, but that is the usual mix-up.
+- **(B)**, **(D)** no.
+
+```remember
+**Ring: $2r$. Straight wire: $2\pi r$.** The ring is stronger by π, since all its parts work together. $N$ turns: $\dfrac{NI}{2r}$.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q95.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-95', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'How much current must flow in a loop of radius 1 m to produce a magnetic field of 1 mA/m?'), stem_md = 'How much current must flow in a loop of radius 1 m to produce a magnetic field of 1 mA/m?
-', solution_md = '**Idea:** at the centre of a circular loop, Biot-Savart gives $H = \dfrac{I}{2r}$.
+', solution_md = '**Answer: (C) 2.0 mA.**
 
-**Steps:**
-1. $I = 2rH = 2 \times 1 \times 1\ \text{mA} = 2$ mA **(C)**.
+### The idea
+Each small piece of the ring sends its field to the centre, all in the same direction and all from the same distance $r$. Add them up along the ring ($2\pi r$), and one gets a simple rule.
 
-**Trap:** using the long straight wire formula $H = \dfrac{I}{2\pi r}$ gives 6.28 mA, which is not an option. A loop has $2r$, not $2\pi r$.
+```formula
+$$H = \frac{I}{4\pi r^2}\times2\pi r = \frac{I}{2r}$$
+```
 
-**Also remember:** on the axis at distance $z$, $H = \dfrac{I r^2}{2(r^2 + z^2)^{3/2}}$; put $z = 0$ to get $I/2r$.
+### This question, step by step
+$I = 2rH = 2\times1\times1$ mA/m $= 2$ mA. Option **(C)**.
+
+### Why not the others
+- **(A) 1 mA** forgets the 2.
+- 6.28 mA comes with the formula of the long **straight** wire, $\dfrac{I}{2\pi r}$. It is not offered, but that is the usual mix-up.
+- **(B)**, **(D)** no.
+
+```remember
+**Ring: $2r$. Straight wire: $2\pi r$.** The ring is stronger by π, since all its parts work together. $N$ turns: $\dfrac{NI}{2r}$.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q95.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-95', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '95', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7967,31 +8571,51 @@ Maximum charge: **Q = εEA**, no distance needed. 1 kV/cm = $10^5$ V/m.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'If the magnetic field intensity is $\vec H = 3\vec ax + 7y\,\vec ay + 2x\,\vec az$ A/m, what is the current density $\vec J$ in A/m²?', 'If the magnetic field intensity is $\vec H = 3\vec a_x + 7y\,\vec a_y + 2x\,\vec a_z$ A/m, what is the current density $\vec J$ in A/m²?
-', '**Idea:** Ampere''s law in point form: $\vec J = \nabla \times \vec H$.
+', '**Answer: (A) $-2\vec a_y$.**
 
-**Steps:** with $H_x = 3$, $H_y = 7y$, $H_z = 2x$:
-1. $x$-part: $\dfrac{\partial H_z}{\partial y} - \dfrac{\partial H_y}{\partial z} = 0 - 0 = 0$.
-2. $y$-part: $\dfrac{\partial H_x}{\partial z} - \dfrac{\partial H_z}{\partial x} = 0 - 2 = -2$.
-3. $z$-part: $\dfrac{\partial H_y}{\partial x} - \dfrac{\partial H_x}{\partial y} = 0 - 0 = 0$.
-4. $\vec J = -2\vec a_y$ A/m² **(A)**.
+### The idea
+Current makes a magnetic field that goes **round** it. So where the field *turns round*, there is a current. *Turning* is measured by the **curl**: $\vec J = \nabla\times\vec H$.
 
-**Trap:** $7y\,\vec a_y$ changes only along $y$, in its own direction, so it adds nothing to the curl (it adds to the divergence instead).
+For the curl each part is asked about the **foreign** letters. $3$ depends on none. $7y$ is in the $y$ place: own letter, gives nothing. $2x$ is in the $z$ place: foreign letter. Only this counts.
 
-**Also remember:** a field term $f(x)\vec a_z$ gives $-f''(x)\vec a_y$ in the curl.
+### This question, step by step
+$y$-part: $\dfrac{\partial H_x}{\partial z}-\dfrac{\partial H_z}{\partial x} = 0-2 = -2$. Others 0. Option **(A)**.
+
+### Why not the others
+- **(B) $-7\vec a_z$** uses the $7y$. The trap.
+- **(C)** and **(D)** copy or add numbers.
+
+(As $\nabla\cdot\vec H = 7$ is not zero, this field could not exist in truth. The question only trains the curl.)
+
+```remember
+$y$-part of the curl: **$\dfrac{\partial}{\partial z}$ of $x$ minus $\dfrac{\partial}{\partial x}$ of $z$.** Note the order: this is where the minus sign is born.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q96.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-96', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If the magnetic field intensity is $\vec H = 3\vec ax + 7y\,\vec ay + 2x\,\vec az$ A/m, what is the current density $\vec J$ in A/m²?'), stem_md = 'If the magnetic field intensity is $\vec H = 3\vec a_x + 7y\,\vec a_y + 2x\,\vec a_z$ A/m, what is the current density $\vec J$ in A/m²?
-', solution_md = '**Idea:** Ampere''s law in point form: $\vec J = \nabla \times \vec H$.
+', solution_md = '**Answer: (A) $-2\vec a_y$.**
 
-**Steps:** with $H_x = 3$, $H_y = 7y$, $H_z = 2x$:
-1. $x$-part: $\dfrac{\partial H_z}{\partial y} - \dfrac{\partial H_y}{\partial z} = 0 - 0 = 0$.
-2. $y$-part: $\dfrac{\partial H_x}{\partial z} - \dfrac{\partial H_z}{\partial x} = 0 - 2 = -2$.
-3. $z$-part: $\dfrac{\partial H_y}{\partial x} - \dfrac{\partial H_x}{\partial y} = 0 - 0 = 0$.
-4. $\vec J = -2\vec a_y$ A/m² **(A)**.
+### The idea
+Current makes a magnetic field that goes **round** it. So where the field *turns round*, there is a current. *Turning* is measured by the **curl**: $\vec J = \nabla\times\vec H$.
 
-**Trap:** $7y\,\vec a_y$ changes only along $y$, in its own direction, so it adds nothing to the curl (it adds to the divergence instead).
+For the curl each part is asked about the **foreign** letters. $3$ depends on none. $7y$ is in the $y$ place: own letter, gives nothing. $2x$ is in the $z$ place: foreign letter. Only this counts.
 
-**Also remember:** a field term $f(x)\vec a_z$ gives $-f''(x)\vec a_y$ in the curl.
+### This question, step by step
+$y$-part: $\dfrac{\partial H_x}{\partial z}-\dfrac{\partial H_z}{\partial x} = 0-2 = -2$. Others 0. Option **(A)**.
+
+### Why not the others
+- **(B) $-7\vec a_z$** uses the $7y$. The trap.
+- **(C)** and **(D)** copy or add numbers.
+
+(As $\nabla\cdot\vec H = 7$ is not zero, this field could not exist in truth. The question only trains the curl.)
+
+```remember
+$y$-part of the curl: **$\dfrac{\partial}{\partial z}$ of $x$ minus $\dfrac{\partial}{\partial x}$ of $z$.** Note the order: this is where the minus sign is born.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q96.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-96', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '96', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8017,19 +8641,53 @@ Maximum charge: **Q = εEA**, no distance needed. 1 kV/cm = $10^5$ V/m.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Vector potential is a vector', 'Vector potential is a vector
-', '**Idea:** because $\nabla \cdot \vec B = 0$ always, $\vec B$ can be written as the curl of another vector (the divergence of a curl is always zero). That vector is the magnetic vector potential $\vec A$: $\vec B = \nabla \times \vec A$ **(A)**.
+', '**Answer: (A) whose curl is equal to the magnetic flux density.**
 
-**Why not the others:** (D) $\vec E \times \vec H$ is the Poynting vector (power flow). (C) mixes it up with the scalar potential $V$, which belongs to $\vec E = -\nabla V$ in statics.
+### The idea
+In electrostatics life is easy: one potential $V$, and the field is its slope. For magnetism one wanted a similar helper. Since $\nabla\cdot\vec B = 0$ always, and the divergence of a **curl** is always zero, $\vec B$ can be written as the curl of something. This something is the **vector potential** $\vec A$.
 
-**Also remember:** $\vec A = \dfrac{\mu_0}{4\pi}\displaystyle\int \frac{\vec J\,dv}{R}$, and the flux through a loop is $\oint \vec A \cdot d\vec l$.
+```formula
+$$\vec B = \nabla\times\vec A$$
+```
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B)** the curl of what gives $\vec E$? No such thing in general. $\vec E = -\nabla V$ is a gradient.
+- **(C)** no.
+- **(D) $\vec E\times\vec H$** is the **Poynting** vector, the power that flows. The trap.
+
+```remember
+Unit of $\vec A$: **Wb/m**. Its direction: along the current. Good for antennas and for machines.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q48.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-48', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Vector potential is a vector'), stem_md = 'Vector potential is a vector
-', solution_md = '**Idea:** because $\nabla \cdot \vec B = 0$ always, $\vec B$ can be written as the curl of another vector (the divergence of a curl is always zero). That vector is the magnetic vector potential $\vec A$: $\vec B = \nabla \times \vec A$ **(A)**.
+', solution_md = '**Answer: (A) whose curl is equal to the magnetic flux density.**
 
-**Why not the others:** (D) $\vec E \times \vec H$ is the Poynting vector (power flow). (C) mixes it up with the scalar potential $V$, which belongs to $\vec E = -\nabla V$ in statics.
+### The idea
+In electrostatics life is easy: one potential $V$, and the field is its slope. For magnetism one wanted a similar helper. Since $\nabla\cdot\vec B = 0$ always, and the divergence of a **curl** is always zero, $\vec B$ can be written as the curl of something. This something is the **vector potential** $\vec A$.
 
-**Also remember:** $\vec A = \dfrac{\mu_0}{4\pi}\displaystyle\int \frac{\vec J\,dv}{R}$, and the flux through a loop is $\oint \vec A \cdot d\vec l$.
+```formula
+$$\vec B = \nabla\times\vec A$$
+```
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B)** the curl of what gives $\vec E$? No such thing in general. $\vec E = -\nabla V$ is a gradient.
+- **(C)** no.
+- **(D) $\vec E\times\vec H$** is the **Poynting** vector, the power that flows. The trap.
+
+```remember
+Unit of $\vec A$: **Wb/m**. Its direction: along the current. Good for antennas and for machines.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q48.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '48', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8055,19 +8713,51 @@ Maximum charge: **Q = εEA**, no distance needed. 1 kV/cm = $10^5$ V/m.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Biot-Savart law is a general modification of', 'The Biot-Savart law is a general modification of
-', '**Idea:** both laws give the magnetic field of steady currents. Ampere''s circuital law ($\oint \vec H \cdot d\vec l = I$) works easily only when the field is symmetric (long wire, solenoid, toroid). The Biot-Savart law gives the field of **any** current shape, piece by piece, so it is the general form **(D)**, as the official key says.
+', '**Answer: (D) Ampere''s law.**
 
-**Trap:** (B) is tempting, because Biot-Savart looks like Coulomb''s law (an inverse-square law for a small source). It is the magnetic **counterpart** of Coulomb''s law, not a change made to it.
+### The idea
+Both laws answer: *what magnetic field does a current make?*
+- **Ampere** walks once **round** the current. Quick, but only when the field is the same along the walk: long wire, solenoid, toroid.
+- **Biot-Savart** cuts the wire in small pieces and adds up the field of each. More work, but it goes for **any** shape: ring, square, short wire.
 
-**Also remember:** Biot-Savart: $d\vec H = \dfrac{I\,d\vec l \times \hat a_R}{4\pi R^2}$.
+So Biot-Savart is the more general one.
+
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(B) Coulomb** is the trap: Biot-Savart **looks** like it, with $\dfrac{1}{r^2}$ and small pieces. In form it is the magnetic brother of Coulomb. But the question speaks of the law it widens.
+- **(A) Gauss**: charge. **(C) Faraday**: changing flux.
+
+```remember
+$\vec{dH} = \dfrac{I\,\vec{dl}\times\vec a_r}{4\pi r^2}$. **Symmetric → Ampere. Any shape → Biot-Savart.**
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q55 and JM APGCL 2023 Q21.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-55', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Biot-Savart law is a general modification of'), stem_md = 'The Biot-Savart law is a general modification of
-', solution_md = '**Idea:** both laws give the magnetic field of steady currents. Ampere''s circuital law ($\oint \vec H \cdot d\vec l = I$) works easily only when the field is symmetric (long wire, solenoid, toroid). The Biot-Savart law gives the field of **any** current shape, piece by piece, so it is the general form **(D)**, as the official key says.
+', solution_md = '**Answer: (D) Ampere''s law.**
 
-**Trap:** (B) is tempting, because Biot-Savart looks like Coulomb''s law (an inverse-square law for a small source). It is the magnetic **counterpart** of Coulomb''s law, not a change made to it.
+### The idea
+Both laws answer: *what magnetic field does a current make?*
+- **Ampere** walks once **round** the current. Quick, but only when the field is the same along the walk: long wire, solenoid, toroid.
+- **Biot-Savart** cuts the wire in small pieces and adds up the field of each. More work, but it goes for **any** shape: ring, square, short wire.
 
-**Also remember:** Biot-Savart: $d\vec H = \dfrac{I\,d\vec l \times \hat a_R}{4\pi R^2}$.
+So Biot-Savart is the more general one.
+
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(B) Coulomb** is the trap: Biot-Savart **looks** like it, with $\dfrac{1}{r^2}$ and small pieces. In form it is the magnetic brother of Coulomb. But the question speaks of the law it widens.
+- **(A) Gauss**: charge. **(C) Faraday**: changing flux.
+
+```remember
+$\vec{dH} = \dfrac{I\,\vec{dl}\times\vec a_r}{4\pi r^2}$. **Symmetric → Ampere. Any shape → Biot-Savart.**
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q55 and JM APGCL 2023 Q21.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '55', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8093,15 +8783,43 @@ Maximum charge: **Q = εEA**, no distance needed. 1 kV/cm = $10^5$ V/m.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Biot-Savart law is a general modification of', 'The Biot-Savart law is a general modification of
-', '**Idea:** both Biot-Savart and Ampere''s circuital law give the magnetic field of steady currents. Ampere''s law is easy only for symmetric shapes; Biot-Savart works for any current shape, so it is the general form **(D)**.
+', '**Answer: (D) Ampere''s law.**
 
-**Trap:** Faraday''s and Lenz''s laws are about induced emf from a changing flux, a different topic. (APDCL 2023 Q55 asks the same thing with Coulomb''s law as a trap option.)
+### The idea
+Ampere''s law is short, but it needs a beautiful, symmetric shape. The **Biot-Savart** law takes the wire apart into tiny pieces and adds their fields. So it works for every shape. It is the same knowledge in a wider form.
+
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(A) Faraday** and **(C) Lenz** speak of a voltage born from a **changing** flux. Another subject. The trap: they too have *magnetic* in them.
+- **(B) Kirchhoff**: circuits.
+
+```remember
+**Current → field: Ampere, Biot-Savart. Changing field → voltage: Faraday, Lenz.** Straight wire: $\dfrac{I}{2\pi r}$. Ring centre: $\dfrac{I}{2r}$.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q21 and APDCL 2023 Q55.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Biot-Savart law is a general modification of'), stem_md = 'The Biot-Savart law is a general modification of
-', solution_md = '**Idea:** both Biot-Savart and Ampere''s circuital law give the magnetic field of steady currents. Ampere''s law is easy only for symmetric shapes; Biot-Savart works for any current shape, so it is the general form **(D)**.
+', solution_md = '**Answer: (D) Ampere''s law.**
 
-**Trap:** Faraday''s and Lenz''s laws are about induced emf from a changing flux, a different topic. (APDCL 2023 Q55 asks the same thing with Coulomb''s law as a trap option.)
+### The idea
+Ampere''s law is short, but it needs a beautiful, symmetric shape. The **Biot-Savart** law takes the wire apart into tiny pieces and adds their fields. So it works for every shape. It is the same knowledge in a wider form.
+
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(A) Faraday** and **(C) Lenz** speak of a voltage born from a **changing** flux. Another subject. The trap: they too have *magnetic* in them.
+- **(B) Kirchhoff**: circuits.
+
+```remember
+**Current → field: Ampere, Biot-Savart. Changing field → voltage: Faraday, Lenz.** Straight wire: $\dfrac{I}{2\pi r}$. Ring centre: $\dfrac{I}{2r}$.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q21 and APDCL 2023 Q55.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '21', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8127,11 +8845,51 @@ Maximum charge: **Q = εEA**, no distance needed. 1 kV/cm = $10^5$ V/m.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A magnetic needle is kept in a uniform magnetic field. It experiences', 'A magnetic needle is kept in a uniform magnetic field. It experiences
-', '**Idea:** the needle is a dipole. In a uniform field its N pole is pulled one way and its S pole equally the other way: the forces cancel (no net force) but they form a couple that turns it into line with the field **(C)**.
+', '**Answer: (C) a torque but not a force.**
+
+### The idea
+The needle has a north and a south pole. In a uniform field both are pulled equally hard, but in **opposite** directions. The pulls cancel: the needle as a whole does not wander. But they act at the two ends, so they **turn** it, like two hands on a steering wheel.
+
+```formula
+$$F = 0,\qquad\tau = MB\sin\theta$$
+```
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A) both** is right in a **non-uniform** field: there one pole is pulled harder. That is why a magnet attracts a nail. The great trap: read the word *uniform*.
+- **(D)** is right only when it already points along the field.
+
+```remember
+**Uniform: turns. Non-uniform: turns and moves.** The same for an electric dipole: $\tau = pE\sin\theta$. A compass turns, but it does not run to the north.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q10.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A magnetic needle is kept in a uniform magnetic field. It experiences'), stem_md = 'A magnetic needle is kept in a uniform magnetic field. It experiences
-', solution_md = '**Idea:** the needle is a dipole. In a uniform field its N pole is pulled one way and its S pole equally the other way: the forces cancel (no net force) but they form a couple that turns it into line with the field **(C)**.
+', solution_md = '**Answer: (C) a torque but not a force.**
+
+### The idea
+The needle has a north and a south pole. In a uniform field both are pulled equally hard, but in **opposite** directions. The pulls cancel: the needle as a whole does not wander. But they act at the two ends, so they **turn** it, like two hands on a steering wheel.
+
+```formula
+$$F = 0,\qquad\tau = MB\sin\theta$$
+```
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A) both** is right in a **non-uniform** field: there one pole is pulled harder. That is why a magnet attracts a nail. The great trap: read the word *uniform*.
+- **(D)** is right only when it already points along the field.
+
+```remember
+**Uniform: turns. Non-uniform: turns and moves.** The same for an electric dipole: $\tau = pE\sin\theta$. A compass turns, but it does not run to the north.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q10.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '10', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8157,15 +8915,53 @@ Maximum charge: **Q = εEA**, no distance needed. 1 kV/cm = $10^5$ V/m.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A long straight wire along the $z$-axis carries a current of $I = 10$ A in the $+az$ direction. The magnetic field density, 5 cm from the wire, will be', 'A long straight wire along the $z$-axis carries a current of $I = 10$ A in the $+a_z$ direction. The magnetic field density, 5 cm from the wire, will be
-', '**Idea:** for a long straight wire, $B = \dfrac{\mu_0I}{2\pi r}$.
+', '**Answer: (A) $4 \times 10^{-5}$ Wb/m$^2$.**
 
-**Steps:** $B = \dfrac{4\pi \times 10^{-7} \times 10}{2\pi \times 0.05} = 4 \times 10^{-5}$ Wb/m² **(A)**.
+### The idea
+Round a straight wire the field makes rings. The farther out, the longer the ring, and the same current must fill it. So the field falls with $\dfrac1r$.
+
+```formula
+$$B = \frac{\mu_0I}{2\pi r} = \frac{2\times10^{-7}\,I}{r}$$
+```
+
+### This question, step by step
+$B = \dfrac{2\times10^{-7}\times10}{0.05} = 4\times10^{-5}$ T. Option **(A)**.
+
+### Why not the others
+- **(B) $2\times10^{-5}$** loses a factor 2 (as from one end of a half-infinite wire). The trap.
+- **(D) $8\times10^{-5}$** has it twice.
+- **(C)** has $\frac{100}{\pi}$: that is $H = \dfrac{I}{2\pi r} = \frac{100}{\pi} = 31.8$ A/m, dressed up as $B$.
+
+```remember
+**$2\times10^{-7}\,\dfrac Ir$** saves the π. 5 cm = 0.05 m. For comparison: the Earth''s field is about $5\times10^{-5}$ T.
+```
+
+**Asked before (APSC):** UTO 2025 Q20.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A long straight wire along the $z$-axis carries a current of $I = 10$ A in the $+az$ direction. The magnetic field density, 5 cm from the wire, will be'), stem_md = 'A long straight wire along the $z$-axis carries a current of $I = 10$ A in the $+a_z$ direction. The magnetic field density, 5 cm from the wire, will be
-', solution_md = '**Idea:** for a long straight wire, $B = \dfrac{\mu_0I}{2\pi r}$.
+', solution_md = '**Answer: (A) $4 \times 10^{-5}$ Wb/m$^2$.**
 
-**Steps:** $B = \dfrac{4\pi \times 10^{-7} \times 10}{2\pi \times 0.05} = 4 \times 10^{-5}$ Wb/m² **(A)**.
+### The idea
+Round a straight wire the field makes rings. The farther out, the longer the ring, and the same current must fill it. So the field falls with $\dfrac1r$.
+
+```formula
+$$B = \frac{\mu_0I}{2\pi r} = \frac{2\times10^{-7}\,I}{r}$$
+```
+
+### This question, step by step
+$B = \dfrac{2\times10^{-7}\times10}{0.05} = 4\times10^{-5}$ T. Option **(A)**.
+
+### Why not the others
+- **(B) $2\times10^{-5}$** loses a factor 2 (as from one end of a half-infinite wire). The trap.
+- **(D) $8\times10^{-5}$** has it twice.
+- **(C)** has $\frac{100}{\pi}$: that is $H = \dfrac{I}{2\pi r} = \frac{100}{\pi} = 31.8$ A/m, dressed up as $B$.
+
+```remember
+**$2\times10^{-7}\,\dfrac Ir$** saves the π. 5 cm = 0.05 m. For comparison: the Earth''s field is about $5\times10^{-5}$ T.
+```
+
+**Asked before (APSC):** UTO 2025 Q20.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8191,23 +8987,53 @@ Maximum charge: **Q = εEA**, no distance needed. 1 kV/cm = $10^5$ V/m.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The flux density at a point in space is given by $\mathbf{B} = 4x\,\mathbf{a}x + 2ky\,\mathbf{a}y + 8\,\mathbf{a}z$ Wb/m². The value of constant $k$ must be...', 'The flux density at a point in space is given by $\mathbf{B} = 4x\,\mathbf{a}_x + 2ky\,\mathbf{a}_y + 8\,\mathbf{a}_z$ Wb/m². The value of constant $k$ must be equal to
-', '**Idea:** Every magnetic field has $\nabla\cdot\mathbf{B} = 0$.
+', '**Answer: (A) −2.**
 
-**Steps:** $4 + 2k + 0 = 0 \Rightarrow k = $ **−2**.
+### The idea
+Magnetic lines have no beginning and no end. So for every true $\vec B$ the divergence is zero. This one condition fixes $k$.
 
-**Trap:** None.
+```formula
+$$\nabla\cdot\vec B = \frac{\partial(4x)}{\partial x}+\frac{\partial(2ky)}{\partial y}+\frac{\partial8}{\partial z} = 4+2k+0 = 0$$
+```
 
-**Also remember:** $\nabla\cdot\mathbf{B} = 0$ means no magnetic monopoles.
+### This question
+$k = -2$. Option **(A)**.
+
+### Why not the others
+- **(D) +2** loses the sign. The trap.
+- **(B) −0.5**, **(C) +0.5** divide the wrong way round: $\frac24$.
+- The 8 is a constant: its derivative is zero, not 8.
+
+```remember
+**$\vec B$ in the question and an unknown letter → divergence = 0.** The same with $\vec D$ in a place without charge. For a static $\vec E$: curl = 0.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q97.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The flux density at a point in space is given by $\mathbf{B} = 4x\,\mathbf{a}x + 2ky\,\mathbf{a}y + 8\,\mathbf{a}z$ Wb/m². The value of constant $k$ must be...'), stem_md = 'The flux density at a point in space is given by $\mathbf{B} = 4x\,\mathbf{a}_x + 2ky\,\mathbf{a}_y + 8\,\mathbf{a}_z$ Wb/m². The value of constant $k$ must be equal to
-', solution_md = '**Idea:** Every magnetic field has $\nabla\cdot\mathbf{B} = 0$.
+', solution_md = '**Answer: (A) −2.**
 
-**Steps:** $4 + 2k + 0 = 0 \Rightarrow k = $ **−2**.
+### The idea
+Magnetic lines have no beginning and no end. So for every true $\vec B$ the divergence is zero. This one condition fixes $k$.
 
-**Trap:** None.
+```formula
+$$\nabla\cdot\vec B = \frac{\partial(4x)}{\partial x}+\frac{\partial(2ky)}{\partial y}+\frac{\partial8}{\partial z} = 4+2k+0 = 0$$
+```
 
-**Also remember:** $\nabla\cdot\mathbf{B} = 0$ means no magnetic monopoles.
+### This question
+$k = -2$. Option **(A)**.
+
+### Why not the others
+- **(D) +2** loses the sign. The trap.
+- **(B) −0.5**, **(C) +0.5** divide the wrong way round: $\frac24$.
+- The 8 is a constant: its derivative is zero, not 8.
+
+```remember
+**$\vec B$ in the question and an unknown letter → divergence = 0.** The same with $\vec D$ in a place without charge. For a static $\vec E$: curl = 0.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q97.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '10', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8969,15 +9795,53 @@ Static: curl of $E$ is **0**. Changing: curl of $E$ is $-\dfrac{\partial B}{\par
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'When electromagnetic waves are reflected at an angle from a wall, their wavelength along the wall is', 'When electromagnetic waves are reflected at an angle from a wall, their wavelength along the wall is
-', '**Idea:** a wave travelling at angle $\theta$ to the wall repeats along the wall every $\dfrac{\lambda}{\cos\theta}$, which is longer than $\lambda$ (the same reason a waveguide''s guide wavelength is longer than the free-space wavelength).
+', '**Answer: (A) greater than the actual direction of propagation.**
 
-**Steps:** so the wavelength measured along the wall is greater than the wavelength in the actual direction of travel **(A)**.
+### The idea
+Stand on a beach. The waves come in **at a slant**. The distance between two crests, measured straight along their way, is λ. But measure along the shore: there the crests cut the line farther apart. The more head-on they come, the longer it gets.
+
+```formula
+$$\lambda_{wall} = \frac{\lambda}{\cos\theta}\ >\ \lambda\qquad(\theta = \text{angle to the wall})$$
+```
+
+### This question
+Along the wall the wavelength is **greater** than along the direction of travel. Option **(A)**. (The English of the option is a bit broken.)
+
+### Why not the others
+- **(B)** only if the wave runs exactly along the wall.
+- **(C)** only at 45°.
+- **(D) Doppler** needs something that moves. The trap with a fine name.
+
+```remember
+This is the secret of the **waveguide**: the wave goes zigzag between two walls, so the guide wavelength is longer than in free space: $\lambda_g = \dfrac{\lambda}{\sqrt{1-(f_c/f)^2}}$.
+```
+
+**Asked before (APSC):** UTO 2025 Q85.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'uto-2025-85', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'When electromagnetic waves are reflected at an angle from a wall, their wavelength along the wall is'), stem_md = 'When electromagnetic waves are reflected at an angle from a wall, their wavelength along the wall is
-', solution_md = '**Idea:** a wave travelling at angle $\theta$ to the wall repeats along the wall every $\dfrac{\lambda}{\cos\theta}$, which is longer than $\lambda$ (the same reason a waveguide''s guide wavelength is longer than the free-space wavelength).
+', solution_md = '**Answer: (A) greater than the actual direction of propagation.**
 
-**Steps:** so the wavelength measured along the wall is greater than the wavelength in the actual direction of travel **(A)**.
+### The idea
+Stand on a beach. The waves come in **at a slant**. The distance between two crests, measured straight along their way, is λ. But measure along the shore: there the crests cut the line farther apart. The more head-on they come, the longer it gets.
+
+```formula
+$$\lambda_{wall} = \frac{\lambda}{\cos\theta}\ >\ \lambda\qquad(\theta = \text{angle to the wall})$$
+```
+
+### This question
+Along the wall the wavelength is **greater** than along the direction of travel. Option **(A)**. (The English of the option is a bit broken.)
+
+### Why not the others
+- **(B)** only if the wave runs exactly along the wall.
+- **(C)** only at 45°.
+- **(D) Doppler** needs something that moves. The trap with a fine name.
+
+```remember
+This is the secret of the **waveguide**: the wave goes zigzag between two walls, so the guide wavelength is longer than in free space: $\lambda_g = \dfrac{\lambda}{\sqrt{1-(f_c/f)^2}}$.
+```
+
+**Asked before (APSC):** UTO 2025 Q85.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-85', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '85', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;

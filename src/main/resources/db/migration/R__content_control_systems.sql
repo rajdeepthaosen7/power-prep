@@ -18833,15 +18833,51 @@ Negative feedback loops make **plus** signs below the line. First find the loops
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Signal-flow graph is used to obtain the', 'Signal-flow graph is used to obtain the
-', '**Idea:** a signal-flow graph with Mason''s gain formula gives the ratio of output to input directly.
+', '**Answer: (B) transfer function of a system.**
 
-**Steps:** transfer function **(B)**.
+### The idea
+The graph shows how the signals run: points and arrows with gains. With **Mason''s gain formula** you read from it, in one step, how much of the input arrives at the output. Output ÷ input = transfer function.
+
+```formula
+$$T = \frac{\sum P_k\Delta_k}{\Delta}$$
+```
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) stability** comes later, by Routh or Nyquist, from the transfer function. The trap: $\Delta = 0$ is indeed the characteristic equation.
+- **(C)**, **(D)**: Kalman''s tests with $A$, $B$, $C$.
+
+```remember
+**Graph + Mason = transfer function.** Same job as block diagram reduction, but without redrawing.
+```
+
+**Asked before (APSC):** Forest 2025 Q63. GATE 1993 has the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-63', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Signal-flow graph is used to obtain the'), stem_md = 'Signal-flow graph is used to obtain the
-', solution_md = '**Idea:** a signal-flow graph with Mason''s gain formula gives the ratio of output to input directly.
+', solution_md = '**Answer: (B) transfer function of a system.**
 
-**Steps:** transfer function **(B)**.
+### The idea
+The graph shows how the signals run: points and arrows with gains. With **Mason''s gain formula** you read from it, in one step, how much of the input arrives at the output. Output ÷ input = transfer function.
+
+```formula
+$$T = \frac{\sum P_k\Delta_k}{\Delta}$$
+```
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) stability** comes later, by Routh or Nyquist, from the transfer function. The trap: $\Delta = 0$ is indeed the characteristic equation.
+- **(C)**, **(D)**: Kalman''s tests with $A$, $B$, $C$.
+
+```remember
+**Graph + Mason = transfer function.** Same job as block diagram reduction, but without redrawing.
+```
+
+**Asked before (APSC):** Forest 2025 Q63. GATE 1993 has the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '63', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21099,14 +21135,26 @@ Look at $b^2 - 4ac$ of the bottom: **< 0** under, **= 0** critical, **> 0** over
 $$G(s)H(s) = \frac{16}{s(s + 6)}$$
 
 The closed-loop system is
-', '**Idea:** closed-loop characteristic equation $1 + G(s) = 0$, then compare with $s^2 + 2\zeta\omega_n s + \omega_n^2$.
+', '**Answer: (B) underdamped, i.e., damped oscillatory.**
 
-**Steps:**
-1. $s^2 + 6s + 16 = 0$.
-2. $\omega_n = 4$ rad/s; $2\zeta \times 4 = 6$, so $\zeta = 0.75$.
-3. $0 < \zeta < 1$: underdamped, a damped oscillation **(B)**.
+### The idea
+First close the loop, then look. Bottom + top: $s^2+6s+16 = 0$. Now the school test: $b^2$ against $4c$. $36$ against $64$. Smaller → the roots are complex → it swings and dies away.
 
-**Trap:** using the open-loop denominator $s(s + 6)$ alone gives two real poles and suggests "overdamped". Always close the loop first.
+### This question, step by step
+1. $\omega_n = \sqrt{16} = 4$
+2. $\zeta = \dfrac{6}{2\times4} = 0.75$
+3. Between 0 and 1: **underdamped**. Option **(B)**.
+
+### Why not the others
+- **(C) overdamped** comes from the **open** loop: $s(s+6)$, two real poles. The great trap. The question asks for the *closed* loop.
+- **(D) critical** needs $b = 8$.
+- **(A) unstable**: all signs are plus, order two: stable.
+
+```remember
+**Close first: denominator + numerator.** $\zeta<1$ swings, $=1$ just not, $>1$ creeps. Here the overshoot is only 3%.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q89.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-89', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A unity negative feedback control system has the open-loop transfer function $$G(s)H(s) = \frac{16}{s(s + 6)}$$ The closed-loop system is'), stem_md = 'A unity negative feedback control system has the open-loop transfer function
@@ -21114,14 +21162,26 @@ The closed-loop system is
 $$G(s)H(s) = \frac{16}{s(s + 6)}$$
 
 The closed-loop system is
-', solution_md = '**Idea:** closed-loop characteristic equation $1 + G(s) = 0$, then compare with $s^2 + 2\zeta\omega_n s + \omega_n^2$.
+', solution_md = '**Answer: (B) underdamped, i.e., damped oscillatory.**
 
-**Steps:**
-1. $s^2 + 6s + 16 = 0$.
-2. $\omega_n = 4$ rad/s; $2\zeta \times 4 = 6$, so $\zeta = 0.75$.
-3. $0 < \zeta < 1$: underdamped, a damped oscillation **(B)**.
+### The idea
+First close the loop, then look. Bottom + top: $s^2+6s+16 = 0$. Now the school test: $b^2$ against $4c$. $36$ against $64$. Smaller → the roots are complex → it swings and dies away.
 
-**Trap:** using the open-loop denominator $s(s + 6)$ alone gives two real poles and suggests "overdamped". Always close the loop first.
+### This question, step by step
+1. $\omega_n = \sqrt{16} = 4$
+2. $\zeta = \dfrac{6}{2\times4} = 0.75$
+3. Between 0 and 1: **underdamped**. Option **(B)**.
+
+### Why not the others
+- **(C) overdamped** comes from the **open** loop: $s(s+6)$, two real poles. The great trap. The question asks for the *closed* loop.
+- **(D) critical** needs $b = 8$.
+- **(A) unstable**: all signs are plus, order two: stable.
+
+```remember
+**Close first: denominator + numerator.** $\zeta<1$ swings, $=1$ just not, $>1$ creeps. Here the overshoot is only 3%.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q89.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-89', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '89', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21432,15 +21492,51 @@ First make the $s^2$ coefficient **1**. Then: last term → $\omega_n$ (take the
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The open-loop transfer function of a unity feedback system is given by $\dfrac{K}{s(s + 1)}$. If the value of gain $K$ is such that the system is critically...', 'The open-loop transfer function of a unity feedback system is given by $\dfrac{K}{s(s + 1)}$. If the value of gain $K$ is such that the system is critically damped, the closed-loop poles of the system will lie at
-', '**Idea:** the closed-loop equation is $s^2 + s + K = 0$. Critical damping means a repeated real root.
+', '**Answer: (A) −0.5 and −0.5.**
 
-**Steps:** discriminant $1 - 4K = 0$ gives $K = 0.25$, and the roots are $s = -0.5, -0.5$ **(A)**.
+### The idea
+*Critically damped* means: two **equal** real poles. And their sum we know without $K$: in $s^2+s+K$ the sum is −1. Two equal numbers with the sum −1: −0.5 each. Done.
+
+### This question, step by step
+1. Closed loop: $s(s+1)+K = s^2+s+K = 0$
+2. Equal roots: $1-4K = 0$, $K = 0.25$
+3. $s = -\dfrac12$, twice. Option **(A)**.
+
+### Why not the others
+- **(C) 0 and −1** are the **open-loop** poles ($K = 0$). The trap.
+- **(B) ±j0.5** would swing for ever. **(D)** has a **plus** 0.5: unstable.
+
+Only (A) has two equal poles. The words alone give the answer.
+
+```remember
+Root locus of $\frac{K}{s(s+1)}$: from 0 and −1 the poles run to each other, meet in the **middle**, −0.5, then go straight up and down.
+```
+
+**Asked before (APSC):** Forest 2025 Q68.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-68', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The open-loop transfer function of a unity feedback system is given by $\dfrac{K}{s(s + 1)}$. If the value of gain $K$ is such that the system is critically...'), stem_md = 'The open-loop transfer function of a unity feedback system is given by $\dfrac{K}{s(s + 1)}$. If the value of gain $K$ is such that the system is critically damped, the closed-loop poles of the system will lie at
-', solution_md = '**Idea:** the closed-loop equation is $s^2 + s + K = 0$. Critical damping means a repeated real root.
+', solution_md = '**Answer: (A) −0.5 and −0.5.**
 
-**Steps:** discriminant $1 - 4K = 0$ gives $K = 0.25$, and the roots are $s = -0.5, -0.5$ **(A)**.
+### The idea
+*Critically damped* means: two **equal** real poles. And their sum we know without $K$: in $s^2+s+K$ the sum is −1. Two equal numbers with the sum −1: −0.5 each. Done.
+
+### This question, step by step
+1. Closed loop: $s(s+1)+K = s^2+s+K = 0$
+2. Equal roots: $1-4K = 0$, $K = 0.25$
+3. $s = -\dfrac12$, twice. Option **(A)**.
+
+### Why not the others
+- **(C) 0 and −1** are the **open-loop** poles ($K = 0$). The trap.
+- **(B) ±j0.5** would swing for ever. **(D)** has a **plus** 0.5: unstable.
+
+Only (A) has two equal poles. The words alone give the answer.
+
+```remember
+Root locus of $\frac{K}{s(s+1)}$: from 0 and −1 the poles run to each other, meet in the **middle**, −0.5, then go straight up and down.
+```
+
+**Asked before (APSC):** Forest 2025 Q68.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-68', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '68', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21540,15 +21636,47 @@ You need not solve this equation. The question asks only: *where is $x$ after a 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A transfer function of a system is given as $\dfrac{100}{s^2 + 20s + 100}$. The system is', 'A transfer function of a system is given as $\dfrac{100}{s^2 + 20s + 100}$. The system is
-', '**Idea:** match with $\dfrac{\omega_n^2}{s^2 + 2\zeta\omega_ns + \omega_n^2}$.
+', '**Answer: (C) a critical damped system.**
 
-**Steps:** $\omega_n = 10$, $2\zeta \times 10 = 20$, so $\zeta = 1$: critically damped **(C)** (double pole at $-10$).
+### The idea
+Look at the bottom: $s^2+20s+100$. Do you see a perfect square? $(s+10)^2$. Two **equal** real poles. That is just the border between swinging and creeping: **critical** damping, the quickest way to the goal without going past it.
+
+### This question, step by step
+1. $\omega_n = \sqrt{100} = 10$
+2. $\zeta = \dfrac{20}{2\times10} = 1$. Option **(C)**.
+
+### Why not the others
+- **(A) over**: middle number above 20. **(B) under**: below 20.
+- **(D) unstable**: poles at −10, on the left. No.
+- The trap: this **is** already the closed transfer function. Do not add the numerator again (that would give $s^2+20s+200$, underdamped).
+
+```remember
+**Perfect square = critical.** $s^2+2ks+k^2$. The meter''s needle is best a bit below critical (0.6 to 0.8): quick, with a small swing that shows that it does not stick.
+```
+
+**Asked before (APSC):** EI / PED 2024 Q57.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-57', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A transfer function of a system is given as $\dfrac{100}{s^2 + 20s + 100}$. The system is'), stem_md = 'A transfer function of a system is given as $\dfrac{100}{s^2 + 20s + 100}$. The system is
-', solution_md = '**Idea:** match with $\dfrac{\omega_n^2}{s^2 + 2\zeta\omega_ns + \omega_n^2}$.
+', solution_md = '**Answer: (C) a critical damped system.**
 
-**Steps:** $\omega_n = 10$, $2\zeta \times 10 = 20$, so $\zeta = 1$: critically damped **(C)** (double pole at $-10$).
+### The idea
+Look at the bottom: $s^2+20s+100$. Do you see a perfect square? $(s+10)^2$. Two **equal** real poles. That is just the border between swinging and creeping: **critical** damping, the quickest way to the goal without going past it.
+
+### This question, step by step
+1. $\omega_n = \sqrt{100} = 10$
+2. $\zeta = \dfrac{20}{2\times10} = 1$. Option **(C)**.
+
+### Why not the others
+- **(A) over**: middle number above 20. **(B) under**: below 20.
+- **(D) unstable**: poles at −10, on the left. No.
+- The trap: this **is** already the closed transfer function. Do not add the numerator again (that would give $s^2+20s+200$, underdamped).
+
+```remember
+**Perfect square = critical.** $s^2+2ks+k^2$. The meter''s needle is best a bit below critical (0.6 to 0.8): quick, with a small swing that shows that it does not stick.
+```
+
+**Asked before (APSC):** EI / PED 2024 Q57.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-57', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '57', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25474,25 +25602,55 @@ Walk from the far right to the left. The locus is **on** after the 1st, **off** 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In case of assessment of stability using Bode plot, which one of the following is most appropriate?', 'In case of assessment of stability using Bode plot, which one of the following is most appropriate?
-', '**Idea:** for an open-loop stable (minimum-phase) system, the closed loop is stable when the gain is below 0 dB at the −180° frequency and the phase is above −180° at the 0 dB frequency. Both mean positive margins.
+', '**Answer: (C) The system is said to be stable if gain margin and phase margin are both positive.**
 
-**Steps:**
-1. Gain margin > 0 dB: there is room to raise the gain before reaching the point −1.
-2. Phase margin > 0°: there is room for more phase lag.
-3. Both positive means stable **(C)**. Both negative means unstable; zero means on the edge (oscillating).
+### The idea
+*Margin* = the distance from the edge of the roof.
+- **Gain margin:** how many times may I raise the gain before it begins to swing?
+- **Phase margin:** how many more degrees of delay can it bear?
 
-**Trap:** (D), a positive gain margin with a negative phase margin, is a contradiction for normal systems; one margin negative already means unstable.
+Both positive: you stand safely on the roof. Negative: you are already past the edge.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A)** both negative: unstable.
+- **(B)**, **(D)** one is not positive. The trap in (D): *one is good, so fine*. No, **both** must be.
+
+(True for ordinary systems whose open loop is stable.)
+
+```remember
+Good design: **GM 6 dB or more, PM 30° to 60°**. Second order: $\zeta\approx\dfrac{PM}{100}$. GM is read where the phase is −180°, PM where the gain is 0 dB.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q88.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-88', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In case of assessment of stability using Bode plot, which one of the following is most appropriate?'), stem_md = 'In case of assessment of stability using Bode plot, which one of the following is most appropriate?
-', solution_md = '**Idea:** for an open-loop stable (minimum-phase) system, the closed loop is stable when the gain is below 0 dB at the −180° frequency and the phase is above −180° at the 0 dB frequency. Both mean positive margins.
+', solution_md = '**Answer: (C) The system is said to be stable if gain margin and phase margin are both positive.**
 
-**Steps:**
-1. Gain margin > 0 dB: there is room to raise the gain before reaching the point −1.
-2. Phase margin > 0°: there is room for more phase lag.
-3. Both positive means stable **(C)**. Both negative means unstable; zero means on the edge (oscillating).
+### The idea
+*Margin* = the distance from the edge of the roof.
+- **Gain margin:** how many times may I raise the gain before it begins to swing?
+- **Phase margin:** how many more degrees of delay can it bear?
 
-**Trap:** (D), a positive gain margin with a negative phase margin, is a contradiction for normal systems; one margin negative already means unstable.
+Both positive: you stand safely on the roof. Negative: you are already past the edge.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A)** both negative: unstable.
+- **(B)**, **(D)** one is not positive. The trap in (D): *one is good, so fine*. No, **both** must be.
+
+(True for ordinary systems whose open loop is stable.)
+
+```remember
+Good design: **GM 6 dB or more, PM 30° to 60°**. Second order: $\zeta\approx\dfrac{PM}{100}$. GM is read where the phase is −180°, PM where the gain is 0 dB.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q88.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-88', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '88', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26094,27 +26252,45 @@ Flat gain + falling phase = **all-pass**. Right-half zero: gain like a zero, pha
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'In a Bode magnitude plot, which one of the following slopes would be exhibited at high frequencies by a 4th-order all-pole system?', 'In a Bode magnitude plot, which one of the following slopes would be exhibited at high frequencies by a 4th-order all-pole system?
-', '**Idea:** Each pole adds −20 dB/decade after its corner.
+', '**Answer: (C) −80 dB/decade.**
 
-**Steps:** $4\times(-20) = $ **−80 dB/decade**.
+### The idea
+Each pole is like one more man who pulls the curve down, as soon as its corner is passed: 20 dB for every ten times in frequency. At very high frequency all four are pulling.
 
-**Trap:** Positive slopes come from zeros.
+### This question
+$4\times(-20) = -80$ dB/decade. Option **(C)**.
 
-**Also remember:** high-frequency phase of the same system $= 4\times(-90^\circ) = -360^\circ$.
+### Why not the others
+- **(D) +80**, **(B) +40**: plus signs come from **zeros**. *All-pole* says that there are none.
+- **(A) −40** is for a 2nd-order system. The trap is to stop at two.
+
+```remember
+**High-frequency slope = −20 × (poles − zeros).** Phase there: $-90°\times4 = -360°$. In octaves: −6 dB per pole.
+```
 
 **Asked before:** GATE EC 2014 (Set 4), the same question.
+**Asked before (APSC):** APDCL 2023 electrical Q96.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-96', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a Bode magnitude plot, which one of the following slopes would be exhibited at high frequencies by a 4th-order all-pole system?'), stem_md = 'In a Bode magnitude plot, which one of the following slopes would be exhibited at high frequencies by a 4th-order all-pole system?
-', solution_md = '**Idea:** Each pole adds −20 dB/decade after its corner.
+', solution_md = '**Answer: (C) −80 dB/decade.**
 
-**Steps:** $4\times(-20) = $ **−80 dB/decade**.
+### The idea
+Each pole is like one more man who pulls the curve down, as soon as its corner is passed: 20 dB for every ten times in frequency. At very high frequency all four are pulling.
 
-**Trap:** Positive slopes come from zeros.
+### This question
+$4\times(-20) = -80$ dB/decade. Option **(C)**.
 
-**Also remember:** high-frequency phase of the same system $= 4\times(-90^\circ) = -360^\circ$.
+### Why not the others
+- **(D) +80**, **(B) +40**: plus signs come from **zeros**. *All-pole* says that there are none.
+- **(A) −40** is for a 2nd-order system. The trap is to stop at two.
+
+```remember
+**High-frequency slope = −20 × (poles − zeros).** Phase there: $-90°\times4 = -360°$. In octaves: −6 dB per pole.
+```
 
 **Asked before:** GATE EC 2014 (Set 4), the same question.
+**Asked before (APSC):** APDCL 2023 electrical Q96.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-96', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '96', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27904,19 +28080,28 @@ $$\begin{bmatrix} \dot x_1 \\ \dot x_2 \\ \dot x_3 \end{bmatrix} = \begin{bmatri
 $$y = \begin{bmatrix} 1 & 1 & 1 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix}$$
 
 The system is
-', '**Idea:** controllable if $[B\ AB\ A^2B]$ has rank 3; observable if $[C;\ CA;\ CA^2]$ has rank 3.
+', '**Answer: (B) observable.**
 
-**Controllability:**
-1. $B = [0, 4, 0]^T$, $AB = [4, -4, 0]^T$, $A^2B = [-8, 4, 0]^T$.
-2. The third entry is 0 in all three, so the rank is at most 2: **not controllable**. (State $x_3$ is not linked to $u$ at all: its row in $A$ and $B$ has nothing but $-2x_3$.)
+### The idea
+Two questions about a machine full of rooms:
+- **Controllable:** can my hand ($u$) reach every room?
+- **Observable:** can I notice from the output ($y$) what goes on in every room?
 
-**Observability:**
-1. $C = [1, 1, 1]$, $CA = [-1, 0, -2]$, $CA^2 = [1, -1, 4]$.
-2. Determinant of these three rows $= 1(0 - 2) - 1(-4 + 2) + 1(1 - 0) = -2 + 2 + 1 = 1 \neq 0$: rank 3, **observable**.
+### This question, step by step
+1. **Reach.** $u$ goes into $x_2$, and $x_2$ into $x_1$. But the row of $x_3$: $\dot x_3 = -2x_3$. Neither $u$ nor another room gets in. **Not controllable.**
+2. **See.** $y = x_1+x_2+x_3$: all are in it. To be sure: $C = [1\,1\,1]$, $CA = [-1\,0\,-2]$, $CA^2 = [1\,-1\,4]$. Determinant 1, not zero: **observable**.
 
-**Answer: (B) observable** (but not controllable, so (D) is wrong).
+Option **(B)**.
 
-**Trap:** a matrix with a separate block (here the $-2$ for $x_3$) is a quick sign that some state is cut off from the input; check $B$ against it.
+### Why not the others
+- **(D) both** is the trap for those who see $u$ and $y$ and do not look at $x_3$.
+- **(A)**, **(C)** no.
+
+```remember
+**Read the rows first.** A room with no door to $u$ → not controllable, without any determinant. Controllable: $[B\ AB\ A^2B]$. Observable: $C, CA, CA^2$ one below the other.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q92.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-92', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The state-space model of a system is given by the following equations: $$\begin{bmatrix} \dot x1 \\ \dot x2 \\ \dot x3 \end{bmatrix} = \begin{bmatrix} -1 &...'), stem_md = 'The state-space model of a system is given by the following equations:
@@ -27926,19 +28111,28 @@ $$\begin{bmatrix} \dot x_1 \\ \dot x_2 \\ \dot x_3 \end{bmatrix} = \begin{bmatri
 $$y = \begin{bmatrix} 1 & 1 & 1 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix}$$
 
 The system is
-', solution_md = '**Idea:** controllable if $[B\ AB\ A^2B]$ has rank 3; observable if $[C;\ CA;\ CA^2]$ has rank 3.
+', solution_md = '**Answer: (B) observable.**
 
-**Controllability:**
-1. $B = [0, 4, 0]^T$, $AB = [4, -4, 0]^T$, $A^2B = [-8, 4, 0]^T$.
-2. The third entry is 0 in all three, so the rank is at most 2: **not controllable**. (State $x_3$ is not linked to $u$ at all: its row in $A$ and $B$ has nothing but $-2x_3$.)
+### The idea
+Two questions about a machine full of rooms:
+- **Controllable:** can my hand ($u$) reach every room?
+- **Observable:** can I notice from the output ($y$) what goes on in every room?
 
-**Observability:**
-1. $C = [1, 1, 1]$, $CA = [-1, 0, -2]$, $CA^2 = [1, -1, 4]$.
-2. Determinant of these three rows $= 1(0 - 2) - 1(-4 + 2) + 1(1 - 0) = -2 + 2 + 1 = 1 \neq 0$: rank 3, **observable**.
+### This question, step by step
+1. **Reach.** $u$ goes into $x_2$, and $x_2$ into $x_1$. But the row of $x_3$: $\dot x_3 = -2x_3$. Neither $u$ nor another room gets in. **Not controllable.**
+2. **See.** $y = x_1+x_2+x_3$: all are in it. To be sure: $C = [1\,1\,1]$, $CA = [-1\,0\,-2]$, $CA^2 = [1\,-1\,4]$. Determinant 1, not zero: **observable**.
 
-**Answer: (B) observable** (but not controllable, so (D) is wrong).
+Option **(B)**.
 
-**Trap:** a matrix with a separate block (here the $-2$ for $x_3$) is a quick sign that some state is cut off from the input; check $B$ against it.
+### Why not the others
+- **(D) both** is the trap for those who see $u$ and $y$ and do not look at $x_3$.
+- **(A)**, **(C)** no.
+
+```remember
+**Read the rows first.** A room with no door to $u$ → not controllable, without any determinant. Controllable: $[B\ AB\ A^2B]$. Observable: $C, CA, CA^2$ one below the other.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q92.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-92', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '92', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28236,15 +28430,45 @@ Write the equations and follow the arrows from $u$. A state that no arrow reache
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The eigenvalues of the system represented by $\dot X = \begin{bmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 1 \end{bmatrix}X$ are', 'The eigenvalues of the system represented by $\dot X = \begin{bmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 1 \end{bmatrix}X$ are
-', '**Idea:** the eigenvalues of a triangular matrix are its diagonal entries.
+', '**Answer: (D) 1, 0, 0, 0.**
 
-**Steps:** the diagonal is 0, 0, 0, 1, so the eigenvalues are 1, 0, 0, 0 **(D)**.
+### The idea
+Below the diagonal there are only zeros. Such a matrix is a **triangle**, and its eigenvalues simply stand on the diagonal. No determinant of order four is needed.
+
+### This question
+Diagonal: 0, 0, 0, 1. Option **(D)**.
+
+### Why not the others
+- **(B) 1, 1, 1, 1** reads the ones **above** the diagonal. The great trap.
+- **(C)** has −1: the sign. In the usual form with the last row $[-a_0\ \ldots]$ one is used to turn the sign. Here just read it.
+- **(A)** forgets the last one.
+
+```remember
+**Trace check:** the sum of the diagonal = the sum of the eigenvalues = 1. (A) 0, (B) 4, (C) −1, (D) 1 ✓. This check alone decides. A pole at +1: the system is **unstable**.
+```
+
+**Asked before (APSC):** EI / PED 2024 Q52.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-52', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The eigenvalues of the system represented by $\dot X = \begin{bmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 1 \end{bmatrix}X$ are'), stem_md = 'The eigenvalues of the system represented by $\dot X = \begin{bmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 1 \end{bmatrix}X$ are
-', solution_md = '**Idea:** the eigenvalues of a triangular matrix are its diagonal entries.
+', solution_md = '**Answer: (D) 1, 0, 0, 0.**
 
-**Steps:** the diagonal is 0, 0, 0, 1, so the eigenvalues are 1, 0, 0, 0 **(D)**.
+### The idea
+Below the diagonal there are only zeros. Such a matrix is a **triangle**, and its eigenvalues simply stand on the diagonal. No determinant of order four is needed.
+
+### This question
+Diagonal: 0, 0, 0, 1. Option **(D)**.
+
+### Why not the others
+- **(B) 1, 1, 1, 1** reads the ones **above** the diagonal. The great trap.
+- **(C)** has −1: the sign. In the usual form with the last row $[-a_0\ \ldots]$ one is used to turn the sign. Here just read it.
+- **(A)** forgets the last one.
+
+```remember
+**Trace check:** the sum of the diagonal = the sum of the eigenvalues = 1. (A) 0, (B) 4, (C) −1, (D) 1 ✓. This check alone decides. A pole at +1: the system is **unstable**.
+```
+
+**Asked before (APSC):** EI / PED 2024 Q52.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '52', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
