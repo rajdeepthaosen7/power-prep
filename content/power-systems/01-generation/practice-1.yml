@@ -151,15 +151,15 @@
     A house has eight 50 W lamps, four 75 W fans and a 2 kW geyser. Its connected load is
   options:
     - {label: A, md: "2.4 kW"}
-    - {label: B, md: "2.7 kW"}
-    - {label: C, md: "3.0 kW", correct: true}
+    - {label: B, md: "2.7 kW", correct: true}
+    - {label: C, md: "3.0 kW"}
     - {label: D, md: "2.075 kW"}
   solution: |
     **Idea used:** connected load = sum of the ratings — see *Load curves and load factors → The words we need*.
 
     $8\times50 + 4\times75 + 2000 = 400 + 300 + 2000 = 2700$ W = 2.7 kW.
 
-    **Answer: (C) 3.0 kW.**
+    **Answer: (B) 2.7 kW.**
 
 - key: ps1-p-009
   topic: ps1-load-curves-factors
