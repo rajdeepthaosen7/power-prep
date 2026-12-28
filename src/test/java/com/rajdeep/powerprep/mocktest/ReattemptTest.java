@@ -71,7 +71,7 @@ class ReattemptTest {
     }
 
     private static MockTestService.Answer pick(int question, String label, String sure) {
-        return new MockTestService.Answer(question, label, null, null, 900, null, sure, null);
+        return new MockTestService.Answer(question, label, null, null, 900, null, sure, null, null);
     }
 
     @Test

@@ -17,6 +17,9 @@ interface MockReportRepository {
     /** The user's comments on questions of submitted tries, newest try first, in question order. */
     List<CommentRow> comments(long userId);
 
+    /** The user's tries in which the switch "Experiment" was used, newest first. */
+    List<MockReport.Experiment> experiments(long userId);
+
     record CommentRow(long tryId, String style, int questionId, int questionNo, Integer num, String subject, String chapter, String topic,
                       String comment, String stemMd, String answerType, BigDecimal natMin, BigDecimal natMax, String chosen,
                       BigDecimal natValue, Boolean correct, String selfMark) {}

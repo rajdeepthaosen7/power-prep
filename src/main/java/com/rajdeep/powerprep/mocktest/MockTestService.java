@@ -123,9 +123,13 @@ public class MockTestService {
      * One answer. {@code chosen} is the single label of an MCQ (kept for the chapter-mock screen); {@code chosenLabels}
      * carries MSQ labels; {@code natValue} a typed number. {@code selfMark}: KNEW, GUESSED or DONT_KNOW (optional).
      * {@code comment}: the user's own note on the question (optional, also without an answer), taken when the test is submitted.
+     * {@code experiment}: given or changed after the switch "Experiment" was put on (else null); taken when the test is submitted.
      */
     public record Answer(int questionId, String chosen, List<String> chosenLabels, BigDecimal natValue, Integer timeMs,
-                         Boolean marked, String selfMark, String comment) {
+                         Boolean marked, String selfMark, String comment, Experiment experiment) {
+        /** {@code part}: CUT or GUESS; the rest: the answer from before the switch, empty when the question was blank then. */
+        public record Experiment(String part, List<String> beforeLabels, BigDecimal beforeNat) {}
+
         GivenAnswer given() {
             List<String> labels = chosenLabels != null ? chosenLabels : chosen == null ? List.of() : List.of(chosen);
             return GivenAnswer.of(labels, natValue);
@@ -163,6 +167,7 @@ public class MockTestService {
         Map<Integer, AskedQuestion> asked = asked(attempt.testId(), attempt.testStyle(), rows);
 
         List<ScoredAnswer> scored = new ArrayList<>();
+        List<ExperimentAnswer> experiment = new ArrayList<>();
         if (attempt.testMode() == TestMode.PREPARE) {
             Map<Integer, MockTestRepository.AnsweredRow> done = new HashMap<>();
             tests.answeredIn(attemptId).forEach(r -> done.put(r.questionId(), r));
@@ -178,17 +183,23 @@ public class MockTestService {
                 AskedQuestion aq = asked.get(q.id());
                 Answer a = given.get(q.id());
                 GivenAnswer g = a == null ? GivenAnswer.of(List.of(), null) : a.given();
+                ExperimentAnswer after = experimentOrNull(aq, a);
                 if (isBlank(aq, g)) {
                     scored.add(new ScoredAnswer(aq.askedAs(), q.marks(), Outcome.SKIPPED));
+                    if (after != null && after.isChange()) experiment.add(after);   // an answer from before was cleared
                     continue;
                 }
                 boolean right = grade(aq, g);
+                // cut options or a pure guess: right by luck is not known, so it stays among the mistakes
+                SelfMark mark = after != null ? SelfMark.GUESSED : SelfMark.parseOrNull(a.selfMark());
                 recorder.record(new NewAttempt(userId, q.id(), labelsOf(aq, g), natOf(aq, g), right, a.timeMs(), AttemptMode.TEST,
-                    attemptId, SelfMark.parseOrNull(a.selfMark())));
+                    attemptId, mark));
+                if (after != null) experiment.add(after);
                 scored.add(new ScoredAnswer(aq.askedAs(), q.marks(), right ? Outcome.CORRECT : Outcome.WRONG));
             }
         }
         if (answers != null) saveComments(attemptId, answers, asked.keySet());
+        tests.saveExperiment(attemptId, experiment);
         tests.saveScore(attemptId, score(attempt.testStyle(), test, scored), timeMs);
         return result(userId, attemptId);
     }
@@ -203,11 +214,13 @@ public class MockTestService {
         Map<Integer, Revisit> revisits = tests.revisits(attemptId);
         Map<Integer, MistakeLevel> levels = tests.levels(userId, a.testId());
         Set<Integer> notStudied = tests.notStudied(userId, a.testId());
+        Map<Integer, ExperimentAnswer> experiment = tests.experiment(attemptId);
         List<TestResult.Question> questions = rows.stream().map(q -> {
             AskedQuestion aq = asked.get(q.id());
             return new TestResult.Question(q, aq.askedAs().name(), aq.options().stream().map(OptionView::of).toList(),
                 aq.key().correctLabels().stream().sorted().toList(), sources.getOrDefault(q.id(), List.of()), links.get(q.id()),
-                revisits.getOrDefault(q.id(), Revisit.NONE), levels.get(q.id()), notStudied.contains(q.id()));
+                revisits.getOrDefault(q.id(), Revisit.NONE), levels.get(q.id()), notStudied.contains(q.id()),
+                experiment.get(q.id()));
         }).toList();
         int nCorrect = a.nCorrect() == null ? 0 : a.nCorrect(), nWrong = a.nWrong() == null ? 0 : a.nWrong();
         TestMeta test = publishedTest(a.testId(), userId);
@@ -215,7 +228,7 @@ public class MockTestService {
             a.startedAt(), a.submittedAt(), a.timeMs(), a.score(), a.maxScore(), a.nCorrect(), a.nWrong(), a.nUnattempted(),
             TestScore.accuracyPct(nCorrect, nWrong), sectionScores(a.testStyle(), test, rows, asked),
             topicScores(rows), questions, tests.figuresOf(a.testId(), true),
-            tests.history(userId, a.testId()));
+            tests.history(userId, a.testId()), experimentSplit(a.testStyle(), test, rows, asked, experiment));
     }
 
     /**
@@ -273,6 +286,32 @@ public class MockTestService {
         AskedQuestion q = asked(attempt.testId(), attempt.testStyle(), tests.questionsOf(attempt.testId())).get(questionId);
         if (q == null) throw new NotFoundException("question not in this test");
         return q;
+    }
+
+    /** Null when the switch "Experiment" was off, or the answer is not from after it. */
+    private ExperimentAnswer experimentOrNull(AskedQuestion q, Answer a) {
+        ExperimentAnswer.Part part = a == null || a.experiment() == null ? null : ExperimentAnswer.Part.parseOrNull(a.experiment().part());
+        if (part == null) return null;
+        List<String> labels = a.experiment().beforeLabels();
+        GivenAnswer before = GivenAnswer.of(labels == null ? List.of() : labels, a.experiment().beforeNat());
+        Boolean beforeCorrect;
+        try {
+            beforeCorrect = isBlank(q, before) ? null : grade(q, before);
+        } catch (BadRequestException e) {
+            beforeCorrect = null;   // an odd first answer must not stop the submit
+        }
+        return new ExperimentAnswer(q.questionId(), part, beforeCorrect);
+    }
+
+    private static ExperimentSplit experimentSplit(TestStyle style, TestMeta test, List<TestResult.QuestionRow> rows,
+                                                   Map<Integer, AskedQuestion> asked, Map<Integer, ExperimentAnswer> experiment) {
+        return ExperimentSplit.of(rows.stream().map(q -> new ExperimentSplit.Final(q.id(),
+                new ScoredAnswer(asked.get(q.id()).askedAs(), q.marks(), outcome(q.correct())))).toList(),
+            experiment.values(), answers -> score(style, test, answers));
+    }
+
+    private static Outcome outcome(Boolean correct) {
+        return correct == null ? Outcome.SKIPPED : correct ? Outcome.CORRECT : Outcome.WRONG;
     }
 
     private void saveComments(long attemptId, List<Answer> answers, Set<Integer> questionsOfTest) {
@@ -364,8 +403,8 @@ public class MockTestService {
         Map<String, List<ScoredAnswer>> bySection = new LinkedHashMap<>();
         for (TestResult.QuestionRow q : rows) {
             if (q.section() == null) continue;
-            Outcome o = q.correct() == null ? Outcome.SKIPPED : q.correct() ? Outcome.CORRECT : Outcome.WRONG;
-            bySection.computeIfAbsent(q.section(), k -> new ArrayList<>()).add(new ScoredAnswer(asked.get(q.id()).askedAs(), q.marks(), o));
+            bySection.computeIfAbsent(q.section(), k -> new ArrayList<>())
+                .add(new ScoredAnswer(asked.get(q.id()).askedAs(), q.marks(), outcome(q.correct())));
         }
         if (bySection.size() < 2) return List.of();
         List<SectionScore> out = new ArrayList<>();

@@ -1,0 +1,10 @@
+title: "New switch in the mocks: Experiment"
+lines:
+  - Put it on when you have answered all you know. After that, each new answer counts as "options cut", or press "Pure guess" for a blind one.
+  - The result then shows how many marks came from what you know, from cutting options and from pure guesses.
+  - These answers count as guesses, so a lucky one stays in Level 1 of your mistakes.
+links:
+  - page: /tests
+    label: Mocks
+prs: [171]
+web_prs: [102]

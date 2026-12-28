@@ -10,11 +10,19 @@ import java.util.List;
  * all these mocks are analysed, a dashboard for you, not for me"; "you" is the assistant that answers his questions).
  */
 public record MockReport(Instant asOf, Totals totals, List<Group> groups, List<Mock> mocks, List<Try> tries,
-                         List<Area> subjects, List<Area> chapters, List<Area> topics, List<Comment> comments) {
+                         List<Area> subjects, List<Area> chapters, List<Area> topics, List<Comment> comments,
+                         List<Experiment> experiments) {
 
-    MockReport withComments(List<Comment> comments) {
-        return new MockReport(asOf, totals, groups, mocks, tries, subjects, chapters, topics, comments);
+    MockReport with(List<Comment> comments, List<Experiment> experiments) {
+        return new MockReport(asOf, totals, groups, mocks, tries, subjects, chapters, topics, comments, experiments);
     }
+
+    /**
+     * A try in which the switch "Experiment" was used: right and wrong answers from knowledge (as they stood when it was put on),
+     * the blanks filled after cutting options, and those filled by pure guess. {@code changed}: answers from before that were changed.
+     */
+    public record Experiment(long tryId, int knownRight, int knownWrong, int cutRight, int cutWrong, int guessRight, int guessWrong,
+                             int changed) {}
 
     /**
      * What the user wrote on a question during a try, newest try first, with all one needs to judge it: the question as it

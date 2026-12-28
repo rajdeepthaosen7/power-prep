@@ -186,6 +186,22 @@ class JdbcMockTestRepository implements MockTestRepository {
     }
 
     @Override
+    public void saveExperiment(long attemptId, List<ExperimentAnswer> answers) {
+        answers.forEach(e -> jdbc.sql("""
+                INSERT INTO test_experiment(test_attempt_id, question_id, part, before_correct)
+                VALUES (:aid, :qid, :part, CAST(:before AS boolean))""")
+            .param("aid", attemptId).param("qid", e.questionId()).param("part", e.part().name())
+            .param("before", e.beforeCorrect()).update());
+    }
+
+    @Override
+    public Map<Integer, ExperimentAnswer> experiment(long attemptId) {
+        return jdbc.sql("SELECT question_id, part, before_correct FROM test_experiment WHERE test_attempt_id = :aid")
+            .param("aid", attemptId).query(Rows.of(ExperimentAnswer.class)).list().stream()
+            .collect(Collectors.toMap(ExperimentAnswer::questionId, e -> e));
+    }
+
+    @Override
     public void saveScore(long attemptId, TestScore s, Long timeMs) {
         jdbc.sql("""
                 UPDATE test_attempt SET status = 'SUBMITTED', submitted_at = now(), score = :score, max_score = :max,
