@@ -5467,19 +5467,55 @@ $T = NBIA$: all four multiply. Change mm to metre **first**: 1 mm² $= 10^{-6}$ 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Two voltmeters of same range, one moving iron (MI) and the other is PMMC type, are connected in parallel for measuring a.c. supply voltage. If the reading...', 'Two voltmeters of same range, one moving iron (MI) and the other is PMMC type, are connected in parallel for measuring a.c. supply voltage. If the reading of MI type is 230 V, the reading of PMMC type is
-', '**Idea used:** a PMMC meter reads the average; a pure sine wave averages to zero (see *PMMC instrument and rectifier-type meters → What a PMMC meter reads*).
+', '**Answer: (C) zero.**
 
-The MI meter reads rms (230 V). On the same pure ac, the PMMC torque reverses 100 times a second and the pointer stays at **zero** (it may vibrate slightly).
+### The idea
+In AC the current goes forward and back, 50 times a second. A **PMMC** coil gets a push to the right, then an equal push to the left. The needle is too heavy to follow. It stays in the middle of the two: at **zero**.
 
-**Answer: (C).** *(Our solution; APSC key not in the dump.)*
+A **moving iron** meter does not care for the direction. Iron is pulled either way. So it reads.
+
+```formula
+PMMC reads the **average** ($=0$ for a pure sine wave). Moving iron reads the **rms** ($=230$ V).
+```
+
+### This question
+PMMC on AC → zero. Option **(C)**.
+
+### Why not the others
+- **(A) 230 V** would come on **DC**. The trap: *in parallel, so the same voltage, so the same reading*. The voltage is the same, but the meters look at it in different ways.
+- **(B) higher** has no reason.
+
+```remember
+Zero does **not** mean safe: there are 230 V on the terminals. And too much AC can burn the coil while the needle shows nothing. If the wave has a DC part, the PMMC shows just that part.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q57.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-57', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Two voltmeters of same range, one moving iron (MI) and the other is PMMC type, are connected in parallel for measuring a.c. supply voltage. If the reading...'), stem_md = 'Two voltmeters of same range, one moving iron (MI) and the other is PMMC type, are connected in parallel for measuring a.c. supply voltage. If the reading of MI type is 230 V, the reading of PMMC type is
-', solution_md = '**Idea used:** a PMMC meter reads the average; a pure sine wave averages to zero (see *PMMC instrument and rectifier-type meters → What a PMMC meter reads*).
+', solution_md = '**Answer: (C) zero.**
 
-The MI meter reads rms (230 V). On the same pure ac, the PMMC torque reverses 100 times a second and the pointer stays at **zero** (it may vibrate slightly).
+### The idea
+In AC the current goes forward and back, 50 times a second. A **PMMC** coil gets a push to the right, then an equal push to the left. The needle is too heavy to follow. It stays in the middle of the two: at **zero**.
 
-**Answer: (C).** *(Our solution; APSC key not in the dump.)*
+A **moving iron** meter does not care for the direction. Iron is pulled either way. So it reads.
+
+```formula
+PMMC reads the **average** ($=0$ for a pure sine wave). Moving iron reads the **rms** ($=230$ V).
+```
+
+### This question
+PMMC on AC → zero. Option **(C)**.
+
+### Why not the others
+- **(A) 230 V** would come on **DC**. The trap: *in parallel, so the same voltage, so the same reading*. The voltage is the same, but the meters look at it in different ways.
+- **(B) higher** has no reason.
+
+```remember
+Zero does **not** mean safe: there are 230 V on the terminals. And too much AC can burn the coil while the needle shows nothing. If the wave has a DC part, the PMMC shows just that part.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q57.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-57', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '57', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5619,19 +5655,49 @@ A manganin resistor several times bigger than the copper coil, in series with it
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A Manganin swamp resistance is connected in series with a moving coil ammeter consisting of a milli-ammeter and a suitable shunt in order to', 'A Manganin swamp resistance is connected in series with a moving coil ammeter consisting of a milli-ammeter and a suitable shunt in order to
-', '**Idea used:** see *PMMC instrument and rectifier-type meters → Swamping resistance: temperature compensation*.
+', '**Answer: (A) minimize the effect of temperature variation.**
 
-In an ammeter the copper coil and the manganin shunt would share current differently as the coil warms up. The manganin swamp resistance in series with the coil keeps the coil branch''s resistance (and so the sharing) nearly constant.
+### The idea
+The coil of the meter is of **copper**. Copper''s resistance grows by 0.4% for every degree. The shunt beside it is of **manganin**, which does not change. On a hot day the coil''s resistance rises, less current goes into the coil, and the meter reads low.
 
-**Answer: (A).** *(Our solution; GATE 2003 key not in the dump.)*
+Cure: put a big **manganin** resistor in series with the coil. Now copper is only a small part of that branch. If the copper changes, the branch as a whole hardly changes. The change is *swamped*, drowned.
+
+**In numbers:** coil 1 Ω alone: +10°C gives +4%. Coil 1 Ω + swamp 19 Ω: $0.04/20 = 0.2\%$.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B) large torque**: the opposite. The swamp takes voltage, so for the same drop the coil gets less current.
+- **(C) size** has nothing to do with it.
+- **(D) stray fields** are kept out by an iron shield.
+
+```remember
+**Swamp = manganin (or 20 to 30 times the coil), in series with the coil, against temperature.** A voltmeter needs it less, for its big multiplier is already of manganin.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2003-24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A Manganin swamp resistance is connected in series with a moving coil ammeter consisting of a milli-ammeter and a suitable shunt in order to'), stem_md = 'A Manganin swamp resistance is connected in series with a moving coil ammeter consisting of a milli-ammeter and a suitable shunt in order to
-', solution_md = '**Idea used:** see *PMMC instrument and rectifier-type meters → Swamping resistance: temperature compensation*.
+', solution_md = '**Answer: (A) minimize the effect of temperature variation.**
 
-In an ammeter the copper coil and the manganin shunt would share current differently as the coil warms up. The manganin swamp resistance in series with the coil keeps the coil branch''s resistance (and so the sharing) nearly constant.
+### The idea
+The coil of the meter is of **copper**. Copper''s resistance grows by 0.4% for every degree. The shunt beside it is of **manganin**, which does not change. On a hot day the coil''s resistance rises, less current goes into the coil, and the meter reads low.
 
-**Answer: (A).** *(Our solution; GATE 2003 key not in the dump.)*
+Cure: put a big **manganin** resistor in series with the coil. Now copper is only a small part of that branch. If the copper changes, the branch as a whole hardly changes. The change is *swamped*, drowned.
+
+**In numbers:** coil 1 Ω alone: +10°C gives +4%. Coil 1 Ω + swamp 19 Ω: $0.04/20 = 0.2\%$.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B) large torque**: the opposite. The swamp takes voltage, so for the same drop the coil gets less current.
+- **(C) size** has nothing to do with it.
+- **(D) stray fields** are kept out by an iron shield.
+
+```remember
+**Swamp = manganin (or 20 to 30 times the coil), in series with the coil, against temperature.** A voltmeter needs it less, for its big multiplier is already of manganin.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2003-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8142,15 +8208,49 @@ $I_{fs}$ is the current that takes the pointer to the end of the scale.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A moving coil galvanometer is made into a d.c. ammeter by connecting', 'A moving coil galvanometer is made into a d.c. ammeter by connecting
-', '**Idea used:** see *Shunts, multipliers, ohms per volt and loading → Ammeter: the shunt*. (B) makes a voltmeter.
+', '**Answer: (A) a low resistance across the meter.**
 
-**Answer: (A).** *(Our solution; GATE 1998 key not in the dump.)*
+### The idea
+The coil of a galvanometer is thin. It can bear perhaps 1 mA. We want to measure 10 A. So give the big current a **side road**: a low resistance beside the coil, the **shunt**. Nearly all goes there, and only the small part goes through the coil. The scale is then marked for the full current.
+
+```formula
+$$R_{sh} = \frac{R_m}{m-1},\qquad m = \frac{I}{I_m}$$
+```
+
+### This question
+Low resistance **across** (in parallel). Option **(A)**.
+
+### Why not the others
+- **(B) high resistance in series** makes a **voltmeter**. The trap: same galvanometer, other addition.
+- **(C)** a pure inductance is a dead short for DC: no current is left for the meter.
+- **(D)** a capacitor in series stops DC altogether.
+
+```remember
+**Ammeter: low, parallel. Voltmeter: high, series.** An ammeter goes in series in the circuit, so it must have very little resistance itself.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1998-1-19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A moving coil galvanometer is made into a d.c. ammeter by connecting'), stem_md = 'A moving coil galvanometer is made into a d.c. ammeter by connecting
-', solution_md = '**Idea used:** see *Shunts, multipliers, ohms per volt and loading → Ammeter: the shunt*. (B) makes a voltmeter.
+', solution_md = '**Answer: (A) a low resistance across the meter.**
 
-**Answer: (A).** *(Our solution; GATE 1998 key not in the dump.)*
+### The idea
+The coil of a galvanometer is thin. It can bear perhaps 1 mA. We want to measure 10 A. So give the big current a **side road**: a low resistance beside the coil, the **shunt**. Nearly all goes there, and only the small part goes through the coil. The scale is then marked for the full current.
+
+```formula
+$$R_{sh} = \frac{R_m}{m-1},\qquad m = \frac{I}{I_m}$$
+```
+
+### This question
+Low resistance **across** (in parallel). Option **(A)**.
+
+### Why not the others
+- **(B) high resistance in series** makes a **voltmeter**. The trap: same galvanometer, other addition.
+- **(C)** a pure inductance is a dead short for DC: no current is left for the meter.
+- **(D)** a capacitor in series stops DC altogether.
+
+```remember
+**Ammeter: low, parallel. Voltmeter: high, series.** An ammeter goes in series in the circuit, so it must have very little resistance itself.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1998-1-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '1.19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15245,23 +15345,57 @@ Frequency → **Wien**. The same RC pair makes the Wien bridge **oscillator**, w
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In d.c. potentiometer measurements, a second reading is often taken after reversing the polarities of the d.c. supply and the unknown voltage source, and...', 'In d.c. potentiometer measurements, a second reading is often taken after reversing the polarities of the d.c. supply and the unknown voltage source, and the average of the 2 readings is taken. This is done to eliminate the effects of
-', '**Idea:** Thermocouple emfs at junctions of different metals do not reverse when the supply is reversed.
+', '**Answer: (C) stray thermal e.m.f.s.**
 
-**Steps:** Reversing and averaging cancels the **stray thermal emfs**.
+### The idea
+Where two different metals touch and one joint is warmer, a tiny voltage is born. It sits in the circuit and spoils the reading by some microvolt. How to catch it? It does **not** turn round when we turn the supply round, for it comes from heat, not from the battery.
 
-**Trap:** Standardization errors are removed by re-standardizing against the standard cell.
+So read once: true + error. Turn everything round, read again: true − error. Take the middle.
 
-**Also remember:** potentiometer = null method, draws no current from the unknown at balance.
+```formula
+$$\frac{(V+e)+(V-e)}{2} = V$$
+```
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(D) wrong standardization** turns round together with everything. It stays in both readings, so the average does not remove it. The trap.
+- **(A) ripples**: a DC galvanometer does not see them.
+- **(B) stray fields** act on the galvanometer. A null method has little trouble with them.
+
+```remember
+**What does not reverse is removed by reversing.** Use the same trick with low resistances in the Kelvin bridge.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q1, the same as GATE 1992 Q1.15.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In d.c. potentiometer measurements, a second reading is often taken after reversing the polarities of the d.c. supply and the unknown voltage source, and...'), stem_md = 'In d.c. potentiometer measurements, a second reading is often taken after reversing the polarities of the d.c. supply and the unknown voltage source, and the average of the 2 readings is taken. This is done to eliminate the effects of
-', solution_md = '**Idea:** Thermocouple emfs at junctions of different metals do not reverse when the supply is reversed.
+', solution_md = '**Answer: (C) stray thermal e.m.f.s.**
 
-**Steps:** Reversing and averaging cancels the **stray thermal emfs**.
+### The idea
+Where two different metals touch and one joint is warmer, a tiny voltage is born. It sits in the circuit and spoils the reading by some microvolt. How to catch it? It does **not** turn round when we turn the supply round, for it comes from heat, not from the battery.
 
-**Trap:** Standardization errors are removed by re-standardizing against the standard cell.
+So read once: true + error. Turn everything round, read again: true − error. Take the middle.
 
-**Also remember:** potentiometer = null method, draws no current from the unknown at balance.
+```formula
+$$\frac{(V+e)+(V-e)}{2} = V$$
+```
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(D) wrong standardization** turns round together with everything. It stays in both readings, so the average does not remove it. The trap.
+- **(A) ripples**: a DC galvanometer does not see them.
+- **(B) stray fields** act on the galvanometer. A null method has little trouble with them.
+
+```remember
+**What does not reverse is removed by reversing.** Use the same trick with low resistances in the Kelvin bridge.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q1, the same as GATE 1992 Q1.15.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '1', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17232,27 +17366,51 @@ Four landmarks: equal readings → pf 1. **Ratio 2 to 1 → pf 0.866.** One zero
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A dynamometer type wattmeter responds to the', 'A dynamometer type wattmeter responds to the
-', '**Idea:** The moving system cannot follow the double-frequency torque, so it settles at the average.
+', '**Answer: (A) average value of active power.**
 
-**Steps:** Average of $vi$ = **average active power**.
+### The idea
+The push in a wattmeter goes as $v\times i$ at each moment. This product is not steady: it pulses 100 times a second. The needle is far too slow to follow. So it settles at the **average**. And the average of $v\times i$ is just what we call active power.
 
-**Trap:** Reactive power averages to zero in $vi$.
+```formula
+$$\frac1T\int_0^Tv\,i\,dt = VI\cos\phi = P$$
+```
 
-**Also remember:** it reads correctly on both AC and DC.
+### This question
+Option **(A)**.
 
-**Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q20, word for word.
+### Why not the others
+- **(C) peak value** would need a needle that follows each pulse. The trap.
+- **(B)** and **(D) reactive power**: this part of $vi$ goes as much below zero as above. On average nothing.
+
+```remember
+**Slow needle = average.** The wattmeter is right for AC and DC and for any shape of wave. To read VAR, turn the pressure coil''s voltage by 90°.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q20.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1997-1-5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A dynamometer type wattmeter responds to the'), stem_md = 'A dynamometer type wattmeter responds to the
-', solution_md = '**Idea:** The moving system cannot follow the double-frequency torque, so it settles at the average.
+', solution_md = '**Answer: (A) average value of active power.**
 
-**Steps:** Average of $vi$ = **average active power**.
+### The idea
+The push in a wattmeter goes as $v\times i$ at each moment. This product is not steady: it pulses 100 times a second. The needle is far too slow to follow. So it settles at the **average**. And the average of $v\times i$ is just what we call active power.
 
-**Trap:** Reactive power averages to zero in $vi$.
+```formula
+$$\frac1T\int_0^Tv\,i\,dt = VI\cos\phi = P$$
+```
 
-**Also remember:** it reads correctly on both AC and DC.
+### This question
+Option **(A)**.
 
-**Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q20, word for word.
+### Why not the others
+- **(C) peak value** would need a needle that follows each pulse. The trap.
+- **(B)** and **(D) reactive power**: this part of $vi$ goes as much below zero as above. On average nothing.
+
+```remember
+**Slow needle = average.** The wattmeter is right for AC and DC and for any shape of wave. To read VAR, turn the pressure coil''s voltage by 90°.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q20.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1997-1-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '1.5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17279,27 +17437,51 @@ Four landmarks: equal readings → pf 1. **Ratio 2 to 1 → pf 0.866.** One zero
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Electrodynamic type wattmeters have large errors while measuring power in ac circuits at low power factor conditions, since the voltage across and the...', 'Electrodynamic type wattmeters have large errors while measuring power in ac circuits at low power factor conditions, since the voltage across and the current through the
-', '**Idea:** Pressure-coil inductance makes its current lag the voltage by a small angle $\beta$.
+', '**Answer: (C) pressure coil are not in phase.**
 
-**Steps:** Reading $\propto \cos(\phi - \beta)$ instead of $\cos\phi$; at low pf ($\phi$ near 90°) this error is large. Cause: **pressure coil V and I not in phase**.
+### The idea
+The pressure coil should carry a current exactly in step with the voltage. But it is a coil, so it has some inductance. Its current comes a little late, by a small angle $\beta$. So the wattmeter does not see $\phi$, but $\phi-\beta$.
 
-**Trap:** The current coil does not set the phase error.
+Does this matter? At good power factor hardly. At low power factor very much, because near 90° the cosine changes quickly.
 
-**Also remember:** error $\approx \tan\phi\tan\beta$, which grows fast as pf falls.
+```formula
+Reads $\cos(\phi-\beta)$ for $\cos\phi$. Error $\approx\tan\phi\,\tan\beta$. With $\beta = 1°$: at $\phi = 0$: 0%. At $\phi = 84°$ (pf 0.1): about **17%**.
+```
 
-**Asked before (APSC):** APSC AEGCL 2023 Q60: the inductance of the pressure coil gives an error that is higher at lower power factor.
+### This question
+Voltage across and current through the **pressure** coil are not in phase. Option **(C)**.
+
+### Why not the others
+- **(D)** they should be **in phase**, not in quadrature. (Quadrature belongs to an energy meter.)
+- **(A)**, **(B) current coil**: its current is the load current, whatever the coil''s voltage is. The trap.
+
+```remember
+Lagging load: reads **too high**. Leading: too low. Cure: a small capacitor across part of the series resistor. That is the LPF wattmeter.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1999-1-11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Electrodynamic type wattmeters have large errors while measuring power in ac circuits at low power factor conditions, since the voltage across and the...'), stem_md = 'Electrodynamic type wattmeters have large errors while measuring power in ac circuits at low power factor conditions, since the voltage across and the current through the
-', solution_md = '**Idea:** Pressure-coil inductance makes its current lag the voltage by a small angle $\beta$.
+', solution_md = '**Answer: (C) pressure coil are not in phase.**
 
-**Steps:** Reading $\propto \cos(\phi - \beta)$ instead of $\cos\phi$; at low pf ($\phi$ near 90°) this error is large. Cause: **pressure coil V and I not in phase**.
+### The idea
+The pressure coil should carry a current exactly in step with the voltage. But it is a coil, so it has some inductance. Its current comes a little late, by a small angle $\beta$. So the wattmeter does not see $\phi$, but $\phi-\beta$.
 
-**Trap:** The current coil does not set the phase error.
+Does this matter? At good power factor hardly. At low power factor very much, because near 90° the cosine changes quickly.
 
-**Also remember:** error $\approx \tan\phi\tan\beta$, which grows fast as pf falls.
+```formula
+Reads $\cos(\phi-\beta)$ for $\cos\phi$. Error $\approx\tan\phi\,\tan\beta$. With $\beta = 1°$: at $\phi = 0$: 0%. At $\phi = 84°$ (pf 0.1): about **17%**.
+```
 
-**Asked before (APSC):** APSC AEGCL 2023 Q60: the inductance of the pressure coil gives an error that is higher at lower power factor.
+### This question
+Voltage across and current through the **pressure** coil are not in phase. Option **(C)**.
+
+### Why not the others
+- **(D)** they should be **in phase**, not in quadrature. (Quadrature belongs to an energy meter.)
+- **(A)**, **(B) current coil**: its current is the load current, whatever the coil''s voltage is. The trap.
+
+```remember
+Lagging load: reads **too high**. Leading: too low. Cure: a small capacitor across part of the series resistor. That is the LPF wattmeter.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1999-1-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1999'), '1.11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -19250,23 +19432,47 @@ Signal up and down (**Y**), saw-tooth sweep left to right (**X**). In X-Y mode t
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A stationary closed Lissajous pattern on an oscilloscope has 3 horizontal tangencies and 2 vertical tangencies for a horizontal input with frequency 3 kHz....', 'A stationary closed Lissajous pattern on an oscilloscope has 3 horizontal tangencies and 2 vertical tangencies for a horizontal input with frequency 3 kHz. The frequency of the vertical input is
-', '**Idea:** $\dfrac{f_y}{f_x} = \dfrac{\text{horizontal tangencies}}{\text{vertical tangencies}}$.
+', '**Answer: (D) 4.5 kHz.**
 
-**Steps:** $f_y = 3\times\dfrac32 = $ **4.5 kHz**.
+### The idea
+A Lissajous picture is drawn by two swings, one sideways and one up and down. How often does the picture touch the **top** edge? Each touch is one peak of the **up-down** (vertical) signal. How often does it touch the **side**? Each touch is one peak of the sideways signal. So count the touches.
 
-**Trap:** Inverting the ratio gives 2 kHz.
+```formula
+$$\frac{f_y}{f_x} = \frac{\text{touches on a horizontal line (top)}}{\text{touches on a vertical line (side)}}$$
+```
 
-**Also remember:** a horizontal line touches the pattern at the peaks of the **vertical** signal, so more horizontal tangencies → higher $f_y$.
+### This question, step by step
+$f_y = 3\ \text{kHz}\times\dfrac{3}{2} = 4.5$ kHz. Option **(D)**.
+
+### Why not the others
+- **(B) 2 kHz** has the ratio upside down: $3\times\frac23$. The great trap, for one wants to put *horizontal with horizontal*.
+- **(A)** halves, **(C)** ignores the picture.
+
+```remember
+**Top touches belong to the vertical signal.** More touches on top → the vertical one is faster.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2017-2-9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A stationary closed Lissajous pattern on an oscilloscope has 3 horizontal tangencies and 2 vertical tangencies for a horizontal input with frequency 3 kHz....'), stem_md = 'A stationary closed Lissajous pattern on an oscilloscope has 3 horizontal tangencies and 2 vertical tangencies for a horizontal input with frequency 3 kHz. The frequency of the vertical input is
-', solution_md = '**Idea:** $\dfrac{f_y}{f_x} = \dfrac{\text{horizontal tangencies}}{\text{vertical tangencies}}$.
+', solution_md = '**Answer: (D) 4.5 kHz.**
 
-**Steps:** $f_y = 3\times\dfrac32 = $ **4.5 kHz**.
+### The idea
+A Lissajous picture is drawn by two swings, one sideways and one up and down. How often does the picture touch the **top** edge? Each touch is one peak of the **up-down** (vertical) signal. How often does it touch the **side**? Each touch is one peak of the sideways signal. So count the touches.
 
-**Trap:** Inverting the ratio gives 2 kHz.
+```formula
+$$\frac{f_y}{f_x} = \frac{\text{touches on a horizontal line (top)}}{\text{touches on a vertical line (side)}}$$
+```
 
-**Also remember:** a horizontal line touches the pattern at the peaks of the **vertical** signal, so more horizontal tangencies → higher $f_y$.
+### This question, step by step
+$f_y = 3\ \text{kHz}\times\dfrac{3}{2} = 4.5$ kHz. Option **(D)**.
+
+### Why not the others
+- **(B) 2 kHz** has the ratio upside down: $3\times\frac23$. The great trap, for one wants to put *horizontal with horizontal*.
+- **(A)** halves, **(C)** ignores the picture.
+
+```remember
+**Top touches belong to the vertical signal.** More touches on top → the vertical one is faster.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017-2-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -19292,23 +19498,45 @@ Signal up and down (**Y**), saw-tooth sweep left to right (**X**). In X-Y mode t
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The two inputs of a CRO are fed with two stationary periodic signals. In the X-Y mode, the screen shows a figure which changes from ellipse to circle and...', 'The two inputs of a CRO are fed with two stationary periodic signals. In the X-Y mode, the screen shows a figure which changes from ellipse to circle and back to ellipse with its major axis changing orientation slowly and repeatedly. The following inference can be made from this.
-', '**Idea:** Two sines of equal frequency give a **fixed** ellipse whose shape depends on the phase difference.
+', '**Answer: (C) The signals are sinusoidal with their frequencies very close but not equal.**
 
-**Steps:** A shape that keeps changing means the phase difference keeps drifting → frequencies **very close but not equal** (sinusoidal, since it is an ellipse/circle).
+### The idea
+Two runners on a round track, nearly equally fast. At first side by side. Slowly one gets ahead: a quarter round, half a round, a full round, and they are side by side again. The gap (the **phase**) goes slowly through all values.
 
-**Trap:** A constant phase difference gives a still figure.
+On the screen each phase has its picture: line, ellipse, circle, ellipse, line. So the picture changes slowly and repeats.
 
-**Also remember:** the pattern cycles once per $1/|f_1 - f_2|$ seconds.
+### This question
+Ellipse and circle → two **sines**. Slow change → frequencies **nearly** equal. Option **(C)**.
+
+### Why not the others
+- **(D) constant phase difference** gives a picture that stands **still**. The trap.
+- **(B) amplitudes nearly equal** would make a circle a little flat, but it would not move.
+- **(A) not sinusoidal** would not give clean ellipses.
+
+```remember
+**Moving picture = different frequencies.** One full round of pictures takes $\dfrac{1}{|f_1-f_2|}$ seconds. This is a fine way to set a generator equal to a standard.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2009-4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The two inputs of a CRO are fed with two stationary periodic signals. In the X-Y mode, the screen shows a figure which changes from ellipse to circle and...'), stem_md = 'The two inputs of a CRO are fed with two stationary periodic signals. In the X-Y mode, the screen shows a figure which changes from ellipse to circle and back to ellipse with its major axis changing orientation slowly and repeatedly. The following inference can be made from this.
-', solution_md = '**Idea:** Two sines of equal frequency give a **fixed** ellipse whose shape depends on the phase difference.
+', solution_md = '**Answer: (C) The signals are sinusoidal with their frequencies very close but not equal.**
 
-**Steps:** A shape that keeps changing means the phase difference keeps drifting → frequencies **very close but not equal** (sinusoidal, since it is an ellipse/circle).
+### The idea
+Two runners on a round track, nearly equally fast. At first side by side. Slowly one gets ahead: a quarter round, half a round, a full round, and they are side by side again. The gap (the **phase**) goes slowly through all values.
 
-**Trap:** A constant phase difference gives a still figure.
+On the screen each phase has its picture: line, ellipse, circle, ellipse, line. So the picture changes slowly and repeats.
 
-**Also remember:** the pattern cycles once per $1/|f_1 - f_2|$ seconds.
+### This question
+Ellipse and circle → two **sines**. Slow change → frequencies **nearly** equal. Option **(C)**.
+
+### Why not the others
+- **(D) constant phase difference** gives a picture that stands **still**. The trap.
+- **(B) amplitudes nearly equal** would make a circle a little flat, but it would not move.
+- **(A) not sinusoidal** would not give clean ellipses.
+
+```remember
+**Moving picture = different frequencies.** One full round of pictures takes $\dfrac{1}{|f_1-f_2|}$ seconds. This is a fine way to set a generator equal to a standard.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2009-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '4', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -19334,23 +19562,61 @@ Signal up and down (**Y**), saw-tooth sweep left to right (**X**). In X-Y mode t
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Two in-phase, 50 Hz sinusoidal waveforms of unit amplitude are fed into channel 1 and channel 2 respectively of an oscilloscope. Assuming that the voltage...', 'Two in-phase, 50 Hz sinusoidal waveforms of unit amplitude are fed into channel 1 and channel 2 respectively of an oscilloscope. Assuming that the voltage scale, time scale and other settings are exactly the same for both the channels, what would be observed if the oscilloscope is operated in X-Y mode?
-', '**Idea:** In X-Y mode, $x = \sin\omega t$ and $y = \sin\omega t$.
+', '**Answer: (D) A straight line inclined at 45° with respect to the x-axis.**
 
-**Steps:** $y = x$ → a **straight line at 45°**.
+### The idea
+In X-Y mode there is no time axis. One signal moves the spot left and right, the other up and down. If both are the same wave at the same moment, then when the spot is 1 to the right it is also 1 up. At 0.5 right, 0.5 up. Always $y = x$. That is a straight line at 45°.
 
-**Trap:** A circle needs 90° phase difference.
+### This question
+Same size, same phase → option **(D)**.
 
-**Also remember:** phase angle from an ellipse: $\sin\phi = \dfrac{y_0}{y_{max}}$ (intercept ÷ peak).
+### What other phase angles give (equal size)
+| Phase | Picture |
+|---|---|
+| 0° | line at 45° |
+| between | ellipse |
+| 90° | circle |
+| 180° | line at 135° |
+
+### Why not the others
+- **(A) circle** is the trap: *two equal sines*. It needs 90° between them.
+- **(B) ellipse**: an angle in between.
+- **(C) parabola** can come when one frequency is double the other.
+
+```remember
+**In step → line. Quarter apart → circle.** From an ellipse: $\sin\phi = \dfrac{\text{cut on the y-axis}}{\text{greatest height}}$.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q42.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2002-1-4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Two in-phase, 50 Hz sinusoidal waveforms of unit amplitude are fed into channel 1 and channel 2 respectively of an oscilloscope. Assuming that the voltage...'), stem_md = 'Two in-phase, 50 Hz sinusoidal waveforms of unit amplitude are fed into channel 1 and channel 2 respectively of an oscilloscope. Assuming that the voltage scale, time scale and other settings are exactly the same for both the channels, what would be observed if the oscilloscope is operated in X-Y mode?
-', solution_md = '**Idea:** In X-Y mode, $x = \sin\omega t$ and $y = \sin\omega t$.
+', solution_md = '**Answer: (D) A straight line inclined at 45° with respect to the x-axis.**
 
-**Steps:** $y = x$ → a **straight line at 45°**.
+### The idea
+In X-Y mode there is no time axis. One signal moves the spot left and right, the other up and down. If both are the same wave at the same moment, then when the spot is 1 to the right it is also 1 up. At 0.5 right, 0.5 up. Always $y = x$. That is a straight line at 45°.
 
-**Trap:** A circle needs 90° phase difference.
+### This question
+Same size, same phase → option **(D)**.
 
-**Also remember:** phase angle from an ellipse: $\sin\phi = \dfrac{y_0}{y_{max}}$ (intercept ÷ peak).
+### What other phase angles give (equal size)
+| Phase | Picture |
+|---|---|
+| 0° | line at 45° |
+| between | ellipse |
+| 90° | circle |
+| 180° | line at 135° |
+
+### Why not the others
+- **(A) circle** is the trap: *two equal sines*. It needs 90° between them.
+- **(B) ellipse**: an angle in between.
+- **(C) parabola** can come when one frequency is double the other.
+
+```remember
+**In step → line. Quarter apart → circle.** From an ellipse: $\sin\phi = \dfrac{\text{cut on the y-axis}}{\text{greatest height}}$.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q42.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2002-1-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '1.4', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -19377,23 +19643,49 @@ Signal up and down (**Y**), saw-tooth sweep left to right (**X**). In X-Y mode t
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The slope and level detector circuit in a CRO has a delay of 100 ns. The start-stop sweep generator has a response time of 50 ns. In order to display...', 'The slope and level detector circuit in a CRO has a delay of 100 ns. The start-stop sweep generator has a response time of 50 ns. In order to display correctly, a delay line of
-', '**Idea:** The sweep starts only $100 + 50 = 150$ ns after the trigger event.
+', '**Answer: (A) 150 ns has to be inserted into the y-channel.**
 
-**Steps:** Delay the **signal (y-channel)** by **150 ns** so its leading edge reaches the screen after the sweep has started.
+### The idea
+You want to photograph a runner at the start. You hear the shot, lift the camera, press: he is already gone. To see the start, he should begin a bit later than your camera.
 
-**Trap:** Delaying x makes it worse.
+In the CRO: the signal gives the shot. The trigger circuit needs 100 ns, the sweep starter 50 ns more. Only then does the beam begin to move. In these 150 ns the first edge of the signal is lost. So let the **signal** wait 150 ns before it reaches the plates.
 
-**Also remember:** this delay line lets you see the edge that triggered the sweep.
+### This question
+$100+50 = 150$ ns, in the **y** channel. Option **(A)**.
+
+### Why not the others
+- **(B) x-channel** makes the late one still later. The trap.
+- **(C)** delay in both: the difference stays, nothing gained.
+- **(D)** forgets the 50 ns and delays both.
+
+```remember
+**Delay line = in the vertical (y) path.** The trigger is taken **before** the delay line. It lets us see the very edge that started the sweep.
+```
+
+**Asked before (APSC):** UTO 2025 Q44.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2017-1-12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The slope and level detector circuit in a CRO has a delay of 100 ns. The start-stop sweep generator has a response time of 50 ns. In order to display...'), stem_md = 'The slope and level detector circuit in a CRO has a delay of 100 ns. The start-stop sweep generator has a response time of 50 ns. In order to display correctly, a delay line of
-', solution_md = '**Idea:** The sweep starts only $100 + 50 = 150$ ns after the trigger event.
+', solution_md = '**Answer: (A) 150 ns has to be inserted into the y-channel.**
 
-**Steps:** Delay the **signal (y-channel)** by **150 ns** so its leading edge reaches the screen after the sweep has started.
+### The idea
+You want to photograph a runner at the start. You hear the shot, lift the camera, press: he is already gone. To see the start, he should begin a bit later than your camera.
 
-**Trap:** Delaying x makes it worse.
+In the CRO: the signal gives the shot. The trigger circuit needs 100 ns, the sweep starter 50 ns more. Only then does the beam begin to move. In these 150 ns the first edge of the signal is lost. So let the **signal** wait 150 ns before it reaches the plates.
 
-**Also remember:** this delay line lets you see the edge that triggered the sweep.
+### This question
+$100+50 = 150$ ns, in the **y** channel. Option **(A)**.
+
+### Why not the others
+- **(B) x-channel** makes the late one still later. The trap.
+- **(C)** delay in both: the difference stays, nothing gained.
+- **(D)** forgets the 50 ns and delays both.
+
+```remember
+**Delay line = in the vertical (y) path.** The trigger is taken **before** the delay line. It lets us see the very edge that started the sweep.
+```
+
+**Asked before (APSC):** UTO 2025 Q44.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017-1-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -19420,23 +19712,49 @@ Signal up and down (**Y**), saw-tooth sweep left to right (**X**). In X-Y mode t
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A single channel digital storage oscilloscope uses a 10 bit, $10^7$ samples per second Analog-to-Digital Converter. For a 100 kHz sine wave input, the...', 'A single channel digital storage oscilloscope uses a 10 bit, $10^7$ samples per second Analog-to-Digital Converter. For a 100 kHz sine wave input, the number of samples taken per cycle of the input will be
-', '**Idea:** Samples per cycle = sampling rate ÷ signal frequency.
+', '**Answer: (D) $10^2$.**
 
-**Steps:** $10^7/10^5 = $ **$10^2$**. (The 10 bits give vertical resolution, not samples.)
+### The idea
+The oscilloscope takes 10 million pictures in a second. In this second the wave makes 1 lakh cycles. How many pictures fall on one cycle? Divide.
 
-**Trap:** Using $2^{10}$.
+```formula
+$$\text{samples per cycle} = \frac{f_{sample}}{f_{signal}}$$
+```
 
-**Also remember:** Nyquist needs more than 2 samples per cycle; DSOs use ~10 or more.
+### This question, step by step
+$\dfrac{10^7}{10^5} = 10^2 = 100$. Option **(D)**.
+
+### Why not the others
+- **(C) $10^3$** is the trap: 10 bits give $2^{10} = 1024\approx10^3$ steps. But these are steps in **height**, not in time.
+- **(A) $10^7$** is per second, not per cycle.
+- **(B) $10^4$** is a slip in the powers.
+
+```remember
+**Bits = how fine in height. Samples per second = how fine in time.** At least 2 per cycle (Nyquist), but for a good picture 10 or more.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1999-1-7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single channel digital storage oscilloscope uses a 10 bit, $10^7$ samples per second Analog-to-Digital Converter. For a 100 kHz sine wave input, the...'), stem_md = 'A single channel digital storage oscilloscope uses a 10 bit, $10^7$ samples per second Analog-to-Digital Converter. For a 100 kHz sine wave input, the number of samples taken per cycle of the input will be
-', solution_md = '**Idea:** Samples per cycle = sampling rate ÷ signal frequency.
+', solution_md = '**Answer: (D) $10^2$.**
 
-**Steps:** $10^7/10^5 = $ **$10^2$**. (The 10 bits give vertical resolution, not samples.)
+### The idea
+The oscilloscope takes 10 million pictures in a second. In this second the wave makes 1 lakh cycles. How many pictures fall on one cycle? Divide.
 
-**Trap:** Using $2^{10}$.
+```formula
+$$\text{samples per cycle} = \frac{f_{sample}}{f_{signal}}$$
+```
 
-**Also remember:** Nyquist needs more than 2 samples per cycle; DSOs use ~10 or more.
+### This question, step by step
+$\dfrac{10^7}{10^5} = 10^2 = 100$. Option **(D)**.
+
+### Why not the others
+- **(C) $10^3$** is the trap: 10 bits give $2^{10} = 1024\approx10^3$ steps. But these are steps in **height**, not in time.
+- **(A) $10^7$** is per second, not per cycle.
+- **(B) $10^4$** is a slip in the powers.
+
+```remember
+**Bits = how fine in height. Samples per second = how fine in time.** At least 2 per cycle (Nyquist), but for a good picture 10 or more.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1999-1-7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1999'), '1.7', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -19462,23 +19780,51 @@ Signal up and down (**Y**), saw-tooth sweep left to right (**X**). In X-Y mode t
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a $3\frac12$-digit voltmeter, the largest number that can be read is', 'In a $3\frac12$-digit voltmeter, the largest number that can be read is
-', '**Idea:** "Half digit" = the leading digit can show only 0 or 1.
+', '**Answer: (C) 1999.**
 
-**Steps:** Three full digits (0–9) plus a leading 1 → **1999**.
+### The idea
+A **full** digit can show 0 to 9. A **half** digit stands in front and can show only 0 or 1. So $3\frac12$ digits = one half digit + three full ones. The biggest: 1 9 9 9.
 
-**Trap:** 9999 is a 4-digit display.
+### This question
+Option **(C)**.
 
-**Also remember:** resolution $= 1/10^n$ of the range, $n$ = number of full digits (0.001 on a 1 V range for $3\frac12$ digits).
+### Why not the others
+- **(A) 9999** has four full digits. The trap.
+- **(B) 0999** is what three full digits give.
+- **(D) 5999** would need a front digit up to 5: such meters are called $3\frac56$ digits.
+
+### What it is good for
+On the *200 mV* range the display goes to 199.9, on the *2 V* range to 1.999. The half digit doubles the range for little money.
+
+```remember
+$3\frac12$ → 1999. $4\frac12$ → 19999. Resolution $= \dfrac{\text{range}}{2000}$ counts here: on 2 V it is 1 mV. (For $n$ full digits $\dfrac{1}{10^n}$.)
+```
+
+**Asked before (APSC):** Forest 2025 Q20.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a $3\frac12$-digit voltmeter, the largest number that can be read is'), stem_md = 'In a $3\frac12$-digit voltmeter, the largest number that can be read is
-', solution_md = '**Idea:** "Half digit" = the leading digit can show only 0 or 1.
+', solution_md = '**Answer: (C) 1999.**
 
-**Steps:** Three full digits (0–9) plus a leading 1 → **1999**.
+### The idea
+A **full** digit can show 0 to 9. A **half** digit stands in front and can show only 0 or 1. So $3\frac12$ digits = one half digit + three full ones. The biggest: 1 9 9 9.
 
-**Trap:** 9999 is a 4-digit display.
+### This question
+Option **(C)**.
 
-**Also remember:** resolution $= 1/10^n$ of the range, $n$ = number of full digits (0.001 on a 1 V range for $3\frac12$ digits).
+### Why not the others
+- **(A) 9999** has four full digits. The trap.
+- **(B) 0999** is what three full digits give.
+- **(D) 5999** would need a front digit up to 5: such meters are called $3\frac56$ digits.
+
+### What it is good for
+On the *200 mV* range the display goes to 199.9, on the *2 V* range to 1.999. The half digit doubles the range for little money.
+
+```remember
+$3\frac12$ → 1999. $4\frac12$ → 19999. Resolution $= \dfrac{\text{range}}{2000}$ counts here: on 2 V it is 1 mV. (For $n$ full digits $\dfrac{1}{10^n}$.)
+```
+
+**Asked before (APSC):** Forest 2025 Q20.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -19504,23 +19850,43 @@ Signal up and down (**Y**), saw-tooth sweep left to right (**X**). In X-Y mode t
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 3 digit, 2 V full scale dual slope ADC has its integration time set to 300 ms. If the input to the ADC is $(1 + \sin314t)$ V, then the ADC output will be', 'A 3 digit, 2 V full scale dual slope ADC has its integration time set to 300 ms. If the input to the ADC is $(1 + \sin314t)$ V, then the ADC output will be
-', '**Idea:** A dual-slope ADC measures the **average** over the integration time.
+', '**Answer: (A) 1.000.**
 
-**Steps:** 314 rad/s = 50 Hz; 300 ms = 15 full cycles → the sine averages to zero. Output **1.000**.
+### The idea
+A dual-slope converter does not look at one moment. It fills a capacitor with the input for a fixed time. So it measures the **average** over this time. If a hum of 50 Hz sits on the signal, it goes up and down in this time, and if the time holds a **whole number** of cycles, it adds up to zero.
 
-**Trap:** Adding the peak (2) or rms of the sine.
+### This question, step by step
+1. $314$ rad/s = 50 Hz, one cycle 20 ms.
+2. $\dfrac{300}{20} = 15$ whole cycles → the sine gives 0.
+3. Only the steady 1 V is left: **1.000**. Option **(A)**.
 
-**Also remember:** integration time = multiple of 20 ms rejects 50 Hz hum (normal-mode rejection).
+### Why not the others
+- **(B) 1.999** takes the peak $1+1 = 2$ V. The trap.
+- **(C) 1.414** and **(D) 1.500** ($1^2+\frac12 = 1.5$, the mean square) think of the rms.
+
+```remember
+**Dual slope = average.** Integration time = a multiple of **20 ms** kills the 50 Hz hum. That is why it is used in every good digital voltmeter.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1995-1-17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 3 digit, 2 V full scale dual slope ADC has its integration time set to 300 ms. If the input to the ADC is $(1 + \sin314t)$ V, then the ADC output will be'), stem_md = 'A 3 digit, 2 V full scale dual slope ADC has its integration time set to 300 ms. If the input to the ADC is $(1 + \sin314t)$ V, then the ADC output will be
-', solution_md = '**Idea:** A dual-slope ADC measures the **average** over the integration time.
+', solution_md = '**Answer: (A) 1.000.**
 
-**Steps:** 314 rad/s = 50 Hz; 300 ms = 15 full cycles → the sine averages to zero. Output **1.000**.
+### The idea
+A dual-slope converter does not look at one moment. It fills a capacitor with the input for a fixed time. So it measures the **average** over this time. If a hum of 50 Hz sits on the signal, it goes up and down in this time, and if the time holds a **whole number** of cycles, it adds up to zero.
 
-**Trap:** Adding the peak (2) or rms of the sine.
+### This question, step by step
+1. $314$ rad/s = 50 Hz, one cycle 20 ms.
+2. $\dfrac{300}{20} = 15$ whole cycles → the sine gives 0.
+3. Only the steady 1 V is left: **1.000**. Option **(A)**.
 
-**Also remember:** integration time = multiple of 20 ms rejects 50 Hz hum (normal-mode rejection).
+### Why not the others
+- **(B) 1.999** takes the peak $1+1 = 2$ V. The trap.
+- **(C) 1.414** and **(D) 1.500** ($1^2+\frac12 = 1.5$, the mean square) think of the rms.
+
+```remember
+**Dual slope = average.** Integration time = a multiple of **20 ms** kills the 50 Hz hum. That is why it is used in every good digital voltmeter.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1995-1-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '1.17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -19547,30 +19913,42 @@ Signal up and down (**Y**), saw-tooth sweep left to right (**X**). In X-Y mode t
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A dual trace oscilloscope is set to operate in the ALTernate mode. The control input of the multiplexer used in the y-circuit is fed with a signal having a...', 'A dual trace oscilloscope is set to operate in the ALTernate mode. The control input of the multiplexer used in the
 y-circuit is fed with a signal having a frequency equal to
-', '**Idea:** In ALTernate mode the electronic switch changes channel **at the end of every sweep**: one full sweep shows channel A, the next full sweep shows channel B. So the switch is driven by the time-base (sweep) signal itself.
+', '**Answer: (C) the frequency of the time base (sweep) oscillator.**
 
-**Steps:**
-1. One switching command per sweep → control signal at the **sweep frequency**.
-2. (A) describes CHOPped mode, where the switch runs at a high fixed rate (about 100-500 kHz) during each sweep.
-3. Answer: option **C**.
+### The idea
+A dual-trace oscilloscope has **one** beam and two signals. In **ALTernate** mode it does this: one whole sweep draws channel A, the next whole sweep draws channel B, then A again. So the switch must change over once at the end of **each sweep**. Who gives the order? The sweep itself.
 
-**Trap:** Option D: each channel is **drawn** at half the sweep rate (every other sweep), but the control input receives one pulse per sweep. Our key (not official; some books phrase this differently).
+### This question
+One change per sweep → control signal at the **sweep frequency**. Option **(C)**.
 
-**Also remember:** ALT mode suits high-frequency signals (fast sweeps); CHOP mode suits low-frequency signals, where ALT would flicker.
+### Why not the others
+- **(D) half the frequency** is the trap. One full round A-B does take two sweeps, so the output of the switch has half the frequency. But the question asks for the signal that is **fed** in: one order per sweep.
+- **(A) highest possible frequency** is the **CHOP** mode: jumping between A and B some 100,000 times in one sweep.
+- **(B)** has no reason.
+
+```remember
+**ALT: whole sweeps in turn, for fast signals. CHOP: bits of each in one sweep, for slow signals** (else the picture flickers).
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2011-23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A dual trace oscilloscope is set to operate in the ALTernate mode. The control input of the multiplexer used in the y-circuit is fed with a signal having a...'), stem_md = 'A dual trace oscilloscope is set to operate in the ALTernate mode. The control input of the multiplexer used in the
 y-circuit is fed with a signal having a frequency equal to
-', solution_md = '**Idea:** In ALTernate mode the electronic switch changes channel **at the end of every sweep**: one full sweep shows channel A, the next full sweep shows channel B. So the switch is driven by the time-base (sweep) signal itself.
+', solution_md = '**Answer: (C) the frequency of the time base (sweep) oscillator.**
 
-**Steps:**
-1. One switching command per sweep → control signal at the **sweep frequency**.
-2. (A) describes CHOPped mode, where the switch runs at a high fixed rate (about 100-500 kHz) during each sweep.
-3. Answer: option **C**.
+### The idea
+A dual-trace oscilloscope has **one** beam and two signals. In **ALTernate** mode it does this: one whole sweep draws channel A, the next whole sweep draws channel B, then A again. So the switch must change over once at the end of **each sweep**. Who gives the order? The sweep itself.
 
-**Trap:** Option D: each channel is **drawn** at half the sweep rate (every other sweep), but the control input receives one pulse per sweep. Our key (not official; some books phrase this differently).
+### This question
+One change per sweep → control signal at the **sweep frequency**. Option **(C)**.
 
-**Also remember:** ALT mode suits high-frequency signals (fast sweeps); CHOP mode suits low-frequency signals, where ALT would flicker.
+### Why not the others
+- **(D) half the frequency** is the trap. One full round A-B does take two sweeps, so the output of the switch has half the frequency. But the question asks for the signal that is **fed** in: one order per sweep.
+- **(A) highest possible frequency** is the **CHOP** mode: jumping between A and B some 100,000 times in one sweep.
+- **(B)** has no reason.
+
+```remember
+**ALT: whole sweeps in turn, for fast signals. CHOP: bits of each in one sweep, for slow signals** (else the picture flickers).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2011-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '23', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -19963,23 +20341,41 @@ $\Delta R = G\,R\,\varepsilon$: multiply **all three**. Metal gauges: $G \approx
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In an LVDT, the two secondary voltages', 'In an LVDT, the two secondary voltages
-', '**Idea:** The secondaries are connected in series opposition; the core position decides how much flux links each.
+', '**Answer: (B) vary unequally depending on the core position.**
 
-**Steps:** Moving the core raises one secondary voltage and lowers the other → they **vary unequally**; the difference is the output.
+### The idea
+An LVDT has one primary in the middle and two secondaries, left and right. A small iron core inside carries the flux. In the centre both secondaries get the same. Move the core a little to the right: the right one gets **more**, the left one **less**. One goes up, the other goes down. So they do not change alike. Their **difference** is the output.
 
-**Trap:** At the null (centre) they are equal, but not in general.
+### This question
+Option **(B)**.
 
-**Also remember:** the output phase flips by 180° as the core crosses the null → direction is known.
+### Why not the others
+- **(C) vary equally** is the trap. If both changed alike, the difference would always be zero, and the device would measure nothing.
+- **(A) independent**: then what for the core?
+- **(D) in quadrature**: both come from the same flux, so they are in phase (and joined in opposition).
+
+```remember
+Centre: equal, output **zero** (null). To one side: output grows evenly, and its phase tells the **direction** (180° apart). No contact, no wear, very fine.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1997-1-7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In an LVDT, the two secondary voltages'), stem_md = 'In an LVDT, the two secondary voltages
-', solution_md = '**Idea:** The secondaries are connected in series opposition; the core position decides how much flux links each.
+', solution_md = '**Answer: (B) vary unequally depending on the core position.**
 
-**Steps:** Moving the core raises one secondary voltage and lowers the other → they **vary unequally**; the difference is the output.
+### The idea
+An LVDT has one primary in the middle and two secondaries, left and right. A small iron core inside carries the flux. In the centre both secondaries get the same. Move the core a little to the right: the right one gets **more**, the left one **less**. One goes up, the other goes down. So they do not change alike. Their **difference** is the output.
 
-**Trap:** At the null (centre) they are equal, but not in general.
+### This question
+Option **(B)**.
 
-**Also remember:** the output phase flips by 180° as the core crosses the null → direction is known.
+### Why not the others
+- **(C) vary equally** is the trap. If both changed alike, the difference would always be zero, and the device would measure nothing.
+- **(A) independent**: then what for the core?
+- **(D) in quadrature**: both come from the same flux, so they are in phase (and joined in opposition).
+
+```remember
+Centre: equal, output **zero** (null). To one side: output grows evenly, and its phase tells the **direction** (180° apart). No contact, no wear, very fine.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1997-1-7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '1.7', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;

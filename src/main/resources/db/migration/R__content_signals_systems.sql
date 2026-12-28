@@ -17870,9 +17870,28 @@ $$\frac{T}{T_s} = \frac{N}{k} \quad \text{(rational)}.$$
 $$\int_{-\infty}^{\infty} \delta(t)\,dt$$
 
 is
-', '**Idea used:** the unit impulse is the limit of a pulse of width $\varepsilon$ and height $1/\varepsilon$, whose area is always $\varepsilon \times 1/\varepsilon = 1$ (see *Basic signals: step, ramp, impulse, exponential → Unit impulse*). Its height is "infinite" but its **area** is exactly 1; that is why it is called the **unit** impulse.
+', '**Answer: (B) unity.**
 
-**Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
+### The idea
+Take a pulse 1 s wide and 1 high: area 1. Make it half as wide and twice as high: area still 1. Go on: $\frac{1}{1000}$ s wide, 1000 high: area 1. In the end it has no width, endless height, and still **area 1**. This is the impulse $\delta(t)$. It is like a hammer blow: very short, very strong, but the total push is a definite amount.
+
+```formula
+$$\text{width }\varepsilon\times\text{height }\frac1\varepsilon = 1\ \text{for every }\varepsilon$$
+```
+
+### This question
+The integral is the **area** = 1. Option **(B)**.
+
+### Why not the others
+- **(A) infinity** is the **height**. The trap: read *area*.
+- **(C) zero** is the width, or the value of $\delta(t)$ anywhere else.
+- **(D)** as a common function it is strange, but its area is fixed by definition.
+
+```remember
+**Unit** impulse = unit **area**. $\int\delta(t)dt$ is 1 only if $t = 0$ lies inside the limits. $\delta(at)$ has the area $\frac{1}{|a|}$.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q99.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-99', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The area under the curve $$\int{-\infty}^{\infty} \delta(t)\,dt$$ is'), stem_md = 'The area under the curve
@@ -17880,9 +17899,28 @@ is
 $$\int_{-\infty}^{\infty} \delta(t)\,dt$$
 
 is
-', solution_md = '**Idea used:** the unit impulse is the limit of a pulse of width $\varepsilon$ and height $1/\varepsilon$, whose area is always $\varepsilon \times 1/\varepsilon = 1$ (see *Basic signals: step, ramp, impulse, exponential → Unit impulse*). Its height is "infinite" but its **area** is exactly 1; that is why it is called the **unit** impulse.
+', solution_md = '**Answer: (B) unity.**
 
-**Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
+### The idea
+Take a pulse 1 s wide and 1 high: area 1. Make it half as wide and twice as high: area still 1. Go on: $\frac{1}{1000}$ s wide, 1000 high: area 1. In the end it has no width, endless height, and still **area 1**. This is the impulse $\delta(t)$. It is like a hammer blow: very short, very strong, but the total push is a definite amount.
+
+```formula
+$$\text{width }\varepsilon\times\text{height }\frac1\varepsilon = 1\ \text{for every }\varepsilon$$
+```
+
+### This question
+The integral is the **area** = 1. Option **(B)**.
+
+### Why not the others
+- **(A) infinity** is the **height**. The trap: read *area*.
+- **(C) zero** is the width, or the value of $\delta(t)$ anywhere else.
+- **(D)** as a common function it is strange, but its area is fixed by definition.
+
+```remember
+**Unit** impulse = unit **area**. $\int\delta(t)dt$ is 1 only if $t = 0$ lies inside the limits. $\delta(at)$ has the area $\frac{1}{|a|}$.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q99.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-99', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '99', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -18135,21 +18173,28 @@ where $u(t)$ is the continuous-time unit step function. Let $\delta(t)$ be the c
 $$\int_{-\infty}^{\infty} x(t)\,\delta(t + 3)\,dt$$
 
 is
-', '**Idea used:** sifting property (see *Basic signals: step, ramp, impulse, exponential → Properties of the impulse* and the watch-out box after Worked example 2).
+', '**Answer: (A) $-9$.**
 
-```example Working
-:::given $x(t) = -t^2$ for $-4 < t < 4$ (the bracket of steps is 1 there), 0 outside; impulse at $t = -3$
-:::find $\int x(t)\delta(t + 3)\,dt = x(-3)$
-:::step Is $t = -3$ inside the window $-4 < t < 4$?
-yes, so the bracket $\{u(t + 4) - u(t - 4)\} = 1$ at $t = -3$
-:::step Value of $x$ there.
-$x(-3) = -(-3)^2 = -9$
-:::answer $\ans{-9}$
+### The idea
+The impulse $\delta(t+3)$ is a needle standing at one place. Multiplied by $x(t)$ and integrated, it picks out **one** value of $x$: the value where the needle stands. All else is thrown away. This is **sifting**.
+
+Where does it stand? Where the bracket is zero: $t + 3 = 0$, so $t = -3$.
+
+```formula
+$$\int_{-\infty}^{\infty}x(t)\,\delta(t-t_0)\,dt = x(t_0)$$
 ```
 
-**Trap:** $-t^2$ means "minus (t squared)", so it is $-9$, not $+9$.
+### This question, step by step
+1. $u(t+4)-u(t-4)$ is a window: 1 from −4 to 4, else 0. Is −3 inside? Yes.
+2. $x(-3) = -(-3)^2 = -9$. Option **(A)**.
 
-**Answer: (A).** *(Our solution; the official key is not in the dump yet.)*
+### Why not the others
+- **(B) 9** loses the minus sign that stands **outside** the square. The great trap: $-t^2$ is *minus of ($t$ squared)*.
+- **(C) 3** and **(D) −3** give the place of the needle, not the value of $x$ there.
+
+```remember
+Needle: put the bracket = 0. Is that place inside the window? If not, the answer is 0. Then put the number into $x$, sign by sign.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2025-21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider a continuous-time signal $$x(t) = -t^2\{u(t + 4) - u(t - 4)\}$$ where $u(t)$ is the continuous-time unit step function. Let $\delta(t)$ be the...'), stem_md = 'Consider a continuous-time signal
@@ -18161,21 +18206,28 @@ where $u(t)$ is the continuous-time unit step function. Let $\delta(t)$ be the c
 $$\int_{-\infty}^{\infty} x(t)\,\delta(t + 3)\,dt$$
 
 is
-', solution_md = '**Idea used:** sifting property (see *Basic signals: step, ramp, impulse, exponential → Properties of the impulse* and the watch-out box after Worked example 2).
+', solution_md = '**Answer: (A) $-9$.**
 
-```example Working
-:::given $x(t) = -t^2$ for $-4 < t < 4$ (the bracket of steps is 1 there), 0 outside; impulse at $t = -3$
-:::find $\int x(t)\delta(t + 3)\,dt = x(-3)$
-:::step Is $t = -3$ inside the window $-4 < t < 4$?
-yes, so the bracket $\{u(t + 4) - u(t - 4)\} = 1$ at $t = -3$
-:::step Value of $x$ there.
-$x(-3) = -(-3)^2 = -9$
-:::answer $\ans{-9}$
+### The idea
+The impulse $\delta(t+3)$ is a needle standing at one place. Multiplied by $x(t)$ and integrated, it picks out **one** value of $x$: the value where the needle stands. All else is thrown away. This is **sifting**.
+
+Where does it stand? Where the bracket is zero: $t + 3 = 0$, so $t = -3$.
+
+```formula
+$$\int_{-\infty}^{\infty}x(t)\,\delta(t-t_0)\,dt = x(t_0)$$
 ```
 
-**Trap:** $-t^2$ means "minus (t squared)", so it is $-9$, not $+9$.
+### This question, step by step
+1. $u(t+4)-u(t-4)$ is a window: 1 from −4 to 4, else 0. Is −3 inside? Yes.
+2. $x(-3) = -(-3)^2 = -9$. Option **(A)**.
 
-**Answer: (A).** *(Our solution; the official key is not in the dump yet.)*
+### Why not the others
+- **(B) 9** loses the minus sign that stands **outside** the square. The great trap: $-t^2$ is *minus of ($t$ squared)*.
+- **(C) 3** and **(D) −3** give the place of the needle, not the value of $x$ there.
+
+```remember
+Needle: put the bracket = 0. Is that place inside the window? If not, the answer is 0. Then put the number into $x$, sign by sign.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2025-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '21', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -18794,23 +18846,63 @@ Which of the above statements are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Given $x(t) = Ae^{t}u(t)$, then $x(t)$ is', 'Given $x(t) = Ae^{t}u(t)$, then $x(t)$ is
-', '**Idea used:** some signals are neither (see *Energy and power signals → Where the formulas come from*).
+', '**Answer: (D) neither energy signal nor power signal.**
 
-For $t > 0$, $x = Ae^{t}$ **grows** without limit ($e^{10} \approx 22\,000$). Its square $A^2e^{2t}$ grows even faster, so the energy is infinite, and the energy per second also grows without limit, so the power is infinite too.
+### The idea
+Ask what the signal does as time goes on.
+- It **dies out** → the total energy is finite → **energy** signal.
+- It **goes on** at the same size → endless energy, but a steady energy per second → **power** signal.
+- It **grows** without end → both are endless → **neither**.
 
-**Option elimination:** (A) is impossible for any signal. (B) would need a **decaying** exponential like $e^{-t}u(t)$.
+$Ae^{t}u(t)$ grows: after 10 s it is 22,000 times $A$.
 
-**Answer: (D).** *(Our solution; APSC key not yet in the dump.)*
+```formula
+$$E = \int_0^\infty A^2e^{2t}\,dt = \infty,\qquad P = \lim_{T\to\infty}\frac1T\int A^2e^{2t}\,dt = \infty$$
+```
+
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(B) energy only** is for $Ae^{-t}u(t)$. One lost minus sign: the trap. Look at the sign of the power.
+- **(C) power only** is for a sine, a step, any periodic wave.
+- **(A) both** is never possible. An energy signal has zero average power.
+
+```remember
+**Dies → energy. Stays → power. Grows → neither.** The ramp $t\,u(t)$ is also neither.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q14.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Given $x(t) = Ae^{t}u(t)$, then $x(t)$ is'), stem_md = 'Given $x(t) = Ae^{t}u(t)$, then $x(t)$ is
-', solution_md = '**Idea used:** some signals are neither (see *Energy and power signals → Where the formulas come from*).
+', solution_md = '**Answer: (D) neither energy signal nor power signal.**
 
-For $t > 0$, $x = Ae^{t}$ **grows** without limit ($e^{10} \approx 22\,000$). Its square $A^2e^{2t}$ grows even faster, so the energy is infinite, and the energy per second also grows without limit, so the power is infinite too.
+### The idea
+Ask what the signal does as time goes on.
+- It **dies out** → the total energy is finite → **energy** signal.
+- It **goes on** at the same size → endless energy, but a steady energy per second → **power** signal.
+- It **grows** without end → both are endless → **neither**.
 
-**Option elimination:** (A) is impossible for any signal. (B) would need a **decaying** exponential like $e^{-t}u(t)$.
+$Ae^{t}u(t)$ grows: after 10 s it is 22,000 times $A$.
 
-**Answer: (D).** *(Our solution; APSC key not yet in the dump.)*
+```formula
+$$E = \int_0^\infty A^2e^{2t}\,dt = \infty,\qquad P = \lim_{T\to\infty}\frac1T\int A^2e^{2t}\,dt = \infty$$
+```
+
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(B) energy only** is for $Ae^{-t}u(t)$. One lost minus sign: the trap. Look at the sign of the power.
+- **(C) power only** is for a sine, a step, any periodic wave.
+- **(A) both** is never possible. An energy signal has zero average power.
+
+```remember
+**Dies → energy. Stays → power. Grows → neither.** The ramp $t\,u(t)$ is also neither.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q14.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '14', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -19590,25 +19682,51 @@ Mean squares: flat 1, sine ½, ramp ⅓ (times $A^2$). Weight each by its share 
     VALUES (subj, tid, 'NUMERICAL', 'What is the rms value of the voltage waveform shown in Fig. 1.24?', 'What is the rms value of the voltage waveform shown in Fig. 1.24?
 
 ![A rectangular voltage that is +100 V from 0 to π/3, −100 V from π/3 to 2π/3, +100 V from 2π/3 to 4π/3, −100 V from 4π/3 to 5π/3 and +100 V from 5π/3 to 2π](fig:q-gate2002-1-24)
-', '**Idea used:** RMS is worked out from $v^2$ (see *Average and RMS values of waveforms*, small number check at the start).
+', '**Answer: (D) 100 V.**
 
-The voltage is always either +100 V or −100 V. Its square is therefore $100^2 = 10\,000$ **all the time**, whatever the widths of the pieces. So the mean square is 10 000 and $V_{\text{rms}} = 100$ V.
+### The idea
+RMS goes in three steps: **square, mean, root**. The square comes **first**. And what does the square do with the minus sign? It kills it. $(-100)^2$ is the same as $(+100)^2$.
 
-**Trap:** the widths matter for the **average** (here $(100 \times 4\pi/3 - 100 \times 2\pi/3)/2\pi = 100/3$ V), not for the RMS.
+This wave is always either +100 or −100. After squaring it is 10,000 **all the time**. A flat line. Its mean is 10,000, its root is 100.
 
-**Answer: (D).** *(Our solution; GATE 2002 key not in the dump.)*
+### This question
+Option **(D)**. No integration, no angles.
+
+### Why not the others
+- **(A) $\frac{200}{\pi}$** and **(B) $\frac{100}{\pi}$** are the trap. The angles $\frac\pi3, \frac{2\pi}3$ look so important that one begins to integrate. $\frac2\pi$ belongs to the average of a **sine**.
+- **(C) 200** is the peak-to-peak height. The rms can never be more than the peak.
+
+### Where the widths do matter
+For the **average**. Here $\frac{(+100)(4)+(-100)(2)}{6} = 33.3$ V.
+
+```remember
+If $|v|$ is constant, **rms = that constant**, for any pattern of plus and minus.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2002-1-24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'What is the rms value of the voltage waveform shown in Fig. 1.24?'), stem_md = 'What is the rms value of the voltage waveform shown in Fig. 1.24?
 
 ![A rectangular voltage that is +100 V from 0 to π/3, −100 V from π/3 to 2π/3, +100 V from 2π/3 to 4π/3, −100 V from 4π/3 to 5π/3 and +100 V from 5π/3 to 2π](fig:q-gate2002-1-24)
-', solution_md = '**Idea used:** RMS is worked out from $v^2$ (see *Average and RMS values of waveforms*, small number check at the start).
+', solution_md = '**Answer: (D) 100 V.**
 
-The voltage is always either +100 V or −100 V. Its square is therefore $100^2 = 10\,000$ **all the time**, whatever the widths of the pieces. So the mean square is 10 000 and $V_{\text{rms}} = 100$ V.
+### The idea
+RMS goes in three steps: **square, mean, root**. The square comes **first**. And what does the square do with the minus sign? It kills it. $(-100)^2$ is the same as $(+100)^2$.
 
-**Trap:** the widths matter for the **average** (here $(100 \times 4\pi/3 - 100 \times 2\pi/3)/2\pi = 100/3$ V), not for the RMS.
+This wave is always either +100 or −100. After squaring it is 10,000 **all the time**. A flat line. Its mean is 10,000, its root is 100.
 
-**Answer: (D).** *(Our solution; GATE 2002 key not in the dump.)*
+### This question
+Option **(D)**. No integration, no angles.
+
+### Why not the others
+- **(A) $\frac{200}{\pi}$** and **(B) $\frac{100}{\pi}$** are the trap. The angles $\frac\pi3, \frac{2\pi}3$ look so important that one begins to integrate. $\frac2\pi$ belongs to the average of a **sine**.
+- **(C) 200** is the peak-to-peak height. The rms can never be more than the peak.
+
+### Where the widths do matter
+For the **average**. Here $\frac{(+100)(4)+(-100)(2)}{6} = 33.3$ V.
+
+```remember
+If $|v|$ is constant, **rms = that constant**, for any pattern of plus and minus.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2002-1-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '1.24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -19792,45 +19910,53 @@ Square, mean, root. dc: full square. Sine: half the square of the peak. Average 
     VALUES (subj, tid, 'NUMERICAL', 'For the triangular waveform shown in Fig. Q33, the RMS value of the voltage is equal to', 'For the triangular waveform shown in Fig. Q33, the RMS value of the voltage is equal to
 
 ![v(t) rises as a straight line from 0 to 1 between t = 0 and T/2, drops to 0 and stays 0 until T; the pattern repeats every T](fig:q-gate2005-33)
-', '**Idea used:** piece-by-piece mean square (see *Average and RMS values of waveforms → The piece-by-piece method*).
+', '**Answer: (A) $\sqrt{\dfrac16}$.**
 
-```example Working
-:::given ramp 0 → 1 for $T/2$; zero for $T/2$
-:::find $V_{\text{rms}}$
-:::step Mean square of the ramp piece. $\fx{A^2/3}$
-$1^2/3 = 1/3$
-:::step The ramp lasts half the period; the zero part adds nothing.
-$\tfrac12 \times \tfrac13 = \tfrac16$
-:::step Square root.
-$V_{\text{rms}} = \sqrt{1/6} \approx 0.41$
-:::answer $\ans{\sqrt{\tfrac16}}$
+### The idea
+Take the wave piece by piece. For a ramp from 0 to $A$, the mean of the square is $\dfrac{A^2}{3}$ (since $\int_0^1x^2dx = \frac13$). But the ramp is there only **half** of the time. In the other half there is nothing. So half of $\frac13$.
+
+```formula
+$$V_{rms}^2 = \underbrace{\text{part of the time}}_{1/2}\times\frac{A^2}{3}$$
 ```
 
-**Trap:** $\sqrt{1/3}$ is the RMS of a sawtooth with **no** gap (ramp for the whole period).
+### This question, step by step
+1. $\dfrac12\times\dfrac{1}{3} = \dfrac16$
+2. Root: $\sqrt{\dfrac16} = 0.41$. Option **(A)**.
 
-**Answer: (A).** *(Our solution; GATE 2005 key not in the dump.)*
+### Why not the others
+- **(B) $\sqrt{\frac13}$** is a ramp that fills the whole period. It forgets the empty half: the trap.
+- **(C) $\frac13$** is a mean square without the root.
+- **(D) $\sqrt{\frac23}$** multiplies by 2 in place of dividing.
+
+```remember
+Any straight line from 0 to $A$, up or down: mean square $\dfrac{A^2}{3}$. Half sine piece: $\dfrac{A^2}{2}$. Flat: $A^2$. Then × (its time ÷ T), add, root.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2005-33', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For the triangular waveform shown in Fig. Q33, the RMS value of the voltage is equal to'), stem_md = 'For the triangular waveform shown in Fig. Q33, the RMS value of the voltage is equal to
 
 ![v(t) rises as a straight line from 0 to 1 between t = 0 and T/2, drops to 0 and stays 0 until T; the pattern repeats every T](fig:q-gate2005-33)
-', solution_md = '**Idea used:** piece-by-piece mean square (see *Average and RMS values of waveforms → The piece-by-piece method*).
+', solution_md = '**Answer: (A) $\sqrt{\dfrac16}$.**
 
-```example Working
-:::given ramp 0 → 1 for $T/2$; zero for $T/2$
-:::find $V_{\text{rms}}$
-:::step Mean square of the ramp piece. $\fx{A^2/3}$
-$1^2/3 = 1/3$
-:::step The ramp lasts half the period; the zero part adds nothing.
-$\tfrac12 \times \tfrac13 = \tfrac16$
-:::step Square root.
-$V_{\text{rms}} = \sqrt{1/6} \approx 0.41$
-:::answer $\ans{\sqrt{\tfrac16}}$
+### The idea
+Take the wave piece by piece. For a ramp from 0 to $A$, the mean of the square is $\dfrac{A^2}{3}$ (since $\int_0^1x^2dx = \frac13$). But the ramp is there only **half** of the time. In the other half there is nothing. So half of $\frac13$.
+
+```formula
+$$V_{rms}^2 = \underbrace{\text{part of the time}}_{1/2}\times\frac{A^2}{3}$$
 ```
 
-**Trap:** $\sqrt{1/3}$ is the RMS of a sawtooth with **no** gap (ramp for the whole period).
+### This question, step by step
+1. $\dfrac12\times\dfrac{1}{3} = \dfrac16$
+2. Root: $\sqrt{\dfrac16} = 0.41$. Option **(A)**.
 
-**Answer: (A).** *(Our solution; GATE 2005 key not in the dump.)*
+### Why not the others
+- **(B) $\sqrt{\frac13}$** is a ramp that fills the whole period. It forgets the empty half: the trap.
+- **(C) $\frac13$** is a mean square without the root.
+- **(D) $\sqrt{\frac23}$** multiplies by 2 in place of dividing.
+
+```remember
+Any straight line from 0 to $A$, up or down: mean square $\dfrac{A^2}{3}$. Half sine piece: $\dfrac{A^2}{2}$. Flat: $A^2$. Then × (its time ÷ T), add, root.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2005-33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '33', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20635,21 +20761,47 @@ $1 + (-1)^n$ is 2 for even $n$ and 0 for odd $n$. So $y[n] = 2x[n]$ for even $n$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'If the input $x(t)$ and output $y(t)$ of a system are related as $y(t) = \max(0, x(t))$, then the system is', 'If the input $x(t)$ and output $y(t)$ of a system are related as $y(t) = \max(0, x(t))$, then the system is
-', '**Idea used:** one counter-example proves non-linearity; no $t$ outside $x$ means time-invariant (see *Properties of systems → Worked example 2*).
+', '**Answer: (D) non-linear and time-invariant.**
 
-- **Non-linear:** $x = 1$ gives 1, but $x = -1$ gives 0, not $-1$.
-- **Time-invariant:** the rule "keep the positive part" does not depend on the time; a delayed input gives $\max(0, x(t - t_0)) = y(t - t_0)$.
+### The idea
+$\max(0,x)$ says: *let the positive part pass, make the negative part zero*. This is an **ideal diode**, a half-wave rectifier. Now two tests.
 
-**Answer: (D).** *(Our solution; the official key is not in the dump yet.)*
+**Linear?** If I multiply the input by −1, the output must also turn to −1 times. Try with a number.
+**Time-invariant?** If I give the same input an hour later, do I get the same output an hour later? Look whether $t$ stands anywhere **outside** $x$.
+
+### This question, step by step
+1. $x = 1 \to y = 1$. $x = -1 \to y = 0$, not −1. One failure is enough: **non-linear**.
+2. There is no $t$ outside $x(t)$. The diode does the same work today and tomorrow: **time-invariant**. Option **(D)**.
+
+### Why not the others
+- **(B)** is the trap. For positive inputs alone it looks linear ($y = x$). A linear system must pass for **all** inputs.
+- **(A)** and **(C)** say time-variant. That would need something like $t\,x(t)$ or $x(2t)$.
+
+```remember
+max, min, | |, square, + constant → **non-linear**. A $t$ outside $x$, or a number multiplying the $t$ inside → **time-variant**. To kill linearity try $x = 1$ and $x = -1$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2021-6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If the input $x(t)$ and output $y(t)$ of a system are related as $y(t) = \max(0, x(t))$, then the system is'), stem_md = 'If the input $x(t)$ and output $y(t)$ of a system are related as $y(t) = \max(0, x(t))$, then the system is
-', solution_md = '**Idea used:** one counter-example proves non-linearity; no $t$ outside $x$ means time-invariant (see *Properties of systems → Worked example 2*).
+', solution_md = '**Answer: (D) non-linear and time-invariant.**
 
-- **Non-linear:** $x = 1$ gives 1, but $x = -1$ gives 0, not $-1$.
-- **Time-invariant:** the rule "keep the positive part" does not depend on the time; a delayed input gives $\max(0, x(t - t_0)) = y(t - t_0)$.
+### The idea
+$\max(0,x)$ says: *let the positive part pass, make the negative part zero*. This is an **ideal diode**, a half-wave rectifier. Now two tests.
 
-**Answer: (D).** *(Our solution; the official key is not in the dump yet.)*
+**Linear?** If I multiply the input by −1, the output must also turn to −1 times. Try with a number.
+**Time-invariant?** If I give the same input an hour later, do I get the same output an hour later? Look whether $t$ stands anywhere **outside** $x$.
+
+### This question, step by step
+1. $x = 1 \to y = 1$. $x = -1 \to y = 0$, not −1. One failure is enough: **non-linear**.
+2. There is no $t$ outside $x(t)$. The diode does the same work today and tomorrow: **time-invariant**. Option **(D)**.
+
+### Why not the others
+- **(B)** is the trap. For positive inputs alone it looks linear ($y = x$). A linear system must pass for **all** inputs.
+- **(A)** and **(C)** say time-variant. That would need something like $t\,x(t)$ or $x(2t)$.
+
+```remember
+max, min, | |, square, + constant → **non-linear**. A $t$ outside $x$, or a number multiplying the $t$ inside → **time-variant**. To kill linearity try $x = 1$ and $x = -1$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2021-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '6', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25450,23 +25602,43 @@ So $k = H(s)$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The impulse response of a causal linear time-invariant system is given as $h(t)$. Now consider the following two statements: Statement (I): Principle of...', 'The impulse response of a causal linear time-invariant system is given as $h(t)$. Now consider the following two statements: Statement (I): Principle of superposition holds. Statement (II): $h(t) = 0$ for $t < 0$. Which one of the following statements is correct?
-', '**Idea:** "Linear" gives superposition; "causal LTI" gives $h(t) = 0$ for $t < 0$.
+', '**Answer: (D) Both Statement (I) and Statement (II) are correct.**
 
-**Steps:** Both follow from the given words → **both correct**.
+### The idea
+The question already tells you everything. It says *causal* and *linear* and *time-invariant*. Just open these words.
 
-**Trap:** None — just read "linear" and "causal".
+- **Linear** = the answer to two inputs together is the sum of the two answers. This **is** superposition. So (I) is true by the name itself.
+- **Causal** = no answer before the push. $h(t)$ is the answer to a hammer blow at $t = 0$. If the system is causal, nothing can happen before the blow: $h(t) = 0$ for $t<0$. So (II) is true.
 
-**Also remember:** causal means the output never depends on future inputs.
+### This question
+Both correct. Option **(D)**.
+
+### Why not the others
+Each of (A), (B), (C) says that one of the two words is not kept. One fears a hidden trick here. There is none.
+
+```remember
+**L** → superposition. **TI** → a late input gives the same output, late. **Causal** → $h(t)=0$ for $t<0$. **Stable** → $\int|h|\,dt$ is finite. $h(t)$ alone tells the last two.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2008-19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The impulse response of a causal linear time-invariant system is given as $h(t)$. Now consider the following two statements: Statement (I): Principle of...'), stem_md = 'The impulse response of a causal linear time-invariant system is given as $h(t)$. Now consider the following two statements: Statement (I): Principle of superposition holds. Statement (II): $h(t) = 0$ for $t < 0$. Which one of the following statements is correct?
-', solution_md = '**Idea:** "Linear" gives superposition; "causal LTI" gives $h(t) = 0$ for $t < 0$.
+', solution_md = '**Answer: (D) Both Statement (I) and Statement (II) are correct.**
 
-**Steps:** Both follow from the given words → **both correct**.
+### The idea
+The question already tells you everything. It says *causal* and *linear* and *time-invariant*. Just open these words.
 
-**Trap:** None — just read "linear" and "causal".
+- **Linear** = the answer to two inputs together is the sum of the two answers. This **is** superposition. So (I) is true by the name itself.
+- **Causal** = no answer before the push. $h(t)$ is the answer to a hammer blow at $t = 0$. If the system is causal, nothing can happen before the blow: $h(t) = 0$ for $t<0$. So (II) is true.
 
-**Also remember:** causal means the output never depends on future inputs.
+### This question
+Both correct. Option **(D)**.
+
+### Why not the others
+Each of (A), (B), (C) says that one of the two words is not kept. One fears a hidden trick here. There is none.
+
+```remember
+**L** → superposition. **TI** → a late input gives the same output, late. **Causal** → $h(t)=0$ for $t<0$. **Stable** → $\int|h|\,dt$ is finite. $h(t)$ alone tells the last two.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2008-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25492,23 +25664,53 @@ So $k = H(s)$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The impulse response of a discrete-time LTI system is $h[n]$. The condition for BIBO stability is', 'The impulse response of a discrete-time LTI system is $h[n]$. The condition for BIBO stability is
-', '**Idea:** Bounded input, bounded output ⇔ impulse response **absolutely summable**.
+', '**Answer: (C) $\sum_{k=-\infty}^{\infty}|h[k]| < \infty$.**
 
-**Steps:** **$\sum|h[k]| < \infty$**.
+### The idea
+**BIBO** = bounded input, bounded output. *If I give you no more than 1, can you promise not to run away?* The output adds up the input, each time multiplied by a value of $h$. A nasty input would choose its sign each time so that **every** term becomes positive. Then the sum is that of the **sizes** $|h[k]|$. If even this sum is finite, no input can break the system.
 
-**Trap:** Finite energy ($\sum|h|^2$) is not enough.
+```formula
+$$|y[n]|\le\sum|h[k]|\cdot|x[n-k]|\le M\sum|h[k]|$$
+```
 
-**Also remember:** continuous time: $\int|h(t)|\,dt < \infty$.
+### This question
+Absolute sum finite → option **(C)**.
+
+### Why not the others
+- **(D)** without the bars is the trap: +1, −1, +1, −1 … may cancel to something small, but the nasty input takes the cancelling away.
+- **(B)** with squares is *finite energy*. $h[n] = \frac1n$ has finite energy, but its absolute sum is endless.
+- **(A)** sum zero says only that a steady input gives nothing at the end.
+
+```remember
+**Bars, no square.** Continuous time: $\int|h(t)|dt<\infty$. In the $z$-plane: all poles **inside** the unit circle (causal system).
+```
+
+**Asked before (APSC):** AEGCL 2023 Q1.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The impulse response of a discrete-time LTI system is $h[n]$. The condition for BIBO stability is'), stem_md = 'The impulse response of a discrete-time LTI system is $h[n]$. The condition for BIBO stability is
-', solution_md = '**Idea:** Bounded input, bounded output ⇔ impulse response **absolutely summable**.
+', solution_md = '**Answer: (C) $\sum_{k=-\infty}^{\infty}|h[k]| < \infty$.**
 
-**Steps:** **$\sum|h[k]| < \infty$**.
+### The idea
+**BIBO** = bounded input, bounded output. *If I give you no more than 1, can you promise not to run away?* The output adds up the input, each time multiplied by a value of $h$. A nasty input would choose its sign each time so that **every** term becomes positive. Then the sum is that of the **sizes** $|h[k]|$. If even this sum is finite, no input can break the system.
 
-**Trap:** Finite energy ($\sum|h|^2$) is not enough.
+```formula
+$$|y[n]|\le\sum|h[k]|\cdot|x[n-k]|\le M\sum|h[k]|$$
+```
 
-**Also remember:** continuous time: $\int|h(t)|\,dt < \infty$.
+### This question
+Absolute sum finite → option **(C)**.
+
+### Why not the others
+- **(D)** without the bars is the trap: +1, −1, +1, −1 … may cancel to something small, but the nasty input takes the cancelling away.
+- **(B)** with squares is *finite energy*. $h[n] = \frac1n$ has finite energy, but its absolute sum is endless.
+- **(A)** sum zero says only that a steady input gives nothing at the end.
+
+```remember
+**Bars, no square.** Continuous time: $\int|h(t)|dt<\infty$. In the $z$-plane: all poles **inside** the unit circle (causal system).
+```
+
+**Asked before (APSC):** AEGCL 2023 Q1.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '1', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26564,33 +26766,55 @@ Mirror symmetry decides **sine or cosine**. Half-wave symmetry decides **odd or 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following is a Fourier series expansion of periodic signal?', 'Which of the following is a Fourier series expansion of periodic signal?
-', '**Idea:** a sum of sinusoids is periodic only when the ratio of every pair of frequencies is a **rational** number.
+', '**Answer: (A) $\cos\pi t + \cos\pi t$.**
 
-**Steps:**
-1. (A) $\cos\pi t + \cos\pi t = 2\cos\pi t$: one frequency, periodic (period 2).
-2. (B) ratio $\dfrac{3\sqrt3}{\sqrt3} = 3$: rational, so periodic (fundamental $\sqrt3$ rad/s).
-3. (C) ratio $\dfrac51 = 5$: rational, so periodic (period 2π).
-4. (D) ratio $\sqrt3$: irrational, so **not** periodic.
+### The idea
+A sum of waves repeats only if all of them come back to the start **together**. Two runners on one track: one needs 2 minutes a round, the other 3. After 6 minutes both are at the start again. This works if the ratio of the frequencies is a **fraction of whole numbers**. If it is $\sqrt3$, they never meet again.
 
-**Official key:** (A). Strictly, (B) and (C) are also periodic, so the question really has three correct options; only (D) is
-certainly wrong. In the exam, mark the key''s answer (A); for learning, remember the rule above.
+### This question, step by step
+- (A) $2\cos\pi t$: one wave, period 2. Repeats.
+- (B) ratio $\dfrac{3\sqrt3}{\sqrt3} = 3$. Repeats.
+- (C) ratio 5. Repeats, period $2\pi$.
+- (D) ratio $\sqrt3$. **Never** repeats.
 
-**Also remember:** the fundamental frequency of a periodic sum is the HCF of its frequencies (here 1 rad/s for C, √3 rad/s for B).
+```watchout
+So strictly (A), (B) and (C) are all periodic, and the question has three right answers. APSC''s official key gives **(A)**. In the exam mark (A). For learning, keep the rule.
+```
+
+### Why one falls into the trap
+In (B) one sees a $\sqrt3$ and says *not periodic*. But a $\sqrt3$ in **both** cancels. Look at the ratio, not at the single number.
+
+```remember
+**Ratio rational → periodic.** The common frequency is the largest one that divides both.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q19.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'apgcl-2023-19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following is a Fourier series expansion of periodic signal?'), stem_md = 'Which of the following is a Fourier series expansion of periodic signal?
-', solution_md = '**Idea:** a sum of sinusoids is periodic only when the ratio of every pair of frequencies is a **rational** number.
+', solution_md = '**Answer: (A) $\cos\pi t + \cos\pi t$.**
 
-**Steps:**
-1. (A) $\cos\pi t + \cos\pi t = 2\cos\pi t$: one frequency, periodic (period 2).
-2. (B) ratio $\dfrac{3\sqrt3}{\sqrt3} = 3$: rational, so periodic (fundamental $\sqrt3$ rad/s).
-3. (C) ratio $\dfrac51 = 5$: rational, so periodic (period 2π).
-4. (D) ratio $\sqrt3$: irrational, so **not** periodic.
+### The idea
+A sum of waves repeats only if all of them come back to the start **together**. Two runners on one track: one needs 2 minutes a round, the other 3. After 6 minutes both are at the start again. This works if the ratio of the frequencies is a **fraction of whole numbers**. If it is $\sqrt3$, they never meet again.
 
-**Official key:** (A). Strictly, (B) and (C) are also periodic, so the question really has three correct options; only (D) is
-certainly wrong. In the exam, mark the key''s answer (A); for learning, remember the rule above.
+### This question, step by step
+- (A) $2\cos\pi t$: one wave, period 2. Repeats.
+- (B) ratio $\dfrac{3\sqrt3}{\sqrt3} = 3$. Repeats.
+- (C) ratio 5. Repeats, period $2\pi$.
+- (D) ratio $\sqrt3$. **Never** repeats.
 
-**Also remember:** the fundamental frequency of a periodic sum is the HCF of its frequencies (here 1 rad/s for C, √3 rad/s for B).
+```watchout
+So strictly (A), (B) and (C) are all periodic, and the question has three right answers. APSC''s official key gives **(A)**. In the exam mark (A). For learning, keep the rule.
+```
+
+### Why one falls into the trap
+In (B) one sees a $\sqrt3$ and says *not periodic*. But a $\sqrt3$ in **both** cancels. Look at the ratio, not at the single number.
+
+```remember
+**Ratio rational → periodic.** The common frequency is the largest one that divides both.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q19.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'apgcl-2023-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27033,23 +27257,53 @@ Even ↔ cosine ↔ **real**. Odd ↔ sine ↔ **imaginary**. Odd stays odd, eve
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Fourier transform $X(\omega)$ of the signal $x(t)$ is $X(\omega) = 1$ for $|\omega| < W0$ and $0$ for $|\omega| W0$. Which one of the following...', 'The Fourier transform $X(\omega)$ of the signal $x(t)$ is $X(\omega) = 1$ for $|\omega| < W_0$ and $0$ for $|\omega| > W_0$. Which one of the following statements is true?
-', '**Idea:** $x(t) = \dfrac{\sin W_0t}{\pi t}$ (the sinc pulse).
+', '**Answer: (A) $x(t)$ tends to be an impulse as $W_0 \to \infty$.**
 
-**Steps:** $x(0) = W_0/\pi$ grows with $W_0$ (B false). At $t = \pi/2W_0$: $x = \dfrac{1}{\pi\cdot\pi/2W_0} = \dfrac{2W_0}{\pi^2}$ (C, D false). As $W_0 \to \infty$ the spectrum becomes flat (=1 everywhere), which is the transform of $\delta(t)$: **(A)**.
+### The idea
+Time and frequency are like the two ends of a balloon: press one, and the other swells. A **wide** spectrum is a **narrow** pulse. Make the spectrum endlessly wide and flat, and the pulse becomes endlessly narrow: an impulse. An impulse contains all frequencies alike.
 
-**Trap:** Option D looks right only if you forget the $W_0$.
+```formula
+$$x(t) = \frac{1}{2\pi}\int_{-W_0}^{W_0}e^{j\omega t}d\omega = \frac{\sin W_0t}{\pi t}$$
+```
 
-**Also remember:** a wider spectrum ↔ a narrower pulse.
+### This question, step by step
+- (A) $X = 1$ everywhere ↔ $\delta(t)$ ✓
+- (B) $x(0) = \dfrac{W_0}{\pi}$: **grows** with $W_0$ ✗
+- (C), (D) at $t = \dfrac{\pi}{2W_0}$: $x = \dfrac{\sin90°}{\pi\cdot\pi/2W_0} = \dfrac{2W_0}{\pi^2}$, depends on $W_0$ ✗
+
+Option **(A)**.
+
+### Why not the others
+- **(D) $\frac1\pi$** looks good if you put 1 for $t$ below. The trap: forget nothing in the bottom.
+
+```remember
+**Box ↔ sinc. Flat ↔ impulse. Wide ↔ narrow.** $x(0)$ = area of the spectrum ÷ $2\pi$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2023-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Fourier transform $X(\omega)$ of the signal $x(t)$ is $X(\omega) = 1$ for $|\omega| < W0$ and $0$ for $|\omega| W0$. Which one of the following...'), stem_md = 'The Fourier transform $X(\omega)$ of the signal $x(t)$ is $X(\omega) = 1$ for $|\omega| < W_0$ and $0$ for $|\omega| > W_0$. Which one of the following statements is true?
-', solution_md = '**Idea:** $x(t) = \dfrac{\sin W_0t}{\pi t}$ (the sinc pulse).
+', solution_md = '**Answer: (A) $x(t)$ tends to be an impulse as $W_0 \to \infty$.**
 
-**Steps:** $x(0) = W_0/\pi$ grows with $W_0$ (B false). At $t = \pi/2W_0$: $x = \dfrac{1}{\pi\cdot\pi/2W_0} = \dfrac{2W_0}{\pi^2}$ (C, D false). As $W_0 \to \infty$ the spectrum becomes flat (=1 everywhere), which is the transform of $\delta(t)$: **(A)**.
+### The idea
+Time and frequency are like the two ends of a balloon: press one, and the other swells. A **wide** spectrum is a **narrow** pulse. Make the spectrum endlessly wide and flat, and the pulse becomes endlessly narrow: an impulse. An impulse contains all frequencies alike.
 
-**Trap:** Option D looks right only if you forget the $W_0$.
+```formula
+$$x(t) = \frac{1}{2\pi}\int_{-W_0}^{W_0}e^{j\omega t}d\omega = \frac{\sin W_0t}{\pi t}$$
+```
 
-**Also remember:** a wider spectrum ↔ a narrower pulse.
+### This question, step by step
+- (A) $X = 1$ everywhere ↔ $\delta(t)$ ✓
+- (B) $x(0) = \dfrac{W_0}{\pi}$: **grows** with $W_0$ ✗
+- (C), (D) at $t = \dfrac{\pi}{2W_0}$: $x = \dfrac{\sin90°}{\pi\cdot\pi/2W_0} = \dfrac{2W_0}{\pi^2}$, depends on $W_0$ ✗
+
+Option **(A)**.
+
+### Why not the others
+- **(D) $\frac1\pi$** looks good if you put 1 for $t$ below. The trap: forget nothing in the bottom.
+
+```remember
+**Box ↔ sinc. Flat ↔ impulse. Wide ↔ narrow.** $x(0)$ = area of the spectrum ÷ $2\pi$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2023-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28088,23 +28342,53 @@ Final value of a stable equation with a constant input: drop all the derivatives
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Let $X(s) = \dfrac{3s+5}{s^2+10s+21}$ be the Laplace transform of a signal $x(t)$. Then $x(0^+)$ is', 'Let $X(s) = \dfrac{3s+5}{s^2+10s+21}$ be the Laplace transform of a signal $x(t)$. Then $x(0^+)$ is
-', '**Idea:** Initial value theorem: $x(0^+) = \lim_{s\to\infty} sX(s)$.
+', '**Answer: (B) 3.**
 
-**Steps:** $\lim \dfrac{3s^2+5s}{s^2+10s+21} = $ **3** (ratio of leading terms).
+### The idea
+$x(0^+)$ is the value just after the start. The **initial value theorem** gives it without finding $x(t)$. *Start* in time is *very large* $s$. And when $s$ is very large, only the highest powers matter: 5 beside $3s$ is like five rupees beside a crore.
 
-**Trap:** 5/21 would be $X(0)$, not $x(0^+)$.
+```formula
+$$x(0^+) = \lim_{s\to\infty} s\,X(s)$$
+```
 
-**Also remember:** if the degree of the numerator equals that of the denominator, $x(t)$ has an impulse at $t = 0$.
+### This question, step by step
+1. $sX(s) = \dfrac{3s^2+5s}{s^2+10s+21}$
+2. Highest powers only: $\dfrac{3s^2}{s^2} = 3$. Option **(B)**.
+
+**Check the long way:** $X = \dfrac{3s+5}{(s+3)(s+7)} = \dfrac{-1}{s+3}+\dfrac{4}{s+7}$. At $t=0$: $-1+4 = 3$ ✓
+
+### Why not the others
+- **(A) 0** is the **final** value ($s\to0$).
+- **(C) 5** and **(D) 21** are numbers that lie about in the question.
+
+```remember
+Start: $s\to\infty$. End: $s\to0$. If the top is one degree lower than the bottom, the start value is the **ratio of the first numbers**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s1-4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $X(s) = \dfrac{3s+5}{s^2+10s+21}$ be the Laplace transform of a signal $x(t)$. Then $x(0^+)$ is'), stem_md = 'Let $X(s) = \dfrac{3s+5}{s^2+10s+21}$ be the Laplace transform of a signal $x(t)$. Then $x(0^+)$ is
-', solution_md = '**Idea:** Initial value theorem: $x(0^+) = \lim_{s\to\infty} sX(s)$.
+', solution_md = '**Answer: (B) 3.**
 
-**Steps:** $\lim \dfrac{3s^2+5s}{s^2+10s+21} = $ **3** (ratio of leading terms).
+### The idea
+$x(0^+)$ is the value just after the start. The **initial value theorem** gives it without finding $x(t)$. *Start* in time is *very large* $s$. And when $s$ is very large, only the highest powers matter: 5 beside $3s$ is like five rupees beside a crore.
 
-**Trap:** 5/21 would be $X(0)$, not $x(0^+)$.
+```formula
+$$x(0^+) = \lim_{s\to\infty} s\,X(s)$$
+```
 
-**Also remember:** if the degree of the numerator equals that of the denominator, $x(t)$ has an impulse at $t = 0$.
+### This question, step by step
+1. $sX(s) = \dfrac{3s^2+5s}{s^2+10s+21}$
+2. Highest powers only: $\dfrac{3s^2}{s^2} = 3$. Option **(B)**.
+
+**Check the long way:** $X = \dfrac{3s+5}{(s+3)(s+7)} = \dfrac{-1}{s+3}+\dfrac{4}{s+7}$. At $t=0$: $-1+4 = 3$ ✓
+
+### Why not the others
+- **(A) 0** is the **final** value ($s\to0$).
+- **(C) 5** and **(D) 21** are numbers that lie about in the question.
+
+```remember
+Start: $s\to\infty$. End: $s\to0$. If the top is one degree lower than the bottom, the start value is the **ratio of the first numbers**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s1-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q4', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28365,23 +28649,51 @@ Output exponents = system exponents + input exponents. Take away the ones in $h(
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The output response of a system is denoted as $y(t)$, and its Laplace transform is given by $Y(s) = \dfrac{10}{s(s^2+s+100\sqrt2)}$. The steady state value...', 'The output response of a system is denoted as $y(t)$, and its Laplace transform is given by $Y(s) = \dfrac{10}{s(s^2+s+100\sqrt2)}$. The steady state value of $y(t)$ is
-', '**Idea:** Final value $= \lim_{s\to0} sY(s)$ (valid: the poles of $sY$ are in the left half).
+', '**Answer: (A) $\dfrac{1}{10\sqrt2}$.**
 
-**Steps:** $\dfrac{10}{100\sqrt2} = $ **$\dfrac{1}{10\sqrt2}$**.
+### The idea
+*Steady state* means: wait very long and look. Need we find $y(t)$? No. The **final value theorem** reads it from $Y(s)$ directly.
 
-**Trap:** Always check the poles first; a pole in the right half or on the $j\omega$ axis (other than one at 0) means no final value.
+```formula
+$$y(\infty) = \lim_{s\to0} s\,Y(s)\qquad\text{(only if } sY(s) \text{ has all its poles on the left)}$$
+```
 
-**Also remember:** $s^2 + s + 100\sqrt2$ has positive coefficients, so its roots are in the left half.
+### This question, step by step
+1. Are we allowed? $s^2 + s + 100\sqrt2$: all signs plus, second order, so both roots are on the left ✓
+2. $sY(s) = \dfrac{10}{s^2+s+100\sqrt2}$
+3. Put $s = 0$: $\dfrac{10}{100\sqrt2} = \dfrac{1}{10\sqrt2}\approx0.071$. Option **(A)**.
+
+### Why not the others
+- **(B) $10\sqrt2$** is the same fraction upside down.
+- **(C)** forgets the 10 on top. **(D)** takes only the last term.
+
+```remember
+$s\to0$ gives the **end**, $s\to\infty$ gives the **start**. Time and $s$ are opposite. Check the poles first: a swinging system has no final value.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2019-13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The output response of a system is denoted as $y(t)$, and its Laplace transform is given by $Y(s) = \dfrac{10}{s(s^2+s+100\sqrt2)}$. The steady state value...'), stem_md = 'The output response of a system is denoted as $y(t)$, and its Laplace transform is given by $Y(s) = \dfrac{10}{s(s^2+s+100\sqrt2)}$. The steady state value of $y(t)$ is
-', solution_md = '**Idea:** Final value $= \lim_{s\to0} sY(s)$ (valid: the poles of $sY$ are in the left half).
+', solution_md = '**Answer: (A) $\dfrac{1}{10\sqrt2}$.**
 
-**Steps:** $\dfrac{10}{100\sqrt2} = $ **$\dfrac{1}{10\sqrt2}$**.
+### The idea
+*Steady state* means: wait very long and look. Need we find $y(t)$? No. The **final value theorem** reads it from $Y(s)$ directly.
 
-**Trap:** Always check the poles first; a pole in the right half or on the $j\omega$ axis (other than one at 0) means no final value.
+```formula
+$$y(\infty) = \lim_{s\to0} s\,Y(s)\qquad\text{(only if } sY(s) \text{ has all its poles on the left)}$$
+```
 
-**Also remember:** $s^2 + s + 100\sqrt2$ has positive coefficients, so its roots are in the left half.
+### This question, step by step
+1. Are we allowed? $s^2 + s + 100\sqrt2$: all signs plus, second order, so both roots are on the left ✓
+2. $sY(s) = \dfrac{10}{s^2+s+100\sqrt2}$
+3. Put $s = 0$: $\dfrac{10}{100\sqrt2} = \dfrac{1}{10\sqrt2}\approx0.071$. Option **(A)**.
+
+### Why not the others
+- **(B) $10\sqrt2$** is the same fraction upside down.
+- **(C)** forgets the 10 on top. **(D)** takes only the last term.
+
+```remember
+$s\to0$ gives the **end**, $s\to\infty$ gives the **start**. Time and $s$ are opposite. Check the poles first: a swinging system has no final value.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28449,23 +28761,55 @@ Output exponents = system exponents + input exponents. Take away the ones in $h(
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The impulse response of an initially relaxed linear system is $e^{-2t}u(t)$. To produce a response of $te^{-2t}u(t)$, the input must be equal to', 'The impulse response of an initially relaxed linear system is $e^{-2t}u(t)$. To produce a response of $te^{-2t}u(t)$, the input must be equal to
-', '**Idea:** $X = Y/H$.
+', '**Answer: (C) $e^{-2t}u(t)$.**
 
-**Steps:** $Y = \dfrac{1}{(s+2)^2}$, $H = \dfrac{1}{s+2}$, so $X = \dfrac{1}{s+2}$: **$e^{-2t}u(t)$**.
+### The idea
+We know the system (its impulse response) and the wished output. We look for the input. In the $s$ world it is a plain division.
 
-**Trap:** None; just remember $te^{-at} \leftrightarrow 1/(s+a)^2$.
+```formula
+$$Y = H\,X\ \Rightarrow\ X = \frac{Y}{H},\qquad e^{-at}\to\frac{1}{s+a},\quad te^{-at}\to\frac{1}{(s+a)^2}$$
+```
 
-**Also remember:** feeding a system its own impulse response gives $t\,h(t)$ for first-order systems.
+### This question, step by step
+1. $Y = \dfrac{1}{(s+2)^2}$, $H = \dfrac{1}{s+2}$
+2. $X = \dfrac{1}{s+2}$, so $x = e^{-2t}u(t)$. Option **(C)**.
+
+### Why not the others
+- **(D)** and **(A)** with $e^{-t}$ would bring a pole at −1 into the output. But the output has only −2.
+- **(B)** the factor $\frac12$ would halve the output.
+
+### The deeper lesson
+The system is fed with **its own** tune. Then the output carries a factor $t$. This is resonance: the same pole twice.
+
+```remember
+**$t$ in the answer = double pole = input and system have the same pole.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1995-1-1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The impulse response of an initially relaxed linear system is $e^{-2t}u(t)$. To produce a response of $te^{-2t}u(t)$, the input must be equal to'), stem_md = 'The impulse response of an initially relaxed linear system is $e^{-2t}u(t)$. To produce a response of $te^{-2t}u(t)$, the input must be equal to
-', solution_md = '**Idea:** $X = Y/H$.
+', solution_md = '**Answer: (C) $e^{-2t}u(t)$.**
 
-**Steps:** $Y = \dfrac{1}{(s+2)^2}$, $H = \dfrac{1}{s+2}$, so $X = \dfrac{1}{s+2}$: **$e^{-2t}u(t)$**.
+### The idea
+We know the system (its impulse response) and the wished output. We look for the input. In the $s$ world it is a plain division.
 
-**Trap:** None; just remember $te^{-at} \leftrightarrow 1/(s+a)^2$.
+```formula
+$$Y = H\,X\ \Rightarrow\ X = \frac{Y}{H},\qquad e^{-at}\to\frac{1}{s+a},\quad te^{-at}\to\frac{1}{(s+a)^2}$$
+```
 
-**Also remember:** feeding a system its own impulse response gives $t\,h(t)$ for first-order systems.
+### This question, step by step
+1. $Y = \dfrac{1}{(s+2)^2}$, $H = \dfrac{1}{s+2}$
+2. $X = \dfrac{1}{s+2}$, so $x = e^{-2t}u(t)$. Option **(C)**.
+
+### Why not the others
+- **(D)** and **(A)** with $e^{-t}$ would bring a pole at −1 into the output. But the output has only −2.
+- **(B)** the factor $\frac12$ would halve the output.
+
+### The deeper lesson
+The system is fed with **its own** tune. Then the output carries a factor $t$. This is resonance: the same pole twice.
+
+```remember
+**$t$ in the answer = double pole = input and system have the same pole.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1995-1-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '1.1', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28491,23 +28835,41 @@ Output exponents = system exponents + input exponents. Take away the ones in $h(
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Laplace transformation of $f(t)$ is $F(s) = \dfrac{\omega}{s^2+\omega^2}$. The final value of $f(t)$ is', 'The Laplace transformation of $f(t)$ is $F(s) = \dfrac{\omega}{s^2+\omega^2}$. The final value of $f(t)$ is
-', '**Idea:** The final value theorem works only if all poles of $sF(s)$ are in the left half plane.
+', '**Answer: (D) none of the above.**
 
-**Steps:** $f(t) = \sin\omega t$ (poles at $\pm j\omega$) keeps oscillating, so it has no final value: **none of the above**.
+### The idea
+Which function is this? $\dfrac{\omega}{s^2+\omega^2}$ is $\sin\omega t$. Where does a sine end? Nowhere. It swings for ever between +1 and −1. It has **no** final value.
 
-**Trap:** Blindly applying $\lim_{s\to0} sF(s) = 0$ gives "zero", which is wrong.
+### This question, step by step
+1. Poles at $\pm j\omega$, on the axis, not on the left. So the final value theorem is **not allowed**.
+2. Not infinity (it stays small), not zero, not one. Option **(D)**.
 
-**Also remember:** same trap with a pole in the right half (e.g. $1/(s(s-1))$, unbounded).
+### Why not the others
+- **(B) zero** is what the theorem gives if used blindly: $\lim\dfrac{s\omega}{s^2+\omega^2} = 0$. The trap. (Zero is its **average**, not its end.)
+- **(C) one** is only the peak. **(A)** it never grows.
+
+```remember
+Final value: poles on the **left** ✓, one single pole at 0 ✓, on the **$j\omega$-axis ✗ swings**, on the right ✗ runs away.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1995-1-3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Laplace transformation of $f(t)$ is $F(s) = \dfrac{\omega}{s^2+\omega^2}$. The final value of $f(t)$ is'), stem_md = 'The Laplace transformation of $f(t)$ is $F(s) = \dfrac{\omega}{s^2+\omega^2}$. The final value of $f(t)$ is
-', solution_md = '**Idea:** The final value theorem works only if all poles of $sF(s)$ are in the left half plane.
+', solution_md = '**Answer: (D) none of the above.**
 
-**Steps:** $f(t) = \sin\omega t$ (poles at $\pm j\omega$) keeps oscillating, so it has no final value: **none of the above**.
+### The idea
+Which function is this? $\dfrac{\omega}{s^2+\omega^2}$ is $\sin\omega t$. Where does a sine end? Nowhere. It swings for ever between +1 and −1. It has **no** final value.
 
-**Trap:** Blindly applying $\lim_{s\to0} sF(s) = 0$ gives "zero", which is wrong.
+### This question, step by step
+1. Poles at $\pm j\omega$, on the axis, not on the left. So the final value theorem is **not allowed**.
+2. Not infinity (it stays small), not zero, not one. Option **(D)**.
 
-**Also remember:** same trap with a pole in the right half (e.g. $1/(s(s-1))$, unbounded).
+### Why not the others
+- **(B) zero** is what the theorem gives if used blindly: $\lim\dfrac{s\omega}{s^2+\omega^2} = 0$. The trap. (Zero is its **average**, not its end.)
+- **(C) one** is only the peak. **(A)** it never grows.
+
+```remember
+Final value: poles on the **left** ✓, one single pole at 0 ✓, on the **$j\omega$-axis ✗ swings**, on the right ✗ runs away.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1995-1-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '1.3', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28686,23 +29048,47 @@ Bottom two or more degrees higher than the top: starts at 0. One degree higher: 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'If the Laplace transform of a signal $y(t)$ is $Y(s) = \dfrac{1}{s(s-1)}$, then its final value is', 'If the Laplace transform of a signal $y(t)$ is $Y(s) = \dfrac{1}{s(s-1)}$, then its final value is
-', '**Idea:** Check poles before using the final value theorem.
+', '**Answer: (D) unbounded.**
 
-**Steps:** Pole at $s = +1$ (right half): $y(t) = e^t - 1$ grows without limit: **unbounded**.
+### The idea
+Before you ask *where does the train stop?*, ask *does it stop at all?* The final value theorem gives you a number in any case, also when the function runs away. So look at the **poles** first.
 
-**Trap:** $\lim_{s\to0} sY = -1$ is a false answer.
+### This question, step by step
+1. Poles: $s = 0$ and $s = +1$. The second is on the **right**: $e^{+t}$ grows for ever.
+2. In time: $\dfrac{1}{s(s-1)} = \dfrac{1}{s-1}-\dfrac1s\to e^t-1$. After 10 s: 22,000.
+3. No final value: **unbounded**. Option **(D)**.
 
-**Also remember:** GATE EC 2007 asked this exact question.
+### Why not the others
+- **(A) −1** is $\lim_{s\to0}\dfrac{1}{s-1}$, the theorem used blindly. The great trap, laid on purpose.
+- **(B)** and **(C)** are guesses.
+
+```remember
+**Poles first, theorem second.** One minus sign inside the bracket $(s-1)$ and the theorem is dead. With $(s+1)$ the answer would be 1.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q98.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-98', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If the Laplace transform of a signal $y(t)$ is $Y(s) = \dfrac{1}{s(s-1)}$, then its final value is'), stem_md = 'If the Laplace transform of a signal $y(t)$ is $Y(s) = \dfrac{1}{s(s-1)}$, then its final value is
-', solution_md = '**Idea:** Check poles before using the final value theorem.
+', solution_md = '**Answer: (D) unbounded.**
 
-**Steps:** Pole at $s = +1$ (right half): $y(t) = e^t - 1$ grows without limit: **unbounded**.
+### The idea
+Before you ask *where does the train stop?*, ask *does it stop at all?* The final value theorem gives you a number in any case, also when the function runs away. So look at the **poles** first.
 
-**Trap:** $\lim_{s\to0} sY = -1$ is a false answer.
+### This question, step by step
+1. Poles: $s = 0$ and $s = +1$. The second is on the **right**: $e^{+t}$ grows for ever.
+2. In time: $\dfrac{1}{s(s-1)} = \dfrac{1}{s-1}-\dfrac1s\to e^t-1$. After 10 s: 22,000.
+3. No final value: **unbounded**. Option **(D)**.
 
-**Also remember:** GATE EC 2007 asked this exact question.
+### Why not the others
+- **(A) −1** is $\lim_{s\to0}\dfrac{1}{s-1}$, the theorem used blindly. The great trap, laid on purpose.
+- **(B)** and **(C)** are guesses.
+
+```remember
+**Poles first, theorem second.** One minus sign inside the bracket $(s-1)$ and the theorem is dead. With $(s+1)$ the answer would be 1.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q98.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-98', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '98', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -30377,23 +30763,51 @@ For $z^2 + a_1z + a_0$: need $|a_0| < 1$ **and** $|a_1| < 1 + a_0$. Here $1 < 1 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The region of convergence of the z-transform of the discrete-time signal $x[n] = 2^nu[n]$ will be', 'The region of convergence of the z-transform of the discrete-time signal $x[n] = 2^nu[n]$ will be
-', '**Idea:** $a^nu[n] \leftrightarrow \dfrac{z}{z - a}$, ROC $|z| > |a|$ (right-sided).
+', '**Answer: (A) $|z| > 2$.**
 
-**Steps:** $a = 2$ → **$|z| > 2$**. (Unit circle excluded → this signal has no DTFT; it grows.)
+### The idea
+The z-transform is an endless sum: $1+\dfrac2z+\left(\dfrac2z\right)^2+\dots$ It has a value only if each term is smaller than the one before. So $\left|\dfrac2z\right|<1$, that is $|z|>2$. All such $z$ together are the **region of convergence**: everything outside a circle of radius 2.
 
-**Trap:** $|z| < 2$ is for the left-sided $-2^nu[-n-1]$.
+```formula
+$$a^nu[n]\leftrightarrow\frac{z}{z-a},\qquad|z|>|a|$$
+```
 
-**Also remember:** ROC never contains a pole.
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B) $|z|<2$** belongs to the other signal, $-2^nu[-n-1]$, which lives in the past. It has the **same** formula. Only the region tells them apart. The great trap.
+- **(C)** and **(D)** are for $\left(\frac12\right)^n$.
+
+```remember
+**Right-sided → outside. Left-sided → inside. Two-sided → ring.** Never a pole inside the region. Here the unit circle is not in it: the signal grows, no Fourier transform.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q5.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The region of convergence of the z-transform of the discrete-time signal $x[n] = 2^nu[n]$ will be'), stem_md = 'The region of convergence of the z-transform of the discrete-time signal $x[n] = 2^nu[n]$ will be
-', solution_md = '**Idea:** $a^nu[n] \leftrightarrow \dfrac{z}{z - a}$, ROC $|z| > |a|$ (right-sided).
+', solution_md = '**Answer: (A) $|z| > 2$.**
 
-**Steps:** $a = 2$ → **$|z| > 2$**. (Unit circle excluded → this signal has no DTFT; it grows.)
+### The idea
+The z-transform is an endless sum: $1+\dfrac2z+\left(\dfrac2z\right)^2+\dots$ It has a value only if each term is smaller than the one before. So $\left|\dfrac2z\right|<1$, that is $|z|>2$. All such $z$ together are the **region of convergence**: everything outside a circle of radius 2.
 
-**Trap:** $|z| < 2$ is for the left-sided $-2^nu[-n-1]$.
+```formula
+$$a^nu[n]\leftrightarrow\frac{z}{z-a},\qquad|z|>|a|$$
+```
 
-**Also remember:** ROC never contains a pole.
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B) $|z|<2$** belongs to the other signal, $-2^nu[-n-1]$, which lives in the past. It has the **same** formula. Only the region tells them apart. The great trap.
+- **(C)** and **(D)** are for $\left(\frac12\right)^n$.
+
+```remember
+**Right-sided → outside. Left-sided → inside. Two-sided → ring.** Never a pole inside the region. Here the unit circle is not in it: the signal grows, no Fourier transform.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q5.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '5', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;

@@ -1586,27 +1586,57 @@ First letter **S** = store (to memory), **L** = load (from memory). HL in the na
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In an 8085 microprocessor, after the execution of XRA A instruction', 'In an 8085 microprocessor, after the execution of XRA A instruction
-', '**Idea:** any number XOR itself is 0.
+', '**Answer: (C) the zero flag is set.**
 
-**Steps:** XRA A gives A = A ⊕ A = 00H. A zero result sets Z = 1; a logic instruction clears CY. So **(C)**.
+### The idea
+XOR asks: *are the two bits different?* Different → 1, same → 0. Now compare A **with itself**. Every bit is the same as itself. So every bit gives 0.
 
-**Trap:** (A) is wrong (CY is cleared, not set); (B) is the result of CMA on 00H; (D) describes a rotate.
+`XRA A`: A ⊕ A = 00H, whatever was in A before. The result is zero, so the zero flag goes up, Z = 1. And all logic instructions of this kind clear the carry, CY = 0.
 
-**Also remember:** XRA A is the shortest way to clear A and the carry together.
+### This question
+Z = 1 → option **(C)**.
 
-**Official key:** APSC''s provisional key gives (D). XRA is an exclusive-OR, not a shift, and every 8085 manual gives A = 00H with Z = 1, so we keep (C). The same question is GATE EE 1995 Q1.20, where the answer is the zero flag. In the exam, know both answers and decide calmly.
+### Why not the others
+- **(A)** the carry is **cleared**, not set.
+- **(B) FFH** would come if every bit were different, for example A with its own complement.
+- **(D)** shifting is done by RLC, RRC, RAL, RAR.
+
+```watchout
+APSC''s provisional key gives (D). An XOR shifts nothing. Every 8085 manual gives A = 00H and Z = 1, and it is GATE 1995 Q1.20 with the zero flag as answer. So the portal keeps (C).
+```
+
+```remember
+`XRA A` = the one-byte way to make **A zero and CY zero**. `ANA A` and `ORA A` leave A as it is and only set the flags.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q84.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'apgcl-2023-84', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In an 8085 microprocessor, after the execution of XRA A instruction'), stem_md = 'In an 8085 microprocessor, after the execution of XRA A instruction
-', solution_md = '**Idea:** any number XOR itself is 0.
+', solution_md = '**Answer: (C) the zero flag is set.**
 
-**Steps:** XRA A gives A = A ⊕ A = 00H. A zero result sets Z = 1; a logic instruction clears CY. So **(C)**.
+### The idea
+XOR asks: *are the two bits different?* Different → 1, same → 0. Now compare A **with itself**. Every bit is the same as itself. So every bit gives 0.
 
-**Trap:** (A) is wrong (CY is cleared, not set); (B) is the result of CMA on 00H; (D) describes a rotate.
+`XRA A`: A ⊕ A = 00H, whatever was in A before. The result is zero, so the zero flag goes up, Z = 1. And all logic instructions of this kind clear the carry, CY = 0.
 
-**Also remember:** XRA A is the shortest way to clear A and the carry together.
+### This question
+Z = 1 → option **(C)**.
 
-**Official key:** APSC''s provisional key gives (D). XRA is an exclusive-OR, not a shift, and every 8085 manual gives A = 00H with Z = 1, so we keep (C). The same question is GATE EE 1995 Q1.20, where the answer is the zero flag. In the exam, know both answers and decide calmly.
+### Why not the others
+- **(A)** the carry is **cleared**, not set.
+- **(B) FFH** would come if every bit were different, for example A with its own complement.
+- **(D)** shifting is done by RLC, RRC, RAL, RAR.
+
+```watchout
+APSC''s provisional key gives (D). An XOR shifts nothing. Every 8085 manual gives A = 00H and Z = 1, and it is GATE 1995 Q1.20 with the zero flag as answer. So the portal keeps (C).
+```
+
+```remember
+`XRA A` = the one-byte way to make **A zero and CY zero**. `ANA A` and `ORA A` leave A as it is and only set the flags.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q84.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'apgcl-2023-84', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '84', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3090,23 +3120,47 @@ Plain line: must be **1**. Line with a bubble: must be **0** (the bubble turns i
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'An input device is interfaced with Intel 8085A microprocessor as memory mapped I/O. The address of the device is 2500H. In order to input data from the...', 'An input device is interfaced with Intel 8085A microprocessor as memory mapped I/O. The address of the device is 2500H. In order to input data from the device to accumulator, the sequence of instructions will be
-', '**Idea:** a memory-mapped device is read like a memory byte: point HL at it, then MOV A, M.
+', '**Answer: (A) LXI H, 2500H; MOV A, M.**
 
-**Steps:** LXI H, 2500H loads the number 2500H into HL. MOV A, M copies the byte at that address (the device) into A. **(A)**
+### The idea
+*Memory mapped* means: the device pretends to be a drawer of the memory. So we read it as we read a drawer. The 8085 needs two steps.
 
-**Trap:** LHLD 2500H loads HL **from** memory at 2500H and 2501H, so HL would not hold 2500H. MOV M, A writes instead of reads.
+1. Tell it **which** drawer: put the address into the pair HL.
+2. Say *bring what is there to A*: `MOV A, M`. Here M means *the place HL points to*.
 
-**Also remember:** IN/OUT are used only for I/O-mapped ports (8-bit addresses).
+### This question, step by step
+- `LXI H, 2500H`: HL = 2500. (LXI = load the number itself.)
+- `MOV A, M`: A ← the byte at 2500, that is the device. Option **(A)**.
+
+### Why not the others
+- **(C) LHLD 2500H** is the great trap. It does not put 2500 into HL. It goes **to** 2500, takes what lies there and in 2501, and puts **that** into HL. As if you wanted a man''s address and brought his luggage.
+- **(B)** and **(D) MOV M, A**: the direction is wrong. This writes from A **out** to the device. Rule: MOV *to*, *from*.
+
+```remember
+**LXI = the number itself. LHLD = what lies at that address.** `MOV A, M` reads, `MOV M, A` writes. Memory mapped: 16-bit address, any memory instruction. I/O mapped: 8-bit address, only IN and OUT.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2008-10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'An input device is interfaced with Intel 8085A microprocessor as memory mapped I/O. The address of the device is 2500H. In order to input data from the...'), stem_md = 'An input device is interfaced with Intel 8085A microprocessor as memory mapped I/O. The address of the device is 2500H. In order to input data from the device to accumulator, the sequence of instructions will be
-', solution_md = '**Idea:** a memory-mapped device is read like a memory byte: point HL at it, then MOV A, M.
+', solution_md = '**Answer: (A) LXI H, 2500H; MOV A, M.**
 
-**Steps:** LXI H, 2500H loads the number 2500H into HL. MOV A, M copies the byte at that address (the device) into A. **(A)**
+### The idea
+*Memory mapped* means: the device pretends to be a drawer of the memory. So we read it as we read a drawer. The 8085 needs two steps.
 
-**Trap:** LHLD 2500H loads HL **from** memory at 2500H and 2501H, so HL would not hold 2500H. MOV M, A writes instead of reads.
+1. Tell it **which** drawer: put the address into the pair HL.
+2. Say *bring what is there to A*: `MOV A, M`. Here M means *the place HL points to*.
 
-**Also remember:** IN/OUT are used only for I/O-mapped ports (8-bit addresses).
+### This question, step by step
+- `LXI H, 2500H`: HL = 2500. (LXI = load the number itself.)
+- `MOV A, M`: A ← the byte at 2500, that is the device. Option **(A)**.
+
+### Why not the others
+- **(C) LHLD 2500H** is the great trap. It does not put 2500 into HL. It goes **to** 2500, takes what lies there and in 2501, and puts **that** into HL. As if you wanted a man''s address and brought his luggage.
+- **(B)** and **(D) MOV M, A**: the direction is wrong. This writes from A **out** to the device. Rule: MOV *to*, *from*.
+
+```remember
+**LXI = the number itself. LHLD = what lies at that address.** `MOV A, M` reads, `MOV M, A` writes. Memory mapped: 16-bit address, any memory instruction. I/O mapped: 8-bit address, only IN and OUT.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2008-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '10', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3423,11 +3477,47 @@ In memory mapping, the devices eat up memory space. The question means the ordin
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which one of the following functions is performed by the 8085 instruction MOV H,C?', 'Which one of the following functions is performed by the 8085 instruction MOV H,C?
-', '**Idea:** MOV destination, source. MOV H,C copies C into H **(B)**; C is unchanged.
+', '**Answer: (B) Moves the contents of C register to H register.**
+
+### The idea
+In 8085 the order is **destination first, source second**. Read `MOV H, C` as you write a sum in class: $H = C$. The left side gets the value of the right side.
+
+### This question
+H ← C. Option **(B)**.
+
+And *move* is not a good word. It is a **copy**. C still has its number afterwards, as a page stays in the book after you have photocopied it.
+
+### Why not the others
+- **(A) H to C** reads from left to right, as in English. The great trap.
+- **(C)** and **(D)** speak of the HL **pair**, 16 bits. One MOV carries only **8 bits**, one register.
+
+```remember
+**MOV to, from.** 1 byte, 4 T-states between registers, 7 if M (memory) is used. No flags change. For the number itself: `MVI H, 25H`. For a pair: `LXI H, 2500H`.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q97.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-97', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following functions is performed by the 8085 instruction MOV H,C?'), stem_md = 'Which one of the following functions is performed by the 8085 instruction MOV H,C?
-', solution_md = '**Idea:** MOV destination, source. MOV H,C copies C into H **(B)**; C is unchanged.
+', solution_md = '**Answer: (B) Moves the contents of C register to H register.**
+
+### The idea
+In 8085 the order is **destination first, source second**. Read `MOV H, C` as you write a sum in class: $H = C$. The left side gets the value of the right side.
+
+### This question
+H ← C. Option **(B)**.
+
+And *move* is not a good word. It is a **copy**. C still has its number afterwards, as a page stays in the book after you have photocopied it.
+
+### Why not the others
+- **(A) H to C** reads from left to right, as in English. The great trap.
+- **(C)** and **(D)** speak of the HL **pair**, 16 bits. One MOV carries only **8 bits**, one register.
+
+```remember
+**MOV to, from.** 1 byte, 4 T-states between registers, 7 if M (memory) is used. No flags change. For the number itself: `MVI H, 25H`. For a pair: `LXI H, 2500H`.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q97.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-97', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '97', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;

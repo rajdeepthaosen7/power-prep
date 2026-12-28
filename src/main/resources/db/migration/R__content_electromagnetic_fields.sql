@@ -2259,23 +2259,53 @@ Charges **at rest** → curl E = 0 (conservative). Magnets: div B = 0. If a ques
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'An electric field is said to be conservative, when', 'An electric field is said to be conservative, when
-', '**Idea used:** conservative = curl-free; solenoidal = divergence-free (see *Gradient, divergence and curl → Conservative and solenoidal fields*).
+', '**Answer: (B) the curl of the field is equal to zero.**
 
-(A) describes a solenoidal field. (C) is Faraday''s law for a time-varying field, which is **not** conservative. (D) is the wave equation.
+### The idea
+Climb a hill and come back to the same stone. The total climb is zero, whichever path you took. Such a field is **conservative**: once round any closed path, the total work is zero. **Curl** tells how much a field pushes you *round and round*. No push round → curl zero.
 
-**Asked before:** GATE EE 1992 Q2.2 (true/false: "In electrostatic field $\nabla \times \vec E = 0$" — true).
+```formula
+$$\oint \vec E\cdot d\vec l = 0\iff\nabla\times\vec E = 0\iff\vec E = -\nabla V$$
+```
 
-**Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
+### This question
+Conservative → curl zero. Option **(B)**.
+
+### Why not the others
+- **(A) divergence zero** is the trap. That is **solenoidal**: no beginning and no end of lines, like the magnetic field.
+- **(C)** is Faraday''s law. A changing magnetic field makes an electric field that goes **round**. This drives the current in a transformer coil. So it is just the **non**-conservative case.
+- **(D)** is the wave equation.
+
+```remember
+**Curl 0 = conservative (irrotational). Divergence 0 = solenoidal.** Static $\vec E$: curl zero. $\vec B$: always divergence zero.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q49.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-49', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'An electric field is said to be conservative, when'), stem_md = 'An electric field is said to be conservative, when
-', solution_md = '**Idea used:** conservative = curl-free; solenoidal = divergence-free (see *Gradient, divergence and curl → Conservative and solenoidal fields*).
+', solution_md = '**Answer: (B) the curl of the field is equal to zero.**
 
-(A) describes a solenoidal field. (C) is Faraday''s law for a time-varying field, which is **not** conservative. (D) is the wave equation.
+### The idea
+Climb a hill and come back to the same stone. The total climb is zero, whichever path you took. Such a field is **conservative**: once round any closed path, the total work is zero. **Curl** tells how much a field pushes you *round and round*. No push round → curl zero.
 
-**Asked before:** GATE EE 1992 Q2.2 (true/false: "In electrostatic field $\nabla \times \vec E = 0$" — true).
+```formula
+$$\oint \vec E\cdot d\vec l = 0\iff\nabla\times\vec E = 0\iff\vec E = -\nabla V$$
+```
 
-**Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
+### This question
+Conservative → curl zero. Option **(B)**.
+
+### Why not the others
+- **(A) divergence zero** is the trap. That is **solenoidal**: no beginning and no end of lines, like the magnetic field.
+- **(C)** is Faraday''s law. A changing magnetic field makes an electric field that goes **round**. This drives the current in a transformer coil. So it is just the **non**-conservative case.
+- **(D)** is the wave equation.
+
+```remember
+**Curl 0 = conservative (irrotational). Divergence 0 = solenoidal.** Static $\vec E$: curl zero. $\vec B$: always divergence zero.
+```
+
+**Asked before (APSC):** APDCL 2023 electrical Q49.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '49', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -2738,27 +2768,59 @@ $\nabla \cdot \vec f = 0$, also a constant
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A unit magnetic pole may be defined as that pole which when placed in vacuum at a distance one metre from a similar and equal pole repels it with a force of', 'A unit magnetic pole may be defined as that pole which when placed in vacuum at a distance one metre from a similar and equal pole repels it with a force of
-', '**Idea used:** Coulomb''s law for magnetic poles, $F = \dfrac{m_1m_2}{4\pi\mu_0 r^2}$ with pole strengths in weber (see *Coulomb''s law and electric field → Coulomb''s law*).
+', '**Answer: (D) $\dfrac{1}{4\pi\mu_0}$ newton.**
 
-Put $m_1 = m_2 = 1$ Wb and $r = 1$ m: $F = \dfrac{1}{4\pi\mu_0}$ N.
+### The idea
+Two magnetic poles push each other as two charges do. In Coulomb''s law put $m$ in place of $Q$ and $\mu_0$ in place of $\varepsilon_0$.
 
-APSC AEGCL 2023 Q88 copied this ESE 2020 question word for word.
+```formula
+$$F = \frac{Q_1Q_2}{4\pi\varepsilon_0r^2}\quad\longrightarrow\quad F = \frac{m_1m_2}{4\pi\mu_0r^2}\qquad(m\text{ in weber})$$
+```
 
-**Answer: (D).** *(Our solution; UPSC and APSC keys not in the dump.)*
+### This question, step by step
+Unit poles, 1 m apart, in vacuum: $F = \dfrac{1\times1}{4\pi\mu_0\times1} = \dfrac{1}{4\pi\mu_0}\approx 63{,}000$ N. Option **(D)**.
 
-**APSC key:** In AEGCL 2023 (Q88) APSC''s provisional key gives (B) $\dfrac{\mu_0}{4\pi}$ N. That is the answer when pole strength is measured in A·m, where $F = \dfrac{\mu_0 m_1m_2}{4\pi r^2}$ (= $10^{-7}$ N for unit poles). With pole strength in weber, as above, the answer is (D). In an APSC paper, mark (B).
+```watchout
+AEGCL 2023 Q88 is this same question, and APSC''s provisional key gives **(B)** $\frac{\mu_0}{4\pi}$. That is right if the pole strength is measured in **A·m**: then $F = \frac{\mu_0m_1m_2}{4\pi r^2} = 10^{-7}$ N. The question does not name the unit. In UPSC mark (D), in an APSC paper mark (B).
+```
+
+### Why not the others
+- **(A)** has no $\mu_0$, so the medium would not matter.
+- **(C)** has a π on the wrong side.
+
+```remember
+Weber → $\mu_0$ **below**. Ampere-metre → $\mu_0$ **above**. $1\ \text{Wb} = \mu_0\times1\ \text{A·m}$.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q88.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ese-2020-32', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A unit magnetic pole may be defined as that pole which when placed in vacuum at a distance one metre from a similar and equal pole repels it with a force of'), stem_md = 'A unit magnetic pole may be defined as that pole which when placed in vacuum at a distance one metre from a similar and equal pole repels it with a force of
-', solution_md = '**Idea used:** Coulomb''s law for magnetic poles, $F = \dfrac{m_1m_2}{4\pi\mu_0 r^2}$ with pole strengths in weber (see *Coulomb''s law and electric field → Coulomb''s law*).
+', solution_md = '**Answer: (D) $\dfrac{1}{4\pi\mu_0}$ newton.**
 
-Put $m_1 = m_2 = 1$ Wb and $r = 1$ m: $F = \dfrac{1}{4\pi\mu_0}$ N.
+### The idea
+Two magnetic poles push each other as two charges do. In Coulomb''s law put $m$ in place of $Q$ and $\mu_0$ in place of $\varepsilon_0$.
 
-APSC AEGCL 2023 Q88 copied this ESE 2020 question word for word.
+```formula
+$$F = \frac{Q_1Q_2}{4\pi\varepsilon_0r^2}\quad\longrightarrow\quad F = \frac{m_1m_2}{4\pi\mu_0r^2}\qquad(m\text{ in weber})$$
+```
 
-**Answer: (D).** *(Our solution; UPSC and APSC keys not in the dump.)*
+### This question, step by step
+Unit poles, 1 m apart, in vacuum: $F = \dfrac{1\times1}{4\pi\mu_0\times1} = \dfrac{1}{4\pi\mu_0}\approx 63{,}000$ N. Option **(D)**.
 
-**APSC key:** In AEGCL 2023 (Q88) APSC''s provisional key gives (B) $\dfrac{\mu_0}{4\pi}$ N. That is the answer when pole strength is measured in A·m, where $F = \dfrac{\mu_0 m_1m_2}{4\pi r^2}$ (= $10^{-7}$ N for unit poles). With pole strength in weber, as above, the answer is (D). In an APSC paper, mark (B).
+```watchout
+AEGCL 2023 Q88 is this same question, and APSC''s provisional key gives **(B)** $\frac{\mu_0}{4\pi}$. That is right if the pole strength is measured in **A·m**: then $F = \frac{\mu_0m_1m_2}{4\pi r^2} = 10^{-7}$ N. The question does not name the unit. In UPSC mark (D), in an APSC paper mark (B).
+```
+
+### Why not the others
+- **(A)** has no $\mu_0$, so the medium would not matter.
+- **(C)** has a π on the wrong side.
+
+```remember
+Weber → $\mu_0$ **below**. Ampere-metre → $\mu_0$ **above**. $1\ \text{Wb} = \mu_0\times1\ \text{A·m}$.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q88.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ese-2020-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2020'), '32', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3549,23 +3611,53 @@ At the centre of a uniform ring: field and force zero (they are arrows), but pot
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following statements holds for the divergence of electric and magnetic flux densities?', 'Which of the following statements holds for the divergence of electric and magnetic flux densities?
-', '**Idea used:** $\nabla \cdot \vec D = \rho_v$ but $\nabla \cdot \vec B = 0$ always (see *Electric flux and Gauss''s law → Gauss''s law*).
+', '**Answer: (D) It is zero for the magnetic flux density.**
 
-There are no magnetic "charges", so $\vec B$ lines always close on themselves, static or time-varying.
+### The idea
+**Divergence** asks: do lines *begin* here? Electric lines begin on a plus charge and end on a minus charge. So where there is charge, $\nabla\cdot\vec D$ is not zero. Magnetic lines have no beginning. Cut a magnet in two, and you get two magnets, never a lone north pole. So the magnetic divergence is always zero.
 
-**Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q17, the same question.
+```formula
+$$\nabla\cdot\vec D = \rho_v,\qquad\nabla\cdot\vec B = 0\ \text{(always)}$$
+```
 
-**Answer: (D).** *(Our solution; GATE 2006 key not in the dump.)*
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(A) both zero** holds only at a place with no charge. The trap.
+- **(C)** turns the two round.
+- **(B)** brings in time. But these two laws are the same for static and for changing fields. Time enters only in the two **curl** laws.
+
+```remember
+**No magnetic charge → $\nabla\cdot\vec B = 0$.** The two divergence laws do not know time, the two curl laws do.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q17.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2006-5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following statements holds for the divergence of electric and magnetic flux densities?'), stem_md = 'Which of the following statements holds for the divergence of electric and magnetic flux densities?
-', solution_md = '**Idea used:** $\nabla \cdot \vec D = \rho_v$ but $\nabla \cdot \vec B = 0$ always (see *Electric flux and Gauss''s law → Gauss''s law*).
+', solution_md = '**Answer: (D) It is zero for the magnetic flux density.**
 
-There are no magnetic "charges", so $\vec B$ lines always close on themselves, static or time-varying.
+### The idea
+**Divergence** asks: do lines *begin* here? Electric lines begin on a plus charge and end on a minus charge. So where there is charge, $\nabla\cdot\vec D$ is not zero. Magnetic lines have no beginning. Cut a magnet in two, and you get two magnets, never a lone north pole. So the magnetic divergence is always zero.
 
-**Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q17, the same question.
+```formula
+$$\nabla\cdot\vec D = \rho_v,\qquad\nabla\cdot\vec B = 0\ \text{(always)}$$
+```
 
-**Answer: (D).** *(Our solution; GATE 2006 key not in the dump.)*
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(A) both zero** holds only at a place with no charge. The trap.
+- **(C)** turns the two round.
+- **(B)** brings in time. But these two laws are the same for static and for changing fields. Time enters only in the two **curl** laws.
+
+```remember
+**No magnetic charge → $\nabla\cdot\vec B = 0$.** The two divergence laws do not know time, the two curl laws do.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q17.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2006-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '5', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -4430,19 +4522,55 @@ Flux depends only on the charge inside. If $R$ appears in the answer, be suspici
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The relation among electric field intensity $E$, voltage applied $V$ and distance $d$ between the plates of a parallel-plate condenser is', 'The relation among electric field intensity $E$, voltage applied $V$ and distance $d$ between the plates of a parallel-plate condenser is
-', '**Idea used:** between parallel plates the field is uniform, so $V = Ed$ (see *Electric potential → Potential and potential difference*).
+', '**Answer: (A) $E = \dfrac{V}{d}$.**
 
-Check the units: E is in V/m, so it must be V divided by a length.
+### The idea
+Think of a hill. The voltage is the **height**, the field is the **steepness**. The same height on a short road is steep, on a long road gentle. Between two flat plates the slope is even everywhere, so steepness = height ÷ length.
 
-**Answer: (A).** *(Our solution; APSC key not yet in the dump.)*
+```formula
+$$E = \frac{V}{d}\qquad\left[\frac{\text{volt}}{\text{metre}}\right]$$
+```
+
+### This question
+Option **(A)**. The unit alone tells it: $E$ is in **V/m**, so volt over metre.
+
+**Example:** 230 V across 1 mm: $230{,}000$ V/m $= 0.23$ kV/mm. Air breaks down at 3 kV/mm.
+
+### Why not the others
+- **(B) $V\times d$** would be in V·m. **(D)** in V·m².
+- **(C) $V/d^2$** is the trap, for we remember $\frac{1}{r^2}$ from the point charge. There the lines spread out. Between plates they run side by side.
+
+```remember
+Plates: $E = V/d$, even. Point charge: $1/r^2$. Line charge: $1/r$. Bigger gap at the same voltage → weaker field.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q89.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-89', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The relation among electric field intensity $E$, voltage applied $V$ and distance $d$ between the plates of a parallel-plate condenser is'), stem_md = 'The relation among electric field intensity $E$, voltage applied $V$ and distance $d$ between the plates of a parallel-plate condenser is
-', solution_md = '**Idea used:** between parallel plates the field is uniform, so $V = Ed$ (see *Electric potential → Potential and potential difference*).
+', solution_md = '**Answer: (A) $E = \dfrac{V}{d}$.**
 
-Check the units: E is in V/m, so it must be V divided by a length.
+### The idea
+Think of a hill. The voltage is the **height**, the field is the **steepness**. The same height on a short road is steep, on a long road gentle. Between two flat plates the slope is even everywhere, so steepness = height ÷ length.
 
-**Answer: (A).** *(Our solution; APSC key not yet in the dump.)*
+```formula
+$$E = \frac{V}{d}\qquad\left[\frac{\text{volt}}{\text{metre}}\right]$$
+```
+
+### This question
+Option **(A)**. The unit alone tells it: $E$ is in **V/m**, so volt over metre.
+
+**Example:** 230 V across 1 mm: $230{,}000$ V/m $= 0.23$ kV/mm. Air breaks down at 3 kV/mm.
+
+### Why not the others
+- **(B) $V\times d$** would be in V·m. **(D)** in V·m².
+- **(C) $V/d^2$** is the trap, for we remember $\frac{1}{r^2}$ from the point charge. There the lines spread out. Between plates they run side by side.
+
+```remember
+Plates: $E = V/d$, even. Point charge: $1/r^2$. Line charge: $1/r$. Bigger gap at the same voltage → weaker field.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q89.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-89', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '89', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;

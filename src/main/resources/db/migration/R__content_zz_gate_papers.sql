@@ -743,20 +743,48 @@ $E$ belongs to the rotor, $V$ to the resultant flux. $\delta$ is the angle betwe
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Neglecting all losses, the developed torque (T) of a d.c. separately excited motor, operating under constant terminal voltage, is related to its output...', 'Neglecting all losses, the developed torque (T) of a d.c. separately excited motor, operating under constant terminal
 voltage, is related to its output power (P) as under
-', '**Idea used:** $P = T\omega$; with no losses (no armature drop) and constant V and flux, the speed is constant.
+', '**Answer: (B) $T \propto P$.**
 
-1. ω constant, so $T \propto P$.
+### The idea
+Power = torque × speed. So if the speed stays the same, power and torque go together. Does the speed stay the same? Separately excited: the flux is constant. Constant voltage. No losses: no drop in the armature. So $E_b = V$ always, and the speed is fixed.
 
-**Answer: (B).**
+```formula
+$$\omega = \frac{V}{K\phi} = \text{constant},\qquad P = T\omega\ \Rightarrow\ T\propto P$$
+```
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) $\sqrt P$** and **(C)** belong to motors whose speed changes with load. For an ideal **series** motor, $T\propto I^2$ and $P = VI$, so $T\propto P^2$.
+- **(D) independent** would be a motor with constant torque and changing speed. Then the voltage must change.
+
+```remember
+Ask first: *is the speed constant?* Separately excited or shunt, no losses: **yes**. Then $T$, $P$ and $I_a$ all go together.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1992-q1.19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Neglecting all losses, the developed torque (T) of a d.c. separately excited motor, operating under constant terminal voltage, is related to its output...'), stem_md = 'Neglecting all losses, the developed torque (T) of a d.c. separately excited motor, operating under constant terminal
 voltage, is related to its output power (P) as under
-', solution_md = '**Idea used:** $P = T\omega$; with no losses (no armature drop) and constant V and flux, the speed is constant.
+', solution_md = '**Answer: (B) $T \propto P$.**
 
-1. ω constant, so $T \propto P$.
+### The idea
+Power = torque × speed. So if the speed stays the same, power and torque go together. Does the speed stay the same? Separately excited: the flux is constant. Constant voltage. No losses: no drop in the armature. So $E_b = V$ always, and the speed is fixed.
 
-**Answer: (B).**
+```formula
+$$\omega = \frac{V}{K\phi} = \text{constant},\qquad P = T\omega\ \Rightarrow\ T\propto P$$
+```
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) $\sqrt P$** and **(C)** belong to motors whose speed changes with load. For an ideal **series** motor, $T\propto I^2$ and $P = VI$, so $T\propto P^2$.
+- **(D) independent** would be a motor with constant torque and changing speed. Then the voltage must change.
+
+```remember
+Ask first: *is the speed constant?* Separately excited or shunt, no losses: **yes**. Then $T$, $P$ and $I_a$ all go together.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1992-q1.19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1992'), '1.19', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -781,24 +809,52 @@ voltage, is related to its output power (P) as under
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The developed electromagnetic force and/or torque in electro-mechanical energy conversion systems act in a direction that tends', 'The developed electromagnetic force and/or torque in electro-mechanical energy conversion systems act in a direction
 that tends
-', '**Idea used:** $F = -\left.\dfrac{\partial W_f}{\partial x}\right|_{\lambda} = +\left.\dfrac{\partial W''_f}{\partial x}\right|_{i}$.
+', '**Answer: (B) to decrease the stored energy at constant flux.**
 
-1. At constant flux, force acts to **decrease the stored energy**.
-2. At constant mmf (current), it acts to **increase the co-energy** (C and D state the opposite).
-3. (A) looks close, but the constant-mmf statement is about co-energy, not stored energy.
+### The idea
+Nature runs downhill. A stretched spring pulls together, for then its energy is less. A magnet pulls iron in, for the gap has the energy, and a smaller gap has less.
 
-**Answer: (B).**
+But this holds when nobody brings new energy from outside: that is **constant flux** (no induced voltage, so nothing comes from the source). If the **current** is held constant, the source feeds in energy, and the words change: then the **co-energy** goes **up**.
+
+```formula
+$$F = -\left.\frac{\partial W}{\partial x}\right|_{\lambda}\qquad F = +\left.\frac{\partial W''}{\partial x}\right|_{i}$$
+```
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A)** is the near one. In a **linear** system energy = co-energy, so it would also be true there. But the general law at constant mmf speaks of **co-energy**.
+- **(C)** and **(D)** have *decrease* at constant mmf: the wrong direction.
+
+```remember
+**Flux constant → energy falls. Current constant → co-energy rises.** Both say: the force acts to make the reluctance smallest.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1992-q1.20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The developed electromagnetic force and/or torque in electro-mechanical energy conversion systems act in a direction that tends'), stem_md = 'The developed electromagnetic force and/or torque in electro-mechanical energy conversion systems act in a direction
 that tends
-', solution_md = '**Idea used:** $F = -\left.\dfrac{\partial W_f}{\partial x}\right|_{\lambda} = +\left.\dfrac{\partial W''_f}{\partial x}\right|_{i}$.
+', solution_md = '**Answer: (B) to decrease the stored energy at constant flux.**
 
-1. At constant flux, force acts to **decrease the stored energy**.
-2. At constant mmf (current), it acts to **increase the co-energy** (C and D state the opposite).
-3. (A) looks close, but the constant-mmf statement is about co-energy, not stored energy.
+### The idea
+Nature runs downhill. A stretched spring pulls together, for then its energy is less. A magnet pulls iron in, for the gap has the energy, and a smaller gap has less.
 
-**Answer: (B).**
+But this holds when nobody brings new energy from outside: that is **constant flux** (no induced voltage, so nothing comes from the source). If the **current** is held constant, the source feeds in energy, and the words change: then the **co-energy** goes **up**.
+
+```formula
+$$F = -\left.\frac{\partial W}{\partial x}\right|_{\lambda}\qquad F = +\left.\frac{\partial W''}{\partial x}\right|_{i}$$
+```
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A)** is the near one. In a **linear** system energy = co-energy, so it would also be true there. But the general law at constant mmf speaks of **co-energy**.
+- **(C)** and **(D)** have *decrease* at constant mmf: the wrong direction.
+
+```remember
+**Flux constant → energy falls. Current constant → co-energy rises.** Both say: the force acts to make the reluctance smallest.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1992-q1.20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1992'), '1.20', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -2406,22 +2462,50 @@ Series L-C at resonance = **wire**. It shorts everything beside it. Look for suc
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Consider a second order system whose state space representation is of the form $\dot X = AX + Bu$. If $x1(t) = x2(t)$, then the system is', 'Consider a second order system whose state space representation is of the form $\dot X = AX + Bu$. If
 $x_1(t) = x_2(t)$, then the system is
-', '**Idea used:** controllable means the input can drive the states to **any** chosen values.
+', '**Answer: (B) uncontrollable.**
 
-1. If $x_1 = x_2$ always, no input can make them different (for example $x_1 = 1$, $x_2 = 0$ cannot be reached).
-2. So the system is **uncontrollable**. Nothing is said about outputs (observability) or about stability.
+### The idea
+*Controllable* means: with a clever input I can bring each state to any value I like, one here, the other there. But if always $x_1 = x_2$, the two are tied together like the two feet in a sack race. I can never bring one to 5 and the other to 0. So I do not control them fully.
 
-**Answer: (B).**
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(C) observable** asks if the **output** tells us the states. No output is given, so nothing can be said.
+- **(D) unstable** asks if it runs away. Two equal states may well come to rest. The trap: *uncontrollable* sounds like a runaway car. Here it means only: not every state can be reached.
+- **(A)** just shown to be wrong.
+
+```formula
+Kalman''s test: $\;\text{rank}[B\ \ AB] = 2$. If $x_1 = x_2$ always, both columns have equal rows: rank 1.
+```
+
+```remember
+**Controllable: input reaches every state. Observable: output shows every state. Stable: comes to rest.** Three different questions.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1993-q6.3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider a second order system whose state space representation is of the form $\dot X = AX + Bu$. If $x1(t) = x2(t)$, then the system is'), stem_md = 'Consider a second order system whose state space representation is of the form $\dot X = AX + Bu$. If
 $x_1(t) = x_2(t)$, then the system is
-', solution_md = '**Idea used:** controllable means the input can drive the states to **any** chosen values.
+', solution_md = '**Answer: (B) uncontrollable.**
 
-1. If $x_1 = x_2$ always, no input can make them different (for example $x_1 = 1$, $x_2 = 0$ cannot be reached).
-2. So the system is **uncontrollable**. Nothing is said about outputs (observability) or about stability.
+### The idea
+*Controllable* means: with a clever input I can bring each state to any value I like, one here, the other there. But if always $x_1 = x_2$, the two are tied together like the two feet in a sack race. I can never bring one to 5 and the other to 0. So I do not control them fully.
 
-**Answer: (B).**
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(C) observable** asks if the **output** tells us the states. No output is given, so nothing can be said.
+- **(D) unstable** asks if it runs away. Two equal states may well come to rest. The trap: *uncontrollable* sounds like a runaway car. Here it means only: not every state can be reached.
+- **(A)** just shown to be wrong.
+
+```formula
+Kalman''s test: $\;\text{rank}[B\ \ AB] = 2$. If $x_1 = x_2$ always, both columns have equal rows: rank 1.
+```
+
+```remember
+**Controllable: input reaches every state. Observable: output shows every state. Stable: comes to rest.** Three different questions.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1993-q6.3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1993'), '6.3', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -2835,23 +2919,53 @@ $2^{10} \approx 1000$, so a 10-bit step is one thousandth of the range: 5 V → 
     VALUES (subj, tid, '$V{RN}$, $V{YN}$ and $V{BN}$ are the instantaneous line to neutral voltages and $iR$, $iY$ and $iB$ are instantaneous line currents in a balanced...', '$V_{RN}$, $V_{YN}$ and $V_{BN}$ are the instantaneous line to neutral voltages and $i_R$, $i_Y$ and $i_B$ are
 instantaneous line currents in a balanced three-phase circuit. The computation
 $V_{RN}(i_Y - i_B) - (V_{YN} - V_{BN})i_R$ will yield a quantity proportional to
-', '**Idea used:** in a balanced RYB system, $(i_Y - i_B)$ is a current of size $\sqrt3 I$ shifted by **90°** from $i_R$; likewise $(V_{YN} - V_{BN})$ is shifted 90° from $V_{RN}$.
+', '**Answer: (C) the reactive power.**
 
-1. Multiplying a voltage by a current shifted 90° gives $VI\cos(90° - \phi) = VI\sin\phi$ on average: a reactive-power term.
-2. Both products in the expression are of this kind and add up (the instantaneous sum is constant in a balanced system), giving $2\sqrt3 \times V_{ph}I\sin\phi$, which is proportional to **Q**. (This is the idea of a varmeter built from cross-connected voltages and currents.)
+### The idea
+In a balanced three-phase system, the **difference** of two phases is always at a right angle to the third. Draw the three arrows at 120°: the line from the tip of B to the tip of Y stands at 90° to R. So $i_Y-i_B$ is a current like $i_R$, but turned by 90° (and $\sqrt3$ times as long).
 
-**Answer: (C).**
+A voltage times a current that is turned by 90° gives $\cos(90°-\phi) = \sin\phi$. And $VI\sin\phi$ is the **reactive** power.
+
+```formula
+$$V_{RN}(i_Y-i_B)-(V_{YN}-V_{BN})i_R\ \propto\ V_{ph}I\sin\phi$$
+```
+
+### This question
+Both products are of this kind and add up. Option **(C)**.
+
+### Why not the others
+- **(A) active power** would be $V_{RN}i_R+V_{YN}i_Y+V_{BN}i_B$: each voltage with **its own** current. Here each stands with the **others**. That is the sign to look for.
+- **(B)** the power factor is a ratio, no product. **(D)** complex power needs two numbers.
+
+```remember
+**Own phase → P. Cross phases → Q.** This is how a varmeter is connected: current coil in R, pressure coil between Y and B, reading $\sqrt3V_{ph}I\sin\phi$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate1993-q6.10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), '$V{RN}$, $V{YN}$ and $V{BN}$ are the instantaneous line to neutral voltages and $iR$, $iY$ and $iB$ are instantaneous line currents in a balanced...'), stem_md = '$V_{RN}$, $V_{YN}$ and $V_{BN}$ are the instantaneous line to neutral voltages and $i_R$, $i_Y$ and $i_B$ are
 instantaneous line currents in a balanced three-phase circuit. The computation
 $V_{RN}(i_Y - i_B) - (V_{YN} - V_{BN})i_R$ will yield a quantity proportional to
-', solution_md = '**Idea used:** in a balanced RYB system, $(i_Y - i_B)$ is a current of size $\sqrt3 I$ shifted by **90°** from $i_R$; likewise $(V_{YN} - V_{BN})$ is shifted 90° from $V_{RN}$.
+', solution_md = '**Answer: (C) the reactive power.**
 
-1. Multiplying a voltage by a current shifted 90° gives $VI\cos(90° - \phi) = VI\sin\phi$ on average: a reactive-power term.
-2. Both products in the expression are of this kind and add up (the instantaneous sum is constant in a balanced system), giving $2\sqrt3 \times V_{ph}I\sin\phi$, which is proportional to **Q**. (This is the idea of a varmeter built from cross-connected voltages and currents.)
+### The idea
+In a balanced three-phase system, the **difference** of two phases is always at a right angle to the third. Draw the three arrows at 120°: the line from the tip of B to the tip of Y stands at 90° to R. So $i_Y-i_B$ is a current like $i_R$, but turned by 90° (and $\sqrt3$ times as long).
 
-**Answer: (C).**
+A voltage times a current that is turned by 90° gives $\cos(90°-\phi) = \sin\phi$. And $VI\sin\phi$ is the **reactive** power.
+
+```formula
+$$V_{RN}(i_Y-i_B)-(V_{YN}-V_{BN})i_R\ \propto\ V_{ph}I\sin\phi$$
+```
+
+### This question
+Both products are of this kind and add up. Option **(C)**.
+
+### Why not the others
+- **(A) active power** would be $V_{RN}i_R+V_{YN}i_Y+V_{BN}i_B$: each voltage with **its own** current. Here each stands with the **others**. That is the sign to look for.
+- **(B)** the power factor is a ratio, no product. **(D)** complex power needs two numbers.
+
+```remember
+**Own phase → P. Cross phases → Q.** This is how a varmeter is connected: current coil in R, pressure coil between Y and B, reading $\sqrt3V_{ph}I\sin\phi$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate1993-q6.10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1993'), '6.10', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -2876,24 +2990,54 @@ $V_{RN}(i_Y - i_B) - (V_{YN} - V_{BN})i_R$ will yield a quantity proportional to
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A CRO screen has ten divisions on the horizontal scale. If a voltage signal $5\sin(314t + 45°)$ is examined with a time base setting of 5 msec/div, the...', 'A CRO screen has ten divisions on the horizontal scale. If a voltage signal $5\sin(314t + 45°)$ is examined with a
 time base setting of 5 msec/div, the number of cycles of signal displayed on the screen will be
-', '**Idea used:** cycles shown = screen time ÷ period.
+', '**Answer: (B) 2.5 cycles.**
 
-1. Screen time $= 10 \times 5 = 50$ ms.
-2. $\omega = 314$, so f = 50 Hz and T = 20 ms.
-3. $50/20 = 2.5$ cycles.
+### The idea
+The screen is a window in time. How many milliseconds does the whole window show? How long is one cycle? Divide.
 
-**Answer: (B).**
+```formula
+$$\text{cycles} = \frac{\text{divisions}\times\text{time per division}}{T},\qquad T = \frac{2\pi}{\omega}$$
+```
+
+### This question, step by step
+1. Window: $10\times5 = 50$ ms.
+2. $\omega = 314\Rightarrow f = 50$ Hz, $T = 20$ ms.
+3. $\dfrac{50}{20} = 2.5$ cycles. Option **(B)**.
+
+### Why not the others
+- **(C) 5** takes a cycle as 10 ms (a half cycle). **(D) 10** thinks of one cycle per division.
+- **(A) 0.5** comes near the count in one or two divisions.
+- The 5 (volt) and the 45° do nothing here. The 45° only shift where the picture begins.
+
+```remember
+**314 → 50 Hz → 20 ms.** One cycle takes 4 divisions at 5 ms/div.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1993-q6.11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A CRO screen has ten divisions on the horizontal scale. If a voltage signal $5\sin(314t + 45°)$ is examined with a time base setting of 5 msec/div, the...'), stem_md = 'A CRO screen has ten divisions on the horizontal scale. If a voltage signal $5\sin(314t + 45°)$ is examined with a
 time base setting of 5 msec/div, the number of cycles of signal displayed on the screen will be
-', solution_md = '**Idea used:** cycles shown = screen time ÷ period.
+', solution_md = '**Answer: (B) 2.5 cycles.**
 
-1. Screen time $= 10 \times 5 = 50$ ms.
-2. $\omega = 314$, so f = 50 Hz and T = 20 ms.
-3. $50/20 = 2.5$ cycles.
+### The idea
+The screen is a window in time. How many milliseconds does the whole window show? How long is one cycle? Divide.
 
-**Answer: (B).**
+```formula
+$$\text{cycles} = \frac{\text{divisions}\times\text{time per division}}{T},\qquad T = \frac{2\pi}{\omega}$$
+```
+
+### This question, step by step
+1. Window: $10\times5 = 50$ ms.
+2. $\omega = 314\Rightarrow f = 50$ Hz, $T = 20$ ms.
+3. $\dfrac{50}{20} = 2.5$ cycles. Option **(B)**.
+
+### Why not the others
+- **(C) 5** takes a cycle as 10 ms (a half cycle). **(D) 10** thinks of one cycle per division.
+- **(A) 0.5** comes near the count in one or two divisions.
+- The 5 (volt) and the 45° do nothing here. The 45° only shift where the picture begins.
+
+```remember
+**314 → 50 Hz → 20 ms.** One cycle takes 4 divisions at 5 ms/div.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1993-q6.11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1993'), '6.11', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -3807,21 +3951,43 @@ $h$ mixes voltage and current → **minus** sign. $Z$ and $Y$ do not mix → pla
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'When a transformer winding suffers a short-circuit, the adjoining turns of the same winding experience', 'When a transformer winding suffers a short-circuit, the adjoining turns of the same winding experience
-', '**Idea used:** parallel conductors with currents in the **same** direction attract; opposite directions repel.
+', '**Answer: (A) an attractive force.**
 
-1. Adjoining turns of one winding carry the same current in the same direction, so they **attract** (the winding is squeezed axially).
-2. The primary and secondary windings carry opposite currents, so they repel each other (radial force).
+### The idea
+Two wires side by side: currents in the **same** direction pull each other, currents in **opposite** directions push each other away. Now look at neighbouring turns of **one** winding. It is one wire going round and round, so the current flows the same way in both. They **attract**.
 
-**Answer: (A).**
+In a short circuit the current is 10 to 20 times the normal, and the force goes with the **square**: 100 to 400 times. The winding is pressed together along its length.
+
+### This question
+Same winding → option **(A)**.
+
+### Why not the others
+- **(B) repulsive** is true between the **primary and the secondary**. Their currents run opposite. They are pushed apart: the outer one outwards, the inner one inwards. This is the trap. Read *same winding*.
+- **(C)** no current, no force. Here there is much.
+
+```remember
+Same direction → attract. Opposite → repel. $F\propto I^2$. One winding: squeezed **axially**. HV against LV: pushed apart **radially**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1994-q1.5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'When a transformer winding suffers a short-circuit, the adjoining turns of the same winding experience'), stem_md = 'When a transformer winding suffers a short-circuit, the adjoining turns of the same winding experience
-', solution_md = '**Idea used:** parallel conductors with currents in the **same** direction attract; opposite directions repel.
+', solution_md = '**Answer: (A) an attractive force.**
 
-1. Adjoining turns of one winding carry the same current in the same direction, so they **attract** (the winding is squeezed axially).
-2. The primary and secondary windings carry opposite currents, so they repel each other (radial force).
+### The idea
+Two wires side by side: currents in the **same** direction pull each other, currents in **opposite** directions push each other away. Now look at neighbouring turns of **one** winding. It is one wire going round and round, so the current flows the same way in both. They **attract**.
 
-**Answer: (A).**
+In a short circuit the current is 10 to 20 times the normal, and the force goes with the **square**: 100 to 400 times. The winding is pressed together along its length.
+
+### This question
+Same winding → option **(A)**.
+
+### Why not the others
+- **(B) repulsive** is true between the **primary and the secondary**. Their currents run opposite. They are pushed apart: the outer one outwards, the inner one inwards. This is the trap. Read *same winding*.
+- **(C)** no current, no force. Here there is much.
+
+```remember
+Same direction → attract. Opposite → repel. $F\propto I^2$. One winding: squeezed **axially**. HV against LV: pushed apart **radially**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q1.5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '1.5', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -5128,20 +5294,56 @@ Skin effect grows with frequency, thickness and permeability. With dc it does no
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'If $f(t)$ is the step-response of a linear time-invariant system, then its impulse response is given by (the paper gave no options; these four are ours)', 'If $f(t)$ is the step-response of a linear time-invariant system, then its impulse response is given by ______
 (the paper gave no options; these four are ours)
-', '**Idea used:** the impulse is the derivative of the step, and an LTI system keeps that relation between outputs.
+', '**Answer: (A) $\dfrac{df(t)}{dt}$.**
 
-1. $h(t) = \dfrac{df(t)}{dt}$.
+### The idea
+How are the two inputs related? A **step** goes from 0 to 1 at one moment. Its slope is zero everywhere, except at that moment, where it is endless: that is the **impulse**. So impulse = slope of the step.
 
-**Answer: (A).**
+A linear, time-invariant system keeps such a relation. Do something to the input, and the same happens to the output. So impulse response = slope of the step response.
+
+```formula
+$$\delta(t) = \frac{du}{dt}\ \Rightarrow\ h(t) = \frac{df}{dt},\qquad f(t) = \int_0^th\,d\tau$$
+```
+
+### This question
+Option **(A)**. **Example:** RC circuit: step response $1-e^{-t}$, slope $e^{-t}$, which is indeed its impulse response ✓
+
+### Why not the others
+- **(B) integral** goes the other way: from impulse to step. The trap.
+- **(C)** says both are the same. **(D)** has no reason.
+
+(The paper gave no options. These four are ours.)
+
+```remember
+**ramp → (slope) → step → (slope) → impulse.** The responses follow the same stairs.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1994-q4.10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'If $f(t)$ is the step-response of a linear time-invariant system, then its impulse response is given by (the paper gave no options; these four are ours)'), stem_md = 'If $f(t)$ is the step-response of a linear time-invariant system, then its impulse response is given by ______
 (the paper gave no options; these four are ours)
-', solution_md = '**Idea used:** the impulse is the derivative of the step, and an LTI system keeps that relation between outputs.
+', solution_md = '**Answer: (A) $\dfrac{df(t)}{dt}$.**
 
-1. $h(t) = \dfrac{df(t)}{dt}$.
+### The idea
+How are the two inputs related? A **step** goes from 0 to 1 at one moment. Its slope is zero everywhere, except at that moment, where it is endless: that is the **impulse**. So impulse = slope of the step.
 
-**Answer: (A).**
+A linear, time-invariant system keeps such a relation. Do something to the input, and the same happens to the output. So impulse response = slope of the step response.
+
+```formula
+$$\delta(t) = \frac{du}{dt}\ \Rightarrow\ h(t) = \frac{df}{dt},\qquad f(t) = \int_0^th\,d\tau$$
+```
+
+### This question
+Option **(A)**. **Example:** RC circuit: step response $1-e^{-t}$, slope $e^{-t}$, which is indeed its impulse response ✓
+
+### Why not the others
+- **(B) integral** goes the other way: from impulse to step. The trap.
+- **(C)** says both are the same. **(D)** has no reason.
+
+(The paper gave no options. These four are ours.)
+
+```remember
+**ramp → (slope) → step → (slope) → impulse.** The responses follow the same stairs.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q4.10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '4.10', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -5202,22 +5404,50 @@ Skin effect grows with frequency, thickness and permeability. With dc it does no
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The light load adjustment is carried out on a single-phase house-service energy meter under power factor conditions. (The paper gave no options; these four...', 'The light load adjustment is carried out on a single-phase house-service energy meter under ______ power factor
 conditions. (The paper gave no options; these four are ours.)
-', '**Idea used:** light load adjustment cancels the friction torque, which matters most at small loads.
+', '**Answer: (C) unity.**
 
-1. It is done at rated voltage, about 5–10% of rated current and **unity** pf.
-2. (The lag (pf) adjustment is the one done at 0.5 pf lagging.)
+### The idea
+An energy meter has a little friction. At big loads nobody notices. At a small load the push is weak, and friction eats a good part: the disc turns too slowly. So the maker adds a tiny extra push (a shading loop) that just cancels the friction. This is the **light load adjustment**.
 
-**Answer: (C).**
+When do we set it? With a small current (5 to 10% of rated) at **unity** power factor. Then the only thing that is wrong is friction. At low power factor another error, that of the phase angle, would mix in.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(B) 0.5 lagging** is the trap. This is used for the **lag** adjustment, which sets the 90° between flux and voltage.
+- **(A) zero**: then the disc should not turn at all. It is a test for creeping and phase.
+- **(D)** is not in use.
+
+(The paper gave no options. These four are ours.)
+
+```remember
+**Full load, unity: brake magnet. Full load, 0.5 lag: lag plate. Light load, unity: friction.** Too much of the last makes the meter **creep** with no load.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1994-q4.13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The light load adjustment is carried out on a single-phase house-service energy meter under power factor conditions. (The paper gave no options; these four...'), stem_md = 'The light load adjustment is carried out on a single-phase house-service energy meter under ______ power factor
 conditions. (The paper gave no options; these four are ours.)
-', solution_md = '**Idea used:** light load adjustment cancels the friction torque, which matters most at small loads.
+', solution_md = '**Answer: (C) unity.**
 
-1. It is done at rated voltage, about 5–10% of rated current and **unity** pf.
-2. (The lag (pf) adjustment is the one done at 0.5 pf lagging.)
+### The idea
+An energy meter has a little friction. At big loads nobody notices. At a small load the push is weak, and friction eats a good part: the disc turns too slowly. So the maker adds a tiny extra push (a shading loop) that just cancels the friction. This is the **light load adjustment**.
 
-**Answer: (C).**
+When do we set it? With a small current (5 to 10% of rated) at **unity** power factor. Then the only thing that is wrong is friction. At low power factor another error, that of the phase angle, would mix in.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(B) 0.5 lagging** is the trap. This is used for the **lag** adjustment, which sets the 90° between flux and voltage.
+- **(A) zero**: then the disc should not turn at all. It is a test for creeping and phase.
+- **(D)** is not in use.
+
+(The paper gave no options. These four are ours.)
+
+```remember
+**Full load, unity: brake magnet. Full load, 0.5 lag: lag plate. Light load, unity: friction.** Too much of the last makes the meter **creep** with no load.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q4.13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '4.13', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -5241,19 +5471,45 @@ conditions. (The paper gave no options; these four are ours.)
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'torque is not provided in an electromagnetic flux meter. (The paper gave no options; these four are ours.)', '______ torque is not provided in an electromagnetic flux meter. (The paper gave no options; these four are ours.)
-', '**Idea used:** a fluxmeter is a ballistic-type moving coil meter.
+', '**Answer: (B) Controlling.**
 
-1. It has very weak (almost no) **controlling** torque, so the pointer stays where the flux change left it; heavy electromagnetic damping is provided.
+### The idea
+A common meter has a spring that pulls the pointer back to zero. A **fluxmeter** is different. We put its search coil into a field and pull it out. For a moment a charge flows and the coil gives a jump. We want the pointer to **stay** where the jump took it, so that we can read the change of flux in peace. A spring would pull it back at once. So the spring is left out.
 
-**Answer: (B).**
+### This question
+No **controlling** torque. Option **(B)**.
+
+### Why not the others
+- **(A) deflecting** torque: without it nothing would move at all.
+- **(C) damping** is very strong here, made by the coil''s own eddy current. It stops the pointer exactly at its place.
+- **(D) electromagnetic** torque is the deflecting one by another name.
+
+(The paper gave no options. These four are ours.)
+
+```remember
+Fluxmeter: **no control, heavy damping**: the reading does not depend on how fast the flux changes. Ballistic galvanometer: small damping, a control torque, and the change must be quick.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1994-q4.14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'torque is not provided in an electromagnetic flux meter. (The paper gave no options; these four are ours.)'), stem_md = '______ torque is not provided in an electromagnetic flux meter. (The paper gave no options; these four are ours.)
-', solution_md = '**Idea used:** a fluxmeter is a ballistic-type moving coil meter.
+', solution_md = '**Answer: (B) Controlling.**
 
-1. It has very weak (almost no) **controlling** torque, so the pointer stays where the flux change left it; heavy electromagnetic damping is provided.
+### The idea
+A common meter has a spring that pulls the pointer back to zero. A **fluxmeter** is different. We put its search coil into a field and pull it out. For a moment a charge flows and the coil gives a jump. We want the pointer to **stay** where the jump took it, so that we can read the change of flux in peace. A spring would pull it back at once. So the spring is left out.
 
-**Answer: (B).**
+### This question
+No **controlling** torque. Option **(B)**.
+
+### Why not the others
+- **(A) deflecting** torque: without it nothing would move at all.
+- **(C) damping** is very strong here, made by the coil''s own eddy current. It stops the pointer exactly at its place.
+- **(D) electromagnetic** torque is the deflecting one by another name.
+
+(The paper gave no options. These four are ours.)
+
+```remember
+Fluxmeter: **no control, heavy damping**: the reading does not depend on how fast the flux changes. Ballistic galvanometer: small damping, a control torque, and the change must be quick.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q4.14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '4.14', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -7113,19 +7369,43 @@ EHV line: insulation → switching surges; conductor size → corona. In the hig
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A Kelvin double bridge is best suited for the measurement of', 'A Kelvin double bridge is best suited for the measurement of
-', '**Idea used:** the second set of ratio arms removes the effect of lead and contact resistance.
+', '**Answer: (C) low resistance.**
 
-1. That matters only when the unknown is very small: Kelvin double bridge is for **low resistance** (below about 1 Ω).
+### The idea
+You want to measure a thick copper bar of 0.001 Ω. But the connecting wire and the contacts have 0.01 Ω, ten times more. A common Wheatstone bridge measures all together, and the result is useless.
 
-**Answer: (C).**
+Kelvin''s trick: a **second pair of ratio arms** (hence *double* bridge) takes the drop of the connecting link and divides it in the same ratio. So the link drops out of the equation.
+
+### This question
+Option **(C)**: below about 1 Ω. Armature windings, bus bars, contacts, shunts.
+
+### Why not the others
+- **(D) high resistance**: Megger, loss of charge. There a few milliohm of wire do not matter at all.
+- **(A)** and **(B)** need AC bridges. The Kelvin bridge runs on DC.
+
+```remember
+**Low: Kelvin** (4 terminals). Medium (1 Ω to 0.1 MΩ): **Wheatstone**. High: **Megger**. Condition: outer ratio = inner ratio, $\dfrac PQ = \dfrac pq$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1995-q1.19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A Kelvin double bridge is best suited for the measurement of'), stem_md = 'A Kelvin double bridge is best suited for the measurement of
-', solution_md = '**Idea used:** the second set of ratio arms removes the effect of lead and contact resistance.
+', solution_md = '**Answer: (C) low resistance.**
 
-1. That matters only when the unknown is very small: Kelvin double bridge is for **low resistance** (below about 1 Ω).
+### The idea
+You want to measure a thick copper bar of 0.001 Ω. But the connecting wire and the contacts have 0.01 Ω, ten times more. A common Wheatstone bridge measures all together, and the result is useless.
 
-**Answer: (C).**
+Kelvin''s trick: a **second pair of ratio arms** (hence *double* bridge) takes the drop of the connecting link and divides it in the same ratio. So the link drops out of the equation.
+
+### This question
+Option **(C)**: below about 1 Ω. Armature windings, bus bars, contacts, shunts.
+
+### Why not the others
+- **(D) high resistance**: Megger, loss of charge. There a few milliohm of wire do not matter at all.
+- **(A)** and **(B)** need AC bridges. The Kelvin bridge runs on DC.
+
+```remember
+**Low: Kelvin** (4 terminals). Medium (1 Ω to 0.1 MΩ): **Wheatstone**. High: **Megger**. Condition: outer ratio = inner ratio, $\dfrac PQ = \dfrac pq$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1995-q1.19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '1.19', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -7150,20 +7430,40 @@ EHV line: insulation → switching surges; conductor size → corona. In the hig
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A certain oscilloscope with 4 cm by 4 cm screen has its own sweep output fed to its input. If the x and y sensitivities are same, the oscilloscope will...', 'A certain oscilloscope with 4 cm by 4 cm screen has its own sweep output fed to its input. If the x and y
 sensitivities are same, the oscilloscope will display a
-', '**Idea used:** the spot''s x position is the sweep (a ramp); its y position is now the same ramp.
+', '**Answer: (B) diagonal line.**
 
-1. y = x at every instant (same sensitivities), so the spot moves along a straight **diagonal line**.
+### The idea
+The sweep is a voltage that rises evenly. It pulls the spot from left to right. Now the **same** voltage is also given to the vertical input. So as the spot goes 1 cm to the right, it also goes 1 cm up. 2 right, 2 up. It walks along the diagonal of the square.
 
-**Answer: (B).**
+### This question
+$y = x$ → option **(B)**.
+
+### Why not the others
+- **(A) triangular wave** is the trap: the sweep **is** a saw-tooth, so one thinks we shall see a saw-tooth. To see it, the x axis would need **another**, slower sweep.
+- **(C) sine** and **(D) circle** need sines.
+
+```remember
+Same signal on x and y, whatever its shape → **straight line at 45°**. Here it is a line in one direction only: the spot flies back dark.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1995-q1.21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A certain oscilloscope with 4 cm by 4 cm screen has its own sweep output fed to its input. If the x and y sensitivities are same, the oscilloscope will...'), stem_md = 'A certain oscilloscope with 4 cm by 4 cm screen has its own sweep output fed to its input. If the x and y
 sensitivities are same, the oscilloscope will display a
-', solution_md = '**Idea used:** the spot''s x position is the sweep (a ramp); its y position is now the same ramp.
+', solution_md = '**Answer: (B) diagonal line.**
 
-1. y = x at every instant (same sensitivities), so the spot moves along a straight **diagonal line**.
+### The idea
+The sweep is a voltage that rises evenly. It pulls the spot from left to right. Now the **same** voltage is also given to the vertical input. So as the spot goes 1 cm to the right, it also goes 1 cm up. 2 right, 2 up. It walks along the diagonal of the square.
 
-**Answer: (B).**
+### This question
+$y = x$ → option **(B)**.
+
+### Why not the others
+- **(A) triangular wave** is the trap: the sweep **is** a saw-tooth, so one thinks we shall see a saw-tooth. To see it, the x axis would need **another**, slower sweep.
+- **(C) sine** and **(D) circle** need sines.
+
+```remember
+Same signal on x and y, whatever its shape → **straight line at 45°**. Here it is a line in one direction only: the spot flies back dark.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1995-q1.21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '1.21', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -7475,20 +7775,54 @@ Sum of eigenvalues = sum of the diagonal (trace). Product = determinant. These t
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The steady state error due to a step input for a type 1 system is (the paper gave no options; these four are ours)', 'The steady state error due to a step input for a type 1 system is ______ (the paper gave no options; these four are
 ours)
-', '**Idea used:** $e_{ss} = \dfrac{1}{1 + K_p}$ for a step, and a type 1 system has one integrator, so $K_p = \infty$.
+', '**Answer: (A) zero.**
 
-1. $e_{ss} = 0$.
+### The idea
+Type 1 means: one integrator in the loop. An integrator is like a tank being filled. As long as there is any error, water flows in, and the output goes on moving. It can stand still only when the error is **zero**. For a step input the system can reach this state.
 
-**Answer: (A).**
+```formula
+$$e_{ss} = \frac{1}{1+K_p},\qquad K_p = \lim_{s\to0}G(s) = \infty\ \Rightarrow\ e_{ss} = 0$$
+```
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B) $\frac{1}{1+K_p}$** is the formula, but with $K_p = \infty$ it is zero. For type 0 it stays a number. The trap.
+- **(C) $\frac{1}{K_v}$** is the error of type 1 for a **ramp**.
+- **(D) infinite**: for a parabola.
+
+(The paper gave no options. These four are ours.)
+
+```remember
+Type 1: **step 0, ramp $\frac{1}{K_v}$, parabola ∞.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1995-q2.2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The steady state error due to a step input for a type 1 system is (the paper gave no options; these four are ours)'), stem_md = 'The steady state error due to a step input for a type 1 system is ______ (the paper gave no options; these four are
 ours)
-', solution_md = '**Idea used:** $e_{ss} = \dfrac{1}{1 + K_p}$ for a step, and a type 1 system has one integrator, so $K_p = \infty$.
+', solution_md = '**Answer: (A) zero.**
 
-1. $e_{ss} = 0$.
+### The idea
+Type 1 means: one integrator in the loop. An integrator is like a tank being filled. As long as there is any error, water flows in, and the output goes on moving. It can stand still only when the error is **zero**. For a step input the system can reach this state.
 
-**Answer: (A).**
+```formula
+$$e_{ss} = \frac{1}{1+K_p},\qquad K_p = \lim_{s\to0}G(s) = \infty\ \Rightarrow\ e_{ss} = 0$$
+```
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B) $\frac{1}{1+K_p}$** is the formula, but with $K_p = \infty$ it is zero. For type 0 it stays a number. The trap.
+- **(C) $\frac{1}{K_v}$** is the error of type 1 for a **ramp**.
+- **(D) infinite**: for a parabola.
+
+(The paper gave no options. These four are ours.)
+
+```remember
+Type 1: **step 0, ramp $\frac{1}{K_v}$, parabola ∞.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1995-q2.2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '2.2', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -7962,22 +8296,48 @@ on the high voltage side will be ______
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The rated load of an underground cable is always its natural load. (The paper gave no options; these four are ours.)', 'The rated load of an underground cable is always ______ its natural load. (The paper gave no options; these four
 are ours.)
-', '**Idea used:** natural load (SIL) $= V^2/Z_c$, and a cable''s surge impedance is very small (about 30–60 Ω, against about 400 Ω for an overhead line).
+', '**Answer: (C) less than.**
 
-1. So a cable''s SIL is very large, far above what its conductor can carry thermally.
-2. A cable therefore always runs **below** its natural load: it generates reactive power (charging) at all loads.
+### The idea
+The *natural load* is $\dfrac{V^2}{Z_0}$. In a cable the core lies very near to the earthed sheath, with a dense insulation between. So $C$ is large, and $Z_0 = \sqrt{L/C}$ is small, about 40 Ω, a tenth of an overhead line. The natural load is then ten times as large.
 
-**Answer: (C).**
+But the cable lies in the ground and cannot get rid of its heat. It can never carry so much. So its rated load is always **below** the natural load.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A) more than** happens with short **overhead** lines, cooled by the wind. The trap.
+- **(B)**, **(D)**: the gap is so large that there is no doubt.
+
+(The paper gave no options. These four are ours.)
+
+```remember
+A cable always works below SIL, so it always **makes** VAR, day and night. The charging current limits AC cables to some 50 to 80 km. Under the sea, longer: DC.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1995-q2.11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The rated load of an underground cable is always its natural load. (The paper gave no options; these four are ours.)'), stem_md = 'The rated load of an underground cable is always ______ its natural load. (The paper gave no options; these four
 are ours.)
-', solution_md = '**Idea used:** natural load (SIL) $= V^2/Z_c$, and a cable''s surge impedance is very small (about 30–60 Ω, against about 400 Ω for an overhead line).
+', solution_md = '**Answer: (C) less than.**
 
-1. So a cable''s SIL is very large, far above what its conductor can carry thermally.
-2. A cable therefore always runs **below** its natural load: it generates reactive power (charging) at all loads.
+### The idea
+The *natural load* is $\dfrac{V^2}{Z_0}$. In a cable the core lies very near to the earthed sheath, with a dense insulation between. So $C$ is large, and $Z_0 = \sqrt{L/C}$ is small, about 40 Ω, a tenth of an overhead line. The natural load is then ten times as large.
 
-**Answer: (C).**
+But the cable lies in the ground and cannot get rid of its heat. It can never carry so much. So its rated load is always **below** the natural load.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A) more than** happens with short **overhead** lines, cooled by the wind. The trap.
+- **(B)**, **(D)**: the gap is so large that there is no doubt.
+
+(The paper gave no options. These four are ours.)
+
+```remember
+A cable always works below SIL, so it always **makes** VAR, day and night. The charging current limits AC cables to some 50 to 80 km. Under the sea, longer: DC.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1995-q2.11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '2.11', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -8050,22 +8410,60 @@ form of this question.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The positive sequence component of the voltage at the point of fault in a power system is zero for a fault. (The paper gave no options; these four are ours.)', 'The positive sequence component of the voltage at the point of fault in a power system is zero for a ______ fault.
 (The paper gave no options; these four are ours.)
-', '**Idea used:** in a solid three-phase fault all three phase voltages at the fault are zero.
+', '**Answer: (D) three phase (symmetrical).**
 
-1. Then every sequence component is zero, including the positive one.
-2. In the unsymmetrical faults, $V_1 \ne 0$ (for example, $V_1 = V_2$ for a line to line fault).
+### The idea
+In a solid three-phase fault all three wires touch: $V_a = V_b = V_c = 0$. The sequence voltages are made out of these three. From three zeros one can only make zeros. So $V_1$ is zero too.
 
-**Answer: (D).**
+In every other fault at least one phase still has voltage, and then some positive sequence remains.
+
+```formula
+$$V_1 = \tfrac13(V_a+aV_b+a^2V_c) = \tfrac13(0+0+0) = 0$$
+```
+
+### This question
+Option **(D)**.
+
+### Why not the others
+At the fault point:
+- **LG:** $V_1 = -(V_2+V_0)$, not zero. The trap: $V_a = 0$, but that is the **sum** $V_1+V_2+V_0$, not $V_1$.
+- **LL:** $V_1 = V_2$
+- **LLG:** $V_1 = V_2 = V_0$
+
+(The paper gave no options. These four are ours.)
+
+```remember
+How much $V_1$ is left tells how bad the fault is for stability: **LLL (0) worst, LLG, LL, LG mildest**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1995-q2.13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The positive sequence component of the voltage at the point of fault in a power system is zero for a fault. (The paper gave no options; these four are ours.)'), stem_md = 'The positive sequence component of the voltage at the point of fault in a power system is zero for a ______ fault.
 (The paper gave no options; these four are ours.)
-', solution_md = '**Idea used:** in a solid three-phase fault all three phase voltages at the fault are zero.
+', solution_md = '**Answer: (D) three phase (symmetrical).**
 
-1. Then every sequence component is zero, including the positive one.
-2. In the unsymmetrical faults, $V_1 \ne 0$ (for example, $V_1 = V_2$ for a line to line fault).
+### The idea
+In a solid three-phase fault all three wires touch: $V_a = V_b = V_c = 0$. The sequence voltages are made out of these three. From three zeros one can only make zeros. So $V_1$ is zero too.
 
-**Answer: (D).**
+In every other fault at least one phase still has voltage, and then some positive sequence remains.
+
+```formula
+$$V_1 = \tfrac13(V_a+aV_b+a^2V_c) = \tfrac13(0+0+0) = 0$$
+```
+
+### This question
+Option **(D)**.
+
+### Why not the others
+At the fault point:
+- **LG:** $V_1 = -(V_2+V_0)$, not zero. The trap: $V_a = 0$, but that is the **sum** $V_1+V_2+V_0$, not $V_1$.
+- **LL:** $V_1 = V_2$
+- **LLG:** $V_1 = V_2 = V_0$
+
+(The paper gave no options. These four are ours.)
+
+```remember
+How much $V_1$ is left tells how bad the fault is for stability: **LLL (0) worst, LLG, LL, LG mildest**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1995-q2.13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '2.13', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -8397,22 +8795,50 @@ With an **inherent** (inborn) sense of direction: the **mho** relay. Option **(C
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Fringing in a capacitance type transducer can be minimized by providing a (the paper gave no options; these four are ours)', 'Fringing in a capacitance type transducer can be minimized by providing a ______ (the paper gave no options; these
 four are ours)
-', '**Idea used:** fringing is the bending of field lines at the plate edges.
+', '**Answer: (A) guard ring.**
 
-1. A **guard ring** at the same potential surrounds the plate, so the field over the measuring plate stays uniform; the bent lines end on the ring.
-2. A larger gap makes fringing worse.
+### The idea
+Between two plates the field lines run straight. But at the **edge** they bulge out, like the crowd at the side of a road. This fringing spoils the simple formula $C = \dfrac{\varepsilon A}{d}$.
 
-**Answer: (A).**
+Trick: put a second ring round the measuring plate, with a tiny gap, at the **same voltage**. Now the bulging happens at the outer edge of the **ring**. Over the measuring plate all lines are straight. And the current of the ring is not measured.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B) larger gap** makes the bulging worse. Fringing is small when the gap is small against the plate.
+- **(C)** other dielectric: the shape of the lines stays about the same.
+- **(D) shunt resistor** has nothing to do with the field.
+
+(The paper gave no options. These four are ours.)
+
+```remember
+**Guard = same voltage, not measured.** The same idea in high-resistance tests (guard terminal of the Megger) and in high-voltage capacitors.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1995-q2.18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Fringing in a capacitance type transducer can be minimized by providing a (the paper gave no options; these four are ours)'), stem_md = 'Fringing in a capacitance type transducer can be minimized by providing a ______ (the paper gave no options; these
 four are ours)
-', solution_md = '**Idea used:** fringing is the bending of field lines at the plate edges.
+', solution_md = '**Answer: (A) guard ring.**
 
-1. A **guard ring** at the same potential surrounds the plate, so the field over the measuring plate stays uniform; the bent lines end on the ring.
-2. A larger gap makes fringing worse.
+### The idea
+Between two plates the field lines run straight. But at the **edge** they bulge out, like the crowd at the side of a road. This fringing spoils the simple formula $C = \dfrac{\varepsilon A}{d}$.
 
-**Answer: (A).**
+Trick: put a second ring round the measuring plate, with a tiny gap, at the **same voltage**. Now the bulging happens at the outer edge of the **ring**. Over the measuring plate all lines are straight. And the current of the ring is not measured.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B) larger gap** makes the bulging worse. Fringing is small when the gap is small against the plate.
+- **(C)** other dielectric: the shape of the lines stays about the same.
+- **(D) shunt resistor** has nothing to do with the field.
+
+(The paper gave no options. These four are ours.)
+
+```remember
+**Guard = same voltage, not measured.** The same idea in high-resistance tests (guard terminal of the Megger) and in high-voltage capacitors.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1995-q2.18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '2.18', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -9819,24 +10245,54 @@ will be
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The energy stored in the magnetic field of a solenoid 30 cm long and 3 cm diameter wound with 1000 turns of wire carrying a current of 10 A is', 'The energy stored in the magnetic field of a solenoid 30 cm long and 3 cm diameter wound with 1000 turns of wire
 carrying a current of 10 A is
-', '**Idea used:** long solenoid $L = \dfrac{\mu_0N^2A}{l}$; energy $W = \tfrac12LI^2$.
+', '**Answer: (B) 0.15 joule.**
 
-1. $A = \pi(0.015)^2 = 7.07\times10^{-4}$ m².
-2. $L = \dfrac{4\pi\times10^{-7} \times 10^6 \times 7.07\times10^{-4}}{0.3} = \dfrac{8.88\times10^{-4}}{0.3} = 2.96$ mH.
-3. $W = \tfrac12 \times 2.96\times10^{-3} \times 100 = 0.148 \approx 0.15$ J.
+### The idea
+Two steps. First how good the coil is at making flux: $L$. Then how much is stored at 10 A. Like water behind a dam: the energy grows with the **square** of the current.
 
-**Answer: (B).**
+```formula
+$$L = \frac{\mu_0N^2A}{l},\qquad W = \tfrac12LI^2$$
+```
+
+### This question, step by step
+1. $A = \pi\times0.015^2 = 7.07\times10^{-4}\ \text{m}^2$
+2. $L = \dfrac{4\pi\times10^{-7}\times10^6\times7.07\times10^{-4}}{0.3} = 2.96$ mH
+3. $W = \tfrac12\times2.96\times10^{-3}\times100 = 0.148$ J. Option **(B)**.
+
+### Why not the others
+- **(A) 0.015 J** forgets to square the 10 A. The trap.
+- **(C) 0.5** is near 0.59, what comes if the diameter is taken for the radius.
+- **(D) 1.15** is no clean slip.
+
+```remember
+**Diameter ÷ 2, cm → m, square the current.** Check by the field: $B = \mu_0NI/l = 0.042$ T, $\frac{B^2}{2\mu_0}\times$ volume $= 0.148$ J ✓
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1996-q1.12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The energy stored in the magnetic field of a solenoid 30 cm long and 3 cm diameter wound with 1000 turns of wire carrying a current of 10 A is'), stem_md = 'The energy stored in the magnetic field of a solenoid 30 cm long and 3 cm diameter wound with 1000 turns of wire
 carrying a current of 10 A is
-', solution_md = '**Idea used:** long solenoid $L = \dfrac{\mu_0N^2A}{l}$; energy $W = \tfrac12LI^2$.
+', solution_md = '**Answer: (B) 0.15 joule.**
 
-1. $A = \pi(0.015)^2 = 7.07\times10^{-4}$ m².
-2. $L = \dfrac{4\pi\times10^{-7} \times 10^6 \times 7.07\times10^{-4}}{0.3} = \dfrac{8.88\times10^{-4}}{0.3} = 2.96$ mH.
-3. $W = \tfrac12 \times 2.96\times10^{-3} \times 100 = 0.148 \approx 0.15$ J.
+### The idea
+Two steps. First how good the coil is at making flux: $L$. Then how much is stored at 10 A. Like water behind a dam: the energy grows with the **square** of the current.
 
-**Answer: (B).**
+```formula
+$$L = \frac{\mu_0N^2A}{l},\qquad W = \tfrac12LI^2$$
+```
+
+### This question, step by step
+1. $A = \pi\times0.015^2 = 7.07\times10^{-4}\ \text{m}^2$
+2. $L = \dfrac{4\pi\times10^{-7}\times10^6\times7.07\times10^{-4}}{0.3} = 2.96$ mH
+3. $W = \tfrac12\times2.96\times10^{-3}\times100 = 0.148$ J. Option **(B)**.
+
+### Why not the others
+- **(A) 0.015 J** forgets to square the 10 A. The trap.
+- **(C) 0.5** is near 0.59, what comes if the diameter is taken for the radius.
+- **(D) 1.15** is no clean slip.
+
+```remember
+**Diameter ÷ 2, cm → m, square the current.** Check by the field: $B = \mu_0NI/l = 0.042$ T, $\frac{B^2}{2\mu_0}\times$ volume $= 0.148$ J ✓
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1996-q1.12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '1.12', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -9860,19 +10316,49 @@ carrying a current of 10 A is
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Auto-transformer is used in transmission and distribution', 'Auto-transformer is used in transmission and distribution
-', '**Idea used:** copper saving of an autotransformer $= 1 - \dfrac{V_2}{V_1}$ (for $V_2 < V_1$): big only when the two voltages are close.
+', '**Answer: (D) when the transformation ratio is small.**
 
-1. So autotransformers are used where the ratio is near 1, e.g. 400/220 kV interconnecting transformers.
+### The idea
+In an autotransformer the two sides share one winding. A part of the power walks straight over the wire, without being transformed. Only the **difference** of the two voltages needs iron and copper. From 400 to 220 kV the difference is small, so the machine is small and cheap. From 11 kV to 400 V nearly all would have to be transformed: no gain.
 
-**Answer: (D).**
+```formula
+$$\text{copper of auto} = \left(1-\frac{V_2}{V_1}\right)\times\text{copper of a two-winding one}$$
+```
+
+### This question
+*Small ratio* here means a ratio near 1. Option **(D)**.
+
+### Why not the others
+- **(B) iron losses** do get less, but this is a result, not the condition for its use. The trap.
+- **(C)** its efficiency is very high, so we do not ignore it.
+- **(A)** has nothing to do with it.
+
+```remember
+**Voltages near each other → auto** (400/220, 220/132 kV, starters, Variac). Price: **no isolation**, so never 11 kV/415 V, and a larger short-circuit current.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1996-q1.14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Auto-transformer is used in transmission and distribution'), stem_md = 'Auto-transformer is used in transmission and distribution
-', solution_md = '**Idea used:** copper saving of an autotransformer $= 1 - \dfrac{V_2}{V_1}$ (for $V_2 < V_1$): big only when the two voltages are close.
+', solution_md = '**Answer: (D) when the transformation ratio is small.**
 
-1. So autotransformers are used where the ratio is near 1, e.g. 400/220 kV interconnecting transformers.
+### The idea
+In an autotransformer the two sides share one winding. A part of the power walks straight over the wire, without being transformed. Only the **difference** of the two voltages needs iron and copper. From 400 to 220 kV the difference is small, so the machine is small and cheap. From 11 kV to 400 V nearly all would have to be transformed: no gain.
 
-**Answer: (D).**
+```formula
+$$\text{copper of auto} = \left(1-\frac{V_2}{V_1}\right)\times\text{copper of a two-winding one}$$
+```
+
+### This question
+*Small ratio* here means a ratio near 1. Option **(D)**.
+
+### Why not the others
+- **(B) iron losses** do get less, but this is a result, not the condition for its use. The trap.
+- **(C)** its efficiency is very high, so we do not ignore it.
+- **(A)** has nothing to do with it.
+
+```remember
+**Voltages near each other → auto** (400/220, 220/132 kV, starters, Variac). Price: **no isolation**, so never 11 kV/415 V, and a larger short-circuit current.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1996-q1.14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '1.14', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -10831,21 +11317,53 @@ di/dt **d**estroys (hot spot, cure: series L). dv/dt only **t**riggers (cure: RC
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'In a 3-phase controlled bridge rectifier, with an increase of overlap angle, the output dc voltage', 'In a 3-phase controlled bridge rectifier, with an increase of overlap angle, the output dc voltage
-', '**Idea used:** during overlap two phases conduct together, and the output follows their average instead of the higher one.
+', '**Answer: (A) decreases.**
 
-1. This cuts a slice off the output voltage: $V_{dc} = 1.35V_L\cos\alpha - \dfrac{3}{\pi}\omega L_sI_d$.
-2. More overlap means a bigger slice: the dc voltage **decreases**.
+### The idea
+In the ideal rectifier the current jumps from one thyristor to the next in no time. In truth the source has some inductance, and an inductance does not allow a jump. So for a short while **both** conduct, the old and the new. This time is the **overlap angle** $\mu$.
 
-**Answer: (A).**
+What is the output in this time? Two phases are tied together, so we get their **average**. It is lower than the new phase alone. A slice of the voltage is lost. Longer overlap → bigger slice.
+
+```formula
+$$V_{dc} = \frac{3\sqrt2V_L}{\pi}\cos\alpha - \frac{3\omega L_s}{\pi}I_d$$
+```
+
+### This question
+More overlap → smaller $V_{dc}$. Option **(A)**.
+
+### Why not the others
+- **(B) increases**: nothing in the overlap adds voltage.
+- **(C) no change** is the ideal case with $L_s = 0$.
+- **(D) load inductance** is the trap. The overlap comes from the **source** inductance. The load inductance only keeps $I_d$ smooth.
+
+```remember
+Overlap grows with $L_s$ and with $I_d$. The loss acts like a resistance $\dfrac{3\omega L_s}{\pi}$, but it burns **no** power. In the inverter mode the overlap eats the safety angle.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1996-q1.32', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In a 3-phase controlled bridge rectifier, with an increase of overlap angle, the output dc voltage'), stem_md = 'In a 3-phase controlled bridge rectifier, with an increase of overlap angle, the output dc voltage
-', solution_md = '**Idea used:** during overlap two phases conduct together, and the output follows their average instead of the higher one.
+', solution_md = '**Answer: (A) decreases.**
 
-1. This cuts a slice off the output voltage: $V_{dc} = 1.35V_L\cos\alpha - \dfrac{3}{\pi}\omega L_sI_d$.
-2. More overlap means a bigger slice: the dc voltage **decreases**.
+### The idea
+In the ideal rectifier the current jumps from one thyristor to the next in no time. In truth the source has some inductance, and an inductance does not allow a jump. So for a short while **both** conduct, the old and the new. This time is the **overlap angle** $\mu$.
 
-**Answer: (A).**
+What is the output in this time? Two phases are tied together, so we get their **average**. It is lower than the new phase alone. A slice of the voltage is lost. Longer overlap → bigger slice.
+
+```formula
+$$V_{dc} = \frac{3\sqrt2V_L}{\pi}\cos\alpha - \frac{3\omega L_s}{\pi}I_d$$
+```
+
+### This question
+More overlap → smaller $V_{dc}$. Option **(A)**.
+
+### Why not the others
+- **(B) increases**: nothing in the overlap adds voltage.
+- **(C) no change** is the ideal case with $L_s = 0$.
+- **(D) load inductance** is the trap. The overlap comes from the **source** inductance. The load inductance only keeps $I_d$ smooth.
+
+```remember
+Overlap grows with $L_s$ and with $I_d$. The loss acts like a resistance $\dfrac{3\omega L_s}{\pi}$, but it burns **no** power. In the inverter mode the overlap eats the safety angle.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1996-q1.32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '1.32', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -11006,21 +11524,51 @@ Air blast ↔ current chopping ↔ **resistance switching**. (Vacuum breakers al
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'For a 500 Hz frequency excitation, a 50 km long power line will be modelled as', 'For a 500 Hz frequency excitation, a 50 km long power line will be modelled as
-', '**Idea used:** "short" or "long" is the length compared with the wavelength.
+', '**Answer: (C) long line.**
 
-1. At 500 Hz, $\lambda = 3\times10^5/500 = 600$ km; 50 km is $1/12$ of λ.
-2. At 50 Hz the same fraction is 500 km, which is a **long line** (above about 250 km).
+### The idea
+*Long* is not a matter of kilometres alone. We must compare with the **wavelength**. At 50 Hz a wave is 6000 km long, and a line of 50 km is a tiny part of it. But at 500 Hz the wave is only 600 km long.
 
-**Answer: (C).**
+```formula
+$$\lambda = \frac{3\times10^5\ \text{km/s}}{f}$$
+```
+
+### This question, step by step
+1. $\lambda = \dfrac{3\times10^5}{500} = 600$ km.
+2. $\dfrac{50}{600} = \dfrac{1}{12}$ of a wave.
+3. The same part at 50 Hz would be 500 km. That is far above 250 km: a **long** line. Option **(C)**.
+
+### Why not the others
+- **(A) short line** is the great trap: *50 km, below 80 km*. These limits are made for 50 Hz.
+- **(B)** the scaled length would have to be 80 to 250 km. **(D)** all needed data is there.
+
+```remember
+Quick way: **length × (f/50)** and use the usual limits 80 and 250 km. Here $50\times10 = 500$ km.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1996-q1.37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For a 500 Hz frequency excitation, a 50 km long power line will be modelled as'), stem_md = 'For a 500 Hz frequency excitation, a 50 km long power line will be modelled as
-', solution_md = '**Idea used:** "short" or "long" is the length compared with the wavelength.
+', solution_md = '**Answer: (C) long line.**
 
-1. At 500 Hz, $\lambda = 3\times10^5/500 = 600$ km; 50 km is $1/12$ of λ.
-2. At 50 Hz the same fraction is 500 km, which is a **long line** (above about 250 km).
+### The idea
+*Long* is not a matter of kilometres alone. We must compare with the **wavelength**. At 50 Hz a wave is 6000 km long, and a line of 50 km is a tiny part of it. But at 500 Hz the wave is only 600 km long.
 
-**Answer: (C).**
+```formula
+$$\lambda = \frac{3\times10^5\ \text{km/s}}{f}$$
+```
+
+### This question, step by step
+1. $\lambda = \dfrac{3\times10^5}{500} = 600$ km.
+2. $\dfrac{50}{600} = \dfrac{1}{12}$ of a wave.
+3. The same part at 50 Hz would be 500 km. That is far above 250 km: a **long** line. Option **(C)**.
+
+### Why not the others
+- **(A) short line** is the great trap: *50 km, below 80 km*. These limits are made for 50 Hz.
+- **(B)** the scaled length would have to be 80 to 250 km. **(D)** all needed data is there.
+
+```remember
+Quick way: **length × (f/50)** and use the usual limits 80 and 250 km. Here $50\times10 = 500$ km.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1996-q1.37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '1.37', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -11044,21 +11592,51 @@ Air blast ↔ current chopping ↔ **resistance switching**. (Vacuum breakers al
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'For an unbalanced fault, with paths for zero sequence currents, at the point of fault', 'For an unbalanced fault, with paths for zero sequence currents, at the point of fault
-', '**Idea used:** the fault is the only "source" of negative and zero sequence voltage (generators make only positive sequence).
+', '**Answer: (B) the negative and zero sequence voltages are maximum.**
 
-1. So these voltages are largest at the fault and fall to zero towards the generator neutrals.
-2. (The positive sequence voltage is the other way round: lowest at the fault.)
+### The idea
+A generator makes only **positive** sequence voltage. So where do negative and zero sequence come from? From the **fault**. The fault acts like a lamp. It is brightest at the lamp, and weaker the farther you go towards the generator.
 
-**Answer: (B).**
+Why weaker? Going from the fault to the neutral, the sequence current drops its voltage step by step in the impedances. At the neutral nothing is left.
+
+```formula
+$$V_2 = -I_2Z_2,\qquad V_0 = -I_0Z_0\qquad\text{(full } Z \text{ up to the fault → largest there)}$$
+```
+
+### This question
+Both largest **at** the fault. Option **(B)**.
+
+### Why not the others
+- **(A)** is true for the **positive** sequence, not for these two. $V_1$ is full at the generator and lowest at the fault. This is the trap.
+- **(C)** and **(D)** treat the two differently, but both come from the same source, the fault. The question itself says that there is a path for the zero sequence.
+
+```remember
+Walk from the generator to the fault: **$V_1$ goes down, $V_2$ and $V_0$ go up.** Relays use this: a big $V_0$ tells that the fault is near.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1996-q1.38', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For an unbalanced fault, with paths for zero sequence currents, at the point of fault'), stem_md = 'For an unbalanced fault, with paths for zero sequence currents, at the point of fault
-', solution_md = '**Idea used:** the fault is the only "source" of negative and zero sequence voltage (generators make only positive sequence).
+', solution_md = '**Answer: (B) the negative and zero sequence voltages are maximum.**
 
-1. So these voltages are largest at the fault and fall to zero towards the generator neutrals.
-2. (The positive sequence voltage is the other way round: lowest at the fault.)
+### The idea
+A generator makes only **positive** sequence voltage. So where do negative and zero sequence come from? From the **fault**. The fault acts like a lamp. It is brightest at the lamp, and weaker the farther you go towards the generator.
 
-**Answer: (B).**
+Why weaker? Going from the fault to the neutral, the sequence current drops its voltage step by step in the impedances. At the neutral nothing is left.
+
+```formula
+$$V_2 = -I_2Z_2,\qquad V_0 = -I_0Z_0\qquad\text{(full } Z \text{ up to the fault → largest there)}$$
+```
+
+### This question
+Both largest **at** the fault. Option **(B)**.
+
+### Why not the others
+- **(A)** is true for the **positive** sequence, not for these two. $V_1$ is full at the generator and lowest at the fault. This is the trap.
+- **(C)** and **(D)** treat the two differently, but both come from the same source, the fault. The question itself says that there is a path for the zero sequence.
+
+```remember
+Walk from the generator to the fault: **$V_1$ goes down, $V_2$ and $V_0$ go up.** Relays use this: a big $V_0$ tells that the fault is near.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1996-q1.38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '1.38', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -11184,21 +11762,45 @@ Do it on the line side: setting × CT primary, then fault ÷ that. PSM is a pure
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'An advantage of a permanent magnet moving coil instrument is that it', 'An advantage of a permanent magnet moving coil instrument is that it
-', '**Idea used:** the strong permanent magnet gives a large deflecting torque from a light coil.
+', '**Answer: (B) has high (torque/weight of the moving parts) ratio.**
 
-1. High torque/weight means friction errors are small and the reading is accurate.
-2. PMMC works on dc only (D is wrong), and no instrument is completely free of friction.
+### The idea
+A meter''s pointer must first win against the friction in its bearings. If the push is strong and the moving part is light, friction hardly matters. So we want **big torque, small weight**.
 
-**Answer: (B).**
+In a PMMC the strong magnet is **fixed** to the case. Only a light coil on an aluminium frame moves. So the push is big and the moving weight is small.
+
+### This question
+High torque/weight → option **(B)**.
+
+### Why not the others
+- **(C) low ratio** is the opposite, a fault.
+- **(A) free from friction** goes too far. Friction is small in effect, never nothing. Beware of words like *free from*.
+- **(D) a.c. and d.c.**: on AC the pointer stays at zero. DC only.
+
+```remember
+PMMC, good: accurate, even scale, high torque/weight, eddy damping, not disturbed by stray fields. Bad: **DC only**, costly, the magnet ages.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1996-q1.40', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An advantage of a permanent magnet moving coil instrument is that it'), stem_md = 'An advantage of a permanent magnet moving coil instrument is that it
-', solution_md = '**Idea used:** the strong permanent magnet gives a large deflecting torque from a light coil.
+', solution_md = '**Answer: (B) has high (torque/weight of the moving parts) ratio.**
 
-1. High torque/weight means friction errors are small and the reading is accurate.
-2. PMMC works on dc only (D is wrong), and no instrument is completely free of friction.
+### The idea
+A meter''s pointer must first win against the friction in its bearings. If the push is strong and the moving part is light, friction hardly matters. So we want **big torque, small weight**.
 
-**Answer: (B).**
+In a PMMC the strong magnet is **fixed** to the case. Only a light coil on an aluminium frame moves. So the push is big and the moving weight is small.
+
+### This question
+High torque/weight → option **(B)**.
+
+### Why not the others
+- **(C) low ratio** is the opposite, a fault.
+- **(A) free from friction** goes too far. Friction is small in effect, never nothing. Beware of words like *free from*.
+- **(D) a.c. and d.c.**: on AC the pointer stays at zero. DC only.
+
+```remember
+PMMC, good: accurate, even scale, high torque/weight, eddy damping, not disturbed by stray fields. Bad: **DC only**, costly, the magnet ages.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1996-q1.40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '1.40', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -11222,19 +11824,47 @@ Do it on the line side: setting × CT primary, then fault ÷ that. PSM is a pure
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'For a given frequency, the deflecting torque of an induction ammeter is directly proportional to', 'For a given frequency, the deflecting torque of an induction ammeter is directly proportional to
-', '**Idea used:** induction torque ∝ $\phi_1\phi_2\sin\beta$, and in an ammeter both fluxes come from the same current.
+', '**Answer: (A) current².**
 
-1. So torque ∝ $I \times I = I^2$ (scale is not uniform).
+### The idea
+In an induction meter the disc is pushed by **two** fluxes that work on each other. In a wattmeter one flux comes from the current and one from the voltage. But an **ammeter** has only the current to feed. So the same current makes **both** fluxes. Double the current: both fluxes double, and the push becomes $2\times2 = 4$ times.
 
-**Answer: (A).**
+```formula
+$$T_d\propto f\,\phi_1\phi_2\sin\beta,\qquad\phi_1\propto I,\ \phi_2\propto I\ \Rightarrow\ T_d\propto I^2$$
+```
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(D) current** is true for PMMC, where one field is a fixed magnet. The usual trap.
+- **(B) current³** would need three fluxes. **(C)** has no reason.
+
+```remember
+Own current makes both sides → **square law**, crowded scale at the start. Induction meters work on **AC only**, and the torque depends on the frequency: hence *for a given frequency*.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1996-q1.42', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For a given frequency, the deflecting torque of an induction ammeter is directly proportional to'), stem_md = 'For a given frequency, the deflecting torque of an induction ammeter is directly proportional to
-', solution_md = '**Idea used:** induction torque ∝ $\phi_1\phi_2\sin\beta$, and in an ammeter both fluxes come from the same current.
+', solution_md = '**Answer: (A) current².**
 
-1. So torque ∝ $I \times I = I^2$ (scale is not uniform).
+### The idea
+In an induction meter the disc is pushed by **two** fluxes that work on each other. In a wattmeter one flux comes from the current and one from the voltage. But an **ammeter** has only the current to feed. So the same current makes **both** fluxes. Double the current: both fluxes double, and the push becomes $2\times2 = 4$ times.
 
-**Answer: (A).**
+```formula
+$$T_d\propto f\,\phi_1\phi_2\sin\beta,\qquad\phi_1\propto I,\ \phi_2\propto I\ \Rightarrow\ T_d\propto I^2$$
+```
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(D) current** is true for PMMC, where one field is a fixed magnet. The usual trap.
+- **(B) current³** would need three fluxes. **(C)** has no reason.
+
+```remember
+Own current makes both sides → **square law**, crowded scale at the start. Induction meters work on **AC only**, and the torque depends on the frequency: hence *for a given frequency*.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1996-q1.42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '1.42', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -11258,21 +11888,51 @@ Do it on the line side: setting × CT primary, then fault ÷ that. PSM is a pure
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The scale of a voltmeter is uniform. Its type is', 'The scale of a voltmeter is uniform. Its type is
-', '**Idea used:** a scale is uniform when the torque is proportional to the quantity itself (not its square).
+', '**Answer: (C) moving coil permanent magnet.**
 
-1. PMMC: torque $= BINA \propto I$, so the scale is uniform.
-2. Moving iron, induction and dynamometer instruments have torque ∝ $I^2$ (cramped at the start).
+### The idea
+On an even scale the marks for 10, 20, 30 V stand at equal distances. So the needle''s turn must grow exactly in step with the voltage. This needs a push that goes with $I$, not with $I^2$. Only a **fixed magnet** gives that: the field is always there, and the current comes in only once.
 
-**Answer: (C).**
+```formula
+PMMC: $\;\theta\propto I$ (even). Others: $\;\theta\propto I^2$ (marks crowded near zero).
+```
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A) moving iron** and **(B) induction**: the current makes both sides of the push, so the square.
+- **(D) moving coil dynamometer** is the trap because of the words *moving coil*. Its field comes from another coil with the same current: the square again.
+
+```remember
+**Permanent magnet = even scale.** A dynamometer is even only as a wattmeter.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q13 and Q33 ask the same.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1996-q1.43', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The scale of a voltmeter is uniform. Its type is'), stem_md = 'The scale of a voltmeter is uniform. Its type is
-', solution_md = '**Idea used:** a scale is uniform when the torque is proportional to the quantity itself (not its square).
+', solution_md = '**Answer: (C) moving coil permanent magnet.**
 
-1. PMMC: torque $= BINA \propto I$, so the scale is uniform.
-2. Moving iron, induction and dynamometer instruments have torque ∝ $I^2$ (cramped at the start).
+### The idea
+On an even scale the marks for 10, 20, 30 V stand at equal distances. So the needle''s turn must grow exactly in step with the voltage. This needs a push that goes with $I$, not with $I^2$. Only a **fixed magnet** gives that: the field is always there, and the current comes in only once.
 
-**Answer: (C).**
+```formula
+PMMC: $\;\theta\propto I$ (even). Others: $\;\theta\propto I^2$ (marks crowded near zero).
+```
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A) moving iron** and **(B) induction**: the current makes both sides of the push, so the square.
+- **(D) moving coil dynamometer** is the trap because of the words *moving coil*. Its field comes from another coil with the same current: the square again.
+
+```remember
+**Permanent magnet = even scale.** A dynamometer is even only as a wattmeter.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q13 and Q33 ask the same.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1996-q1.43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '1.43', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -12515,21 +13175,45 @@ So option **(B)**.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A transfer instrument employed in the standardization of a polar type a.c. potentiometer is', 'A transfer instrument employed in the standardization of a polar type a.c. potentiometer is
-', '**Idea used:** a transfer instrument reads the same on dc and ac (rms), so it can carry a dc calibration over to ac.
+', '**Answer: (C) a dynamometer instrument.**
 
-1. In a polar (Drysdale) ac potentiometer, a precision **electrodynamometer** ammeter is set to the same reading on dc (against a standard cell) and then on ac.
-2. A moving coil (PMMC) instrument cannot read ac at all (D).
+### The idea
+Our exact standard is a DC thing, the **standard cell**. There is no standard cell for AC. So how can we set an AC potentiometer right? We need a messenger who speaks both languages: a meter that shows the **same** reading for DC and for the same rms value of AC. Set it with DC against the standard cell, note the pointer, then change to AC and bring the pointer to the same mark. Such a meter is a **transfer instrument**.
 
-**Answer: (C).**
+The **electrodynamometer** is one: both its coils are fed by the current, so AC and DC push it alike, and it is exact.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(D) moving coil** (PMMC) shows zero on AC.
+- **(A) electrostatic** also reads both, but it is a **voltmeter** for high voltages with a very weak torque. Here we need to compare a current of some 50 mA.
+- **(B) thermal** reads both too, a real rival, but it is slow and easily burnt. The usual one in the Drysdale potentiometer is the dynamometer.
+
+```remember
+**Transfer instrument → electrodynamometer.** Polar type (Drysdale): size and angle. Coordinate type (Gall): two parts at 90°.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1997-q1.6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A transfer instrument employed in the standardization of a polar type a.c. potentiometer is'), stem_md = 'A transfer instrument employed in the standardization of a polar type a.c. potentiometer is
-', solution_md = '**Idea used:** a transfer instrument reads the same on dc and ac (rms), so it can carry a dc calibration over to ac.
+', solution_md = '**Answer: (C) a dynamometer instrument.**
 
-1. In a polar (Drysdale) ac potentiometer, a precision **electrodynamometer** ammeter is set to the same reading on dc (against a standard cell) and then on ac.
-2. A moving coil (PMMC) instrument cannot read ac at all (D).
+### The idea
+Our exact standard is a DC thing, the **standard cell**. There is no standard cell for AC. So how can we set an AC potentiometer right? We need a messenger who speaks both languages: a meter that shows the **same** reading for DC and for the same rms value of AC. Set it with DC against the standard cell, note the pointer, then change to AC and bring the pointer to the same mark. Such a meter is a **transfer instrument**.
 
-**Answer: (C).**
+The **electrodynamometer** is one: both its coils are fed by the current, so AC and DC push it alike, and it is exact.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(D) moving coil** (PMMC) shows zero on AC.
+- **(A) electrostatic** also reads both, but it is a **voltmeter** for high voltages with a very weak torque. Here we need to compare a current of some 50 mA.
+- **(B) thermal** reads both too, a real rival, but it is slow and easily burnt. The usual one in the Drysdale potentiometer is the dynamometer.
+
+```remember
+**Transfer instrument → electrodynamometer.** Polar type (Drysdale): size and angle. Coordinate type (Gall): two parts at 90°.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1997-q1.6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '1.6', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -12553,21 +13237,45 @@ So option **(B)**.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The primary current in a current transformer is dictated by', 'The primary current in a current transformer is dictated by
-', '**Idea used:** the CT primary is in **series** with the line.
+', '**Answer: (C) the load current.**
 
-1. So its current is whatever the load draws; the CT''s own burden has almost no effect on it.
-2. (This is the opposite of an ordinary transformer, where the secondary load decides the primary current.)
+### The idea
+In a common transformer the primary hangs **across** the mains, and the secondary load decides how much current is drawn. In a **current transformer** the primary is a thick bar **in series** with the line. The factory behind draws 400 A, so 400 A flow through the bar, whether the CT likes it or not. The little ammeter on the secondary has no say.
 
-**Answer: (C).**
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A) secondary burden** is the trap: in every other transformer this would be right. Here it only touches the error a little.
+- **(B) the core** decides about errors and saturation, not about the current.
+
+### The dangerous child of this fact
+Open the secondary while the line is loaded. The 400 A still flow, and nothing on the secondary works against them. All of it now magnetises the core: a huge flux, a very high voltage at the open ends, a hot core.
+
+```remember
+CT: **series, primary is boss**. PT: parallel, like a common transformer. **Never open a CT secondary, short it first.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1997-q1.8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The primary current in a current transformer is dictated by'), stem_md = 'The primary current in a current transformer is dictated by
-', solution_md = '**Idea used:** the CT primary is in **series** with the line.
+', solution_md = '**Answer: (C) the load current.**
 
-1. So its current is whatever the load draws; the CT''s own burden has almost no effect on it.
-2. (This is the opposite of an ordinary transformer, where the secondary load decides the primary current.)
+### The idea
+In a common transformer the primary hangs **across** the mains, and the secondary load decides how much current is drawn. In a **current transformer** the primary is a thick bar **in series** with the line. The factory behind draws 400 A, so 400 A flow through the bar, whether the CT likes it or not. The little ammeter on the secondary has no say.
 
-**Answer: (C).**
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A) secondary burden** is the trap: in every other transformer this would be right. Here it only touches the error a little.
+- **(B) the core** decides about errors and saturation, not about the current.
+
+### The dangerous child of this fact
+Open the secondary while the line is loaded. The 400 A still flow, and nothing on the secondary works against them. All of it now magnetises the core: a huge flux, a very high voltage at the open ends, a hot core.
+
+```remember
+CT: **series, primary is boss**. PT: parallel, like a common transformer. **Never open a CT secondary, short it first.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1997-q1.8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '1.8', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -12921,21 +13629,49 @@ $E = GH$. $H$ in seconds, $G$ in MVA, $E$ in MJ. No other data is needed.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The use of high-speed circuit-breakers', 'The use of high-speed circuit-breakers
-', '**Idea used:** equal area criterion: the sooner the fault is cleared, the smaller the accelerating area.
+', '**Answer: (B) improves system stability.**
 
-1. Faster clearing keeps the rotor angle below the critical clearing angle, so the system stays in step: **stability improves**.
-2. The breaker does not change the fault current itself (A, D).
+### The idea
+During a fault the generator cannot send its power out, but the turbine goes on pushing. The rotor runs faster and faster. Every hundredth of a second counts. The sooner the breaker cuts the fault out, the less speed the rotor has gained, and the easier it swings back.
 
-**Answer: (B).**
+```formula
+Equal area: early clearing → small **accelerating** area → enough **decelerating** area is left → stays in step.
+```
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) reduces the short circuit current**: no. The current is set by voltage and reactance. The breaker only shortens its **time**. The trap.
+- **(D)** nor does it increase it.
+- **(C)** is the opposite.
+
+```remember
+**Clear before the critical clearing time.** Modern breakers: 2 cycles, 40 ms. Fast clearing also saves the wires: the heat goes with $I^2t$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1997-q1.24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The use of high-speed circuit-breakers'), stem_md = 'The use of high-speed circuit-breakers
-', solution_md = '**Idea used:** equal area criterion: the sooner the fault is cleared, the smaller the accelerating area.
+', solution_md = '**Answer: (B) improves system stability.**
 
-1. Faster clearing keeps the rotor angle below the critical clearing angle, so the system stays in step: **stability improves**.
-2. The breaker does not change the fault current itself (A, D).
+### The idea
+During a fault the generator cannot send its power out, but the turbine goes on pushing. The rotor runs faster and faster. Every hundredth of a second counts. The sooner the breaker cuts the fault out, the less speed the rotor has gained, and the easier it swings back.
 
-**Answer: (B).**
+```formula
+Equal area: early clearing → small **accelerating** area → enough **decelerating** area is left → stays in step.
+```
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) reduces the short circuit current**: no. The current is set by voltage and reactance. The breaker only shortens its **time**. The trap.
+- **(D)** nor does it increase it.
+- **(C)** is the opposite.
+
+```remember
+**Clear before the critical clearing time.** Modern breakers: 2 cycles, 40 ms. Fast clearing also saves the wires: the heat goes with $I^2t$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1997-q1.24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '1.24', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -14535,21 +15271,49 @@ Best possible efficiency of an induction motor $= 1 - s$. Slip 4% → at most 96
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Series capacitive compensation in EHV transmission lines is used to', 'Series capacitive compensation in EHV transmission lines is used to
-', '**Idea used:** $P_{max} = \dfrac{V_1V_2}{X}$; a series capacitor cancels part of the line reactance.
+', '**Answer: (B) improve the stability of the system.**
 
-1. Smaller net $X$ means larger $P_{max}$, so the machines stay in step more easily: **stability improves** (and more power can be sent).
-2. It raises, not lowers, the line loading; it supports the voltage; and it makes distance protection **harder**.
+### The idea
+Two machines are joined by a line like two weights by a rubber band. A strong band holds them in step. The strength is $\dfrac{V_1V_2}{X}$. A series capacitor takes away a part of $X$, so the band gets **stronger**.
 
-**Answer: (B).**
+```formula
+$$P_{max} = \frac{V_1V_2}{X_L-X_C}\ \uparrow$$
+```
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) reduce the line loading**: the opposite. The line can now carry **more**. The trap.
+- **(C) reduce the voltage profile**: it holds the voltage up.
+- **(D) improve the protection**: it makes it **harder**. The distance relay measures $X$ to know how far the fault is, and the capacitor cheats it.
+
+```remember
+Series C: **more power, better stability, better voltage**. Bad sides: distance relays, subsynchronous resonance.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1998-q1.10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Series capacitive compensation in EHV transmission lines is used to'), stem_md = 'Series capacitive compensation in EHV transmission lines is used to
-', solution_md = '**Idea used:** $P_{max} = \dfrac{V_1V_2}{X}$; a series capacitor cancels part of the line reactance.
+', solution_md = '**Answer: (B) improve the stability of the system.**
 
-1. Smaller net $X$ means larger $P_{max}$, so the machines stay in step more easily: **stability improves** (and more power can be sent).
-2. It raises, not lowers, the line loading; it supports the voltage; and it makes distance protection **harder**.
+### The idea
+Two machines are joined by a line like two weights by a rubber band. A strong band holds them in step. The strength is $\dfrac{V_1V_2}{X}$. A series capacitor takes away a part of $X$, so the band gets **stronger**.
 
-**Answer: (B).**
+```formula
+$$P_{max} = \frac{V_1V_2}{X_L-X_C}\ \uparrow$$
+```
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) reduce the line loading**: the opposite. The line can now carry **more**. The trap.
+- **(C) reduce the voltage profile**: it holds the voltage up.
+- **(D) improve the protection**: it makes it **harder**. The distance relay measures $X$ to know how far the fault is, and the capacitor cheats it.
+
+```remember
+Series C: **more power, better stability, better voltage**. Bad sides: distance relays, subsynchronous resonance.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1998-q1.10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '1.10', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -14874,32 +15638,60 @@ If the length grows only by a few per cent, the change is just doubled: 1% longe
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A cable has the following characteristics: L = 0.201 μH/m and C = 196.2 pF/m. The velocity of wave propagation through the cable is', 'A cable has the following characteristics: L = 0.201 μH/m and C = 196.2 pF/m. The velocity of wave propagation
 through the cable is
-', '**Idea used:** $v = \dfrac{1}{\sqrt{LC}}$.
+', '**Answer: (B) 159.24 m/μs.**
 
-1. $LC = 0.201\times10^{-6} \times 196.2\times10^{-12} = 3.944\times10^{-17}$.
-2. $\sqrt{LC} = 6.28\times10^{-9}$, so $v = 1.592\times10^8$ m/s $= $ **159.24 m/μs**.
+### The idea
+How fast a wave runs depends on how much each metre must be filled. Large $L$ and $C$ → much to fill → slow.
 
-**Check:** waves in a cable travel at roughly half the speed of light ($3\times10^8$ m/s), so about $1.6\times10^8$ m/s is right.
+```formula
+$$v = \frac{1}{\sqrt{LC}}$$
+```
 
-**Answer: (B) 159.24 m/μs.**
+### This question, step by step
+1. $LC = 0.201\times10^{-6}\times196.2\times10^{-12} = 39.44\times10^{-18}$
+2. Root: $6.28\times10^{-9}$
+3. $v = \dfrac{1}{6.28\times10^{-9}} = 1.592\times10^8$ m/s $= 159.2$ m in one **micro**second. Option **(B)**.
 
-**APGCL 2023 Q41** asks the same question with the options in another order (159.24 m/ms in place of 159.24 m/s);
-there the right option is (D) 159.24 m/μs.
+### Why not the others
+- **(D) 159.24 m/s** has the right digits and the wrong unit: slower than an aeroplane. The great trap. Read the unit to the end.
+- **(A)** and **(C)** are a million times too slow.
+
+You need no sum at all: a wave in a cable runs at half the speed of light or a bit more. Only (B) has this size.
+
+```remember
+Overhead: near **300 m/µs**. Cable: **150 to 200 m/µs**, since $v = \dfrac{c}{\sqrt{\varepsilon_r}}$. Here $\varepsilon_r = 3.55$.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q41.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1998-q2.5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A cable has the following characteristics: L = 0.201 μH/m and C = 196.2 pF/m. The velocity of wave propagation through the cable is'), stem_md = 'A cable has the following characteristics: L = 0.201 μH/m and C = 196.2 pF/m. The velocity of wave propagation
 through the cable is
-', solution_md = '**Idea used:** $v = \dfrac{1}{\sqrt{LC}}$.
+', solution_md = '**Answer: (B) 159.24 m/μs.**
 
-1. $LC = 0.201\times10^{-6} \times 196.2\times10^{-12} = 3.944\times10^{-17}$.
-2. $\sqrt{LC} = 6.28\times10^{-9}$, so $v = 1.592\times10^8$ m/s $= $ **159.24 m/μs**.
+### The idea
+How fast a wave runs depends on how much each metre must be filled. Large $L$ and $C$ → much to fill → slow.
 
-**Check:** waves in a cable travel at roughly half the speed of light ($3\times10^8$ m/s), so about $1.6\times10^8$ m/s is right.
+```formula
+$$v = \frac{1}{\sqrt{LC}}$$
+```
 
-**Answer: (B) 159.24 m/μs.**
+### This question, step by step
+1. $LC = 0.201\times10^{-6}\times196.2\times10^{-12} = 39.44\times10^{-18}$
+2. Root: $6.28\times10^{-9}$
+3. $v = \dfrac{1}{6.28\times10^{-9}} = 1.592\times10^8$ m/s $= 159.2$ m in one **micro**second. Option **(B)**.
 
-**APGCL 2023 Q41** asks the same question with the options in another order (159.24 m/ms in place of 159.24 m/s);
-there the right option is (D) 159.24 m/μs.
+### Why not the others
+- **(D) 159.24 m/s** has the right digits and the wrong unit: slower than an aeroplane. The great trap. Read the unit to the end.
+- **(A)** and **(C)** are a million times too slow.
+
+You need no sum at all: a wave in a cable runs at half the speed of light or a bit more. Only (B) has this size.
+
+```remember
+Overhead: near **300 m/µs**. Cable: **150 to 200 m/µs**, since $v = \dfrac{c}{\sqrt{\varepsilon_r}}$. Here $\varepsilon_r = 3.55$.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q41.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1998-q2.5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '2.5', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -14969,26 +15761,54 @@ induced voltage in each turn is 2 V (rms). The emf of the whole winding is
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A 240 V d.c. shunt motor with an armature resistance of 0.5 Ω has a full load current of 40 A. Find the ratio of the stalling torque to the full load torque...', 'A 240 V d.c. shunt motor with an armature resistance of 0.5 Ω has a full load current of 40 A. Find the ratio of the
 stalling torque to the full load torque when a resistance of 1 Ω is connected in series with the armature.
-', '**Idea used:** at stall the speed is zero, so there is no back emf; with constant flux, torque $\propto I_a$.
+', '**Answer: (A) 4.**
 
-1. Stall current $= \dfrac{240}{0.5 + 1} = 160$ A.
-2. Ratio $= 160/40 = $ **4** (field current neglected, as the question gives none).
+### The idea
+**Stalling** = the motor is held still by a load that is too heavy. No motion → no back emf → only resistance holds the current. In a shunt motor the flux is constant, so the torque goes just like the armature current. The ratio of torques is the ratio of currents.
 
-**Trap:** without the extra 1 Ω, $240/0.5 = 480$ A gives 12 (option B).
+```formula
+$$\frac{T_{stall}}{T_{fl}} = \frac{I_{stall}}{I_{fl}},\qquad I_{stall} = \frac{V}{R_a+R_{ext}}$$
+```
 
-**Answer: (A) 4.**
+### This question, step by step
+1. $I_{stall} = \dfrac{240}{0.5+1} = 160$ A
+2. $\dfrac{160}{40} = 4$. Option **(A)**.
+
+### Why not the others
+- **(B) 12** forgets the 1 Ω: $\frac{240}{0.5} = 480$ A. The trap.
+- **(C) 6** uses only the 1 Ω: 240 A.
+
+```remember
+**Stall = start = zero speed = no back emf.** Shunt: $T\propto I_a$. For a series motor you would have to square: 16.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q24, the same as GATE 1998 Q2.8.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1998-q2.8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 240 V d.c. shunt motor with an armature resistance of 0.5 Ω has a full load current of 40 A. Find the ratio of the stalling torque to the full load torque...'), stem_md = 'A 240 V d.c. shunt motor with an armature resistance of 0.5 Ω has a full load current of 40 A. Find the ratio of the
 stalling torque to the full load torque when a resistance of 1 Ω is connected in series with the armature.
-', solution_md = '**Idea used:** at stall the speed is zero, so there is no back emf; with constant flux, torque $\propto I_a$.
+', solution_md = '**Answer: (A) 4.**
 
-1. Stall current $= \dfrac{240}{0.5 + 1} = 160$ A.
-2. Ratio $= 160/40 = $ **4** (field current neglected, as the question gives none).
+### The idea
+**Stalling** = the motor is held still by a load that is too heavy. No motion → no back emf → only resistance holds the current. In a shunt motor the flux is constant, so the torque goes just like the armature current. The ratio of torques is the ratio of currents.
 
-**Trap:** without the extra 1 Ω, $240/0.5 = 480$ A gives 12 (option B).
+```formula
+$$\frac{T_{stall}}{T_{fl}} = \frac{I_{stall}}{I_{fl}},\qquad I_{stall} = \frac{V}{R_a+R_{ext}}$$
+```
 
-**Answer: (A) 4.**
+### This question, step by step
+1. $I_{stall} = \dfrac{240}{0.5+1} = 160$ A
+2. $\dfrac{160}{40} = 4$. Option **(A)**.
+
+### Why not the others
+- **(B) 12** forgets the 1 Ω: $\frac{240}{0.5} = 480$ A. The trap.
+- **(C) 6** uses only the 1 Ω: 240 A.
+
+```remember
+**Stall = start = zero speed = no back emf.** Shunt: $T\propto I_a$. For a series motor you would have to square: 16.
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q24, the same as GATE 1998 Q2.8.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1998-q2.8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '2.8', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -15191,29 +16011,53 @@ point reactance of node 3 is
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The Laplace transform of $(t^2 - 2t)\,u(t - 1)$ is', 'The Laplace transform of $(t^2 - 2t)\,u(t - 1)$ is
-', '**Idea used:** to use the shift rule, write the function in terms of $(t - 1)$.
+', '**Answer: (D) None of the above.**
 
-1. Let $\tau = t - 1$: $t^2 - 2t = (\tau + 1)^2 - 2(\tau + 1) = \tau^2 - 1$.
-2. So the function is $\left[(t - 1)^2 - 1\right]u(t - 1)$.
-3. Transform: $e^{-s}\left(\dfrac{2}{s^3} - \dfrac{1}{s}\right)$.
-4. This matches none of (A), (B), (C).
+### The idea
+The rule says: a function that starts later, $f(t-1)u(t-1)$, gets an $e^{-s}$. But the function must be written with $(t-1)$ **everywhere**, not only in the $u$. Here $t^2-2t$ is written with $t$. So first dress it anew.
 
-**Trap:** (A) is what you get by shifting $t^2 - 2t$ directly, $\mathcal{L}\{(t-1)^2 - 2(t-1)\}$, which is a different function.
+```formula
+$$f(t-a)\,u(t-a)\ \longleftrightarrow\ e^{-as}F(s)$$
+```
 
-**Answer: (D) None of the above.**
+### This question, step by step
+1. $t^2-2t = (t-1)^2-1$ (complete the square, as in school).
+2. $\left[(t-1)^2-1\right]u(t-1)$: now all is in $(t-1)$.
+3. $e^{-s}\left(\dfrac{2}{s^3}-\dfrac1s\right)$. This is not in the list. Option **(D)**.
+
+### Why not the others
+- **(A)** transforms $t^2-2t$ as it stands and puts $e^{-s}$ before it. The great trap.
+- **(C)** comes near, but has $\dfrac2s$ and not $\dfrac1s$.
+- **(B)** mixes two delays.
+
+```remember
+Other way: $\mathcal L\{f(t)u(t-a)\} = e^{-as}\,\mathcal L\{f(t+a)\}$. Here $f(t+1) = t^2-1$: the same in one line.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1998-q2.12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The Laplace transform of $(t^2 - 2t)\,u(t - 1)$ is'), stem_md = 'The Laplace transform of $(t^2 - 2t)\,u(t - 1)$ is
-', solution_md = '**Idea used:** to use the shift rule, write the function in terms of $(t - 1)$.
+', solution_md = '**Answer: (D) None of the above.**
 
-1. Let $\tau = t - 1$: $t^2 - 2t = (\tau + 1)^2 - 2(\tau + 1) = \tau^2 - 1$.
-2. So the function is $\left[(t - 1)^2 - 1\right]u(t - 1)$.
-3. Transform: $e^{-s}\left(\dfrac{2}{s^3} - \dfrac{1}{s}\right)$.
-4. This matches none of (A), (B), (C).
+### The idea
+The rule says: a function that starts later, $f(t-1)u(t-1)$, gets an $e^{-s}$. But the function must be written with $(t-1)$ **everywhere**, not only in the $u$. Here $t^2-2t$ is written with $t$. So first dress it anew.
 
-**Trap:** (A) is what you get by shifting $t^2 - 2t$ directly, $\mathcal{L}\{(t-1)^2 - 2(t-1)\}$, which is a different function.
+```formula
+$$f(t-a)\,u(t-a)\ \longleftrightarrow\ e^{-as}F(s)$$
+```
 
-**Answer: (D) None of the above.**
+### This question, step by step
+1. $t^2-2t = (t-1)^2-1$ (complete the square, as in school).
+2. $\left[(t-1)^2-1\right]u(t-1)$: now all is in $(t-1)$.
+3. $e^{-s}\left(\dfrac{2}{s^3}-\dfrac1s\right)$. This is not in the list. Option **(D)**.
+
+### Why not the others
+- **(A)** transforms $t^2-2t$ as it stands and puts $e^{-s}$ before it. The great trap.
+- **(C)** comes near, but has $\dfrac2s$ and not $\dfrac1s$.
+- **(B)** mixes two delays.
+
+```remember
+Other way: $\mathcal L\{f(t)u(t-a)\} = e^{-as}\,\mathcal L\{f(t+a)\}$. Here $f(t+1) = t^2-1$: the same in one line.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1998-q2.12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '2.12', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -15375,25 +16219,59 @@ One lonely minus in the middle of the first column always means **two** roots.
     VALUES (subj, tid, 'In the electrostatic vertical deflection system of a CRT, the deflection plates have length L and spacing d, and the screen is at distance $Ls$ from the...', 'In the electrostatic vertical deflection system of a CRT, the deflection plates have length L and spacing d, and the
 screen is at distance $L_s$ from the centre of the plates. Given that $V_A$ is the accelerating voltage, the deflection
 sensitivity (deflection per volt) is proportional to
-', '**Idea used:** deflection on the screen $D = \dfrac{LL_sV_D}{2dV_A}$.
+', '**Answer: (A) $\dfrac{LL_s}{dV_A}$.**
 
-1. Sensitivity $= D/V_D = \dfrac{LL_s}{2dV_A}$, proportional to $\dfrac{LL_s}{dV_A}$.
+### The idea
+An electron flies between two plates and is pulled to one side. How far off does it land?
+- **Longer plates** ($L$): pulled for a longer time → more.
+- **Screen farther away** ($L_s$): the small angle grows → more.
+- **Plates farther apart** ($d$): weaker field → less.
+- **Bigger accelerating voltage** ($V_A$): the electron is faster, less time to be pulled → less.
 
-**Trap:** (B) still contains $V_D$; per-volt sensitivity does not.
+```formula
+$$D = \frac{L\,L_s\,V_D}{2\,d\,V_A}\ \Rightarrow\ \frac{D}{V_D} = \frac{LL_s}{2dV_A}$$
+```
 
-**Answer: (A).**
+### This question
+Per volt: divide by $V_D$. Option **(A)**.
+
+### Why not the others
+- **(B)** still has $V_D$: that is the deflection itself, not per volt. The trap.
+- **(C)** has $V_A$ on top: a faster electron would bend more. No.
+- **(D)** has $d$ and $L$ exchanged.
+
+```remember
+**L''s on top, $d$ and $V_A$ below.** Bright picture (high $V_A$) and good sensitivity fight each other. Cure: accelerate again **after** the plates.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1998-q2.18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the electrostatic vertical deflection system of a CRT, the deflection plates have length L and spacing d, and the screen is at distance $Ls$ from the...'), stem_md = 'In the electrostatic vertical deflection system of a CRT, the deflection plates have length L and spacing d, and the
 screen is at distance $L_s$ from the centre of the plates. Given that $V_A$ is the accelerating voltage, the deflection
 sensitivity (deflection per volt) is proportional to
-', solution_md = '**Idea used:** deflection on the screen $D = \dfrac{LL_sV_D}{2dV_A}$.
+', solution_md = '**Answer: (A) $\dfrac{LL_s}{dV_A}$.**
 
-1. Sensitivity $= D/V_D = \dfrac{LL_s}{2dV_A}$, proportional to $\dfrac{LL_s}{dV_A}$.
+### The idea
+An electron flies between two plates and is pulled to one side. How far off does it land?
+- **Longer plates** ($L$): pulled for a longer time → more.
+- **Screen farther away** ($L_s$): the small angle grows → more.
+- **Plates farther apart** ($d$): weaker field → less.
+- **Bigger accelerating voltage** ($V_A$): the electron is faster, less time to be pulled → less.
 
-**Trap:** (B) still contains $V_D$; per-volt sensitivity does not.
+```formula
+$$D = \frac{L\,L_s\,V_D}{2\,d\,V_A}\ \Rightarrow\ \frac{D}{V_D} = \frac{LL_s}{2dV_A}$$
+```
 
-**Answer: (A).**
+### This question
+Per volt: divide by $V_D$. Option **(A)**.
+
+### Why not the others
+- **(B)** still has $V_D$: that is the deflection itself, not per volt. The trap.
+- **(C)** has $V_A$ on top: a faster electron would bend more. No.
+- **(D)** has $d$ and $L$ exchanged.
+
+```remember
+**L''s on top, $d$ and $V_A$ below.** Bright picture (high $V_A$) and good sensitivity fight each other. Cure: accelerate again **after** the plates.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1998-q2.18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '2.18', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -15505,14 +16383,25 @@ current through each thyristor of the converter is
 Measurement: (A) Transients; (B) Frequency; (C) Harmonic content.
 
 Instrument: (P) Signal generator; (Q) Spectrum analyzer; (R) Digital storage oscilloscope; (S) Pulse counter.
-', '**Idea used:** what each instrument does.
+', '**Answer: (A) A-R, B-S, C-Q.**
 
-1. Transients happen once, so they must be captured and stored: **digital storage oscilloscope** (R).
-2. Frequency = pulses counted in a known time: **pulse (frequency) counter** (S).
-3. Harmonic content = how much signal at each frequency: **spectrum analyzer** (Q).
-4. A signal generator produces signals; it measures nothing.
+### The idea
+What must each instrument be able to do?
+- **Transient** = comes once and is gone. We must **catch and keep** it → digital **storage** oscilloscope (R).
+- **Frequency** = how many in a second. So **count** → pulse counter (S).
+- **Harmonic content** = how much of each frequency is in the wave. Sort them side by side → **spectrum analyzer** (Q).
 
-**Answer: (A) A-R, B-S, C-Q.**
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(C)** gives *frequency* to a **signal generator**. The trap: it has a frequency dial. But it *makes* signals, it measures nothing. No measuring job can go to P.
+- **(B)** exchanges Q and R.
+- **(D)** gives a transient to a counter.
+
+```remember
+Once and gone → **storage**. How many → **counter**. Which parts → **spectrum**. A **wave** analyzer measures one harmonic at a time.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1998-q2.21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Match the measurement with the instrument used. Measurement: (A) Transients; (B) Frequency; (C) Harmonic content. Instrument: (P) Signal generator; (Q)...'), stem_md = 'Match the measurement with the instrument used.
@@ -15520,14 +16409,25 @@ Instrument: (P) Signal generator; (Q) Spectrum analyzer; (R) Digital storage osc
 Measurement: (A) Transients; (B) Frequency; (C) Harmonic content.
 
 Instrument: (P) Signal generator; (Q) Spectrum analyzer; (R) Digital storage oscilloscope; (S) Pulse counter.
-', solution_md = '**Idea used:** what each instrument does.
+', solution_md = '**Answer: (A) A-R, B-S, C-Q.**
 
-1. Transients happen once, so they must be captured and stored: **digital storage oscilloscope** (R).
-2. Frequency = pulses counted in a known time: **pulse (frequency) counter** (S).
-3. Harmonic content = how much signal at each frequency: **spectrum analyzer** (Q).
-4. A signal generator produces signals; it measures nothing.
+### The idea
+What must each instrument be able to do?
+- **Transient** = comes once and is gone. We must **catch and keep** it → digital **storage** oscilloscope (R).
+- **Frequency** = how many in a second. So **count** → pulse counter (S).
+- **Harmonic content** = how much of each frequency is in the wave. Sort them side by side → **spectrum analyzer** (Q).
 
-**Answer: (A) A-R, B-S, C-Q.**
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(C)** gives *frequency* to a **signal generator**. The trap: it has a frequency dial. But it *makes* signals, it measures nothing. No measuring job can go to P.
+- **(B)** exchanges Q and R.
+- **(D)** gives a transient to a counter.
+
+```remember
+Once and gone → **storage**. How many → **counter**. Which parts → **spectrum**. A **wave** analyzer measures one harmonic at a time.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1998-q2.21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '2.21', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -17338,23 +18238,55 @@ indicated in the figure,
     VALUES (subj, tid, 'A 4-pole lap-wound DC generator has a developed power of P watts and voltage of E volts. Two adjacent brushes of the machine are removed as they are worn...', 'A 4-pole lap-wound DC generator has a developed power of P watts and voltage of E volts. Two adjacent brushes of the
 machine are removed as they are worn out. If the machine operates with the remaining brushes, the developed voltage
 and power that can be obtained from the machine are
-', '**Idea used:** a 4-pole lap winding has 4 parallel paths, each with emf E, one pair of brushes per pair of paths.
+', '**Answer: (D) E, P/2.**
 
-1. With two adjacent brushes gone, the remaining brushes still sit across path sections with the full emf: voltage stays **E**.
-2. Only half of the paths can now deliver current to the brushes (the others are in series and effectively idle), so the current, and the power, halve: **P/2**.
+### The idea
+A 4-pole **lap** winding is like **4 equal batteries in parallel**. Each gives the full voltage $E$. Together they give 4 shares of current. The four brushes stand at the joints and collect.
 
-**Answer: (D) E, P/2.**
+Now two neighbouring brushes (one plus, one minus) are gone. A plus and a minus brush are left. Between them there is still the voltage of one full path: **$E$**. But only two ways now lead to them, in place of four: the current halves.
+
+```formula
+Voltage: the same, $E$. Paths: $4\to2$, so $I\to\dfrac I2$ and $P\to\dfrac P2$.
+```
+
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(B) E/2, P/2** is the trap: *half the brushes, half of everything*. But parallel batteries do not lose voltage when some are cut off.
+- **(A)** says nothing changes. But the copper that is left would have to carry double and would burn.
+- **(C) P/4** counts only one path.
+
+```remember
+Lap: brushes = poles, paths = poles. **Remove a pair: voltage stays, power halves** (for 4 poles). A wave winding has 2 paths and lives with 2 brushes from the start.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1999-q1.20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 4-pole lap-wound DC generator has a developed power of P watts and voltage of E volts. Two adjacent brushes of the machine are removed as they are worn...'), stem_md = 'A 4-pole lap-wound DC generator has a developed power of P watts and voltage of E volts. Two adjacent brushes of the
 machine are removed as they are worn out. If the machine operates with the remaining brushes, the developed voltage
 and power that can be obtained from the machine are
-', solution_md = '**Idea used:** a 4-pole lap winding has 4 parallel paths, each with emf E, one pair of brushes per pair of paths.
+', solution_md = '**Answer: (D) E, P/2.**
 
-1. With two adjacent brushes gone, the remaining brushes still sit across path sections with the full emf: voltage stays **E**.
-2. Only half of the paths can now deliver current to the brushes (the others are in series and effectively idle), so the current, and the power, halve: **P/2**.
+### The idea
+A 4-pole **lap** winding is like **4 equal batteries in parallel**. Each gives the full voltage $E$. Together they give 4 shares of current. The four brushes stand at the joints and collect.
 
-**Answer: (D) E, P/2.**
+Now two neighbouring brushes (one plus, one minus) are gone. A plus and a minus brush are left. Between them there is still the voltage of one full path: **$E$**. But only two ways now lead to them, in place of four: the current halves.
+
+```formula
+Voltage: the same, $E$. Paths: $4\to2$, so $I\to\dfrac I2$ and $P\to\dfrac P2$.
+```
+
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(B) E/2, P/2** is the trap: *half the brushes, half of everything*. But parallel batteries do not lose voltage when some are cut off.
+- **(A)** says nothing changes. But the copper that is left would have to carry double and would burn.
+- **(C) P/4** counts only one path.
+
+```remember
+Lap: brushes = poles, paths = poles. **Remove a pair: voltage stays, power halves** (for 4 poles). A wave winding has 2 paths and lives with 2 brushes from the start.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1999-q1.20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1999'), '1.20', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -18232,20 +19164,52 @@ For the most power put the winding with the **big current** (low voltage) in ser
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A DC shunt motor is running at 1200 rpm when excited with 220 V DC. Neglecting losses and saturation, the speed of the motor when connected to a 175 V DC...', 'A DC shunt motor is running at 1200 rpm when excited with 220 V DC. Neglecting losses and saturation, the speed of the
 motor when connected to a 175 V DC supply is
-', '**Idea used:** $N \propto \dfrac{V}{\phi}$, and in a shunt motor $\phi \propto V$ (field on the same supply, no saturation).
+', '**Answer: (D) 1200 rpm.**
 
-1. Both V and φ fall in the same ratio, so the speed is **unchanged: 1200 rpm**.
+### The idea
+Speed goes up with the voltage and down with the flux: $N\propto\dfrac V\phi$. In a **shunt** motor the field hangs on the **same** supply. Lower the voltage, and the field current falls too, and with it the flux, in the same ratio (no saturation). Top and bottom shrink alike. The speed does not change.
 
-**Answer: (D).**
+```formula
+$$N\propto\frac{V}{\phi},\quad\phi\propto I_f\propto V\ \Rightarrow\ N = \text{constant}$$
+```
+
+### This question
+1200 rpm, as before. Option **(D)**.
+
+### Why not the others
+- 955 rpm ($1200\times\frac{175}{220}$) is the answer for a **separately excited** motor, whose flux stays. **(B) 900** is set near it as the trap.
+- **(A)** and **(C)** have no ground.
+
+```remember
+Shunt, no saturation: **speed does not follow the voltage**. In a real, saturated motor the flux falls less than the voltage, so the speed drops somewhat. For speed control by voltage use separate excitation.
+```
+
+**Asked before (APSC):** UTO 2025 Q22.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1999-q2.16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A DC shunt motor is running at 1200 rpm when excited with 220 V DC. Neglecting losses and saturation, the speed of the motor when connected to a 175 V DC...'), stem_md = 'A DC shunt motor is running at 1200 rpm when excited with 220 V DC. Neglecting losses and saturation, the speed of the
 motor when connected to a 175 V DC supply is
-', solution_md = '**Idea used:** $N \propto \dfrac{V}{\phi}$, and in a shunt motor $\phi \propto V$ (field on the same supply, no saturation).
+', solution_md = '**Answer: (D) 1200 rpm.**
 
-1. Both V and φ fall in the same ratio, so the speed is **unchanged: 1200 rpm**.
+### The idea
+Speed goes up with the voltage and down with the flux: $N\propto\dfrac V\phi$. In a **shunt** motor the field hangs on the **same** supply. Lower the voltage, and the field current falls too, and with it the flux, in the same ratio (no saturation). Top and bottom shrink alike. The speed does not change.
 
-**Answer: (D).**
+```formula
+$$N\propto\frac{V}{\phi},\quad\phi\propto I_f\propto V\ \Rightarrow\ N = \text{constant}$$
+```
+
+### This question
+1200 rpm, as before. Option **(D)**.
+
+### Why not the others
+- 955 rpm ($1200\times\frac{175}{220}$) is the answer for a **separately excited** motor, whose flux stays. **(B) 900** is set near it as the trap.
+- **(A)** and **(C)** have no ground.
+
+```remember
+Shunt, no saturation: **speed does not follow the voltage**. In a real, saturated motor the flux falls less than the voltage, so the speed drops somewhat. For speed control by voltage use separate excitation.
+```
+
+**Asked before (APSC):** UTO 2025 Q22.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1999-q2.16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1999'), '2.16', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -18353,20 +19317,50 @@ supplying a current of 50 A to a resistive load. The value of the load voltage i
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'For a dual slope ADC type $3\tfrac12$ digit DVM, the reference voltage is 100 mV and the first integration time is set to 300 ms. For some input voltage,...', 'For a dual slope ADC type $3\tfrac12$ digit DVM, the reference voltage is 100 mV and the first integration time is set
 to 300 ms. For some input voltage, the "de-integration" period is 370.2 ms. The DVM will indicate
-', '**Idea used:** dual slope: $V_{in}T_1 = V_{ref}T_2$.
+', '**Answer: (A) 123.4.**
 
-1. $V_{in} = 100 \times \dfrac{370.2}{300} = 123.4$ mV, shown as **123.4** (within the 199.9 range of a 3½-digit meter).
+### The idea
+Fill a tank with the unknown tap for a fixed time. Then empty it through a known tap and measure how long that takes. A stronger unknown tap → more water → longer emptying. The size of the tank does not matter at all. So with the converter: $R$, $C$ and the clock cancel.
 
-**Answer: (A).**
+```formula
+$$V_{in}\,T_1 = V_{ref}\,T_2\ \Rightarrow\ V_{in} = V_{ref}\,\frac{T_2}{T_1}$$
+```
+
+### This question, step by step
+$V_{in} = 100\times\dfrac{370.2}{300} = 123.4$ mV. A $3\frac12$-digit meter shows up to 199.9, so it reads **123.4**. Option **(A)**.
+
+### Why not the others
+- **(B) 199.9** is the full display, when the input is too big.
+- **(C) 100.0** would need $T_2 = 300$ ms.
+- **(D)** has more digits than fit in that place.
+
+```remember
+**First slope: time fixed. Second slope: slope fixed, time measured.** 300 ms = 15 cycles of 50 Hz, so the hum is removed.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1999-q2.19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For a dual slope ADC type $3\tfrac12$ digit DVM, the reference voltage is 100 mV and the first integration time is set to 300 ms. For some input voltage,...'), stem_md = 'For a dual slope ADC type $3\tfrac12$ digit DVM, the reference voltage is 100 mV and the first integration time is set
 to 300 ms. For some input voltage, the "de-integration" period is 370.2 ms. The DVM will indicate
-', solution_md = '**Idea used:** dual slope: $V_{in}T_1 = V_{ref}T_2$.
+', solution_md = '**Answer: (A) 123.4.**
 
-1. $V_{in} = 100 \times \dfrac{370.2}{300} = 123.4$ mV, shown as **123.4** (within the 199.9 range of a 3½-digit meter).
+### The idea
+Fill a tank with the unknown tap for a fixed time. Then empty it through a known tap and measure how long that takes. A stronger unknown tap → more water → longer emptying. The size of the tank does not matter at all. So with the converter: $R$, $C$ and the clock cancel.
 
-**Answer: (A).**
+```formula
+$$V_{in}\,T_1 = V_{ref}\,T_2\ \Rightarrow\ V_{in} = V_{ref}\,\frac{T_2}{T_1}$$
+```
+
+### This question, step by step
+$V_{in} = 100\times\dfrac{370.2}{300} = 123.4$ mV. A $3\frac12$-digit meter shows up to 199.9, so it reads **123.4**. Option **(A)**.
+
+### Why not the others
+- **(B) 199.9** is the full display, when the input is too big.
+- **(C) 100.0** would need $T_2 = 300$ ms.
+- **(D)** has more digits than fit in that place.
+
+```remember
+**First slope: time fixed. Second slope: slope fixed, time measured.** 300 ms = 15 cycles of 50 Hz, so the hum is removed.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1999-q2.19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1999'), '2.19', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -18766,21 +19760,41 @@ Flat then **up** = zero = $(1 + jf/f_1)$. Flat then **down** = pole = $1/(1 + jf
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The type of power amplifier which exhibits crossover distortion in its output is', 'The type of power amplifier which exhibits crossover distortion in its output is
-', '**Idea used:** in class B push-pull, each transistor conducts for exactly half a cycle with no bias.
+', '**Answer: (B) Class B.**
 
-1. Near zero crossing the input is below $V_{BE}$ (about 0.7 V), so **neither** transistor conducts: the output is flat for a moment. This is crossover distortion.
-2. Class AB adds a small bias to remove it; class A conducts all the time.
+### The idea
+In a class B push-pull stage two transistors share the wave: one takes the upper half, the other the lower half. Like two workers, one for the day and one for the night. But a silicon transistor wakes up only when it gets about 0.7 V. So when the wave passes near zero, between −0.7 and +0.7 V, **both** are asleep. The output stays flat for a moment. This little flat step is the **crossover distortion**.
 
-**Answer: (B) Class B.**
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(C) class AB** is the near one. It is just the **cure**: a small bias keeps both transistors slightly awake, so the hand-over is smooth.
+- **(A) class A** conducts all the time: no hand-over.
+- **(D) class C** conducts less than half a cycle. It distorts strongly, but in another way, and a tuned circuit makes it round again.
+
+```remember
+Conducts: A 360°, AB a bit over 180°, **B 180°**, C below 180°. Best efficiency: A 25% (50% with transformer), B 78.5%, C above that.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2000-q1.5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The type of power amplifier which exhibits crossover distortion in its output is'), stem_md = 'The type of power amplifier which exhibits crossover distortion in its output is
-', solution_md = '**Idea used:** in class B push-pull, each transistor conducts for exactly half a cycle with no bias.
+', solution_md = '**Answer: (B) Class B.**
 
-1. Near zero crossing the input is below $V_{BE}$ (about 0.7 V), so **neither** transistor conducts: the output is flat for a moment. This is crossover distortion.
-2. Class AB adds a small bias to remove it; class A conducts all the time.
+### The idea
+In a class B push-pull stage two transistors share the wave: one takes the upper half, the other the lower half. Like two workers, one for the day and one for the night. But a silicon transistor wakes up only when it gets about 0.7 V. So when the wave passes near zero, between −0.7 and +0.7 V, **both** are asleep. The output stays flat for a moment. This little flat step is the **crossover distortion**.
 
-**Answer: (B) Class B.**
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(C) class AB** is the near one. It is just the **cure**: a small bias keeps both transistors slightly awake, so the hand-over is smooth.
+- **(A) class A** conducts all the time: no hand-over.
+- **(D) class C** conducts less than half a cycle. It distorts strongly, but in another way, and a tuned circuit makes it round again.
+
+```remember
+Conducts: A 360°, AB a bit over 180°, **B 180°**, C below 180°. Best efficiency: A 25% (50% with transformer), B 78.5%, C above that.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2000-q1.5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '1.5', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -19468,23 +20482,47 @@ Three watchmen for three streets that follow each other. Each looks after his ow
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Instrument transformers are known to introduce magnitude and phase errors in measurements. These are primarily due to', 'Instrument transformers are known to introduce magnitude and phase errors in measurements. These are primarily due to
-', '**Idea used:** ratio and phase-angle errors come from the transformer itself.
+', '**Answer: (C) open and short circuit parameters of the instrument transformers.**
 
-1. The magnetizing and core-loss branch (open-circuit parameters) takes part of the primary current.
-2. The winding resistances and leakage reactances (short-circuit parameters) cause drops.
-3. These make the actual ratio and phase differ from the ideal.
+### The idea
+An ideal CT or PT would give an exact small copy. A real one needs something for itself:
+- a little current to magnetise the core and to cover the iron loss. This is found by the **open-circuit** test.
+- a little voltage for the resistance and leakage of the windings. This is found by the **short-circuit** test.
 
-**Answer: (C).**
+What it keeps for itself is missing in the copy, in size (**ratio** error) and in angle (**phase** error).
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A) wrong connections** are a mistake of the man, not a property.
+- **(B) errors of the meter** belong to the meter. The trap: the question asks what the *transformer* brings in.
+
+```remember
+**CT: mainly the magnetising current** (open-circuit side). **PT: mainly the drops** (short-circuit side). Cure: good core steel, low flux, small burden, turns compensation.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2000-q1.20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Instrument transformers are known to introduce magnitude and phase errors in measurements. These are primarily due to'), stem_md = 'Instrument transformers are known to introduce magnitude and phase errors in measurements. These are primarily due to
-', solution_md = '**Idea used:** ratio and phase-angle errors come from the transformer itself.
+', solution_md = '**Answer: (C) open and short circuit parameters of the instrument transformers.**
 
-1. The magnetizing and core-loss branch (open-circuit parameters) takes part of the primary current.
-2. The winding resistances and leakage reactances (short-circuit parameters) cause drops.
-3. These make the actual ratio and phase differ from the ideal.
+### The idea
+An ideal CT or PT would give an exact small copy. A real one needs something for itself:
+- a little current to magnetise the core and to cover the iron loss. This is found by the **open-circuit** test.
+- a little voltage for the resistance and leakage of the windings. This is found by the **short-circuit** test.
 
-**Answer: (C).**
+What it keeps for itself is missing in the copy, in size (**ratio** error) and in angle (**phase** error).
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A) wrong connections** are a mistake of the man, not a property.
+- **(B) errors of the meter** belong to the meter. The trap: the question asks what the *transformer* brings in.
+
+```remember
+**CT: mainly the magnetising current** (open-circuit side). **PT: mainly the drops** (short-circuit side). Cure: good core steel, low flux, small burden, turns compensation.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2000-q1.20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '1.20', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -19509,22 +20547,44 @@ Three watchmen for three streets that follow each other. Each looks after his ow
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'An analogue electronic circuit that measures the rms value of the input voltage by averaging the square of the instantaneous voltage level responds slowly...', 'An analogue electronic circuit that measures the rms value of the input voltage by averaging the square of the
 instantaneous voltage level responds slowly to changes in the input signal due to
-', '**Idea used:** averaging is done by a low-pass filter (an RC integrator) with a long time constant.
+', '**Answer: (C) the averaging function built into the circuit.**
 
-1. Squaring and square-rooting are fast, instant operations.
-2. The averaging filter must smooth out the ripple, so it needs a long time constant, and a long time constant makes the response slow.
+### The idea
+RMS = square, then mean, then root. Squaring is done at once. Taking the root is done at once. But an **average** needs time. You cannot know the average of a wave before you have seen some cycles of it. In the circuit this is a filter with a large RC. It is lazy on purpose, to smooth out the ripple. So when the input changes, the output comes slowly after.
 
-**Answer: (C).**
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A) square** and **(B) root** are the trap, for they look difficult. But a diode-transistor circuit does them within microseconds.
+
+### The bargain
+A bigger RC → less ripple in the reading, but slower. A smaller RC → quicker, but the reading trembles, mostly at low frequencies.
+
+```remember
+**Averaging = low-pass filter = slow.** Whenever a measurement needs a mean, ask: how long is the time constant?
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2000-q1.21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An analogue electronic circuit that measures the rms value of the input voltage by averaging the square of the instantaneous voltage level responds slowly...'), stem_md = 'An analogue electronic circuit that measures the rms value of the input voltage by averaging the square of the
 instantaneous voltage level responds slowly to changes in the input signal due to
-', solution_md = '**Idea used:** averaging is done by a low-pass filter (an RC integrator) with a long time constant.
+', solution_md = '**Answer: (C) the averaging function built into the circuit.**
 
-1. Squaring and square-rooting are fast, instant operations.
-2. The averaging filter must smooth out the ripple, so it needs a long time constant, and a long time constant makes the response slow.
+### The idea
+RMS = square, then mean, then root. Squaring is done at once. Taking the root is done at once. But an **average** needs time. You cannot know the average of a wave before you have seen some cycles of it. In the circuit this is a filter with a large RC. It is lazy on purpose, to smooth out the ripple. So when the input changes, the output comes slowly after.
 
-**Answer: (C).**
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A) square** and **(B) root** are the trap, for they look difficult. But a diode-transistor circuit does them within microseconds.
+
+### The bargain
+A bigger RC → less ripple in the reading, but slower. A smaller RC → quicker, but the reading trembles, mostly at low frequencies.
+
+```remember
+**Averaging = low-pass filter = slow.** Whenever a measurement needs a mean, ask: how long is the time constant?
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2000-q1.21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '1.21', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -19672,23 +20732,49 @@ Servomotor: high $R$, low $X/R$, straight falling torque-speed line. The price i
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Feedback control systems are', 'Feedback control systems are
-', '**Idea used:** sensitivities of $T = \dfrac{G}{1 + GH}$.
+', '**Answer: (C) less sensitive to forward-path parameter changes than to feedback path parameter changes.**
 
-1. $S_G^T = \dfrac{1}{1 + GH}$: small when the loop gain is large.
-2. $S_H^T = \dfrac{-GH}{1 + GH} \approx -1$: nearly full sensitivity.
-3. So the output depends mostly on H: the feedback elements must be accurate, but the forward path need not be.
+### The idea
+A shopkeeper weighs rice. His hand (the forward path, $G$) may be weak or strong: he looks at the scale and corrects. But if the **scale** itself ($H$) is wrong, he trusts it, and every bag is wrong. Feedback forgives $G$, but not $H$.
 
-**Answer: (C).**
+```formula
+$$T = \frac{G}{1+GH}\approx\frac1H\ (GH\gg1),\qquad S_G^T = \frac{1}{1+GH},\qquad S_H^T = \frac{-GH}{1+GH}\approx-1$$
+```
+
+### This question
+Small for $G$, nearly full for $H$. Option **(C)**.
+
+**In numbers:** $GH = 99$. $G$ changes by 10% → output by 0.1%. $H$ changes by 10% → output by about 10%.
+
+### Why not the others
+- **(B)** turns it round. **(D)** says equal. **(A)** is the trap: we learn *feedback reduces sensitivity* and forget that this is for $G$ only.
+
+```remember
+**Cheap amplifier, exact sensor.** That is why the feedback parts are made with care (manganin resistors, good tachometers).
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2000-q1.23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Feedback control systems are'), stem_md = 'Feedback control systems are
-', solution_md = '**Idea used:** sensitivities of $T = \dfrac{G}{1 + GH}$.
+', solution_md = '**Answer: (C) less sensitive to forward-path parameter changes than to feedback path parameter changes.**
 
-1. $S_G^T = \dfrac{1}{1 + GH}$: small when the loop gain is large.
-2. $S_H^T = \dfrac{-GH}{1 + GH} \approx -1$: nearly full sensitivity.
-3. So the output depends mostly on H: the feedback elements must be accurate, but the forward path need not be.
+### The idea
+A shopkeeper weighs rice. His hand (the forward path, $G$) may be weak or strong: he looks at the scale and corrects. But if the **scale** itself ($H$) is wrong, he trusts it, and every bag is wrong. Feedback forgives $G$, but not $H$.
 
-**Answer: (C).**
+```formula
+$$T = \frac{G}{1+GH}\approx\frac1H\ (GH\gg1),\qquad S_G^T = \frac{1}{1+GH},\qquad S_H^T = \frac{-GH}{1+GH}\approx-1$$
+```
+
+### This question
+Small for $G$, nearly full for $H$. Option **(C)**.
+
+**In numbers:** $GH = 99$. $G$ changes by 10% → output by 0.1%. $H$ changes by 10% → output by about 10%.
+
+### Why not the others
+- **(B)** turns it round. **(D)** says equal. **(A)** is the trap: we learn *feedback reduces sensitivity* and forget that this is for $G$ only.
+
+```remember
+**Cheap amplifier, exact sensor.** That is why the feedback parts are made with care (manganin resistors, good tachometers).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2000-q1.23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '1.23', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -24515,23 +25601,49 @@ Read carefully what is given: **impulse** response → just convolve. **Step** r
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Let $Y(s)$ be the Laplace transform of the function $y(t)$. Then the final value of the function is', 'Let $Y(s)$ be the Laplace transform of the function $y(t)$. Then the final value of the function is
-', '**Idea used:** final value theorem (valid when $sY(s)$ has all its poles in the left half plane).
+', '**Answer: (C) $\lim_{s\to0} sY(s)$.**
 
-1. $y(\infty) = \lim_{s\to0} sY(s)$.
+### The idea
+We want to know where $y$ ends, without going back to the time function. The theorem uses $s$ as a kind of *quickness*. $s\to0$ means very slow, very late: the **end**. $s\to\infty$ means very quick: the **beginning**.
 
-**Trap:** $\lim_{s\to\infty} sY(s)$ (option D) is the **initial** value $y(0^+)$.
+```formula
+$$y(\infty) = \lim_{s\to0}sY(s),\qquad y(0^+) = \lim_{s\to\infty}sY(s)$$
+```
 
-**Answer: (C).**
+### This question
+Option **(C)**. Test: $y = 1$ has $Y = \frac1s$: $s\cdot\frac1s = 1$ ✓
+
+### Why not the others
+- **(D)** is the **initial** value. The trap.
+- **(A)** without the $s$ gives the **area** $\int_0^\infty y\,dt$. For $y = 1$ it would be endless.
+- **(B)** is always zero for common signals.
+
+```remember
+**Always the factor $s$.** End: $s\to0$. Beginning: $s\to\infty$. Allowed only if $y$ really comes to rest (poles of $sY$ on the left).
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2002-q1.20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Let $Y(s)$ be the Laplace transform of the function $y(t)$. Then the final value of the function is'), stem_md = 'Let $Y(s)$ be the Laplace transform of the function $y(t)$. Then the final value of the function is
-', solution_md = '**Idea used:** final value theorem (valid when $sY(s)$ has all its poles in the left half plane).
+', solution_md = '**Answer: (C) $\lim_{s\to0} sY(s)$.**
 
-1. $y(\infty) = \lim_{s\to0} sY(s)$.
+### The idea
+We want to know where $y$ ends, without going back to the time function. The theorem uses $s$ as a kind of *quickness*. $s\to0$ means very slow, very late: the **end**. $s\to\infty$ means very quick: the **beginning**.
 
-**Trap:** $\lim_{s\to\infty} sY(s)$ (option D) is the **initial** value $y(0^+)$.
+```formula
+$$y(\infty) = \lim_{s\to0}sY(s),\qquad y(0^+) = \lim_{s\to\infty}sY(s)$$
+```
 
-**Answer: (C).**
+### This question
+Option **(C)**. Test: $y = 1$ has $Y = \frac1s$: $s\cdot\frac1s = 1$ ✓
+
+### Why not the others
+- **(D)** is the **initial** value. The trap.
+- **(A)** without the $s$ gives the **area** $\int_0^\infty y\,dt$. For $y = 1$ it would be endless.
+- **(B)** is always zero for common signals.
+
+```remember
+**Always the factor $s$.** End: $s\to0$. Beginning: $s\to\infty$. Allowed only if $y$ really comes to rest (poles of $sY$ on the left).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2002-q1.20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '1.20', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -24878,29 +25990,55 @@ voltage transfer function of the filter is 0.25?
     VALUES (subj, tid, 'A 200 V, 2000 rpm, 10 A, separately excited dc motor has an armature resistance of 2 Ω. Rated dc voltage is applied to both the armature and field winding...', 'A 200 V, 2000 rpm, 10 A, separately excited dc motor has an armature resistance of 2 Ω. Rated dc voltage is applied to
 both the armature and field winding of the motor. If the armature draws 5 A from the source, the torque developed by
 the motor is
-', '**Idea used:** $T = KI_a$, with $K = E/\omega$ found at the rated point.
+', '**Answer: (A) 4.30 Nm.**
 
-1. Rated: $E = 200 - 10 \times 2 = 180$ V at $\omega = 2000 \times 2\pi/60 = 209.4$ rad/s.
-2. $K = 180/209.4 = 0.859$ V·s/rad (= N·m/A).
-3. $T = 0.859 \times 5 = $ **4.30 N·m**.
+### The idea
+In a separately excited motor the flux is fixed. Then one single constant $K$ rules both: volts per rad/s, and newton-metre per ampere. Find it from the rated point and use it for the new current.
 
-**Trap:** using $V/\omega$ instead of $E/\omega$ gives 4.77 N·m (option B).
+```formula
+$$E = K\omega,\qquad T = KI_a$$
+```
 
-**Answer: (A) 4.30 Nm.**
+### This question, step by step
+1. Rated back emf: $E = 200-10\times2 = 180$ V.
+2. $\omega = \dfrac{2\pi\times2000}{60} = 209.4$ rad/s.
+3. $K = \dfrac{180}{209.4} = 0.859$
+4. $T = 0.859\times5 = 4.30$ N·m. Option **(A)**.
+
+### Why not the others
+- **(B) 4.77** uses 200 V in place of 180 V. It forgets the drop in the armature: the trap. The supply voltage does not make torque, the back emf does.
+- **(C) 0.45** and **(D) 0.50** use rpm and not rad/s ($\frac{180}{2000}\times5$, $\frac{200}{2000}\times5$).
+
+```remember
+$K$ from the **back emf** and **rad/s**. rpm → rad/s: divide by 9.55.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2002-q2.5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 200 V, 2000 rpm, 10 A, separately excited dc motor has an armature resistance of 2 Ω. Rated dc voltage is applied to both the armature and field winding...'), stem_md = 'A 200 V, 2000 rpm, 10 A, separately excited dc motor has an armature resistance of 2 Ω. Rated dc voltage is applied to
 both the armature and field winding of the motor. If the armature draws 5 A from the source, the torque developed by
 the motor is
-', solution_md = '**Idea used:** $T = KI_a$, with $K = E/\omega$ found at the rated point.
+', solution_md = '**Answer: (A) 4.30 Nm.**
 
-1. Rated: $E = 200 - 10 \times 2 = 180$ V at $\omega = 2000 \times 2\pi/60 = 209.4$ rad/s.
-2. $K = 180/209.4 = 0.859$ V·s/rad (= N·m/A).
-3. $T = 0.859 \times 5 = $ **4.30 N·m**.
+### The idea
+In a separately excited motor the flux is fixed. Then one single constant $K$ rules both: volts per rad/s, and newton-metre per ampere. Find it from the rated point and use it for the new current.
 
-**Trap:** using $V/\omega$ instead of $E/\omega$ gives 4.77 N·m (option B).
+```formula
+$$E = K\omega,\qquad T = KI_a$$
+```
 
-**Answer: (A) 4.30 Nm.**
+### This question, step by step
+1. Rated back emf: $E = 200-10\times2 = 180$ V.
+2. $\omega = \dfrac{2\pi\times2000}{60} = 209.4$ rad/s.
+3. $K = \dfrac{180}{209.4} = 0.859$
+4. $T = 0.859\times5 = 4.30$ N·m. Option **(A)**.
+
+### Why not the others
+- **(B) 4.77** uses 200 V in place of 180 V. It forgets the drop in the armature: the trap. The supply voltage does not make torque, the back emf does.
+- **(C) 0.45** and **(D) 0.50** use rpm and not rad/s ($\frac{180}{2000}\times5$, $\frac{200}{2000}\times5$).
+
+```remember
+$K$ from the **back emf** and **rad/s**. rpm → rad/s: divide by 9.55.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2002-q2.5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '2.5', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -26392,14 +27530,29 @@ Applications: (P) Food mixer; (Q) Cassette tape recorder; (R) Domestic water pum
 
 Motors: (1) Permanent magnet dc motor; (2) Single phase induction motor; (3) Universal motor; (4) Three phase induction
 motor; (5) DC series motor; (6) Stepper motor.
-', '**Idea used:** match the motor to the job.
+', '**Answer: (C) P-3, Q-1, R-2, S-4.**
 
-1. Food mixer: high speed, small, runs on ac: **universal motor** (3).
-2. Tape recorder: small, battery (dc), steady speed: **PM dc motor** (1).
-3. Domestic pump: house supply is single phase: **single-phase induction motor** (2).
-4. Escalator: heavy, continuous, three-phase supply: **three-phase induction motor** (4).
+### The idea
+Ask of each job: *what supply is there, and what does the job want?*
+- **Food mixer (P):** home AC, very fast, small → **universal** motor (3).
+- **Cassette recorder (Q):** battery, tiny, steady speed → **permanent magnet DC** motor (1).
+- **Home water pump (R):** single-phase AC, steady → **single-phase induction** motor (2).
+- **Escalator (S):** heavy, runs all day, three-phase supply → **three-phase induction** motor (4).
 
-**Answer: (C).**
+### This question
+Option **(C)**.
+
+### How to be quick
+Mixer = universal kills (B). Pump at home = single phase kills (A) (three-phase) and (D) (PM). Only (C) is left.
+
+### Why not the others
+- **(A)** a stepper turns in steps: the music would tremble. And a series DC motor on an escalator would run away when it is empty.
+
+```remember
+Fast + small + AC → **universal**. Battery → **PMDC**. Home, steady → **1-phase induction**. Factory → **3-phase induction**. Printer, clock → stepper.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q61.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2003-q7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Match the application with the most suitable motor. Applications: (P) Food mixer; (Q) Cassette tape recorder; (R) Domestic water pump; (S) Escalator....'), stem_md = 'Match the application with the most suitable motor.
@@ -26408,14 +27561,29 @@ Applications: (P) Food mixer; (Q) Cassette tape recorder; (R) Domestic water pum
 
 Motors: (1) Permanent magnet dc motor; (2) Single phase induction motor; (3) Universal motor; (4) Three phase induction
 motor; (5) DC series motor; (6) Stepper motor.
-', solution_md = '**Idea used:** match the motor to the job.
+', solution_md = '**Answer: (C) P-3, Q-1, R-2, S-4.**
 
-1. Food mixer: high speed, small, runs on ac: **universal motor** (3).
-2. Tape recorder: small, battery (dc), steady speed: **PM dc motor** (1).
-3. Domestic pump: house supply is single phase: **single-phase induction motor** (2).
-4. Escalator: heavy, continuous, three-phase supply: **three-phase induction motor** (4).
+### The idea
+Ask of each job: *what supply is there, and what does the job want?*
+- **Food mixer (P):** home AC, very fast, small → **universal** motor (3).
+- **Cassette recorder (Q):** battery, tiny, steady speed → **permanent magnet DC** motor (1).
+- **Home water pump (R):** single-phase AC, steady → **single-phase induction** motor (2).
+- **Escalator (S):** heavy, runs all day, three-phase supply → **three-phase induction** motor (4).
 
-**Answer: (C).**
+### This question
+Option **(C)**.
+
+### How to be quick
+Mixer = universal kills (B). Pump at home = single phase kills (A) (three-phase) and (D) (PM). Only (C) is left.
+
+### Why not the others
+- **(A)** a stepper turns in steps: the music would tremble. And a series DC motor on an escalator would run away when it is empty.
+
+```remember
+Fast + small + AC → **universal**. Battery → **PMDC**. Home, steady → **1-phase induction**. Factory → **3-phase induction**. Printer, clock → stepper.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q61.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2003-q7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '7', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -27226,22 +28394,56 @@ $e^{-1} = 0.368$, $e^{-2} = 0.135$, $e^{-3} = 0.05$. Know these three. Each step
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The effect of stray magnetic fields on the actuating torque of a portable instrument is maximum when the operating field of the instrument and the stray...', 'The effect of stray magnetic fields on the actuating torque of a portable instrument is maximum when the operating
 field of the instrument and the stray fields are
-', '**Idea used:** a stray field adds to (or subtracts from) the instrument''s own field along the same direction.
+', '**Answer: (B) parallel.**
 
-1. When the two fields are **parallel**, the stray field adds or subtracts fully, so the error is largest.
-2. When perpendicular, it hardly changes the useful field''s strength.
+### The idea
+Two men push a cart. If the second pushes in the **same** direction as the first, his whole strength counts. If he pushes from the side, at a right angle, the cart hardly goes faster.
 
-**Answer: (B) parallel.**
+A stray field is this second man. The needle feels the total field. When the stray field lies **along** the meter''s own field it adds (or subtracts) fully.
+
+```formula
+Own field $B$, stray $b$: parallel $B+b$. At a right angle $\sqrt{B^2+b^2}\approx B$ when $b$ is small.
+```
+
+**In numbers:** $B = 100$, $b = 5$. Parallel: 105, a change of **5%**. Perpendicular: $\sqrt{10025} = 100.1$, a change of 0.1%.
+
+### This question
+Greatest effect → **parallel**. Option **(B)**.
+
+### Why not the others
+- **(A) perpendicular** is the trap: we know that a force is largest at 90°. But that is a wire in a field. Here we add two **fields**.
+- **(D) 30°** gives 87% and **(C) 60°** gives 50% of the full effect.
+
+```remember
+The help is $b\cos\theta$: full at 0°, none at 90°. Weak-field meters (electrodynamometer) suffer most, PMMC least. Cure: iron shield, astatic pair.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2003-q25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The effect of stray magnetic fields on the actuating torque of a portable instrument is maximum when the operating field of the instrument and the stray...'), stem_md = 'The effect of stray magnetic fields on the actuating torque of a portable instrument is maximum when the operating
 field of the instrument and the stray fields are
-', solution_md = '**Idea used:** a stray field adds to (or subtracts from) the instrument''s own field along the same direction.
+', solution_md = '**Answer: (B) parallel.**
 
-1. When the two fields are **parallel**, the stray field adds or subtracts fully, so the error is largest.
-2. When perpendicular, it hardly changes the useful field''s strength.
+### The idea
+Two men push a cart. If the second pushes in the **same** direction as the first, his whole strength counts. If he pushes from the side, at a right angle, the cart hardly goes faster.
 
-**Answer: (B) parallel.**
+A stray field is this second man. The needle feels the total field. When the stray field lies **along** the meter''s own field it adds (or subtracts) fully.
+
+```formula
+Own field $B$, stray $b$: parallel $B+b$. At a right angle $\sqrt{B^2+b^2}\approx B$ when $b$ is small.
+```
+
+**In numbers:** $B = 100$, $b = 5$. Parallel: 105, a change of **5%**. Perpendicular: $\sqrt{10025} = 100.1$, a change of 0.1%.
+
+### This question
+Greatest effect → **parallel**. Option **(B)**.
+
+### Why not the others
+- **(A) perpendicular** is the trap: we know that a force is largest at 90°. But that is a wire in a field. Here we add two **fields**.
+- **(D) 30°** gives 87% and **(C) 60°** gives 50% of the full effect.
+
+```remember
+The help is $b\cos\theta$: full at 0°, none at 90°. Weak-field meters (electrodynamometer) suffer most, PMMC least. Cure: iron shield, astatic pair.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2003-q25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '25', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -27837,25 +29039,55 @@ to limit the receiving end voltage to be equal to the sending end voltage. The o
     VALUES (subj, tid, 'A surge of 20 kV magnitude travels along a lossless cable towards its junction with two identical lossless overhead transmission lines. The cable has 0.4 mH...', 'A surge of 20 kV magnitude travels along a lossless cable towards its junction with two identical lossless overhead
 transmission lines. The cable has 0.4 mH and 0.5 μF per km; each overhead line has 1.5 mH and 0.015 μF per km. The
 magnitude of the voltage at the junction due to the surge is
-', '**Idea used:** transmitted voltage $= \dfrac{2Z_2}{Z_1 + Z_2}V$, with $Z_2$ the two lines in parallel.
+', '**Answer: (D) 33.93 kV.**
 
-1. Cable: $Z_1 = \sqrt{0.4\times10^{-3}/0.5\times10^{-6}} = \sqrt{800} = 28.3$ Ω.
-2. Each line: $\sqrt{1.5\times10^{-3}/0.015\times10^{-6}} = \sqrt{10^5} = 316.2$ Ω; two in parallel: $Z_2 = 158.1$ Ω.
-3. $V_j = \dfrac{2 \times 158.1}{28.3 + 158.1} \times 20 = 1.697 \times 20 = $ **33.93 kV**.
+### The idea
+The wave comes out of a narrow lane (cable, low impedance) into two open fields (overhead lines, high impedance). Going from low to high, the voltage **rises**, up to nearly double. The two lines hang on the same point, so they are in **parallel**.
 
-**Answer: (D).**
+```formula
+$$Z = \sqrt{\frac LC},\qquad V_j = \frac{2Z_2}{Z_1+Z_2}V$$
+```
+
+### This question, step by step
+1. Cable: $\sqrt{\dfrac{0.4\times10^{-3}}{0.5\times10^{-6}}} = \sqrt{800} = 28.3\ \Omega$
+2. One line: $\sqrt{\dfrac{1.5\times10^{-3}}{0.015\times10^{-6}}} = \sqrt{10^5} = 316\ \Omega$. Two: $158\ \Omega$
+3. $V_j = \dfrac{316}{28.3+158}\times20 = 1.697\times20 = 33.9$ kV. Option **(D)**.
+
+### Why not the others
+- **(A) 36.72** takes only **one** line: $\frac{2\times316}{344.5}\times20$. The great trap.
+- **(B) 18.36** forgets the 2 on top as well.
+- **(C) 6.07** goes from line to cable.
+
+```remember
+**Lines at one point: parallel.** Low → high: up to 2 times. The junction voltage is the same on both lines.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q52', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A surge of 20 kV magnitude travels along a lossless cable towards its junction with two identical lossless overhead transmission lines. The cable has 0.4 mH...'), stem_md = 'A surge of 20 kV magnitude travels along a lossless cable towards its junction with two identical lossless overhead
 transmission lines. The cable has 0.4 mH and 0.5 μF per km; each overhead line has 1.5 mH and 0.015 μF per km. The
 magnitude of the voltage at the junction due to the surge is
-', solution_md = '**Idea used:** transmitted voltage $= \dfrac{2Z_2}{Z_1 + Z_2}V$, with $Z_2$ the two lines in parallel.
+', solution_md = '**Answer: (D) 33.93 kV.**
 
-1. Cable: $Z_1 = \sqrt{0.4\times10^{-3}/0.5\times10^{-6}} = \sqrt{800} = 28.3$ Ω.
-2. Each line: $\sqrt{1.5\times10^{-3}/0.015\times10^{-6}} = \sqrt{10^5} = 316.2$ Ω; two in parallel: $Z_2 = 158.1$ Ω.
-3. $V_j = \dfrac{2 \times 158.1}{28.3 + 158.1} \times 20 = 1.697 \times 20 = $ **33.93 kV**.
+### The idea
+The wave comes out of a narrow lane (cable, low impedance) into two open fields (overhead lines, high impedance). Going from low to high, the voltage **rises**, up to nearly double. The two lines hang on the same point, so they are in **parallel**.
 
-**Answer: (D).**
+```formula
+$$Z = \sqrt{\frac LC},\qquad V_j = \frac{2Z_2}{Z_1+Z_2}V$$
+```
+
+### This question, step by step
+1. Cable: $\sqrt{\dfrac{0.4\times10^{-3}}{0.5\times10^{-6}}} = \sqrt{800} = 28.3\ \Omega$
+2. One line: $\sqrt{\dfrac{1.5\times10^{-3}}{0.015\times10^{-6}}} = \sqrt{10^5} = 316\ \Omega$. Two: $158\ \Omega$
+3. $V_j = \dfrac{316}{28.3+158}\times20 = 1.697\times20 = 33.9$ kV. Option **(D)**.
+
+### Why not the others
+- **(A) 36.72** takes only **one** line: $\frac{2\times316}{344.5}\times20$. The great trap.
+- **(B) 18.36** forgets the 2 on top as well.
+- **(C) 6.07** goes from line to cable.
+
+```remember
+**Lines at one point: parallel.** Low → high: up to 2 times. The junction voltage is the same on both lines.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '52', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -28582,23 +29814,63 @@ output voltage waveform are
     VALUES (subj, tid, 'A 10-bit dual slope integrator type A/D converter has its 10-bit counter clocked by a 1 MHz clock. Assuming negligible timing overhead for the control...', 'A 10-bit dual slope integrator type A/D converter has its 10-bit counter clocked by a 1 MHz clock. Assuming negligible
 timing overhead for the control logic, the maximum frequency of the analog signal that can be converted is
 approximately
-', '**Idea used:** a dual-slope conversion takes up to two full counts; sampling must be at least twice the signal frequency.
+', '**Answer: (D) 250 Hz.**
 
-1. One full count $= 2^{10}$ clock periods $\approx 1$ ms; a conversion takes up to about 2 ms.
-2. Conversions per second ≈ 500, so the highest signal frequency ≈ 500/2 = **250 Hz**.
+### The idea
+Two questions, one after the other.
 
-**Answer: (D) 250 Hz.**
+**How long does one reading take?** A dual-slope converter counts **twice**: first the capacitor charges with the signal for a fixed time (a full count), then it runs down with the reference, and this too may take a full count.
+
+**How fast may the signal change?** We must take at least two readings in each cycle (Nyquist), or we do not see the wave.
+
+```formula
+$$T_{conv} = 2\times2^n\,T_{clk},\qquad f_{max} = \frac{1}{2\,T_{conv}}$$
+```
+
+### This question, step by step
+1. One full count: $2^{10} = 1024$ pulses of 1 µs ≈ 1 ms.
+2. Up and down: ≈ 2 ms. So 500 readings in a second.
+3. Two readings per cycle: $\dfrac{500}{2} = 250$ Hz. Option **(D)**.
+
+### Why not the others
+- **(C) 500 Hz** forgets Nyquist, or forgets the second slope. One factor 2 is missing. The usual trap.
+- **(B) 1 kHz** forgets both.
+- **(A) 2 kHz** multiplies in place of dividing.
+
+```remember
+Dual slope: **slow but exact**, and it removes the 50 Hz hum. Two halvings: two slopes, two samples. Speed order: flash > successive approximation > counter ≈ dual slope.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q65', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 10-bit dual slope integrator type A/D converter has its 10-bit counter clocked by a 1 MHz clock. Assuming negligible timing overhead for the control...'), stem_md = 'A 10-bit dual slope integrator type A/D converter has its 10-bit counter clocked by a 1 MHz clock. Assuming negligible
 timing overhead for the control logic, the maximum frequency of the analog signal that can be converted is
 approximately
-', solution_md = '**Idea used:** a dual-slope conversion takes up to two full counts; sampling must be at least twice the signal frequency.
+', solution_md = '**Answer: (D) 250 Hz.**
 
-1. One full count $= 2^{10}$ clock periods $\approx 1$ ms; a conversion takes up to about 2 ms.
-2. Conversions per second ≈ 500, so the highest signal frequency ≈ 500/2 = **250 Hz**.
+### The idea
+Two questions, one after the other.
 
-**Answer: (D) 250 Hz.**
+**How long does one reading take?** A dual-slope converter counts **twice**: first the capacitor charges with the signal for a fixed time (a full count), then it runs down with the reference, and this too may take a full count.
+
+**How fast may the signal change?** We must take at least two readings in each cycle (Nyquist), or we do not see the wave.
+
+```formula
+$$T_{conv} = 2\times2^n\,T_{clk},\qquad f_{max} = \frac{1}{2\,T_{conv}}$$
+```
+
+### This question, step by step
+1. One full count: $2^{10} = 1024$ pulses of 1 µs ≈ 1 ms.
+2. Up and down: ≈ 2 ms. So 500 readings in a second.
+3. Two readings per cycle: $\dfrac{500}{2} = 250$ Hz. Option **(D)**.
+
+### Why not the others
+- **(C) 500 Hz** forgets Nyquist, or forgets the second slope. One factor 2 is missing. The usual trap.
+- **(B) 1 kHz** forgets both.
+- **(A) 2 kHz** multiplies in place of dividing.
+
+```remember
+Dual slope: **slow but exact**, and it removes the 50 Hz hum. Two halvings: two slopes, two samples. Speed order: flash > successive approximation > counter ≈ dual slope.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '65', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -28733,22 +30005,56 @@ $$\tau = -\frac1s = \frac{1}{\lvert s\rvert}$$
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A unity feedback closed loop system has forward path $\dfrac{3}{s + 15} \cdot \dfrac{15}{s + 1}$. The steady state error in the response to a unit step input is', 'A unity feedback closed loop system has forward path $\dfrac{3}{s + 15} \cdot \dfrac{15}{s + 1}$. The steady state error
 in the response to a unit step input is
-', '**Idea used:** type 0: $e_{ss} = \dfrac{1}{1 + K_p}$ with $K_p = G(0)$.
+', '**Answer: (A) 25%.**
 
-1. $K_p = \dfrac{3}{15} \times \dfrac{15}{1} = 3$.
-2. $e_{ss} = 1/4 = $ **25%**.
+### The idea
+We ask the output to be 1. This loop has no integrator (no $\frac1s$ in it), so it can hold the output up only if some error is left to push it. How much is left? It depends on how strongly the loop pushes at DC, $K_p = G(0)$.
 
-**Answer: (A).**
+```formula
+$$e_{ss} = \frac{1}{1+K_p},\qquad K_p = G(s)\big|_{s=0}$$
+```
+
+### This question, step by step
+1. Put $s = 0$: $K_p = \dfrac{3}{15}\times\dfrac{15}{1} = 3$.
+2. $e_{ss} = \dfrac{1}{1+3} = \dfrac14 = 25\%$. Option **(A)**.
+
+**Check:** output $= \dfrac{3}{1+3} = 75\%$, and $75 + 25 = 100$ ✓
+
+### Why not the others
+- **(D) 33%** is $\dfrac1{K_p}$. It forgets the 1. The usual trap (that formula is for a ramp).
+- **(B) 0.75%** plays with 0.75, which is the **output**.
+- **(C) 6%** is $\dfrac{1}{16}$, near what you get by taking only the 15.
+
+```remember
+Step with type 0: $\dfrac{1}{1+K_p}$. One integrator makes the step error zero.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2003-q72', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A unity feedback closed loop system has forward path $\dfrac{3}{s + 15} \cdot \dfrac{15}{s + 1}$. The steady state error in the response to a unit step input is'), stem_md = 'A unity feedback closed loop system has forward path $\dfrac{3}{s + 15} \cdot \dfrac{15}{s + 1}$. The steady state error
 in the response to a unit step input is
-', solution_md = '**Idea used:** type 0: $e_{ss} = \dfrac{1}{1 + K_p}$ with $K_p = G(0)$.
+', solution_md = '**Answer: (A) 25%.**
 
-1. $K_p = \dfrac{3}{15} \times \dfrac{15}{1} = 3$.
-2. $e_{ss} = 1/4 = $ **25%**.
+### The idea
+We ask the output to be 1. This loop has no integrator (no $\frac1s$ in it), so it can hold the output up only if some error is left to push it. How much is left? It depends on how strongly the loop pushes at DC, $K_p = G(0)$.
 
-**Answer: (A).**
+```formula
+$$e_{ss} = \frac{1}{1+K_p},\qquad K_p = G(s)\big|_{s=0}$$
+```
+
+### This question, step by step
+1. Put $s = 0$: $K_p = \dfrac{3}{15}\times\dfrac{15}{1} = 3$.
+2. $e_{ss} = \dfrac{1}{1+3} = \dfrac14 = 25\%$. Option **(A)**.
+
+**Check:** output $= \dfrac{3}{1+3} = 75\%$, and $75 + 25 = 100$ ✓
+
+### Why not the others
+- **(D) 33%** is $\dfrac1{K_p}$. It forgets the 1. The usual trap (that formula is for a ramp).
+- **(B) 0.75%** plays with 0.75, which is the **output**.
+- **(C) 6%** is $\dfrac{1}{16}$, near what you get by taking only the 15.
+
+```remember
+Step with type 0: $\dfrac{1}{1+K_p}$. One integrator makes the step error zero.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2003-q72', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '72', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -32059,28 +33365,50 @@ Plot through −1: PM = 0°, GM = 0 dB, sustained swinging. Good design: PM 30°
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'For a tachometer, if $\theta(t)$ is the rotor displacement in radians, $e(t)$ is the output voltage and $Kt$ is the tachometer constant in V/rad/sec, then...', 'For a tachometer, if $\theta(t)$ is the rotor displacement in radians, $e(t)$ is the output voltage and $K_t$ is the
 tachometer constant in V/rad/sec, then the transfer function $\dfrac{E(s)}{\Theta(s)}$ will be
-', '**Idea used:** a tachometer gives a voltage proportional to **speed**, and speed is the derivative of displacement.
+', '**Answer: (C) $K_t s$.**
 
-1. $e(t) = K_t \dfrac{d\theta}{dt}$.
-2. Laplace (zero initial conditions): $E(s) = K_t s\,\Theta(s)$.
-3. So $E(s)/\Theta(s) = K_t s$.
+### The idea
+A tachometer is a small generator on the shaft. It gives a voltage that tells the **speed**: $e = K_t\times$ speed. But the question takes as input the **angle** $\theta$, not the speed. Speed is how fast the angle changes, $\dfrac{d\theta}{dt}$. And $\dfrac{d}{dt}$ is $s$.
 
-**Trap:** $K_t$ alone (option D) is $E(s)/\Omega(s)$, with speed as the input.
+```formula
+$$e(t) = K_t\frac{d\theta}{dt}\ \Rightarrow\ E(s) = K_t\,s\,\Theta(s)$$
+```
 
-**Answer: (C) $K_t s$.**
+### This question
+$\dfrac{E(s)}{\Theta(s)} = K_ts$. Option **(C)**.
+
+### Why not the others
+- **(D) $K_t$** is right if the input is the **speed** $\omega$. The great trap. Read what $\theta$ is: *displacement*.
+- **(A) $K_ts^2$** goes with the acceleration.
+- **(B) $\dfrac{K_t}{s}$** would be an integrator.
+
+```remember
+Look at the unit of the constant: V per **(rad/s)** → speed → one $s$ if the input is the angle. V per rad → a potentiometer → no $s$. Tacho feedback gives **damping** to a servo.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For a tachometer, if $\theta(t)$ is the rotor displacement in radians, $e(t)$ is the output voltage and $Kt$ is the tachometer constant in V/rad/sec, then...'), stem_md = 'For a tachometer, if $\theta(t)$ is the rotor displacement in radians, $e(t)$ is the output voltage and $K_t$ is the
 tachometer constant in V/rad/sec, then the transfer function $\dfrac{E(s)}{\Theta(s)}$ will be
-', solution_md = '**Idea used:** a tachometer gives a voltage proportional to **speed**, and speed is the derivative of displacement.
+', solution_md = '**Answer: (C) $K_t s$.**
 
-1. $e(t) = K_t \dfrac{d\theta}{dt}$.
-2. Laplace (zero initial conditions): $E(s) = K_t s\,\Theta(s)$.
-3. So $E(s)/\Theta(s) = K_t s$.
+### The idea
+A tachometer is a small generator on the shaft. It gives a voltage that tells the **speed**: $e = K_t\times$ speed. But the question takes as input the **angle** $\theta$, not the speed. Speed is how fast the angle changes, $\dfrac{d\theta}{dt}$. And $\dfrac{d}{dt}$ is $s$.
 
-**Trap:** $K_t$ alone (option D) is $E(s)/\Omega(s)$, with speed as the input.
+```formula
+$$e(t) = K_t\frac{d\theta}{dt}\ \Rightarrow\ E(s) = K_t\,s\,\Theta(s)$$
+```
 
-**Answer: (C) $K_t s$.**
+### This question
+$\dfrac{E(s)}{\Theta(s)} = K_ts$. Option **(C)**.
+
+### Why not the others
+- **(D) $K_t$** is right if the input is the **speed** $\omega$. The great trap. Read what $\theta$ is: *displacement*.
+- **(A) $K_ts^2$** goes with the acceleration.
+- **(B) $\dfrac{K_t}{s}$** would be an integrator.
+
+```remember
+Look at the unit of the constant: V per **(rad/s)** → speed → one $s$ if the input is the angle. V per rad → a potentiometer → no $s$. Tacho feedback gives **damping** to a servo.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '23', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -32699,26 +34027,58 @@ rpm is
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'An 8 pole DC generator has a simplex wave-wound armature containing 32 coils of 6 turns each. Its flux per pole is 0.06 Wb. The machine is running at 250...', 'An 8 pole DC generator has a simplex wave-wound armature containing 32 coils of 6 turns each. Its flux per pole is
 0.06 Wb. The machine is running at 250 rpm. The induced armature voltage is
-', '**Idea used:** $E = \dfrac{P\phi N Z}{60A}$, with $A = 2$ for a simplex wave winding.
+', '**Answer: (C) 384 V.**
 
-1. Conductors $Z = 32 \text{ coils} \times 6 \text{ turns} \times 2 = 384$.
-2. $E = \dfrac{8 \times 0.06 \times 250 \times 384}{60 \times 2} = \dfrac{46080}{120} = $ **384 V**.
+### The idea
+Count the conductors with care. One **coil** has 6 turns. One **turn** has 2 sides, one going and one coming, and each side cuts flux. So each turn counts as **2 conductors**.
 
-**Trap:** taking $A = P = 8$ (lap) gives 96 V; counting turns as conductors gives 192 V.
+```formula
+$$Z = \text{coils}\times\text{turns}\times2,\qquad E = \frac{P\phi ZN}{60A}$$
+```
 
-**Answer: (C) 384 V.**
+### This question, step by step
+1. $Z = 32\times6\times2 = 384$
+2. Wave: $A = 2$.
+3. $E = \dfrac{8\times0.06\times384\times250}{60\times2} = \dfrac{46080}{120} = 384$ V. Option **(C)**.
+
+(That 384 comes twice is only chance.)
+
+### Why not the others
+- **(B) 192 V** forgets the 2 sides of a turn. Trap one.
+- **(A) 96 V** uses lap, $A = 8$. Trap two.
+- **(D) 768 V** doubles once too often.
+
+```remember
+**Turn = 2 conductors. Wave = 2 paths.** For a wave winding: $E = \dfrac{P\phi ZN}{120}$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q48', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An 8 pole DC generator has a simplex wave-wound armature containing 32 coils of 6 turns each. Its flux per pole is 0.06 Wb. The machine is running at 250...'), stem_md = 'An 8 pole DC generator has a simplex wave-wound armature containing 32 coils of 6 turns each. Its flux per pole is
 0.06 Wb. The machine is running at 250 rpm. The induced armature voltage is
-', solution_md = '**Idea used:** $E = \dfrac{P\phi N Z}{60A}$, with $A = 2$ for a simplex wave winding.
+', solution_md = '**Answer: (C) 384 V.**
 
-1. Conductors $Z = 32 \text{ coils} \times 6 \text{ turns} \times 2 = 384$.
-2. $E = \dfrac{8 \times 0.06 \times 250 \times 384}{60 \times 2} = \dfrac{46080}{120} = $ **384 V**.
+### The idea
+Count the conductors with care. One **coil** has 6 turns. One **turn** has 2 sides, one going and one coming, and each side cuts flux. So each turn counts as **2 conductors**.
 
-**Trap:** taking $A = P = 8$ (lap) gives 96 V; counting turns as conductors gives 192 V.
+```formula
+$$Z = \text{coils}\times\text{turns}\times2,\qquad E = \frac{P\phi ZN}{60A}$$
+```
 
-**Answer: (C) 384 V.**
+### This question, step by step
+1. $Z = 32\times6\times2 = 384$
+2. Wave: $A = 2$.
+3. $E = \dfrac{8\times0.06\times384\times250}{60\times2} = \dfrac{46080}{120} = 384$ V. Option **(C)**.
+
+(That 384 comes twice is only chance.)
+
+### Why not the others
+- **(B) 192 V** forgets the 2 sides of a turn. Trap one.
+- **(A) 96 V** uses lap, $A = 8$. Trap two.
+- **(D) 768 V** doubles once too often.
+
+```remember
+**Turn = 2 conductors. Wave = 2 paths.** For a wave winding: $E = \dfrac{P\phi ZN}{120}$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '48', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -32831,22 +34191,50 @@ operating at full load rated conditions will be
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'An 800 kV transmission line has a per phase line inductance of 1.1 mH/km and per phase line capacitance of 11.68 nF/km. Ignoring the length of the line, its...', 'An 800 kV transmission line has a per phase line inductance of 1.1 mH/km and per phase line capacitance of
 11.68 nF/km. Ignoring the length of the line, its ideal power transfer capability in MW is
-', '**Idea used:** the ideal (natural) power is the surge impedance loading, $SIL = V^2/Z_c$, with $Z_c = \sqrt{L/C}$.
+', '**Answer: (C) 2085 MW.**
 
-1. $Z_c = \sqrt{1.1\times10^{-3}/11.68\times10^{-9}} = \sqrt{94178} = 306.9$ Ω.
-2. $SIL = 800^2/306.9 = 640000/306.9 = $ **2085 MW**.
+### The idea
+*Ideal power, ignoring the length*: this means the natural load, SIL. Find the surge impedance from $L$ and $C$ per km, then square the voltage and divide.
 
-**Answer: (C) 2085 MW.**
+```formula
+$$Z_0 = \sqrt{\frac LC},\qquad\text{SIL} = \frac{V_L^2}{Z_0}$$
+```
+
+### This question, step by step
+1. $\dfrac{1.1\times10^{-3}}{11.68\times10^{-9}} = 94{,}178$, root: $306.9\ \Omega$
+2. $\dfrac{800^2}{306.9} = \dfrac{640{,}000}{306.9} = 2085$ MW. Option **(C)**.
+
+### Why not the others
+- **(A) 1204** is $\dfrac{2085}{\sqrt3}$. The trap of the lost √3.
+- **(B)** and **(D)** ($2085\times1.25$) have no clean ground.
+
+```remember
+Per phase $L$ and $C$ + **line** voltage = three-phase MW. No extra 3 or √3. Root without calculator: $300^2 = 90{,}000$, so a bit above 300.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q51', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An 800 kV transmission line has a per phase line inductance of 1.1 mH/km and per phase line capacitance of 11.68 nF/km. Ignoring the length of the line, its...'), stem_md = 'An 800 kV transmission line has a per phase line inductance of 1.1 mH/km and per phase line capacitance of
 11.68 nF/km. Ignoring the length of the line, its ideal power transfer capability in MW is
-', solution_md = '**Idea used:** the ideal (natural) power is the surge impedance loading, $SIL = V^2/Z_c$, with $Z_c = \sqrt{L/C}$.
+', solution_md = '**Answer: (C) 2085 MW.**
 
-1. $Z_c = \sqrt{1.1\times10^{-3}/11.68\times10^{-9}} = \sqrt{94178} = 306.9$ Ω.
-2. $SIL = 800^2/306.9 = 640000/306.9 = $ **2085 MW**.
+### The idea
+*Ideal power, ignoring the length*: this means the natural load, SIL. Find the surge impedance from $L$ and $C$ per km, then square the voltage and divide.
 
-**Answer: (C) 2085 MW.**
+```formula
+$$Z_0 = \sqrt{\frac LC},\qquad\text{SIL} = \frac{V_L^2}{Z_0}$$
+```
+
+### This question, step by step
+1. $\dfrac{1.1\times10^{-3}}{11.68\times10^{-9}} = 94{,}178$, root: $306.9\ \Omega$
+2. $\dfrac{800^2}{306.9} = \dfrac{640{,}000}{306.9} = 2085$ MW. Option **(C)**.
+
+### Why not the others
+- **(A) 1204** is $\dfrac{2085}{\sqrt3}$. The trap of the lost √3.
+- **(B)** and **(D)** ($2085\times1.25$) have no clean ground.
+
+```remember
+Per phase $L$ and $C$ + **line** voltage = three-phase MW. No extra 3 or √3. Root without calculator: $300^2 = 90{,}000$, so a bit above 300.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '51', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -33175,24 +34563,52 @@ The accelerating torque in the generator in MNm at the time of the fault will be
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A hydraulic turbine having rated speed of 250 rpm is connected to a synchronous generator. In order to produce power at 50 Hz, the number of poles required...', 'A hydraulic turbine having rated speed of 250 rpm is connected to a synchronous generator. In order to produce power
 at 50 Hz, the number of poles required in the generator is
-', '**Idea used:** $N_s = 120f/P$, so $P = 120f/N$.
+', '**Answer: (D) 24.**
 
-1. $P = 120 \times 50/250 = 6000/250 = $ **24 poles**.
+### The idea
+Each pair of poles that passes the coil makes one full cycle. For 50 cycles a second we can turn fast with few poles, or slowly with many. Water turbines are slow, so they need **many** poles.
 
-**Also remember:** slow hydro turbines need many poles (salient pole rotors); fast steam turbines use 2 or 4 poles.
+```formula
+$$N = \frac{120f}{P}\ \Rightarrow\ P = \frac{120f}{N}$$
+```
 
-**Answer: (D) 24.**
+### This question, step by step
+$P = \dfrac{120\times50}{250} = \dfrac{6000}{250} = 24$. Option **(D)**.
+
+### Why not the others
+- **(B) 12** is the number of pole **pairs**. The trap, if you use $f = \dfrac{pN}{60}$ and forget to double.
+- **(A) 6** gives 1000 rpm, **(C) 16** gives 375 rpm.
+
+```remember
+At 50 Hz: **poles × rpm = 6000**. Always an even number. Hydro: many poles, salient, big and flat. Steam: 2 or 4 poles, cylindrical, long and thin.
+```
+
+**Asked before (APSC):** UTO 2025 Q28.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q60', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A hydraulic turbine having rated speed of 250 rpm is connected to a synchronous generator. In order to produce power at 50 Hz, the number of poles required...'), stem_md = 'A hydraulic turbine having rated speed of 250 rpm is connected to a synchronous generator. In order to produce power
 at 50 Hz, the number of poles required in the generator is
-', solution_md = '**Idea used:** $N_s = 120f/P$, so $P = 120f/N$.
+', solution_md = '**Answer: (D) 24.**
 
-1. $P = 120 \times 50/250 = 6000/250 = $ **24 poles**.
+### The idea
+Each pair of poles that passes the coil makes one full cycle. For 50 cycles a second we can turn fast with few poles, or slowly with many. Water turbines are slow, so they need **many** poles.
 
-**Also remember:** slow hydro turbines need many poles (salient pole rotors); fast steam turbines use 2 or 4 poles.
+```formula
+$$N = \frac{120f}{P}\ \Rightarrow\ P = \frac{120f}{N}$$
+```
 
-**Answer: (D) 24.**
+### This question, step by step
+$P = \dfrac{120\times50}{250} = \dfrac{6000}{250} = 24$. Option **(D)**.
+
+### Why not the others
+- **(B) 12** is the number of pole **pairs**. The trap, if you use $f = \dfrac{pN}{60}$ and forget to double.
+- **(A) 6** gives 1000 rpm, **(C) 16** gives 375 rpm.
+
+```remember
+At 50 Hz: **poles × rpm = 6000**. Always an even number. Hydro: many poles, salient, big and flat. Steam: 2 or 4 poles, cylindrical, long and thin.
+```
+
+**Asked before (APSC):** UTO 2025 Q28.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q60', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '60', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -35820,21 +37236,47 @@ HVDC = dear ends, cheap line. Long, much power, under the sea, or two frequencie
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The Q-meter works on the principle of', 'The Q-meter works on the principle of
-', '**Idea used:** at series resonance, the capacitor voltage is $Q$ times the applied voltage.
+', '**Answer: (C) series resonance.**
 
-1. The coil is put in series with a tuning capacitor and a small known voltage.
-2. At resonance $V_C = QV$, so the voltmeter across C can be marked directly in Q.
+### The idea
+A Q-meter tells how *good* a coil is: how much it stores for how little it wastes, $Q = \dfrac{\omega L}{R}$. How to read it straight from a needle? By a gift of the series circuit. At resonance the coil and the capacitor cancel each other, and only the small $R$ holds the current back. The current is large, and so the voltage on the capacitor is **$Q$ times** the voltage we put in.
 
-**Answer: (C) series resonance.**
+```formula
+$$I = \frac VR,\qquad V_C = IX_C = \frac{X_C}{R}V = Q\,V$$
+```
+
+### This question
+Put in a known small $V$, tune the capacitor for the largest $V_C$, and mark the voltmeter directly in $Q$. Option **(C)**.
+
+### Why not the others
+- **(D) parallel resonance** is the trap. There the **current** in the coil is magnified, not the voltage.
+- **(A)** and **(B)** are properties of coils, no way of measuring $Q$.
+
+```remember
+**Series: voltage × Q. Parallel: current × Q.** Example: 10 mV in, 1 V on C → $Q = 100$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The Q-meter works on the principle of'), stem_md = 'The Q-meter works on the principle of
-', solution_md = '**Idea used:** at series resonance, the capacitor voltage is $Q$ times the applied voltage.
+', solution_md = '**Answer: (C) series resonance.**
 
-1. The coil is put in series with a tuning capacitor and a small known voltage.
-2. At resonance $V_C = QV$, so the voltmeter across C can be marked directly in Q.
+### The idea
+A Q-meter tells how *good* a coil is: how much it stores for how little it wastes, $Q = \dfrac{\omega L}{R}$. How to read it straight from a needle? By a gift of the series circuit. At resonance the coil and the capacitor cancel each other, and only the small $R$ holds the current back. The current is large, and so the voltage on the capacitor is **$Q$ times** the voltage we put in.
 
-**Answer: (C) series resonance.**
+```formula
+$$I = \frac VR,\qquad V_C = IX_C = \frac{X_C}{R}V = Q\,V$$
+```
+
+### This question
+Put in a known small $V$, tune the capacitor for the largest $V_C$, and mark the voltmeter directly in $Q$. Option **(C)**.
+
+### Why not the others
+- **(D) parallel resonance** is the trap. There the **current** in the coil is magnified, not the voltage.
+- **(A)** and **(B)** are properties of coils, no way of measuring $Q$.
+
+```remember
+**Series: voltage × Q. Parallel: current × Q.** Example: 10 mV in, 1 V on C → $Q = 100$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '21', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -37258,23 +38700,47 @@ this instant in coil sides $c_1$ and $c_2$ is
     VALUES (subj, tid, 'A 50 kW dc shunt motor is loaded to draw rated armature current at any given speed. When driven (i) at half the rated speed by armature voltage control and...', 'A 50 kW dc shunt motor is loaded to draw rated armature current at any given speed. When driven (i) at half the rated
 speed by armature voltage control and (ii) at 1.5 times the rated speed by field control, the respective output powers
 delivered by the motor are approximately
-', '**Idea used:** armature voltage control = constant torque; field control = constant power (at rated current).
+', '**Answer: (B) 25 kW in (i) and 50 kW in (ii).**
 
-1. (i) Full flux, rated current: torque stays rated; power $= T\omega$ falls with speed: $50 \times 0.5 = 25$ kW.
-2. (ii) $E = V$ (rated) and $I_a$ rated, so $EI_a$ stays 50 kW; the flux falls as the speed rises: **50 kW**.
+### The idea
+The armature current is kept at its rated value. What does each method leave constant?
 
-**Answer: (B).**
+- **(i) Armature voltage control:** full flux, full current → full **torque**. Power = torque × speed. Half the speed → half the power.
+- **(ii) Field control:** full voltage, full current → full **power** $VI$. The flux is weaker, so the torque is less, but the speed is higher. The product stays.
+
+### This question
+(i) $50\times0.5 = 25$ kW. (ii) 50 kW. Option **(B)**.
+
+### Why not the others
+- **(A) 75 kW** in (ii) is the trap: 1.5 times the speed, 1.5 times the power. But where should 75 kW come from? The input is still $V\times I$ = 50 kW.
+- **(C)** and **(D)** have full power at half speed. The voltage is only half, so the input is half.
+
+```remember
+Below base: **torque constant, power ∝ speed**. Above base: **power constant, torque ∝ 1/speed**. Check by the input $VI$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q51', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 50 kW dc shunt motor is loaded to draw rated armature current at any given speed. When driven (i) at half the rated speed by armature voltage control and...'), stem_md = 'A 50 kW dc shunt motor is loaded to draw rated armature current at any given speed. When driven (i) at half the rated
 speed by armature voltage control and (ii) at 1.5 times the rated speed by field control, the respective output powers
 delivered by the motor are approximately
-', solution_md = '**Idea used:** armature voltage control = constant torque; field control = constant power (at rated current).
+', solution_md = '**Answer: (B) 25 kW in (i) and 50 kW in (ii).**
 
-1. (i) Full flux, rated current: torque stays rated; power $= T\omega$ falls with speed: $50 \times 0.5 = 25$ kW.
-2. (ii) $E = V$ (rated) and $I_a$ rated, so $EI_a$ stays 50 kW; the flux falls as the speed rises: **50 kW**.
+### The idea
+The armature current is kept at its rated value. What does each method leave constant?
 
-**Answer: (B).**
+- **(i) Armature voltage control:** full flux, full current → full **torque**. Power = torque × speed. Half the speed → half the power.
+- **(ii) Field control:** full voltage, full current → full **power** $VI$. The flux is weaker, so the torque is less, but the speed is higher. The product stays.
+
+### This question
+(i) $50\times0.5 = 25$ kW. (ii) 50 kW. Option **(B)**.
+
+### Why not the others
+- **(A) 75 kW** in (ii) is the trap: 1.5 times the speed, 1.5 times the power. But where should 75 kW come from? The input is still $V\times I$ = 50 kW.
+- **(C)** and **(D)** have full power at half speed. The voltage is only half, so the input is half.
+
+```remember
+Below base: **torque constant, power ∝ speed**. Above base: **power constant, torque ∝ 1/speed**. Check by the input $VI$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '51', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -39501,29 +40967,59 @@ the amplifier is
     VALUES (subj, tid, '$x(t)$ is a real valued function of a real variable with period T. Its trigonometric Fourier series expansion contains no terms of frequency $\omega =...', '$x(t)$ is a real valued function of a real variable with period T. Its trigonometric Fourier series expansion contains
 no terms of frequency $\omega = 2\pi(2k)/T$; $k = 1, 2, \dots$ Also, no sine terms are present. Then $x(t)$ satisfies
 the equation
-', '**Idea used:** no sine terms means x is **even**; no even harmonics ($2k$ times the fundamental) means **half-wave symmetry**.
+', '**Answer: (C) $x(t) = x(T - t) = -x(t - T/2)$.**
 
-1. Even: $x(t) = x(-t) = x(T - t)$ (using the period T).
-2. Half-wave symmetry: $x(t) = -x(t - T/2)$.
-3. Both together are option (C).
+### The idea
+Translate two sentences into pictures.
+1. *No sine terms*: only cosines. A cosine looks the same to the left and right of zero. So $x$ is **even**: $x(t) = x(-t)$, and with the period, $= x(T-t)$.
+2. *No frequencies $2, 4, 6\dots$ times the fundamental*: no even harmonics. This is **half-wave symmetry**: go on by half a period, and you find the same shape **upside down**: $x(t) = -x(t-\frac T2)$.
 
-**Trap:** (D) $x(t) = x(t - T/2)$ means period T/2, which leaves **only** even harmonics, the opposite. (The answer list in our copy says (D).) (A) contradicts the period T.
+### This question
+Both together: option **(C)**.
 
-**Answer: (C).**
+**Test:** $\cos\omega t$ fits all: even ✓, half a period later it is $-\cos$ ✓
+
+### Why not the others
+- **(D) $x(t) = x(t-T/2)$** without the minus is the great trap. It says that the wave repeats twice as fast. Then **only** even harmonics are left.
+- **(B)** $-x(-t)$ is an odd function: only sines.
+- **(A)** goes against the period itself.
+
+```watchout
+The answer list in our copy of the paper says (D). By the proof above it cannot be. The portal keeps (C).
+```
+
+```remember
+Even → cosines. Odd → sines. **Upside down after half a period → only odd harmonics.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), '$x(t)$ is a real valued function of a real variable with period T. Its trigonometric Fourier series expansion contains no terms of frequency $\omega =...'), stem_md = '$x(t)$ is a real valued function of a real variable with period T. Its trigonometric Fourier series expansion contains
 no terms of frequency $\omega = 2\pi(2k)/T$; $k = 1, 2, \dots$ Also, no sine terms are present. Then $x(t)$ satisfies
 the equation
-', solution_md = '**Idea used:** no sine terms means x is **even**; no even harmonics ($2k$ times the fundamental) means **half-wave symmetry**.
+', solution_md = '**Answer: (C) $x(t) = x(T - t) = -x(t - T/2)$.**
 
-1. Even: $x(t) = x(-t) = x(T - t)$ (using the period T).
-2. Half-wave symmetry: $x(t) = -x(t - T/2)$.
-3. Both together are option (C).
+### The idea
+Translate two sentences into pictures.
+1. *No sine terms*: only cosines. A cosine looks the same to the left and right of zero. So $x$ is **even**: $x(t) = x(-t)$, and with the period, $= x(T-t)$.
+2. *No frequencies $2, 4, 6\dots$ times the fundamental*: no even harmonics. This is **half-wave symmetry**: go on by half a period, and you find the same shape **upside down**: $x(t) = -x(t-\frac T2)$.
 
-**Trap:** (D) $x(t) = x(t - T/2)$ means period T/2, which leaves **only** even harmonics, the opposite. (The answer list in our copy says (D).) (A) contradicts the period T.
+### This question
+Both together: option **(C)**.
 
-**Answer: (C).**
+**Test:** $\cos\omega t$ fits all: even ✓, half a period later it is $-\cos$ ✓
+
+### Why not the others
+- **(D) $x(t) = x(t-T/2)$** without the minus is the great trap. It says that the wave repeats twice as fast. Then **only** even harmonics are left.
+- **(B)** $-x(-t)$ is an odd function: only sines.
+- **(A)** goes against the period itself.
+
+```watchout
+The answer list in our copy of the paper says (D). By the proof above it cannot be. The portal keeps (C).
+```
+
+```remember
+Even → cosines. Odd → sines. **Upside down after half a period → only odd harmonics.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '2', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -39819,23 +41315,45 @@ OC is done on the **LV** side (easy voltage). SC is done on the **HV** side (sma
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'For a single phase capacitor start induction motor which of the following statements is valid?', 'For a single phase capacitor start induction motor which of the following statements is valid?
-', '**Idea used:** the direction comes from which winding current leads.
+', '**Answer: (B) The direction of rotation can be changed by reversing the main winding terminals.**
 
-1. Reversing one winding (main or auxiliary) reverses the phase order, so the field rotates the other way.
-2. Swapping the supply leads reverses **both** windings, so nothing changes (D is wrong).
-3. The capacitor is for starting torque, not pf (A is wrong).
+### The idea
+In this motor two windings work, main and auxiliary. The capacitor puts the auxiliary current ahead. The field turns **from the leading winding to the lagging one**. If I turn the ends of **one** winding round, its field points the other way, and the order is changed: the motor turns backwards.
 
-**Answer: (B).**
+If I exchange the two **supply** wires, both windings are turned round. Two changes cancel.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(D) supply terminals** is the great trap. It works with a three-phase motor (two leads) but not here.
+- **(C) cannot be changed** is true for the **shaded pole** motor.
+- **(A) power factor**: the capacitor is there for the starting torque. It is cut off at about 75% of the speed, so it cannot help the power factor in running.
+
+```remember
+**Turn round one winding, main or auxiliary.** While it runs, changing it does nothing: stop first.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2006-q7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For a single phase capacitor start induction motor which of the following statements is valid?'), stem_md = 'For a single phase capacitor start induction motor which of the following statements is valid?
-', solution_md = '**Idea used:** the direction comes from which winding current leads.
+', solution_md = '**Answer: (B) The direction of rotation can be changed by reversing the main winding terminals.**
 
-1. Reversing one winding (main or auxiliary) reverses the phase order, so the field rotates the other way.
-2. Swapping the supply leads reverses **both** windings, so nothing changes (D is wrong).
-3. The capacitor is for starting torque, not pf (A is wrong).
+### The idea
+In this motor two windings work, main and auxiliary. The capacitor puts the auxiliary current ahead. The field turns **from the leading winding to the lagging one**. If I turn the ends of **one** winding round, its field points the other way, and the order is changed: the motor turns backwards.
 
-**Answer: (B).**
+If I exchange the two **supply** wires, both windings are turned round. Two changes cancel.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(D) supply terminals** is the great trap. It works with a three-phase motor (two leads) but not here.
+- **(C) cannot be changed** is true for the **shaded pole** motor.
+- **(A) power factor**: the capacitor is there for the starting torque. It is cut off at about 75% of the speed, so it cannot help the power factor in running.
+
+```remember
+**Turn round one winding, main or auxiliary.** While it runs, changing it does nothing: stop first.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2006-q7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '7', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -39859,21 +41377,43 @@ OC is done on the **LV** side (easy voltage). SC is done on the **HV** side (sma
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'In a DC machine, which of the following statements is true?', 'In a DC machine, which of the following statements is true?
-', '**Idea used:** the two windings do different jobs.
+', '**Answer: (B) Compensating winding is used for neutralizing armature reaction while interpole winding is used for improving commutation.**
 
-1. Compensating winding (in the pole faces): cancels the armature reaction under the poles.
-2. Interpoles (between the main poles): cancel the reactance voltage in the coils being commutated, so commutation is sparkless.
+### The idea
+The armature current makes its own flux, and it disturbs in two places.
+- **Under the main poles** it bends the flux. The **compensating winding**, in the pole face, cancels it there.
+- **Between the poles**, where the brushes stand, a coil must turn its current round in about a thousandth of a second. Its own inductance resists. The **interpole** gives a small voltage that helps the turning. No sparks.
 
-**Answer: (B).**
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(C)** exchanges the two. The trap.
+- **(A)** and **(D)** speak of *residual flux*. That is the little magnetism left in the iron, it needs no winding.
+
+```remember
+**Comp = under the pole. Inter = in between.** Both carry the armature current, so they help more just when more is needed.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2006-q8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In a DC machine, which of the following statements is true?'), stem_md = 'In a DC machine, which of the following statements is true?
-', solution_md = '**Idea used:** the two windings do different jobs.
+', solution_md = '**Answer: (B) Compensating winding is used for neutralizing armature reaction while interpole winding is used for improving commutation.**
 
-1. Compensating winding (in the pole faces): cancels the armature reaction under the poles.
-2. Interpoles (between the main poles): cancel the reactance voltage in the coils being commutated, so commutation is sparkless.
+### The idea
+The armature current makes its own flux, and it disturbs in two places.
+- **Under the main poles** it bends the flux. The **compensating winding**, in the pole face, cancels it there.
+- **Between the poles**, where the brushes stand, a coil must turn its current round in about a thousandth of a second. Its own inductance resists. The **interpole** gives a small voltage that helps the turning. No sparks.
 
-**Answer: (B).**
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(C)** exchanges the two. The trap.
+- **(A)** and **(D)** speak of *residual flux*. That is the little magnetism left in the iron, it needs no winding.
+
+```remember
+**Comp = under the pole. Inter = in between.** Both carry the armature current, so they help more just when more is needed.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2006-q8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '8', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -39897,25 +41437,55 @@ OC is done on the **LV** side (easy voltage). SC is done on the **HV** side (sma
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The concept of an electrically short, medium, and long line is primarily based on the', 'The concept of an electrically short, medium, and long line is primarily based on the
-', '**Idea used:** "electrically" short or long means short or long **compared with the wavelength**.
+', '**Answer: (C) wavelength of the line.**
 
-1. At 50 Hz, $\lambda \approx 6000$ km. A line is electrically short when its length is a small fraction of λ, so lumped models work.
-2. The km limits (80 km, 250 km) are just this idea at 50 Hz; at a higher frequency the same physical line would be "longer".
+### The idea
+A wave needs time to walk along the line. If the line is only a tiny part of a wavelength, then at every moment the current is about the same at both ends, and we may put all of $L$ and $C$ into one lump. If it is a good part of a wave, the two ends live at different moments of the cycle. Then we need the long-line equations. So the measure is **length against wavelength**.
 
-**Note:** the answer list in our copy says (B); the word "electrically" points to (C).
+```formula
+At 50 Hz: $\lambda = \dfrac{3\times10^5}{50} = 6000$ km. Short below 80 km, long above 250 km.
+```
 
-**Answer: (C).**
+### This question
+The word ***electrically*** decides: option **(C)**.
+
+### Why not the others
+- **(B) physical length** is the trap. The limits in km stand in every book. But they are made for 50 Hz. For 500 Hz a line of 50 km is long.
+- **(A)** voltage, **(D)** power: do not come in.
+
+```watchout
+The answer list in our copy of the paper says (B). The word *electrically* and the physics speak for (C), so the portal keeps (C).
+```
+
+```remember
+Same wire, other frequency → other class.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2006-q9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The concept of an electrically short, medium, and long line is primarily based on the'), stem_md = 'The concept of an electrically short, medium, and long line is primarily based on the
-', solution_md = '**Idea used:** "electrically" short or long means short or long **compared with the wavelength**.
+', solution_md = '**Answer: (C) wavelength of the line.**
 
-1. At 50 Hz, $\lambda \approx 6000$ km. A line is electrically short when its length is a small fraction of λ, so lumped models work.
-2. The km limits (80 km, 250 km) are just this idea at 50 Hz; at a higher frequency the same physical line would be "longer".
+### The idea
+A wave needs time to walk along the line. If the line is only a tiny part of a wavelength, then at every moment the current is about the same at both ends, and we may put all of $L$ and $C$ into one lump. If it is a good part of a wave, the two ends live at different moments of the cycle. Then we need the long-line equations. So the measure is **length against wavelength**.
 
-**Note:** the answer list in our copy says (B); the word "electrically" points to (C).
+```formula
+At 50 Hz: $\lambda = \dfrac{3\times10^5}{50} = 6000$ km. Short below 80 km, long above 250 km.
+```
 
-**Answer: (C).**
+### This question
+The word ***electrically*** decides: option **(C)**.
+
+### Why not the others
+- **(B) physical length** is the trap. The limits in km stand in every book. But they are made for 50 Hz. For 500 Hz a line of 50 km is long.
+- **(A)** voltage, **(D)** power: do not come in.
+
+```watchout
+The answer list in our copy of the paper says (B). The word *electrically* and the physics speak for (C), so the portal keeps (C).
+```
+
+```remember
+Same wire, other frequency → other class.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2006-q9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '9', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -40264,29 +41834,51 @@ Ones above the diagonal, last row = minus the coefficients, lowest power first. 
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A discrete real allpass system has a pole at $z = 2\angle 30°$: it, therefore', 'A discrete real allpass system has a pole at $z = 2\angle 30°$: it, therefore
-', '**Idea used:** an allpass system pairs each pole $p$ with a zero at $1/p^*$; it has constant **magnitude** (not phase) on the unit circle.
+', '**Answer: (C) is stable only, if it is anticausal.**
 
-1. Pole at $2\angle30°$, so there is a **zero** at $\tfrac12\angle30°$, not a pole. (A) is wrong.
-2. Allpass means $|H(e^{j\Omega})|$ is constant; the phase changes with Ω. (B) and (D) are wrong.
-3. The pole has $|z| = 2 > 1$. A causal system would have the ROC $|z| > 2$, which leaves out the unit circle, so it would be unstable.
-4. An anticausal system has the ROC $|z| < 2$, which contains the unit circle, so it is stable. Hence it is stable only if anticausal.
+### The idea
+An **allpass** lets all frequencies through with the same **size** and changes only their phase. To do this, each pole at $re^{j\theta}$ has a **zero** at the mirror place $\frac1re^{j\theta}$.
 
-**Note:** the answer list in our copy says (D), but an allpass system has constant magnitude, not constant phase.
+**Stable** means: the region of convergence holds the unit circle. The pole is at distance 2, outside. If the system is causal, the region is $|z|>2$: the unit circle is not in it → unstable. If it is anticausal, the region is $|z|<2$: the circle is in it → stable.
 
-**Answer: (C).**
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A)** at $\frac12\angle30°$ there is a **zero**, not a pole. Trap one.
+- **(B)** and **(D)** say constant **phase**. Constant is the **magnitude**. Trap two.
+
+```watchout
+The answer list in our copy of the paper says (D). An allpass is defined by constant magnitude, so the portal keeps (C).
+```
+
+```remember
+Allpass: **pole $p$, zero $1/p^*$**. A pole outside the circle: stable only if it runs backwards in time.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A discrete real allpass system has a pole at $z = 2\angle 30°$: it, therefore'), stem_md = 'A discrete real allpass system has a pole at $z = 2\angle 30°$: it, therefore
-', solution_md = '**Idea used:** an allpass system pairs each pole $p$ with a zero at $1/p^*$; it has constant **magnitude** (not phase) on the unit circle.
+', solution_md = '**Answer: (C) is stable only, if it is anticausal.**
 
-1. Pole at $2\angle30°$, so there is a **zero** at $\tfrac12\angle30°$, not a pole. (A) is wrong.
-2. Allpass means $|H(e^{j\Omega})|$ is constant; the phase changes with Ω. (B) and (D) are wrong.
-3. The pole has $|z| = 2 > 1$. A causal system would have the ROC $|z| > 2$, which leaves out the unit circle, so it would be unstable.
-4. An anticausal system has the ROC $|z| < 2$, which contains the unit circle, so it is stable. Hence it is stable only if anticausal.
+### The idea
+An **allpass** lets all frequencies through with the same **size** and changes only their phase. To do this, each pole at $re^{j\theta}$ has a **zero** at the mirror place $\frac1re^{j\theta}$.
 
-**Note:** the answer list in our copy says (D), but an allpass system has constant magnitude, not constant phase.
+**Stable** means: the region of convergence holds the unit circle. The pole is at distance 2, outside. If the system is causal, the region is $|z|>2$: the unit circle is not in it → unstable. If it is anticausal, the region is $|z|<2$: the circle is in it → stable.
 
-**Answer: (C).**
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A)** at $\frac12\angle30°$ there is a **zero**, not a pole. Trap one.
+- **(B)** and **(D)** say constant **phase**. Constant is the **magnitude**. Trap two.
+
+```watchout
+The answer list in our copy of the paper says (D). An allpass is defined by constant magnitude, so the portal keeps (C).
+```
+
+```remember
+Allpass: **pole $p$, zero $1/p^*$**. A pole outside the circle: stable only if it runs backwards in time.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '14', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -42065,23 +43657,51 @@ to be kept same? Neglect all losses and consider linear magnetic circuit.
     VALUES (subj, tid, 'The A, B, C, D constants of a 220 kV line are: $A = D = 0.94\angle1°$, $B = 130\angle73°$, $C = 0.001\angle90°$. If the sending end voltage of the line for...', 'The A, B, C, D constants of a 220 kV line are: $A = D = 0.94\angle1°$, $B = 130\angle73°$, $C = 0.001\angle90°$. If the
 sending end voltage of the line for a given load delivered at nominal voltage is 240 kV, then % voltage regulation of
 the line is
-', '**Idea used:** at no load $V_R = V_S/|A|$.
+', '**Answer: (C) 16.**
 
-1. No-load $V_R = 240/0.94 = 255.3$ kV.
-2. Regulation $= \dfrac{255.3 - 220}{220} = 16\%$.
+### The idea
+Regulation asks: if the load is thrown off, how far does the far-end voltage rise? At no load no current is taken, so in $V_S = AV_R+BI_R$ only the $A$ is left.
 
-**Answer: (C).**
+```formula
+$$V_{R,nl} = \frac{V_S}{|A|},\qquad\%\text{reg} = \frac{V_S/|A|-V_{R,fl}}{V_{R,fl}}\times100$$
+```
+
+### This question, step by step
+1. $V_{R,nl} = \dfrac{240}{0.94} = 255.3$ kV
+2. $\dfrac{255.3-220}{220} = \dfrac{35.3}{220} = 16\%$. Option **(C)**.
+
+### Why not the others
+- **(B) 9** is $\dfrac{240-220}{220}$: it takes $V_S$ as the no-load voltage. The great trap. True only for a short line, where $A = 1$.
+- **(A)** and **(D)** have no clean step.
+
+```remember
+**Divide by A first.** $B$ and $C$ are not needed. $|A|<1$, so at no load the far end stands **higher** than the sending end: Ferranti.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2006-q43', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The A, B, C, D constants of a 220 kV line are: $A = D = 0.94\angle1°$, $B = 130\angle73°$, $C = 0.001\angle90°$. If the sending end voltage of the line for...'), stem_md = 'The A, B, C, D constants of a 220 kV line are: $A = D = 0.94\angle1°$, $B = 130\angle73°$, $C = 0.001\angle90°$. If the
 sending end voltage of the line for a given load delivered at nominal voltage is 240 kV, then % voltage regulation of
 the line is
-', solution_md = '**Idea used:** at no load $V_R = V_S/|A|$.
+', solution_md = '**Answer: (C) 16.**
 
-1. No-load $V_R = 240/0.94 = 255.3$ kV.
-2. Regulation $= \dfrac{255.3 - 220}{220} = 16\%$.
+### The idea
+Regulation asks: if the load is thrown off, how far does the far-end voltage rise? At no load no current is taken, so in $V_S = AV_R+BI_R$ only the $A$ is left.
 
-**Answer: (C).**
+```formula
+$$V_{R,nl} = \frac{V_S}{|A|},\qquad\%\text{reg} = \frac{V_S/|A|-V_{R,fl}}{V_{R,fl}}\times100$$
+```
+
+### This question, step by step
+1. $V_{R,nl} = \dfrac{240}{0.94} = 255.3$ kV
+2. $\dfrac{255.3-220}{220} = \dfrac{35.3}{220} = 16\%$. Option **(C)**.
+
+### Why not the others
+- **(B) 9** is $\dfrac{240-220}{220}$: it takes $V_S$ as the no-load voltage. The great trap. True only for a short line, where $A = 1$.
+- **(A)** and **(D)** have no clean step.
+
+```remember
+**Divide by A first.** $B$ and $C$ are not needed. $|A|<1$, so at no load the far end stands **higher** than the sending end: Ferranti.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2006-q43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '43', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -56974,31 +58594,51 @@ The smallest is (A).
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The open loop transfer function $G(s)$ of a unity feedback control system is given as, $G(s) = \dfrac{k\left(s + \frac{2}{3}\right)}{s^2(s + 2)}$. From the...', 'The open loop transfer function $G(s)$ of a unity feedback control system is given as, $G(s) = \dfrac{k\left(s + \frac{2}{3}\right)}{s^2(s + 2)}$. From the root locus, it can be inferred that when $k$ tends to positive infinity,
-', '**Idea used:** when $k \to \infty$, some roots go to the zeros and the rest go along the asymptotes.
+', '**Answer: (A) three roots with nearly equal real parts exist on the left half of the s-plane.**
 
-1. Poles: 0, 0, −2. Zero: $-\frac{2}{3}$.
-2. One root goes to the zero, so its real part tends to $-\frac{2}{3}$.
-3. The other two go to infinity along vertical asymptotes ($\pm 90^\circ$). These cross the real axis at
-   $\dfrac{(0 + 0 - 2) - \left(-\frac{2}{3}\right)}{3 - 1} = \dfrac{-\frac{4}{3}}{2} = -\dfrac{2}{3}$.
-4. So all three roots have a real part near $-\frac{2}{3}$, in the left half plane. Statement (A) is true.
+### The idea
+As $k$ grows, the closed-loop poles travel. At the end each one goes **into a zero**. If there are not enough zeros, the rest go **to infinity** along straight lines, the asymptotes. So we need only the ends of the journey.
 
-**Check of (C):** the characteristic equation is $s^3 + 2s^2 + ks + \frac{2}{3}k = 0$. Routh: $2k > \frac{2}{3}k$ for every $k > 0$. So the locus never crosses the $j\omega$ axis.
+```formula
+$$\text{centre of the asymptotes: } \sigma = \frac{\sum\text{poles}-\sum\text{zeros}}{n-m}$$
+```
 
-**Answer: (A).**
+### This question, step by step
+1. Poles $0, 0, -2$. Zero $-\tfrac23$. So one pole goes into $-\tfrac23$, two go to infinity at ±90°, straight up and down.
+2. Where do these lines stand? $\sigma = \dfrac{-2-(-\frac23)}{3-1} = \dfrac{-\frac43}{2} = -\dfrac23$.
+3. All three have a real part near $-\tfrac23$. The same place. Left half. Option **(A)**.
+
+### Why not the others
+- **(C)** Do they cross the axis? $s^3+2s^2+ks+\tfrac23k$. Routh: $2k > \tfrac23k$ is true for every $k>0$. So never.
+- **(B)** and **(D)** need roots on the right. Not possible, by the same Routh test.
+
+```remember
+$n-m = 2$ → asymptotes vertical (±90°). With $n-m = 2$ the **sum of the real parts stays the same** for all $k$: here $-2 = 3\times(-\tfrac23)$ ✓ A quick check.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2011-q33', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The open loop transfer function $G(s)$ of a unity feedback control system is given as, $G(s) = \dfrac{k\left(s + \frac{2}{3}\right)}{s^2(s + 2)}$. From the...'), stem_md = 'The open loop transfer function $G(s)$ of a unity feedback control system is given as, $G(s) = \dfrac{k\left(s + \frac{2}{3}\right)}{s^2(s + 2)}$. From the root locus, it can be inferred that when $k$ tends to positive infinity,
-', solution_md = '**Idea used:** when $k \to \infty$, some roots go to the zeros and the rest go along the asymptotes.
+', solution_md = '**Answer: (A) three roots with nearly equal real parts exist on the left half of the s-plane.**
 
-1. Poles: 0, 0, −2. Zero: $-\frac{2}{3}$.
-2. One root goes to the zero, so its real part tends to $-\frac{2}{3}$.
-3. The other two go to infinity along vertical asymptotes ($\pm 90^\circ$). These cross the real axis at
-   $\dfrac{(0 + 0 - 2) - \left(-\frac{2}{3}\right)}{3 - 1} = \dfrac{-\frac{4}{3}}{2} = -\dfrac{2}{3}$.
-4. So all three roots have a real part near $-\frac{2}{3}$, in the left half plane. Statement (A) is true.
+### The idea
+As $k$ grows, the closed-loop poles travel. At the end each one goes **into a zero**. If there are not enough zeros, the rest go **to infinity** along straight lines, the asymptotes. So we need only the ends of the journey.
 
-**Check of (C):** the characteristic equation is $s^3 + 2s^2 + ks + \frac{2}{3}k = 0$. Routh: $2k > \frac{2}{3}k$ for every $k > 0$. So the locus never crosses the $j\omega$ axis.
+```formula
+$$\text{centre of the asymptotes: } \sigma = \frac{\sum\text{poles}-\sum\text{zeros}}{n-m}$$
+```
 
-**Answer: (A).**
+### This question, step by step
+1. Poles $0, 0, -2$. Zero $-\tfrac23$. So one pole goes into $-\tfrac23$, two go to infinity at ±90°, straight up and down.
+2. Where do these lines stand? $\sigma = \dfrac{-2-(-\frac23)}{3-1} = \dfrac{-\frac43}{2} = -\dfrac23$.
+3. All three have a real part near $-\tfrac23$. The same place. Left half. Option **(A)**.
+
+### Why not the others
+- **(C)** Do they cross the axis? $s^3+2s^2+ks+\tfrac23k$. Routh: $2k > \tfrac23k$ is true for every $k>0$. So never.
+- **(B)** and **(D)** need roots on the right. Not possible, by the same Routh test.
+
+```remember
+$n-m = 2$ → asymptotes vertical (±90°). With $n-m = 2$ the **sum of the real parts stays the same** for all $k$: here $-2 = 3\times(-\tfrac23)$ ✓ A quick check.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2011-q33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '33', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -74405,38 +76045,46 @@ Option B is $1 - D$ (the OFF fraction).
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A 4-pole, lap-connected, separately excited dc motor is drawing a steady current of 40 A while running at 600 rpm. A good approximation for the waveshape of...', 'A 4-pole, lap-connected, separately excited dc motor is drawing a steady current of 40 A while running at 600 rpm. A good
 approximation for the waveshape of the current in an armature conductor of the motor is given by
-', '**Idea used:** in a lap winding the number of parallel paths equals the number of poles, and a conductor''s current reverses every
-time it passes from under one pole to the next (commutation).
+', '**Answer: (C).**
 
-1. Parallel paths: $A = P = 4$. Current per conductor $= 40 \div 4 = 10$ A. So (B) is out.
-2. The conductor carries $+10$ A under a N pole and $-10$ A under a S pole: it is **alternating**, so (A) is out.
-3. Speed $= 600$ rpm $= 10$ rev/s, so one revolution takes $100$ ms. It passes 4 poles in a revolution, so it spends
-   $100 \div 4 = 25$ ms under each pole.
-4. The reversal happens quickly, during commutation, while the coil is shorted by the brush; the rest of the time the current is
-   steady. That gives a **flat-topped (trapezoidal)** wave, not a sine.
+### The idea
+Sit on one conductor and turn with it. Under a **north** pole your current flows forward. When you come under the **south** pole, the commutator has turned it round. So for you the current **alternates**, though the motor is fed with DC. Between two poles it is steady, and at the brush it changes quickly.
 
-**Without a calculator:** two facts decide it: 40/4 = 10 A per path, and the current in a dc armature conductor is ac with a
-nearly rectangular shape.
+### This question, step by step
+1. How big? Lap: 4 paths share 40 A, so **10 A** in each conductor.
+2. How long one way? 600 rpm = 10 turns a second, one turn 100 ms, 4 poles: **25 ms** under each.
+3. Shape: flat at +10, quick change, flat at −10. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(D) sine wave** is the trap. It has the right size and the right time. But the current of a path is the steady DC share. It does not rise and fall under the pole.
+- **(A) constant 10 A** forgets the turning round. If it were so, the torque under the south pole would push backwards.
+- **(B) 40 A** forgets the paths too.
+
+```remember
+Outside DC, inside **AC**: frequency $\dfrac{PN}{120} = 20$ Hz here. The commutator is a mechanical rectifier.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s1-q24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 4-pole, lap-connected, separately excited dc motor is drawing a steady current of 40 A while running at 600 rpm. A good approximation for the waveshape of...'), stem_md = 'A 4-pole, lap-connected, separately excited dc motor is drawing a steady current of 40 A while running at 600 rpm. A good
 approximation for the waveshape of the current in an armature conductor of the motor is given by
-', solution_md = '**Idea used:** in a lap winding the number of parallel paths equals the number of poles, and a conductor''s current reverses every
-time it passes from under one pole to the next (commutation).
+', solution_md = '**Answer: (C).**
 
-1. Parallel paths: $A = P = 4$. Current per conductor $= 40 \div 4 = 10$ A. So (B) is out.
-2. The conductor carries $+10$ A under a N pole and $-10$ A under a S pole: it is **alternating**, so (A) is out.
-3. Speed $= 600$ rpm $= 10$ rev/s, so one revolution takes $100$ ms. It passes 4 poles in a revolution, so it spends
-   $100 \div 4 = 25$ ms under each pole.
-4. The reversal happens quickly, during commutation, while the coil is shorted by the brush; the rest of the time the current is
-   steady. That gives a **flat-topped (trapezoidal)** wave, not a sine.
+### The idea
+Sit on one conductor and turn with it. Under a **north** pole your current flows forward. When you come under the **south** pole, the commutator has turned it round. So for you the current **alternates**, though the motor is fed with DC. Between two poles it is steady, and at the brush it changes quickly.
 
-**Without a calculator:** two facts decide it: 40/4 = 10 A per path, and the current in a dc armature conductor is ac with a
-nearly rectangular shape.
+### This question, step by step
+1. How big? Lap: 4 paths share 40 A, so **10 A** in each conductor.
+2. How long one way? 600 rpm = 10 turns a second, one turn 100 ms, 4 poles: **25 ms** under each.
+3. Shape: flat at +10, quick change, flat at −10. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(D) sine wave** is the trap. It has the right size and the right time. But the current of a path is the steady DC share. It does not rise and fall under the pole.
+- **(A) constant 10 A** forgets the turning round. If it were so, the torque under the south pole would push backwards.
+- **(B) 40 A** forgets the paths too.
+
+```remember
+Outside DC, inside **AC**: frequency $\dfrac{PN}{120} = 20$ Hz here. The commutator is a mechanical rectifier.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q24', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -87408,27 +89056,57 @@ inductance of the motor is negligible, the transfer function for the motor is
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Consider a negative unity feedback system with the forward path transfer function $\dfrac{s^2 + s + 1}{s^3 + 2s^2 + 2s + K}$, where K is a positive real...', 'Consider a negative unity feedback system with the forward path transfer function $\dfrac{s^2 + s + 1}{s^3 + 2s^2 + 2s + K}$, where K is a positive real number. The value of K for which the system will have some of its poles on the imaginary axis is ___________.
-', '**Idea used:** for $s^3 + as^2 + bs + c$ the poles are on the imaginary axis when $ab = c$.
+', '**Answer: (B) 8.**
 
-1. Characteristic equation = denominator + numerator: $s^3 + 3s^2 + 3s + (K + 1) = 0$.
-2. $3 \times 3 = K + 1$.
-3. $K = 8$.
+### The idea
+Poles on the imaginary axis = the loop swings for ever, just between stable and unstable. For a third-order equation there is a very short test: *inner product = outer product*.
 
-**Trap:** (A) 9 forgets the +1 of the numerator.
+```formula
+$$s^3+as^2+bs+c = 0:\quad ab>c \text{ stable},\quad \boxed{ab = c}\text{ on the axis},\quad ab<c\text{ unstable}$$
+```
 
-**Answer: (B) 8.**
+### This question, step by step
+1. Closed loop: **bottom + top** $= 0$.
+$(s^3+2s^2+2s+K)+(s^2+s+1) = s^3+3s^2+3s+(K+1)$
+2. $3\times3 = 1\times(K+1)$
+3. $K = 8$. Option **(B)**.
+
+**Check:** $s^3+3s^2+3s+9 = (s+3)(s^2+3)$. Poles $\pm j\sqrt3$ ✓
+
+### Why not the others
+- **(A) 9** forgets the $+1$ of the numerator. The trap.
+- **(C) 7** and **(D) 6** give $3\times3 > K+1$: still stable.
+
+```remember
+Unity feedback: characteristic equation = **numerator + denominator**. Then $ab = c$, and the swing frequency is $\omega = \sqrt b$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2020-q36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider a negative unity feedback system with the forward path transfer function $\dfrac{s^2 + s + 1}{s^3 + 2s^2 + 2s + K}$, where K is a positive real...'), stem_md = 'Consider a negative unity feedback system with the forward path transfer function $\dfrac{s^2 + s + 1}{s^3 + 2s^2 + 2s + K}$, where K is a positive real number. The value of K for which the system will have some of its poles on the imaginary axis is ___________.
-', solution_md = '**Idea used:** for $s^3 + as^2 + bs + c$ the poles are on the imaginary axis when $ab = c$.
+', solution_md = '**Answer: (B) 8.**
 
-1. Characteristic equation = denominator + numerator: $s^3 + 3s^2 + 3s + (K + 1) = 0$.
-2. $3 \times 3 = K + 1$.
-3. $K = 8$.
+### The idea
+Poles on the imaginary axis = the loop swings for ever, just between stable and unstable. For a third-order equation there is a very short test: *inner product = outer product*.
 
-**Trap:** (A) 9 forgets the +1 of the numerator.
+```formula
+$$s^3+as^2+bs+c = 0:\quad ab>c \text{ stable},\quad \boxed{ab = c}\text{ on the axis},\quad ab<c\text{ unstable}$$
+```
 
-**Answer: (B) 8.**
+### This question, step by step
+1. Closed loop: **bottom + top** $= 0$.
+$(s^3+2s^2+2s+K)+(s^2+s+1) = s^3+3s^2+3s+(K+1)$
+2. $3\times3 = 1\times(K+1)$
+3. $K = 8$. Option **(B)**.
+
+**Check:** $s^3+3s^2+3s+9 = (s+3)(s^2+3)$. Poles $\pm j\sqrt3$ ✓
+
+### Why not the others
+- **(A) 9** forgets the $+1$ of the numerator. The trap.
+- **(C) 7** and **(D) 6** give $3\times3 > K+1$: still stable.
+
+```remember
+Unity feedback: characteristic equation = **numerator + denominator**. Then $ab = c$, and the swing frequency is $\omega = \sqrt b$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2020-q36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '36', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;

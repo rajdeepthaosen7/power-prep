@@ -8396,23 +8396,39 @@ D + XOR = **T**. The other way: $T = D \oplus Q$. And JK with both inputs joined
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A digital circuit made of two inverters connected in a loop (the output of each feeds the input of the other) will act as', 'A digital circuit made of two inverters connected in a loop (the output of each feeds the input of the other) will act as
-', '**Idea:** Two inversions around the loop = positive feedback with no net inversion.
+', '**Answer: (A) a bistable multi-vibrator.**
 
-**Steps:** Either state (0-1 or 1-0) holds itself forever: two stable states → **bistable** (a basic latch / memory cell).
+### The idea
+An inverter says always the opposite. Two friends in a ring: the first says 0, the second hears it and says 1, the first hears 1 and says 0. All agree. They will say this for ever. And if the first says 1, the second says 0, and this too holds for ever. So there are **two** stable states. *Bi*stable. The circuit **remembers** which one it is in. This is the smallest memory.
 
-**Trap:** An odd number of inverters (ring) would oscillate.
+### This question
+Option **(A)**.
 
-**Also remember:** SRAM cells are exactly this pair of inverters.
+### Why not the others
+- **(B) astable** and **(D) oscillator** are the trap: a ring sounds like going round and round. That needs an **odd** number of inverters: with three, nobody ever agrees, and it swings for ever.
+- **(C) monostable** has one stable state and falls back after a time. It needs a capacitor.
+
+```remember
+Ring of inverters: **even → memory, odd → oscillator**. Every flip-flop and every SRAM cell has these two inverters at its heart.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2004-19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A digital circuit made of two inverters connected in a loop (the output of each feeds the input of the other) will act as'), stem_md = 'A digital circuit made of two inverters connected in a loop (the output of each feeds the input of the other) will act as
-', solution_md = '**Idea:** Two inversions around the loop = positive feedback with no net inversion.
+', solution_md = '**Answer: (A) a bistable multi-vibrator.**
 
-**Steps:** Either state (0-1 or 1-0) holds itself forever: two stable states → **bistable** (a basic latch / memory cell).
+### The idea
+An inverter says always the opposite. Two friends in a ring: the first says 0, the second hears it and says 1, the first hears 1 and says 0. All agree. They will say this for ever. And if the first says 1, the second says 0, and this too holds for ever. So there are **two** stable states. *Bi*stable. The circuit **remembers** which one it is in. This is the smallest memory.
 
-**Trap:** An odd number of inverters (ring) would oscillate.
+### This question
+Option **(A)**.
 
-**Also remember:** SRAM cells are exactly this pair of inverters.
+### Why not the others
+- **(B) astable** and **(D) oscillator** are the trap: a ring sounds like going round and round. That needs an **odd** number of inverters: with three, nobody ever agrees, and it swings for ever.
+- **(C) monostable** has one stable state and falls back after a time. It needs a capacitor.
+
+```remember
+Ring of inverters: **even → memory, odd → oscillator**. Every flip-flop and every SRAM cell has these two inverters at its heart.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2004-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8795,23 +8811,51 @@ In cascade: **multiply**. Like the wheels of a kilometre counter.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A sequence detector is designed to detect precisely 3 digital inputs, with overlapping sequences detectable. For the sequence (1,0,1) and input data...', 'A sequence detector is designed to detect precisely 3 digital inputs, with overlapping sequences detectable. For the sequence (1,0,1) and input data (1,1,0,1,0,0,1,1,0,1,0,1,1,0), what is the output of this detector?
-', '**Idea:** Slide a 3-bit window one step at a time; output 1 when the window is 101.
+', '**Answer: (B) 0,1,0,0,0,0,0,1,0,1,0,0.**
 
-**Steps:** Windows: 110, **101**, 010, 100, 001, 011, 110, **101**, 010, **101**, 011, 110 → **0,1,0,0,0,0,0,1,0,1,0,0**.
+### The idea
+Cut a small window in a card, just three digits wide. Lay it on the row of bits. If you see 1,0,1 write 1, else 0. Move the window **one** step to the right and look again. *Overlapping* means: the last 1 of one find may be the first 1 of the next.
 
-**Trap:** Missing the overlapping 101 starting at the 10th bit.
+### This question, step by step
+Bits: 1 1 0 1 0 0 1 1 0 1 0 1 1 0
 
-**Also remember:** a 101 detector needs a 3-state Mealy machine.
+| Window | 110 | **101** | 010 | 100 | 001 | 011 | 110 | **101** | 010 | **101** | 011 | 110 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Out | 0 | **1** | 0 | 0 | 0 | 0 | 0 | **1** | 0 | **1** | 0 | 0 |
+
+Option **(B)**.
+
+### Why not the others
+- **(D)** and others miss or shift the last two finds. In 1 0 1 0 1 there are **two** finds, for the middle 1 is used twice. This is the trap.
+- **(A)** and **(C)** have a 1 where the window shows 110 or 011.
+
+```remember
+14 bits, window 3 → $14-3+1 = 12$ outputs. Count the 1s first: here 3 finds. A 101 detector needs 3 states (Mealy).
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2020-15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A sequence detector is designed to detect precisely 3 digital inputs, with overlapping sequences detectable. For the sequence (1,0,1) and input data...'), stem_md = 'A sequence detector is designed to detect precisely 3 digital inputs, with overlapping sequences detectable. For the sequence (1,0,1) and input data (1,1,0,1,0,0,1,1,0,1,0,1,1,0), what is the output of this detector?
-', solution_md = '**Idea:** Slide a 3-bit window one step at a time; output 1 when the window is 101.
+', solution_md = '**Answer: (B) 0,1,0,0,0,0,0,1,0,1,0,0.**
 
-**Steps:** Windows: 110, **101**, 010, 100, 001, 011, 110, **101**, 010, **101**, 011, 110 → **0,1,0,0,0,0,0,1,0,1,0,0**.
+### The idea
+Cut a small window in a card, just three digits wide. Lay it on the row of bits. If you see 1,0,1 write 1, else 0. Move the window **one** step to the right and look again. *Overlapping* means: the last 1 of one find may be the first 1 of the next.
 
-**Trap:** Missing the overlapping 101 starting at the 10th bit.
+### This question, step by step
+Bits: 1 1 0 1 0 0 1 1 0 1 0 1 1 0
 
-**Also remember:** a 101 detector needs a 3-state Mealy machine.
+| Window | 110 | **101** | 010 | 100 | 001 | 011 | 110 | **101** | 010 | **101** | 011 | 110 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Out | 0 | **1** | 0 | 0 | 0 | 0 | 0 | **1** | 0 | **1** | 0 | 0 |
+
+Option **(B)**.
+
+### Why not the others
+- **(D)** and others miss or shift the last two finds. In 1 0 1 0 1 there are **two** finds, for the middle 1 is used twice. This is the trap.
+- **(A)** and **(C)** have a 1 where the window shows 110 or 011.
+
+```remember
+14 bits, window 3 → $14-3+1 = 12$ outputs. Count the 1s first: here 3 finds. A 101 detector needs 3 states (Mealy).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2020-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
