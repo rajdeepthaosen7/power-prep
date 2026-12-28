@@ -27163,15 +27163,31 @@ A **permanent magnet** needs both large. A **transformer core** needs a small co
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The SI unit of magnetic flux is', 'The SI unit of magnetic flux is
-', '**Idea used:** see *Magnetic field, flux and permeability → Magnetic flux*. Flux is in weber; flux **density** is in tesla (Wb/m²); inductance in henry; MMF in ampere-turn.
+', '**Answer: (B) weber.**
 
-**Answer: (B).**
+### The idea
+Flux: how many field lines in all. Flux density: how closely packed.
+
+### This question
+Weber. The great trap is (A): tesla is the density.
+
+```remember
+**Wb = V·s. T = Wb/m².**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-001', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The SI unit of magnetic flux is'), stem_md = 'The SI unit of magnetic flux is
-', solution_md = '**Idea used:** see *Magnetic field, flux and permeability → Magnetic flux*. Flux is in weber; flux **density** is in tesla (Wb/m²); inductance in henry; MMF in ampere-turn.
+', solution_md = '**Answer: (B) weber.**
 
-**Answer: (B).**
+### The idea
+Flux: how many field lines in all. Flux density: how closely packed.
+
+### This question
+Weber. The great trap is (A): tesla is the density.
+
+```remember
+**Wb = V·s. T = Wb/m².**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27197,15 +27213,31 @@ A **permanent magnet** needs both large. A **transformer core** needs a small co
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'One tesla is equal to', 'One tesla is equal to
-', '**Idea used:** $B = \Phi/A$ (see *Magnetic field, flux and permeability → Flux density*). Flux (Wb) per area (m²): 1 T = 1 Wb/m². A/m is the unit of H; H/m of permeability.
+', '**Answer: (B) 1 Wb/m².**
 
-**Answer: (B).**
+### The idea
+Density: flux per area.
+
+### This question
+Wb/m². The great trap is (C): that is H.
+
+```remember
+**B in T, H in A/m, µ in H/m.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-002', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'One tesla is equal to'), stem_md = 'One tesla is equal to
-', solution_md = '**Idea used:** $B = \Phi/A$ (see *Magnetic field, flux and permeability → Flux density*). Flux (Wb) per area (m²): 1 T = 1 Wb/m². A/m is the unit of H; H/m of permeability.
+', solution_md = '**Answer: (B) 1 Wb/m².**
 
-**Answer: (B).**
+### The idea
+Density: flux per area.
+
+### This question
+Wb/m². The great trap is (C): that is H.
+
+```remember
+**B in T, H in A/m, µ in H/m.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27231,41 +27263,31 @@ A **permanent magnet** needs both large. A **transformer core** needs a small co
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A flux of 2.4 mWb passes through a core of cross-section 20 cm². The flux density in the core is', 'A flux of 2.4 mWb passes through a core of cross-section 20 cm². The flux density in the core is
-', '**Idea used:** $B = \Phi/A$, with areas changed to m² (see *Magnetic field, flux and permeability → Worked example 1*).
+', '**Answer: (B) 1.2 T.**
 
-```example Working
-:::given $\Phi = \given{2.4\ \text{mWb}}$, $A = \given{20\ \text{cm}^2}$
-:::find $B$
-:::step SI units.
-$\Phi = 2.4 \times 10^{-3}\ \text{Wb}$
-$A = 20 \times 10^{-4} = 2 \times 10^{-3}\ \text{m}^2$
-:::step Divide.
-$B = (2.4 \times 10^{-3}) \div (2 \times 10^{-3}) = 1.2\ \text{T}$
-:::answer $\ans{1.2\ \text{T}}$
+### The idea
+Flux over area, with the area in m²: 1 cm² = 10⁻⁴ m².
+
+### This question
+$\dfrac{2.4\cdot10^{-3}}{20\cdot10^{-4}} = 1.2$. The great trap: 10⁻² for cm².
+
+```remember
+**Machines work at 1 to 1.8 T: 12 T is impossible.**
 ```
-
-Options A, C and D come from slipping a power of 10 while changing cm² to m² (1 cm² = $10^{-4}$ m²). Check: 1.2 T is a normal value for an iron core.
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-003', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A flux of 2.4 mWb passes through a core of cross-section 20 cm². The flux density in the core is'), stem_md = 'A flux of 2.4 mWb passes through a core of cross-section 20 cm². The flux density in the core is
-', solution_md = '**Idea used:** $B = \Phi/A$, with areas changed to m² (see *Magnetic field, flux and permeability → Worked example 1*).
+', solution_md = '**Answer: (B) 1.2 T.**
 
-```example Working
-:::given $\Phi = \given{2.4\ \text{mWb}}$, $A = \given{20\ \text{cm}^2}$
-:::find $B$
-:::step SI units.
-$\Phi = 2.4 \times 10^{-3}\ \text{Wb}$
-$A = 20 \times 10^{-4} = 2 \times 10^{-3}\ \text{m}^2$
-:::step Divide.
-$B = (2.4 \times 10^{-3}) \div (2 \times 10^{-3}) = 1.2\ \text{T}$
-:::answer $\ans{1.2\ \text{T}}$
+### The idea
+Flux over area, with the area in m²: 1 cm² = 10⁻⁴ m².
+
+### This question
+$\dfrac{2.4\cdot10^{-3}}{20\cdot10^{-4}} = 1.2$. The great trap: 10⁻² for cm².
+
+```remember
+**Machines work at 1 to 1.8 T: 12 T is impossible.**
 ```
-
-Options A, C and D come from slipping a power of 10 while changing cm² to m² (1 cm² = $10^{-4}$ m²). Check: 1.2 T is a normal value for an iron core.
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27291,41 +27313,31 @@ Options A, C and D come from slipping a power of 10 while changing cm² to m² (
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A coil of 250 turns carrying 2 A is wound uniformly on a ring of mean length 50 cm. The magnetising force in the ring is', 'A coil of 250 turns carrying 2 A is wound uniformly on a ring of mean length 50 cm. The magnetising force in the ring is
-', '**Idea used:** $H = NI/l$ (see *Magnetic field, flux and permeability → Magnetising force*).
+', '**Answer: (C) 1000 A/m.**
 
-```example Working
-:::given $N = \given{250}$, $I = \given{2\ \text{A}}$, $l = \given{50\ \text{cm}}$
-:::find $H$
-:::step Ampere-turns.
-$NI = 250 \times 2 = 500\ \text{AT}$
-:::step Divide by the length in metres.
-$l = 0.5\ \text{m}$
-$H = 500 \div 0.5 = 1000\ \text{A/m}$
-:::answer $\ans{1000\ \text{A/m}}$
+### The idea
+Ampere-turns spread over the length of the way.
+
+### This question
+$\dfrac{500}{0.5} = 1000$. The great trap is (A): times 0.5.
+
+```remember
+**H = NI/l.**
 ```
-
-Option D divides by 50 (cm left as cm); B forgets to divide by the length.
-
-**Answer: (C).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-004', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A coil of 250 turns carrying 2 A is wound uniformly on a ring of mean length 50 cm. The magnetising force in the ring is'), stem_md = 'A coil of 250 turns carrying 2 A is wound uniformly on a ring of mean length 50 cm. The magnetising force in the ring is
-', solution_md = '**Idea used:** $H = NI/l$ (see *Magnetic field, flux and permeability → Magnetising force*).
+', solution_md = '**Answer: (C) 1000 A/m.**
 
-```example Working
-:::given $N = \given{250}$, $I = \given{2\ \text{A}}$, $l = \given{50\ \text{cm}}$
-:::find $H$
-:::step Ampere-turns.
-$NI = 250 \times 2 = 500\ \text{AT}$
-:::step Divide by the length in metres.
-$l = 0.5\ \text{m}$
-$H = 500 \div 0.5 = 1000\ \text{A/m}$
-:::answer $\ans{1000\ \text{A/m}}$
+### The idea
+Ampere-turns spread over the length of the way.
+
+### This question
+$\dfrac{500}{0.5} = 1000$. The great trap is (A): times 0.5.
+
+```remember
+**H = NI/l.**
 ```
-
-Option D divides by 50 (cm left as cm); B forgets to divide by the length.
-
-**Answer: (C).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27351,15 +27363,31 @@ Option D divides by 50 (cm left as cm); B forgets to divide by the length.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The permeability of free space $\mu0$ is', 'The permeability of free space $\mu_0$ is
-', '**Idea used:** see *Magnetic field, flux and permeability → Permeability*. $\mu_0 = 4\pi \times 10^{-7}$ H/m. Option B is the permittivity of free space $\varepsilon_0$ (an electric quantity). For air, the **relative** permeability is 1, not the permeability.
+', '**Answer: (A) $4\pi \times 10^{-7}$ H/m.**
 
-**Answer: (A).**
+### The idea
+How easily empty space lets a magnetic field through.
+
+### This question
+Option (A). The great trap is (B): that is ε₀ for the electric field.
+
+```remember
+**µ₀ = 1.257 · 10⁻⁶. 1/µ₀ ≈ 800 000.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-005', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The permeability of free space $\mu0$ is'), stem_md = 'The permeability of free space $\mu_0$ is
-', solution_md = '**Idea used:** see *Magnetic field, flux and permeability → Permeability*. $\mu_0 = 4\pi \times 10^{-7}$ H/m. Option B is the permittivity of free space $\varepsilon_0$ (an electric quantity). For air, the **relative** permeability is 1, not the permeability.
+', solution_md = '**Answer: (A) $4\pi \times 10^{-7}$ H/m.**
 
-**Answer: (A).**
+### The idea
+How easily empty space lets a magnetic field through.
+
+### This question
+Option (A). The great trap is (B): that is ε₀ for the electric field.
+
+```remember
+**µ₀ = 1.257 · 10⁻⁶. 1/µ₀ ≈ 800 000.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27385,15 +27413,31 @@ Option D divides by 50 (cm left as cm); B forgets to divide by the length.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A material whose relative permeability is slightly less than 1 and whose susceptibility is small and negative is', 'A material whose relative permeability is slightly less than 1 and whose susceptibility is small and negative is
-', '**Idea used:** kinds of magnetic materials (see *Magnetic field, flux and permeability → Kinds of magnetic materials*). Diamagnetic: $\mu_r$ just below 1, χ small and negative (copper, bismuth). Paramagnetic: just above 1, χ small and positive (aluminium).
+', '**Answer: (C) diamagnetic.**
 
-**Answer: (C).**
+### The idea
+It pushes the field away a little: a bit fewer lines than air.
+
+### This question
+Diamagnetic. The great trap is (B): there µ is a bit **above** 1.
+
+```remember
+**Dia: copper, bismuth, water. Para: aluminium. Ferro: iron.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-006', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A material whose relative permeability is slightly less than 1 and whose susceptibility is small and negative is'), stem_md = 'A material whose relative permeability is slightly less than 1 and whose susceptibility is small and negative is
-', solution_md = '**Idea used:** kinds of magnetic materials (see *Magnetic field, flux and permeability → Kinds of magnetic materials*). Diamagnetic: $\mu_r$ just below 1, χ small and negative (copper, bismuth). Paramagnetic: just above 1, χ small and positive (aluminium).
+', solution_md = '**Answer: (C) diamagnetic.**
 
-**Answer: (C).**
+### The idea
+It pushes the field away a little: a bit fewer lines than air.
+
+### This question
+Diamagnetic. The great trap is (B): there µ is a bit **above** 1.
+
+```remember
+**Dia: copper, bismuth, water. Para: aluminium. Ferro: iron.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27419,15 +27463,31 @@ Option D divides by 50 (cm left as cm); B forgets to divide by the length.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following is a ferromagnetic material?', 'Which of the following is a ferromagnetic material?
-', '**Idea used:** ferromagnetism is found almost only in iron, nickel and cobalt and their alloys (see *Magnetic field, flux and permeability → Kinds of magnetic materials*). Copper and bismuth are diamagnetic; aluminium is paramagnetic.
+', '**Answer: (C) Nickel.**
 
-**Answer: (C).**
+### The idea
+Only three common metals are strongly pulled: iron, nickel, cobalt.
+
+### This question
+Nickel. The great trap is (B): aluminium is only paramagnetic.
+
+```remember
+**Fe, Ni, Co.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-007', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following is a ferromagnetic material?'), stem_md = 'Which of the following is a ferromagnetic material?
-', solution_md = '**Idea used:** ferromagnetism is found almost only in iron, nickel and cobalt and their alloys (see *Magnetic field, flux and permeability → Kinds of magnetic materials*). Copper and bismuth are diamagnetic; aluminium is paramagnetic.
+', solution_md = '**Answer: (C) Nickel.**
 
-**Answer: (C).**
+### The idea
+Only three common metals are strongly pulled: iron, nickel, cobalt.
+
+### This question
+Nickel. The great trap is (B): aluminium is only paramagnetic.
+
+```remember
+**Fe, Ni, Co.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27453,15 +27513,31 @@ Option D divides by 50 (cm left as cm); B forgets to divide by the length.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'When a ferromagnetic material is heated above its Curie temperature, it becomes', 'When a ferromagnetic material is heated above its Curie temperature, it becomes
-', '**Idea used:** Curie temperature (see *B-H curve, saturation and hysteresis → Curie temperature*). Above it the domains break up and the material behaves as a paramagnetic one ($\mu_r$ just above 1).
+', '**Answer: (B) paramagnetic.**
 
-**Answer: (B).**
+### The idea
+Heat shakes the tiny magnets until they no longer stand in line.
+
+### This question
+Only a weak pull is left: para. The great trap is (A).
+
+```remember
+**Iron: 770 °C.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-008', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'When a ferromagnetic material is heated above its Curie temperature, it becomes'), stem_md = 'When a ferromagnetic material is heated above its Curie temperature, it becomes
-', solution_md = '**Idea used:** Curie temperature (see *B-H curve, saturation and hysteresis → Curie temperature*). Above it the domains break up and the material behaves as a paramagnetic one ($\mu_r$ just above 1).
+', solution_md = '**Answer: (B) paramagnetic.**
 
-**Answer: (B).**
+### The idea
+Heat shakes the tiny magnets until they no longer stand in line.
+
+### This question
+Only a weak pull is left: para. The great trap is (A).
+
+```remember
+**Iron: 770 °C.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27487,15 +27563,31 @@ Option D divides by 50 (cm left as cm); B forgets to divide by the length.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Ferrite cores are preferred for high-frequency transformers mainly because ferrites have', 'Ferrite cores are preferred for high-frequency transformers mainly because ferrites have
-', '**Idea used:** ferrites are ceramics with very high resistivity, so eddy currents (which grow as $f^2$) stay tiny (see *B-H curve, saturation and hysteresis → Ferrites*). Their saturation flux density is actually **lower** than iron''s.
+', '**Answer: (B) very high electrical resistivity.**
 
-**Answer: (B).**
+### The idea
+At high frequency eddy currents would boil a metal core. Ferrite is a ceramic: hardly any current.
+
+### This question
+Resistivity. The great trap is (A): its saturation is in fact low (0.4 T).
+
+```remember
+**50 Hz: steel sheets. kHz: ferrite.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-009', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Ferrite cores are preferred for high-frequency transformers mainly because ferrites have'), stem_md = 'Ferrite cores are preferred for high-frequency transformers mainly because ferrites have
-', solution_md = '**Idea used:** ferrites are ceramics with very high resistivity, so eddy currents (which grow as $f^2$) stay tiny (see *B-H curve, saturation and hysteresis → Ferrites*). Their saturation flux density is actually **lower** than iron''s.
+', solution_md = '**Answer: (B) very high electrical resistivity.**
 
-**Answer: (B).**
+### The idea
+At high frequency eddy currents would boil a metal core. Ferrite is a ceramic: hardly any current.
+
+### This question
+Resistivity. The great trap is (A): its saturation is in fact low (0.4 T).
+
+```remember
+**50 Hz: steel sheets. kHz: ferrite.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27521,15 +27613,31 @@ Option D divides by 50 (cm left as cm); B forgets to divide by the length.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In the analogy between electric and magnetic circuits, reluctance corresponds to', 'In the analogy between electric and magnetic circuits, reluctance corresponds to
-', '**Idea used:** the analogy table (see *The magnetic circuit and reluctance → The idea*). MMF ↔ EMF, flux ↔ current, reluctance ↔ resistance, permeance ↔ conductance.
+', '**Answer: (C) resistance.**
 
-**Answer: (C).**
+### The idea
+It hinders the flux, as resistance hinders current.
+
+### This question
+Resistance. The great trap is (D): that is permeance.
+
+```remember
+**mmf = Φ · S, like V = I · R.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the analogy between electric and magnetic circuits, reluctance corresponds to'), stem_md = 'In the analogy between electric and magnetic circuits, reluctance corresponds to
-', solution_md = '**Idea used:** the analogy table (see *The magnetic circuit and reluctance → The idea*). MMF ↔ EMF, flux ↔ current, reluctance ↔ resistance, permeance ↔ conductance.
+', solution_md = '**Answer: (C) resistance.**
 
-**Answer: (C).**
+### The idea
+It hinders the flux, as resistance hinders current.
+
+### This question
+Resistance. The great trap is (D): that is permeance.
+
+```remember
+**mmf = Φ · S, like V = I · R.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27555,15 +27663,31 @@ Option D divides by 50 (cm left as cm); B forgets to divide by the length.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The unit of reluctance is', 'The unit of reluctance is
-', '**Idea used:** $S = F/\Phi$ (MMF ÷ flux), so AT/Wb (see *The magnetic circuit and reluctance → Reluctance*). Wb/AT is the unit of **permeance**, the inverse of reluctance. (AT/Wb is also equal to 1/H, not H.)
+', '**Answer: (B) ampere-turn per weber.**
 
-**Answer: (B).**
+### The idea
+mmf over flux.
+
+### This question
+AT/Wb. The great trap is (A): the reverse.
+
+```remember
+**Also 1/H, as L = N²/S.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-011', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The unit of reluctance is'), stem_md = 'The unit of reluctance is
-', solution_md = '**Idea used:** $S = F/\Phi$ (MMF ÷ flux), so AT/Wb (see *The magnetic circuit and reluctance → Reluctance*). Wb/AT is the unit of **permeance**, the inverse of reluctance. (AT/Wb is also equal to 1/H, not H.)
+', solution_md = '**Answer: (B) ampere-turn per weber.**
 
-**Answer: (B).**
+### The idea
+mmf over flux.
+
+### This question
+AT/Wb. The great trap is (A): the reverse.
+
+```remember
+**Also 1/H, as L = N²/S.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27589,41 +27713,31 @@ Option D divides by 50 (cm left as cm); B forgets to divide by the length.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'An iron core has a mean length of 50 cm, a cross-section of 10 cm² and a relative permeability of 1000. Its reluctance is about (take $\mu0 = 4\pi \times...', 'An iron core has a mean length of 50 cm, a cross-section of 10 cm² and a relative permeability of 1000. Its reluctance is about (take $\mu_0 = 4\pi \times 10^{-7}$ H/m)
-', '**Idea used:** $S = l/(\mu_0 \mu_r A)$ (see *The magnetic circuit and reluctance → Worked example 1*).
+', '**Answer: (B) $4 \times 10^{5}$ AT/Wb.**
 
-```example Working
-:::given $l = \given{0.5\ \text{m}}$, $A = \given{10\ \text{cm}^2} = 10^{-3}\ \text{m}^2$, $\mu_r = \given{1000}$
-:::find $S$
-:::step Bottom of the formula.
-$\mu_0 \mu_r = 4\pi \times 10^{-7} \times 10^{3} = 4\pi \times 10^{-4} \approx 12.57 \times 10^{-4}$
-$\mu_0 \mu_r A = 12.57 \times 10^{-4} \times 10^{-3} = 12.57 \times 10^{-7}$
-:::step Divide.
-$S = 0.5 \div (12.57 \times 10^{-7})$
-$0.5 \div 12.57 = 0.0398$
-$S = 0.0398 \times 10^{7} \approx 4 \times 10^{5}\ \text{AT/Wb}$
-:::answer $\ans{\approx 4 \times 10^{5}\ \text{AT/Wb}}$
+### The idea
+Longer: more. Wider and better iron: less.
+
+### This question
+$\dfrac{0.5}{1.257\cdot10^{-6}\cdot1000\cdot10^{-3}} = 4\cdot10^5$. The great trap: cm² turned wrongly.
+
+```remember
+**S = l/µA, like R = l/σA.**
 ```
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-012', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An iron core has a mean length of 50 cm, a cross-section of 10 cm² and a relative permeability of 1000. Its reluctance is about (take $\mu0 = 4\pi \times...'), stem_md = 'An iron core has a mean length of 50 cm, a cross-section of 10 cm² and a relative permeability of 1000. Its reluctance is about (take $\mu_0 = 4\pi \times 10^{-7}$ H/m)
-', solution_md = '**Idea used:** $S = l/(\mu_0 \mu_r A)$ (see *The magnetic circuit and reluctance → Worked example 1*).
+', solution_md = '**Answer: (B) $4 \times 10^{5}$ AT/Wb.**
 
-```example Working
-:::given $l = \given{0.5\ \text{m}}$, $A = \given{10\ \text{cm}^2} = 10^{-3}\ \text{m}^2$, $\mu_r = \given{1000}$
-:::find $S$
-:::step Bottom of the formula.
-$\mu_0 \mu_r = 4\pi \times 10^{-7} \times 10^{3} = 4\pi \times 10^{-4} \approx 12.57 \times 10^{-4}$
-$\mu_0 \mu_r A = 12.57 \times 10^{-4} \times 10^{-3} = 12.57 \times 10^{-7}$
-:::step Divide.
-$S = 0.5 \div (12.57 \times 10^{-7})$
-$0.5 \div 12.57 = 0.0398$
-$S = 0.0398 \times 10^{7} \approx 4 \times 10^{5}\ \text{AT/Wb}$
-:::answer $\ans{\approx 4 \times 10^{5}\ \text{AT/Wb}}$
+### The idea
+Longer: more. Wider and better iron: less.
+
+### This question
+$\dfrac{0.5}{1.257\cdot10^{-6}\cdot1000\cdot10^{-3}} = 4\cdot10^5$. The great trap: cm² turned wrongly.
+
+```remember
+**S = l/µA, like R = l/σA.**
 ```
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27649,19 +27763,31 @@ $S = 0.0398 \times 10^{7} \approx 4 \times 10^{5}\ \text{AT/Wb}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A magnetic circuit has a reluctance of $5 \times 10^{5}$ AT/Wb. The MMF needed to set up a flux of 2 mWb in it is', 'A magnetic circuit has a reluctance of $5 \times 10^{5}$ AT/Wb. The MMF needed to set up a flux of 2 mWb in it is
-', '**Idea used:** $F = \Phi S$, the magnetic Ohm''s law (see *The magnetic circuit and reluctance → Reluctance*).
+', '**Answer: (B) 1000 AT.**
 
-$F = 2 \times 10^{-3} \times 5 \times 10^{5} = 10 \times 10^{2} = 1000$ AT.
+### The idea
+Magnetic Ohm''s law.
 
-**Answer: (B).**
+### This question
+$2\cdot10^{-3}\cdot5\cdot10^5 = 1000$. The great trap is (A)/(C): dividing.
+
+```remember
+**mmf = Φ · S.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-013', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A magnetic circuit has a reluctance of $5 \times 10^{5}$ AT/Wb. The MMF needed to set up a flux of 2 mWb in it is'), stem_md = 'A magnetic circuit has a reluctance of $5 \times 10^{5}$ AT/Wb. The MMF needed to set up a flux of 2 mWb in it is
-', solution_md = '**Idea used:** $F = \Phi S$, the magnetic Ohm''s law (see *The magnetic circuit and reluctance → Reluctance*).
+', solution_md = '**Answer: (B) 1000 AT.**
 
-$F = 2 \times 10^{-3} \times 5 \times 10^{5} = 10 \times 10^{2} = 1000$ AT.
+### The idea
+Magnetic Ohm''s law.
 
-**Answer: (B).**
+### This question
+$2\cdot10^{-3}\cdot5\cdot10^5 = 1000$. The great trap is (A)/(C): dividing.
+
+```remember
+**mmf = Φ · S.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27687,43 +27813,31 @@ $F = 2 \times 10^{-3} \times 5 \times 10^{5} = 10 \times 10^{2} = 1000$ AT.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A flux density of 1 T is to be set up across an air gap 2 mm long (ideal iron, no fringing). The MMF needed for the gap is about (take $\mu0 = 4\pi \times...', 'A flux density of 1 T is to be set up across an air gap 2 mm long (ideal iron, no fringing). The MMF needed for the gap is about (take $\mu_0 = 4\pi \times 10^{-7}$ H/m)
-', '**Idea used:** with ideal iron only the gap counts: $NI = B l_g/\mu_0$ (see *The magnetic circuit and reluctance → The air gap needs most of the MMF*).
+', '**Answer: (C) 1600 AT.**
 
-```example Working
-:::given $B = \given{1\ \text{T}}$, $l_g = \given{2\ \text{mm}} = 2 \times 10^{-3}\ \text{m}$
-:::find MMF for the gap
-:::step H in the gap. $\fx{H = B/\mu_0}$
-$1/\mu_0 = 1 \div (4\pi \times 10^{-7}) \approx 7.96 \times 10^{5}$
-$H \approx 7.96 \times 10^{5}\ \text{A/m}$
-:::step MMF. $\fx{F = H l_g}$
-$F = 7.96 \times 10^{5} \times 2 \times 10^{-3}$
-$= 15.92 \times 10^{2} \approx 1600\ \text{AT}$
-:::answer $\ans{\approx 1600\ \text{AT}}$
+### The idea
+Each millimetre of air costs about 800 AT for 1 T.
+
+### This question
+2 mm: 1600. The great trap is (B): one mm.
+
+```remember
+**800 AT per mm and tesla.**
 ```
-
-**Remember:** $1/\mu_0 \approx 8 \times 10^{5}$; so each millimetre of air at 1 T needs about 800 AT.
-
-**Answer: (C).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-014', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A flux density of 1 T is to be set up across an air gap 2 mm long (ideal iron, no fringing). The MMF needed for the gap is about (take $\mu0 = 4\pi \times...'), stem_md = 'A flux density of 1 T is to be set up across an air gap 2 mm long (ideal iron, no fringing). The MMF needed for the gap is about (take $\mu_0 = 4\pi \times 10^{-7}$ H/m)
-', solution_md = '**Idea used:** with ideal iron only the gap counts: $NI = B l_g/\mu_0$ (see *The magnetic circuit and reluctance → The air gap needs most of the MMF*).
+', solution_md = '**Answer: (C) 1600 AT.**
 
-```example Working
-:::given $B = \given{1\ \text{T}}$, $l_g = \given{2\ \text{mm}} = 2 \times 10^{-3}\ \text{m}$
-:::find MMF for the gap
-:::step H in the gap. $\fx{H = B/\mu_0}$
-$1/\mu_0 = 1 \div (4\pi \times 10^{-7}) \approx 7.96 \times 10^{5}$
-$H \approx 7.96 \times 10^{5}\ \text{A/m}$
-:::step MMF. $\fx{F = H l_g}$
-$F = 7.96 \times 10^{5} \times 2 \times 10^{-3}$
-$= 15.92 \times 10^{2} \approx 1600\ \text{AT}$
-:::answer $\ans{\approx 1600\ \text{AT}}$
+### The idea
+Each millimetre of air costs about 800 AT for 1 T.
+
+### This question
+2 mm: 1600. The great trap is (B): one mm.
+
+```remember
+**800 AT per mm and tesla.**
 ```
-
-**Remember:** $1/\mu_0 \approx 8 \times 10^{5}$; so each millimetre of air at 1 T needs about 800 AT.
-
-**Answer: (C).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-014', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27749,15 +27863,31 @@ $= 15.92 \times 10^{2} \approx 1600\ \text{AT}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Leakage flux cannot be avoided in a magnetic circuit because', 'Leakage flux cannot be avoided in a magnetic circuit because
-', '**Idea used:** even air carries flux ($\mu_r = 1$, not 0), so some flux always closes through the surroundings (see *The magnetic circuit and reluctance → Leakage and fringing*).
+', '**Answer: (B) there is no perfect magnetic insulator.**
 
-**Answer: (B).**
+### The idea
+Air carries no current, but it does carry flux.
+
+### This question
+So a little always escapes. The great trap is (A): that helps **against** leakage.
+
+```remember
+**Copper wire has rubber around it; iron has nothing.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-015', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Leakage flux cannot be avoided in a magnetic circuit because'), stem_md = 'Leakage flux cannot be avoided in a magnetic circuit because
-', solution_md = '**Idea used:** even air carries flux ($\mu_r = 1$, not 0), so some flux always closes through the surroundings (see *The magnetic circuit and reluctance → Leakage and fringing*).
+', solution_md = '**Answer: (B) there is no perfect magnetic insulator.**
 
-**Answer: (B).**
+### The idea
+Air carries no current, but it does carry flux.
+
+### This question
+So a little always escapes. The great trap is (A): that helps **against** leakage.
+
+```remember
+**Copper wire has rubber around it; iron has nothing.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-015', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27783,15 +27913,31 @@ $= 15.92 \times 10^{2} \approx 1600\ \text{AT}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The effect of fringing at an air gap is to', 'The effect of fringing at an air gap is to
-', '**Idea used:** flux bulges outwards at a gap (see *The magnetic circuit and reluctance → Leakage and fringing*). A wider effective area means a lower flux density and a slightly **lower** gap reluctance.
+', '**Answer: (A) increase the effective area of the gap and so reduce the gap flux density.**
 
-**Answer: (A).**
+### The idea
+In the gap the lines push each other apart and bulge out.
+
+### This question
+Same flux, more area: thinner. The great trap is (D): the reluctance falls a little.
+
+```remember
+**Rule of thumb: add the gap length to both sides.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-016', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The effect of fringing at an air gap is to'), stem_md = 'The effect of fringing at an air gap is to
-', solution_md = '**Idea used:** flux bulges outwards at a gap (see *The magnetic circuit and reluctance → Leakage and fringing*). A wider effective area means a lower flux density and a slightly **lower** gap reluctance.
+', solution_md = '**Answer: (A) increase the effective area of the gap and so reduce the gap flux density.**
 
-**Answer: (A).**
+### The idea
+In the gap the lines push each other apart and bulge out.
+
+### This question
+Same flux, more area: thinner. The great trap is (D): the reluctance falls a little.
+
+```remember
+**Rule of thumb: add the gap length to both sides.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27817,15 +27963,31 @@ $= 15.92 \times 10^{2} \approx 1600\ \text{AT}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a magnetic circuit with two parts in series (iron and an air gap), the', 'In a magnetic circuit with two parts in series (iron and an air gap), the
-', '**Idea used:** series magnetic circuit (see *The magnetic circuit and reluctance → Series magnetic circuit*). Same flux through each part (like the same current in series resistors); reluctances add. The flux density is equal only if the areas are equal.
+', '**Answer: (A) flux in both parts is the same and the reluctances add.**
 
-**Answer: (A).**
+### The idea
+Like two resistors in a row.
+
+### This question
+Option (A). The great trap is (C): the density is only the same with the same area.
+
+```remember
+**Series: same flux. Parallel: same mmf.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-017', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a magnetic circuit with two parts in series (iron and an air gap), the'), stem_md = 'In a magnetic circuit with two parts in series (iron and an air gap), the
-', solution_md = '**Idea used:** series magnetic circuit (see *The magnetic circuit and reluctance → Series magnetic circuit*). Same flux through each part (like the same current in series resistors); reluctances add. The flux density is equal only if the areas are equal.
+', solution_md = '**Answer: (A) flux in both parts is the same and the reluctances add.**
 
-**Answer: (A).**
+### The idea
+Like two resistors in a row.
+
+### This question
+Option (A). The great trap is (C): the density is only the same with the same area.
+
+```remember
+**Series: same flux. Parallel: same mmf.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-017', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27851,15 +28013,31 @@ $= 15.92 \times 10^{2} \approx 1600\ \text{AT}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The flux density remaining in a magnetic material after the magnetising force is reduced to zero is called', 'The flux density remaining in a magnetic material after the magnetising force is reduced to zero is called
-', '**Idea used:** see *B-H curve, saturation and hysteresis → Hysteresis*. Left-over B at H = 0 is the residual flux density (remanence, retentivity). The reverse H needed to remove it is the coercive force.
+', '**Answer: (B) residual flux density (retentivity).**
 
-**Answer: (B).**
+### The idea
+What **remains** when the push is gone.
+
+### This question
+Residual. The great trap is (A): the push needed to wipe it out.
+
+```remember
+**Retain = keep. Coerce = force it out.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-018', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The flux density remaining in a magnetic material after the magnetising force is reduced to zero is called'), stem_md = 'The flux density remaining in a magnetic material after the magnetising force is reduced to zero is called
-', solution_md = '**Idea used:** see *B-H curve, saturation and hysteresis → Hysteresis*. Left-over B at H = 0 is the residual flux density (remanence, retentivity). The reverse H needed to remove it is the coercive force.
+', solution_md = '**Answer: (B) residual flux density (retentivity).**
 
-**Answer: (B).**
+### The idea
+What **remains** when the push is gone.
+
+### This question
+Residual. The great trap is (A): the push needed to wipe it out.
+
+```remember
+**Retain = keep. Coerce = force it out.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27885,15 +28063,31 @@ $= 15.92 \times 10^{2} \approx 1600\ \text{AT}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The area of the hysteresis loop of a material represents', 'The area of the hysteresis loop of a material represents
-', '**Idea used:** loop area on B-H axes = J/m³ per cycle (see *B-H curve, saturation and hysteresis* and *Core losses: hysteresis and eddy current → 1. Hysteresis loss*).
+', '**Answer: (B) the energy lost per unit volume per cycle of magnetisation.**
 
-**Answer: (B).**
+### The idea
+Turning the tiny magnets round and back costs rubbing. The loop''s area is this work.
+
+### This question
+Per m³ and per cycle. The great trap is (D): eddy currents are another loss.
+
+```remember
+**Thin loop, little heat.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-019', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The area of the hysteresis loop of a material represents'), stem_md = 'The area of the hysteresis loop of a material represents
-', solution_md = '**Idea used:** loop area on B-H axes = J/m³ per cycle (see *B-H curve, saturation and hysteresis* and *Core losses: hysteresis and eddy current → 1. Hysteresis loss*).
+', solution_md = '**Answer: (B) the energy lost per unit volume per cycle of magnetisation.**
 
-**Answer: (B).**
+### The idea
+Turning the tiny magnets round and back costs rubbing. The loop''s area is this work.
+
+### This question
+Per m³ and per cycle. The great trap is (D): eddy currents are another loss.
+
+```remember
+**Thin loop, little heat.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-019', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27919,15 +28113,31 @@ $= 15.92 \times 10^{2} \approx 1600\ \text{AT}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A material with a narrow hysteresis loop, low coercivity and high permeability is best suited for', 'A material with a narrow hysteresis loop, low coercivity and high permeability is best suited for
-', '**Idea used:** soft magnetic materials (see *B-H curve, saturation and hysteresis → Soft and hard magnetic materials*). A narrow loop means low hysteresis loss when magnetised 50 times a second: ideal for cores. Permanent magnets need the opposite (broad loop).
+', '**Answer: (B) transformer cores.**
 
-**Answer: (B).**
+### The idea
+A core is turned round 50 times a second: it must be easy to turn.
+
+### This question
+Cores. The great trap is (A): magnets need a **fat** loop.
+
+```remember
+**Soft: core. Hard: magnet.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-020', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A material with a narrow hysteresis loop, low coercivity and high permeability is best suited for'), stem_md = 'A material with a narrow hysteresis loop, low coercivity and high permeability is best suited for
-', solution_md = '**Idea used:** soft magnetic materials (see *B-H curve, saturation and hysteresis → Soft and hard magnetic materials*). A narrow loop means low hysteresis loss when magnetised 50 times a second: ideal for cores. Permanent magnets need the opposite (broad loop).
+', solution_md = '**Answer: (B) transformer cores.**
 
-**Answer: (B).**
+### The idea
+A core is turned round 50 times a second: it must be easy to turn.
+
+### This question
+Cores. The great trap is (A): magnets need a **fat** loop.
+
+```remember
+**Soft: core. Hard: magnet.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-020', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27953,15 +28163,31 @@ $= 15.92 \times 10^{2} \approx 1600\ \text{AT}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following is a hard magnetic material?', 'Which of the following is a hard magnetic material?
-', '**Idea used:** examples of hard materials (see *B-H curve, saturation and hysteresis → Soft and hard magnetic materials*). Alnico (aluminium-nickel-cobalt alloy) makes permanent magnets. The others are soft core materials.
+', '**Answer: (C) Alnico.**
 
-**Answer: (C).**
+### The idea
+Hard: keeps its magnetism.
+
+### This question
+Al-Ni-Co, for loudspeakers and meters. The great trap is (D): Permalloy sounds "permanent", but is very soft.
+
+```remember
+**Hard: Alnico, NdFeB, ferrite magnets.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-021', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following is a hard magnetic material?'), stem_md = 'Which of the following is a hard magnetic material?
-', solution_md = '**Idea used:** examples of hard materials (see *B-H curve, saturation and hysteresis → Soft and hard magnetic materials*). Alnico (aluminium-nickel-cobalt alloy) makes permanent magnets. The others are soft core materials.
+', solution_md = '**Answer: (C) Alnico.**
 
-**Answer: (C).**
+### The idea
+Hard: keeps its magnetism.
+
+### This question
+Al-Ni-Co, for loudspeakers and meters. The great trap is (D): Permalloy sounds "permanent", but is very soft.
+
+```remember
+**Hard: Alnico, NdFeB, ferrite magnets.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-021', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27987,15 +28213,31 @@ $= 15.92 \times 10^{2} \approx 1600\ \text{AT}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Silicon is added to the steel used for transformer cores mainly to', 'Silicon is added to the steel used for transformer cores mainly to
-', '**Idea used:** silicon steel (see *B-H curve, saturation and hysteresis → Silicon steel and CRGO*). About 3 to 4 % silicon narrows the loop (less hysteresis loss) and raises resistivity (less eddy loss). It makes the steel more **brittle**, not easier to bend.
+', '**Answer: (B) reduce hysteresis loss and increase resistivity.**
 
-**Answer: (B).**
+### The idea
+A pinch of silicon helps against both losses.
+
+### This question
+Option (B). The great trap is (C): saturation in fact drops a little; and it gets brittle.
+
+```remember
+**3 to 4%.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-022', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Silicon is added to the steel used for transformer cores mainly to'), stem_md = 'Silicon is added to the steel used for transformer cores mainly to
-', solution_md = '**Idea used:** silicon steel (see *B-H curve, saturation and hysteresis → Silicon steel and CRGO*). About 3 to 4 % silicon narrows the loop (less hysteresis loss) and raises resistivity (less eddy loss). It makes the steel more **brittle**, not easier to bend.
+', solution_md = '**Answer: (B) reduce hysteresis loss and increase resistivity.**
 
-**Answer: (B).**
+### The idea
+A pinch of silicon helps against both losses.
+
+### This question
+Option (B). The great trap is (C): saturation in fact drops a little; and it gets brittle.
+
+```remember
+**3 to 4%.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-022', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28021,15 +28263,31 @@ $= 15.92 \times 10^{2} \approx 1600\ \text{AT}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A 50 Hz transformer hums mainly at a frequency of', 'A 50 Hz transformer hums mainly at a frequency of
-', '**Idea used:** magnetostriction (see *B-H curve, saturation and hysteresis → Magnetostriction: why transformers hum*). The core stretches once in the positive and once in the negative half of each cycle (the change of length does not depend on the direction of B), so it vibrates at twice the supply frequency.
+', '**Answer: (C) 100 Hz.**
 
-**Answer: (C).**
+### The idea
+Iron changes its length a little when magnetised, no matter in which direction. Two peaks in each cycle.
+
+### This question
+100 Hz. The great trap is (B).
+
+```remember
+**Hum = 2f, called magnetostriction.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-023', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A 50 Hz transformer hums mainly at a frequency of'), stem_md = 'A 50 Hz transformer hums mainly at a frequency of
-', solution_md = '**Idea used:** magnetostriction (see *B-H curve, saturation and hysteresis → Magnetostriction: why transformers hum*). The core stretches once in the positive and once in the negative half of each cycle (the change of length does not depend on the direction of B), so it vibrates at twice the supply frequency.
+', solution_md = '**Answer: (C) 100 Hz.**
 
-**Answer: (C).**
+### The idea
+Iron changes its length a little when magnetised, no matter in which direction. Two peaks in each cycle.
+
+### This question
+100 Hz. The great trap is (B).
+
+```remember
+**Hum = 2f, called magnetostriction.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-023', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28055,15 +28313,31 @@ $= 15.92 \times 10^{2} \approx 1600\ \text{AT}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Beyond the knee of its B-H curve, a piece of iron', 'Beyond the knee of its B-H curve, a piece of iron
-', '**Idea used:** saturation (see *B-H curve, saturation and hysteresis → The B-H curve*). Most domains are already lined up, so extra H gives little extra B; the relative permeability **falls**.
+', '**Answer: (A) needs a much larger increase in H for a small increase in B.**
 
-**Answer: (A).**
+### The idea
+Nearly all tiny magnets stand in line already: hardly any helpers are left.
+
+### This question
+Option (A). The great trap is (B): µ falls.
+
+```remember
+**Saturation: the sponge is full.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-024', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Beyond the knee of its B-H curve, a piece of iron'), stem_md = 'Beyond the knee of its B-H curve, a piece of iron
-', solution_md = '**Idea used:** saturation (see *B-H curve, saturation and hysteresis → The B-H curve*). Most domains are already lined up, so extra H gives little extra B; the relative permeability **falls**.
+', solution_md = '**Answer: (A) needs a much larger increase in H for a small increase in B.**
 
-**Answer: (A).**
+### The idea
+Nearly all tiny magnets stand in line already: hardly any helpers are left.
+
+### This question
+Option (A). The great trap is (B): µ falls.
+
+```remember
+**Saturation: the sponge is full.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-024', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28089,39 +28363,31 @@ $= 15.92 \times 10^{2} \approx 1600\ \text{AT}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The flux linking a coil of 200 turns changes uniformly from 5 mWb to 1 mWb in 0.04 s. The average EMF induced is', 'The flux linking a coil of 200 turns changes uniformly from 5 mWb to 1 mWb in 0.04 s. The average EMF induced is
-', '**Idea used:** $e = N\,\Delta\Phi/\Delta t$ (see *Induced EMF and inductance → Worked example 1*).
+', '**Answer: (C) 20 V.**
 
-```example Working
-:::given $N = \given{200}$, $\Phi$: 5 → 1 mWb, $\Delta t = \given{0.04\ \text{s}}$
-:::find average EMF
-:::step Change in flux.
-$5 - 1 = 4\ \text{mWb} = 0.004\ \text{Wb}$
-:::step Rate of change.
-$0.004 \div 0.04 = 0.1\ \text{Wb/s}$
-:::step Multiply by N.
-$200 \times 0.1 = 20\ \text{V}$
-:::answer $\ans{20\ \text{V}}$
+### The idea
+Turns times flux change per second.
+
+### This question
+$200\cdot\dfrac{0.004}{0.04} = 20$. The great trap: 5 mWb taken instead of the change.
+
+```remember
+**Only the change counts.**
 ```
-
-**Answer: (C).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-025', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The flux linking a coil of 200 turns changes uniformly from 5 mWb to 1 mWb in 0.04 s. The average EMF induced is'), stem_md = 'The flux linking a coil of 200 turns changes uniformly from 5 mWb to 1 mWb in 0.04 s. The average EMF induced is
-', solution_md = '**Idea used:** $e = N\,\Delta\Phi/\Delta t$ (see *Induced EMF and inductance → Worked example 1*).
+', solution_md = '**Answer: (C) 20 V.**
 
-```example Working
-:::given $N = \given{200}$, $\Phi$: 5 → 1 mWb, $\Delta t = \given{0.04\ \text{s}}$
-:::find average EMF
-:::step Change in flux.
-$5 - 1 = 4\ \text{mWb} = 0.004\ \text{Wb}$
-:::step Rate of change.
-$0.004 \div 0.04 = 0.1\ \text{Wb/s}$
-:::step Multiply by N.
-$200 \times 0.1 = 20\ \text{V}$
-:::answer $\ans{20\ \text{V}}$
+### The idea
+Turns times flux change per second.
+
+### This question
+$200\cdot\dfrac{0.004}{0.04} = 20$. The great trap: 5 mWb taken instead of the change.
+
+```remember
+**Only the change counts.**
 ```
-
-**Answer: (C).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-025', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28147,15 +28413,31 @@ $200 \times 0.1 = 20\ \text{V}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Lenz''s law is a consequence of the law of conservation of', 'Lenz''s law is a consequence of the law of conservation of
-', '**Idea used:** the induced EMF opposes the change; if it helped, energy would be created from nothing (see *Induced EMF and inductance → Faraday''s laws and Lenz''s law*).
+', '**Answer: (C) energy.**
 
-**Answer: (C).**
+### The idea
+If the current helped the change, it would grow by itself: energy for nothing.
+
+### This question
+Energy. The great trap is (A).
+
+```remember
+**Lenz: always against.** So a generator is hard to turn under load.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-026', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Lenz''s law is a consequence of the law of conservation of'), stem_md = 'Lenz''s law is a consequence of the law of conservation of
-', solution_md = '**Idea used:** the induced EMF opposes the change; if it helped, energy would be created from nothing (see *Induced EMF and inductance → Faraday''s laws and Lenz''s law*).
+', solution_md = '**Answer: (C) energy.**
 
-**Answer: (C).**
+### The idea
+If the current helped the change, it would grow by itself: energy for nothing.
+
+### This question
+Energy. The great trap is (A).
+
+```remember
+**Lenz: always against.** So a generator is hard to turn under load.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-026', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28181,19 +28463,31 @@ $200 \times 0.1 = 20\ \text{V}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A conductor 0.4 m long moves at 25 m/s at right angles to a uniform field of 0.5 T. The EMF induced in it is', 'A conductor 0.4 m long moves at 25 m/s at right angles to a uniform field of 0.5 T. The EMF induced in it is
-', '**Idea used:** $e = Blv$ (see *Induced EMF and inductance → Dynamically induced EMF*).
+', '**Answer: (B) 5 V.**
 
-$e = 0.5 \times 0.4 \times 25$: $0.5 \times 0.4 = 0.2$; $0.2 \times 25 = 5$ V.
+### The idea
+Field × length × speed.
 
-**Answer: (B).**
+### This question
+$0.5\cdot0.4\cdot25 = 5$. The great trap is (C): a factor 2.
+
+```remember
+**e = Blv.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-027', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A conductor 0.4 m long moves at 25 m/s at right angles to a uniform field of 0.5 T. The EMF induced in it is'), stem_md = 'A conductor 0.4 m long moves at 25 m/s at right angles to a uniform field of 0.5 T. The EMF induced in it is
-', solution_md = '**Idea used:** $e = Blv$ (see *Induced EMF and inductance → Dynamically induced EMF*).
+', solution_md = '**Answer: (B) 5 V.**
 
-$e = 0.5 \times 0.4 \times 25$: $0.5 \times 0.4 = 0.2$; $0.2 \times 25 = 5$ V.
+### The idea
+Field × length × speed.
 
-**Answer: (B).**
+### This question
+$0.5\cdot0.4\cdot25 = 5$. The great trap is (C): a factor 2.
+
+```remember
+**e = Blv.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-027', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28219,15 +28513,31 @@ $e = 0.5 \times 0.4 \times 25$: $0.5 \times 0.4 = 0.2$; $0.2 \times 25 = 5$ V.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The direction of the EMF induced in the conductors of a generator is given by', 'The direction of the EMF induced in the conductors of a generator is given by
-', '**Idea used:** right hand for generators, left hand for motors (see *Induced EMF and inductance → Dynamically induced EMF* and *Force, torque and stored energy*). The grip rule gives the direction of the field of a coil.
+', '**Answer: (B) Fleming''s right-hand rule.**
 
-**Answer: (B).**
+### The idea
+Right hand: generator. Left hand: motor.
+
+### This question
+Right. The great trap is (A).
+
+```remember
+**In India cars (motors) drive on the left.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-028', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The direction of the EMF induced in the conductors of a generator is given by'), stem_md = 'The direction of the EMF induced in the conductors of a generator is given by
-', solution_md = '**Idea used:** right hand for generators, left hand for motors (see *Induced EMF and inductance → Dynamically induced EMF* and *Force, torque and stored energy*). The grip rule gives the direction of the field of a coil.
+', solution_md = '**Answer: (B) Fleming''s right-hand rule.**
 
-**Answer: (B).**
+### The idea
+Right hand: generator. Left hand: motor.
+
+### This question
+Right. The great trap is (A).
+
+```remember
+**In India cars (motors) drive on the left.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-028', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28253,15 +28563,31 @@ $e = 0.5 \times 0.4 \times 25$: $0.5 \times 0.4 = 0.2$; $0.2 \times 25 = 5$ V.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The number of turns of a coil on a given iron core (working in its linear range) is doubled. Its self-inductance becomes', 'The number of turns of a coil on a given iron core (working in its linear range) is doubled. Its self-inductance becomes
-', '**Idea used:** $L = N^2/S$ (see *Induced EMF and inductance → Inductance from the magnetic circuit*). Same core, same $S$; $N \to 2N$ gives $L \to 4L$.
+', '**Answer: (C) four times.**
 
-**Answer: (C).**
+### The idea
+Twice the turns make twice the flux, and it passes through twice the turns.
+
+### This question
+$2^2 = 4$. The great trap is (B).
+
+```remember
+**L = N²/S.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-029', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The number of turns of a coil on a given iron core (working in its linear range) is doubled. Its self-inductance becomes'), stem_md = 'The number of turns of a coil on a given iron core (working in its linear range) is doubled. Its self-inductance becomes
-', solution_md = '**Idea used:** $L = N^2/S$ (see *Induced EMF and inductance → Inductance from the magnetic circuit*). Same core, same $S$; $N \to 2N$ gives $L \to 4L$.
+', solution_md = '**Answer: (C) four times.**
 
-**Answer: (C).**
+### The idea
+Twice the turns make twice the flux, and it passes through twice the turns.
+
+### This question
+$2^2 = 4$. The great trap is (B).
+
+```remember
+**L = N²/S.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-029', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28287,19 +28613,31 @@ $e = 0.5 \times 0.4 \times 25$: $0.5 \times 0.4 = 0.2$; $0.2 \times 25 = 5$ V.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A coil of inductance 0.2 H carries a current of 5 A. The energy stored in its magnetic field is', 'A coil of inductance 0.2 H carries a current of 5 A. The energy stored in its magnetic field is
-', '**Idea used:** $W = \tfrac12 LI^2$ (see *Induced EMF and inductance → Energy stored in an inductor*).
+', '**Answer: (C) 2.5 J.**
 
-$W = 0.5 \times 0.2 \times 5^2 = 0.1 \times 25 = 2.5$ J. Option D forgets the ½.
+### The idea
+½LI², like ½mv².
 
-**Answer: (C).**
+### This question
+$\tfrac12\cdot0.2\cdot25$. The great trap is (D): no half.
+
+```remember
+**½LI².**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-030', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A coil of inductance 0.2 H carries a current of 5 A. The energy stored in its magnetic field is'), stem_md = 'A coil of inductance 0.2 H carries a current of 5 A. The energy stored in its magnetic field is
-', solution_md = '**Idea used:** $W = \tfrac12 LI^2$ (see *Induced EMF and inductance → Energy stored in an inductor*).
+', solution_md = '**Answer: (C) 2.5 J.**
 
-$W = 0.5 \times 0.2 \times 5^2 = 0.1 \times 25 = 2.5$ J. Option D forgets the ½.
+### The idea
+½LI², like ½mv².
 
-**Answer: (C).**
+### This question
+$\tfrac12\cdot0.2\cdot25$. The great trap is (D): no half.
+
+```remember
+**½LI².**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-030', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28325,43 +28663,31 @@ $W = 0.5 \times 0.2 \times 5^2 = 0.1 \times 25 = 2.5$ J. Option D forgets the ½
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Two coils have self-inductances of 0.4 H and 0.9 H and a coefficient of coupling of 0.5. Their mutual inductance is', 'Two coils have self-inductances of 0.4 H and 0.9 H and a coefficient of coupling of 0.5. Their mutual inductance is
-', '**Idea used:** $M = k\sqrt{L_1 L_2}$ (see *Induced EMF and inductance → Mutual inductance*).
+', '**Answer: (A) 0.3 H.**
 
-```example Working
-:::given $L_1 = \given{0.4\ \text{H}}$, $L_2 = \given{0.9\ \text{H}}$, $k = \given{0.5}$
-:::find $M$
-:::step Product of the self-inductances.
-$0.4 \times 0.9 = 0.36$
-:::step Square root.
-$\sqrt{0.36} = 0.6$
-:::step Multiply by k.
-$M = 0.5 \times 0.6 = 0.3\ \text{H}$
-:::answer $\ans{0.3\ \text{H}}$
+### The idea
+Half of the most possible.
+
+### This question
+$\sqrt{0.36} = 0.6$; half: 0.3. The great trap is (B): k forgotten.
+
+```remember
+**M = k√(L₁L₂).**
 ```
-
-Option B is the value for $k = 1$.
-
-**Answer: (A).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-031', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two coils have self-inductances of 0.4 H and 0.9 H and a coefficient of coupling of 0.5. Their mutual inductance is'), stem_md = 'Two coils have self-inductances of 0.4 H and 0.9 H and a coefficient of coupling of 0.5. Their mutual inductance is
-', solution_md = '**Idea used:** $M = k\sqrt{L_1 L_2}$ (see *Induced EMF and inductance → Mutual inductance*).
+', solution_md = '**Answer: (A) 0.3 H.**
 
-```example Working
-:::given $L_1 = \given{0.4\ \text{H}}$, $L_2 = \given{0.9\ \text{H}}$, $k = \given{0.5}$
-:::find $M$
-:::step Product of the self-inductances.
-$0.4 \times 0.9 = 0.36$
-:::step Square root.
-$\sqrt{0.36} = 0.6$
-:::step Multiply by k.
-$M = 0.5 \times 0.6 = 0.3\ \text{H}$
-:::answer $\ans{0.3\ \text{H}}$
+### The idea
+Half of the most possible.
+
+### This question
+$\sqrt{0.36} = 0.6$; half: 0.3. The great trap is (B): k forgotten.
+
+```remember
+**M = k√(L₁L₂).**
 ```
-
-Option B is the value for $k = 1$.
-
-**Answer: (A).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-031', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28387,15 +28713,31 @@ Option B is the value for $k = 1$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The EMF induced in the secondary of a transformer is an example of', 'The EMF induced in the secondary of a transformer is an example of
-', '**Idea used:** in a transformer nothing moves; the flux changes because the primary current alternates. The EMF in the other coil is mutually induced, a kind of statically induced EMF (see *Induced EMF and inductance → Two ways to change the flux linkage*).
+', '**Answer: (B) statically (mutually) induced EMF.**
 
-**Answer: (B).**
+### The idea
+Nothing moves; only the flux changes.
+
+### This question
+Static. The great trap is (A): that is for generators.
+
+```remember
+**Static: transformer. Dynamic: generator.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-032', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The EMF induced in the secondary of a transformer is an example of'), stem_md = 'The EMF induced in the secondary of a transformer is an example of
-', solution_md = '**Idea used:** in a transformer nothing moves; the flux changes because the primary current alternates. The EMF in the other coil is mutually induced, a kind of statically induced EMF (see *Induced EMF and inductance → Two ways to change the flux linkage*).
+', solution_md = '**Answer: (B) statically (mutually) induced EMF.**
 
-**Answer: (B).**
+### The idea
+Nothing moves; only the flux changes.
+
+### This question
+Static. The great trap is (A): that is for generators.
+
+```remember
+**Static: transformer. Dynamic: generator.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-032', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28421,19 +28763,31 @@ Option B is the value for $k = 1$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A conductor 0.5 m long carrying 40 A lies at right angles to a field of 0.8 T. The force on it is', 'A conductor 0.5 m long carrying 40 A lies at right angles to a field of 0.8 T. The force on it is
-', '**Idea used:** $F = BIl$ at right angles (see *Force, torque and stored energy → Force on a current-carrying conductor*).
+', '**Answer: (B) 16 N.**
 
-$F = 0.8 \times 40 \times 0.5$: $0.8 \times 40 = 32$; $32 \times 0.5 = 16$ N.
+### The idea
+Field × current × length.
 
-**Answer: (B).**
+### This question
+$0.8\cdot40\cdot0.5 = 16$. The great trap is (C): the length forgotten.
+
+```remember
+**F = BIl.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-033', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A conductor 0.5 m long carrying 40 A lies at right angles to a field of 0.8 T. The force on it is'), stem_md = 'A conductor 0.5 m long carrying 40 A lies at right angles to a field of 0.8 T. The force on it is
-', solution_md = '**Idea used:** $F = BIl$ at right angles (see *Force, torque and stored energy → Force on a current-carrying conductor*).
+', solution_md = '**Answer: (B) 16 N.**
 
-$F = 0.8 \times 40 \times 0.5$: $0.8 \times 40 = 32$; $32 \times 0.5 = 16$ N.
+### The idea
+Field × current × length.
 
-**Answer: (B).**
+### This question
+$0.8\cdot40\cdot0.5 = 16$. The great trap is (C): the length forgotten.
+
+```remember
+**F = BIl.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-033', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28459,15 +28813,31 @@ $F = 0.8 \times 40 \times 0.5$: $0.8 \times 40 = 32$; $32 \times 0.5 = 16$ N.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Fleming''s left-hand rule is used to find the', 'Fleming''s left-hand rule is used to find the
-', '**Idea used:** left hand for motors: field, current → force (see *Force, torque and stored energy → Force on a current-carrying conductor*).
+', '**Answer: (B) direction of force on a current-carrying conductor in a magnetic field.**
 
-**Answer: (B).**
+### The idea
+Left hand: motor.
+
+### This question
+Force. The great trap is (A): right hand.
+
+```remember
+**Thumb: thrust. First finger: field. Second: current.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-034', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fleming''s left-hand rule is used to find the'), stem_md = 'Fleming''s left-hand rule is used to find the
-', solution_md = '**Idea used:** left hand for motors: field, current → force (see *Force, torque and stored energy → Force on a current-carrying conductor*).
+', solution_md = '**Answer: (B) direction of force on a current-carrying conductor in a magnetic field.**
 
-**Answer: (B).**
+### The idea
+Left hand: motor.
+
+### This question
+Force. The great trap is (A): right hand.
+
+```remember
+**Thumb: thrust. First finger: field. Second: current.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-034', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28493,15 +28863,31 @@ $F = 0.8 \times 40 \times 0.5$: $0.8 \times 40 = 32$; $32 \times 0.5 = 16$ N.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The flux density across the air gap of an electromagnet is raised from 0.5 T to 1 T (same pole area). The pull on the armature becomes', 'The flux density across the air gap of an electromagnet is raised from 0.5 T to 1 T (same pole area). The pull on the armature becomes
-', '**Idea used:** $F = B^2A/(2\mu_0)$, so $F \propto B^2$ (see *Force, torque and stored energy → The pull of an electromagnet*). Double B → $2^2 = 4$ times the force.
+', '**Answer: (C) four times.**
 
-**Answer: (C).**
+### The idea
+More field on both faces: the pull goes with B².
+
+### This question
+4. The great trap is (B).
+
+```remember
+**F = B²A/2µ₀.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-035', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The flux density across the air gap of an electromagnet is raised from 0.5 T to 1 T (same pole area). The pull on the armature becomes'), stem_md = 'The flux density across the air gap of an electromagnet is raised from 0.5 T to 1 T (same pole area). The pull on the armature becomes
-', solution_md = '**Idea used:** $F = B^2A/(2\mu_0)$, so $F \propto B^2$ (see *Force, torque and stored energy → The pull of an electromagnet*). Double B → $2^2 = 4$ times the force.
+', solution_md = '**Answer: (C) four times.**
 
-**Answer: (C).**
+### The idea
+More field on both faces: the pull goes with B².
+
+### This question
+4. The great trap is (B).
+
+```remember
+**F = B²A/2µ₀.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-035', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28527,15 +28913,31 @@ $F = 0.8 \times 40 \times 0.5$: $0.8 \times 40 = 32$; $32 \times 0.5 = 16$ N.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a machine with an iron core and an air gap, most of the energy stored in the magnetic field is in the', 'In a machine with an iron core and an air gap, most of the energy stored in the magnetic field is in the
-', '**Idea used:** energy density $B^2/(2\mu)$; air has $\mu$ thousands of times smaller than iron, so for the same B it stores thousands of times more energy per m³ (see *Force, torque and stored energy → Energy stored in a magnetic field*).
+', '**Answer: (B) air gap.**
 
-**Answer: (B).**
+### The idea
+Energy per m³ is B²/2µ. In iron µ is thousands of times larger, so it stores thousands of times less.
+
+### This question
+The gap. The great trap is (A).
+
+```remember
+**The hard way takes the work.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-036', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a machine with an iron core and an air gap, most of the energy stored in the magnetic field is in the'), stem_md = 'In a machine with an iron core and an air gap, most of the energy stored in the magnetic field is in the
-', solution_md = '**Idea used:** energy density $B^2/(2\mu)$; air has $\mu$ thousands of times smaller than iron, so for the same B it stores thousands of times more energy per m³ (see *Force, torque and stored energy → Energy stored in a magnetic field*).
+', solution_md = '**Answer: (B) air gap.**
 
-**Answer: (B).**
+### The idea
+Energy per m³ is B²/2µ. In iron µ is thousands of times larger, so it stores thousands of times less.
+
+### This question
+The gap. The great trap is (A).
+
+```remember
+**The hard way takes the work.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-036', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28561,15 +28963,31 @@ $F = 0.8 \times 40 \times 0.5$: $0.8 \times 40 = 32$; $32 \times 0.5 = 16$ N.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The torque developed between the stator field and the rotor field of a machine is maximum when the angle between the two fields is', 'The torque developed between the stator field and the rotor field of a machine is maximum when the angle between the two fields is
-', '**Idea used:** $T \propto F_s F_r \sin\delta$ (see *Force, torque and stored energy → Electromechanical energy conversion*). $\sin\delta$ is largest (1) at 90°; at 0° and 180° the torque is zero.
+', '**Answer: (C) 90°.**
 
-**Answer: (C).**
+### The idea
+Two magnets in line only pull; crosswise they turn most.
+
+### This question
+sin 90° = 1. The great trap is (D).
+
+```remember
+**T ∝ sin δ. The DC motor keeps 90° all the time.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-037', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The torque developed between the stator field and the rotor field of a machine is maximum when the angle between the two fields is'), stem_md = 'The torque developed between the stator field and the rotor field of a machine is maximum when the angle between the two fields is
-', solution_md = '**Idea used:** $T \propto F_s F_r \sin\delta$ (see *Force, torque and stored energy → Electromechanical energy conversion*). $\sin\delta$ is largest (1) at 90°; at 0° and 180° the torque is zero.
+', solution_md = '**Answer: (C) 90°.**
 
-**Answer: (C).**
+### The idea
+Two magnets in line only pull; crosswise they turn most.
+
+### This question
+sin 90° = 1. The great trap is (D).
+
+```remember
+**T ∝ sin δ. The DC motor keeps 90° all the time.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-037', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28595,15 +29013,31 @@ $F = 0.8 \times 40 \times 0.5$: $0.8 \times 40 = 32$; $32 \times 0.5 = 16$ N.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'If the primary of a transformer is connected to a DC supply of its rated voltage,', 'If the primary of a transformer is connected to a DC supply of its rated voltage,
-', '**Idea used:** a steady flux induces no back EMF; only the small winding resistance limits the current (see *The transformer: principle and construction → How it works*).
+', '**Answer: (C) a large current flows and the primary may burn out.**
 
-**Answer: (C).**
+### The idea
+What holds the current back is the induced voltage, and that needs a **changing** flux.
+
+### This question
+Only the small wire resistance is left. The great trap is (A).
+
+```remember
+**Never DC on a transformer.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-038', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If the primary of a transformer is connected to a DC supply of its rated voltage,'), stem_md = 'If the primary of a transformer is connected to a DC supply of its rated voltage,
-', solution_md = '**Idea used:** a steady flux induces no back EMF; only the small winding resistance limits the current (see *The transformer: principle and construction → How it works*).
+', solution_md = '**Answer: (C) a large current flows and the primary may burn out.**
 
-**Answer: (C).**
+### The idea
+What holds the current back is the induced voltage, and that needs a **changing** flux.
+
+### This question
+Only the small wire resistance is left. The great trap is (A).
+
+```remember
+**Never DC on a transformer.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-038', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28629,15 +29063,31 @@ $F = 0.8 \times 40 \times 0.5$: $0.8 \times 40 = 32$; $32 \times 0.5 = 16$ N.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A transformer transfers electrical power from one circuit to another', 'A transformer transfers electrical power from one circuit to another
-', '**Idea used:** definition of a transformer (see *The transformer: principle and construction*). Same flux, same frequency; the windings are linked only magnetically.
+', '**Answer: (B) without a change of frequency.**
 
-**Answer: (B).**
+### The idea
+One and the same flux swings through both coils.
+
+### This question
+Frequency stays. The great trap is (D): that is an autotransformer.
+
+```remember
+**V and I change, f and S do not.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-039', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A transformer transfers electrical power from one circuit to another'), stem_md = 'A transformer transfers electrical power from one circuit to another
-', solution_md = '**Idea used:** definition of a transformer (see *The transformer: principle and construction*). Same flux, same frequency; the windings are linked only magnetically.
+', solution_md = '**Answer: (B) without a change of frequency.**
 
-**Answer: (B).**
+### The idea
+One and the same flux swings through both coils.
+
+### This question
+Frequency stays. The great trap is (D): that is an autotransformer.
+
+```remember
+**V and I change, f and S do not.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-039', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28663,15 +29113,31 @@ $F = 0.8 \times 40 \times 0.5$: $0.8 \times 40 = 32$; $32 \times 0.5 = 16$ N.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a core-type transformer, the low-voltage winding is placed next to the core because', 'In a core-type transformer, the low-voltage winding is placed next to the core because
-', '**Idea used:** parts of a transformer (see *The transformer: principle and construction → Parts of a transformer*). The core is earthed; the LV winding needs the least insulation from it. (The LV winding actually carries the **larger** current.)
+', '**Answer: (B) it needs less insulation from the earthed core.**
 
-**Answer: (B).**
+### The idea
+The core is earthed. The lower the voltage beside it, the thinner the insulation.
+
+### This question
+Option (B). The great trap is (A): LV carries the **larger** current.
+
+```remember
+**From inside: core, LV, HV.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-040', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a core-type transformer, the low-voltage winding is placed next to the core because'), stem_md = 'In a core-type transformer, the low-voltage winding is placed next to the core because
-', solution_md = '**Idea used:** parts of a transformer (see *The transformer: principle and construction → Parts of a transformer*). The core is earthed; the LV winding needs the least insulation from it. (The LV winding actually carries the **larger** current.)
+', solution_md = '**Answer: (B) it needs less insulation from the earthed core.**
 
-**Answer: (B).**
+### The idea
+The core is earthed. The lower the voltage beside it, the thinner the insulation.
+
+### This question
+Option (B). The great trap is (A): LV carries the **larger** current.
+
+```remember
+**From inside: core, LV, HV.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-040', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28697,15 +29163,31 @@ $F = 0.8 \times 40 \times 0.5$: $0.8 \times 40 = 32$; $32 \times 0.5 = 16$ N.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a shell-type transformer,', 'In a shell-type transformer,
-', '**Idea used:** core type vs shell type (see *The transformer: principle and construction → Core-type and shell-type transformers*). Shell type: both windings on the central limb, enclosed by the core; less leakage.
+', '**Answer: (B) the core surrounds the windings.**
 
-**Answer: (B).**
+### The idea
+Shell: the iron is the shell around the coils.
+
+### This question
+Option (B). The great trap is (A): core type.
+
+```remember
+**Shell: less leakage. Core: easier to repair, for HV.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-041', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a shell-type transformer,'), stem_md = 'In a shell-type transformer,
-', solution_md = '**Idea used:** core type vs shell type (see *The transformer: principle and construction → Core-type and shell-type transformers*). Shell type: both windings on the central limb, enclosed by the core; less leakage.
+', solution_md = '**Answer: (B) the core surrounds the windings.**
 
-**Answer: (B).**
+### The idea
+Shell: the iron is the shell around the coils.
+
+### This question
+Option (B). The great trap is (A): core type.
+
+```remember
+**Shell: less leakage. Core: easier to repair, for HV.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-041', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28731,15 +29213,31 @@ $F = 0.8 \times 40 \times 0.5$: $0.8 \times 40 = 32$; $32 \times 0.5 = 16$ N.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The silica gel in the breather of a transformer is used to', 'The silica gel in the breather of a transformer is used to
-', '**Idea used:** parts of a transformer (see *The transformer: principle and construction → Parts of a transformer*). Moist air would spoil the insulating strength of the oil; silica gel dries it. Internal faults are sensed by the Buchholz relay.
+', '**Answer: (B) absorb moisture from the air entering the conservator.**
 
-**Answer: (B).**
+### The idea
+As the oil cools it shrinks and draws in air. Water in it would spoil the oil.
+
+### This question
+It dries the air. The great trap is (C): that is the Buchholz relay.
+
+```remember
+**Blue: dry. Pink: change it.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-042', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The silica gel in the breather of a transformer is used to'), stem_md = 'The silica gel in the breather of a transformer is used to
-', solution_md = '**Idea used:** parts of a transformer (see *The transformer: principle and construction → Parts of a transformer*). Moist air would spoil the insulating strength of the oil; silica gel dries it. Internal faults are sensed by the Buchholz relay.
+', solution_md = '**Answer: (B) absorb moisture from the air entering the conservator.**
 
-**Answer: (B).**
+### The idea
+As the oil cools it shrinks and draws in air. Water in it would spoil the oil.
+
+### This question
+It dries the air. The great trap is (C): that is the Buchholz relay.
+
+```remember
+**Blue: dry. Pink: change it.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-042', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28765,41 +29263,31 @@ $F = 0.8 \times 40 \times 0.5$: $0.8 \times 40 = 32$; $32 \times 0.5 = 16$ N.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The maximum flux in the core of a 50 Hz transformer is 4 mWb. The rms EMF induced in a winding of 500 turns is', 'The maximum flux in the core of a 50 Hz transformer is 4 mWb. The rms EMF induced in a winding of 500 turns is
-', '**Idea used:** $E = 4.44 f N \Phi_m$ (see *EMF equation of a transformer*).
+', '**Answer: (B) 444 V.**
 
-```example Working
-:::given $\Phi_m = \given{4\ \text{mWb}}$, $N = \given{500}$, $f = \given{50\ \text{Hz}}$
-:::find rms EMF
-:::step $f \times N \times \Phi_m$.
-$50 \times 500 = 25\,000$
-$25\,000 \times 0.004 = 100$
-:::step Multiply by 4.44.
-$E = 4.44 \times 100 = 444\ \text{V}$
-:::answer $\ans{444\ \text{V}}$
+### The idea
+E = 4.44 · f · N · Φ (largest flux).
+
+### This question
+$4.44\cdot50\cdot500\cdot0.004 = 444$. The great trap is (D): 2π instead of 4.44, which is the peak.
+
+```remember
+**4.44 = 2π/√2.**
 ```
-
-Option D is the **peak** EMF ($2\pi f N \Phi_m = 628$ V); 444 is that divided by $\sqrt2$.
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-043', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The maximum flux in the core of a 50 Hz transformer is 4 mWb. The rms EMF induced in a winding of 500 turns is'), stem_md = 'The maximum flux in the core of a 50 Hz transformer is 4 mWb. The rms EMF induced in a winding of 500 turns is
-', solution_md = '**Idea used:** $E = 4.44 f N \Phi_m$ (see *EMF equation of a transformer*).
+', solution_md = '**Answer: (B) 444 V.**
 
-```example Working
-:::given $\Phi_m = \given{4\ \text{mWb}}$, $N = \given{500}$, $f = \given{50\ \text{Hz}}$
-:::find rms EMF
-:::step $f \times N \times \Phi_m$.
-$50 \times 500 = 25\,000$
-$25\,000 \times 0.004 = 100$
-:::step Multiply by 4.44.
-$E = 4.44 \times 100 = 444\ \text{V}$
-:::answer $\ans{444\ \text{V}}$
+### The idea
+E = 4.44 · f · N · Φ (largest flux).
+
+### This question
+$4.44\cdot50\cdot500\cdot0.004 = 444$. The great trap is (D): 2π instead of 4.44, which is the peak.
+
+```remember
+**4.44 = 2π/√2.**
 ```
-
-Option D is the **peak** EMF ($2\pi f N \Phi_m = 628$ V); 444 is that divided by $\sqrt2$.
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-043', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28825,19 +29313,31 @@ Option D is the **peak** EMF ($2\pi f N \Phi_m = 628$ V); 444 is that divided by
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 1100/220 V, 50 Hz transformer has 5 V per turn. The numbers of primary and secondary turns are', 'A 1100/220 V, 50 Hz transformer has 5 V per turn. The numbers of primary and secondary turns are
-', '**Idea used:** EMF per turn is the same in both windings (see *EMF equation of a transformer*, Worked example 2).
+', '**Answer: (A) 220 and 44.**
 
-$N_1 = 1100 \div 5 = 220$; $N_2 = 220 \div 5 = 44$. Check: $220/44 = 5 = 1100/220$ ✓.
+### The idea
+Each turn gives the same voltage, in both coils.
 
-**Answer: (A).**
+### This question
+$\dfrac{1100}{5}$, $\dfrac{220}{5}$. The great trap is (B): exchanged.
+
+```remember
+**Turns = V ÷ volts per turn.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-044', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 1100/220 V, 50 Hz transformer has 5 V per turn. The numbers of primary and secondary turns are'), stem_md = 'A 1100/220 V, 50 Hz transformer has 5 V per turn. The numbers of primary and secondary turns are
-', solution_md = '**Idea used:** EMF per turn is the same in both windings (see *EMF equation of a transformer*, Worked example 2).
+', solution_md = '**Answer: (A) 220 and 44.**
 
-$N_1 = 1100 \div 5 = 220$; $N_2 = 220 \div 5 = 44$. Check: $220/44 = 5 = 1100/220$ ✓.
+### The idea
+Each turn gives the same voltage, in both coils.
 
-**Answer: (A).**
+### This question
+$\dfrac{1100}{5}$, $\dfrac{220}{5}$. The great trap is (B): exchanged.
+
+```remember
+**Turns = V ÷ volts per turn.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-044', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28863,19 +29363,31 @@ $N_1 = 1100 \div 5 = 220$; $N_2 = 220 \div 5 = 44$. Check: $220/44 = 5 = 1100/22
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A 60 Hz transformer is operated on a 50 Hz supply of the same voltage. The peak flux density in its core will', 'A 60 Hz transformer is operated on a 50 Hz supply of the same voltage. The peak flux density in its core will
-', '**Idea used:** $B_m \propto V/f$ (see *EMF equation of a transformer → The core flux is set by the supply*).
+', '**Answer: (B) increase by 20 %.**
 
-Same V, $f$ from 60 to 50: $B_m$ × $60/50 = 1.2$, a rise of 20 %. Option D wrongly squares the ratio ($1.2^2 = 1.44$). Option A uses $50/60$ (the flux goes up, not down, when the frequency falls).
+### The idea
+Slower swing: the flux needs to be larger to give the same voltage.
 
-**Answer: (B).**
+### This question
+$\dfrac{60}{50} = 1.2$. The great trap is (A): the ratio turned.
+
+```remember
+**B ∝ V/f.** Lower f with full V: danger of saturation.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-045', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A 60 Hz transformer is operated on a 50 Hz supply of the same voltage. The peak flux density in its core will'), stem_md = 'A 60 Hz transformer is operated on a 50 Hz supply of the same voltage. The peak flux density in its core will
-', solution_md = '**Idea used:** $B_m \propto V/f$ (see *EMF equation of a transformer → The core flux is set by the supply*).
+', solution_md = '**Answer: (B) increase by 20 %.**
 
-Same V, $f$ from 60 to 50: $B_m$ × $60/50 = 1.2$, a rise of 20 %. Option D wrongly squares the ratio ($1.2^2 = 1.44$). Option A uses $50/60$ (the flux goes up, not down, when the frequency falls).
+### The idea
+Slower swing: the flux needs to be larger to give the same voltage.
 
-**Answer: (B).**
+### This question
+$\dfrac{60}{50} = 1.2$. The great trap is (A): the ratio turned.
+
+```remember
+**B ∝ V/f.** Lower f with full V: danger of saturation.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-045', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28901,15 +29413,31 @@ Same V, $f$ from 60 to 50: $B_m$ × $60/50 = 1.2$, a rise of 20 %. Option D wron
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'To minimise the inrush current, a transformer should be switched on when the supply voltage is', 'To minimise the inrush current, a transformer should be switched on when the supply voltage is
-', '**Idea used:** in steady running the flux is zero when the voltage is at a peak; switching on then lets the flux start on its normal path, with no doubling (see *EMF equation of a transformer → Inrush current when switching on*).
+', '**Answer: (B) at its positive or negative peak.**
 
-**Answer: (B).**
+### The idea
+Flux lags the voltage by 90°: at the voltage''s peak the flux should be 0, and 0 it is. No jolt.
+
+### This question
+At the peak. The great trap is (A): sounds gentle, but there the flux ought to be at its peak: it goes up to double.
+
+```remember
+**Voltage 0: worst. Voltage peak: best.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-046', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'To minimise the inrush current, a transformer should be switched on when the supply voltage is'), stem_md = 'To minimise the inrush current, a transformer should be switched on when the supply voltage is
-', solution_md = '**Idea used:** in steady running the flux is zero when the voltage is at a peak; switching on then lets the flux start on its normal path, with no doubling (see *EMF equation of a transformer → Inrush current when switching on*).
+', solution_md = '**Answer: (B) at its positive or negative peak.**
 
-**Answer: (B).**
+### The idea
+Flux lags the voltage by 90°: at the voltage''s peak the flux should be 0, and 0 it is. No jolt.
+
+### This question
+At the peak. The great trap is (A): sounds gentle, but there the flux ought to be at its peak: it goes up to double.
+
+```remember
+**Voltage 0: worst. Voltage peak: best.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-046', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28935,15 +29463,31 @@ Same V, $f$ from 60 to 50: $B_m$ × $60/50 = 1.2$, a rise of 20 %. Option D wron
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The eddy current loss in a transformer core is proportional to', 'The eddy current loss in a transformer core is proportional to
-', '**Idea used:** $P_e = K_e B_m^2 f^2 t^2 V$ (see *Core losses: hysteresis and eddy current → 2. Eddy current loss*). It falls as resistivity rises (not proportional to it) and goes as $f^2$.
+', '**Answer: (B) the square of the thickness of the laminations.**
 
-**Answer: (B).**
+### The idea
+Thicker sheets: more voltage round the path **and** more room for the current.
+
+### This question
+t². The great trap is (A).
+
+```remember
+**Eddy ∝ B² f² t².**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-047', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The eddy current loss in a transformer core is proportional to'), stem_md = 'The eddy current loss in a transformer core is proportional to
-', solution_md = '**Idea used:** $P_e = K_e B_m^2 f^2 t^2 V$ (see *Core losses: hysteresis and eddy current → 2. Eddy current loss*). It falls as resistivity rises (not proportional to it) and goes as $f^2$.
+', solution_md = '**Answer: (B) the square of the thickness of the laminations.**
 
-**Answer: (B).**
+### The idea
+Thicker sheets: more voltage round the path **and** more room for the current.
+
+### This question
+t². The great trap is (A).
+
+```remember
+**Eddy ∝ B² f² t².**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-047', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28969,43 +29513,31 @@ Same V, $f$ from 60 to 50: $B_m$ × $60/50 = 1.2$, a rise of 20 %. Option D wron
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A transformer has a hysteresis loss of 300 W and an eddy current loss of 200 W at 50 Hz. If the voltage and frequency are both made 1.5 times (V/f...', 'A transformer has a hysteresis loss of 300 W and an eddy current loss of 200 W at 50 Hz. If the voltage and frequency are both made 1.5 times (V/f constant), the total core loss becomes
-', '**Idea used:** at constant V/f, $P_h \propto f$ and $P_e \propto f^2$ (see *Core losses: hysteresis and eddy current → How the core loss changes*).
+', '**Answer: (B) 900 W.**
 
-```example Working
-:::given $P_h = \given{300\ \text{W}}$, $P_e = \given{200\ \text{W}}$; $f$ × 1.5, V/f constant
-:::find new total core loss
-:::step Hysteresis × 1.5.
-$300 \times 1.5 = 450\ \text{W}$
-:::step Eddy × $1.5^2 = 2.25$.
-$200 \times 2.25 = 450\ \text{W}$
-:::step Add.
-$450 + 450 = 900\ \text{W}$
-:::answer $\ans{900\ \text{W}}$
+### The idea
+With V/f fixed, B is fixed. Then hysteresis goes with f, eddy with f².
+
+### This question
+$450+450 = 900$. The great trap is (A): both with f.
+
+```remember
+**Hysteresis f, eddy f².**
 ```
-
-Option A scales everything by 1.5; C by 2.25.
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-048', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A transformer has a hysteresis loss of 300 W and an eddy current loss of 200 W at 50 Hz. If the voltage and frequency are both made 1.5 times (V/f...'), stem_md = 'A transformer has a hysteresis loss of 300 W and an eddy current loss of 200 W at 50 Hz. If the voltage and frequency are both made 1.5 times (V/f constant), the total core loss becomes
-', solution_md = '**Idea used:** at constant V/f, $P_h \propto f$ and $P_e \propto f^2$ (see *Core losses: hysteresis and eddy current → How the core loss changes*).
+', solution_md = '**Answer: (B) 900 W.**
 
-```example Working
-:::given $P_h = \given{300\ \text{W}}$, $P_e = \given{200\ \text{W}}$; $f$ × 1.5, V/f constant
-:::find new total core loss
-:::step Hysteresis × 1.5.
-$300 \times 1.5 = 450\ \text{W}$
-:::step Eddy × $1.5^2 = 2.25$.
-$200 \times 2.25 = 450\ \text{W}$
-:::step Add.
-$450 + 450 = 900\ \text{W}$
-:::answer $\ans{900\ \text{W}}$
+### The idea
+With V/f fixed, B is fixed. Then hysteresis goes with f, eddy with f².
+
+### This question
+$450+450 = 900$. The great trap is (A): both with f.
+
+```remember
+**Hysteresis f, eddy f².**
 ```
-
-Option A scales everything by 1.5; C by 2.25.
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-048', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29031,15 +29563,31 @@ Option A scales everything by 1.5; C by 2.25.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The eddy current loss of a transformer is 60 W at 230 V, 50 Hz. At 230 V, 60 Hz the eddy current loss will be', 'The eddy current loss of a transformer is 60 W at 230 V, 50 Hz. At 230 V, 60 Hz the eddy current loss will be
-', '**Idea used:** $P_e \propto V^2$, independent of frequency (see *Core losses: hysteresis and eddy current → How the core loss changes with voltage and frequency*). Same voltage → same eddy loss. (A higher frequency lowers $B_m$ in the same ratio that $f^2$ raises the loss.) Option D wrongly uses $f^2$ at constant B.
+', '**Answer: (B) 60 W.**
 
-**Answer: (B).**
+### The idea
+Eddy ∝ (B·f)², and B·f is just V.
+
+### This question
+Same V: same loss. The great trap is (D): f², but B has fallen.
+
+```remember
+**Eddy ∝ V², whatever f.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-049', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The eddy current loss of a transformer is 60 W at 230 V, 50 Hz. At 230 V, 60 Hz the eddy current loss will be'), stem_md = 'The eddy current loss of a transformer is 60 W at 230 V, 50 Hz. At 230 V, 60 Hz the eddy current loss will be
-', solution_md = '**Idea used:** $P_e \propto V^2$, independent of frequency (see *Core losses: hysteresis and eddy current → How the core loss changes with voltage and frequency*). Same voltage → same eddy loss. (A higher frequency lowers $B_m$ in the same ratio that $f^2$ raises the loss.) Option D wrongly uses $f^2$ at constant B.
+', solution_md = '**Answer: (B) 60 W.**
 
-**Answer: (B).**
+### The idea
+Eddy ∝ (B·f)², and B·f is just V.
+
+### This question
+Same V: same loss. The great trap is (D): f², but B has fallen.
+
+```remember
+**Eddy ∝ V², whatever f.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-049', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29065,19 +29613,31 @@ Option A scales everything by 1.5; C by 2.25.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The hysteresis loop of a core material has an area of 400 J/m³. The core volume is 0.002 m³ and the frequency 50 Hz. The hysteresis loss is', 'The hysteresis loop of a core material has an area of 400 J/m³. The core volume is 0.002 m³ and the frequency 50 Hz. The hysteresis loss is
-', '**Idea used:** loss = loop area × volume × frequency (see *Core losses: hysteresis and eddy current → Worked example 1*).
+', '**Answer: (C) 40 W.**
 
-$400 \times 0.002 = 0.8$ J per cycle; $0.8 \times 50 = 40$ W. Option A forgets the frequency.
+### The idea
+Joules for each m³ and each turn of the loop, times both.
 
-**Answer: (C).**
+### This question
+$400\cdot0.002\cdot50$. The great trap is (A): one cycle only.
+
+```remember
+**Loop area × volume × f.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-050', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The hysteresis loop of a core material has an area of 400 J/m³. The core volume is 0.002 m³ and the frequency 50 Hz. The hysteresis loss is'), stem_md = 'The hysteresis loop of a core material has an area of 400 J/m³. The core volume is 0.002 m³ and the frequency 50 Hz. The hysteresis loss is
-', solution_md = '**Idea used:** loss = loop area × volume × frequency (see *Core losses: hysteresis and eddy current → Worked example 1*).
+', solution_md = '**Answer: (C) 40 W.**
 
-$400 \times 0.002 = 0.8$ J per cycle; $0.8 \times 50 = 40$ W. Option A forgets the frequency.
+### The idea
+Joules for each m³ and each turn of the loop, times both.
 
-**Answer: (C).**
+### This question
+$400\cdot0.002\cdot50$. The great trap is (A): one cycle only.
+
+```remember
+**Loop area × volume × f.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-050', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29103,47 +29663,31 @@ $400 \times 0.002 = 0.8$ J per cycle; $0.8 \times 50 = 40$ W. Option A forgets t
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'At constant V/f, the core loss of a transformer is 600 W at 50 Hz and 240 W at 25 Hz. Its hysteresis loss at 50 Hz is', 'At constant V/f, the core loss of a transformer is 600 W at 50 Hz and 240 W at 25 Hz. Its hysteresis loss at 50 Hz is
-', '**Idea used:** separation of losses: $P/f = A + Bf$ (see *Core losses: hysteresis and eddy current → Worked example 6*).
+', '**Answer: (B) 360 W.**
 
-```example Working
-:::given 600 W at 50 Hz; 240 W at 25 Hz; V/f constant
-:::find $P_h$ at 50 Hz
-:::step Divide by f.
-$600 \div 50 = 12$, so $12 = A + 50B$
-$240 \div 25 = 9.6$, so $9.6 = A + 25B$
-:::step Subtract.
-$2.4 = 25B$, so $B = 0.096$
-$A = 9.6 - 25 \times 0.096 = 9.6 - 2.4 = 7.2$
-:::step Hysteresis at 50 Hz. $\fx{P_h = Af}$
-$7.2 \times 50 = 360\ \text{W}$
-:::answer $\ans{360\ \text{W}}$ (eddy $= 0.096 \times 2500 = 240$ W)
+### The idea
+Divide by f: hysteresis gives a fixed part, eddy a part that grows with f.
+
+### This question
+50 Hz: 12. 25 Hz: 9.6. Halving f removed 2.4, half of the eddy part 4.8. So hysteresis 7.2 per Hz: $7.2\cdot50 = 360$. The great trap is (C): 600 − 360.
+
+```remember
+**P/f = A + B·f: a straight line.**
 ```
-
-**Check:** $360 + 240 = 600$ ✓; at 25 Hz: $180 + 60 = 240$ ✓.
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'em1-p-051', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'At constant V/f, the core loss of a transformer is 600 W at 50 Hz and 240 W at 25 Hz. Its hysteresis loss at 50 Hz is'), stem_md = 'At constant V/f, the core loss of a transformer is 600 W at 50 Hz and 240 W at 25 Hz. Its hysteresis loss at 50 Hz is
-', solution_md = '**Idea used:** separation of losses: $P/f = A + Bf$ (see *Core losses: hysteresis and eddy current → Worked example 6*).
+', solution_md = '**Answer: (B) 360 W.**
 
-```example Working
-:::given 600 W at 50 Hz; 240 W at 25 Hz; V/f constant
-:::find $P_h$ at 50 Hz
-:::step Divide by f.
-$600 \div 50 = 12$, so $12 = A + 50B$
-$240 \div 25 = 9.6$, so $9.6 = A + 25B$
-:::step Subtract.
-$2.4 = 25B$, so $B = 0.096$
-$A = 9.6 - 25 \times 0.096 = 9.6 - 2.4 = 7.2$
-:::step Hysteresis at 50 Hz. $\fx{P_h = Af}$
-$7.2 \times 50 = 360\ \text{W}$
-:::answer $\ans{360\ \text{W}}$ (eddy $= 0.096 \times 2500 = 240$ W)
+### The idea
+Divide by f: hysteresis gives a fixed part, eddy a part that grows with f.
+
+### This question
+50 Hz: 12. 25 Hz: 9.6. Halving f removed 2.4, half of the eddy part 4.8. So hysteresis 7.2 per Hz: $7.2\cdot50 = 360$. The great trap is (C): 600 − 360.
+
+```remember
+**P/f = A + B·f: a straight line.**
 ```
-
-**Check:** $360 + 240 = 600$ ✓; at 25 Hz: $180 + 60 = 240$ ✓.
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'em1-p-051', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29169,15 +29713,31 @@ $7.2 \times 50 = 360\ \text{W}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The core loss of a transformer at constant supply voltage and frequency', 'The core loss of a transformer at constant supply voltage and frequency
-', '**Idea used:** the core flux is set by V and f, not by the load (see *Core losses: hysteresis and eddy current → Where the iron wastes energy*). Core loss is the **constant** loss; copper loss is the one that goes as the square of the load current.
+', '**Answer: (C) is practically constant at all loads.**
 
-**Answer: (C).**
+### The idea
+The mains voltage fixes the flux. The load does not change it.
+
+### This question
+Constant. The great trap is (A): copper loss.
+
+```remember
+**Core: day and night. Copper: with the load squared.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-052', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The core loss of a transformer at constant supply voltage and frequency'), stem_md = 'The core loss of a transformer at constant supply voltage and frequency
-', solution_md = '**Idea used:** the core flux is set by V and f, not by the load (see *Core losses: hysteresis and eddy current → Where the iron wastes energy*). Core loss is the **constant** loss; copper loss is the one that goes as the square of the load current.
+', solution_md = '**Answer: (C) is practically constant at all loads.**
 
-**Answer: (C).**
+### The idea
+The mains voltage fixes the flux. The load does not change it.
+
+### This question
+Constant. The great trap is (A): copper loss.
+
+```remember
+**Core: day and night. Copper: with the load squared.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-052', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29203,15 +29763,31 @@ $7.2 \times 50 = 360\ \text{W}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'An ideal transformer has 400 primary turns and 100 secondary turns. With 240 V on the primary, the secondary voltage is', 'An ideal transformer has 400 primary turns and 100 secondary turns. With 240 V on the primary, the secondary voltage is
-', '**Idea used:** $V_2 = V_1 N_2/N_1$ (see *The ideal transformer → Voltage ratio*). $240 \times 100/400 = 60$ V. Option A turns the ratio upside down.
+', '**Answer: (B) 60 V.**
 
-**Answer: (B).**
+### The idea
+A quarter of the turns, a quarter of the voltage.
+
+### This question
+60. The great trap is (A): times 4.
+
+```remember
+**V ∝ N.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-053', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An ideal transformer has 400 primary turns and 100 secondary turns. With 240 V on the primary, the secondary voltage is'), stem_md = 'An ideal transformer has 400 primary turns and 100 secondary turns. With 240 V on the primary, the secondary voltage is
-', solution_md = '**Idea used:** $V_2 = V_1 N_2/N_1$ (see *The ideal transformer → Voltage ratio*). $240 \times 100/400 = 60$ V. Option A turns the ratio upside down.
+', solution_md = '**Answer: (B) 60 V.**
 
-**Answer: (B).**
+### The idea
+A quarter of the turns, a quarter of the voltage.
+
+### This question
+60. The great trap is (A): times 4.
+
+```remember
+**V ∝ N.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-053', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29237,15 +29813,31 @@ $7.2 \times 50 = 360\ \text{W}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 2200/220 V ideal transformer supplies 50 A on its secondary side. The primary current is', 'A 2200/220 V ideal transformer supplies 50 A on its secondary side. The primary current is
-', '**Idea used:** $I_1/I_2 = N_2/N_1 = V_2/V_1$ (see *The ideal transformer → Current ratio*). $50 \times 220/2200 = 5$ A. The high-voltage side carries the smaller current.
+', '**Answer: (C) 5 A.**
 
-**Answer: (C).**
+### The idea
+Ten times the voltage, a tenth of the current.
+
+### This question
+$2200\cdot5 = 220\cdot50$ ✓. The great trap is (A).
+
+```remember
+**High voltage, thin wire.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-054', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 2200/220 V ideal transformer supplies 50 A on its secondary side. The primary current is'), stem_md = 'A 2200/220 V ideal transformer supplies 50 A on its secondary side. The primary current is
-', solution_md = '**Idea used:** $I_1/I_2 = N_2/N_1 = V_2/V_1$ (see *The ideal transformer → Current ratio*). $50 \times 220/2200 = 5$ A. The high-voltage side carries the smaller current.
+', solution_md = '**Answer: (C) 5 A.**
 
-**Answer: (C).**
+### The idea
+Ten times the voltage, a tenth of the current.
+
+### This question
+$2200\cdot5 = 220\cdot50$ ✓. The great trap is (A).
+
+```remember
+**High voltage, thin wire.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-054', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29271,15 +29863,31 @@ $7.2 \times 50 = 360\ \text{W}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 10 Ω resistor is connected across the secondary of an ideal transformer with $N1 : N2 = 3 : 1$. The resistance seen from the primary is', 'A 10 Ω resistor is connected across the secondary of an ideal transformer with $N_1 : N_2 = 3 : 1$. The resistance seen from the primary is
-', '**Idea used:** $Z'' = a^2 Z$ with $a = N_1/N_2$ (see *The ideal transformer → Referring an impedance to the other side*). $3^2 \times 10 = 90$ Ω. Option B multiplies by $a$ only; D divides by $a^2$.
+', '**Answer: (C) 90 Ω.**
 
-**Answer: (C).**
+### The idea
+Voltage three times, current a third: their ratio nine times.
+
+### This question
+$9\cdot10$. The great trap is (B): only three times.
+
+```remember
+**R goes over with a².**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-055', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 10 Ω resistor is connected across the secondary of an ideal transformer with $N1 : N2 = 3 : 1$. The resistance seen from the primary is'), stem_md = 'A 10 Ω resistor is connected across the secondary of an ideal transformer with $N_1 : N_2 = 3 : 1$. The resistance seen from the primary is
-', solution_md = '**Idea used:** $Z'' = a^2 Z$ with $a = N_1/N_2$ (see *The ideal transformer → Referring an impedance to the other side*). $3^2 \times 10 = 90$ Ω. Option B multiplies by $a$ only; D divides by $a^2$.
+', solution_md = '**Answer: (C) 90 Ω.**
 
-**Answer: (C).**
+### The idea
+Voltage three times, current a third: their ratio nine times.
+
+### This question
+$9\cdot10$. The great trap is (B): only three times.
+
+```remember
+**R goes over with a².**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-055', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29305,15 +29913,31 @@ $7.2 \times 50 = 360\ \text{W}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'An amplifier of output resistance 400 Ω is to deliver maximum power to a 4 Ω speaker through an ideal transformer. The required turns ratio $N1 : N2$ is', 'An amplifier of output resistance 400 Ω is to deliver maximum power to a 4 Ω speaker through an ideal transformer. The required turns ratio $N_1 : N_2$ is
-', '**Idea used:** matching: $a^2 R_L = R_s$ (see *The ideal transformer → Worked example 2*). $a^2 = 400/4 = 100$, $a = 10$. Option A forgets the square root.
+', '**Answer: (B) 10 : 1.**
 
-**Answer: (B).**
+### The idea
+The speaker should look like 400 Ω.
+
+### This question
+$a^2 = 100$, $a = 10$. The great trap is (A): root forgotten.
+
+```remember
+**a = √(Rs/RL).**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-056', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An amplifier of output resistance 400 Ω is to deliver maximum power to a 4 Ω speaker through an ideal transformer. The required turns ratio $N1 : N2$ is'), stem_md = 'An amplifier of output resistance 400 Ω is to deliver maximum power to a 4 Ω speaker through an ideal transformer. The required turns ratio $N_1 : N_2$ is
-', solution_md = '**Idea used:** matching: $a^2 R_L = R_s$ (see *The ideal transformer → Worked example 2*). $a^2 = 400/4 = 100$, $a = 10$. Option A forgets the square root.
+', solution_md = '**Answer: (B) 10 : 1.**
 
-**Answer: (B).**
+### The idea
+The speaker should look like 400 Ω.
+
+### This question
+$a^2 = 100$, $a = 10$. The great trap is (A): root forgotten.
+
+```remember
+**a = √(Rs/RL).**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-056', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29339,15 +29963,31 @@ $7.2 \times 50 = 360\ \text{W}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In an ideal transformer the magnetising current is zero because', 'In an ideal transformer the magnetising current is zero because
-', '**Idea used:** magnetising current $= \Phi S/N$; with $S = 0$ (infinite permeability) no current is needed to set up the flux (see *The ideal transformer*). The other options are also features of an ideal transformer, but they are not the reason for zero magnetising current.
+', '**Answer: (B) the core has infinite permeability (zero reluctance).**
 
-**Answer: (B).**
+### The idea
+A way without hindrance needs no push.
+
+### This question
+Option (B). The great trap: the others are also true of an ideal one, but do not cause this.
+
+```remember
+**I_m = Φ·S/N.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-057', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In an ideal transformer the magnetising current is zero because'), stem_md = 'In an ideal transformer the magnetising current is zero because
-', solution_md = '**Idea used:** magnetising current $= \Phi S/N$; with $S = 0$ (infinite permeability) no current is needed to set up the flux (see *The ideal transformer*). The other options are also features of an ideal transformer, but they are not the reason for zero magnetising current.
+', solution_md = '**Answer: (B) the core has infinite permeability (zero reluctance).**
 
-**Answer: (B).**
+### The idea
+A way without hindrance needs no push.
+
+### This question
+Option (B). The great trap: the others are also true of an ideal one, but do not cause this.
+
+```remember
+**I_m = Φ·S/N.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-057', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29373,43 +30013,31 @@ $7.2 \times 50 = 360\ \text{W}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A magnetising force of 500 A/m produces a flux density of 0.628 T in a material. The relative permeability of the material is about (take $\mu0 = 4\pi...', 'A magnetising force of 500 A/m produces a flux density of 0.628 T in a material. The relative permeability of the material is about (take $\mu_0 = 4\pi \times 10^{-7}$ H/m)
-', '**Idea used:** $B = \mu_0 \mu_r H$, so $\mu_r = B/(\mu_0 H)$ (see *Magnetic field, flux and permeability → Permeability*).
+', '**Answer: (C) 1000.**
 
-```example Working
-:::given $H = \given{500\ \text{A/m}}$, $B = \given{0.628\ \text{T}}$
-:::find $\mu_r$
-:::step Bottom of the formula.
-$\mu_0 H = 4\pi \times 10^{-7} \times 500$
-$4\pi \approx 12.57$, so $12.57 \times 500 = 6283$
-$\mu_0 H = 6283 \times 10^{-7} = 6.283 \times 10^{-4}$
-:::step Divide.
-$\mu_r = 0.628 \div (6.283 \times 10^{-4})$
-$0.628 \div 6.283 = 0.1$
-$\mu_r = 0.1 \times 10^{4} = 1000$
-:::answer $\ans{\mu_r = 1000}$
+### The idea
+Compare with what air would give.
+
+### This question
+Air: $500\cdot1.256\cdot10^{-6} = 0.628$ **mT**. A thousand times that. The great trap is (D): B/H read off.
+
+```remember
+**µᵣ: how many times better than air.**
 ```
-
-**Answer: (C).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-058', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A magnetising force of 500 A/m produces a flux density of 0.628 T in a material. The relative permeability of the material is about (take $\mu0 = 4\pi...'), stem_md = 'A magnetising force of 500 A/m produces a flux density of 0.628 T in a material. The relative permeability of the material is about (take $\mu_0 = 4\pi \times 10^{-7}$ H/m)
-', solution_md = '**Idea used:** $B = \mu_0 \mu_r H$, so $\mu_r = B/(\mu_0 H)$ (see *Magnetic field, flux and permeability → Permeability*).
+', solution_md = '**Answer: (C) 1000.**
 
-```example Working
-:::given $H = \given{500\ \text{A/m}}$, $B = \given{0.628\ \text{T}}$
-:::find $\mu_r$
-:::step Bottom of the formula.
-$\mu_0 H = 4\pi \times 10^{-7} \times 500$
-$4\pi \approx 12.57$, so $12.57 \times 500 = 6283$
-$\mu_0 H = 6283 \times 10^{-7} = 6.283 \times 10^{-4}$
-:::step Divide.
-$\mu_r = 0.628 \div (6.283 \times 10^{-4})$
-$0.628 \div 6.283 = 0.1$
-$\mu_r = 0.1 \times 10^{4} = 1000$
-:::answer $\ans{\mu_r = 1000}$
+### The idea
+Compare with what air would give.
+
+### This question
+Air: $500\cdot1.256\cdot10^{-6} = 0.628$ **mT**. A thousand times that. The great trap is (D): B/H read off.
+
+```remember
+**µᵣ: how many times better than air.**
 ```
-
-**Answer: (C).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-058', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29435,15 +30063,31 @@ $\mu_r = 0.1 \times 10^{4} = 1000$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The relative permeability of a material is', 'The relative permeability of a material is
-', '**Idea used:** $\mu_r = \mu/\mu_0$, a ratio of two quantities in H/m, so it has no unit (see *Magnetic field, flux and permeability → Permeability*). The **absolute** permeability $\mu$ is in H/m.
+', '**Answer: (B) a pure number with no unit.**
 
-**Answer: (B).**
+### The idea
+"Relative": compared with air. Units cancel.
+
+### This question
+A number. The great trap is (A): that is µ itself.
+
+```remember
+**Relative = ratio.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-059', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The relative permeability of a material is'), stem_md = 'The relative permeability of a material is
-', solution_md = '**Idea used:** $\mu_r = \mu/\mu_0$, a ratio of two quantities in H/m, so it has no unit (see *Magnetic field, flux and permeability → Permeability*). The **absolute** permeability $\mu$ is in H/m.
+', solution_md = '**Answer: (B) a pure number with no unit.**
 
-**Answer: (B).**
+### The idea
+"Relative": compared with air. Units cancel.
+
+### This question
+A number. The great trap is (A): that is µ itself.
+
+```remember
+**Relative = ratio.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-059', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29469,15 +30113,31 @@ $\mu_r = 0.1 \times 10^{4} = 1000$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Magnetic lines of force', 'Magnetic lines of force
-', '**Idea used:** properties of field lines (see *Magnetic field, flux and permeability → The magnetic field and field lines*). Outside the magnet they go from N to S; inside, from S to N, so each line is a closed loop. If two lines crossed, the field would have two directions at one point, which is impossible.
+', '**Answer: (C) form closed loops and never cross one another.**
 
-**Answer: (C).**
+### The idea
+There is no beginning, as no single N pole exists. And two lines at one point would mean two directions there.
+
+### This question
+Option (C). The great trap is (A).
+
+```remember
+**Outside N → S, inside S → N.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-060', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Magnetic lines of force'), stem_md = 'Magnetic lines of force
-', solution_md = '**Idea used:** properties of field lines (see *Magnetic field, flux and permeability → The magnetic field and field lines*). Outside the magnet they go from N to S; inside, from S to N, so each line is a closed loop. If two lines crossed, the field would have two directions at one point, which is impossible.
+', solution_md = '**Answer: (C) form closed loops and never cross one another.**
 
-**Answer: (C).**
+### The idea
+There is no beginning, as no single N pole exists. And two lines at one point would mean two directions there.
+
+### This question
+Option (C). The great trap is (A).
+
+```remember
+**Outside N → S, inside S → N.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-060', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29503,39 +30163,31 @@ $\mu_r = 0.1 \times 10^{4} = 1000$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'An iron ring has a reluctance of $2 \times 10^{5}$ AT/Wb. A coil of 400 turns on it carries 1 A. The flux in the ring is', 'An iron ring has a reluctance of $2 \times 10^{5}$ AT/Wb. A coil of 400 turns on it carries 1 A. The flux in the ring is
-', '**Idea used:** $\Phi = F/S$ with $F = NI$ (see *The magnetic circuit and reluctance → Worked example 2*).
+', '**Answer: (B) 2 mWb.**
 
-```example Working
-:::given $S = \given{2 \times 10^{5}\ \text{AT/Wb}}$, $N = \given{400}$, $I = \given{1\ \text{A}}$
-:::find $\Phi$
-:::step MMF.
-$F = 400 \times 1 = 400\ \text{AT}$
-:::step Divide by the reluctance.
-$\Phi = 400 \div (2 \times 10^{5}) = 200 \times 10^{-5} = 2 \times 10^{-3}\ \text{Wb}$
-:::answer $\ans{2\ \text{mWb}}$
+### The idea
+Push over hindrance.
+
+### This question
+$\dfrac{400}{2\cdot10^5} = 2\cdot10^{-3}$. The great trap is (D): multiplied.
+
+```remember
+**Φ = NI/S.**
 ```
-
-Option D multiplies instead of dividing.
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-061', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An iron ring has a reluctance of $2 \times 10^{5}$ AT/Wb. A coil of 400 turns on it carries 1 A. The flux in the ring is'), stem_md = 'An iron ring has a reluctance of $2 \times 10^{5}$ AT/Wb. A coil of 400 turns on it carries 1 A. The flux in the ring is
-', solution_md = '**Idea used:** $\Phi = F/S$ with $F = NI$ (see *The magnetic circuit and reluctance → Worked example 2*).
+', solution_md = '**Answer: (B) 2 mWb.**
 
-```example Working
-:::given $S = \given{2 \times 10^{5}\ \text{AT/Wb}}$, $N = \given{400}$, $I = \given{1\ \text{A}}$
-:::find $\Phi$
-:::step MMF.
-$F = 400 \times 1 = 400\ \text{AT}$
-:::step Divide by the reluctance.
-$\Phi = 400 \div (2 \times 10^{5}) = 200 \times 10^{-5} = 2 \times 10^{-3}\ \text{Wb}$
-:::answer $\ans{2\ \text{mWb}}$
+### The idea
+Push over hindrance.
+
+### This question
+$\dfrac{400}{2\cdot10^5} = 2\cdot10^{-3}$. The great trap is (D): multiplied.
+
+```remember
+**Φ = NI/S.**
 ```
-
-Option D multiplies instead of dividing.
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-061', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29561,39 +30213,31 @@ Option D multiplies instead of dividing.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A magnetic circuit is made of an iron part of reluctance $1 \times 10^{5}$ AT/Wb in series with an air gap of reluctance $9 \times 10^{5}$ AT/Wb. The MMF...', 'A magnetic circuit is made of an iron part of reluctance $1 \times 10^{5}$ AT/Wb in series with an air gap of reluctance $9 \times 10^{5}$ AT/Wb. The MMF needed for a flux of 1 mWb is
-', '**Idea used:** series reluctances add, then $F = \Phi S$ (see *The magnetic circuit and reluctance → Series magnetic circuit*).
+', '**Answer: (C) 1000 AT.**
 
-```example Working
-:::given $S_{\text{iron}} = \given{1 \times 10^{5}}$, $S_{\text{gap}} = \given{9 \times 10^{5}}$ AT/Wb, $\Phi = \given{1\ \text{mWb}}$
-:::find MMF
-:::step Total reluctance.
-$1 \times 10^{5} + 9 \times 10^{5} = 10 \times 10^{5} = 10^{6}\ \text{AT/Wb}$
-:::step MMF.
-$F = 10^{-3} \times 10^{6} = 1000\ \text{AT}$
-:::answer $\ans{1000\ \text{AT}}$ (900 AT of it for the gap)
+### The idea
+In series: add the reluctances.
+
+### This question
+$10^{-3}\cdot10^6 = 1000$. The great trap is (B): only the gap.
+
+```remember
+**The small gap needs 90%.**
 ```
-
-Option B is only the gap''s share.
-
-**Answer: (C).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-062', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A magnetic circuit is made of an iron part of reluctance $1 \times 10^{5}$ AT/Wb in series with an air gap of reluctance $9 \times 10^{5}$ AT/Wb. The MMF...'), stem_md = 'A magnetic circuit is made of an iron part of reluctance $1 \times 10^{5}$ AT/Wb in series with an air gap of reluctance $9 \times 10^{5}$ AT/Wb. The MMF needed for a flux of 1 mWb is
-', solution_md = '**Idea used:** series reluctances add, then $F = \Phi S$ (see *The magnetic circuit and reluctance → Series magnetic circuit*).
+', solution_md = '**Answer: (C) 1000 AT.**
 
-```example Working
-:::given $S_{\text{iron}} = \given{1 \times 10^{5}}$, $S_{\text{gap}} = \given{9 \times 10^{5}}$ AT/Wb, $\Phi = \given{1\ \text{mWb}}$
-:::find MMF
-:::step Total reluctance.
-$1 \times 10^{5} + 9 \times 10^{5} = 10 \times 10^{5} = 10^{6}\ \text{AT/Wb}$
-:::step MMF.
-$F = 10^{-3} \times 10^{6} = 1000\ \text{AT}$
-:::answer $\ans{1000\ \text{AT}}$ (900 AT of it for the gap)
+### The idea
+In series: add the reluctances.
+
+### This question
+$10^{-3}\cdot10^6 = 1000$. The great trap is (B): only the gap.
+
+```remember
+**The small gap needs 90%.**
 ```
-
-Option B is only the gap''s share.
-
-**Answer: (C).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-062', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29619,15 +30263,31 @@ Option B is only the gap''s share.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which statement about magnetic and electric circuits is correct?', 'Which statement about magnetic and electric circuits is correct?
-', '**Idea used:** differences between the two circuits (see *The magnetic circuit and reluctance → How magnetic circuits differ from electric circuits*). Flux does not "flow"; keeping it needs no energy (the loss in the coil is $I^2R$ of the copper, not of the flux). Iron''s reluctance changes with flux density (saturation), and there is no magnetic insulator.
+', '**Answer: (B) Once flux is set up, no energy is needed to keep it, unlike current in a resistive circuit.**
 
-**Answer: (B).**
+### The idea
+A permanent magnet holds its flux for years without a battery.
+
+### This question
+Option (B). The great trap is (A): the coil''s heat is from its wire, not from the flux.
+
+```remember
+**Flux stands, current flows.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-063', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which statement about magnetic and electric circuits is correct?'), stem_md = 'Which statement about magnetic and electric circuits is correct?
-', solution_md = '**Idea used:** differences between the two circuits (see *The magnetic circuit and reluctance → How magnetic circuits differ from electric circuits*). Flux does not "flow"; keeping it needs no energy (the loss in the coil is $I^2R$ of the copper, not of the flux). Iron''s reluctance changes with flux density (saturation), and there is no magnetic insulator.
+', solution_md = '**Answer: (B) Once flux is set up, no energy is needed to keep it, unlike current in a resistive circuit.**
 
-**Answer: (B).**
+### The idea
+A permanent magnet holds its flux for years without a battery.
+
+### This question
+Option (B). The great trap is (A): the coil''s heat is from its wire, not from the flux.
+
+```remember
+**Flux stands, current flows.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-063', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29653,15 +30313,31 @@ Option B is only the gap''s share.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The reciprocal of reluctance is called', 'The reciprocal of reluctance is called
-', '**Idea used:** permeance $= 1/S$, in Wb/AT, like conductance $= 1/R$ (see *The magnetic circuit and reluctance → The idea*).
+', '**Answer: (B) permeance.**
 
-**Answer: (B).**
+### The idea
+How well it lets flux through, as conductance does for current.
+
+### This question
+Permeance. The great trap is (A): **permittivity** is electric (ε).
+
+```remember
+**Permeance = 1/S.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-064', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The reciprocal of reluctance is called'), stem_md = 'The reciprocal of reluctance is called
-', solution_md = '**Idea used:** permeance $= 1/S$, in Wb/AT, like conductance $= 1/R$ (see *The magnetic circuit and reluctance → The idea*).
+', solution_md = '**Answer: (B) permeance.**
 
-**Answer: (B).**
+### The idea
+How well it lets flux through, as conductance does for current.
+
+### This question
+Permeance. The great trap is (A): **permittivity** is electric (ε).
+
+```remember
+**Permeance = 1/S.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-064', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29687,15 +30363,31 @@ Option B is only the gap''s share.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The value of reverse magnetising force needed to bring the residual flux density to zero is called', 'The value of reverse magnetising force needed to bring the residual flux density to zero is called
-', '**Idea used:** see *B-H curve, saturation and hysteresis → Hysteresis*. Retentivity is the left-over B at H = 0; coercivity is the reverse H that removes it.
+', '**Answer: (B) coercive force (coercivity).**
 
-**Answer: (B).**
+### The idea
+The backward push that brings B down to 0.
+
+### This question
+Coercive. The great trap is (A): what was left before.
+
+```remember
+**Retentivity on the B axis, coercivity on the H axis.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-065', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The value of reverse magnetising force needed to bring the residual flux density to zero is called'), stem_md = 'The value of reverse magnetising force needed to bring the residual flux density to zero is called
-', solution_md = '**Idea used:** see *B-H curve, saturation and hysteresis → Hysteresis*. Retentivity is the left-over B at H = 0; coercivity is the reverse H that removes it.
+', solution_md = '**Answer: (B) coercive force (coercivity).**
 
-**Answer: (B).**
+### The idea
+The backward push that brings B down to 0.
+
+### This question
+Coercive. The great trap is (A): what was left before.
+
+```remember
+**Retentivity on the B axis, coercivity on the H axis.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-065', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29721,15 +30413,31 @@ Option B is only the gap''s share.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A material for a good permanent magnet should have', 'A material for a good permanent magnet should have
-', '**Idea used:** hard magnetic materials (see *B-H curve, saturation and hysteresis → Soft and hard magnetic materials*). High retentivity gives a strong magnet; high coercivity keeps it from being demagnetised easily. Soft iron has high retentivity but **low** coercivity (option C), so it loses its magnetism easily.
+', '**Answer: (B) high retentivity and high coercivity.**
 
-**Answer: (B).**
+### The idea
+Strong, and hard to spoil.
+
+### This question
+Both high. The great trap is (C): strong, but soon gone.
+
+```remember
+**Permanent: strong and stubborn.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-066', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A material for a good permanent magnet should have'), stem_md = 'A material for a good permanent magnet should have
-', solution_md = '**Idea used:** hard magnetic materials (see *B-H curve, saturation and hysteresis → Soft and hard magnetic materials*). High retentivity gives a strong magnet; high coercivity keeps it from being demagnetised easily. Soft iron has high retentivity but **low** coercivity (option C), so it loses its magnetism easily.
+', solution_md = '**Answer: (B) high retentivity and high coercivity.**
 
-**Answer: (B).**
+### The idea
+Strong, and hard to spoil.
+
+### This question
+Both high. The great trap is (C): strong, but soon gone.
+
+```remember
+**Permanent: strong and stubborn.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-066', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29755,15 +30463,31 @@ Option B is only the gap''s share.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'CRGO steel used in transformer cores stands for', 'CRGO steel used in transformer cores stands for
-', '**Idea used:** see *B-H curve, saturation and hysteresis → Silicon steel and CRGO*. Cold rolling lines up the grains, so the steel magnetises easily (low loss, high permeability) along the rolling direction. The flux must therefore run along the length of each lamination.
+', '**Answer: (A) cold rolled grain oriented steel.**
 
-**Answer: (A).**
+### The idea
+Rolled cold, all grains lie one way: along it the flux runs easily.
+
+### This question
+Option (A). The great trap is (D).
+
+```remember
+**CRGO: transformers. CRNGO: motors, as the flux turns there.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-067', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'CRGO steel used in transformer cores stands for'), stem_md = 'CRGO steel used in transformer cores stands for
-', solution_md = '**Idea used:** see *B-H curve, saturation and hysteresis → Silicon steel and CRGO*. Cold rolling lines up the grains, so the steel magnetises easily (low loss, high permeability) along the rolling direction. The flux must therefore run along the length of each lamination.
+', solution_md = '**Answer: (A) cold rolled grain oriented steel.**
 
-**Answer: (A).**
+### The idea
+Rolled cold, all grains lie one way: along it the flux runs easily.
+
+### This question
+Option (A). The great trap is (D).
+
+```remember
+**CRGO: transformers. CRNGO: motors, as the flux turns there.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-067', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29789,15 +30513,31 @@ Option B is only the gap''s share.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'As the magnetising force on a piece of iron is increased from zero, its relative permeability', 'As the magnetising force on a piece of iron is increased from zero, its relative permeability
-', '**Idea used:** $\mu_r = B/(\mu_0 H)$ along the B-H curve (see *B-H curve, saturation and hysteresis → μr is not constant*). At first the curve bends upward (domains swing easily), so $\mu_r$ rises; beyond the knee B hardly grows, so $\mu_r$ falls.
+', '**Answer: (C) first rises to a maximum and then falls.**
 
-**Answer: (C).**
+### The idea
+At first slow, then steep, then flat: the B-H curve looks like an S.
+
+### This question
+Up, then down. The great trap is (B).
+
+```remember
+**µ is largest at the knee.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-068', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'As the magnetising force on a piece of iron is increased from zero, its relative permeability'), stem_md = 'As the magnetising force on a piece of iron is increased from zero, its relative permeability
-', solution_md = '**Idea used:** $\mu_r = B/(\mu_0 H)$ along the B-H curve (see *B-H curve, saturation and hysteresis → μr is not constant*). At first the curve bends upward (domains swing easily), so $\mu_r$ rises; beyond the knee B hardly grows, so $\mu_r$ falls.
+', solution_md = '**Answer: (C) first rises to a maximum and then falls.**
 
-**Answer: (C).**
+### The idea
+At first slow, then steep, then flat: the B-H curve looks like an S.
+
+### This question
+Up, then down. The great trap is (B).
+
+```remember
+**µ is largest at the knee.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-068', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29823,43 +30563,31 @@ Option B is only the gap''s share.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The current in a coil of inductance 0.5 H changes uniformly from 10 A to 2 A in 0.1 s. The average EMF induced in the coil is', 'The current in a coil of inductance 0.5 H changes uniformly from 10 A to 2 A in 0.1 s. The average EMF induced in the coil is
-', '**Idea used:** $e = L\,\Delta I/\Delta t$ (see *Induced EMF and inductance → Self-inductance*).
+', '**Answer: (B) 40 V.**
 
-```example Working
-:::given $L = \given{0.5\ \text{H}}$, $I$: 10 → 2 A, $\Delta t = \given{0.1\ \text{s}}$
-:::find average EMF
-:::step Change in current.
-$10 - 2 = 8\ \text{A}$
-:::step Rate of change.
-$8 \div 0.1 = 80\ \text{A/s}$
-:::step Multiply by L.
-$e = 0.5 \times 80 = 40\ \text{V}$
-:::answer $\ans{40\ \text{V}}$
+### The idea
+Inductance × change per second.
+
+### This question
+$0.5\cdot80 = 40$. The great trap is (C): the L forgotten.
+
+```remember
+**The change is 8, not 10.**
 ```
-
-Option C forgets L; option D uses 12 A (10 + 2).
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-069', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The current in a coil of inductance 0.5 H changes uniformly from 10 A to 2 A in 0.1 s. The average EMF induced in the coil is'), stem_md = 'The current in a coil of inductance 0.5 H changes uniformly from 10 A to 2 A in 0.1 s. The average EMF induced in the coil is
-', solution_md = '**Idea used:** $e = L\,\Delta I/\Delta t$ (see *Induced EMF and inductance → Self-inductance*).
+', solution_md = '**Answer: (B) 40 V.**
 
-```example Working
-:::given $L = \given{0.5\ \text{H}}$, $I$: 10 → 2 A, $\Delta t = \given{0.1\ \text{s}}$
-:::find average EMF
-:::step Change in current.
-$10 - 2 = 8\ \text{A}$
-:::step Rate of change.
-$8 \div 0.1 = 80\ \text{A/s}$
-:::step Multiply by L.
-$e = 0.5 \times 80 = 40\ \text{V}$
-:::answer $\ans{40\ \text{V}}$
+### The idea
+Inductance × change per second.
+
+### This question
+$0.5\cdot80 = 40$. The great trap is (C): the L forgotten.
+
+```remember
+**The change is 8, not 10.**
 ```
-
-Option C forgets L; option D uses 12 A (10 + 2).
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-069', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29885,39 +30613,31 @@ Option C forgets L; option D uses 12 A (10 + 2).
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A coil of 500 turns produces a flux of 2 mWb when it carries 4 A. Its self-inductance is', 'A coil of 500 turns produces a flux of 2 mWb when it carries 4 A. Its self-inductance is
-', '**Idea used:** $L = N\Phi/I$, flux linkage per ampere (see *Induced EMF and inductance → Self-inductance*).
+', '**Answer: (A) 0.25 H.**
 
-```example Working
-:::given $N = \given{500}$, $\Phi = \given{2\ \text{mWb}}$, $I = \given{4\ \text{A}}$
-:::find $L$
-:::step Flux linkage.
-$N\Phi = 500 \times 0.002 = 1\ \text{Wb-turn}$
-:::step Divide by the current.
-$L = 1 \div 4 = 0.25\ \text{H}$
-:::answer $\ans{0.25\ \text{H}}$
+### The idea
+Linked flux for each ampere.
+
+### This question
+$\dfrac{500\cdot0.002}{4} = \dfrac14$. The great trap is (C): not divided.
+
+```remember
+**L = NΦ/I.**
 ```
-
-Option B multiplies by the current; C forgets to divide by it.
-
-**Answer: (A).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-070', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A coil of 500 turns produces a flux of 2 mWb when it carries 4 A. Its self-inductance is'), stem_md = 'A coil of 500 turns produces a flux of 2 mWb when it carries 4 A. Its self-inductance is
-', solution_md = '**Idea used:** $L = N\Phi/I$, flux linkage per ampere (see *Induced EMF and inductance → Self-inductance*).
+', solution_md = '**Answer: (A) 0.25 H.**
 
-```example Working
-:::given $N = \given{500}$, $\Phi = \given{2\ \text{mWb}}$, $I = \given{4\ \text{A}}$
-:::find $L$
-:::step Flux linkage.
-$N\Phi = 500 \times 0.002 = 1\ \text{Wb-turn}$
-:::step Divide by the current.
-$L = 1 \div 4 = 0.25\ \text{H}$
-:::answer $\ans{0.25\ \text{H}}$
+### The idea
+Linked flux for each ampere.
+
+### This question
+$\dfrac{500\cdot0.002}{4} = \dfrac14$. The great trap is (C): not divided.
+
+```remember
+**L = NΦ/I.**
 ```
-
-Option B multiplies by the current; C forgets to divide by it.
-
-**Answer: (A).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-070', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29943,19 +30663,31 @@ Option B multiplies by the current; C forgets to divide by it.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Two coils are connected in series so that their fluxes aid. Their self-inductances are 0.3 H and 0.5 H and the mutual inductance is 0.2 H. The total...', 'Two coils are connected in series so that their fluxes aid. Their self-inductances are 0.3 H and 0.5 H and the mutual inductance is 0.2 H. The total inductance is
-', '**Idea used:** series aiding: $L = L_1 + L_2 + 2M$; opposing: $L_1 + L_2 - 2M$ (see *Induced EMF and inductance → Mutual inductance*).
+', '**Answer: (C) 1.2 H.**
 
-$0.3 + 0.5 + 2 \times 0.2 = 0.8 + 0.4 = 1.2$ H. Option D is the opposing connection; B adds M only once.
+### The idea
+Each helps the other: twice M.
 
-**Answer: (C).**
+### This question
+$0.8+0.4$. The great trap is (B): M once.
+
+```remember
+**±2M.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-071', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two coils are connected in series so that their fluxes aid. Their self-inductances are 0.3 H and 0.5 H and the mutual inductance is 0.2 H. The total...'), stem_md = 'Two coils are connected in series so that their fluxes aid. Their self-inductances are 0.3 H and 0.5 H and the mutual inductance is 0.2 H. The total inductance is
-', solution_md = '**Idea used:** series aiding: $L = L_1 + L_2 + 2M$; opposing: $L_1 + L_2 - 2M$ (see *Induced EMF and inductance → Mutual inductance*).
+', solution_md = '**Answer: (C) 1.2 H.**
 
-$0.3 + 0.5 + 2 \times 0.2 = 0.8 + 0.4 = 1.2$ H. Option D is the opposing connection; B adds M only once.
+### The idea
+Each helps the other: twice M.
 
-**Answer: (C).**
+### This question
+$0.8+0.4$. The great trap is (B): M once.
+
+```remember
+**±2M.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-071', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29981,15 +30713,31 @@ $0.3 + 0.5 + 2 \times 0.2 = 0.8 + 0.4 = 1.2$ H. Option D is the opposing connect
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'When two coils are so placed that all the flux of one links the other, the coefficient of coupling is', 'When two coils are so placed that all the flux of one links the other, the coefficient of coupling is
-', '**Idea used:** $k$ is the fraction of flux that links both coils, $0 \le k \le 1$ (see *Induced EMF and inductance → Mutual inductance*). All the flux linking means $k = 1$ (tight coupling); no flux linking means $k = 0$.
+', '**Answer: (C) 1.**
 
-**Answer: (C).**
+### The idea
+The part of the flux that is shared: all of it.
+
+### This question
+1. The great trap is (D): more than all is not possible.
+
+```remember
+**Transformer: about 0.98 and more.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-072', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'When two coils are so placed that all the flux of one links the other, the coefficient of coupling is'), stem_md = 'When two coils are so placed that all the flux of one links the other, the coefficient of coupling is
-', solution_md = '**Idea used:** $k$ is the fraction of flux that links both coils, $0 \le k \le 1$ (see *Induced EMF and inductance → Mutual inductance*). All the flux linking means $k = 1$ (tight coupling); no flux linking means $k = 0$.
+', solution_md = '**Answer: (C) 1.**
 
-**Answer: (C).**
+### The idea
+The part of the flux that is shared: all of it.
+
+### This question
+1. The great trap is (D): more than all is not possible.
+
+```remember
+**Transformer: about 0.98 and more.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-072', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -30015,39 +30763,31 @@ $0.3 + 0.5 + 2 \times 0.2 = 0.8 + 0.4 = 1.2$ H. Option D is the opposing connect
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The energy stored per cubic metre in an air gap where the flux density is 1 T is about (take $\mu0 = 4\pi \times 10^{-7}$ H/m)', 'The energy stored per cubic metre in an air gap where the flux density is 1 T is about (take $\mu_0 = 4\pi \times 10^{-7}$ H/m)
-', '**Idea used:** energy density $w = B^2/(2\mu_0)$ (see *Force, torque and stored energy → Energy stored in a magnetic field*).
+', '**Answer: (A) $4 \times 10^{5}$ J/m³.**
 
-```example Working
-:::given $B = \given{1\ \text{T}}$
-:::find energy per m³
-:::step $1/\mu_0$.
-$1 \div (4\pi \times 10^{-7}) \approx 7.96 \times 10^{5}$
-:::step Times $B^2/2$.
-$w = \tfrac{1^2}{2} \times 7.96 \times 10^{5} \approx 3.98 \times 10^{5}\ \text{J/m}^3$
-:::answer $\ans{\approx 4 \times 10^{5}\ \text{J/m}^3}$
+### The idea
+B²/2µ₀, and 1/µ₀ is about 800 000.
+
+### This question
+Half: 400 000. The great trap is (B): no half.
+
+```remember
+**Also the pull: 4 bar at 1 T.**
 ```
-
-Option B forgets the ½.
-
-**Answer: (A).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-073', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The energy stored per cubic metre in an air gap where the flux density is 1 T is about (take $\mu0 = 4\pi \times 10^{-7}$ H/m)'), stem_md = 'The energy stored per cubic metre in an air gap where the flux density is 1 T is about (take $\mu_0 = 4\pi \times 10^{-7}$ H/m)
-', solution_md = '**Idea used:** energy density $w = B^2/(2\mu_0)$ (see *Force, torque and stored energy → Energy stored in a magnetic field*).
+', solution_md = '**Answer: (A) $4 \times 10^{5}$ J/m³.**
 
-```example Working
-:::given $B = \given{1\ \text{T}}$
-:::find energy per m³
-:::step $1/\mu_0$.
-$1 \div (4\pi \times 10^{-7}) \approx 7.96 \times 10^{5}$
-:::step Times $B^2/2$.
-$w = \tfrac{1^2}{2} \times 7.96 \times 10^{5} \approx 3.98 \times 10^{5}\ \text{J/m}^3$
-:::answer $\ans{\approx 4 \times 10^{5}\ \text{J/m}^3}$
+### The idea
+B²/2µ₀, and 1/µ₀ is about 800 000.
+
+### This question
+Half: 400 000. The great trap is (B): no half.
+
+```remember
+**Also the pull: 4 bar at 1 T.**
 ```
-
-Option B forgets the ½.
-
-**Answer: (A).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-073', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -30073,41 +30813,31 @@ Option B forgets the ½.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A rectangular coil of 50 turns, 0.2 m long and 0.1 m wide, carries 2 A in a uniform field of 0.5 T. The plane of the coil is parallel to the field. The...', 'A rectangular coil of 50 turns, 0.2 m long and 0.1 m wide, carries 2 A in a uniform field of 0.5 T. The plane of the coil is parallel to the field. The torque on the coil is
-', '**Idea used:** $T = NBIA$ when the plane of the coil is parallel to the field (see *Force, torque and stored energy → Torque on a coil*).
+', '**Answer: (B) 1 N·m.**
 
-```example Working
-:::given $N = \given{50}$, $A = \given{0.2 \times 0.1}$ m², $I = \given{2\ \text{A}}$, $B = \given{0.5\ \text{T}}$
-:::find torque
-:::step Area.
-$A = 0.2 \times 0.1 = 0.02\ \text{m}^2$
-:::step Multiply.
-$N B I = 50 \times 0.5 \times 2 = 50$
-$T = 50 \times 0.02 = 1\ \text{N·m}$
-:::answer $\ans{1\ \text{N·m}}$
+### The idea
+Turns × B × I × area; most when the plane lies along the field.
+
+### This question
+$50\cdot0.5\cdot2\cdot0.02 = 1$. The great trap is (D): that is for the plane **across** the field.
+
+```remember
+**Plane along B: most torque. Plane across: none.**
 ```
-
-Option A drops the factor 2 of the current; option D is the torque when the plane of the coil is **at right angles** to the field (no turning force there).
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-074', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A rectangular coil of 50 turns, 0.2 m long and 0.1 m wide, carries 2 A in a uniform field of 0.5 T. The plane of the coil is parallel to the field. The...'), stem_md = 'A rectangular coil of 50 turns, 0.2 m long and 0.1 m wide, carries 2 A in a uniform field of 0.5 T. The plane of the coil is parallel to the field. The torque on the coil is
-', solution_md = '**Idea used:** $T = NBIA$ when the plane of the coil is parallel to the field (see *Force, torque and stored energy → Torque on a coil*).
+', solution_md = '**Answer: (B) 1 N·m.**
 
-```example Working
-:::given $N = \given{50}$, $A = \given{0.2 \times 0.1}$ m², $I = \given{2\ \text{A}}$, $B = \given{0.5\ \text{T}}$
-:::find torque
-:::step Area.
-$A = 0.2 \times 0.1 = 0.02\ \text{m}^2$
-:::step Multiply.
-$N B I = 50 \times 0.5 \times 2 = 50$
-$T = 50 \times 0.02 = 1\ \text{N·m}$
-:::answer $\ans{1\ \text{N·m}}$
+### The idea
+Turns × B × I × area; most when the plane lies along the field.
+
+### This question
+$50\cdot0.5\cdot2\cdot0.02 = 1$. The great trap is (D): that is for the plane **across** the field.
+
+```remember
+**Plane along B: most torque. Plane across: none.**
 ```
-
-Option A drops the factor 2 of the current; option D is the torque when the plane of the coil is **at right angles** to the field (no turning force there).
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-074', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -30133,15 +30863,31 @@ Option A drops the factor 2 of the current; option D is the torque when the plan
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Two long parallel conductors carry currents in the same direction. They', 'Two long parallel conductors carry currents in the same direction. They
-', '**Idea used:** each conductor lies in the field of the other; the force rule gives attraction for like currents and repulsion for unlike currents (see *Force, torque and stored energy → Force on a current-carrying conductor*). This is why the windings of a transformer feel large forces under short circuit.
+', '**Answer: (A) attract each other.**
 
-**Answer: (A).**
+### The idea
+Between them the fields work against each other: weak there, strong outside: they are pushed together.
+
+### This question
+Attract. The great trap is (B): with charges like repels like; with currents not.
+
+```remember
+**Same direction: together. Opposite: apart.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-075', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Two long parallel conductors carry currents in the same direction. They'), stem_md = 'Two long parallel conductors carry currents in the same direction. They
-', solution_md = '**Idea used:** each conductor lies in the field of the other; the force rule gives attraction for like currents and repulsion for unlike currents (see *Force, torque and stored energy → Force on a current-carrying conductor*). This is why the windings of a transformer feel large forces under short circuit.
+', solution_md = '**Answer: (A) attract each other.**
 
-**Answer: (A).**
+### The idea
+Between them the fields work against each other: weak there, strong outside: they are pushed together.
+
+### This question
+Attract. The great trap is (B): with charges like repels like; with currents not.
+
+```remember
+**Same direction: together. Opposite: apart.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-075', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -30167,15 +30913,31 @@ Option A drops the factor 2 of the current; option D is the torque when the plan
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The core of a transformer is laminated in order to reduce', 'The core of a transformer is laminated in order to reduce
-', '**Idea used:** see *The transformer: principle and construction → Why the core is laminated*. Thin insulated sheets cut the long eddy-current paths, so $P_e \propto t^2$ falls. Hysteresis loss is reduced by the choice of material (silicon steel), not by laminating.
+', '**Answer: (B) eddy current loss.**
 
-**Answer: (B).**
+### The idea
+Thin insulated sheets cut the path of the circling currents.
+
+### This question
+Eddy. The great trap is (A): there the **material** helps.
+
+```remember
+**Sheets: eddy. Silicon: hysteresis (and eddy).**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-076', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The core of a transformer is laminated in order to reduce'), stem_md = 'The core of a transformer is laminated in order to reduce
-', solution_md = '**Idea used:** see *The transformer: principle and construction → Why the core is laminated*. Thin insulated sheets cut the long eddy-current paths, so $P_e \propto t^2$ falls. Hysteresis loss is reduced by the choice of material (silicon steel), not by laminating.
+', solution_md = '**Answer: (B) eddy current loss.**
 
-**Answer: (B).**
+### The idea
+Thin insulated sheets cut the path of the circling currents.
+
+### This question
+Eddy. The great trap is (A): there the **material** helps.
+
+```remember
+**Sheets: eddy. Silicon: hysteresis (and eddy).**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-076', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -30201,15 +30963,31 @@ Option A drops the factor 2 of the current; option D is the torque when the plan
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A stepped core is used in large core-type transformers mainly to', 'A stepped core is used in large core-type transformers mainly to
-', '**Idea used:** see *The transformer: principle and construction → Stepped core*. Round coils fit a round-ish (stepped) core with less wasted space, so for the same core area the coil diameter and mean turn are smaller: less copper and less copper loss.
+', '**Answer: (A) reduce the length of mean turn of the winding and so the copper used.**
 
-**Answer: (A).**
+### The idea
+Coils are round. A stepped core fills the circle better than a square one: smaller circle, shorter wire.
+
+### This question
+Option (A). The great trap is (C).
+
+```remember
+**More steps: rounder.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-077', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A stepped core is used in large core-type transformers mainly to'), stem_md = 'A stepped core is used in large core-type transformers mainly to
-', solution_md = '**Idea used:** see *The transformer: principle and construction → Stepped core*. Round coils fit a round-ish (stepped) core with less wasted space, so for the same core area the coil diameter and mean turn are smaller: less copper and less copper loss.
+', solution_md = '**Answer: (A) reduce the length of mean turn of the winding and so the copper used.**
 
-**Answer: (A).**
+### The idea
+Coils are round. A stepped core fills the circle better than a square one: smaller circle, shorter wire.
+
+### This question
+Option (A). The great trap is (C).
+
+```remember
+**More steps: rounder.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-077', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -30235,15 +31013,31 @@ Option A drops the factor 2 of the current; option D is the torque when the plan
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Buchholz relay in a transformer is used to', 'The Buchholz relay in a transformer is used to
-', '**Idea used:** parts of a transformer (see *The transformer: principle and construction → Parts of a transformer*). An internal fault heats and breaks down the oil; the gas collects in the Buchholz relay (in the pipe to the conservator) and operates its alarm or trip contacts.
+', '**Answer: (B) give a warning of, or trip for, internal faults (gas formed in the oil).**
 
-**Answer: (B).**
+### The idea
+A fault inside cooks the oil and makes bubbles. They rise and are caught in the pipe to the conservator.
+
+### This question
+Little gas: alarm. A rush of oil: trip. The great trap is (A): that is the breather.
+
+```remember
+**Buchholz: only oil-filled, with conservator, faults inside the tank.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-078', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Buchholz relay in a transformer is used to'), stem_md = 'The Buchholz relay in a transformer is used to
-', solution_md = '**Idea used:** parts of a transformer (see *The transformer: principle and construction → Parts of a transformer*). An internal fault heats and breaks down the oil; the gas collects in the Buchholz relay (in the pipe to the conservator) and operates its alarm or trip contacts.
+', solution_md = '**Answer: (B) give a warning of, or trip for, internal faults (gas formed in the oil).**
 
-**Answer: (B).**
+### The idea
+A fault inside cooks the oil and makes bubbles. They rise and are caught in the pipe to the conservator.
+
+### This question
+Little gas: alarm. A rush of oil: trip. The great trap is (A): that is the breather.
+
+```remember
+**Buchholz: only oil-filled, with conservator, faults inside the tank.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-078', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -30269,43 +31063,31 @@ Option A drops the factor 2 of the current; option D is the torque when the plan
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 50 Hz transformer has a core of cross-section 200 cm² and a maximum flux density of 1 T. The EMF per turn is about', 'A 50 Hz transformer has a core of cross-section 200 cm² and a maximum flux density of 1 T. The EMF per turn is about
-', '**Idea used:** EMF per turn $= 4.44 f B_m A$ (see *EMF equation of a transformer → Deriving the EMF equation*).
+', '**Answer: (B) 4.44 V.**
 
-```example Working
-:::given $f = \given{50\ \text{Hz}}$, $A = \given{200\ \text{cm}^2}$, $B_m = \given{1\ \text{T}}$
-:::find EMF per turn
-:::step Area in m² and the flux.
-$A = 200 \times 10^{-4} = 0.02\ \text{m}^2$
-$\Phi_m = 1 \times 0.02 = 0.02\ \text{Wb}$
-:::step EMF per turn. $\fx{E/N = 4.44 f \Phi_m}$
-$4.44 \times 50 = 222$
-$222 \times 0.02 = 4.44\ \text{V}$
-:::answer $\ans{4.44\ \text{V per turn}}$
+### The idea
+One turn: 4.44 · f · B · A.
+
+### This question
+$4.44\cdot50\cdot1\cdot0.02 = 4.44$. The great trap: cm² turned wrongly (C).
+
+```remember
+**200 cm² = 0.02 m².**
 ```
-
-Option D is the peak value ($2\pi f \Phi_m = 6.28$ V).
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-079', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 50 Hz transformer has a core of cross-section 200 cm² and a maximum flux density of 1 T. The EMF per turn is about'), stem_md = 'A 50 Hz transformer has a core of cross-section 200 cm² and a maximum flux density of 1 T. The EMF per turn is about
-', solution_md = '**Idea used:** EMF per turn $= 4.44 f B_m A$ (see *EMF equation of a transformer → Deriving the EMF equation*).
+', solution_md = '**Answer: (B) 4.44 V.**
 
-```example Working
-:::given $f = \given{50\ \text{Hz}}$, $A = \given{200\ \text{cm}^2}$, $B_m = \given{1\ \text{T}}$
-:::find EMF per turn
-:::step Area in m² and the flux.
-$A = 200 \times 10^{-4} = 0.02\ \text{m}^2$
-$\Phi_m = 1 \times 0.02 = 0.02\ \text{Wb}$
-:::step EMF per turn. $\fx{E/N = 4.44 f \Phi_m}$
-$4.44 \times 50 = 222$
-$222 \times 0.02 = 4.44\ \text{V}$
-:::answer $\ans{4.44\ \text{V per turn}}$
+### The idea
+One turn: 4.44 · f · B · A.
+
+### This question
+$4.44\cdot50\cdot1\cdot0.02 = 4.44$. The great trap: cm² turned wrongly (C).
+
+```remember
+**200 cm² = 0.02 m².**
 ```
-
-Option D is the peak value ($2\pi f \Phi_m = 6.28$ V).
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-079', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -30331,15 +31113,31 @@ Option D is the peak value ($2\pi f \Phi_m = 6.28$ V).
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The no-load (magnetising) current of a transformer working near saturation is rich in the', 'The no-load (magnetising) current of a transformer working near saturation is rich in the
-', '**Idea used:** see *EMF equation of a transformer → Why the magnetising current is not a sine wave*. A sine-wave flux in saturating iron needs a peaky current, which is symmetrical in the two halves; so it has odd harmonics only, the third being the largest. (Inrush current, which is one-sided, is the one rich in the **second** harmonic.)
+', '**Answer: (B) third harmonic.**
 
-**Answer: (B).**
+### The idea
+Iron near full needs a pointed current for a smooth flux. Pointed, and alike in both halves: only odd harmonics.
+
+### This question
+The third. The great trap is (A): even ones need unequal halves.
+
+```remember
+**So a delta winding is wanted: the third circulates there.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-080', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The no-load (magnetising) current of a transformer working near saturation is rich in the'), stem_md = 'The no-load (magnetising) current of a transformer working near saturation is rich in the
-', solution_md = '**Idea used:** see *EMF equation of a transformer → Why the magnetising current is not a sine wave*. A sine-wave flux in saturating iron needs a peaky current, which is symmetrical in the two halves; so it has odd harmonics only, the third being the largest. (Inrush current, which is one-sided, is the one rich in the **second** harmonic.)
+', solution_md = '**Answer: (B) third harmonic.**
 
-**Answer: (B).**
+### The idea
+Iron near full needs a pointed current for a smooth flux. Pointed, and alike in both halves: only odd harmonics.
+
+### This question
+The third. The great trap is (A): even ones need unequal halves.
+
+```remember
+**So a delta winding is wanted: the third circulates there.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-080', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -30365,15 +31163,31 @@ Option D is the peak value ($2\pi f \Phi_m = 6.28$ V).
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In Steinmetz''s formula for hysteresis loss, $Ph = \eta Bm^{\,x} f V$, the value of the exponent $x$ is usually taken as', 'In Steinmetz''s formula for hysteresis loss, $P_h = \eta B_m^{\,x} f V$, the value of the exponent $x$ is usually taken as
-', '**Idea used:** see *Core losses: hysteresis and eddy current → Steinmetz''s formula*. The Steinmetz exponent is about 1.6 (between 1.5 and 2.5 for modern steels). Eddy loss goes exactly as $B_m^2$.
+', '**Answer: (B) 1.6.**
 
-**Answer: (B).**
+### The idea
+Steinmetz found it by measuring, so it is not a round number.
+
+### This question
+1.6. The great trap is (C): that is for eddy currents.
+
+```remember
+**Hysteresis B^1.6, eddy B².**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-081', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In Steinmetz''s formula for hysteresis loss, $Ph = \eta Bm^{\,x} f V$, the value of the exponent $x$ is usually taken as'), stem_md = 'In Steinmetz''s formula for hysteresis loss, $P_h = \eta B_m^{\,x} f V$, the value of the exponent $x$ is usually taken as
-', solution_md = '**Idea used:** see *Core losses: hysteresis and eddy current → Steinmetz''s formula*. The Steinmetz exponent is about 1.6 (between 1.5 and 2.5 for modern steels). Eddy loss goes exactly as $B_m^2$.
+', solution_md = '**Answer: (B) 1.6.**
 
-**Answer: (B).**
+### The idea
+Steinmetz found it by measuring, so it is not a round number.
+
+### This question
+1.6. The great trap is (C): that is for eddy currents.
+
+```remember
+**Hysteresis B^1.6, eddy B².**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-081', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -30399,15 +31213,31 @@ Option D is the peak value ($2\pi f \Phi_m = 6.28$ V).
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The laminations of a transformer core are made half as thick (same total core, same supply). The eddy current loss becomes', 'The laminations of a transformer core are made half as thick (same total core, same supply). The eddy current loss becomes
-', '**Idea used:** $P_e \propto t^2$ (see *Core losses: hysteresis and eddy current → 2. Eddy current loss*). $t \to t/2$ gives $(1/2)^2 = 1/4$.
+', '**Answer: (B) one-fourth.**
 
-**Answer: (B).**
+### The idea
+t squared.
+
+### This question
+$\tfrac14$. The great trap is (A).
+
+```remember
+**Half the sheet, a quarter of the loss.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-082', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The laminations of a transformer core are made half as thick (same total core, same supply). The eddy current loss becomes'), stem_md = 'The laminations of a transformer core are made half as thick (same total core, same supply). The eddy current loss becomes
-', solution_md = '**Idea used:** $P_e \propto t^2$ (see *Core losses: hysteresis and eddy current → 2. Eddy current loss*). $t \to t/2$ gives $(1/2)^2 = 1/4$.
+', solution_md = '**Answer: (B) one-fourth.**
 
-**Answer: (B).**
+### The idea
+t squared.
+
+### This question
+$\tfrac14$. The great trap is (A).
+
+```remember
+**Half the sheet, a quarter of the loss.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-082', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -30433,43 +31263,31 @@ Option D is the peak value ($2\pi f \Phi_m = 6.28$ V).
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A transformer has a hysteresis loss of 200 W at its rated voltage and frequency. If the supply voltage is raised by 10 % at the same frequency, the...', 'A transformer has a hysteresis loss of 200 W at its rated voltage and frequency. If the supply voltage is raised by 10 % at the same frequency, the hysteresis loss becomes about (Steinmetz exponent 2 for simple working)
-', '**Idea used:** same $f$, so $B_m \propto V$; with exponent 2, $P_h \propto B_m^2 \propto V^2$ (see *Core losses: hysteresis and eddy current → How the core loss changes with voltage and frequency*).
+', '**Answer: (B) 242 W.**
 
-```example Working
-:::given $P_h = \given{200\ \text{W}}$; V × 1.1, same f; exponent 2
-:::find new $P_h$
-:::step Ratio of $B_m$.
-$B_m$ × 1.1
-:::step Square it.
-$1.1^2 = 1.21$
-:::step New loss.
-$200 \times 1.21 = 242\ \text{W}$
-:::answer $\ans{242\ \text{W}}$
+### The idea
+10% more voltage: 10% more B: squared.
+
+### This question
+$200\cdot1.21 = 242$. The great trap is (A): not squared.
+
+```remember
+**+10% → +21%.**
 ```
-
-Option A takes the loss as going simply with V. (With the true exponent 1.6, the answer would be about 233 W; the nearest option is still 242 W.)
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-083', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A transformer has a hysteresis loss of 200 W at its rated voltage and frequency. If the supply voltage is raised by 10 % at the same frequency, the...'), stem_md = 'A transformer has a hysteresis loss of 200 W at its rated voltage and frequency. If the supply voltage is raised by 10 % at the same frequency, the hysteresis loss becomes about (Steinmetz exponent 2 for simple working)
-', solution_md = '**Idea used:** same $f$, so $B_m \propto V$; with exponent 2, $P_h \propto B_m^2 \propto V^2$ (see *Core losses: hysteresis and eddy current → How the core loss changes with voltage and frequency*).
+', solution_md = '**Answer: (B) 242 W.**
 
-```example Working
-:::given $P_h = \given{200\ \text{W}}$; V × 1.1, same f; exponent 2
-:::find new $P_h$
-:::step Ratio of $B_m$.
-$B_m$ × 1.1
-:::step Square it.
-$1.1^2 = 1.21$
-:::step New loss.
-$200 \times 1.21 = 242\ \text{W}$
-:::answer $\ans{242\ \text{W}}$
+### The idea
+10% more voltage: 10% more B: squared.
+
+### This question
+$200\cdot1.21 = 242$. The great trap is (A): not squared.
+
+```remember
+**+10% → +21%.**
 ```
-
-Option A takes the loss as going simply with V. (With the true exponent 1.6, the answer would be about 233 W; the nearest option is still 242 W.)
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-083', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -30495,39 +31313,31 @@ Option A takes the loss as going simply with V. (With the true exponent 1.6, the
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 10 kVA, 2000/200 V single-phase transformer (taken as ideal) is fully loaded. Its rated primary and secondary currents are', 'A 10 kVA, 2000/200 V single-phase transformer (taken as ideal) is fully loaded. Its rated primary and secondary currents are
-', '**Idea used:** $I = S/V$ on each side (see *The ideal transformer → Load impedance from the rating*).
+', '**Answer: (A) 5 A and 50 A.**
 
-```example Working
-:::given $S = \given{10\ \text{kVA}}$, $V_1 = \given{2000\ \text{V}}$, $V_2 = \given{200\ \text{V}}$
-:::find $I_1$, $I_2$
-:::step Primary.
-$I_1 = 10\,000 \div 2000 = 5\ \text{A}$
-:::step Secondary.
-$I_2 = 10\,000 \div 200 = 50\ \text{A}$
-:::answer $\ans{I_1 = 5\ \text{A},\ I_2 = 50\ \text{A}}$
+### The idea
+The same kVA on both sides.
+
+### This question
+$\dfrac{10000}{2000}$, $\dfrac{10000}{200}$. The great trap is (B): exchanged.
+
+```remember
+**I = S/V.**
 ```
-
-**Check:** $I_1/I_2 = 1/10 = V_2/V_1$ ✓.
-
-**Answer: (A).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-084', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 10 kVA, 2000/200 V single-phase transformer (taken as ideal) is fully loaded. Its rated primary and secondary currents are'), stem_md = 'A 10 kVA, 2000/200 V single-phase transformer (taken as ideal) is fully loaded. Its rated primary and secondary currents are
-', solution_md = '**Idea used:** $I = S/V$ on each side (see *The ideal transformer → Load impedance from the rating*).
+', solution_md = '**Answer: (A) 5 A and 50 A.**
 
-```example Working
-:::given $S = \given{10\ \text{kVA}}$, $V_1 = \given{2000\ \text{V}}$, $V_2 = \given{200\ \text{V}}$
-:::find $I_1$, $I_2$
-:::step Primary.
-$I_1 = 10\,000 \div 2000 = 5\ \text{A}$
-:::step Secondary.
-$I_2 = 10\,000 \div 200 = 50\ \text{A}$
-:::answer $\ans{I_1 = 5\ \text{A},\ I_2 = 50\ \text{A}}$
+### The idea
+The same kVA on both sides.
+
+### This question
+$\dfrac{10000}{2000}$, $\dfrac{10000}{200}$. The great trap is (B): exchanged.
+
+```remember
+**I = S/V.**
 ```
-
-**Check:** $I_1/I_2 = 1/10 = V_2/V_1$ ✓.
-
-**Answer: (A).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-084', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -30553,15 +31363,31 @@ $I_2 = 10\,000 \div 200 = 50\ \text{A}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a transformer, the dot convention is used to show', 'In a transformer, the dot convention is used to show
-', '**Idea used:** see *The ideal transformer → Polarity and the dot convention*. Dotted ends go positive together; this matters when transformers are put in parallel or windings are joined in series.
+', '**Answer: (B) the winding ends that have the same polarity at the same instant.**
 
-**Answer: (B).**
+### The idea
+The dots go plus together.
+
+### This question
+Option (B). The great trap: nothing to do with earth.
+
+```remember
+**In parallel: dot to dot.** Else a short circuit.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-085', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a transformer, the dot convention is used to show'), stem_md = 'In a transformer, the dot convention is used to show
-', solution_md = '**Idea used:** see *The ideal transformer → Polarity and the dot convention*. Dotted ends go positive together; this matters when transformers are put in parallel or windings are joined in series.
+', solution_md = '**Answer: (B) the winding ends that have the same polarity at the same instant.**
 
-**Answer: (B).**
+### The idea
+The dots go plus together.
+
+### This question
+Option (B). The great trap: nothing to do with earth.
+
+```remember
+**In parallel: dot to dot.** Else a short circuit.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-085', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -30587,19 +31413,31 @@ $I_2 = 10\,000 \div 200 = 50\ \text{A}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A resistance of 1000 Ω connected on the HV side of an ideal 1000/100 V transformer is referred to the LV side. Its value on the LV side is', 'A resistance of 1000 Ω connected on the HV side of an ideal 1000/100 V transformer is referred to the LV side. Its value on the LV side is
-', '**Idea used:** going from the HV side to the LV side divides by $a^2$ (see *The ideal transformer → Referring an impedance to the other side*).
+', '**Answer: (B) 10 Ω.**
 
-$a = 1000/100 = 10$, $a^2 = 100$; $1000 \div 100 = 10$ Ω. Option A divides by $a$ only; D multiplies (the wrong way).
+### The idea
+To the low side: divide by a².
 
-**Answer: (B).**
+### This question
+$\dfrac{1000}{100}$. The great trap is (A): by a.
+
+```remember
+**LV side: small ohms.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-086', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A resistance of 1000 Ω connected on the HV side of an ideal 1000/100 V transformer is referred to the LV side. Its value on the LV side is'), stem_md = 'A resistance of 1000 Ω connected on the HV side of an ideal 1000/100 V transformer is referred to the LV side. Its value on the LV side is
-', solution_md = '**Idea used:** going from the HV side to the LV side divides by $a^2$ (see *The ideal transformer → Referring an impedance to the other side*).
+', solution_md = '**Answer: (B) 10 Ω.**
 
-$a = 1000/100 = 10$, $a^2 = 100$; $1000 \div 100 = 10$ Ω. Option A divides by $a$ only; D multiplies (the wrong way).
+### The idea
+To the low side: divide by a².
 
-**Answer: (B).**
+### This question
+$\dfrac{1000}{100}$. The great trap is (A): by a.
+
+```remember
+**LV side: small ohms.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-086', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;

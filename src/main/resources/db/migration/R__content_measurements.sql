@@ -12071,15 +12071,31 @@ Torque/weight → **sensitivity**. Option **(D)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The closeness of an instrument''s reading to the true value of the quantity is called its', 'The closeness of an instrument''s reading to the true value of the quantity is called its
-', '**Idea used:** see *Measurement basics: accuracy, precision, sensitivity → Static characteristics: the words you must know*. Precision is closeness of repeated readings to each other; resolution is the smallest change shown; sensitivity is output per input.
+', '**Answer: (B) accuracy.**
 
-**Answer: (B).**
+### The idea
+Accurate: near the truth. Precise: the readings near each other.
+
+### This question
+Near the truth. The great trap is (A).
+
+```remember
+**Accurate = right. Precise = repeats itself.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-001', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The closeness of an instrument''s reading to the true value of the quantity is called its'), stem_md = 'The closeness of an instrument''s reading to the true value of the quantity is called its
-', solution_md = '**Idea used:** see *Measurement basics: accuracy, precision, sensitivity → Static characteristics: the words you must know*. Precision is closeness of repeated readings to each other; resolution is the smallest change shown; sensitivity is output per input.
+', solution_md = '**Answer: (B) accuracy.**
 
-**Answer: (B).**
+### The idea
+Accurate: near the truth. Precise: the readings near each other.
+
+### This question
+Near the truth. The great trap is (A).
+
+```remember
+**Accurate = right. Precise = repeats itself.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -12105,19 +12121,31 @@ Torque/weight → **sensitivity**. Option **(D)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A voltmeter used on a true 10.00 V source reads 10.52, 10.51, 10.52 and 10.53 V. The meter is', 'A voltmeter used on a true 10.00 V source reads 10.52, 10.51, 10.52 and 10.53 V. The meter is
-', '**Idea used:** see *Measurement basics: accuracy, precision, sensitivity → Static characteristics: the words you must know*, Worked example 1.
+', '**Answer: (C) precise but not accurate.**
 
-The readings agree with each other within 0.02 V (precise), but all are about 0.5 V (5 %) high (not accurate). Calibration would remove the 0.5 V offset.
+### The idea
+A clock that is always just five minutes fast.
 
-**Answer: (C).**
+### This question
+All within 0.02 V of each other, but 0.5 V too high. The great trap is (B): swapped.
+
+```remember
+**This kind of error can be calibrated away.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-002', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A voltmeter used on a true 10.00 V source reads 10.52, 10.51, 10.52 and 10.53 V. The meter is'), stem_md = 'A voltmeter used on a true 10.00 V source reads 10.52, 10.51, 10.52 and 10.53 V. The meter is
-', solution_md = '**Idea used:** see *Measurement basics: accuracy, precision, sensitivity → Static characteristics: the words you must know*, Worked example 1.
+', solution_md = '**Answer: (C) precise but not accurate.**
 
-The readings agree with each other within 0.02 V (precise), but all are about 0.5 V (5 %) high (not accurate). Calibration would remove the 0.5 V offset.
+### The idea
+A clock that is always just five minutes fast.
 
-**Answer: (C).**
+### This question
+All within 0.02 V of each other, but 0.5 V too high. The great trap is (B): swapped.
+
+```remember
+**This kind of error can be calibrated away.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -12143,43 +12171,35 @@ The readings agree with each other within 0.02 V (precise), but all are about 0.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A pressure gauge is calibrated from 0–50 kN/m². It has a uniform scale with 100 scale divisions. One-fifth of the scale divisions can be read with...', 'A pressure gauge is calibrated from 0–50 kN/m². It has a uniform scale with 100 scale divisions. One-fifth of the scale divisions can be read with certainty. The gauge has
-', '**Idea used:** resolution = smallest change that can be read (see *Measurement basics: accuracy, precision, sensitivity → Static characteristics: the words you must know*, Worked example 2, which is this question).
+', '**Answer: (A) resolution of 0.1 kN/m².**
 
-```example Working
-:::given $\given{50}$ kN/m² over $\given{100}$ divisions; $\given{1/5}$ division readable
-:::find resolution
-:::step One division.
-$50/100 = 0.5$ kN/m²
-:::step One-fifth of it.
-$0.5/5 = 0.1$ kN/m²
-:::answer $\ans{0.1\ \text{kN/m}^2}$
+### The idea
+Resolution: the smallest change one can read.
+
+### This question
+One division: 0.5. A fifth of it: 0.1. The great trap is (D): the whole division.
+
+```remember
+**Range ÷ divisions × readable part.**
 ```
 
-(D) is one whole division. Threshold and dead zone are about the start of the scale and the no-response band, not the smallest readable step.
-
 **Asked before (APSC):** APSC AE (PHE) 2024 (paper AE/PHE/EE/II/24) Q22, word for word.
-
-**Answer: (A).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-003', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A pressure gauge is calibrated from 0–50 kN/m². It has a uniform scale with 100 scale divisions. One-fifth of the scale divisions can be read with...'), stem_md = 'A pressure gauge is calibrated from 0–50 kN/m². It has a uniform scale with 100 scale divisions. One-fifth of the scale divisions can be read with certainty. The gauge has
-', solution_md = '**Idea used:** resolution = smallest change that can be read (see *Measurement basics: accuracy, precision, sensitivity → Static characteristics: the words you must know*, Worked example 2, which is this question).
+', solution_md = '**Answer: (A) resolution of 0.1 kN/m².**
 
-```example Working
-:::given $\given{50}$ kN/m² over $\given{100}$ divisions; $\given{1/5}$ division readable
-:::find resolution
-:::step One division.
-$50/100 = 0.5$ kN/m²
-:::step One-fifth of it.
-$0.5/5 = 0.1$ kN/m²
-:::answer $\ans{0.1\ \text{kN/m}^2}$
+### The idea
+Resolution: the smallest change one can read.
+
+### This question
+One division: 0.5. A fifth of it: 0.1. The great trap is (D): the whole division.
+
+```remember
+**Range ÷ divisions × readable part.**
 ```
 
-(D) is one whole division. Threshold and dead zone are about the start of the scale and the no-response band, not the smallest readable step.
-
 **Asked before (APSC):** APSC AE (PHE) 2024 (paper AE/PHE/EE/II/24) Q22, word for word.
-
-**Answer: (A).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -12205,15 +12225,31 @@ $0.5/5 = 0.1$ kN/m²
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The reciprocal of the sensitivity of an instrument is called its', 'The reciprocal of the sensitivity of an instrument is called its
-', '**Idea used:** sensitivity = output/input; deflection factor (inverse sensitivity) = input/output (see *Measurement basics: accuracy, precision, sensitivity → Static characteristics: the words you must know*).
+', '**Answer: (B) deflection factor.**
 
-**Answer: (B).**
+### The idea
+Sensitivity: mm per volt. Turned round: volts per mm.
+
+### This question
+Deflection factor. The great trap is (A).
+
+```remember
+**The knob "V/div" of a CRO is one.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-004', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The reciprocal of the sensitivity of an instrument is called its'), stem_md = 'The reciprocal of the sensitivity of an instrument is called its
-', solution_md = '**Idea used:** sensitivity = output/input; deflection factor (inverse sensitivity) = input/output (see *Measurement basics: accuracy, precision, sensitivity → Static characteristics: the words you must know*).
+', solution_md = '**Answer: (B) deflection factor.**
 
-**Answer: (B).**
+### The idea
+Sensitivity: mm per volt. Turned round: volts per mm.
+
+### This question
+Deflection factor. The great trap is (A).
+
+```remember
+**The knob "V/div" of a CRO is one.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -12239,15 +12275,31 @@ $0.5/5 = 0.1$ kN/m²
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The largest change of input to which an instrument does not respond at all is called its', 'The largest change of input to which an instrument does not respond at all is called its
-', '**Idea used:** see *Measurement basics: accuracy, precision, sensitivity → Static characteristics: the words you must know*. Threshold is the smallest input from **zero** that gives an output; dead zone is the whole band of no response (friction, backlash).
+', '**Answer: (A) dead zone.**
 
-**Answer: (A).**
+### The idea
+As with a loose steering wheel: you turn it and nothing happens.
+
+### This question
+Dead zone. The great trap is (B): that is the first input from **zero** that is noticed.
+
+```remember
+**"No response at all": dead zone.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-005', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The largest change of input to which an instrument does not respond at all is called its'), stem_md = 'The largest change of input to which an instrument does not respond at all is called its
-', solution_md = '**Idea used:** see *Measurement basics: accuracy, precision, sensitivity → Static characteristics: the words you must know*. Threshold is the smallest input from **zero** that gives an output; dead zone is the whole band of no response (friction, backlash).
+', solution_md = '**Answer: (A) dead zone.**
 
-**Answer: (A).**
+### The idea
+As with a loose steering wheel: you turn it and nothing happens.
+
+### This question
+Dead zone. The great trap is (B): that is the first input from **zero** that is noticed.
+
+```remember
+**"No response at all": dead zone.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -12273,35 +12325,31 @@ $0.5/5 = 0.1$ kN/m²
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A voltmeter reads 101.5 V when the true voltage is 100 V. The static error and the static correction are respectively', 'A voltmeter reads 101.5 V when the true voltage is 100 V. The static error and the static correction are respectively
-', '**Idea used:** error = measured − true; correction = true − measured (see *Measurement basics: accuracy, precision, sensitivity → Static characteristics: the words you must know*).
+', '**Answer: (C) +1.5 V and −1.5 V.**
 
-```example Working
-:::given measured $\given{101.5}$ V, true $\given{100}$ V
-:::find error and correction
-:::step Error.
-$101.5 - 100 = +1.5$ V
-:::step Correction.
-$100 - 101.5 = -1.5$ V
-:::answer $\ans{+1.5\ \text{V and}\ -1.5\ \text{V}}$
+### The idea
+Error: shown minus true. Correction: what must be added to be right.
+
+### This question
+Shows 1.5 too much; take 1.5 off. The great trap is (B): exchanged.
+
+```remember
+**Correction = −error.**
 ```
-
-**Answer: (C).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-006', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A voltmeter reads 101.5 V when the true voltage is 100 V. The static error and the static correction are respectively'), stem_md = 'A voltmeter reads 101.5 V when the true voltage is 100 V. The static error and the static correction are respectively
-', solution_md = '**Idea used:** error = measured − true; correction = true − measured (see *Measurement basics: accuracy, precision, sensitivity → Static characteristics: the words you must know*).
+', solution_md = '**Answer: (C) +1.5 V and −1.5 V.**
 
-```example Working
-:::given measured $\given{101.5}$ V, true $\given{100}$ V
-:::find error and correction
-:::step Error.
-$101.5 - 100 = +1.5$ V
-:::step Correction.
-$100 - 101.5 = -1.5$ V
-:::answer $\ans{+1.5\ \text{V and}\ -1.5\ \text{V}}$
+### The idea
+Error: shown minus true. Correction: what must be added to be right.
+
+### This question
+Shows 1.5 too much; take 1.5 off. The great trap is (B): exchanged.
+
+```remember
+**Correction = −error.**
 ```
-
-**Answer: (C).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -12327,15 +12375,31 @@ $100 - 101.5 = -1.5$ V
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The error caused by reading a pointer from a slant (parallax) is removed by', 'The error caused by reading a pointer from a slant (parallax) is removed by
-', '**Idea used:** parallax is an observational (systematic) error (see *Errors, limiting error and combination of errors → Types of error*). When the pointer hides its own image in the mirror, the eye is straight above it.
+', '**Answer: (B) a mirror placed behind the pointer along the scale.**
 
-**Answer: (B).**
+### The idea
+If the pointer hides its own image, you look straight on.
+
+### This question
+Mirror. The great trap is (A): if you always look from the same side, the mean is wrong too.
+
+```remember
+**Parallax: look so that image and pointer are one.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-007', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The error caused by reading a pointer from a slant (parallax) is removed by'), stem_md = 'The error caused by reading a pointer from a slant (parallax) is removed by
-', solution_md = '**Idea used:** parallax is an observational (systematic) error (see *Errors, limiting error and combination of errors → Types of error*). When the pointer hides its own image in the mirror, the eye is straight above it.
+', solution_md = '**Answer: (B) a mirror placed behind the pointer along the scale.**
 
-**Answer: (B).**
+### The idea
+If the pointer hides its own image, you look straight on.
+
+### This question
+Mirror. The great trap is (A): if you always look from the same side, the mean is wrong too.
+
+```remember
+**Parallax: look so that image and pointer are one.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -12361,39 +12425,31 @@ $100 - 101.5 = -1.5$ V
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 0–200 V voltmeter has a guaranteed accuracy of ±1 % of full scale. When it reads 50 V, the limiting error is', 'A 0–200 V voltmeter has a guaranteed accuracy of ±1 % of full scale. When it reads 50 V, the limiting error is
-', '**Idea used:** the error in volts is fixed by the full scale (see *Errors, limiting error and combination of errors → Guaranteed accuracy and limiting error*).
+', '**Answer: (C) ±4 %.**
 
-```example Working
-:::given range $\given{200}$ V, $\given{1\%}$ FS, reading $\given{50}$ V
-:::find % error at 50 V
-:::step Error in volts.
-$0.01 \times 200 = 2$ V
-:::step As % of 50 V.
-$2/50 \times 100 = 4\%$
-:::answer $\ans{\pm 4\%}$
+### The idea
+The promise is for the full scale: ±2 V anywhere.
+
+### This question
+2 of 50: 4%. The great trap is (A).
+
+```remember
+**Read in the upper part of the scale.**
 ```
-
-At a quarter of the scale the percentage error is four times the stated 1 %.
-
-**Answer: (C).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-008', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 0–200 V voltmeter has a guaranteed accuracy of ±1 % of full scale. When it reads 50 V, the limiting error is'), stem_md = 'A 0–200 V voltmeter has a guaranteed accuracy of ±1 % of full scale. When it reads 50 V, the limiting error is
-', solution_md = '**Idea used:** the error in volts is fixed by the full scale (see *Errors, limiting error and combination of errors → Guaranteed accuracy and limiting error*).
+', solution_md = '**Answer: (C) ±4 %.**
 
-```example Working
-:::given range $\given{200}$ V, $\given{1\%}$ FS, reading $\given{50}$ V
-:::find % error at 50 V
-:::step Error in volts.
-$0.01 \times 200 = 2$ V
-:::step As % of 50 V.
-$2/50 \times 100 = 4\%$
-:::answer $\ans{\pm 4\%}$
+### The idea
+The promise is for the full scale: ±2 V anywhere.
+
+### This question
+2 of 50: 4%. The great trap is (A).
+
+```remember
+**Read in the upper part of the scale.**
 ```
-
-At a quarter of the scale the percentage error is four times the stated 1 %.
-
-**Answer: (C).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -12419,35 +12475,31 @@ At a quarter of the scale the percentage error is four times the stated 1 %.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Power is found from $P = I^2R$. The current is measured with an error of ±1 % and the resistance is known to ±0.5 %. The maximum error in $P$ is', 'Power is found from $P = I^2R$. The current is measured with an error of ±1 % and the resistance is known to ±0.5 %. The maximum error in $P$ is
-', '**Idea used:** a power $n$ multiplies the % error by $n$; in a product the % errors add (see *Errors, limiting error and combination of errors → How errors combine (limiting errors)*).
+', '**Answer: (C) ±2.5 %.**
 
-```example Working
-:::given $I$: $\given{1\%}$, $R$: $\given{0.5\%}$
-:::find % error of $I^2R$
-:::step $I^2$.
-$2 \times 1\% = 2\%$
-:::step Add $R$''s error.
-$2\% + 0.5\% = 2.5\%$
-:::answer $\ans{\pm 2.5\%}$
+### The idea
+Squared: twice the percentage. Then add.
+
+### This question
+$2\cdot1+0.5$. The great trap is (A): the square overlooked.
+
+```remember
+**Power n: n times the error.**
 ```
-
-**Answer: (C).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'me1-p-009', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Power is found from $P = I^2R$. The current is measured with an error of ±1 % and the resistance is known to ±0.5 %. The maximum error in $P$ is'), stem_md = 'Power is found from $P = I^2R$. The current is measured with an error of ±1 % and the resistance is known to ±0.5 %. The maximum error in $P$ is
-', solution_md = '**Idea used:** a power $n$ multiplies the % error by $n$; in a product the % errors add (see *Errors, limiting error and combination of errors → How errors combine (limiting errors)*).
+', solution_md = '**Answer: (C) ±2.5 %.**
 
-```example Working
-:::given $I$: $\given{1\%}$, $R$: $\given{0.5\%}$
-:::find % error of $I^2R$
-:::step $I^2$.
-$2 \times 1\% = 2\%$
-:::step Add $R$''s error.
-$2\% + 0.5\% = 2.5\%$
-:::answer $\ans{\pm 2.5\%}$
+### The idea
+Squared: twice the percentage. Then add.
+
+### This question
+$2\cdot1+0.5$. The great trap is (A): the square overlooked.
+
+```remember
+**Power n: n times the error.**
 ```
-
-**Answer: (C).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'me1-p-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -12473,39 +12525,31 @@ $2\% + 0.5\% = 2.5\%$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Two resistors $R1 = 100 \pm 2\ \Omega$ and $R2 = 50 \pm 1\ \Omega$ are connected in series. The total resistance is', 'Two resistors $R_1 = 100 \pm 2\ \Omega$ and $R_2 = 50 \pm 1\ \Omega$ are connected in series. The total resistance is
-', '**Idea used:** for a sum, add the errors in units (see *Errors, limiting error and combination of errors → How errors combine (limiting errors)*).
+', '**Answer: (A) 150 ± 3 Ω.**
 
-```example Working
-:::given $\given{100 \pm 2}$ and $\given{50 \pm 1}$ Ω
-:::find series value
-:::step Sum.
-$100 + 50 = 150\ \Omega$
-:::step Errors add.
-$2 + 1 = 3\ \Omega$
-:::answer $\ans{150 \pm 3\ \Omega\ (\pm 2\%)}$
+### The idea
+In a sum, add the errors in ohms.
+
+### This question
+$2+1 = 3$. The great trap is (B): subtracted.
+
+```remember
+**Sum: units. Product: percent.**
 ```
-
-Both had 2 %, so the series value has 2 % too.
-
-**Answer: (A).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two resistors $R1 = 100 \pm 2\ \Omega$ and $R2 = 50 \pm 1\ \Omega$ are connected in series. The total resistance is'), stem_md = 'Two resistors $R_1 = 100 \pm 2\ \Omega$ and $R_2 = 50 \pm 1\ \Omega$ are connected in series. The total resistance is
-', solution_md = '**Idea used:** for a sum, add the errors in units (see *Errors, limiting error and combination of errors → How errors combine (limiting errors)*).
+', solution_md = '**Answer: (A) 150 ± 3 Ω.**
 
-```example Working
-:::given $\given{100 \pm 2}$ and $\given{50 \pm 1}$ Ω
-:::find series value
-:::step Sum.
-$100 + 50 = 150\ \Omega$
-:::step Errors add.
-$2 + 1 = 3\ \Omega$
-:::answer $\ans{150 \pm 3\ \Omega\ (\pm 2\%)}$
+### The idea
+In a sum, add the errors in ohms.
+
+### This question
+$2+1 = 3$. The great trap is (B): subtracted.
+
+```remember
+**Sum: units. Product: percent.**
 ```
-
-Both had 2 %, so the series value has 2 % too.
-
-**Answer: (A).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -12531,43 +12575,31 @@ Both had 2 %, so the series value has 2 % too.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Two voltages are measured as $V1 = 100 \pm 1$ V and $V2 = 80 \pm 1$ V. The percentage limiting error in $V1 - V2$ is', 'Two voltages are measured as $V_1 = 100 \pm 1$ V and $V_2 = 80 \pm 1$ V. The percentage limiting error in $V_1 - V_2$ is
-', '**Idea used:** for a difference the errors still **add** in units (see *Errors, limiting error and combination of errors → How errors combine (limiting errors)*).
+', '**Answer: (D) ±10 %.**
 
-```example Working
-:::given $\given{100 \pm 1}$ V and $\given{80 \pm 1}$ V
-:::find % error of the difference
-:::step Difference.
-$100 - 80 = 20$ V
-:::step Errors add.
-$1 + 1 = 2$ V
-:::step As % of 20 V.
-$2/20 \times 100 = 10\%$
-:::answer $\ans{\pm 10\%}$
+### The idea
+In the worst case one is too high and the other too low: errors add, though the values subtract.
+
+### This question
+2 V in 20 V. The great trap is (B).
+
+```remember
+**Avoid the difference of two near values.**
 ```
-
-Subtracting two nearly equal readings gives a large percentage error: avoid such methods.
-
-**Answer: (D).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'me1-p-011', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two voltages are measured as $V1 = 100 \pm 1$ V and $V2 = 80 \pm 1$ V. The percentage limiting error in $V1 - V2$ is'), stem_md = 'Two voltages are measured as $V_1 = 100 \pm 1$ V and $V_2 = 80 \pm 1$ V. The percentage limiting error in $V_1 - V_2$ is
-', solution_md = '**Idea used:** for a difference the errors still **add** in units (see *Errors, limiting error and combination of errors → How errors combine (limiting errors)*).
+', solution_md = '**Answer: (D) ±10 %.**
 
-```example Working
-:::given $\given{100 \pm 1}$ V and $\given{80 \pm 1}$ V
-:::find % error of the difference
-:::step Difference.
-$100 - 80 = 20$ V
-:::step Errors add.
-$1 + 1 = 2$ V
-:::step As % of 20 V.
-$2/20 \times 100 = 10\%$
-:::answer $\ans{\pm 10\%}$
+### The idea
+In the worst case one is too high and the other too low: errors add, though the values subtract.
+
+### This question
+2 V in 20 V. The great trap is (B).
+
+```remember
+**Avoid the difference of two near values.**
 ```
-
-Subtracting two nearly equal readings gives a large percentage error: avoid such methods.
-
-**Answer: (D).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'me1-p-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -12593,15 +12625,31 @@ Subtracting two nearly equal readings gives a large percentage error: avoid such
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The probable error of a set of readings with standard deviation $\sigma$ is', 'The probable error of a set of readings with standard deviation $\sigma$ is
-', '**Idea used:** see *Errors, limiting error and combination of errors → Statistics of random errors*. Half of the readings lie within ±0.6745σ of the mean. $\sigma^2$ is the variance.
+', '**Answer: (A) $0.6745\,\sigma$.**
 
-**Answer: (A).**
+### The idea
+Half of all readings lie within it: "fifty-fifty".
+
+### This question
+0.6745σ. The great trap is (B): variance.
+
+```remember
+**50%: 0.67σ. 68%: σ. 95%: 2σ.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-012', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The probable error of a set of readings with standard deviation $\sigma$ is'), stem_md = 'The probable error of a set of readings with standard deviation $\sigma$ is
-', solution_md = '**Idea used:** see *Errors, limiting error and combination of errors → Statistics of random errors*. Half of the readings lie within ±0.6745σ of the mean. $\sigma^2$ is the variance.
+', solution_md = '**Answer: (A) $0.6745\,\sigma$.**
 
-**Answer: (A).**
+### The idea
+Half of all readings lie within it: "fifty-fifty".
+
+### This question
+0.6745σ. The great trap is (B): variance.
+
+```remember
+**50%: 0.67σ. 68%: σ. 95%: 2σ.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -12627,15 +12675,31 @@ Subtracting two nearly equal readings gives a large percentage error: avoid such
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Random errors in a measurement can be reduced by', 'Random errors in a measurement can be reduced by
-', '**Idea used:** see *Errors, limiting error and combination of errors → Types of error*. Random errors have no known cause; only statistics (averaging many readings) reduces them. (A), (B), (D) cure systematic errors.
+', '**Answer: (C) taking a large number of readings and using their mean.**
 
-**Answer: (C).**
+### The idea
+Chance goes up as often as down: in the mean it cancels.
+
+### This question
+Many readings. The great trap is (A): that cures steady errors.
+
+```remember
+**n readings: error ÷ √n.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-013', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Random errors in a measurement can be reduced by'), stem_md = 'Random errors in a measurement can be reduced by
-', solution_md = '**Idea used:** see *Errors, limiting error and combination of errors → Types of error*. Random errors have no known cause; only statistics (averaging many readings) reduces them. (A), (B), (D) cure systematic errors.
+', solution_md = '**Answer: (C) taking a large number of readings and using their mean.**
 
-**Answer: (C).**
+### The idea
+Chance goes up as often as down: in the mean it cancels.
+
+### This question
+Many readings. The great trap is (A): that cures steady errors.
+
+```remember
+**n readings: error ÷ √n.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -12661,19 +12725,35 @@ Subtracting two nearly equal readings gives a large percentage error: avoid such
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which one of the following statements is correct? Spiral springs are used in instruments to', 'Which one of the following statements is correct? Spiral springs are used in instruments to
-', '**Idea used:** see *Indicating instruments: the three torques → Controlling torque: spring control and gravity control*. In moving-coil meters the two hair springs do both jobs; (A) is only half the answer.
+', '**Answer: (C) lead the current to moving coil as well as to provide the controlling torque.**
+
+### The idea
+The coil turns, so its wires must bend: the hair springs do it on the side.
+
+### This question
+Both jobs. The great trap is (A): only half.
+
+```remember
+**Two springs, wound opposite ways: heat cancels.**
+```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q14, word for word.
-
-**Answer: (C).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-014', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following statements is correct? Spiral springs are used in instruments to'), stem_md = 'Which one of the following statements is correct? Spiral springs are used in instruments to
-', solution_md = '**Idea used:** see *Indicating instruments: the three torques → Controlling torque: spring control and gravity control*. In moving-coil meters the two hair springs do both jobs; (A) is only half the answer.
+', solution_md = '**Answer: (C) lead the current to moving coil as well as to provide the controlling torque.**
+
+### The idea
+The coil turns, so its wires must bend: the hair springs do it on the side.
+
+### This question
+Both jobs. The great trap is (A): only half.
+
+```remember
+**Two springs, wound opposite ways: heat cancels.**
+```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q14, word for word.
-
-**Answer: (C).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-014', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -12699,19 +12779,35 @@ Subtracting two nearly equal readings gives a large percentage error: avoid such
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Dynamometer-type moving coil instruments are provided with', 'Dynamometer-type moving coil instruments are provided with
-', '**Idea used:** the dynamometer''s own field is weak, so a damping magnet would upset it; air-friction (pneumatic) damping is used (see *Indicating instruments: the three torques → Damping torque*).
+', '**Answer: (B) pneumatic damping.**
+
+### The idea
+Its own field is weak. A strong brake magnet would spoil it. So a vane moves in an air box.
+
+### This question
+Air. The great trap is (A): for PMMC.
+
+```remember
+**Weak field: air. PMMC: eddy.**
+```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q28, word for word.
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-015', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Dynamometer-type moving coil instruments are provided with'), stem_md = 'Dynamometer-type moving coil instruments are provided with
-', solution_md = '**Idea used:** the dynamometer''s own field is weak, so a damping magnet would upset it; air-friction (pneumatic) damping is used (see *Indicating instruments: the three torques → Damping torque*).
+', solution_md = '**Answer: (B) pneumatic damping.**
+
+### The idea
+Its own field is weak. A strong brake magnet would spoil it. So a vane moves in an air box.
+
+### This question
+Air. The great trap is (A): for PMMC.
+
+```remember
+**Weak field: air. PMMC: eddy.**
+```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q28, word for word.
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-015', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -12737,15 +12833,31 @@ Subtracting two nearly equal readings gives a large percentage error: avoid such
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In an indicating instrument, the damping torque', 'In an indicating instrument, the damping torque
-', '**Idea used:** damping torque depends on speed (see *Indicating instruments: the three torques → The three torques of an indicating instrument*). At rest it is zero, so the final reading is set only by $T_d = T_c$. (B) describes the controlling torque.
+', '**Answer: (A) acts only while the moving system is in motion.**
 
-**Answer: (A).**
+### The idea
+Like air against your hand: only when you move it.
+
+### This question
+Option (A). The great trap is (D): the final place is set by deflecting = controlling.
+
+```remember
+**At rest: no damping torque.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-016', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In an indicating instrument, the damping torque'), stem_md = 'In an indicating instrument, the damping torque
-', solution_md = '**Idea used:** damping torque depends on speed (see *Indicating instruments: the three torques → The three torques of an indicating instrument*). At rest it is zero, so the final reading is set only by $T_d = T_c$. (B) describes the controlling torque.
+', solution_md = '**Answer: (A) acts only while the moving system is in motion.**
 
-**Answer: (A).**
+### The idea
+Like air against your hand: only when you move it.
+
+### This question
+Option (A). The great trap is (D): the final place is set by deflecting = controlling.
+
+```remember
+**At rest: no damping torque.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -12771,15 +12883,31 @@ Subtracting two nearly equal readings gives a large percentage error: avoid such
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Eddy-current damping is used in', 'Eddy-current damping is used in
-', '**Idea used:** see *Indicating instruments: the three torques → Damping torque*. The PMMC coil''s aluminium former moves in the permanent magnet''s strong field; the eddy currents in it damp the motion. MI and dynamometer meters use air friction.
+', '**Answer: (C) PMMC instruments.**
 
-**Answer: (C).**
+### The idea
+The coil sits on an aluminium frame in a strong field: moving it makes currents that brake.
+
+### This question
+PMMC. The great traps (A), (B): air.
+
+```remember
+**The strong magnet is there already.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-017', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Eddy-current damping is used in'), stem_md = 'Eddy-current damping is used in
-', solution_md = '**Idea used:** see *Indicating instruments: the three torques → Damping torque*. The PMMC coil''s aluminium former moves in the permanent magnet''s strong field; the eddy currents in it damp the motion. MI and dynamometer meters use air friction.
+', solution_md = '**Answer: (C) PMMC instruments.**
 
-**Answer: (C).**
+### The idea
+The coil sits on an aluminium frame in a strong field: moving it makes currents that brake.
+
+### This question
+PMMC. The great traps (A), (B): air.
+
+```remember
+**The strong magnet is there already.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-017', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -12805,15 +12933,31 @@ Subtracting two nearly equal readings gives a large percentage error: avoid such
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A gravity-controlled instrument', 'A gravity-controlled instrument
-', '**Idea used:** the control weight works only under gravity; $T_c \propto \sin\theta$ (see *Indicating instruments: the three torques → Controlling torque: spring control and gravity control*). So the scale is cramped, not uniform, and the meter is used vertically (switchboards), not as a portable meter.
+', '**Answer: (B) must be used in a vertical position.**
 
-**Answer: (B).**
+### The idea
+A small weight pulls the pointer back, and weights only pull down.
+
+### This question
+Upright. The great trap is (D): with sin θ, so the scale is not even.
+
+```remember
+**Spring: θ. Gravity: sin θ.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-018', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A gravity-controlled instrument'), stem_md = 'A gravity-controlled instrument
-', solution_md = '**Idea used:** the control weight works only under gravity; $T_c \propto \sin\theta$ (see *Indicating instruments: the three torques → Controlling torque: spring control and gravity control*). So the scale is cramped, not uniform, and the meter is used vertically (switchboards), not as a portable meter.
+', solution_md = '**Answer: (B) must be used in a vertical position.**
 
-**Answer: (B).**
+### The idea
+A small weight pulls the pointer back, and weights only pull down.
+
+### This question
+Upright. The great trap is (D): with sin θ, so the scale is not even.
+
+```remember
+**Spring: θ. Gravity: sin θ.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -12839,15 +12983,31 @@ Subtracting two nearly equal readings gives a large percentage error: avoid such
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A household energy meter is an example of', 'A household energy meter is an example of
-', '**Idea used:** see *Indicating instruments: the three torques → Kinds of instruments*. It adds up (integrates) power over time and shows kWh.
+', '**Answer: (C) an integrating instrument.**
 
-**Answer: (C).**
+### The idea
+It adds up, day after day.
+
+### This question
+Integrating. The great trap is (B): recording draws a curve.
+
+```remember
+**Shows: now. Records: curve. Integrates: total.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-019', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A household energy meter is an example of'), stem_md = 'A household energy meter is an example of
-', solution_md = '**Idea used:** see *Indicating instruments: the three torques → Kinds of instruments*. It adds up (integrates) power over time and shows kWh.
+', solution_md = '**Answer: (C) an integrating instrument.**
 
-**Answer: (C).**
+### The idea
+It adds up, day after day.
+
+### This question
+Integrating. The great trap is (B): recording draws a curve.
+
+```remember
+**Shows: now. Records: curve. Integrates: total.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-019', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -12873,25 +13033,35 @@ Subtracting two nearly equal readings gives a large percentage error: avoid such
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A PMMC ammeter of (0–10) A range is used to measure a current of 4 A. While measuring, it is observed that the pointer is fixed at the maximum scale when...', 'A PMMC ammeter of (0–10) A range is used to measure a current of 4 A. While measuring, it is observed that the pointer is fixed at the maximum scale when the meter is connected. The possible reason could be that the
-', '**Idea used:** the pointer settles where $T_d = T_c$ (see *Indicating instruments: the three torques → Controlling torque: spring control and gravity control*, the watch-out).
+', '**Answer: (C) control spring of the instrument is faulty.**
 
-- With almost no controlling torque, even 4 A pushes the pointer to the stop: a **faulty control spring**.
-- On ac a PMMC would read **zero** (B); a shorted coil carries no current and reads zero (D); the deflecting torque for 4 A is fixed by the design, not "very high" (A).
+### The idea
+What holds the pointer back? The spring. Without it even a little current drives it to the end.
+
+### This question
+Option (C). The great trap is (B): AC would leave it at 0.
+
+```remember
+**No spring: full scale, and no return to 0.**
+```
 
 **Asked before (APSC):** APSC Range Forest Officer (Electrical Engineering) paper RF/ELCENG-26 Q16, word for word.
-
-**Answer: (C).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'me1-p-020', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A PMMC ammeter of (0–10) A range is used to measure a current of 4 A. While measuring, it is observed that the pointer is fixed at the maximum scale when...'), stem_md = 'A PMMC ammeter of (0–10) A range is used to measure a current of 4 A. While measuring, it is observed that the pointer is fixed at the maximum scale when the meter is connected. The possible reason could be that the
-', solution_md = '**Idea used:** the pointer settles where $T_d = T_c$ (see *Indicating instruments: the three torques → Controlling torque: spring control and gravity control*, the watch-out).
+', solution_md = '**Answer: (C) control spring of the instrument is faulty.**
 
-- With almost no controlling torque, even 4 A pushes the pointer to the stop: a **faulty control spring**.
-- On ac a PMMC would read **zero** (B); a shorted coil carries no current and reads zero (D); the deflecting torque for 4 A is fixed by the design, not "very high" (A).
+### The idea
+What holds the pointer back? The spring. Without it even a little current drives it to the end.
+
+### This question
+Option (C). The great trap is (B): AC would leave it at 0.
+
+```remember
+**No spring: full scale, and no return to 0.**
+```
 
 **Asked before (APSC):** APSC Range Forest Officer (Electrical Engineering) paper RF/ELCENG-26 Q16, word for word.
-
-**Answer: (C).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'me1-p-020', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -12917,19 +13087,35 @@ Subtracting two nearly equal readings gives a large percentage error: avoid such
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The meter that is suitable for only direct current measurement is', 'The meter that is suitable for only direct current measurement is
-', '**Idea used:** $T_d \propto I$ in a PMMC meter, so it averages ac to zero (see *Dynamometer, thermocouple and electrostatic instruments → Which instrument for what*).
+', '**Answer: (B) permanent magnet type.**
+
+### The idea
+Its magnet never turns round. If the current does, the push turns too: with AC the mean is 0.
+
+### This question
+PMMC. The great trap is (C): there both fields turn: works on both.
+
+```remember
+**Only DC: PMMC. Only AC: induction.**
+```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q24, word for word.
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-021', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The meter that is suitable for only direct current measurement is'), stem_md = 'The meter that is suitable for only direct current measurement is
-', solution_md = '**Idea used:** $T_d \propto I$ in a PMMC meter, so it averages ac to zero (see *Dynamometer, thermocouple and electrostatic instruments → Which instrument for what*).
+', solution_md = '**Answer: (B) permanent magnet type.**
+
+### The idea
+Its magnet never turns round. If the current does, the push turns too: with AC the mean is 0.
+
+### This question
+PMMC. The great trap is (C): there both fields turn: works on both.
+
+```remember
+**Only DC: PMMC. Only AC: induction.**
+```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q24, word for word.
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-021', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -12955,19 +13141,35 @@ Subtracting two nearly equal readings gives a large percentage error: avoid such
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Moving-coil permanent magnet instruments can be used for the measurement of', 'Moving-coil permanent magnet instruments can be used for the measurement of
-', '**Idea used:** see *PMMC instrument and rectifier-type meters → Deflecting torque*. (D) is a trap: a PMMC meter does show the average of half-wave rectified current, but as an instrument it is classed as dc only.
+', '**Answer: (C) DC only.**
+
+### The idea
+With AC the pointer only trembles at 0.
+
+### This question
+DC. The great trap is (D): it does show a mean there, but the usual class is "DC only".
+
+```remember
+**With a rectifier it can serve for AC.**
+```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), AEGCL 2023 Q18, word for word.
-
-**Answer: (C).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-022', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Moving-coil permanent magnet instruments can be used for the measurement of'), stem_md = 'Moving-coil permanent magnet instruments can be used for the measurement of
-', solution_md = '**Idea used:** see *PMMC instrument and rectifier-type meters → Deflecting torque*. (D) is a trap: a PMMC meter does show the average of half-wave rectified current, but as an instrument it is classed as dc only.
+', solution_md = '**Answer: (C) DC only.**
+
+### The idea
+With AC the pointer only trembles at 0.
+
+### This question
+DC. The great trap is (D): it does show a mean there, but the usual class is "DC only".
+
+```remember
+**With a rectifier it can serve for AC.**
+```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), AEGCL 2023 Q18, word for word.
-
-**Answer: (C).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-022', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -12993,19 +13195,35 @@ Subtracting two nearly equal readings gives a large percentage error: avoid such
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The scale of a voltmeter is uniform. Its type is', 'The scale of a voltmeter is uniform. Its type is
-', '**Idea used:** only the PMMC meter has $\theta \propto I$ (see *PMMC instrument and rectifier-type meters → Deflecting torque*). Dynamometer and MI follow $I^2$.
+', '**Answer: (B) moving-coil permanent magnet.**
+
+### The idea
+Push in proportion to the current: even scale.
+
+### This question
+PMMC. The great trap is (A): there the square.
+
+```remember
+**Even: PMMC. Squeezed at the start: MI, dynamometer.**
+```
 
 **Asked before (APSC):** APSC UTO 2025 (paper TOU/LE/DAUH/25) Q39 and APSC JE (PHE) 2025 Q13, the same question (JE PHE 2025 Q33 asks "the instrument which has a linear scale", answer PMMC).
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-023', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The scale of a voltmeter is uniform. Its type is'), stem_md = 'The scale of a voltmeter is uniform. Its type is
-', solution_md = '**Idea used:** only the PMMC meter has $\theta \propto I$ (see *PMMC instrument and rectifier-type meters → Deflecting torque*). Dynamometer and MI follow $I^2$.
+', solution_md = '**Answer: (B) moving-coil permanent magnet.**
+
+### The idea
+Push in proportion to the current: even scale.
+
+### This question
+PMMC. The great trap is (A): there the square.
+
+```remember
+**Even: PMMC. Squeezed at the start: MI, dynamometer.**
+```
 
 **Asked before (APSC):** APSC UTO 2025 (paper TOU/LE/DAUH/25) Q39 and APSC JE (PHE) 2025 Q13, the same question (JE PHE 2025 Q33 asks "the instrument which has a linear scale", answer PMMC).
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-023', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -13031,23 +13249,35 @@ Subtracting two nearly equal readings gives a large percentage error: avoid such
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The current passing through a 10 Ω resistor is given by $i = 3 + 4\sqrt2\sin314t$ A. This current is measured by a PMMC meter. The measured value is', 'The current passing through a 10 Ω resistor is given by $i = 3 + 4\sqrt2\sin314t$ A. This current is measured by a PMMC meter. The measured value is
-', '**Idea used:** PMMC reads the average; the sine averages to zero (see *PMMC instrument and rectifier-type meters → What a PMMC meter reads*).
+', '**Answer: (A) 3 A.**
 
-The average is the dc part, 3 A. (B) is the rms, $\sqrt{9 + 16} = 5$ A, which a moving-iron meter would show.
+### The idea
+PMMC: the mean. The sine has none.
+
+### This question
+3. The great trap is (B): rms 5, on a moving iron meter.
+
+```remember
+**PMMC mean, MI rms.**
+```
 
 **Asked before (APSC):** APSC AE (PHE) 2024 (paper AE/PHE/EE/II/24) Q25, word for word.
-
-**Answer: (A).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-024', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The current passing through a 10 Ω resistor is given by $i = 3 + 4\sqrt2\sin314t$ A. This current is measured by a PMMC meter. The measured value is'), stem_md = 'The current passing through a 10 Ω resistor is given by $i = 3 + 4\sqrt2\sin314t$ A. This current is measured by a PMMC meter. The measured value is
-', solution_md = '**Idea used:** PMMC reads the average; the sine averages to zero (see *PMMC instrument and rectifier-type meters → What a PMMC meter reads*).
+', solution_md = '**Answer: (A) 3 A.**
 
-The average is the dc part, 3 A. (B) is the rms, $\sqrt{9 + 16} = 5$ A, which a moving-iron meter would show.
+### The idea
+PMMC: the mean. The sine has none.
+
+### This question
+3. The great trap is (B): rms 5, on a moving iron meter.
+
+```remember
+**PMMC mean, MI rms.**
+```
 
 **Asked before (APSC):** APSC AE (PHE) 2024 (paper AE/PHE/EE/II/24) Q25, word for word.
-
-**Answer: (A).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-024', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -13073,47 +13303,35 @@ The average is the dc part, 3 A. (B) is the rms, $\sqrt{9 + 16} = 5$ A, which a 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A rectifier-type ac voltmeter has a series resistance $Rs$, an ideal full-wave bridge rectifier and a PMMC milliammeter of internal resistance 100 Ω that...', 'A rectifier-type ac voltmeter has a series resistance $R_s$, an ideal full-wave bridge rectifier and a PMMC milliammeter of internal resistance 100 Ω that gives full-scale deflection at 1 mA dc. The value of $R_s$ for full-scale deflection with 100 V rms (sine) applied is about
-', '**Idea used:** with a full-wave rectifier the meter''s dc (average) current is $0.9V_{rms}/R_{total}$ (see *PMMC instrument and rectifier-type meters → Rectifier-type meters (PMMC on ac)*).
+', '**Answer: (B) 89.9 kΩ.**
 
-```example Working
-:::given $\given{V_{rms} = 100}$ V, $\given{I_{dc} = 1}$ mA, $\given{R_m = 100\ \Omega}$
-:::find $R_s$
-:::step Average of the full-wave rectified voltage.
-$0.9 \times 100 = 90$ V
-:::step Total resistance for 1 mA.
-$90/0.001 = 90\,000\ \Omega$
-:::step Subtract the meter.
-$90\,000 - 100 = 89\,900\ \Omega$
-:::answer $\ans{\approx 89.9\ \text{k}\Omega}$
+### The idea
+Behind a full bridge the meter sees the mean: 0.9 of the rms value.
+
+### This question
+$\dfrac{90}{1\,\text{mA}} = 90$ kΩ, less 0.1. The great trap is (C): 100 V taken.
+
+```remember
+**Full wave 0.9, half wave 0.45.**
 ```
 
-(C) forgets the rectifier (uses 100 V as if dc); (D) uses the peak 141 V; (A) uses the half-wave factor 0.637 × 100.
-
 **Asked before:** GATE EE 2003 Q79 is this circuit (the copy in our dump has misprinted options, so it is kept here as practice).
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'me1-p-025', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A rectifier-type ac voltmeter has a series resistance $Rs$, an ideal full-wave bridge rectifier and a PMMC milliammeter of internal resistance 100 Ω that...'), stem_md = 'A rectifier-type ac voltmeter has a series resistance $R_s$, an ideal full-wave bridge rectifier and a PMMC milliammeter of internal resistance 100 Ω that gives full-scale deflection at 1 mA dc. The value of $R_s$ for full-scale deflection with 100 V rms (sine) applied is about
-', solution_md = '**Idea used:** with a full-wave rectifier the meter''s dc (average) current is $0.9V_{rms}/R_{total}$ (see *PMMC instrument and rectifier-type meters → Rectifier-type meters (PMMC on ac)*).
+', solution_md = '**Answer: (B) 89.9 kΩ.**
 
-```example Working
-:::given $\given{V_{rms} = 100}$ V, $\given{I_{dc} = 1}$ mA, $\given{R_m = 100\ \Omega}$
-:::find $R_s$
-:::step Average of the full-wave rectified voltage.
-$0.9 \times 100 = 90$ V
-:::step Total resistance for 1 mA.
-$90/0.001 = 90\,000\ \Omega$
-:::step Subtract the meter.
-$90\,000 - 100 = 89\,900\ \Omega$
-:::answer $\ans{\approx 89.9\ \text{k}\Omega}$
+### The idea
+Behind a full bridge the meter sees the mean: 0.9 of the rms value.
+
+### This question
+$\dfrac{90}{1\,\text{mA}} = 90$ kΩ, less 0.1. The great trap is (C): 100 V taken.
+
+```remember
+**Full wave 0.9, half wave 0.45.**
 ```
 
-(C) forgets the rectifier (uses 100 V as if dc); (D) uses the peak 141 V; (A) uses the half-wave factor 0.637 × 100.
-
 **Asked before:** GATE EE 2003 Q79 is this circuit (the copy in our dump has misprinted options, so it is kept here as practice).
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'me1-p-025', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -13139,15 +13357,31 @@ $90\,000 - 100 = 89\,900\ \Omega$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The scale of a rectifier-type ac voltmeter is marked on the assumption that the waveform is sinusoidal, so that rms = average × 1.11. The figure 1.11 is the', 'The scale of a rectifier-type ac voltmeter is marked on the assumption that the waveform is sinusoidal, so that rms = average × 1.11. The figure 1.11 is the
-', '**Idea used:** form factor = rms/average = 1.11 for a sine; peak factor = peak/rms = 1.414 (see *PMMC instrument and rectifier-type meters → Rectifier-type meters (PMMC on ac)*). Their product, peak/average = 1.57, is (C).
+', '**Answer: (B) form factor of a sine wave.**
 
-**Answer: (B).**
+### The idea
+The meter feels the mean, but shows rms: so its scale is stretched by 1.11.
+
+### This question
+Form factor. The great trap is (A): 1.414.
+
+```remember
+**Form = rms/mean. Peak = peak/rms.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-026', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The scale of a rectifier-type ac voltmeter is marked on the assumption that the waveform is sinusoidal, so that rms = average × 1.11. The figure 1.11 is the'), stem_md = 'The scale of a rectifier-type ac voltmeter is marked on the assumption that the waveform is sinusoidal, so that rms = average × 1.11. The figure 1.11 is the
-', solution_md = '**Idea used:** form factor = rms/average = 1.11 for a sine; peak factor = peak/rms = 1.414 (see *PMMC instrument and rectifier-type meters → Rectifier-type meters (PMMC on ac)*). Their product, peak/average = 1.57, is (C).
+', solution_md = '**Answer: (B) form factor of a sine wave.**
 
-**Answer: (B).**
+### The idea
+The meter feels the mean, but shows rms: so its scale is stretched by 1.11.
+
+### This question
+Form factor. The great trap is (A): 1.414.
+
+```remember
+**Form = rms/mean. Peak = peak/rms.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-026', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -13173,43 +13407,31 @@ $90\,000 - 100 = 89\,900\ \Omega$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A PMMC coil has 50 turns and an area of 4 cm². It is in a radial field of 0.5 T and carries 10 mA. The deflecting torque is', 'A PMMC coil has 50 turns and an area of 4 cm². It is in a radial field of 0.5 T and carries 10 mA. The deflecting torque is
-', '**Idea used:** $T_d = NBIA$ (see *PMMC instrument and rectifier-type meters → Deflecting torque*).
+', '**Answer: (B) 100 μN m.**
 
-```example Working
-:::given $\given{N = 50}$, $\given{A = 4\ \text{cm}^2}$, $\given{B = 0.5}$ T, $\given{I = 0.01}$ A
-:::find $T_d$
-:::step Area in m² (1 cm² = $10^{-4}$ m²).
-$4 \times 10^{-4}\ \text{m}^2$
-:::step $N \times B$.
-$50 \times 0.5 = 25$
-:::step $\times I$.
-$25 \times 0.01 = 0.25$
-:::step $\times A$.
-$0.25 \times 4 \times 10^{-4} = 1 \times 10^{-4}$ N m
-:::answer $\ans{100\ \mu\text{N m}}$
+### The idea
+Turns × B × I × area.
+
+### This question
+$50\cdot0.5\cdot0.01\cdot4\cdot10^{-4} = 10^{-4}$. The great trap: cm².
+
+```remember
+**NBIA.**
 ```
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'me1-p-027', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A PMMC coil has 50 turns and an area of 4 cm². It is in a radial field of 0.5 T and carries 10 mA. The deflecting torque is'), stem_md = 'A PMMC coil has 50 turns and an area of 4 cm². It is in a radial field of 0.5 T and carries 10 mA. The deflecting torque is
-', solution_md = '**Idea used:** $T_d = NBIA$ (see *PMMC instrument and rectifier-type meters → Deflecting torque*).
+', solution_md = '**Answer: (B) 100 μN m.**
 
-```example Working
-:::given $\given{N = 50}$, $\given{A = 4\ \text{cm}^2}$, $\given{B = 0.5}$ T, $\given{I = 0.01}$ A
-:::find $T_d$
-:::step Area in m² (1 cm² = $10^{-4}$ m²).
-$4 \times 10^{-4}\ \text{m}^2$
-:::step $N \times B$.
-$50 \times 0.5 = 25$
-:::step $\times I$.
-$25 \times 0.01 = 0.25$
-:::step $\times A$.
-$0.25 \times 4 \times 10^{-4} = 1 \times 10^{-4}$ N m
-:::answer $\ans{100\ \mu\text{N m}}$
+### The idea
+Turns × B × I × area.
+
+### This question
+$50\cdot0.5\cdot0.01\cdot4\cdot10^{-4} = 10^{-4}$. The great trap: cm².
+
+```remember
+**NBIA.**
 ```
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'me1-p-027', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -13235,19 +13457,35 @@ $0.25 \times 4 \times 10^{-4} = 1 \times 10^{-4}$ N m
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The deflecting torque of a moving-iron instrument is', 'The deflecting torque of a moving-iron instrument is
-', '**Idea used:** torque = rate of change of the stored energy $\frac12LI^2$ with angle (see *Moving-iron instruments → Deflecting torque*).
+', '**Answer: (A) $\dfrac12I^2\dfrac{dL}{d\theta}$.**
+
+### The idea
+Energy is ½LI². How it grows with the angle is the torque.
+
+### This question
+Option (A). The great trap is (C): no half.
+
+```remember
+**I²: both directions the same, so AC and DC.**
+```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), AEGCL 2023 Q19, word for word.
-
-**Answer: (A).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-028', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The deflecting torque of a moving-iron instrument is'), stem_md = 'The deflecting torque of a moving-iron instrument is
-', solution_md = '**Idea used:** torque = rate of change of the stored energy $\frac12LI^2$ with angle (see *Moving-iron instruments → Deflecting torque*).
+', solution_md = '**Answer: (A) $\dfrac12I^2\dfrac{dL}{d\theta}$.**
+
+### The idea
+Energy is ½LI². How it grows with the angle is the torque.
+
+### This question
+Option (A). The great trap is (C): no half.
+
+```remember
+**I²: both directions the same, so AC and DC.**
+```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), AEGCL 2023 Q19, word for word.
-
-**Answer: (A).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-028', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -13273,43 +13511,35 @@ $0.25 \times 4 \times 10^{-4} = 1 \times 10^{-4}$ N m
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The current flowing in a circuit is $i(t) = 18 + 10\sin\omega t + 7\sin2\omega t$. A moving-iron ammeter is connected in the circuit to measure the current....', 'The current flowing in a circuit is $i(t) = 18 + 10\sin\omega t + 7\sin2\omega t$. A moving-iron ammeter is connected in the circuit to measure the current. The reading of the meter will be approximately
-', '**Idea used:** MI reads rms (see *Moving-iron instruments → Reading of an MI meter: rms*, Worked example 3, which uses this current).
+', '**Answer: (D) 20 A.**
 
-```example Working
-:::given $\given{18}$, peaks $\given{10}$ and $\given{7}$ A
-:::find rms
-:::step Mean square.
-$324 + 50 + 24.5 = 398.5$
-:::step Root ($20^2 = 400$).
-$\approx 19.96 \approx 20$ A
-:::answer $\ans{\approx 20\ \text{A}}$
+### The idea
+rms: square each part, halve the sines, add, root.
+
+### This question
+$324+50+24.5 = 398.5$ → 20. The great trap is (C): the mean, on a PMMC.
+
+```remember
+**√(DC² + ½ΣPeak²).**
 ```
 
-(C) is the PMMC reading; (B) adds the peaks.
-
 **Asked before (APSC):** APSC Junior Manager (Electrical), AEGCL 2023 Q17, word for word. The Range Forest Officer paper RF/ELCENG-26 Q21 asks the same current through a PMMC and an MI meter in series (answer: 18 A and 20 A).
-
-**Answer: (D).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'me1-p-029', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The current flowing in a circuit is $i(t) = 18 + 10\sin\omega t + 7\sin2\omega t$. A moving-iron ammeter is connected in the circuit to measure the current....'), stem_md = 'The current flowing in a circuit is $i(t) = 18 + 10\sin\omega t + 7\sin2\omega t$. A moving-iron ammeter is connected in the circuit to measure the current. The reading of the meter will be approximately
-', solution_md = '**Idea used:** MI reads rms (see *Moving-iron instruments → Reading of an MI meter: rms*, Worked example 3, which uses this current).
+', solution_md = '**Answer: (D) 20 A.**
 
-```example Working
-:::given $\given{18}$, peaks $\given{10}$ and $\given{7}$ A
-:::find rms
-:::step Mean square.
-$324 + 50 + 24.5 = 398.5$
-:::step Root ($20^2 = 400$).
-$\approx 19.96 \approx 20$ A
-:::answer $\ans{\approx 20\ \text{A}}$
+### The idea
+rms: square each part, halve the sines, add, root.
+
+### This question
+$324+50+24.5 = 398.5$ → 20. The great trap is (C): the mean, on a PMMC.
+
+```remember
+**√(DC² + ½ΣPeak²).**
 ```
 
-(C) is the PMMC reading; (B) adds the peaks.
-
 **Asked before (APSC):** APSC Junior Manager (Electrical), AEGCL 2023 Q17, word for word. The Range Forest Officer paper RF/ELCENG-26 Q21 asks the same current through a PMMC and an MI meter in series (answer: 18 A and 20 A).
-
-**Answer: (D).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'me1-p-029', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -13335,19 +13565,35 @@ $\approx 19.96 \approx 20$ A
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'If the current through the operating coil of a moving-iron instrument is doubled, the operating force becomes', 'If the current through the operating coil of a moving-iron instrument is doubled, the operating force becomes
-', '**Idea used:** force (torque) $\propto I^2$ (see *Moving-iron instruments → Deflecting torque*): $2^2 = 4$.
+', '**Answer: (B) four times.**
+
+### The idea
+The current makes the magnet **and** magnetises the iron: twice and twice.
+
+### This question
+4. The great trap is (A).
+
+```remember
+**MI: I².**
+```
 
 **Asked before (APSC):** APSC JE (PHE) 2025 Q23, word for word.
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-030', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If the current through the operating coil of a moving-iron instrument is doubled, the operating force becomes'), stem_md = 'If the current through the operating coil of a moving-iron instrument is doubled, the operating force becomes
-', solution_md = '**Idea used:** force (torque) $\propto I^2$ (see *Moving-iron instruments → Deflecting torque*): $2^2 = 4$.
+', solution_md = '**Answer: (B) four times.**
+
+### The idea
+The current makes the magnet **and** magnetises the iron: twice and twice.
+
+### This question
+4. The great trap is (A).
+
+```remember
+**MI: I².**
+```
 
 **Asked before (APSC):** APSC JE (PHE) 2025 Q23, word for word.
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-030', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -13373,47 +13619,35 @@ $\approx 19.96 \approx 20$ A
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A moving-iron instrument and a moving-coil instrument are connected in series with a resistive load. The load current is $i(t) = 8 + 6\sqrt2\cos(2\pi ft +...', 'A moving-iron instrument and a moving-coil instrument are connected in series with a resistive load. The load current is $i(t) = 8 + 6\sqrt2\cos(2\pi ft + 30°)$ A. The ammeter readings are respectively
-', '**Idea used:** MI reads rms, moving coil reads average (see *Moving-iron instruments → Reading of an MI meter: rms*).
+', '**Answer: (C) 10 A and 8 A.**
 
-```example Working
-:::given dc $\given{8}$ A, sine peak $\given{6\sqrt2}$ A (rms 6 A)
-:::find MI and MC readings
-:::step MI: $8^2 + 6^2$.
-$64 + 36 = 100$
-:::step Root.
-$10$ A
-:::step MC: the average.
-$8$ A
-:::answer $\ans{10\ \text{A and}\ 8\ \text{A}}$
+### The idea
+Moving iron: rms. Moving coil: mean.
+
+### This question
+$\sqrt{64+36} = 10$; 8. The great trap is (D): the order.
+
+```remember
+**6√2 is a peak: rms 6.**
 ```
 
-(D) swaps them. The order in the question is "moving-iron and moving-coil".
-
 **Asked before (APSC):** APSC JE (PHE) 2025 Q29, word for word.
-
-**Answer: (C).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'me1-p-031', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A moving-iron instrument and a moving-coil instrument are connected in series with a resistive load. The load current is $i(t) = 8 + 6\sqrt2\cos(2\pi ft +...'), stem_md = 'A moving-iron instrument and a moving-coil instrument are connected in series with a resistive load. The load current is $i(t) = 8 + 6\sqrt2\cos(2\pi ft + 30°)$ A. The ammeter readings are respectively
-', solution_md = '**Idea used:** MI reads rms, moving coil reads average (see *Moving-iron instruments → Reading of an MI meter: rms*).
+', solution_md = '**Answer: (C) 10 A and 8 A.**
 
-```example Working
-:::given dc $\given{8}$ A, sine peak $\given{6\sqrt2}$ A (rms 6 A)
-:::find MI and MC readings
-:::step MI: $8^2 + 6^2$.
-$64 + 36 = 100$
-:::step Root.
-$10$ A
-:::step MC: the average.
-$8$ A
-:::answer $\ans{10\ \text{A and}\ 8\ \text{A}}$
+### The idea
+Moving iron: rms. Moving coil: mean.
+
+### This question
+$\sqrt{64+36} = 10$; 8. The great trap is (D): the order.
+
+```remember
+**6√2 is a peak: rms 6.**
 ```
 
-(D) swaps them. The order in the question is "moving-iron and moving-coil".
-
 **Asked before (APSC):** APSC JE (PHE) 2025 Q29, word for word.
-
-**Answer: (C).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'me1-p-031', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -13439,47 +13673,35 @@ $8$ A
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A current of $0.5 + 0.3\sin\omega t - 0.2\sin2\omega t$ is passed through a moving coil and a moving iron ammeter which are in series. The reading of moving...', 'A current of $0.5 + 0.3\sin\omega t - 0.2\sin2\omega t$ is passed through a moving coil and a moving iron ammeter which are in series. The reading of moving coil and moving iron ammeter will be respectively
-', '**Idea used:** see *Moving-iron instruments → Reading of an MI meter: rms*.
+', '**Answer: (A) 0.5 A and 0.561 A.**
 
-```example Working
-:::given dc $\given{0.5}$, peaks $\given{0.3}$ and $\given{0.2}$ A
-:::find MC and MI readings
-:::step Moving coil: average.
-$0.5$ A
-:::step MI mean square.
-$0.25 + 0.09/2 + 0.04/2 = 0.25 + 0.045 + 0.02 = 0.315$
-:::step Root ($0.56^2 = 0.3136$).
-$\approx 0.561$ A
-:::answer $\ans{0.5\ \text{A and}\ 0.561\ \text{A}}$
+### The idea
+Coil: mean. Iron: rms.
+
+### This question
+$0.25+0.045+0.02 = 0.315$ → 0.561. The great trap is (C): the order.
+
+```remember
+**First read which meter is named first.**
 ```
 
-The minus sign of the second harmonic does not matter after squaring.
-
 **Asked before (APSC):** APSC EI/PED 2024 (paper EI/PED/24) Q40, word for word.
-
-**Answer: (A).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'me1-p-032', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A current of $0.5 + 0.3\sin\omega t - 0.2\sin2\omega t$ is passed through a moving coil and a moving iron ammeter which are in series. The reading of moving...'), stem_md = 'A current of $0.5 + 0.3\sin\omega t - 0.2\sin2\omega t$ is passed through a moving coil and a moving iron ammeter which are in series. The reading of moving coil and moving iron ammeter will be respectively
-', solution_md = '**Idea used:** see *Moving-iron instruments → Reading of an MI meter: rms*.
+', solution_md = '**Answer: (A) 0.5 A and 0.561 A.**
 
-```example Working
-:::given dc $\given{0.5}$, peaks $\given{0.3}$ and $\given{0.2}$ A
-:::find MC and MI readings
-:::step Moving coil: average.
-$0.5$ A
-:::step MI mean square.
-$0.25 + 0.09/2 + 0.04/2 = 0.25 + 0.045 + 0.02 = 0.315$
-:::step Root ($0.56^2 = 0.3136$).
-$\approx 0.561$ A
-:::answer $\ans{0.5\ \text{A and}\ 0.561\ \text{A}}$
+### The idea
+Coil: mean. Iron: rms.
+
+### This question
+$0.25+0.045+0.02 = 0.315$ → 0.561. The great trap is (C): the order.
+
+```remember
+**First read which meter is named first.**
 ```
 
-The minus sign of the second harmonic does not matter after squaring.
-
 **Asked before (APSC):** APSC EI/PED 2024 (paper EI/PED/24) Q40, word for word.
-
-**Answer: (A).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'me1-p-032', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -13505,15 +13727,31 @@ The minus sign of the second harmonic does not matter after squaring.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Moving-iron instruments use which type of damping?', 'Moving-iron instruments use which type of damping?
-', '**Idea used:** the MI field is weak; a permanent magnet for eddy damping would disturb it (see *Moving-iron instruments → The moving-iron (MI) instrument*).
+', '**Answer: (B) Air-friction damping.**
 
-**Answer: (B).**
+### The idea
+A brake magnet would disturb the weak field.
+
+### This question
+Air. The great trap is (A): PMMC.
+
+```remember
+**MI: air.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-033', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Moving-iron instruments use which type of damping?'), stem_md = 'Moving-iron instruments use which type of damping?
-', solution_md = '**Idea used:** the MI field is weak; a permanent magnet for eddy damping would disturb it (see *Moving-iron instruments → The moving-iron (MI) instrument*).
+', solution_md = '**Answer: (B) Air-friction damping.**
 
-**Answer: (B).**
+### The idea
+A brake magnet would disturb the weak field.
+
+### This question
+Air. The great trap is (A): PMMC.
+
+```remember
+**MI: air.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-033', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -13539,15 +13777,31 @@ The minus sign of the second harmonic does not matter after squaring.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'An electrostatic instrument is used mainly to measure', 'An electrostatic instrument is used mainly to measure
-', '**Idea used:** the force is between charged plates, so it measures voltage directly; on dc it draws no current (see *Dynamometer, thermocouple and electrostatic instruments → Electrostatic instruments*).
+', '**Answer: (B) high voltages.**
 
-**Answer: (B).**
+### The idea
+Charged plates pull each other. That pull is weak, so it needs kilovolts.
+
+### This question
+Option (B). The great trap is (A).
+
+```remember
+**On DC it draws no current at all.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-034', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'An electrostatic instrument is used mainly to measure'), stem_md = 'An electrostatic instrument is used mainly to measure
-', solution_md = '**Idea used:** the force is between charged plates, so it measures voltage directly; on dc it draws no current (see *Dynamometer, thermocouple and electrostatic instruments → Electrostatic instruments*).
+', solution_md = '**Answer: (B) high voltages.**
 
-**Answer: (B).**
+### The idea
+Charged plates pull each other. That pull is weak, so it needs kilovolts.
+
+### This question
+Option (B). The great trap is (A).
+
+```remember
+**On DC it draws no current at all.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-034', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -13573,15 +13827,31 @@ The minus sign of the second harmonic does not matter after squaring.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which instrument has the same calibration on dc and ac and is therefore used as a transfer instrument?', 'Which instrument has the same calibration on dc and ac and is therefore used as a transfer instrument?
-', '**Idea used:** no iron, both fields made by the current (see *Dynamometer, thermocouple and electrostatic instruments → Electrodynamometer (dynamometer) instrument*). PMMC is dc only, induction is ac only, a rectifier meter is correct only for sine waves.
+', '**Answer: (C) Electrodynamometer instrument.**
 
-**Answer: (C).**
+### The idea
+Coils without iron: DC and AC act alike. So set it with DC, then measure AC.
+
+### This question
+Option (C). The great trap is (A).
+
+```remember
+**Transfer from DC to AC: dynamometer (also thermocouple).**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-035', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which instrument has the same calibration on dc and ac and is therefore used as a transfer instrument?'), stem_md = 'Which instrument has the same calibration on dc and ac and is therefore used as a transfer instrument?
-', solution_md = '**Idea used:** no iron, both fields made by the current (see *Dynamometer, thermocouple and electrostatic instruments → Electrodynamometer (dynamometer) instrument*). PMMC is dc only, induction is ac only, a rectifier meter is correct only for sine waves.
+', solution_md = '**Answer: (C) Electrodynamometer instrument.**
 
-**Answer: (C).**
+### The idea
+Coils without iron: DC and AC act alike. So set it with DC, then measure AC.
+
+### This question
+Option (C). The great trap is (A).
+
+```remember
+**Transfer from DC to AC: dynamometer (also thermocouple).**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-035', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -13607,15 +13877,31 @@ The minus sign of the second harmonic does not matter after squaring.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Induction-type instruments can be used for', 'Induction-type instruments can be used for
-', '**Idea used:** eddy currents are induced only by a changing flux (see *Dynamometer, thermocouple and electrostatic instruments → Induction instruments*).
+', '**Answer: (B) ac only.**
 
-**Answer: (B).**
+### The idea
+Without change, no induction.
+
+### This question
+AC. The great trap is (C).
+
+```remember
+**The energy meter at home.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-036', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Induction-type instruments can be used for'), stem_md = 'Induction-type instruments can be used for
-', solution_md = '**Idea used:** eddy currents are induced only by a changing flux (see *Dynamometer, thermocouple and electrostatic instruments → Induction instruments*).
+', solution_md = '**Answer: (B) ac only.**
 
-**Answer: (B).**
+### The idea
+Without change, no induction.
+
+### This question
+AC. The great trap is (C).
+
+```remember
+**The energy meter at home.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-036', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -13641,19 +13927,31 @@ The minus sign of the second harmonic does not matter after squaring.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A square wave that is +10 V for half the period and −10 V for the other half is applied to a thermocouple-type voltmeter and to a PMMC voltmeter. Their...', 'A square wave that is +10 V for half the period and −10 V for the other half is applied to a thermocouple-type voltmeter and to a PMMC voltmeter. Their readings are respectively
-', '**Idea used:** thermocouple reads true rms; PMMC reads average (see *Dynamometer, thermocouple and electrostatic instruments → Thermal (thermocouple) instruments*).
+', '**Answer: (A) 10 V and 0 V.**
 
-$v^2 = 100$ all the time, so rms = 10 V. The average of +10 and −10 for equal times is 0. (B) uses the sine factor, which does not apply to a square wave.
+### The idea
+Heat does not ask for the direction: rms. The PMMC does: mean.
 
-**Answer: (A).**
+### This question
+10 and 0. The great trap is (B): the sine''s factor.
+
+```remember
+**Thermocouple: true rms.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'me1-p-037', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A square wave that is +10 V for half the period and −10 V for the other half is applied to a thermocouple-type voltmeter and to a PMMC voltmeter. Their...'), stem_md = 'A square wave that is +10 V for half the period and −10 V for the other half is applied to a thermocouple-type voltmeter and to a PMMC voltmeter. Their readings are respectively
-', solution_md = '**Idea used:** thermocouple reads true rms; PMMC reads average (see *Dynamometer, thermocouple and electrostatic instruments → Thermal (thermocouple) instruments*).
+', solution_md = '**Answer: (A) 10 V and 0 V.**
 
-$v^2 = 100$ all the time, so rms = 10 V. The average of +10 and −10 for equal times is 0. (B) uses the sine factor, which does not apply to a square wave.
+### The idea
+Heat does not ask for the direction: rms. The PMMC does: mean.
 
-**Answer: (A).**
+### This question
+10 and 0. The great trap is (B): the sine''s factor.
+
+```remember
+**Thermocouple: true rms.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'me1-p-037', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -13679,15 +13977,31 @@ $v^2 = 100$ all the time, so rms = 10 V. The average of +10 and −10 for equal 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A true-rms reading voltmeter is free from waveform errors because it', 'A true-rms reading voltmeter is free from waveform errors because it
-', '**Idea used:** heating $\propto$ mean of $v^2$ for any shape (see *Dynamometer, thermocouple and electrostatic instruments → Thermal (thermocouple) instruments*). (A) and (C) assume a sine wave.
+', '**Answer: (B) senses the heating effect of the signal through a thermocouple.**
 
-**Answer: (B).**
+### The idea
+rms **means** heating. So measure the heat.
+
+### This question
+Option (B). The great trap is (C): only for a sine.
+
+```remember
+**True rms: any shape.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-038', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A true-rms reading voltmeter is free from waveform errors because it'), stem_md = 'A true-rms reading voltmeter is free from waveform errors because it
-', solution_md = '**Idea used:** heating $\propto$ mean of $v^2$ for any shape (see *Dynamometer, thermocouple and electrostatic instruments → Thermal (thermocouple) instruments*). (A) and (C) assume a sine wave.
+', solution_md = '**Answer: (B) senses the heating effect of the signal through a thermocouple.**
 
-**Answer: (B).**
+### The idea
+rms **means** heating. So measure the heat.
+
+### This question
+Option (B). The great trap is (C): only for a sine.
+
+```remember
+**True rms: any shape.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-038', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -13713,19 +14027,35 @@ $v^2 = 100$ all the time, so rms = 10 V. The average of +10 and −10 for equal 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'To increase the range of a voltmeter', 'To increase the range of a voltmeter
-', '**Idea used:** the multiplier (see *Shunts, multipliers, ohms per volt and loading → Voltmeter: the multiplier*).
+', '**Answer: (D) a high resistance is connected in series.**
+
+### The idea
+It takes the voltage that is too much.
+
+### This question
+Option (D). The great trap is (B): ammeter.
+
+```remember
+**V: high, series. A: low, parallel.**
+```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q25, word for word.
-
-**Answer: (D).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-039', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'To increase the range of a voltmeter'), stem_md = 'To increase the range of a voltmeter
-', solution_md = '**Idea used:** the multiplier (see *Shunts, multipliers, ohms per volt and loading → Voltmeter: the multiplier*).
+', solution_md = '**Answer: (D) a high resistance is connected in series.**
+
+### The idea
+It takes the voltage that is too much.
+
+### This question
+Option (D). The great trap is (B): ammeter.
+
+```remember
+**V: high, series. A: low, parallel.**
+```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q25, word for word.
-
-**Answer: (D).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-039', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -13751,19 +14081,35 @@ $v^2 = 100$ all the time, so rms = 10 V. The average of +10 and −10 for equal 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The range of an ammeter is extended by connecting a', 'The range of an ammeter is extended by connecting a
-', '**Idea used:** the shunt (see *Shunts, multipliers, ohms per volt and loading → Ammeter: the shunt*).
+', '**Answer: (B) low resistance in parallel.**
+
+### The idea
+A side road for the current that is too much.
+
+### This question
+Option (B). The great trap is (C): voltmeter.
+
+```remember
+**Shunt.**
+```
 
 **Asked before (APSC):** APSC JE (PHE) 2025 Q14, word for word.
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-040', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The range of an ammeter is extended by connecting a'), stem_md = 'The range of an ammeter is extended by connecting a
-', solution_md = '**Idea used:** the shunt (see *Shunts, multipliers, ohms per volt and loading → Ammeter: the shunt*).
+', solution_md = '**Answer: (B) low resistance in parallel.**
+
+### The idea
+A side road for the current that is too much.
+
+### This question
+Option (B). The great trap is (C): voltmeter.
+
+```remember
+**Shunt.**
+```
 
 **Asked before (APSC):** APSC JE (PHE) 2025 Q14, word for word.
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-040', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -13789,39 +14135,35 @@ $v^2 = 100$ all the time, so rms = 10 V. The average of +10 and −10 for equal 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A moving-coil instrument gives a full-scale deflection of 10 mA, when the potential difference across its terminals is 100 mV. What is the value of the...', 'A moving-coil instrument gives a full-scale deflection of 10 mA, when the potential difference across its terminals is 100 mV. What is the value of the shunt resistance for full-scale deflection corresponding to 100 A?
-', '**Idea used:** the shunt has the meter''s full-scale voltage across it (see *Shunts, multipliers, ohms per volt and loading → Ammeter: the shunt*).
+', '**Answer: (B) 0.001 Ω.**
 
-```example Working
-:::given $\given{10}$ mA at $\given{100}$ mV; new range $\given{100}$ A
-:::find shunt
-:::step Shunt current.
-$100 - 0.01 = 99.99$ A
-:::step Shunt resistance.
-$0.1/99.99 \approx 0.001\ \Omega$
-:::answer $\ans{\approx 0.001\ \Omega}$
+### The idea
+Shunt and meter have the same voltage: 100 mV.
+
+### This question
+$\dfrac{0.1}{100}$. The great trap is (C): 10 A.
+
+```remember
+**The meter''s 10 mA may be forgotten here.**
 ```
 
 **Asked before (APSC):** APSC JE (PHE) 2025 Q26, word for word.
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'me1-p-041', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A moving-coil instrument gives a full-scale deflection of 10 mA, when the potential difference across its terminals is 100 mV. What is the value of the...'), stem_md = 'A moving-coil instrument gives a full-scale deflection of 10 mA, when the potential difference across its terminals is 100 mV. What is the value of the shunt resistance for full-scale deflection corresponding to 100 A?
-', solution_md = '**Idea used:** the shunt has the meter''s full-scale voltage across it (see *Shunts, multipliers, ohms per volt and loading → Ammeter: the shunt*).
+', solution_md = '**Answer: (B) 0.001 Ω.**
 
-```example Working
-:::given $\given{10}$ mA at $\given{100}$ mV; new range $\given{100}$ A
-:::find shunt
-:::step Shunt current.
-$100 - 0.01 = 99.99$ A
-:::step Shunt resistance.
-$0.1/99.99 \approx 0.001\ \Omega$
-:::answer $\ans{\approx 0.001\ \Omega}$
+### The idea
+Shunt and meter have the same voltage: 100 mV.
+
+### This question
+$\dfrac{0.1}{100}$. The great trap is (C): 10 A.
+
+```remember
+**The meter''s 10 mA may be forgotten here.**
 ```
 
 **Asked before (APSC):** APSC JE (PHE) 2025 Q26, word for word.
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'me1-p-041', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -13847,47 +14189,35 @@ $0.1/99.99 \approx 0.001\ \Omega$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Two ammeters are connected in parallel with the current scale of 10 A and 15 A, respectively and their corresponding resistances are 0.01 Ω and 0.005 Ω. The...', 'Two ammeters are connected in parallel with the current scale of 10 A and 15 A, respectively and their corresponding resistances are 0.01 Ω and 0.005 Ω. The maximum current of this combination will be
-', '**Idea used:** same voltage across both; the meter with the smaller full-scale voltage sets the limit (see *Shunts, multipliers, ohms per volt and loading → Ammeter: the shunt*, Worked example 3, which is this question).
+', '**Answer: (A) 22.5 A.**
 
-```example Working
-:::given 10 A/0.01 Ω and 15 A/0.005 Ω
-:::find maximum total
-:::step Full-scale voltages.
-$0.1$ V and $0.075$ V
-:::step At 0.075 V the first meter carries.
-$0.075/0.01 = 7.5$ A
-:::step Total.
-$7.5 + 15 = 22.5$ A
-:::answer $\ans{22.5\ \text{A}}$
+### The idea
+Same voltage. Which one is full first?
+
+### This question
+$0.1$ V against $0.075$ V: the second at 15 A. The first then has 7.5: 22.5. The great trap: 25 (the sum) or (B).
+
+```remember
+**The smaller full voltage is the limit.**
 ```
 
-(A sum of 25 A would push the second meter past full scale.)
-
 **Asked before (APSC):** APSC JE (PHE) 2025 Q27, word for word.
-
-**Answer: (A).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'me1-p-042', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two ammeters are connected in parallel with the current scale of 10 A and 15 A, respectively and their corresponding resistances are 0.01 Ω and 0.005 Ω. The...'), stem_md = 'Two ammeters are connected in parallel with the current scale of 10 A and 15 A, respectively and their corresponding resistances are 0.01 Ω and 0.005 Ω. The maximum current of this combination will be
-', solution_md = '**Idea used:** same voltage across both; the meter with the smaller full-scale voltage sets the limit (see *Shunts, multipliers, ohms per volt and loading → Ammeter: the shunt*, Worked example 3, which is this question).
+', solution_md = '**Answer: (A) 22.5 A.**
 
-```example Working
-:::given 10 A/0.01 Ω and 15 A/0.005 Ω
-:::find maximum total
-:::step Full-scale voltages.
-$0.1$ V and $0.075$ V
-:::step At 0.075 V the first meter carries.
-$0.075/0.01 = 7.5$ A
-:::step Total.
-$7.5 + 15 = 22.5$ A
-:::answer $\ans{22.5\ \text{A}}$
+### The idea
+Same voltage. Which one is full first?
+
+### This question
+$0.1$ V against $0.075$ V: the second at 15 A. The first then has 7.5: 22.5. The great trap: 25 (the sum) or (B).
+
+```remember
+**The smaller full voltage is the limit.**
 ```
 
-(A sum of 25 A would push the second meter past full scale.)
-
 **Asked before (APSC):** APSC JE (PHE) 2025 Q27, word for word.
-
-**Answer: (A).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'me1-p-042', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -13913,39 +14243,35 @@ $7.5 + 15 = 22.5$ A
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The full-scale deflection current of a meter is 1 mA and its internal resistance is 100 Ω. This meter is to have full deflection when 100 V is measured....', 'The full-scale deflection current of a meter is 1 mA and its internal resistance is 100 Ω. This meter is to have full deflection when 100 V is measured. What is the value of series resistor to be used?
-', '**Idea used:** $R_{se} = V/I_m - R_m$ (see *Shunts, multipliers, ohms per volt and loading → Voltmeter: the multiplier*).
+', '**Answer: (B) 99.90 kΩ.**
 
-```example Working
-:::given $\given{1}$ mA, $\given{100\ \Omega}$, $\given{100}$ V
-:::find $R_{se}$
-:::step Total.
-$100/0.001 = 100\,000\ \Omega$
-:::step Minus meter.
-$100\,000 - 100 = 99\,900\ \Omega$
-:::answer $\ans{99.9\ \text{k}\Omega}$
+### The idea
+At full scale 1 mA flows. For 100 V the whole way must be 100 kΩ, and the meter brings 100 Ω itself.
+
+### This question
+99.9 kΩ. The great trap is (A): the meter forgotten.
+
+```remember
+**V/I minus the meter.**
 ```
 
 **Asked before (APSC):** APSC EI/PED 2024 (paper EI/PED/24) Q43, word for word.
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-043', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The full-scale deflection current of a meter is 1 mA and its internal resistance is 100 Ω. This meter is to have full deflection when 100 V is measured....'), stem_md = 'The full-scale deflection current of a meter is 1 mA and its internal resistance is 100 Ω. This meter is to have full deflection when 100 V is measured. What is the value of series resistor to be used?
-', solution_md = '**Idea used:** $R_{se} = V/I_m - R_m$ (see *Shunts, multipliers, ohms per volt and loading → Voltmeter: the multiplier*).
+', solution_md = '**Answer: (B) 99.90 kΩ.**
 
-```example Working
-:::given $\given{1}$ mA, $\given{100\ \Omega}$, $\given{100}$ V
-:::find $R_{se}$
-:::step Total.
-$100/0.001 = 100\,000\ \Omega$
-:::step Minus meter.
-$100\,000 - 100 = 99\,900\ \Omega$
-:::answer $\ans{99.9\ \text{k}\Omega}$
+### The idea
+At full scale 1 mA flows. For 100 V the whole way must be 100 kΩ, and the meter brings 100 Ω itself.
+
+### This question
+99.9 kΩ. The great trap is (A): the meter forgotten.
+
+```remember
+**V/I minus the meter.**
 ```
 
 **Asked before (APSC):** APSC EI/PED 2024 (paper EI/PED/24) Q43, word for word.
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-043', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -13971,43 +14297,35 @@ $100\,000 - 100 = 99\,900\ \Omega$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'If two 500 V full-scale voltmeters $V1$ and $V2$ having resistances 200 kΩ/V and 250 kΩ/V, respectively, are connected in series to measure 900 V, then', 'If two 500 V full-scale voltmeters $V_1$ and $V_2$ having resistances 200 kΩ/V and 250 kΩ/V, respectively, are connected in series to measure 900 V, then
-', '**Idea used:** series meters share by resistance (see *Shunts, multipliers, ohms per volt and loading → Voltmeters in series*, Worked example 7, which is this question).
+', '**Answer: (B) $V_1$ reads 400 V and $V_2$ reads 500 V.**
 
-```example Working
-:::given $\given{200}$ and $\given{250}$ kΩ/V, $\given{500}$ V range, $\given{900}$ V
-:::find readings
-:::step Resistances.
-$100$ MΩ and $125$ MΩ
-:::step $V_1$.
-$900 \times 100/225 = 400$ V
-:::step $V_2$.
-$900 \times 125/225 = 500$ V
-:::answer $\ans{V_1 = 400\ \text{V},\ V_2 = 500\ \text{V}}$
+### The idea
+In series: same current. The one with more ohms gets more volts.
+
+### This question
+4 : 5 of 900. The great trap is (C): exchanged.
+
+```remember
+**Shares like the kΩ/V.**
 ```
 
 **Asked before (APSC):** APSC EI/PED 2024 (paper EI/PED/24) Q48, word for word.
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'me1-p-044', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If two 500 V full-scale voltmeters $V1$ and $V2$ having resistances 200 kΩ/V and 250 kΩ/V, respectively, are connected in series to measure 900 V, then'), stem_md = 'If two 500 V full-scale voltmeters $V_1$ and $V_2$ having resistances 200 kΩ/V and 250 kΩ/V, respectively, are connected in series to measure 900 V, then
-', solution_md = '**Idea used:** series meters share by resistance (see *Shunts, multipliers, ohms per volt and loading → Voltmeters in series*, Worked example 7, which is this question).
+', solution_md = '**Answer: (B) $V_1$ reads 400 V and $V_2$ reads 500 V.**
 
-```example Working
-:::given $\given{200}$ and $\given{250}$ kΩ/V, $\given{500}$ V range, $\given{900}$ V
-:::find readings
-:::step Resistances.
-$100$ MΩ and $125$ MΩ
-:::step $V_1$.
-$900 \times 100/225 = 400$ V
-:::step $V_2$.
-$900 \times 125/225 = 500$ V
-:::answer $\ans{V_1 = 400\ \text{V},\ V_2 = 500\ \text{V}}$
+### The idea
+In series: same current. The one with more ohms gets more volts.
+
+### This question
+4 : 5 of 900. The great trap is (C): exchanged.
+
+```remember
+**Shares like the kΩ/V.**
 ```
 
 **Asked before (APSC):** APSC EI/PED 2024 (paper EI/PED/24) Q48, word for word.
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'me1-p-044', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -14033,31 +14351,31 @@ $900 \times 125/225 = 500$ V
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The sensitivity of a voltmeter that uses a 50 μA full-scale movement is', 'The sensitivity of a voltmeter that uses a 50 μA full-scale movement is
-', '**Idea used:** Ω/V $= 1/I_{fs}$ (see *Shunts, multipliers, ohms per volt and loading → Sensitivity of a voltmeter: ohms per volt*).
+', '**Answer: (B) 20 kΩ/V.**
 
-```example Working
-:::given $\given{I_{fs} = 50 \times 10^{-6}}$ A
-:::find Ω/V
-:::step Reciprocal.
-$1/(50 \times 10^{-6}) = 10^6/50 = 20\,000$ Ω/V
-:::answer $\ans{20\ \text{k}\Omega/\text{V}}$
+### The idea
+How many ohms so that 1 V drives just the full current?
+
+### This question
+$\dfrac{1}{50\,\mu} = 20\,000$. The great trap: the power of ten.
+
+```remember
+**1 mA: 1 kΩ/V. 50 µA: 20.**
 ```
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-045', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The sensitivity of a voltmeter that uses a 50 μA full-scale movement is'), stem_md = 'The sensitivity of a voltmeter that uses a 50 μA full-scale movement is
-', solution_md = '**Idea used:** Ω/V $= 1/I_{fs}$ (see *Shunts, multipliers, ohms per volt and loading → Sensitivity of a voltmeter: ohms per volt*).
+', solution_md = '**Answer: (B) 20 kΩ/V.**
 
-```example Working
-:::given $\given{I_{fs} = 50 \times 10^{-6}}$ A
-:::find Ω/V
-:::step Reciprocal.
-$1/(50 \times 10^{-6}) = 10^6/50 = 20\,000$ Ω/V
-:::answer $\ans{20\ \text{k}\Omega/\text{V}}$
+### The idea
+How many ohms so that 1 V drives just the full current?
+
+### This question
+$\dfrac{1}{50\,\mu} = 20\,000$. The great trap: the power of ten.
+
+```remember
+**1 mA: 1 kΩ/V. 50 µA: 20.**
 ```
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-045', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -14083,39 +14401,31 @@ $1/(50 \times 10^{-6}) = 10^6/50 = 20\,000$ Ω/V
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Two 100 kΩ resistors are in series across a 100 V dc supply. A voltmeter of sensitivity 10 kΩ/V, set on its 50 V range, is connected across one resistor. It...', 'Two 100 kΩ resistors are in series across a 100 V dc supply. A voltmeter of sensitivity 10 kΩ/V, set on its 50 V range, is connected across one resistor. It reads about
-', '**Idea used:** loading (see *Shunts, multipliers, ohms per volt and loading → Loading effect of a voltmeter*, Worked example 8, which is this circuit).
+', '**Answer: (B) 45.5 V.**
 
-```example Working
-:::given $\given{100\ \text{k}\Omega}$ + $\given{100\ \text{k}\Omega}$ on $\given{100}$ V; meter $\given{10 \times 50 = 500\ \text{k}\Omega}$
-:::find reading
-:::step Meter ∥ lower resistor.
-$100 \times 500/600 = 83.3\ \text{k}\Omega$
-:::step Divider.
-$100 \times 83.3/183.3 \approx 45.5$ V
-:::answer $\ans{\approx 45.5\ \text{V}}$
+### The idea
+The meter (500 kΩ) lies beside the resistor and makes it smaller.
+
+### This question
+$100\parallel500 = 83.3$; $\dfrac{83.3}{183.3} = 45.5\%$. The great trap is (A).
+
+```remember
+**The meter must be far larger than what it measures.**
 ```
-
-(A) ignores loading; (D) would be the reading with a meter of only 100 kΩ.
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'me1-p-046', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two 100 kΩ resistors are in series across a 100 V dc supply. A voltmeter of sensitivity 10 kΩ/V, set on its 50 V range, is connected across one resistor. It...'), stem_md = 'Two 100 kΩ resistors are in series across a 100 V dc supply. A voltmeter of sensitivity 10 kΩ/V, set on its 50 V range, is connected across one resistor. It reads about
-', solution_md = '**Idea used:** loading (see *Shunts, multipliers, ohms per volt and loading → Loading effect of a voltmeter*, Worked example 8, which is this circuit).
+', solution_md = '**Answer: (B) 45.5 V.**
 
-```example Working
-:::given $\given{100\ \text{k}\Omega}$ + $\given{100\ \text{k}\Omega}$ on $\given{100}$ V; meter $\given{10 \times 50 = 500\ \text{k}\Omega}$
-:::find reading
-:::step Meter ∥ lower resistor.
-$100 \times 500/600 = 83.3\ \text{k}\Omega$
-:::step Divider.
-$100 \times 83.3/183.3 \approx 45.5$ V
-:::answer $\ans{\approx 45.5\ \text{V}}$
+### The idea
+The meter (500 kΩ) lies beside the resistor and makes it smaller.
+
+### This question
+$100\parallel500 = 83.3$; $\dfrac{83.3}{183.3} = 45.5\%$. The great trap is (A).
+
+```remember
+**The meter must be far larger than what it measures.**
 ```
-
-(A) ignores loading; (D) would be the reading with a meter of only 100 kΩ.
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'me1-p-046', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -14141,47 +14451,35 @@ $100 \times 83.3/183.3 \approx 45.5$ V
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Two ammeters, one with full-scale current of 1 mA and internal resistance of 100 Ω and the other full-scale current of 10 mA and internal resistance of 25 Ω...', 'Two ammeters, one with full-scale current of 1 mA and internal resistance of 100 Ω and the other full-scale current of 10 mA and internal resistance of 25 Ω are in parallel. What is the total current these two meters can carry without any meter out of scale?
-', '**Idea used:** same voltage; the smaller full-scale voltage is the limit (see *Shunts, multipliers, ohms per volt and loading → Ammeter: the shunt*).
+', '**Answer: (D) 5 mA.**
 
-```example Working
-:::given 1 mA/100 Ω and 10 mA/25 Ω
-:::find maximum total
-:::step Full-scale voltages.
-$0.001 \times 100 = 0.1$ V and $0.01 \times 25 = 0.25$ V
-:::step At 0.1 V the second meter carries.
-$0.1/25 = 4$ mA
-:::step Total.
-$1 + 4 = 5$ mA
-:::answer $\ans{5\ \text{mA}}$
+### The idea
+Same voltage on both. Full at 100 mV and at 250 mV: the first is full earlier.
+
+### This question
+At 100 mV: 1 and 4 mA. The great trap is (C): added.
+
+```remember
+**The smaller full voltage decides.**
 ```
 
-(C) adds the full-scale currents, which would push the first meter to 2.5 times its range.
-
 **Asked before (APSC):** APSC EI/PED 2024 (paper EI/PED/24) Q42, word for word.
-
-**Answer: (D).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'me1-p-047', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two ammeters, one with full-scale current of 1 mA and internal resistance of 100 Ω and the other full-scale current of 10 mA and internal resistance of 25 Ω...'), stem_md = 'Two ammeters, one with full-scale current of 1 mA and internal resistance of 100 Ω and the other full-scale current of 10 mA and internal resistance of 25 Ω are in parallel. What is the total current these two meters can carry without any meter out of scale?
-', solution_md = '**Idea used:** same voltage; the smaller full-scale voltage is the limit (see *Shunts, multipliers, ohms per volt and loading → Ammeter: the shunt*).
+', solution_md = '**Answer: (D) 5 mA.**
 
-```example Working
-:::given 1 mA/100 Ω and 10 mA/25 Ω
-:::find maximum total
-:::step Full-scale voltages.
-$0.001 \times 100 = 0.1$ V and $0.01 \times 25 = 0.25$ V
-:::step At 0.1 V the second meter carries.
-$0.1/25 = 4$ mA
-:::step Total.
-$1 + 4 = 5$ mA
-:::answer $\ans{5\ \text{mA}}$
+### The idea
+Same voltage on both. Full at 100 mV and at 250 mV: the first is full earlier.
+
+### This question
+At 100 mV: 1 and 4 mA. The great trap is (C): added.
+
+```remember
+**The smaller full voltage decides.**
 ```
 
-(C) adds the full-scale currents, which would push the first meter to 2.5 times its range.
-
 **Asked before (APSC):** APSC EI/PED 2024 (paper EI/PED/24) Q42, word for word.
-
-**Answer: (D).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'me1-p-047', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -14207,15 +14505,31 @@ $1 + 4 = 5$ mA
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A voltmeter of sensitivity 1000 Ω/V is used on its 100 V range. Its total resistance on this range is', 'A voltmeter of sensitivity 1000 Ω/V is used on its 100 V range. Its total resistance on this range is
-', '**Idea used:** $R_V = (\Omega/\text{V}) \times$ range (see *Shunts, multipliers, ohms per volt and loading → Sensitivity of a voltmeter: ohms per volt*): $1000 \times 100 = 100$ kΩ.
+', '**Answer: (C) 100 kΩ.**
 
-**Answer: (C).**
+### The idea
+So many ohms for each volt of the **range**.
+
+### This question
+$1000\cdot100$. The great trap: using the reading in place of the range.
+
+```remember
+**The resistance is the same wherever the pointer stands.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-048', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A voltmeter of sensitivity 1000 Ω/V is used on its 100 V range. Its total resistance on this range is'), stem_md = 'A voltmeter of sensitivity 1000 Ω/V is used on its 100 V range. Its total resistance on this range is
-', solution_md = '**Idea used:** $R_V = (\Omega/\text{V}) \times$ range (see *Shunts, multipliers, ohms per volt and loading → Sensitivity of a voltmeter: ohms per volt*): $1000 \times 100 = 100$ kΩ.
+', solution_md = '**Answer: (C) 100 kΩ.**
 
-**Answer: (C).**
+### The idea
+So many ohms for each volt of the **range**.
+
+### This question
+$1000\cdot100$. The great trap: using the reading in place of the range.
+
+```remember
+**The resistance is the same wherever the pointer stands.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-048', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -14241,35 +14555,31 @@ $1 + 4 = 5$ mA
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A meter of resistance 0.9 Ω is shunted by 0.1 Ω. The multiplying power of the shunt is', 'A meter of resistance 0.9 Ω is shunted by 0.1 Ω. The multiplying power of the shunt is
-', '**Idea used:** $m = 1 + R_m/R_{sh}$ (see *Shunts, multipliers, ohms per volt and loading → Ammeter: the shunt*).
+', '**Answer: (B) 10.**
 
-```example Working
-:::given $\given{R_m = 0.9}$, $\given{R_{sh} = 0.1}$ Ω
-:::find $m$
-:::step Ratio.
-$0.9/0.1 = 9$
-:::step Add 1.
-$m = 10$
-:::answer $\ans{10}$
+### The idea
+The shunt takes nine times as much as the meter: together ten.
+
+### This question
+$1+9$. The great trap is (A): only the shunt''s part.
+
+```remember
+**m = 1 + Rm/Rsh.**
 ```
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-049', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A meter of resistance 0.9 Ω is shunted by 0.1 Ω. The multiplying power of the shunt is'), stem_md = 'A meter of resistance 0.9 Ω is shunted by 0.1 Ω. The multiplying power of the shunt is
-', solution_md = '**Idea used:** $m = 1 + R_m/R_{sh}$ (see *Shunts, multipliers, ohms per volt and loading → Ammeter: the shunt*).
+', solution_md = '**Answer: (B) 10.**
 
-```example Working
-:::given $\given{R_m = 0.9}$, $\given{R_{sh} = 0.1}$ Ω
-:::find $m$
-:::step Ratio.
-$0.9/0.1 = 9$
-:::step Add 1.
-$m = 10$
-:::answer $\ans{10}$
+### The idea
+The shunt takes nine times as much as the meter: together ten.
+
+### This question
+$1+9$. The great trap is (A): only the shunt''s part.
+
+```remember
+**m = 1 + Rm/Rsh.**
 ```
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-049', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -14295,15 +14605,31 @@ $m = 10$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Ammeter shunts and voltmeter multipliers are made of manganin because manganin has', 'Ammeter shunts and voltmeter multipliers are made of manganin because manganin has
-', '**Idea used:** the meter''s calibration must not change as the room or the meter warms up (see *Shunts, multipliers, ohms per volt and loading → Ammeter: the shunt*).
+', '**Answer: (B) an almost zero temperature coefficient of resistance.**
 
-**Answer: (B).**
+### The idea
+It must stay the same, cold or warm.
+
+### This question
+Option (B). The great trap is (A).
+
+```remember
+**Manganin: steady, and little thermo voltage with copper.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-050', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Ammeter shunts and voltmeter multipliers are made of manganin because manganin has'), stem_md = 'Ammeter shunts and voltmeter multipliers are made of manganin because manganin has
-', solution_md = '**Idea used:** the meter''s calibration must not change as the room or the meter warms up (see *Shunts, multipliers, ohms per volt and loading → Ammeter: the shunt*).
+', solution_md = '**Answer: (B) an almost zero temperature coefficient of resistance.**
 
-**Answer: (B).**
+### The idea
+It must stay the same, cold or warm.
+
+### This question
+Option (B). The great trap is (A).
+
+```remember
+**Manganin: steady, and little thermo voltage with copper.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-050', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -14329,15 +14655,31 @@ $m = 10$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Calibrating an instrument against a standard improves its', 'Calibrating an instrument against a standard improves its
-', '**Idea used:** calibration finds and removes the constant (systematic) error (see *Measurement basics: accuracy, precision, sensitivity → Static characteristics: the words you must know*). The spread of repeated readings (precision) and the smallest readable step (resolution) do not change.
+', '**Answer: (B) accuracy.**
 
-**Answer: (B).**
+### The idea
+Setting a clock right makes it true, not steadier.
+
+### This question
+Accuracy. The great trap is (A).
+
+```remember
+**Calibration removes the steady error.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-051', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Calibrating an instrument against a standard improves its'), stem_md = 'Calibrating an instrument against a standard improves its
-', solution_md = '**Idea used:** calibration finds and removes the constant (systematic) error (see *Measurement basics: accuracy, precision, sensitivity → Static characteristics: the words you must know*). The spread of repeated readings (precision) and the smallest readable step (resolution) do not change.
+', solution_md = '**Answer: (B) accuracy.**
 
-**Answer: (B).**
+### The idea
+Setting a clock right makes it true, not steadier.
+
+### This question
+Accuracy. The great trap is (A).
+
+```remember
+**Calibration removes the steady error.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-051', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -14363,15 +14705,31 @@ $m = 10$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The smallest input, increased slowly from zero, that produces a detectable output of an instrument is its', 'The smallest input, increased slowly from zero, that produces a detectable output of an instrument is its
-', '**Idea used:** see *Measurement basics: accuracy, precision, sensitivity → Static characteristics: the words you must know*. "From zero" is the key word for threshold; resolution is the smallest change at any point of the scale.
+', '**Answer: (B) threshold.**
 
-**Answer: (B).**
+### The idea
+The doorstep: how much is needed before anything stirs.
+
+### This question
+"From zero": threshold. The great trap is (A): anywhere on the scale.
+
+```remember
+**Threshold: from 0. Resolution: anywhere.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-052', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The smallest input, increased slowly from zero, that produces a detectable output of an instrument is its'), stem_md = 'The smallest input, increased slowly from zero, that produces a detectable output of an instrument is its
-', solution_md = '**Idea used:** see *Measurement basics: accuracy, precision, sensitivity → Static characteristics: the words you must know*. "From zero" is the key word for threshold; resolution is the smallest change at any point of the scale.
+', solution_md = '**Answer: (B) threshold.**
 
-**Answer: (B).**
+### The idea
+The doorstep: how much is needed before anything stirs.
+
+### This question
+"From zero": threshold. The great trap is (A): anywhere on the scale.
+
+```remember
+**Threshold: from 0. Resolution: anywhere.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-052', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -14397,15 +14755,31 @@ $m = 10$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In India the primary standards of electrical units are kept at', 'In India the primary standards of electrical units are kept at
-', '**Idea used:** the chain of standards (see *Measurement basics: accuracy, precision, sensitivity → Standards of measurement*). Calibration labs hold secondary standards; factories and labs use working standards.
+', '**Answer: (B) the National Physical Laboratory, New Delhi.**
 
-**Answer: (B).**
+### The idea
+One place keeps the country''s own measure; all others are compared with it, step by step.
+
+### This question
+NPL. The great trap is (A): those keep secondary standards.
+
+```remember
+**International → primary (NPL) → secondary → working.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-053', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In India the primary standards of electrical units are kept at'), stem_md = 'In India the primary standards of electrical units are kept at
-', solution_md = '**Idea used:** the chain of standards (see *Measurement basics: accuracy, precision, sensitivity → Standards of measurement*). Calibration labs hold secondary standards; factories and labs use working standards.
+', solution_md = '**Answer: (B) the National Physical Laboratory, New Delhi.**
 
-**Answer: (B).**
+### The idea
+One place keeps the country''s own measure; all others are compared with it, step by step.
+
+### This question
+NPL. The great trap is (A): those keep secondary standards.
+
+```remember
+**International → primary (NPL) → secondary → working.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-053', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -14431,51 +14805,31 @@ $m = 10$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Three readings of a length are 10, 12 and 14 cm. The standard deviation (using $n - 1$) is', 'Three readings of a length are 10, 12 and 14 cm. The standard deviation (using $n - 1$) is
-', '**Idea used:** $\sigma = \sqrt{\sum d^2/(n - 1)}$ (see *Errors, limiting error and combination of errors → Statistics of random errors*).
+', '**Answer: (C) 2 cm.**
 
-```example Working
-:::given $\given{10, 12, 14}$ cm
-:::find $\sigma$
-:::step Mean.
-$(10 + 12 + 14)/3 = 36/3 = 12$
-:::step Deviations.
-$-2, 0, +2$
-:::step Squares and sum.
-$4 + 0 + 4 = 8$
-:::step Divide by $n - 1 = 2$.
-$8/2 = 4$
-:::step Root.
-$\sqrt4 = 2$ cm
-:::answer $\ans{\sigma = 2\ \text{cm}}$
+### The idea
+How far they are from the mean, squared, averaged with n − 1.
+
+### This question
+$\sqrt{\dfrac{4+0+4}{2}} = 2$. The great trap is (B): divided by 3.
+
+```remember
+**Few readings: n − 1.**
 ```
-
-(B) divides by $n = 3$; (D) is the variance.
-
-**Answer: (C).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'me1-p-054', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Three readings of a length are 10, 12 and 14 cm. The standard deviation (using $n - 1$) is'), stem_md = 'Three readings of a length are 10, 12 and 14 cm. The standard deviation (using $n - 1$) is
-', solution_md = '**Idea used:** $\sigma = \sqrt{\sum d^2/(n - 1)}$ (see *Errors, limiting error and combination of errors → Statistics of random errors*).
+', solution_md = '**Answer: (C) 2 cm.**
 
-```example Working
-:::given $\given{10, 12, 14}$ cm
-:::find $\sigma$
-:::step Mean.
-$(10 + 12 + 14)/3 = 36/3 = 12$
-:::step Deviations.
-$-2, 0, +2$
-:::step Squares and sum.
-$4 + 0 + 4 = 8$
-:::step Divide by $n - 1 = 2$.
-$8/2 = 4$
-:::step Root.
-$\sqrt4 = 2$ cm
-:::answer $\ans{\sigma = 2\ \text{cm}}$
+### The idea
+How far they are from the mean, squared, averaged with n − 1.
+
+### This question
+$\sqrt{\dfrac{4+0+4}{2}} = 2$. The great trap is (B): divided by 3.
+
+```remember
+**Few readings: n − 1.**
 ```
-
-(B) divides by $n = 3$; (D) is the variance.
-
-**Answer: (C).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'me1-p-054', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -14501,39 +14855,31 @@ $\sqrt4 = 2$ cm
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Power is calculated from $P = V^2/R$ with $V$ measured to ±1 % and $R$ known to ±2 %. The maximum error in $P$ is', 'Power is calculated from $P = V^2/R$ with $V$ measured to ±1 % and $R$ known to ±2 %. The maximum error in $P$ is
-', '**Idea used:** square doubles the % error; dividing by $R$ still adds its error (see *Errors, limiting error and combination of errors → How errors combine (limiting errors)*).
+', '**Answer: (C) ±4 %.**
 
-```example Working
-:::given $V$: $\given{1\%}$, $R$: $\given{2\%}$
-:::find % error of $V^2/R$
-:::step $V^2$.
-$2 \times 1\% = 2\%$
-:::step Add $R$.
-$2\% + 2\% = 4\%$
-:::answer $\ans{\pm 4\%}$
+### The idea
+In a division the worst errors still add.
+
+### This question
+$2\cdot1+2 = 4$. The great trap is (D): $2-2$.
+
+```remember
+**Errors never subtract.**
 ```
-
-(D) wrongly lets the two cancel.
-
-**Answer: (C).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'me1-p-055', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Power is calculated from $P = V^2/R$ with $V$ measured to ±1 % and $R$ known to ±2 %. The maximum error in $P$ is'), stem_md = 'Power is calculated from $P = V^2/R$ with $V$ measured to ±1 % and $R$ known to ±2 %. The maximum error in $P$ is
-', solution_md = '**Idea used:** square doubles the % error; dividing by $R$ still adds its error (see *Errors, limiting error and combination of errors → How errors combine (limiting errors)*).
+', solution_md = '**Answer: (C) ±4 %.**
 
-```example Working
-:::given $V$: $\given{1\%}$, $R$: $\given{2\%}$
-:::find % error of $V^2/R$
-:::step $V^2$.
-$2 \times 1\% = 2\%$
-:::step Add $R$.
-$2\% + 2\% = 4\%$
-:::answer $\ans{\pm 4\%}$
+### The idea
+In a division the worst errors still add.
+
+### This question
+$2\cdot1+2 = 4$. The great trap is (D): $2-2$.
+
+```remember
+**Errors never subtract.**
 ```
-
-(D) wrongly lets the two cancel.
-
-**Answer: (C).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'me1-p-055', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -14559,15 +14905,31 @@ $2\% + 2\% = 4\%$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'An error caused by the loading effect of a voltmeter is classed as', 'An error caused by the loading effect of a voltmeter is classed as
-', '**Idea used:** see *Errors, limiting error and combination of errors → Types of error*. Loading repeats the same way every time and comes from the instrument (its finite resistance).
+', '**Answer: (C) a systematic (instrumental) error.**
 
-**Answer: (C).**
+### The idea
+The meter itself draws current, always in the same way.
+
+### This question
+Systematic. The great trap is (D): the observer did nothing wrong.
+
+```remember
+**Same each time: systematic.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-056', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'An error caused by the loading effect of a voltmeter is classed as'), stem_md = 'An error caused by the loading effect of a voltmeter is classed as
-', solution_md = '**Idea used:** see *Errors, limiting error and combination of errors → Types of error*. Loading repeats the same way every time and comes from the instrument (its finite resistance).
+', solution_md = '**Answer: (C) a systematic (instrumental) error.**
 
-**Answer: (C).**
+### The idea
+The meter itself draws current, always in the same way.
+
+### This question
+Systematic. The great trap is (D): the observer did nothing wrong.
+
+```remember
+**Same each time: systematic.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-056', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -14593,15 +14955,31 @@ $2\% + 2\% = 4\%$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'For quick and steady readings, the moving system of an indicating instrument is designed to be', 'For quick and steady readings, the moving system of an indicating instrument is designed to be
-', '**Idea used:** see *Indicating instruments: the three torques → Damping torque*. Slightly less than critical damping reaches the reading fastest with only a small overshoot; over-damping is sluggish; no damping swings for long.
+', '**Answer: (C) slightly under-damped.**
 
-**Answer: (C).**
+### The idea
+A tiny overshoot, but quickly there.
+
+### This question
+Option (C). The great trap is (A): creeps.
+
+```remember
+**ζ about 0.6 to 0.8.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-057', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For quick and steady readings, the moving system of an indicating instrument is designed to be'), stem_md = 'For quick and steady readings, the moving system of an indicating instrument is designed to be
-', solution_md = '**Idea used:** see *Indicating instruments: the three torques → Damping torque*. Slightly less than critical damping reaches the reading fastest with only a small overshoot; over-damping is sluggish; no damping swings for long.
+', solution_md = '**Answer: (C) slightly under-damped.**
 
-**Answer: (C).**
+### The idea
+A tiny overshoot, but quickly there.
+
+### This question
+Option (C). The great trap is (A): creeps.
+
+```remember
+**ζ about 0.6 to 0.8.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-057', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -14627,15 +15005,31 @@ $2\% + 2\% = 4\%$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a spring-controlled instrument the controlling torque is proportional to', 'In a spring-controlled instrument the controlling torque is proportional to
-', '**Idea used:** $T_c = k\theta$ (see *Indicating instruments: the three torques → Controlling torque: spring control and gravity control*). $\sin\theta$ is gravity control.
+', '**Answer: (B) $\theta$.**
 
-**Answer: (B).**
+### The idea
+A spring pulls in proportion to its twist.
+
+### This question
+θ. The great trap is (A): gravity.
+
+```remember
+**Hooke.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-058', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a spring-controlled instrument the controlling torque is proportional to'), stem_md = 'In a spring-controlled instrument the controlling torque is proportional to
-', solution_md = '**Idea used:** $T_c = k\theta$ (see *Indicating instruments: the three torques → Controlling torque: spring control and gravity control*). $\sin\theta$ is gravity control.
+', solution_md = '**Answer: (B) $\theta$.**
 
-**Answer: (B).**
+### The idea
+A spring pulls in proportion to its twist.
+
+### This question
+θ. The great trap is (A): gravity.
+
+```remember
+**Hooke.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-058', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -14661,15 +15055,31 @@ $2\% + 2\% = 4\%$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A high torque-to-weight ratio in an indicating instrument is desirable because it', 'A high torque-to-weight ratio in an indicating instrument is desirable because it
-', '**Idea used:** friction is set by the weight of the moving system; a large operating torque makes it small in comparison (see *Indicating instruments: the three torques → Torque, weight and friction*).
+', '**Answer: (B) reduces the error due to friction.**
 
-**Answer: (B).**
+### The idea
+Light and strong: rubbing at the pivots hardly matters.
+
+### This question
+Option (B). The great trap is (C).
+
+```remember
+**Torque/weight at least 0.1.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-059', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A high torque-to-weight ratio in an indicating instrument is desirable because it'), stem_md = 'A high torque-to-weight ratio in an indicating instrument is desirable because it
-', solution_md = '**Idea used:** friction is set by the weight of the moving system; a large operating torque makes it small in comparison (see *Indicating instruments: the three torques → Torque, weight and friction*).
+', solution_md = '**Answer: (B) reduces the error due to friction.**
 
-**Answer: (B).**
+### The idea
+Light and strong: rubbing at the pivots hardly matters.
+
+### This question
+Option (B). The great trap is (C).
+
+```remember
+**Torque/weight at least 0.1.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-059', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -14695,35 +15105,31 @@ $2\% + 2\% = 4\%$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A half-wave rectified sine voltage of peak 31.4 V is applied to a PMMC voltmeter. It reads', 'A half-wave rectified sine voltage of peak 31.4 V is applied to a PMMC voltmeter. It reads
-', '**Idea used:** PMMC reads average; half-wave average $= V_m/\pi$ (see *PMMC instrument and rectifier-type meters → Rectifier-type meters (PMMC on ac)*).
+', '**Answer: (A) 10 V.**
 
-```example Working
-:::given $\given{V_m = 31.4}$ V, half wave
-:::find average
-:::step $V_m/\pi$.
-$31.4/3.14 = 10$ V
-:::answer $\ans{10\ \text{V}}$
+### The idea
+Mean of the half wave: peak/π.
+
+### This question
+$\dfrac{31.4}{3.14}$. The great trap is (B): full wave.
+
+```remember
+**Half: 1/π. Full: 2/π.**
 ```
-
-(B) is the full-wave average $2V_m/\pi$; (D) is the rms of the full sine.
-
-**Answer: (A).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'me1-p-060', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A half-wave rectified sine voltage of peak 31.4 V is applied to a PMMC voltmeter. It reads'), stem_md = 'A half-wave rectified sine voltage of peak 31.4 V is applied to a PMMC voltmeter. It reads
-', solution_md = '**Idea used:** PMMC reads average; half-wave average $= V_m/\pi$ (see *PMMC instrument and rectifier-type meters → Rectifier-type meters (PMMC on ac)*).
+', solution_md = '**Answer: (A) 10 V.**
 
-```example Working
-:::given $\given{V_m = 31.4}$ V, half wave
-:::find average
-:::step $V_m/\pi$.
-$31.4/3.14 = 10$ V
-:::answer $\ans{10\ \text{V}}$
+### The idea
+Mean of the half wave: peak/π.
+
+### This question
+$\dfrac{31.4}{3.14}$. The great trap is (B): full wave.
+
+```remember
+**Half: 1/π. Full: 2/π.**
 ```
-
-(B) is the full-wave average $2V_m/\pi$; (D) is the rms of the full sine.
-
-**Answer: (A).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'me1-p-060', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -14749,35 +15155,31 @@ $31.4/3.14 = 10$ V
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A full-wave rectifier-type voltmeter, calibrated for sine waves, is connected to a square wave of ±10 V. It reads', 'A full-wave rectifier-type voltmeter, calibrated for sine waves, is connected to a square wave of ±10 V. It reads
-', '**Idea used:** the meter shows $1.11 \times$ (average of the rectified wave) (see *PMMC instrument and rectifier-type meters → Rectifier-type meters (PMMC on ac)*).
+', '**Answer: (B) 11.1 V.**
 
-```example Working
-:::given square wave $\given{\pm 10}$ V
-:::find reading
-:::step Rectified square wave is a steady 10 V: average.
-$10$ V
-:::step Scale factor for sine waves.
-$1.11 \times 10 = 11.1$ V
-:::answer $\ans{11.1\ \text{V (true rms is 10 V: an 11 \% form-factor error)}}$
+### The idea
+It measures the mean and always multiplies by 1.11, even where that is wrong.
+
+### This question
+Mean 10; shows 11.1: 11% too much. The great trap is (A): the true value.
+
+```remember
+**Rectifier meters are right only for a sine.**
 ```
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'me1-p-061', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A full-wave rectifier-type voltmeter, calibrated for sine waves, is connected to a square wave of ±10 V. It reads'), stem_md = 'A full-wave rectifier-type voltmeter, calibrated for sine waves, is connected to a square wave of ±10 V. It reads
-', solution_md = '**Idea used:** the meter shows $1.11 \times$ (average of the rectified wave) (see *PMMC instrument and rectifier-type meters → Rectifier-type meters (PMMC on ac)*).
+', solution_md = '**Answer: (B) 11.1 V.**
 
-```example Working
-:::given square wave $\given{\pm 10}$ V
-:::find reading
-:::step Rectified square wave is a steady 10 V: average.
-$10$ V
-:::step Scale factor for sine waves.
-$1.11 \times 10 = 11.1$ V
-:::answer $\ans{11.1\ \text{V (true rms is 10 V: an 11 \% form-factor error)}}$
+### The idea
+It measures the mean and always multiplies by 1.11, even where that is wrong.
+
+### This question
+Mean 10; shows 11.1: 11% too much. The great trap is (A): the true value.
+
+```remember
+**Rectifier meters are right only for a sine.**
 ```
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'me1-p-061', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -14803,15 +15205,31 @@ $1.11 \times 10 = 11.1$ V
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The radial magnetic field in the air gap of a PMMC instrument is obtained with the help of', 'The radial magnetic field in the air gap of a PMMC instrument is obtained with the help of
-', '**Idea used:** see *PMMC instrument and rectifier-type meters → The permanent magnet moving coil (PMMC) instrument*. The core and curved pole pieces make a uniform radial field, so the torque does not depend on the angle and the scale is uniform. The former is for damping.
+', '**Answer: (A) a fixed soft-iron cylindrical core between the pole pieces.**
 
-**Answer: (A).**
+### The idea
+Round core in round poles: the lines run straight to the middle, wherever the coil stands.
+
+### This question
+Option (A). The great trap is (C): the former is for damping.
+
+```remember
+**Radial field: even scale.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-062', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The radial magnetic field in the air gap of a PMMC instrument is obtained with the help of'), stem_md = 'The radial magnetic field in the air gap of a PMMC instrument is obtained with the help of
-', solution_md = '**Idea used:** see *PMMC instrument and rectifier-type meters → The permanent magnet moving coil (PMMC) instrument*. The core and curved pole pieces make a uniform radial field, so the torque does not depend on the angle and the scale is uniform. The former is for damping.
+', solution_md = '**Answer: (A) a fixed soft-iron cylindrical core between the pole pieces.**
 
-**Answer: (A).**
+### The idea
+Round core in round poles: the lines run straight to the middle, wherever the coil stands.
+
+### This question
+Option (A). The great trap is (C): the former is for damping.
+
+```remember
+**Radial field: even scale.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-062', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -14837,15 +15255,31 @@ $1.11 \times 10 = 11.1$ V
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A moving-iron voltmeter reads low at high frequencies mainly because', 'A moving-iron voltmeter reads low at high frequencies mainly because
-', '**Idea used:** see *Moving-iron instruments → Errors of moving-iron meters*. The impedance rises, the current falls, the reading falls. A capacitor across part of the series resistance compensates.
+', '**Answer: (A) the coil''s reactance rises with frequency.**
 
-**Answer: (A).**
+### The idea
+More hindrance, less current, less show.
+
+### This question
+Option (A). The great trap: hysteresis does not vanish.
+
+```remember
+**Cure: a capacitor across the series resistor.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-063', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A moving-iron voltmeter reads low at high frequencies mainly because'), stem_md = 'A moving-iron voltmeter reads low at high frequencies mainly because
-', solution_md = '**Idea used:** see *Moving-iron instruments → Errors of moving-iron meters*. The impedance rises, the current falls, the reading falls. A capacitor across part of the series resistance compensates.
+', solution_md = '**Answer: (A) the coil''s reactance rises with frequency.**
 
-**Answer: (A).**
+### The idea
+More hindrance, less current, less show.
+
+### This question
+Option (A). The great trap: hysteresis does not vanish.
+
+```remember
+**Cure: a capacitor across the series resistor.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-063', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -14871,15 +15305,31 @@ $1.11 \times 10 = 11.1$ V
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A square wave that is +5 V for half of each period and −5 V for the other half is applied to a moving-iron voltmeter. It reads', 'A square wave that is +5 V for half of each period and −5 V for the other half is applied to a moving-iron voltmeter. It reads
-', '**Idea used:** MI reads rms; $v^2 = 25$ at every instant (see *Moving-iron instruments → Reading of an MI meter: rms*). rms $= \sqrt{25} = 5$ V. (A) is the PMMC reading; (B) uses the sine factor.
+', '**Answer: (C) 5 V.**
 
-**Answer: (C).**
+### The idea
+Squared it is 25 all the time.
+
+### This question
+rms 5. The great trap is (A): PMMC.
+
+```remember
+**Square wave: rms = peak.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-064', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A square wave that is +5 V for half of each period and −5 V for the other half is applied to a moving-iron voltmeter. It reads'), stem_md = 'A square wave that is +5 V for half of each period and −5 V for the other half is applied to a moving-iron voltmeter. It reads
-', solution_md = '**Idea used:** MI reads rms; $v^2 = 25$ at every instant (see *Moving-iron instruments → Reading of an MI meter: rms*). rms $= \sqrt{25} = 5$ V. (A) is the PMMC reading; (B) uses the sine factor.
+', solution_md = '**Answer: (C) 5 V.**
 
-**Answer: (C).**
+### The idea
+Squared it is 25 all the time.
+
+### This question
+rms 5. The great trap is (A): PMMC.
+
+```remember
+**Square wave: rms = peak.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-064', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -14905,15 +15355,31 @@ $1.11 \times 10 = 11.1$ V
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The hysteresis error of a moving-iron instrument is reduced by making the iron of', 'The hysteresis error of a moving-iron instrument is reduced by making the iron of
-', '**Idea used:** see *Moving-iron instruments → Errors of moving-iron meters*. A narrow loop means little leftover magnetism, so the readings going up and coming down agree.
+', '**Answer: (B) nickel-iron alloy with a narrow hysteresis loop.**
 
-**Answer: (B).**
+### The idea
+Iron that forgets quickly shows the same going up and down.
+
+### This question
+Option (B). The great trap is (C): remembers best of all.
+
+```remember
+**Narrow loop, small hysteresis error.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-065', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The hysteresis error of a moving-iron instrument is reduced by making the iron of'), stem_md = 'The hysteresis error of a moving-iron instrument is reduced by making the iron of
-', solution_md = '**Idea used:** see *Moving-iron instruments → Errors of moving-iron meters*. A narrow loop means little leftover magnetism, so the readings going up and coming down agree.
+', solution_md = '**Answer: (B) nickel-iron alloy with a narrow hysteresis loop.**
 
-**Answer: (B).**
+### The idea
+Iron that forgets quickly shows the same going up and down.
+
+### This question
+Option (B). The great trap is (C): remembers best of all.
+
+```remember
+**Narrow loop, small hysteresis error.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-065', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -14939,43 +15405,31 @@ $1.11 \times 10 = 11.1$ V
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A spring-controlled moving-iron ammeter reads 5 A at a deflection of 30°. Assuming $dL/d\theta$ is the same at both points, the current for a deflection of...', 'A spring-controlled moving-iron ammeter reads 5 A at a deflection of 30°. Assuming $dL/d\theta$ is the same at both points, the current for a deflection of 120° is
-', '**Idea used:** $\theta \propto I^2$ when $dL/d\theta$ is constant (see *Moving-iron instruments → Deflecting torque*).
+', '**Answer: (B) 10 A.**
 
-```example Working
-:::given $\given{5}$ A at $\given{30°}$; new deflection $\given{120°}$
-:::find current
-:::step Deflection ratio.
-$120/30 = 4$
-:::step Current ratio is the square root.
-$\sqrt4 = 2$
-:::step New current.
-$2 \times 5 = 10$ A
-:::answer $\ans{10\ \text{A}}$
+### The idea
+Angle with the current squared.
+
+### This question
+Four times the angle: twice the current. The great trap is (A).
+
+```remember
+**θ ∝ I².**
 ```
-
-(A) treats the scale as linear (true only for PMMC).
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'me1-p-066', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A spring-controlled moving-iron ammeter reads 5 A at a deflection of 30°. Assuming $dL/d\theta$ is the same at both points, the current for a deflection of...'), stem_md = 'A spring-controlled moving-iron ammeter reads 5 A at a deflection of 30°. Assuming $dL/d\theta$ is the same at both points, the current for a deflection of 120° is
-', solution_md = '**Idea used:** $\theta \propto I^2$ when $dL/d\theta$ is constant (see *Moving-iron instruments → Deflecting torque*).
+', solution_md = '**Answer: (B) 10 A.**
 
-```example Working
-:::given $\given{5}$ A at $\given{30°}$; new deflection $\given{120°}$
-:::find current
-:::step Deflection ratio.
-$120/30 = 4$
-:::step Current ratio is the square root.
-$\sqrt4 = 2$
-:::step New current.
-$2 \times 5 = 10$ A
-:::answer $\ans{10\ \text{A}}$
+### The idea
+Angle with the current squared.
+
+### This question
+Four times the angle: twice the current. The great trap is (A).
+
+```remember
+**θ ∝ I².**
 ```
-
-(A) treats the scale as linear (true only for PMMC).
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'me1-p-066', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -15001,39 +15455,31 @@ $2 \times 5 = 10$ A
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A thermocouple-type ammeter carries $i = 2 + 2\sqrt2\sin\omega t$ A. It reads about', 'A thermocouple-type ammeter carries $i = 2 + 2\sqrt2\sin\omega t$ A. It reads about
-', '**Idea used:** true rms (see *Dynamometer, thermocouple and electrostatic instruments → Thermal (thermocouple) instruments*).
+', '**Answer: (B) 2.83 A.**
 
-```example Working
-:::given dc $\given{2}$ A, sine peak $\given{2\sqrt2}$ A
-:::find rms
-:::step Mean square.
-$2^2 + (2\sqrt2)^2/2 = 4 + 4 = 8$
-:::step Root.
-$\sqrt8 = 2\sqrt2 \approx 2.83$ A
-:::answer $\ans{\approx 2.83\ \text{A}}$
+### The idea
+rms of DC and sine together.
+
+### This question
+$\sqrt{4+4} = 2.83$. The great trap is (C): added.
+
+```remember
+**Squares add.**
 ```
-
-(C) adds the dc and the sine''s rms (2 + 2); rms values add as squares.
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'me1-p-067', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A thermocouple-type ammeter carries $i = 2 + 2\sqrt2\sin\omega t$ A. It reads about'), stem_md = 'A thermocouple-type ammeter carries $i = 2 + 2\sqrt2\sin\omega t$ A. It reads about
-', solution_md = '**Idea used:** true rms (see *Dynamometer, thermocouple and electrostatic instruments → Thermal (thermocouple) instruments*).
+', solution_md = '**Answer: (B) 2.83 A.**
 
-```example Working
-:::given dc $\given{2}$ A, sine peak $\given{2\sqrt2}$ A
-:::find rms
-:::step Mean square.
-$2^2 + (2\sqrt2)^2/2 = 4 + 4 = 8$
-:::step Root.
-$\sqrt8 = 2\sqrt2 \approx 2.83$ A
-:::answer $\ans{\approx 2.83\ \text{A}}$
+### The idea
+rms of DC and sine together.
+
+### This question
+$\sqrt{4+4} = 2.83$. The great trap is (C): added.
+
+```remember
+**Squares add.**
 ```
-
-(C) adds the dc and the sine''s rms (2 + 2); rms values add as squares.
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'me1-p-067', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -15059,15 +15505,31 @@ $\sqrt8 = 2\sqrt2 \approx 2.83$ A
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'When an electrodynamometer instrument is used as an ammeter, its deflection is proportional to', 'When an electrodynamometer instrument is used as an ammeter, its deflection is proportional to
-', '**Idea used:** fixed and moving coils in series carry the same current: $\theta \propto I^2\,dM/d\theta$ (see *Dynamometer, thermocouple and electrostatic instruments → Deflecting torque*). So the scale reads rms and is non-uniform.
+', '**Answer: (B) the square of the rms current.**
 
-**Answer: (B).**
+### The idea
+The same current in both coils: I times I.
+
+### This question
+Option (B). The great trap is (A): PMMC.
+
+```remember
+**Scale crowded at the start.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-068', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'When an electrodynamometer instrument is used as an ammeter, its deflection is proportional to'), stem_md = 'When an electrodynamometer instrument is used as an ammeter, its deflection is proportional to
-', solution_md = '**Idea used:** fixed and moving coils in series carry the same current: $\theta \propto I^2\,dM/d\theta$ (see *Dynamometer, thermocouple and electrostatic instruments → Deflecting torque*). So the scale reads rms and is non-uniform.
+', solution_md = '**Answer: (B) the square of the rms current.**
 
-**Answer: (B).**
+### The idea
+The same current in both coils: I times I.
+
+### This question
+Option (B). The great trap is (A): PMMC.
+
+```remember
+**Scale crowded at the start.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-068', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -15093,35 +15555,31 @@ $\sqrt8 = 2\sqrt2 \approx 2.83$ A
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 0–1 mA meter of resistance 100 Ω is to be used as a 0–10 V voltmeter. The required series resistance is', 'A 0–1 mA meter of resistance 100 Ω is to be used as a 0–10 V voltmeter. The required series resistance is
-', '**Idea used:** $R_{se} = V/I_m - R_m$ (see *Shunts, multipliers, ohms per volt and loading → Voltmeter: the multiplier*).
+', '**Answer: (B) 9.9 kΩ.**
 
-```example Working
-:::given $\given{1}$ mA, $\given{100\ \Omega}$, $\given{10}$ V
-:::find $R_{se}$
-:::step Total.
-$10/0.001 = 10\,000\ \Omega$
-:::step Minus meter.
-$10\,000 - 100 = 9900\ \Omega$
-:::answer $\ans{9.9\ \text{k}\Omega}$
+### The idea
+10 V at 1 mA: 10 kΩ in all.
+
+### This question
+Less 100 Ω. The great trap is (A).
+
+```remember
+**Total minus meter.**
 ```
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-069', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 0–1 mA meter of resistance 100 Ω is to be used as a 0–10 V voltmeter. The required series resistance is'), stem_md = 'A 0–1 mA meter of resistance 100 Ω is to be used as a 0–10 V voltmeter. The required series resistance is
-', solution_md = '**Idea used:** $R_{se} = V/I_m - R_m$ (see *Shunts, multipliers, ohms per volt and loading → Voltmeter: the multiplier*).
+', solution_md = '**Answer: (B) 9.9 kΩ.**
 
-```example Working
-:::given $\given{1}$ mA, $\given{100\ \Omega}$, $\given{10}$ V
-:::find $R_{se}$
-:::step Total.
-$10/0.001 = 10\,000\ \Omega$
-:::step Minus meter.
-$10\,000 - 100 = 9900\ \Omega$
-:::answer $\ans{9.9\ \text{k}\Omega}$
+### The idea
+10 V at 1 mA: 10 kΩ in all.
+
+### This question
+Less 100 Ω. The great trap is (A).
+
+```remember
+**Total minus meter.**
 ```
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-069', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -15147,35 +15605,31 @@ $10\,000 - 100 = 9900\ \Omega$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 0–1 mA meter of resistance 99 Ω is to read 0–100 mA. The shunt resistance is', 'A 0–1 mA meter of resistance 99 Ω is to read 0–100 mA. The shunt resistance is
-', '**Idea used:** $R_{sh} = R_m/(m - 1)$ (see *Shunts, multipliers, ohms per volt and loading → Ammeter: the shunt*).
+', '**Answer: (B) 1 Ω.**
 
-```example Working
-:::given $\given{R_m = 99\ \Omega}$, $\given{m = 100}$
-:::find shunt
-:::step Formula.
-$99/(100 - 1) = 99/99 = 1\ \Omega$
-:::answer $\ans{1\ \Omega}$
+### The idea
+99 mA must go past: 99 times as much as through the meter.
+
+### This question
+$\dfrac{99}{99} = 1$. The great trap is (A): divided by 100.
+
+```remember
+**Rm/(m − 1).**
 ```
-
-(A) divides by $m$ instead of $m - 1$.
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-070', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 0–1 mA meter of resistance 99 Ω is to read 0–100 mA. The shunt resistance is'), stem_md = 'A 0–1 mA meter of resistance 99 Ω is to read 0–100 mA. The shunt resistance is
-', solution_md = '**Idea used:** $R_{sh} = R_m/(m - 1)$ (see *Shunts, multipliers, ohms per volt and loading → Ammeter: the shunt*).
+', solution_md = '**Answer: (B) 1 Ω.**
 
-```example Working
-:::given $\given{R_m = 99\ \Omega}$, $\given{m = 100}$
-:::find shunt
-:::step Formula.
-$99/(100 - 1) = 99/99 = 1\ \Omega$
-:::answer $\ans{1\ \Omega}$
+### The idea
+99 mA must go past: 99 times as much as through the meter.
+
+### This question
+$\dfrac{99}{99} = 1$. The great trap is (A): divided by 100.
+
+```remember
+**Rm/(m − 1).**
 ```
-
-(A) divides by $m$ instead of $m - 1$.
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-070', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -15201,15 +15655,31 @@ $99/(100 - 1) = 99/99 = 1\ \Omega$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'To keep the loading error small, an ammeter and a voltmeter should have respectively', 'To keep the loading error small, an ammeter and a voltmeter should have respectively
-', '**Idea used:** an ammeter goes in series (it should add almost no resistance); a voltmeter goes in parallel (it should take almost no current) (see *Shunts, multipliers, ohms per volt and loading → Loading effect of a voltmeter*).
+', '**Answer: (B) low and high resistance.**
 
-**Answer: (B).**
+### The idea
+The ammeter stands in the road: it must not hinder. The voltmeter stands beside it: it must not steal.
+
+### This question
+Low, high. The great trap is (A).
+
+```remember
+**Ideal: 0 and ∞.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-071', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'To keep the loading error small, an ammeter and a voltmeter should have respectively'), stem_md = 'To keep the loading error small, an ammeter and a voltmeter should have respectively
-', solution_md = '**Idea used:** an ammeter goes in series (it should add almost no resistance); a voltmeter goes in parallel (it should take almost no current) (see *Shunts, multipliers, ohms per volt and loading → Loading effect of a voltmeter*).
+', solution_md = '**Answer: (B) low and high resistance.**
 
-**Answer: (B).**
+### The idea
+The ammeter stands in the road: it must not hinder. The voltmeter stands beside it: it must not steal.
+
+### This question
+Low, high. The great trap is (A).
+
+```remember
+**Ideal: 0 and ∞.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-071', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -15235,39 +15705,31 @@ $99/(100 - 1) = 99/99 = 1\ \Omega$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Two 100 V voltmeters of 20 kΩ/V and 5 kΩ/V are connected in series. The largest dc voltage that can be measured without overloading either meter is', 'Two 100 V voltmeters of 20 kΩ/V and 5 kΩ/V are connected in series. The largest dc voltage that can be measured without overloading either meter is
-', '**Idea used:** they share by resistance; the bigger one reaches 100 V first (see *Shunts, multipliers, ohms per volt and loading → Voltmeters in series*).
+', '**Answer: (B) 125 V.**
 
-```example Working
-:::given $\given{20}$ and $\given{5}$ kΩ/V, both $\given{100}$ V range
-:::find maximum total
-:::step Resistances.
-$2$ MΩ and $0.5$ MΩ
-:::step The 2 MΩ meter takes $2/2.5 = 0.8$ of the total; set that to 100 V.
-total $= 100/0.8 = 125$ V
-:::step The other then reads.
-$125 - 100 = 25$ V
-:::answer $\ans{125\ \text{V}}$
+### The idea
+20 : 5. The larger one is full first.
+
+### This question
+100 V there, 25 on the other. The great trap is (A).
+
+```remember
+**The first full one ends it.**
 ```
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'me1-p-072', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two 100 V voltmeters of 20 kΩ/V and 5 kΩ/V are connected in series. The largest dc voltage that can be measured without overloading either meter is'), stem_md = 'Two 100 V voltmeters of 20 kΩ/V and 5 kΩ/V are connected in series. The largest dc voltage that can be measured without overloading either meter is
-', solution_md = '**Idea used:** they share by resistance; the bigger one reaches 100 V first (see *Shunts, multipliers, ohms per volt and loading → Voltmeters in series*).
+', solution_md = '**Answer: (B) 125 V.**
 
-```example Working
-:::given $\given{20}$ and $\given{5}$ kΩ/V, both $\given{100}$ V range
-:::find maximum total
-:::step Resistances.
-$2$ MΩ and $0.5$ MΩ
-:::step The 2 MΩ meter takes $2/2.5 = 0.8$ of the total; set that to 100 V.
-total $= 100/0.8 = 125$ V
-:::step The other then reads.
-$125 - 100 = 25$ V
-:::answer $\ans{125\ \text{V}}$
+### The idea
+20 : 5. The larger one is full first.
+
+### This question
+100 V there, 25 on the other. The great trap is (A).
+
+```remember
+**The first full one ends it.**
 ```
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'me1-p-072', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;

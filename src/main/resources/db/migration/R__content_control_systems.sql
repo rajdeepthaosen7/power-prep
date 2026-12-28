@@ -20885,15 +20885,31 @@ $s+2+20$: −22. The great trap is (A): the open-loop pole. It is 11 times faste
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In the force–voltage analogy, mass is analogous to', 'In the force–voltage analogy, mass is analogous to
-', '**Idea used:** analogy table (see *Mechanical systems and electrical analogies → The two electrical analogies*). F–V: $M \to L$, $B \to R$, $K \to 1/C$. (In F–I, $M \to C$.)
+', '**Answer: (B) inductance.**
 
-**Answer: (B).**
+### The idea
+Mass resists a change of speed. A coil resists a change of current. If force is like voltage, speed is like current.
+
+### This question
+So mass is L. The great trap is (A): that is the other analogy (force like current).
+
+```remember
+**Force-voltage: M → L, B → R, K → 1/C.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-032', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the force–voltage analogy, mass is analogous to'), stem_md = 'In the force–voltage analogy, mass is analogous to
-', solution_md = '**Idea used:** analogy table (see *Mechanical systems and electrical analogies → The two electrical analogies*). F–V: $M \to L$, $B \to R$, $K \to 1/C$. (In F–I, $M \to C$.)
+', solution_md = '**Answer: (B) inductance.**
 
-**Answer: (B).**
+### The idea
+Mass resists a change of speed. A coil resists a change of current. If force is like voltage, speed is like current.
+
+### This question
+So mass is L. The great trap is (A): that is the other analogy (force like current).
+
+```remember
+**Force-voltage: M → L, B → R, K → 1/C.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-032', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20919,15 +20935,31 @@ $s+2+20$: −22. The great trap is (A): the open-loop pole. It is 11 times faste
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In the force–current analogy, the spring constant $K$ is analogous to', 'In the force–current analogy, the spring constant $K$ is analogous to
-', '**Idea used:** analogy table (see *Mechanical systems and electrical analogies*). F–I: $M \to C$, $B \to 1/R$, $K \to 1/L$. ($1/C$ is the F–V analogue.)
+', '**Answer: (B) $\dfrac1L$.**
 
-**Answer: (B).**
+### The idea
+Force like current, speed like voltage. A spring''s force grows with the way (∫ speed). A coil''s current grows with ∫ voltage, times 1/L.
+
+### This question
+K ↔ 1/L. The great trap is (C): the force-voltage analogy.
+
+```remember
+**Force-current: M → C, B → 1/R, K → 1/L.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-033', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the force–current analogy, the spring constant $K$ is analogous to'), stem_md = 'In the force–current analogy, the spring constant $K$ is analogous to
-', solution_md = '**Idea used:** analogy table (see *Mechanical systems and electrical analogies*). F–I: $M \to C$, $B \to 1/R$, $K \to 1/L$. ($1/C$ is the F–V analogue.)
+', solution_md = '**Answer: (B) $\dfrac1L$.**
 
-**Answer: (B).**
+### The idea
+Force like current, speed like voltage. A spring''s force grows with the way (∫ speed). A coil''s current grows with ∫ voltage, times 1/L.
+
+### This question
+K ↔ 1/L. The great trap is (C): the force-voltage analogy.
+
+```remember
+**Force-current: M → C, B → 1/R, K → 1/L.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-033', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20953,15 +20985,31 @@ $s+2+20$: −22. The great trap is (A): the open-loop pole. It is 11 times faste
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In the force–voltage analogy, the velocity of a mass is analogous to', 'In the force–voltage analogy, the velocity of a mass is analogous to
-', '**Idea used:** displacement ↔ charge, so velocity (its rate of change) ↔ current (see *Mechanical systems and electrical analogies*).
+', '**Answer: (C) current.**
 
-**Answer: (C).**
+### The idea
+The way ↔ charge. How fast it changes: speed ↔ current.
+
+### This question
+Current. The great trap is (B): that is the displacement.
+
+```remember
+**Way, speed ↔ charge, current.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-034', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the force–voltage analogy, the velocity of a mass is analogous to'), stem_md = 'In the force–voltage analogy, the velocity of a mass is analogous to
-', solution_md = '**Idea used:** displacement ↔ charge, so velocity (its rate of change) ↔ current (see *Mechanical systems and electrical analogies*).
+', solution_md = '**Answer: (C) current.**
 
-**Answer: (C).**
+### The idea
+The way ↔ charge. How fast it changes: speed ↔ current.
+
+### This question
+Current. The great trap is (B): that is the displacement.
+
+```remember
+**Way, speed ↔ charge, current.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-034', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20987,15 +21035,31 @@ $s+2+20$: −22. The great trap is (A): the open-loop pole. It is 11 times faste
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The transfer function $\dfrac{X(s)}{F(s)}$ of a mass–spring–damper with $M = 1$ kg, $B = 3$ N·s/m and $K = 2$ N/m is', 'The transfer function $\dfrac{X(s)}{F(s)}$ of a mass–spring–damper with $M = 1$ kg, $B = 3$ N·s/m and $K = 2$ N/m is
-', '**Idea used:** $\frac{X}{F} = \frac{1}{Ms^2 + Bs + K}$ (see *Mechanical systems and electrical analogies → Mechanical elements*). $1s^2 + 3s + 2$.
+', '**Answer: (A) $\dfrac{1}{s^2 + 3s + 2}$.**
 
-**Answer: (A).**
+### The idea
+The force has three jobs: speed up the mass (s²), beat the damper (s), press the spring.
+
+### This question
+$1s^2+3s+2$. The great trap is (B): B and K swapped.
+
+```remember
+**M s² + B s + K.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-035', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The transfer function $\dfrac{X(s)}{F(s)}$ of a mass–spring–damper with $M = 1$ kg, $B = 3$ N·s/m and $K = 2$ N/m is'), stem_md = 'The transfer function $\dfrac{X(s)}{F(s)}$ of a mass–spring–damper with $M = 1$ kg, $B = 3$ N·s/m and $K = 2$ N/m is
-', solution_md = '**Idea used:** $\frac{X}{F} = \frac{1}{Ms^2 + Bs + K}$ (see *Mechanical systems and electrical analogies → Mechanical elements*). $1s^2 + 3s + 2$.
+', solution_md = '**Answer: (A) $\dfrac{1}{s^2 + 3s + 2}$.**
 
-**Answer: (A).**
+### The idea
+The force has three jobs: speed up the mass (s²), beat the damper (s), press the spring.
+
+### This question
+$1s^2+3s+2$. The great trap is (B): B and K swapped.
+
+```remember
+**M s² + B s + K.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-035', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -21021,15 +21085,31 @@ $s+2+20$: −22. The great trap is (A): the open-loop pole. It is 11 times faste
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In the electrical analogy of a liquid-level system, a storage tank corresponds to', 'In the electrical analogy of a liquid-level system, a storage tank corresponds to
-', '**Idea used:** tanks store liquid as capacitors store charge (see *Mechanical systems and electrical analogies → Liquid-level and thermal systems*). Valves and pipes are resistances.
+', '**Answer: (B) a capacitance.**
 
-**Answer: (B).**
+### The idea
+A tank stores water, and its level rises as it fills. A capacitor stores charge, and its voltage rises.
+
+### This question
+Capacitance. The great trap is (A): that is the valve.
+
+```remember
+**Level ↔ voltage, flow ↔ current, valve ↔ R.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-036', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the electrical analogy of a liquid-level system, a storage tank corresponds to'), stem_md = 'In the electrical analogy of a liquid-level system, a storage tank corresponds to
-', solution_md = '**Idea used:** tanks store liquid as capacitors store charge (see *Mechanical systems and electrical analogies → Liquid-level and thermal systems*). Valves and pipes are resistances.
+', solution_md = '**Answer: (B) a capacitance.**
 
-**Answer: (B).**
+### The idea
+A tank stores water, and its level rises as it fills. A capacitor stores charge, and its voltage rises.
+
+### This question
+Capacitance. The great trap is (A): that is the valve.
+
+```remember
+**Level ↔ voltage, flow ↔ current, valve ↔ R.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-036', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -21705,15 +21785,31 @@ No feedback: G is the whole system. 5% more in G, 5% more outside.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In the force–current analogy, mass is analogous to', 'In the force–current analogy, mass is analogous to
-', '**Idea used:** F–I table (see *Mechanical systems and electrical analogies*): $M \to C$, $B \to 1/R$, $K \to 1/L$.
+', '**Answer: (B) capacitance.**
 
-**Answer: (B).**
+### The idea
+Force like current: $F = M\dot v$ looks just like $i = C\dot v$.
+
+### This question
+M ↔ C. The great trap is (A): force-voltage.
+
+```remember
+**Put the two equations below each other; then nothing need be learnt.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-050', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the force–current analogy, mass is analogous to'), stem_md = 'In the force–current analogy, mass is analogous to
-', solution_md = '**Idea used:** F–I table (see *Mechanical systems and electrical analogies*): $M \to C$, $B \to 1/R$, $K \to 1/L$.
+', solution_md = '**Answer: (B) capacitance.**
 
-**Answer: (B).**
+### The idea
+Force like current: $F = M\dot v$ looks just like $i = C\dot v$.
+
+### This question
+M ↔ C. The great trap is (A): force-voltage.
+
+```remember
+**Put the two equations below each other; then nothing need be learnt.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-050', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -21739,15 +21835,31 @@ No feedback: G is the whole system. 5% more in G, 5% more outside.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A mechanical system has $M = 4$ kg, $B = 6$ N·s/m and $K = 2$ N/m. In the force–voltage analogy, the equivalent capacitance is', 'A mechanical system has $M = 4$ kg, $B = 6$ N·s/m and $K = 2$ N/m. In the force–voltage analogy, the equivalent capacitance is
-', '**Idea used:** $K \to 1/C$ in F–V (see *Mechanical systems and electrical analogies → Worked example 1*). $1/C = 2$, $C = 0.5$ F.
+', '**Answer: (B) 0.5 F.**
 
-**Answer: (B).**
+### The idea
+A stiff spring is like a **small** capacitor: K ↔ 1/C.
+
+### This question
+$\dfrac12 = 0.5$ F. The great trap is (A): K itself.
+
+```remember
+**Soft spring = large capacitor.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-051', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A mechanical system has $M = 4$ kg, $B = 6$ N·s/m and $K = 2$ N/m. In the force–voltage analogy, the equivalent capacitance is'), stem_md = 'A mechanical system has $M = 4$ kg, $B = 6$ N·s/m and $K = 2$ N/m. In the force–voltage analogy, the equivalent capacitance is
-', solution_md = '**Idea used:** $K \to 1/C$ in F–V (see *Mechanical systems and electrical analogies → Worked example 1*). $1/C = 2$, $C = 0.5$ F.
+', solution_md = '**Answer: (B) 0.5 F.**
 
-**Answer: (B).**
+### The idea
+A stiff spring is like a **small** capacitor: K ↔ 1/C.
+
+### This question
+$\dfrac12 = 0.5$ F. The great trap is (A): K itself.
+
+```remember
+**Soft spring = large capacitor.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-051', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
